@@ -24,7 +24,7 @@ Compute the two relative coordinates first. Under the fast floating-point recipe
 ```cpp
 const int columnIndex = static_cast<int>(floorf(column));
 const int last = static_cast<int>(meshGrid.gridSize) - 1;
-const int x = NavmeshClampGridIndex(columnIndex, last);
-const int y = NavmeshClampGridIndex(static_cast<int>(floorf(row)), last);
+const int x = clampIndex(columnIndex, last);
+const int y = clampIndex(static_cast<int>(floorf(row)), last);
 return x + y * meshGrid.gridSize;
 ```
