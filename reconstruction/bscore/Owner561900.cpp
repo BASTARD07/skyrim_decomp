@@ -1,0 +1,13 @@
+// Source exposure: mixed (through IOManager_fc7110.h, CommonLibSSE-NG declarations, the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0xfc7110 (bscore/IOManager_fc7110): source copied, names replaced by placeholders. Loose twin: member offsets differ from the exemplar and follow this function's code.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: none
+// 0x561900 Owner561900::Function561900
+// CI hash: 0x561900 ?Function561900@Owner561900@@QEAAXPEAVIOTask@@@Z
+#include "Owner561900.h"
+
+// guess: a near twin of matched code; its role here is not established.
+void Owner561900::Function561900(IOTask* task)
+{
+    tasks.PushBack(task);
+}
