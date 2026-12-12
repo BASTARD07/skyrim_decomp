@@ -7,7 +7,7 @@
 - Outcome: fixed
 - Cause: register-allocation
 - Best score: 1716/1716 aligned matching bytes, local comparator pass
-- Attempts: 8
+- Attempts: 9
 
 ## What differed
 

@@ -72,7 +72,7 @@ void EffectSetting::InitItemImpl()
                 if (formID != 0) {
                     TESForm_AddCompileIndex(formID, TESForm_GetFile(this, -1));
                     sound.value = BGSSoundDescriptorForm::Function559a10(formID);
-                    // Resolving a legacy sound can initialise another form.
+                    // Refresh the count after every lookup, even when the pair is kept.
                     count = sounds.length;
                     if (!sound.value) {
                         auto* pairs = sounds.items;
