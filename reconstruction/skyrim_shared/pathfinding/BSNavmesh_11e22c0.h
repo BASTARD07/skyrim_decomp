@@ -5,6 +5,7 @@
 // Source exposure: mixed
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSNavmesh, BSNavmeshGrid, NiPoint3, meshGrid, gridSize, columnSectionLen, rowSectionLen, gridBoundsMin, gridBoundsMax, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetGridCellIndex: GUESS(low); inferred from row-major grid indexing.
 // GetGridBounds: GUESS(low); copies bounds and reports initialized grid state.
 // unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98: GUESS(low); unaccessed storage.
 #pragma once
@@ -31,6 +32,7 @@ struct BSNavmeshGrid
 class BSNavmesh
 {
 public:
+    int GetGridCellIndex(const NiPoint3& point) const;
     bool GetGridBounds(NiPoint3* minimum, NiPoint3* maximum) const;
     std::uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     std::uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
