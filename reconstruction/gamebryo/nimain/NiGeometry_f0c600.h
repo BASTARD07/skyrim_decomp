@@ -1,4 +1,4 @@
-// Source exposure: mixed (community and sibling declarations, sibling source, pinned image listing).
+// Source exposure: mixed (community and sibling declarations, sibling source, CrashLogger PDB names, pinned image listing).
 // Code origin: original reconstruction shaped after the cited sibling method.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiGeometry, UpdateWorldBound: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

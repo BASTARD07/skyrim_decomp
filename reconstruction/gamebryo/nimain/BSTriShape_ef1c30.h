@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing with NiBinaryStream::BinaryRead adapted from sibling; names as labelled below
+// Source exposure: mixed (community declarations; sibling source and declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing with NiBinaryStream::ReadComponents adapted from sibling; names as labelled below
 // Adapted bodies: NiBinaryStream::ReadComponents from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00aa0000_o2.cpp:7820 (CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00aa0000_o2.cpp:7820
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

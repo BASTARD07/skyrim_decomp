@@ -10,27 +10,6 @@
 
 namespace BSGraphics
 {
-    namespace
-    {
-        class ScopedMemoryContext
-        {
-        public:
-            explicit ScopedMemoryContext(std::uint32_t a_context)
-                : previous(g_memoryContext)
-            {
-                g_memoryContext = a_context;
-            }
-
-            ~ScopedMemoryContext()
-            {
-                g_memoryContext = previous;
-            }
-
-        private:
-            std::uint32_t previous;
-        };
-    }
-
     // Allocate an RGBA8 shader-resource 2D texture and wrap it in a new NiTexture::RendererData.
     NiTexture::RendererData* Renderer::CreateRenderTexture(std::uint32_t a_width, std::uint32_t a_height)
     {
@@ -59,10 +38,10 @@ namespace BSGraphics
             const std::uint16_t width = static_cast<std::uint16_t>(texDesc.width);
             rendererData->width = width;
             rendererData->height = static_cast<std::uint16_t>(height);
-            rendererData->unk1D = static_cast<std::uint8_t>(format);
-            rendererData->unk1C = 1;
+            rendererData->format = static_cast<std::uint8_t>(format);
+            rendererData->mips = 1;
             rendererData->unk1E = 0;
-            rendererData->unk20 = 1;
+            rendererData->refCount = 1;
             rendererData->texture = texture;
 
             D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc;

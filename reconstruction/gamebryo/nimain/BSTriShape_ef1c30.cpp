@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling source and declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; NiBinaryStream::ReadComponents adapted from sibling
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00aa0000_o2.cpp:7820
 #include "BSTriShape_ef1c30.h"
 
+// Load triangle/vertex counts, raw geometry buffers, and optional remap entries from the binary stream.
 void BSTriShape::LoadBinary(NiStream& a_stream)
 {
     BSGeometry::LoadBinary(a_stream);

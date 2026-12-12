@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSGraphics, Renderer, CreateRenderTexture: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiTexture, RendererData, texture, resourceView, width, height, unk08, unk1C, unk1D, unk1E, unk20, unk24, MemoryManager, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EnsureInit, g_memoryManager, g_memoryManagerState, g_memoryContext, g_device: GUESS(low)
-// ID3D11Resource, ID3D11Texture2D, ID3D11ShaderResourceView, ID3D11Device, D3D11_SUBRESOURCE_DATA, D3D11_TEXTURE2D_DESC, D3D11_TEX2D_SRV, D3D11_TEX2D_ARRAY_SRV, D3D11_SHADER_RESOURCE_VIEW_DESC, DXGI_FORMAT, D3D11_SRV_DIMENSION, ScopedMemoryContext: GUESS(low) STANDIN
+// BSGraphics, Renderer, CreateRenderTexture, UAV, mips, refCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTexture, RendererData, texture, resourceView, width, height, unk1E, MemoryManager, Allocate, format, DXGI_FORMAT_UNKNOWN, DXGI_FORMAT_R8G8B8A8_UNORM, CreateTexture2D, CreateShaderResourceView, mipLevels, arraySize, usage, bindFlags, cpuAccessFlags, miscFlags, mostDetailedMip, firstArraySlice, viewDimension, texture2D, texture2DArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EnsureInit, g_memoryManager, g_memoryManagerState, g_memoryContext, g_device, kRenderTextureMemoryContext, kBindShaderResource, pad24, previous: GUESS(low)
+// ID3D11Resource, ID3D11Texture2D, ID3D11ShaderResourceView, ID3D11UnorderedAccessView, ID3D11Device, D3D11_SUBRESOURCE_DATA, D3D11_TEXTURE2D_DESC, D3D11_TEX2D_SRV, D3D11_TEX2D_ARRAY_SRV, D3D11_SHADER_RESOURCE_VIEW_DESC, DXGI_FORMAT, D3D11_SRV_DIMENSION, D3D11_SRV_DIMENSION_TEXTURE2D, ScopedMemoryContext, UnknownSlot0, UnknownSlot1, UnknownSlot2, UnknownSlot3, UnknownSlot4, UnknownSlot6, sampleCount, sampleQuality: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -12,6 +12,7 @@
 
 struct D3D11_SUBRESOURCE_DATA;
 struct ID3D11ShaderResourceView;
+struct ID3D11UnorderedAccessView;
 
 enum DXGI_FORMAT : std::uint32_t
 {
@@ -107,19 +108,21 @@ public:
     class RendererData
     {
     public:
+        // Zero-initialize texture handles, surface metadata, and intrusive reference count.
         RendererData()
             : texture(nullptr)
-            , unk08(0)
+            , UAV(nullptr)
             , resourceView(nullptr)
             , height(0)
             , width(0)
-            , unk1C(0)
-            , unk1D(0)
+            , mips(0)
+            , format(0)
             , unk1E(0)
-            , unk20(0)
+            , refCount(0)
         {
         }
 
+        // Allocate a RendererData record through the global MemoryManager.
         static void* operator new(std::size_t a_size)
         {
             if (g_memoryManagerState != 2) {
@@ -130,31 +133,53 @@ public:
 
         static void operator delete(void* a_ptr);
 
-        ID3D11Texture2D*          texture;       // 00
-        std::uint64_t             unk08;         // 08
-        ID3D11ShaderResourceView* resourceView;  // 10
-        std::uint16_t             height;        // 18
-        std::uint16_t             width;         // 1A
-        std::uint8_t              unk1C;         // 1C
-        std::uint8_t              unk1D;         // 1D
-        std::uint16_t             unk1E;         // 1E
-        volatile std::uint32_t    unk20;         // 20 // volatile: interlocked reference count on RendererData
-        std::uint32_t             unk24;         // 24
+        ID3D11Texture2D*           texture;       // 00
+        ID3D11UnorderedAccessView* UAV;           // 08
+        ID3D11ShaderResourceView*  resourceView;  // 10
+        std::uint16_t              height;        // 18
+        std::uint16_t              width;         // 1A
+        std::uint8_t               mips;          // 1C
+        std::uint8_t               format;        // 1D
+        std::uint16_t              unk1E;         // 1E
+        // volatile: atomic intrusive reference count on BSGraphics::Texture (CrashLogger PDB Texture.h offset 0x20), updated via interlocked ops across rendering threads
+        volatile std::uint32_t     refCount;      // 20
+        std::uint32_t              pad24;         // 24
     };
     static_assert(sizeof(RendererData) == 0x28, "NiTexture::RendererData size");
     static_assert(offsetof(RendererData, resourceView) == 0x10, "resourceView offset");
     static_assert(offsetof(RendererData, height) == 0x18, "height offset");
     static_assert(offsetof(RendererData, width) == 0x1A, "width offset");
-    static_assert(offsetof(RendererData, unk1C) == 0x1C, "unk1C offset");
-    static_assert(offsetof(RendererData, unk1D) == 0x1D, "unk1D offset");
+    static_assert(offsetof(RendererData, mips) == 0x1C, "mips offset");
+    static_assert(offsetof(RendererData, format) == 0x1D, "format offset");
     static_assert(offsetof(RendererData, unk1E) == 0x1E, "unk1E offset");
-    static_assert(offsetof(RendererData, unk20) == 0x20, "unk20 offset");
+    static_assert(offsetof(RendererData, refCount) == 0x20, "refCount offset");
 };
 
 namespace BSGraphics
 {
     constexpr std::uint32_t kRenderTextureMemoryContext = 0x28;
     constexpr std::uint32_t kBindShaderResource = 0x8;
+
+    // Scoped guard that sets the thread-local memory context and restores it on exit.
+    class ScopedMemoryContext
+    {
+    public:
+        // Save the current memory context and install a_context.
+        explicit ScopedMemoryContext(std::uint32_t a_context)
+            : previous(g_memoryContext)
+        {
+            g_memoryContext = a_context;
+        }
+
+        // Restore the previous memory context.
+        ~ScopedMemoryContext()
+        {
+            g_memoryContext = previous;
+        }
+
+    private:
+        std::uint32_t previous;
+    };
 
     extern ID3D11Device* g_device;
 

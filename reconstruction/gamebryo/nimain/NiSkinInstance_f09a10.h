@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/NiObject.h for NiObject.
-// NiSkinInstance, NiSkinInstance::Create, NiSkinInstance::~NiSkinInstance, NiSkinInstance::GetRTTI, NiSkinInstance::CreateClone, NiSkinInstance::LoadBinary, NiSkinInstance::LinkObject, NiSkinInstance::RegisterStreamables, NiSkinInstance::SaveBinary, NiSkinInstance::IsEqual, NiSkinInstance::PostLinkObject, NiSkinInstance::Unk_25, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiSkinInstance::Create: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiSkinInstance, NiSkinInstance::~NiSkinInstance, NiSkinInstance::GetRTTI, NiSkinInstance::CreateClone, NiSkinInstance::LoadBinary, NiSkinInstance::LinkObject, NiSkinInstance::RegisterStreamables, NiSkinInstance::SaveBinary, NiSkinInstance::IsEqual, NiSkinInstance::PostLinkObject, NiSkinInstance::Unk_25, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiSkinInstance::CreateObject: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // Instance: SYMBOLS(fo4-pdb)
 // unknown10, a_size: GUESS(low)
 #pragma once
@@ -35,7 +35,7 @@ public:
     virtual void PostLinkObject(NiStream& a_stream);  // 1E
     virtual void Unk_25(void);  // 25
 
-    static NiSkinInstance* Create();  // compared: 0xf09a10
+    static NiObject* CreateObject();  // compared: 0xf09a10
 
     std::uint8_t unknown10[0x78];  // 10
 };

@@ -4,15 +4,17 @@
 // AutoMemContext: SYMBOLS(fo4-pdb)
 // AutoMemContext::AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0xf09a10 NiSkinInstance::Create
-// CI hash: 0xf09a10 ?Create@NiSkinInstance@@SAPEAV1@XZ
+// 0xf09a10 NiSkinInstance::CreateObject
+// CI hash: 0xf09a10 ?CreateObject@NiSkinInstance@@SAPEAVNiObject@@XZ
 // Adapted bodies: none
 #include "NiSkinInstance_f09a10.h"
 
 #include "bscore/AutoMemContext.h"
 
-// Allocates and constructs a NiSkinInstance under allocation context 0x40.
-NiSkinInstance* NiSkinInstance::Create()
+// NiStream object factory for NiSkinInstance (placed with the stream methods; CrashLogger PDB labels
+// both this RVA and NiSkinInstance::Create at 0xf0a4a0 as NiSkinInstance::Create since both
+// construct a 0x88-byte NiSkinInstance under memory context 0x40).
+NiObject* NiSkinInstance::CreateObject()
 {
     AutoMemContext context(0x40);
     return new NiSkinInstance();

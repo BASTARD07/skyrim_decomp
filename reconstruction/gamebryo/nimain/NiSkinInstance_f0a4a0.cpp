@@ -11,7 +11,8 @@
 
 #include "bscore/AutoMemContext.h"
 
-// Allocates and constructs a NiSkinInstance under allocation context 0x40.
+// Public static factory allocating and constructing a NiSkinInstance under allocation context 0x40
+// (placed beside NiSkinInstance's constructor; distinct copy from the NiStream CreateObject factory at 0xf09a10).
 NiSkinInstance* NiSkinInstance::Create()
 {
     AutoMemContext context(0x40);
