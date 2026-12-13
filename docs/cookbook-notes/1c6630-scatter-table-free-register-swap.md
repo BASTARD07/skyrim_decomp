@@ -1,19 +1,18 @@
-# 0x1c6630 scatter-table free (116 functions of one shape)
+# 0x1c6630 scatter-table free with ClearEachImpl
 
 <!-- tags: wall/register-schedule, construct/loop, construct/destructor, method/diagnostic -->
 
-- Function: 0x1c6630, and 115 more unmatched functions of the same shape (entry sizes 0x10 to 0x30)
+- Function: 0x1c6630 BSTScatterTableBase::KillTable
 - Label: GUESS(low)
-- Outcome: unsolved
+- Outcome: fixed
 - Cause: register-allocation
-- Best score: no byte match; same size and instruction shape, with the bytes that name two registers still different
-- Attempts: 14 spellings
+- Best score: local comparator pass and published target hash match
+- Attempts: 14 earlier spellings and the shared template below
 
 ## What differed
-The function frees a scatter table's entry block: for each slot in use it calls a per-entry hook and clears the slot,
-then returns the block to the memory manager and zeroes the counts; with no block it only zeroes the counts. The best
-draft differs only in which of two callee-saved registers the compiler gives to a zero constant and which to the loop
-counter. Size, calls, branches, the exception handling and the separate empty path are equal.
+The function frees a scatter table's entry block. For each slot in use it calls a per-entry hook and clears the slot.
+It then returns the block to the memory manager and zeroes the counts. With no block it only zeroes the counts.
+The best earlier draft still differed in how the compiler assigned registers to a zero constant and the loop counter.
 
 What closed everything except the swap (source spellings):
 - `while (count--)` with the counter read once from `capacity`.
@@ -28,5 +27,8 @@ What closed everything except the swap (source spellings):
 - The free path as an early `if (!entries)` return or an inverted `if`/`else`; the work in a member called by the destructor.
 
 ## Spelling that fixed it
-None. The best draft is parked privately. Cookbook rule 12 and the 0x150e500 note describe the same kind of tie between
-a constant and a counter.
+Reuse the shared table template from 0x9bb380 following the specialization in 0x1d0970. Define
+`KillTable` by calling `ClearEachImpl(DestroyEntry1c6630, true)`. The visitor is specific to this
+key and value pair. Keep the allocation release in the inline `ReleaseEntries` specialization.
+For this instance both placeholder types occupy four bytes and the entry stride is sixteen.
+This combination passed locally. The comparison does not isolate which change resolved the tie.
