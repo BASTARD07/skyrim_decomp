@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1168210",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Check the sibling independently and transfer the packed reduction, early reciprocal and ordered fallback cases once."
+      ],
+      "still_differs": "The same five-byte shortfall and alignment pattern appear on this sibling.",
+      "suspected_cause": "The shared projection expression may keep more terms live together than necessary. Test one lifetime change on the first sibling before transferring again.",
+      "best_similarity": 53.91,
+      "similarity_basis": "414/768 aligned matching bytes on run 1",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/1168210-projection-transfer.md"
+      }
+    }
+  ]
+}

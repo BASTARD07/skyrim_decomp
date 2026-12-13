@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x247820",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Capture the old handle before retaining and restore initialization order."
+      ],
+      "still_differs": "The candidate is four bytes long overall. It computes the value one again and has one less byte of padding.",
+      "suspected_cause": "The old handle lifetime may prevent reuse of the state value. Register substitutions alone do not account for the length difference.",
+      "best_similarity": 51.71,
+      "similarity_basis": "408/789 aligned matching bytes on run 6",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/247820-capture-before-retain.md"
+      }
+    }
+  ]
+}

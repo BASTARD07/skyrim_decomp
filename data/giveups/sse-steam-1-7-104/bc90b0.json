@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbc90b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Transfer the checked ownership pattern, then separate the state-one alternatives with one retry path."
+      ],
+      "still_differs": "Both versions produced identical code at 793 bytes against 789.",
+      "suspected_cause": "Check whether the state comparison can supply the result value. Rewriting the retry path alone had no effect.",
+      "best_similarity": 51.71,
+      "similarity_basis": "408/789 aligned matching bytes on run 2",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/bc90b0-state-retry.md"
+      }
+    }
+  ]
+}
