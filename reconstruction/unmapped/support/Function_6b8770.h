@@ -1,6 +1,7 @@
 // Source exposure: mixed. This unit: matched repository source and automated local comparison with the pinned build. Inherited through its template chain: community headers and the pinned image listing (0x325110), and the BSCRC32 declaration, included from Function_32c680.h.
 // Code origin: generated from the matched 0x32c680 (unmapped/support/Function_32c680), which was stamped from the matched 0x325110 (bsaudio/BGSMusicPaletteTrack_325110), an original reconstruction from the pinned image listing: source copied, names replaced by placeholders. The inline buffer size and the entries offset come from operand differences found by automated local comparison with the pinned build; no listing was read for this instance.
 // SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: table insertion and inline entry helpers from repository unit 0x32c680 with the layout changes described above.
 // Labels: v2
 // Function_6b8770, Entry6b8770, SetEntry, GetNewEntry, Grow, Function6b8770, unk00, unk04, key, value, next, capacity, freeCount, lastFree, sentinel, inlineBuf, entries: GUESS(low)
 #pragma once
