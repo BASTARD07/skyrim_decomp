@@ -1,0 +1,110 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0x134f9d0 Obj134f9d0::Function134f9d0
+// CI hash: 0x134f9d0 ?Function134f9d0@Obj134f9d0@@QEAAAEAV1@XZ
+// Adapted bodies: none.
+#include "Obj134f9d0.h"
+
+Obj134f9d0& Obj134f9d0::Function134f9d0()
+{
+    unk00 = 0;
+    unk08 = 0;
+    unk10 = 0;
+    unk18 = 0;
+    unk20 = 0;
+    unk28 = 0;
+    unk30 = 0;
+    unk38 = 0;
+    unk40 = 0;
+    unk48 = 0;
+    unk50 = 0;
+    unk58 = 0;
+    unk60 = 0;
+    unk68 = 0;
+    unk70 = 0;
+    unk78 = 0;
+    unk80 = 0;
+    unk88 = 0;
+    unk90 = 0;
+    unk98 = 0;
+    unkA0 = 0;
+    unkA8 = 0;
+    unkB0 = 0;
+    unkB8 = 0;
+    unkC0 = 0;
+    unkC8 = 0;
+    unkD0 = 0;
+    unkD8 = 0;
+    unkE0 = 0;
+    unkE8 = 0;
+    unkF0 = 0;
+    unkF8 = 0;
+    unk100 = 0;
+    unk108 = 0;
+    unk110 = 0;
+    unk118 = 0;
+    unk120 = 0;
+    unk128 = 0;
+    unk130 = 0;
+    unk138 = 0;
+    unk140 = 0;
+    unk148 = 0;
+    unk150 = 0;
+    unk158 = 0;
+    unk160 = 0;
+    unk168 = 0;
+    unk170 = 0;
+    unk178 = 0;
+    unk180 = 0;
+    unk188 = 0;
+    unk190 = 0;
+    unk198 = 0;
+    unk1A0 = 0;
+    unk1A8 = 0;
+    unk1B0 = 0;
+    unk1B8 = 0;
+    unk1C0 = 0;
+    unk1C8 = 0;
+    unk1D0 = 0;
+    unk1D8 = 0;
+    unk1E0 = 0;
+    unk1E8 = 0;
+    unk1F0 = 0;
+    unk1F8 = 0;
+    unk200 = 0;
+    unk208 = 0;
+    unk210 = 0;
+    unk218 = 0;
+    unk220 = 0;
+    unk228 = 0;
+    unk230 = 0;
+    unk238 = 0;
+    unk240 = 0;
+    unk248 = 0;
+    unk250 = 0;
+    unk258 = 0;
+    unk260 = 0;
+    unk268 = 0;
+    unk270 = 0;
+    unk278 = 0;
+    unk280 = 0;
+    unk288 = 0;
+    unk290 = 0;
+    unk298 = 0;
+    unk2A0 = 0;
+    unk2A8 = 0;
+    unk2B0 = 0;
+    unk2B8 = 0;
+    unk2C0 = 0;
+    unk2C8 = 0;
+    unk2D0 = 0;
+    unk2D8 = 0;
+    unk2E0 = 0;
+    unk2E8 = 0;
+    unk2F0 = 0;
+    unk2F8 = 0;
+    unk300 = 0;
+    unk308 = 0;
+    return *this;
+}
