@@ -1,0 +1,20 @@
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// BSPathSmootherRayCast, SimpleStraightLineRayCast: CRASHLOGGER_PDB(59818@2026.10.24)
+// CrashLogger names this address BSPathSmootherRayCast::SimpleStraightLineRayCast; the placeholder class models only the fields this function touches,
+// so its size is not CrashLogger's. Where CrashLogger's prototype or size differs from what the function reads,
+// writes, takes and returns, the function is followed (the address may be a derived class's or shared code).
+// 0x120b990 Obj120b990::Function120b990
+// CI hash: 0x120b990 ?Function120b990@Obj120b990@@QEAAX_K0@Z
+// Adapted bodies: none.
+#include "Obj120b990.h"
+
+void Obj120b990::Function120b990(std::uint64_t a_arg1, std::uint64_t a_arg2)
+{
+    Local1_120b990 local1;
+    Local2_120b990 local2;
+    local1.unk00 = this;
+    local1.unk08 = a_arg1;
+    Callee11c37b0(&local1, &local2, &local2, a_arg2);
+}
