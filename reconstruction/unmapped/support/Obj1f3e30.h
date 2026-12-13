@@ -11,10 +11,12 @@ struct Local1_1f3e30;
 
 struct Member0_1f3e30
 {
-};
-
-struct Member1_1f3e30
-{
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
 };
 
 struct Local2_1f3e30
@@ -24,7 +26,7 @@ struct Local2_1f3e30
 
 struct Local1_1f3e30
 {
-
+    std::uint32_t unk00;  // 00
 };
 
 struct DataA1f3e30
@@ -39,10 +41,10 @@ struct DataA1f3e30
     std::uint64_t unk10;  // 10
     std::uint64_t unk18;  // 18
     std::uint64_t unk20;  // 20
-    Member1_1f3e30 unk28;  // 28
+    std::uint64_t unk28;  // 28
 };
 
-void Callee1f4020(Member0_1f3e30*, Member1_1f3e30*, Local2_1f3e30*, Local1_1f3e30*);  // callee at 0x1f4020, declared only
+void Callee1f4020(Member0_1f3e30*, std::uint64_t*, Local2_1f3e30*, Local1_1f3e30*);  // callee at 0x1f4020, declared only
 
 // A partial view of the class that owns the function.
 class Obj1f3e30

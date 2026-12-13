@@ -18,7 +18,7 @@ struct Local1_120b8b0
 
 struct Local2_120b8b0
 {
-
+    std::uint8_t unk00;  // 00
 };
 
 struct Local3_120b8b0

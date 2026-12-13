@@ -12,10 +12,14 @@ struct PtrA10b44e0;
 
 struct Member0_10b44e0
 {
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
 };
 
 struct Member1_10b44e0
 {
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
 };
 
 struct DataA10b44e0
@@ -94,16 +98,12 @@ struct PtrA10b44e0
 {
     std::uint64_t unk00;  // 00
     Member1_10b44e0 unk08;  // 08
-    std::uint8_t unk09;  // 09
-    std::uint16_t unk0A;  // 0A
-    std::uint32_t unk0C;  // 0C
-    std::uint64_t unk10;  // 10
     Member0_10b44e0 unk18;  // 18
 };
 
 struct Local10b44e0
 {
-
+    std::uint64_t unk00;  // 00
 };
 
 void Calleeee51a0(DataA10b44e0*);  // callee at 0xee51a0, declared only

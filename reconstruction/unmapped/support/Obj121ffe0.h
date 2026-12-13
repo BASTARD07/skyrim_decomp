@@ -6,10 +6,6 @@
 
 #include <cstdint>
 
-struct Member0_121ffe0
-{
-};
-
 struct DataA121ffe0
 {
     virtual void Vfunc00();  // 00
@@ -27,5 +23,5 @@ public:
     void Function121ffe0(DataA121ffe0* a_arg1);
 
     std::uint32_t unk00;  // 00
-    Member0_121ffe0 unk04;  // 04
+    std::uint32_t unk04;  // 04
 };

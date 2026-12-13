@@ -18,7 +18,7 @@ struct Local1_120b990
 
 struct Local2_120b990
 {
-
+    std::uint64_t unk00;  // 00
 };
 
 void Callee11c37b0(Local1_120b990*, Local2_120b990*, Local2_120b990*, std::uint64_t);  // callee at 0x11c37b0, declared only

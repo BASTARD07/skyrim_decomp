@@ -12,14 +12,9 @@ struct PtrA11cae50;
 
 struct Member0_11cae50
 {
-};
-
-struct Member1_11cae50
-{
-};
-
-struct Member2_11cae50
-{
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
 };
 
 struct DataA11cae50
@@ -58,10 +53,8 @@ struct PtrA11cae50
     std::uint64_t unk08;  // 08
     std::uint64_t unk10;  // 10
     std::uint32_t unk18;  // 18
-    Member1_11cae50 unk1C;  // 1C
-    std::uint8_t unk1D;  // 1D
-    std::uint16_t unk1E;  // 1E
-    Member2_11cae50 unk20;  // 20
+    std::uint32_t unk1C;  // 1C
+    std::uint32_t unk20;  // 20
 };
 
 void Callee1244240(Member0_11cae50*, DataA11cae50*);  // callee at 0x1244240, declared only
@@ -79,11 +72,6 @@ public:
     std::uint64_t unk20;  // 20
     std::uint64_t unk28;  // 28
     Member0_11cae50 unk30;  // 30
-    std::uint8_t unk31;  // 31
-    std::uint16_t unk32;  // 32
-    std::uint32_t unk34;  // 34
-    std::uint64_t unk38;  // 38
-    std::uint64_t unk40;  // 40
     std::uint64_t unk48;  // 48
     std::uint64_t unk50;  // 50
     std::uint32_t unk58;  // 58

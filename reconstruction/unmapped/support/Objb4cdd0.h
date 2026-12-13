@@ -11,7 +11,7 @@ struct Member0_b4cdd0
     virtual void Vfunc00();  // 00
     virtual void Vfunc01();  // 01
     virtual void Vfunc02();  // 02
-    virtual void Vfunc03();  // 03
+    virtual void Vfunc03(float);  // 03
 
 };
 
@@ -19,7 +19,7 @@ struct Member0_b4cdd0
 class Objb4cdd0
 {
 public:
-    void Functionb4cdd0();
+    void Functionb4cdd0(float a_arg1);
 
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08

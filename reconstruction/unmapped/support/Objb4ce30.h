@@ -16,7 +16,7 @@ struct Member0_b4ce30
     virtual void Vfunc05();  // 05
     virtual void Vfunc06();  // 06
     virtual void Vfunc07();  // 07
-    virtual void Vfunc08();  // 08
+    virtual void Vfunc08(const void*);  // 08
 
 };
 
@@ -24,7 +24,7 @@ struct Member0_b4ce30
 class Objb4ce30
 {
 public:
-    void Functionb4ce30();
+    void Functionb4ce30(const void* a_arg1);
 
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08

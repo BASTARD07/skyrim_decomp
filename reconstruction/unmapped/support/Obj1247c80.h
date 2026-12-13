@@ -6,30 +6,6 @@
 
 #include <cstdint>
 
-struct Member0_1247c80
-{
-};
-
-struct Member1_1247c80
-{
-};
-
-struct Member2_1247c80
-{
-};
-
-struct Member3_1247c80
-{
-};
-
-struct Member4_1247c80
-{
-};
-
-struct Member5_1247c80
-{
-};
-
 struct DataA1247c80
 {
     virtual void Vfunc00();  // 00
@@ -44,20 +20,10 @@ public:
     void Function1247c80(DataA1247c80* a_arg1);
 
     std::uint32_t unk00;  // 00
-    Member0_1247c80 unk04;  // 04
-    std::uint8_t unk05;  // 05
-    std::uint16_t unk06;  // 06
-    Member1_1247c80 unk08;  // 08
-    std::uint8_t unk09;  // 09
-    std::uint16_t unk0A;  // 0A
-    Member2_1247c80 unk0C;  // 0C
-    std::uint8_t unk0D;  // 0D
-    std::uint16_t unk0E;  // 0E
-    Member3_1247c80 unk10;  // 10
-    std::uint8_t unk11;  // 11
-    std::uint16_t unk12;  // 12
-    Member4_1247c80 unk14;  // 14
-    std::uint8_t unk15;  // 15
-    std::uint16_t unk16;  // 16
-    Member5_1247c80 unk18;  // 18
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
+    std::uint32_t unk18;  // 18
 };

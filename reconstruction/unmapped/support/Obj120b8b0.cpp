@@ -6,6 +6,7 @@
 // Adapted bodies: none.
 #include "Obj120b8b0.h"
 
+// local2 is a 1-byte tag argument passed by address to Callee120c9e0 without initialization.
 void Obj120b8b0::Function120b8b0(std::uint64_t a_arg1, std::uint64_t a_arg2, std::uint64_t a_arg3)
 {
     Local1_120b8b0 local1;

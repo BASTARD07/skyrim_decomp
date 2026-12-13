@@ -10,14 +10,53 @@ class Obj1230dd0;
 
 struct Member0_1230dd0
 {
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
+    std::uint32_t unk18;  // 18
+    std::uint32_t unk1C;  // 1C
+    std::uint32_t unk20;  // 20
+    std::uint32_t unk24;  // 24
+    std::uint32_t unk28;  // 28
+    std::uint32_t unk2C;  // 2C
+    std::uint32_t unk30;  // 30
 };
 
 struct Member1_1230dd0
 {
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
+    std::uint32_t unk18;  // 18
+    std::uint32_t unk1C;  // 1C
+    std::uint32_t unk20;  // 20
+    std::uint32_t unk24;  // 24
+    std::uint32_t unk28;  // 28
+    std::uint32_t unk2C;  // 2C
+    std::uint32_t unk30;  // 30
 };
 
 struct Member2_1230dd0
 {
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
+    std::uint32_t unk18;  // 18
+    std::uint32_t unk1C;  // 1C
+    std::uint32_t unk20;  // 20
+    std::uint32_t unk24;  // 24
+    std::uint32_t unk28;  // 28
+    std::uint32_t unk2C;  // 2C
+    std::uint32_t unk30;  // 30
 };
 
 void Calleeef5b60(void*);  // callee at 0xef5b60, declared only
@@ -36,23 +75,6 @@ public:
     std::uint64_t unk18;  // 18
     std::uint64_t unk20;  // 20
     Member0_1230dd0 unk28;  // 28
-    std::uint8_t unk29;  // 29
-    std::uint16_t unk2A;  // 2A
-    std::uint32_t unk2C;  // 2C
-    std::uint64_t unk30;  // 30
-    std::uint64_t unk38;  // 38
-    std::uint64_t unk40;  // 40
-    std::uint64_t unk48;  // 48
-    std::uint64_t unk50;  // 50
-    std::uint32_t unk58;  // 58
     Member1_1230dd0 unk5C;  // 5C
-    std::uint8_t unk5D;  // 5D
-    std::uint16_t unk5E;  // 5E
-    std::uint64_t unk60;  // 60
-    std::uint64_t unk68;  // 68
-    std::uint64_t unk70;  // 70
-    std::uint64_t unk78;  // 78
-    std::uint64_t unk80;  // 80
-    std::uint64_t unk88;  // 88
     Member2_1230dd0 unk90;  // 90
 };

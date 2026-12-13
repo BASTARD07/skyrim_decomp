@@ -9,18 +9,6 @@
 class Obj8db1a0;
 struct Local8db1a0;
 
-struct Member0_8db1a0
-{
-};
-
-struct Member1_8db1a0
-{
-};
-
-struct Member2_8db1a0
-{
-};
-
 struct Local8db1a0
 {
     std::uint32_t unk00;  // 00
@@ -38,11 +26,7 @@ public:
 
     std::uint64_t unk00;  // 00
     std::uint32_t unk08;  // 08
-    Member0_8db1a0 unk0C;  // 0C
-    std::uint8_t unk0D;  // 0D
-    std::uint16_t unk0E;  // 0E
-    Member1_8db1a0 unk10;  // 10
-    std::uint8_t unk11;  // 11
-    std::uint16_t unk12;  // 12
-    Member2_8db1a0 unk14;  // 14
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
 };

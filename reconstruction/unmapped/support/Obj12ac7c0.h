@@ -6,14 +6,6 @@
 
 #include <cstdint>
 
-struct Member0_12ac7c0
-{
-};
-
-struct Member1_12ac7c0
-{
-};
-
 void Callee10d6a0(void*);  // callee at 0x10d6a0, declared only
 
 // A partial view of the class that owns the function.
@@ -25,10 +17,7 @@ public:
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08
     std::uint64_t unk10;  // 10
-    Member1_12ac7c0 unk18;  // 18
-    std::uint8_t unk19;  // 19
-    std::uint16_t unk1A;  // 1A
-    std::uint32_t unk1C;  // 1C
+    std::uint64_t unk18;  // 18
     std::uint64_t unk20;  // 20
-    Member0_12ac7c0 unk28;  // 28
+    std::uint64_t unk28;  // 28
 };

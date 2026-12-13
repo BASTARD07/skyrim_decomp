@@ -8,10 +8,9 @@
 
 struct Member0_88f0d0
 {
-};
-
-struct Member1_88f0d0
-{
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
 };
 
 void Callee854fa0(std::uint64_t, void*);  // callee at 0x854fa0, declared only
@@ -25,9 +24,5 @@ public:
 
     void* unk00;  // 00
     Member0_88f0d0 unk08;  // 08
-    std::uint8_t unk09;  // 09
-    std::uint16_t unk0A;  // 0A
-    std::uint32_t unk0C;  // 0C
-    std::uint32_t unk10;  // 10
-    Member1_88f0d0 unk14;  // 14
+    std::uint32_t unk14;  // 14
 };

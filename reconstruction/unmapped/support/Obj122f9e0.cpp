@@ -21,23 +21,19 @@ void Obj122f9e0::Function122f9e0(DataA122f9e0* a_arg1)
         const auto result5 = unk98->Vfunc01();
         a_arg1->Vfunc04(result5);
         unk98->Vfunc03(a_arg1);
-        if (unkA0 != nullptr)
-        {
-            const auto result8 = unkA0->Vfunc01();
-            a_arg1->Vfunc04(result8);
-            unkA0->Vfunc04(a_arg1);
-            return;
-        }
-        a_arg1->Vfunc04(0);
-        return;
     }
-    a_arg1->Vfunc04(0);
+    else
+    {
+        a_arg1->Vfunc04(0);
+    }
     if (unkA0 != nullptr)
     {
-        const auto result11 = unkA0->Vfunc01();
-        a_arg1->Vfunc04(result11);
+        const auto result8 = unkA0->Vfunc01();
+        a_arg1->Vfunc04(result8);
         unkA0->Vfunc04(a_arg1);
-        return;
     }
-    a_arg1->Vfunc04(0);
+    else
+    {
+        a_arg1->Vfunc04(0);
+    }
 }

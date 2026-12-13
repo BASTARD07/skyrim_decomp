@@ -6,21 +6,9 @@
 
 #include <cstdint>
 
-struct Member0_8353d0
-{
-};
-
-struct Member1_8353d0
-{
-};
-
-struct Member2_8353d0
-{
-};
-
 void Callee854f80();  // callee at 0x854f80, declared only
 void Callee854fa0(std::uint64_t, void*);  // callee at 0x854fa0, declared only
-void Callee736f90(Member0_8353d0*, std::uint64_t);  // callee at 0x736f90, declared only
+void Callee736f90(float*, std::uint64_t);  // callee at 0x736f90, declared only
 void Callee639f00(std::uint64_t, void*, std::uint32_t, std::uint32_t, std::uint32_t);  // callee at 0x639f00, declared only
 
 // A partial view of the class that owns the function.
@@ -33,11 +21,7 @@ public:
     std::uint64_t unk08;  // 08
     void* unk10;  // 10
     std::uint64_t unk18;  // 18
-    Member0_8353d0 unk20;  // 20
-    std::uint8_t unk21;  // 21
-    std::uint16_t unk22;  // 22
-    Member1_8353d0 unk24;  // 24
-    std::uint8_t unk25;  // 25
-    std::uint16_t unk26;  // 26
-    Member2_8353d0 unk28;  // 28
+    float unk20;  // 20
+    std::uint32_t unk24;  // 24
+    std::uint32_t unk28;  // 28
 };

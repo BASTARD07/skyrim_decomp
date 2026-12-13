@@ -13,12 +13,12 @@ struct PtrAcbdca0;
 
 struct Local2_cbdca0
 {
-
+    std::uint64_t unk00;  // 00
 };
 
 struct Local1_cbdca0
 {
-
+    std::uint64_t unk00;  // 00
 };
 
 struct PtrAcbdca0

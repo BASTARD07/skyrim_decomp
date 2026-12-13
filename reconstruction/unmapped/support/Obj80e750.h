@@ -6,26 +6,10 @@
 
 #include <cstdint>
 
-struct Member0_80e750
-{
-};
-
-struct Member1_80e750
-{
-};
-
-struct Member2_80e750
-{
-};
-
-struct Member3_80e750
-{
-};
-
 void Callee854f80();  // callee at 0x854f80, declared only
 void Callee639b00(std::uint64_t, void*, std::uint32_t);  // callee at 0x639b00, declared only
 void Callee639f00(std::uint64_t, void*, std::uint32_t, std::uint32_t, std::uint32_t);  // callee at 0x639f00, declared only
-void Callee736e90(Member3_80e750*, std::uint64_t);  // callee at 0x736e90, declared only
+void Callee736e90(float*, std::uint64_t);  // callee at 0x736e90, declared only
 
 // A partial view of the class that owns the function.
 class Obj80e750
@@ -37,13 +21,9 @@ public:
     std::uint64_t unk08;  // 08
     std::uint64_t unk10;  // 10
     void* unk18;  // 18
-    Member3_80e750 unk20;  // 20
-    std::uint8_t unk21;  // 21
-    std::uint16_t unk22;  // 22
+    float unk20;  // 20
     std::uint32_t unk24;  // 24
-    Member0_80e750 unk28;  // 28
-    std::uint8_t unk29;  // 29
-    std::uint16_t unk2A;  // 2A
-    Member1_80e750 unk2C;  // 2C
-    Member2_80e750 unk2D;  // 2D
+    std::uint32_t unk28;  // 28
+    std::uint8_t unk2C;  // 2C
+    std::uint8_t unk2D;  // 2D
 };

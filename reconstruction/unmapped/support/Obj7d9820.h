@@ -8,10 +8,14 @@
 
 struct Member0_7d9820
 {
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
 };
 
 struct Member1_7d9820
 {
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
 };
 
 struct DataA7d9820
@@ -19,10 +23,6 @@ struct DataA7d9820
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08
     Member1_7d9820 unk10;  // 10
-    std::uint8_t unk11;  // 11
-    std::uint16_t unk12;  // 12
-    std::uint32_t unk14;  // 14
-    std::uint64_t unk18;  // 18
     Member0_7d9820 unk20;  // 20
 };
 

@@ -8,18 +8,6 @@
 
 struct Local7bd410;
 
-struct Member0_7bd410
-{
-};
-
-struct Member1_7bd410
-{
-};
-
-struct Member2_7bd410
-{
-};
-
 struct Local7bd410
 {
     std::uint32_t unk00;  // 00
@@ -35,11 +23,7 @@ public:
     void Function7bd410(std::uint64_t a_arg1);
 
     std::uint32_t unk00;  // 00
-    Member0_7bd410 unk04;  // 04
-    std::uint8_t unk05;  // 05
-    std::uint16_t unk06;  // 06
-    Member1_7bd410 unk08;  // 08
-    std::uint8_t unk09;  // 09
-    std::uint16_t unk0A;  // 0A
-    Member2_7bd410 unk0C;  // 0C
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
 };

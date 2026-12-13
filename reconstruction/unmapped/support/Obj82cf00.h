@@ -6,14 +6,6 @@
 
 #include <cstdint>
 
-struct Member0_82cf00
-{
-};
-
-struct Member1_82cf00
-{
-};
-
 void Callee854f80();  // callee at 0x854f80, declared only
 void Callee639b00(std::uint64_t, void*, std::uint32_t);  // callee at 0x639b00, declared only
 void Callee639f00(std::uint64_t, void*, std::uint32_t, std::uint32_t, std::uint32_t);  // callee at 0x639f00, declared only
@@ -27,10 +19,8 @@ public:
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08
     void* unk10;  // 10
-    Member0_82cf00 unk18;  // 18
-    std::uint8_t unk19;  // 19
-    std::uint16_t unk1A;  // 1A
+    std::uint32_t unk18;  // 18
     std::uint32_t unk1C;  // 1C
     void* unk20;  // 20
-    Member1_82cf00 unk28;  // 28
+    std::uint32_t unk28;  // 28
 };
