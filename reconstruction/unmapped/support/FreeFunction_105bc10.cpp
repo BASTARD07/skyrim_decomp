@@ -10,6 +10,7 @@
 void NiBinaryStream_ReadBytes_105bc10(NiBinaryStream* stream, void* buffer, std::uint32_t byteCount)
 {
     const std::uint32_t transferSize = byteCount;
+    // RULE-EXCEPTION: R30, a separate width local changed stack placement in this family.
     byteCount = 1;  // One byte per component.
     const std::uint32_t transferred = stream->_readFn(stream, buffer, transferSize, &byteCount, 1);
     stream->_absoluteCurrentPos += transferred;

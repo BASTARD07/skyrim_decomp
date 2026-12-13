@@ -10,6 +10,7 @@
 void NiBinaryStream_WriteBytes_108fd30(NiBinaryStream* stream, const void* buffer, std::uint32_t byteCount)
 {
     const std::uint32_t transferSize = byteCount;
+    // RULE-EXCEPTION: R30, a separate width local changed stack placement in this family.
     byteCount = 1;  // One byte per component.
     const std::uint32_t transferred = stream->_writeFn(stream, buffer, transferSize, &byteCount, 1);
     stream->_absoluteCurrentPos += transferred;
