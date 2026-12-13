@@ -8,20 +8,12 @@
 // BSLightingShaderMaterialLandscape::~BSLightingShaderMaterialLandscape, BSLightingShaderMaterialLandscape::Create, BSLightingShaderMaterialLandscape::CopyMembers, BSLightingShaderMaterialLandscape::GetFeature, BSLightingShaderMaterialLandscape::ClearTextures, BSLightingShaderMaterialLandscape::ReceiveValuesFromRootMaterial, BSLightingShaderMaterialLandscape::GetTextures, BSLightingShaderMaterialLandscape::numLandscapeTextures, BSLightingShaderMaterialLandscape::landscapeDiffuseTexture, BSLightingShaderMaterialLandscape::landscapeNormalTexture, BSLightingShaderMaterialLandscape::terrainOverlayTexture, BSLightingShaderMaterialLandscape::terrainNoiseTexture, BSLightingShaderMaterialLandscape::landBlendParams, BSLightingShaderMaterialLandscape::textureIsSnow, BSLightingShaderMaterialLandscape::textureIsSpecPower, BSLightingShaderMaterialLandscape::terrainTexOffsetX, BSLightingShaderMaterialLandscape::terrainTexOffsetY, BSLightingShaderMaterialLandscape::terrainTexFade: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSLightingShaderMaterialLandscape::BSLightingShaderMaterialLandscape: CRASHLOGGER_PDB(59818@2026.10.24); C++ constructor matching ctor in the CrashLogger PDB
 // BSShaderMaterial, BSShaderMaterial::Feature, BSShaderMaterial::Create, BSShaderMaterial::CopyMembers, BSShaderMaterial::DoIsCopy, BSShaderMaterial::ComputeCRC32, BSShaderMaterial::GetDefault, BSShaderMaterial::GetFeature, BSShaderMaterial::GetType, BSLightingShaderMaterialBase, BSLightingShaderMaterialBase::OnLoadTextureSet, BSLightingShaderMaterialBase::ClearTextures, BSLightingShaderMaterialBase::ReceiveValuesFromRootMaterial, BSLightingShaderMaterialBase::GetTextures, BSLightingShaderMaterialBase::SaveBinary, BSLightingShaderMaterialBase::LoadBinary, NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::_refCount, NiSourceTexture, NiPointer, NiPointer::_ptr, NiColorA, NiColorA::red, NiColorA::green, NiColorA::blue, NiColorA::alpha: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSShaderMaterial::baseStorage, BSLightingShaderMaterialBase::lightingBaseStorage, g_defaultLandBlendParams, g_defaultTexture: GUESS(low) STANDIN
-// LayerSlot, LayerSlot::index: GUESS(low); class-type loop counter for ReceiveValuesFromRootMaterial (docs/matching-cookbook.md, rule 71)
+// BSShaderMaterial::baseStorage, BSLightingShaderMaterialBase::lightingBaseStorage, g_defaultLandBlendParams: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-// RULE-EXCEPTION: R17, one-member class-type loop counter (docs/matching-cookbook.md, rule 71);
-// plain scalar loop forms do not reproduce the pinned image's code bytes in ReceiveValuesFromRootMaterial.
-struct LayerSlot
-{
-    std::uint32_t index;  // 00
-};
 
 struct NiColorA
 {
@@ -150,9 +142,7 @@ public:
         bool a_rimLighting,
         bool a_softLighting,
         bool a_backLighting,
-        bool a_MSN,
-        void* a_unknown6,
-        void* a_unknown7);                                          // 0A
+        bool a_MSN);                                                // 0A
     virtual std::uint32_t GetTextures(NiSourceTexture** a_textures);  // 0B
     virtual void SaveBinary(void* a_stream);                        // 0C
     virtual void LoadBinary(void* a_stream);                        // 0D
@@ -175,9 +165,7 @@ public:
         bool a_rimLighting,
         bool a_softLighting,
         bool a_backLighting,
-        bool a_MSN,
-        void* a_unknown6,
-        void* a_unknown7) override;                                 // compared: 0x15278c0  // slot 0A
+        bool a_MSN) override;                                       // 0A
     std::uint32_t GetTextures(NiSourceTexture** a_textures) override;  // 0B
 
     std::uint32_t numLandscapeTextures;                     // 0A0
@@ -203,4 +191,3 @@ static_assert(offsetof(BSLightingShaderMaterialLandscape, terrainTexOffsetX) == 
 static_assert(sizeof(BSLightingShaderMaterialLandscape) == 0x158, "BSLightingShaderMaterialLandscape size");
 
 extern NiColorA g_defaultLandBlendParams;
-extern NiSourceTexture* g_defaultTexture;

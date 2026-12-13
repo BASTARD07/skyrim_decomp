@@ -141,9 +141,7 @@ public:
         bool a_rimLighting,
         bool a_softLighting,
         bool a_backLighting,
-        bool a_MSN,
-        void* a_unknown6,
-        void* a_unknown7);                                          // 0A
+        bool a_MSN);                                                // 0A
     virtual std::uint32_t GetTextures(NiSourceTexture** a_textures);  // 0B
     virtual void SaveBinary(void* a_stream);                        // 0C
     virtual void LoadBinary(void* a_stream);                        // 0D
@@ -180,9 +178,7 @@ public:
         bool a_rimLighting,
         bool a_softLighting,
         bool a_backLighting,
-        bool a_MSN,
-        void* a_unknown6,
-        void* a_unknown7) override;                                 // 0A
+        bool a_MSN) override;                                       // 0A
     std::uint32_t GetTextures(NiSourceTexture** a_textures) override;  // 0B
 
     NiPointer<NiSourceTexture> parentDiffuseTexture;   // A0

@@ -6,8 +6,7 @@
 // 0x1527270 BSLightingShaderMaterialLandscape::BSLightingShaderMaterialLandscape
 // 0x15273e0 BSLightingShaderMaterialLandscape::~BSLightingShaderMaterialLandscape
 // 0x15275d0 BSLightingShaderMaterialLandscape::CopyMembers
-// 0x15278c0 BSLightingShaderMaterialLandscape::ReceiveValuesFromRootMaterial
-// Cookbook: 0x1527270 30, 31; 0x15273e0 29, 30; 0x15275d0 29; 0x15278c0 71
+// Cookbook: 0x1527270 30, 31; 0x15273e0 29, 30; 0x15275d0 29
 #include "BSLightingShaderMaterialLandscape_1527270.h"
 
 // Initializes base lighting material, landscape texture slots, default blend parameters, and per-layer arrays.
@@ -61,34 +60,4 @@ void BSLightingShaderMaterialLandscape::CopyMembers(BSShaderMaterial* a_src)
     terrainTexOffsetY = src->terrainTexOffsetY;
     terrainTexFade = src->terrainTexFade;
     numLandscapeTextures = src->numLandscapeTextures;
-}
-
-// Forwards root material settings to the base class and fills missing landscape textures with the default texture.
-void BSLightingShaderMaterialLandscape::ReceiveValuesFromRootMaterial(
-    bool a_skinned,
-    bool a_rimLighting,
-    bool a_softLighting,
-    bool a_backLighting,
-    bool a_MSN,
-    void* a_unknown6,
-    void* a_unknown7)
-{
-    BSLightingShaderMaterialBase::ReceiveValuesFromRootMaterial(
-        a_skinned, a_rimLighting, a_softLighting, a_backLighting, a_MSN, a_unknown6, a_unknown7);
-
-    if (!terrainNoiseTexture) {
-        terrainNoiseTexture = g_defaultTexture;
-    }
-    if (!terrainOverlayTexture) {
-        terrainOverlayTexture = g_defaultTexture;
-    }
-    LayerSlot slot;
-    for (slot.index = 0; slot.index < numLandscapeTextures; ++slot.index) {
-        if (!landscapeDiffuseTexture[slot.index]) {
-            landscapeDiffuseTexture[slot.index] = g_defaultTexture;
-        }
-        if (!landscapeNormalTexture[slot.index]) {
-            landscapeNormalTexture[slot.index] = g_defaultTexture;
-        }
-    }
 }
