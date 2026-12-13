@@ -8,14 +8,6 @@
 
 class Obj82db20;
 
-struct Member0_82db20
-{
-};
-
-struct Member1_82db20
-{
-};
-
 void Callee82cf00(Obj82db20*, std::uint64_t);  // callee at 0x82cf00, declared only
 void Callee639b00(std::uint64_t, void*, std::uint32_t);  // callee at 0x639b00, declared only
 void Callee639f00(std::uint64_t, void*, std::uint32_t, std::uint32_t, std::uint32_t);  // callee at 0x639f00, declared only
@@ -33,8 +25,6 @@ public:
     std::uint64_t unk20;  // 20
     std::uint64_t unk28;  // 28
     void* unk30;  // 30
-    Member0_82db20 unk38;  // 38
-    std::uint8_t unk39;  // 39
-    std::uint16_t unk3A;  // 3A
-    Member1_82db20 unk3C;  // 3C
+    std::uint32_t unk38;  // 38
+    std::uint32_t unk3C;  // 3C
 };

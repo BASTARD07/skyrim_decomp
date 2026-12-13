@@ -8,14 +8,6 @@
 
 struct Local817d40;
 
-struct Member0_817d40
-{
-};
-
-struct Member1_817d40
-{
-};
-
 struct Local817d40
 {
     std::uint32_t unk00;  // 00
@@ -31,8 +23,6 @@ public:
     void Function817d40(std::uint64_t a_arg1);
 
     std::uint32_t unk00;  // 00
-    Member0_817d40 unk04;  // 04
-    std::uint8_t unk05;  // 05
-    std::uint16_t unk06;  // 06
-    Member1_817d40 unk08;  // 08
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
 };

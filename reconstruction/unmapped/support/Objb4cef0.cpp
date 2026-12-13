@@ -6,12 +6,12 @@
 // so its size is not CrashLogger's. Where CrashLogger's prototype or size differs from what the function reads,
 // writes, takes and returns, the function is followed (the address may be a derived class's or shared code).
 // 0xb4cef0 Objb4cef0::Functionb4cef0
-// CI hash: 0xb4cef0 ?Functionb4cef0@Objb4cef0@@QEAAXXZ
+// CI hash: 0xb4cef0 ?Functionb4cef0@Objb4cef0@@QEAAXPEBX0@Z
 // Adapted bodies: none.
 #include "Objb4cef0.h"
 
-void Objb4cef0::Functionb4cef0()
+void Objb4cef0::Functionb4cef0(const void* a_arg1, const void* a_arg2)
 {
-    unk150.Vfunc0E();
+    unk150.Vfunc0E(a_arg1, a_arg2);
     Calleeb4dcd0(this);
 }

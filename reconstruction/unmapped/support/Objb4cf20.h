@@ -25,7 +25,7 @@ struct Member0_b4cf20
     virtual void Vfunc0C();  // 0C
     virtual void Vfunc0D();  // 0D
     virtual void Vfunc0E();  // 0E
-    virtual void Vfunc0F();  // 0F
+    virtual void Vfunc0F(const void*);  // 0F
 
 };
 
@@ -35,7 +35,7 @@ void Calleeb4dcd0(Objb4cf20*);  // callee at 0xb4dcd0, declared only
 class Objb4cf20
 {
 public:
-    void Functionb4cf20();
+    void Functionb4cf20(const void* a_arg1);
 
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08

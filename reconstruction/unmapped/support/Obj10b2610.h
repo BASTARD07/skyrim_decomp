@@ -18,7 +18,7 @@ struct PtrA10b2610
 
 struct Local1_10b2610
 {
-
+    std::uint32_t unk00;  // 00
 };
 
 struct Local2_10b2610

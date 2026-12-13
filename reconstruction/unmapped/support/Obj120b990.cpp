@@ -10,6 +10,7 @@
 // Adapted bodies: none.
 #include "Obj120b990.h"
 
+// Signature follows the register arguments observed in this build.
 void Obj120b990::Function120b990(std::uint64_t a_arg1, std::uint64_t a_arg2)
 {
     Local1_120b990 local1;

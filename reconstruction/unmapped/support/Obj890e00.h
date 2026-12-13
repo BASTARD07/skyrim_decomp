@@ -10,20 +10,15 @@ class Obj890e00;
 
 struct Member0_890e00
 {
-};
-
-struct Member1_890e00
-{
-};
-
-struct Member2_890e00
-{
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
 };
 
 void Callee8e50d0(Obj890e00*, std::uint64_t);  // callee at 0x8e50d0, declared only
 void Callee854fa0(std::uint64_t, void*);  // callee at 0x854fa0, declared only
 void Callee639f00(std::uint64_t, void*, std::uint32_t, std::uint32_t, std::uint32_t);  // callee at 0x639f00, declared only
-void Callee8e44b0(Member2_890e00*, std::uint64_t);  // callee at 0x8e44b0, declared only
+void Callee8e44b0(std::uint64_t*, std::uint64_t);  // callee at 0x8e44b0, declared only
 
 // A partial view of the class that owns the function.
 class Obj890e00
@@ -68,18 +63,12 @@ public:
     std::uint64_t unk110;  // 110
     void* unk118;  // 118
     Member0_890e00 unk120;  // 120
-    std::uint8_t unk121;  // 121
-    std::uint16_t unk122;  // 122
-    std::uint32_t unk124;  // 124
-    std::uint32_t unk128;  // 128
-    Member1_890e00 unk12C;  // 12C
-    std::uint8_t unk12D;  // 12D
-    std::uint16_t unk12E;  // 12E
+    std::uint32_t unk12C;  // 12C
     std::uint64_t unk130;  // 130
     std::uint64_t unk138;  // 138
     std::uint64_t unk140;  // 140
     std::uint64_t unk148;  // 148
     std::uint64_t unk150;  // 150
     std::uint64_t unk158;  // 158
-    Member2_890e00 unk160;  // 160
+    std::uint64_t unk160;  // 160
 };

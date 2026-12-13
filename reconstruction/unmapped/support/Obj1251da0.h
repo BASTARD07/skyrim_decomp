@@ -9,18 +9,6 @@
 class Obj1251da0;
 struct DataA1251da0;
 
-struct Member0_1251da0
-{
-};
-
-struct Member1_1251da0
-{
-};
-
-struct Member2_1251da0
-{
-};
-
 struct DataA1251da0
 {
     virtual void Vfunc00();  // 00
@@ -42,11 +30,7 @@ public:
     std::uint64_t unk18;  // 18
     std::uint64_t unk20;  // 20
     std::uint64_t unk28;  // 28
-    Member0_1251da0 unk30;  // 30
-    std::uint8_t unk31;  // 31
-    std::uint16_t unk32;  // 32
-    Member1_1251da0 unk34;  // 34
-    std::uint8_t unk35;  // 35
-    std::uint16_t unk36;  // 36
-    Member2_1251da0 unk38;  // 38
+    std::uint32_t unk30;  // 30
+    std::uint32_t unk34;  // 34
+    std::uint32_t unk38;  // 38
 };

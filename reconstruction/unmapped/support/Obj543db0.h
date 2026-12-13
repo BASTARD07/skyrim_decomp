@@ -11,10 +11,19 @@ struct Local543db0;
 
 struct Member0_543db0
 {
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
 };
 
 struct Member1_543db0
 {
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
 };
 
 struct PtrA543db0
@@ -30,7 +39,7 @@ struct PtrA543db0
 
 struct Local543db0
 {
-
+    std::uint64_t unk00;  // 00
 };
 
 PtrA543db0* Callee5452a0(std::uint64_t, std::uint64_t, Member0_543db0*, std::uint64_t, std::uint64_t, Local543db0*);  // callee at 0x5452a0, declared only

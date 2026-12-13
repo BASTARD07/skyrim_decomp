@@ -25,7 +25,7 @@ struct DataAd011c0
     float unk00;  // 00
 };
 
-float Callee15a9a7a(float, float, float);  // callee at 0x15a9a7a, declared only
+float Callee15a9a7a(float);  // callee at 0x15a9a7a, declared only
 
 // A partial view of the class that owns the function.
 class Objd011c0

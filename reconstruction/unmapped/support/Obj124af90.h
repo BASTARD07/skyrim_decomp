@@ -6,14 +6,6 @@
 
 #include <cstdint>
 
-struct Member0_124af90
-{
-};
-
-struct Member1_124af90
-{
-};
-
 struct DataA124af90
 {
     virtual void Vfunc00();  // 00
@@ -28,8 +20,6 @@ public:
     void Function124af90(DataA124af90* a_arg1);
 
     std::uint32_t unk00;  // 00
-    Member0_124af90 unk04;  // 04
-    std::uint8_t unk05;  // 05
-    std::uint16_t unk06;  // 06
-    Member1_124af90 unk08;  // 08
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
 };

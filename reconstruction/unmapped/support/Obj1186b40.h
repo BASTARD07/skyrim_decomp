@@ -8,14 +8,34 @@
 
 struct Member0_1186b40
 {
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
+    std::uint32_t unk18;  // 18
+    std::uint32_t unk1C;  // 1C
 };
 
 struct Member1_1186b40
 {
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
 };
 
 struct Member2_1186b40
 {
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
 };
 
 void Calleed6dcf0(Member0_1186b40*);  // callee at 0xd6dcf0, declared only
@@ -30,22 +50,11 @@ public:
     std::uint64_t unk00;  // 00
     std::uint32_t unk08;  // 08
     Member0_1186b40 unk0C;  // 0C
-    std::uint8_t unk0D;  // 0D
-    std::uint16_t unk0E;  // 0E
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
-    std::uint64_t unk20;  // 20
-    std::uint32_t unk28;  // 28
     std::uint8_t unk2C;  // 2C
     std::uint8_t unk2D;  // 2D
     std::uint16_t unk2E;  // 2E
     std::uint64_t unk30;  // 30
     Member1_1186b40 unk38;  // 38
-    std::uint8_t unk39;  // 39
-    std::uint16_t unk3A;  // 3A
-    std::uint32_t unk3C;  // 3C
-    std::uint64_t unk40;  // 40
-    std::uint64_t unk48;  // 48
     std::uint64_t unk50;  // 50
     std::uint64_t unk58;  // 58
     Member2_1186b40 unk60;  // 60

@@ -10,30 +10,12 @@ struct DataA11cb4f0;
 
 struct Member0_11cb4f0
 {
-};
-
-struct Member1_11cb4f0
-{
-};
-
-struct Member2_11cb4f0
-{
-};
-
-struct Member3_11cb4f0
-{
-};
-
-struct Member4_11cb4f0
-{
-};
-
-struct Member5_11cb4f0
-{
-};
-
-struct Member6_11cb4f0
-{
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
 };
 
 struct DataA11cb4f0
@@ -52,29 +34,11 @@ public:
     void Function11cb4f0(DataA11cb4f0* a_arg1);
 
     std::uint32_t unk00;  // 00
-    Member3_11cb4f0 unk04;  // 04
-    std::uint8_t unk05;  // 05
-    std::uint16_t unk06;  // 06
-    Member4_11cb4f0 unk08;  // 08
-    std::uint8_t unk09;  // 09
-    std::uint16_t unk0A;  // 0A
-    Member5_11cb4f0 unk0C;  // 0C
-    std::uint8_t unk0D;  // 0D
-    std::uint16_t unk0E;  // 0E
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
     Member0_11cb4f0 unk10;  // 10
-    std::uint8_t unk11;  // 11
-    std::uint16_t unk12;  // 12
-    std::uint32_t unk14;  // 14
-    std::uint64_t unk18;  // 18
-    std::uint64_t unk20;  // 20
-    std::uint64_t unk28;  // 28
-    std::uint64_t unk30;  // 30
-    std::uint64_t unk38;  // 38
-    Member2_11cb4f0 unk40;  // 40
-    std::uint8_t unk41;  // 41
-    std::uint16_t unk42;  // 42
-    Member1_11cb4f0 unk44;  // 44
-    std::uint8_t unk45;  // 45
-    std::uint16_t unk46;  // 46
-    Member6_11cb4f0 unk48;  // 48
+    std::uint32_t unk40;  // 40
+    std::uint32_t unk44;  // 44
+    std::uint32_t unk48;  // 48
 };

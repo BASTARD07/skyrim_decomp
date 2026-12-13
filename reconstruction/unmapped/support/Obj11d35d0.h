@@ -8,22 +8,6 @@
 
 struct DataA11d35d0;
 
-struct Member0_11d35d0
-{
-};
-
-struct Member1_11d35d0
-{
-};
-
-struct Member2_11d35d0
-{
-};
-
-struct Member3_11d35d0
-{
-};
-
 struct DataA11d35d0
 {
     virtual void Vfunc00();  // 00
@@ -31,8 +15,8 @@ struct DataA11d35d0
 
 };
 
-extern Member0_11d35d0 g_unk11d35d0_0;
-extern Member2_11d35d0 g_unk11d35d0_1;
+extern std::uint64_t g_unk11d35d0_0;
+extern std::uint64_t g_unk11d35d0_1;
 
 // A partial view of the class that owns the function.
 class Obj11d35d0
@@ -43,14 +27,8 @@ public:
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08
     std::uint64_t unk10;  // 10
-    Member1_11d35d0 unk18;  // 18
-    std::uint8_t unk19;  // 19
-    std::uint16_t unk1A;  // 1A
-    std::uint32_t unk1C;  // 1C
-    Member3_11d35d0 unk20;  // 20
-    std::uint8_t unk21;  // 21
-    std::uint16_t unk22;  // 22
-    std::uint32_t unk24;  // 24
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
     std::uint64_t unk28;  // 28
     std::uint64_t unk30;  // 30
     std::uint64_t unk38;  // 38

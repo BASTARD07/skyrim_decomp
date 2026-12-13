@@ -22,7 +22,7 @@ struct Member0_b4ce90
     virtual void Vfunc09();  // 09
     virtual void Vfunc0A();  // 0A
     virtual void Vfunc0B();  // 0B
-    virtual void Vfunc0C();  // 0C
+    virtual void Vfunc0C(const void*);  // 0C
 
 };
 
@@ -32,7 +32,7 @@ void Calleeb4dcd0(Objb4ce90*);  // callee at 0xb4dcd0, declared only
 class Objb4ce90
 {
 public:
-    void Functionb4ce90();
+    void Functionb4ce90(const void* a_arg1);
 
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08

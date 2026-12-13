@@ -8,21 +8,9 @@
 
 class Obj4b5110;
 
-struct Member0_4b5110
-{
-};
-
-struct Member1_4b5110
-{
-};
-
-struct Member2_4b5110
-{
-};
-
 void Callee4a9940(Obj4b5110*, std::uint64_t);  // callee at 0x4a9940, declared only
 void Callee639b00(std::uint64_t, void*, std::uint32_t);  // callee at 0x639b00, declared only
-void Callee639f00(std::uint64_t, void*, std::uint32_t, std::uint32_t, std::uint32_t);  // callee at 0x639f00, declared only
+void Callee639f00(std::uint64_t, const void*, std::uint32_t, std::uint32_t, std::uint32_t);  // callee at 0x639f00, declared only
 
 // A partial view of the class that owns the function.
 class Obj4b5110
@@ -38,11 +26,7 @@ public:
     std::uint64_t unk28;  // 28
     void* unk30;  // 30
     std::uint64_t unk38;  // 38
-    Member0_4b5110 unk40;  // 40
-    std::uint8_t unk41;  // 41
-    std::uint16_t unk42;  // 42
-    Member1_4b5110 unk44;  // 44
-    std::uint8_t unk45;  // 45
-    std::uint16_t unk46;  // 46
-    Member2_4b5110 unk48;  // 48
+    std::uint32_t unk40;  // 40
+    std::uint32_t unk44;  // 44
+    std::uint8_t unk48;  // 48
 };
