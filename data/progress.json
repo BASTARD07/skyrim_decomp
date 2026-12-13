@@ -229779,7 +229779,7 @@
       "name_origin": "COMMUNITY",
       "name_source": "Community name, not verified: CharmedBaryon/CommonLibSSE-NG commit b93280e832f263dbef44e44cbe2936622a02f91a (MIT), virtual slot comment of the class header, joined through the image RTTI vftable slot 5. RVA 0x155ae20; size from the comparator v2 extent.",
       "owner": "awarebayes",
-      "evidence": "findings/p92-unit-supply-selection.md",
+      "evidence": "reports/sse-steam-1-7-104/0x155ae20.json",
       "report": "reports/sse-steam-1-7-104/0x155ae20.json"
     },
     {
@@ -229793,7 +229793,7 @@
       "name_origin": "COMMUNITY",
       "name_source": "Community name, not verified: CharmedBaryon/CommonLibSSE-NG commit b93280e832f263dbef44e44cbe2936622a02f91a (MIT), virtual slot comment of the class header, joined through the image RTTI vftable slot 0. RVA 0x155aef0; size from the comparator v2 extent.",
       "owner": "awarebayes",
-      "evidence": "findings/p92-unit-supply-selection.md",
+      "evidence": "reports/sse-steam-1-7-104/0x155aef0.json",
       "report": "reports/sse-steam-1-7-104/0x155aef0.json"
     },
     {
@@ -229807,7 +229807,7 @@
       "name_origin": "COMMUNITY",
       "name_source": "Community name, unverified: meh321/AddressLibraryDatabase commit 0379cb6fdaa0d68e69ef9ad1a2d39caa6611ac91, meh321 association in the pinned local function inventory; a code pass does not verify the name.",
       "owner": "awarebayes",
-      "evidence": "findings/generator-leaves-selection.md",
+      "evidence": "reports/sse-steam-1-7-104/0x155af30.json",
       "report": "reports/sse-steam-1-7-104/0x155af30.json"
     },
     {
@@ -801743,6 +801743,71 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0xd653a0.json",
       "report": "reports/sse-steam-1-7-104/0xd653a0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x155a3a0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 22389664,
+      "size": 310,
+      "status": "matched",
+      "name": "BSShaderMaterial::Function155a3a0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x155a3a0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x155a3a0.json",
+      "report": "reports/sse-steam-1-7-104/0x155a3a0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x155a4e0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 22389984,
+      "size": 366,
+      "status": "matched",
+      "name": "BSWaterShaderMaterial::Function155a4e0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x155a4e0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x155a4e0.json",
+      "report": "reports/sse-steam-1-7-104/0x155a4e0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x155a660",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 22390368,
+      "size": 680,
+      "status": "matched",
+      "name": "BSWaterShaderMaterial::Function155a660",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x155a660; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x155a660.json",
+      "report": "reports/sse-steam-1-7-104/0x155a660.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x155a910",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 22391056,
+      "size": 774,
+      "status": "matched",
+      "name": "BSWaterShaderMaterial::Function155a910",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x155a910; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x155a910.json",
+      "report": "reports/sse-steam-1-7-104/0x155a910.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x155ac20",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 22391840,
+      "size": 380,
+      "status": "matched",
+      "name": "BSWaterShaderMaterial::Function155ac20",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x155ac20; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x155ac20.json",
+      "report": "reports/sse-steam-1-7-104/0x155ac20.json"
     }
   ],
   "milestones": [
@@ -801785,7 +801850,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-13T14:00:51Z",
+  "updated_at": "2026-12-13T15:54:03Z",
   "work_items": [
     {
       "id": "pin-target",
