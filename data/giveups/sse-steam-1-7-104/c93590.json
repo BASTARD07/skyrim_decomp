@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc93590",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Replace per-lane scalar stores with a packed reduction and compute the reciprocal before the remaining projections."
+      ],
+      "still_differs": "The best candidate is five bytes short with different temporary assignments and fallback block placement.",
+      "suspected_cause": "Projection term lifetimes may change register allocation and spill order. The cause of the size difference is unresolved.",
+      "best_similarity": 53.91,
+      "similarity_basis": "414/768 aligned matching bytes on run 5",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/c93590-packed-reduction.md"
+      }
+    }
+  ]
+}
