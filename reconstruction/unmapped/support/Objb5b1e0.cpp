@@ -10,10 +10,12 @@
 // Adapted bodies: none.
 #include "Objb5b1e0.h"
 
+// CrashLogger's prototype returns void; this function keeps the virtual call's 32-bit result across the
+// second call and returns it, so the return type follows the code.
 std::uint32_t Objb5b1e0::Functionb5b1e0()
 {
     Calleeb58b50();
     const auto result = unk10->Vfunc06();
-    Calleeb58b80(this);
+    Calleeb58b80();
     return result;
 }
