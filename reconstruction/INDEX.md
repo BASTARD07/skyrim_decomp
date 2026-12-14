@@ -45727,6 +45727,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj11e66f0` | `Function11e66f0` (GUESS) | `sse-steam-1-7-104` / `0x11e66f0` / 55 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e66f0.json` | matched | full | - |
 | `skyrim_shared/pathfinding/BSNavmesh` | `BSNavmesh::GetGridCellCount` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x11e70b0` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e70b0.json` | matched | full | - |
 | `skyrim_shared/pathfinding/BSNavmesh` | `BSNavmesh::Function11e70c0` (GUESS) | `sse-steam-1-7-104` / `0x11e70c0` / 37 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e70c0.json` | matched | full | - |
+| `skyrim_shared/pathfinding/BSNavmesh_11e7120` | `BSNavmesh::Function11e7120` (GUESS) | `sse-steam-1-7-104` / `0x11e7120` / 188 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x11e7120.json` | matched | full | - |
 | `skyrim_shared/pathfinding/BSNavmesh` | `BSNavmesh::Function11e7580` (GUESS) | `sse-steam-1-7-104` / `0x11e7580` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e7580.json` | matched | full | - |
 | `skyrim_shared/pathfinding/BSNavmesh_11e78b0` | `BSNavmesh::Function11e78b0` (GUESS) | `sse-steam-1-7-104` / `0x11e78b0` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e78b0.json` | matched | full | - |
 | `bscore/Owner11e92b0` | `Function11e92b0` (GUESS) | `sse-steam-1-7-104` / `0x11e92b0` / 59 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e92b0.json` | matched | full | - |
