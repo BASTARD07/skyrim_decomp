@@ -80,17 +80,14 @@ public:
     hkbBindable(hkFinishLoadedObjectFlag a_flag) :
         hkReferencedObject(a_flag)
     {
-        cachedBindables.data = nullptr;
-        cachedBindables.size = 0;
-        cachedBindables.capacityAndFlags = static_cast<std::int32_t>(0x80000000u);
         areBindablesCached = false;
     }
 
     struct BindableArray
     {
-        void**       data;
-        std::int32_t size;
-        std::int32_t capacityAndFlags;
+        void**       data = nullptr;
+        std::int32_t size = 0;
+        std::int32_t capacityAndFlags = static_cast<std::int32_t>(0x80000000u);
     };
 
     void*         variableBindingSet;  // 10

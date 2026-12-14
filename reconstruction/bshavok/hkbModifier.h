@@ -11,6 +11,7 @@
 class hkbModifier : public hkbNode
 {
 public:
+    hkbModifier(hkFinishLoadedObjectFlag a_flag) : hkbNode(a_flag) {}
     std::uint8_t unk48;  // 48
 };
 static_assert(sizeof(hkbModifier) == 0x50, "hkbModifier size");
