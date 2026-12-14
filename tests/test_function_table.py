@@ -2,7 +2,9 @@
 parsing, the per-class checks, class skeletons, the fan-in planner and the scope breakdown.
 No game data: every listing, header and table row below is invented for the test."""
 from pathlib import Path
+import json
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -248,7 +250,166 @@ class PlanTests(unittest.TestCase):
         self.assertIn('GPL-3.0', inv['name_source'])
 
 
+class ReconciliationTests(unittest.TestCase):
+    """An invented .text of 96 bytes at rva 0x1000: 0x11 stands for any non-padding byte."""
+
+    TEXT = (b'\x11' * 12 + b'\xcc' * 4 +        # 0x1000 row, alignment fill
+            b'\x11' * 6 + b'\xcc' * 10 +        # 0x1010 missed function on a boundary
+            b'\x11' * 8 +                        # 0x1020 row ...
+            b'\x11' * 3 + b'\xcc' + b'\x11' * 4 +  # ... then bytes no row claims, a 0xCC inside
+            b'\x11' * 16 +                       # 0x1030 split body: only its ranges count
+            b'\x90\x00' * 8 +                   # 0x1040 filler only
+            b'\x11' * 8 + b'\x11' * 8)           # 0x1050 row, then code off the boundary
+
+    def reconcile(self):
+        rows = [{'rva': 0x1000, 'size': 12}, {'rva': 0x1020, 'size': 8},
+                {'rva': 0x1030, 'size': 40, 'v2': {'reasons': ['split-body']}}, {'rva': 0x1050, 'size': 8},
+                {'rva': 0x9000, 'size': 100}]
+        return bft.reconcile(rows, {0x1030: [(0x1030, 0x1040)]}, 0x1000, self.TEXT)
+
+    def test_partition_adds_up_and_excludes_rows_outside_text(self):
+        counts, gaps = self.reconcile()
+        self.assertEqual(len(self.TEXT), 96)
+        self.assertEqual(counts['rows'], 4)
+        self.assertEqual(counts['row_bytes'], 12 + 8 + 16 + 8)
+        self.assertEqual(counts['padding_bytes'], 4 + 10 + 16)
+        self.assertEqual(counts['unexplained_bytes'], 6 + 8 + 8)
+        self.assertEqual(counts['row_bytes'] + counts['padding_bytes'] + counts['unexplained_bytes'], 96)
+        self.assertEqual((counts['rows_outside_text'], counts['rows_outside_text_bytes']), (1, 100))
+        self.assertEqual(gaps, [(0x100c, 0x1020), (0x1028, 0x1030), (0x1040, 0x1050), (0x1058, 0x1060)])
+
+    def test_candidates_by_source_each_once_and_only_in_gaps(self):
+        _, gaps = self.reconcile()
+        found = bft.candidate_starts(gaps, 0x1000, self.TEXT, pdata_begins=[0x1000, 0x102c],
+                                     pointer_targets=[0x102c, 0x1058, 0x1020, 0x9000])
+        self.assertEqual(found, [(0x102c, 'pdata'), (0x1058, 'reloc'), (0x1010, 'island')])
+
+    def test_candidate_right_after_a_row_that_ends_on_the_boundary(self):
+        # Rows at 0x1000 and 0x1020, 16 bytes each. 0x1010 follows a row with no padding; 0x1030
+        # does too, but two pointers into .text open it (a switch table, not code).
+        table = (0x1000).to_bytes(4, 'little') + (0x1004).to_bytes(4, 'little') + b'\x11' * 8
+        text = b'\x11' * 48 + table
+        found = bft.candidate_starts([(0x1010, 0x1020), (0x1030, 0x1040)], 0x1000, text, [], [])
+        self.assertEqual(found, [(0x1010, 'adjacent')])
+
+    def test_switch_table_is_not_a_candidate_after_int3_either(self):
+        # 0x1010 follows int3 fill but opens with two pointers into .text; 0x1020 is ordinary code.
+        table = (0x1000).to_bytes(4, 'little') + (0x1004).to_bytes(4, 'little') + b'\x11' * 7 + b'\xcc'
+        text = b'\x11' * 15 + b'\xcc' + table + b'\x11' * 16
+        found = bft.candidate_starts([(0x1010, 0x1030)], 0x1000, text, [], [])
+        self.assertEqual(found, [(0x1020, 'island')])
+        # Two values that point into .text but not before the start are not case labels.
+        ahead = (0x1020).to_bytes(4, 'little') + (0x1024).to_bytes(4, 'little')
+        found = bft.candidate_starts([(0x1010, 0x1030)], 0x1000, text[:16] + ahead + text[24:], [], [])
+        self.assertEqual(found, [(0x1010, 'island'), (0x1020, 'island')])
+
+    def test_chained_pdata_entry_is_not_a_candidate_from_any_source(self):
+        # Version 1 unwind info with no codes: flags 0 at 0x100, CHAININFO (parent 0x1000) at 0x200.
+        unwind = {0x100: bytes((1, 0, 0, 0)),
+                  0x200: bytes((1 | 4 << 3, 0, 0, 0)) + struct.pack('<III', 0x1000, 0x1008, 0x100)}
+
+        def read(rva, size):
+            base = max(a for a in unwind if a <= rva)
+            return unwind[base][rva - base:rva - base + size]
+
+        img = SimpleNamespace(read=read, pdata=[(0x1000, 0x1008, 0x100), (0x1010, 0x1018, 0x200),
+                                                (0x1020, 0x1028, 0x100)])
+        chained = bft.chained_begins(img)
+        self.assertEqual(chained, {0x1010})
+        text = (b'\x11' * 8 + b'\xcc' * 8) * 3
+        gaps, begins = [(0x1008, 0x1030)], [b for b, _, _ in img.pdata]
+        self.assertEqual(bft.candidate_starts(gaps, 0x1000, text, begins, [0x1010], chained),
+                         [(0x1020, 'pdata')])
+
+    def test_byte_count_size_counts_only_body_ranges(self):
+        # A refused body (size is a byte count) and a two-range EH funclet: their [rva, rva + size)
+        # extent would reach 0x1008..0x1010 and 0x1028..0x1030, which no body holds.
+        refused = {'rva': 0x1000, 'size': 16, 'v2': {'reasons': ['multiple-pdata']}}
+        funclet = {'rva': 0x1020, 'size': 16, 'kind': 'eh-funclet', 'v2': None}
+        one_range = {'rva': 0x1040, 'size': 16, 'kind': 'eh-funclet', 'v2': None}
+        self.assertEqual(bft.row_ranges(refused, [(0x1000, 0x1008), (0x1010, 0x1018)]),
+                         [(0x1000, 0x1008), (0x1010, 0x1018)])
+        self.assertEqual(bft.row_ranges(funclet, [(0x1020, 0x1028), (0x1030, 0x1038)]),
+                         [(0x1020, 0x1028), (0x1030, 0x1038)])
+        # A one-range funclet's size is an extent (its .pdata end), so the extent still counts.
+        self.assertEqual(bft.row_ranges(one_range, [(0x1040, 0x1048)]), [(0x1040, 0x1048), (0x1040, 0x1050)])
+        # An ordinary supported row keeps its extent.
+        self.assertEqual(bft.row_ranges({'rva': 0x1060, 'size': 8, 'v2': {'reasons': []}}, [(0x1060, 0x1064)]),
+                         [(0x1060, 0x1064), (0x1060, 0x1068)])
+
+    def test_no_source_takes_a_start_on_a_padding_byte(self):
+        # 0x1010 and 0x1018 hold int3 fill; a .pdata begin or a relocated pointer there is not a start.
+        text = b'\x11' * 16 + b'\xcc' * 16 + b'\x11' * 16
+        found = bft.candidate_starts([(0x1010, 0x1030)], 0x1000, text, [0x1010], [0x1018, 0x1020])
+        self.assertEqual(found, [(0x1020, 'reloc')])
+
+    def test_funclet_size_runs_to_its_pdata_end(self):
+        self.assertEqual(bft.funclet_size(0x1000, 10, [(0x1000, 0x100a)], (0x1018, 0)), 24)
+        self.assertEqual(bft.funclet_size(0x1000, 10, [(0x1000, 0x100a)], None), 10)
+        self.assertEqual(bft.funclet_size(0x1000, 10, [(0x1000, 0x1004), (0x2000, 0x2006)], (0x1018, 0)), 10)
+
+    def test_threshold(self):
+        counts, _ = self.reconcile()
+        with mock.patch('builtins.print') as out:
+            bft.check_reconciliation(counts, 0.25)
+            with self.assertRaises(SystemExit):
+                bft.check_reconciliation(counts, bft.MAX_UNEXPLAINED)
+        self.assertIn('unexplained 22', out.call_args.args[0])
+
+    def test_function_bytes_largest_first(self):
+        rows = [{'rva': 0x1000, 'size': 4, 'ghidra_size': 4, 'kind': 'thunk', 'group': None, 'names': []},
+                {'rva': 0x1010, 'size': 9, 'ghidra_size': 8, 'kind': 'ordinary', 'group': '.text$mn',
+                 'names': [{'name': 'A::B<int,int>'}]}]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'function-bytes.csv'
+            bft.write_function_bytes(path, rows)
+            self.assertEqual(path.read_text().splitlines(),
+                             ['rva,size,ghidra_size,kind,group,name',
+                              '0x1010,9,8,ordinary,.text$mn,"A::B<int,int>"', '0x1000,4,4,thunk,,'])
+
+
 class ScopeTests(unittest.TestCase):
+    def write(self, rows, created=()):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'scope.json'
+            path.write_text('{}')
+            bft.write_scope(path, rows, {}, {}, created)
+            return json.loads(path.read_text())['areas']['population']['method']
+
+    def test_method_names_created_functions_only_when_the_count_has_them(self):
+        rows = [{'rva': 0x1000, 'kind': 'ordinary', 'size': 10, 'owner': None},
+                {'rva': 0x1010, 'kind': 'ordinary', 'size': 4, 'owner': None}]
+        self.assertNotIn('CreateFunctions', self.write(rows))
+        self.assertNotIn('CreateFunctions', self.write(rows, {0x9000}))
+        self.assertIn('includes 1 entries that tools/ghidra/CreateFunctions.java', self.write(rows, {0x1010}))
+
+    def test_created_starts_reads_only_created_outcomes(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'created.tsv'
+            path.write_text('0x1000\tisland\tcreated\n0x1010\tisland\tinside\n')
+            self.assertEqual(bft.created_starts([path]), {0x1000})
+
+    def test_failed_reconciliation_writes_no_scope(self):
+        meta = {'timing': {}, 'reconciliation': {
+            'text_bytes': 100, 'row_bytes': 0, 'padding_bytes': 0, 'unexplained_bytes': 100,
+            'unexplained_fraction': 1.0, 'rows_outside_text': 0, 'rows_outside_text_bytes': 0}}
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(bft.ep, 'load_config', return_value={}), \
+                mock.patch.object(bft, 'build', return_value=([], {}, meta)), \
+                mock.patch.object(bft, 'write_scope') as write, mock.patch('builtins.print'):
+            with self.assertRaises(SystemExit):
+                bft.main(['--out', d, '--write-scope', str(Path(d) / 'scope.json')])
+            write.assert_not_called()
+            meta['reconciliation']['unexplained_bytes'] = 0
+            bft.main(['--out', d, '--write-scope', str(Path(d) / 'scope.json')])
+            write.assert_called_once()
+
+    def test_rows_outside_text_are_not_in_scope(self):
+        rows = [{'kind': 'ordinary', 'size': 10, 'owner': None},
+                {'kind': 'ordinary', 'size': 500, 'owner': None, 'outside_text': True}]
+        (block,) = bft.scope_areas(rows, {})
+        self.assertEqual((block['functions'], block['bytes']), (1, 10))
+
     def test_areas_partition_ordinary_functions(self):
         classes = {'TESAlpha': {'area': 'forms'}, 'hkpGamma': {'area': 'havok'}}
         rows = [row(1, 'TESAlpha', size=10), row(2, 'TESAlpha', size=20), row(3, 'hkpGamma', size=5),

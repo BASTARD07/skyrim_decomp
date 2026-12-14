@@ -102,6 +102,41 @@ attempted, budgeted and reported on its own (`attempt <group dir>` prints every 
 the class's bases and referenced classes (include them rather than declaring a stand-in), the
 cookbook rules the listings point to, and the FNV sibling pointers.
 
+### Missed functions and the byte reconciliation
+
+Every table build partitions `.text` into bytes of rows, padding (int3, nop and zero fill) and
+unexplained bytes, writes the counts to `table-meta.json` (`reconciliation`), prints one line and
+exits non-zero when more than `--max-unexplained` (default 0.001 of `.text`) is unexplained. Rows
+outside `.text` (the executable also has other code blocks) are counted apart and left out of the
+scope figures.
+
+Ghidra does not create a function for every start, mostly leaf functions without `.pdata`; for many
+of them no reference is found at all. To add them, work on a **private copy** of the analysed project
+(Ghidra refuses a project path with a directory starting with `.`, so the copy cannot live under
+`.local/`), point a copy of the private config at it, and:
+
+```sh
+python3 tools/ghidra/build_function_table.py --config <config> --out <dir> --rerun-ghidra \
+    --rerun-disasm --write-candidates <dir>/candidates.txt        # exits 1 while bytes are unexplained
+JAVA_HOME=<java_home> <analyze_headless> <copy> <project_name> -process <program> -noanalysis \
+    -scriptPath tools/ghidra -postScript CreateFunctions.java <dir>/candidates.txt <dir>/created-<n>.tsv
+python3 tools/ghidra/build_function_table.py --config <config> --out <dir> --rerun-ghidra --rerun-disasm
+```
+
+Give each pass its own result file (`created-1.tsv`, `created-2.tsv`, ...). With `--write-scope`, pass
+every one of them, one `--created <file>` each, so the method text counts all created functions.
+
+The candidates are `.pdata` begins, DIR64 relocation targets and, as byte heuristics, code on a
+16-byte boundary right after an int3 or right after a function that ends on that boundary. Ghidra's
+own body rules decide each extent. A function so created is an analysis result, not a proven
+boundary. A new function can expose the next one, so repeat the three commands until the candidate
+list stops shrinking. A chained `.pdata` entry is never a candidate (it continues another function),
+and neither byte heuristic takes a start that looks like a switch table.
+
+`--write-scope data/scope.json` writes only when the reconciliation passes. Add
+`--created <dir>/created-<n>.tsv` (once per pass, for every result file) so that its method text says how many of the
+counted functions `CreateFunctions.java` added.
+
 ### plan: class units from the survey
 
 `plan` reads the latest `survey --named` output (no Ghidra run) and keeps a function when its v1
