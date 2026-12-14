@@ -78,6 +78,7 @@ import record_store  # noqa: E402
 import symbol_map  # noqa: E402
 import target_hash_store  # noqa: E402
 import drafter_claim  # noqa: E402
+import pr_bot_usage  # noqa: E402
 import duplicate_rva  # noqa: E402
 import digest_v2  # noqa: E402
 import header_check  # noqa: E402
@@ -932,6 +933,7 @@ class GhMeter:
 
 
 METER = GhMeter()
+TOKENS = pr_bot_usage.TokenMeter()
 
 
 class GhBackoff:
@@ -2662,10 +2664,9 @@ class Bot:
             raise Waiting('claude reviewer paused after a provider failure')
         text = None
         try:
-            result = self.run([CLAUDE_BIN, '-p', '--model', model, '--tools', 'Read,Grep,Glob',
-                               '--permission-mode', 'dontAsk', '--no-session-persistence'], cwd=self.tree,
-                              input=prompt.encode(), timeout=self.config['model_timeout'], check=False,
-                              own_group=True)
+            result = self.model_call('claude', model, None, prompt, out, [
+                CLAUDE_BIN, '-p', '--model', model, '--tools', 'Read,Grep,Glob',
+                '--permission-mode', 'dontAsk', '--no-session-persistence', '--output-format', 'json'])
         except FileNotFoundError:
             why = 'claude binary missing'
         except subprocess.TimeoutExpired:
@@ -2673,14 +2674,19 @@ class Bot:
             print(f'{stamp()} claude timed out; this call only', file=sys.stderr, flush=True)
             raise Waiting('claude reviewer timed out') from None
         else:
-            if result.returncode == 0:
-                text = result.stdout.decode(errors='replace')
+            reply, failure = pr_bot_usage.claude_reply(result.stdout)
+            if result.returncode == 0 and not failure:
+                text = reply
                 Path(out).write_text(text)
-            elif ACCOUNT_FAILURE.search((result.stderr + b'\n' + result.stdout).decode(errors='replace')):
-                why = 'account or capacity error'
             else:
-                tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
-                raise Stop(f'claude failed ({tail[-1][:200] if tail else result.returncode})')
+                combined = '\n'.join(filter(None, (failure or '', (result.stderr + b'\n' + result.stdout).decode(errors='replace'))))
+                if ACCOUNT_FAILURE.search(combined):
+                    why = 'account or capacity error'
+                else:
+                    if not failure:
+                        tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
+                        failure = tail[-1][:200] if tail else result.returncode
+                    raise Stop(f'claude failed ({failure})')
         if text is None:
             self.claude_paused_until[0] = self.clock() + CODEX_PAUSE
             print(f'{stamp()} claude unavailable ({why}); claude skipped for {CODEX_PAUSE // 60} min',
@@ -2699,8 +2705,8 @@ class Bot:
                  '--input-format', 'stream-json', '--output-format', 'stream-json',
                  '--print-timeout', f'{timeout}s']
         try:
-            result = self.run(argv, cwd=self.tree, input=agy_prompt_payload(prompt), timeout=timeout, check=False,
-                              own_group=True)
+            result = self.model_call('agy', model, chosen_effort, prompt, out, argv,
+                                     input_bytes=agy_prompt_payload(prompt), timeout=timeout)
         except FileNotFoundError:
             raise Stop('agy failed (agy binary missing)') from None
         text, error, status = parse_agy_stream(result.stdout)
@@ -2729,16 +2735,17 @@ class Bot:
             text, reviewer = self.run_claude(prompt, out, model=self.config.get('review_model') or CLAUDE_REVIEW_MODEL)
         else:
             codex_model = self.config.get('review_model') or REVIEW_MODEL
+            chosen_effort = effort or self.config['review_effort']
             text, reviewer = None, ('codex' if codex_model == REVIEW_MODEL else codex_model)
             if self.clock() >= self.codex_paused_until[0]:
                 pause = True
                 try:
-                    result = self.run(['codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
-                                       codex_model, '-c', f'model_reasoning_effort="{effort or self.config["review_effort"]}"',
-                                       '--sandbox', 'read-only',
-                                       '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
-                                       '-'], cwd=self.tree, input=prompt.encode(), timeout=self.config['model_timeout'],
-                                      check=False, own_group=True)
+                    # --json puts the token counts on stdout, and the errors there too instead of on stderr.
+                    result = self.model_call('codex', codex_model, chosen_effort, prompt, out, [
+                        'codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
+                        codex_model, '-c', f'model_reasoning_effort="{chosen_effort}"', '--sandbox', 'read-only',
+                        '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
+                        '--json', '-'])
                 except FileNotFoundError:
                     why = 'codex binary missing'
                 except subprocess.TimeoutExpired:
@@ -2747,7 +2754,10 @@ class Bot:
                     if result.returncode == 0:
                         text = Path(out).read_text()
                     else:
-                        errors, diagnostic = codex_diagnostic(result.stderr.decode(errors='replace'), prompt)
+                        stderr_errors, stderr_diag = codex_diagnostic(result.stderr.decode(errors='replace'), prompt)
+                        json_errors = pr_bot_usage.codex_errors(result.stdout, b'')
+                        errors = stderr_errors + json_errors
+                        diagnostic = '\n'.join(filter(None, ('\n'.join(json_errors), stderr_diag)))
                         if not ACCOUNT_FAILURE.search(diagnostic):
                             raise Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed')
                         why = errors[-1][:200] if errors else 'account or capacity error'
@@ -2761,6 +2771,25 @@ class Bot:
         print(f'{stamp()} reviewer: {reviewer}', file=sys.stderr, flush=True)
         self.used.reviewer = reviewer
         return text
+
+    def model_call(self, reviewer, model, effort, prompt, out, argv, *, input_bytes=None, timeout=None):
+        """Run one reviewer CLI and log its token use, also when the call times out."""
+        def log(result=None, why=None):
+            line = pr_bot_usage.record(TOKENS, self.work / pr_bot_usage.LOG_NAME, reviewer, model, effort, out,
+                                       time.monotonic() - started, result, why)
+            print(f'{stamp()} {line}', file=sys.stderr, flush=True)
+
+        started = time.monotonic()
+        try:
+            result = self.run(argv, cwd=self.tree,
+                              input=prompt.encode() if input_bytes is None else input_bytes,
+                              timeout=self.config['model_timeout'] if timeout is None else timeout,
+                              check=False, own_group=True)
+        except subprocess.TimeoutExpired:
+            log(why='timeout')
+            raise
+        log(result)
+        return result
 
     def reviewed(self, state, key, fn, pr=None):
         """state.once for a review text, also recording which reviewer produced it."""
@@ -7377,7 +7406,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             now = time.time()
             listings += 1
             if now - reported >= METER_EVERY:
-                print(f'{stamp()} poll: {METER.report(listings)}', flush=True)
+                print(f'{stamp()} poll: {METER.report(listings)}; {TOKENS.report()}', flush=True)
                 reported, listings = now, 0
             bot.demand[0] = 0
             at_claim_limit = None  # the refusal, once a claim hits the operator's cap this tick
