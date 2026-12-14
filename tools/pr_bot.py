@@ -117,6 +117,18 @@ REVIEW_MODEL = 'gpt-6.1-terra'
 # Fallback reviewer when codex fails for an account or capacity reason; read-only tools only.
 CLAUDE_BIN = shutil.which('claude') or str(Path.home() / '.local/bin/claude')
 CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-5'
+AGY_BIN = shutil.which('agy') or 'agy'
+AGY_REVIEW_MODEL = 'gemini-4-neon-high'
+AGY_EFFORT_SUFFIX = re.compile(r'-(?:low|medium|high|xhigh|max)$')
+REVIEW_BACKENDS = ('codex', 'claude', 'agy')
+# Session-only read-only permissions for headless `agy`: allow workspace + `.local/` reads, deny writes/shell/net/MCP.
+AGY_SETTINGS = json.dumps({
+    'toolPermission': 'request-review',
+    'permissions': {
+        'allow': ['read_file(*)'],
+        'deny': ['write_file(*)', 'command(*)', 'read_url(*)', 'execute_url(*)', 'download_url(*)', 'mcp(*)'],
+    },
+}, separators=(',', ':'))
 # One review call is bounded by the model's context and the call timeout, so a big PR is reviewed in
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
 REVIEW_CHUNK_FUNCTIONS = 40
@@ -261,6 +273,56 @@ EXPOSURE = ("Exposure authorization: docs/authorizations.md, Notes, profile `cla
             "to read reconstructed source, sanitized reports and function packs through the maintainer's own "
             "Codex subscription. Read the packs whenever the form of the source alone does not settle checklist "
             "item 1, and say nothing about their content beyond the verdict.")
+
+
+def review_backend_name(value=None):
+    name = (value or 'codex').strip().lower()
+    if name not in REVIEW_BACKENDS:
+        raise ValueError(f'unknown review backend {value!r}; expected one of {", ".join(REVIEW_BACKENDS)}')
+    return name
+
+
+def reviewer_model_id(reviewer):
+    if not reviewer or reviewer == 'codex':
+        return REVIEW_MODEL
+    return reviewer
+
+
+def exposure_notice(backend='codex'):
+    if review_backend_name(backend) == 'codex':
+        return EXPOSURE
+    return ("Exposure authorization: this review runs under the operator's local authorization and the model "
+            "rules in docs/authorizations.md and docs/verification.md. Read the packs whenever the form of "
+            "the source alone does not settle checklist item 1, and say nothing about their content beyond "
+            "the verdict.")
+
+
+def agy_prompt_payload(prompt):
+    return (json.dumps({'event': 'user', 'message': {'content': prompt}}, ensure_ascii=False) + '\n').encode('utf-8')
+
+
+def parse_agy_stream(raw):
+    """Extract (response, error, status) from `agy --output-format stream-json` (or `json`) stdout."""
+    text = raw.decode(errors='replace') if isinstance(raw, (bytes, bytearray)) else str(raw)
+    result = None
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith('{'):
+            continue
+        try:
+            obj = json.loads(line)
+        except ValueError:
+            continue
+        if obj.get('event') == 'result' and isinstance(obj.get('result'), dict):
+            result = obj['result']
+        elif 'status' in obj and ('response' in obj or 'error' in obj):
+            result = obj
+    if not isinstance(result, dict):
+        return None, '', ''
+    status = str(result.get('status') or '')
+    response = result.get('response')
+    error = str(result.get('error') or '')
+    return (response if isinstance(response, str) else None), error, status
 
 
 def runbook_checklist(root):
@@ -2229,6 +2291,8 @@ class Bot:
         self.notice_audited = set()  # (PR, head) whose live sticky was compared with its saved state this run
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
         self.config = {**dict(model_timeout=3000, review_effort='high', review_chunk=REVIEW_CHUNK_FUNCTIONS,
+                            review_backend=review_backend_name(os.environ.get('SR_REVIEW_BACKEND')),
+                            review_model=os.environ.get('SR_REVIEW_MODEL', '').strip(),
                             require_self_review=os.environ.get('SR_REQUIRE_SELF_REVIEW', '1') != '0',
                             allow_self_review_v1=os.environ.get('SR_ALLOW_SELF_REVIEW_V1', '1') != '0',
                             require_self_review_coverage=os.environ.get('SR_REQUIRE_SELF_REVIEW_COVERAGE', '1') != '0',
@@ -2373,7 +2437,7 @@ class Bot:
         active_claim = getattr(self, 'active_claim', None)
         if writes and not claim_control and (pr_number is not None or active_claim):
             self.require_claim(pr_number)
-        if os.name == 'nt' and name == 'codex':
+        if os.name == 'nt' and name in ('codex', 'agy'):
             argv = [shutil.which(name) or name, *argv[1:]]
         env = None
         if name == 'gh':
@@ -2429,44 +2493,79 @@ class Bot:
                 retry = None
         return GhFailure(f'{kind}: {line}' if line else f'gh failed ({kind})', kind, retry)
 
+    def run_claude(self, prompt, out, model=CLAUDE_REVIEW_MODEL):
+        result = self.run([CLAUDE_BIN, '-p', '--model', model, '--tools', 'Read,Grep,Glob',
+                           '--permission-mode', 'dontAsk', '--no-session-persistence'], cwd=self.tree,
+                          input=prompt.encode(), timeout=self.config['model_timeout'], check=False)
+        if result.returncode:
+            tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
+            raise Stop(f'claude failed ({tail[-1][:200] if tail else result.returncode})')
+        text = result.stdout.decode(errors='replace')
+        Path(out).write_text(text)
+        return text, model
+
+    def run_agy(self, prompt, out, effort=None):
+        model = self.config.get('review_model') or AGY_REVIEW_MODEL
+        timeout = int(self.config['model_timeout'])
+        argv = [AGY_BIN, '--model', model]
+        chosen_effort = effort or self.config['review_effort']
+        if chosen_effort and not AGY_EFFORT_SUFFIX.search(model):
+            argv += ['--effort', chosen_effort]
+        argv += ['--sandbox', '--disable-slash-commands', '--settings', AGY_SETTINGS,
+                 '--input-format', 'stream-json', '--output-format', 'stream-json',
+                 '--print-timeout', f'{timeout}s']
+        try:
+            result = self.run(argv, cwd=self.tree, input=agy_prompt_payload(prompt), timeout=timeout, check=False)
+        except FileNotFoundError:
+            raise Stop('agy failed (agy binary missing)') from None
+        text, error, status = parse_agy_stream(result.stdout)
+        if result.returncode or status != 'SUCCESS' or text is None:
+            raw_why = error.splitlines()[0] if error else ''
+            if raw_why:
+                why = stderr_tail(raw_why.encode())
+            else:
+                why = stderr_tail(result.stderr or result.stdout) or status or str(result.returncode)
+            raise Stop(f'agy failed ({why})' if why else 'agy failed')
+        Path(out).write_text(text)
+        return text, model
+
     def run_model(self, prompt, out, effort=None):
-        """One review: codex first, the Claude Code CLI on Sonnet when codex fails for an account or capacity reason.
+        """One review via the configured backend (`codex` with Claude fallback, `claude`, or `agy`).
 
         A review verdict or malformed output is never a failure here; only the invocation is judged."""
         if self.dry_run:
             raise WouldSpend('review')
-        text, reviewer = None, 'codex'
-        if self.clock() >= self.codex_paused_until[0]:
-            try:
-                result = self.run(['codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
-                                   REVIEW_MODEL, '-c', f'model_reasoning_effort="{effort or self.config["review_effort"]}"',
-                                   '--sandbox', 'read-only',
-                                   '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
-                                   '-'], cwd=self.tree, input=prompt.encode(), timeout=self.config['model_timeout'],
-                                  check=False)
-            except FileNotFoundError:
-                result, why = None, 'codex binary missing'
-            else:
-                errors = [l for l in result.stderr.decode(errors='replace').splitlines() if l.startswith('ERROR')]
-                why = errors[-1][:200] if errors else ''
-                if result.returncode == 0:
-                    text = Path(out).read_text()
-                elif not ACCOUNT_FAILURE.search(' '.join(errors)):
-                    raise Stop(f'codex failed ({why})' if why else 'codex failed')
+        backend = review_backend_name(self.config.get('review_backend'))
+        if backend == 'agy':
+            text, reviewer = self.run_agy(prompt, out, effort=effort)
+        elif backend == 'claude':
+            text, reviewer = self.run_claude(prompt, out, model=self.config.get('review_model') or CLAUDE_REVIEW_MODEL)
+        else:
+            codex_model = self.config.get('review_model') or REVIEW_MODEL
+            text, reviewer = None, ('codex' if codex_model == REVIEW_MODEL else codex_model)
+            if self.clock() >= self.codex_paused_until[0]:
+                try:
+                    result = self.run(['codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
+                                       codex_model, '-c', f'model_reasoning_effort="{effort or self.config["review_effort"]}"',
+                                       '--sandbox', 'read-only',
+                                       '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
+                                       '-'], cwd=self.tree, input=prompt.encode(), timeout=self.config['model_timeout'],
+                                      check=False)
+                except FileNotFoundError:
+                    result, why = None, 'codex binary missing'
+                else:
+                    errors = [l for l in result.stderr.decode(errors='replace').splitlines() if l.startswith('ERROR')]
+                    why = errors[-1][:200] if errors else ''
+                    if result.returncode == 0:
+                        text = Path(out).read_text()
+                    elif not ACCOUNT_FAILURE.search(' '.join(errors)):
+                        raise Stop(f'codex failed ({why})' if why else 'codex failed')
+                if text is None:
+                    self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
+                    print(f'{stamp()} codex unavailable ({why}); reviewing with {CLAUDE_REVIEW_MODEL}, '
+                          f'codex skipped for {CODEX_PAUSE // 60} min', file=sys.stderr, flush=True)
             if text is None:
-                self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
-                print(f'{stamp()} codex unavailable ({why}); reviewing with {CLAUDE_REVIEW_MODEL}, '
-                      f'codex skipped for {CODEX_PAUSE // 60} min', file=sys.stderr, flush=True)
-        if text is None:
-            reviewer = CLAUDE_REVIEW_MODEL
-            result = self.run([CLAUDE_BIN, '-p', '--model', CLAUDE_REVIEW_MODEL, '--tools', 'Read,Grep,Glob',
-                               '--permission-mode', 'dontAsk', '--no-session-persistence'], cwd=self.tree,
-                              input=prompt.encode(), timeout=self.config['model_timeout'], check=False)
-            if result.returncode:
-                tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
-                raise Stop(f'claude failed ({tail[-1][:200] if tail else result.returncode})')
-            text = result.stdout.decode(errors='replace')
-            Path(out).write_text(text)
+                text, reviewer = self.run_claude(prompt, out, model=CLAUDE_REVIEW_MODEL)
         print(f'{stamp()} reviewer: {reviewer}', file=sys.stderr, flush=True)
         self.used.reviewer = reviewer
         return text
@@ -3150,7 +3249,7 @@ class Bot:
                 *self.body_origin([f for f in sorted(files) if changed is None or f in changed], old_flags),
                 '', '## Private reading', f'Function packs: {", ".join(packs) or "none found"}.',
                 'For the provenance comparison read .local/analysis/fnv_index.jsonl and the pinned FNV source '
-                'files it identifies. ' + EXPOSURE,
+                'files it identifies. ' + exposure_notice(self.config.get('review_backend')),
                 '', 'Records under reports/ for these functions, if any, are older acceptances of earlier source; '
                 'the evidence for this PR is the comparator report and CI result listed above. Review the files this '
                 'PR changes in full; files marked unchanged from main were accepted with earlier functions, so read '
@@ -6292,7 +6391,8 @@ class Bot:
             if todo:
                 # The clean above removed the untracked unit symbol maps the records need.
                 self.rebind_unit_maps(number, head, todo)
-                argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review, '--task-id', task_id,
+                argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review,
+                        '--model', reviewer_model_id(state.get('reviewer')), '--task-id', task_id,
                         '--author', pr['author']['login'], '--records', records, '--root', tree,
                         *self.drafter_args(number)]
                 for r in todo:
@@ -6364,6 +6464,7 @@ class Bot:
         # The checkout above may have followed a tree clean that dropped the untracked symbol maps.
         self.rebind_unit_maps(pr['number'], pr['headRefOid'], rvas)
         argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review, '--push',
+                '--model', reviewer_model_id(state.get('reviewer')),
                 '--task-id', task_id, '--author', pr['author']['login'],
                 '--records', state.get('records'), *self.drafter_args(pr['number'])]
         for r in rvas:

@@ -752,13 +752,18 @@ OPUS_MODELS = frozenset(('opus', 'claude-opus-5-5'))
 ADMITTING_PHRASES = {'gpt-6.1-terra': 'Terra class as the Reviewer'}
 SOL_MODEL = 'gpt-6.1-sol'
 SONNET_MODEL = 'claude-sonnet-5-5'
+GEMINI_STRONG_MODELS = frozenset(('gemini-4-neon-xhigh', 'gemini-4-neon-high', 'gemini-4-neon-medium'))
+GEMINI_REVIEW_MODELS = frozenset(('gemini-4-hydrogen-xhigh', 'gemini-4-hydrogen-high', 'gemini-4-hydrogen-medium'))
 
 
 def reviewer_admitted(root, model, profile):
     if model in OPUS_MODELS:
         return True
-    if model in (SOL_MODEL, SONNET_MODEL):
+    if model in (SOL_MODEL, SONNET_MODEL) or model in GEMINI_STRONG_MODELS:
         return strong_reviewer_admitted(root, model, profile)
+    if model in GEMINI_REVIEW_MODELS:
+        path = Path(root) / 'docs/verification.md'
+        return bool(path.is_file() and 'Gemini 4 Hydrogen class' in path.read_text())
     phrase = ADMITTING_PHRASES.get(model)
     path = Path(root) / 'docs/verification.md'
     return bool(model == 'gpt-6.1-terra' and profile == 'claude-low' and phrase
@@ -779,6 +784,8 @@ def strong_reviewer_admitted(root, model, profile):
     if model == SONNET_MODEL:
         # Admitted under every profile; the rule text must still say so.
         return 'Sonnet class as a Reviewer' in text
+    if model in GEMINI_STRONG_MODELS:
+        return 'Gemini 4 Neon class as a strong Reviewer' in text
     return bool(model == SOL_MODEL and profile == 'claude-low'
                 and 'Sol class as the strong Reviewer' in text)
 

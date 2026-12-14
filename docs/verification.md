@@ -144,13 +144,24 @@ A function is accepted only when ALL of these hold:
    strong duties below, by maintainer decision WITHOUT a calibration (`docs/authorizations.md`,
    Notes). The alias `sonnet` is not admitted.
 
+   The Gemini 4 Neon class as a strong Reviewer is admitted as `gemini-4-neon-xhigh`,
+   `gemini-4-neon-high`, and `gemini-4-neon-medium`, under every profile, for any review
+   (ordinary, delta and full) and for the strong duties below, through an operator's Antigravity
+   CLI (`agy`) account and within the exposure in `docs/authorizations.md`, by maintainer
+   decision WITHOUT a calibration (`docs/authorizations.md`, Notes). The Gemini 4 Hydrogen class
+   as a Reviewer is admitted as `gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-high`, and
+   `gemini-4-hydrogen-medium`, under every profile, for ordinary, delta and full reviews (not
+   strong duties).
+
    The Sol class as the strong Reviewer is admitted only as `gpt-6.1-sol` under `claude-low`
    for any review. Terra is the default Reviewer. For the strong duties (confirmation of a
    non-Opus `escalate` before the maintainer, and reviews of comparator, validator, verifier or
-   acceptance-rule changes) the tools admit Sonnet, Sol or Opus, never Terra. Unlike Terra,
+   acceptance-rule changes) the tools admit Gemini 4 Neon, Sonnet, Sol or Opus, never Terra or
+   Gemini 4 Hydrogen. Unlike Terra,
    Sol was admitted by maintainer decision WITHOUT a calibration:
    "sol is goood enough dont waste time" (`docs/authorizations.md`, Notes). Sol may give a fresh
-   function review when confirming an escalation. Outside `claude-low`, Sonnet or Opus may do these strong review duties. Reviewer independence is per run: use fresh context, never the
+   function review when confirming an escalation. Outside `claude-low`, Gemini 4 Neon, Sonnet or
+   Opus may do these strong review duties. Reviewer independence is per run: use fresh context, never the
    run that drafted, engineered, triaged or first-reviewed the function, including machinery
    and rule changes. A non-Opus `reject` needs no confirmation.
    The acceptance tools refuse models not admitted for the profile in use.

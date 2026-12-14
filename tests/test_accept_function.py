@@ -156,6 +156,28 @@ reasons: synthetic
                   'approve', when=WHEN, profile='cheap')
         self.assertEqual(json.loads((self.root / REVIEW).read_text())['reviewer_model'], 'claude-sonnet-5-5')
 
+    def test_gemini_4_neon_is_strong_reviewer_and_hydrogen_is_ordinary_reviewer(self):
+        self.write('docs/verification.md', (ROOT / 'docs/verification.md').read_text())
+        for profile in ('cheap', 'full', 'claude-low'):
+            for model, admitted, strong in (
+                ('gemini-4-neon-xhigh', True, True),
+                ('gemini-4-neon-high', True, True),
+                ('gemini-4-neon-medium', True, True),
+                ('gemini-4-hydrogen-high', True, False),
+                ('gemini-4-hydrogen-xhigh', True, False),
+                ('gemini-4-neon-low', False, False),
+                ('gemini-3-flash', False, False),
+                ('gemini', False, False),
+            ):
+                with self.subTest(model=model, profile=profile):
+                    self.assertEqual(af.reviewer_admitted(self.root, model, profile), admitted)
+                    self.assertEqual(af.strong_reviewer_admitted(self.root, model, profile), strong)
+        self.write('.local/flow/events.jsonl', json.dumps({'event': 'session-start', 'profile': 'cheap'}) + '\n')
+        self.write_review(model='gemini-4-neon-high')
+        af.accept(self.root, 'synthetic-fixture', self.fn['rva'], self.root / REVIEW_FILE,
+                  'approve', when=WHEN, profile='cheap')
+        self.assertEqual(json.loads((self.root / REVIEW).read_text())['reviewer_model'], 'gemini-4-neon-high')
+
     def test_profile_without_session_requires_configured_default(self):
         self.assertEqual(af.review_profile(self.root, 'new-task', None), 'cheap')
         self.assertEqual(af.review_profile(self.root, 'new-task', 'cheap'), 'cheap')

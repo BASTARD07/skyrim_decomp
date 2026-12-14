@@ -98,6 +98,20 @@ class ServiceTests(unittest.TestCase):
                 self.assertTrue(any('Wine is missing' in item for item in issues))
                 self.assertTrue(any('reviewer CLI' in item for item in issues))
 
+    def test_service_check_honours_agy_review_backend(self):
+        self.config('linux')
+        self.path.write_text(self.path.read_text() + 'SR_REVIEW_BACKEND = "agy"\n')
+        config = service.load_config(self.path)
+        missing = service.check(config, 'linux', self.mock_git(),
+                                lambda exe, **kwargs: exe if exe in ('git', 'wine', 'codex') else None)
+        self.assertTrue(any('reviewer CLI (agy)' in item for item in missing))
+        present = service.check(config, 'linux', self.mock_git(),
+                                lambda exe, **kwargs: exe if exe in ('git', 'wine', 'agy') else None)
+        self.assertFalse(any('reviewer CLI' in item for item in present))
+        self.path.write_text(self.path.read_text().replace('SR_REVIEW_BACKEND = "agy"', 'SR_REVIEW_BACKEND = "bogus"'))
+        bad = service.check(service.load_config(self.path), 'linux', self.mock_git(), lambda exe, **kwargs: exe)
+        self.assertTrue(any('SR_REVIEW_BACKEND' in item for item in bad))
+
     def test_service_definitions_preserve_arguments_and_restart(self):
         args = ['python', 'path with a space/service.py', '--config', 'private config.toml', 'run']
         mac = plistlib.loads(service.service_definition('darwin', 'fake-service', args))
