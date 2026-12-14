@@ -1,0 +1,20 @@
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// anonymous_namespace, HarvestToMiscStatHandler, Func2, anonymous, namespace: CRASHLOGGER_PDB(59818@2026.10.24)
+// CrashLogger names this address `anonymous_namespace'::HarvestToMiscStatHandler::Func2; the placeholder class models only the fields this function touches,
+// so its size is not CrashLogger's. Where CrashLogger's prototype or size differs from what the function reads,
+// writes, takes and returns, the function is followed (the address may be a derived class's or shared code).
+// 0x66cf00 Obj66cf00::Function66cf00
+// CI hash: 0x66cf00 ?Function66cf00@Obj66cf00@@QEAAIPEAUDataA66cf00@@@Z
+// Adapted bodies: none.
+#include "Obj66cf00.h"
+
+std::uint32_t Obj66cf00::Function66cf00(DataA66cf00* a_arg1)
+{
+    if (a_arg1->unk08 != 0 && a_arg1->unk08 == g_unk66cf00_1 && a_arg1->unk00 != 0)
+    {
+        Callee24a2a0(&g_unk66cf00_0, 0);
+    }
+    return 0;
+}
