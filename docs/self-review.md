@@ -38,7 +38,12 @@ descriptions, game-derived names in drafts and unsupported claims against the al
 Read every function listed under Coverage. Give each one a status: ok (read, no finding), advisory,
 blocking, or unchanged (allowed only where the list says so: the unit already had it on main and the
 diff does not touch it). Do not sample. Count the definitions in each unit against its `// 0x` lines.
-A definition with no `// 0x` line is a blocking finding, since nothing compares or attributes it. Keep the
+A definition with no `// 0x` line is a blocking finding, since nothing compares or attributes it. A helper that is
+`inline`, `constexpr` or a lambda and is used only by compared functions of the unit is not such a
+definition: each caller's compare covers its code, and a helper the compiler does not inline leaves a call
+the caller's compare must bind. Do not count it; a missing comment on it is advisory (docs/code-rules.md, R33). A definition the
+unit already has on main, which the diff does not change, is not this PR's finding: note it as advisory
+at most. Keep the
 unit and RVA lists as given and only replace the placeholders.
 
 Use ready if there are no blockers, or not-ready if the author needs to fix something. List blocking
