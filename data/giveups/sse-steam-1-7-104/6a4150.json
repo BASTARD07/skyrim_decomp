@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6a4150",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct member virtual call",
+        "holder pointer local",
+        "inline helper",
+        "holder as a second base class"
+      ],
+      "still_differs": "The target loads the vtable before forming the holder address; the candidate does the reverse.",
+      "suspected_cause": "Unknown; modelling the holder as a base class gave the same code as a member.",
+      "best_similarity": 85.71,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

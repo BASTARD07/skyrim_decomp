@@ -23,6 +23,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "inline table accessor member",
+        "extern pointer array indexed by an enum"
+      ],
+      "still_differs": "The table entry load goes to the register that held the table address; the target uses the one that held the index.",
+      "suspected_cause": "A container or larger global object shape not recovered.",
+      "best_similarity": 70.97,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

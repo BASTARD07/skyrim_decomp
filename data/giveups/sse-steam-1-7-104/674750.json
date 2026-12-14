@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x674750",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "local package pointer",
+        "inline package getter",
+        "single combined condition"
+      ],
+      "still_differs": "The package pointer sits in a different scratch register after the first call.",
+      "suspected_cause": "The source spelling of the nested package test has not been found.",
+      "best_similarity": 37.67,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

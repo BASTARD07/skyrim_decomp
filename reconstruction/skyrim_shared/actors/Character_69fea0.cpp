@@ -1,0 +1,15 @@
+// Source exposure: mixed (community headers; the pinned image listing).
+// Code origin: original, from the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x69fea0 Character::Function69fea0
+// Adapted bodies: none
+#include "Character_69fea0.h"
+
+void Character::Function69fea0(TESObjectREFR* a_ref, float a_value)
+{
+	if (a_ref) {
+		Function1628a0(&extraList, ObjectRefHandle(a_ref), a_value);
+		AddChange(0x800);
+	}
+}
