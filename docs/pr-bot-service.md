@@ -98,8 +98,11 @@ An optional `low_disk_hook` runs before startup as a command and argument list.
 To enable automatic deployment, use a clean separate source checkout and set
 `bot_source` to it and `auto_deploy = true`. For example, on any of the three OSes
 run `git clone https://github.com/Mudcrab-Team/skyrim_decomp.git .local/pr-bot/source`
-and set `bot_source = ".local/pr-bot/source"`. On startup the service tests a
-new revision in a disposable worktree, then updates its approved revision pin.
+and set `bot_source = ".local/pr-bot/source"`. On startup and while polling,
+the service checks `origin/main`, skips commits that change only reconstruction
+content, reports, charts or inventory data since the pinned revision, and tests
+any bot/tooling/policy change in a disposable worktree before updating its
+approved revision pin.
 The default replay selects ten recently updated PRs plus open heads with a
 saved bot error. Change `dry_run_sample` to adjust it. The replay refuses
 GitHub writes and paid work. A failed update keeps the previous approved revision.

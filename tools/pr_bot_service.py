@@ -15,6 +15,7 @@ import time
 import tomllib
 import xml.etree.ElementTree as ET
 
+import pr_bot_deploy
 import repo_slug
 
 
@@ -413,10 +414,14 @@ def start_command(config, env):
             git('fetch', '--quiet', 'origin', 'main')
             candidate = git('rev-parse', 'refs/remotes/origin/main')
             if candidate != pin:
-                subprocess.run([sys.executable, str(SCRIPT.with_name('pr_bot_deploy.py')), candidate],
-                               cwd=config.root, env=env, check=True, timeout=3900,
-                               stdout=sys.stdout, stderr=sys.stderr)
-                pin = config.pin.read_text(encoding='utf-8').strip()
+                if pr_bot_deploy.needs_deploy(config.source, pin, candidate, git_bin=executable, env=env):
+                    subprocess.run([sys.executable, str(SCRIPT.with_name('pr_bot_deploy.py')), candidate],
+                                   cwd=config.root, env=env, check=True, timeout=3900,
+                                   stdout=sys.stdout, stderr=sys.stderr)
+                    pin = config.pin.read_text(encoding='utf-8').strip()
+                else:
+                    print(f'auto-deploy: {candidate[:10]} changes no bot/runtime files since {pin[:10]}; keeping pin',
+                          flush=True)
         except (OSError, subprocess.SubprocessError):
             if pin is None:
                 raise ValueError('auto-deploy failed before a revision could be approved') from None

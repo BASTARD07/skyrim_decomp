@@ -59,13 +59,70 @@ def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stal
         print(f'deployed {sha}', flush=True)
 
 
+NON_BOT_EXACT = frozenset((
+    'README.md',
+    'LEADERBOARD.md',
+    'data/progress.json',
+    'data/contributors.json',
+    'data/costs.json',
+    'data/drafter-claims.json',
+    'data/ready-queue.json',
+    'docs/progress.svg',
+    'docs/progress-map.svg',
+    'docs/progress-trend.svg',
+    'docs/model-trend.svg',
+    'docs/cookbook-hits.json',
+))
+
+NON_BOT_PREFIXES = (
+    'reports/',
+    'drafts/',
+    'data/giveups/',
+    'data/target-hashes/',
+    'docs/cookbook-notes/',
+    'docs/milestones/',
+    'site/',
+)
+
+
+def affects_bot(path):
+    """True when a changed repo path can affect the PR bot's own code, checks or review policy."""
+    if path in NON_BOT_EXACT or path.startswith(NON_BOT_PREFIXES):
+        return False
+    if path.startswith('reconstruction/') and not path.startswith('reconstruction/recipes/'):
+        return False
+    if path.startswith('data/ready-queue-part-') and path.endswith('.json'):
+        return False
+    return True
+
+
+def needs_deploy(source, pinned, candidate, run=subprocess.run, git_bin='git', env=None):
+    """True when candidate differs from pinned in any file that can affect the bot or its checks.
+
+    Fails safe (True) when there is no pin yet or git cannot list the diff.
+    """
+    if not pinned:
+        return True
+    if candidate == pinned:
+        return False
+    kwargs = dict(capture_output=True, text=True, timeout=120)
+    if env is not None:
+        kwargs['env'] = env
+    done = run([git_bin, '-C', str(source), 'diff', '--name-only', '-z', pinned, candidate], **kwargs)
+    if done.returncode != 0:
+        return True
+    return any(affects_bot(path) for path in done.stdout.split('\0') if path)
+
+
 class MainWatcher:
     """Pins origin/main as the approved revision while the bot keeps polling.
 
     The supervisor only deployed at (re)start, so a merged bot fix waited for the hourly restart. `check` is
-    cheap when nothing changed (one `git fetch`); a changed head runs the replay, writes the pin, and the poll
-    loop's own pin watch then drains and exits. A head whose replay failed is not replayed again until
-    origin/main moves, so a broken candidate costs one replay, not one per check.
+    cheap when nothing changed (one `git fetch`); commits that touch only reconstruction content, reports,
+    charts or inventory data keep the current pin without a replay or restart. A changed bot/policy head runs
+    the replay, writes the pin, and the poll loop's own pin watch then drains and exits. A head whose replay
+    failed is not replayed again until origin/main moves, so a broken candidate costs one replay, not one per
+    check.
     """
 
     def __init__(self, root, source, python, pin, sample_limit=10, deploy_fn=deploy, run=subprocess.run,
@@ -73,6 +130,7 @@ class MainWatcher:
         self.root, self.source, self.python, self.pin = root, source, python, pin
         self.sample_limit, self.deploy_fn, self.run, self.clock, self.log = sample_limit, deploy_fn, run, clock, log
         self.refused = None
+        self.skipped = None
 
     def _git(self, *args):
         return self.run(['git', '-C', str(self.source), *map(str, args)], capture_output=True, text=True,
@@ -92,8 +150,17 @@ class MainWatcher:
         candidate = done.stdout.strip()
         if done.returncode or not candidate:
             return 'unreachable'
-        if candidate == self.pinned():
+        pinned = self.pinned()
+        if candidate == pinned:
             self.refused = None
+            self.skipped = None
+            return 'current'
+        if not needs_deploy(self.source, pinned, candidate, run=self.run):
+            self.refused = None
+            if candidate != self.skipped:
+                self.skipped = candidate
+                self.log(f'auto-deploy: {candidate[:10]} changes no bot/runtime files since {pinned[:10]}; keeping pin',
+                         flush=True)
             return 'current'
         if candidate == self.refused:
             return 'failed'
@@ -105,6 +172,8 @@ class MainWatcher:
             self.log(f'auto-deploy: {candidate[:10]} not pinned ({type(exc).__name__}: {exc}); '
                      'waiting for a newer origin/main', file=sys.stderr, flush=True)
             return 'failed'
+        self.refused = None
+        self.skipped = None
         self.log(f'auto-deploy: pinned {candidate[:10]} {self.clock() - began:.0f}s after the replay started',
                  flush=True)
         return 'pinned'
