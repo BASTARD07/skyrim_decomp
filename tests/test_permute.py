@@ -333,6 +333,31 @@ Toy::Toy(int n)
             permute.Unit(u.with_body(out), 'Toy::Probe')
 
 
+class LinkDirTests(unittest.TestCase):
+    def test_falls_back_to_a_copy_when_linking_is_unavailable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / 'target'
+            target.mkdir()
+            (target / 'x').write_text('x')
+            link = Path(tmp) / 'link'
+            failed = mock.Mock(returncode=1)
+            with mock.patch.object(Path, 'symlink_to', side_effect=OSError('no privilege')), \
+                    mock.patch.object(permute.subprocess, 'run', return_value=failed):
+                permute.link_dir(link, target)
+            self.assertEqual((link / 'x').read_text(), 'x')
+
+    @unittest.skipUnless(sys.platform == 'win32', 'junction fallback is Windows-only')
+    def test_uses_a_junction_when_symlinks_are_unavailable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / 'target'
+            target.mkdir()
+            (target / 'x').write_text('x')
+            link = Path(tmp) / 'link'
+            with mock.patch.object(Path, 'symlink_to', side_effect=OSError('no privilege')):
+                permute.link_dir(link, target)
+            self.assertEqual((link / 'x').read_text(), 'x')
+
+
 class Batches(unittest.TestCase):
     def test_candidate_archive_round_trip(self):
         with tempfile.TemporaryDirectory() as d:

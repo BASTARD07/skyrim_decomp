@@ -45,6 +45,7 @@ from pathlib import Path
 import random
 import re
 import shutil
+import subprocess
 import sys
 import time
 
@@ -1448,15 +1449,32 @@ def lint_gate(lint_root, compiled, build_id):
     return check
 
 
+def link_dir(link, target):
+    """Link a directory, falling back to a junction (no Windows symlink privilege) or a copy."""
+    link, target = Path(link), Path(target)
+    try:
+        link.symlink_to(target, target_is_directory=True)
+        return
+    except OSError:
+        if link.exists():
+            raise
+    if os.name == 'nt':
+        made = subprocess.run(['cmd', '/c', 'mklink', '/J', str(link), str(target)],
+                              capture_output=True, text=True)
+        if made.returncode == 0:
+            return
+    shutil.copytree(target, link)
+
+
 def make_lint_root(dest, source_root, closure):
     """A private tree the lint can read: the unit's files plus links to builds/, findings/, reports/."""
     dest = Path(dest)
     shutil.rmtree(dest, ignore_errors=True)
     dest.mkdir(parents=True)
     for name in ('builds', 'findings', 'reports'):
-        (dest / name).symlink_to(REPO / name)
+        link_dir(dest / name, REPO / name)
     (dest / 'reconstruction').mkdir()
-    (dest / 'reconstruction' / 'recipes').symlink_to(REPO / 'reconstruction' / 'recipes')
+    link_dir(dest / 'reconstruction' / 'recipes', REPO / 'reconstruction' / 'recipes')
     for name in closure:
         if name.startswith('reconstruction/recipes/'):
             continue

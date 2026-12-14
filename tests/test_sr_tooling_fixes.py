@@ -238,6 +238,18 @@ class NextClassFilterTests(unittest.TestCase):
         self.assertEqual(cm.exception.code, contrib.USAGE)
 
 
+class NextSourceClaimTests(unittest.TestCase):
+    def test_rows_whose_source_claims_the_rva_are_not_offered(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            unit = root / 'reconstruction/forms/Owner.cpp'
+            unit.parent.mkdir(parents=True)
+            unit.write_text('// 0x11 Owner::Small\nint Owner::Small() { return 1; }\n')
+            rows = [{'rva': '0x11', 'name': 'Owner::Small'}, {'rva': '0x22', 'name': 'Owner::Other'}]
+            kept = contrib.exclude_source_claims(root, rows)
+        self.assertEqual([row['rva'] for row in kept], ['0x22'])
+
+
 class MultiTaskSubmitTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp()).resolve()

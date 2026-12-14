@@ -2305,6 +2305,7 @@ def cmd_next(ctx, args):
     ready = [c for c in candidates(ctx.repo, data, claimed, max_size, facts, published=True,
                                    class_filter=class_filter, ready=ready_queue.load_queue(ctx.repo), symbol_map=symbols)
              if c['startable']]
+    ready = exclude_source_claims(ctx.repo, ready)
     counts = {'claimable': len(ready), 'without_inventory_entry': sum(not c['in_inventory'] for c in ready),
               'under_64_bytes': sum(c['size_band'] == 0 for c in ready),
               '64_to_255_bytes': sum(c['size_band'] == 1 for c in ready),
@@ -2802,6 +2803,32 @@ def unit_claims(root, rvas):
     return found
 
 
+def exclude_source_claims(root, rows):
+    """Rows whose RVA no source unit claims yet; an accepted unit can lag progress.json (#2064)."""
+    if not rows:
+        return rows
+    claimed = unit_claims(root, {parse_rva(row['rva']) for row in rows})
+    return [row for row in rows if parse_rva(row['rva']) not in claimed]
+
+
+def start_claim_conflicts(ctx, fns, build):
+    """{rva: fresh claim items} for claims by other people, or None when GitHub cannot be asked."""
+    addresses = [fn['rva'] for fn in fns]
+    gh = ctx.github()
+    try:
+        index = gh.open_items(build=build, entries=[(address, address + 1) for address in addresses])
+        me = gh.user()
+    except Offline:
+        return None
+    items = []
+    for address in addresses:
+        for it in index.get(address, []):
+            if it not in items:
+                items.append(it)
+    _mine, fresh, _stale = claim_state(items, me)
+    return claim_conflicts(index, fresh, addresses)
+
+
 def practice_unit(root, rvas):
     found = unit_claims(root, rvas)
     for rva, units in found.items():
@@ -2954,6 +2981,12 @@ def start(ctx, args, quiet=False):
     member_names = [PLAIN_NAME.fullmatch(fn.get('name') or '') for fn in fns]
     free = all(FREE_NAME.fullmatch(fn.get('name') or '') for fn in fns)
     rvas = {fn['rva'] for fn in fns}
+    if not args.practice and not quiet and not getattr(args, 'force', False):
+        fresh = start_claim_conflicts(ctx, fns, target['build_id'])
+        if fresh:
+            first = min(fresh)
+            raise Stop(CLAIMED, 'scope is claimed: ' + describe_conflicts(fresh),
+                       f'{ctx.cli} claim 0x{first:x} after the claim lapses, or --force to start anyway')
     claimed_unit = practice_unit(ctx.repo, rvas) if args.practice else None
     if not claimed_unit:
         if free and len(fns) != 1:

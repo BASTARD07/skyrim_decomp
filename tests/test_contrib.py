@@ -952,6 +952,29 @@ class TaskRoutingTests(Base):
         task = json.loads((self.private / 'tasks' / result['task'] / 'task.json').read_text())
         self.assertEqual(task['functions'][0]['community_name'], 'RunExample')
 
+    def test_start_refuses_a_fresh_claim_by_someone_else(self):
+        fn = {'id': 'toy-fn', 'rva': 0x22, 'size': 1, 'name': 'Owner::Large', 'status': 'mapped'}
+        report = self.repo / 'reports/toy/symbol-map.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{"symbols": {}}')
+        when = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+        claim = {'number': 7, 'title': 'claim 0x22', 'url': 'https://github.com/x/y/issues/7',
+                 'author': 'someone', 'updated_at': when, 'pull_request': False}
+        before = (self.repo / self.large).read_text()
+        ctx = self.ctx(repo=self.repo, github=FakeGitHub({0x22: [claim]}))
+        args = contrib.parser().parse_args(['start', '0x22', '--no-branch'])
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [fn]}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                unittest.mock.patch.object(contrib, 'require_exe', return_value={'path': self.tmp / 'image'}), \
+                unittest.mock.patch.object(contrib, 'write_pack', return_value=(self.tmp / 'pack', {})), \
+                unittest.mock.patch('x64_lookup.hints', return_value=({}, [])):
+            with self.assertRaises(contrib.Stop) as stopped:
+                contrib.start(ctx, args)
+        self.assertEqual(stopped.exception.code, contrib.CLAIMED)
+        self.assertIn('#7', stopped.exception.message)
+        self.assertFalse((self.private / 'tasks').exists())
+        self.assertEqual((self.repo / self.large).read_text(), before)
+
     def test_start_never_waits_for_input_on_a_terminal(self):
         # An agent harness on a pseudo-terminal looks interactive; a prompt there waited 14 hours.
         fn = {'id': 'toy-free', 'build_id': 'toy', 'rva': 0x1234, 'size': 1, 'name': 'RunExample',
