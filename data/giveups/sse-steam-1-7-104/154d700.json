@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x154d700",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "pinned the three scalar parameters with single-float stores and reloads to force the target's store-forwarding shape",
+        "added dead previous-result stores to keep the 128-bit spill slots alive across the graph branch",
+        "restructured the pass-A record writes around the two guarded VFunc14 refresh calls",
+        "tried volatile and non-volatile forms of the 128-bit spill stores (volatile __m128 has no binary assignment; the non-volatile form is dead-store eliminated)",
+        "address-escaped the spill array through an external call to defeat dead-store elimination",
+        "kept the best partial source and stopped when the wall persisted without a new best"
+      ],
+      "still_differs": "The target ends in a tail jump with a 0x150 frame; the draft ends in call+ret with a 0x120 frame and spills at a different offset. Seven extra movaps remain in the pass-A/VFunc14 region from __m128 register pressure, three extra movss pin reads remain, and the dead previous-result stores are eliminated in every spelling tried.",
+      "suspected_cause": "The original keeps the 128-bit graph values in a larger frame with a spill mechanism MSVC 19.16 does not reproduce from the tried C++ spellings; the tail jump depends on frame layout that is not controllable from source.",
+      "best_similarity": 19.94,
+      "similarity_basis": "aligned matching bytes of the remote comparison (342/1715)",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/154d700.cpp"
+      }
+    }
+  ]
+}
