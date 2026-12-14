@@ -6,6 +6,7 @@
 // unk50, unk58, unk68, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unkA0, unkA8, unkB0, unkB8, unkBC, unkC0, unkC4, unkC8, unkD0: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy)
 // unkA1: GUESS(low); ranges the copy constructor does not store member by member (copied as a block, built by a call, or left alone)
 // BSLookAtModifier::BSLookAtModifier (copy constructor): GUESS(low); not reconstructed here
+// BSLookAtModifier::Bone, index, unk10, unk20, unk24, unk28, unk2C, unk30, BSLookAtCopyBoneVector: GUESS(low); the 0x40-byte array element and a helper that copies one 16-byte member
 #pragma once
 
 #include "hkbModifier.h"
@@ -13,6 +14,7 @@
 #include "hkRefPtr.h"
 #include "hkVector4.h"
 #include <cstddef>
+#include <intrin.h>
 
 class BSLookAtModifier : public hkbModifier
 {
@@ -21,6 +23,17 @@ public:
     BSLookAtModifier(const BSLookAtModifier& a_rhs) noexcept;
 
     BSLookAtModifier* Clone() const;
+
+    struct Bone
+    {
+        std::int16_t  index;  // 00
+        __m128        unk10;  // 10
+        std::uint32_t unk20;  // 20
+        std::uint32_t unk24;  // 24
+        std::uint32_t unk28;  // 28
+        std::uint8_t  unk2C;  // 2C
+        __m128        unk30;  // 30
+    };
 
     std::uint8_t                 unk50;       // 50
     hkArray<void>                unk58;       // 58
@@ -43,6 +56,15 @@ public:
     std::uint32_t                unkC8;       // C8
     hkRefPtr<hkReferencedObject> unkD0;       // D0
 };
+void BSLookAtCopyBoneVector(BSLookAtModifier::Bone* a_bone);
+
+static_assert(sizeof(BSLookAtModifier::Bone) == 0x40, "BSLookAtModifier::Bone size");
+static_assert(offsetof(BSLookAtModifier::Bone, unk10) == 0x10, "BSLookAtModifier::Bone::unk10 offset");
+static_assert(offsetof(BSLookAtModifier::Bone, unk20) == 0x20, "BSLookAtModifier::Bone::unk20 offset");
+static_assert(offsetof(BSLookAtModifier::Bone, unk24) == 0x24, "BSLookAtModifier::Bone::unk24 offset");
+static_assert(offsetof(BSLookAtModifier::Bone, unk28) == 0x28, "BSLookAtModifier::Bone::unk28 offset");
+static_assert(offsetof(BSLookAtModifier::Bone, unk2C) == 0x2C, "BSLookAtModifier::Bone::unk2C offset");
+static_assert(offsetof(BSLookAtModifier::Bone, unk30) == 0x30, "BSLookAtModifier::Bone::unk30 offset");
 static_assert(sizeof(BSLookAtModifier) == 0xE0, "BSLookAtModifier size");
 static_assert(offsetof(BSLookAtModifier, unk50) == 0x50, "BSLookAtModifier::unk50 offset");
 static_assert(offsetof(BSLookAtModifier, unk58) == 0x58, "BSLookAtModifier::unk58 offset");

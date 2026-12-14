@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbba0c0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "drafted and compared a source-level candidate"
+      ],
+      "still_differs": "The candidate did not match.",
+      "suspected_cause": "The source model remains incomplete.",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

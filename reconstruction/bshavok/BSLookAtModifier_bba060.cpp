@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xbba060 BSLookAtModifier::Clone
 // CI hash: 0xbba060 ?Clone@BSLookAtModifier@@QEBAPEAV1@XZ
+// 0xbb9c00 BSLookAtCopyBoneVector
 // Adapted bodies: none.
 #include "BSLookAtModifier_bba060.h"
 
@@ -11,4 +12,10 @@
 BSLookAtModifier* BSLookAtModifier::Clone() const
 {
     return new BSLookAtModifier(*this);
+}
+
+// Copies one 16-byte member to another; the purpose is unknown.
+void BSLookAtCopyBoneVector(BSLookAtModifier::Bone* a_bone)
+{
+    a_bone->unk30 = a_bone->unk10;
 }
