@@ -4,7 +4,7 @@
 // BSPSysHavokUpdateModifier::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPSysHavokUpdateModifier, NiPSysMeshUpdateModifier, NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::_refCount, ::DeleteThis, ::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk48, unk50, pad08: GUESS(low)
+// unk48, unk50, unk08: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3 include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/bssystem/archive.cpp:7827 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it)
 #pragma once
@@ -26,6 +26,7 @@ public:
         }
     }
 
+    // volatile: the interlocked intrinsics take a volatile long pointer
     volatile long _refCount;  // 08
     std::uint32_t unk0C;
 };
@@ -41,7 +42,7 @@ class NiPSysMeshUpdateModifier : public NiObject
 public:
     virtual ~NiPSysMeshUpdateModifier();
 
-    std::uint8_t pad08[0x40];  // 08
+    std::uint8_t unk08[0x40];  // 08
     NiObject* unk48;           // 48
 };
 

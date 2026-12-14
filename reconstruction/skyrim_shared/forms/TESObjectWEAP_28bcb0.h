@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
-// TESObjectWEAP, TESObjectWEAP::Function28bcb0, TESObjectWEAP::~TESObjectWEAP, TESObjectWEAP::InitializeData, TESObjectWEAP::ClearData, TESObjectWEAP::GetDefaultKeyword, TESObjectWEAP::Load, TESObjectWEAP::SaveGame, TESObjectWEAP::LoadGame, TESObjectWEAP::InitItemImpl, TESObjectWEAP::GetDescriptionOwnerFile, TESObjectWEAP::GetPlayable, TESObjectWEAP::GetObjectTypeName, TESObject::~TESObject, TESObject::IsObject, TESObject::GetRefCount, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics, TESBoundObject::~TESBoundObject, TESBoundObject::LoadObjectBound, TESBoundObject::IsBoundObject, TESBoundObject::Activate, TESBoundObject::Clone3D, TESBoundObject::ReplaceModel, TESBoundObject::SetObjectVoiceType, TESBoundObject::GetObjectVoiceType, TESBoundObject::GetActivateText, TESBoundObject::CalculateDoFavor, TESBoundObject::HandleRemoveItemFromContainer, TESBoundObject::OnRemove3D, TESBoundObject::OnCheckModels, TESBoundObject::OnCopyReference, TESBoundObject::OnFinishScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectWEAP, TESObjectWEAP::Function28bcb0, TESObjectWEAP::~TESObjectWEAP, TESObjectWEAP::InitializeData, TESObjectWEAP::ClearData, TESObjectWEAP::Load, TESObjectWEAP::SaveGame, TESObjectWEAP::LoadGame, TESObjectWEAP::InitItemImpl, TESObjectWEAP::GetDescriptionOwnerFile, TESObjectWEAP::GetPlayable, TESObjectWEAP::GetObjectTypeName, TESObject::~TESObject, TESObject::IsObject, TESObject::GetRefCount, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics, TESBoundObject::~TESBoundObject, TESBoundObject::LoadObjectBound, TESBoundObject::IsBoundObject, TESBoundObject::Activate, TESBoundObject::Clone3D, TESBoundObject::ReplaceModel, TESBoundObject::SetObjectVoiceType, TESBoundObject::GetObjectVoiceType, TESBoundObject::GetActivateText, TESBoundObject::CalculateDoFavor, TESBoundObject::HandleRemoveItemFromContainer, TESBoundObject::OnRemove3D, TESBoundObject::OnCheckModels, TESBoundObject::OnCopyReference, TESBoundObject::OnFinishScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObject, TESBoundObject, BGSKeyword, TESWaterForm, NiAVObject, BGSVoiceType, BSString, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown20, unknown30: GUESS(low)
 // Adapted bodies: none
@@ -69,12 +69,12 @@ static_assert(sizeof(TESObject) == 0x20, "TESObject size");
 class TESBoundObject : public TESObject
 {
 public:
-    virtual ~TESBoundObject() ;  // 00
-    virtual void LoadObjectBound(TESFile* a_mod) ;  // 26
-    virtual bool IsBoundObject() const ;  // 27
-    virtual bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount) ;  // 37
-    virtual NiAVObject* Clone3D(TESObjectREFR* a_ref, bool a_arg3) ;  // 40
-    virtual bool ReplaceModel() ;  // 44
+    ~TESBoundObject() override;  // 00
+    void LoadObjectBound(TESFile* a_mod) override;  // 26
+    bool IsBoundObject() const override;  // 27
+    bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount) override;  // 37
+    NiAVObject* Clone3D(TESObjectREFR* a_ref, bool a_arg3) override;  // 40
+    bool ReplaceModel() override;  // 44
     virtual void SetObjectVoiceType(BGSVoiceType* a_voiceType);  // 48
     virtual BGSVoiceType* GetObjectVoiceType() const;  // 49
     virtual NiAVObject* Clone3D(TESObjectREFR* a_ref);  // 4A
@@ -96,7 +96,6 @@ public:
     virtual ~TESObjectWEAP() ;  // 00
     virtual void InitializeData() ;  // 04
     virtual void ClearData() ;  // 05
-    virtual BGSKeyword* GetDefaultKeyword() const ;  // 05
     virtual bool Load(TESFile* a_mod) ;  // 06
     virtual void SaveGame(BGSSaveFormBuffer* a_buf) ;  // 0E
     virtual void LoadGame(BGSLoadFormBuffer* a_buf) ;  // 0F

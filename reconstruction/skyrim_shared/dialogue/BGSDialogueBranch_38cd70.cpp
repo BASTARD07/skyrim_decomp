@@ -19,10 +19,19 @@ static bool TestBit(std::uint32_t a_word, std::uint32_t a_bit)
     return ((a_word >> a_bit) & 1) != 0;
 }
 
+namespace
+{
+struct BGSDialogueBranchBaseView
+{
+    std::uint8_t unk00[0x10];
+    std::uint32_t formFlags;  // 10
+};
+}
+
 void BGSDialogueBranch::InitItemImpl()
 {
-    auto* base = reinterpret_cast<std::uint8_t*>(this);
-    const std::uint32_t formFlags = *reinterpret_cast<std::uint32_t*>(base + 0x10);
+    const std::uint32_t formFlags =
+        reinterpret_cast<BGSDialogueBranchBaseView*>(this)->formFlags;
     if (!TestBit(formFlags, 3)) {
         std::uint32_t formID = static_cast<std::uint32_t>(field28);
         AddCompileIndex38cd70(formID, GetCompileIndexForOwner38cd70(this, -1));

@@ -5,7 +5,7 @@
 // BSMultiIndexTriShape: EXE_RTTI
 // BSMultiIndexTriShape::altIndexBuffer, BSMultiIndexTriShape::additionalShaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, NiPointer, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// ResourceRegistry3331f40, g_resourceRegistry3331f40, Remove, IndexBuffer, BSShaderProperty, refCount, unk0C, ptr, object, pad168, pad1B8: GUESS(low)
+// ResourceRegistry3331f40, g_resourceRegistry3331f40, Remove, IndexBuffer, BSShaderProperty, refCount, unk0C, ptr, object, unk168, unk1B8: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsshader/bsshadernolighting.cpp:1253 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it)
 #pragma once
@@ -76,9 +76,9 @@ public:
     virtual ~BSMultiIndexTriShape() override;  // compared: 0x15751f0
 
     IndexBuffer*                      altIndexBuffer;           // 160
-    std::uint8_t                      pad168[0x48];             // 168
+    std::uint8_t                      unk168[0x48];             // 168
     NiPointer<BSShaderProperty>       additionalShaderProperty; // 1B0
-    std::uint8_t                      pad1B8[0x20];             // 1B8
+    std::uint8_t                      unk1B8[0x20];             // 1B8
 };
 static_assert(sizeof(BSMultiIndexTriShape) == 0x1D8, "BSMultiIndexTriShape size");
 static_assert(offsetof(BSMultiIndexTriShape, altIndexBuffer) == 0x160, "altIndexBuffer offset");
