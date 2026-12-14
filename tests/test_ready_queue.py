@@ -21,19 +21,19 @@ class Ranking(unittest.TestCase):
     def test_ready_needs_every_callee_and_tail_callee_matched(self):
         rows = [row(1, 8), row(2, 8, callees=[100]), row(3, 8, tail=[101]), row(4, 8, callees=[100], tail=[101]),
                 row(5, 8, callees=[2])]
-        entries, counts = ready_queue.rank(rows, matched={100})
+        entries, _, counts = ready_queue.rank(rows, matched={100})
         self.assertEqual({e['rva'] for e in entries}, {1, 2})
         self.assertEqual(counts['ready'], 2)
 
     def test_unmatched_callee_of_any_kind_blocks_its_caller(self):
         rows = [row(1, 8, callees=[50]), row(50, 8, kind='thunk')]
-        entries, _ = ready_queue.rank(rows, matched=set())
+        entries, _, _ = ready_queue.rank(rows, matched=set())
         self.assertEqual(entries, [])
 
     def test_small_first_then_most_blocking_then_size(self):
         rows = [row(1, 300), row(2, 10), row(3, 12), row(4, 12), row(5, 100),
                 row(10, 8, callees=[3, 5]), row(11, 8, callees=[3]), row(12, 8, callees=[1])]
-        entries, _ = ready_queue.rank(rows, matched=set())
+        entries, _, _ = ready_queue.rank(rows, matched=set())
         order = [e['rva'] for e in entries]
         # 3 blocks two callers; 4 and 2 block none; the bucket under 16 comes before 100 and 300 bytes
         self.assertEqual(order, [3, 2, 4, 5, 1])
@@ -41,7 +41,7 @@ class Ranking(unittest.TestCase):
 
     def test_unlocks_counts_callers_whose_only_missing_callee_it_is(self):
         rows = [row(1, 8), row(2, 8), row(10, 8, callees=[1]), row(11, 8, callees=[1, 2])]
-        entries, _ = ready_queue.rank(rows, matched=set())
+        entries, _, _ = ready_queue.rank(rows, matched=set())
         by = {e['rva']: e for e in entries}
         self.assertEqual((by[1]['blocks'], by[1]['unlocks']), (2, 1))
         self.assertEqual((by[2]['blocks'], by[2]['unlocks']), (1, 0))
@@ -49,12 +49,12 @@ class Ranking(unittest.TestCase):
     def test_import_thunks_are_not_blockers_but_other_unmatched_kinds_are(self):
         rows = [row(1, 8, callees=[50]), row(2, 8, callees=[51]), row(50, 8, kind='import-thunk'),
                 row(51, 8, kind='thunk')]
-        entries, _ = ready_queue.rank(rows, matched=set())
+        entries, _, _ = ready_queue.rank(rows, matched=set())
         self.assertEqual([e['rva'] for e in entries], [1])
 
     def test_runtime_callees_are_bound_and_never_queued(self):
         rows = [row(1, 8, callees=[60]), row(2, 8, tail=[60, 61]), row(60, 8), row(61, 8)]
-        entries, counts = ready_queue.rank(rows, matched=set(), runtime=frozenset({60}))
+        entries, _, counts = ready_queue.rank(rows, matched=set(), runtime=frozenset({60}))
         self.assertEqual({e['rva'] for e in entries}, {1, 61})
         self.assertEqual(counts['unmatched_ordinary'], 3)
         by = {e['rva']: e for e in entries}
@@ -77,7 +77,7 @@ class Ranking(unittest.TestCase):
     def test_unlock_splits_a_callers_credit_across_its_missing_callees_and_skips_unsupported(self):
         rows = [row(1, 8), row(2, 8), row(3, 8), row(10, 8, callees=[1]), row(11, 8, callees=[1, 2]),
                 row(12, 8, callees=[1, 2, 3]), row(13, 8, callees=[1], verdict='unsupported')]
-        entries, _ = ready_queue.rank(rows, matched=set())
+        entries, _, _ = ready_queue.rank(rows, matched=set())
         by = {e['rva']: e['unlock'] for e in entries}
         self.assertEqual(by[1], round(1 + 1 / 2 + 1 / 3, 2))
         self.assertEqual(by[2], round(1 / 2 + 1 / 3, 2))
@@ -89,7 +89,7 @@ class Ranking(unittest.TestCase):
                 row(10, 8, callees=[1]), row(11, 8, callees=[1]), row(12, 8, callees=[1]),
                 row(20, 8, callees=[2]), row(21, 8, callees=[2]), row(22, 8, callees=[2]),
                 row(30, 8, callees=[3])]
-        entries, _ = ready_queue.rank(rows, matched=set())
+        entries, _, _ = ready_queue.rank(rows, matched=set())
         ranked = [(e['rva'], e['unlock_rank']) for e in entries if 'unlock_rank' in e]
         self.assertEqual(ranked, [(1, 1), (2, 2)])
         self.assertEqual([e['rva'] for e in entries[:2]], [1, 2])
@@ -97,7 +97,7 @@ class Ranking(unittest.TestCase):
 
     def test_unsupported_matched_and_other_kinds_are_not_queued(self):
         rows = [row(1, 8, verdict='unsupported'), row(2, 8), row(3, 8, kind='static-initializer'), row(4, 8)]
-        entries, counts = ready_queue.rank(rows, matched={2})
+        entries, _, counts = ready_queue.rank(rows, matched={2})
         self.assertEqual([e['rva'] for e in entries], [4])
         self.assertEqual(counts['unmatched_ordinary'], 2)
 
@@ -106,8 +106,32 @@ class Ranking(unittest.TestCase):
                     'functions': [{'rva': 1, 'status': 'matched'}, {'rva': 2, 'status': 'mapped'}]}
         doc = ready_queue.build([row(2, 8), row(3, 8), row(4, 8, callees=[1])], progress, limit=2)
         self.assertEqual(doc['counts'], {'unmatched_ordinary': 3, 'ready': 3, 'blocking_unmatched_ordinary': 0,
-                                         'listed': 2})
+                                         'hubs': 0, 'listed': 2})
         self.assertEqual([e['rva'] for e in doc['entries']], ['0x2', '0x3'])
+
+    def test_hubs_are_unready_functions_that_unblock_many_in_unlock_per_byte_order(self):
+        # 1 and 2 miss 9 and each unblock three callers, 1 in fewer bytes; 3 misses 9 but unblocks one;
+        # 5 misses 9 and unblocks three but is unsupported; 9 and 4 are ready
+        rows = [row(1, 8, callees=[9]), row(2, 600, callees=[9]), row(3, 8, callees=[9]), row(4, 8),
+                row(5, 8, callees=[9], verdict='unsupported'), row(9, 400, callees=[6]), row(30, 8, callees=[3])]
+        for base, callee in ((10, 1), (20, 2), (40, 5)):
+            rows += [row(base + i, 8, callees=[callee]) for i in range(3)]
+        entries, hubs, counts = ready_queue.rank(rows, matched={6})
+        self.assertEqual([(h['rva'], h['hub_rank'], h['missing']) for h in hubs], [(1, 1, [9]), (2, 2, [9])])
+        self.assertEqual(hubs[0]['unlock'], 3.0)
+        self.assertEqual(counts['hubs'], 2)
+        self.assertEqual({4, 9} - {e['rva'] for e in entries}, set())
+        self.assertEqual({1, 2, 3} & {e['rva'] for e in entries}, set())
+        with patch.object(ready_queue, 'HUB_TOP', 1):
+            self.assertEqual([h['rva'] for h in ready_queue.rank(rows, matched={6})[1]], [1])
+
+    def test_build_publishes_hubs_beside_entries_without_changing_the_ready_listing(self):
+        rows = [row(1, 8, callees=[9]), row(9, 8, callees=[8]), row(8, 8)] + [row(10 + i, 8, callees=[1]) for i in range(2)]
+        doc = ready_queue.build(rows, {'target_build_id': 'b', 'functions': []})
+        self.assertEqual(doc['hubs'], [{'rva': '0x1', 'size': 8, 'blocks': 2, 'unlocks': 2, 'unlock': 2.0,
+                                        'missing': ['0x9'], 'hub_rank': 1}])
+        self.assertEqual([e['rva'] for e in doc['entries']], ['0x8'])
+        self.assertEqual(doc['schema_version'], 1)
 
 
 class Feeding(unittest.TestCase):
@@ -154,6 +178,18 @@ class Feeding(unittest.TestCase):
         manifest = json.loads((self.root / ready_queue.QUEUE_PATH).read_text())
         (self.root / manifest['parts'][1]['path']).unlink()
         self.assertEqual(ready_queue.load_queue(self.root), {})
+
+    def test_published_hubs_load_separately_and_are_never_callee_ready(self):
+        (self.root / ready_queue.QUEUE_PATH).write_text(json.dumps(
+            {'build_id': 'b', 'entries': [{'rva': '0x2000', 'size': 12, 'blocks': 5, 'unlocks': 1}],
+             'hubs': [{'rva': '0x1000', 'size': 12, 'blocks': 9, 'unlock': 9.0, 'hub_rank': 1, 'missing': ['0x9']}]}))
+        self.assertEqual(set(ready_queue.load_queue(self.root)), {0x2000})
+        self.assertEqual(set(ready_queue.load_hubs(self.root)), {0x1000})
+        self.data['functions'] += [dict(rva=0x3000, name='TESNew::Third', size=12, status='mapped', name_origin='GUESS')]
+        ready = {0x2000: {'blocks': 5}, 0x3000: {'blocks': 1, 'unlock_rank': 1}}
+        rows = contrib.candidates(self.root, self.data, ready=ready, hubs=ready_queue.load_hubs(self.root))
+        self.assertEqual([(c['rva'], c['callee_ready'], c['hub_missing']) for c in rows],
+                         [('0x3000', True, None), ('0x1000', False, 1), ('0x2000', True, None)])
 
     def test_unlock_rank_beats_size_band_among_ready_functions(self):
         self.data['functions'] += [dict(rva=0x3000, name='TESNew::Big', size=400, status='mapped', name_origin='GUESS')]

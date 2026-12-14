@@ -64,7 +64,9 @@ lands in, and name that PR. Two PRs on one unit usually conflict when the second
 the split with that author first. The open-PR file list is one GitHub call, kept for five minutes in your `.local`.
 `next` offers callee-ready functions first. The complete list is published in shards indexed by
 `data/ready-queue.json` and regenerated with `tools/ready_queue.py`. The 500 ready functions that
-unblock the most callers per byte (`unlock_rank`) come before the rest. The ordering is advisory.
+unblock the most callers per byte (`unlock_rank`) come before the rest. Next come the queue's `hubs`: functions
+that are not ready yet but unblock many callers per byte; their `missing` callees need stand-in declarations
+and bind hints. The ordering is advisory.
 `data/target-hashes/contributor-target-facts.json` (from `tools/target_facts.py`) lists the committed PDB name,
 prototype, size and alignment proposal per offered target, as hints only. The file is an index; the entries are in
 `contributor-target-facts-part-NNN.json` beside it (`tools/target_facts.py` reads them back together).

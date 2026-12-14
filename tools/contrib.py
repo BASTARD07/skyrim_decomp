@@ -457,10 +457,14 @@ def unit_files(repo, cls, area=None, index=None):
 
 
 def candidates(repo, data, claimed=(), max_size=None, readiness_facts=None, published=False, class_filter=None,
-               ready=None, symbol_map=None):
+               ready=None, symbol_map=None, hubs=None):
     """Unclaimed targets ordered by callee readiness, binding cautions, unlock rank (the ready queue's
     functions that unblock the most callers per byte first), size band, existing layout,
     advisory declaration readiness, blocked callers, size and RVA.
+
+    The ready queue's hubs (`hubs`, not ready but unblocking many callers per byte) come after the
+    unlock-ranked ready functions and before the other ready ones, in hub rank order; `hub_missing`
+    says how many of a hub's callees still need stand-in declarations.
 
     With `published`, functions of the target-hash list that have no inventory entry are included when
     their offered row names a class; they are made `mapped` when recorded (tools/claimable.py).
@@ -474,7 +478,7 @@ def candidates(repo, data, claimed=(), max_size=None, readiness_facts=None, publ
             if 'rva' in entry:
                 mapped.setdefault(entry['rva'], set()).add(name)
     folds = [set(group) for group in (symbol_map or {}).get('folds', [])]
-    ready = ready or {}
+    ready, hubs = ready or {}, hubs or {}
     units = unit_index(repo)
     pool = list(data['functions'])
     if published:
@@ -503,14 +507,17 @@ def candidates(repo, data, claimed=(), max_size=None, readiness_facts=None, publ
         rank, reason, cautions = readiness(fn, cls, method, headers[header],
                                           (readiness_facts or {}).get(fn['rva']), caution)
         callee_ready = fn['rva'] in ready and not caution
+        unlock_rank = (ready.get(fn['rva']) or {}).get('unlock_rank')
+        hub = None if callee_ready else hubs.get(fn['rva'])
+        tier = 0 if callee_ready and unlock_rank else 1 if hub and not caution else 2 if callee_ready else 3
         out.append({'rva': f'0x{fn["rva"]:x}', 'size': fn['size'], 'name': fn.get('name'),
                     'name_origin': fn.get('name_origin'), 'unit': cpp, 'unit_exists': has_unit,
                     'startable': bool(m and area), 'readiness_rank': rank, 'reason': reason,
                     'cautions': cautions, 'in_inventory': fn.get('owner') != 'claim-time',
                     'size_band': claimable.band(fn['size']), 'has_layout': bool(headers[header]),
-                    'callee_ready': callee_ready,
-                    '_key': (not m or area is None, not callee_ready, bool(caution),
-                             (ready.get(fn['rva']) or {}).get('unlock_rank', float('inf')),
+                    'callee_ready': callee_ready, 'hub_missing': len(hub.get('missing') or []) if hub else None,
+                    '_key': (not m or area is None, tier, bool(caution),
+                             unlock_rank or (hub or {}).get('hub_rank') or float('inf'),
                              claimable.band(fn['size']), not headers[header], rank,
                              -ready.get(fn['rva'], {}).get('blocks', 0), fn['size'], fn['rva'])})
     out.sort(key=lambda c: c.pop('_key'))
@@ -2303,14 +2310,16 @@ def cmd_next(ctx, args):
     symbols = readiness_symbol_map(ctx, data['target_build_id'])
     max_size = 64 if args.max_size is None and class_filter is None else args.max_size
     ready = [c for c in candidates(ctx.repo, data, claimed, max_size, facts, published=True,
-                                   class_filter=class_filter, ready=ready_queue.load_queue(ctx.repo), symbol_map=symbols)
+                                   class_filter=class_filter, ready=ready_queue.load_queue(ctx.repo), symbol_map=symbols,
+                                   hubs=ready_queue.load_hubs(ctx.repo))
              if c['startable']]
     ready = exclude_source_claims(ctx.repo, ready)
     counts = {'claimable': len(ready), 'without_inventory_entry': sum(not c['in_inventory'] for c in ready),
               'under_64_bytes': sum(c['size_band'] == 0 for c in ready),
               '64_to_255_bytes': sum(c['size_band'] == 1 for c in ready),
               'with_existing_layout': sum(c['has_layout'] for c in ready),
-              'callee_ready': sum(c['callee_ready'] for c in ready)}
+              'callee_ready': sum(c['callee_ready'] for c in ready),
+              'hubs': sum(c['hub_missing'] is not None for c in ready)}
     rows = ready[:args.count]
     shared = {}
     prefetch()
@@ -2327,6 +2336,8 @@ def cmd_next(ctx, args):
         ctx.say(f'{c["rva"]:>10}  {c["size"]:>5} B  {c["name"]}  -> {c["unit"]}' + ('' if not c['unit_exists']
                                                                                    else '  (existing unit)')
                 + f'  — {c["reason"]}'
+                + (f'  [hub: not callee-ready, {c["hub_missing"]} unmatched callees need stand-ins]'
+                   if c['hub_missing'] is not None else '')
                 + ''.join(f'  [open PR #{i["pr"]} also edits this unit]' for i in c.get('unit_overlap', []))
                 + (f'  [pdb: {hint.name[:80]}]' if (hint := pdb and pdb.suggest(parse_rva(c['rva']))) else '')
                 + (f'  [{brief}]' if (brief := pdb_facts.brief(ctx.repo, parse_rva(c['rva']), c.get('name'))) else '')
