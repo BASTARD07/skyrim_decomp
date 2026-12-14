@@ -22,9 +22,10 @@ void Obj11cbce0::Function11cbce0(DataA11cbce0* a_arg1)
         const auto result = unkF8->Vfunc06();
         a_arg1->Vfunc04(result);
         unkF8->Vfunc07(a_arg1);
-        Callee12450e0(&unkD8, a_arg1);
-        return;
     }
-    a_arg1->Vfunc04(0);
+    else
+    {
+        a_arg1->Vfunc04(0);
+    }
     Callee12450e0(&unkD8, a_arg1);
 }
