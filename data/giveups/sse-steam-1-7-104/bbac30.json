@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbbac30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "called a shared array-clear helper and matched the allocator free calls"
+      ],
+      "still_differs": "Candidate is 200 bytes against 176 and stores the BSLookAtModifier vptr at entry",
+      "suspected_cause": "The destructor's vptr/key-function emission differs from retail",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

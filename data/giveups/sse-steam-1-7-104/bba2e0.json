@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbba2e0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "moved the array copy inline and gave Bone explicit copy assignment"
+      ],
+      "still_differs": "Candidate is 925 bytes against 2370 and copies one 0x40-byte element per iteration",
+      "suspected_cause": "Retail's hkArray assignment unrolls four elements per iteration; the local array model does not reproduce that shape",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

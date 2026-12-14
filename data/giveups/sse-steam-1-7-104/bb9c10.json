@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb9c10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "matched the base fields and default values; varied constructor initialisation"
+      ],
+      "still_differs": "The base constructor stores the cached-bindable capacity and vptr in a different order and the function is four bytes longer",
+      "suspected_cause": "The base constructors in hkbNode.h schedule independent stores differently from the retail build",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

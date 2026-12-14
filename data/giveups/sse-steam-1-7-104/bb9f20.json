@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb9f20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "kept the stream in a local, declared both loop indices up front, and changed the loop-condition order"
+      ],
+      "still_differs": "The prologue and every stream/index register differ; candidate is 305 bytes against 303",
+      "suspected_cause": "Register allocation residue in a fully mapped validation loop",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

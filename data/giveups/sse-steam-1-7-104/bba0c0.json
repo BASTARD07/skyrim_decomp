@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbba0c0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read its listing and identified the temporary LIFO allocation and the call into the large modifier routine"
+      ],
+      "still_differs": "No definition was submitted",
+      "suspected_cause": "The function needs the 0x40-byte bone structures plus a temporary-allocator model",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

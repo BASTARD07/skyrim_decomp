@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbbeab0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read the listing, call graph and the BSLookAtModifierUtils strings"
+      ],
+      "still_differs": "No definition was submitted",
+      "suspected_cause": "It needs the full pose and target-selection model before drafting",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

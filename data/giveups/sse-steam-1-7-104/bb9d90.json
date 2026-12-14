@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb9d90",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "used raw partial-view pointers and the skeleton's reference-pose size"
+      ],
+      "still_differs": "The retail body adds and releases a temporary skeleton reference before testing the bone indices",
+      "suspected_cause": "The original access path probably returned an hkRefPtr temporary, which the partial views do not model",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
