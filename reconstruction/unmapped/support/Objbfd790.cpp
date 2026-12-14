@@ -1,0 +1,20 @@
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// hkaAnimationControl, hasExtractedMotion: CRASHLOGGER_PDB(59818@2026.10.24)
+// CrashLogger names this address hkaAnimationControl::hasExtractedMotion; the placeholder class models only the fields this function touches,
+// so its size is not CrashLogger's. Where CrashLogger's prototype or size differs from what the function reads,
+// writes, takes and returns, the function is followed (the address may be a derived class's or shared code).
+// 0xbfd790 Objbfd790::Functionbfd790
+// CI hash: 0xbfd790 ?Functionbfd790@Objbfd790@@QEBA_NXZ
+// Adapted bodies: none.
+#include "Objbfd790.h"
+
+bool Objbfd790::Functionbfd790() const
+{
+    if (unk38 != nullptr && unk38->unk18->unk20 != 0)
+    {
+        return true;
+    }
+    return false;
+}

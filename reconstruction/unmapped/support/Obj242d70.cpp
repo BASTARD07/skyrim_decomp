@@ -1,0 +1,20 @@
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// LipSynchAnimDB, IsLipVoiceFileHandle: CRASHLOGGER_PDB(59818@2026.10.24)
+// CrashLogger names this address LipSynchAnimDB::IsLipVoiceFileHandle; the placeholder class models only the fields this function touches,
+// so its size is not CrashLogger's. Where CrashLogger's prototype or size differs from what the function reads,
+// writes, takes and returns, the function is followed (the address may be a derived class's or shared code).
+// 0x242d70 Obj242d70::Function242d70
+// CI hash: 0x242d70 ?Function242d70@Obj242d70@@QEBA_NXZ
+// Adapted bodies: none.
+#include "Obj242d70.h"
+
+bool Obj242d70::Function242d70() const
+{
+    if (unk00 != nullptr && unk00->unk04 == g_unk242d70_0)
+    {
+        return true;
+    }
+    return false;
+}
