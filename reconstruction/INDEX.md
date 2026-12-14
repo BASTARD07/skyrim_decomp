@@ -36478,6 +36478,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objbb8920` | `Functionbb8920` (GUESS) | `sse-steam-1-7-104` / `0xbb8920` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbb8920.json` | matched | full | - |
 | `unmapped/wrappers/RouterMemberCleanupDeallocators` | `Functionbb9b20` (GUESS) | `sse-steam-1-7-104` / `0xbb9b20` / 137 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbb9b20.json` | matched | full | - |
 | `bshavok/BSLookAtModifier_bba060` | `Functionbb9c00` (GUESS) | `sse-steam-1-7-104` / `0xbb9c00` / 9 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xbb9c00.json` | matched | full | - |
+| `bshavok/BSLookAtModifier_bba060` | `Functionbb9d10` (GUESS) | `sse-steam-1-7-104` / `0xbb9d10` / 101 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xbb9d10.json` | matched | full | - |
 | `unmapped/leaves/LeafForwardbb9d80` | `LeafForwardbb9d80::Forward` (GUESS) | `sse-steam-1-7-104` / `0xbb9d80` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbb9d80.json` | matched | family | open |
 | `unmapped/support/Objbb9f00` | `Functionbb9f00` (GUESS) | `sse-steam-1-7-104` / `0xbb9f00` / 19 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbb9f00.json` | matched | full | - |
 | `bshavok/BSLookAtModifier_bba060` | `Functionbba060` (GUESS) | `sse-steam-1-7-104` / `0xbba060` / 67 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xbba060.json` | matched | full | - |
