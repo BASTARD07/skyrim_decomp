@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x68b6b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "bitfield or accessor for the flag bit",
+        "byte-returning accessor",
+        "by-value flag wrapper"
+      ],
+      "still_differs": "The flag-bit test takes a different form and a register is saved in a different home slot; unwind data differs.",
+      "suspected_cause": "Probably an inlined by-value accessor.",
+      "best_similarity": 88.51,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

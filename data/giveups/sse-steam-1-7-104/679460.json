@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x679460",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "either-of-two equality tests",
+        "switch",
+        "inline predicates and enum bitfield"
+      ],
+      "still_differs": "Our compiler folds the sit-state comparisons against 3 and 7 into one; the target keeps them separate.",
+      "suspected_cause": "Unknown source form of the two state tests.",
+      "best_similarity": 53.75,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

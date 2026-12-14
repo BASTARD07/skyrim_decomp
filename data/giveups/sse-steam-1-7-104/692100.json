@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x692100",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "release calling destructor then sized delete",
+        "early-return guards",
+        "nested conditions"
+      ],
+      "still_differs": "One form keeps the biped pointer in a saved register and its first null test skips the release; the other saves the second register late.",
+      "suspected_cause": "Exact shape of the smart pointer destructor, which needs a declared copy constructor.",
+      "best_similarity": 85.03,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

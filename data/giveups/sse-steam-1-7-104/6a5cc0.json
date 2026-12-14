@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6a5cc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "mask on a dword",
+        "bitfield",
+        "inline predicate on the state"
+      ],
+      "still_differs": "The state value is held in a different scratch register, so two instructions are each shorter.",
+      "suspected_cause": "The original reads the state through an accessor or type not yet found.",
+      "best_similarity": 85.03,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

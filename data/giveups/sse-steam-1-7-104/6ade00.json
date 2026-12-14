@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6ade00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "holder as a member",
+        "holder as a base class with an inline name argument",
+        "base class with a name local"
+      ],
+      "still_differs": "How the holder vtable is loaded before the virtual call.",
+      "suspected_cause": "Unknown.",
+      "best_similarity": 74.32,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

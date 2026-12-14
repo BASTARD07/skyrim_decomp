@@ -16,6 +16,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "empty struct by-value fourth parameter",
+        "empty struct local passed by reference"
+      ],
+      "still_differs": "The target tail-jumps passing the address of the fourth home slot; the candidate builds a frame and calls.",
+      "suspected_cause": "The compiler will not tail-call with a local address; the source form is unknown.",
+      "best_similarity": 0.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
