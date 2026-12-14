@@ -1,13 +1,12 @@
 // Source exposure: mixed (community declarations; sibling declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiRefObject, NiRefObject::DeleteThis, IncRefCount, DecRefCount, NiLight, BSTriShape, NiAVObject, BSPortalGraph, BSLensFlareRenderData, NiPoint3, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, Allocate, head, tail, lodDimmer, pointLight, ambientLight, portalStrict, light, worldTranslate, affectLand, portalGraph, objectNode, lensFlareData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiRefObject, NiRefObject::DeleteThis, IncRefCount, DecRefCount, NiLight, BSTriShape, NiAVObject, BSPortalGraph, BSLensFlareRenderData, NiPoint3, x, y, z, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, Allocate, head, tail, lodDimmer, pointLight, ambientLight, portalStrict, light, worldTranslate, affectLand, portalGraph, objectNode, lensFlareData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // BSLight::BSLight, geomListFence, luminance, lodFade, cullingProcess, rooms, portals, portalSharedNodes: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, NiLight, BSTriShape, NiAVObject, BSPortalGraph, BSLensFlareRenderData, NiPoint3, BSTArrayBase, BSTArrayHeapAllocator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MemoryManager, SetUpOnce, g_memoryManager, g_memoryManagerState, g_fenceShape, g_zeroPoint, ms_totalObjects, refCount, ptr, BSTriShapeListItem, NiTPointerListBase, BSTriShapeList, BSLightArrayElem1, BSLightArrayElem2, BSLightArrayElem3, BSCullingProcess, next, prev, element, count, fenceItem, frustumCull, planes, activePlanes, unknown00, unknown0C, unknown14, unknown38, unknown46, unknown60, unknown62, unknown64, unknownD1: GUESS(low)
+// MemoryManager, SetUpOnce, g_memoryManager, g_memoryManagerState, g_fenceShape, g_zeroPoint, ms_totalObjects, refCount, ptr, BSTriShapeListItem, NiTPointerListBase, BSTriShapeList, BSLightArrayElem1, BSLightArrayElem2, BSLightArrayElem3, BSCullingProcess, shapeList, base, next, prev, element, count, fenceItem, frustumCull, planes, activePlanes, unknown00, unknown04, unknown0C, unknown14, unknown38, unknown46, unknown60, unknown62, unknown64, unknownD1: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h -- NiRefObject::IncRefCount; independently reconstructed overlap, CC0-1.0.
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/bsshader/boltshader.cpp -- NiRefObject::IncRefCount; independently reconstructed overlap, CC0-1.0.
 #pragma once
 
 #include <cstddef>
@@ -88,6 +87,7 @@ public:
         }
     }
 
+    // volatile: interlocked global object counter passed to _InterlockedIncrement
     static volatile long ms_totalObjects;
 
     // volatile: interlocked atomic reference count
@@ -221,7 +221,7 @@ public:
 
     float luminance;                         // 10
     float lodDimmer;                         // 14
-    BSTriShapeList geomList;                 // 18
+    BSTriShapeList shapeList;                // 18
     std::uint8_t unknown38[0xC];             // 38
     bool pointLight;                         // 44
     bool ambientLight;                       // 45

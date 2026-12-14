@@ -1,14 +1,13 @@
 // Source exposure: mixed (community declarations; sibling declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, BSTriShape, BSLightingShaderProperty, BSShaderPropertyLightData, NiBound, NiPoint3, NiPointer, Allocate, IncRefCount, DecRefCount, lightData, worldBound, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, BSTriShape, BSTriShape::~BSTriShape, DeleteThis, BSLightingShaderProperty, BSShaderPropertyLightData, NiBound, NiPoint3, x, y, z, NiPointer, Allocate, IncRefCount, DecRefCount, lightData, worldBound, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext, Instance: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // BSLight::AttachGeometry, BSShaderPropertyLightData::AddLight, geomListFence, shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiLight, BSTriShape, BSLightingShaderProperty, BSShaderPropertyLightData, NiBound, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MemoryManager, SetUpOnce, g_memoryManager, g_memoryManagerState, g_memoryContext_tls_0x768, BSTriShapeListItem, BSTriShapeList, IsValidLight, next, prev, element, head, tail, count, fenceItem, previous, ptr, Assign, AddHead, MoveBeforeFence, unknown00, unknown08, unknown10, unknown14, unknown38, unknown70, unknownF4: GUESS(low)
+// MemoryManager, SetUpOnce, g_memoryManager, g_memoryManagerState, g_memoryContext_tls_0x768, s_pendingShape, BSTriShapeListItem, BSTriShapeList, shapeList, head, tail, IsValidLight, refCount, next, prev, element, count, fenceItem, previous, ptr, Assign, GetNext, AddHead, MoveBeforeFence, unknown00, unknown0C, unknown10, unknown14, unknown38, unknown70, unknownF4: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp -- AutoMemContext::AutoMemContext; independently reconstructed overlap, CC0-1.0.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp -- NiPointer::~NiPointer; independently reconstructed overlap, CC0-1.0.
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/bsmenu/debugtext_ob1_variant.cpp -- NiPointer::~NiPointer; independently reconstructed overlap, CC0-1.0.
 #pragma once
 
 #include <cstddef>
@@ -228,7 +227,7 @@ public:
     void AttachGeometry(BSTriShape* a_geometry);  // compared: 0x15765d0
 
     std::uint8_t unknown10[0x8];             // 10
-    BSTriShapeList geomList;                 // 18
+    BSTriShapeList shapeList;                // 18
     std::uint8_t unknown38[0x30];            // 38
     BSTriShapeListItem* geomListFence;       // 68
     std::uint8_t unknown70[0xD0];            // 70

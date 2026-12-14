@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x1577480 BSLight::AttachSubtree
+// CI hash: 0x1577480 ?AttachSubtree@BSLight@@QEAAXPEAVNiAVObject@@PEAVBSCullingProcess@@_N@Z
 // Adapted bodies: none
 #include "BSLight_1577480.h"
 

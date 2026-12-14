@@ -1,13 +1,13 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community declarations; the pinned image listing).
+// Code origin: original reconstruction from pinned-image observations and community headers.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x10106f0 Function10106f0
 // CI hash: 0x10106f0 ?Function10106f0@@YAHPEAXPEAPEAUID3D11Asynchronous@@_N2@Z
 // Adapted bodies: none
 #include "FreeFunction_10106f0.h"
 
-// Poll a D3D11 occlusion query until completion when waiting, returning pixel count or -1 on error.
+// Poll a D3D11 occlusion query until completion when waiting, returning the sample count or -1 when unavailable or on error.
 int Function10106f0(void* a_renderer, ID3D11Asynchronous** a_query, bool a_wait, bool a_flush)
 {
     (void)a_renderer;

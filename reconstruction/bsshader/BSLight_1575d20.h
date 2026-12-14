@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, NiCamera, NiCullingProcess, NiFrustumPlanes, NiPlane, NiPoint3, BSTriShape, BSShaderProperty, BSShaderPropertyLightData, lodDimmer, light, lightData, normal, constant, activePlanes, camera, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSLight::UpdateLODFadeAndCull, shaderProperty, lodFade: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, NiCamera, NiCullingProcess, NiFrustumPlanes, NiPlane, NiPoint3, x, y, z, BSTriShape, BSShaderProperty, BSShaderPropertyLightData, lodDimmer, light, lightData, normal, constant, activePlanes, camera, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLight::UpdateLODFadeAndCull, luminance, shaderProperty, lodFade: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiLight, NiCamera, NiCullingProcess, NiFrustumPlanes, NiPlane, NiPoint3, BSTriShape, BSShaderProperty, BSShaderPropertyLightData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTriShapeListItem, BSTriShapeList, g_lightLODStartFadeSq, g_lightLODEndFadeSq, planes, worldTranslate, frustumCull, dirty, IsActivePlane, SignedDistance, GetNext, next, prev, element, head, tail, count, fenceItem, unknown00, unknown10, unknown14, unknown20, unknown38, unknown50, unknown60, unknown64, unknownAC, unknown128: GUESS(low)
+// BSTriShapeListItem, BSTriShapeList, g_lightLODStartFadeSq, g_lightLODEndFadeSq, planes, frustumPlanes, shapeList, worldTranslate, head, tail, frustumCull, dirty, IsActivePlane, SignedDistance, GetNext, next, prev, element, count, fenceItem, unknown00, unknown14, unknown20, unknown38, unknown50, unknown60, unknown64, unknownAC: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -131,7 +131,7 @@ public:
 
     float luminance;                         // 10
     float lodDimmer;                         // 14
-    BSTriShapeList geomList;                 // 18
+    BSTriShapeList shapeList;                // 18
     std::uint8_t unknown38[0x10];            // 38
     NiLight* light;                          // 48
     std::uint8_t unknown50[0xC];             // 50

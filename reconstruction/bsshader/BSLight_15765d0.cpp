@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x15765d0 BSLight::AttachGeometry
+// CI hash: 0x15765d0 ?AttachGeometry@BSLight@@QEAAXPEAVBSTriShape@@@Z
 // Adapted bodies: none
 #include "BSLight_15765d0.h"
 
@@ -18,13 +19,13 @@ void BSLight::AttachGeometry(BSTriShape* a_geometry)
     }
 
     BSTriShapeListItem* fence = geomListFence;
-    BSTriShapeListItem* cur = fence ? fence : geomList.head;
+    BSTriShapeListItem* cur = fence ? fence : shapeList.head;
     while (cur) {
         BSTriShapeListItem* item = cur;
-        const NiPointer<BSTriShape>& elem = geomList.GetNext(cur);
+        const NiPointer<BSTriShape>& elem = shapeList.GetNext(cur);
         if (elem.ptr == a_geometry) {
             if (fence && item != fence) {
-                geomList.MoveBeforeFence(item, fence);
+                shapeList.MoveBeforeFence(item, fence);
             }
             shaderProp->lightData->AddLight(this, a_geometry->worldBound);
             return;
@@ -33,6 +34,6 @@ void BSLight::AttachGeometry(BSTriShape* a_geometry)
 
     s_pendingShape.ptr = a_geometry;
     shaderProp->lightData->AddLight(this, a_geometry->worldBound);
-    geomList.AddHead(s_pendingShape);
+    shapeList.AddHead(s_pendingShape);
     s_pendingShape.ptr = nullptr;
 }

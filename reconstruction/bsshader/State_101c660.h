@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// State: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiCamera: EXE_RTTI
-// SetCameraData: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function101c660, CameraStateData, ViewPortData, CameraStateArray, g_defaultCameraState, BuildCameraStateData, ApplyCameraStateData, FindCameraState, FindCameraStateRange, left, right, top, bottom, referenceCamera, useJitter, viewPort, cameraStates, data, capacity, size, unknown00, unknown08, unknown0C, unknown285: GUESS(low) STANDIN
+// State: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiCamera: STANDIN EXE_RTTI
+// CameraStateData, ViewPortData, CameraStateArray: GUESS(low) STANDIN
+// Function101c660, g_defaultCameraState, BuildCameraStateData, ApplyCameraStateData, FindCameraState, FindCameraStateRange, left, right, top, bottom, referenceCamera, useJitter, viewPort, cameraStates, data, capacity, size, unknown00, unknown08, unknown0C, unknown285: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -1,8 +1,9 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// PollOcclusionQuery: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function10106f0, ID3D11Asynchronous, ID3D11DeviceContext, g_deviceContext, GetOcclusionQueryData: GUESS(low) STANDIN
+// Source exposure: mixed (community declarations; the pinned image listing).
+// Code origin: original reconstruction from pinned-image observations and community headers.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// ID3D11Asynchronous, ID3D11DeviceContext, GetData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ID3D11Asynchronous, ID3D11DeviceContext: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function10106f0, g_deviceContext, Sleep, GetOcclusionQueryData, UnknownSlot0, UnknownSlot1, UnknownSlot2, UnknownSlot3, UnknownSlot4, UnknownSlot5, UnknownSlot6, UnknownSlot7, UnknownSlot8, UnknownSlot9, UnknownSlot10, UnknownSlot11, UnknownSlot12, UnknownSlot13, UnknownSlot14, UnknownSlot15, UnknownSlot16, UnknownSlot17, UnknownSlot18, UnknownSlot19, UnknownSlot20, UnknownSlot21, UnknownSlot22, UnknownSlot23, UnknownSlot24, UnknownSlot25, UnknownSlot26, UnknownSlot27, UnknownSlot28: GUESS(low)
 #pragma once
 
 #include <cstdint>

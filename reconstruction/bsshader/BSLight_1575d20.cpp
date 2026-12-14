@@ -45,9 +45,9 @@ void BSLight::UpdateLODFadeAndCull(const NiCullingProcess& a_culling)
         (frustumCull != 0xFF && cullMask == 0xFF) ||
         (lodDimmer == 0.0f && dimmer > 0.0f) ||
         (lodDimmer > 0.0f && dimmer == 0.0f)) {
-        BSTriShapeListItem* pos = geomList.head;
+        BSTriShapeListItem* pos = shapeList.head;
         while (pos) {
-            BSTriShape* shape = geomList.GetNext(pos);
+            BSTriShape* shape = shapeList.GetNext(pos);
             if (shape) {
                 BSShaderPropertyLightData* lightData = shape->shaderProperty->lightData;
                 if (lightData) {

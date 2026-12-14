@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source momusdigital/fnv_decomp@2b07cb3e; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// NiAdditionalGeometryData, NiObject, NiRefObject: EXE_RTTI
+// NiAdditionalGeometryData, NiObject, NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetDataBlock: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiAGDDataStream, NiAGDDataBlock, FreeData, NiAlloc, NiFree, numVertices, numStreams, dataStreams, dataBlockSize, dataBlock, ownsData, unknown04, unknown08, unknown10, unknown11, unknown12, unknown13, unknown17: GUESS(low)
+// NiAGDDataBlock: GUESS(low) STANDIN
+// FreeData, NiAlloc, NiFree, dataBlockSize, dataBlock, ownsData, unknown04, unknown08, unknown10, unknown11, unknown12, unknown13: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,8 +28,6 @@ public:
     ~NiObject() override;
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
-
-struct NiAGDDataStream;
 
 struct NiAGDDataBlock
 {
@@ -61,11 +60,7 @@ public:
 
     bool SetDataBlock(void* a_data, std::uint32_t a_size, bool a_copy);  // compared: 0xf1c210
 
-    std::uint32_t    unknown10;    // 10
-    std::uint16_t    numVertices;  // 14
-    std::uint8_t     numStreams;   // 16
-    std::uint8_t     unknown17;    // 17
-    NiAGDDataStream* dataStreams;  // 18
-    NiAGDDataBlock   dataBlock;    // 20
+    std::uint8_t   unknown10[0x10];  // 10
+    NiAGDDataBlock dataBlock;        // 20
 };
 static_assert(sizeof(NiAdditionalGeometryData) == 0x38, "NiAdditionalGeometryData size");

@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess, NiRTTI, NiPoint3, NiBound, GetRTTI, AsNode, AsGeometry, light, radius, center, worldBound, flags, children, portalStrict, objectNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSLight::AttachSubtree, BSLight::AttachGeometry, BSPortalGraphEntry, BSPortalGraphEntry::FindVisibility, portalGraphEntry: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess, BSPortalGraphEntry, NiRTTI, NiPoint3, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TestBit, IsInRange, IsNodeVisible, PosAdjustState, posAdjust, g_renderMode, g_zeroPoint, g_posAdjustState, NiRTTI_NiDirectionalLight, NiRTTI_PortalTypeA, NiRTTI_PortalTypeB, worldTranslate, childrenSize, NiLight::Unk_00, NiLight::Unk_01, NiAVObject::Unk_00, NiAVObject::Unk_01, NiAVObject::Unk_04, NiAVObject::Unk_05, NiAVObject::Unk_06, unknown00, unknown08, unknown10, unknown48, unknown50, unknownAC, unknownF8, unknown110, unknown120, unknown138: GUESS(low)
+// BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess, BSMultiBoundRoom, BSPortalSharedNode, NiRTTI, NiPoint3, x, y, z, NiBound, GetRTTI, AsNode, AsGeometry, light, radius, center, worldBound, flags, children, portalStrict, objectNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLight::AttachSubtree, BSLight::AttachGeometry, BSPortalGraphEntry::FindVisibility, portalGraphEntry: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess, BSMultiBoundRoom, BSPortalSharedNode, BSPortalGraphEntry, NiRTTI, NiPoint3, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TestBit, IsInRange, IsNodeVisible, PosAdjustState, posAdjust, g_renderMode, g_zeroPoint, g_posAdjustState, NiRTTI_NiDirectionalLight, NiRTTI_PortalTypeA, NiRTTI_PortalTypeB, worldTranslate, childrenSize, NiLight::Unk_00, NiLight::Unk_01, NiAVObject::Unk_00, NiAVObject::Unk_01, NiAVObject::Unk_04, NiAVObject::Unk_05, NiAVObject::Unk_06, unknown00, unknown08, unknown10, unknown50, unknownAC, unknownF8, unknown110, unknown120, unknown138: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp -- TestBit; independently reconstructed overlap, CC0-1.0.
 #pragma once
 
