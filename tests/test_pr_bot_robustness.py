@@ -1285,6 +1285,96 @@ class PoolTests(WorkDir):
         self.assertEqual(bot.retry_records(state), [])
         self.assertFalse(pr_bot.State(state, 11, 'f' * 40).get('recorded'))
 
+    def test_a_merged_pr_without_results_comment_is_retried_with_int_keyed_grounds(self):
+        state_dir = self.work / 'state'
+        head = 'a' * 40
+        decision = {
+            'blocked': None, 'merge': True,
+            'verdicts': {str(0x10): 'matched', str(0x20): 'fail:review'},
+            'grounds': {str(0x20): 'plausibility'},
+            'unit_files': {str(0x20): 'reconstruction/unmapped/Obj20.cpp'},
+            'notes': {str(0x20): ['First callee omits an argument.']},
+        }
+        # PR 21: merged and recorded, comment timed out before saving final_comment (reconstructed from decision).
+        st21 = pr_bot.State(state_dir, 21, head)
+        st21.set('merged', True)
+        st21.set('recorded', True)
+        st21.set('records', '/r')
+        st21.set('decision', decision)
+        st21.set('summary', dict(pr=21, head=head, merge=True, verdicts={'0x10': 'matched', '0x20': 'fail:review'}))
+        # PR 22: merged with saved final_comment (non-reconstruction lane).
+        st22 = pr_bot.State(state_dir, 22, 'b' * 40)
+        st22.set('merged', True)
+        st22.set('summary', dict(pr=22, head='b' * 40, merge=True, verdicts={}))
+        st22.set('final_comment', {'body': pr_bot.sticky_body('b' * 40, 'Merged: findings added.'), 'create': False})
+        # PR 23: merged but still waiting on records — must wait until retry_records finishes.
+        st23 = pr_bot.State(state_dir, 23, 'c' * 40)
+        st23.set('merged', True)
+        st23.set('records', '/r')
+        st23.set('decision', decision)
+        st23.set('summary', dict(pr=23, head='c' * 40, merge=True, verdicts={'0x10': 'matched'}))
+        # PR 24: already commented — never retried.
+        st24 = pr_bot.State(state_dir, 24, 'd' * 40)
+        st24.set('merged', True)
+        st24.set('recorded', True)
+        st24.set('commented', True)
+        st24.set('decision', decision)
+        st24.set('summary', dict(pr=24, head='d' * 40, merge=True, verdicts={'0x10': 'matched'}))
+
+        pending = pr_bot.merged_uncommented(state_dir, time.time())
+        self.assertEqual({row[0] for row in pending}, {21, 22})
+        self.assertEqual(pr_bot.merged_uncommented(state_dir, time.time() + 10 * 86400), [])
+        by_pr = {row[0]: row for row in pending}
+        self.assertTrue(by_pr[21][3])
+        self.assertIn('reconstruction/unmapped/Obj20.cpp; plausibility', by_pr[21][2])
+        self.assertIn('First callee omits an argument.', by_pr[21][2])
+        self.assertEqual((by_pr[22][3], 'Merged: findings added.' in by_pr[22][2]), (False, True))
+
+        bot = FakeBot(self.work)
+        posted = []
+        fail_once = {21}
+
+        def fake_say(number, body, create=True):
+            if number in fail_once:
+                fail_once.remove(number)
+                raise pr_bot.GhFailure('gh timed out')
+            posted.append((number, body, create))
+
+        bot.say = fake_say
+        bot.drop_probe = lambda n: None
+        self.assertEqual(bot.retry_comments(state_dir), [22])
+        self.assertTrue(pr_bot.State(state_dir, 22, 'b' * 40).get('commented'))
+        self.assertIsNone(pr_bot.State(state_dir, 22, 'b' * 40).get('final_comment'))
+        self.assertFalse(pr_bot.State(state_dir, 21, head).get('commented'))
+
+        self.assertEqual(bot.retry_comments(state_dir), [21])
+        self.assertTrue(pr_bot.State(state_dir, 21, head).get('commented'))
+        self.assertTrue(pr_bot.State(state_dir, 21, head).get('done'))
+        self.assertEqual(bot.retry_comments(state_dir), [])
+        self.assertEqual([n for n, _, _ in posted], [22, 21])
+
+    def test_post_final_comment_saves_payload_before_say_and_clears_after_success(self):
+        state_dir = self.work / 'state'
+        head = 'e' * 40
+        st = pr_bot.State(state_dir, 30, head)
+        st.set('merged', True)
+        st.set('summary', dict(pr=30, head=head, merge=True, verdicts={}))
+        bot = FakeBot(self.work)
+        body = pr_bot.sticky_body(head, 'Merged: contributor notes added.')
+        bot.say = lambda n, b, create=True: (_ for _ in ()).throw(pr_bot.GhFailure('gh timed out'))
+        with self.assertRaises(pr_bot.GhFailure):
+            bot.post_final_comment(st, 30, body, create=False)
+        reloaded = pr_bot.State(state_dir, 30, head)
+        self.assertFalse(reloaded.get('commented'))
+        self.assertEqual(reloaded.get('final_comment'), {'body': body, 'create': False})
+        seen = []
+        bot.say = lambda n, b, create=True: seen.append((n, b, create))
+        bot.drop_probe = lambda n: None
+        self.assertEqual(bot.retry_comments(state_dir), [30])
+        self.assertEqual(seen, [(30, body, False)])
+        self.assertTrue(pr_bot.State(state_dir, 30, head).get('commented'))
+        self.assertIsNone(pr_bot.State(state_dir, 30, head).get('final_comment'))
+
     def test_a_retry_leaves_a_tree_that_a_worker_holds_and_a_worker_waits_for_the_retry(self):
         state = self.work / 'state'
         head = 'c' * 40

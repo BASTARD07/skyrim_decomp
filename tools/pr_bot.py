@@ -712,8 +712,8 @@ def conflict_cleared(state, pr):
 # fix to the bot can change them. A review rejection is a paid judgement and is never in this set.
 BOT_SIDE_VERDICTS = frozenset({'fail:record', 'fail:missing', 'fail:host1', 'fail:host2', 'fail:precheck'})
 # A retry preserves the review and the hash-run result. The scan has its own cache key.
-RETRY_DROPS = ('done', 'commented', 'summary', 'decision', 'host2', 'host2_why', 'host2_base', 'precheck', 'records',
-               'failure', 'bot_error', 'blocked', 'probe_blocked')
+RETRY_DROPS = ('done', 'commented', 'final_comment', 'summary', 'decision', 'host2', 'host2_why', 'host2_base',
+               'precheck', 'records', 'failure', 'bot_error', 'blocked', 'probe_blocked')
 # Re-run the rejected check after a deploy, leaving successful comparisons and reviews cached.
 REJECTED_STAGE = {'functions': 'units', 'rva-headers': 'units', 'header': 'header', 'lint': 'lint', 'notes': 'notes'}
 
@@ -1673,6 +1673,37 @@ def not_rereviewed_lines(decision):
         return []
     return [f'Accepted functions this PR leaves unchanged were byte-compared again but not re-reviewed: '
             + ', '.join(f'0x{r:x}' for r in sorted(kept)) + '.']
+
+
+INT_KEYED_DECISION_FIELDS = ('verdicts', 'notes', 'grounds', 'unit_files', 'host_why', 'pre', 'regressed_hosts')
+
+
+def int_keyed_decision(decision):
+    """Restore integer RVA keys on a `decision` dict after a JSON round-trip through state."""
+    out = dict(decision)
+    for key in INT_KEYED_DECISION_FIELDS:
+        mapping = out.get(key)
+        if isinstance(mapping, dict):
+            out[key] = {(int(r, 0) if isinstance(r, str) else int(r)): v for r, v in mapping.items()}
+    return out
+
+
+def finish_sticky(head, state, decision, comment=None, leak_codes=()):
+    """(body, create) for `_finish` and post-merge comment retry, restoring integer RVA keys."""
+    fixed = int_keyed_decision(decision)
+    verdicts = fixed.get('verdicts') or {}
+    # A clean merge needs no new comment, but an existing one must not keep showing an old rejection.
+    create = bool(comment or fixed.get('blocked') or state.get('batch') or fixed.get('pdb_advisory')
+                  or any(v.startswith('fail:') for v in verdicts.values()))
+    text = comment or comment_body(head, fixed, leak_codes)
+    dropped = state.get('dropped_claims')
+    if dropped:
+        text = dropped_claims_text(dropped) if text == 'Nothing to report.' else f'{text}\n{dropped_claims_text(dropped)}'
+        create = True
+    if notice := state.get('self_review_notice'):
+        text = f'{text}\n\n{notice}'
+        create = True
+    return sticky_body(head, text, state.get('batch')), create
 
 
 def comment_body(sha, decision, leak_codes=()):
@@ -5110,8 +5141,7 @@ class Bot:
                 return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = 'Merged: contributor notes added.' if decision['merge'] else notes_comment(decision)
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5212,8 +5242,7 @@ class Bot:
         if not state.get('commented'):
             text = 'Merged: findings added.' if decision['merge'] else findings_comment(decision)
             text += '\n\nA red `scope` check is expected for findings PRs.'
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5323,8 +5352,7 @@ class Bot:
         if not state.get('commented'):
             text = ('Merged: unit files deleted. No function was matched by this change.' if decision['merge']
                     else deletion_comment(decision))
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5503,8 +5531,7 @@ class Bot:
         if not state.get('commented'):
             merged_text = 'Merged: include respelling.' if lane == 'include' else 'Merged: comment-only change.'
             text = merged_text if decision['merge'] else carried_comment(decision)
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5551,8 +5578,7 @@ class Bot:
                 return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = ('Merged: the carried records verified.' if decision['merge'] else carried_comment(decision))
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5636,8 +5662,7 @@ class Bot:
                 text = f'Merged: {count} mapped entries added. No function was matched by this change.'
             else:
                 text = mapping_comment(decision)
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5785,6 +5810,31 @@ class Bot:
                 lock.release()
             recorded.append(number)
         return recorded
+
+    def post_final_comment(self, state, number, body, create):
+        """Write the final sticky comment, saving its payload first when merged so a failure can retry."""
+        if state.get('merged'):
+            state.set('final_comment', {'body': body, 'create': bool(create)})
+        self.say(number, body, create=create)
+        state.set('commented', True)
+        state.drop('final_comment')
+
+    def retry_comments(self, directory):
+        """Post the final sticky comment for PRs that merged before their comment write succeeded."""
+        posted = []
+        for number, head, body, create in merged_uncommented(directory, time.time()):
+            state = State(directory, number, head)
+            try:
+                self.say(number, body, create=create)
+            except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
+                print(f'{stamp()} pr {number}: comment retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+                continue
+            state.set('commented', True)
+            state.drop('final_comment')
+            self.drop_probe(number)
+            self.mark_done(state)
+            posted.append(number)
+        return posted
 
     def republish_rows(self, rvas):
         """Publish again the target rows a merged PR's record step needs and main no longer carries.
@@ -6075,20 +6125,8 @@ class Bot:
             if refused:
                 return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
-            # A clean merge needs no new comment, but an existing one must not keep showing an old rejection.
-            create = bool(comment or decision['blocked'] or state.get('batch') or decision.get('pdb_advisory')
-                          or any(v.startswith('fail:') for v in verdicts.values()))
-            text = comment or comment_body(head, dict(decision, verdicts={int(r): v for r, v in verdicts.items()}),
-                                           leak_codes)
-            dropped = state.get('dropped_claims')
-            if dropped:
-                text = dropped_claims_text(dropped) if text == 'Nothing to report.' else f'{text}\n{dropped_claims_text(dropped)}'
-                create = True
-            if notice := state.get('self_review_notice'):
-                text = f'{text}\n\n{notice}'
-                create = True
-            self.say(number, sticky_body(head, text, state.get('batch')), create=create)
-            state.set('commented', True)
+            body, create = finish_sticky(head, state, decision, comment, leak_codes)
+            self.post_final_comment(state, number, body, create)
         self.drop_probe(number)
         if decision['blocked'] == 'record' and not state.get('merged'):
             # Not done: the next tick runs the record step again. Raising makes `attempt` count the error, so
@@ -6809,6 +6847,45 @@ def merged_unrecorded(directory, now, max_age=RECORD_RETRY_WINDOW):
     return [row[1:] for row in sorted(found, reverse=True)]
 
 
+def merged_comment_payload(data):
+    """(body, create) for a merged state whose final sticky comment has not been written yet, or None."""
+    saved = data.get('final_comment')
+    if isinstance(saved, dict) and isinstance(saved.get('body'), str):
+        return saved['body'], bool(saved.get('create', True))
+    summary = data.get('summary') or {}
+    decision = data.get('decision')
+    head = summary.get('head')
+    if isinstance(decision, dict) and isinstance(decision.get('verdicts'), dict) and decision['verdicts'] and head:
+        return finish_sticky(head, data, decision)
+    return None
+
+
+def merged_uncommented(directory, now, max_age=RECORD_RETRY_WINDOW):
+    """State files of PRs that merged (and finished recording, if needed) without posting their final sticky.
+
+    Each is (number, head, body, create), newest first. A transient GitHub failure after the merge would
+    otherwise leave the closed PR with a stale claim notice forever, because the open-PR poll loop never
+    lists merged PRs again.
+    """
+    found = []
+    for path in Path(directory).glob('pr*-*.json'):
+        try:
+            if now - path.stat().st_mtime > max_age:
+                continue
+            data = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        summary = data.get('summary') or {}
+        if not data.get('merged') or data.get('commented'):
+            continue
+        if summary.get('merge') and data.get('records') and not data.get('recorded'):
+            continue
+        payload = merged_comment_payload(data)
+        if payload and summary.get('head') and summary.get('pr'):
+            found.append((path.stat().st_mtime, summary['pr'], summary['head'], payload[0], payload[1]))
+    return [row[1:] for row in sorted(found, reverse=True)]
+
+
 def pollable(prs, maintainers):
     """The open PRs the poll loop processes: outside PRs, owner PRs that opted in with the label, and owner PRs
     whose head the poll found to change only reconstruction/, or reconstruction/ plus the records it carries (the
@@ -7164,6 +7241,12 @@ def _housekeeping(bot, directory, due):
                 print(f'{stamp()} pr {number}: records landed on retry', flush=True)
         except errors as exc:
             print(f'{stamp()} record retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+        if hasattr(slot, 'retry_comments'):
+            try:
+                for number in slot.retry_comments(directory):
+                    print(f'{stamp()} pr {number}: results comment posted on retry', flush=True)
+            except errors as exc:
+                print(f'{stamp()} comment retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
     if 'claims' in due:
         try:
             matched, stale = slot.close_done_claims()
