@@ -1,7 +1,8 @@
-// Source exposure: mixed (community and sibling declarations, pinned image listing).
+// Source exposure: mixed (community and sibling declarations, sibling source, CrashLogger PDB names, pinned image listing).
+// Code origin: original reconstruction shaped after the cited sibling method.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTexture, NiPointer, NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DeleteThis, IncRefCount, DecRefCount, _refCount, _pad0C, get, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DeleteThis, IncRefCount, DecRefCount, _refCount, get, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSShaderManager, GetTexture: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LookupTexture, LoadTexture, textureLoadMode, g_defaultTexture, g_defaultHeightTexture: GUESS(low)
 // kSpecialDefault, kSpecialFallback, kMissingTextureFormat, kSpecialPathMarker, kPathCapacity: GUESS(low)
@@ -26,12 +27,14 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
+    // Atomically increments the shared reference count.
     void IncRefCount()
     {
         // The texture cache shares reference counts across threads.
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount));
     }
 
+    // Atomically decrements the reference count and deletes this object on zero.
     void DecRefCount()
     {
         // Release atomically so only the last owner deletes the object.
@@ -42,8 +45,8 @@ public:
     }
 
 private:
+    // volatile: updated with interlocked operations in IncRefCount and DecRefCount.
     volatile std::uint32_t _refCount;
-    std::uint32_t _pad0C;
 };
 
 class NiTexture : public NiRefObject
@@ -56,6 +59,7 @@ class NiPointer
 public:
     NiPointer() = default;
 
+    // Copies the pointer and increments the referenced object's count if non-null.
     NiPointer(const NiPointer& other) : _ptr(other._ptr)
     {
         if (_ptr) {
@@ -63,6 +67,7 @@ public:
         }
     }
 
+    // Releases the held reference on destruction if non-null.
     ~NiPointer()
     {
         if (_ptr) {
@@ -70,6 +75,7 @@ public:
         }
     }
 
+    // Replaces the held pointer from another NiPointer with reference-count updates.
     NiPointer& operator=(const NiPointer& other)
     {
         if (_ptr != other._ptr) {
@@ -86,6 +92,7 @@ public:
         return *this;
     }
 
+    // Replaces the held pointer from a raw pointer with reference-count updates.
     NiPointer& operator=(T* incoming)
     {
         T* previous = _ptr;
@@ -101,6 +108,7 @@ public:
         return *this;
     }
 
+    // Returns the raw stored pointer.
     T* get() const { return _ptr; }
 
 private:

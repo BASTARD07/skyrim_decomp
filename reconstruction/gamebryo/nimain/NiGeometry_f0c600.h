@@ -1,4 +1,5 @@
-// Source exposure: mixed (community and sibling declarations, pinned image listing).
+// Source exposure: mixed (community and sibling declarations, sibling source, CrashLogger PDB names, pinned image listing).
+// Code origin: original reconstruction shaped after the cited sibling method.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiGeometry, UpdateWorldBound: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBound, NiPoint3, NiMatrix3, NiTransform, world, worldBound, flags, center, radius, rotate, translate, scale, entry, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -40,6 +41,7 @@ public:
 class NiBound
 {
 public:
+    // Transforms a local point into world space and stores it in this bound's center.
     void TransformPoint(const NiPoint3& point, const NiTransform& transform)
     {
         const float scale = transform.scale;
@@ -130,6 +132,12 @@ public:
     virtual void UpdateWorldBound();
 
 private:
+    // Tests whether a single bit is set in a 32-bit flag word.
+    static bool TestBit(std::uint32_t value, unsigned int bit)
+    {
+        return ((value >> bit) & 1U) != 0;
+    }
+
     enum Flag : std::uint32_t
     {
         kFixedBound = 1U << 13,

@@ -1,21 +1,16 @@
-// Source exposure: mixed (sibling source and pinned image listing).
+// Source exposure: mixed (community and sibling declarations, sibling source, CrashLogger PDB names, pinned image listing).
 // Code origin: original reconstruction shaped after the cited sibling method.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiGeometry::UpdateWorldBound follows momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nigeometry.cpp
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nigeometry.cpp:103
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf0c600 NiGeometry::UpdateWorldBound
+// CI hash: 0xf0c600 ?UpdateWorldBound@NiGeometry@@UEAAXXZ
 #include "NiGeometry_f0c600.h"
 
 #include <cstring>
 
-namespace
-{
-    bool TestBit(std::uint32_t flags, unsigned int bit)
-    {
-        return ((flags >> bit) & 1U) != 0;
-    }
-}
-
+// Recomputes the world-space bounding sphere from either the skin instance or model data.
 void NiGeometry::UpdateWorldBound()
 {
     NiBound& bound = worldBound;

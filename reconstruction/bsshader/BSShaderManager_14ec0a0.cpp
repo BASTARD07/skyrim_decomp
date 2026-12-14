@@ -1,9 +1,11 @@
-// Source exposure: mixed (sibling source and pinned image listing).
+// Source exposure: mixed (community and sibling declarations, sibling source, CrashLogger PDB names, pinned image listing).
 // Code origin: original reconstruction shaped after the cited sibling method.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSShaderManager::GetTexture follows momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshadermanager.cpp
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshadermanager.cpp:270
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x14ec0a0 BSShaderManager::GetTexture
+// CI hash: 0x14ec0a0 ?GetTexture@BSShaderManager@@SAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@1@Z
 #include "BSShaderManager_14ec0a0.h"
 
 #include <cstring>
@@ -16,6 +18,7 @@ namespace
     constexpr std::size_t kPathCapacity = 260;
 }
 
+// Loads or looks up a texture by path, falling back to default textures when missing.
 void BSShaderManager::GetTexture(const char* path, bool demand, NiPointer<NiTexture>& out, bool isHeightMap)
 {
     NiPointer<NiTexture> texture;
