@@ -1,7 +1,9 @@
-// Source exposure: binary-analysis (pinned image listing).
-// Code origin: original; written from the listing
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (pinned image listing and CommonLibSSE-NG declarations).
+// Code origin: original, written from the listing; one declaration, Heapcff340::Free, is adapted from CommonLibSSE-NG (MIT, see the label line below). No body is adapted.
+// Project-written text of this header: CC0-1.0 (dedication). The adapted declaration of Heapcff340::Free: MIT, see the SPDX line below.
 // Heapcff340, StringBuffercff340, g_globalHeapcff340, Functioncff340, Slot0, Slot1, Slot2, Slot3, Slot4, Slot5, Slot6, Slot7, Slot8, Slot9, Alloc, Realloc, data, size, capacity, growSize, lengthIsSize, heap, buffer, newSize, bytes, desc, ptr: GUESS(low)
+// GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declaration used for Heapcff340::Free via the project's Arrayd36d40.h
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
 #include <cstddef>
@@ -21,6 +23,8 @@ struct Heapcff340
     virtual void Slot9();
     virtual char* Alloc(std::size_t bytes, const void* desc);
     virtual char* Realloc(void* ptr, std::size_t bytes);
+    // Slot 0C follows Realloc, as in matched Arrayd36d40 (0xd36d40).
+    virtual void Free(void* ptr);
 };
 
 extern Heapcff340* g_globalHeapcff340;
