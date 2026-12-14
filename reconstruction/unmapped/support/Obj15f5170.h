@@ -1,0 +1,46 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Obj15f5170, Obj15f5170::Function15f5170, Calleecf3270, a_arg1, Obj15f5170::unk00, Obj15f5170::unk08, Obj15f5170::unk10, Obj15f5170::unk18, Obj15f5170::unk20, Obj15f5170::unk28, Obj15f5170::unk30, Obj15f5170::unk38, Obj15f5170::unk40, Obj15f5170::unk48, Obj15f5170::unk50, Obj15f5170::unk58, Obj15f5170::unk60, Obj15f5170::unk68, Obj15f5170::unk70, Obj15f5170::unk78, Obj15f5170::unk80, Obj15f5170::unk88, Obj15f5170::unk90, Obj15f5170::unk98, Obj15f5170::unkA0, Obj15f5170::unkA8, Obj15f5170::unkB0, Obj15f5170::unkB8, Obj15f5170::unkC0, Obj15f5170::unkC8, Obj15f5170::unkD0, Obj15f5170::unkD8, Obj15f5170::unkE0: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+#pragma once
+
+#include <cstdint>
+
+void Calleecf3270(void*);  // callee at 0xcf3270, declared only
+
+// A partial view of the class that owns the function.
+class Obj15f5170
+{
+public:
+    void Function15f5170(std::uint8_t a_arg1);
+
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    std::uint64_t unk40;  // 40
+    std::uint64_t unk48;  // 48
+    std::uint64_t unk50;  // 50
+    std::uint64_t unk58;  // 58
+    std::uint64_t unk60;  // 60
+    std::uint64_t unk68;  // 68
+    std::uint64_t unk70;  // 70
+    std::uint64_t unk78;  // 78
+    std::uint64_t unk80;  // 80
+    std::uint64_t unk88;  // 88
+    std::uint64_t unk90;  // 90
+    std::uint64_t unk98;  // 98
+    std::uint64_t unkA0;  // A0
+    std::uint64_t unkA8;  // A8
+    std::uint64_t unkB0;  // B0
+    std::uint64_t unkB8;  // B8
+    std::uint64_t unkC0;  // C0
+    std::uint64_t unkC8;  // C8
+    std::uint64_t unkD0;  // D0
+    void* unkD8;  // D8
+    std::uint8_t unkE0;  // E0
+};
