@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3222c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "outer-scope and case-local uint32_t, struct, union, bitfield, enum, and memcpy spellings",
+        "inline/template file-reader helpers and cross-TU whole-program optimization",
+        "shift-mask, rotate, byte-array, and intrinsic byte-swap spellings",
+        "alternate optimization flags including disabling the SSA optimizer"
+      ],
+      "still_differs": "In both form-reference subrecord cases, the compiler hoists the local form-ID load above the big-endian branch instead of reloading after the branch, which also causes an extra callee-saved register push instead of spilling the saved memory context.",
+      "suspected_cause": "Single-TU MSVC optimization hoists the local load across the big-endian branch without profile feedback; suppressing that hoist requires fake code disallowed by R17.",
+      "best_distance": 29.25,
+      "model": "gemini-4-neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/3222c0-bgsmaterialtype-load-endian-hoist.md"
+      }
+    }
+  ]
+}
