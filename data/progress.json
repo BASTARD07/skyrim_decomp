@@ -823458,6 +823458,32 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0x14a630.json",
       "report": "reports/sse-steam-1-7-104/0x14a630.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x199fa0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 1679264,
+      "size": 187,
+      "status": "matched",
+      "name": "Function199fa0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x199fa0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x199fa0.json",
+      "report": "reports/sse-steam-1-7-104/0x199fa0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x1b4d80",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 1789312,
+      "size": 200,
+      "status": "matched",
+      "name": "BSSpinLock::Function1b4d80",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x1b4d80; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x1b4d80.json",
+      "report": "reports/sse-steam-1-7-104/0x1b4d80.json"
     }
   ],
   "milestones": [
@@ -823500,7 +823526,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-14T10:49:05Z",
+  "updated_at": "2026-12-14T11:01:39Z",
   "work_items": [
     {
       "id": "pin-target",
