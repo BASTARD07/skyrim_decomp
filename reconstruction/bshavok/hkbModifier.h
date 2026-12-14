@@ -11,6 +11,7 @@
 class hkbModifier : public hkbNode
 {
 public:
+    // Forwards the loaded-object flag to the node base.
     hkbModifier(hkFinishLoadedObjectFlag a_flag) : hkbNode(a_flag) {}
     std::uint8_t unk48;  // 48
 };
