@@ -6,7 +6,7 @@
 // unk50, unk58, unk68, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unkA0, unkA8, unkB0, unkB8, unkBC, unkC0, unkC4, unkC8, unkD0: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy)
 // unkA1: GUESS(low); ranges the copy constructor does not store member by member (copied as a block, built by a call, or left alone)
 // BSLookAtModifier::BSLookAtModifier (copy constructor): GUESS(low); not reconstructed here
-// BSLookAtModifier::Bone, index, unk10, unk20, unk24, unk28, unk2C, unk30, BSLookAtResetBone: GUESS(low); the 0x40-byte array element and the helper that copies its direction
+// BSLookAtModifier::Bone, index, unk10, unk20, unk24, unk28, unk2C, unk30, BSLookAtCopyBoneVector: GUESS(low); the 0x40-byte array element and a helper that copies one 16-byte member
 #pragma once
 
 #include "hkbModifier.h"
@@ -14,6 +14,7 @@
 #include "hkRefPtr.h"
 #include "hkVector4.h"
 #include <cstddef>
+#include <intrin.h>
 
 class BSLookAtModifier : public hkbModifier
 {
@@ -26,12 +27,12 @@ public:
     struct Bone
     {
         std::int16_t  index;  // 00
-        hkVector4     unk10;  // 10
+        __m128        unk10;  // 10
         std::uint32_t unk20;  // 20
         std::uint32_t unk24;  // 24
         std::uint32_t unk28;  // 28
         std::uint8_t  unk2C;  // 2C
-        hkVector4     unk30;  // 30
+        __m128        unk30;  // 30
     };
 
     std::uint8_t                 unk50;       // 50
@@ -55,7 +56,7 @@ public:
     std::uint32_t                unkC8;       // C8
     hkRefPtr<hkReferencedObject> unkD0;       // D0
 };
-void BSLookAtResetBone(BSLookAtModifier::Bone* a_bone);
+void BSLookAtCopyBoneVector(BSLookAtModifier::Bone* a_bone);
 
 static_assert(sizeof(BSLookAtModifier::Bone) == 0x40, "BSLookAtModifier::Bone size");
 static_assert(offsetof(BSLookAtModifier::Bone, unk10) == 0x10, "BSLookAtModifier::Bone::unk10 offset");

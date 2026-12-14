@@ -1,17 +1,17 @@
-# 0xbb9f20 BSLookAtModifier::Func10_140ADB930
+# 0xbb9f20 BSLookAtModifier::Func10
 
 <!-- tags: method/diagnostic, wall/register-schedule, construct/loop -->
 
-- Function: 0xbb9f20 BSLookAtModifier::Func10_140ADB930
+- Function: 0xbb9f20 BSLookAtModifier::Func10
 - Label: CRASHLOGGER_PDB(59818@2026.10.24)
 - Outcome: unsolved
 - Cause: register-allocation
-- Best score: 178 of 303 aligned bytes
+- Best score: 178 aligned bytes (not a match)
 - Attempts: 7
 
 ## What differed
 
-The body's control flow, call set, strings and field offsets matched; the first difference was the prologue and the saved-register roles. Retail keeps the error-stream argument in `rbp`, the bone index in `r14d`, and the eye-bone index in `esi`. The candidate used `r14` for the stream, `ebp` for the bone index, and spilled a different set of registers. The candidate was 305 bytes where the target is 303.
+The body's control flow, call set, strings and field offsets matched, but the candidate's register allocation differed from the target's.
 
 ## Spellings tried that did not help
 
