@@ -865,6 +865,31 @@ def pointer_targets(img, base):
         yield va - base
 
 
+def is_unreferenced(row, reloc_targets=(), referenced=()):
+    """True when a row has no .pdata entry, no direct caller or code reference targeting it, no
+    DIR64 relocated pointer targeting it, no measured class owner or non-placeholder name, and no
+    Address Library ID.
+
+    Most rows added by the byte heuristics (`island`, `adjacent`) fit this description; tagging them
+    lets the automatic contributor offer window skip unreferenced leaves without removing them from
+    the table or blocking on-demand claims."""
+    rva = row['rva']
+    if (row.get('eh') or {}).get('has_pdata'):
+        return False
+    if row.get('callers'):
+        return False
+    if rva in reloc_targets or rva in referenced:
+        return False
+    owner = row.get('owner') or {}
+    if isinstance(owner, dict) and owner.get('how') in MEASURED_OWNER:
+        return False
+    if row.get('ae_ids'):
+        return False
+    if any(n.get('how') != 'placeholder' for n in row.get('names') or ()):
+        return False
+    return True
+
+
 def write_function_bytes(path, rows):
     with open(path, 'w', newline='') as fh:
         w = csv.writer(fh, lineterminator='\n')
@@ -1184,6 +1209,7 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False, cand
     refs_iter = ep.iter_refs(ghidra_dir)
     pending = next(refs_iter, None)
     owned = defaultdict(list)
+    referenced = set()
     for rva in sorted(meta):
         m = meta[rva]
         grefs = []
@@ -1193,6 +1219,10 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False, cand
             grefs = pending[1]
         if not m['found']:
             continue
+        for ref in grefs:
+            target_rva = ref['target']
+            if target_rva != rva and target_rva in funcs:
+                referenced.add(target_rva)
         name = m['ghidra_name']
         group = group_of(rva)
         first = dis['first'].get(rva)
@@ -1364,11 +1394,14 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False, cand
     t = time.monotonic()
     text_rva, text = text_section(img)
     counts, gaps = reconcile(rows, {r: m['ranges'] for r, m in funcs.items()}, text_rva, text)
+    reloc_targets = set(pointer_targets(img, base))
     for r in rows:
         if not text_rva <= r['rva'] < text_rva + len(text):
             r['outside_text'] = True
+        if is_unreferenced(r, reloc_targets, referenced):
+            r['unreferenced'] = True
     if candidates:
-        found = candidate_starts(gaps, text_rva, text, img.pdata_begins, pointer_targets(img, base),
+        found = candidate_starts(gaps, text_rva, text, img.pdata_begins, reloc_targets,
                                  chained_begins(img))
         Path(candidates).parent.mkdir(parents=True, exist_ok=True)
         Path(candidates).write_text(''.join(f'{rva:#x} {source}\n' for rva, source in found))

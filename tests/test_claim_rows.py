@@ -57,6 +57,13 @@ class OnDemandSelectionTests(unittest.TestCase):
         got, refused = offers.select_on_demand(self.TABLE, {0x2400}, [], retained=[0x2000, 0x2400, 0x2300, 0x9999])
         self.assertEqual((got, refused), ([0x2000], {}))
 
+    def test_on_demand_refuses_outside_text_but_allows_unreferenced_claims(self):
+        table = {0x2000: dict(row(), outside_text=True), 0x2100: dict(row(), unreferenced=True)}
+        got, refused = offers.select_on_demand(table, set(), [0x2000, 0x2100])
+        self.assertEqual(got, [0x2100])
+        self.assertEqual(refused, {0x2000: 'outside-text'})
+        self.assertEqual(offers.select_on_demand(table, set(), [], retained=[0x2000, 0x2100]), ([0x2100], {}))
+
     def test_a_run_publishes_a_bounded_number(self):
         table = {0x2000 + 0x10 * i: row() for i in range(offers.ON_DEMAND_MAX + 30)}
         got, _ = offers.select_on_demand(table, set(), list(table))

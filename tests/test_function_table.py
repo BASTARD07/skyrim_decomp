@@ -367,6 +367,22 @@ class ReconciliationTests(unittest.TestCase):
                              ['rva,size,ghidra_size,kind,group,name',
                               '0x1010,9,8,ordinary,.text$mn,"A::B<int,int>"', '0x1000,4,4,thunk,,'])
 
+    def test_unreferenced_flags_only_rows_without_structural_or_naming_evidence(self):
+        bare = {'rva': 0x1000, 'eh': {'has_pdata': False}, 'callers': 0, 'owner': None, 'ae_ids': [], 'names': []}
+        self.assertTrue(bft.is_unreferenced(bare))
+        # Address-neighbourhood guess and placeholder names are not reference evidence.
+        self.assertTrue(bft.is_unreferenced(dict(bare, owner={'class': 'Foo', 'how': 'rtti-adjacent'},
+                                                 names=[{'how': 'placeholder'}])))
+        # Each independent evidence source clears the flag.
+        self.assertFalse(bft.is_unreferenced(dict(bare, eh={'has_pdata': True})))
+        self.assertFalse(bft.is_unreferenced(dict(bare, callers=1)))
+        self.assertFalse(bft.is_unreferenced(bare, reloc_targets={0x1000}))
+        self.assertFalse(bft.is_unreferenced(bare, referenced={0x1000}))
+        self.assertFalse(bft.is_unreferenced(dict(bare, owner={'class': 'Foo', 'how': 'vtable'})))
+        self.assertFalse(bft.is_unreferenced(dict(bare, owner={'class': 'Foo', 'how': 'community-id'})))
+        self.assertFalse(bft.is_unreferenced(dict(bare, ae_ids=[12345])))
+        self.assertFalse(bft.is_unreferenced(dict(bare, names=[{'how': 'name'}])))
+
 
 class ScopeTests(unittest.TestCase):
     def write(self, rows, created=()):

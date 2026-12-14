@@ -207,6 +207,16 @@ class WindowPolicyTests(Fixture):
         self.assertEqual(self.window(rows, known={0x10}, reserved={0x20}, keep={0x30}), [0x40, 0x50])
         self.assertEqual(self.window(rows, limit=2), [0x10, 0x20])
 
+    def test_window_skips_unreferenced_and_outside_text_rows(self):
+        rows = dict([meta(0x10, 8), meta(0x20, 12), meta(0x30, 16), meta(0x40, 20)])
+        rows[0x10]['unreferenced'] = True
+        rows[0x20]['outside_text'] = True
+        self.assertEqual(list(target_hash_offers.select_window(self.repo, rows, set())), [0x30, 0x40])
+        # A limit slice keeps scanning past gated rows instead of filling the slice with them.
+        self.assertEqual(list(target_hash_offers.select_window(self.repo, rows, set(), limit=1)), [0x30])
+        self.assertEqual(list(target_hash_offers.select_window(self.repo, rows, set(), rva_range=(0x10, 0x40))),
+                         [0x30])
+
     def test_a_slice_skips_reserved_rows_and_keeps_scanning_until_it_is_full(self):
         rows = [meta(r, 8 + r) for r in range(0x10, 0x100, 0x10)]
         reserved = {0x10, 0x20, 0x30, 0x40}

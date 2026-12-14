@@ -137,6 +137,12 @@ and neither byte heuristic takes a start that looks like a switch table.
 `--created <dir>/created-<n>.tsv` (once per pass, for every result file) so that its method text says how many of the
 counted functions `CreateFunctions.java` added.
 
+Rows with no `.pdata` entry, no direct caller or code reference, no DIR64 relocated pointer, no
+measured class owner or non-placeholder name, and no Address Library ID are tagged `unreferenced`
+in `functions.jsonl`. `tools/target_hash_offers.py` skips `unreferenced` and `outside_text` rows
+during automatic offer-window refills so unreferenced heuristic leaves do not displace referenced
+functions; `unreferenced` rows remain claimable on demand.
+
 ### plan: class units from the survey
 
 `plan` reads the latest `survey --named` output (no Ghidra run) and keeps a function when its v1

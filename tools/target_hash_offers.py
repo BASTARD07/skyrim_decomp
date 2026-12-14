@@ -162,8 +162,9 @@ def select_window(root, metadata, known, limit=None, reserved=(), siblings=None,
     layout still gets its entry when it is recorded, and the contributor gives `--class`. The class is kept on
     the row only when it has a layout to extend, a real unit or a generated CrashLogger PDB header
     (tools/unit_paths.py places a unit of it); that is the layout reason the row exists and ranks it first.
-    Locally unsupported functions and `reserved` ones (an internal worker's plan) never qualify, nor do those
-    already offered (`keep`).
+    Locally unsupported functions, rows outside `.text` (`outside_text`), unreferenced heuristic
+    leaves (`unreferenced`) and `reserved` ones (an internal worker's plan) never qualify, nor do
+    those already offered (`keep`).
 
     A chunk is an address range: `rva_range` is `(low, high)` and takes every qualifying function in
     `low <= rva < high`; `limit` takes the lowest-addressed `limit` qualifying ones. Neither depends on the
@@ -179,8 +180,9 @@ def select_window(root, metadata, known, limit=None, reserved=(), siblings=None,
         owner = fn.get('owner') or {}
         cls = owner.get('class') if isinstance(owner, dict) else None
         verdict = (fn.get('v2') or {}).get('verdict')
-        if (rva in skip or fn.get('kind') != 'ordinary' or not fn.get('size') or rva < low
-                or (high is not None and rva >= high) or verdict not in VERDICT_RANK):
+        if (rva in skip or fn.get('kind') != 'ordinary' or not fn.get('size')
+                or fn.get('outside_text') or fn.get('unreferenced')
+                or rva < low or (high is not None and rva >= high) or verdict not in VERDICT_RANK):
             continue
         if cls is not None and not contrib.PLAIN_NAME.fullmatch(f'{cls}::Function'):
             cls = None
@@ -234,6 +236,8 @@ def select_on_demand(metadata, known, extra, retained=()):
             refused[rva] = 'already-recorded'
         elif not fn or rva < MIN_RVA:
             refused[rva] = 'not-a-function-start'
+        elif fn.get('outside_text'):
+            refused[rva] = 'outside-text'
         elif fn.get('kind') not in ON_DEMAND_KINDS or not fn.get('size'):
             refused[rva] = 'not-an-ordinary-function'
         elif (fn.get('v2') or {}).get('verdict') not in VERDICT_RANK:
@@ -248,8 +252,8 @@ def select_on_demand(metadata, known, extra, retained=()):
     kept = set()
     for rva in retained:
         fn = metadata.get(rva)
-        if rva not in known and fn and fn.get('kind') in ON_DEMAND_KINDS and fn.get('size') \
-                and (fn.get('v2') or {}).get('verdict') in VERDICT_RANK:
+        if rva not in known and fn and not fn.get('outside_text') and fn.get('kind') in ON_DEMAND_KINDS \
+                and fn.get('size') and (fn.get('v2') or {}).get('verdict') in VERDICT_RANK:
             kept.add(rva)
     return sorted(set(fresh) | kept), refused
 
