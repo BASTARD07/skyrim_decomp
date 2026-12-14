@@ -1,0 +1,30 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Obj11ecab0, Obj11ecab0::Function11ecab0, a_arg1, Obj11ecab0::unk00, Obj11ecab0::unk02, Obj11ecab0::unk04, DataA11ecab0, DataA11ecab0::Vfunc00, DataA11ecab0::Vfunc01, DataA11ecab0::Vfunc02, DataA11ecab0::Vfunc03, DataA11ecab0::Vfunc04, DataA11ecab0::Vfunc05, DataA11ecab0::Vfunc06: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+#pragma once
+
+#include <cstdint>
+
+struct DataA11ecab0
+{
+    virtual void Vfunc00();  // 00
+    virtual void Vfunc01();  // 01
+    virtual void Vfunc02();  // 02
+    virtual void Vfunc03();  // 03
+    virtual void Vfunc04();  // 04
+    virtual void Vfunc05();  // 05
+    virtual void Vfunc06(std::uint32_t);  // 06
+
+};
+
+// A partial view of the class that owns the function.
+class Obj11ecab0
+{
+public:
+    void Function11ecab0(DataA11ecab0* a_arg1);
+
+    std::uint16_t unk00;  // 00
+    std::uint16_t unk02;  // 02
+    std::uint16_t unk04;  // 04
+};
