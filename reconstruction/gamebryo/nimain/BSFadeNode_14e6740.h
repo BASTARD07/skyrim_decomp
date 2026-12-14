@@ -62,4 +62,5 @@ public:
     std::uint8_t  gap154[0x4];
 };
 static_assert(sizeof(BSFadeNode) == 0x158, "fade node is 0x158 bytes");
+static_assert(offsetof(BSFadeNode, worldBound) == 0xE4, "world bound sits at 0xE4");
 static_assert(offsetof(BSFadeNode, scaleFlags109) == 0x109, "scale flags sit at 0x109");
