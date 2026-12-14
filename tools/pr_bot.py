@@ -6230,33 +6230,47 @@ class Bot:
         return ['--drafter', claim] if claim else []
 
     def land_with_records(self, pr, state, rvas, subject, body, checked_main=None):
-        """Squash the PR and write its records in one commit on main; False when the usual merge must be used.
+        """Squash the PR and write its records in one commit on main; return False if this did not land.
 
         GitHub's own squash can only carry the PR's tree, so a record written afterwards leaves main
         briefly holding units whose accepted records are stale (check.py is red for that window). Here the
         bot builds the same squash locally, applies the records on top of it and pushes one commit, then
         merges the PR head into main with `-s ours` (tree unchanged) so GitHub shows the PR as merged.
-        Nothing here is final until that push; every failure before it resets the scratch tree and returns
-        False, and the caller falls back to the plain squash plus the later record step.
+        If a record needs refreshing, a failed attempt must hold the PR for retry. When the contributor's
+        history cannot enter main, prove the records can be written on the scratch squash before letting
+        GitHub squash the final tree and the bot record it separately.
         """
+        # A PR can name an accepted function itself, so companions alone miss some stale records.
+        refresh = state.get('stale') or state.get('companions')
+
+        def fallback():
+            if refresh:
+                state.drop('done')
+                raise Stop('could not land refreshed acceptance records with the source, blocking merge for retry')
+            return False
+
         number, head = pr['number'], pr['headRefOid']
         records, review = state.get('records'), self.work / 'reviews' / f'pr{number}-{head[:12]}.txt'
         base = state.get('base_sha')
         if not records or not Path(records).is_dir() or not review.is_file() or not base:
-            return False
+            return fallback()
         live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
+        if live.get('headRefOid') != head or live.get('state') != 'OPEN':
+            return fallback()
         # The contributor's commits enter main's history with the merge, so they are vetted like a landed PR's.
-        if live.get('headRefOid') != head or live.get('state') != 'OPEN' or self.history_problem(base, head):
+        squash_only = self.history_problem(base, head)
+        if squash_only and not refresh:
             return False
         tree = self.tree
 
         def git(*args, check=True, pr_number=None):
             return self.run(['git', *args], cwd=tree, check=check, pr_number=pr_number)
 
-        def abandon():
+        def abandon(*, prepared=False):
             git('reset', '--quiet', '--hard', check=False)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
-            return False
+            return False if prepared else fallback()
+
         task_id = f'pr-bot-{number}-{head[:8]}'
         for _ in range(3):
             git('fetch', '--quiet', 'origin', 'main')
@@ -6276,8 +6290,7 @@ class Bot:
             todo = [r for r in rvas if r not in matched or not self.settled(build, r, task_id)]
             files = []
             if todo:
-                # The clean above removed the untracked unit symbol maps the records name; without them every
-                # function is refused, this path gives up and the plain merge leaves main red until a retry.
+                # The clean above removed the untracked unit symbol maps the records need.
                 self.rebind_unit_maps(number, head, todo)
                 argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review, '--task-id', task_id,
                         '--author', pr['author']['login'], '--records', records, '--root', tree,
@@ -6297,6 +6310,9 @@ class Bot:
                     return abandon()
             if files:
                 git('add', '--', *files)
+            if squash_only:
+                # Discard the rehearsal. Never push the contributor's history on this path.
+                return abandon(prepared=True)
             self.collect_cookbook_hits(number, records)
             if git('commit', '--quiet', '-m', f'{subject}\n\n{body}', check=False).returncode:
                 return abandon()

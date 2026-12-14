@@ -375,7 +375,10 @@ class AfterTheBotsMergeTests(unittest.TestCase):
         self.assertEqual((bot.seen('review'), bot.seen('record'), bot.seen('gh', 'pr', 'comment')), ([], [], []))
 
         bot.extra = {'reconstruction/a/B.cpp': [0x30]}
-        out = bot.process(dict(shared.PR, headRefOid='d' * 40, mergeable='UNKNOWN'))
+        # A merge commit takes the GitHub squash after a successful record rehearsal.
+        with mock.patch.object(bot, 'land_with_records', return_value=False) as land:
+            out = bot.process(dict(shared.PR, headRefOid='d' * 40, mergeable='UNKNOWN'))
+        self.assertEqual(land.call_args.args[2], [0x10, 0x20, 0x30])
         self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'matched', '0x30': 'matched'})
         self.assertEqual(bot.seen('record'), [['record', [0x10, 0x20, 0x30]]])
 

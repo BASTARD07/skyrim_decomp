@@ -1188,7 +1188,42 @@ class SquashWithRecordsTests(Replay):
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
         with mock.patch.object(pr_bot.Bot, 'rebind_unit_maps', lambda *a: None):
             log = self.w.poll(self.bot)
-        self.assertEqual(self.w.github.merges, [7], log)  # fell back to the plain squash: main would be stale
+        self.assertEqual(self.w.github.merges, [7], log)  # a new function can still take the plain squash
+
+    def test_a_named_accepted_function_waits_for_its_record_before_the_squash(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        self.w.stale = [0x1000]  # named in the PR, so not a companion
+        before = git(self.w.origin, 'rev-parse', 'main')
+        with mock.patch.object(pr_bot.Bot, 'rebind_unit_maps', lambda *a: None):
+            log = self.w.poll(self.bot)
+        self.assertEqual(self.w.github.merges, [], log)
+        self.assertIn('could not land refreshed acceptance records', log)
+        self.assertEqual(git(self.w.origin, 'rev-parse', 'main'), before)
+        state = self.w.state(self.bot, 7)
+        self.assertFalse(state.get('merged') or state.get('recorded') or state.get('done'))
+
+        log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        self.assertEqual(self.w.github.merges, [])
+        squash = git(self.w.origin, 'show', '--name-only', '--format=', 'main^1').split()
+        self.assertEqual(set(squash), {f'reports/{BUILD}/0x1000.json', f'reports/{BUILD}/0x1000.review.json',
+                                       unit_path(0x1000)})
+
+    def test_a_merge_commit_needs_a_successful_record_rehearsal_before_the_plain_squash(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)}, merge_commit=True)
+        self.w.stale = [0x1000]
+        before = git(self.w.origin, 'rev-parse', 'main')
+        with mock.patch.object(pr_bot.Bot, 'rebind_unit_maps', lambda *a: None):
+            log = self.w.poll(self.bot)
+        self.assertIn('could not land refreshed acceptance records', log)
+        self.assertEqual(self.w.github.merges, [])
+        self.assertEqual(git(self.w.origin, 'rev-parse', 'main'), before)
+
+        log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        self.assertEqual(self.w.github.merges, [7])
+        self.assertEqual(self.w.recorded, [['0x1000'], ['0x1000']])  # scratch, then main
+        self.assertIn(f'reports/{BUILD}/0x1000.json', self.w.main_files())
 
     def test_a_map_that_cannot_be_bound_again_stops_instead_of_taking_the_plain_squash(self):
         # The plain squash would leave every accepted record stale on main until a retry; a bind failure is
