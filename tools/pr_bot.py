@@ -6660,8 +6660,12 @@ def outside_first(prs, maintainers):
     The pool takes work in submission order, so a contributor's PR must not queue behind the owner's own
     long-running ones. GitHub lists newest first, and every tick refills the free slots from the front, so
     a newer owner PR that keeps coming back (a head waiting on CI, a new push) would starve an older one
-    for hours; the owner's PRs therefore run in number order.
+    for hours; the owner's PRs therefore run in number order. With SR_PR_ORDER=oldest the operator asks for
+    every PR in number order instead, outside and owner alike.
     """
+    if os.environ.get('SR_PR_ORDER', '').strip().lower() == 'oldest':
+        # Operator choice: every PR in number order, oldest first, so a backlog drains from the bottom.
+        return sorted(prs, key=lambda pr: pr['number'])
     return sorted(prs, key=lambda pr: (1, pr['number']) if is_maintainer(pr, maintainers) else (0, 0))
 
 
@@ -6903,6 +6907,11 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
             return 1
         return _poll(bot, interval, restart_after, workers, gh, sleep, rounds,
                      refill_every, await_housekeeping, restart_on, watcher, watch_every)
+
+
+def watch_main_held(env):
+    """True when the operator holds the bot on its pinned revision (SR_BOT_WATCH_MAIN=0): no origin/main watch."""
+    return env.get('SR_BOT_WATCH_MAIN', '').strip() == '0'
 
 
 def watch_main(watcher):
@@ -7319,7 +7328,13 @@ def main(argv=None):
         # The service wrapper that builds this command line lives in the operator's checkout and can be many
         # revisions older than the bot it starts, so the flag cannot be what turns the watch on: a bot with a
         # pin file and a source checkout watches origin/main on its own.
-        if a.restart_on and os.environ.get('SR_BOT_SRC') and not a.dry_run:
+        # An operator running a hand-deployed revision (one not yet on origin/main) sets SR_BOT_WATCH_MAIN=0 in the
+        # service's extra_env; otherwise the watch would pin the next origin/main and drop that revision.
+        held = watch_main_held(os.environ)
+        if held and a.restart_on and not a.dry_run:
+            print(f'{stamp()} poll: NOT watching origin/main for a new revision (SR_BOT_WATCH_MAIN=0); the pinned '
+                  'revision stays until the operator deploys another', flush=True)
+        elif a.restart_on and os.environ.get('SR_BOT_SRC') and not a.dry_run:
             watcher = pr_bot_deploy.MainWatcher(
                 bot.root, Path(os.environ['SR_BOT_SRC']), os.environ.get('SR_BOT_PYTHON') or sys.executable,
                 a.restart_on.resolve(), int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10')), log=print)

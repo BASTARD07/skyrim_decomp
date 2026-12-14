@@ -3,6 +3,7 @@
 Synthetic tables and trees only: no image, no game bytes.
 """
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -370,6 +371,17 @@ class OutsideFirstTests(unittest.TestCase):
         listed = [pr(582, 'first-maintainer'), pr(579, 'SECOND-MAINTAINER'), pr(574, 'aivv73'), pr(570, 'first-maintainer'),
                   pr(550, 'eclepso')]
         self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [574, 550, 570, 579, 582])
+
+
+    def test_oldest_order_puts_every_pr_in_number_order(self):
+        def pr(number, login):
+            return {'number': number, 'author': {'login': login}}
+        maintainers = frozenset({'first-maintainer'})
+        listed = [pr(582, 'first-maintainer'), pr(574, 'aivv73'), pr(570, 'first-maintainer'), pr(550, 'eclepso')]
+        with mock.patch.dict(os.environ, {'SR_PR_ORDER': 'oldest'}):
+            self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [550, 570, 574, 582])
+        with mock.patch.dict(os.environ, {'SR_PR_ORDER': ''}):
+            self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [574, 550, 570, 582])
 
 
 class RepublishRowsTests(unittest.TestCase):
