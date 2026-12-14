@@ -3,10 +3,11 @@
 A function is ready when every function it calls or tail-calls is already matched. Such a
 function compiles against real declarations of its callees, so a drafter needs no stand-in
 symbols for them. Calls through import thunks are left out of the callee sets, since an import
-stub is never matched. The functions that unblock the most callers per byte come first
-(`unlock_rank`, see `rank`); the rest are ordered by size bucket (small first) and, inside a
-bucket, by how many other unmatched functions call them (more first), so each match also moves
-callers toward ready. The queue is advisory: it never claims, locks or accepts anything.
+stub is never matched, and so are calls to the compiler-runtime helpers in `CRT_CALLEES`, which
+drafts bind by their runtime names and which are never drafted. The functions that unblock the
+most callers per byte come first (`unlock_rank`, see `rank`); the rest are ordered by size bucket
+(small first) and, inside a bucket, by how many other unmatched functions call them (more first),
+so each match also moves callers toward ready. The queue is advisory: it never claims, locks or accepts anything.
 
 Input is the private function table derived locally from the pinned image plus the public
 data/progress.json. Only RVAs, sizes and counts are written. Nothing here is evidence of a match.
@@ -29,6 +30,24 @@ BUCKETS = (16, 64, 256, 1024)
 UNLOCK_TOP = 500
 UNLOCK_MIN = 2.0
 UNLOCK_COST = 32
+# Compiler-runtime (CRT/vcruntime) functions linked into each build, {build id: {rva: runtime name}}.
+# The compiler emits calls to them (function-local statics, atexit registration of static
+# destructors, array new/delete with constructors or destructors, stack probes), so a draft binds
+# them by these names and never reconstructs them. Kept only where matched functions or unit symbol
+# maps on main already bind the RVA by that name; /GS helpers (__security_check_cookie,
+# __report_rangecheckfailure) are left out while no recipe compiles with /GS. Every RVA in
+# data/crt-bind-defaults.json for a build is listed here too.
+CRT_CALLEES = {
+    'sse-steam-1-7-104': {
+        0x15a7930: 'atexit',
+        0x15a7c7c: '_Init_thread_abort',
+        0x15a7cac: '_Init_thread_footer',
+        0x15a7d0c: '_Init_thread_header',
+        0x15a7e5c: '??_M@YAXPEAX_K1P6AX0@Z@Z',  # `eh vector destructor iterator'
+        0x15a7f70: '__chkstk',
+        0x15a7fc4: '??_L@YAXPEAX_K1P6AX0@Z2@Z',  # `eh vector constructor iterator'
+    },
+}
 
 
 def bucket(size):
@@ -42,12 +61,13 @@ def callee_set(row):
     return set(row.get('callees') or []) | set(row.get('tail_callees') or [])
 
 
-def rank(rows, matched):
+def rank(rows, matched, runtime=frozenset()):
     """Return (ready entries in order, counts) from function-table rows and the matched RVA set.
 
     Only ordinary functions the local classifier has not marked unsupported are queued; other
     kinds have their own generators. A callee that is not matched, whatever its kind, keeps its
-    caller out of the ready set, except an import thunk, which is never matched and is left out.
+    caller out of the ready set, except an import thunk or a compiler-runtime function (an RVA in
+    `runtime`), which is never matched and is left out. Runtime functions are not queued either.
 
     Each entry has `blocks` (unmatched callers), `unlocks` (callers whose last missing callee it
     is) and `unlock`, the sum over supported callers of 1 / (their missing callees). The
@@ -55,9 +75,11 @@ def rank(rows, matched):
     descending, come first and carry `unlock_rank` (1 is best); the rest follow in size-bucket order.
     """
     kinds = {r['rva']: r.get('kind') for r in rows}
-    open_rows = [r for r in rows if r.get('kind') == 'ordinary' and r['rva'] not in matched]
+    open_rows = [r for r in rows if r.get('kind') == 'ordinary' and r['rva'] not in matched
+                 and r['rva'] not in runtime]
     open_rva = {r['rva'] for r in open_rows}
-    pending = {r['rva']: {c for c in callee_set(r) - matched if c != r['rva'] and kinds.get(c) != 'import-thunk'}
+    pending = {r['rva']: {c for c in callee_set(r) - matched - runtime
+                          if c != r['rva'] and kinds.get(c) != 'import-thunk'}
                for r in open_rows}
     blocks, unlocks, share = {}, {}, {}
     for r in open_rows:
@@ -88,11 +110,12 @@ def rank(rows, matched):
 
 def build(rows, progress, limit=None):
     matched = {f['rva'] for f in progress['functions'] if f['status'] == 'matched'}
-    entries, counts = rank(rows, matched)
+    entries, counts = rank(rows, matched, frozenset(CRT_CALLEES.get(progress['target_build_id'], {})))
     listed = entries[:limit]
     return {'schema_version': SCHEMA, 'build_id': progress['target_build_id'],
             'progress_updated_at': progress.get('updated_at'),
             'derivation': 'local function table call graph against matched functions in data/progress.json; '
+                          'import thunks and listed compiler-runtime functions count as bound; '
                           'advisory ordering only, not evidence of a match',
             'order': 'unlock_rank first (unlock per size + 32 bytes, best first), then size bucket '
                      '(<16, <64, <256, <1024, larger), blocks descending, size, rva',

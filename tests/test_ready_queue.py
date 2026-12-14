@@ -52,6 +52,28 @@ class Ranking(unittest.TestCase):
         entries, _ = ready_queue.rank(rows, matched=set())
         self.assertEqual([e['rva'] for e in entries], [1])
 
+    def test_runtime_callees_are_bound_and_never_queued(self):
+        rows = [row(1, 8, callees=[60]), row(2, 8, tail=[60, 61]), row(60, 8), row(61, 8)]
+        entries, counts = ready_queue.rank(rows, matched=set(), runtime=frozenset({60}))
+        self.assertEqual({e['rva'] for e in entries}, {1, 61})
+        self.assertEqual(counts['unmatched_ordinary'], 3)
+        by = {e['rva']: e for e in entries}
+        self.assertEqual((by[61]['blocks'], by[61]['unlocks']), (1, 1))
+
+    def test_build_uses_the_runtime_list_of_its_own_build_only(self):
+        rows = [row(1, 8, callees=[0x15a7930]), row(0x15a7930, 23)]
+        for build, ready in (('sse-steam-1-7-104', ['0x1']), ('other', ['0x15a7930'])):
+            doc = ready_queue.build(rows, {'target_build_id': build, 'functions': []})
+            self.assertEqual([e['rva'] for e in doc['entries']], ready)
+
+    def test_runtime_list_covers_the_crt_bind_defaults(self):
+        defaults = json.loads((ROOT / 'data/crt-bind-defaults.json').read_text())
+        for build, table in defaults.items():
+            listed = ready_queue.CRT_CALLEES.get(build, {})
+            for name, value in table.items():
+                if not str(value).startswith('tls:'):
+                    self.assertEqual(listed.get(int(value, 16)), name)
+
     def test_unlock_splits_a_callers_credit_across_its_missing_callees_and_skips_unsupported(self):
         rows = [row(1, 8), row(2, 8), row(3, 8), row(10, 8, callees=[1]), row(11, 8, callees=[1, 2]),
                 row(12, 8, callees=[1, 2, 3]), row(13, 8, callees=[1], verdict='unsupported')]
