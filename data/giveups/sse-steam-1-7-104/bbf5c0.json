@@ -25,20 +25,6 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/bbf5c0/1"
       }
-    },
-    {
-      "category": "other",
-      "tried": [
-        "read the prior give-up notes, the listing and the packed-vector call sites"
-      ],
-      "still_differs": "No definition was submitted",
-      "suspected_cause": "The prior draft stopped at 84.4 percent on quaternion and shuffle scheduling",
-      "model": "DeepSeek V4.1 Flash 1214",
-      "harness": "sr",
-      "lane": "contributor",
-      "best_code": {
-        "kind": "none"
-      }
     }
   ]
 }

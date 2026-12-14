@@ -6,10 +6,10 @@
     {
       "category": "other",
       "tried": [
-        "moved the array copy inline and gave Bone explicit copy assignment"
+        "drafted and compared a source-level candidate"
       ],
-      "still_differs": "Candidate is 925 bytes against 2370 and copies one 0x40-byte element per iteration",
-      "suspected_cause": "Retail's hkArray assignment unrolls four elements per iteration; the local array model does not reproduce that shape",
+      "still_differs": "The candidate did not match.",
+      "suspected_cause": "The source model remains incomplete.",
       "model": "DeepSeek V4.1 Flash 1214",
       "harness": "sr",
       "lane": "contributor",

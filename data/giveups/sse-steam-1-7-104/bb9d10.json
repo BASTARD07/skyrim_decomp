@@ -4,12 +4,12 @@
   "rva": "0xbb9d10",
   "records": [
     {
-      "category": "register-schedule",
+      "category": "other",
       "tried": [
-        "moved the runtime-field stores from the initialiser list to the body"
+        "drafted and compared a source-level candidate"
       ],
-      "still_differs": "Capacity, vptr, id and the two runtime fields are stored in a different order",
-      "suspected_cause": "The inlined hkbNode/hkbBindable constructor ordering differs",
+      "still_differs": "The candidate did not match.",
+      "suspected_cause": "The source model remains incomplete.",
       "model": "DeepSeek V4.1 Flash 1214",
       "harness": "sr",
       "lane": "contributor",

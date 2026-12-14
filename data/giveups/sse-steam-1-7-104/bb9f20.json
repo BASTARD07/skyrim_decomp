@@ -4,12 +4,12 @@
   "rva": "0xbb9f20",
   "records": [
     {
-      "category": "register-schedule",
+      "category": "other",
       "tried": [
-        "kept the stream in a local, declared both loop indices up front, and changed the loop-condition order"
+        "drafted and compared a source-level candidate"
       ],
-      "still_differs": "The prologue and every stream/index register differ; candidate is 305 bytes against 303",
-      "suspected_cause": "Register allocation residue in a fully mapped validation loop",
+      "still_differs": "The candidate did not match.",
+      "suspected_cause": "The source model remains incomplete.",
       "model": "DeepSeek V4.1 Flash 1214",
       "harness": "sr",
       "lane": "contributor",

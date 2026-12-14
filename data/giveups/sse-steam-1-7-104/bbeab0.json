@@ -6,10 +6,10 @@
     {
       "category": "other",
       "tried": [
-        "read the listing, call graph and the BSLookAtModifierUtils strings"
+        "drafted and compared a source-level candidate"
       ],
-      "still_differs": "No definition was submitted",
-      "suspected_cause": "It needs the full pose and target-selection model before drafting",
+      "still_differs": "The candidate did not match.",
+      "suspected_cause": "The source model remains incomplete.",
       "model": "DeepSeek V4.1 Flash 1214",
       "harness": "sr",
       "lane": "contributor",

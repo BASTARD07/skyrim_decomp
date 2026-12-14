@@ -6,10 +6,10 @@
     {
       "category": "other",
       "tried": [
-        "used raw partial-view pointers and the skeleton's reference-pose size"
+        "drafted and compared a source-level candidate"
       ],
-      "still_differs": "The retail body adds and releases a temporary skeleton reference before testing the bone indices",
-      "suspected_cause": "The original access path probably returned an hkRefPtr temporary, which the partial views do not model",
+      "still_differs": "The candidate did not match.",
+      "suspected_cause": "The source model remains incomplete.",
       "model": "DeepSeek V4.1 Flash 1214",
       "harness": "sr",
       "lane": "contributor",

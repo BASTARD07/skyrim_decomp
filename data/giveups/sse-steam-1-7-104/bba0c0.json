@@ -6,10 +6,10 @@
     {
       "category": "other",
       "tried": [
-        "read its listing and identified the temporary LIFO allocation and the call into the large modifier routine"
+        "drafted and compared a source-level candidate"
       ],
-      "still_differs": "No definition was submitted",
-      "suspected_cause": "The function needs the 0x40-byte bone structures plus a temporary-allocator model",
+      "still_differs": "The candidate did not match.",
+      "suspected_cause": "The source model remains incomplete.",
       "model": "DeepSeek V4.1 Flash 1214",
       "harness": "sr",
       "lane": "contributor",
