@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "NiPSysTurbulenceFieldModifier_fbb270.h"
 
+// Not compared on its own: Functionfbb270 runs it in place, and the compiler emits the vftable here.
 NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier()
     : unk50(0)
 {
