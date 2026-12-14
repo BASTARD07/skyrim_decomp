@@ -724,7 +724,7 @@ def rejection_info(state):
     return cached if isinstance(cached, dict) else dict(reason=cached)
 
 
-def stale_bot_failure(state, code, leak_policy=None):
+def stale_bot_failure(state, code, leak_policy=None, *, is_newer=None):
     """True when a finished head was blocked by an older revision or scan policy.
 
     Such a head waited for a push forever, though the fix that made the failure wrong may have been deployed
@@ -733,19 +733,20 @@ def stale_bot_failure(state, code, leak_policy=None):
     """
     if not code or not state.get('done') or state.get('merged'):
         return False
+    newer = (lambda old: old != code) if is_newer is None else is_newer
     summary = state.get('summary') or {}
     decision = state.get('decision') or {}
     blocked = summary.get('blocked')
     if blocked == 'scan' or (blocked == 'leak' and decision.get('leak_source') == 'leakgrep'):
         scan = state.get('leakgrep')
-        return state.get('done_code') != code or (
+        return newer(state.get('done_code')) or (
             leak_policy is not None and (not isinstance(scan, dict) or scan.get('policy') != leak_policy))
-    if blocked == 'leak' or state.get('done_code') == code:
+    if blocked == 'leak' or not newer(state.get('done_code')):
         return False
     return summary.get('blocked') == 'record' or bool(BOT_SIDE_VERDICTS & set((summary.get('verdicts') or {}).values()))
 
 
-def settled(state, pr=None, code=None, leak_policy=None):
+def settled(state, pr=None, code=None, leak_policy=None, *, is_newer=None):
     """True when a head needs no further look from the poll.
 
     A head that ended blocked on `record` (the bot or its host could not write a record for an accepted
@@ -755,7 +756,7 @@ def settled(state, pr=None, code=None, leak_policy=None):
     """
     if not state.get('done'):
         return False
-    if conflict_cleared(state, pr) or stale_bot_failure(state, code, leak_policy):
+    if conflict_cleared(state, pr) or stale_bot_failure(state, code, leak_policy, is_newer=is_newer):
         return False
     return state.get('merged') or (state.get('summary') or {}).get('blocked') != 'record'
 
@@ -1552,17 +1553,91 @@ def wants_batching(functions, sizes):
     return sum(sizes[r] for r in functions) < BATCH_BYTES
 
 
-def sticky_body(sha, text, batch=False):
+BOT_STATE_RE = re.compile(r'\n?<!-- pr-state ([a-zA-Z0-9_.,=:/ -]+) -->')
+STICKY_HEADER_RE = re.compile(
+    r'\A\s*<!-- pr-bot(?: sha=[0-9a-f]{7,40})? -->\s*\n'
+    r'Bot status for head [0-9a-f]{7,40} \(this comment is updated in place on each push\)\.\s*\n\n'
+)
+
+
+def format_bot_state(meta):
+    """Machine-readable sticky footer so separate maintainer bots share settled/held status on GitHub."""
+    if not meta:
+        return ''
+    parts = []
+    for key, value in sorted(meta.items()):
+        if value is None or value == '':
+            continue
+        clean = re.sub(r'[^a-zA-Z0-9_.:/-]+', '-', str(value)).strip('-')
+        if clean:
+            parts.append(f'{key}={clean}')
+    return f'<!-- pr-state {" ".join(parts)} -->' if parts else ''
+
+
+def parse_bot_state(body):
+    """Parse the last `<!-- pr-state ... -->` tag from a sticky body, or {} when absent."""
+    matches = BOT_STATE_RE.findall(body or '')
+    if not matches:
+        return {}
+    out = {}
+    for token in matches[-1].split():
+        if '=' in token:
+            key, value = token.split('=', 1)
+            out[key] = value
+    return out
+
+
+def visible_sticky(body):
+    """The human-visible sticky body without trailing claim-activity or peer-sync HTML tags."""
+    text = pr_claims.ACTIVITY.sub('', body or '')
+    text = BOT_STATE_RE.sub('', text)
+    return text.strip()
+
+
+def sticky_text(body):
+    """The body text after the sticky header, without claim-activity, lapse or peer-sync footers."""
+    text = visible_sticky(body)
+    suffix = '\n\n' + pr_claims.LAPSED_COMMENT
+    if text.endswith(suffix):
+        text = text[:-len(suffix)]
+    return STICKY_HEADER_RE.sub('', text).strip()
+
+
+def decision_meta(head, decision, code_sha=None, leak_policy=None):
+    """Peer-coordination metadata describing a finished decision for `head`."""
+    if decision.get('merge'):
+        meta = dict(head=head, kind='merged')
+    else:
+        blocked = decision.get('blocked')
+        if blocked == 'record':
+            meta = dict(head=head, kind='record-retry')
+        else:
+            is_scan = blocked == 'scan' or (blocked == 'leak' and decision.get('leak_source') == 'leakgrep')
+            is_bot_side = is_scan or bool(BOT_SIDE_VERDICTS & set((decision.get('verdicts') or {}).values()))
+            meta = dict(head=head, kind=('tooling' if blocked == 'tooling' else 'settled'),
+                        retry='1' if is_bot_side else '0')
+            if blocked:
+                meta['blocked'] = blocked
+            if is_scan and leak_policy:
+                meta['policy'] = leak_policy
+    if code_sha and code_sha != 'unknown':
+        meta['code'] = code_sha
+    return meta
+
+
+def sticky_body(sha, text, batch=False, *, meta=None):
     """The whole bot comment: current head and outcome only, since earlier heads no longer matter."""
     lines = [STICKY, f'Bot status for head {sha[:8]} (this comment is updated in place on each push).', '', text]
     if batch:
         lines += ['', BATCH_LINE]
     body = '\n'.join(lines)
-    if len(body) > GITHUB_COMMENT_LIMIT:
+    tag = format_bot_state(meta) if meta else ''
+    limit = GITHUB_COMMENT_LIMIT - (len(tag) + 1 if tag else 0)
+    if len(body) > limit:
         # The sticky marker stays at the top; only the tail is dropped, never a half-line of it.
         notice = '\n\n(comment cut at the GitHub size limit; the checks ran in full)'
-        body = body[:GITHUB_COMMENT_LIMIT - len(notice)].rsplit('\n', 1)[0] + notice
-    return body
+        body = body[:limit - len(notice)].rsplit('\n', 1)[0] + notice
+    return f'{body}\n{tag}' if tag else body
 
 
 def self_review_hold_text(number, status, notice=None):
@@ -1688,7 +1763,7 @@ def int_keyed_decision(decision):
     return out
 
 
-def finish_sticky(head, state, decision, comment=None, leak_codes=()):
+def finish_sticky(head, state, decision, comment=None, leak_codes=(), *, code_sha=None, leak_policy=None):
     """(body, create) for `_finish` and post-merge comment retry, restoring integer RVA keys."""
     fixed = int_keyed_decision(decision)
     verdicts = fixed.get('verdicts') or {}
@@ -1703,7 +1778,8 @@ def finish_sticky(head, state, decision, comment=None, leak_codes=()):
     if notice := state.get('self_review_notice'):
         text = f'{text}\n\n{notice}'
         create = True
-    return sticky_body(head, text, state.get('batch')), create
+    meta = decision_meta(head, fixed, code_sha, leak_policy) if code_sha is not None else None
+    return sticky_body(head, text, state.get('batch'), meta=meta), create
 
 
 def comment_body(sha, decision, leak_codes=()):
@@ -2424,6 +2500,7 @@ class Bot:
         # The bot's own tools, which may live apart from the checkout that holds .local and the git history.
         self.tools = Path(__file__).resolve().parent
         self.code_sha_cache = self.config.get('code_sha')
+        self._code_newer_cache = {}
         self.blocked_writes = []  # what a dry run refused to do, for its report
         # Shared by every slot of a pool (see for_slot): git in the shared checkout races on ref locks,
         # headless Ghidra takes an exclusive project lock, and every push to main must be one at a time.
@@ -2528,6 +2605,34 @@ class Bot:
                 self.code_sha_cache = ''
             self.code_sha_cache = self.code_sha_cache or 'unknown'
         return self.code_sha_cache
+
+    def code_is_newer(self, old_sha):
+        """True when this bot's code revision is strictly newer than `old_sha` (or `old_sha` is missing/unknown).
+
+        Uses git ancestry in `self.tools` when `self.code_sha` is a real commit so an older bot instance never
+        treats a newer peer's revision as stale and overwrites it.
+        """
+        cur = self.code_sha
+        if not cur or cur == 'unknown':
+            return False
+        if not old_sha or old_sha == 'unknown':
+            return True
+        if cur == old_sha or cur.startswith(old_sha) or old_sha.startswith(cur):
+            return False
+        key = (old_sha, cur)
+        if key not in self._code_newer_cache:
+            if not (re.fullmatch(r'[0-9a-f]{7,40}', old_sha) and re.fullmatch(r'[0-9a-f]{7,40}', cur)):
+                newer = True
+            else:
+                have_cur = self.run(['git', '-C', str(self.tools), 'cat-file', '-e', f'{cur}^{{commit}}'],
+                                    check=False).returncode == 0
+                if not have_cur:
+                    newer = True
+                else:
+                    newer = self.run(['git', '-C', str(self.tools), 'merge-base', '--is-ancestor', old_sha, cur],
+                                     check=False).returncode == 0
+            self._code_newer_cache[key] = newer
+        return self._code_newer_cache[key]
 
     def progress_of(self, tag):
         return getattr(self, 'progress_by_tag', {}).get(tag)
@@ -2937,7 +3042,9 @@ class Bot:
         summary = dict(pr=number, head=head, blocked='self-review', self_review=status, merge=False, verdicts={})
         if not self.dry_run:
             text = self_review_hold_text(number, status, state.get('self_review_notice'))
-            self.say(number, sticky_body(head, text))
+            meta = dict(head=head, kind='self-review', status=status,
+                        code=(self.code_sha if self.code_sha != 'unknown' else None))
+            self.say(number, sticky_body(head, text, meta=meta))
             # Recorded only once the comment is out: a hold with no comment behind it would otherwise look told.
             state.set('self_review_said', text)
         state.set('summary', summary)
@@ -3064,9 +3171,109 @@ class Bot:
         if lapsed and pr_claims.LAPSED_COMMENT not in body:
             body += '\n\n' + pr_claims.LAPSED_COMMENT
         body += f'\n<!-- pr-claim activity={time.time_ns()} -->'
-        self.write_sticky(number, comments, body, create=True)
+        self.write_sticky(number, comments, body, create=True, keep_peer=False)
 
-    def write_sticky(self, number, comments, body, create):
+    def peer_sticky_current(self, existing_body, new_body):
+        """True when another maintainer's live sticky does not need replacing for a newer state tag."""
+        cur = parse_bot_state(existing_body)
+        new = parse_bot_state(new_body)
+        if not new or not cur or cur == new:
+            return True
+        for field in ('head', 'kind', 'status', 'retry', 'policy', 'conflict_logic', 'blocked', 'reason'):
+            if cur.get(field) != new.get(field):
+                return False
+        return not self.code_is_newer(cur.get('code'))
+
+    def adopt_peer_sticky(self, pr, state):
+        """Adopt another maintainer bot's live sticky for `pr`'s current head when it already settled or held it.
+
+        Returns True when local state was updated so this bot skips claiming and re-running the PR.
+        """
+        if self.dry_run:
+            return False
+        number, head = pr['number'], pr['headRefOid']
+        comments = self.bot_comments(number)
+        if not comments:
+            return False
+        last = comments[-1]
+        who = (last.get('login') or '').casefold()
+        if not who or who == self.login:
+            return False
+        meta = parse_bot_state(last.get('body'))
+        if not meta or meta.get('head') != head:
+            return False
+        kind = meta.get('kind')
+        peer_code = meta.get('code') or ''
+        if kind == 'self-review':
+            status = meta.get('status') or 'missing'
+            text = sticky_text(last.get('body'))
+            if not text:
+                return False
+            state.set('summary', dict(pr=number, head=head, blocked='self-review', self_review=status,
+                                      merge=False, verdicts={}))
+            state.set('self_review_said', text)
+            print(f'{stamp()} pr {number}: adopting self-review hold ({status}) from {who} for head {head[:8]}',
+                  flush=True)
+            return True
+        if kind == 'conflict':
+            if pr.get('mergeable') != 'CONFLICTING':
+                return False
+            try:
+                peer_logic = int(meta.get('conflict_logic', '0'))
+            except ValueError:
+                peer_logic = 0
+            if peer_logic < CONFLICT_LOGIC:
+                return False
+            state.set('summary', dict(pr=number, head=head, blocked='conflict', merge=False, verdicts={}))
+            state.set('commented', True)
+            state.set('conflict_logic', peer_logic)
+            state.set('done_code', peer_code or self.code_sha)
+            state.set('done', True)
+            print(f'{stamp()} pr {number}: adopting conflict hold from {who} for head {head[:8]}', flush=True)
+            return True
+        if kind == 'rejected':
+            if self.code_is_newer(peer_code):
+                return False
+            reason = meta.get('reason') or 'rejected'
+            state.set('rejected', dict(reason=reason, code=peer_code or self.code_sha))
+            text = sticky_text(last.get('body'))
+            if text:
+                state.set('rejection', text)
+            print(f'{stamp()} pr {number}: adopting rejection ({reason}) from {who} for head {head[:8]}', flush=True)
+            return True
+        if kind == 'bot-error':
+            if self.code_is_newer(peer_code):
+                return False
+            state.set('bot_error', dict(signature='peer', count=BREAKER_THRESHOLD, code=peer_code or self.code_sha))
+            state.set('blocked', 'bot-error')
+            print(f'{stamp()} pr {number}: adopting bot-error block from {who} for head {head[:8]}', flush=True)
+            return True
+        if kind in ('tooling', 'settled', 'merged'):
+            retry = meta.get('retry') == '1'
+            blocked = meta.get('blocked') or ('tooling' if kind == 'tooling' else None)
+            peer_policy = meta.get('policy')
+            if retry:
+                if peer_policy and self.leak_policy and peer_policy != self.leak_policy:
+                    return False
+                if self.code_is_newer(peer_code):
+                    return False
+            verdicts = {'0x0': 'fail:host2'} if (retry and blocked not in ('scan', 'leak')) else {}
+            if kind == 'merged':
+                state.set('merged', True)
+            if blocked == 'scan' or (blocked == 'leak' and peer_policy):
+                state.set('decision', dict(blocked=blocked, leak_source='leakgrep', merge=False, verdicts={}))
+                if peer_policy:
+                    state.set('leakgrep', dict(policy=peer_policy))
+            state.set('summary', dict(pr=number, head=head, blocked=blocked, merge=(kind == 'merged'),
+                                      verdicts=verdicts))
+            state.set('commented', True)
+            state.set('done_code', peer_code or self.code_sha)
+            state.set('done', True)
+            print(f'{stamp()} pr {number}: adopting {kind} status from {who} for head {head[:8]}', flush=True)
+            return True
+        return False
+
+    def write_sticky(self, number, comments, body, create, *, keep_peer=True):
         current = comments[-1] if comments else None
         edited = False
         if current and (current.get('login') or '').casefold() == self.login:
@@ -3074,6 +3281,10 @@ class Bot:
                 self.run(['gh', 'api', '-X', 'PATCH', f'repos/{REPOSITORY}/issues/comments/{current["id"]}',
                           '-f', f'body={body}'], pr_number=number)
                 edited = True
+            obsolete = comments[:-1]
+        elif (current and keep_peer and visible_sticky(current.get('body')) == visible_sticky(body)
+              and self.peer_sticky_current(current.get('body'), body)):
+            # Another maintainer's live sticky already carries this exact status: do not duplicate or hide it.
             obsolete = comments[:-1]
         elif current or create:
             self.run(['gh', 'pr', 'comment', str(number), '-R', REPOSITORY, '--body', body], pr_number=number)
@@ -4325,7 +4536,8 @@ class Bot:
     def warm(self, pr):
         """Start the hash run for a head that will need one, so a queue of PRs waits in parallel, not in turn."""
         number, head = pr['number'], pr['headRefOid']
-        if (settled(State(self.work / 'state', number, head), pr, self.code_sha, self.leak_policy)
+        if (settled(State(self.work / 'state', number, head), pr, self.code_sha, self.leak_policy,
+                    is_newer=self.code_is_newer)
                 or pr.get('mergeable') == 'CONFLICTING'):
             return
         if self.latest_hash_run(head):
@@ -4549,7 +4761,7 @@ class Bot:
         except Rejected as exc:
             if not self.dry_run:
                 if exc.text:
-                    self.tell_rejection(pr, exc.text)
+                    self.tell_rejection(pr, exc.text, reason=str(exc))
                 state = State(self.work / 'state', pr['number'], pr['headRefOid'])
                 state.set('rejected', dict(reason=str(exc), code=self.code_sha))
             raise
@@ -4565,7 +4777,7 @@ class Bot:
         if self.dry_run:
             return False
         state = State(self.work / 'state', pr['number'], pr['headRefOid'])
-        return state.get('blocked') == 'bot-error' and (state.get('bot_error') or {}).get('code') == self.code_sha
+        return state.get('blocked') == 'bot-error' and not self.code_is_newer((state.get('bot_error') or {}).get('code'))
 
     def count_error(self, pr, state, exc):
         """Count one more occurrence of this error on the head; True when the breaker has just opened."""
@@ -4582,17 +4794,19 @@ class Bot:
         print(f'{stamp()} pr {pr["number"]}: BLOCKED bot-error head {pr["headRefOid"][:8]} after {count} identical '
               f'errors, no more retries until a new head or a deploy: {signature}', file=sys.stderr, flush=True)
         try:
-            self.say(pr['number'], sticky_body(pr['headRefOid'], BOT_ERROR_COMMENT))
+            meta = dict(head=pr['headRefOid'], kind='bot-error',
+                        code=(self.code_sha if self.code_sha != 'unknown' else None))
+            self.say(pr['number'], sticky_body(pr['headRefOid'], BOT_ERROR_COMMENT, meta=meta))
         except (Stop, subprocess.SubprocessError, OSError):
             pass  # the block stands; the comment is only a courtesy
         return True
 
     def already_rejected(self, pr):
-        """True when the running revision already rejected this head."""
+        """True when this revision (or a newer peer revision) already rejected this head."""
         if self.dry_run:
             return False
         cached = rejection_info(State(self.work / 'state', pr['number'], pr['headRefOid']))
-        return bool(cached['reason']) and cached.get('code') == self.code_sha
+        return bool(cached['reason']) and not self.code_is_newer(cached.get('code'))
 
     def attempt(self, pr, now=None):
         """`process` under the per-PR lock and the head's failure ledger; None when the PR is not due.
@@ -4621,7 +4835,9 @@ class Bot:
                                         now if now is not None else time.time())
                 if (isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not record['posted']
                         and not self.dry_run):
-                    self.say(number, sticky_body(head, HOST_FAILURE_COMMENT))
+                    meta = dict(head=head, kind='host-failure',
+                                code=(self.code_sha if self.code_sha != 'unknown' else None))
+                    self.say(number, sticky_body(head, HOST_FAILURE_COMMENT, meta=meta))
                     record['posted'] = True
                 state.set('failure', record)
                 if not isinstance(exc, (HostFailure, Waiting)) and self.count_error(pr, state, exc):
@@ -4639,13 +4855,15 @@ class Bot:
             state.drop('blocked')
             return result
 
-    def tell_rejection(self, pr, text):
+    def tell_rejection(self, pr, text, reason=None):
         """Show the contributor why the PR is stuck, in the sticky comment; once per head and wording."""
         number, head = pr['number'], pr['headRefOid']
         state = State(self.work / 'state', number, head)
         if state.get('rejection') == text:
             return
-        self.say(number, sticky_body(head, text))
+        meta = dict(head=head, kind='rejected', reason=reason,
+                    code=(self.code_sha if self.code_sha != 'unknown' else None))
+        self.say(number, sticky_body(head, text, meta=meta))
         state.set('rejection', text)
 
     def _process(self, pr, base=None):
@@ -4653,15 +4871,15 @@ class Bot:
         directory = self.work / ('dry' if self.dry_run else 'state')
         state = State(directory, number, head)
         leak_policy = self.leak_policy
-        if settled(state, pr, self.code_sha, leak_policy):
+        if settled(state, pr, self.code_sha, leak_policy, is_newer=self.code_is_newer):
             return state.data
         self.progress_by_tag[f'{number}-{head[:8]}'] = Progress(directory, number, head)
         rejected = rejection_info(state)
-        if rejected['reason'] and rejected.get('code') != self.code_sha:
+        if rejected['reason'] and self.code_is_newer(rejected.get('code')):
             if stage := REJECTED_STAGE.get(rejected['reason']):
                 state.drop(stage)
             state.drop('rejected')
-        if stale_bot_failure(state, self.code_sha, leak_policy):
+        if stale_bot_failure(state, self.code_sha, leak_policy, is_newer=self.code_is_newer):
             # Retry under the deployed code; the stored review stays, so nothing paid is repeated.
             for key in RETRY_DROPS:
                 state.drop(key)
@@ -5141,7 +5359,8 @@ class Bot:
                 return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = 'Merged: contributor notes added.' if decision['merge'] else notes_comment(decision)
-            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5242,7 +5461,8 @@ class Bot:
         if not state.get('commented'):
             text = 'Merged: findings added.' if decision['merge'] else findings_comment(decision)
             text += '\n\nA red `scope` check is expected for findings PRs.'
-            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5352,7 +5572,8 @@ class Bot:
         if not state.get('commented'):
             text = ('Merged: unit files deleted. No function was matched by this change.' if decision['merge']
                     else deletion_comment(decision))
-            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5531,7 +5752,8 @@ class Bot:
         if not state.get('commented'):
             merged_text = 'Merged: include respelling.' if lane == 'include' else 'Merged: comment-only change.'
             text = merged_text if decision['merge'] else carried_comment(decision)
-            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5578,7 +5800,8 @@ class Bot:
                 return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = ('Merged: the carried records verified.' if decision['merge'] else carried_comment(decision))
-            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5662,7 +5885,8 @@ class Bot:
                 text = f'Merged: {count} mapped entries added. No function was matched by this change.'
             else:
                 text = mapping_comment(decision)
-            self.post_final_comment(state, number, sticky_body(head, text), create=not decision['merge'])
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -6125,7 +6349,8 @@ class Bot:
             if refused:
                 return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
-            body, create = finish_sticky(head, state, decision, comment, leak_codes)
+            body, create = finish_sticky(head, state, decision, comment, leak_codes,
+                                         code_sha=self.code_sha, leak_policy=self.leak_policy)
             self.post_final_comment(state, number, body, create)
         self.drop_probe(number)
         if decision['blocked'] == 'record' and not state.get('merged'):
@@ -6162,7 +6387,7 @@ class Bot:
         named = [c['body'] for c in self.bot_comments(number) if f'Bot status for head {head[:8]} ' in c['body']]
         self.notice_audited.add((number, head))
         if blocked == 'conflict':
-            repair = not named or state.get('conflict_logic') != CONFLICT_LOGIC
+            repair = not named or (state.get('conflict_logic') or 0) < CONFLICT_LOGIC
             for key in ('done', 'commented', 'summary', 'conflict_logic') if repair else ():
                 state.drop(key)
         else:
@@ -6194,7 +6419,9 @@ class Bot:
             # An older comment would keep telling the author to merge; a PR with none gets no new one.
             self.say(pr['number'], sticky_body(pr['headRefOid'], MAIN_MERGED_COMMENT), create=False)
         else:
-            self.say(pr['number'], sticky_body(pr['headRefOid'], conflict_text(self.conflict_files(pr))))
+            meta = dict(head=pr['headRefOid'], kind='conflict', conflict_logic=CONFLICT_LOGIC,
+                        code=(self.code_sha if self.code_sha != 'unknown' else None))
+            self.say(pr['number'], sticky_body(pr['headRefOid'], conflict_text(self.conflict_files(pr)), meta=meta))
         state.set('summary', summary)
         state.set('commented', True)
         state.set('conflict_logic', CONFLICT_LOGIC)
@@ -6913,7 +7140,9 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh):
         if number in inflight or not any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or []):
             continue
         state = State(directory, number, pr['headRefOid'])
-        if state.get('merged') or not (settled(state, pr, bot.code_sha, leak_policy) or bot.already_rejected(pr)):
+        is_newer = getattr(bot, 'code_is_newer', None)
+        if state.get('merged') or not (settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
+                                       or bot.already_rejected(pr)):
             continue
         try:
             if bot.pr_claims.release(number, missing_ok=True):
@@ -7116,7 +7345,9 @@ def recheck_self_review(slots, gh, pr):
             gh.succeeded()
             print(f'{stamp()} pr {pr["number"]}: self-review ready; queued for review', flush=True)
             return
-        if state.get('self_review_said') == self_review_hold_text(pr['number'], verdict, notice):
+        expected = self_review_hold_text(pr['number'], verdict, notice)
+        if state.get('self_review_said') == expected or (
+                not slot.dry_run and slot.adopt_peer_sticky(pr, state) and state.get('self_review_said') == expected):
             if pr.get('updatedAt') and not slot.dry_run:
                 state.set('recheck_seen', dict(updated=pr['updatedAt'], at=time.time()))
             gh.succeeded()
@@ -7513,7 +7744,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             break
                     ledger = state.get('failure') or {}
                     # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
-                    if (pr['number'] in inflight or settled(state, pr, bot.code_sha, leak_policy)
+                    is_newer = getattr(bot, 'code_is_newer', None)
+                    if (pr['number'] in inflight or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
                             or ledger.get('next', 0) > now
                             or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
                         continue
@@ -7545,6 +7777,13 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                           flush=True)
                     continue
                 try:
+                    other_assignee = any(
+                        pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
+                        for who in pr.get('assignees') or []
+                    )
+                    if (not bot.dry_run and not holds_claim(bot, pr) and not other_assignee
+                            and bot.adopt_peer_sticky(pr, state)):
+                        continue
                     acquired = bot.pr_claims.take(number) if bot.pr_claims is not None else None
                     inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
                 except pr_claims.ClaimLimit as exc:

@@ -135,6 +135,12 @@ A PR the bot has finished with and that waits on its author (a conflict, a faile
 finding, a missing self-review) gives its claim back, so the claim cap only counts PRs that need the bot; the log
 says `released N claim(s) on PRs waiting for their author`. The author's next push claims it again.
 
+Each bot sticky comment also carries a `<!-- pr-state ... -->` footer naming the head, outcome kind and bot
+revision. Before claiming an unassigned PR whose head is new to its local state, a running bot checks the live
+sticky from peer maintainer bots and adopts an already-settled or held status instead of claiming, re-running or
+replacing the comment. An older bot revision never overwrites a newer peer's sticky, and `write_sticky` leaves an
+identical peer sticky in place instead of posting a duplicate and minimizing the previous one.
+
 The bot also logs `gh calls in N min: ...` every ten minutes: GitHub calls by kind, per tick, and failures by
 cause. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
