@@ -94,6 +94,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Direct typed guard restored as the best source: 58 bytes with 54 of 62 aligned",
+        "Volatile message type field: 60 bytes with the same aligned score",
+        "Local type passed as an additional virtual-call argument: 64 bytes and a lower aligned score"
+      ],
+      "still_differs": "The target loads the message type into a scratch register before comparing; the best source folds the comparison into a memory operand",
+      "suspected_cause": "An unreproduced wrapper or inlining context keeps the type live without turning it into a constant call argument",
+      "best_similarity": 87.1,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/116ede0.cpp"
+      }
     }
   ]
 }
