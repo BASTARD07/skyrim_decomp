@@ -82,6 +82,7 @@ class AgyBackendTests(unittest.TestCase):
         payload = json.loads(kw['input'].decode('utf-8'))
         self.assertEqual(payload, {'event': 'user', 'message': {'content': 'review prompt'}})
         self.assertEqual(kw['cwd'], self.dir)
+        self.assertTrue(kw['own_group'])
 
     def test_agy_backend_passes_effort_for_untiered_model_slugs(self):
         bot = self.make_bot(review_backend='agy', review_model='gemini-3-flash')

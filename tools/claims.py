@@ -27,6 +27,7 @@ MANAGED = '<!-- skyrim-project-claim -->'
 BODY_LIMIT = 60000
 TTL = 600
 CLAIM_LAPSE = timedelta(hours=24)
+GIT_TIMEOUT = 300
 RENEWAL = 'skyrim-claim-renewal-v1'
 DONE_COMMENT = 'All claimed functions are matched; closing.'
 LAPSED_COMMENT = ('Claim lapsed after 24 hours without activity, per the claims policy. '
@@ -159,7 +160,11 @@ def load_json(path, default=None):
 
 
 def git_json(root, ref='HEAD'):
-    p = subprocess.run(['git', 'show', f'{ref}:data/progress.json'], cwd=root, capture_output=True, text=True)
+    try:
+        p = subprocess.run(['git', 'show', f'{ref}:data/progress.json'], cwd=root, capture_output=True, text=True,
+                           timeout=GIT_TIMEOUT)
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError(f'git timed out reading tracked inventory at {ref}') from exc
     if p.returncode:
         raise ValueError(f'cannot read tracked inventory at {ref}')
     return json.loads(p.stdout)
@@ -212,6 +217,10 @@ def activity(api, repo, raw):
     raise RuntimeError('claim timeline pagination limit reached')
 
 
+def gh_timeout(args):
+    return 120 if '--paginate' in args else 60
+
+
 class GitHub:
     def __init__(self, root=ROOT, runner=None):
         self.root, self.runner = Path(root), runner or subprocess.run
@@ -224,7 +233,11 @@ class GitHub:
                 raise ValueError('refusing issue body at or above 60,000 characters')
             cmd += ['--body-file', '-']
         for attempt in range(2):
-            p = self.runner(cmd, cwd=self.root, input=body, capture_output=True, text=True)
+            try:
+                p = self.runner(cmd, cwd=self.root, input=body, capture_output=True, text=True,
+                                timeout=gh_timeout(cmd))
+            except subprocess.TimeoutExpired as exc:
+                raise RuntimeError('gh command timed out: ' + ' '.join(map(str, args[:2]))) from exc
             if p.returncode == 0:
                 return p.stdout.strip()
             if attempt == 0 and 'rate limit' in p.stderr.lower():

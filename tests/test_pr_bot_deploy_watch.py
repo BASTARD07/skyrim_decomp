@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+import pr_bot  # noqa: E402
 import pr_bot_deploy  # noqa: E402
 import pr_bot_service as service  # noqa: E402
 
@@ -33,7 +34,7 @@ class WatcherTests(unittest.TestCase):
         git(self.dir, 'clone', '-q', str(self.origin), str(self.source))
         self.pin = self.dir / 'approved-revision'
         self.pin.write_text(self.first + '\n')
-        self.deployed, self.logged = [], []
+        self.deployed, self.logged, self.timeouts = [], [], []
 
     def commit(self, name, relpath=None):
         target = self.origin / (relpath or name)
@@ -43,14 +44,15 @@ class WatcherTests(unittest.TestCase):
         git(self.origin, 'commit', '-q', '-m', name)
         return git(self.origin, 'rev-parse', 'HEAD')
 
-    def watcher(self, fail=False):
-        def deploy(revision, root, source, python, pin, sample_limit):
+    def watcher(self, fail=False, **options):
+        def deploy(revision, root, source, python, pin, sample_limit, dry_run_timeout):
             self.deployed.append(revision)
+            self.timeouts.append(dry_run_timeout)
             if fail:
                 raise ValueError('dry run failed; candidate was not deployed')
             pr_bot_deploy.write_pin(pin, revision)
         return pr_bot_deploy.MainWatcher(self.dir, self.source, sys.executable, self.pin, 10, deploy_fn=deploy,
-                                         log=lambda *a, **k: self.logged.append(a[0]))
+                                         log=lambda *a, **k: self.logged.append(a[0]), **options)
 
     def test_an_unchanged_origin_costs_no_replay(self):
         watcher = self.watcher()
@@ -66,6 +68,31 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual(self.deployed, [second])
         self.assertIn(second[:10], self.logged[0])
 
+    def test_the_replay_gets_the_watchers_time_limit(self):
+        for options, expected in (({}, pr_bot_deploy.DRY_RUN_TIMEOUT), ({'dry_run_timeout': 7200}, 7200)):
+            with self.subTest(options=options):
+                watcher = self.watcher(**options)
+                self.commit(f'next-{expected}')
+                self.assertEqual(watcher.check(), 'pinned')
+                self.assertEqual(self.timeouts[-1], expected)
+
+    def test_the_replay_time_limit_comes_from_the_environment(self):
+        read = pr_bot_deploy.dry_run_timeout_from_env
+        self.assertEqual(read({}), pr_bot_deploy.DRY_RUN_TIMEOUT)
+        self.assertEqual(read({'SR_BOT_DRY_RUN_TIMEOUT': '7200'}), 7200)
+        with self.assertRaisesRegex(ValueError, 'must be positive'):
+            read({'SR_BOT_DRY_RUN_TIMEOUT': '0'})
+
+    def test_the_poll_command_hands_that_limit_to_its_watcher(self):
+        env = {'SR_BOT_SRC': str(self.source), 'SR_BOT_DRY_RUN_TIMEOUT': '7200'}
+        with patch.dict(os.environ, env), patch.object(pr_bot, 'Bot') as bot, \
+                patch.object(pr_bot, 'poll', return_value=0), patch.object(pr_bot.signal, 'signal'), \
+                patch.object(pr_bot_deploy, 'MainWatcher') as watcher:
+            bot.return_value.work = self.dir / 'work'
+            bot.return_value.root = self.dir
+            self.assertEqual(pr_bot.main(['--poll', '--restart-on', str(self.pin)]), 0)
+        self.assertEqual(watcher.call_args.kwargs['dry_run_timeout'], 7200)
+
     def test_a_failed_replay_is_not_repeated_until_origin_moves(self):
         watcher = self.watcher(fail=True)
         second = self.commit('second')
@@ -75,6 +102,68 @@ class WatcherTests(unittest.TestCase):
         third = self.commit('third')
         self.assertEqual(watcher.check(), 'failed')
         self.assertEqual(self.deployed, [second, third])
+
+    def test_a_replay_that_ran_no_pr_is_tried_again_after_a_pause(self):
+        now, replayed = [1000.0], []
+
+        def deploy(revision, root, source, python, pin, sample_limit, dry_run_timeout):
+            replayed.append(revision)
+            if len(replayed) < 3:
+                raise pr_bot_deploy.ReplaySkipped('dry run ran no PR; candidate was not deployed')
+            pr_bot_deploy.write_pin(pin, revision)
+        watcher = pr_bot_deploy.MainWatcher(self.dir, self.source, sys.executable, self.pin, 10, deploy_fn=deploy,
+                                            clock=lambda: now[0], log=lambda *a, **k: self.logged.append(a[0]))
+        second = self.commit('second')
+        self.assertEqual(watcher.check(), 'failed')
+        self.assertIsNone(watcher.refused)
+        now[0] += pr_bot_deploy.REPLAY_RETRY_AFTER - 1
+        self.assertEqual(watcher.check(), 'failed')
+        self.assertEqual(replayed, [second])
+        now[0] += 1
+        self.assertEqual(watcher.check(), 'failed')
+        now[0] += pr_bot_deploy.REPLAY_RETRY_AFTER
+        self.assertEqual(watcher.check(), 'pinned')
+        self.assertEqual(replayed, [second] * 3)
+        self.assertEqual(self.pin.read_text().strip(), second)
+        self.assertIn('trying again in 10 min', self.logged[0])
+
+    def test_a_newer_head_does_not_wait_for_the_pause(self):
+        replayed = []
+
+        def deploy(revision, *args, **kwargs):
+            replayed.append(revision)
+            raise pr_bot_deploy.ReplaySkipped('dry run ran no PR')
+        watcher = pr_bot_deploy.MainWatcher(self.dir, self.source, sys.executable, self.pin, 10, deploy_fn=deploy,
+                                            clock=lambda: 1000.0, log=lambda *a, **k: None)
+        second = self.commit('second')
+        watcher.check()
+        third = self.commit('third')
+        watcher.check()
+        self.assertEqual(replayed, [second, third])
+
+    def test_the_dry_run_command_exits_with_its_own_status_when_no_pr_ran(self):
+        for failures, ran_nothing, expected in ((0, False, 0), (1, False, 1), (1, True,
+                                                pr_bot_deploy.NOTHING_RAN_EXIT)):
+            def replay(bot, seed, sample_limit):
+                bot.replay_ran_nothing = ran_nothing
+                return failures
+            with self.subTest(expected=expected), patch.object(pr_bot, 'Bot') as bot, \
+                    patch.object(pr_bot, 'dry_run_open_prs', replay):
+                bot.return_value.work = self.dir / 'work'
+                self.assertEqual(pr_bot.main(['--dry-run']), expected)
+
+    def test_the_dry_run_command_defers_on_transient_gh_failure_during_auth_or_listing(self):
+        for stage in ('auth', 'list'):
+            for kind, expected in (('server', pr_bot_deploy.NOTHING_RAN_EXIT), ('auth', 1)):
+                with self.subTest(stage=stage, kind=kind), patch.object(pr_bot, 'Bot') as bot:
+                    bot.return_value.work = self.dir / 'work'
+                    exc = pr_bot.GhFailure(f'{kind}: boom', kind)
+                    if stage == 'auth':
+                        bot.return_value.authenticate.side_effect = exc
+                        self.assertEqual(pr_bot.main(['--dry-run']), expected)
+                    else:
+                        with patch.object(pr_bot, 'dry_run_open_prs', side_effect=exc):
+                            self.assertEqual(pr_bot.main(['--dry-run']), expected)
 
     def test_an_unreachable_origin_is_reported_and_changes_nothing(self):
         watcher = self.watcher()

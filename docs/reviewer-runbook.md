@@ -24,7 +24,7 @@ Under `claude-low`, `gpt-6.1-sol` is admitted for any review; `gpt-6.1-terra` is
 first Reviewer. Strong duties (sampling, non-Opus escalation confirmation, and rule or machinery
 reviews) are done by Sonnet, Sol or Opus, never Terra.
 
-The pr-bot's reviewer is codex; when codex fails for an account or capacity reason (out of credits, quota, rate limit, expired login, missing binary) it reruns the same review with the Claude CLI on Sonnet (read-only tools), skips codex for 30 minutes after an out-of-credits failure, and records `reviewer: codex|claude-sonnet-5-5` in the PR state and log. A reject verdict or malformed output never triggers the fallback.
+The pr-bot's reviewer is codex; when codex fails for an account or capacity reason (out of credits, quota, rate limit, expired login, missing binary) it reruns the same review with the Claude CLI on Sonnet (read-only tools), skips codex for 30 minutes after an out-of-credits failure, and records `reviewer: codex|claude-sonnet-5-5` in the PR state and log. A reject verdict or malformed output never triggers the fallback. A codex timeout also reruns that one review with Claude without pausing codex, and an account or capacity failure of Claude (or a missing `claude` binary) pauses Claude for 30 minutes.
 
 ## Limits
 

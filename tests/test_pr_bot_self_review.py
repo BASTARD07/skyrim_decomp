@@ -1,6 +1,7 @@
 """Function PRs hold paid review until a human posts an applicable self-review."""
 from pathlib import Path
 import os
+import queue
 import subprocess
 import tempfile
 import unittest
@@ -325,6 +326,92 @@ class SelfReviewGateTests(unittest.TestCase):
         edit = commit('drafts/example.cpp', 'int draft;')
         git('revert', '--no-edit', edit)
         self.assertEqual(bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD'))), ('stale', None))
+
+
+class RecheckLaneTests(unittest.TestCase):
+    """A held head is re-checked on its own lane: reads only, a claim only to say a changed verdict."""
+
+    LISTED = dict(PR, baseRefName='main', isDraft=False)
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.work = Path(tmp.name)
+
+    def held(self):
+        bot = ReviewBot(self.work, [])
+        self.assertEqual(bot.attempt(PR)['self_review'], 'missing')
+        events = []
+
+        class Claims:
+            def take(self, number, steal=False):
+                events.append(('take', number))
+                return object(), False
+
+            def release(self, number, missing_ok=False):
+                events.append(('release', number))
+                return True
+        bot.pr_claims = Claims()
+        bot.process = lambda *args, **kwargs: self.fail('a recheck must not compile or review')
+        return bot, events
+
+    def recheck(self, bot):
+        slots = queue.Queue()
+        slots.put(bot)
+        pr_bot.recheck_self_review(slots, pr_bot.GhBackoff(), self.LISTED)
+        return pr_bot.State(bot.work / 'state', PR['number'], HEAD)
+
+    def test_an_unchanged_verdict_takes_no_claim_and_writes_nothing(self):
+        bot, events = self.held()
+        before = [dict(c) for c in bot.comments]
+        state = self.recheck(bot)
+        self.assertEqual(events, [])
+        self.assertEqual(bot.comments, before)
+        self.assertTrue(pr_bot.awaiting_self_review(state))
+
+    def test_a_changed_verdict_is_said_under_a_claim_that_is_given_back(self):
+        bot, events = self.held()
+        bot.rows.append(review(verdict='not-ready'))
+        state = self.recheck(bot)
+        self.assertEqual(events, [('take', PR['number']), ('release', PR['number'])])
+        self.assertEqual(state.get('summary')['self_review'], 'not-ready')
+        self.assertIn('self-review is not-ready', bot.comments[-1]['body'])
+
+    def test_a_recheck_claim_error_records_recheck_seen_to_prevent_starvation(self):
+        bot, _ = self.held()
+        bot.rows.append(review(verdict='not-ready'))
+
+        class CappedClaims:
+            def take(self, number, steal=False):
+                raise pr_bot.pr_claims.ClaimLimit('at claim limit')
+
+        bot.pr_claims = CappedClaims()
+        listed = dict(self.LISTED, updatedAt='2026-12-14T10:00:00Z')
+        slots = queue.Queue()
+        slots.put(bot)
+        pr_bot.recheck_self_review(slots, pr_bot.GhBackoff(), listed)
+        state = pr_bot.State(bot.work / 'state', PR['number'], HEAD)
+        self.assertFalse(pr_bot.recheck_due(state, listed, state.get('recheck_seen')['at'] + 1))
+
+    def test_a_ready_verdict_clears_the_hold_for_normal_admission(self):
+        bot, events = self.held()
+        bot.rows.append(review())
+        state = self.recheck(bot)
+        self.assertEqual(events, [])
+        self.assertFalse(pr_bot.awaiting_self_review(state))
+        del bot.process  # the next tick admits it on a compile slot like any other head
+        self.assertTrue(bot.attempt(PR)['merge'])
+
+    def test_a_failed_hold_comment_leaves_no_hold_so_the_next_tick_says_it_again(self):
+        bot = ReviewBot(self.work, [])
+        say = bot.say
+        bot.say = lambda *args, **kwargs: (_ for _ in ()).throw(pr_bot.GhFailure('gh failed'))
+        with self.assertRaises(pr_bot.GhFailure):
+            bot.attempt(PR)
+        self.assertFalse(pr_bot.awaiting_self_review(pr_bot.State(bot.work / 'state', PR['number'], HEAD)))
+        bot.say = say
+        self.assertEqual(bot.attempt(PR)['blocked'], 'self-review')
+        self.assertEqual(len(bot.comments), 1)
 
 
 if __name__ == '__main__':

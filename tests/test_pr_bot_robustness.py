@@ -1,4 +1,6 @@
 """pr_bot pre-review gate, failure backoff, gh backoff and the two-slot pool, with every host and GitHub call stubbed."""
+import contextlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -380,6 +382,51 @@ class GhFailureTests(WorkDir):
             with self.assertRaises(subprocess.TimeoutExpired):
                 bot.run(['codex'], timeout=1)
 
+    def test_gh_and_git_defaults_use_the_existing_failure_paths(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        with mock.patch.object(subprocess, 'run', side_effect=subprocess.TimeoutExpired('command', 1)) as run:
+            with self.assertRaisesRegex(pr_bot.GhFailure, 'gh timed out'):
+                bot.gh_json('pr', 'list')
+            self.assertEqual(run.call_args.kwargs['timeout'], 60)
+            with self.assertRaisesRegex(pr_bot.GhFailure, 'gh timed out'):
+                bot.gh_json('api', '--paginate', 'issues')
+            self.assertEqual(run.call_args.kwargs['timeout'], 120)
+            with self.assertRaisesRegex(pr_bot.Stop, 'git timed out') as raised:
+                bot.run(['git', 'fetch'], check=False)
+            self.assertNotIsInstance(raised.exception, pr_bot.GhFailure)
+            self.assertEqual(run.call_args.kwargs['timeout'], 300)
+            with self.assertRaisesRegex(pr_bot.Stop, 'git timed out'):
+                bot.run(['git', 'show'], timeout=5)
+            self.assertEqual(run.call_args.kwargs['timeout'], 5)
+
+    def test_git_calls_that_write_a_tree_get_a_longer_limit(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        slow = (['git', 'checkout', '--detach', 'x'], ['git', 'clone', '--shared', 'a', 'b'],
+                ['git', 'reset', '--hard'], ['git', '-c', 'core.x=y', 'worktree', 'add', 'p'],
+                ['git', '-C', 'dir', 'checkout', 'x'], ['git', 'merge', '--squash', 'x'],
+                ['git', 'merge', '-s', 'ours', '--no-ff', 'x'],
+                ['git', '-c', 'core.x=y', 'merge', '--no-ff', '--no-commit', 'x'])
+        usual = (['git', 'fetch'], ['git', 'show', 'HEAD:worktree'], ['git', '-c', 'alias.x=checkout', 'status'],
+                 ['git', 'merge-base', 'a', 'b'], ['git'])
+        with mock.patch.object(subprocess, 'run',
+                               return_value=subprocess.CompletedProcess(['git'], 0, b'', b'')) as run:
+            for argvs, limit in ((slow, pr_bot.GIT_TREE_TIMEOUT), (usual, pr_bot.GIT_TIMEOUT)):
+                for argv in argvs:
+                    with self.subTest(argv=argv):
+                        bot.run(argv)
+                        self.assertEqual(run.call_args.kwargs['timeout'], limit)
+        self.assertGreater(pr_bot.GIT_TREE_TIMEOUT, pr_bot.GIT_TIMEOUT)
+
+    def test_pr_claim_and_issue_claim_calls_report_timeouts_as_gh_failures(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        with mock.patch.object(subprocess, 'run', side_effect=subprocess.TimeoutExpired('gh', 1)) as run:
+            with self.assertRaisesRegex(pr_bot.GhFailure, 'gh timed out'):
+                bot.claim_api('api', '--paginate', '--slurp', 'issues')
+            self.assertEqual(run.call_args.kwargs['timeout'], 30)
+            with self.assertRaisesRegex(pr_bot.GhFailure, 'gh timed out'):
+                bot.github_issues().run('api', 'issues')
+            self.assertEqual(run.call_args.kwargs['timeout'], 60)
+
     def test_backoff_doubles_to_a_cap_and_resets_on_success(self):
         now = [100.0]
         gh = pr_bot.GhBackoff(clock=lambda: now[0])
@@ -715,6 +762,174 @@ class PoolTests(WorkDir):
         bot.work.mkdir(parents=True, exist_ok=True)
         pr_bot.poll(bot, 0, workers=1, sleep=lambda s: None, rounds=3, restart_on=marker)
 
+    def test_restart_after_keeps_taking_work_while_busy_and_exits_only_when_idle(self):
+        release, first, second = threading.Event(), threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+        now, listing, ticks, forced = [0.0], [1], [], []
+
+        def arrived(pr, tree):
+            (first if pr['number'] == 1 else second).set()
+            release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(*listing), arrived)
+        bot.work.mkdir(parents=True, exist_ok=True)
+
+        def sleep(seconds):
+            ticks.append(1)
+            self.assertLess(len(ticks), 500, 'the loop never took PR 2 or never exited')
+            if len(ticks) == 1:
+                first.wait(5)
+                now[0] = 100000.0  # far past restart_after and the drain timeout, PR 1 still running
+                listing.append(2)
+            elif second.is_set():
+                listing.clear()
+                release.set()
+            time.sleep(0.01)
+        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, drain_timeout=120, workers=2, sleep=sleep,
+                                     clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
+        self.assertTrue(second.is_set())  # a free slot still took new work after restart_after
+        self.assertEqual(forced, [])
+
+    def test_restart_after_exits_an_idle_bot_only_once_the_time_has_passed(self):
+        now, ticks = [0.0], []
+        bot = self.pool_bot(lambda *a: [], lambda pr, tree: None)
+        bot.work.mkdir(parents=True, exist_ok=True)
+
+        def sleep(seconds):
+            ticks.append(1)
+            now[0] += 1500.0
+        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, workers=1, sleep=sleep, clock=lambda: now[0],
+                                     rounds=10), 0)
+        self.assertEqual(len(ticks), 3)
+
+    def test_drain_cap_forces_restart_when_a_worker_is_stuck(self):
+        release, started = threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+        marker = Path(tempfile.mkdtemp()) / 'pin'
+        marker.write_text('old')
+        now = [0.0]
+
+        def stuck(pr, tree):
+            started.set()
+            release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(1, 2), stuck)
+        bot.work.mkdir(parents=True, exist_ok=True)
+        ticks = []
+
+        def sleep(seconds):
+            ticks.append(seconds)
+            started.wait(5)
+            if len(ticks) == 1:
+                marker.write_text('new')  # a new pin starts the drain at t=100
+                now[0] = 100.0
+            else:
+                now[0] += 60.0  # advances past drain_timeout=120 while PR 1 stays stuck
+        forced = []
+        err = io.StringIO()
+        t0 = time.monotonic()
+        with contextlib.redirect_stderr(err):
+            rc = pr_bot.poll(bot, 60, restart_on=marker, drain_timeout=120, workers=1, sleep=sleep,
+                             clock=lambda: now[0], force_exit=lambda: forced.append(1))
+        elapsed = time.monotonic() - t0
+        self.assertEqual(rc, 0)
+        self.assertEqual(forced, [1])
+        self.assertLess(elapsed, 2.0)  # returned without waiting for the 10s stuck worker
+        self.assertIn('drain cap (120s) reached', err.getvalue())
+        self.assertIn('[1]', err.getvalue())
+
+    def test_the_default_drain_cap_outlasts_every_single_stage(self):
+        config = FakeBot(self.work).config
+        cap = pr_bot.drain_cap(config)
+        self.assertGreater(cap, config['compare_timeout'] + config['model_timeout'])
+        self.assertGreater(cap, pr_bot.pack_export_timeout(config['max_functions']))
+        # A longer configured stage lengthens the cap with it.
+        self.assertGreater(pr_bot.drain_cap(dict(config, compare_timeout=100000)), 100000 + config['model_timeout'])
+
+    def test_a_drain_without_a_timeout_argument_waits_out_a_long_stage(self):
+        release, started = threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+        marker = Path(tempfile.mkdtemp()) / 'pin'
+        marker.write_text('old')
+        now, forced, ticks = [0.0], [], []
+
+        def long_stage(pr, tree):
+            started.set()
+            release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(1), long_stage)
+        bot.work.mkdir(parents=True, exist_ok=True)
+        config = bot.config
+
+        def sleep(seconds):
+            ticks.append(1)
+            started.wait(5)
+            if len(ticks) == 1:
+                marker.write_text('new')
+                now[0] = 100.0
+            elif len(ticks) == 2:
+                now[0] = 100.0 + config['compare_timeout'] + config['model_timeout']
+            else:
+                release.set()
+        self.assertEqual(pr_bot.poll(bot, 0, restart_on=marker, workers=1, sleep=sleep, clock=lambda: now[0],
+                                     force_exit=lambda: forced.append(1)), 0)
+        self.assertEqual(forced, [])
+
+    def test_a_forced_restart_exit_kills_the_tracked_process_groups_first(self):
+        order = []
+        self.addCleanup(pr_bot.TERMINATING.clear)
+        with mock.patch.object(pr_bot, 'LIVE_GROUPS', {4242}), \
+                mock.patch.object(pr_bot, 'kill_export', lambda pid: order.append(('kill', pid))), \
+                mock.patch.object(pr_bot.os, '_exit', lambda code: order.append(('exit', code))):
+            pr_bot.force_restart_exit()
+        self.assertEqual(order, [('kill', 4242), ('exit', 0)])
+
+    def merge_bot(self, outcome, live):
+        """A FakeBot whose `gh pr merge` times out or exits 1, with GitHub then showing `live`."""
+        bot = FakeBot(self.work)
+        bot.merge_calls = []
+        real_run, real_json = bot.run, bot.gh_json
+
+        def run(argv, **kw):
+            if [str(a) for a in argv[:3]] != ['gh', 'pr', 'merge']:
+                return real_run(argv, **kw)
+            bot.merge_calls.append(kw)
+            if outcome == 'timeout':
+                raise pr_bot.GhFailure('gh timed out')
+            return subprocess.CompletedProcess(argv, 1, b'', b'HTTP 502')
+
+        def gh_json(*args):
+            if bot.merge_calls and args[:2] == ('pr', 'view'):
+                return dict(live)
+            return real_json(*args)
+        bot.run, bot.gh_json = run, gh_json
+        return bot
+
+    def test_the_merge_call_gets_a_long_timeout_and_a_completed_merge_is_still_recorded(self):
+        for outcome in ('timeout', 'exit'):
+            with self.subTest(outcome=outcome):
+                self.work = Path(tempfile.mkdtemp(dir=self.work))
+                bot = self.merge_bot(outcome, {'state': 'MERGED', 'headRefOid': PR['headRefOid']})
+                recorded = []
+                bot.record = lambda pr, state, rvas: (recorded.append(rvas), state.set('recorded', True))
+                with mock.patch('sys.stderr', new_callable=io.StringIO) as log:
+                    bot.process(PR)
+                self.assertEqual([kw['timeout'] for kw in bot.merge_calls], [600])
+                state = pr_bot.State(self.work / 'state', PR['number'], PR['headRefOid'])
+                self.assertTrue(state.get('merged'))
+                self.assertEqual(len(recorded), 1)
+                self.assertIn('GitHub merged', log.getvalue())
+
+    def test_a_failed_merge_call_that_did_not_merge_this_head_is_not_recorded(self):
+        head = PR['headRefOid']
+        for outcome, live in (('timeout', {'state': 'OPEN', 'headRefOid': head}),
+                              ('exit', {'state': 'OPEN', 'headRefOid': head, 'mergeable': 'UNKNOWN'}),
+                              ('timeout', {'state': 'MERGED', 'headRefOid': 'c' * 40})):
+            with self.subTest(outcome=outcome, live=live):
+                self.work = Path(tempfile.mkdtemp(dir=self.work))
+                bot = self.merge_bot(outcome, live)
+                bot.record = lambda *a: self.fail('nothing merged')
+                with self.assertRaises(pr_bot.Stop):
+                    bot.process(PR)
+                self.assertFalse(pr_bot.State(self.work / 'state', PR['number'], head).get('merged'))
+
     def test_a_third_pr_waits_for_a_free_slot_and_a_running_pr_is_not_queued_twice(self):
         release, started, calls = threading.Event(), threading.Event(), []
 
@@ -876,6 +1091,31 @@ class PoolTests(WorkDir):
         self.assertEqual(listed, [0.0, 60.0, 180.0])
         self.assertTrue(all(n > 0 for n in naps))
 
+    def test_an_unexpected_listing_error_is_logged_and_the_next_tick_lists_again(self):
+        listed = iter([FileNotFoundError('gh missing'), []])
+
+        def listing(*args):
+            result = next(listed)
+            if isinstance(result, Exception):
+                raise result
+            return result
+
+        bot = self.pool_bot(listing, lambda pr, tree: self.fail('should not run'))
+        with mock.patch('sys.stderr', new_callable=io.StringIO) as log:
+            self.assertEqual(pr_bot.poll(bot, 0, sleep=lambda _: None, rounds=2), 0)
+        self.assertIn('listing open PRs: FileNotFoundError: gh missing', log.getvalue())
+        self.assertEqual(list(listed), [])
+
+    def test_an_unexpected_intake_error_does_not_block_a_later_pr(self):
+        worked = []
+        bot = self.pool_bot(lambda *a: self.prs(1, 2), lambda pr, tree: worked.append(pr['number']))
+        state = pr_bot.State(self.work / 'state', 1, 'a' * 40)
+        state.path.write_text('[]')
+        with mock.patch('sys.stderr', new_callable=io.StringIO) as log:
+            self.assertEqual(pr_bot.poll(bot, 0, sleep=lambda _: None, rounds=1), 0)
+        self.assertIn('PR #1: AttributeError', log.getvalue())
+        self.assertEqual(worked, [2])
+
     def test_a_finished_head_and_a_head_backing_off_cost_no_worker(self):
         bot = self.pool_bot(lambda *a: self.prs(1, 2), lambda pr, tree: self.fail('should not run'))
         pr_bot.State(self.work / 'state', 1, 'a' * 40).set('done', True)
@@ -894,11 +1134,122 @@ class PoolTests(WorkDir):
 
     def test_pushes_to_main_take_turns(self):
         bot = FakeBot(self.work)
-        held = []
+        held, say_held = [], []
         bot.record = lambda pr, state, rvas: (held.append(bot.land_lock.locked()), state.set('recorded', True))
+        orig_say = bot.say
+        bot.say = lambda *a, **kw: (say_held.append(bot.land_lock.locked()), orig_say(*a, **kw))[1]
         bot.process(PR)
         self.assertEqual(held, [True])
+        self.assertEqual(say_held, [False])
         self.assertFalse(bot.land_lock.locked())
+
+    def test_posting_a_non_merge_outcome_does_not_wait_on_land_lock(self):
+        bot = FakeBot(self.work)
+        state = pr_bot.State(self.work / 'state', PR['number'], PR['headRefOid'])
+        decision = dict(blocked='host2', merge=False, verdicts={0x10: 'fail:host2'})
+        done = threading.Event()
+        result = []
+
+        def run_finish():
+            result.append(bot.finish(PR, state, decision, time.time()))
+            done.set()
+
+        # Another PR holds land_lock during a merge/record; non-merge finish must post without waiting.
+        with bot.land_lock:
+            thread = threading.Thread(target=run_finish)
+            thread.start()
+            self.assertTrue(done.wait(2.0), 'non-merge finish blocked on land_lock')
+            thread.join(timeout=2.0)
+        self.assertEqual(len(result), 1)
+        self.assertTrue(state.get('commented'))
+        self.assertTrue(bot.comments)
+
+    def test_non_merge_notes_lane_does_not_wait_on_land_lock(self):
+        bot = FakeBot(self.work)
+        state = pr_bot.State(self.work / 'state', PR['number'], PR['headRefOid'])
+        state.set('decision', dict(blocked='review', merge=False, verdicts={}, notes=['needs work']))
+        files = [{'filename': 'docs/cookbook-notes/0001-note.md', 'status': 'added'}]
+        done = threading.Event()
+
+        def run_notes():
+            bot.process_notes(PR, state, files, time.time())
+            done.set()
+
+        with bot.land_lock:
+            thread = threading.Thread(target=run_notes)
+            thread.start()
+            self.assertTrue(done.wait(2.0), 'non-merge process_notes blocked on land_lock')
+            thread.join(timeout=2.0)
+        self.assertTrue(state.get('commented'))
+
+    def test_progress_inventory_caches_per_main_revision_across_rvas_and_slots(self):
+        git_env = {'GIT_AUTHOR_NAME': 'f', 'GIT_AUTHOR_EMAIL': 'f@example.invalid',
+                   'GIT_COMMITTER_NAME': 'f', 'GIT_COMMITTER_EMAIL': 'f@example.invalid',
+                   'PATH': subprocess.os.environ.get('PATH', '')}
+
+        def git(cwd, *args):
+            return subprocess.check_output(['git', '-C', str(cwd), *args], text=True, env=git_env).strip()
+
+        repo = self.work / 'repo'
+        repo.mkdir()
+        git(repo, 'init', '-q', '-b', 'main')
+        (repo / 'data').mkdir()
+        (repo / 'data/progress.json').write_text(json.dumps({'functions': [
+            {'rva': 0x10, 'status': 'matched', 'report': 'reports/b/0x10.json'},
+            {'rva': 0x20, 'status': 'matched', 'report': 'reports/b/0x20.json'},
+        ]}))
+        git(repo, 'add', '-A')
+        git(repo, 'commit', '-q', '-m', 'rev1')
+        rev1 = git(repo, 'rev-parse', 'HEAD')
+
+        clone2 = self.work / 'repo2'
+        git(self.work, 'clone', '-q', str(repo), str(clone2))
+
+        bot = FakeBot(self.work)
+        slot0 = bot.for_slot(0)
+        slot1 = bot.for_slot(1)
+        slot0.tree = repo
+        slot1.tree = clone2
+        slot0.digest_equals_record = lambda rva, unit, inv, row=None: True
+
+        reads = []
+        real_loads = pr_bot.json.loads
+
+        def counting_loads(text, *args, **kwargs):
+            data = real_loads(text, *args, **kwargs)
+            if isinstance(data, dict) and 'functions' in data:
+                reads.append(len(data['functions']))
+            return data
+
+        with mock.patch.object(pr_bot.json, 'loads', side_effect=counting_loads), \
+                mock.patch.object(pr_bot.record_store, 'read_text',
+                                  return_value=json.dumps({'source': {'compiled': 'reconstruction/a/B.cpp'}})):
+            # Multiple RVAs on slot0 and a second checkout on slot1 at rev1 parse progress.json only once.
+            self.assertTrue(slot0.record_is_current(0x10))
+            self.assertTrue(slot0.record_is_current(0x20))
+            self.assertFalse(slot0.record_is_current(0x30))
+            inv1 = slot1.progress_inventory()
+            self.assertEqual(len(inv1['functions']), 2)
+            self.assertEqual(reads, [2])
+
+            # Advancing main to rev2 invalidates the cache and parses the new revision once.
+            (repo / 'data/progress.json').write_text(json.dumps({'functions': [
+                {'rva': 0x10, 'status': 'matched', 'report': 'reports/b/0x10.json'},
+                {'rva': 0x20, 'status': 'matched', 'report': 'reports/b/0x20.json'},
+                {'rva': 0x30, 'status': 'matched', 'report': 'reports/b/0x30.json'},
+            ]}))
+            git(repo, 'commit', '-q', '-am', 'rev2')
+            self.assertNotEqual(git(repo, 'rev-parse', 'HEAD'), rev1)
+            self.assertTrue(slot0.record_is_current(0x30))
+            self.assertTrue(slot0.record_is_current(0x10))
+            self.assertEqual(reads, [2, 3])
+
+            # An uncommitted edit on disk is read fresh without overwriting rev2's cached blob.
+            (repo / 'data/progress.json').write_text(json.dumps({'functions': [
+                {'rva': 0x40, 'status': 'matched', 'report': 'reports/b/0x40.json'},
+            ]}))
+            self.assertEqual([fn['rva'] for fn in slot0.progress_inventory()['functions']], [0x40])
+            self.assertEqual(reads, [2, 3, 1])
 
     def test_a_merged_pr_without_records_is_retried_and_a_recorded_one_is_not(self):
         state = self.work / 'state'

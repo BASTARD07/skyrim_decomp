@@ -1,12 +1,32 @@
 #!/usr/bin/env python3
 """Replay a candidate in a scratch checkout before pinning it for the PR bot."""
 import argparse
+import contextlib
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import threading
 import time
+
+
+DRY_RUN_TIMEOUT = 3600  # seconds, as before this change; override with SR_BOT_DRY_RUN_TIMEOUT
+PIPE_DRAIN = 10  # seconds to read what is left after the replay exits; a surviving grandchild can hold a pipe open
+NOTHING_RAN_EXIT = 75  # the dry run's exit status when every sampled PR was skipped for a temporary reason
+REPLAY_RETRY_AFTER = 600  # seconds before such a revision is replayed again
+
+
+class ReplaySkipped(ValueError):
+    """The replay ran no PR, so the candidate is neither approved nor refused."""
+
+
+def dry_run_timeout_from_env(env=None):
+    """Seconds one replay may take: SR_BOT_DRY_RUN_TIMEOUT, else the default."""
+    value = int((os.environ if env is None else env).get('SR_BOT_DRY_RUN_TIMEOUT') or DRY_RUN_TIMEOUT)
+    if value < 1:
+        raise ValueError('SR_BOT_DRY_RUN_TIMEOUT must be positive')
+    return value
 
 
 def write_pin(pin, sha):
@@ -20,7 +40,51 @@ def write_pin(pin, sha):
         temporary.unlink(missing_ok=True)
 
 
-def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stale=False, label=None):
+def dry_run_reason(stdout, stderr, returncode):
+    """One-line reason extracted from a failed dry-run replay for loud deploy logs."""
+    failed = [line.strip() for line in (stdout or '').splitlines() if 'FAILED ' in line]
+    if failed:
+        return '; '.join(failed[:3])[:400]
+    for stream in (stderr, stdout):
+        lines = [line.strip() for line in (stream or '').splitlines() if line.strip()]
+        if lines:
+            return lines[-1][:400]
+    return f'exit {returncode}'
+
+
+def run_echoed(argv, timeout):
+    """subprocess.run with captured output that is also printed line by line as it arrives.
+
+    A replay can take an hour, and a service stop during it must not lose what it already said.
+    """
+    def pump(pipe, target, kept):
+        with pipe:
+            for line in pipe:
+                kept.append(line)
+                # A failed echo must not stop the reading, or the child blocks on a full pipe.
+                with contextlib.suppress(OSError, ValueError):
+                    target.write(line if line.endswith('\n') else line + '\n')
+                    target.flush()
+
+    process = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors='replace')
+    stdout, stderr = [], []
+    readers = [threading.Thread(target=pump, args=args, daemon=True)
+               for args in ((process.stdout, sys.stdout, stdout), (process.stderr, sys.stderr, stderr))]
+    for reader in readers:
+        reader.start()
+    try:
+        process.wait(timeout=timeout)
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait()
+        for reader in readers:
+            reader.join(PIPE_DRAIN)
+    return subprocess.CompletedProcess(argv, process.returncode, ''.join(stdout), ''.join(stderr))
+
+
+def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stale=False, label=None,
+           dry_run_timeout=DRY_RUN_TIMEOUT):
     def git(*args, check=True, quiet=False):
         return subprocess.run(['git', '-C', str(source), *map(str, args)], check=check,
                               capture_output=quiet, text=True, timeout=120)
@@ -39,14 +103,23 @@ def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stal
         code = scratch / 'code'
         git('worktree', 'add', '-q', '--detach', code, sha)
         try:
-            argv = [str(python), str(code / 'tools/pr_bot.py'), '--dry-run', '--root', str(root),
+            argv = [str(python), '-u', str(code / 'tools/pr_bot.py'), '--dry-run', '--root', str(root),
                     '--work', str(scratch / 'work'), '--sample-limit', str(sample_limit)]
             seed = root / '.local/pr-bot/state'
             if seed.is_dir():
                 argv.extend(['--seed-state', str(seed)])
             print(f'dry run of {sha}: {sample_limit} recent PRs plus saved bot errors', flush=True)
-            if subprocess.run(argv, timeout=3600).returncode:
-                raise ValueError('dry run failed; candidate was not deployed')
+            try:
+                done = run_echoed(argv, dry_run_timeout)
+            except subprocess.TimeoutExpired:
+                raise ValueError(
+                    f'dry run of {sha[:12]} timed out after {dry_run_timeout}s; candidate was not deployed'
+                ) from None
+            if done.returncode == NOTHING_RAN_EXIT:
+                raise ReplaySkipped(f'dry run of {sha[:12]} ran no PR; candidate was not deployed')
+            if done.returncode:
+                reason = dry_run_reason(done.stdout, done.stderr, done.returncode)
+                raise ValueError(f'dry run of {sha[:12]} failed ({reason}); candidate was not deployed')
         finally:
             git('worktree', 'remove', '--force', code)
     if pin is not None:
@@ -122,14 +195,17 @@ class MainWatcher:
     charts or inventory data keep the current pin without a replay or restart. A changed bot/policy head runs
     the replay, writes the pin, and the poll loop's own pin watch then drains and exits. A head whose replay
     failed is not replayed again until origin/main moves, so a broken candidate costs one replay, not one per
-    check.
+    check. A replay that ran no PR (CI still running, GitHub down) says nothing about the head, so it is tried
+    again after REPLAY_RETRY_AFTER.
     """
 
     def __init__(self, root, source, python, pin, sample_limit=10, deploy_fn=deploy, run=subprocess.run,
-                 clock=time.time, log=print):
+                 clock=time.time, log=print, dry_run_timeout=DRY_RUN_TIMEOUT):
         self.root, self.source, self.python, self.pin = root, source, python, pin
+        self.dry_run_timeout = dry_run_timeout
         self.sample_limit, self.deploy_fn, self.run, self.clock, self.log = sample_limit, deploy_fn, run, clock, log
         self.refused = None
+        self.deferred = None  # (head, clock time before which it is not replayed again)
         self.skipped = None
 
     def _git(self, *args):
@@ -154,9 +230,11 @@ class MainWatcher:
         if candidate == pinned:
             self.refused = None
             self.skipped = None
+            self.deferred = None
             return 'current'
         if not needs_deploy(self.source, pinned, candidate, run=self.run):
             self.refused = None
+            self.deferred = None
             if candidate != self.skipped:
                 self.skipped = candidate
                 self.log(f'auto-deploy: {candidate[:10]} changes no bot/runtime files since {pinned[:10]}; keeping pin',
@@ -164,9 +242,17 @@ class MainWatcher:
             return 'current'
         if candidate == self.refused:
             return 'failed'
+        if self.deferred and self.deferred[0] == candidate and self.clock() < self.deferred[1]:
+            return 'failed'
         began = self.clock()
         try:
-            self.deploy_fn(candidate, self.root, self.source, self.python, self.pin, self.sample_limit)
+            self.deploy_fn(candidate, self.root, self.source, self.python, self.pin, self.sample_limit,
+                           dry_run_timeout=self.dry_run_timeout)
+        except ReplaySkipped as exc:
+            self.deferred = (candidate, self.clock() + REPLAY_RETRY_AFTER)
+            self.log(f'auto-deploy: {candidate[:10]} not pinned yet ({exc}); '
+                     f'trying again in {REPLAY_RETRY_AFTER // 60} min', file=sys.stderr, flush=True)
+            return 'failed'
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             self.refused = candidate
             self.log(f'auto-deploy: {candidate[:10]} not pinned ({type(exc).__name__}: {exc}); '
@@ -174,6 +260,7 @@ class MainWatcher:
             return 'failed'
         self.refused = None
         self.skipped = None
+        self.deferred = None
         self.log(f'auto-deploy: pinned {candidate[:10]} {self.clock() - began:.0f}s after the replay started',
                  flush=True)
         return 'pinned'
@@ -191,10 +278,12 @@ def main(argv=None):
         limit = int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10'))
         if limit < 1:
             raise ValueError('SR_BOT_DRY_RUN_LIMIT must be positive')
+        dry_run_timeout = dry_run_timeout_from_env()
         deploy(args.revision, root, source, os.environ.get('SR_BOT_PYTHON') or sys.executable,
-               Path(value).resolve() if value else None, limit, args.allow_stale, os.environ.get('SR_BOT_LABEL'))
+               Path(value).resolve() if value else None, limit, args.allow_stale, os.environ.get('SR_BOT_LABEL'),
+               dry_run_timeout=dry_run_timeout)
     except (KeyError, OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f'pr-bot deploy: {exc}', file=sys.stderr)
+        print(f'pr-bot deploy FAILED ({args.revision}): {exc}', file=sys.stderr, flush=True)
         return 1
     return 0
 

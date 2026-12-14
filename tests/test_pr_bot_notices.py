@@ -100,9 +100,19 @@ class RecheckTests(unittest.TestCase):
         self.addCleanup(patch.stop)
 
     def recheck(self):
-        with mock.patch.object(pr_bot, 'work_one') as work:
+        """Run one recheck; return the number of sticky writes it made."""
+        say, said = self.bot.say, []
+
+        def recording(*args, **kwargs):
+            said.append(args)
+            return say(*args, **kwargs)
+        with mock.patch.object(self.bot, 'say', recording), mock.patch.object(pr_bot, 'work_one') as work:
             pr_bot.recheck_self_review(Slots(self.bot), Gh(), PR)
-        return work.call_count
+        work.assert_not_called()  # the recheck lane never compiles
+        return len(said)
+
+    def state(self):
+        return pr_bot.State(self.bot.work / 'state', PR['number'], HEAD)
 
     def test_an_unchanged_hold_that_was_said_costs_nothing(self):
         self.bot.process(PR)
@@ -110,21 +120,23 @@ class RecheckTests(unittest.TestCase):
 
     def test_a_hold_whose_comment_was_never_confirmed_is_sent_again(self):
         self.bot.process(PR)
-        pr_bot.State(self.bot.work / 'state', PR['number'], HEAD).drop('self_review_said')
+        self.state().drop('self_review_said')
         self.assertEqual(self.recheck(), 1)
+        self.assertEqual(self.recheck(), 0)
 
     def test_a_state_saved_before_the_comment_was_recorded_is_sent_once_more(self):
-        state = pr_bot.State(self.bot.work / 'state', PR['number'], HEAD)
-        state.set('summary', dict(pr=7, head=HEAD, blocked='self-review', self_review='missing', merge=False,
-                                  verdicts={}))
+        self.state().set('summary', dict(pr=7, head=HEAD, blocked='self-review', self_review='missing', merge=False,
+                                         verdicts={}))
         self.assertEqual(self.recheck(), 1)
+        self.assertEqual(self.recheck(), 0)
 
-    def test_a_new_notice_or_a_ready_review_goes_on(self):
+    def test_a_new_notice_is_said_and_a_ready_review_clears_the_hold(self):
         self.bot.process(PR)
         self.bot.rows.append(dict(review(), performed_via_github_app={'slug': 'x'}))
         self.assertEqual(self.recheck(), 1)
         self.bot.rows[:] = [review()]
-        self.assertEqual(self.recheck(), 1)
+        self.assertEqual(self.recheck(), 0)
+        self.assertFalse(pr_bot.awaiting_self_review(self.state()))
 
 
 class NoticeRepairTests(unittest.TestCase):

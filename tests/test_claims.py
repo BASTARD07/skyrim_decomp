@@ -72,6 +72,21 @@ class ClaimsTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
 
+    def test_gh_timeout_uses_the_existing_runtime_error_path(self):
+        timeout = subprocess.TimeoutExpired('gh', 1)
+        with patch.object(subprocess, 'run', side_effect=timeout) as run:
+            with self.assertRaisesRegex(RuntimeError, 'gh command timed out'):
+                claims.GitHub(self.root).run('api', '--paginate', 'issues')
+        run.assert_called_once()
+        self.assertEqual(run.call_args.kwargs['timeout'], 120)
+
+    def test_git_timeout_uses_the_existing_inventory_error_path(self):
+        timeout = subprocess.TimeoutExpired('git', 1)
+        with patch.object(subprocess, 'run', side_effect=timeout) as run:
+            with self.assertRaisesRegex(ValueError, 'git timed out reading tracked inventory'):
+                claims.git_json(self.root)
+        self.assertEqual(run.call_args.kwargs['timeout'], 300)
+
     def test_old_title_and_new_block_share_parser(self):
         old = claims.parse_issue(dict(raw(), title=f'claim: {BUILD} 0x1020 Alpha::Two', body=''))
         new = claims.parse_issue(raw(entries=((0x1000, 0x1001), (0x2000, 0x2100))))
