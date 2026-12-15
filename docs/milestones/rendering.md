@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 24 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 75 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 462 | 427 | 92.4% | 0 | 3 | 32 | 0 | 16228 |
-| B: Shaders and materials | 494 | 310 | 62.8% | 2 | 29 | 153 | 0 | 82457 |
+| B: Shaders and materials | 494 | 310 | 62.8% | 6 | 29 | 149 | 0 | 81864 |
 | C: Batching, passes, camera, culling | 361 | 310 | 85.9% | 0 | 10 | 41 | 0 | 29720 |
 | D: Image space, sky, water system | 799 | 734 | 91.9% | 0 | 9 | 56 | 0 | 55483 |
 | E: Shadows | 133 | 107 | 80.5% | 0 | 0 | 26 | 0 | 42578 |
-| **Total A-E** | 2249 | 1888 | 83.9% | 2 | 51 | 308 | 0 | 226466 |
-| Adjacent, not assigned | 1155 | 802 | 69.4% | 5 | 52 | 296 | 0 | 146980 |
+| **Total A-E** | 2249 | 1888 | 83.9% | 6 | 51 | 304 | 0 | 225873 |
+| Adjacent, not assigned | 1155 | 802 | 69.4% | 17 | 48 | 288 | 0 | 145351 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -198,7 +198,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 57 | 24 | 0 | 5 | 28 | 0 | absent from the ready queue (28) | bsshader |
 | B2 Shader properties and their controllers | 216 | 133 | 0 | 13 | 70 | 0 | absent from the ready queue (69) | bsshader |
-| B3 Shader materials and texture sets | 168 | 120 | 2 | 10 | 36 | 0 | absent from the ready queue (30) | bsshader |
+| B3 Shader materials and texture sets | 168 | 120 | 6 | 10 | 32 | 0 | absent from the ready queue (26) | bsshader |
 | B4 Sky and water shaders, properties and materials | 53 | 33 | 0 | 1 | 19 | 0 | absent from the ready queue (18) | bsshader |
 
 <details><summary>Classes of workstream B with unmatched functions</summary>
@@ -231,18 +231,18 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 | BSLightingShaderMaterialMultiLayerParallax | B3 | 13 | 8 | 1 | 2 | 2 | 0 | 9 |
 | BSLightingShaderMaterialEnvmap | B3 | 12 | 10 | 0 | 0 | 2 | 0 | 9 |
 | BSLightingShaderMaterialEye | B3 | 11 | 9 | 0 | 1 | 1 | 0 | 8 |
-| BSLightingShaderMaterialParallaxOcc | B3 | 11 | 6 | 0 | 0 | 5 | 0 | 14 |
+| BSLightingShaderMaterialParallaxOcc | B3 | 11 | 6 | 1 | 0 | 4 | 0 | 14 |
 | BSLightingShaderMaterialSnow | B3 | 11 | 10 | 0 | 0 | 1 | 0 | 0 |
 | BSLightingShaderMaterialLandscape | B3 | 10 | 8 | 0 | 1 | 1 | 0 | 0 |
 | BSEffectShaderMaterial | B3 | 9 | 4 | 0 | 1 | 4 | 0 | 13 |
 | BSLightingShaderMaterialFacegen | B3 | 9 | 4 | 1 | 1 | 3 | 0 | 0 |
 | BSLightingShaderMaterialFacegenTint | B3 | 9 | 7 | 0 | 0 | 2 | 0 | 3 |
-| BSLightingShaderMaterialGlowmap | B3 | 9 | 7 | 0 | 0 | 2 | 0 | 0 |
-| BSLightingShaderMaterialParallax | B3 | 9 | 6 | 0 | 1 | 2 | 0 | 9 |
+| BSLightingShaderMaterialGlowmap | B3 | 9 | 7 | 1 | 0 | 1 | 0 | 0 |
+| BSLightingShaderMaterialParallax | B3 | 9 | 6 | 1 | 1 | 1 | 0 | 9 |
 | BSShaderMaterial | B3 | 9 | 8 | 0 | 0 | 1 | 0 | 12 |
 | BSLightingShaderMaterialHairTint | B3 | 8 | 6 | 0 | 0 | 2 | 0 | 5 |
 | BSLightingShaderMaterialLODLandscape | B3 | 8 | 7 | 0 | 1 | 0 | 0 | 10 |
-| BSShaderTextureSet | B3 | 8 | 6 | 0 | 0 | 2 | 0 | 12 |
+| BSShaderTextureSet | B3 | 8 | 6 | 1 | 0 | 1 | 0 | 12 |
 | BSTextureSet | B3 | 5 | 2 | 0 | 0 | 3 | 0 | 0 |
 | BSLightingShaderMaterial | B3 | 4 | 2 | 0 | 0 | 2 | 0 | 0 |
 | BSWaterShaderProperty | B4 | 16 | 10 | 0 | 0 | 6 | 0 | 24 |
@@ -370,30 +370,30 @@ Scope: listed for context, owned by the general rounds.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| X1 Particle systems and emitters | 684 | 500 | 3 | 33 | 148 | 0 | absent from the ready queue (141) | gamebryo |
+| X1 Particle systems and emitters | 684 | 500 | 11 | 31 | 142 | 0 | absent from the ready queue (135) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 19 | 0 | 8 | 22 | 0 | absent from the ready queue (22) | unmapped |
-| X3 Game cameras and camera states | 163 | 111 | 0 | 5 | 47 | 0 | absent from the ready queue (44) | skyrim |
+| X3 Game cameras and camera states | 163 | 111 | 4 | 3 | 45 | 0 | absent from the ready queue (42) | skyrim |
 | X4 Render-related forms, decals, effects, grass and LOD | 259 | 172 | 2 | 6 | 79 | 0 | absent from the ready queue (76) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| NiPSysEmitterCtlr | X1 | 23 | 16 | 0 | 2 | 5 | 0 | 30 |
+| NiPSysEmitterCtlr | X1 | 23 | 16 | 1 | 1 | 5 | 0 | 30 |
 | NiParticleSystem | X1 | 23 | 13 | 0 | 4 | 6 | 0 | 0 |
 | BSMasterParticleSystem | X1 | 22 | 16 | 0 | 0 | 6 | 0 | 0 |
 | BSParticleSystemManager | X1 | 20 | 13 | 0 | 0 | 7 | 0 | 0 |
-| NiPSysData | X1 | 19 | 14 | 0 | 0 | 5 | 0 | 22 |
+| NiPSysData | X1 | 19 | 14 | 1 | 0 | 4 | 0 | 22 |
 | NiPSysBombModifier | X1 | 18 | 15 | 0 | 0 | 3 | 0 | 0 |
 | NiPSysGravityModifier | X1 | 15 | 11 | 0 | 1 | 3 | 0 | 0 |
 | BSPSysHavokUpdateModifier | X1 | 14 | 11 | 0 | 0 | 3 | 0 | 0 |
 | NiPSysMeshEmitter | X1 | 14 | 7 | 0 | 1 | 6 | 0 | 33 |
 | NiPSysAgeDeathModifier | X1 | 13 | 10 | 0 | 0 | 3 | 0 | 0 |
 | NiPSysModifierCtlr | X1 | 13 | 11 | 0 | 0 | 2 | 0 | 0 |
-| NiParticles | X1 | 13 | 7 | 0 | 0 | 6 | 0 | 24 |
+| NiParticles | X1 | 13 | 7 | 1 | 0 | 5 | 0 | 24 |
 | BSPSysInheritVelocityModifier | X1 | 11 | 7 | 0 | 0 | 4 | 0 | 0 |
 | NiPSysGravityFieldModifier | X1 | 11 | 9 | 0 | 0 | 2 | 0 | 0 |
-| BSPSysMultiTargetEmitterCtlr | X1 | 10 | 6 | 0 | 1 | 3 | 0 | 0 |
+| BSPSysMultiTargetEmitterCtlr | X1 | 10 | 6 | 1 | 0 | 3 | 0 | 0 |
 | BSPSysScaleModifier | X1 | 10 | 7 | 0 | 0 | 3 | 0 | 0 |
 | NiPSysBoundUpdateModifier | X1 | 10 | 5 | 1 | 0 | 4 | 0 | 16 |
 | NiPSysColorModifier | X1 | 10 | 9 | 0 | 0 | 1 | 0 | 0 |
@@ -430,15 +430,15 @@ Scope: listed for context, owned by the general rounds.
 | NiPSysUpdateCtlr | X1 | 6 | 3 | 0 | 1 | 2 | 0 | 0 |
 | NiParticleMeshesData | X1 | 6 | 2 | 0 | 2 | 2 | 0 | 0 |
 | NiPSysResetOnLoopCtlr | X1 | 5 | 3 | 0 | 0 | 2 | 0 | 0 |
-| BGSShaderParticleGeometryData | X1 | 4 | 1 | 0 | 0 | 3 | 0 | 0 |
-| BSParticleShaderGeometryEmitter | X1 | 4 | 3 | 0 | 0 | 1 | 0 | 4 |
+| BGSShaderParticleGeometryData | X1 | 4 | 1 | 1 | 0 | 2 | 0 | 0 |
+| BSParticleShaderGeometryEmitter | X1 | 4 | 3 | 1 | 0 | 0 | 0 | 4 |
 | BSStripParticleSystem | X1 | 4 | 3 | 0 | 0 | 1 | 0 | 0 |
 | NiPSysEmitterCtlrData | X1 | 4 | 2 | 0 | 2 | 0 | 0 | 0 |
 | BSParticleShaderCollisionEmitter | X1 | 3 | 2 | 0 | 0 | 1 | 0 | 4 |
-| BSParticleShaderRayEmitter | X1 | 3 | 2 | 0 | 0 | 1 | 0 | 4 |
+| BSParticleShaderRayEmitter | X1 | 3 | 2 | 1 | 0 | 0 | 0 | 4 |
 | NiPSysColliderManager | X1 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 | NiPSysPositionModifier | X1 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
-| BSParticleShaderEmitter | X1 | 2 | 1 | 0 | 0 | 1 | 0 | 0 |
+| BSParticleShaderEmitter | X1 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
 | NiParticleSDM | X1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | Scaleform::Render::Text::DocView | X2 | 15 | 7 | 0 | 0 | 8 | 0 | 0 |
 | Scaleform::Render::Text | X2 | 6 | 1 | 0 | 1 | 4 | 0 | 0 |
@@ -459,14 +459,14 @@ Scope: listed for context, owned by the general rounds.
 | PlayerCamera | X3 | 55 | 39 | 0 | 1 | 15 | 0 | 144 |
 | DragonCameraState | X3 | 13 | 10 | 0 | 0 | 3 | 0 | 0 |
 | HorseCameraState | X3 | 13 | 6 | 0 | 0 | 7 | 0 | 6 |
-| LocalMapCamera | X3 | 12 | 7 | 0 | 0 | 5 | 0 | 0 |
+| LocalMapCamera | X3 | 12 | 7 | 1 | 0 | 4 | 0 | 0 |
 | FreeCameraState | X3 | 10 | 6 | 0 | 1 | 3 | 0 | 0 |
-| TESCamera | X3 | 9 | 8 | 0 | 1 | 0 | 0 | 9 |
+| TESCamera | X3 | 9 | 8 | 1 | 0 | 0 | 0 | 9 |
 | VATSCameraState | X3 | 9 | 7 | 0 | 0 | 2 | 0 | 0 |
 | FurnitureCameraState | X3 | 8 | 6 | 0 | 0 | 2 | 0 | 0 |
 | TweenMenuCameraState | X3 | 8 | 5 | 0 | 1 | 2 | 0 | 0 |
-| MapCamera | X3 | 7 | 5 | 0 | 0 | 2 | 0 | 0 |
-| PlayerCameraTransitionState | X3 | 7 | 4 | 0 | 1 | 2 | 0 | 0 |
+| MapCamera | X3 | 7 | 5 | 1 | 0 | 1 | 0 | 0 |
+| PlayerCameraTransitionState | X3 | 7 | 4 | 1 | 0 | 2 | 0 | 0 |
 | BleedoutCameraState | X3 | 5 | 2 | 0 | 0 | 3 | 0 | 0 |
 | RaceSexCamera | X3 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 | TESGrass | X4 | 32 | 31 | 0 | 0 | 1 | 0 | 22 |
