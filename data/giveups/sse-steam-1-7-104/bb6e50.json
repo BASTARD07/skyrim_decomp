@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb6e50",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "aligned member and struct types"
+      ],
+      "still_differs": "alignment of one member copy differs",
+      "suspected_cause": "member type of the copied vector field",
+      "best_similarity": 95.6,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

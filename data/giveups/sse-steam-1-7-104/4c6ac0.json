@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4c6ac0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several loop exits and return spellings"
+      ],
+      "still_differs": "the miss path zeroes the return value differently",
+      "suspected_cause": "loop or return spelling in the original",
+      "best_similarity": 98.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

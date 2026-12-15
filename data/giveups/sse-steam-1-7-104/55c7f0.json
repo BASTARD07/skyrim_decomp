@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x55c7f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "default and fast floating-point recipes"
+      ],
+      "still_differs": "callee-saved register assignment differs",
+      "suspected_cause": "local declaration order; a permuter candidate",
+      "best_similarity": 66.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
