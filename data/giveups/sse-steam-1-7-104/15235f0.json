@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15235f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "base members folded into the class with an initialiser list",
+        "body assignments; a smart-pointer wrapper (worse)"
+      ],
+      "still_differs": "the two non-zero constant stores are scheduled after the zero stores instead of in offset order",
+      "suspected_cause": "those members belong to an embedded sub-object with its own inline constructor",
+      "best_similarity": 89.23,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

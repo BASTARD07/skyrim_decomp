@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfbb330",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "ternary, if/else, early return and negated condition"
+      ],
+      "still_differs": "the fixed fallback store is on the fall-through path and the division is the branch target; every spelling gives the opposite block order",
+      "suspected_cause": "the condition is tested in a helper or with the operands of the comparison swapped",
+      "best_similarity": 78.52,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

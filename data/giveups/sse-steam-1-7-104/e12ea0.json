@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe12ea0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "member function with a string argument"
+      ],
+      "still_differs": "identity and prototype are uncertain",
+      "suspected_cause": "a different function and prototype than the one drafted",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

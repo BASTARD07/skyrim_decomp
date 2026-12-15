@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x93e5a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "global abs mask with SSE and/compare intrinsics",
+        "separate branch tails versus merged tails"
+      ],
+      "still_differs": "both axis values stay in registers, the scale product is computed before the compare, and the compare result becomes a byte flag before branching",
+      "suspected_cause": "the original computes the condition into a bool local first and shares the vector setup after it",
+      "best_similarity": 31.09,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

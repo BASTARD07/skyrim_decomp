@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8f46d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "bool versus byte member, explicit null-handler local"
+      ],
+      "still_differs": "the target keeps a zero in a callee-saved register across the registration call and reuses it for the null case and a byte store",
+      "suspected_cause": "a local zero-initialised value or pointer is live across the call in the original",
+      "best_similarity": 83.11,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

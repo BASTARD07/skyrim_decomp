@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcd0040",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "member-wise vector copy; single owner store (122/132)"
+      ],
+      "still_differs": "the matching spelling writes the owner member twice around the reference-count increment, which self-review flagged as unreadable",
+      "suspected_cause": "an inline smart-pointer copy assignment that has not been reconstructed yet",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
