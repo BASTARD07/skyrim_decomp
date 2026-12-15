@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7df980",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "several loop and erase spellings"
+      ],
+      "still_differs": "a handle is kept in a stack slot and a tail call is missing",
+      "suspected_cause": "handle type passed by reference in the original",
+      "best_similarity": 47.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
