@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiPSysSpawnModifier::CreateObject()
 {
     AutoMemContext context(0x42);
     return new NiPSysSpawnModifier;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiPSysSpawnModifier::CreateStreamObject()
 {
     AutoMemContext context(0x42);

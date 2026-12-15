@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSLookIKNote::CreateObject()
 {
     AutoMemContext context(0x3F);
     return new BSLookIKNote;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSLookIKNote::CreateStreamObject()
 {
     AutoMemContext context(0x3F);

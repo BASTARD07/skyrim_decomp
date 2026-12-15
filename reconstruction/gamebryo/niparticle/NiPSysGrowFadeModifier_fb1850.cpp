@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiPSysGrowFadeModifier::CreateObject()
 {
     AutoMemContext context(0x42);
     return new NiPSysGrowFadeModifier;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiPSysGrowFadeModifier::CreateStreamObject()
 {
     AutoMemContext context(0x42);

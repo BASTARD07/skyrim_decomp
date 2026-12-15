@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiPSysData::CreateObject()
 {
     AutoMemContext context(0x42);
     return new NiPSysData;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiPSysData::CreateStreamObject()
 {
     AutoMemContext context(0x42);

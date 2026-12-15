@@ -5,7 +5,8 @@
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf690c0 / 0xf69440, whose names are guesses too
-// ObjectBasef10fb0, unk10, a_size: GUESS(low) STANDIN; the direct base, whose constructor is out of line
+// ObjectBasef10fb0: GUESS(low) STANDIN; the direct base, whose constructor is out of line
+// unk10, a_size: GUESS(low)
 // unk18, unk1C: GUESS(low)
 #pragma once
 
@@ -37,7 +38,7 @@ public:
         unk18 = 0.0f;
     }
 
-    // Build an empty object for the stream loader.
+    // Both build an empty object; that the stream loader uses them is a guess from the matched pair.
     static NiObject* CreateObject();
     static NiObject* CreateStreamObject();
 

@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiAmbientLight::CreateObject()
 {
     AutoMemContext context(0x3D);
     return new NiAmbientLight;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiAmbientLight::CreateStreamObject()
 {
     AutoMemContext context(0x3D);

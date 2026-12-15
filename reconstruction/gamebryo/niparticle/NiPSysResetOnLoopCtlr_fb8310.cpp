@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiPSysResetOnLoopCtlr::CreateObject()
 {
     AutoMemContext context(0x42);
     return new NiPSysResetOnLoopCtlr;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiPSysResetOnLoopCtlr::CreateStreamObject()
 {
     AutoMemContext context(0x42);

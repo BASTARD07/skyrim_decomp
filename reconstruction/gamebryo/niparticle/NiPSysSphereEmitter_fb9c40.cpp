@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiPSysSphereEmitter::CreateObject()
 {
     AutoMemContext context(0x42);
     return new NiPSysSphereEmitter;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiPSysSphereEmitter::CreateStreamObject()
 {
     AutoMemContext context(0x42);

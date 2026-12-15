@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiBSplinePoint3Interpolator::CreateObject()
 {
     AutoMemContext context(0x3F);
     return new NiBSplinePoint3Interpolator;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiBSplinePoint3Interpolator::CreateStreamObject()
 {
     AutoMemContext context(0x3F);

@@ -9,11 +9,12 @@
 // CI hash: 0xf79bd0 ?CreateObject@NiBSplineCompTransformInterpolator@@SAPEAVNiObject@@XZ
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// The other factory of this pair is in NiBSplineCompTransformInterpolator_f7a1a0.cpp: with both callers in one unit the constructor is not inlined.
+// Workaround, not a claim about the original layout: the other factory of this pair is in NiBSplineCompTransformInterpolator_f7a1a0.cpp, because with both callers in one unit the constructor is not inlined.
 #include "NiBSplineCompTransformInterpolator_f79bd0.h"
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiBSplineCompTransformInterpolator::CreateObject()
 {
     AutoMemContext context(0x3F);

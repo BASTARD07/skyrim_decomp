@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiLookAtInterpolator::CreateObject()
 {
     AutoMemContext context(0x3F);
     return new NiLookAtInterpolator(nullptr, nullptr, nullptr);
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiLookAtInterpolator::CreateStreamObject()
 {
     AutoMemContext context(0x3F);

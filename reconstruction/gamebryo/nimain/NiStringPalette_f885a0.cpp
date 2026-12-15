@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiStringPalette::CreateObject()
 {
     AutoMemContext context(0x3F);
     return new NiStringPalette;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiStringPalette::CreateStreamObject()
 {
     AutoMemContext context(0x3F);

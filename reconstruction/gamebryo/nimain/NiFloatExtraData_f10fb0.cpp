@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiFloatExtraData::CreateObject()
 {
     AutoMemContext context(0x3e);
     return new NiFloatExtraData;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiFloatExtraData::CreateStreamObject()
 {
     AutoMemContext context(0x3e);

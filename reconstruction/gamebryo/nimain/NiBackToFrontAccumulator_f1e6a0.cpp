@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiBackToFrontAccumulator::CreateObject()
 {
     AutoMemContext context(0x3D);
     return new NiBackToFrontAccumulator;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiBackToFrontAccumulator::CreateStreamObject()
 {
     AutoMemContext context(0x3D);

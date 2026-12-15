@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSTreadTransfInterpolator::CreateObject()
 {
     AutoMemContext context(0x3F);
     return new BSTreadTransfInterpolator;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSTreadTransfInterpolator::CreateStreamObject()
 {
     AutoMemContext context(0x3F);

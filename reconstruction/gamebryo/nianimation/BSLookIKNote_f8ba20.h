@@ -5,7 +5,8 @@
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf690c0 / 0xf69440, whose names are guesses too
-// ObjectBasef8ba20Root, ObjectBasef8ba20: GUESS(low) STANDIN; the direct base, whose constructor is out of line
+// ObjectBasef8ba20: GUESS(low) STANDIN; the direct base, with an inline constructor
+// ObjectBasef8ba20Root: GUESS(low) STANDIN; its base, whose constructor is out of line
 // unk18, unk1C, type, unk14, a_type, a_size: GUESS(low)
 #pragma once
 
@@ -15,7 +16,7 @@
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
 
-// The constructor both note types call first; out of line in the image.
+// Only the out-of-line constructor matters here.
 class ObjectBasef8ba20Root : public NiObject
 {
 public:
@@ -46,7 +47,7 @@ public:
         unk1C = 0.0f;
     }
 
-    // Build an empty object for the stream loader.
+    // Both build an empty object; that the stream loader uses them is a guess from the matched pair.
     static NiObject* CreateObject();
     static NiObject* CreateStreamObject();
 

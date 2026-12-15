@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSGrabIKNote::CreateObject()
 {
     AutoMemContext context(0x3F);
     return new BSGrabIKNote;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSGrabIKNote::CreateStreamObject()
 {
     AutoMemContext context(0x3F);

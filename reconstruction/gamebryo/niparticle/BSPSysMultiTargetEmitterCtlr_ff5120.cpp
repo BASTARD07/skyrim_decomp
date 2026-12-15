@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSPSysMultiTargetEmitterCtlr::CreateObject()
 {
     AutoMemContext context(0x3D);
     return new BSPSysMultiTargetEmitterCtlr;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSPSysMultiTargetEmitterCtlr::CreateStreamObject()
 {
     AutoMemContext context(0x3D);

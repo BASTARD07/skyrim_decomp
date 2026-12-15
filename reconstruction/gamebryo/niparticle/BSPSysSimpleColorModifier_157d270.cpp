@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSPSysSimpleColorModifier::CreateObject()
 {
     AutoMemContext context(0x3D);
     return new BSPSysSimpleColorModifier;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSPSysSimpleColorModifier::CreateStreamObject()
 {
     AutoMemContext context(0x3D);

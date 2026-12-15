@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSPSysLODModifier::CreateObject()
 {
     AutoMemContext context(0x3D);
     return new BSPSysLODModifier;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSPSysLODModifier::CreateStreamObject()
 {
     AutoMemContext context(0x3D);

@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSSubIndexTriShape::CreateObject()
 {
     AutoMemContext context(0x3D);
     return new BSSubIndexTriShape;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* BSSubIndexTriShape::CreateStreamObject()
 {
     AutoMemContext context(0x3D);

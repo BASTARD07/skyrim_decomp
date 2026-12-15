@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiVectorExtraData::CreateObject()
 {
     AutoMemContext context(0x3E);
     return new NiVectorExtraData;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiVectorExtraData::CreateStreamObject()
 {
     AutoMemContext context(0x3E);

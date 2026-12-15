@@ -15,12 +15,14 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiFogProperty::CreateObject()
 {
     AutoMemContext context(0x3D);
     return new NiFogProperty;
 }
 
+// Allocates and default-constructs one object under its memory context.
 NiObject* NiFogProperty::CreateStreamObject()
 {
     AutoMemContext context(0x3D);

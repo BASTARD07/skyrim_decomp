@@ -37,7 +37,7 @@ public:
         unk50 = 0.0f;
     }
 
-    // Build an empty object for the stream loader.
+    // Both build an empty object; that the stream loader uses them is a guess from the matched pair.
     static NiObject* CreateObject();
     static NiObject* CreateStreamObject();
 
