@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14e8390",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct body with locals below the frame, several local spellings"
+      ],
+      "still_differs": "register allocation and stack-slot use differ",
+      "suspected_cause": "an inlined hash-table increment helper taking its arguments by value or reference",
+      "best_similarity": 49.23,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

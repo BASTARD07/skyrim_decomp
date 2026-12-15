@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1f2c80",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "member form forwarding to the static overload in another unit (no match)"
+      ],
+      "still_differs": "matches only when the static overload's body is defined again in the same file, which would duplicate an existing unit",
+      "suspected_cause": "the two functions should share one unit; merging them is a unit move, not a new draft",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
