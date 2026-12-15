@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x397870",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "index and pointer loops"
+      ],
+      "still_differs": "loop shape differs",
+      "suspected_cause": "pointer loop spelled differently in the original",
+      "best_similarity": 33.6,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

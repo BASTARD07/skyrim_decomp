@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3f2e80",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "several local and out-parameter spellings"
+      ],
+      "still_differs": "home-slot use and unwind data differ",
+      "suspected_cause": "local layout of the hash lookup in the original",
+      "best_similarity": 82.4,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

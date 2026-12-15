@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcea730",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several clamp and constant spellings"
+      ],
+      "still_differs": "register choice for a constant and a clamp differ",
+      "suspected_cause": "expression order in the original",
+      "best_similarity": 73.8,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
