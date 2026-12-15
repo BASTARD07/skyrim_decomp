@@ -833023,6 +833023,71 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0xcc99c0.json",
       "report": "reports/sse-steam-1-7-104/0xcc99c0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xcc9a30",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 13408816,
+      "size": 95,
+      "status": "matched",
+      "name": "BSSoundHandle::Functioncc9a30",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xcc9a30; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xcc9a30.json",
+      "report": "reports/sse-steam-1-7-104/0xcc9a30.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xcc9af0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 13409008,
+      "size": 107,
+      "status": "matched",
+      "name": "BSSoundHandle::Functioncc9af0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xcc9af0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xcc9af0.json",
+      "report": "reports/sse-steam-1-7-104/0xcc9af0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xcc9cf0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 13409520,
+      "size": 94,
+      "status": "matched",
+      "name": "BSSoundHandle::Functioncc9cf0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xcc9cf0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xcc9cf0.json",
+      "report": "reports/sse-steam-1-7-104/0xcc9cf0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xcc9d60",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 13409632,
+      "size": 97,
+      "status": "matched",
+      "name": "BSSoundHandle::Functioncc9d60",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xcc9d60; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xcc9d60.json",
+      "report": "reports/sse-steam-1-7-104/0xcc9d60.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xcc9e20",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 13409824,
+      "size": 96,
+      "status": "matched",
+      "name": "BSSoundHandle::Functioncc9e20",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xcc9e20; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xcc9e20.json",
+      "report": "reports/sse-steam-1-7-104/0xcc9e20.json"
     }
   ],
   "milestones": [
@@ -833065,7 +833130,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-15T11:18:37Z",
+  "updated_at": "2026-12-15T11:45:19Z",
   "work_items": [
     {
       "id": "pin-target",
