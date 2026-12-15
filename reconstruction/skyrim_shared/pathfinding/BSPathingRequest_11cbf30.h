@@ -32,7 +32,7 @@ public:
 extern const char gStartLabel[];
 extern const char gGoalLabel[];
 
-constexpr std::uint32_t kTextBufferSize = 0x104;
+constexpr std::uint32_t kTextBufferSize = 260;
 
 class BSPathingRequest
 {

@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// KeyArrayA, KeyArrayB, SetAnim, unk00, kKeyArrayACount, kKeyArrayBCount, gKeyArrayA, gKeyArrayB, InitKeyArrays: GUESS(low)
+// SetAnim: SIBLING(fo4-private@1b765c70, author-permission); name lead, identity unproven
+// KeyArrayA, KeyArrayB, unk00, kKeyArrayACount, kKeyArrayBCount, gKeyArrayA, gKeyArrayB, InitKeyArrays: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,8 +25,8 @@ struct KeyArrayB
 };
 static_assert(sizeof(KeyArrayB) == 0x28, "KeyArrayB size");
 
-constexpr std::size_t kKeyArrayACount = 0xF7A;
-constexpr std::size_t kKeyArrayBCount = 0x111;
+constexpr std::size_t kKeyArrayACount = 3962;
+constexpr std::size_t kKeyArrayBCount = 273;
 
 extern KeyArrayA gKeyArrayA[kKeyArrayACount];  // data at 0x31a5b20
 extern KeyArrayB gKeyArrayB[kKeyArrayBCount];  // data at 0x31cc630

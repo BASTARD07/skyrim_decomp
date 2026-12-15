@@ -4,7 +4,7 @@
 // BGSEntryPointFunctionDataSpellItem, BGSEntryPointFunctionDataSpellItem::ResolveForms, BGSEntryPointFunctionDataSpellItem::LoadFunctionData, BGSEntryPointFunctionData, BGSEntryPointFunctionData::~BGSEntryPointFunctionData, TESFile, TESForm, SpellItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSEntryPointFunctionDataSpellItem::ResolveForms: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSEntryPointFunctionData, BGSEntryPointFunctionDataSpellItem, TESFile, TESForm, SpellItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSEntryPointFunctionDataSpellItem::Slot01, BGSEntryPointFunctionDataSpellItem::formID, BGSEntryPointFunctionDataSpellItem::spell, BGSEntryPointFunctionDataSpellItem::unk0C, TESForm::~TESForm, GetCompileIndexForOwner38e540, AddCompileIndex38e540, LookupFormByID38e540: GUESS(low)
+// BGSEntryPointFunctionDataSpellItem::Slot01, BGSEntryPointFunctionDataSpellItem::formID, BGSEntryPointFunctionDataSpellItem::spell, TESForm::~TESForm, GetCompileIndexForOwner38e540, AddCompileIndex38e540, LookupFormByID38e540: GUESS(low)
 #pragma once
 
 #include <cstdint>
