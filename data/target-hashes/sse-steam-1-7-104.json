@@ -6,8 +6,8 @@
   "hash_algorithm": "SHA-256",
   "comparator_sha256": "a9bc14136d2f69195e5062cf3a2652b8caf1b948b2cf9ae57d94502978828b55",
   "normalizer_sha256": "b6baa7e6452a9e3e9a34ef9e7623692bff6f77debe11a82b3b585e62624061ab",
-  "inventory_sha256": "800c25c027895cea65bd9566bbb9ff5475e638e2d5a4457f37215f22e1792dfa",
-  "offered_inventory_sha256": "224e2287357aea18fa24fa7cb9e0cd0f121123ba0d5757f31bc0ad17fcebd827",
+  "inventory_sha256": "3cacd87d48014279b9dde1886a0a0d59e451ba89e7efa58bfc926abbfa5cd7c7",
+  "offered_inventory_sha256": "ba2f53dc2a037f6dd97247148385e99499e433095d95564f44c19874d7ec0051",
   "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
   "recipe_sha256": {
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-reconstruction.json": "f36b9488ed0e6a63aedeecee4190b52bcb9da06a35b4ba84db4c7491b7b67e1b",
@@ -184,8 +184,8 @@
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-023.thb",
-      "sha256": "d961245dda70c8ad44cb20d1dd80e40ae170db4006f82fcb10f88581c7e366f8",
-      "count": 5900
+      "sha256": "7300057be736e120adc1e62c79210d4b2a0105b2513c2fc40d4c68450dea5582",
+      "count": 5924
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-056.thb",
@@ -193,5 +193,5 @@
       "count": 2
     }
   ],
-  "function_count": 104468
+  "function_count": 104492
 }
