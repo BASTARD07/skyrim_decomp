@@ -5,7 +5,6 @@
 // NiKeyBasedInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, g_memoryManager, g_memoryManagerGuard, MemoryManager::EnsureInit, MemoryManager::Allocate: GUESS(low) STANDIN
 // AutoMemContext, g_memoryContext_tls_0x768: GUESS(low); shared header bscore/AutoMemContext.h
-// Functionf759b0: GUESS(low); the second factory, defined in NiBoolInterpolator_f759b0.cpp
 // invalidPose, pose, data, cachedKeyIndex: GUESS(low); global and members read from the pinned image listing
 #pragma once
 
@@ -47,7 +46,6 @@ public:
     }
 
     static NiBoolInterpolator* Functionf75f00();
-    static NiBoolInterpolator* Functionf759b0();
 
 private:
     std::uint8_t   pose;            // 18

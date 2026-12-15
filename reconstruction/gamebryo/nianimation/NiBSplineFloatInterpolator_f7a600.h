@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing; the factory form follows the matched factory units that use the shared headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xf7a600 NiBSplineFloatInterpolator::Functionf7a600
-// Functionf7a8f0: GUESS(low); the second factory, defined in NiBSplineFloatInterpolator_f7a8f0.cpp
 // NiBSplineFloatInterpolator, Functionf7a600, NiBSplineInterpolatorBasef7a600, value, channelHandle: GUESS(low); stand-in shapes read from the listing
 // AutoMemContext: SYMBOLS(fo4-pdb)
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
@@ -36,7 +35,6 @@ public:
     NiBSplineFloatInterpolator(void* data, void* basis)
         : NiBSplineInterpolatorBasef7a600(data, basis), value(0.0f), channelHandle(0xFFFFu) {}
     static NiBSplineFloatInterpolator* Functionf7a600();
-    static NiBSplineFloatInterpolator* Functionf7a8f0();
 
     float value;
     std::uint32_t channelHandle;
