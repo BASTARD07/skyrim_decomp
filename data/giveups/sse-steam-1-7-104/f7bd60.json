@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf7bd60",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a transform member with its own constructor",
+        "field-wise copies flattened into the class constructor",
+        "assignments instead of copy construction"
+      ],
+      "still_differs": "the candidate calls the class constructor out of line where the target inlines it with the transform start values",
+      "suspected_cause": "the original constructor shape stays under the inliner budget in a way the candidate does not",
+      "best_similarity": 20.16,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
