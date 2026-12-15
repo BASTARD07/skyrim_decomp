@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11d23e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "several branch orders"
+      ],
+      "still_differs": "block order differs",
+      "suspected_cause": "branch structure of the original",
+      "best_similarity": 88.9,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

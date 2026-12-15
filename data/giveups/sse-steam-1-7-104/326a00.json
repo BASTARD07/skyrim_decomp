@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x326a00",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "member function on the array holder"
+      ],
+      "still_differs": "register use and reloads differ",
+      "suspected_cause": "may be a free helper rather than a member",
+      "best_similarity": 20.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
