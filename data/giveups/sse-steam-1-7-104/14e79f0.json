@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14e79f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct body, inline reset returning this, local alias"
+      ],
+      "still_differs": "the reuse branch copies the pass pointer to the result early and stores the 16-bit zero as an immediate",
+      "suspected_cause": "see docs/cookbook-notes/14e79f0-reuse-render-pass.md; an inline reset helper of a different shape",
+      "best_similarity": 74.8,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

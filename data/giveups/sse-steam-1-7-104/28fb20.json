@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x28fb20",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "byte, 32-bit and bool argument types; if/else and ternary"
+      ],
+      "still_differs": "the zero third argument of the final call is built with a 32-bit clear in the target and an 8-bit clear here, one byte longer",
+      "suspected_cause": "the callee's third parameter has a wider type or the value comes from a 32-bit expression",
+      "best_similarity": 91.07,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

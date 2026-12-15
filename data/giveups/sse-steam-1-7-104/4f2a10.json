@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4f2a10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "pointer-walk loop and size_t index (worse), local count with uint32 index"
+      ],
+      "still_differs": "the stream pointer and the loop counter are in each other's callee-saved registers",
+      "suspected_cause": "statement order of the count read or an inline array-save helper",
+      "best_similarity": 65.62,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

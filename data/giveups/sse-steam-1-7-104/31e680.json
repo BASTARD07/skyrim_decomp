@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x31e680",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "while with early return (longer), do-while with single return"
+      ],
+      "still_differs": "the key and object pointer registers differ and the result is zeroed before the hash call",
+      "suspected_cause": "the community map type's own find helper rather than an open-coded loop",
+      "best_similarity": 65.62,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
