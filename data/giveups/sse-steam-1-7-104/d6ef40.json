@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd6ef40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "key local, result-and-found-flag form (longer), table-pointer local, table reference"
+      ],
+      "still_differs": "the table base and entry pointer live in other scratch registers and the found-path result is built differently",
+      "suspected_cause": "a different container type or inline find helper than the pointer-key lookup used by its neighbours",
+      "best_similarity": 60.31,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
