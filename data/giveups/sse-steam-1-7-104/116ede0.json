@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x116ede0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "&& if-form",
+        "switch",
+        "early-return form",
+        "result local"
+      ],
+      "still_differs": "The target loads the message type into a register before the compare; the build folds it into a memory operand",
+      "suspected_cause": "Register allocation and compare operand folding",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Direct member compare with nested null checks: 58 bytes, 54 of 62 aligned.",
+        "Request type read into a local, then compared: still 58 bytes; the local is folded away.",
+        "Early-return shape with separate null checks: still 58 bytes, no change in aligned count.",
+        "Switch on the request type with one case: still 58 bytes, no change in aligned count.",
+        "Compare with the type read into a local and no extra callee argument gave 58 bytes against 62 (the load before the compare was missing).",
+        "Passing the type as a second callee argument in an if or a switch gave 64 bytes, because the compiler folded the constant 6 in."
+      ],
+      "still_differs": "The target loads the request type into a scratch register, compares it with 6, and leaves it unused afterwards. My draft either skips that load (58 bytes) or turns it into a constant move (64 bytes).",
+      "suspected_cause": "The original most likely passes a third value the compiler cannot treat as the constant 6. It could be a different field, or the type tested through a form that isn't folded, such as a separate helper or a different comparison.",
+      "model": "claude-haiku-5-5+claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "early returns per guard",
+        "single short-circuit condition",
+        "switch on the type member",
+        "const reference local",
+        "inline IsScaleformEvent helper",
+        "local copy fed to switch"
+      ],
+      "still_differs": "The message type check differs: the target loads the 32-bit type into a scratch register before testing it against 6, while my build compares the message field directly in memory. The compiled candidate is 58 bytes and the target is 62 bytes.",
+      "suspected_cause": "The original reads the type through a form the compiler refuses to fold into the compare, most likely an enum wrapper or a bitfield.",
+      "best_similarity": 87.1,
+      "similarity_basis": "aligned matching bytes 54 of 62",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Plain conditionals, early returns, result local, and nested checks",
+        "Smart pointer and enum wrappers, inline helpers, bit-fields, and integer casts",
+        "Compiler optimization and codegen flag sweep"
+      ],
+      "still_differs": "Candidate and target differ in register-allocation and comparison-folding shape under the pinned recipe.",
+      "suspected_cause": "Unreproduced translation-unit or inlining context affecting compiler register scheduling.",
+      "model": "Gemini 4 Neon",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "nested if, single short-circuit &&, early returns, one-case switch",
+        "volatile member, volatile local, 32-bit bitfield, union and reinterpret type-punning, memcpy copy",
+        "type copied to a local before the guard, inside the branch, and as a const reference local",
+        "type passed as the callee's third argument by value as enum, uint32, uint64 and single-field struct; also by const reference"
+      ],
+      "still_differs": "the target compares a loaded register and reuses it as the call's third argument; by-value drafts compare the field in memory (58 bytes), passing the field by value makes the compiler write the constant 6 (64 bytes), and a const-reference third argument reaches 62 bytes but passes the field's address instead of the loaded value",
+      "suspected_cause": "the call takes the loaded type by value and the original translation unit's context stopped the pinned compiler propagating the compared constant into that argument; no source spelling tested reproduces the load-then-compare shape",
+      "best_similarity": 87.1,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Direct typed guard restored as the best source: 58 bytes with 54 of 62 aligned",
+        "Volatile message type field: 60 bytes with the same aligned score",
+        "Local type passed as an additional virtual-call argument: 64 bytes and a lower aligned score"
+      ],
+      "still_differs": "The target loads the message type into a scratch register before comparing; the best source folds the comparison into a memory operand",
+      "suspected_cause": "An unreproduced wrapper or inlining context keeps the type live without turning it into a constant call argument",
+      "best_similarity": 87.1,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/116ede0.cpp"
+      }
+    }
+  ]
+}
