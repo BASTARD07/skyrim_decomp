@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaa2bb0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "guard-clause body with an imported thread-local lookup"
+      ],
+      "still_differs": "unwind entries are missing",
+      "suspected_cause": "shrink-wrapped prologue not reproduced by this compiler setting",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching code bytes of the last compare",
+      "model": "claude-haiku-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

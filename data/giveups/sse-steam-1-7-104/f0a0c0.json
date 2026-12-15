@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf0a0c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "recursive and loop forms of the parent walk"
+      ],
+      "still_differs": "copy and tail-call shape differ",
+      "suspected_cause": "transform copy spelled differently in the original",
+      "best_similarity": 65.9,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-haiku-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

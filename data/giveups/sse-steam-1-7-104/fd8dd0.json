@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfd8dd0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "member and free-function forms"
+      ],
+      "still_differs": "return value handling differs",
+      "suspected_cause": "free function returning a vector type",
+      "best_similarity": 29.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-haiku-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

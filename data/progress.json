@@ -838210,6 +838210,45 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0xf38640.json",
       "report": "reports/sse-steam-1-7-104/0xf38640.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x467090",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 4616336,
+      "size": 151,
+      "status": "matched",
+      "name": "BGSProcedureEscort::Function467090",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x467090; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x467090.json",
+      "report": "reports/sse-steam-1-7-104/0x467090.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x8351c0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 8606144,
+      "size": 112,
+      "status": "matched",
+      "name": "CombatMagicCasterRestore::Function8351c0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x8351c0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x8351c0.json",
+      "report": "reports/sse-steam-1-7-104/0x8351c0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x93e620",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 9692704,
+      "size": 123,
+      "status": "matched",
+      "name": "Inventory3DManager::Function93e620",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x93e620; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x93e620.json",
+      "report": "reports/sse-steam-1-7-104/0x93e620.json"
     }
   ],
   "milestones": [
@@ -838252,7 +838291,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-15T22:29:05Z",
+  "updated_at": "2026-12-15T22:41:44Z",
   "work_items": [
     {
       "id": "pin-target",
