@@ -31552,6 +31552,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | - | `ThirdPersonState::ProcessWeaponDrawnChange` (COMMUNITY) | `sse-steam-1-7-104` / `0x8fd970` / 79 | - | - | mapped | - | - |
 | `skyrim/camera/ThirdPersonState_8fd9d0` | `ThirdPersonState::Function8fd9d0` (GUESS) | `sse-steam-1-7-104` / `0x8fd9d0` / 102 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8fd9d0.json` | matched | full | - |
 | - | `ThirdPersonState::SetFreeRotationMode` (COMMUNITY) | `sse-steam-1-7-104` / `0x8fdb50` / 330 | - | - | mapped | - | - |
+| `skyrim/camera/ThirdPersonState_8fdca0` | `ThirdPersonState::Function8fdca0` (GUESS) | `sse-steam-1-7-104` / `0x8fdca0` / 120 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x8fdca0.json` | matched | full | - |
 | - | `PlayerInputHandler::ProcessButton` (COMMUNITY) | `sse-steam-1-7-104` / `0x8fdd20` / 691 | - | - | mapped | - | - |
 | `leaves/BGSSaveGameBufferSave_01` | `ThirdPersonState::SaveGame` (COMMUNITY) | `sse-steam-1-7-104` / `0x8fe0c0` / 188 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8fe0c0.json` | matched | full | - |
 | - | `ThirdPersonState::LoadGame` (COMMUNITY) | `sse-steam-1-7-104` / `0x8fe190` / 191 | - | - | mapped | - | - |
