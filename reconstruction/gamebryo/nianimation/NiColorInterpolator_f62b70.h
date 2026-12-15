@@ -4,6 +4,13 @@
 // NiColorInterpolator, NiPoint3Interpolator, NiQuaternionInterpolator, NiKeyBasedInterpolator, NiInterpolator: EXE_RTTI
 // NiRefObject, ::IncRefCount, ::DecRefCount, ::DeleteThis, ::_refCount, NiPointer, NiInterpolator::GetSequenceInterpolator, ::lastTime, NiColorInterpolator::colorData, ::lastIndex, NiColorData, NiColorA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPosData, NiRotData, NiPoint3Interpolator::posData, ::value, ::lastIndex, NiQuaternionInterpolator::rotData, ::value, ::lastIndex, GetSequenceData, NiRefObject::unk0C, NiInterpolator::unk14: GUESS(low); the data pointer and the index sit at the same offsets as NiColorInterpolator's
+// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsshader/boltshader.cpp:27 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/distantlodshader_decls.h:21 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsshader/shadowscenenode.cpp:72 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004c0000_o2_2.cpp:1754 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/gamebryo2.2/corelibs/nianimation/nicolorinterpolator.cpp:318 was read while drafting to confirm what NiColorInterpolator::GetSequenceInterpolator does; no code or names were taken from it (CC0-1.0)
 #pragma once
 
 #include <cstdint>

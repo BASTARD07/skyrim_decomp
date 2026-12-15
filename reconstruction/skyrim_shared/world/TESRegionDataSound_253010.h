@@ -4,6 +4,7 @@
 // TESRegionDataSound: EXE_RTTI
 // TESRegionDataSound::sounds, BSTArray, BSTArray::_data, ::_capacity, ::_size, ::begin, ::end, ::empty, TESRegionDataSound::Sound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionDataSound::ClearSounds, BSTArray::ReleaseStorage, TESRegionDataSound::unk08, Sound::unk00: GUESS(low); the listing frees each 16-byte record and then the array storage
+// Community source: BSTArray::begin resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:489 (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT)
 #pragma once
 
 #include <cstdint>
