@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf71860",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reordered clear branch, locals instead of reassigned parameters, positive condition"
+      ],
+      "still_differs": "the key count and the key pointer sit in each other's callee-saved registers, which shifts the final stores and the epilogue",
+      "suspected_cause": "the original stores the arguments in a different statement order or through a helper",
+      "best_similarity": 55.97,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
