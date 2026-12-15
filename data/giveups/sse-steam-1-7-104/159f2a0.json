@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x159f2a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "self-written declaration of the SDK interface (withheld, not published)"
+      ],
+      "still_differs": "none locally; withheld because the SDK interface raises a provenance question",
+      "suspected_cause": "the function calls through a third-party SDK interface",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

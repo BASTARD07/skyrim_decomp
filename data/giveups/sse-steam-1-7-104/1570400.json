@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1570400",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "several comparison and return spellings"
+      ],
+      "still_differs": "true and false return blocks are swapped",
+      "suspected_cause": "condition polarity in the original",
+      "best_similarity": 86.96,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
