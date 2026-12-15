@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1def00",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "byte-array copy, pointer cast, 24+32 bitfield"
+      ],
+      "still_differs": "the target reads the buffer flags as one 32-bit load at an unaligned offset, the compiler narrows every readable spelling to a byte test",
+      "suspected_cause": "the flags field is a 32-bit member of a packed buffer type in the original",
+      "best_similarity": 84.34,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

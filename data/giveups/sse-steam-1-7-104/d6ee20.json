@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd6ee20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "early return, found flag (longer), pointer arithmetic, while with break (longer)"
+      ],
+      "still_differs": "the table base and the current entry are in swapped registers, which shifts the walk and the final string assignment",
+      "suspected_cause": "the same container type as 0xd6ef40 (also released), probably a different inline find helper than its neighbour 0xd6eeb0",
+      "best_similarity": 64.18,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

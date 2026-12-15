@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x474aa0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several local spellings; named reference count from cookbook rule 29 for the release"
+      ],
+      "still_differs": "this, the actor and the context sit in swapped callee-saved registers",
+      "suspected_cause": "a different owner class or argument order than the guessed prototype",
+      "best_similarity": 61.67,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

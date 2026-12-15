@@ -183365,12 +183365,13 @@
       "build_id": "sse-steam-1-7-104",
       "rva": 15731312,
       "size": 137,
-      "status": "mapped",
+      "status": "matched",
       "name": "NiDefaultAVObjectPalette::GetAVObject",
       "name_origin": "COMMUNITY",
       "name_source": "Community name, not verified: powerof3/CommonLibSSE commit 654e55f7979c1733033d5dbef176e43827bac944 (GPL-3.0), virtual slot comment of the class header, joined through the image RTTI vftable slot 37. RVA 0xf00a70; size from the comparator v2 extent.",
       "owner": "awarebayes",
-      "evidence": "findings/queue-normal-selection.md"
+      "evidence": "reports/sse-steam-1-7-104/0xf00a70.json",
+      "report": "reports/sse-steam-1-7-104/0xf00a70.json"
     },
     {
       "id": "sse-steam-1-7-104-0xf00b00",
@@ -836158,6 +836159,32 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0xfc30e0.json",
       "report": "reports/sse-steam-1-7-104/0xfc30e0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x559b30",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 5610288,
+      "size": 133,
+      "status": "matched",
+      "name": "BGSSoundDescriptorForm::Function559b30",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x559b30; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x559b30.json",
+      "report": "reports/sse-steam-1-7-104/0x559b30.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x1554270",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 22364784,
+      "size": 154,
+      "status": "matched",
+      "name": "ImageSpaceEffect::Function1554270",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x1554270; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x1554270.json",
+      "report": "reports/sse-steam-1-7-104/0x1554270.json"
     }
   ],
   "milestones": [
@@ -836200,7 +836227,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-15T20:23:50Z",
+  "updated_at": "2026-12-15T20:48:26Z",
   "work_items": [
     {
       "id": "pin-target",
