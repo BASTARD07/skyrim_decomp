@@ -40428,6 +40428,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `gamebryo/nimain/NiColor_ef2e80` | `Functionef2e80` (GUESS) | `sse-steam-1-7-104` / `0xef2e80` / 46 | `o2-fpfast` | `reports/sse-steam-1-7-104/0xef2e80.json` | matched | full | - |
 | `unmapped/support/Function_ef31c0` | `Functionef31c0` (GUESS) | `sse-steam-1-7-104` / `0xef31c0` / 224 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xef31c0.json` | matched | full | - |
 | `bssystem/BSStream_ef33a0` | `BSStream::Functionef33a0` (GUESS) | `sse-steam-1-7-104` / `0xef33a0` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xef33a0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_ef33e0` | `Functionef33e0` (GUESS) | `sse-steam-1-7-104` / `0xef33e0` / 53 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xef33e0.json` | matched | full | - |
 | `bssystem/Owneref3420` | `Functionef3420` (GUESS) | `sse-steam-1-7-104` / `0xef3420` / 57 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xef3420.json` | matched | full | - |
 | `bssystem/Owneref3460` | `Functionef3460` (GUESS) | `sse-steam-1-7-104` / `0xef3460` / 57 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xef3460.json` | matched | full | - |
 | `gamebryo/nimain/NiSourceTexture` | `NiSourceTexture::Unk_25` (COMMUNITY) | `sse-steam-1-7-104` / `0xef3500` / 24 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xef3500.json` | matched | full | - |

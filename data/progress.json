@@ -833413,6 +833413,19 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0xfb2a20.json",
       "report": "reports/sse-steam-1-7-104/0xfb2a20.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xef33e0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 15676384,
+      "size": 53,
+      "status": "matched",
+      "name": "Functionef33e0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0xef33e0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xef33e0.json",
+      "report": "reports/sse-steam-1-7-104/0xef33e0.json"
     }
   ],
   "milestones": [
@@ -833455,7 +833468,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-15T15:27:38Z",
+  "updated_at": "2026-12-15T17:13:37Z",
   "work_items": [
     {
       "id": "pin-target",
