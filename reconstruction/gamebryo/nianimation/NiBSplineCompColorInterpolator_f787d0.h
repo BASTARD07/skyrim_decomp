@@ -6,7 +6,7 @@
 // Instance: SYMBOLS(fo4-pdb)
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // NiBSplineColorInterpolator::unk10, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
-// NiBSplineCompColorInterpolator::offset, ::halfRange: GUESS(low); two floats that start at the largest float
+// NiBSplineCompColorInterpolator::unk48, ::unk4C: GUESS(low); offset placeholders for two floats that start at the largest float
 // NiBSplineData, NiBSplineBasisData, a_data, a_handle, a_basis, kInvalidHandle: GUESS(low); the base constructor gets an empty data pointer, the handle 0xFFFF and an empty basis pointer
 #pragma once
 
@@ -44,8 +44,8 @@ public:
 
     NiBSplineCompColorInterpolator() :
         NiBSplineColorInterpolator(nullptr, kInvalidHandle, nullptr),
-        offset(FLT_MAX),
-        halfRange(FLT_MAX)
+        unk48(FLT_MAX),
+        unk4C(FLT_MAX)
     {
     }
 
@@ -53,7 +53,7 @@ public:
     static NiObject* CreateObject();
     static NiObject* CreateStreamObject();
 
-    float offset;     // 48
-    float halfRange;  // 4C
+    float unk48;     // 48
+    float unk4C;  // 4C
 };
 static_assert(sizeof(NiBSplineCompColorInterpolator) == 0x50, "the allocation size both factories request");

@@ -7,7 +7,8 @@
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // NiBlendInterpolator::unk10, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
 // NiColorA, NiColorA::red, ::green, ::blue, ::alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiBlendColorInterpolator::value, ::validValue, g_unsetColor: GUESS(low); the value starts as a read-only colour shared with NiColorInterpolator, and the flag after it starts clear
+// NiBlendColorInterpolator::value, g_unsetColor: GUESS(low); the value starts as a read-only colour shared with NiColorInterpolator
+// NiBlendColorInterpolator::unk58: GUESS(low); offset placeholder for the flag after the colour, which starts clear
 #pragma once
 
 #include <cstddef>
@@ -48,7 +49,7 @@ public:
 
     NiBlendColorInterpolator() :
         value(g_unsetColor),
-        validValue(false)
+        unk58(false)
     {
     }
 
@@ -57,6 +58,6 @@ public:
     static NiObject* CreateStreamObject();
 
     NiColorA value;   // 48
-    bool validValue;  // 58
+    bool unk58;  // 58
 };
 static_assert(sizeof(NiBlendColorInterpolator) == 0x60, "the allocation size both factories request");

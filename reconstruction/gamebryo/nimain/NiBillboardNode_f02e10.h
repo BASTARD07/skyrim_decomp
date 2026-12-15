@@ -6,7 +6,7 @@
 // Instance: SYMBOLS(fo4-pdb)
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // NiNode::unk10, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
-// NiBillboardNode::flags, a_childCount: GUESS(low); the base gets a child count of zero and the 16-bit word after it starts at one
+// NiBillboardNode::unk128, a_childCount: GUESS(low); the base gets a child count of zero, and the offset placeholder names the 16-bit word after it, which starts at one
 #pragma once
 
 #include <cstddef>
@@ -36,7 +36,7 @@ public:
 
     NiBillboardNode() :
         NiNode(0),
-        flags(1)
+        unk128(1)
     {
     }
 
@@ -44,6 +44,6 @@ public:
     static NiObject* CreateObject();
     static NiObject* CreateStreamObject();
 
-    std::uint16_t flags;  // 128
+    std::uint16_t unk128;  // 128
 };
 static_assert(sizeof(NiBillboardNode) == 0x130, "the allocation size both factories request");

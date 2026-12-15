@@ -7,7 +7,7 @@
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // NiTimeController::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTimeController::unk12, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
-// NiLookAtController::unk48, ::lookAt, kComputeScaledTime: GUESS(low); a 16-bit word and a pointer that start empty, and one controller flag the constructor clears
+// NiLookAtController::unk48, ::unk50, kFlag40: GUESS(low); offset and value placeholders for a 16-bit word and a pointer that start empty, and one controller flag the constructor clears
 #pragma once
 
 #include <cstddef>
@@ -17,7 +17,7 @@
 #include "gamebryo/nimain/NiObject.h"
 
 // The controller flag the constructor clears.
-constexpr std::uint16_t kComputeScaledTime = 0x40;
+constexpr std::uint16_t kFlag40 = 0x40;
 
 class NiTimeController : public NiObject
 {
@@ -41,9 +41,9 @@ public:
 
     NiLookAtController()
     {
-        lookAt = nullptr;
+        unk50 = nullptr;
         unk48 = 0;
-        flags &= ~kComputeScaledTime;
+        flags &= ~kFlag40;
     }
 
     // Build an empty object for the stream loader.
@@ -51,6 +51,6 @@ public:
     static NiObject* CreateStreamObject();
 
     std::uint16_t unk48;  // 48
-    void* lookAt;         // 50
+    void* unk50;         // 50
 };
 static_assert(sizeof(NiLookAtController) == 0x58, "the allocation size both factories request");
