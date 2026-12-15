@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xf7a8f0 Functionf7a8f0
 // Adapted bodies: none
-#include "NiBSplineFloatInterpolator_f7a8f0.h"
+#include "FreeFunction_f7a8f0.h"
 
 // The image's second factory for the class, with the same body as 0xf7a600.
 NiBSplineFloatInterpolator* Functionf7a8f0()

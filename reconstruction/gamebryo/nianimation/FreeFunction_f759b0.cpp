@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf759b0 Functionf759b0
 // Adapted bodies: none
-#include "NiBoolInterpolator_f759b0.h"
+#include "FreeFunction_f759b0.h"
 
 // The image's second factory for the class, with the same body as 0xf75f00.
 NiBoolInterpolator* Functionf759b0()
