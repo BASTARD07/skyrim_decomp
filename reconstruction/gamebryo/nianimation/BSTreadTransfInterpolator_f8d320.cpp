@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// 0xf8d320 BSTreadTransfInterpolator::Functionf8d320
+// 0xf8d320 TreadTransformEntry::vector deleting destructor
 // CI hash: 0xf8d320 ??_ETreadTransformEntry@@QEAAPEAXI@Z
 // Adapted bodies: none
 // TreadTransformEntry, fixedString: GUESS(low); the 0x48-byte array element, its fixed string at 0x40
@@ -12,8 +12,4 @@
 BSTreadTransfInterpolator::~BSTreadTransfInterpolator()
 {
     delete[] Links;
-}
-
-TreadTransformEntry::~TreadTransformEntry()
-{
 }

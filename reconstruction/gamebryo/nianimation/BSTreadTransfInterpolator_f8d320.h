@@ -19,7 +19,7 @@ struct TreadTransformEntry
 {
     std::uint8_t unk00[0x40];
     BSFixedString fixedString;
-    ~TreadTransformEntry();
+    ~TreadTransformEntry() = default;
 };
 static_assert(sizeof(TreadTransformEntry) == 0x48, "tread transform entry size");
 static_assert(offsetof(TreadTransformEntry, fixedString) == 0x40, "fixed string offset");
