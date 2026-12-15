@@ -37851,6 +37851,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsaudio/BSSoundHandle_cc98f0` | `BSSoundHandle::Functioncc98f0` (GUESS) | `sse-steam-1-7-104` / `0xcc98f0` / 65 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc98f0.json` | matched | full | - |
 | `bsaudio/BSSoundHandle_cc9940` | `BSSoundHandle::Functioncc9940` (GUESS) | `sse-steam-1-7-104` / `0xcc9940` / 65 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc9940.json` | matched | full | - |
 | `bsaudio/BSSoundHandle_cc9990` | `BSSoundHandle::Functioncc9990` (GUESS) | `sse-steam-1-7-104` / `0xcc9990` / 41 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc9990.json` | matched | full | - |
+| `bsaudio/BSSoundHandle_cc99c0` | `BSSoundHandle::Functioncc99c0` (GUESS) | `sse-steam-1-7-104` / `0xcc99c0` / 95 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc99c0.json` | matched | full | - |
 | `bsaudio/BSSoundHandle_cc9aa0` | `BSSoundHandle::Functioncc9aa0` (GUESS) | `sse-steam-1-7-104` / `0xcc9aa0` / 66 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc9aa0.json` | matched | full | - |
 | `bsaudio/BSSoundHandle_cc9b70` | `BSSoundHandle::Functioncc9b70` (GUESS) | `sse-steam-1-7-104` / `0xcc9b70` / 50 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc9b70.json` | matched | full | - |
 | `bsaudio/BSSoundHandle_cc9bb0` | `BSSoundHandle::Functioncc9bb0` (GUESS) | `sse-steam-1-7-104` / `0xcc9bb0` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc9bb0.json` | matched | full | - |
