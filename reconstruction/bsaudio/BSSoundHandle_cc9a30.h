@@ -1,11 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original bodies from the pinned image listing; BSAudioManager and GetSingleton declared after CommonLibSSE-NG
+// Code origin: original bodies from the pinned image listing; BSAudioManager, GetSingleton and kInvalidID declared after CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSoundHandle, BSSoundHandle::SetCompletionCallback, soundID, assumeSuccess, state, flags: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSAudioManager, GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSAudioManager, GetSingleton, kInvalidID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSoundHandle::Functioncc9a30, BSSoundHandle::Functioncc9af0, BSSoundHandle::Functioncc9d60, BSSoundHandle::Functioncc9e20: GUESS(low)
 // BSAudioManager::Functionccc180, BSAudioManager::Functionccc3d0, BSAudioManager::Functionccc6c0, BSAudioManager::Functionccc710, BSAudioManager::FadeSoundccb9a0: GUESS(low)
-// SoundCallback, kInvalidID, kCallbackFlag, kCallbackValue, kNoFadeFlags, unk000, soundIDArg, callback, userData, x, y, z, first, second, third, fourth, fifth, mode, fadeMilliseconds, fadeFlags: GUESS(low)
+// SoundCallback, kCallbackFlag, kCallbackValue, kNoFadeFlags, unk000, soundIDArg, callback, userData, x, y, z, first, second, third, fourth, fifth, mode, fadeMilliseconds, fadeFlags: GUESS(low)
 #pragma once
 
 #include <cstddef>
