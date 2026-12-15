@@ -2,7 +2,8 @@
 // Code origin: original; the listing, the executable's RTTI and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESRegionDataSound: EXE_RTTI
-// TESRegionDataSound::sounds, BSTArray, BSTArray::_data, ::_capacity, ::_size, ::begin, ::end, ::empty, TESRegionDataSound::Sound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESRegionDataSound::sounds, BSTArray, ::begin, ::end, ::empty, TESRegionDataSound::Sound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray::_data, ::_capacity, ::_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares them in BSTArrayHeapAllocator and BSTArrayBase, which this stand-in folds into one class
 // TESRegionDataSound::ClearSounds, BSTArray::ReleaseStorage, TESRegionDataSound::unk08, Sound::unk00: GUESS(low); the listing frees each 16-byte record and then the array storage
 // Community source: BSTArray::begin resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:489 (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT)
 #pragma once

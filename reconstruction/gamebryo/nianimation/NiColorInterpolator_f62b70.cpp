@@ -4,6 +4,7 @@
 // 0xf62b70 NiColorInterpolator::GetSequenceInterpolator
 // 0xf850f0 NiPoint3Interpolator::GetSequenceInterpolator
 // 0xf85ce0 NiQuaternionInterpolator::GetSequenceInterpolator
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none known. The origin check reports NiRefObject::IncRefCount as similar to momusdigital/fnv_decomp@2b07cb3 src/bsshader/boltshader.cpp:27 (CC0-1.0); NiRefObject::IncRefCount as similar to momusdigital/f3_decomp@f5bac1b src/bsshader/distantlodshader_decls.h:21 (CC0-1.0); NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3 src/bsmenu/debugtext_ob1_variant.cpp:1535 (CC0-1.0); NiPointer::~NiPointer as similar to momusdigital/f3_decomp@f5bac1b src/bssystem/archive.cpp:2513 (CC0-1.0); NiPointer::operator= as similar to momusdigital/fnv_decomp@2b07cb3 src/bsshader/shadowscenenode.cpp:72 (CC0-1.0); NiPointer::operator= as similar to momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004c0000_o2_2.cpp:1754 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 #include "NiColorInterpolator_f62b70.h"
 

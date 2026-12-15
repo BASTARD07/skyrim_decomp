@@ -6,7 +6,7 @@
 // Instance: SYMBOLS(fo4-pdb)
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // NiKeyBasedInterpolator::unk10, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
-// NiFloatInterpolator::value, ::floatData, ::lastIndex, NiFloatData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiFloatInterpolator::floatValue, ::floatData, ::lastIndex, NiFloatData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_unsetFloat: GUESS(low); a read-only float shared with the other float interpolators
 #pragma once
 
@@ -41,7 +41,7 @@ public:
     }
 
     NiFloatInterpolator() :
-        value(g_unsetFloat),
+        floatValue(g_unsetFloat),
         floatData(nullptr),
         lastIndex(0)
     {
@@ -51,7 +51,7 @@ public:
     static NiObject* CreateObject();
     static NiObject* CreateStreamObject();
 
-    float value;              // 18
+    float floatValue;         // 18
     NiFloatData* floatData;   // 20
     std::uint32_t lastIndex;  // 28
 };
