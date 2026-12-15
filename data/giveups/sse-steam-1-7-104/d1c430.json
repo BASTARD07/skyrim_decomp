@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd1c430",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "two-stage base chain with a link sub-object (104/128)",
+        "volatile reference count to keep the base table store (worse, reverted)",
+        "link sub-object table modelled as an extern table pointer assigned in the body"
+      ],
+      "still_differs": "the base table store and the reference-count store right after it are dropped as dead or reordered, and the link sub-object table refers to another symbol",
+      "suspected_cause": "the base class has a non-trivial inline constructor or an atomic reference count type that keeps the early stores, and the link sub-object is a real polymorphic member",
+      "best_similarity": 81.25,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

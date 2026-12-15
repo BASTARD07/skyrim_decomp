@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x286da0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "nested ifs, one combined condition, swapped operand order, ternary"
+      ],
+      "still_differs": "the cast result lands in another register and the final result comes from a conditional move over an earlier zero, where the draft sets the result on equality",
+      "suspected_cause": "the original keeps the result in a local initialised to false and assigns true on the match, or tests through a helper",
+      "best_similarity": 63.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
