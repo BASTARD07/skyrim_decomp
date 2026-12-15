@@ -72,8 +72,7 @@ public:
         std::uint8_t raw[0x18];  // 00
     };
 
-    TESShout();
-    ~TESShout() override {}
+    ~TESShout() override;
 
     Variation variations[3];  // 60
 };

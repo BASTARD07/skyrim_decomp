@@ -7,8 +7,7 @@
 // Adapted bodies: none
 #include "BGSTalkingActivator_2675e0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-BGSTalkingActivator::BGSTalkingActivator()
+BGSTalkingActivator::~BGSTalkingActivator()
 {
+    ClearData();
 }

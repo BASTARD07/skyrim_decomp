@@ -55,14 +55,7 @@ static_assert(sizeof(ExtraFollowerSwimBreadcrumb) == 0x24, "ExtraFollowerSwimBre
 class ExtraFollowerSwimBreadcrumbs : public BSExtraData
 {
 public:
-    ExtraFollowerSwimBreadcrumbs();
-    // The list owns its breadcrumbs.
-    ~ExtraFollowerSwimBreadcrumbs() override
-    {
-        for (auto* node = &crumbs._listHead; node; node = node->next) {
-            delete node->item;
-        }
-    }
+    ~ExtraFollowerSwimBreadcrumbs() override;
 
     std::uint32_t leaderState;                          // 10
     NiPoint3 leaderLocation;                            // 14

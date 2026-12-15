@@ -7,8 +7,7 @@
 // Adapted bodies: none
 #include "TESObjectANIO_27bae0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-TESObjectANIO::TESObjectANIO()
+TESObjectANIO::~TESObjectANIO()
 {
+    ClearData();
 }

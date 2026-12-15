@@ -83,9 +83,7 @@ static_assert(sizeof(BSLightingShaderMaterialBase) == 0xA0, "BSLightingShaderMat
 class BSLightingShaderMaterialGlowmap : public BSLightingShaderMaterialBase
 {
 public:
-    BSLightingShaderMaterialGlowmap();
-    // The texture is let go before the member and the base are destroyed.
-    ~BSLightingShaderMaterialGlowmap() override { glowTexture = nullptr; }
+    ~BSLightingShaderMaterialGlowmap() override;
 
     NiPointer<NiSourceTexture> glowTexture;  // A0
 };

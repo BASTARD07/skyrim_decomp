@@ -62,14 +62,7 @@ struct NiPoint3
 class BSFaceGenBaseMorphExtraData : public NiExtraData
 {
 public:
-    BSFaceGenBaseMorphExtraData();
-    // The vertex block comes from the pool.
-    ~BSFaceGenBaseMorphExtraData() override
-    {
-        if (vertexData) {
-            ReleaseBlockToPool(vertexData);
-        }
-    }
+    ~BSFaceGenBaseMorphExtraData() override;
 
     NiPoint3* vertexData;            // 18
     std::uint32_t modelVertexCount;  // 20

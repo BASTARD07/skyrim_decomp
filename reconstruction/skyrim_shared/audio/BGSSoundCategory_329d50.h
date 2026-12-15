@@ -49,8 +49,7 @@ public:
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory
 {
 public:
-    BGSSoundCategory();
-    ~BGSSoundCategory() override {}
+    ~BGSSoundCategory() override;
 
     std::uint32_t flags;              // 38
     std::uint32_t unk3C;              // 3C

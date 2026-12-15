@@ -83,8 +83,7 @@ class BGSVoiceType;
 class BGSTalkingActivator : public TESObjectACTI
 {
 public:
-    BGSTalkingActivator();
-    ~BGSTalkingActivator() override { ClearData(); }
+    ~BGSTalkingActivator() override;
 
     TESObjectREFR* tempRef;   // C8
     BGSVoiceType* voiceType;  // D0

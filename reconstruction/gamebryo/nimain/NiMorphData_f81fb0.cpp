@@ -7,8 +7,8 @@
 // Adapted bodies: none
 #include "NiMorphData_f81fb0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-NiMorphData::NiMorphData()
+// The morph targets are owned here.
+NiMorphData::~NiMorphData()
 {
+    delete[] morphTargets;
 }

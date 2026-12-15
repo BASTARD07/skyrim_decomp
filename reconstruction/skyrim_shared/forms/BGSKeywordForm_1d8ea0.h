@@ -37,14 +37,7 @@ class BGSKeyword;
 class BGSKeywordForm : public BaseFormComponent
 {
 public:
-    BGSKeywordForm();
-    // The keyword array comes from the pool.
-    ~BGSKeywordForm() override
-    {
-        if (keywords) {
-            ReleaseBlockToPool(keywords);
-        }
-    }
+    ~BGSKeywordForm() override;
 
     BGSKeyword** keywords;      // 08
     std::uint32_t numKeywords;  // 10

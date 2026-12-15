@@ -46,8 +46,7 @@ static_assert(sizeof(BSString) == 0x10, "BSString size");
 class BGSVoiceType : public TESForm
 {
 public:
-    BGSVoiceType();
-    ~BGSVoiceType() override { ClearData(); }
+    ~BGSVoiceType() override;
 
     std::uint8_t data;       // 20
     std::uint8_t pad21;      // 21

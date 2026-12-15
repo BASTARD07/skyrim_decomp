@@ -83,9 +83,7 @@ static_assert(sizeof(BSLightingShaderMaterialBase) == 0xA0, "BSLightingShaderMat
 class BSLightingShaderMaterialParallax : public BSLightingShaderMaterialBase
 {
 public:
-    BSLightingShaderMaterialParallax();
-    // The texture is let go before the member and the base are destroyed.
-    ~BSLightingShaderMaterialParallax() override { heightTexture = nullptr; }
+    ~BSLightingShaderMaterialParallax() override;
 
     NiPointer<NiSourceTexture> heightTexture;  // A0
 };

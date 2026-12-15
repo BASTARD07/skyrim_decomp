@@ -7,8 +7,10 @@
 // Adapted bodies: none
 #include "BSFaceGenBaseMorphExtraData_438ea0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData()
+// The vertex block comes from the pool.
+BSFaceGenBaseMorphExtraData::~BSFaceGenBaseMorphExtraData()
 {
+    if (vertexData) {
+        ReleaseBlockToPool(vertexData);
+    }
 }

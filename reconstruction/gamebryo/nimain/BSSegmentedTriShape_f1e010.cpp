@@ -8,12 +8,6 @@
 // Adapted bodies: none
 #include "BSSegmentedTriShape_f1e010.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-BSSegmentedTriShape::BSSegmentedTriShape()
-{
-}
-
 // Returns the segment block to the pool; the base destructor runs after.
 BSSegmentedTriShape::~BSSegmentedTriShape()
 {

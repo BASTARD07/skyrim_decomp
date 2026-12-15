@@ -47,8 +47,7 @@ public:
 class TESObjectANIO : public TESForm, public TESModelTextureSwap
 {
 public:
-    TESObjectANIO();
-    ~TESObjectANIO() override { ClearData(); }
+    ~TESObjectANIO() override;
 
     BSFixedString formEditorID;     // 58
     BSFixedString unloadEventName;  // 60

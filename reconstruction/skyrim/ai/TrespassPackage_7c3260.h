@@ -34,15 +34,8 @@ extern PlayerCharacter* g_thePlayer;
 class TrespassPackage : public TESPackage
 {
 public:
-    TrespassPackage();
 
-    // The player may still list this package; drop it before the package goes away.
-    ~TrespassPackage() override
-    {
-        if (g_thePlayer) {
-            g_thePlayer->packageList70.Remove(this);
-        }
-    }
+    ~TrespassPackage() override;
 
     std::uint8_t unkE0[0x20];  // E0
 };

@@ -83,8 +83,7 @@ public:
 class TESCamera
 {
 public:
-    TESCamera();
-    virtual ~TESCamera() {}
+    virtual ~TESCamera();
 
     float rotationInput[2];                        // 08
     float translationInput[3];                     // 10

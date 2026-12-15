@@ -7,8 +7,9 @@
 // Adapted bodies: none
 #include "BGSConstructibleObject_25e7a0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-BGSConstructibleObject::BGSConstructibleObject()
+// The required items and the conditions are emptied before the members go.
+BGSConstructibleObject::~BGSConstructibleObject()
 {
+    requiredItems.ClearDataComponent();
+    conditions.ClearAllConditionItems();
 }

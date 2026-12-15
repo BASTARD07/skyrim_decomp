@@ -49,15 +49,7 @@ struct SpeakerArrays
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel
 {
 public:
-    BGSSoundOutput();
-    // The attenuation and speaker data are owned here.
-    ~BGSSoundOutput() override
-    {
-        delete attenuation;
-        attenuation = nullptr;
-        delete speakerOutputs;
-        speakerOutputs = nullptr;
-    }
+    ~BGSSoundOutput() override;
 
     std::uint32_t data;                              // 28
     std::uint32_t type;                              // 2C

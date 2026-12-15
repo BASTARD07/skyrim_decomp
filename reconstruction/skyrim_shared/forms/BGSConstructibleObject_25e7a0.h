@@ -56,13 +56,7 @@ class BGSKeyword;
 class BGSConstructibleObject : public TESForm
 {
 public:
-    BGSConstructibleObject();
-    // The required items and the conditions are emptied before the members go.
-    ~BGSConstructibleObject() override
-    {
-        requiredItems.ClearDataComponent();
-        conditions.ClearAllConditionItems();
-    }
+    ~BGSConstructibleObject() override;
 
     TESContainer requiredItems;  // 20
     TESCondition conditions;     // 38

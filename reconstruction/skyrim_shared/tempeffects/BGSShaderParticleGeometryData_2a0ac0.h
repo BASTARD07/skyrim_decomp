@@ -73,8 +73,7 @@ union SETTING_VALUE
 class BGSShaderParticleGeometryData : public TESForm
 {
 public:
-    BGSShaderParticleGeometryData();
-    ~BGSShaderParticleGeometryData() override {}
+    ~BGSShaderParticleGeometryData() override;
 
     BSTArray<SETTING_VALUE> data;  // 20
     TESTexture particleTexture;    // 38

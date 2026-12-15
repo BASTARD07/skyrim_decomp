@@ -70,9 +70,7 @@ public:
 class ExtraLight : public BSExtraData
 {
 public:
-    ExtraLight();
-    // The light data is owned here.
-    ~ExtraLight() override { delete lightData; }
+    ~ExtraLight() override;
 
     REFR_LIGHT* lightData;  // 10
 };

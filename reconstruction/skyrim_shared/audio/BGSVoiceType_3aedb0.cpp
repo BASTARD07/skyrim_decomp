@@ -7,8 +7,7 @@
 // Adapted bodies: none known. The origin check reports BGSVoiceType::~BGSVoiceType as similar to momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsvoicetype.cpp:61 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 #include "BGSVoiceType_3aedb0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-BGSVoiceType::BGSVoiceType()
+BGSVoiceType::~BGSVoiceType()
 {
+    ClearData();
 }

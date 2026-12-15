@@ -7,8 +7,10 @@
 // Adapted bodies: none
 #include "TrespassPackage_7c3260.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-TrespassPackage::TrespassPackage()
+// The player may still list this package; drop it before the package goes away.
+TrespassPackage::~TrespassPackage()
 {
+    if (g_thePlayer) {
+        g_thePlayer->packageList70.Remove(this);
+    }
 }

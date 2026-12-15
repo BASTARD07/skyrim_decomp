@@ -7,8 +7,7 @@
 // Adapted bodies: none
 #include "BGSStoryManagerTreeVisitor_535330.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-BGSStoryManagerTreeVisitor::BGSStoryManagerTreeVisitor()
+// Empty: the members clean up after themselves.
+BGSStoryManagerTreeVisitor::~BGSStoryManagerTreeVisitor()
 {
 }

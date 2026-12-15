@@ -30,14 +30,7 @@ public:
 class BGSMusicTrack : public BSIMusicTrack
 {
 public:
-    BGSMusicTrack();
-    ~BGSMusicTrack() override
-    {
-        if (pConditions)
-        {
-            delete pConditions;
-        }
-    }
+    ~BGSMusicTrack() override;
 
     TESCondition* pConditions;  // 10
     std::uint64_t unk18;        // 18

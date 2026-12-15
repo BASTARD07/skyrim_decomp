@@ -7,8 +7,11 @@
 // Adapted bodies: none
 #include "BGSSoundOutput_32b9e0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-BGSSoundOutput::BGSSoundOutput()
+// The attenuation and speaker data are owned here.
+BGSSoundOutput::~BGSSoundOutput()
 {
+    delete attenuation;
+    attenuation = nullptr;
+    delete speakerOutputs;
+    speakerOutputs = nullptr;
 }

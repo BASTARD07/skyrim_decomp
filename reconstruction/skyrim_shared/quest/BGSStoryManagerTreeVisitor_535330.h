@@ -48,8 +48,7 @@ class BGSStoryManagerTreeForm;
 class BGSStoryManagerTreeVisitor
 {
 public:
-    BGSStoryManagerTreeVisitor();
-    virtual ~BGSStoryManagerTreeVisitor() {}
+    virtual ~BGSStoryManagerTreeVisitor();
 
     PeriodicUpdateTimer* timer;                         // 08
     std::int32_t currentCursorDepth;                    // 10

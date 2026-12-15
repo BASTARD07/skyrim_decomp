@@ -45,9 +45,7 @@ public:
         std::uint8_t unk00[0x20];  // 00
     };
 
-    NiMorphData();
-    // The morph targets are owned here.
-    ~NiMorphData() override { delete[] morphTargets; }
+    ~NiMorphData() override;
 
     std::uint32_t numMorphs;    // 10
     std::uint32_t numVertices;  // 14

@@ -40,7 +40,6 @@ static_assert(sizeof(DtorBaseLeaff183c0) == 0x138, "base size");
 class BSSegmentedTriShape : public DtorBaseLeaff183c0
 {
 public:
-    BSSegmentedTriShape();
     ~BSSegmentedTriShape() override;
 
     void* segments;            // 138

@@ -8,8 +8,10 @@
 // Adapted bodies: BGSMusicTrack::~BGSMusicTrack from fo4-private@1b765c70 src/Shared/TESForms/Gameplay/BGSMusicTrack.cpp:11 (author permission), as in BGSMusicTrack_326d50.cpp
 #include "BGSMusicTrack_326ea0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-BGSMusicTrack::BGSMusicTrack()
+BGSMusicTrack::~BGSMusicTrack()
 {
+    if (pConditions)
+    {
+        delete pConditions;
+    }
 }

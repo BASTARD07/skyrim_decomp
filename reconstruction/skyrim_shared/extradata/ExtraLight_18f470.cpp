@@ -7,8 +7,8 @@
 // Adapted bodies: none known. The NiPointer release follows TESWaterForm_306300.h in this repository; the origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 and momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them. ExtraLight::~ExtraLight is likewise reported as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:12463, not opened; nothing was adapted from it.
 #include "ExtraLight_18f470.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-ExtraLight::ExtraLight()
+// The light data is owned here.
+ExtraLight::~ExtraLight()
 {
+    delete lightData;
 }

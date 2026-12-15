@@ -7,8 +7,10 @@
 // Adapted bodies: none
 #include "BGSKeywordForm_1d8ea0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-BGSKeywordForm::BGSKeywordForm()
+// The keyword array comes from the pool.
+BGSKeywordForm::~BGSKeywordForm()
 {
+    if (keywords) {
+        ReleaseBlockToPool(keywords);
+    }
 }
