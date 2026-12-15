@@ -8,7 +8,7 @@
 #include "BSFaceGenNiNode_439500.h"
 
 // Constructs the node: base NiNode(0), identity baseRotation, null animation data,
-// lastTime -1.0 and the two flag bits selected by the global flag byte.
+// lastTime -1.0 and the flag mask selected by the global flag byte.
 BSFaceGenNiNode::BSFaceGenNiNode() :
     NiNode(0),
     baseRotation(g_identityMatrix),

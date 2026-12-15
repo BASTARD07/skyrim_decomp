@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::Actor::HasAssociation: CRASHLOGGER_PDB(59818@2026.10.24); the name there is papyrus__Actor::HasAssociation_14094B1F0
 // Actor, TESNPC, IVirtualMachine: EXE_RTTI
-// BGSAssociationType, BGSRelationship, Actor::baseObject, TESNPC::GetRelationship, TESNPC::HasAssociationType, BGSRelationship::assocType, g_msgA00C60, IVirtualMachine::Unk_01: GUESS(low)
+// BGSAssociationType, BGSRelationship, Actor::baseObject, TESNPC::GetRelationship, TESNPC::HasAssociationType, BGSRelationship::assocType, g_msgA00C60, IVirtualMachine::Unk_01, IVirtualMachine::TraceStack: GUESS(low)
 #pragma once
 
 #include <cstddef>

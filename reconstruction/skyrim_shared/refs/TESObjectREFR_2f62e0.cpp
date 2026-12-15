@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2f62e0 TESObjectREFR::Function2f62e0
 // Adapted bodies: none

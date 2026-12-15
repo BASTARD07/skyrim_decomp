@@ -5,7 +5,8 @@
 // BSPSysHavokUpdateModifier::Functionf9dc20: GUESS(low); the body is the class's non-deleting destructor
 // NiRefObject, NiRefObject::_refCount, ::DeleteThis, ::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer: GUESS(low); the smart pointer member whose destructor produces the target's unwind state
-// unk08, unk48, ptr50: GUESS(low)
+// unk08, unk48, unk0C, ptr50: GUESS(low)
+// NiPointer::_ptr: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 resembles NiRefObject::DecRefCount (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; layout names from community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementControllerNPC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ClassTypeLeaf7a2b00, BSFixedString, Arbiter, ArbiterPointer, Function12155c0, Function7a2f40, Function797dc0, refCount, ptr, Unk_01, owner: GUESS(low); the interface subobject sits 0x138 bytes into the movement controller
+// ClassTypeLeaf7a2b00, ClassTypeLeaf7a2b00::QClassType, BSFixedString, Arbiter, ArbiterPointer, Function12155c0, Function7a2f40, Function797dc0, refCount, ptr, Unk_01, Unk01, owner: GUESS(low); the interface subobject sits 0x138 bytes into the movement controller
 #pragma once
 
 #include <cstdint>

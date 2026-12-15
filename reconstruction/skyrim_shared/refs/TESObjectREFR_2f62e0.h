@@ -1,5 +1,6 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB advisory names).
-// Code origin: original, from the pinned image listing; class ownership lead from the CrashLogger PDB index (advisory only).
+// Source exposure: mixed (pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // TESObjectREFR, TESObjectREFR::Function2f62e0: GUESS(low)
 // DecomposeRotation: GUESS(low)
 #pragma once

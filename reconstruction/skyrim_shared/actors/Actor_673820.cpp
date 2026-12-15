@@ -9,7 +9,8 @@
 static const float kTwoPi = 6.2831854820251465f;
 static const float kNegTwoPi = -6.2831854820251465f;
 
-// Returns the actor's heading in radians; when race settings apply, adds the pitch angle and wraps
+// Returns the actor's heading in radians; when race settings apply, adds the second stored
+// angle component and wraps
 // the result into [0, 2*pi].
 float Actor::GetHeading_1405D0740(bool a_ignoreRaceSettings)
 {
