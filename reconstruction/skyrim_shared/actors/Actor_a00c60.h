@@ -37,7 +37,7 @@ static_assert(offsetof(BGSRelationship, assocType) == 0x30, "BGSRelationship::as
 class Actor
 {
 public:
-    std::uint8_t pad00[0x40];
+    std::uint8_t unk00[0x40];
     TESNPC*      baseObject;  // 40
 };
 static_assert(offsetof(Actor, baseObject) == 0x40, "Actor::baseObject offset");

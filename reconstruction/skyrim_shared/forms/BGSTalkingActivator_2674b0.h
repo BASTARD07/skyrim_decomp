@@ -57,8 +57,6 @@ public:
     virtual bool GetReflectedByAutoWater();  // 53
     void ReadFromSaveGame_140212DC0(BGSLoadFormBuffer* a_buf);  // compared: 0x2674b0
 
-    // TODO members: replace part of the padding with the members the bodies read,
-    // keeping every offset and the size check true.
     TESObjectREFR* tempRef;    // C8
     BGSVoiceType* voiceType;   // D0
 };

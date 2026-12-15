@@ -35,7 +35,7 @@ public:
     ~ArbiterPointer()
     {
         Arbiter* held = ptr;
-        if (held && _InterlockedDecrement(reinterpret_cast<volatile long*>(&held->refCount)) == 0) {  // Other threads may hold the arbiter too.
+        if (held && _InterlockedDecrement(reinterpret_cast<volatile long*>(&held->refCount)) == 0) {  // volatile: the reference count is shared between threads
             delete held;
         }
     }
