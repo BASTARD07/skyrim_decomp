@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x73a250",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "early return and single exit",
+        "one result variable with all guards in one condition (closed the size)",
+        "flag test through a by-value helper",
+        "bone lookup through an inline member taking the name"
+      ],
+      "still_differs": "Only the order in which two call arguments are prepared: the root object lookup result is moved later in the target.",
+      "suspected_cause": "The original nests the lookup in another inline helper whose parameter order fixes the evaluation order.",
+      "best_similarity": 97.99,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
