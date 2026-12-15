@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14e8000",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "several condition spellings, bool and byte flag types"
+      ],
+      "still_differs": "the target stores the shared flag as zero on the no-controllers path, which this compiler drops as redundant",
+      "suspected_cause": "the flag is written through a different path (member function or by-reference helper) in the original",
+      "best_similarity": 85.59,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
