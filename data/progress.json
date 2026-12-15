@@ -837454,6 +837454,84 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0xf7a750.json",
       "report": "reports/sse-steam-1-7-104/0xf7a750.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x14d290",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 1364624,
+      "size": 143,
+      "status": "matched",
+      "name": "EffectSetting::Function14d290",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x14d290; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x14d290.json",
+      "report": "reports/sse-steam-1-7-104/0x14d290.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x14f0a0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 1372320,
+      "size": 136,
+      "status": "matched",
+      "name": "IngredientItem::Function14f0a0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x14f0a0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x14f0a0.json",
+      "report": "reports/sse-steam-1-7-104/0x14f0a0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x190c30",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 1641520,
+      "size": 123,
+      "status": "matched",
+      "name": "MultiBoundMarkerData::Function190c30",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x190c30; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x190c30.json",
+      "report": "reports/sse-steam-1-7-104/0x190c30.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x288390",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 2655120,
+      "size": 123,
+      "status": "matched",
+      "name": "TESObjectTREE::Function288390",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x288390; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x288390.json",
+      "report": "reports/sse-steam-1-7-104/0x288390.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x5c1650",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 6035024,
+      "size": 150,
+      "status": "matched",
+      "name": "BGSSaveFormBuffer::Function5c1650",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x5c1650; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x5c1650.json",
+      "report": "reports/sse-steam-1-7-104/0x5c1650.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xfa20e0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 16392416,
+      "size": 114,
+      "status": "matched",
+      "name": "NiPSysMeshUpdateModifier::Functionfa20e0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xfa20e0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xfa20e0.json",
+      "report": "reports/sse-steam-1-7-104/0xfa20e0.json"
     }
   ],
   "milestones": [
@@ -837496,7 +837574,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-15T21:54:55Z",
+  "updated_at": "2026-12-15T21:59:29Z",
   "work_items": [
     {
       "id": "pin-target",

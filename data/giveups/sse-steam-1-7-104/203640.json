@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x203640",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "hoisted array local (fixed length), reordered declarations, named end pointer, both in for-init"
+      ],
+      "still_differs": "the loop pointer is computed before the end pointer in the target and after it here",
+      "suspected_cause": "a range-for over the array or an inline begin/end helper in the original",
+      "best_similarity": 96.75,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
