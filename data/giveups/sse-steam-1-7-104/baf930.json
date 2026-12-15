@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbaf930",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "hoisted array-base local, back-to-front release loop"
+      ],
+      "still_differs": "the float member store and the array base and count loads are scheduled in a different order, and the unwind data differs as a result",
+      "suspected_cause": "the original clears the float member in a separate inline call or statement order not yet found",
+      "best_similarity": 87.94,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

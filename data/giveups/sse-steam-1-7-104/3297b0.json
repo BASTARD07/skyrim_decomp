@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3297b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "early return versus else-if, swapped branch order (worse), bit-test helper (fixed the flag test)"
+      ],
+      "still_differs": "the final virtual call in the lookup-failed branch is a call and return where the target uses a tail jump",
+      "suspected_cause": "a local whose address is passed to an earlier call blocks the tail call in this spelling; the original likely scopes that local differently",
+      "best_similarity": 96.04,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
