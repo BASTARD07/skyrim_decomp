@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x18d170",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several find-loop spellings"
+      ],
+      "still_differs": "register allocation of the inlined loop differs",
+      "suspected_cause": "find helper shape in the original",
+      "best_similarity": 64.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

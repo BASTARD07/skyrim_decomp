@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3f2a70",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "byte flags and bitfield flags with early returns"
+      ],
+      "still_differs": "block layout of the early returns differs",
+      "suspected_cause": "condition order in the original",
+      "best_similarity": 85.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
