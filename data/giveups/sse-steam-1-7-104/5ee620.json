@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5ee620",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain loop, for with null check first, separate head local, chained assignment"
+      ],
+      "still_differs": "the target loads the list head before testing the flag byte and hoists the table address ahead of the null check",
+      "suspected_cause": "the list head is read into a local before the flag test in the original, or the prototype differs from the guessed one",
+      "best_similarity": 50.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

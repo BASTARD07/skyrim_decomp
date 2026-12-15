@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14e74e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct copies, loop over the two points (worse)"
+      ],
+      "still_differs": "instruction order around the second point load and its copy",
+      "suspected_cause": "an inline point-load helper of the stream or a by-value point temporary",
+      "best_similarity": 93.84,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

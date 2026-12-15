@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x391170",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "spellings not already listed in the cookbook note"
+      ],
+      "still_differs": "callee-saved register saves sit one home slot lower than the target's",
+      "suspected_cause": "see docs/cookbook-notes/320c80-bstarray-erase-home-slot.md; this is a pointer-array erase, not a head-part member",
+      "best_similarity": 80.52,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
