@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x28fa70",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "several clamp spellings"
+      ],
+      "still_differs": "a clamp compiles to a conditional move instead of a branch",
+      "suspected_cause": "clamp written with explicit branches or a helper in the original",
+      "best_similarity": 38.9,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
