@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TutorialMenu, TutorialMenu::~TutorialMenu, TutorialMenu::root, IMenu, IMenu::~IMenu, GMemoryHeap, GMemoryHeap::Free, UIBlurManager, UIBlurManager::DecrementBlurCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue, GFxValue::~GFxValue, GFxValue::IsManagedValue, GFxValue::ReleaseManagedValue, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value, GFxValue::ObjectInterface, ObjectInterface::ObjectRelease: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxValue::pad0C: GUESS(low); the managed-value test reads bit 6 of the type, as in skyrim/interface/HUDNotifications_93c080.h in this repository
+// GFxValue::pad0C: GUESS(low); the managed-value test reads bit 6 of the type, as the listing does
 // GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B, g_globalHeap3275ae0, g_blurManager3230018, IMenu::unk08, block, bytes: GUESS(low)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:551 resembles GFxValue::~GFxValue (found by the origin check after drafting; nothing was adapted from it; MIT)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:1008 resembles GFxValue::ReleaseManagedValue (found by the origin check after drafting; nothing was adapted from it; MIT)
