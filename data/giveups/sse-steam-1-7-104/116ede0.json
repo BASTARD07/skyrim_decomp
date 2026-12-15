@@ -113,6 +113,26 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/116ede0.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "switch: scaleform case, passing cases 7 and 8, passing default: exact size, 58 of 62",
+        "one- or two-case and sparse switches, cases below 6, if-else chains",
+        "struct copy, by-value helper, enum wrapper",
+        "type as third call argument: folded to a constant"
+      ],
+      "still_differs": "The target tests the loaded type with a plain compare; the switch draft tests it by subtraction, as the first link of the lowered case chain",
+      "suspected_cause": "Probably a multi-case switch whose other cases fold away late; the case set that leaves the scaleform test last in the chain is not found yet",
+      "best_similarity": 93.5,
+      "similarity_basis": "aligned matching bytes 58/62 from sr compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/116ede0.cpp"
+      }
     }
   ]
 }
