@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6851b0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "named functor at function scope",
+        "functor as temporary",
+        "functor in inner block",
+        "base class with virtual destructor",
+        "16-byte zero member"
+      ],
+      "still_differs": "Target zeroes the list head with one vector store and resets the functor vtable immediately after the reserve call; candidate stores two words and drops or delays the reset.",
+      "suspected_cause": "Original list type has a different constructor shape and the functor has a lifetime ending right after the reserve.",
+      "best_similarity": 80.6,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2ffba0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "two float globals instead of literals (fixed the bytes)"
+      ],
+      "still_differs": "All code bytes match; target has three chained unwind entries (late save of a callee-saved register), candidate has none.",
+      "suspected_cause": "Same shrink-wrapped chained-unwind wall as the 0x253160 note; not reachable from source here.",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

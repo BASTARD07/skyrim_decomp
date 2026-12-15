@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8f24f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "locals in call order",
+        "single expression",
+        "negated compare",
+        "ternary select",
+        "fpfast recipe"
+      ],
+      "still_differs": "the add of padding and reach is scheduled before the second call; target does it after",
+      "suspected_cause": "scheduler hoists the add; original source ordering not found.",
+      "best_similarity": 90.8,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

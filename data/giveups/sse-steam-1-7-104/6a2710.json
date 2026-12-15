@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6a2710",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "bound getters as references",
+        "hidden-return pointers with separate storage",
+        "swapped declaration order of the two bound storages",
+        "storage declared at function top",
+        "array of two points",
+        "pass returned pointer instead of storage address",
+        "single result variable with one return"
+      ],
+      "still_differs": "the two temporary bound points sit in swapped stack slots (and the call argument addresses follow); all other code is identical",
+      "suspected_cause": "the compiler orders the two address-taken 12-byte temporaries by a use-count or ordering rule that source declaration order did not change.",
+      "best_similarity": 93.86,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

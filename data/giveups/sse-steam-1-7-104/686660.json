@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x686660",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fabs variants",
+        "reversed comparison",
+        "local copy of state",
+        "by-value helper on the state",
+        "order of the two state tests"
+      ],
+      "still_differs": "The raw state word is held in one register and a masked copy in another in the target; the candidate reuses one register, 6 bytes shorter.",
+      "suspected_cause": "The accessor or type the original reads the state word through is not found.",
+      "best_similarity": 81.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

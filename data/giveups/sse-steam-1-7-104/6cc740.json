@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6cc740",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "inline find loop with different index forms",
+        "array data helper vs inline ternary"
+      ],
+      "still_differs": "Loop index kept in two registers in the target, one extra saved register late in the function.",
+      "suspected_cause": "Original used an out-of-line-shaped BSTArray find with separate counter and index, plus a late callee-saved save (chained unwind).",
+      "best_similarity": 58.1,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

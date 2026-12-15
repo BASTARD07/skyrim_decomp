@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8d9bb0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "aggregate zero init",
+        "element constructors",
+        "hand loop over floats",
+        "element copy in loop",
+        "memset"
+      ],
+      "still_differs": "target zeroes the 44-byte local with a 5-iteration qword loop that stays rolled; candidate unrolls or uses vector stores; prologue shape differs",
+      "suspected_cause": "the local is initialised by a loop or constructor shape that keeps the loop rolled.",
+      "best_similarity": 37.18,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

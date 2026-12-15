@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x73a160",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "inline cast loop as helper returning bool",
+        "bone reassigned from cast result",
+        "flag test in a local"
+      ],
+      "still_differs": "this and the bone argument swap callee-saved registers, and the flag test uses different scratch registers; loop alignment padding differs",
+      "suspected_cause": "register allocation priority differs from the original local layout",
+      "best_similarity": 52.14,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

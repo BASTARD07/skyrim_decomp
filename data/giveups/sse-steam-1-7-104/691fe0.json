@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x691fe0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "smart pointer assignment with store before or after the increment",
+        "local copy of the incoming pointer",
+        "member helper spellings",
+        "five orders of the compare, store and increment in the assignment operator"
+      ],
+      "still_differs": "Sizes equal; one register copy is placed before rather than after a null test, and the EH data differs.",
+      "suspected_cause": "Exact spelling of the smart pointer assignment (see give-up 0x692100).",
+      "best_similarity": 98.21,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
