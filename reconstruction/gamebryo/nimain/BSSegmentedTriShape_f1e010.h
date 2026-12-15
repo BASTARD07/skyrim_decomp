@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing; the pool release follows NiPSysData_f14ca0.h in this repository
+// SPDX-License-Identifier: CC0-1.0
 // BSSegmentedTriShape, BSSegmentedTriShape::~BSSegmentedTriShape, BSSegmentedTriShape::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // DtorBaseLeaff183c0 (base class, destructor in its own unit), DtorBaseLeaff183c0::unk08: GUESS(low) STANDIN
 // BSSegmentedTriShape::segments, BSSegmentedTriShape::unk140: GUESS(low); the block the destructor returns to the pool
@@ -18,6 +19,7 @@ void EnsurePoolReadycde810(void* pool, std::uint32_t* state);
 void FreeToPoolcde6a0(void* pool, void* block, bool aligned);
 
 // Returns a block to the shared pool, setting the pool up on first use.
+// noexcept: the target's exception data has a terminate state covering this call
 inline void ReleaseBlockToPool(void* block) noexcept
 {
     if (g_memoryManagerState369ac98 != 2) {

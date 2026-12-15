@@ -2,7 +2,7 @@
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TrespassPackage, TESPackage, TESPackage::~TESPackage, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// TESPackage::unk08, TrespassPackage::unkE0, PlayerCharacter::pad00, ::packageList70, PackageList70, PackageList70::Remove, g_thePlayer: GUESS(low); the player singleton and the call that drops this package from a list the player holds at 0x70
+// TESPackage::unk08, TrespassPackage::unkE0, PlayerCharacter::unk00, ::packageList70, PackageList70, PackageList70::Remove, g_thePlayer: GUESS(low); the player singleton and the call that drops this package from a list the player holds at 0x70
 #pragma once
 
 #include <cstdint>
@@ -25,7 +25,7 @@ public:
 class PlayerCharacter
 {
 public:
-    std::uint8_t pad00[0x70];    // 00
+    std::uint8_t unk00[0x70];    // 00
     PackageList70 packageList70;  // 70
 };
 

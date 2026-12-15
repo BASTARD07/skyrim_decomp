@@ -15,8 +15,8 @@ class CombatObject
 public:
     virtual ~CombatObject();
 
-    std::uint32_t refCount;
-    std::uint32_t unk0C;
+    std::uint32_t refCount;  // 08
+    std::uint32_t unk0C;     // 0C
 };
 
 class TargetOwner
@@ -36,8 +36,8 @@ public:
         }
     }
 
-    TargetOwner*  owner;
-    std::uint64_t unk18[0x2];
+    TargetOwner*  owner;      // 10
+    std::uint64_t unk18[0x2];  // 18
 };
 
 // Adds one field that needs no cleanup, so its destructor is the base selector's.
@@ -47,6 +47,6 @@ public:
     CombatTargetSelectorStandard();
     ~CombatTargetSelectorStandard() override {}
 
-    std::uint64_t unk28;
+    std::uint64_t unk28;  // 28
 };
 static_assert(sizeof(CombatTargetSelectorStandard) == 0x30, "selector size from the sized delete");

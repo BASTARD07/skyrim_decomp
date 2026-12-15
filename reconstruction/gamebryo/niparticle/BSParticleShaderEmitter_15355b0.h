@@ -20,6 +20,7 @@ void EnsurePoolReadycde810(void* pool, std::uint32_t* state);
 void FreeToPoolcde6a0(void* pool, void* block, bool aligned);
 
 // Returns a block to the shared pool, setting the pool up on first use.
+// noexcept: the target's exception data has a terminate state covering this call
 inline void ReleaseBlockToPool(void* block) noexcept
 {
     if (g_memoryManagerState369ac98 != 2) {

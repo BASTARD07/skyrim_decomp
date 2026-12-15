@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the declarations and the destructor body follow BGSMusicTrack_326d50.h in this repository
+// Code origin: adapted; the destructor body is adapted from fo4-private@1b765c70 src/Shared/TESForms/Gameplay/BGSMusicTrack.cpp:11 (author permission), as in BGSMusicTrack_326d50 in this repository, whose declarations this unit follows
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/Gameplay/BGSMusicTrack.cpp:11
 // BGSMusicTrack, BGSMusicTrack::~BGSMusicTrack, BGSMusicTrack::LoadConditions, TESCondition, TESCondition::LoadCompact, TESFile: SIBLING(fo4-private@1b765c70, author-permission); stand-ins reduced to the members the body uses
@@ -30,8 +30,9 @@ public:
     // The allocation goes through the memory manager singleton, initialised on first use.
     static void* operator new(std::size_t size) throw()
     {
-        if (MemMgrGuard_369ac98 != 2u)
+        if (MemMgrGuard_369ac98 != 2u) {
             MemMgrEnsure_cde810(MemMgrInst_369a810, &MemMgrGuard_369ac98);
+        }
         return MemMgrAlloc_cde250(MemMgrInst_369a810, size, 0u, false);
     }
 

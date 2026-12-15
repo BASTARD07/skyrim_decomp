@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "CombatTargetSelectorStandard_862bd0.h"
 
-// The constructor emits the class vftable and with it the scalar deleting destructor.
+// Not compared: defined so that the compiler emits the vftable and, beside it, the
+// deleting destructor that is compared (cookbook rule 14).
 CombatTargetSelectorStandard::CombatTargetSelectorStandard()
 {
 }
