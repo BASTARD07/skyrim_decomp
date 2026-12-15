@@ -19101,6 +19101,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `leaves/StaticRegSingleton1` | `Function468940` (GUESS) | `sse-steam-1-7-104` / `0x468940` / 206 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x468940.json` | matched | full | - |
 | `skyrim/ai/BGSProcedureFindExecState` | `BGSProcedureFindExecState::Function4690f0` (GUESS) | `sse-steam-1-7-104` / `0x4690f0` / 134 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4690f0.json` | matched | full | - |
 | `unmapped/support/Function_469180` | `BGSProcedureFindExecState::Function469180` (GUESS) | `sse-steam-1-7-104` / `0x469180` / 119 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x469180.json` | matched | full | - |
+| `skyrim/ai/BGSProcedureFindExecState_469200` | `BGSProcedureFindExecState::Function469200` (GUESS) | `sse-steam-1-7-104` / `0x469200` / 146 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x469200.json` | matched | full | - |
 | `unmapped/leaves/Leaf4693a0` | `Leaf4693a0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x4693a0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4693a0.json` | matched | family | open |
 | `unmapped/leaves/TableStoreLeaf469460` | `TableStoreLeaf469460::~TableStoreLeaf469460` (GUESS) | `sse-steam-1-7-104` / `0x469460` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x469460.json` | matched | family | open |
 | `unmapped/leaves/DeletingLeaf469480` | `DeletingLeaf469480::~DeletingLeaf469480` (GUESS) | `sse-steam-1-7-104` / `0x469480` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x469480.json` | matched | family | open |
@@ -32089,6 +32090,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/magic/MagicItemData` | `MagicItemData::GetEnabled` (COMMUNITY) | `sse-steam-1-7-104` / `0x951e80` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x951e80.json` | matched | full | open |
 | `skyrim/interface/MagicMenu_952cd0` | `MagicMenu::Function952cd0` (GUESS) | `sse-steam-1-7-104` / `0x952cd0` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x952cd0.json` | matched | full | - |
 | `skyrim/interface/MagicMenu_953410` | `MagicMenu::Function953410` (GUESS) | `sse-steam-1-7-104` / `0x953410` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x953410.json` | matched | full | - |
+| `skyrim/interface/MagicMenu_953450` | `MagicMenu::Function953450` (GUESS) | `sse-steam-1-7-104` / `0x953450` / 125 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x953450.json` | matched | full | - |
 | `gamebryo/niparticle/Owner954b80` | `Function954b80` (GUESS) | `sse-steam-1-7-104` / `0x954b80` / 132 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x954b80.json` | matched | full | - |
 | `unmapped/support/Function_954ce0` | `Function954ce0` (GUESS) | `sse-steam-1-7-104` / `0x954ce0` / 386 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x954ce0.json` | matched | full | - |
 | `unmapped/leaves/ArrayLeaf955760` | `Function955760` (GUESS) | `sse-steam-1-7-104` / `0x955760` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x955760.json` | matched | full | - |
@@ -43583,6 +43585,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bscore/IOTask_fc66e0` | `IOTask::Functionfc66e0` (GUESS) | `sse-steam-1-7-104` / `0xfc66e0` / 36 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xfc66e0.json` | matched | full | - |
 | `bscore/IOManager` | `Functionfc6710` (GUESS) | `sse-steam-1-7-104` / `0xfc6710` / 282 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xfc6710.json` | matched | full | - |
 | `bscore/IOManager` | `Functionfc6830` (GUESS) | `sse-steam-1-7-104` / `0xfc6830` / 138 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xfc6830.json` | matched | full | - |
+| `bscore/IOManager_fc6b30` | `IOManager::Functionfc6b30` (GUESS) | `sse-steam-1-7-104` / `0xfc6b30` / 133 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xfc6b30.json` | matched | full | - |
 | `bscore/IOManager_fc6bc0` | `IOManager::Functionfc6bc0` (GUESS) | `sse-steam-1-7-104` / `0xfc6bc0` / 26 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xfc6bc0.json` | matched | full | - |
 | `bscore/IOManager_fc7040` | `IOManager::Functionfc7040` (GUESS) | `sse-steam-1-7-104` / `0xfc7040` / 31 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xfc7040.json` | matched | full | - |
 | `bscore/IOManager_fc7070` | `IOManager::Functionfc7070` (GUESS) | `sse-steam-1-7-104` / `0xfc7070` / 21 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xfc7070.json` | matched | full | - |
