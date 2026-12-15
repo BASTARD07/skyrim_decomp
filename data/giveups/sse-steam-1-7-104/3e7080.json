@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e7080",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "class allocation and cleanup variants"
+      ],
+      "still_differs": "a new-expression result is kept in a stack slot differently",
+      "suspected_cause": "allocation helper shape in the original",
+      "best_similarity": 77.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

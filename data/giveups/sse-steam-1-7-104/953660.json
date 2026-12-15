@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x953660",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several handler and cast spellings"
+      ],
+      "still_differs": "one register choice for the handler load differs",
+      "suspected_cause": "argument type of the handler in the original",
+      "best_similarity": 93.6,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

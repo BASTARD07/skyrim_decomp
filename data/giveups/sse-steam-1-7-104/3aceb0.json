@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3aceb0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "several type-check spellings"
+      ],
+      "still_differs": "type check compiles to a different compare chain",
+      "suspected_cause": "type check written as a switch or helper in the original",
+      "best_similarity": 69.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
