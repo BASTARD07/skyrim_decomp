@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; the executable's RTTI).
 // Code origin: original, from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x15f5a10 UI_image::Function15f5a10

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// BGSProcedureHover, BGSProcedureHover::Function474830, BGSProcedureHover::Function45c070, ProcedureContext, ProcedureContext::unk00, ProcedureContext::state, ProcedureContext::unk10, ProcedureState, ProcedureState::unk00, ProcedureState::target, ProcedureState::HasReadyTarget, ProcedureTarget, ProcedureTarget::Slot00 to ProcedureTarget::Slot18, a_context, a_unused, a_target, state: GUESS(low)
+// BGSProcedureHover, BGSProcedureHover::Function474830, BGSProcedureHover::Function45c070, Unlock496600::unk00, Unlock496600::state, ProcedureState, ProcedureState::unk00, ProcedureState::target, ProcedureState::HasReadyTarget, ProcedureTarget, ProcedureTarget::Slot00 to ProcedureTarget::Slot18, a_context, a_unused, a_target, state: GUESS(low)
 // Unlock496600, Unlock496600::Function496600: GUESS(low) STANDIN; the names of the matched callee's own unit
 #pragma once
 

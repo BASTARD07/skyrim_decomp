@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original, from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::formType, LEVELED_OBJECT, LEVELED_OBJECT::form, TESLeveledList::entries, TESLeveledList::numEntries: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::formType, LEVELED_OBJECT, LEVELED_OBJECT::form, TESLevItem::entries, TESLevItem::numEntries: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESLevItem: EXE_RTTI
 // TESLevItem::Function272070, TESLevItem::unk00, TESLevItem::unk40, TESForm::unk00, LEVELED_OBJECT::unk08, a_formType, result, list, i: GUESS(low)
 // form: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

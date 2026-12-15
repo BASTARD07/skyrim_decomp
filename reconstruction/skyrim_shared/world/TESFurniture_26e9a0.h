@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; the executable's RTTI).
 // Code origin: original, from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // TESFurniture: EXE_RTTI
@@ -36,7 +36,7 @@ struct FlagHolder
 class TESFurniture
 {
 public:
-    // Returns whether a_holder has a bit of a_mask set that the entry for a_key does not also set.
+    // Returns whether a_holder has any bit of a_mask set while the entry for a_key (if there is one) has none of them.
     bool Function26e9a0(FlagHolder* a_holder, std::uint32_t a_key, const std::uint32_t& a_mask);
 
     std::uint8_t        unk00[0xC8];

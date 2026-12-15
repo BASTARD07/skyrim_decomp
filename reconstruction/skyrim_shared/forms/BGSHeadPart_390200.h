@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSHeadPart, BGSHeadPart::extraParts, BGSHeadPart::textureSet, BGSHeadPart::morphs: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSHeadPart::ClearData: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name is ClearData_140331C40, declared here as a plain member
+// BGSHeadPart::ClearData: CRASHLOGGER_PDB(59818@2026.10.24); the PDB entry at this RVA carries a ClearData name with an address suffix that is not this RVA; declared here as a plain member
 // BaseFormComponent::ClearDataComponent, BSTArray, BSTArray::clear, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModelTri, TESModelTri::~TESModelTri, BSTArrayHeapAllocator, BSTArrayHeapAllocator::Deallocate, BSTArrayHeapAllocator::unk0C, BSTArrayBase, BSTArrayBase::unk04, BGSTextureSet, kMorphCount, unk00, unk08, i: GUESS(low)
 // TESModelTri::InitializeDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

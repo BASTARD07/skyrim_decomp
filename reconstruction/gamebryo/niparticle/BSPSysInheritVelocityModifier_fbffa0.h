@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPSysInheritVelocityModifier: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -20,7 +20,9 @@
 class NiPoint3
 {
 public:
+    // Leaves the components unset.
     NiPoint3() {}
+    // Sets the three components.
     NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
 
     // Copies the three components one by one.

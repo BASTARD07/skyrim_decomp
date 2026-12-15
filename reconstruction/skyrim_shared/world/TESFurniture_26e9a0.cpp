@@ -1,11 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; the executable's RTTI).
 // Code origin: original, from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x26e9a0 TESFurniture::Function26e9a0
 // Adapted bodies: none
 #include "TESFurniture_26e9a0.h"
 
-// Returns whether a_holder has a bit of a_mask set that the entry for a_key does not also set.
+// Returns whether a_holder has any bit of a_mask set while the entry for a_key (if there is one) has none of them.
 bool TESFurniture::Function26e9a0(FlagHolder* a_holder, std::uint32_t a_key, const std::uint32_t& a_mask)
 {
     bool result = (a_holder->flags & a_mask) != 0;

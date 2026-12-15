@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ImageSpaceModifierInstance::strength, ImageSpaceModifierInstance::target, ImageSpaceModifierInstance::age, ImageSpaceModifierInstance::flags, ImageSpaceModifierInstanceTemp::duration: CRASHLOGGER_PDB(59818@2026.10.24)
 // ImageSpaceModifierInstanceRB, ImageSpaceModData, ImageSpaceModData::data, NiAVObject, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ImageSpaceModifierInstanceRB::Function2a4da0, kRBValue11, kRBValue12, kUnsetAge, Vec2, Vec2::x, Vec2::y, NiBound::Function14eed20, ImageSpaceManager, ImageSpaceManager::Function14eece0, g_imageSpaceManager33d40a0, g_currentTime31a5810, unk00, unk08, unk10, unk0C, unk3C, position: GUESS(low)
+// ImageSpaceModifierInstanceRB::Function2a4da0, kRBValue11, kRBValue12, kUnsetAge, Vec2, Vec2::x, Vec2::y, NiBound::Function14eed20, ImageSpaceManager, ImageSpaceManager::Function14eece0, g_imageSpaceManager33d40a0, g_currentTime31a5810, unk00, unk2C, position: GUESS(low)
 // kTotal, NiAVObject::worldBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ImageSpaceModifierInstanceRB::data: GUESS(low)
 #pragma once

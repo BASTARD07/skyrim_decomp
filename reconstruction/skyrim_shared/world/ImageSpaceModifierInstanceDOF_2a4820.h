@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ImageSpaceModifierInstance::strength, ImageSpaceModifierInstance::target, ImageSpaceModifierInstance::age, ImageSpaceModifierInstance::flags, ImageSpaceModifierInstanceTemp::duration: CRASHLOGGER_PDB(59818@2026.10.24)
 // ImageSpaceModifierInstanceDOF, ImageSpaceModifierInstanceDOF::data, ImageSpaceModData, ImageSpaceModData::data, NiAVObject, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ImageSpaceModifierInstanceDOF::Function2a4820, kUnsetAge, Vec2, Vec2::x, Vec2::y, NiBound::Function14eed40, ImageSpaceManager, ImageSpaceManager::Function14eece0, g_imageSpaceManager33d40a0, g_currentTime31a5810, unk00, unk08, unk10, unk0C, unk3C, position: GUESS(low)
+// ImageSpaceModifierInstanceDOF::Function2a4820, kUnsetAge, Vec2, Vec2::x, Vec2::y, NiBound::Function14eed40, ImageSpaceManager, ImageSpaceManager::Function14eece0, g_imageSpaceManager33d40a0, g_currentTime31a5810, unk00, unk2C, position: GUESS(low)
 // kDOFDistance, kDOFRange, kTotal, NiAVObject::worldBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -18,7 +18,7 @@ struct Vec2
 
 struct NiBound
 {
-    // Writes a two-float summary of the bound to a_out (the matched callee at 0x14eed40).
+    // Writes a two-float summary of the bound to a_out (the callee at 0x14eed40, not yet matched).
     void Function14eed40(Vec2* a_out);
 
     std::uint8_t unk00[0x10];
