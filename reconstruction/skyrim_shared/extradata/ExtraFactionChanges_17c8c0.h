@@ -55,7 +55,7 @@ struct FACTION_RANK
 {
     TESFaction* faction;  // 00
     std::int8_t rank;     // 08
-    std::uint8_t pad09[7];
+    std::uint8_t pad09[7];  // 09
 };
 
 class ExtraFactionChanges : public BSExtraData

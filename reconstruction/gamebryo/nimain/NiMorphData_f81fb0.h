@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations, image RTTI and the contributor-owned pack).
+// Source exposure: mixed (community declarations, image RTTI, CrashLogger PDB names and the contributor-owned pack).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiMorphData, NiMorphData::~NiMorphData, NiMorphData::MorphTarget: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
@@ -23,6 +23,7 @@ public:
     // volatile: the live-object count is changed by interlocked operations from several threads
     static volatile long ms_uiObjects;
 
+    // volatile: the reference count is changed by interlocked operations from several threads
     volatile long _refCount;  // 08
     std::uint32_t pad0C;      // 0C
 };

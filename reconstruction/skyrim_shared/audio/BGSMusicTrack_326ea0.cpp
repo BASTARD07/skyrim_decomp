@@ -9,9 +9,7 @@
 #include "BGSMusicTrack_326ea0.h"
 
 // Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14). It clears the condition list as the
-// header's inline constructor in BGSMusicTrack_326d50.h does.
+// deleting destructor that is compared (cookbook rule 14).
 BGSMusicTrack::BGSMusicTrack()
 {
-    pConditions = nullptr;
 }

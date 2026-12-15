@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the contributor-owned pack).
 // Code origin: original; the listing, community declarations and the CrashLogger layout only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCameraTransitionState, PlayerCameraTransitionState::~PlayerCameraTransitionState, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

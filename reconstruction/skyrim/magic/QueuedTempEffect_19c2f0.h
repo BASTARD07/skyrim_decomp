@@ -17,6 +17,7 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
+    // volatile: the reference count is changed by interlocked operations from several threads
     volatile long _refCount;  // 08
     std::uint32_t pad0C;      // 0C
 };

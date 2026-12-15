@@ -12,6 +12,7 @@
 class BSIntrusiveRefCounted
 {
 public:
+    // volatile: the reference count is changed by interlocked operations from several threads
     volatile long _refCount;  // 00
     std::uint32_t pad04;      // 04
 };

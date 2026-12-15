@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESCamera, TESCamera::~TESCamera, ::rotationInput, ::translationInput, ::zoomInput, ::cameraRoot, ::currentState, ::enabled, ::pad31, ::pad32, ::pad34, TESCameraState, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCamera, TESCamera::~TESCamera, ::rotationInput, ::translationInput, ::zoomInput, ::cameraRoot, ::currentState, ::enabled, ::pad31, ::pad32, ::pad34, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::~NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer, NiPointer::_ptr, BSTSmartPointer, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESCameraState::pad0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::m_uiRefCount, ::pad0C, TESCameraState::refCount, BSTSmartPointer::~BSTSmartPointer: GUESS(low); the releases are read from the listing
+// CameraStateRef559060::pad0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community TESCameraState member name
+// NiRefObject::m_uiRefCount, ::pad0C, CameraStateRef559060::refCount, CameraStateRef559060::~CameraStateRef559060, BSTSmartPointer::~BSTSmartPointer: GUESS(low); the releases are read from the listing
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -67,11 +67,15 @@ class NiNode : public NiRefObject
 {
 };
 
-class TESCameraState
+// CameraStateRef559060: GUESS(low) STANDIN; stands in for the community TESCameraState with only the
+// virtual destructor and reference count the release uses. It is named apart from the shared
+// TESCameraState.h model, whose reduced slot order differs.
+class CameraStateRef559060
 {
 public:
-    virtual ~TESCameraState();  // 00
+    virtual ~CameraStateRef559060();  // 00
 
+    // volatile: the reference count is changed by interlocked operations from several threads
     volatile long refCount;  // 08
     std::uint32_t pad0C;     // 0C
 };
@@ -86,7 +90,7 @@ public:
     float translationInput[3];                     // 10
     float zoomInput;                               // 1C
     NiPointer<NiNode> cameraRoot;                  // 20
-    BSTSmartPointer<TESCameraState> currentState;  // 28
+    BSTSmartPointer<CameraStateRef559060> currentState;  // 28
     bool enabled;                                  // 30
     std::uint8_t pad31;                            // 31
     std::uint16_t pad32;                           // 32

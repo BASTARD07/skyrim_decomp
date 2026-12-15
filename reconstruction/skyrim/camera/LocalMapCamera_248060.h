@@ -92,6 +92,7 @@ public:
     public:
         virtual ~DefaultState();  // 00
 
+        // volatile: the reference count is changed by interlocked operations from several threads
         volatile long refCount;  // 08
         std::uint32_t pad0C;     // 0C
     };
