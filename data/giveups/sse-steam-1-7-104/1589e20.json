@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1589e20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "downcast and secondary-base spellings"
+      ],
+      "still_differs": "stack slot order of locals differs",
+      "suspected_cause": "secondary-base method; the matching spelling needed an implausible pointer adjustment",
+      "best_similarity": 76.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
