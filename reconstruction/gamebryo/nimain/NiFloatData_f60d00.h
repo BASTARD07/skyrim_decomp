@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the neighbouring unit f60d90 supplied the field layout and size table.
-// SPDX-License-Identifier: CC0-1.0
-// NiFloatData: SIBLING(fo4-private@1b765c70, author-permission); name lead, identity unproven
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiFloatData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FloatKeyLeaf, gFloatKeySizes, NiFloatData::count and the other fields below: GUESS(low); names and offsets reused from the neighbouring unit f60d90
 // NiFloatData::Functionf60d00, NiFloatData::unknown00, NiFloatData::count, NiFloatData::keys, NiFloatData::type, NiFloatData::keySize, gFloatKeyReleasers, a_keys, a_count, a_type: GUESS(low)
 #pragma once

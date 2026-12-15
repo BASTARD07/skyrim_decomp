@@ -18,8 +18,9 @@ bool IngredientItem::Function14f0a0(const IngredientItem* a_other) const
     std::uint32_t hash;
     HashKeyce25f0(&hash, key);
     bool found = false;
-    if (gPairEntries14f0a0) {
-        const PairEntry14f0a0* entry = &gPairEntries14f0a0[hash & (gPairCapacity14f0a0 - 1)];
+    PairTable14f0a0& table = gPairTable14f0a0;
+    if (table.entries) {
+        const PairEntry14f0a0* entry = &table.entries[hash & (table.capacity - 1)];
         if (entry->next) {
             do {
                 if (entry->key == key) {
@@ -27,7 +28,7 @@ bool IngredientItem::Function14f0a0(const IngredientItem* a_other) const
                 } else {
                     entry = entry->next;
                 }
-            } while (!found && entry != gPairSentinel14f0a0);
+            } while (!found && entry != table.sentinel);
         }
     }
     return found;

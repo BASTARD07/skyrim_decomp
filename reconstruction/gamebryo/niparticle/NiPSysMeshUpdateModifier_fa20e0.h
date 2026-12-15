@@ -28,7 +28,7 @@ public:
     std::uint8_t unk00[0xB0];  // 00
     bool hasMeshes;            // B0
     std::uint8_t unkB1[0x18];  // B1
-    std::uint16_t meshCount;   // C8
+    std::uint16_t meshCount;   // CA
 };
 static_assert(offsetof(ParticleDataRef, hasMeshes) == 0xB0, "hasMeshes offset");
 static_assert(offsetof(ParticleDataRef, meshCount) == 0xCA, "meshCount offset");
