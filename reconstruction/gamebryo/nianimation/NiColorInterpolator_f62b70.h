@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; the contributor-owned pack).
-// Code origin: original; the listing, the executable's RTTI and community declarations only
+// Source exposure: mixed (community declarations; the executable's RTTI; the contributor-owned pack; one FNV sibling source file, momusdigital/fnv_decomp@2b07cb3 src/gamebryo2.2/corelibs/nianimation/nicolorinterpolator.cpp, read while drafting).
+// Code origin: original; the listing, the executable's RTTI and community declarations; the FNV sibling file named above was read to confirm the behaviour, and no code or names were taken from it
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiColorInterpolator, NiPoint3Interpolator, NiQuaternionInterpolator, NiKeyBasedInterpolator, NiInterpolator: EXE_RTTI
 // NiRefObject, ::IncRefCount, ::DecRefCount, ::DeleteThis, ::_refCount, NiPointer, NiInterpolator::GetSequenceInterpolator, ::lastTime, NiColorInterpolator::colorData, ::lastIndex, NiColorData, NiColorA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -25,12 +25,14 @@ public:
     void IncRefCount()
     {
         // atomic increment: objects are shared between threads
+        // volatile: the interlocked intrinsic takes a volatile pointer; the count is shared across threads.
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount));
     }
 
     void DecRefCount()
     {
         // atomic decrement: the last release deletes the object
+        // volatile: the interlocked intrinsic takes a volatile pointer; the count is shared across threads.
         std::uint32_t count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
         if (count == 0) {
             DeleteThis();

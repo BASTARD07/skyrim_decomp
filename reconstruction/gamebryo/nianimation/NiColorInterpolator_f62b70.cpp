@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; the contributor-owned pack).
-// Code origin: original; the listing, the executable's RTTI and community declarations only
+// Source exposure: mixed (community declarations; the executable's RTTI; the contributor-owned pack; one FNV sibling source file, momusdigital/fnv_decomp@2b07cb3 src/gamebryo2.2/corelibs/nianimation/nicolorinterpolator.cpp, read while drafting).
+// Code origin: original; the listing, the executable's RTTI and community declarations; the FNV sibling file named above was read to confirm the behaviour, and no code or names were taken from it
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xf62b70 NiColorInterpolator::GetSequenceInterpolator
 // 0xf850f0 NiPoint3Interpolator::GetSequenceInterpolator
