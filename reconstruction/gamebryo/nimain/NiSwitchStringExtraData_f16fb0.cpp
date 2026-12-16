@@ -7,6 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "NiSwitchStringExtraData_f16fb0.h"
 
+// Releases what this class holds; the base destructor does the rest.
 NiSwitchStringExtraData::~NiSwitchStringExtraData()
 {
     for (std::uint32_t i = 0; i < size; ++i) {

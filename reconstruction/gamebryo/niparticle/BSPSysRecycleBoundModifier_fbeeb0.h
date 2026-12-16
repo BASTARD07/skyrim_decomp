@@ -9,7 +9,8 @@
 // CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiCloningProcess, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
-// a_size, a_dest, CopyMembers: GUESS(low)
+// a_size, a_dest: GUESS(low)
+// CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_cloning: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
@@ -21,8 +22,9 @@
 #include "gamebryo/nimain/NiObject.h"
 
 // Copied one component at a time.
-struct NiPoint3
+class NiPoint3
 {
+public:
     NiPoint3& operator=(const NiPoint3& a_rhs)
     {
         x = a_rhs.x;

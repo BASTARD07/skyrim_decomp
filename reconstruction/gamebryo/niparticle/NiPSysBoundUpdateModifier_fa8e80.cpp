@@ -7,6 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "NiPSysBoundUpdateModifier_fa8e80.h"
 
+// Releases what this class holds; the base destructor does the rest.
 NiPSysBoundUpdateModifier::~NiPSysBoundUpdateModifier()
 {
     ReleaseBlock(m_pkBounds);

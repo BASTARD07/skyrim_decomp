@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x157e110 (reconstruction/gamebryo/niparticle/BSPSysLODModifier_157e110.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBSplineBasisData: EXE_RTTI
-// m_iNumControlPoints, m_afWeights, m_fLastTime, m_iMinControlPoint, m_iMaxControlPoint: GUESS(low); momusdigital/fnv_decomp uses these names in a class template
+// m_iNumControlPoints, m_afWeights, m_fLastTime, m_iMinControlPoint, m_iMaxControlPoint: GUESS(low); momusdigital/fnv_decomp@2b07cb3e include/NiBSplineBasisData.h uses these names in a class template
 // CreateObject: GUESS(low); the stream loader registration takes its address
 // Create: GUESS(low); a second copy of the same factory
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

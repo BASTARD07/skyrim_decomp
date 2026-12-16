@@ -7,6 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "BSStripPSysData_fbd700.h"
 
+// Saves the stored fields to the stream, in file order.
 void BSStripPSysData::SaveBinary(NiStream& a_stream)
 {
     NiPSysData::SaveBinary(a_stream);

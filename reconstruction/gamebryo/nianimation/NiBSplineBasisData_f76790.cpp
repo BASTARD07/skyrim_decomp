@@ -11,6 +11,7 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Builds an empty object.
 NiObject* NiBSplineBasisData::Create()
 {
     // The id selects a memory context; what this value stands for is not known.
@@ -18,6 +19,7 @@ NiObject* NiBSplineBasisData::Create()
     return new NiBSplineBasisData;
 }
 
+// Builds an empty object for the stream loader.
 NiObject* NiBSplineBasisData::CreateObject()
 {
     // The id selects a memory context; what this value stands for is not known.

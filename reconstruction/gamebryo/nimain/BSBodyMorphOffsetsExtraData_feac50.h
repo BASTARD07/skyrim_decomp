@@ -4,6 +4,7 @@
 // BSBodyMorphOffsetsExtraData, NiExtraData: EXE_RTTI
 // BSBodyMorphOffsetsExtraData::~BSBodyMorphOffsetsExtraData, BSBodyMorphOffsetsExtraData::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, Deallocate, name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Instance: SYMBOLS(fo4-pdb)
 // ReleaseBlock, a_block, unk18, offsets: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
@@ -12,7 +13,7 @@
 #include "bscore/MemoryManager.h"
 
 // Returns a block to the engine heap.
-// noexcept: a destructor calls it, and the target has no unwinding path out of the release.
+// noexcept: the target's exception data has a terminate state covering this call.
 inline void ReleaseBlock(void* a_block) noexcept
 {
     MemoryManager::Instance().Deallocate(a_block, false);

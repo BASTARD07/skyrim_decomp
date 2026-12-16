@@ -7,16 +7,14 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "BSSegmentedTriShape_f1dcb0.h"
 
+// Saves the stored fields to the stream, in file order.
 void BSSegmentedTriShape::SaveBinary(NiStream& a_stream)
 {
     NiTriShape::SaveBinary(a_stream);
     NiStreamValue::Write(a_stream.oStr, numSegments);
     for (std::uint32_t i = 0; i < numSegments; ++i) {
-        {
-            // Each entry starts with a byte that is always zero here.
-            const std::uint8_t flag = 0;
-            NiStreamValue::Write(a_stream.oStr, flag);
-        }
+        // Each entry starts with a byte that is always zero here.
+        NiStreamValue::Write(a_stream.oStr, std::uint8_t(0));
         NiStreamValue::Write(a_stream.oStr, segments[i].startIndex);
         NiStreamValue::Write(a_stream.oStr, segments[i].numPrimitives);
     }

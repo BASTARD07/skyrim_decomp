@@ -1,18 +1,18 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations; code and names from sibling sources; PDB facts).
-// Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xf10eb0 (reconstruction/gamebryo/nimain/NiFloatExtraData_f10eb0.cpp).
-// Adapted bodies: NiBezRotKey::Equal, NiTCBPosKey::SaveToStream, treated as adapted: the sibling bodies cited below were read before writing (CC0-1.0)
+// Code origin: reconstruction from the pinned image listing and the sibling bodies cited below; the form follows the matched 0xf10eb0 (reconstruction/gamebryo/nimain/NiFloatExtraData_f10eb0.cpp).
+// Adapted bodies: NiBezRotKey::Equal, NiTCBPosKey::SaveToStream, NiTCBRotKey::SaveToStream (the same form), treated as adapted: the sibling bodies cited below were read before writing (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a20000_o2.cpp:1465
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a20000_o2.cpp:198
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTCBFloatKey, NiBezRotKey, NiTCBRotKey, NiTCBPosKey, SaveBinary, SaveToStream, m_fTension, m_fContinuity, m_fBias, m_fDS, m_fDD, m_DS, m_DD, m_A, m_B, m_IntQuat: SYMBOLS(fo4-pdb); as in NiAnimationKey.h
-// NiBezRotKey::Equal, LoadBinary, a_key0, a_key1: GUESS(low); the comments of the cited sibling file use these names
+// NiBezRotKey::Equal, LoadBinary, a_key0, a_key1: GUESS(low); momusdigital/fnv_decomp@2b07cb3e uses these names in its comments
 // a_stream, a_key, a_keys, a_count: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 
 #include "gamebryo/nianimation/NiFloatKey_f6eb80.h"
 
-// A key whose curve is set by tension, continuity and bias; the rest is derived after loading.
+// A key with tension, continuity and bias; the last two members are not read by LoadBinary.
 class NiTCBFloatKey : public NiFloatKey
 {
 public:

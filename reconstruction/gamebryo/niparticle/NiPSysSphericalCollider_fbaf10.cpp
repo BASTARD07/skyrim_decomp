@@ -7,5 +7,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "NiPSysSphericalCollider_fbaf10.h"
 
-// The destructor is inline in the class; this constructor makes the compiler emit both here.
+// Not compared: the destructor is inline in the class, so a constructor is defined here to make the compiler emit
+// the virtual table and, beside it, the deleting destructor compared above (cookbook rule 14).
 NiPSysSphericalCollider::NiPSysSphericalCollider() {}

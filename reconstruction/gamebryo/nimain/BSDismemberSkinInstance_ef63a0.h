@@ -95,7 +95,7 @@ public:
     {
     }
 
-    static NiObject* Create();  // registered with the stream loader
+    static NiObject* Create();
 
     std::uint32_t                numPartitions;  // 88
     std::uint32_t                unk8C;          // 8C

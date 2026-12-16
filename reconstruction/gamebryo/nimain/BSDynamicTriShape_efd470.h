@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSDynamicTriShape, BSTriShape: EXE_RTTI
 // type, triangleCount, vertexCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// dynamicData: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk10, unk151, unk168, unk170, kDynamicTriShapeType: GUESS(low)
+// dynamicData, dataSize, frameCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// owningThread, lockCount: GUESS(low); the CrashLogger PDB has one spin lock member here
+// unk10, unk151, kDynamicTriShapeType: GUESS(low)
 // unk178: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CreateObject: GUESS(low); the stream loader registration takes its address
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -46,16 +47,20 @@ public:
     BSDynamicTriShape()
     {
         dynamicData = nullptr;
-        unk168 = 0;
-        unk170 = 0;
+        owningThread = 0;
+        lockCount = 0;
+        dataSize = 0;
+        frameCount = 0;
         type = kDynamicTriShapeType;
     }
 
     static NiObject* CreateObject();  // registered with the stream loader
 
-    void*         dynamicData;  // 160
-    std::uint64_t unk168;       // 168; a spin lock in the PDB
-    std::uint64_t unk170;       // 170; a size and a frame count in the PDB
-    std::uint64_t unk178;       // 178
+    void*         dynamicData;   // 160
+    std::uint32_t owningThread;  // 168; the two parts of the spin lock that guards the data
+    std::uint32_t lockCount;     // 16C
+    std::uint32_t dataSize;      // 170
+    std::uint32_t frameCount;    // 174
+    std::uint64_t unk178;        // 178
 };
 static_assert(sizeof(BSDynamicTriShape) == 0x180, "the allocation size the factory requests");

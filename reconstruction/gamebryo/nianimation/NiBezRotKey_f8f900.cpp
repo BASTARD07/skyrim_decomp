@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations; code and names from sibling sources; PDB facts).
-// Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xf10eb0 (reconstruction/gamebryo/nimain/NiFloatExtraData_f10eb0.cpp).
-// Adapted bodies: NiBezRotKey::Equal, NiTCBPosKey::SaveToStream, treated as adapted: the sibling bodies cited below were read before writing (CC0-1.0)
+// Code origin: reconstruction from the pinned image listing and the sibling bodies cited below; the form follows the matched 0xf10eb0 (reconstruction/gamebryo/nimain/NiFloatExtraData_f10eb0.cpp).
+// Adapted bodies: NiBezRotKey::Equal, NiTCBPosKey::SaveToStream, NiTCBRotKey::SaveToStream (the same form), treated as adapted: the sibling bodies cited below were read before writing (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a20000_o2.cpp:1465
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a20000_o2.cpp:198
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -19,6 +19,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 #include "NiBezRotKey_f8f900.h"
 
+// True when the base parts and every value of this key are equal.
 bool NiBezRotKey::Equal(const NiBezRotKey& a_key0, const NiBezRotKey& a_key1)
 {
     if (!NiRotKey::Equal(a_key0, a_key1)) {
@@ -39,6 +40,7 @@ bool NiBezRotKey::Equal(const NiBezRotKey& a_key0, const NiBezRotKey& a_key1)
     return true;
 }
 
+// Loads the stored fields from the stream, in file order.
 void NiTCBFloatKey::LoadBinary(NiStream& a_stream)
 {
     NiFloatKey::LoadBinary(a_stream);
@@ -47,6 +49,7 @@ void NiTCBFloatKey::LoadBinary(NiStream& a_stream)
     NiStreamValue::Read(a_stream.iStr, m_fBias);
 }
 
+// Loads the stored fields from the stream, in file order.
 void NiTCBPosKey::LoadBinary(NiStream& a_stream)
 {
     NiPosKey::LoadBinary(a_stream);
@@ -55,6 +58,7 @@ void NiTCBPosKey::LoadBinary(NiStream& a_stream)
     NiStreamValue::Read(a_stream.iStr, m_fBias);
 }
 
+// Saves an array of keys, one after another.
 void NiTCBPosKey::SaveToStream(NiStream& a_stream, const NiTCBPosKey* a_keys, std::uint32_t a_count)
 {
     for (std::uint32_t i = 0; i < a_count; ++i) {
@@ -62,6 +66,7 @@ void NiTCBPosKey::SaveToStream(NiStream& a_stream, const NiTCBPosKey* a_keys, st
     }
 }
 
+// Loads the stored fields from the stream, in file order.
 void NiTCBRotKey::LoadBinary(NiStream& a_stream)
 {
     NiRotKey::LoadBinary(a_stream);
@@ -70,6 +75,7 @@ void NiTCBRotKey::LoadBinary(NiStream& a_stream)
     NiStreamValue::Read(a_stream.iStr, m_fBias);
 }
 
+// Saves an array of keys, one after another.
 void NiTCBRotKey::SaveToStream(NiStream& a_stream, const NiTCBRotKey* a_keys, std::uint32_t a_count)
 {
     for (std::uint32_t i = 0; i < a_count; ++i) {

@@ -16,8 +16,9 @@
 class NiPSysSpawnModifier;
 class NiPSysColliderManager;
 
-struct NiPoint3
+class NiPoint3
 {
+public:
     float x;  // 00
     float y;  // 04
     float z;  // 08

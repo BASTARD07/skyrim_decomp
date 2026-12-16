@@ -9,6 +9,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "BSBodyMorphOffsetsExtraData_feac50.h"
 
+// Releases what this class holds; the base destructor does the rest.
 BSBodyMorphOffsetsExtraData::~BSBodyMorphOffsetsExtraData()
 {
     if (offsets) {

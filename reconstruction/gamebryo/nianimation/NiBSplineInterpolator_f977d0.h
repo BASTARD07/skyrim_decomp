@@ -2,11 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x1586980 (reconstruction/gamebryo/nimain/BSParabolicCullingProcess_1586980.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBSplineInterpolator, NiBSplineData, NiBSplineBasisData: EXE_RTTI
-// NiInterpolator, NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // m_fStartTime, m_fEndTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // splineData, basisData: GUESS(low)
 // NiBSplineInterpolator::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_stream: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 

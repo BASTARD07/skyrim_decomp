@@ -9,4 +9,5 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "NiBSplineInterpolator_f977d0.h"
 
+// Releases what this class holds; the base destructor does the rest.
 NiBSplineInterpolator::~NiBSplineInterpolator() = default;

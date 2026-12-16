@@ -9,6 +9,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 #include "NiCapsule_f459d0.h"
 
+// True when the segments and the radii are equal.
 bool NiCapsule::IsEqual(const NiCapsule& a_other) const
 {
     if (!segment.IsEqual(a_other.segment)) {
@@ -20,6 +21,7 @@ bool NiCapsule::IsEqual(const NiCapsule& a_other) const
     return true;
 }
 
+// Loads the stored fields from the stream, in file order.
 void NiCapsule::LoadBinary(NiStream& a_stream)
 {
     segment.LoadBinary(a_stream);

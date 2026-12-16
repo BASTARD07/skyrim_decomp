@@ -7,6 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "BSTriShape_ef2200.h"
 
+// Builds the base, then stores the counts and the geometry type.
 BSTriShape::BSTriShape(void* a_first, void* a_second, std::uint32_t a_vertexCount, std::uint16_t a_triangleCount) :
     BSGeometry(a_first, a_second), triangleCount(a_triangleCount), vertexCount(static_cast<std::uint16_t>(a_vertexCount))
 {

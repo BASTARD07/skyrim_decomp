@@ -4,8 +4,9 @@
 // NiPSysBoundUpdateModifier, NiPSysModifier: EXE_RTTI
 // NiPSysBoundUpdateModifier::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, Deallocate, NiBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Instance: SYMBOLS(fo4-pdb)
 // m_usUpdateSkip, m_pkBounds: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// ReleaseBlock, a_block, unk10, boundCount: GUESS(low)
+// ReleaseBlock, a_block, unk10: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 
@@ -13,7 +14,7 @@
 #include "bscore/MemoryManager.h"
 
 // Returns a block to the engine heap.
-// noexcept: a destructor calls it, and the target has no unwinding path out of the release.
+// noexcept: the target's exception data has a terminate state covering this call.
 inline void ReleaseBlock(void* a_block) noexcept
 {
     MemoryManager::Instance().Deallocate(a_block, false);

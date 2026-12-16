@@ -9,12 +9,14 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "NiBSplineBasisData_f76670.h"
 
+// Loads the stored fields from the stream, in file order.
 void NiBSplineBasisData::LoadBinary(NiStream& a_stream)
 {
     NiObject::LoadBinary(a_stream);
     NiStreamValue::Read(a_stream.iStr, m_iNumControlPoints);
 }
 
+// Saves the stored fields to the stream, in file order.
 void NiBSplineBasisData::SaveBinary(NiStream& a_stream)
 {
     NiObject::SaveBinary(a_stream);

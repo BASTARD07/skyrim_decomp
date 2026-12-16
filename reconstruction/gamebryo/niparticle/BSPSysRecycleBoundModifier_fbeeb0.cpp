@@ -9,6 +9,7 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Builds an empty object and copies this one into it.
 NiObject* BSPSysRecycleBoundModifier::CreateClone(NiCloningProcess& a_cloning)
 {
     // The id selects a memory context; what this value stands for is not known.

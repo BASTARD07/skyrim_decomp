@@ -17,7 +17,8 @@ NiInterpolator* NiFloatInterpController::CreatePoseInterpolator(std::uint16_t)
     return new NiFloatInterpolator(value);
 }
 
-static bool IsFloatInterpolator(const NiRTTI* a_type)
+// True when the type is NiFloatInterpolator or derives from it.
+inline bool IsFloatInterpolator(const NiRTTI* a_type)
 {
     for (; a_type; a_type = a_type->baseRTTI) {
         if (a_type == &NiRTTI_NiFloatInterpolator) {
@@ -28,7 +29,7 @@ static bool IsFloatInterpolator(const NiRTTI* a_type)
 }
 
 // The object as a float interpolator, or null when it is something else.
-static NiFloatInterpolator* ToFloatInterpolator(NiInterpolator* a_object)
+inline NiFloatInterpolator* ToFloatInterpolator(NiInterpolator* a_object)
 {
     if (!a_object) {
         return nullptr;
@@ -42,5 +43,6 @@ void NiFloatInterpController::SynchronizePoseInterpolator(NiInterpolator* a_inte
     NiFloatInterpolator* interpolator = ToFloatInterpolator(a_interpolator);
     float value;
     GetTargetFloatValue(value);
+    // NOTE: original calls this with a null pointer too when the object has another type.
     interpolator->SetPoseValue(value);
 }

@@ -7,6 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "NiParticleInfo_fc14c0.h"
 
+// Saves the stored fields to the stream, in file order.
 void NiParticleInfo::SaveBinary(NiStream& a_stream)
 {
     velocity.SaveBinary(a_stream);

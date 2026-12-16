@@ -21,7 +21,7 @@ public:
     const char* name;  // 10
 };
 
-// A list of strings of which one is selected.
+// A counted list of strings.
 class NiSwitchStringExtraData : public NiExtraData
 {
 public:

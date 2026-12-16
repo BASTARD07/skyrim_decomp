@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSegmentedTriShape, NiTriShape: EXE_RTTI
 // SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-// Segment, startIndex, numPrimitives, unk08, unk10, segments, numSegments, flag: GUESS(low)
+// Segment, startIndex, numPrimitives, unk08, unk10, segments, numSegments: GUESS(low)
 // NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_stream: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).

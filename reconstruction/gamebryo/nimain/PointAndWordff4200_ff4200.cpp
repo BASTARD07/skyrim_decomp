@@ -7,6 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "PointAndWordff4200_ff4200.h"
 
+// Saves the stored fields to the stream, in file order.
 void PointAndWordff4200::SaveBinary(NiStream& a_stream)
 {
     unk00.SaveBinary(a_stream);

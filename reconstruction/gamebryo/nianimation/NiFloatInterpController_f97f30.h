@@ -5,7 +5,7 @@
 // CreatePoseInterpolator, SynchronizePoseInterpolator: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiInterpolator, NiObject, MemoryManager, Allocate, NiRTTI, name, baseRTTI, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
-// GetTargetFloatValue, SetPoseValue, a_value, a_index, a_interpolator, a_size, a_type, a_object, unk18, NiRTTI_NiFloatInterpolator, IsFloatInterpolator, ToFloatInterpolator; Slot25 to Slot3C: GUESS(low)
+// GetTargetFloatValue, a_value, a_index, a_interpolator, a_size, unk18, SetPoseValue, a_type, a_object, NiRTTI_NiFloatInterpolator, IsFloatInterpolator, ToFloatInterpolator; Slot25 to Slot3C: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 

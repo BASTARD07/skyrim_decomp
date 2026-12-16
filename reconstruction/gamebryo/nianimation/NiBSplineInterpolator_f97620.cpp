@@ -7,6 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "NiBSplineInterpolator_f97620.h"
 
+// Registers the base, then the objects this one refers to.
 bool NiBSplineInterpolator::RegisterStreamables(NiStream& a_stream)
 {
     if (!NiInterpolator::RegisterStreamables(a_stream)) {

@@ -9,6 +9,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "WordTriple1005760_1005760.h"
 
+// Saves the stored fields to the stream, in file order.
 void WordTriple1005760::SaveBinary(NiStream& a_stream)
 {
     NiStreamValue::Write(a_stream.oStr, unk00);
@@ -16,6 +17,7 @@ void WordTriple1005760::SaveBinary(NiStream& a_stream)
     NiStreamValue::Write(a_stream.oStr, unk04);
 }
 
+// Loads the stored fields from the stream, in file order.
 void WordTriple1005760::LoadBinary(NiStream& a_stream)
 {
     NiStreamValue::Read(a_stream.iStr, unk00);

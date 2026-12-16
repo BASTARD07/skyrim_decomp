@@ -7,6 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "BSDamageStage_fdfeb0.h"
 
+// Builds an empty object and copies this one into it.
 NiObject* BSDamageStage::CreateClone(NiCloningProcess& a_cloning)
 {
     BSDamageStage* clone = new BSDamageStage;

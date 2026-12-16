@@ -7,6 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "NiPSysSphericalCollider_fba320.h"
 
+// Saves the stored fields to the stream, in file order.
 void NiPSysSphericalCollider::SaveBinary(NiStream& a_stream)
 {
     NiPSysCollider::SaveBinary(a_stream);

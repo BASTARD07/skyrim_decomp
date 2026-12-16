@@ -9,17 +9,20 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "NiMeshPSysData_fa30f0.h"
 
+// Links the base, then resolves the one link this class stores.
 void NiMeshPSysData::LinkObject(NiStream& a_stream)
 {
     NiPSysData::LinkObject(a_stream);
-    m_spParticleMeshes = NiStreamValue::ReadLink(a_stream);
+    m_spParticleMeshes = GetObjectFromLinkID(a_stream);
 }
 
+// Registers the base, then the objects this one refers to.
 bool NiMeshPSysData::RegisterStreamables(NiStream& a_stream)
 {
     if (!NiPSysData::RegisterStreamables(a_stream)) {
         return false;
     }
+    // NOTE: original uses the pointer without a null test.
     m_spParticleMeshes->RegisterStreamables(a_stream);
     return true;
 }

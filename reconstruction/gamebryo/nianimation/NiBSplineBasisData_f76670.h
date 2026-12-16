@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBSplineBasisData: EXE_RTTI
 // LoadBinary, SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-// m_iNumControlPoints, m_afWeights, m_fLastTime, m_iMinControlPoint, m_iMaxControlPoint: GUESS(low); momusdigital/fnv_decomp uses these names in a class template
+// m_iNumControlPoints, m_afWeights, m_fLastTime, m_iMinControlPoint, m_iMaxControlPoint: GUESS(low); momusdigital/fnv_decomp@2b07cb3e include/NiBSplineBasisData.h uses these names in a class template
 // NiObject, NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_stream: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).

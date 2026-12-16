@@ -9,6 +9,7 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Builds an empty object for the stream loader.
 NiObject* NiColorData::CreateObject()
 {
     // The id selects a memory context; what this value stands for is not known.

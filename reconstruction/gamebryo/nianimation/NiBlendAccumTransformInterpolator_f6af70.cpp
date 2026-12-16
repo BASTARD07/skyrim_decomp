@@ -11,6 +11,7 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Builds an empty object.
 NiObject* NiBlendAccumTransformInterpolator::Create()
 {
     // The id selects a memory context; what this value stands for is not known.
@@ -18,6 +19,7 @@ NiObject* NiBlendAccumTransformInterpolator::Create()
     return new NiBlendAccumTransformInterpolator;
 }
 
+// Builds an empty object for the stream loader.
 NiObject* NiBlendAccumTransformInterpolator::CreateObject()
 {
     // The id selects a memory context; what this value stands for is not known.

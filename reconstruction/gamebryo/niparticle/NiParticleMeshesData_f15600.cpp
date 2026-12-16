@@ -9,6 +9,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "NiParticleMeshesData_f15600.h"
 
+// Releases what this class holds; the base destructor does the rest.
 NiParticleMeshesData::~NiParticleMeshesData()
 {
     m_spParticleMeshes = nullptr;

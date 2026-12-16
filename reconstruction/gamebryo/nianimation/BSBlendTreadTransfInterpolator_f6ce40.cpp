@@ -13,6 +13,7 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Builds an empty object.
 NiObject* BSBlendTreadTransfInterpolator::Create()
 {
     // The id selects a memory context; what this value stands for is not known.
@@ -20,6 +21,7 @@ NiObject* BSBlendTreadTransfInterpolator::Create()
     return new BSBlendTreadTransfInterpolator;
 }
 
+// Builds an empty object for the stream loader.
 NiObject* BSBlendTreadTransfInterpolator::CreateObject()
 {
     // The id selects a memory context; what this value stands for is not known.
@@ -27,6 +29,7 @@ NiObject* BSBlendTreadTransfInterpolator::CreateObject()
     return new BSBlendTreadTransfInterpolator;
 }
 
+// Builds an empty object and copies this one into it.
 NiObject* BSBlendTreadTransfInterpolator::CreateClone(NiCloningProcess& a_cloning)
 {
     // The id selects a memory context; what this value stands for is not known.

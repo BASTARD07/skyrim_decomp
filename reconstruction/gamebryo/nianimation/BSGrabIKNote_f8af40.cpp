@@ -9,6 +9,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "BSGrabIKNote_f8af40.h"
 
+// Loads the stored fields from the stream, in file order.
 void BSGrabIKNote::LoadBinary(NiStream& a_stream)
 {
     BSAnimNote::LoadBinary(a_stream);
@@ -17,6 +18,7 @@ void BSGrabIKNote::LoadBinary(NiStream& a_stream)
     NiStreamValue::Read(a_stream.iStr, unk20);
 }
 
+// Saves the stored fields to the stream, in file order.
 void BSGrabIKNote::SaveBinary(NiStream& a_stream)
 {
     BSAnimNote::SaveBinary(a_stream);

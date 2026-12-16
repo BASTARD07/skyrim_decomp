@@ -18,8 +18,9 @@ void NiPSysColliderManager::CopyMembers(NiPSysColliderManager* a_dest, NiCloning
     }
 }
 
+// Links the base, then resolves the one link this class stores.
 void NiPSysColliderManager::LinkObject(NiStream& a_stream)
 {
     NiPSysModifier::LinkObject(a_stream);
-    m_spColliders = static_cast<NiPSysCollider*>(NiStreamValue::ReadLink(a_stream));
+    m_spColliders = static_cast<NiPSysCollider*>(GetObjectFromLinkID(a_stream));
 }
