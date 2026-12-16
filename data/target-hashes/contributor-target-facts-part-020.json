@@ -5337,108 +5337,101 @@
     "size": 76
    }
   },
-  "0x10817f0": {
+  "0xf9c450": {
    "crashlogger": {
+    "class": "NiPSysGravityModifier",
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 105
+    "name": "NiPSysGravityModifier::SaveBinary_140D05E50",
+    "size": 349
    }
   },
-  "0x1081860": {
+  "0xf9c5c0": {
    "crashlogger": {
+    "class": "NiPSysGravityModifier",
+    "convention": "fastcall",
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 48
+    "name": "NiPSysGravityModifier::IsEqual",
+    "prototype": "bool (BSEffectShaderProperty*, NiObject_de5bc370*)",
+    "size": 181
    }
   },
-  "0x10818a0": {
+  "0xf9c720": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 185
    }
   },
-  "0x1081960": {
+  "0xf9c7e0": {
    "crashlogger": {
-    "class": "bhkRigidBodyT",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 3202
+   }
+  },
+  "0xf9d470": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 212
+   }
+  },
+  "0xf9db10": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 193
+   }
+  },
+  "0xf9ddc0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "BSPSysHavokUpdateModifier::Func38_140D077E0",
+    "size": 382
+   }
+  },
+  "0xf9dfd0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 533
+   }
+  },
+  "0xf9e1f0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 193
+   }
+  },
+  "0xf9e2c0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 106
+   }
+  },
+  "0xf9e620": {
+   "crashlogger": {
+    "class": "NiMeshParticleSystem",
     "convention": "thiscall",
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "bhkRigidBodyT::dtor",
-    "prototype": "void (IMovementControllerRegisterInterface*)",
-    "size": 158
+    "name": "NiMeshParticleSystem::UpdateDownwardPass",
+    "prototype": "void (BSTriShape_d2204fd4*, NiUpdateData*, unsigned int)",
+    "size": 311
    }
   },
-  "0x1081a20": {
+  "0xf9e8d0": {
    "crashlogger": {
-    "class": "BSPathfindingTemporary_PathingDoor_",
-    "convention": "thiscall",
+    "class": "NiMeshParticleSystem",
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSPathfindingTemporary_PathingDoor_::Func1",
-    "prototype": "void (hkpWorldExtension*)",
-    "size": 283
+    "name": "NiMeshParticleSystem::UpdateWorldData_140D082A0",
+    "size": 150
    }
   },
-  "0x1081b50": {
+  "0xf9ea90": {
    "crashlogger": {
-    "class": "TESWindListener",
-    "convention": "fastcall",
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "TESWindListener::vfunc_1",
-    "prototype": "IMemoryHeap*(void)",
-    "size": 310
+    "size": 156
    }
   },
-  "0x1081cb0": {
+  "0xf9eb80": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 304
-   }
-  },
-  "0x1081df0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 258
-   }
-  },
-  "0x1081fc0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 160
-   }
-  },
-  "0x1082060": {
-   "crashlogger": {
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "bhkWorldM::ctor",
-    "prototype": "NiBoneMatrixSetterI_cb2536df*(NiBoneMatrixSetterI_cb2536df*)",
-    "size": 107
-   }
-  },
-  "0x1082100": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 422
-   }
-  },
-  "0x1082390": {
-   "crashlogger": {
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "bhkWorldM::dtor",
-    "prototype": "void (IMovementControllerRegisterInterface*)",
-    "size": 143
-   }
-  },
-  "0x1082450": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 43
-   }
-  },
-  "0x1082540": {
-   "crashlogger": {
-    "class": "bhkRefObject",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "bhkRefObject::~bhkRefObject",
-    "size": 123
+    "size": 57
    }
   },
   "0xf9ebc0": {
