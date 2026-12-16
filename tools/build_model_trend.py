@@ -22,25 +22,39 @@ STAMPED = re.compile(r'(?im)^//\s*Origin:\s*[\w-]+\s+v\d|\bStamped as a twin\b|\
 
 
 class GitBlobs:
+    # Blobs larger than this (notably 30+ MB data/progress.json snapshots) are only read once per commit,
+    # while smaller per-unit source/report blobs may be read by multiple functions in the same commit.
+    MAX_CACHED_BYTES = 1_000_000
+
     def __init__(self):
         self.proc = subprocess.Popen(['git', 'cat-file', '--batch'], cwd=ROOT,
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.cache = {}
+        self._revision = None
 
     def read(self, revision, path):
+        if revision != self._revision:
+            # History walks commits once in order; retaining blobs from earlier revisions leaks
+            # gigabytes of historical data/progress.json snapshots and OOM-kills CI runners.
+            self.cache.clear()
+            self._revision = revision
         key = (revision, path)
-        if key not in self.cache:
-            self.proc.stdin.write(f'{"" if revision == ":" else revision}:{path}\n'.encode())
-            self.proc.stdin.flush()
-            header = self.proc.stdout.readline().split()
-            if len(header) == 3:
-                self.cache[key] = self.proc.stdout.read(int(header[2]))
-                self.proc.stdout.read(1)
-            else:
-                self.cache[key] = None
-        return self.cache[key]
+        if key in self.cache:
+            return self.cache[key]
+        self.proc.stdin.write(f'{"" if revision == ":" else revision}:{path}\n'.encode())
+        self.proc.stdin.flush()
+        header = self.proc.stdout.readline().split()
+        if len(header) == 3:
+            blob = self.proc.stdout.read(int(header[2]))
+            self.proc.stdout.read(1)
+        else:
+            blob = None
+        if blob is None or len(blob) <= self.MAX_CACHED_BYTES:
+            self.cache[key] = blob
+        return blob
 
     def close(self):
+        self.cache.clear()
         self.proc.stdin.close()
         self.proc.wait()
 

@@ -111,6 +111,61 @@ class History(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'shallow'):
                 trend.history('HEAD', None)
 
+    def test_git_blobs_evicts_previous_revisions_and_skips_caching_large_blobs(self):
+        import io
+        big = b'x' * (trend.GitBlobs.MAX_CACHED_BYTES + 1)
+        small = b'hello'
+        responses = {
+            'rev1:a.cpp': small,
+            'rev1:data/progress.json': big,
+            'rev2:a.cpp': b'world',
+        }
+        writes = []
+
+        class FakeProc:
+            def __init__(self):
+                self._buf = io.BytesIO()
+                self.stdin = self
+                self.stdout = self
+
+            def write(self, data):
+                key = data.decode().strip()
+                writes.append(key)
+                blob = responses.get(key)
+                if blob is None:
+                    self._buf = io.BytesIO(f'{key} missing\n'.encode())
+                else:
+                    self._buf = io.BytesIO(f'deadbeef blob {len(blob)}\n'.encode() + blob + b'\n')
+
+            def flush(self):
+                pass
+
+            def readline(self):
+                return self._buf.readline()
+
+            def read(self, n=-1):
+                return self._buf.read(n)
+
+            def close(self):
+                pass
+
+            def wait(self):
+                return 0
+
+        with patch.object(trend.subprocess, 'Popen', return_value=FakeProc()):
+            blobs = trend.GitBlobs()
+            try:
+                self.assertEqual(blobs.read('rev1', 'a.cpp'), small)
+                self.assertEqual(blobs.read('rev1', 'a.cpp'), small)
+                self.assertEqual(writes, ['rev1:a.cpp'])
+                self.assertEqual(blobs.read('rev1', 'data/progress.json'), big)
+                self.assertNotIn(('rev1', 'data/progress.json'), blobs.cache)
+                self.assertEqual(blobs.read('rev2', 'a.cpp'), b'world')
+                self.assertNotIn(('rev1', 'a.cpp'), blobs.cache)
+                self.assertEqual(list(blobs.cache.keys()), [('rev2', 'a.cpp')])
+            finally:
+                blobs.close()
+
 
 if __name__ == '__main__':
     unittest.main()
