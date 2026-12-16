@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x45cc90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "BSTArray member with explicit delete of the options pointer: this stayed in rbx",
+        "Defaulted destructor with an inline pointer-wrapper member: this stayed in rbx",
+        "BSTArray as a second base class: this stayed in rbx",
+        "Local pointer copy before delete: this stayed in rbx"
+      ],
+      "still_differs": "Target keeps this in rdi and has a redundant rbx save/restore; candidate keeps this in rbx with the corresponding rdi save. All other instructions, sizes and call targets match.",
+      "suspected_cause": "The allocator ranked some other value above this higher-priority register in rbx, likely a source shape or exception state that folds away (cookbook rule 12).",
+      "best_similarity": 74.58,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
