@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1553050",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several member copy orders"
+      ],
+      "still_differs": "prologue register saves differ",
+      "suspected_cause": "frame shape decided by code not reproduced here",
+      "best_similarity": 83.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

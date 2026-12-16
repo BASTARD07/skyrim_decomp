@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12201b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "several lookup loop and result spellings"
+      ],
+      "still_differs": "loop shape and result variable differ",
+      "suspected_cause": "a shared hash-table lookup template in the original",
+      "best_similarity": 74.2,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

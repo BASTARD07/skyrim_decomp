@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7e1b60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "flag spellings and floating-point recipes"
+      ],
+      "still_differs": "a register save is placed differently",
+      "suspected_cause": "shrink-wrapped prologue not reproduced",
+      "best_similarity": 44.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
