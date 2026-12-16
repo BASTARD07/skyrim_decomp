@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1d83c0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "member of the named class"
+      ],
+      "still_differs": "an id is spilled and reloaded around a byte swap",
+      "suspected_cause": "belongs to a different class and uses a by-reference read helper",
+      "best_similarity": 79.9,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
