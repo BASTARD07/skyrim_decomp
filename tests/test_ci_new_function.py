@@ -39,6 +39,32 @@ class MatchingSymbols(unittest.TestCase):
         self.assertEqual(ci.matching_symbols(extra, target_row()), [])
 
 
+HELPER = '??__F?gSynthetic@@3HA@@YAXXZ'  # a teardown's spelling: static, alone in its code section
+
+
+class StaticHelpers(unittest.TestCase):
+    """The admitted compiler-generated static initialisers and teardowns (verification.md, tier 1 item 1)."""
+
+    def helper(self, **kw):
+        return fx.coff_object(function=HELPER, storage=3, unwind=False, **kw)
+
+    def test_a_static_teardown_alone_in_its_section_is_found_by_its_hash(self):
+        self.assertEqual(ci.matching_symbols(self.helper(), target_row(unwind=False)), [HELPER])
+        self.assertEqual(ci.candidate(self.helper(), HELPER, target_row(unwind=False)), 'hash-match')
+
+    def test_other_static_functions_stay_unsupported(self):
+        local = fx.coff_object(function='?SyntheticLocal@@YAXXZ', storage=3, unwind=False)
+        self.assertEqual(ci.matching_symbols(local, target_row(unwind=False)), [])
+
+    def test_a_helper_sharing_its_section_with_another_function_matches_nothing(self):
+        shared = self.helper(extra=(('?SyntheticOther@@YAXXZ', 4, 1, 0x20, 3),))
+        self.assertEqual(ci.matching_symbols(shared, target_row(unwind=False)), [])
+
+    def test_changed_helper_code_is_a_mismatch(self):
+        changed = self.helper(code=fx.CODE[:-1] + bytes([0x90]))
+        self.assertEqual(ci.candidate(changed, HELPER, target_row(unwind=False)), 'mismatch')
+
+
 class Fixture(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

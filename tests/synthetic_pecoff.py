@@ -39,8 +39,12 @@ def sha256(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
-def coff_object(code=CODE, relocs=RELOCS, unwind=True):
-    """Return a relocatable object defining FUNCTION in its own code section, like /Gy output."""
+def coff_object(code=CODE, relocs=RELOCS, unwind=True, function=FUNCTION, storage=2, extra=()):
+    """Return a relocatable object defining FUNCTION in its own code section, like /Gy output.
+
+    `function` and `storage` rename the defined function and set its COFF storage class (3 is static);
+    `extra` adds (name, value, section, type, storage) symbols, for example a second one in the code section.
+    """
     strings = bytearray(4)
 
     def name8(name):
@@ -51,7 +55,8 @@ def coff_object(code=CODE, relocs=RELOCS, unwind=True):
         strings.extend(raw + b'\0')
         return struct.pack('<II', 0, offset)
 
-    symbols = [(FUNCTION, 0, 1, 0x20, 2), (CALLEE, 0, 0, 0x20, 2), (BASE, 0, 0, 0, 2), (COUNTER, 0, 0, 0, 2)]
+    symbols = [(function, 0, 1, 0x20, storage), (CALLEE, 0, 0, 0x20, 2), (BASE, 0, 0, 0, 2), (COUNTER, 0, 0, 0, 2),
+               *extra]
     index = {name: i for i, (name, *_rest) in enumerate(symbols)}
     sections = [('.text$mn', bytes(code), [(off, index[sym], kind) for off, sym, kind in relocs], SCN_CODE)]
     if unwind:
