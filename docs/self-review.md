@@ -16,7 +16,8 @@ the author's own pre-filter.
 
 For `not-ready`, fix the blocking findings, push, start a new fresh-context subagent and post its
 new result. Reviewers wait for `ready` for the current head. An older result still applies if
-every subsequent commit stayed outside `reconstruction/` and `drafts/`.
+every subsequent commit stayed outside `reconstruction/` and `drafts/`, or merged `main` without changing any of
+the PR's own files (each reviewed file in the merge equals one parent).
 
 ## Brief
 

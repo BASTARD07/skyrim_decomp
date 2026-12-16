@@ -327,6 +327,75 @@ class SelfReviewGateTests(unittest.TestCase):
         git('revert', '--no-edit', edit)
         self.assertEqual(bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD'))), ('stale', None))
 
+    def test_main_merge_bringing_other_units_carries_but_one_touching_the_pr_unit_does_not(self):
+        def git(*args):
+            return subprocess.check_output(['git', '-C', str(self.work), *args], text=True,
+                                           stderr=subprocess.PIPE).strip()
+
+        def commit(name, contents):
+            path = self.work / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents)
+            git('add', '--', name)
+            git('commit', '-qm', name)
+            return git('rev-parse', 'HEAD')
+
+        git('init', '-q', '-b', 'main')
+        git('config', 'user.name', 'Fixture')
+        git('config', 'user.email', 'fixture@example.test')
+        commit('guide.md', 'initial')
+        git('checkout', '-q', '-b', 'feature')
+        old = commit('reconstruction/example.cpp', 'int example;')
+        git('checkout', '-q', 'main')
+        commit('reconstruction/other.cpp', 'int other;')  # another unit lands on main (rows, merges)
+        git('update-ref', 'refs/remotes/origin/main', 'main')
+        git('checkout', '-q', 'feature')
+        git('merge', '-q', '--no-ff', '-m', 'Merge main', 'main')
+        merged = git('rev-parse', 'HEAD')
+        bot = pr_bot.Bot(root=self.work)
+        bot.gh_json = lambda *args, **kwargs: [[review(old)]]
+        bot.changed_files = lambda number: []
+        self.assertEqual(bot.self_review_status(dict(PR, headRefOid=merged)), ('ready', (old, 'ready', MODEL)))
+
+        # a merge that also edits the PR's unit: the file matches neither parent, so the reviewer has not seen it
+        git('checkout', '-q', 'main')
+        commit('reconstruction/third.cpp', 'int third;')
+        git('update-ref', 'refs/remotes/origin/main', 'main')
+        git('checkout', '-q', 'feature')
+        git('merge', '-q', '--no-ff', '--no-commit', 'main')
+        (self.work / 'reconstruction/example.cpp').write_text('int example; int edited;')
+        git('add', '--', 'reconstruction/example.cpp')
+        git('commit', '-qm', 'Merge main with an edit')
+        self.assertEqual(bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD'))), ('stale', None))
+
+    def test_merging_a_branch_that_is_not_main_does_not_carry_its_units(self):
+        def git(*args):
+            return subprocess.check_output(['git', '-C', str(self.work), *args], text=True,
+                                           stderr=subprocess.PIPE).strip()
+
+        def commit(name, contents):
+            path = self.work / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents)
+            git('add', '--', name)
+            git('commit', '-qm', name)
+            return git('rev-parse', 'HEAD')
+
+        git('init', '-q', '-b', 'main')
+        git('config', 'user.name', 'Fixture')
+        git('config', 'user.email', 'fixture@example.test')
+        commit('guide.md', 'initial')
+        git('update-ref', 'refs/remotes/origin/main', 'main')
+        git('checkout', '-q', '-b', 'side')
+        commit('reconstruction/unreviewed.cpp', 'int unreviewed;')
+        git('checkout', '-q', '-b', 'feature', 'main')
+        old = commit('reconstruction/example.cpp', 'int example;')
+        git('merge', '-q', '--no-ff', '-m', 'Merge side', 'side')
+        bot = pr_bot.Bot(root=self.work)
+        bot.gh_json = lambda *args, **kwargs: [[review(old)]]
+        bot.changed_files = lambda number: []
+        self.assertEqual(bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD'))), ('stale', None))
+
 
 class RecheckLaneTests(unittest.TestCase):
     """A held head is re-checked on its own lane: reads only, a claim only to say a changed verdict."""

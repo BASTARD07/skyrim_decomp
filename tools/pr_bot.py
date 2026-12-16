@@ -2969,6 +2969,25 @@ class Bot:
                                     for ref in (head, base))
         return self_review.expected_functions(texts)
 
+    REVIEWED_PATHS = ('reconstruction/', 'drafts/')
+
+    def touched(self, before, after):
+        """Reviewed paths that differ between two commits (None when git fails, which counts as touched)."""
+        diff = self.run(['git', 'diff', '--name-only', '--no-renames', before, after, '--',
+                         *self.REVIEWED_PATHS], check=False)
+        return None if diff.returncode else set(diff.stdout.decode().split())
+
+    def merge_keeps_pr_files(self, merge, ours, theirs):
+        """True when `merge` brings in the base branch and leaves every reviewed file the PR side had.
+
+        Each reviewed path in the merge must equal one parent: a path that differs from both was edited in the
+        merge or changed on both sides, which a reviewer has not seen. The second parent must be on origin/main, so
+        merging another branch never carries a review over unreviewed files."""
+        if self.run(['git', 'merge-base', '--is-ancestor', theirs, 'origin/main'], check=False).returncode:
+            return False
+        from_ours, from_theirs = self.touched(ours, merge), self.touched(theirs, merge)
+        return from_ours is not None and from_theirs is not None and not (from_ours & from_theirs)
+
     def self_review_rows(self, pr):
         pages = self.gh_json('api', '--paginate', '--slurp',
                              f'repos/{REPOSITORY}/issues/{pr["number"]}/comments?per_page=100', timeout=30)
@@ -2993,11 +3012,27 @@ class Bot:
                     self.run(['git', 'fetch', '--quiet', 'origin', f'pull/{number}/head'])
                 if self.run(['git', 'merge-base', '--is-ancestor', older, head], check=False).returncode:
                     return False
-                # Inspect each commit, so a reconstruction edit followed by a revert is still stale.
-                history = self.run(['git', 'log', '--format=', '--name-only', '--no-renames',
-                                    '--full-history', '--diff-merges=first-parent',
-                                    f'{older}..{head}', '--', 'reconstruction/', 'drafts/'], check=False)
-                return history.returncode == 0 and not history.stdout.strip()
+                # Inspect each commit on the PR's own line, so a reconstruction edit followed by a revert is still
+                # stale. A merge of the base branch carries the review when it changes none of the PR's own files:
+                # the bots merge main into a PR after publishing its target rows, and main's other units are not
+                # part of what was reviewed.
+                listed = self.run(['git', 'rev-list', '--first-parent', '--parents', f'{older}..{head}'],
+                                  check=False)
+                if listed.returncode:
+                    return False
+                for line in listed.stdout.decode().splitlines():
+                    if not line.strip():
+                        continue
+                    commit, *parents = line.split()
+                    if len(parents) == 2 and self.merge_keeps_pr_files(commit, *parents):
+                        continue
+                    if len(parents) not in (1, 2):
+                        return False
+                    # otherwise the commit's own change against its first parent, as before
+                    changed = self.touched(parents[0], commit)
+                    if changed is None or changed:
+                        return False
+                return True
 
         expected = ((lambda: self.self_review_expected(pr)) if self.config.get('require_self_review_coverage', True)
                     else None)

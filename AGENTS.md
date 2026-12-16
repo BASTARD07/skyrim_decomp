@@ -95,7 +95,8 @@ The model ID can come from the result file alone.
 
 The PR bot, Reviewer subagents, maintainers, operators, their agents and manual reviewers all
 wait for a `ready` self-review for the current head. An older result counts only if every later
-commit stayed outside `reconstruction/` and `drafts/`. If the result is missing, stale or
+commit stayed outside `reconstruction/` and `drafts/`, or merged `main` without changing the PR's own files.
+If the result is missing, stale or
 `not-ready`, point the author to the command once and move on. Internal drafting agents follow
 the same rule before requesting review. Tooling- and docs-only PRs are exempt. Self-review is an
 author-run filter. Acceptance still requires a two-host byte match plus one admitted review.
