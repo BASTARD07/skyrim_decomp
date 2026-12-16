@@ -8,7 +8,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/base/math/types/hkmathtypes.cpp:57
 #include "FreeFunction_aabd30.h"
 
-// Converts a float to int via bit manipulation, handling exponent, sign, and fractional truncation.
+// Convert a float to a signed integer using its sign, exponent and fraction.
+// NOTE: original conversion relies on the compiler's shift behavior. For example,
+// a magnitude of one half gives a negative mask shift, undefined in standard C++.
 int FloatToInt(float value)
 {
     union

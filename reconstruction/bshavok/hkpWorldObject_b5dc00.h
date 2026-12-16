@@ -4,8 +4,8 @@
 // hkpWorldObject, hkpWorldObject::ctor_140A7F610: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpTypedBroadPhaseHandle, hkpLinkedCollidable, BoundingVolumeData, hkMultiThreadCheck, hkStringPtr, FinishingFlag: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // PropertyArray, CollisionEntries, m_shape, m_shapeKey, m_motion: GUESS(low)
-// finishLinkedCollidable: GUESS(low); local helper spelling for the adapted finishing logic
-// body: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); bounds invalidation and finishing helpers
+// finishWorldCollidable, hkStringPtr::Finish: GUESS(low); local names for completion helpers
+// BoundingVolumeData (invalidation body): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); bounds invalidation and finishing helpers
 // m_parent, m_ownerOffset, m_broadPhaseHandle, m_boundingVolumeData, m_collisionEntries, m_world, m_userData, m_kCollidable, m_multiThreadCheck, m_name, m_properties, m_treeData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // hkpShape, hkpShapeModifier, hkMotionState, hkpWorld, hkpProperty, hkWorldOperation::Result, hkpWorldObject::SetShape, hkpWorldObject::UpdateShape, hkpWorldObject::GetMotionState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkpCollidable.h:38 (BoundingVolumeData::invalidate) and 106-111
@@ -13,7 +13,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkpWorldObject.h:41-48
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/world/hkpworld.cpp:11241 resembles BoundingVolumeData::invalidate
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00960000_o2.cpp:9848 resembles BoundingVolumeData::invalidate
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkStringPtr.h:16 (nonthrowing finish operation)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkStringPtr.h:16 (analogous nonthrowing flag constructor)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/FinishingFlag.h:3
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/world/hkpworldobject.cpp:169
 #pragma once
@@ -25,11 +25,6 @@
 class FinishingFlag
 {
 public:
-    // Default to ordinary construction.
-    FinishingFlag() : m_bFinishing(0) {}
-    // Preserve the supplied finishing flag.
-    explicit FinishingFlag(int value) : m_bFinishing(value) {}
-
     int m_bFinishing;
 };
 
@@ -106,6 +101,7 @@ struct hkMultiThreadCheck
 struct hkStringPtr
 {
     char* m_stringAndFlag;
+    // The nonthrowing specification is inferred from the sibling flag constructor.
     void Finish(FinishingFlag flag) throw();
 };
 
