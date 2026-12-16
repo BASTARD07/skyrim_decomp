@@ -7,6 +7,7 @@
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // ObjectBasef7c720, unk10, a_size: GUESS(low) STANDIN; the direct base, whose constructor is out of line
 // floatIndex, extraDataName: GUESS(low); the names the matched destructor unit 0xf7c850 uses
+// unk64, kFloatsControllerMemContext: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -43,11 +44,14 @@ public:
     }
 
     // Build an empty object for the stream loader.
+    // The memory context both factories tag the allocation with.
+    static constexpr std::uint32_t kFloatsControllerMemContext = 0x3F;
+
     static NiObject* CreateObject();
     static NiObject* CreateStreamObject();
 
     std::int32_t  floatIndex;     // 60
-    std::uint32_t pad64;          // 64
+    std::uint32_t unk64;          // 64
     BSFixedString extraDataName;  // 68
 };
 static_assert(offsetof(NiFloatsExtraDataController, extraDataName) == 0x68, "the extra-data name follows the value index");

@@ -12,6 +12,6 @@ void NiPSysModifierBoolCtlr::LinkObject(NiStream& a_stream)
     NiPSysModifierCtlr::LinkObject(a_stream);
     if (a_stream.nifMaxVersion < 0x0A010068) {
         auto* keys = static_cast<NiBoolData*>(a_stream.GetObjectFromLinkID());
-        interpolator = new NiBoolInterpolator(keys);
+        interpolator = new NiBoolTimelineInterpolator(keys);
     }
 }

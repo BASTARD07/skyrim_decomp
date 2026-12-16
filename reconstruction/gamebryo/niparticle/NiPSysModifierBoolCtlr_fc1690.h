@@ -1,11 +1,14 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its RTTI).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched units 0xf98230 (reconstruction/gamebryo/nianimation/NiFloatController_f98230.cpp) and 0xfc0930 (reconstruction/gamebryo/niparticle/NiPSysModifierFloatCtlr_fc0930.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPSysModifierBoolCtlr, NiPSysModifierCtlr, NiSingleInterpController, NiBoolInterpolator, NiInterpolator, NiBoolData, NiObject, NiStream: EXE_RTTI
+// NiPSysModifierBoolCtlr, NiSingleInterpController, NiBoolTimelineInterpolator: EXE_RTTI
+// NiPSysModifierCtlr, NiBoolInterpolator, NiInterpolator, NiBoolData, NiObject, NiStream: STANDIN EXE_RTTI; reduced views declaring only what this unit uses
 // NiPSysModifierBoolCtlr::LinkObject, NiStream::GetObjectFromLinkID, NiStream::nifMaxVersion: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, NiPointer, _ptr, MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DeleteThis, IncRefCount, DecRefCount, _refCount, NiPointer, _ptr, MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject::LinkObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x19, the slot both compared functions occupy; this unit declares it on the stand-in NiPSysModifierCtlr
-// MemoryManager, g_memoryManager369a810, g_memoryManagerState369ac98, InitNiMemoryManager, keys, interpolator, pad0C, unk10, unk50, unk000: GUESS(low)
+// MemoryManager: STANDIN GUESS(low); a reduced view of the engine heap
+// g_memoryManager369a810, g_memoryManagerState369ac98, InitNiMemoryManager, keys, interpolator, unk0C, unk30, unk10, unk50, unk000: GUESS(low)
 // Adapted bodies: the reference-count helpers and NiPointer assignment follow the matched unit 0xf98230 (reconstruction/gamebryo/nianimation/NiFloatController_f98230.h), whose header names the community bodies they resemble.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsshader/boltshader.cpp:27 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/distantlodshader_decls.h:21 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -40,11 +43,13 @@ public:
         return g_memoryManager369a810.Allocate(static_cast<std::uint32_t>(byteCount), 0, false);
     }
 
+    // Takes one more reference.
     void IncRefCount()
     {
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount));  // the reference count is an interlocked counter
     }
 
+    // Drops one reference and deletes the object when it was the last.
     void DecRefCount()
     {
         const std::uint32_t count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));  // the reference count is an interlocked counter
@@ -53,8 +58,8 @@ public:
         }
     }
 
-    volatile std::uint32_t _refCount;  // 08
-    std::uint32_t          pad0C;      // 0C
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
 };
 
 class NiObject : public NiRefObject
@@ -72,16 +77,25 @@ class NiInterpolator : public NiObject
 class NiBoolInterpolator : public NiInterpolator
 {
 public:
-    explicit NiBoolInterpolator(NiBoolData* keys);
-
-    std::uint8_t unk10[0x38 - 0x10];
+    std::uint8_t unk10[0x20];  // 10
 };
-static_assert(0x38 == sizeof(NiBoolInterpolator), "key-based interpolator size");
+static_assert(0x30 == sizeof(NiBoolInterpolator), "bool interpolator size");
+
+// The loader builds the timeline variant, whose constructor is out of line.
+class NiBoolTimelineInterpolator : public NiBoolInterpolator
+{
+public:
+    explicit NiBoolTimelineInterpolator(NiBoolData* keys);
+
+    std::uint8_t unk30[0x8];  // 30
+};
+static_assert(0x38 == sizeof(NiBoolTimelineInterpolator), "timeline interpolator size");
 
 template <class T>
 class NiPointer
 {
 public:
+    // Retains the new object before releasing the old one; assigning the held object again does nothing.
     NiPointer& operator=(T* a_rhs)
     {
         T* const old = _ptr;
@@ -112,7 +126,8 @@ public:
 class NiPSysModifierCtlr : public NiObject
 {
 public:
-    virtual void LinkObject(NiStream& a_stream);  // the real slot is further down the table; only this one is declared
+    // Declared as the only virtual after the destructors; the compared functions call it directly, so its slot is not used here.
+    virtual void LinkObject(NiStream& a_stream);
 
     std::uint8_t              unk10[0x38];   // 10
     NiPointer<NiInterpolator> interpolator;  // 48, from NiSingleInterpController

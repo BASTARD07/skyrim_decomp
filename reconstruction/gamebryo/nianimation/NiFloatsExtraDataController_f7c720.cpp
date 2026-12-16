@@ -15,14 +15,16 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Builds an empty controller for code that creates one directly.
 NiObject* NiFloatsExtraDataController::CreateObject()
 {
-    AutoMemContext context(0x3F);
+    AutoMemContext context(kFloatsControllerMemContext);
     return new NiFloatsExtraDataController;
 }
 
+// Builds an empty controller for the stream loader to fill.
 NiObject* NiFloatsExtraDataController::CreateStreamObject()
 {
-    AutoMemContext context(0x3F);
+    AutoMemContext context(kFloatsControllerMemContext);
     return new NiFloatsExtraDataController;
 }

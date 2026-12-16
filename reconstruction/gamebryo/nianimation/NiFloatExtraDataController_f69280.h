@@ -1,10 +1,12 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched sibling 0xf7c960 (reconstruction/gamebryo/nianimation/NiFloatsExtraDataController_f7c960.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiFloatExtraDataController, NiFloatExtraData, NiExtraData, NiFloatInterpolator, NiInterpolator, NiRefObject: EXE_RTTI
+// NiFloatExtraDataController: EXE_RTTI
+// NiFloatExtraData, NiExtraData, NiFloatInterpolator, NiInterpolator, NiRefObject: STANDIN EXE_RTTI; reduced views declaring only what this unit uses
 // NiFloatExtraDataController::CreatePoseInterpolator, NiFloatExtraData::value: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MemoryManager, g_memoryManager369a810, g_memoryManagerState369ac98, InitNiMemoryManager, poseValue, slotIndex, controlledData, unk0C, unk10, unk1C, unk50: GUESS(low)
+// MemoryManager: STANDIN GUESS(low); a reduced view of the engine heap
+// g_memoryManager369a810, g_memoryManagerState369ac98, InitNiMemoryManager, poseValue, slotIndex, controlledData, unk0C, unk10, unk1C, unk50: GUESS(low)
 // refCount: GUESS(low)
 #pragma once
 
