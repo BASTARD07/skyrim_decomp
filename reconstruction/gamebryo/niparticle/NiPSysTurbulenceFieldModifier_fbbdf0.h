@@ -28,6 +28,8 @@ class NiPSysTurbulenceFieldModifier : public NiPSysFieldModifier
 {
 public:
     // The engine heap; the factory tests the allocation before constructing.
+    // throw(): the compared factories have one EH state per scope and none for the inlined allocator, which a noexcept
+    // one would add (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
     static void* operator new(std::size_t a_size) throw()
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
@@ -37,14 +39,14 @@ public:
     {
         unk50 = 0x0;
         unk58 = -FLT_MAX;
-        unk54 = 0x461c4000;
+        unk54 = 10000.0f;
     }
 
     // Build an empty object.
     static NiObject* Functionfbbdf0();
 
     std::uint32_t unk50;  // 50
-    std::uint32_t unk54;  // 54
+    float unk54;          // 54
     float unk58;  // 58
 };
 static_assert(sizeof(NiPSysTurbulenceFieldModifier) == 0x60, "the allocation size the factory requests");

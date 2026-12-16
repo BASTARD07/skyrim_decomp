@@ -7,7 +7,7 @@
 // NiKeyBasedInterpolator::unk10, a_size, a_dest: GUESS(low) STANDIN; the base, whose constructor and CopyMembers are out of line
 // NiQuaternion, ::w, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiQuaternionInterpolator::value, ::rotData, ::lastIndex, NiRotData, g_unsetQuaternion: GUESS(low); as in NiQuaternionInterpolator_f856a0.h, where the members sit as NiColorInterpolator keeps its value, data and index
-// rotation, old, data, count: GUESS(low); locals of the reference-counted replace, as in the compared NiQuaternionInterpolator::CopyMembers 0xf612d0
+// rotation, old, data, count: GUESS(low); locals of the reference-counted replace, as in the compared NiFloatInterpolator::CopyMembers 0xf612d0
 // a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CreateClone, CopyMembers: GUESS(low)
 #pragma once

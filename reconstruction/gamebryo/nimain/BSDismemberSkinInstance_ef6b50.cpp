@@ -10,6 +10,7 @@
 
 #include "bscore/AutoMemContext.h"
 
+// Build an empty skin instance under this class's memory context.
 NiObject* BSDismemberSkinInstance::CreateObject()
 {
     AutoMemContext context(0x40);

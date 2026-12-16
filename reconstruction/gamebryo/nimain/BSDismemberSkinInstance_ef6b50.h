@@ -100,7 +100,7 @@ public:
     {
     }
 
-    // Build an empty object for the stream loader.
+    // Build an empty object; presumably for the stream loader, as the name guess suggests.
     static NiObject* CreateObject();
 
     std::uint32_t numPartitions;              // 88

@@ -7,7 +7,7 @@
 // NiKeyBasedInterpolator::unk10, a_size, a_dest: GUESS(low) STANDIN; the base, whose constructor and CopyMembers are out of line
 // NiColorInterpolator::colorValue, ::colorData, ::lastIndex, NiColorData, NiColorA, NiColorA::red, ::green, ::blue, ::alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_unsetColor: GUESS(low); a read-only colour shared with NiBlendColorInterpolator, as in NiColorInterpolator_f62610.h
-// value, old, data, count: GUESS(low); locals of the reference-counted replace, as in the compared NiColorInterpolator::CopyMembers 0xf612d0
+// value, old, data, count: GUESS(low); locals of the reference-counted replace, as in the compared NiFloatInterpolator::CopyMembers 0xf612d0
 // a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CopyMembers: GUESS(low)
 #pragma once
