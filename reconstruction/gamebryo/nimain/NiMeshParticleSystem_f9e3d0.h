@@ -1,0 +1,50 @@
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations through the included shared headers).
+// Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xf68f90 (reconstruction/gamebryo/nianimation/NiFloatExtraDataController_f68f90.cpp).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiMeshParticleSystem: EXE_RTTI
+// NiMeshParticleSystem::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiObject, NiCloningProcess, a_cloning, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Instance: SYMBOLS(fo4-pdb)
+// CloneBasef9e3d0: GUESS(low) STANDIN; the direct base, which may not be the original one
+// CopyMembers, unk10, unk198, unk19C, a_dest, a_size: GUESS(low)
+// Partial declaration of NiMeshParticleSystem for this unit: units of its other functions still keep their own (open R1 work).
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/MemoryManager.h"
+#include "gamebryo/nimain/NiObject.h"
+
+class CloneBasef9e3d0 : public NiObject
+{
+public:
+    CloneBasef9e3d0();
+
+    void CopyMembers(CloneBasef9e3d0* a_dest, NiCloningProcess& a_cloning);
+
+    std::uint8_t unk10[0x188];  // 10
+};
+
+class NiMeshParticleSystem : public CloneBasef9e3d0
+{
+public:
+    // The engine heap; CreateClone tests the allocation before constructing.
+    static void* operator new(std::size_t a_size) throw()
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
+    // The state of a new object before CreateClone fills it.
+    NiMeshParticleSystem()
+    {
+        unk198 = 0.0f;
+        unk19C = 1;
+    }
+
+    NiObject* CreateClone(NiCloningProcess& a_cloning) override;
+
+    float unk198;  // 198
+    std::uint8_t unk19C;  // 19C
+};
+static_assert(sizeof(NiMeshParticleSystem) == 0x1A0, "the allocation size CreateClone requests");
