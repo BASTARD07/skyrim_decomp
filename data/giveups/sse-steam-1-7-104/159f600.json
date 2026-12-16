@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x159f600",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "matched locally"
+      ],
+      "still_differs": "nothing differs locally; no published target row exists to compare against",
+      "suspected_cause": "matched locally; no target row published and the bot declined to publish one, so the project can't compare it yet",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
