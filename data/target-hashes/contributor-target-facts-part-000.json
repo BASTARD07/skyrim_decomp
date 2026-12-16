@@ -1059,12 +1059,6 @@
     "size": 166
    }
   },
-  "0x11d100": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 182
-   }
-  },
   "0x11d1d0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -3409,16 +3403,6 @@
     "size": 394
    }
   },
-  "0x14e6d0": {
-   "crashlogger": {
-    "class": "EnchantmentItem",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "EnchantmentItem::dtor_deleting",
-    "prototype": "void (BSParticleShaderProperty_d994b2f7*)",
-    "size": 105
-   }
-  },
   "0x14e840": {
    "crashlogger": {
     "convention": "fastcall",
@@ -5421,12 +5405,6 @@
     "size": 128
    }
   },
-  "0x17bae0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 185
-   }
-  },
   "0x17bba0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -6309,16 +6287,6 @@
     "size": 447
    }
   },
-  "0x189260": {
-   "crashlogger": {
-    "class": "ExtraDecalGroup",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "ExtraDecalGroup::~ExtraDecalGroup",
-    "prototype": "void (ExtraDecalGroup*)",
-    "size": 95
-   }
-  },
   "0x1893c0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -6801,18 +6769,6 @@
     "size": 1127
    }
   },
-  "0x1917d0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 167
-   }
-  },
-  "0x1918a0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 103
-   }
-  },
   "0x191910": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -6835,12 +6791,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 119
-   }
-  },
-  "0x191c00": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 218
    }
   },
   "0x191ce0": {
@@ -7374,12 +7324,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 90
-   }
-  },
-  "0x19ae20": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 60
    }
   },
   "0x19b070": {
@@ -9244,16 +9188,6 @@
     "size": 341
    }
   },
-  "0x1cc6c0": {
-   "crashlogger": {
-    "class": "TESFile",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "TESFile::SetCompileIndex",
-    "prototype": "void (TESFile*)",
-    "size": 29
-   }
-  },
   "0x1cc730": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9630,6 +9564,68 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 191
+   }
+  },
+  "0x1d2410": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 104
+   }
+  },
+  "0x1d2480": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 219
+   }
+  },
+  "0x1d2570": {
+   "crashlogger": {
+    "class": "DestructibleObjectStage",
+    "convention": "thiscall",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "DestructibleObjectStage::CheckReplacementModel",
+    "prototype": "void (DestructibleObjectStage_9d2a5ba1*)",
+    "size": 64
+   }
+  },
+  "0x1d25e0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 195
+   }
+  },
+  "0x1d26f0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 62
+   }
+  },
+  "0x1d2790": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 853
+   }
+  },
+  "0x1d2af0": {
+   "crashlogger": {
+    "class": "BGSDestructibleObjectForm",
+    "convention": "fastcall",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "BGSDestructibleObjectForm::CopyComponent",
+    "prototype": "void (ArrowProjectile*, BaseFormComponent*)",
+    "size": 702
+   }
+  },
+  "0x1d2dc0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 506
+   }
+  },
+  "0x1d2fc0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 255
    }
   },
   "0x1f64": {

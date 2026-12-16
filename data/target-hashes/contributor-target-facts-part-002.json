@@ -1,89 +1,5 @@
 {
  "facts": {
-  "0x2a8740": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 806
-   }
-  },
-  "0x2a8ba0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)"
-   }
-  },
-  "0x2a8bb0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)"
-   }
-  },
-  "0x2a8e90": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 177
-   }
-  },
-  "0x2a8ff0": {
-   "crashlogger": {
-    "class": "TESObjectLAND",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "TESObjectLAND::ctor",
-    "prototype": "NiBoneMatrixSetterI_cb2536df*(NiBoneMatrixSetterI_cb2536df*)",
-    "size": 110
-   }
-  },
-  "0x2a9070": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 179
-   }
-  },
-  "0x2a9170": {
-   "crashlogger": {
-    "class": "TESObjectLAND",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "TESObjectLAND::Load",
-    "prototype": "void (BGSAttackDataForm_d5edfa82*)",
-    "size": 4005
-   }
-  },
-  "0x2aa120": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 230
-   }
-  },
-  "0x2aa210": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 202
-   }
-  },
-  "0x2aa440": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1373
-   }
-  },
-  "0x2aa9b0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 59
-   }
-  },
-  "0x2aaa70": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 341
-   }
-  },
-  "0x2aabd0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 293
-   }
-  },
   "0x2aaf00": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -388,6 +304,16 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 168
+   }
+  },
+  "0x2b5ed0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)"
+   }
+  },
+  "0x2b6030": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)"
    }
   },
   "0x2b6050": {
@@ -1846,16 +1772,6 @@
     "size": 229
    }
   },
-  "0x2da2e0": {
-   "crashlogger": {
-    "class": "TESObjectCELL",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "TESObjectCELL::sub_140280070",
-    "prototype": "void (TESObjectCELL*)",
-    "size": 51
-   }
-  },
   "0x2da3d0": {
    "crashlogger": {
     "class": "TESObjectCELL",
@@ -2876,12 +2792,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 133
-   }
-  },
-  "0x2ef7d0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 32
    }
   },
   "0x2ef830": {
@@ -6096,12 +6006,6 @@
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "GameFunc::native::GetDestructionStage",
     "size": 114
-   }
-  },
-  "0x32ffc0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 145
    }
   },
   "0x330060": {
@@ -10572,6 +10476,102 @@
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "ConsoleFunc__handler::GetActorValueInfo_1403158A0",
     "size": 791
+   }
+  },
+  "0x373d30": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 578
+   }
+  },
+  "0x373f80": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "ConsoleFunc::handler::ShowGlobalVars",
+    "size": 155
+   }
+  },
+  "0x374030": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 689
+   }
+  },
+  "0x3742f0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "ConsoleFunc::handler::ShowQuests",
+    "size": 129
+   }
+  },
+  "0x374380": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "ConsoleFunc__handler::Show_140316210",
+    "size": 119
+   }
+  },
+  "0x374400": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 554
+   }
+  },
+  "0x374630": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 575
+   }
+  },
+  "0x3748f0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "ConsoleFunc__handler::SetQuestAliases_140316720",
+    "size": 191
+   }
+  },
+  "0x374a30": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "ConsoleFunc::handler::PlayExplosion",
+    "size": 562
+   }
+  },
+  "0x374c80": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "ConsoleFunc::handler::Show1stPerson",
+    "size": 311
+   }
+  },
+  "0x374dc0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "ConsoleFunc::handler::PlaceFurnitureTester",
+    "size": 847
+   }
+  },
+  "0x375120": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "ConsoleFunc__handler::Cmd_SaveGame_Execute",
+    "size": 240
+   }
+  },
+  "0x375220": {
+   "crashlogger": {
+    "convention": "thiscall",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "ConsoleFunc::handler::LoadGame",
+    "prototype": "void (AITimeStamp*)",
+    "size": 258
+   }
+  },
+  "0x375330": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "ConsoleFunc::handler::DisplayPlayerIDs",
+    "size": 259
    }
   }
  }
