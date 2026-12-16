@@ -1,7 +1,9 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below. Stamped as a twin of matched 0x4c7250 (skyrim_shared/pathfinding/NavMeshInfoMap_4c7250): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
-// Obj2935f0, Value2935f0, Entry2935f0, BSCRC32, SetEntry, GetNewEntry, Grow, Function2935f0, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries: GUESS(low)
+// Obj2935f0, Value2935f0, Entry2935f0, SetEntry, GetNewEntry, Grow, Function2935f0, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries: GUESS(low)
+// key, unk04, unk0C, value, next, hashValue: GUESS(low)
+// BSCRC32: GUESS(low) STANDIN; only the key constructor is declared
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -33,6 +35,7 @@ static_assert(sizeof(Entry2935f0) == 0x18, "Entry2935f0 size");
 class Obj2935f0
 {
 public:
+    // Fills a slot.
     static void SetEntry(Entry2935f0* a_slot, const std::uint32_t& a_key, const Value2935f0& a_value,
         Entry2935f0* a_next)
     {
@@ -41,6 +44,7 @@ public:
         a_slot->next = a_next;
     }
 
+    // Searches backwards from the last free slot for an unused entry; null when none is left.
     Entry2935f0* GetNewEntry(Entry2935f0* a_table)
     {
         Entry2935f0* result = nullptr;

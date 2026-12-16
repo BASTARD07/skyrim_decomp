@@ -10,7 +10,7 @@
 class Base9ecf60
 {
 public:
-    // Leaves only the vftable store of the base.
+    // Does nothing.
     virtual ~Base9ecf60() {}
 };
 
@@ -23,7 +23,7 @@ public:
     std::uint64_t unk00;  // 00
 };
 
-// The destructor is implicit, so it stores no vftable of its own.
+// The destructor is implicit and only destroys the members.
 class Obj9ecf60 : public Base9ecf60
 {
 public:

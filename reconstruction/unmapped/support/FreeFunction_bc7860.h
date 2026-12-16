@@ -2,6 +2,7 @@
 // Code origin: reconstruction from pinned image listing; external callees declared by position. Stamped as a twin of matched 0x245d60 (unmapped/support/FreeFunction_245d60): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Functionbc7860, Poolbc7860, Entrybc7860, Functioneb1100: GUESS(low)
+// unk00, unk08, unk10, entries, freeList, freeIndex: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>
@@ -21,7 +22,7 @@ struct Poolbc7860
 {
     Entrybc7860   entries[1024];   // 000
     // volatile: operand of _InterlockedCompareExchangePointer, raced by other threads
-    void* volatile freeList[1024];  // 80000
+    void* volatile freeList[1024];  // 6000
     // volatile: operand of _InterlockedExchangeAdd, raced by other threads
     volatile long freeIndex;      // 8000
 };

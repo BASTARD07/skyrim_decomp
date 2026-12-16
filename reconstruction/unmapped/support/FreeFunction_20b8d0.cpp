@@ -19,7 +19,7 @@ void Function20b8d0(Pool20b8d0* a_this, Entry20b8d0* a_entry)
     Functioneb1100(&a_entry->unk10);
 
     std::uint32_t spinCount = 0;
-    // atomic index increment into free-list ring
+    // atomic: takes the next free-list slot
     std::uint32_t slot = static_cast<std::uint32_t>(_InterlockedExchangeAdd(&a_this->freeIndex, 1));
     // atomic compare-exchange publishes returned entry pointer
     while (_InterlockedCompareExchangePointer(&a_this->freeList[slot], a_entry, nullptr) != nullptr) {

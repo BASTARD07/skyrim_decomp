@@ -10,7 +10,7 @@
 class Baseb516b0
 {
 public:
-    // Leaves only the vftable store of the base.
+    // Does nothing.
     virtual ~Baseb516b0() {}
 };
 

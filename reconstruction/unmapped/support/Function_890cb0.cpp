@@ -6,12 +6,6 @@
 // CI hash: 0x890cb0 ?Function890cb0@Function_890cb0@@QEAA_NPEAUTarget_890cb0@@@Z
 #include "Function_890cb0.h"
 
-std::uint32_t GetId1_890cb0();
-
-std::uint32_t GetId2_890cb0();
-
-void Apply1_890cb0(void* a_block, const Block16_890cb0* a_val);
-
 // Runs the base update, then copies two sixteen-byte blocks into blocks the target hands out (guess).
 bool Function_890cb0::Function890cb0(Target_890cb0* a_target)
 {

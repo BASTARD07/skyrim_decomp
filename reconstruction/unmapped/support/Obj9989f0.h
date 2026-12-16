@@ -10,7 +10,7 @@
 class Base9989f0
 {
 public:
-    // Leaves only the vftable store of the base.
+    // Does nothing.
     virtual ~Base9989f0() {}
 };
 

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // HashEntry45d070, HashEntry45d070::key: GUESS(low)
 // Functioncd3230, Ownercd3230: GUESS(low) STANDIN
+// unk00, capacity, unk10, sentinel, unk20, entries: GUESS(low)
 #pragma once
 #include "BGSProcedureBase_45d070.h"
 

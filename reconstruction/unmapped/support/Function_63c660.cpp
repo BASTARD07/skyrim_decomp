@@ -5,7 +5,7 @@
 // CI hash: 0x63c660 ??1Function_63c660@@QEAA@XZ
 #include "Function_63c660.h"
 
-// guess: destructor of a small string array; destroys each string, then releases the storage.
+// guess: destructor of a small array; destroys each element, then releases the storage.
 Function_63c660::~Function_63c660()
 {
     if (data() != nullptr) {

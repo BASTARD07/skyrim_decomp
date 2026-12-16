@@ -6,5 +6,6 @@
 // CI hash: 0x13464c0 ??1Obj13464c0@@UEAA@XZ
 #include "Obj13464c0.h"
 
-// Anchor vftable and emit non-deleting destructor for 2-element member array.
+// Not compared: defined so that the compiler emits the vftable and, with it, the implicit
+// destructor that is compared (cookbook rule 14).
 Obj13464c0::Obj13464c0() {}

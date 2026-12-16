@@ -1,7 +1,9 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0x14a80e0 (bsscript/CompiledScriptLoader_14a80e0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
-// Objbd8210, BSFixedString, Allocator, Entry, DestroyValue, Deallocate, unk00, capacity, freeCount, lastFree, unk10, allocator, entries: GUESS(low)
+// Objbd8210, Allocator, Entry, DestroyValue, Deallocate, unk00, capacity, freeCount, lastFree, unk10, allocator, entries: GUESS(low)
+// Key, Key::unk00: GUESS(low) STANDIN; a one-pointer key with a destructor
+// key, value, next: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -9,11 +11,11 @@
 class Objbd8210
 {
 public:
-    struct BSFixedString
+    struct Key
     {
-        ~BSFixedString();
+        ~Key();
 
-        const char* data;
+        const char* unk00;
     };
 
     struct Allocator
@@ -23,14 +25,16 @@ public:
 
     struct Entry
     {
+        // noexcept: the target's exception data has no state covering this call; its first entry comes later.
         void DestroyValue(std::uint64_t* a_value) noexcept;
 
-        BSFixedString key;       // 00
+        Key key;       // 00
         std::uint64_t value[3];  // 08
         const Entry* next;       // 20
     };
     static_assert(sizeof(Entry) == 0x28, "Entry size");
 
+    // Destroys every used entry, frees the table and resets the counters.
     void Clear()
     {
         Entry* table = entries;
@@ -42,7 +46,7 @@ public:
                     if (table->next != nullptr) {
                         table->DestroyValue(table->value);
                         table->next = nullptr;
-                        table->key.~BSFixedString();
+                        table->key.~Key();
                     }
                     ++table;
                 } while (count != 0);

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0x85edb0 (unmapped/support/Function_85edb0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Function_8cd470, Function_8cd470::Function8cd470, Target_8cd470, Block16_8cd470, BaseUpdate_8cd470, GetBlockA, GetBlockB, unk000, block118, unk128, block158: GUESS(low) STANDIN
+// GetId1_8cd470, GetId2_8cd470, Apply1_8cd470, a, b: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>
@@ -39,3 +40,8 @@ public:
 static_assert(offsetof(Function_8cd470, block118) == 0x118, "block118 offset");
 
 static_assert(offsetof(Function_8cd470, block158) == 0x158, "block158 offset");
+
+// Declared only: the two block id getters and the call that applies the first block.
+std::uint32_t GetId1_8cd470();
+std::uint32_t GetId2_8cd470();
+void Apply1_8cd470(void* a_block, const Block16_8cd470* a_val);

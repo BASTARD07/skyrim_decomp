@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; the executable's RTTI).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing. Stamped as a twin of matched 0x16070d0 (skyrim/interface/UI_bar_16070d0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none

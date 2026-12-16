@@ -1,7 +1,7 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations, the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below. Stamped as a twin of matched 0xfffdb0 (gamebryo/nimain/BoneLODListfffdb0_fffdb0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Entry1211450, Entry1211450::unk00, Entry1211450::unk04, Entry1211450::member: GUESS(low)
+// Entry1211450, Entry1211450::unk00, Entry1211450::unk10, Entry1211450::member: GUESS(low)
 // Obj1211450, Obj1211450::~Obj1211450, ListBuffer1211450, ListBuffer1211450::Free, ListBuffer1211450::entries, ListBuffer1211450::room, ListBuffer1211450::unk0C, ListLength1211450, ListLength1211450::length, ListLength1211450::unk04: GUESS(low)
 // Member1211450, Member1211450::unk00: GUESS(low) STANDIN
 #pragma once

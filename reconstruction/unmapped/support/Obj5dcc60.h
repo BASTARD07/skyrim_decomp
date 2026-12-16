@@ -38,7 +38,7 @@ public:
 class Base5dcc60
 {
 public:
-    // Leaves only the vftable store of the base.
+    // Does nothing.
     virtual ~Base5dcc60() {}
 };
 

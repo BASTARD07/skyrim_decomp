@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from pinned image listing. Stamped as a twin of matched 0x4e6330 (unmapped/support/Function_4e6330): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Function_4e9f50, Node_4e9f50: GUESS(low)
+// TryAcquire, Function4e9f50, prev, next, unk00, buckets, node118, node120, unk128, flag158: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -11,7 +12,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_millisecon
 struct Node_4e9f50
 {
     std::uint8_t unk00[0x50];  // 00
-    Node_4e9f50** prev;        // 58
+    Node_4e9f50** prev;        // 50
     Node_4e9f50* next;         // 58
 };
 

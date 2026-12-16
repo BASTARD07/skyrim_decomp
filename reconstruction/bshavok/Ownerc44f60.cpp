@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names; community declarations through the included shared headers).
+// Source exposure: mixed (the pinned image listing; community declarations and CrashLogger PDB names come only through the included hkpShape.h).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x3fe870 (reconstruction/bshavok/hkError.cpp). Stamped as a twin of matched 0x2f97c0 (bshavok/hkpShape): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xc44f60 Ownerc44f60::~Ownerc44f60
@@ -11,7 +11,7 @@ Ownerc44f60::Ownerc44f60()
 {
 }
 
-// Destroys the object; the inlined base destructors leave only the outermost base's table store.
+// Destroys the object; it has nothing of its own to release.
 Ownerc44f60::~Ownerc44f60()
 {
 }

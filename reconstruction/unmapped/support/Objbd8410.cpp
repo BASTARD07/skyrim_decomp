@@ -6,7 +6,7 @@
 // CI hash: 0xbd8410 ??1Objbd8410@@QEAA@XZ
 #include "Objbd8410.h"
 
-// guess: same compiled code as matched 0x14a80e0 apart from relocated fields; its role here is not established.
+// Destroys every used entry, frees the table and resets the counters.
 Objbd8410::~Objbd8410()
 {
     Clear();

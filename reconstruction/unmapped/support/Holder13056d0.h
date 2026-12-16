@@ -2,6 +2,7 @@
 // Code origin: original; written from the pinned image listing. Stamped as a twin of matched 0x1305a30 (unmapped/support/Holder1305a30): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Element13056d0, Holder13056d0: GUESS(low) STANDIN
+// GetShared, ptr, unk00: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <memory>

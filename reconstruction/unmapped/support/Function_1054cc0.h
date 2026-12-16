@@ -2,6 +2,7 @@
 // Code origin: reconstruction from pinned image listing; external callees declared by position. Stamped as a twin of matched 0x19ab90 (unmapped/support/Function_19ab90): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Function_1054cc0, Base1054cc0, Page1054cc0, Elem1054cc0: GUESS(low)
+// FreePage, ReleaseHeadPage, items, next, unk00, headPage, tailNextPtr, tailPage, freePages, unk28, front, count: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>
@@ -35,6 +36,7 @@ class Function_1054cc0 : public Base1054cc0
 public:
     ~Function_1054cc0();  // compared: 0x1054cc0
 
+    // Unlinks the first page and frees it; resets the cursors when it was also the last one.
     void ReleaseHeadPage(Page1054cc0* a_page, Page1054cc0* a_nextPage)
     {
         if (a_page == tailPage) {

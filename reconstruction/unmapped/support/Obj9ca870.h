@@ -1,7 +1,9 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below. Stamped as a twin of matched 0x9ce0d0 (skyrim/papyrus/SoundCallbackMgr_9ce0d0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
-// Obj9ca870, Entry9ca870, BSCRC32, Callback9ca870, Payload9ca870, CallbackPtr9ca870, GetNewEntry, Grow, Function9ca870, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries: GUESS(low)
+// Obj9ca870, Entry9ca870, Item9ca870, Payload9ca870, ItemPtr9ca870, GetNewEntry, Grow, Function9ca870, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries: GUESS(low)
+// key, unk04, value, next, hashValue: GUESS(low)
+// BSCRC32: GUESS(low) STANDIN; only the key constructor is declared
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -21,7 +23,7 @@ struct Payload9ca870
     std::uint8_t unk00[0x28];
 };
 
-struct Callback9ca870
+struct Item9ca870
 {
     // volatile: intrusive reference count, changed only through _InterlockedIncrement and _InterlockedDecrement.
     volatile std::uint32_t refCount;  // 00
@@ -30,18 +32,18 @@ struct Callback9ca870
     Payload9ca870 payload;            // 10
 };
 
-static_assert(sizeof(Callback9ca870) == 0x38, "Callback9ca870 size");
+static_assert(sizeof(Item9ca870) == 0x38, "Item9ca870 size");
 
-struct CallbackPtr9ca870
+struct ItemPtr9ca870
 {
-    Callback9ca870* ptr;
+    Item9ca870* ptr;
 };
 
 struct Entry9ca870
 {
     std::uint32_t key;
     std::uint32_t unk04;
-    Callback9ca870* value;
+    Item9ca870* value;
     Entry9ca870* next;
 };
 
@@ -50,35 +52,38 @@ static_assert(sizeof(Entry9ca870) == 0x18, "Entry9ca870 size");
 class Obj9ca870
 {
 public:
-    static void ConstructEntry(Entry9ca870* a_slot, const std::uint32_t& a_key, const CallbackPtr9ca870& a_value,
+    // Fills a slot and takes one reference to the value.
+    static void ConstructEntry(Entry9ca870* a_slot, const std::uint32_t& a_key, const ItemPtr9ca870& a_value,
         Entry9ca870* a_next)
     {
         a_slot->key = a_key;
         a_slot->value = a_value.ptr;
         if (a_value.ptr != nullptr) {
-            // Increment intrusive callback reference count on insert.
+            // Increment intrusive reference count on insert.
             _InterlockedIncrement(reinterpret_cast<volatile long*>(&a_value.ptr->refCount));
         }
         a_slot->next = a_next;
     }
 
-    static void AssignValue(Entry9ca870* a_slot, const CallbackPtr9ca870& a_value)
+    // Replaces the value of a slot, taking the new reference before dropping the old one.
+    static void AssignValue(Entry9ca870* a_slot, const ItemPtr9ca870& a_value)
     {
-        Callback9ca870* incoming = a_value.ptr;
-        Callback9ca870* current = a_slot->value;
+        Item9ca870* incoming = a_value.ptr;
+        Item9ca870* current = a_slot->value;
         if (incoming != current) {
             if (incoming != nullptr) {
-                // Increment intrusive callback reference count before overwriting.
+                // Increment intrusive reference count before overwriting.
                 _InterlockedIncrement(reinterpret_cast<volatile long*>(&incoming->refCount));
             }
             a_slot->value = incoming;
-            // Decrement intrusive callback reference count and delete when zero.
+            // Decrement intrusive reference count and delete when zero.
             if (current != nullptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&current->refCount)) == 0) {
                 delete current;
             }
         }
     }
 
+    // Searches backwards from the last free slot for an unused entry; null when none is left.
     Entry9ca870* GetNewEntry(Entry9ca870* a_table)
     {
         Entry9ca870* result = nullptr;
@@ -98,7 +103,7 @@ public:
     }
 
     void Grow();
-    bool Function9ca870(const std::uint32_t& a_key, const CallbackPtr9ca870& a_value, bool* a_replaced);  // compared: 0x9ca870
+    bool Function9ca870(const std::uint32_t& a_key, const ItemPtr9ca870& a_value, bool* a_replaced);  // compared: 0x9ca870
 
     std::uint32_t unk00;       // 00
     std::uint32_t capacity;    // 04

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from pinned image listing. Stamped as a twin of matched 0x4e6330 (unmapped/support/Function_4e6330): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Function_11c9b60, Node_11c9b60: GUESS(low)
+// TryAcquire, Function11c9b60, prev, next, unk00, buckets, node118, node120, unk128, flag1F0: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>

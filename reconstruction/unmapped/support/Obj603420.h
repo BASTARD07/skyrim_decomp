@@ -1,7 +1,8 @@
 // Source exposure: mixed (pinned image listing; community source).
-// Code origin: written from the pinned image listing; see Adapted bodies. Stamped as a twin of matched 0x3de3e0 (unmapped/support/Obj3de3e0): source copied, names replaced by placeholders.
+// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0x3de3e0 (unmapped/support/Obj3de3e0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj603420, Obj603420::HeapAllocator, Obj603420::ArrayBase, Obj603420::InnerArray, Obj603420::Element: GUESS(low)
+// OuterArray603420, Deallocate, data, capacity, size, unk00, inner: GUESS(low)
 #pragma once
 #include <cstdint>
 
@@ -29,6 +30,7 @@ public:
     class InnerArray : public HeapAllocator, public ArrayBase
     {
     public:
+        // Frees the storage, if any, and empties the array.
         ~InnerArray()
         {
             if (data != nullptr) {

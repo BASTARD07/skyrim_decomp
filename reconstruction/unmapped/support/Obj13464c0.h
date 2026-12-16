@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from pinned-image patterns. Adapted bodies: none. Stamped as a twin of matched 0x9043c0 (leaves/MemberArrayNonDelDtor): source copied, names replaced by placeholders.
 // Callee targets, offsets, sizes and static addresses are observed in the pinned image.
 // Elem_13464c0, ArrBase_13464c0, Obj13464c0: GUESS(low) STANDIN; partial stand-in helper layouts
+// bytes, elems, unk08: GUESS(low) STANDIN
 #pragma once
 #include <cstddef>
 #include <cstdint>

@@ -6,7 +6,8 @@
 // 0x6919a0 Owner6919a0::Function6919a0
 #include "Owner6919a0.h"
 
-// guess: same compiled code as matched 0x691930 apart from relocated fields; its role here is not established.
+// Calls the setup function when the object at 168 is missing, then tells whether it exists with its
+// field at C8 set (guess).
 bool Owner6919a0::Function6919a0()
 {
 	bool result = false;

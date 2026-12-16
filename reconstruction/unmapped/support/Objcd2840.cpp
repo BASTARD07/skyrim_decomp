@@ -5,5 +5,5 @@
 // 0xcd2840 Objcd2840::~Objcd2840
 #include "Objcd2840.h"
 
-// guess: same compiled code as matched 0x7a4ce0 apart from relocated fields; its role here is not established.
+// The inline destructor of the array member releases its storage, if any.
 Objcd2840::~Objcd2840() {}

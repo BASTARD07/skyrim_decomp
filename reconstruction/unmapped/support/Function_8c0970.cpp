@@ -6,12 +6,6 @@
 // CI hash: 0x8c0970 ?Function8c0970@Function_8c0970@@QEAA_NPEAUTarget_8c0970@@@Z
 #include "Function_8c0970.h"
 
-std::uint32_t GetId1_8c0970();
-
-std::uint32_t GetId2_8c0970();
-
-void Apply1_8c0970(void* a_block, const Block16_8c0970* a_val);
-
 // Runs the base update, then copies two sixteen-byte blocks into blocks the target hands out (guess).
 bool Function_8c0970::Function8c0970(Target_8c0970* a_target)
 {

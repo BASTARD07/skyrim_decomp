@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x9b6a90 Obj9b6a90::Function9b6a90
-// CI hash: 0x9b6a90 ?Function9b6a90@Obj9b6a90@@QEAA_NAEBIAEBUCallbackPtr9b6a90@@PEA_N@Z
+// CI hash: 0x9b6a90 ?Function9b6a90@Obj9b6a90@@QEAA_NAEBIAEBUItemPtr9b6a90@@PEA_N@Z
 #include "Obj9b6a90.h"
 
-// guess: same compiled code as matched 0x9ce0d0 apart from relocated fields; its role here is not established.
-bool Obj9b6a90::Function9b6a90(const std::uint32_t& a_key, const CallbackPtr9b6a90& a_value, bool*)
+// Stores a counted value under a key in a chained hash table: replaces the value of a key already present,
+// else adds an entry and grows the table while there is no room. Always returns true.
+bool Obj9b6a90::Function9b6a90(const std::uint32_t& a_key, const ItemPtr9b6a90& a_value, bool*)
 {
     BSCRC32 keyHash(a_key);
     const std::uint32_t hash = keyHash.hashValue;

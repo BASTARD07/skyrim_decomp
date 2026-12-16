@@ -5,7 +5,7 @@
 // CI hash: 0x11dc770 ??1Function_11dc770@@QEAA@XZ
 #include "Function_11dc770.h"
 
-// guess: destructor of a small string array; destroys each string, then releases the storage.
+// guess: destructor of a small array; destroys each element, then releases the storage.
 Function_11dc770::~Function_11dc770()
 {
     if (data() != nullptr) {

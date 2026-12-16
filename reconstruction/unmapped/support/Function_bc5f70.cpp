@@ -5,7 +5,7 @@
 // CI hash: 0xbc5f70 ??1Function_bc5f70@@QEAA@XZ
 #include "Function_bc5f70.h"
 
-// guess: destructor of a small string array; destroys each string, then releases the storage.
+// guess: destructor of a small array; destroys each element, then releases the storage.
 Function_bc5f70::~Function_bc5f70()
 {
     if (data() != nullptr) {

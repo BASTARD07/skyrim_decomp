@@ -2,6 +2,7 @@
 // Code origin: reconstruction from pinned image listing; external callees declared by position. Stamped as a twin of matched 0x245d60 (unmapped/support/FreeFunction_245d60): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Function42c840, Pool42c840, Entry42c840, Functioneb1100: GUESS(low)
+// unk00, unk08, entries, freeList, freeIndex: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>
@@ -11,7 +12,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_millisecon
 struct Entry42c840
 {
     std::uint64_t unk00;  // 00
-    void*         unk08;  // 08 (BSFixedString)
+    void*         unk08;  // 08, the part the release call receives
 };
 
 static_assert(sizeof(Entry42c840) == 0x10, "Entry42c840 size");

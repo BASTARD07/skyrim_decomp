@@ -10,7 +10,7 @@
 class Basebeca60
 {
 public:
-    // Leaves only the vftable store of the base.
+    // Does nothing.
     virtual ~Basebeca60() {}
 };
 

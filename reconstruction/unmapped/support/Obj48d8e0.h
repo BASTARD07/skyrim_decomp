@@ -20,7 +20,7 @@ public:
 class Base48d8e0
 {
 public:
-    // Leaves only the vftable store of the base.
+    // Does nothing.
     virtual ~Base48d8e0() {}
 };
 

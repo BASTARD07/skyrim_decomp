@@ -7,7 +7,7 @@
 #include "Obj19ae20.h"
 #include <intrin.h>
 
-// guess: same compiled code as matched 0x3404c0 apart from relocated fields; its role here is not established.
+// Drops one reference to the target and deletes it when that was the last one.
 Obj19ae20::~Obj19ae20()
 {
     Target19ae20* ptr = unk00;

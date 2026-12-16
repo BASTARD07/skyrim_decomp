@@ -9,7 +9,7 @@
 namespace
 {
     // Frees the entry storage through the shared process allocator.
-    void FreeEntries(void* a_ptr)
+    inline void FreeEntries(void* a_ptr)
     {
         MemoryManager::Instance().Deallocate(a_ptr, false);
     }

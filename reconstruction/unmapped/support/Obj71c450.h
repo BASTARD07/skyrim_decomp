@@ -3,6 +3,7 @@
 // Adapted bodies: Obj71c450::SmartPtr::~SmartPtr (inline helper), treated as adapted: shaped like BSTSmartPointer::~BSTSmartPointer and BSTSmartPointerIntrusiveRefCount::Release (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:107, include/RE/B/BSTSmartPointer.h:13, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj71c450, Obj71c450::RefCountBase, Obj71c450::Target, Obj71c450::SmartPtr, Obj71c450::target: GUESS(low)
+// RefCountBase::refCount, RefCountBase::DeleteThis, Target::refBase, SmartPtr::ptr, unk00: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <intrin.h>
@@ -29,6 +30,7 @@ public:
     class SmartPtr
     {
     public:
+        // Drops one reference and deletes the object when the count part reaches zero.
         ~SmartPtr()
         {
             if (ptr != nullptr) {

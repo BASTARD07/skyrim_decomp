@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x2935f0 Obj2935f0::Function2935f0
-// CI hash: 0x2935f0 ?Function2935f0@Obj2935f0@@QEAA_NAEBIAEB_KPEA_N@Z
+// CI hash: 0x2935f0 ?Function2935f0@Obj2935f0@@QEAA_NAEBIAEBUValue2935f0@@PEA_N@Z
 #include "Obj2935f0.h"
 
-// guess: same compiled code as matched 0x4c7250 apart from relocated fields; its role here is not established.
+// Stores a value under a key in a chained hash table: replaces the value of a key already present,
+// else adds an entry and grows the table while there is no room. Always returns true.
 bool Obj2935f0::Function2935f0(const std::uint32_t& a_key, const Value2935f0& a_value, bool*)
 {
     BSCRC32 keyHash(a_key);
