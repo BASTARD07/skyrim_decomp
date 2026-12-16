@@ -8,6 +8,7 @@
 // GRefCountImplCore, GRefCountImpl, GRefCountBase, GPtr, FxDelegateHandler, CallbackProcessor, _refCount, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxMovieView, FxDelegate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IMenu::IMenu: CRASHLOGGER_PDB(59818@2026.10.24)
+// DialogueMenu, DialogueMenuData, BSTEventSinkMenuOpenClose, EventSourceHolder219E5C0, g_eventSourceHolder219e5c0, Remove, p117_3cd9e0, LockedSource_F068_3cd9e0: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -113,3 +114,42 @@ public:
     GPtr<FxDelegate> fxDelegate;  // 28
 };
 static_assert(sizeof(IMenu) == 0x30, "IMenu size");
+
+class BSTEventSinkMenuOpenClose
+{
+public:
+    virtual ~BSTEventSinkMenuOpenClose() {}
+    virtual void ProcessEvent() {}
+};
+
+namespace p117_3cd9e0
+{
+class LockedSource_F068_3cd9e0
+{
+public:
+    void Remove(BSTEventSinkMenuOpenClose* a_sink);
+};
+}
+
+struct EventSourceHolder219E5C0
+{
+    std::uint64_t unk00;
+    p117_3cd9e0::LockedSource_F068_3cd9e0 source;
+};
+
+extern EventSourceHolder219E5C0* g_eventSourceHolder219e5c0;
+
+class DialogueMenuData
+{
+public:
+    ~DialogueMenuData();
+    std::uint8_t unknown00[0x18];  // 00
+};
+
+class DialogueMenu : public IMenu, public BSTEventSinkMenuOpenClose
+{
+public:
+    ~DialogueMenu() override;
+    DialogueMenuData data;  // 38
+};
+static_assert(sizeof(DialogueMenu) == 0x50, "DialogueMenu size");

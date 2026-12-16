@@ -1,14 +1,61 @@
 // Source exposure: mixed (local binary analysis and public names).
+// Code origin: original reconstruction from the pinned image listing.
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"meh321/AddressLibraryDatabase","revision":"0379cb6fdaa0d68e69ef9ad1a2d39caa6611ac91","source":"meh321"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // SaveStorageWrapper: EXE_RTTI
 // GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// WriteBuffer, BSStorage, BSMemStorage, buffer, bWriteToBuffer, start, end: GUESS(low)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 #pragma once
 #include <cstdint>
-// GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-class SaveStorageWrapper
+#include <cstddef>
+
+struct WriteBuffer
+{
+    std::uint64_t unk00;   // 00
+    unsigned char* start;  // 08
+    unsigned char* head;   // 10
+};
+static_assert(sizeof(WriteBuffer) == 0x18, "WriteBuffer size");
+
+class BSStorage
 {
 public:
+    virtual ~BSStorage();
     virtual std::uint32_t GetFileSize() const;
+    virtual std::uint32_t GetPosition() const;
+    virtual int Seek();
+    virtual int Read();
+    virtual int Write(int a_numBytes, void* a_bytes);
+
+    std::uint32_t refCount;        // 08
+    bool          swapBytes;       // 0C
+    bool          unk0D;           // 0D
+    std::uint16_t unk0E;           // 0E
+    WriteBuffer*  buffer;          // 10
+    bool          bWriteToBuffer;  // 18
+    std::uint8_t  pad19[7];        // 19
 };
+static_assert(sizeof(BSStorage) == 0x20, "BSStorage size");
+
+class BSMemStorage : public BSStorage
+{
+public:
+    ~BSMemStorage() override;
+
+    void*         file;   // 20
+    std::uint64_t unk28;  // 28
+};
+static_assert(sizeof(BSMemStorage) == 0x30, "BSMemStorage size");
+
+class SaveStorageWrapper : public BSMemStorage
+{
+public:
+    ~SaveStorageWrapper() override;
+    // GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+    std::uint32_t GetFileSize() const override;
+    int Write(int a_numBytes, void* a_bytes) override;
+
+    std::uint64_t unk30;  // 30
+};
+static_assert(sizeof(SaveStorageWrapper) == 0x38, "SaveStorageWrapper size");

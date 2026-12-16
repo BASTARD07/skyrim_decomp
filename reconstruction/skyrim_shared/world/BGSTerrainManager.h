@@ -4,6 +4,7 @@
 // names: GUESS(low); names and original signatures are tentative.
 // Code origin: original; the pinned image listing and community declarations only
 // rootNode: CRASHLOGGER_PDB(59818@2026.10.24)
+// field00, field36: GUESS(low); storage names invented for the measured member offsets
 #pragma once
 
 #include <cstdint>
@@ -43,6 +44,14 @@ struct TerrainGlobal
 // g_terrainGlobal, TerrainGlobal: GUESS(low)
 extern TerrainGlobal* g_terrainGlobal;
 
+// g_terrainToggleFlag: GUESS(low)
+extern std::uint8_t g_terrainToggleFlag;
+
+// Function519350, Function519530, Function51b560: GUESS(low); helper names are tentative
+void Function519350(BGSTerrainNode* a_node);
+void Function519530(BGSTerrainNode* a_node);
+void Function51b560(TerrainGlobal* a_global);
+
 // TerrainArgBlock: GUESS(low) STANDIN; the target reads the pointer at +0x60.
 struct TerrainArgBlock { std::uint8_t padding[0x60]; void* field60; };
 
@@ -56,12 +65,17 @@ public:
     // Function516740, Function516750: GUESS(low); the second is the tail-call target, declared only.
     void Function516740(void* a_block);
     void Function516750(void* a_value);
+    // Function516e40: GUESS(low); placeholder name for the method at this RVA
+    void Function516e40(bool a_enable, bool a_wait);
 
     NiTexture* GetDiffuseTextureForPoint(const NiPoint3& a_point);
     NiTexture* GetNormalTextureForPoint(const NiPoint3& a_point);
     static void Function516b80();
     static void Function516bc0();
 
-    std::uint8_t unknown00[0x10];
+    std::uint8_t field00;
+    std::uint8_t unknown01[0x0F];
     BGSTerrainNode* rootNode;
+    std::uint8_t unknown18[0x1E];
+    std::uint8_t field36;
 };

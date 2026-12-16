@@ -7,6 +7,7 @@
 // BSFixedString::Copy, BSFixedString::HasValue: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BSFixedString::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low); the name is NG's, the guess is that it is the function at 0x20d100
 // value: GUESS(low); CommonLibSSE-NG calls it _data
+// Functioneb1090, Functioneb2360: GUESS(low)
 #pragma once
 
 
@@ -32,7 +33,9 @@ public:
     // not show that CommonLibSSE-NG's inline data() is out of line in the image.
     const char* data() const;
     int HasValue() const;
+    BSFixedString* Functioneb1090(BSFixedString* a_other);
 
     // The pooled string.
     const char* value;
 };
+void Functioneb2360(BSFixedString* a_other);

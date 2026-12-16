@@ -7,6 +7,8 @@
 // TESObjectCELL, GetbhkWorld, GetCoordinates, GetLocation, GetOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnterReferenceListLock, ExitReferenceListLock, GetEncounterZone: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); names from the Address Library function table, no declaration in the community headers.
 // BaseFormComponent, TESForm, BGSEncounterZone, BGSLocation, bhkWorld, TESWorldSpace, LOADED_CELL_DATA, EXTERIOR_DATA, INTERIOR_DATA, ExtraDataList, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IDecalRefFunctor, UpdateAllDecalsRefFunctor: CRASHLOGGER_PDB(59818@2026.10.24); destructor names at 0x2d3990 and 0x2dc9d0
+// Function2da2e0, ForEachDecalRef: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -52,7 +54,21 @@ extern std::uint32_t gCellLODThreshold;
 class BGSLocation;
 class BGSLoadFormBuffer;
 class TESFile;
+class TESObjectREFR;
 class bhkWorld;
+
+class IDecalRefFunctor
+{
+public:
+    virtual ~IDecalRefFunctor();  // 00
+    virtual bool operator()(TESObjectREFR* a_ref) = 0;  // 08
+};
+
+class UpdateAllDecalsRefFunctor : public IDecalRefFunctor
+{
+public:
+    bool operator()(TESObjectREFR* a_ref) override;
+};
 
 // GetCurrentThreadId: OBSERVED; the lock reads the calling thread through the import at RVA 0x17c8440.
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -278,6 +294,8 @@ public:
 
     void               EnterReferenceListLock();
     void               ExitReferenceListLock();
+    void               ForEachDecalRef(IDecalRefFunctor& a_functor);
+    void               Function2da2e0();
     bhkWorld*          GetbhkWorld() const;
     // GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(medium); NG declares
     // EXTERIOR_DATA* GetCoordinates(), but the function at RVA 0x2bc660 writes the cell's two

@@ -1,4 +1,5 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
@@ -116,6 +117,7 @@ public:
     // VisitWornItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     void VisitWornItems(IItemChangeVisitor& visitor);
     void InitOutfitItems(BGSOutfit* a_outfit, std::uint16_t a_npcLevel);
+    bool Function234340();
 
     BSSimpleList<InventoryEntryData*>* entryList;  // 0x00
     TESObjectREFR*                     owner;      // 0x08

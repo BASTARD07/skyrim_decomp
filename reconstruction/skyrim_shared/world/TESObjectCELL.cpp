@@ -1,7 +1,7 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local listings of the pinned image
-// with types from the header beside this file.
+// Source exposure: mixed (local listings of the pinned image; types from the header beside this file).
 // Code origin: original reconstruction from binary analysis; names from CommonLibSSE-NG (MIT) and powerof3/CommonLibSSE (GPL-3.0); no external implementation body is copied The names CreateDuplicateForm and IsParentForm come from powerof3/CommonLibSSE 654e55f, which is GPL-3.0; that licence applies to those functions; Function2c1210, QCanHideLOD, Function2c5ca0: original reconstruction from binary analysis; names from CommonLibSSE-NG (MIT) and powerof3/CommonLibSSE (GPL-3.0); no external implementation body is copied; Written for this reconstruction from the listing; names from the header
 // The names CreateDuplicateForm and IsParentForm come from powerof3/CommonLibSSE 654e55f, which is GPL-3.0; that licence applies to those functions.
+// 0x2da2e0 TESObjectCELL::Function2da2e0
 // 0x2cbed0 TESObjectCELL::EnterReferenceListLock
 // 0x2be9b0 TESObjectCELL::GetbhkWorld
 // 0x2bc660 TESObjectCELL::GetCoordinates
@@ -19,7 +19,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x2c5ca0 TESObjectCELL::Function2c5ca0
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 // 0x2c5ce0 TESObjectCELL::QCanHideLOD
 #include "TESObjectCELL.h"
 
@@ -215,4 +214,10 @@ bool TESObjectCELL::QCanHideLOD() const
         return gCellLODThreshold > data->lodValue;
     }
     return false;
+}
+
+void TESObjectCELL::Function2da2e0()
+{
+    UpdateAllDecalsRefFunctor functor;
+    ForEachDecalRef(functor);
 }

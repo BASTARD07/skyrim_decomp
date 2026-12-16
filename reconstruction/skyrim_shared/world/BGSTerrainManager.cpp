@@ -14,6 +14,7 @@
 // 0x516b80 BGSTerrainManager::Function516b80
 // 0x516bc0 BGSTerrainManager::Function516bc0
 // 0x516740 BGSTerrainManager::Function516740
+// 0x516e40 BGSTerrainManager::Function516e40
 // Code origin: Function516740 original, from the listing and community declarations only
 #include "BGSTerrainManager.h"
 #include "gamebryo/nimain/NiAVObject.h"
@@ -83,4 +84,28 @@ void BGSTerrainManager::Function516bc0()
 void BGSTerrainManager::Function516740(void* a_block)
 {
     Function516750(static_cast<TerrainArgBlock*>(a_block)->field60);
+}
+
+void BGSTerrainManager::Function516e40(bool a_enable, bool a_wait)
+{
+    if (field36) {
+        field00 = a_enable;
+        if (a_enable) {
+            g_terrainToggleFlag = 1;
+            Function519350(rootNode);
+            return;
+        }
+        g_terrainToggleFlag = 0;
+        Function519530(rootNode);
+        if (a_wait) {
+            bool done = false;
+            while (!done) {
+                if (g_terrainGlobal->field10 <= 0) {
+                    done = true;
+                } else {
+                    Function51b560(g_terrainGlobal);
+                }
+            }
+        }
+    }
 }
