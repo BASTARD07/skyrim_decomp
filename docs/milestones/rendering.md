@@ -145,7 +145,7 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 57 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 85 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -155,7 +155,7 @@ Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functi
 | D: Image space, sky, water system | 808 | 743 | 92.0% | 0 | 9 | 56 | 0 | 55483 |
 | E: Shadows | 133 | 107 | 80.5% | 0 | 0 | 26 | 0 | 42578 |
 | **Total A-E** | 2280 | 1942 | 85.2% | 6 | 51 | 281 | 0 | 221704 |
-| Adjacent, not assigned | 1226 | 925 | 75.4% | 14 | 46 | 241 | 0 | 135497 |
+| Adjacent, not assigned | 1226 | 935 | 76.3% | 3 | 46 | 242 | 0 | 135754 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -369,10 +369,10 @@ Scope: listed for context, owned by the general rounds.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| X1 Particle systems and emitters | 753 | 614 | 12 | 28 | 99 | 0 | absent from the ready queue (92) | gamebryo |
+| X1 Particle systems and emitters | 753 | 623 | 1 | 28 | 101 | 0 | absent from the ready queue (94) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 19 | 0 | 8 | 22 | 0 | absent from the ready queue (22) | unmapped |
 | X3 Game cameras and camera states | 163 | 115 | 1 | 4 | 43 | 0 | absent from the ready queue (40) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 261 | 177 | 1 | 6 | 77 | 0 | absent from the ready queue (74) | skyrim_shared |
+| X4 Render-related forms, decals, effects, grass and LOD | 261 | 178 | 1 | 6 | 76 | 0 | absent from the ready queue (73) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
@@ -386,13 +386,13 @@ Scope: listed for context, owned by the general rounds.
 | NiPSysBombModifier | X1 | 20 | 18 | 0 | 0 | 2 | 0 | 0 |
 | BSPSysHavokUpdateModifier | X1 | 16 | 15 | 0 | 0 | 1 | 0 | 0 |
 | NiPSysGravityModifier | X1 | 15 | 12 | 0 | 1 | 2 | 0 | 0 |
-| NiPSysMeshEmitter | X1 | 14 | 8 | 1 | 1 | 4 | 0 | 33 |
+| NiPSysMeshEmitter | X1 | 14 | 8 | 0 | 1 | 5 | 0 | 33 |
 | NiPSysModifierCtlr | X1 | 14 | 12 | 0 | 0 | 2 | 0 | 0 |
 | BSPSysInheritVelocityModifier | X1 | 13 | 11 | 0 | 0 | 2 | 0 | 0 |
 | NiPSysAgeDeathModifier | X1 | 13 | 12 | 0 | 0 | 1 | 0 | 0 |
 | NiParticles | X1 | 13 | 8 | 0 | 0 | 5 | 0 | 24 |
 | BSPSysMultiTargetEmitterCtlr | X1 | 12 | 11 | 0 | 0 | 1 | 0 | 0 |
-| NiPSysBoundUpdateModifier | X1 | 12 | 8 | 1 | 0 | 3 | 0 | 16 |
+| NiPSysBoundUpdateModifier | X1 | 12 | 9 | 0 | 0 | 3 | 0 | 16 |
 | NiParticleMeshes | X1 | 12 | 9 | 0 | 1 | 2 | 0 | 0 |
 | BSPSysLODModifier | X1 | 11 | 10 | 0 | 1 | 0 | 0 | 0 |
 | NiPSysGravityFieldModifier | X1 | 11 | 9 | 0 | 0 | 2 | 0 | 0 |
@@ -404,11 +404,11 @@ Scope: listed for context, owned by the general rounds.
 | NiPSysAirFieldModifier | X1 | 9 | 7 | 0 | 0 | 2 | 0 | 0 |
 | NiPSysBoxEmitter | X1 | 9 | 7 | 0 | 2 | 0 | 0 | 0 |
 | NiPSysDragModifier | X1 | 9 | 8 | 0 | 0 | 1 | 0 | 0 |
-| NiPSysMeshUpdateModifier | X1 | 9 | 5 | 1 | 0 | 3 | 0 | 0 |
+| NiPSysMeshUpdateModifier | X1 | 9 | 5 | 0 | 0 | 4 | 0 | 0 |
 | NiPSysSphereEmitter | X1 | 9 | 8 | 0 | 1 | 0 | 0 | 0 |
 | BSPSysArrayEmitter | X1 | 8 | 6 | 0 | 0 | 2 | 0 | 23 |
-| BSPSysRecycleBoundModifier | X1 | 8 | 4 | 1 | 1 | 2 | 0 | 0 |
-| NiPSysCollider | X1 | 8 | 0 | 1 | 5 | 2 | 0 | 0 |
+| BSPSysRecycleBoundModifier | X1 | 8 | 5 | 0 | 1 | 2 | 0 | 0 |
+| NiPSysCollider | X1 | 8 | 1 | 0 | 5 | 2 | 0 | 0 |
 | NiPSysCylinderEmitter | X1 | 8 | 6 | 0 | 2 | 0 | 0 | 0 |
 | NiPSysFieldModifier | X1 | 8 | 7 | 0 | 0 | 1 | 0 | 0 |
 | NiPSysModifierBoolCtlr | X1 | 8 | 7 | 0 | 1 | 0 | 0 | 0 |
@@ -417,11 +417,11 @@ Scope: listed for context, owned by the general rounds.
 | NiPSysVolumeEmitter | X1 | 8 | 7 | 0 | 0 | 1 | 0 | 0 |
 | NiParticlesData | X1 | 8 | 4 | 0 | 1 | 3 | 0 | 0 |
 | NiPSysModifierActiveCtlr | X1 | 7 | 6 | 0 | 0 | 1 | 0 | 14 |
-| NiPSysPlanarCollider | X1 | 7 | 1 | 1 | 0 | 5 | 0 | 0 |
+| NiPSysPlanarCollider | X1 | 7 | 2 | 0 | 0 | 5 | 0 | 0 |
 | NiPSysResetOnLoopCtlr | X1 | 7 | 6 | 0 | 0 | 1 | 0 | 0 |
 | NiPSysEmitter | X1 | 6 | 4 | 0 | 0 | 2 | 0 | 0 |
-| NiPSysSphericalCollider | X1 | 6 | 0 | 2 | 0 | 4 | 0 | 0 |
-| NiParticleMeshesData | X1 | 6 | 2 | 3 | 0 | 1 | 0 | 0 |
+| NiPSysSphericalCollider | X1 | 6 | 2 | 0 | 0 | 4 | 0 | 0 |
+| NiParticleMeshesData | X1 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
 | BGSShaderParticleGeometryData | X1 | 4 | 2 | 0 | 0 | 2 | 0 | 0 |
 | BSParticleShaderGeometryEmitter | X1 | 4 | 3 | 0 | 0 | 1 | 0 | 4 |
 | NiPSysEmitterCtlrData | X1 | 4 | 2 | 0 | 2 | 0 | 0 | 0 |
@@ -459,7 +459,7 @@ Scope: listed for context, owned by the general rounds.
 | RaceSexCamera | X3 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 | TESGrass | X4 | 32 | 31 | 0 | 0 | 1 | 0 | 22 |
 | BGSLightingTemplate | X4 | 21 | 19 | 0 | 0 | 2 | 0 | 67 |
-| ReferenceEffect | X4 | 19 | 12 | 0 | 1 | 6 | 0 | 0 |
+| ReferenceEffect | X4 | 19 | 13 | 0 | 1 | 5 | 0 | 0 |
 | BSTerrainEffect | X4 | 17 | 9 | 0 | 0 | 8 | 0 | 0 |
 | ShaderReferenceEffect | X4 | 16 | 7 | 0 | 0 | 9 | 0 | 0 |
 | TESLandTexture | X4 | 15 | 10 | 0 | 0 | 5 | 0 | 0 |
