@@ -1,0 +1,22 @@
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; names from sibling sources and PDB facts).
+// Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xf10eb0 (reconstruction/gamebryo/nimain/NiFloatExtraData_f10eb0.cpp).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xf76670 NiBSplineBasisData::LoadBinary
+// 0xf766f0 NiBSplineBasisData::SaveBinary
+// Adapted bodies: none
+// CI hash: 0xf76670 ?LoadBinary@NiBSplineBasisData@@UEAAXAEAVNiStream@@@Z
+// CI hash: 0xf766f0 ?SaveBinary@NiBSplineBasisData@@UEAAXAEAVNiStream@@@Z
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+#include "NiBSplineBasisData_f76670.h"
+
+void NiBSplineBasisData::LoadBinary(NiStream& a_stream)
+{
+    NiObject::LoadBinary(a_stream);
+    NiStreamValue::Read(a_stream.iStr, m_iNumControlPoints);
+}
+
+void NiBSplineBasisData::SaveBinary(NiStream& a_stream)
+{
+    NiObject::SaveBinary(a_stream);
+    NiStreamValue::Write(a_stream.oStr, m_iNumControlPoints);
+}

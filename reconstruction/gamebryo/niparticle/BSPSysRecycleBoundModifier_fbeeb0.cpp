@@ -1,0 +1,21 @@
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; names from sibling sources and PDB facts).
+// Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xfac6b0 (reconstruction/gamebryo/niparticle/NiPSysDragModifier_fac6b0.cpp).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xfbeeb0 BSPSysRecycleBoundModifier::CreateClone
+// Adapted bodies: none
+// CI hash: 0xfbeeb0 ?CreateClone@BSPSysRecycleBoundModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+#include "BSPSysRecycleBoundModifier_fbeeb0.h"
+
+#include "bscore/AutoMemContext.h"
+
+NiObject* BSPSysRecycleBoundModifier::CreateClone(NiCloningProcess& a_cloning)
+{
+    // The id selects a memory context; what this value stands for is not known.
+    AutoMemContext context(0x42);
+    BSPSysRecycleBoundModifier* clone = new BSPSysRecycleBoundModifier;
+    CopyMembers(clone, a_cloning);
+    clone->boundOffset = boundOffset;
+    clone->boundExtent = boundExtent;
+    return clone;
+}
