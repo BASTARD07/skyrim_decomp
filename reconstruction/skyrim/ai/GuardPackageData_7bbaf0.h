@@ -1,0 +1,35 @@
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// GuardPackageData, TESPackageData: EXE_RTTI; the function is in slot 5 of the vftable of GuardPackageData
+// GuardPackageData::LoadGame: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESPackageData::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 5
+// BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk08, unk0C, unk10: GUESS(low)
+#pragma once
+
+#include "../../skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h"
+
+#include <cstdint>
+
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+};
+
+// The other virtual functions are left out.
+class TESPackageData
+{
+public:
+    virtual ~TESPackageData();
+    virtual void LoadGame(BGSLoadFormBuffer* a_buf);
+};
+
+class GuardPackageData : public TESPackageData
+{
+public:
+    void LoadGame(BGSLoadFormBuffer* a_buf) override;
+
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint8_t unk10;   // 10
+};
