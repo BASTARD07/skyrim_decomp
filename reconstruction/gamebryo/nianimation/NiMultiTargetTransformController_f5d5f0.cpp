@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations and sibling sources through the included shared headers).
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations and sibling sources).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xf68f90 (reconstruction/gamebryo/nianimation/NiFloatExtraDataController_f68f90.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiMultiTargetTransformController: EXE_RTTI
@@ -13,16 +13,16 @@
 
 #include "bscore/AutoMemContext.h"
 
-// Clones this object under its memory allocation context.
+// Clones this controller and its blend interpolators under its memory allocation context.
 NiObject* NiMultiTargetTransformController::CreateClone(NiCloningProcess& a_cloning)
 {
     // The id selects a memory context; what this value stands for is not known.
     AutoMemContext context(0x3F);
     NiMultiTargetTransformController* clone = new NiMultiTargetTransformController;
     CopyMembers(clone, a_cloning);
-    clone->AllocateEntries(unk58);
-    for (std::uint16_t i = 0; i < unk58; i++) {
-        unk48[i].CopyTo(&clone->unk48[i], a_cloning);
+    clone->AllocateInterps(numInterps);
+    for (std::uint16_t i = 0; i < numInterps; i++) {
+        blendInterps[i].CopyMembers(&clone->blendInterps[i], a_cloning);
     }
     return clone;
 }
