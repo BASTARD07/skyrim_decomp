@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations; names from sibling sources and PDB facts).
-// Code origin: original; the release form follows the matched 0xf98370 (reconstruction/gamebryo/nianimation/NiFloatController_f98370.h).
+// Code origin: original apart from the adapted bodies named below; the release form follows the matched 0xf98370 (reconstruction/gamebryo/nianimation/NiFloatController_f98370.h).
 // Adapted bodies: NiPointer::~NiPointer, NiPointer::operator=, treated as adapted: the origin check reports them as similar to the sibling bodies cited below (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72

@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations; names from sibling sources and PDB facts).
-// Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xfac6b0 (reconstruction/gamebryo/niparticle/NiPSysDragModifier_fac6b0.cpp).
+// Code origin: original reconstruction from the pinned image listing apart from the adapted body named below; the form follows the matched 0xfac6b0 (reconstruction/gamebryo/niparticle/NiPSysDragModifier_fac6b0.cpp).
+// Adapted bodies: NiPoint3::operator=, in the header; see the sibling line cited there (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xfbeeb0 BSPSysRecycleBoundModifier::CreateClone
-// Adapted bodies: none
 // CI hash: 0xfbeeb0 ?CreateClone@BSPSysRecycleBoundModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "BSPSysRecycleBoundModifier_fbeeb0.h"

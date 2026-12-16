@@ -5,7 +5,8 @@
 // Create: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, MemoryManager, Allocate, NiSkinData, NiSkinPartition, NiAVObject, NiTransform, skinData, skinPartition, rootParent, bones, boneWorldTransforms, frameID, numMatrices, numRegisters, allocatedSize, boneMatrices, prevBoneMatrices, skinToWorldWorldToSkinMatrix, lock, numPartitions, partitions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
-// SkinInstanceLock, DebugInfo, LockCount, RecursionCount, OwningThread, LockSemaphore, SpinCount, a_lock, InitializeCriticalSection, BSDismemberSkinInstanceData, unk8C, unk99, a_size: GUESS(low)
+// SkinInstanceLock, DebugInfo, LockCount, RecursionCount, OwningThread, LockSemaphore, SpinCount, InitializeCriticalSection: GUESS(low); the names are those of the Windows SDK (winnt.h, synchapi.h), that the lock is this type is the guess
+// a_lock, BSDismemberSkinInstanceData, unk8C, unk99, a_size: GUESS(low)
 // unk98: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once

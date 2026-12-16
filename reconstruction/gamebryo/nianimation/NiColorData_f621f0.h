@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xf60be0 (reconstruction/gamebryo/nianimation/NiFloatData_f60be0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiColorData: EXE_RTTI
-// NiColorKey, numKeys, keys, type, keySize: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiColorKey: SYMBOLS(fo4-pdb)
+// numKeys, keys, type, keySize: CRASHLOGGER_PDB(59818@2026.10.24)
 // CreateObject: GUESS(low); the stream loader registration takes its address
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)

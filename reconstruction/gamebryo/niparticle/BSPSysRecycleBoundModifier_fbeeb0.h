@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations; names from sibling sources and PDB facts).
-// Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xfac6b0 (reconstruction/gamebryo/niparticle/NiPSysDragModifier_fac6b0.cpp).
+// Code origin: original reconstruction from the pinned image listing apart from the adapted body named below; the form follows the matched 0xfac6b0 (reconstruction/gamebryo/niparticle/NiPSysDragModifier_fac6b0.cpp).
 // Adapted bodies: NiPoint3::operator=, treated as adapted: the origin check reports it as similar to the sibling body cited below (CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

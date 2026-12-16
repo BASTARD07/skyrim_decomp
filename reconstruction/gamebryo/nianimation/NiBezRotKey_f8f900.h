@@ -40,6 +40,7 @@ class NiTCBRotKey : public NiRotKey
 public:
     void LoadBinary(NiStream& a_stream);
     static void SaveToStream(NiStream& a_stream, const NiTCBRotKey* a_keys, std::uint32_t a_count);
+    // Saves the base part of one key, then its three curve values.
     static void SaveBinary(NiStream& a_stream, const NiTCBRotKey& a_key)
     {
         NiRotKey::SaveBinary(a_stream, a_key);
@@ -61,6 +62,7 @@ class NiTCBPosKey : public NiPosKey
 public:
     void LoadBinary(NiStream& a_stream);
     static void SaveToStream(NiStream& a_stream, const NiTCBPosKey* a_keys, std::uint32_t a_count);
+    // Saves the base part of one key, then its three curve values.
     static void SaveBinary(NiStream& a_stream, const NiTCBPosKey& a_key)
     {
         NiPosKey::SaveBinary(a_stream, a_key);

@@ -8,5 +8,5 @@
 #include "NiPSysPlanarCollider_fb7200.h"
 
 // Not compared: the destructor is inline in the class, so a constructor is defined here to make the compiler emit
-// the virtual table and, beside it, the deleting destructor compared above (cookbook rule 14).
+// the virtual table and, beside it, the deleting destructor compared above (cookbook rule 14; docs/declaration-kit.md).
 NiPSysPlanarCollider::NiPSysPlanarCollider() {}
