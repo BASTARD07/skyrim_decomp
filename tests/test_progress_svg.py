@@ -111,8 +111,8 @@ class ProgressSvgTests(unittest.TestCase):
 
     def test_counts_match_data(self):
         matched = [f for f in self.progress['functions'] if f['status'] == 'matched']
-        self.assertIn(f'{len(matched)} accepted byte-matches', self.svg)
-        self.assertIn(f'({len(self.progress["functions"])} tracked)', self.svg)
+        self.assertIn(f'{len(matched):,} accepted byte-matches', self.svg)
+        self.assertIn(f'({len(self.progress["functions"]):,} tracked)', self.svg)
         self.assertIn(f'{sum(f["size"] for f in matched):,} of ', self.svg)
 
     def test_scope_categories_sum_to_denominator(self):
@@ -166,10 +166,10 @@ class ProgressSvgTests(unittest.TestCase):
         self.assertEqual(len(labels), len(classes) + len(others))
         for c in classes:
             self.assertLessEqual(c['done'], c['functions'])
-            expect = f'{c["name"]}  {c["done"]}/{c["functions"]:,}' if c['done'] else c['name']
+            expect = f'{c["name"]}  {c["done"]:,}/{c["functions"]:,}' if c['done'] else c['name']
             self.assertIn(escape(expect), labels)
         shown = sum(c['done'] for c in classes)
-        self.assertIn(f'{shown} of the {st["matched"]} accepted functions', self.map)
+        self.assertIn(f'{shown:,} of the {st["matched"]:,} accepted functions', self.map)
         self.assertLessEqual(shown, st['matched'])
 
 

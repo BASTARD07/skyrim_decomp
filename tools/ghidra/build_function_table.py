@@ -1507,10 +1507,65 @@ def created_starts(paths):
     return out
 
 
-def write_scope(path, rows, classes, meta, created=()):
+def write_scope(path, rows, classes, meta, created=(), ghidra_functions=None):
     scope = json.loads(Path(path).read_text())
     blocks = scope_areas(rows, classes)
     ordinary = [r for r in rows if r['kind'] == 'ordinary' and not r.get('outside_text')]
+    # The table-wide figures move with the areas, so a rebuilt table cannot leave a population larger than the
+    # denominator that contains it (the #2165 self-review's blocking point: 110,632 ordinary against 106,486).
+    inside = [r for r in rows if not r.get('outside_text')]
+    funclets = sum(1 for r in inside if r['kind'] == 'eh-funclet')
+    thunks = sum(1 for r in inside if r['kind'] == 'thunk')
+    counted = [r for r in inside if r['kind'] not in ('eh-funclet', 'thunk')]
+    scope.setdefault('image', {})
+    scope.setdefault('denominators', {})
+    scope['image']['exported_function_entries'] = {
+        'value': len(rows), 'basis': 'measured',
+        'method': 'Rows of the private function table (tools/ghidra/build_function_table.py), including rows outside '
+                  'the .text section.'}
+    if ghidra_functions:
+        scope['image']['ghidra_functions'] = {
+            'value': ghidra_functions, 'basis': 'measured',
+            'method': 'Ghidra headless import of the pinned image (findings/ghidra-import.md), then the passes of '
+                      'tools/ghidra/CreateFunctions.java; the count after the last pass.'}
+    scope['denominators']['functions_excluding_funclets_and_thunks'] = {
+        'functions': len(counted), 'bytes': sum(r['size'] or 0 for r in counted), 'basis': 'measured',
+        'method': (f'Rows of the function table inside .text minus {funclets:,} exception-handling cleanup funclets '
+                   f'and {thunks:,} thunks (docs/resource-guidelines.md). Includes middleware and generated '
+                   'initializers. On the table before CreateFunctions this formula gives 106,468, against the '
+                   'earlier hand count of 106,486.')}
+    # Categories: the measured groups are recounted from the table; the estimated splits of ordinary code (game,
+    # Havok, Scaleform, bnet, std) keep their values, since only a new estimate may change them; the functions
+    # CreateFunctions added get their own measured group until an estimate attributes them; `other` stays the
+    # remainder, so the groups still sum to the denominator (tests/test_progress_svg.py).
+    def group(rs):
+        return len(rs), sum(r['size'] or 0 for r in rs)
+    measured = {'init': group([r for r in inside if r['kind'] == 'static-initializer']),
+                'teardown': group([r for r in inside if r['kind'] == 'teardown']),
+                'funclets': group([r for r in inside if r['kind'] == 'eh-funclet']),
+                'thunks': group([r for r in inside if r['kind'] == 'thunk'])}
+    if created:
+        measured['created'] = group([r for r in ordinary if r['rva'] in created])
+    cats = scope.get('categories', [])
+    ids = [c['id'] for c in cats]
+    if 'created' in measured and 'created' not in ids:
+        cats.insert(ids.index('other') if 'other' in ids else len(cats), {
+            'id': 'created', 'label': 'Added missed functions, not yet attributed', 'basis': 'measured',
+            'treatment': 'separate',
+            'method': ('Ordinary functions that tools/ghidra/CreateFunctions.java added for starts the analysis had '
+                       'missed (.pdata begins, relocated code pointers, byte heuristics). Not yet split between game '
+                       'code and middleware; the estimated groups above predate them.')})
+    for c in cats:
+        if c['id'] in measured:
+            c['functions'], c['bytes'] = measured[c['id']]
+    other = next((c for c in cats if c['id'] == 'other'), None)
+    if other is not None:
+        den = scope['denominators']['functions_excluding_funclets_and_thunks']
+        rest = [c for c in cats if c['id'] not in ('funclets', 'thunks', 'other')]
+        other['functions'] = den['functions'] - sum(c['functions'] for c in rest)
+        other['bytes'] = den['bytes'] - sum(c['bytes'] for c in rest)
+        other['method'] = (f'Remainder of the {den["functions"]:,}-function denominator after the groups above (.text, '
+                           '.text$mn$00 and unclassified).')
     added = sum(1 for r in ordinary if r['rva'] in created)
     added_note = ('' if not added else
                   f' The count includes {added:,} entries that tools/ghidra/CreateFunctions.java added for starts '
@@ -1535,7 +1590,7 @@ def write_scope(path, rows, classes, meta, created=()):
         'blocks': blocks}
     if 'findings/fourth-batch-selection.md' not in scope.get('sources', []):
         scope.setdefault('sources', []).append('findings/fourth-batch-selection.md')
-    Path(path).write_text(json.dumps(scope, indent=2) + '\n')
+    Path(path).write_text(json.dumps(scope, indent=2) + '\n', newline='\n')  # LF on Windows too, as the repo stores it
 
 
 def main(argv=None):
@@ -1551,6 +1606,9 @@ def main(argv=None):
     p.add_argument('--created', action='append', default=[], metavar='FILE',
                    help='A CreateFunctions.java result file (repeatable); --write-scope then says how many '
                         'of its functions the count includes')
+    p.add_argument('--ghidra-functions', type=int, default=None, metavar='N',
+                   help="With --write-scope: Ghidra's function count after the last CreateFunctions.java pass "
+                        '(its "functions before .. after N" line), written as image.ghidra_functions')
     p.add_argument('--max-unexplained', type=float, default=MAX_UNEXPLAINED, metavar='FRACTION',
                    help='Exit non-zero when more than this fraction of .text is neither in a row nor padding '
                         '(default %(default)s)')
@@ -1568,7 +1626,7 @@ def main(argv=None):
     print(json.dumps({'functions': len(rows), 'classes': len(classes), 'kinds': kinds, 'timing': m['timing']}))
     check_reconciliation(m['reconciliation'], a.max_unexplained)
     if a.write_scope:
-        write_scope(a.write_scope, rows, classes, m, created_starts(a.created))
+        write_scope(a.write_scope, rows, classes, m, created_starts(a.created), a.ghidra_functions)
 
 
 def check_reconciliation(counts, limit):

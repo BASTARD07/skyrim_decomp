@@ -273,7 +273,7 @@ def render_map(root=ROOT):
             f'<text x="{PAD}" y="68" class="rl mu">One cell is one function, whatever its size. In-scope code with a known class: '
             f'{thousands(drawn)} of {thousands(pop["functions"])} functions (measured).</text>',
             f'<rect x="{PAD}" y="79" width="11" height="11" fill="{GREEN}"/>'
-            f'<text x="{PAD + 18}" y="89" class="rl mu">accepted byte match; {shown} of the {st["matched"]} accepted functions are in a '
+            f'<text x="{PAD + 18}" y="89" class="rl mu">accepted byte match; {thousands(shown)} of the {thousands(st["matched"])} accepted functions are in a '
             f'class named here</text>']
     y = 128
     key = 0
@@ -283,7 +283,7 @@ def render_map(root=ROOT):
         y += 10
         items = []
         for c in a['classes']:
-            label = f'{c["name"]}  {c["done"]}/{thousands(c["functions"])}' if c['done'] else c['name']
+            label = f'{c["name"]}  {thousands(c["done"])}/{thousands(c["functions"])}' if c['done'] else c['name']
             min_w = max(len(label) * NAME_PX + 10, c['functions'] * CELL * CELL / TILE_H)
             items.append((min(min_w, inner), (label, c)))
         for row in flow(items, inner):
@@ -394,10 +394,10 @@ def render(root=ROOT):
     inner = W - 2 * PAD
     body = []
 
-    body.append(f'<text x="{PAD}" y="42" class="h">{st["matched"]} accepted byte-matches</text>')
+    body.append(f'<text x="{PAD}" y="42" class="h">{thousands(st["matched"])} accepted byte-matches</text>')
     body.append(f'<text x="{W - PAD}" y="42" class="rl mu" text-anchor="end">Skyrim Special Edition · build {escape(build)}</text>')
     mb = st['matched_bytes']
-    body.append(f'<text x="{PAD}" y="68" class="rl mu">{st["matched"]} of {thousands(den["functions"])} functions = '
+    body.append(f'<text x="{PAD}" y="68" class="rl mu">{thousands(st["matched"])} of {thousands(den["functions"])} functions = '
                 f'{pct(st["matched"], den["functions"])} (measured: every function in the image except EH funclets and thunks)</text>')
     body.append(f'<text x="{PAD}" y="88" class="rl mu">{thousands(mb)} of {thousands(den["bytes"])} bytes = '
                 f'{pct(mb, den["bytes"])} (measured, same denominator)</text>')
@@ -411,7 +411,7 @@ def render(root=ROOT):
     status_rows = [('Accepted', counts['matched'], GREEN),
                    ('Accepted, names checked', st['named'], GREEN),
                    ('Mapped, no match yet', counts['mapped'], AMBER)]
-    svg, b1 = bars(f'Functions by status ({st["tracked"]} tracked)', status_rows, PAD, sy, col_w, max(st['tracked'], 1))
+    svg, b1 = bars(f'Functions by status ({thousands(st["tracked"])} tracked)', status_rows, PAD, sy, col_w, max(st['tracked'], 1))
     body.append(svg)
     area_rows = remaining_area_rows(scope, progress)
     svg, b2 = remaining_bars(area_rows, PAD + col_w + 40, sy, col_w)
