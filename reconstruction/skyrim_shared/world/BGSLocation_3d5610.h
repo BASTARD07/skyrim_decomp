@@ -22,7 +22,8 @@ bool IsFormIDExcluded(std::uint32_t a_formID);
 class BGSLocation
 {
 public:
-    bool sub_140375AF0(bool a_skipExcludeCheck, bool a_skipDayCheck);
+    // Static, taking the location as a parameter: the null test is on that pointer. The CrashLogger prototype lists only `this`, but the bytes read two more flag arguments.
+    static bool sub_140375AF0(BGSLocation* a_location, bool a_skipExcludeCheck, bool a_skipDayCheck);
     bool Function29a9c0(std::uint32_t a_day, bool a_flag);
 
     std::uint8_t  unk00[0x14];  // 00

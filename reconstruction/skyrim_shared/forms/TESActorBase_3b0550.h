@@ -3,21 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESBoundAnimObject, TESActorBaseData, TESContainer, TESSpellList, TESAIForm, TESFullName, ActorValueOwner, BGSSaveFormBuffer, TESActorBase, TESActorBase::SaveGame, TESForm::SaveGame, TESFullName::GetFullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESActorBase::SaveGame: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function1dda10, Function1f2140, Function1def00, Function639b90, unk08, unk1B, unk20, unk28, unk50, unkF0, Unk_01, Unk_0D, BGSSaveFormFlags, unk00, unk06, hasFullName: GUESS(low)
+// Function1dda10, Function1f2140, Function1def00, Function639b90, unk08, flags, unk20, unk28, unk50, unkF0, Unk_01, Unk_0D, BGSSaveFormFlags, unk00, unk06, hasFullName: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class BGSSaveFormBuffer
-{
-public:
-    std::uint8_t unk00[0x1B];
-    std::uint8_t unk1B[4];
-
-    void Function639b90(const char* a_text, std::uint32_t a_flags);
-};
-// Flag word read at offset 0x1B of the save buffer; bit 5 is tested by SaveGame.
+// Flag word at the unaligned offset 0x1B of the save buffer; bit 5 is tested by SaveGame.
 struct BGSSaveFormFlags
 {
     std::uint32_t unk00 : 5;
@@ -25,7 +17,18 @@ struct BGSSaveFormFlags
     std::uint32_t unk06 : 26;
 };
 static_assert(sizeof(BGSSaveFormFlags) == 4, "BGSSaveFormFlags size");
-static_assert(offsetof(BGSSaveFormBuffer, unk1B) == 0x1B, "BGSSaveFormBuffer::unk1B offset");
+
+#pragma pack(push, 1)
+class BGSSaveFormBuffer
+{
+public:
+    std::uint8_t unk00[0x1B];
+    BGSSaveFormFlags flags;
+
+    void Function639b90(const char* a_text, std::uint32_t a_flags);
+};
+#pragma pack(pop)
+static_assert(offsetof(BGSSaveFormBuffer, flags) == 0x1B, "BGSSaveFormBuffer::flags offset");
 
 class TESForm
 {

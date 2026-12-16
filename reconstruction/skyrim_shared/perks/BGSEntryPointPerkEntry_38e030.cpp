@@ -7,7 +7,9 @@
 // Adapted bodies: none
 #include "BGSEntryPointPerkEntry_38e030.h"
 
-// When the function id and argument count match and every argument slot is set, copies the text of a text function data (or of a missing one) into the first argument.
+// When the function id and argument count match and every argument slot is set, copies the text of a text function data into the first argument.
+// A null function data is not skipped: the retail function still reads the text member through it (an engine defect kept for the
+// match; callers presumably never pass null with a matching function id).
 void BGSEntryPointPerkEntry::SetText(std::uint32_t a_function, std::uint8_t a_numArgs, BSString** a_args, BGSEntryPointFunctionData* a_data)
 {
     if (a_function == kSetTextEntryPoint && expectedArgCount_209a208 == a_numArgs) {
