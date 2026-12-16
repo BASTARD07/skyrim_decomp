@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 85 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 35 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 476 | 441 | 92.6% | 0 | 3 | 32 | 0 | 16228 |
-| B: Shaders and materials | 498 | 337 | 67.7% | 5 | 29 | 127 | 0 | 77818 |
+| B: Shaders and materials | 498 | 337 | 67.7% | 4 | 29 | 128 | 0 | 77896 |
 | C: Batching, passes, camera, culling | 365 | 314 | 86.0% | 1 | 10 | 40 | 0 | 29597 |
 | D: Image space, sky, water system | 808 | 743 | 92.0% | 0 | 9 | 56 | 0 | 55483 |
 | E: Shadows | 133 | 107 | 80.5% | 0 | 0 | 26 | 0 | 42578 |
-| **Total A-E** | 2280 | 1942 | 85.2% | 6 | 51 | 281 | 0 | 221704 |
-| Adjacent, not assigned | 1226 | 935 | 76.3% | 3 | 46 | 242 | 0 | 135754 |
+| **Total A-E** | 2280 | 1942 | 85.2% | 5 | 51 | 282 | 0 | 221782 |
+| Adjacent, not assigned | 1226 | 935 | 76.3% | 7 | 46 | 238 | 0 | 134347 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -198,7 +198,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 57 | 24 | 1 | 5 | 27 | 0 | absent from the ready queue (27) | bsshader |
 | B2 Shader properties and their controllers | 217 | 143 | 2 | 13 | 59 | 0 | absent from the ready queue (58) | bsshader |
-| B3 Shader materials and texture sets | 169 | 132 | 2 | 10 | 25 | 0 | absent from the ready queue (19) | bsshader |
+| B3 Shader materials and texture sets | 169 | 132 | 1 | 10 | 26 | 0 | absent from the ready queue (20) | bsshader |
 | B4 Sky and water shaders, properties and materials | 55 | 38 | 0 | 1 | 16 | 0 | absent from the ready queue (15) | bsshader |
 
 <details><summary>Classes of workstream B with unmatched functions</summary>
@@ -241,7 +241,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 | BSLightingShaderMaterialParallax | B3 | 9 | 7 | 0 | 1 | 1 | 0 | 9 |
 | BSShaderMaterial | B3 | 9 | 8 | 0 | 0 | 1 | 0 | 12 |
 | BSLightingShaderMaterialHairTint | B3 | 8 | 6 | 0 | 0 | 2 | 0 | 5 |
-| BSShaderTextureSet | B3 | 8 | 6 | 1 | 0 | 1 | 0 | 12 |
+| BSShaderTextureSet | B3 | 8 | 6 | 0 | 0 | 2 | 0 | 12 |
 | BSTextureSet | B3 | 5 | 2 | 0 | 0 | 3 | 0 | 0 |
 | BSLightingShaderMaterial | B3 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |
 | BSWaterShaderProperty | B4 | 18 | 12 | 0 | 0 | 6 | 0 | 24 |
@@ -372,7 +372,7 @@ Scope: listed for context, owned by the general rounds.
 | X1 Particle systems and emitters | 753 | 623 | 1 | 28 | 101 | 0 | absent from the ready queue (94) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 19 | 0 | 8 | 22 | 0 | absent from the ready queue (22) | unmapped |
 | X3 Game cameras and camera states | 163 | 115 | 1 | 4 | 43 | 0 | absent from the ready queue (40) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 261 | 178 | 1 | 6 | 76 | 0 | absent from the ready queue (73) | skyrim_shared |
+| X4 Render-related forms, decals, effects, grass and LOD | 261 | 178 | 5 | 6 | 72 | 0 | absent from the ready queue (69) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
@@ -468,7 +468,7 @@ Scope: listed for context, owned by the general rounds.
 | BGSTextureSet | X4 | 12 | 7 | 0 | 0 | 5 | 0 | 0 |
 | BSTempEffectSimpleDecal | X4 | 11 | 6 | 0 | 0 | 5 | 0 | 36 |
 | TESTexture | X4 | 11 | 10 | 0 | 0 | 1 | 0 | 0 |
-| BGSMaterialObject | X4 | 10 | 6 | 0 | 0 | 4 | 0 | 0 |
+| BGSMaterialObject | X4 | 10 | 6 | 4 | 0 | 0 | 0 | 0 |
 | GrassManager | X4 | 10 | 1 | 0 | 1 | 8 | 0 | 0 |
 | BSTempEffectParticle | X4 | 9 | 5 | 0 | 0 | 4 | 0 | 0 |
 | BGSMaterialType | X4 | 8 | 6 | 0 | 0 | 2 | 0 | 0 |
