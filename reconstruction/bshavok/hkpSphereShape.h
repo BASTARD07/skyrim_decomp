@@ -1,0 +1,78 @@
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original; the pinned image listing and CrashLogger PDB layout only
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// hkpConvexShape, hkpSphereShape, hkpSphereShape::ctor, userData, type, radius: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpShape, hkpSphereRepShape, hkpSphere, GetNumCollisionSpheresImpl, GetCollisionSpheresImpl, GetCentreImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Unk03 to Unk11: GUESS(low); virtual slot placeholders
+#pragma once
+
+#include <cstdint>
+
+#include "hkReferencedObject.h"
+
+class hkpSphere;
+class hkVector4;
+
+class hkpShape : public hkReferencedObject
+{
+public:
+    // Set up the reference count and type of a new shape.
+    explicit hkpShape(std::uint32_t a_type)
+    {
+        memSizeAndFlags = 0xFFFF;
+        referenceCount = 1;
+        userData = 0;
+        type = a_type;
+    }
+    ~hkpShape() override;
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+
+    std::uint64_t userData;  // 10
+    std::uint32_t type;      // 18
+};
+static_assert(sizeof(hkpShape) == 0x20, "hkpShape size");
+
+class hkpSphereRepShape : public hkpShape
+{
+public:
+    explicit hkpSphereRepShape(std::uint32_t a_type) : hkpShape(a_type) {}
+    virtual std::int32_t GetNumCollisionSpheresImpl() = 0;
+    virtual const hkpSphere* GetCollisionSpheresImpl(hkpSphere* a_buffer) = 0;
+};
+
+class hkpConvexShape : public hkpSphereRepShape
+{
+public:
+    hkpConvexShape(std::uint32_t a_type, float a_radius)
+        : hkpSphereRepShape(a_type), radius(a_radius) {}
+    ~hkpConvexShape() override;
+    virtual void GetCentreImpl(hkVector4& a_centre) = 0;
+    virtual void Unk0E() = 0;
+    virtual void Unk0F() = 0;
+    virtual std::uint32_t Unk10();
+    virtual void Unk11();
+
+    float radius;  // 20
+};
+static_assert(sizeof(hkpConvexShape) == 0x28, "hkpConvexShape size");
+
+class hkpSphereShape : public hkpConvexShape
+{
+public:
+    hkpSphereShape(float a_radius);
+    ~hkpSphereShape() override;
+    std::int32_t GetNumCollisionSpheresImpl() override;
+    const hkpSphere* GetCollisionSpheresImpl(hkpSphere* a_buffer) override;
+    void GetCentreImpl(hkVector4& a_centre) override;
+    void Unk0E() override;
+    void Unk0F() override;
+    void Unk11() override;
+};
+static_assert(sizeof(hkpSphereShape) == 0x28, "hkpSphereShape size");
