@@ -16,6 +16,8 @@
 #include <cstddef>
 #include <cstdint>
 
+// This header also holds the other value types and the global defaults the CreateClone units share.
+
 // The copies are written out member by member: the clones copy a point one component at a time.
 class NiPoint3
 {
@@ -43,7 +45,7 @@ struct NiColor
     float b;  // 08
 };
 
-// Zeroed on construction; copied as one block.
+// Zeroed on construction. Most clones copy it as one block; BSOrderedNode copies four floats one at a time.
 struct NiColorA
 {
     NiColorA()
@@ -68,7 +70,8 @@ struct NiQuaternion
     float z;  // 0C
 };
 
-// A position, a rotation and a scale; -FLT_MAX in one component marks that part as unset.
+// A position, a rotation and a scale. Invalidate writes -FLT_MAX to one component of each part; reading that as
+// "unset" is a guess, since no unit here tests the value.
 class NiQuatTransform
 {
 public:

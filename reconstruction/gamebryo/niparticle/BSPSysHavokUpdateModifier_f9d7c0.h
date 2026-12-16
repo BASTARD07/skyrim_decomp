@@ -5,6 +5,7 @@
 // BSPSysHavokUpdateModifier::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiCloningProcess, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included shared header
 // CloneBasef9d7c0: GUESS(low) STANDIN; the direct base, which may not be the original one
 // CopyMembers, g_shared331f160, unk10, unk48, unk50, a_dest, a_cloning, a_size, a_shared: GUESS(low)
 // Partial declaration of BSPSysHavokUpdateModifier for this unit: units of its other functions still keep their own (open R1 work).

@@ -27,6 +27,7 @@ NiObject* NiLookAtController::CreateClone(NiCloningProcess& a_cloning)
     } else {
         clone->unk48 &= 0xFFFE;
     }
+    // NOTE: original quirk: bits 0 to 2 are set again although the whole field was already copied.
     clone->unk48 = (clone->unk48 & ~6) | (unk48 & 6);
     clone->unk50 = unk50;
     return clone;

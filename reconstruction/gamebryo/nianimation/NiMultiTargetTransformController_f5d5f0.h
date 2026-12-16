@@ -6,7 +6,7 @@
 // NiObject, NiCloningProcess, a_cloning, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // CloneBasef5d5f0: GUESS(low) STANDIN; the direct base, which may not be the original one
-// CopyMembers, AllocateEntries, BlendEntry, CopyTo, unk00, unk10, unk48, unk50, unk58, a_dest, a_size, a_count: GUESS(low)
+// CopyMembers, AllocateEntries, BlendEntryf5d5f0, CopyTo, unk00, unk10, unk48, unk50, unk58, a_dest, a_size, a_count: GUESS(low)
 // Partial declaration of NiMultiTargetTransformController for this unit: units of its other functions still keep their own (open R1 work).
 #pragma once
 
@@ -17,10 +17,10 @@
 #include "gamebryo/nimain/NiObject.h"
 
 // One entry of the array at 48; the copy steps over 0x48 bytes.
-class BlendEntry
+class BlendEntryf5d5f0
 {
 public:
-    void CopyTo(BlendEntry* a_dest, NiCloningProcess& a_cloning);
+    void CopyTo(BlendEntryf5d5f0* a_dest, NiCloningProcess& a_cloning);
 
     std::uint8_t unk00[0x48];  // 00
 };
@@ -55,7 +55,7 @@ public:
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;
     void AllocateEntries(std::uint16_t a_count);
 
-    BlendEntry* unk48;  // 48
+    BlendEntryf5d5f0* unk48;  // 48
     void** unk50;  // 50
     std::uint16_t unk58;  // 58
 };

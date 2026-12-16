@@ -5,6 +5,7 @@
 // NiBoolInterpolator::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiCloningProcess, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included shared header
 // CloneBasef75640: GUESS(low) STANDIN; the direct base, which may not be the original one
 // CopyMembers, unk10, unk18, unk19, unk20, unk28, a_dest, a_cloning, a_size: GUESS(low)
 // Adapted bodies: none known. The origin check reports NiBoolInterpolator::NiBoolInterpolator as similar to the sibling line below.

@@ -5,6 +5,7 @@
 // NiPoint3Interpolator::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiCloningProcess, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included shared header
 // CloneBasef847e0: GUESS(low) STANDIN; the direct base, which may not be the original one
 // CopyMembers, unk10, unk18, unk24, unk28, unk30, a_dest, a_cloning, a_size: GUESS(low)
 // Partial declaration of NiPoint3Interpolator for this unit: units of its other functions still keep their own (open R1 work).

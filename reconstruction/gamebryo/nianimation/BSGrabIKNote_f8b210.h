@@ -5,7 +5,8 @@
 // BSGrabIKNote::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiCloningProcess, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
-// CloneBasef8b210Root, CloneBasef8b210: GUESS(low) STANDIN; the direct base, which may not be the original one
+// CloneBasef8b210: GUESS(low) STANDIN; the direct base, which may not be the original one
+// CloneBasef8b210Root: GUESS(low) STANDIN; the base of that base, with the out-of-line constructor and copy
 // CopyMembers, type, unk14, a_type, unk18, unk1C, unk20, a_dest, a_cloning, a_size: GUESS(low)
 // Partial declaration of BSGrabIKNote for this unit: units of its other functions still keep their own (open R1 work).
 #pragma once
@@ -27,6 +28,7 @@ public:
 class CloneBasef8b210 : public CloneBasef8b210Root
 {
 public:
+    // Inlined into the derived constructor.
     explicit CloneBasef8b210(std::uint32_t a_type) : type(a_type), unk14(0.0f) {}
 
     std::uint32_t type;   // 10

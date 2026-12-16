@@ -20,7 +20,8 @@ NiObject* BSOrderedNode::CreateClone(NiCloningProcess& a_cloning)
     AutoMemContext context(0x3D);
     BSOrderedNode* clone = new BSOrderedNode;
     CopyMembers(clone, a_cloning);
-    // The fourth component is read before the other three are copied.
+    // The four floats at 128 are declared as a colour only as a guess. Reading the fourth into a local first
+    // is what the match needs; assigning the whole value, or the four in order, gives different code.
     const float fourth = unk128.a;
     clone->unk128.r = unk128.r;
     clone->unk128.g = unk128.g;
