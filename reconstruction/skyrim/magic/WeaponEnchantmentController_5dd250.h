@@ -25,8 +25,7 @@ public:
 class WeaponEnchantmentController : public ReferenceEffectController
 {
 public:
-    WeaponEnchantmentController();
-    ~WeaponEnchantmentController() override {}
+    ~WeaponEnchantmentController() override;
 
     std::uint8_t unk08[0x20];               // 08
     NiPointer<AttachedObject5dd250> unk28;  // 28

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpCharacterProxyListener: EXE_RTTI; the function is in slot 0 of its vftable
+// hkpCharacterProxyListener: EXE_RTTI; the function is in slot 0 of its vftable. The other virtual functions are left out
 // a_ptr, a_size: GUESS(low)
 #pragma once
 
@@ -13,8 +13,7 @@
 class hkpCharacterProxyListener
 {
 public:
-    hkpCharacterProxyListener();
-    virtual ~hkpCharacterProxyListener() {}  // compared: 0x1099620 (scalar deleting destructor)
+    virtual ~hkpCharacterProxyListener();
 
     // The class allocator each Havok class declares for itself.
     static void operator delete(void* a_ptr, std::size_t a_size) { hkSizedBlock::Free(a_ptr, a_size); }

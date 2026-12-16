@@ -6,12 +6,6 @@
 // Adapted bodies: none
 #include "MovementTweenerAgent_1232e30.h"
 
-// Not compared: defined so that the compiler emits the vftables and, beside them, the
-// deleting destructor that is compared (cookbook rule 14).
-MovementTweenerAgent::MovementTweenerAgent()
-{
-}
-
 // The interface is destroyed first, then the agent.
 MovementTweenerAgent::~MovementTweenerAgent()
 {

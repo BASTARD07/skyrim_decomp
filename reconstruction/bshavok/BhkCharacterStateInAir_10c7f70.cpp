@@ -6,8 +6,13 @@
 // Adapted bodies: none
 #include "BhkCharacterStateInAir_10c7f70.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
+// The state owns nothing beyond its bases.
+BhkCharacterStateInAir::~BhkCharacterStateInAir()
+{
+}
+
+// Emission helper, not compared (docs/declaration-kit.md): without a constructor the compiler leaves out this
+// class's vftable and, with it, the compared deleting destructor.
 BhkCharacterStateInAir::BhkCharacterStateInAir()
 {
 }

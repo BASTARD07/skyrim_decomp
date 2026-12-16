@@ -3,11 +3,22 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x54c350 hkaRaycastInterface::`scalar deleting destructor'
 // CI hash: 0x54c350 ??_GhkaRaycastInterface@@UEAAPEAXI@Z
+// 0x54c2e0 CachedRaycastData::`scalar deleting destructor'
+// CI hash: 0x54c2e0 ??_GCachedRaycastData@@UEAAPEAXI@Z
 // Adapted bodies: none
 #include "hkaRaycastInterface_54c350.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-hkaRaycastInterface::hkaRaycastInterface()
+// The classes own nothing; the deleting destructors give the storage back.
+hkaRaycastInterface::~hkaRaycastInterface()
+{
+}
+
+CachedRaycastData::~CachedRaycastData()
+{
+}
+
+// Emission helper, not compared (docs/declaration-kit.md): without a constructor the compiler leaves out this
+// class's vftable and, with it, the compared deleting destructor.
+CachedRaycastData::CachedRaycastData()
 {
 }

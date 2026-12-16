@@ -3,15 +3,25 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xadd490 hkbNamedRealEventPayload::FinishLoadedObject
 // CI hash: 0xadd490 ?FinishLoadedObject@hkbNamedRealEventPayload@@SAXPEAX@Z
+// 0xadd4e0 hkbNamedIntEventPayload::FinishLoadedObject
+// CI hash: 0xadd4e0 ?FinishLoadedObject@hkbNamedIntEventPayload@@SAXPEAX@Z
 // Adapted bodies: none
 #include "hkbNamedRealEventPayload_add490.h"
 
 #include <new>
 
-// Rebuilds an object loaded from a packfile in place: only the vftable and the member at 0x10 are set up.
+// Makes a live object out of loaded data, in place. A missing object is allowed.
 void hkbNamedRealEventPayload::FinishLoadedObject(void* a_object)
 {
     if (a_object) {
         ::new (a_object) hkbNamedRealEventPayload();
+    }
+}
+
+// Makes a live object out of loaded data, in place. A missing object is allowed.
+void hkbNamedIntEventPayload::FinishLoadedObject(void* a_object)
+{
+    if (a_object) {
+        ::new (a_object) hkbNamedIntEventPayload();
     }
 }

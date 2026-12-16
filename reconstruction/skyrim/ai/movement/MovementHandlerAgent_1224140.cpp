@@ -6,12 +6,6 @@
 // Adapted bodies: none
 #include "MovementHandlerAgent_1224140.h"
 
-// Not compared: defined so that the compiler emits the vftables and, beside them, the
-// deleting destructor that is compared (cookbook rule 14).
-MovementHandlerAgent::MovementHandlerAgent()
-{
-}
-
 // The interface is destroyed first, then the agent.
 MovementHandlerAgent::~MovementHandlerAgent()
 {

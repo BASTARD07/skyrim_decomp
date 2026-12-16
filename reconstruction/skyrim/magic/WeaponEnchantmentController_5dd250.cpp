@@ -6,8 +6,7 @@
 // Adapted bodies: none here; NiPointer::~NiPointer and NiRefObject::DecRefCount come from NiPointer.h, which cites their sources
 #include "WeaponEnchantmentController_5dd250.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-WeaponEnchantmentController::WeaponEnchantmentController()
+// Lets go of the counted object.
+WeaponEnchantmentController::~WeaponEnchantmentController()
 {
 }

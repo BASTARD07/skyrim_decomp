@@ -6,12 +6,6 @@
 // Adapted bodies: none
 #include "MovementPlannerAgentHorseControls_7a8220.h"
 
-// Not compared: defined so that the compiler emits the vftables and, beside them, the
-// deleting destructor that is compared (cookbook rule 14).
-MovementPlannerAgentHorseControls::MovementPlannerAgentHorseControls()
-{
-}
-
 // Drops the pointer; nothing is freed or released here.
 MovementPlannerAgentHorseControls::~MovementPlannerAgentHorseControls()
 {

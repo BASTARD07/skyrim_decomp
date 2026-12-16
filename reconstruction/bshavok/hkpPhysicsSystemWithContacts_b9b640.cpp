@@ -8,7 +8,7 @@
 
 #include <new>
 
-// Rebuilds an object loaded from a packfile in place: only the vftable and the member at 0x50 are set up.
+// Makes a live object out of loaded data, in place. A missing object is allowed.
 void hkpPhysicsSystemWithContacts::FinishLoadedObject(void* a_object)
 {
     if (a_object) {

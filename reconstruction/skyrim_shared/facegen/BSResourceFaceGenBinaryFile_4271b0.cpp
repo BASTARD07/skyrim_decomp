@@ -5,6 +5,7 @@
 // Adapted bodies: none
 #include "BSResourceFaceGenBinaryFile_4271b0.h"
 
+// Opens nothing: the member this class adds starts empty.
 BSResourceFaceGenBinaryFile::BSResourceFaceGenBinaryFile() :
     unk50(nullptr)
 {

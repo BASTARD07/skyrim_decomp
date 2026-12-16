@@ -14,7 +14,7 @@ class BhkCharacterStateInAir : public BhkCharacterStateInlineView
 {
 public:
     BhkCharacterStateInAir();
-    ~BhkCharacterStateInAir() override {}  // compared: 0x10c7f70 (scalar deleting destructor)
+    ~BhkCharacterStateInAir() override;  // compared: 0x10c7f70 (scalar deleting destructor)
 
     // The class allocator each Havok class declares for itself.
     static void operator delete(void* a_ptr, std::size_t a_size) { DeallocateTagged(a_ptr, a_size); }

@@ -1,23 +1,23 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// hkpPhysicsSystemWithContacts, hkpPhysicsSystem: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); hkpPhysicsSystemWithContacts is the class of the vftable stored last, hkpPhysicsSystem its base
-// hkpPhysicsSystemWithContacts::FinishLoadedObject: GUESS(low); named for what the body does. The CrashLogger PDB calls it the constructor, but it tests its argument and returns nothing
+// hkpPhysicsSystemWithContacts, hkpPhysicsSystem: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); hkpPhysicsSystem is the base
+// FinishLoadedObject: GUESS(low); named for what the body does. The CrashLogger PDB has the constructor here, but a constructor takes no missing object and returns its own
 // LoadedMemberb9b640, unk00, unk08, unk50, Unk01, a_object: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// A member whose constructor leaves the loaded data as it is.
 class LoadedMemberb9b640
 {
 public:
-    LoadedMemberb9b640();
+    LoadedMemberb9b640();  // callee at 0xaa77c0
 
     std::uint64_t unk00;  // 00
 };
 
+// guess: the base ends with this member; only the members up to it are seen.
 class hkpPhysicsSystem
 {
 public:
@@ -28,6 +28,7 @@ public:
     std::uint8_t unk08[0x48];  // 08
     LoadedMemberb9b640 unk50;  // 50
 };
+static_assert(offsetof(hkpPhysicsSystem, unk50) == 0x50, "member offset");
 
 class hkpPhysicsSystemWithContacts : public hkpPhysicsSystem
 {
@@ -37,4 +38,3 @@ public:
 
     static void FinishLoadedObject(void* a_object);  // compared: 0xb9b640
 };
-static_assert(sizeof(hkpPhysicsSystemWithContacts) == 0x58, "hkpPhysicsSystemWithContacts size");

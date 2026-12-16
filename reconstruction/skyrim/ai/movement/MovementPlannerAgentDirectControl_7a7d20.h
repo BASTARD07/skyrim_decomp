@@ -13,7 +13,6 @@
 class MovementPlannerAgentDirectControl : public MovementPlannerAgent
 {
 public:
-    MovementPlannerAgentDirectControl();
     ~MovementPlannerAgentDirectControl() override;
 
     void* unk20;  // 20

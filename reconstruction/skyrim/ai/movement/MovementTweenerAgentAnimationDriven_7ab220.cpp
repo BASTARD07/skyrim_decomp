@@ -6,12 +6,6 @@
 // Adapted bodies: none
 #include "MovementTweenerAgentAnimationDriven_7ab220.h"
 
-// Not compared: defined so that the compiler emits the vftables and, beside them, the
-// deleting destructor that is compared (cookbook rule 14).
-MovementTweenerAgentAnimationDriven::MovementTweenerAgentAnimationDriven()
-{
-}
-
 // Drops the pointer; nothing is freed or released here.
 MovementTweenerAgentAnimationDriven::~MovementTweenerAgentAnimationDriven()
 {

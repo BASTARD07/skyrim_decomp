@@ -27,7 +27,6 @@ public:
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction
 {
 public:
-    MovementMessageJump();
     ~MovementMessageJump() override;
 
     std::uint64_t unk18;  // 18

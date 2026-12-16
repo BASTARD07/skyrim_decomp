@@ -6,8 +6,7 @@
 // Adapted bodies: none
 #include "hkaRagdollRaycastInterface_1061b60.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-hkaRagdollRaycastInterface::hkaRagdollRaycastInterface()
+// The class owns nothing; the deleting destructor gives the storage back.
+hkaRagdollRaycastInterface::~hkaRagdollRaycastInterface()
 {
 }

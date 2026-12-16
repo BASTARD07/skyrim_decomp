@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSStoryManagerNodeBase, BGSStoryManagerTreeForm: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, BGSStoryManagerNodeBase.h has the whole class
+// BGSStoryManagerNodeBase, BGSStoryManagerTreeForm: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views. BGSStoryManagerNodeBase.h has the whole class, but the source lint wants the class defined in a header of the unit itself
 // TESCondition, TESCondition::head, conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 5 of TESForm, not declared virtual here because the destructor calls it directly
+// ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a virtual of TESForm, whose other slots are left out
 // unk08, unk28: GUESS(low)
 #pragma once
 
@@ -33,10 +33,9 @@ public:
 class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm
 {
 public:
-    BGSStoryManagerNodeBase();
     ~BGSStoryManagerNodeBase() override;
 
-    void ClearData();  // callee at 0x536120
+    virtual void ClearData();  // callee at 0x536120
 
     std::uint8_t unk28[0x18];  // 28
     TESCondition conditions;   // 40

@@ -6,12 +6,6 @@
 // Adapted bodies: none
 #include "BGSStoryManagerNodeBase_1c7260.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-BGSStoryManagerNodeBase::BGSStoryManagerNodeBase()
-{
-}
-
 // In a file of its own: beside the body of ClearData in BGSStoryManagerNodeBase.cpp the compiler puts that
 // body into the destructor, and the target calls it. The node leaves its parent in ClearData, before the
 // conditions and the form are destroyed.

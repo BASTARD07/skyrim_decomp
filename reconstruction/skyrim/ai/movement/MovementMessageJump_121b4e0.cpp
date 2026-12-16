@@ -6,12 +6,6 @@
 // Adapted bodies: none
 #include "MovementMessageJump_121b4e0.h"
 
-// Not compared: defined so that the compiler emits the vftables and, beside them, the
-// deleting destructor that is compared (cookbook rule 14).
-MovementMessageJump::MovementMessageJump()
-{
-}
-
 // The second base is destroyed first, then the message.
 MovementMessageJump::~MovementMessageJump()
 {

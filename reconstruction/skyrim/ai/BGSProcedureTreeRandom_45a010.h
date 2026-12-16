@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; the creator template from the sibling declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureTreeRandom, IProcedureTreeItem: EXE_RTTI; the template arguments in the type descriptors of the creators whose vftables hold the function

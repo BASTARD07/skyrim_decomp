@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // papyrus::Package::GetTemplate, TESCustomPackageData, templateParent: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESPackage, VM: EXE_RTTI
+// TESPackage: EXE_RTTI STANDIN; a partial view
+// VM: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use
 // TESPackage::GetCustomPackageData: GUESS(low); the name reconstruction/bsscript/Script_3361e0.h uses for the same callee
 // unk00, a_vm, a_stackId, a_self: GUESS(low)
 #pragma once

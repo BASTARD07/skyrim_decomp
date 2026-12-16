@@ -13,7 +13,6 @@
 class MovementTweenerAgentAnimationDriven : public MovementTweenerAgent
 {
 public:
-    MovementTweenerAgentAnimationDriven();
     ~MovementTweenerAgentAnimationDriven() override;
 
     std::uint8_t unk20[0x8];  // 20

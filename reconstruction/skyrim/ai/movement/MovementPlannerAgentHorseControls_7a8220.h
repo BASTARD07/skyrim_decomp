@@ -13,7 +13,6 @@
 class MovementPlannerAgentHorseControls : public MovementPlannerAgent
 {
 public:
-    MovementPlannerAgentHorseControls();
     ~MovementPlannerAgentHorseControls() override;
 
     void* unk20;  // 20
