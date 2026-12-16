@@ -38623,6 +38623,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/StringDHcfcc30` | `Functioncfcc30` (GUESS) | `sse-steam-1-7-104` / `0xcfcc30` / 35 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcfcc30.json` | matched | full | - |
 | `unmapped/support/Objcfcf30` | `Functioncfcf30` (GUESS) | `sse-steam-1-7-104` / `0xcfcf30` / 58 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcfcf30.json` | matched | full | - |
 | `thirdparty/scaleform/Ownercfd170` | `Functioncfd170` (GUESS) | `sse-steam-1-7-104` / `0xcfd170` / 51 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcfd170.json` | matched | full | - |
+| `thirdparty/scaleform/StringLH_cfd1b0` | `Functioncfd1b0` (GUESS) | `sse-steam-1-7-104` / `0xcfd1b0` / 31 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcfd1b0.json` | matched | full | - |
 | `unmapped/support/Objcfd1d0` | `Functioncfd1d0` (GUESS) | `sse-steam-1-7-104` / `0xcfd1d0` / 23 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcfd1d0.json` | matched | full | - |
 | `thirdparty/scaleform/StringBuffer_cfd660` | `GString::Functioncfd660` (GUESS) | `sse-steam-1-7-104` / `0xcfd660` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcfd660.json` | matched | full | - |
 | `thirdparty/scaleform/StringBuffer_cfd6c0` | `GString::Functioncfd6c0` (GUESS) | `sse-steam-1-7-104` / `0xcfd6c0` / 85 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcfd6c0.json` | matched | full | - |

@@ -7,13 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace Scaleform {
-class StringLH {
-public:
-    StringLH();
-    std::uint64_t data;
-};
-} // namespace Scaleform
+#include "StringLH_cfd1b0.h"
 
 struct ColorTag {
     std::uint8_t a;
