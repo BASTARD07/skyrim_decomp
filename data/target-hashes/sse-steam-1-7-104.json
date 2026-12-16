@@ -7,7 +7,7 @@
   "comparator_sha256": "a9bc14136d2f69195e5062cf3a2652b8caf1b948b2cf9ae57d94502978828b55",
   "normalizer_sha256": "b6baa7e6452a9e3e9a34ef9e7623692bff6f77debe11a82b3b585e62624061ab",
   "inventory_sha256": "1c6423b821edfd4516829f9bea46e94eecfb32e1bea74cd69e3a11a77889a527",
-  "offered_inventory_sha256": "afcef30d90964a7b353f404068e3dbab3b0a0669b0b544306b8a7aa6eb95e4f4",
+  "offered_inventory_sha256": "53b7d5dbc56b9f538cb78efe1063a9b0acf99eacc213743268f5f6af76bc7c4d",
   "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
   "recipe_sha256": {
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-reconstruction.json": "f36b9488ed0e6a63aedeecee4190b52bcb9da06a35b4ba84db4c7491b7b67e1b",
