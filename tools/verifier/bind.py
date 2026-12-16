@@ -273,6 +273,21 @@ def defined_functions(obj):
     return out
 
 
+def admitted_static_helper(obj, name):
+    """True when `name` is an admitted static initialiser or teardown of `obj` (verification.md, tier 1).
+
+    Such a helper is not an external definition, so this binder cannot bind it by name; it is compared on its
+    own through the internal boundary (tools/static_helper_task.py), and is neither unbound nor an ignored hint.
+    """
+    if not name.startswith('??__') or not name.endswith('@@YAXXZ'):
+        return False
+    from ci_target_hash_check import static_helper  # lazy: that module imports this one's callers
+    try:
+        return static_helper(obj, name) is not None
+    except Reject:
+        return False
+
+
 def outgoing(obj, section):
     """[(relocation, target symbol)] in `section` whose target lies outside it."""
     sec = obj.section(section)
@@ -1464,6 +1479,10 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
         report['warnings'] += res['warnings']
         if res['choice']:
             report['destructor_choices'].append(res['choice'])
+        if new is None and any(r == rva and admitted_static_helper(obj, h) for h, r in hints.items()):
+            report.setdefault('static_helpers', []).append({'rva': hex(rva), 'symbol': next(
+                h for h, r in hints.items() if r == rva and admitted_static_helper(obj, h))})
+            continue
         if new is None:
             report['unbound_functions'].append({'rva': hex(rva), 'community_name': fn.get('community_name'),
                                                 'symbol': old, 'defined_in_object': remaining[:12],
@@ -1511,6 +1530,8 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
             continue
         got = bound_at.get(r)
         if got is not None and (got == h or names(got) == h):
+            continue
+        if got is None and admitted_static_helper(obj, h):
             continue
         hits = [d for d in defined if d == h or names(d) == h]
         reason = ('not defined in the compiled object' if not hits else
@@ -1755,6 +1776,8 @@ def describe(report, task_dir):
         lines.append(f'  {literal_content.REASON}: {m["kind"]} ({size}) at {m["rva"]} ({m["how"]}): the target holds '
                      'other data there; ' + ('the map entry cannot pass' if m['in_map'] else 'not bound')
                      + '. Fix the value in the source.')
+    for h in report.get('static_helpers', []):
+        lines.append(f'  {h["rva"]} is the static helper {h["symbol"][:60]}: compared on its own through the internal boundary')
     for h in report.get('ignored_hints', []):
         lines.append(f'  WARNING bind hint {h["hint"]} -> {h["rva"]} ignored: {h["reason"]}')
     for f in report['unbound_functions']:

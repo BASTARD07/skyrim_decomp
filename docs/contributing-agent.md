@@ -93,6 +93,12 @@ allocation or ordering differs, after checking types, store placement and callee
 giving up). They are adapted from lemiur's Game-Decompilation-Skill-For-Claude, CC-BY-4.0; see the
 `NOTICE.md` in each directory.
 
+Static initialisers and teardowns (`./sr sheet <rva>` shows a `static-initializer` or `teardown` kind): write the honest
+source, a namespace-scope static global of its real type, and name the compiler-made helper in a
+`// CI hash: 0x<rva> ??__F<global>@@YAXXZ` line (`??__E` for an initialiser). `compare`, the bot and the CI hash job compare
+the helper on its own through the internal comparator; do not hand-write the helper or add a global only to produce it.
+An initialiser and a teardown of equal size can hash alike, so the line must name the one of the row's kind.
+
 Read `docs/contributor-lessons.md` before your first PR: common Reviewer rejections. Optional
 advanced parallel work is in `docs/contributor-parallel.md`. Optional bulk sources for a contributor
 with their own exe: `tools/static_data_generate.py` (`findings/static-data-families.md`),

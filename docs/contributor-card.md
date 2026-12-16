@@ -207,6 +207,17 @@ destructors and their adjustor thunks, and overrides named for their base class.
   line `compare` prints. Both are read by every host; `bind-hints.json` stays on your machine.
 - A thread-local: name the variable `..._tls_0x<offset>` (or a local `tls:` hint).
 
+## Static initialisers and teardowns
+
+`./sr sheet <rva>` says when the table marks a function as a compiler-made static initialiser (`??__E<global>@@YAXXZ`)
+or teardown (`??__F<global>@@YAXXZ`). You do not write the helper: write the honest source, a namespace-scope static
+global of its real type in the unit (its constructor and destructor are what the compiler turns into the helper), the
+`// 0x<rva> <global>` header line, and a `// CI hash: 0x<rva> ??__F<global>@@YAXXZ` line with the helper's decorated name.
+`compare` and the bot compare the helper on its own through the internal comparator (the output says so); the unit's other
+functions are compared as before. The hash ignores relocation fields, so an initialiser and a teardown of equal size can
+hash alike: name the `??__E` helper for an initialiser row and the `??__F` one for a teardown row. Only these two
+spellings are admitted; any other static function stays refused.
+
 ## If you can't match it
 
 A stuck function at a best score of 90% or higher goes to one [permuter run](permuter.md) with

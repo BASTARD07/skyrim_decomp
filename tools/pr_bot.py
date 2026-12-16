@@ -92,6 +92,9 @@ import pr_claims  # noqa: E402
 import pr_autofix  # noqa: E402
 import pr_bot_deploy  # noqa: E402
 import rva_headers  # noqa: E402
+import source_digest  # noqa: E402
+import static_helper_task  # noqa: E402
+import pecoff  # noqa: E402
 import repo_slug  # noqa: E402
 import self_review  # noqa: E402
 
@@ -4161,6 +4164,33 @@ class Bot:
             shutil.copyfile(hints, retry / hints.name)
         return retry
 
+    def isolate_static_helper(self, task, info, fn):
+        """One-function internal task for `fn` when it is an admitted static initialiser or teardown, else None.
+
+        The task the pack export writes is external, and the legacy comparator refuses a static symbol, so
+        the helper is compared on its own through the internal boundary (tools/static_helper_task.py). The
+        unit's other functions stay in the task that binds them by name.
+        """
+        attempts = sorted((task / 'attempts').glob('[0-9]*'))
+        if not attempts or not (attempts[-1] / 'candidate.obj').is_file():
+            return None
+        blob = (attempts[-1] / 'candidate.obj').read_bytes()
+        rva = int(str(fn['rva']), 0)
+        try:
+            found = static_helper_task.find(self.tree, task, info, fn, blob)
+            if found is None:
+                return None
+            compiled = info['compiled']
+            revision = digest_v2.tu_digest(self.tree, source_digest.include_closure(self.tree, compiled))
+            retry = task.with_name(f'{task.name}-static-{rva:x}')
+            shutil.rmtree(retry, ignore_errors=True)
+            static_helper_task.build(self.tree, dict(info, task_id=retry.name), fn, found[0], blob, retry, revision,
+                                     static_helper_task.binding_config(self.tree, task), hints_from=task)
+        except (ValueError, OSError, KeyError, pecoff.Reject) as exc:
+            print(f'{stamp()} static helper 0x{rva:x} not isolated ({type(exc).__name__}: {str(exc)[:120]})', flush=True)
+            return None
+        return retry
+
     def compare_on_host(self, units, tag, before_attempts=None):
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         lines, tasks = [], []
@@ -4177,7 +4207,7 @@ class Bot:
             # A task directory reused from an earlier compare keeps its attempt count, and the verifier
             # refuses a task whose attempt budget is spent (exit 5) however often it is asked again.
             shutil.rmtree(task, ignore_errors=True)
-            for retry in task.parent.glob(f'{task.name}-vftable-*'):
+            for retry in (*task.parent.glob(f'{task.name}-vftable-*'), *task.parent.glob(f'{task.name}-static-*')):
                 shutil.rmtree(retry, ignore_errors=True)
         progress = self.progress_of(tag)
         if progress:
@@ -4230,7 +4260,7 @@ class Bot:
                 for future in futures:
                     future.cancel()
                 raise
-        retries = []
+        retries, helpers = [], []
         for task, done in zip(tasks, finished):
             code = done.returncode
             if code not in COMPARE_EXITS:
@@ -4263,6 +4293,8 @@ class Bot:
                     retry = self.isolate_vftable_compare(task, info, fn, report)
                     if retry:
                         retries.append((task, info, fn, rva, report_path, retry))
+                    elif (helper := self.isolate_static_helper(task, info, fn)):
+                        helpers.append((task, info, fn, rva, report_path, helper))
         if retries:
             if before_attempts:
                 before_attempts()
@@ -4283,6 +4315,32 @@ class Bot:
                         passed = False
                     if not passed:
                         raise HostFailure(f'isolated verifier compare returned no pass ({retry.name})')
+                    # The isolated task owns this function's evidence for review and record building.
+                    info['functions'].remove(fn)
+                    (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
+                    report_path.rename(report_path.with_name('grouped-report.json'))
+                    out[rva] = 'pass'
+                    del why[rva]
+        if helpers:
+            if before_attempts:
+                before_attempts()
+            if progress:
+                progress.begin('compare-static-helpers', len(helpers))
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                tried = pool.map(attempt, (retry for *_, retry in helpers))
+                for (task, info, fn, rva, report_path, retry), done in zip(helpers, tried):
+                    if done.returncode not in COMPARE_EXITS:
+                        raise HostFailure(f'static helper compare did not complete (exit {done.returncode}, {retry.name})')
+                    isolated = retry / 'attempts/001' / f'0x{rva:x}' / 'report.json'
+                    try:
+                        report = json.loads(isolated.read_text())
+                    except (OSError, ValueError):
+                        report = {}
+                    if report.get('result') != 'pass':
+                        # The helper's own reason replaces the external boundary's, which says nothing about it.
+                        why[rva] = host_category(report.get('reason') or 'differs')
+                        shutil.rmtree(retry, ignore_errors=True)
+                        continue
                     # The isolated task owns this function's evidence for review and record building.
                     info['functions'].remove(fn)
                     (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
@@ -4597,6 +4655,13 @@ class Bot:
 
     def bind_unit_map(self, task, info, wanted):
         """The task's info with its unit symbol map on disk, binding it again when the map is gone; None if bind fails."""
+        if static_helper_task.is_internal(info):
+            # An isolated static helper binds no function by name; its private map was keyed when it was
+            # built, and only its immutable copy has to exist for the record.
+            try:
+                return static_helper_task.freeze_map(self.tree, task)
+            except (ValueError, OSError, KeyError):
+                return None
         symbols = str(info.get('symbols', ''))
         # A rebuilt tree drops untracked unit maps, so a task bound earlier must bind again.
         if symbols.startswith('reports/') and record_store.is_file(self.tree / symbols):

@@ -43,7 +43,10 @@ A definition with no `// 0x` line is a blocking finding, since nothing compares 
 definition: each caller's compare covers its code, and a helper the compiler does not inline leaves a call
 the caller's compare must bind. Do not count it; a missing comment on it is advisory (docs/code-rules.md, R33). A definition the
 unit already has on main, which the diff does not change, is not this PR's finding: note it as advisory
-at most. Keep the
+at most. A function that is a compiler-generated static initialiser or teardown (`??__E`/`??__F` on its `// CI hash:` line) has no hand-written
+body by design: do not count its missing definition. Check that the line names the helper, of the kind its row has, and that the
+global is real (its type, constructor and destructor are what the code uses), not a stand-in made to produce the helper.
+Keep the
 unit and RVA lists as given and only replace the placeholders.
 
 Use ready if there are no blockers, or not-ready if the author needs to fix something. List blocking

@@ -22,7 +22,26 @@ def task_for(roots, rva):
     return sorted(set(found))
 
 
-def render(repo, task_dir, rva, max_chars=8000):
+# Compiler-generated helpers of a namespace-scope static: the function table's kind -> decoration prefix.
+STATIC_HELPER_PREFIX = {'static-initializer': '??__E', 'teardown': '??__F'}
+
+
+def static_helper_lines(kind):
+    """Guidance for a function the table marks as a compiler-generated static initialiser or teardown."""
+    prefix = STATIC_HELPER_PREFIX[kind]
+    role = 'initialiser' if kind == 'static-initializer' else 'teardown (the destructor registered with atexit)'
+    return [
+        f'Static helper ({kind}): the target is the compiler-generated {role}, not a function you write.',
+        'Write the honest source: a namespace-scope static global in the unit whose initialisation and '
+        'destruction the compiler turns into the helper; do not fake it with a hand-written function.',
+        f'Name the helper in the unit: `// CI hash: 0x<rva> {prefix}<global>@@YAXXZ` (decorated; `{prefix}` is the '
+        f'prefix for this kind). The helper is static in the object, so `./sr compare` and the bots compare it '
+        'through the internal boundary on its own.',
+        'The hash masks relocation fields, so an initialiser/registration helper and a teardown of equal size can '
+        'hash alike; name the one of this kind, not its twin, or the second host matches another function.']
+
+
+def render(repo, task_dir, rva, max_chars=8000, kind=None):
     task_dir = Path(task_dir)
     task = json.loads((task_dir / 'task.json').read_text())
     matches = [f for f in task.get('functions', []) if rva_value(f['rva']) == rva]
@@ -34,6 +53,9 @@ def render(repo, task_dir, rva, max_chars=8000):
              f'Task: {task_dir}; compared symbol: {fn.get("symbol", "unbound")}',
              f'Attempt: tools/verifier/attempt {task_dir}',
              f'Bind hints: {task_dir / "bind-hints.json"} (use only references in the pack).']
+    kind = kind or fn.get('kind')
+    if kind in STATIC_HELPER_PREFIX:
+        lines.extend(static_helper_lines(kind))
     pack = Path(fn['pack']) if fn.get('pack') else None
     if pack and not pack.is_absolute():
         pack = Path(repo) / pack

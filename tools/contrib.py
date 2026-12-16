@@ -3211,12 +3211,15 @@ def cmd_start(ctx, args):
     return start(ctx, args)
 
 
-def candidate_size(obj_path, symbol):
+def candidate_size(obj_path, symbol, internal=False):
     from bind import defined_functions
     from pecoff import CoffObject
     try:
         obj = CoffObject(Path(obj_path).read_bytes())
         sec = defined_functions(obj).get(symbol)
+        if sec is None and internal:
+            # A static helper is not an external definition; its own section is the function.
+            sec = next((s.section for s in obj.symbols.values() if s.name == symbol and s.section > 0), None)
         return obj.section(sec).raw_size if sec else None
     except Exception:  # noqa: BLE001 - a size for display only
         return None
@@ -3228,6 +3231,7 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
     The verifier CLI fixes that argument to its own checkout's .local. Keep its default path
     unchanged; contributors with an override use the same engine and report validator here.
     """
+    import compare_internal
     import compare_runtime
     import literal_content
     import verify_function
@@ -3242,7 +3246,9 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
             stale.unlink()
     try:
         object_blob, image_blob, symbols_blob = built['object'].read_bytes(), Path(exe).read_bytes(), symbols.read_bytes()
-        report = compare_runtime.compare(
+        # The internal comparator has compare_runtime's signature; it is the one that accepts a static helper.
+        engine = compare_internal if 'internal_identity' in task else compare_runtime
+        report = engine.compare(
             task, json.loads(manifest.read_text()), recipe.read_bytes(),
             json.loads(built['build_record'].read_text()), object_blob,
             image_blob, symbols_blob, diagnostics=diagnostics, private_root=ctx.local)
@@ -3299,6 +3305,31 @@ def invocation_diagnostics(private_root, function_id):
     return Path(tempfile.mkdtemp(prefix='run-', dir=folder)) / 'diagnostics.json'
 
 
+def static_helper_inputs(ctx, root, tdir, task, fn, built, exe, fdir):
+    """{symbol, selector, map} when `fn` is an admitted static initialiser or teardown of the compiled unit.
+
+    The map is bound in a directory of its own beside the report; None for every other function, including a
+    static symbol that is not one of the admitted helpers, which keeps the external boundary's refusal.
+    """
+    import static_helper_task
+    from pecoff import Reject
+    blob = Path(built['object']).read_bytes()
+    try:
+        found = static_helper_task.find(root, tdir, task, fn, blob)
+        if found is None:
+            return None
+        work = fdir / 'static-helper'
+        config = dict(static_helper_task.binding_config(root, tdir), image=str(exe))
+        objdump = find_objdump(ctx)
+        if objdump:
+            config['objdump'] = objdump
+        static_helper_task.build(root, dict(task, task_id=f'{task["task_id"]}-helper'), fn, found[0], blob, work,
+                                 built['digest'], config, hints_from=tdir)
+    except (ValueError, OSError, Reject):
+        return None
+    return {'symbol': found[0], 'selector': found[1], 'map': work / 'symbols.json'}
+
+
 def compare_function(ctx, root, tdir, task, fn, built, recipe_rel, exe, target, fdir):
     """Compare one function of a compiled unit with the comparator; the report is written to `fdir`."""
     import verify_function
@@ -3307,9 +3338,18 @@ def compare_function(ctx, root, tdir, task, fn, built, recipe_rel, exe, target, 
              'target_image_sha256': target['image_sha256'], 'rva': rva, 'size': fn['size'],
              'symbol': fn['symbol'], 'source_revision': built['digest'], 'source_path': task['compiled'],
              'recipe_sha256': built['recipe_sha256']}
+    schema, symbols = 1, tdir / 'symbols.json'
+    helper = static_helper_inputs(ctx, root, tdir, task, fn, built, exe, fdir)
+    if helper:
+        # An admitted static initialiser or teardown is compared through the internal boundary with the
+        # scoped map built for it; the unit's external functions keep the ordinary path.
+        import compare_internal
+        vtask.update(symbol=helper['symbol'], task_schema=2, internal_identity=compare_internal.make_identity(
+            Path(built['object']).read_bytes(), helper['symbol'], helper['selector'], built['digest'], task['compiled']))
+        schema, symbols = 2, helper['map']
     (fdir / 'task-file.json').write_text(json.dumps({
-        'verify_task_schema': 1, 'task': vtask, 'recipe': str(root / recipe_rel),
-        'symbols': str(tdir / 'symbols.json'), 'manifest': str(root / 'builds/target.json')}, indent=2))
+        'verify_task_schema': schema, 'task': vtask, 'recipe': str(root / recipe_rel),
+        'symbols': str(symbols), 'manifest': str(root / 'builds/target.json')}, indent=2))
     diag_root = ctx.local if ctx.env.get('SR_LOCAL_DIR') else verify_function.PRIVATE_ROOT
     diag = invocation_diagnostics(diag_root, f'{task["task_id"]}-{rva:x}')
     if ctx.env.get('SR_LOCAL_DIR'):
@@ -3567,11 +3607,13 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
             report = compare_function(ctx, root, tdir, task, fn, built, recipe, exe, target, fdir)
         m = re.search(r'at \+0x([0-9a-f]+)', report.get('detail') or '')
         cov = report.get('coverage') or {}
+        internal = 'internal_identity' in (report.get('function') or {})
+        symbol = (report.get('function') or {}).get('symbol') if internal else fn['symbol']
         results.append({'rva': f'0x{rva:x}', 'name': fn.get('community_name'), 'result': report.get('result'),
                         'reason': report.get('reason'), 'detail': verify_function.mask(str(report.get('detail'))),
                         'hint': verify_function.HINTS.get(report.get('reason') or '', ''),
                         'first_mismatch': f'+0x{m.group(1)}' if m else None,
-                        'candidate_size': candidate_size(built['object'], fn['symbol']), 'target_size': fn['size'],
+                        'candidate_size': candidate_size(built['object'], symbol, internal), 'target_size': fn['size'],
                         'coverage': {k: cov.get(k) for k in ('code_bytes_total', 'code_bytes_exact',
                                                              'code_bytes_by_reference', 'unwind')},
                         'code_section_sha256': (report.get('candidate') or {}).get('code_section_sha256')})
@@ -3579,13 +3621,13 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
         with timer.phase('align'):
             if report.get('result') == 'pass':
                 alignment = dict(matching_bytes=fn['size'], target_bytes=fn['size'], matching_regions=1)
-            elif objdump:
+            elif objdump and not internal:
                 import align
                 align.attempt_summary(fdir, objdump, exe, built['object'],
                                       dict(fn, rva=rva), tdir / 'symbols.json')
                 alignment = attempt_progress.read_json(fdir / 'align.json')
             current[f'0x{rva:x}'] = attempt_progress.measure(report, alignment)
-            if objdump:
+            if objdump and not internal:
                 import disasm
                 disasm.write_side_by_side(fdir / 'side-by-side.txt', objdump, exe, built['object'], fn['symbol'],
                                           rva, fn['size'])
@@ -3623,6 +3665,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
         say(line)
     if objdump:
         for r in results:
+            if not (out / r['rva'] / 'side-by-side.txt').is_file():
+                continue
             say(f'private side-by-side: {out / r["rva"] / "side-by-side.txt"} (read locally; never paste it anywhere)')
     nxt = f'{ctx.cli} submit --dry-run' if passed == len(results) else f'revise the source, then {ctx.cli} compare'
     summary['profile'], summary['max_tries'] = prof['name'], prof['contrib_max_tries']
@@ -4518,7 +4562,11 @@ def cmd_sheet(ctx, args):
     import drafter_lessons
     fn = resolve_function(ctx, inventory(ctx.repo), rva)
     tags = drafter_lessons.tags_for(ctx.repo, ctx.local, rva, fn, matches[0])
-    result = drafter_sheet.render(ctx.repo, matches[0], rva) + 'Lesson tags: ' + (', '.join(sorted(tags)) or 'none known') + '\n'
+    try:
+        kind = ((function_table_rows(ctx, {rva}) or {}).get(rva) or {}).get('kind')
+    except (OSError, ValueError):
+        kind = None
+    result = drafter_sheet.render(ctx.repo, matches[0], rva, kind=kind) + 'Lesson tags: ' + (', '.join(sorted(tags)) or 'none known') + '\n'
     ctx.say(result.rstrip())
     return OK, {'sheet': result}, None
 
