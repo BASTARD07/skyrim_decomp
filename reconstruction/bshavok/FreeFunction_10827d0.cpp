@@ -16,7 +16,7 @@ inline void WriteBinaryBlock(NiBinaryStream* a_stream, const void* a_data, std::
     a_stream->_absoluteCurrentPos += a_stream->_writeFn(a_stream, a_data, a_size, &componentSize, 1);
 }
 
-// Acquire the data before saving the base object and return the flag after the write.
+// Acquire the data before saving the base object and pass the flag to the final callback after writing.
 void BhkSerializable::SaveBinary(NiStream& a_stream)
 {
     std::uint8_t flag;

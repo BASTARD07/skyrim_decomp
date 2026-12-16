@@ -9,7 +9,8 @@
 // Return the number of default attributes, or zero when no graph data is present.
 std::int32_t hkbBehaviorGraph::sub_1409F1790() const
 {
-    if (!data._ptr)
+    if (!data._ptr) {
         return 0;
+    }
     return data._ptr->attributeDefaults._size;
 }

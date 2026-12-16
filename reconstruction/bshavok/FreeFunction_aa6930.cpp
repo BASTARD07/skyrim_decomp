@@ -13,8 +13,9 @@ int Functionaa6930(int a_key)
     int doubled = a_key * 2;
     int size = 8;
     if (doubled > 8) {
-        while (size < doubled)
+        while (size < doubled) {
             size += size;
+        }
     }
     return size << 4;
 }

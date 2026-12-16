@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; FO4 PDB layout; pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; FO4 PDB layout consulted for context only, no names taken from it; pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // IExplosionFactory, IExplosionFactory::UnregisterFactory: CRASHLOGGER_PDB(59818@2026.10.24)

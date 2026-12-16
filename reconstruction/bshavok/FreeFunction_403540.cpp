@@ -8,7 +8,8 @@
 // Return the world wrapper held in the Havok world, if present.
 bhkWorld* Function403540(ahkpWorld* a_world)
 {
-    if (a_world)
+    if (a_world) {
         return a_world->userData;
+    }
     return nullptr;
 }

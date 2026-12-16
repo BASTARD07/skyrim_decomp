@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkbManualSelectorGenerator: GUESS(low)
+// hkbManualSelectorGenerator: GUESS(low); the class identity is inferred, the qualified spelling below comes from the name table
 // hkbManualSelectorGenerator::sub_140A279D0: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown00, field50, unknown51, field58, unknown59: GUESS(low)
 #pragma once

@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorldObject, hkpWorldObject::ctor_140A7F610: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpTypedBroadPhaseHandle, hkpLinkedCollidable, BoundingVolumeData, hkMultiThreadCheck, hkStringPtr, FinishingFlag: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// PropertyArray, CollisionEntries, m_shape, m_shapeKey, m_motion, finishLinkedCollidable: GUESS(low)
+// PropertyArray, CollisionEntries, m_shape, m_shapeKey, m_motion: GUESS(low)
+// finishLinkedCollidable: GUESS(low); local helper spelling for the adapted finishing logic
+// body: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); bounds invalidation and finishing helpers
 // m_parent, m_ownerOffset, m_broadPhaseHandle, m_boundingVolumeData, m_collisionEntries, m_world, m_userData, m_kCollidable, m_multiThreadCheck, m_name, m_properties, m_treeData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // hkpShape, hkpShapeModifier, hkMotionState, hkpWorld, hkpProperty, hkWorldOperation::Result, hkpWorldObject::SetShape, hkpWorldObject::UpdateShape, hkpWorldObject::GetMotionState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkpCollidable.h:38 (BoundingVolumeData::invalidate) and 106-111
@@ -23,7 +25,9 @@
 class FinishingFlag
 {
 public:
+    // Default to ordinary construction.
     FinishingFlag() : m_bFinishing(0) {}
+    // Preserve the supplied finishing flag.
     explicit FinishingFlag(int value) : m_bFinishing(value) {}
 
     int m_bFinishing;
@@ -37,6 +41,7 @@ struct hkpTypedBroadPhaseHandle
     char m_objectQualityType;
     std::uint32_t collisionFilterInfo;
 
+    // Record the owner as a displacement from this object.
     void SetOwnerPointer(void* owner)
     {
         m_ownerOffset = static_cast<char>(reinterpret_cast<char*>(owner) - reinterpret_cast<char*>(this));
@@ -54,6 +59,7 @@ struct BoundingVolumeData
     void* m_pChildShapeAabbs;
     void* m_pChildShapeKeys;
 
+    // Make the first lower bound exceed the upper bound.
     void invalidate()
     {
         m_min[0] = 1;
@@ -82,6 +88,7 @@ struct hkpLinkedCollidable
     float m_allowedPenetrationDepth;
     CollisionEntries m_collisionEntries;
 
+    // Record the owner as a displacement from this object.
     void SetOwnerPointer(void* owner)
     {
         m_ownerOffset = static_cast<char>(reinterpret_cast<char*>(owner) - reinterpret_cast<char*>(this));

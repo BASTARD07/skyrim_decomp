@@ -8,7 +8,8 @@
 // Converts an uppercase ASCII letter (A to Z) to lowercase; any other character is returned unchanged.
 char hkString::toLower(char a_char)
 {
-    if (a_char >= 'A' && a_char <= 'Z')
+    if (a_char >= 'A' && a_char <= 'Z') {
         return static_cast<char>(a_char + ('a' - 'A'));
+    }
     return a_char;
 }

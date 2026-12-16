@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xaabd30 FloatToInt
+// value (parameter and adapted FloatToInt body): SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Adapted bodies: FloatToInt, momusdigital/f3_decomp@f5bac1b5 src/havok/common/base/math/types/hkmathtypes.cpp:57 (CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/base/math/types/hkmathtypes.cpp:57
 #include "FreeFunction_aabd30.h"

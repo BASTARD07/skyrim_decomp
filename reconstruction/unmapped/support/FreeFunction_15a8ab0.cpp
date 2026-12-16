@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "FreeFunction_15a8ab0.h"
 
-// Reports whether the UCRT DLL is in use.
+// guess: Test a runtime flag that may indicate use of the UCRT DLL.
 std::uint32_t Function15a8ab0()
 {
     return g_ucrtDllInUse != 0;

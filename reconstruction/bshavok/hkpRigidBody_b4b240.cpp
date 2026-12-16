@@ -12,9 +12,11 @@
 std::uint8_t* hkpRigidBody::isActive_140A6C980(std::uint8_t* a_out) const
 {
     hkpSimulationIsland* p = m_simulationIsland;
-    if (!p)
+    if (!p) {
         *a_out = 0;
-    else
+    }
+    else {
         *a_out = (p->flags32 >> 2) & 3;
+    }
     return a_out;
 }

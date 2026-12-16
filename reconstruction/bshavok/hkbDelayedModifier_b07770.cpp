@@ -9,16 +9,20 @@
 // Test whether a child exists and its delay and optional duration allow it to run.
 bool hkbDelayedModifier::isChildActive() const
 {
-    if (!m_child)
+    if (!m_child) {
         return false;
+    }
     const float elapsed = m_secondsElapsed;
     const float delay = m_delaySeconds;
-    if (elapsed < delay)
+    if (elapsed < delay) {
         return false;
+    }
     const float duration = m_durationSeconds;
-    if (duration == 0.0f)
+    if (duration == 0.0f) {
         return true;
-    if (elapsed - delay > duration)
+    }
+    if (elapsed - delay > duration) {
         return false;
+    }
     return true;
 }

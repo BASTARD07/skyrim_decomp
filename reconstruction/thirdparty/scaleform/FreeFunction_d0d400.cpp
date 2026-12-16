@@ -11,9 +11,11 @@ bool IsNaN(double a_value)
 {
     std::uint64_t bits;
     std::memcpy(&bits, &a_value, sizeof(bits));
-    if ((bits & 0x7ff0000000000000ULL) != 0x7ff0000000000000ULL)
+    if ((bits & 0x7ff0000000000000ULL) != 0x7ff0000000000000ULL) {
         return false;
-    if ((bits & 0x000fffffffffffffULL) == 0)
+    }
+    if ((bits & 0x000fffffffffffffULL) == 0) {
         return false;
+    }
     return true;
 }

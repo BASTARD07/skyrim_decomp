@@ -5,15 +5,16 @@
 // Adapted bodies: none
 #include "BSIOStreamTraits_fe4600.h"
 
-// Writes to a writable stream and records whether a nonzero byte count was written.
+// Set the validity flag only for a successful write with a nonzero byte count.
 std::uint64_t BSIOStreamTraits::Write(const void* a_buffer, std::uint32_t a_size)
 {
     std::uint64_t written = 0;
     if (spStream != nullptr && (spStream->flags & BSResource::StreamBase::kWritable) != 0 &&
         spStream->DoWrite(a_buffer, a_size, written) == BSResource::ErrorCode::kNone &&
-        written != 0)
+        written != 0) {
         bValid = true;
-    else
+    } else {
         bValid = false;
+    }
     return written;
 }

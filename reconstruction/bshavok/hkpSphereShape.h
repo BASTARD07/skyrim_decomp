@@ -42,6 +42,7 @@ static_assert(sizeof(hkpShape) == 0x20, "hkpShape size");
 class hkpSphereRepShape : public hkpShape
 {
 public:
+    // Forward the shape type to the shared shape constructor.
     explicit hkpSphereRepShape(std::uint32_t a_type) : hkpShape(a_type) {}
     virtual std::int32_t GetNumCollisionSpheresImpl() = 0;
     virtual const hkpSphere* GetCollisionSpheresImpl(hkpSphere* a_buffer) = 0;
@@ -50,6 +51,7 @@ public:
 class hkpConvexShape : public hkpSphereRepShape
 {
 public:
+    // Initialize the common shape and store the convex radius.
     hkpConvexShape(std::uint32_t a_type, float a_radius)
         : hkpSphereRepShape(a_type), radius(a_radius) {}
     ~hkpConvexShape() override;
