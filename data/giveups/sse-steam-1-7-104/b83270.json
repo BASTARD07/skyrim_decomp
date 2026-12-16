@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb83270",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Walk the chain while the current type differs and check the child before continuing.",
+        "Keep the child as a base atom until it passes the modifier threshold.",
+        "Convert a compact field to the logical enumeration through a typed wrapper."
+      ],
+      "still_differs": "The closest loop keeps the child type through the threshold check and widens it again. It is three bytes larger than the target.",
+      "suspected_cause": "The representation of the compact type may change how the compiler reuses the value across loop iterations.",
+      "best_similarity": 64.86,
+      "similarity_basis": "24/37 aligned matching bytes in the best traversal comparison",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/b83270-modifier-traversal.md"
+      }
+    }
+  ]
+}
