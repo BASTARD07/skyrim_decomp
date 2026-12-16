@@ -839055,6 +839055,58 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0x8f5370.json",
       "report": "reports/sse-steam-1-7-104/0x8f5370.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x38e030",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 3727408,
+      "size": 117,
+      "status": "matched",
+      "name": "BGSEntryPointPerkEntry::Function38e030",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x38e030; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x38e030.json",
+      "report": "reports/sse-steam-1-7-104/0x38e030.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x3b0550",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 3867984,
+      "size": 111,
+      "status": "matched",
+      "name": "TESActorBase::Function3b0550",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x3b0550; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x3b0550.json",
+      "report": "reports/sse-steam-1-7-104/0x3b0550.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x3d5610",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 4019728,
+      "size": 98,
+      "status": "matched",
+      "name": "BGSLocation::Function3d5610",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x3d5610; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x3d5610.json",
+      "report": "reports/sse-steam-1-7-104/0x3d5610.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x3e8b50",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 4098896,
+      "size": 141,
+      "status": "matched",
+      "name": "TESRace::Function3e8b50",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x3e8b50; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x3e8b50.json",
+      "report": "reports/sse-steam-1-7-104/0x3e8b50.json"
     }
   ],
   "milestones": [
@@ -839097,7 +839149,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-16T00:49:45Z",
+  "updated_at": "2026-12-16T01:02:46Z",
   "work_items": [
     {
       "id": "pin-target",

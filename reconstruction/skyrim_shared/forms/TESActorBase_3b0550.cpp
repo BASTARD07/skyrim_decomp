@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "TESActorBase_3b0550.h"
 
+// The CrashLogger prototype names an unrelated class (Explosion*) as `this`; the real owner is TESActorBase.
 // Save the base form and each component, then the full name when the buffer flag is set.
 void TESActorBase::SaveGame(BGSSaveFormBuffer* a_buf)
 {
@@ -15,8 +16,8 @@ void TESActorBase::SaveGame(BGSSaveFormBuffer* a_buf)
     TESSpellList::Function1f2140(a_buf);
     TESAIForm::Function1def00(a_buf);
 
-    const BGSSaveFormFlags* flags = reinterpret_cast<const BGSSaveFormFlags*>(a_buf->unk1B);
-    const bool hasFullName = flags->hasFullName;
+    const BGSSaveFormFlags flags = a_buf->flags;
+    const bool hasFullName = flags.hasFullName;
     if (hasFullName) {
         a_buf->Function639b90(GetFullName(), 0);
     }

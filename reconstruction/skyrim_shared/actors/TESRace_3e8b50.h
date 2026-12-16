@@ -42,6 +42,6 @@ public:
     void* Function3e8b50(std::int32_t a_index, std::uint32_t a_key);  // compared: 0x3e8b50
 
     std::uint8_t unk00[0x2D0];  // 00
-    RaceTable* tables[1];  // 2D0
+    RaceTable* tables[2];  // 2D0, one per sex (matches the 2-element array at 0x2D0 in the community layout)
 };
 static_assert(offsetof(TESRace, tables) == 0x2D0, "tables offset");
