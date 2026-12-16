@@ -39,6 +39,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "signed char cursor over the community void pointer (68/83)",
+        "unsigned byte cursor, typed byte member, uintptr cursor, 64-bit position, reversed add (45/83 or no change)",
+        "per-width template reader, if-chain, reversed cases, shared result with break, memcpy reads",
+        "tag tested on a 16-bit or 32-bit read (worse)"
+      ],
+      "still_differs": "the base-pointer add keeps the position as destination, and the one-byte case reuses the tag load instead of reading the byte again",
+      "suspected_cause": "the original likely reads the tag and the one-byte value through separate helpers or another declaration of the buffer that this unit does not have",
+      "best_similarity": 81.93,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/637e10-encoded-value-read.md"
+      }
     }
   ]
 }

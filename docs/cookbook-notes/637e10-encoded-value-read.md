@@ -27,5 +27,16 @@ Cookbook rule 6 was retrieved as a lead but did not supply a closing spelling.
 
 - Structural pass: an unsigned-byte cursor (distance 8, worse than the signed `const char*` cursor at 5), reading the first case through the cursor directly, indexing instead of adding, and a local copy of the buffer position all kept the add of the base pointer in the other operand order; the target reloads the tag byte in the first case.
 
+- Third pass (2026-12-15, about twenty local spellings, two counted comparisons, best 68/83 again): every
+  clean spelling lands on one of two shapes. The signed `const char*` cursor over the community `void*`
+  keeps 68/83; an unsigned-byte cursor drops to 45/83. Neither moves the two remaining differences: the
+  base-pointer add keeps the position as its destination operand, and the one-byte case reuses the tag
+  load instead of reading the byte again. No change: a `std::uintptr_t` cursor, the position added on the
+  left, a 64-bit position local, a local copy of the base advanced in place, indexing a typed `std::uint8_t*`
+  member, recomputing the pointer in each case, a templated per-width reader, an if-chain, reversed case
+  order, a shared result variable with `break`, and `memcpy` for the tag and every value. Testing the tag on
+  a 16-bit or 32-bit read is worse (the compiler keeps the wide load). Only a `volatile` byte read produced
+  the second byte load, and that is not acceptable source; it also changed the position update.
+
 ## Spelling that fixed it
 none
