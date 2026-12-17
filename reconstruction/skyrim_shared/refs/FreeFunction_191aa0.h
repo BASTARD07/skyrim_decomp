@@ -7,6 +7,7 @@
 // TESForm::unk08: GUESS(low)
 // TESObjectREFR::Function2f3d30: CRASHLOGGER_PDB(59818@2026.10.24); guess: it gives the parent cell's worldspace, or the cell itself for an interior
 // Function191b40, Function191aa0, a_handle, a_in, a_out, RefPosition, RefPosition::handle, RefPosition::position, SpacePosition, SpacePosition::position, SpacePosition::unk0C, SpacePosition::space, NiPoint3::operator=: GUESS(low); free functions with no class; the second turns a reference and position into a position and the space that holds the reference
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
