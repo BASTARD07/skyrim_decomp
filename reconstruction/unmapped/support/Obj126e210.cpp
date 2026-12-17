@@ -6,13 +6,11 @@
 // Adapted bodies: none.
 #include "Obj126e210.h"
 
-// guess: visits every element of the range, skipping a null slot
+// guess: default-constructs every element of a newly allocated range in place
 void Obj126e210::Function126e210()
 {
     Element126e210* const end = last;
     for (Element126e210* element = first; element != end; ++element) {
-        if (element) {
-            element->Function126e8c0();
-        }
+        new (element) Element126e210();
     }
 }
