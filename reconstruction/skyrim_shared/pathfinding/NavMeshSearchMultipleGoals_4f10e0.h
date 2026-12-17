@@ -1,0 +1,28 @@
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSNavmeshSearch, NavMeshSearchMultipleGoals: EXE_RTTI; class names and bases as the image's type descriptors give them
+// NavMeshSearchMultipleGoals::unk08, NavMeshSearchMultipleGoals::unk1B0, NavMeshSearchMultipleGoals::unk1D0: GUESS(low); offsets from the image, purposes unknown
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/BSTArray.h"
+
+class BSNavmeshSearch
+{
+public:
+    virtual ~BSNavmeshSearch();  // callee at 0x11ff770
+};
+
+class NavMeshSearchMultipleGoals : public BSNavmeshSearch
+{
+public:
+    virtual ~NavMeshSearchMultipleGoals();
+
+    std::uint8_t unk08[0x1a8];  // 08
+    BSScrapArray<void*> unk1B0;  // 1B0
+    std::uint8_t unk1D0[0x8];  // 1D0
+};
+static_assert(sizeof(NavMeshSearchMultipleGoals) == 0x1d8, "the size the deleting destructor frees");

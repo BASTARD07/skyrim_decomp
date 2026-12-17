@@ -1,0 +1,39 @@
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// CombatPath, CombatPathT, CombatPathRequestMultiGoal, CombatPathDestinationLocations: EXE_RTTI; class names and bases as the image's type descriptors give them
+// CombatPathT::unk08, CombatPathT::unk38, CombatPathT::unk40, CombatPathT::unk48: GUESS(low); offsets from the image, purposes unknown
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/BSTArray.h"
+#include "bscore/BSTSmartPointer.h"
+
+class CombatPathRequestMultiGoal;
+
+class CombatPathDestinationLocations;
+
+template <class, class>
+class CombatPathT;
+
+class CombatPath
+{
+public:
+    virtual ~CombatPath();  // callee at 0x8d8c20
+};
+
+template <>
+class CombatPathT<CombatPathRequestMultiGoal, CombatPathDestinationLocations> : public CombatPath
+{
+public:
+    virtual ~CombatPathT();
+    void Function8d91d0();  // callee at 0x8d91d0
+
+    std::uint8_t unk08[0x30];  // 08
+    BSTSmartPointer<CountedObject> unk38;  // 38
+    std::uint8_t unk40[0x8];  // 40
+    BSTArray<void*> unk48;  // 48
+};
+static_assert(sizeof(CombatPathT<CombatPathRequestMultiGoal, CombatPathDestinationLocations>) == 0x60, "the size the deleting destructor frees");

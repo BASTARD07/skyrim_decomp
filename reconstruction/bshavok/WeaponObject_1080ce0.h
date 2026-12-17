@@ -1,0 +1,35 @@
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: CC0-1.0
+// WeaponObject::unk08, WeaponObject::unk10, WeaponObject::unk18: GUESS(low); offsets from the image, purposes unknown
+// Object10: GUESS(low) STANDIN
+// bhkBlendCollisionObject, WeaponObject: EXE_RTTI; class names and bases as the image's type descriptors give them
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/MemoryContextScope.h"
+
+class Object10
+{
+public:
+    void Function104ca70(bool, bool);  // callee at 0x104ca70
+};
+
+class bhkBlendCollisionObject
+{
+public:
+    virtual ~bhkBlendCollisionObject();  // callee at 0x108cdb0
+};
+
+class WeaponObject : public bhkBlendCollisionObject
+{
+public:
+    virtual ~WeaponObject();
+
+    std::uint8_t unk08[0x8];  // 08
+    Object10* unk10;  // 10
+    std::uint8_t unk18[0x30];  // 18
+};
+static_assert(sizeof(WeaponObject) == 0x48, "the size the deleting destructor frees");

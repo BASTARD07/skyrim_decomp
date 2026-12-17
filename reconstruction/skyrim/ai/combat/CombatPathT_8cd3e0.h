@@ -1,0 +1,53 @@
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Part8ce7d0, Part8ce7d0::unk00: GUESS(low) STANDIN
+// CombatPath, CombatPathT, CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard, CombatPathRequestGeneric, CombatPathDestinationNone: EXE_RTTI; class names and bases as the image's type descriptors give them
+// CombatPathT::unk08, CombatPathT::unk38, CombatPathT::unk40, CombatPathT::unk48: GUESS(low); offsets from the image, purposes unknown
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/BSTSmartPointer.h"
+
+class CombatPathingGoalPolicySearch;
+
+class CombatPathingSearchPolicyStandard;
+
+template <class, class>
+class CombatPathRequestGeneric;
+
+class CombatPathDestinationNone;
+
+template <class, class>
+class CombatPathT;
+
+// A member destroyed out of line; only its first word is declared.
+class Part8ce7d0
+{
+public:
+    ~Part8ce7d0();  // callee at 0x8ce7d0
+
+    std::uint64_t unk00;  // 00
+};
+
+class CombatPath
+{
+public:
+    virtual ~CombatPath();  // callee at 0x8d8c20
+};
+
+template <>
+class CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone> : public CombatPath
+{
+public:
+    virtual ~CombatPathT();
+    void Function8d91d0();  // callee at 0x8d91d0
+
+    std::uint8_t unk08[0x30];  // 08
+    BSTSmartPointer<CountedObject> unk38;  // 38
+    Part8ce7d0 unk40;  // 40
+    std::uint8_t unk48[0x50];  // 48
+};
+static_assert(sizeof(CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>) == 0x98, "the size the deleting destructor frees");

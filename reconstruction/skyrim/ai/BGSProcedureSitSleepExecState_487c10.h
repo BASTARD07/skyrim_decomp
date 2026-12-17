@@ -1,0 +1,73 @@
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// PooledState, PooledState::GetKind, PooledState::Slot00, PooledState::Slot01, PooledState::Slot02, PooledState::Slot03, PooledState::Slot04, StatePool, StatePool::Slot00, StatePool::Slot01, StatePool::Give, StatePools, StatePools::Get45adc0, StatePools::Find45d070: GUESS(low) STANDIN
+// IProcedureTreeExecState, BGSTypedItem, BGSProcedureSitSleepExecState: EXE_RTTI; class names and bases as the image's type descriptors give them
+// BGSProcedureSitSleepExecState::unk08, BGSProcedureSitSleepExecState::unk10, BGSProcedureSitSleepExecState::unk18, BGSProcedureSitSleepExecState::unk20, BGSProcedureSitSleepExecState::unk21: GUESS(low); offsets from the image, purposes unknown
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/BSTSmartPointer.h"
+
+class BGSProcedureSitSleepExecState;
+
+class IProcedureTreeExecState;
+
+template <class, class>
+class BGSTypedItem;
+
+// An execution state that goes back to the pool its kind came from; only the slot that names the kind is known.
+class PooledState
+{
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual std::uint64_t GetKind();  // 05
+};
+
+class StatePool
+{
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Give(PooledState* a_state);  // 02
+};
+
+// Every pool, looked up by kind.
+class StatePools
+{
+public:
+    static StatePools* Get45adc0();              // callee at 0x45adc0
+    StatePool* Find45d070(std::uint64_t a_kind);  // callee at 0x45d070
+};
+
+class IProcedureTreeExecState
+{
+public:
+    virtual ~IProcedureTreeExecState() {}
+};
+
+template <>
+class BGSTypedItem<BGSProcedureSitSleepExecState, IProcedureTreeExecState> : public IProcedureTreeExecState
+{
+public:
+    virtual ~BGSTypedItem() = default;
+};
+
+class BGSProcedureSitSleepExecState : public BGSTypedItem<BGSProcedureSitSleepExecState, IProcedureTreeExecState>
+{
+public:
+    virtual ~BGSProcedureSitSleepExecState();
+
+    std::uint64_t unk08;  // 08
+    PooledState* unk10;  // 10
+    BSTSmartPointer<CountedObject> unk18;  // 18
+    std::uint8_t unk20;  // 20
+    std::uint8_t unk21[0x7];  // 21
+};
+static_assert(sizeof(BGSProcedureSitSleepExecState) == 0x28, "the size the deleting destructor frees");

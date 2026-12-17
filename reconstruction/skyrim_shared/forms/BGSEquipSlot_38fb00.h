@@ -1,0 +1,29 @@
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BGSEquipSlot::unk08, BGSEquipSlot::unk20, BGSEquipSlot::unk38: GUESS(low); offsets from the image, purposes unknown
+// TESForm, BGSEquipSlot: EXE_RTTI; class names and bases as the image's type descriptors give them
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/BSTArray.h"
+#include "bscore/MemoryContextScope.h"
+
+class TESForm
+{
+public:
+    virtual ~TESForm();  // callee at 0x1e3350
+};
+
+class BGSEquipSlot : public TESForm
+{
+public:
+    virtual ~BGSEquipSlot();
+
+    std::uint8_t unk08[0x18];  // 08
+    BSTArray<void*> unk20;  // 20
+    std::uint8_t unk38[0x8];  // 38
+};
+static_assert(sizeof(BGSEquipSlot) == 0x40, "the size the deleting destructor frees");

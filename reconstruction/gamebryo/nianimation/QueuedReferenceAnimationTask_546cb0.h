@@ -1,0 +1,31 @@
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// IAnimationGraphManagerLoadingTask, AnimationSystemUtils::QueuedReferenceAnimationTask: EXE_RTTI; class names and bases as the image's type descriptors give them
+// QueuedReferenceAnimationTask::unk08, QueuedReferenceAnimationTask::unk2D0: GUESS(low); offsets from the image, purposes unknown
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/HandleReference.h"
+
+class IAnimationGraphManagerLoadingTask
+{
+public:
+    virtual ~IAnimationGraphManagerLoadingTask();  // callee at 0x554780
+};
+
+namespace AnimationSystemUtils
+{
+    class QueuedReferenceAnimationTask : public IAnimationGraphManagerLoadingTask
+    {
+    public:
+        QueuedReferenceAnimationTask();
+        virtual ~QueuedReferenceAnimationTask() = default;
+
+        std::uint8_t unk08[0x2c8];  // 08
+        HandleReference unk2D0;  // 2D0
+    };
+    static_assert(sizeof(QueuedReferenceAnimationTask) == 0x2d8, "the size the deleting destructor frees");
+}

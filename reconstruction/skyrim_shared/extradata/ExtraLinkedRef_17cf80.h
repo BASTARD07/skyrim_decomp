@@ -1,0 +1,28 @@
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSExtraData, ExtraLinkedRef: EXE_RTTI; class names and bases as the image's type descriptors give them
+// ExtraLinkedRef::unk08, ExtraLinkedRef::unk10: GUESS(low); offsets from the image, purposes unknown
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/BSTArray.h"
+
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData() {}
+};
+
+class ExtraLinkedRef : public BSExtraData
+{
+public:
+    ExtraLinkedRef();
+    virtual ~ExtraLinkedRef() = default;
+
+    std::uint8_t unk08[0x8];  // 08
+    BSTSmallArray<void*> unk10;  // 10
+};
+static_assert(sizeof(ExtraLinkedRef) == 0x30, "the size the deleting destructor frees");
