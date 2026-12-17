@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffect, ActiveEffect::IsCaster, ActiveEffect::caster, ActiveEffect::target, MagicTarget: CRASHLOGGER_PDB(59818@2026.10.24); layout from reconstruction/generated/crashlogger_pdb/types/ActiveEffect.h
-// MagicTarget::GetOwnerActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name the merged unit skyrim_shared/magic/MagicTarget_5d26e0 gives 0x5d26e0
+// MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h, for the same callee
 // ActiveEffect::Function5c4fb0, Actor::Function6d8b50, ActiveEffect::unk00, ActiveEffect::unk38, a_actor, a_other: GUESS(low)
 // Actor, ActorHandle, ActorHandlePtr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared; ActorHandlePtr is the name the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this smart pointer
 // TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
