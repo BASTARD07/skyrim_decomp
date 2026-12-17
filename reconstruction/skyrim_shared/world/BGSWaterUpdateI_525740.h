@@ -4,7 +4,7 @@
 // ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandlePtr: STANDIN GUESS(low); the name the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this smart pointer
 // BGSWaterCollisionManager, BGSWaterCollisionManager::BGSWaterUpdateI, BGSWaterCollisionManager::BGSWaterUpdateI::ClearTrackedRefs, BGSWaterCollisionManager::BGSWaterUpdateI::trackedBodies: CRASHLOGGER_PDB(59818@2026.10.24); ClearTrackedRefs is virtual slot 5, declared here as a plain member
-// TESObjectREFR::loadedData, TESObjectREFR::LOADED_REF_DATA, LOADED_REF_DATA::currentWaterType, LOADED_REF_DATA::relevantWaterHeight, TESWaterForm, BSTArray, BSTArray::_size, BSTArray::size, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::loadedData, LOADED_REF_DATA, LOADED_REF_DATA::currentWaterType, LOADED_REF_DATA::relevantWaterHeight, TESWaterForm, BSTArray, BSTArray::_size, BSTArray::size, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TrackedBody, TrackedBody::unk00, TrackedBody::handle, BSTArrayHeapAllocator::_pad0C, LOADED_REF_DATA::unk00, BGSWaterUpdateI::unk00, TESObjectREFR::unk30, kNoWaterHeight: GUESS(low); the tracked entries hold the handle of their reference at 0x20
 // TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::unk08: GUESS(low)
