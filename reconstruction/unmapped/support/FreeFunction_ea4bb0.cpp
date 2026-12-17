@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "FreeFunction_ea4bb0.h"
 
-// Resets the acceleration scale and clears the other fields.
+// Set the middle field to one and clear its two neighbors.
 void Functionea4bb0(LibpadAcclState* a_state)
 {
     a_state->field00 = 0;

@@ -1,6 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names; community declarations).
-// Code origin: original, from the pinned image listing and shared combat declarations.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original from the pinned listing. The included thread declarations are GPL-3.0.
+// SPDX-License-Identifier: GPL-3.0-only
 // 0x8728f0 CombatBehaviorAccessors::Fail
 // Adapted bodies: none
 #include "CombatBehaviorAccessors.h"

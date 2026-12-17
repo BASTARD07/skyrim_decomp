@@ -24,6 +24,7 @@ template <class T, class Allocator = NiTMallocInterface<T>>
 class NiTArray
 {
 public:
+    // Initialize the counters and reserve storage only for a nonzero capacity.
     NiTArray(std::uint32_t a_capacity = 0, std::uint32_t a_growth = 1)
     {
         _capacity = static_cast<std::uint16_t>(a_capacity);

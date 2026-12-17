@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "FreeFunction_ff6800.h"
 
-// Refreshes the selected segment's active flag from its count and marks the segment state dirty.
+// Set the flag when field04 is nonzero and mark the state dirty.
 void Functionff6800(SegmentState* a_state, std::uint32_t a_index)
 {
     SegmentEntry& entry = a_state->pSegments[a_index];

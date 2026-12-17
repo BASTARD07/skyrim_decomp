@@ -9,7 +9,7 @@
         "Initialized both polymorphic bases explicitly, then tried in-class defaults for the base fields.",
         "Modeled the secondary base as a member and tried assigning inherited fields in the derived constructor body."
       ],
-      "still_differs": "The 52-byte constructor still orders a field store and a virtual table address calculation differently.",
+      "still_differs": "The 52-byte constructor still differs in initialization scheduling.",
       "suspected_cause": "The point at which the two base subobjects finish initialization may affect scheduling.",
       "best_similarity": 86.54,
       "similarity_basis": "45/52 aligned matching bytes",

@@ -11,8 +11,8 @@
 
 ## What differed
 
-Both bodies are 52 bytes long. A field store and the calculation of a virtual table address occur in
-opposite order. The inferred two-base layout remains tentative.
+Both bodies are 52 bytes long. The order of member and base initialization still differs
+in the generated code. The inferred two-base layout remains tentative.
 
 ## Spellings tried that did not help
 

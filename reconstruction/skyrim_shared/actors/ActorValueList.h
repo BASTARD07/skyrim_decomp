@@ -47,6 +47,7 @@ extern ActorValueList* gActorValues;
 class ActorValueList
 {
 public:
+    // Return the current global list.
     static ActorValueList* GetSingleton() { return gActorValues; }
     static const char* GetActorValueName(std::int32_t a_actorValue);  // compared: 0x442fd0
 

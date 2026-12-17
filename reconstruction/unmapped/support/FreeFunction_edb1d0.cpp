@@ -6,6 +6,7 @@
 #include "FreeFunction_edb1d0.h"
 #include <intrin.h>
 
+// volatile: the interlocked operation requires a pointer to volatile storage.
 // Resumes the cache drive when the caller is not the owner of the current thread slot.
 void Functionedb1d0(CacheDriveImpl* a_impl)
 {

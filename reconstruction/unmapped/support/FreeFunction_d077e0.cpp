@@ -6,6 +6,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_d077e0.h"
 
+// volatile: the interlocked operation requires a pointer to volatile storage.
 // Atomically increments the shared reference count only when it is nonzero.
 bool Functiond077e0(GFxResource* a_resource)
 {

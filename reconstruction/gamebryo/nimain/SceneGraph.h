@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SceneGraph, SceneGraph::~SceneGraph, SceneGraph::GetRTTI, SceneGraph::GetFarDistance, SceneGraph::GetNearDistance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SceneGraph::sub_1405C00C0: CRASHLOGGER_PDB(59818@2026.10.24)
-// customNearDistance, customFarDistance, useCustomNear, useCustomFar, pad14A, pad14C: CRASHLOGGER_PDB(59818@2026.10.24)
+// customNearDistance, customFarDistance, useCustomNear, useCustomFar: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk08: GUESS(low)
 // BSSceneGraph: STANDIN EXE_RTTI; only the destructor declaration and object layout are needed here
 // NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -35,8 +35,6 @@ public:
     float        customFarDistance;   // 144
     bool         useCustomNear;       // 148
     bool         useCustomFar;        // 149
-    std::uint16_t pad14A;             // 14A
-    std::uint32_t pad14C;             // 14C
 };
 static_assert(sizeof(SceneGraph) == 0x150, "SceneGraph size from the deleting destructor");
 static_assert(offsetof(SceneGraph, customNearDistance) == 0x140, "SceneGraph::customNearDistance offset");

@@ -6,6 +6,7 @@
 #include "FreeFunction_148f350.h"
 #include <intrin.h>
 
+// volatile: the interlocked operation requires a pointer to volatile storage.
 // Tries to mark the object as running under the supplied runner or its tagged form.
 bool Function148f350(BSScript::Object* a_object, BSScript::Runner* a_runner)
 {

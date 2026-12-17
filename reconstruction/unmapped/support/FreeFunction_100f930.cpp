@@ -5,6 +5,7 @@
 // Adapted bodies: none
 #include "FreeFunction_100f930.h"
 
+// The caller must supply a slot below 32 for the dirty bit to be representable.
 // Assigns the selected resource view to the slot and marks the slot dirty when it changes.
 void Function100f930(ResourceSlot* a_slots, std::uint32_t a_slot, std::int32_t a_resource)
 {

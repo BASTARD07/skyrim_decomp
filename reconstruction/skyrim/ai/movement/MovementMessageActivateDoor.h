@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // MovementMessageActivateDoor, MovementMessageActivateDoor::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // MovementMessageActivateDoor, MovementMessageDoor, MovementMessage, IPathFollowerAction: EXE_RTTI
-// SmartPathPtr, path, ptr, refCount, unk08: GUESS(low)
+// MovementPathRef, SmartPathPtr, path, ptr, refCount: GUESS(low)
 #pragma once
 
+#include "MovementMessageWarpToMultiple.h"
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
@@ -15,20 +16,13 @@ class MovementPathRef
 public:
     virtual ~MovementPathRef();
 
-    void DecRef()
-    {
-        // hot path: atomic intrusive reference count release
-        if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
-            delete this;
-        }
-    }
-
     // volatile: intrusive reference count is modified atomically across threads
     volatile long refCount;  // 08
 };
 
 struct SmartPathPtr
 {
+    // Release the path when its last reference is dropped.
     ~SmartPathPtr()
     {
         MovementPathRef* p = ptr;
@@ -43,18 +37,10 @@ struct SmartPathPtr
     MovementPathRef* ptr;  // 00
 };
 
-class MovementMessage
-{
-public:
-    virtual ~MovementMessage();
-
-    std::uint64_t unk08;  // 08
-};
-static_assert(sizeof(MovementMessage) == 0x10, "MovementMessage size");
-
 class MovementMessageDoor : public MovementMessage
 {
 public:
+    // Release the path before the message base is destroyed.
     ~MovementMessageDoor() override {}
 
     SmartPathPtr path;  // 10

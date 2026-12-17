@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "FreeFunction_e2e500.h"
 
-// Releases the heap text buffer unless it is null or points at the inline reserve buffer.
+// Release non-null text storage when it differs from the reserved pointer.
 void Functione2e500(WStringBuffer* a_buffer)
 {
     if (a_buffer->pText != a_buffer->Reserved.pBuffer && a_buffer->pText != nullptr) {

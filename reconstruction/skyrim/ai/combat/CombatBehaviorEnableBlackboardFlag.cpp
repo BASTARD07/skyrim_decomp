@@ -1,6 +1,6 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names and FO4 layout; community declarations).
-// Code origin: original, from the pinned image listing and shared combat layout declarations.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community declarations, the pinned image, CrashLogger names and a Fallout 4 PDB layout hint).
+// Code origin: original from the pinned image. The sibling layout is a hint only.
+// SPDX-License-Identifier: GPL-3.0-only
 // 0x8bb920 CombatBehaviorEnableBlackboardFlag::Exit
 // Adapted bodies: none
 #include "CombatBehaviorEnableBlackboardFlag.h"

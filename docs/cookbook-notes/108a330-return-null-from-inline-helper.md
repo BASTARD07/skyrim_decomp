@@ -11,8 +11,8 @@
 
 ## What differed
 
-A missing object and a null result from its virtual method both clear the output. With the checks
-and stores in the caller, the null store and register restore on the failure path were reversed.
+A missing object and a null result from its virtual method both clear the output. Keeping both
+assignments in the caller gave the wrong cleanup order on the failure path.
 
 ## Spellings tried that did not help
 

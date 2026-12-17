@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original, from the pinned image listing and CrashLogger PDB names.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-only
 // 0x86e2a0 CombatBehaviorController::RemoveThread
 // Adapted bodies: none
 #include "CombatBehaviorController.h"
