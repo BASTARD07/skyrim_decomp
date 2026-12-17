@@ -854516,6 +854516,45 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0xcc32e0.json",
       "report": "reports/sse-steam-1-7-104/0xcc32e0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x29e460",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 2745440,
+      "size": 117,
+      "status": "matched",
+      "name": "Function29e460",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x29e460; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x29e460.json",
+      "report": "reports/sse-steam-1-7-104/0x29e460.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x2a6840",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 2779200,
+      "size": 95,
+      "status": "matched",
+      "name": "Function2a6840",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x2a6840; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x2a6840.json",
+      "report": "reports/sse-steam-1-7-104/0x2a6840.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x2b7650",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 2848336,
+      "size": 95,
+      "status": "matched",
+      "name": "Function2b7650",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x2b7650; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x2b7650.json",
+      "report": "reports/sse-steam-1-7-104/0x2b7650.json"
     }
   ],
   "milestones": [
@@ -854558,7 +854597,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-17T13:42:14Z",
+  "updated_at": "2026-12-17T14:06:52Z",
   "work_items": [
     {
       "id": "pin-target",

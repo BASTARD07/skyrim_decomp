@@ -14535,6 +14535,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/wrappers/BSTArrayEraseOrdered5` | `Function29df30` (GUESS) | `sse-steam-1-7-104` / `0x29df30` / 94 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x29df30.json` | matched | full | - |
 | `unmapped/wrappers/BSTArrayEraseUnordered1` | `Function29df90` (GUESS) | `sse-steam-1-7-104` / `0x29df90` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x29df90.json` | matched | full | - |
 | `unmapped/buffers/LockedSource_F068_29e1f0` | `p117_29e1f0::LockedSource_F068_29e1f0::Remove` (GUESS) | `sse-steam-1-7-104` / `0x29e1f0` / 386 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x29e1f0.json` | matched | full | - |
+| `skyrim_shared/forms/BGSLocationRefType_29e460` | `Function29e460` (GUESS) | `sse-steam-1-7-104` / `0x29e460` / 117 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x29e460.json` | matched | full | - |
 | `unmapped/fields/FieldLeaf29e4e0` | `FieldLeaf29e4e0::Read` (GUESS) | `sse-steam-1-7-104` / `0x29e4e0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x29e4e0.json` | matched | family | open |
 | `unmapped/leaves/Leaf29e4f0` | `Leaf29e4f0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x29e4f0` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x29e4f0.json` | matched | family | open |
 | `skyrim_shared/forms/ConcreteFormFactory_BGSLocationRefType_5__29e500` | `Function29e500` (GUESS) | `sse-steam-1-7-104` / `0x29e500` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x29e500.json` | matched | full | - |
@@ -14652,6 +14653,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj2a6730` | `TESImageSpace::Function2a6730` (GUESS) | `sse-steam-1-7-104` / `0x2a6730` / 100 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2a6730.json` | matched | full | - |
 | `skyrim_shared/forms/ConcreteFormFactory_2a0a80` | `TESImageSpace::Function2a67a0` (GUESS) | `sse-steam-1-7-104` / `0x2a67a0` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2a67a0.json` | matched | full | - |
 | `skyrim_shared/world/TESImageSpace_2a67e0` | `TESImageSpace::~TESImageSpace` (COMMUNITY) | `sse-steam-1-7-104` / `0x2a67e0` / 83 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x2a67e0.json` | matched | full | - |
+| `skyrim_shared/forms/TESImageSpaceModifier_2a6840` | `Function2a6840` (GUESS) | `sse-steam-1-7-104` / `0x2a6840` / 95 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2a6840.json` | matched | full | - |
 | `unmapped/fields/FieldLeaf2a68a0` | `FieldLeaf2a68a0::Read` (GUESS) | `sse-steam-1-7-104` / `0x2a68a0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2a68a0.json` | matched | family | open |
 | `unmapped/leaves/Leaf2a68b0` | `Leaf2a68b0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x2a68b0` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2a68b0.json` | matched | family | open |
 | `skyrim_shared/forms/ConcreteFormFactory_2a68c0` | `Function2a68c0` (GUESS) | `sse-steam-1-7-104` / `0x2a68c0` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2a68c0.json` | matched | full | - |
@@ -14749,6 +14751,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/DeletingLeaf2b7590` | `DeletingLeaf2b7590::~DeletingLeaf2b7590` (GUESS) | `sse-steam-1-7-104` / `0x2b7590` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b7590.json` | matched | family | open |
 | `unmapped/support/Obj2b75c0` | `Function2b75c0` (GUESS) | `sse-steam-1-7-104` / `0x2b75c0` / 24 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b75c0.json` | matched | full | - |
 | `unmapped/support/Obj2b75e0` | `Function2b75e0` (GUESS) | `sse-steam-1-7-104` / `0x2b75e0` / 100 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b75e0.json` | matched | full | - |
+| `skyrim_shared/forms/TESObjectCELL_2b7650` | `Function2b7650` (GUESS) | `sse-steam-1-7-104` / `0x2b7650` / 95 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b7650.json` | matched | full | - |
 | `unmapped/fields/FieldLeaf2b76b0` | `FieldLeaf2b76b0::Read` (GUESS) | `sse-steam-1-7-104` / `0x2b76b0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b76b0.json` | matched | full | open |
 | `unmapped/leaves/Leaf2b76c0` | `Leaf2b76c0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x2b76c0` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b76c0.json` | matched | family | open |
 | `skyrim_shared/forms/ConcreteFormFactory_2b76d0` | `Function2b76d0` (GUESS) | `sse-steam-1-7-104` / `0x2b76d0` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b76d0.json` | matched | full | - |
