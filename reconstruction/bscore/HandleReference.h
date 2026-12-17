@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community declarations).
 // Code origin: original; the release follows the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSHandleRefObject, BSHandleRefObject::kRefCountMask, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// BSHandleRefObject::DecRef, BSHandleRefObject::DeleteThis, BSHandleRefObject::refCount, BSHandleRefObject::unk0C, TESObjectREFR::unk00, TESObjectREFR::counted, HandleReference, HandleReference::ptr: GUESS(low) STANDIN
+// BSHandleRefObject, BSHandleRefObject::kRefCountMask, BSHandleRefObject::DeleteThis, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSHandleRefObject::DecRef, BSHandleRefObject::refCount, BSHandleRefObject::unk0C, TESObjectREFR::unk00, TESObjectREFR::counted, HandleReference, HandleReference::ptr: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
