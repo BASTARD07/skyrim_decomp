@@ -15,7 +15,7 @@ void BGSProcedureFlightGrabExecState::SaveGame(BGSSaveGameBuffer* a_buffer, void
     }
     PathingStreamSaveGame       stream(a_buffer);
     BSTSmartPointer<PathObject> object(pathObject);
-    BSPathingStreamWrite&       out = stream;  // the write goes through the base stream interface
+    BSPathingStreamWrite&       out = stream;  // guess: the object is written through the generic stream interface
     out.WriteObject(object);
     a_buffer->SaveValue(unk18);
     a_buffer->SaveValue(unk19);

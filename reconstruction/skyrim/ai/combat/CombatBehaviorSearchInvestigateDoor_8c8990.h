@@ -3,27 +3,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // CombatBehaviorSearchInvestigateDoor, CombatBehaviorTreeNodeObjectBase, CombatBehaviorTreeNode: EXE_RTTI; the compared node function is slot 6 of the vftables of CombatBehaviorTreeNodeObjectBase and CombatBehaviorTreeNodeObject for CombatBehaviorSearchInvestigateDoor
-// CombatBehaviorThread, CombatBehaviorThread::stack, CombatBehaviorThread::stackPos, CombatBehaviorStack, CombatBehaviorStack::buffer, CombatBehaviorStack::bufferSize, CombatBehaviorStack::size, AITimer, AITimer::SaveGame: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatBehaviorThread, CombatBehaviorThread::stack, CombatBehaviorThread::stackPos, CombatBehaviorStack, CombatBehaviorStack::buffer, CombatBehaviorStack::bufferSize, CombatBehaviorStack::size: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorTreeNode::SaveGame, CombatBehaviorTreeNodeObjectBase::SaveGame, a_thread: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); slot 6 of the node, named in that header; the name was first guessed from the body and then checked there
-// AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AITimer: from the merged unit CombatAreaReference_80ef80.h, which labels it
 // CombatBehaviorThread::unk10, CombatBehaviorTreeNode::Slot01 to CombatBehaviorTreeNode::Slot05, CombatBehaviorTreeNodeObjectBase::GetObject, CombatBehaviorSearchInvestigateDoor::SaveGame, CombatBehaviorSearchInvestigateDoor::unk00, CombatBehaviorSearchInvestigateDoor::door, CombatBehaviorSearchInvestigateDoor::timer, SaveObject854fa0, a_buffer, a_object: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
+#include "CombatAreaReference_80ef80.h"
 
 // guess: writes a combat object; CrashLogger places this function on BGSSaveGameBuffer, whose accepted header this unit does not extend
 void SaveObject854fa0(BGSSaveGameBuffer* a_buffer, void* a_object);  // compared callee: 0x854fa0
-
-struct AITimer
-{
-    void SaveGame(BGSSaveGameBuffer* a_buffer);  // compared callee: 0x736e90
-
-    float aiTimer;  // 00
-    float timer;    // 04
-};
 
 struct CombatBehaviorStack
 {
@@ -73,6 +65,7 @@ class CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode
 public:
     void SaveGame(CombatBehaviorThread* a_thread, BGSSaveGameBuffer* a_buffer) override;
 
+    // Returns this node's data in the thread: it sits on the thread's stack at the running frame's position.
     static T& GetObject(CombatBehaviorThread* a_thread)
     {
         return *reinterpret_cast<T*>(a_thread->stack.buffer + a_thread->stackPos);

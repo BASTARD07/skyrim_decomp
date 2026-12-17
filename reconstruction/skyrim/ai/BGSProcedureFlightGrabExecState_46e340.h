@@ -1,9 +1,10 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSProcedureFlightGrabExecState, IProcedureTreeExecState, BSPathingStreamWrite, PathingStreamSaveGame: EXE_RTTI; the compared function is slot 6 of the BGSProcedureFlightGrabExecState vftable
+// BGSProcedureFlightGrabExecState, BSPathingStreamWrite, PathingStreamSaveGame: EXE_RTTI; the compared function is slot 6 of the BGSProcedureFlightGrabExecState vftable
 // BSTSmartPointer, BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount, a_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
-// IProcedureTreeExecState::Unk01 to IProcedureTreeExecState::Unk05, IProcedureTreeExecState::SaveGame, a_buffer, a_context: GUESS(low); the names of the merged unit BGSProcedureAcquireExecState_45e700.h
+// IProcedureTreeExecState: from the merged unit BGSProcedureAcquireExecState_45e700.h, which labels it
+// a_buffer, a_context: GUESS(low); the names of that unit
 // BGSProcedureFlightGrabExecState::SaveGame, BGSProcedureFlightGrabExecState::target, BGSProcedureFlightGrabExecState::pathObject, BGSProcedureFlightGrabExecState::unk18, BGSProcedureFlightGrabExecState::unk19, PathObject, BSPathingStreamWrite::Slot00 to BSPathingStreamWrite::Slot0B, BSPathingStreamWrite::WriteObject, PathingStreamSaveGame::PathingStreamSaveGame, PathingStreamSaveGame::~PathingStreamSaveGame, PathingStreamSaveGame::Slot00 to PathingStreamSaveGame::Slot0B, PathingStreamSaveGame::WriteObject, PathingStreamSaveGame::buffer, BSTSmartPointer::ptr, a_object: GUESS(low)
 #pragma once
 
@@ -12,7 +13,7 @@
 
 #include <intrin.h>
 
-#include "../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
+#include "BGSProcedureAcquireExecState_45e700.h"
 
 class BSIntrusiveRefCounted
 {
@@ -33,6 +34,7 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    // Takes a count on the object.
     explicit BSTSmartPointer(T* a_ptr) : ptr(a_ptr)
     {
         if (ptr) {
@@ -41,6 +43,7 @@ public:
         }
     }
 
+    // Drops the count and deletes the object when it reaches zero.
     ~BSTSmartPointer()
     {
         T* const old = ptr;
@@ -94,18 +97,6 @@ public:
     bool WriteObject(const BSTSmartPointer<PathObject>& a_object) override;  // 0C
 
     BGSSaveGameBuffer* buffer;  // 08
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();                                   // 00
-    virtual void Unk01();                                                 // 01
-    virtual void Unk02();                                                 // 02
-    virtual void Unk03();                                                 // 03
-    virtual void Unk04();                                                 // 04
-    virtual void Unk05();                                                 // 05
-    virtual void SaveGame(BGSSaveGameBuffer* a_buffer, void* a_context);  // 06
 };
 
 class BGSProcedureFlightGrabExecState : public IProcedureTreeExecState
