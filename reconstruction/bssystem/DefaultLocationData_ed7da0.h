@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // OwnedObject: GUESS(low) STANDIN
 // DefaultLocationData::unk08, DefaultLocationData::unk10, DefaultLocationData::unk18, DefaultLocationData::unk20: GUESS(low); offsets from the image, purposes unknown
-// BSResource::DefaultLocationData: EXE_RTTI; class names and bases as the image's type descriptors give them
+// BSResource::DefaultLocationData: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // g_instance331c370: GUESS(low)
 #pragma once
 

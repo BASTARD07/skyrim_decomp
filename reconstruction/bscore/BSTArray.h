@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; community headers).
-// Code origin: original; the release order follows the pinned image listing
+// Code origin: original, except the BSTArray destructor, which is treated as adapted (see below); the release order follows the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTArray, BSTSmallArray, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayHeapAllocator::pad0C, BSTArrayBase::~BSTArrayBase, BSTArrayBase::pad04, BSTArray::~BSTArray, BSTArray::Clear: GUESS(low); which destructor each callee is
-// BSTSmallArrayHeapAllocator::Free, BSTSmallArrayHeapAllocator::GetData, BSTSmallArrayHeapAllocator::pad04, BSTSmallArray::~BSTSmallArray, BSScrapArrayAllocator::Free, BSScrapArrayAllocator::allocator, BSScrapArrayAllocator::pad14, BSScrapArray::~BSScrapArray: GUESS(low)
+// BSTArray, BSTArray::~BSTArray, BSTSmallArray, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayHeapAllocator::unk0C, BSTArrayBase::~BSTArrayBase, BSTArrayBase::unk04, BSTArray::Clear: GUESS(low); which destructor each callee is
+// BSTSmallArrayHeapAllocator::Free, BSTSmallArrayHeapAllocator::GetData, BSTSmallArrayHeapAllocator::unk04, BSTSmallArray::~BSTSmallArray, BSScrapArrayAllocator::Free, BSScrapArrayAllocator::allocator, BSScrapArrayAllocator::unk14, BSScrapArray::~BSScrapArray: GUESS(low)
 // BSTSmallArrayHeapAllocator::capacity, BSScrapArrayAllocator::data, BSScrapArrayAllocator::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: BSTArray::~BSTArray, treated as adapted: shaped like BSTArray::~BSTArray (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427, MIT).
 #pragma once
@@ -19,7 +19,7 @@ public:
 
     void* data;              // 00
     std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
+    std::uint32_t unk0C;     // 0C
 };
 static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
 
@@ -30,7 +30,7 @@ public:
     ~BSTArrayBase();  // callee at 0xce0ca0
 
     std::uint32_t size;   // 00
-    std::uint32_t pad04;  // 04
+    std::uint32_t unk04;  // 04
 };
 static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
 
@@ -60,7 +60,7 @@ public:
     void* allocator;         // 00
     void* data;              // 08
     std::uint32_t capacity;  // 10
-    std::uint32_t pad14;     // 14
+    std::uint32_t unk14;     // 14
 };
 static_assert(sizeof(BSScrapArrayAllocator) == 0x18, "BSScrapArrayAllocator size");
 
@@ -87,7 +87,7 @@ public:
     void* GetData() { return capacity < 0 ? local : heap; }
 
     std::int32_t capacity;  // 00; negative while the elements are stored inline
-    std::uint32_t pad04;    // 04
+    std::uint32_t unk04;    // 04
     union
     {
         void* heap;

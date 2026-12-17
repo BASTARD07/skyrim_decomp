@@ -1,8 +1,8 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatNavmeshSearch, CombatPathingGoalPolicyFindTargetLocation, CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank, CombatNavmeshSearchT: EXE_RTTI; class names and bases as the image's type descriptors give them
-// CombatPathingGoalPolicyFlank::unk1F0, CombatPathingGoalPolicyFlank::unk208, CombatPathingGoalPolicyFlank::unk210, CombatPathingGoalPolicyFlank::unk218, CombatNavmeshSearchT::unk228, CombatNavmeshSearch::unk08: GUESS(low); offsets from the image, purposes unknown
+// CombatNavmeshSearch, CombatPathingGoalPolicyFindTargetLocation, CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank, CombatNavmeshSearchT: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// CombatPathingGoalPolicyFlank::unk08, CombatPathingGoalPolicyFlank::unk20, CombatPathingGoalPolicyFlank::unk28, CombatPathingGoalPolicyFlank::unk30, CombatNavmeshSearchT::unk228, CombatNavmeshSearch::unk08: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -36,10 +36,10 @@ class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLoc
 public:
     virtual ~CombatPathingGoalPolicyFlank() = default;
 
-    std::uint8_t unk1F0[0x18];  // 1F0
-    NiPointer<NiRefObject> unk208;  // 208
-    std::uint8_t unk210[0x8];  // 210
-    NiPointer<NiRefObject> unk218;  // 218
+    std::uint8_t unk08[0x18];  // 08
+    NiPointer<NiRefObject> unk20;  // 20
+    std::uint8_t unk28[0x8];  // 28
+    NiPointer<NiRefObject> unk30;  // 30
 };
 
 class CombatPathingSearchPolicyFlank

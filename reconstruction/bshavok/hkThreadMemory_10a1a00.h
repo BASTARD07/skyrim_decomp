@@ -1,10 +1,11 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// hkMemoryAllocator, hkThreadMemory: EXE_RTTI; class names and bases as the image's type descriptors give them
+// hkMemoryAllocator, hkThreadMemory: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // operator delete, hkThreadMemory::unk08: GUESS(low); offsets from the image, purposes unknown
 // Adapted bodies: none known. The origin check reports hkThreadMemory::~hkThreadMemory as similar to momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00920000_o2_3.cpp:551 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00920000_o2_3.cpp:551 resembles hkThreadMemory::~hkThreadMemory (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// hkThreadMemory::Function10e11c0: GUESS(low); named after the address, signature as the call shows it
 #pragma once
 
 #include <cstddef>

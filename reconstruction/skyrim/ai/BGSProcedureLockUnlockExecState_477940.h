@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// IProcedureTreeExecState, BGSTypedItem, BGSProcedureLockUnlockExecState: EXE_RTTI; class names and bases as the image's type descriptors give them
+// IProcedureTreeExecState, BGSTypedItem, BGSProcedureLockUnlockExecState: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BGSProcedureLockUnlockExecState::unk08, BGSProcedureLockUnlockExecState::unk10: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

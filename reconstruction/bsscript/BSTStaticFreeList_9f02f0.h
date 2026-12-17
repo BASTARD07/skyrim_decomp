@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Element9ec880, Element9ec880::unk00: GUESS(low) STANDIN
-// BSTFreeList, BSTStaticFreeList, SkyrimScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount, BSTSmartPointer: EXE_RTTI; class names and bases as the image's type descriptors give them
+// BSTFreeList, BSTStaticFreeList, SkyrimScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount, BSTSmartPointer: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BSTStaticFreeList::unk08, BSTStaticFreeList::unk18: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

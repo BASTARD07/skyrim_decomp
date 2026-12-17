@@ -2,7 +2,7 @@
 // Code origin: original; the release follows the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSmartPointer, BSIntrusiveRefCounted, BSIntrusiveRefCounted::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSmartPointer::ptr, BSTSmartPointer::Reset, BSTSmartPointer::~BSTSmartPointer, BSIntrusiveRefCounted::pad04: GUESS(low)
+// BSTSmartPointer::ptr, BSTSmartPointer::Reset, BSTSmartPointer::~BSTSmartPointer, BSIntrusiveRefCounted::unk04: GUESS(low)
 // CountedObject: GUESS(low) STANDIN; an object whose own type the released pointer does not show
 // BSIntrusiveRefCounted::refCount: GUESS(low)
 #pragma once
@@ -22,7 +22,7 @@ public:
 
     // volatile: changed only through the interlocked intrinsics
     volatile long refCount;  // 00
-    std::uint32_t pad04;     // 04
+    std::uint32_t unk04;     // 04
 };
 static_assert(sizeof(BSIntrusiveRefCounted) == 0x8, "BSIntrusiveRefCounted size");
 

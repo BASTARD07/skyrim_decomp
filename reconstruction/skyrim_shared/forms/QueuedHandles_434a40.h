@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part434ae0, Part434ae0::Clear, Part434ae0::unk00, Part434ae0::count: GUESS(low) STANDIN
-// QueuedFile, BSResource::IEntryDB::PostFlushNotify, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSFaceGenDB::TRI::QueuedHandles, BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB: EXE_RTTI; class names and bases as the image's type descriptors give them
-// QueuedHandles::unk40, QueuedHandles::unk58, QueuedFile::unk08: GUESS(low); offsets from the image, purposes unknown
+// QueuedFile, BSResource::IEntryDB::PostFlushNotify, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSFaceGenDB::TRI::QueuedHandles, BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSQueuedResourceCollection::unk40, BSQueuedResourceCollection::unk58, QueuedFile::unk08: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -49,14 +49,15 @@ public:
 
 namespace BSResource
 {
-    namespace IEntryDB
+    class IEntryDB
     {
+    public:
         class PostFlushNotify
         {
         public:
             virtual ~PostFlushNotify();  // callee at 0xecd3f0
         };
-    }
+    };
 }
 
 class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEntryDB::PostFlushNotify
@@ -70,6 +71,9 @@ class BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>
 {
 public:
     virtual ~BSQueuedResourceCollection() = default;
+
+    std::uint8_t unk40[0x18];  // 40
+    Part434ae0 unk58;  // 58
 };
 
 namespace BSFaceGenDB
@@ -80,9 +84,6 @@ namespace BSFaceGenDB
         {
         public:
             virtual ~QueuedHandles();
-
-            std::uint8_t unk40[0x18];  // 40
-            Part434ae0 unk58;  // 58
         };
         static_assert(sizeof(QueuedHandles) == 0x88, "the size the deleting destructor frees");
     }

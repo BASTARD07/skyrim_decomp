@@ -2,7 +2,7 @@
 // Code origin: original; the release follows the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, BSHandleRefObject::kRefCountMask, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// BSHandleRefObject::DecRef, BSHandleRefObject::refCount, BSHandleRefObject::pad0C, TESObjectREFR::unk00, TESObjectREFR::counted, HandleReference, HandleReference::ptr: GUESS(low) STANDIN
+// BSHandleRefObject::DecRef, BSHandleRefObject::DeleteThis, BSHandleRefObject::refCount, BSHandleRefObject::unk0C, TESObjectREFR::unk00, TESObjectREFR::counted, HandleReference, HandleReference::ptr: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -27,7 +27,7 @@ public:
 
     // volatile: changed only through the interlocked intrinsics
     volatile long refCount;  // 08
-    std::uint32_t pad0C;     // 0C
+    std::uint32_t unk0C;     // 0C
 };
 
 // A partial view of the game reference: its form part, then the shared count.

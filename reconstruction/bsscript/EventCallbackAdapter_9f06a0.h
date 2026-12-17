@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part383b70, Part383b70::unk00: GUESS(low) STANDIN
-// BSScript::IStackCallbackFunctor, EventCallbackAdapter: EXE_RTTI; class names and bases as the image's type descriptors give them
+// BSScript::IStackCallbackFunctor, EventCallbackAdapter: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // EventCallbackAdapter::unk08, EventCallbackAdapter::unk18, EventCallbackAdapter::unk20: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSEquipSlot::unk08, BGSEquipSlot::unk20, BGSEquipSlot::unk38: GUESS(low); offsets from the image, purposes unknown
-// TESForm, BGSEquipSlot: EXE_RTTI; class names and bases as the image's type descriptors give them
+// TESForm, BGSEquipSlot: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 #pragma once
 
 #include <cstddef>

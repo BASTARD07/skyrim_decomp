@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PooledState, PooledState::GetKind, PooledState::Slot00, PooledState::Slot01, PooledState::Slot02, PooledState::Slot03, PooledState::Slot04, StatePool, StatePool::Slot00, StatePool::Slot01, StatePool::Give, StatePools, StatePools::Get45adc0, StatePools::Find45d070: GUESS(low) STANDIN
-// IProcedureTreeExecState, BGSTypedItem, BGSProcedureSitSleepExecState: EXE_RTTI; class names and bases as the image's type descriptors give them
+// IProcedureTreeExecState, BGSTypedItem, BGSProcedureSitSleepExecState: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BGSProcedureSitSleepExecState::unk08, BGSProcedureSitSleepExecState::unk10, BGSProcedureSitSleepExecState::unk18, BGSProcedureSitSleepExecState::unk20, BGSProcedureSitSleepExecState::unk21: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part222980, Part222980::unk00: GUESS(low) STANDIN
-// NiNode, BSMasterParticleSystem: EXE_RTTI; class names and bases as the image's type descriptors give them
+// NiNode, BSMasterParticleSystem: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BSMasterParticleSystem::unk08, BSMasterParticleSystem::unk128, BSMasterParticleSystem::unk130, BSMasterParticleSystem::unk140, BSMasterParticleSystem::unk158: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

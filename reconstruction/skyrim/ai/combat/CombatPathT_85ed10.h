@@ -1,8 +1,9 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatPath, CombatPathT, CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard, CombatPathRequestGeneric, CombatPathDestinationRef: EXE_RTTI; class names and bases as the image's type descriptors give them
+// CombatPath, CombatPathT, CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard, CombatPathRequestGeneric, CombatPathDestinationRef: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // CombatPathT::unk08, CombatPathT::unk38, CombatPathT::unk40, CombatPathT::unk60, CombatPathT::unk68: GUESS(low); offsets from the image, purposes unknown
+// CombatPathT::Function8d91d0: GUESS(low); named after the address, signature as the call shows it
 #pragma once
 
 #include <cstddef>

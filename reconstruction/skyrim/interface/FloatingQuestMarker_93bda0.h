@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part93b930, Part93b930::unk00: GUESS(low) STANDIN
-// HUDObject, FloatingQuestMarker: EXE_RTTI; class names and bases as the image's type descriptors give them
+// HUDObject, FloatingQuestMarker: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // FloatingQuestMarker::unk08, FloatingQuestMarker::unk88, FloatingQuestMarker::unkA0, FloatingQuestMarker::unkA8: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

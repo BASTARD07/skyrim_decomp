@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // PooledState, PooledState::GetKind, PooledState::Slot00, PooledState::Slot01, PooledState::Slot02, PooledState::Slot03, PooledState::Slot04, StatePool, StatePool::Slot00, StatePool::Slot01, StatePool::Give, StatePools, StatePools::Get45adc0, StatePools::Find45d070, Part44b580, Part44b580::unk00: GUESS(low) STANDIN
-// ActorPackageData, CustomActorPackageData: EXE_RTTI; class names and bases as the image's type descriptors give them
+// ActorPackageData, CustomActorPackageData: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // CustomActorPackageData::unk08, CustomActorPackageData::unk10, CustomActorPackageData::unk20: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

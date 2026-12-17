@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part8e73c0, Part8e73c0::unk00, Shared11d7300: GUESS(low) STANDIN
-// PathingRequest, CombatPathingRequest, CombatPathingRequestMultiGoal: EXE_RTTI; class names and bases as the image's type descriptors give them
+// PathingRequest, CombatPathingRequest, CombatPathingRequestMultiGoal: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // CombatPathingRequest::unk08, CombatPathingRequest::unk110, CombatPathingRequestMultiGoal::unk118, CombatPathingRequestMultiGoal::unk120, CombatPathingRequestMultiGoal::unk130, CombatPathingRequestMultiGoal::unk148: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

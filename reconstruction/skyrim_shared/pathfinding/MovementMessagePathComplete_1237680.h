@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Shared11d7300: GUESS(low) STANDIN
-// MovementMessage, MovementMessagePathEvent, MovementMessagePathComplete: EXE_RTTI; class names and bases as the image's type descriptors give them
+// MovementMessage, MovementMessagePathEvent, MovementMessagePathComplete: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // MovementMessagePathEvent::unk08, MovementMessagePathEvent::unk10, MovementMessagePathComplete::unk18: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

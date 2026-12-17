@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owned228110, Owned228110::unk00, Owned228110HolderReset, Owned228110HolderReset::ptr, Part91be00, Part91be00::unk00, Part91b920, Part91b920::unk00: GUESS(low) STANDIN
-// FxDelegateHandler, BSTEventSink, CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::SmithingMenu, TESFurnitureEvent: EXE_RTTI; class names and bases as the image's type descriptors give them
+// FxDelegateHandler, BSTEventSink, CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::SmithingMenu, TESFurnitureEvent: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // operator delete, SmithingMenu::unk108, SmithingMenu::unk120, SmithingMenu::unk128, SmithingMenu::unk148, FxDelegateHandler::unk08: GUESS(low); offsets from the image, purposes unknown
 // SmithingMenu::unk18, SmithingMenu::unk100, SmithingMenu::unk150, SmithingMenu::unk160: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
 #pragma once

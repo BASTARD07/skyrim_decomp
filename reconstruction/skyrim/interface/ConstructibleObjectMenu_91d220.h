@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part293b10, Part293b10::unk00: GUESS(low) STANDIN
-// CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::ConstructibleObjectMenu: EXE_RTTI; class names and bases as the image's type descriptors give them
+// CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::ConstructibleObjectMenu: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // operator delete, ConstructibleObjectMenu::unk08, ConstructibleObjectMenu::unk100, ConstructibleObjectMenu::unk118, ConstructibleObjectMenu::unk120, ConstructibleObjectMenu::unk128: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part4f3660, Part4f3660::unk00, Part11b6ab0, Part11b6ab0::unk00: GUESS(low) STANDIN
-// CombatPathBuilder, CombatPathBuilderOpen: EXE_RTTI; class names and bases as the image's type descriptors give them
+// CombatPathBuilder, CombatPathBuilderOpen: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // CombatPathBuilderOpen::unk08, CombatPathBuilderOpen::unk50, CombatPathBuilderOpen::unk58, CombatPathBuilderOpen::unk60, CombatPathBuilderOpen::unk88, CombatPathBuilderOpen::unk90, CombatPathBuilderOpen::unkC0, CombatPathBuilderOpen::unkC8: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

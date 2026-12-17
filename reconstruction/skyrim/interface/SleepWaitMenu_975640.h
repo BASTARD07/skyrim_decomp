@@ -2,9 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_global3230018, g_global197f558, operator delete, SleepWaitMenu::unk08: GUESS(low); offsets from the image, purposes unknown
-// IMenu, SleepWaitMenu: EXE_RTTI; class names and bases as the image's type descriptors give them
+// IMenu, SleepWaitMenu: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // Global3230018, Global197f558: GUESS(low) STANDIN
 // SleepWaitMenu::unk38, SleepWaitMenu::unk50: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
+// Global3230018::Function98caa0, Global197f558::Function9350a0: GUESS(low); named after the address, signature as the call shows it
 #pragma once
 
 #include <cstddef>

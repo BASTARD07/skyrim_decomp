@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BhkRefObject::unk10: GUESS(low); offsets from the image, purposes unknown
 // Sharedaa2770, Sharedaa2770::Release: GUESS(low) STANDIN
-// NiObject, BhkRefObject: EXE_RTTI; class names and bases as the image's type descriptors give them
+// NiObject, BhkRefObject: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BhkRefObject: EXE_RTTI; the RTTI name is bhkRefObject, capitalised as the file name must be
 #pragma once
 

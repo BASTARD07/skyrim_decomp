@@ -1,8 +1,9 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, BaseFormComponent, BGSEquipType, BGSMenuDisplayObject, TESDescription, SpellItem: EXE_RTTI; class names and bases as the image's type descriptors give them
+// TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, BaseFormComponent, BGSEquipType, BGSMenuDisplayObject, TESDescription, SpellItem: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // SpellItem::unkB8, TESBoundObject::unk08, TESFullName::unk08, MagicItem::unk48, BGSEquipType::unk08, BGSMenuDisplayObject::unk08: GUESS(low); offsets from the image, purposes unknown
+// SpellItem::Function151700: GUESS(low); named after the address, signature as the call shows it
 #pragma once
 
 #include <cstddef>

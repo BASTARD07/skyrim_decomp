@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owned10d6a0, Owned10d6a0::unk00, OwnedObject: GUESS(low) STANDIN
-// IUIMessageData, ConsoleData: EXE_RTTI; class names and bases as the image's type descriptors give them
+// IUIMessageData, ConsoleData: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // ConsoleData::unk10, ConsoleData::unk18, ConsoleData::unk20, ConsoleData::unk28: GUESS(low); offsets from the image, purposes unknown
 // ConsoleData::unk08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
 #pragma once

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// bhkSerializable, BhkWorld: EXE_RTTI; class names and bases as the image's type descriptors give them
+// bhkSerializable, BhkWorld: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // operator delete, BhkWorld::unk08: GUESS(low); offsets from the image, purposes unknown
 // BhkWorld: EXE_RTTI; the RTTI name is bhkWorld, capitalised as the file name must be
 #pragma once
@@ -14,14 +14,14 @@
 class bhkSerializable
 {
 public:
-    virtual ~bhkSerializable();  // callee at 0x1048e80
+    virtual ~bhkSerializable() = default;
 };
 
 class BhkWorld : public bhkSerializable
 {
 public:
     BhkWorld();
-    virtual ~BhkWorld() = default;
+    virtual ~BhkWorld();  // callee at 0x1048e80
 
     static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, true); }
 

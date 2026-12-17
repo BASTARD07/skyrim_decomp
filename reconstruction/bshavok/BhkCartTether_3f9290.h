@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BhkCartTether::unk08, BhkCartTether::unk10, BhkCartTether::unk18, BhkCartTether::unk28, BhkCartTether::unk30: GUESS(low); offsets from the image, purposes unknown
 // Object10: GUESS(low) STANDIN
-// bhkCollisionObject, BhkCartTether: EXE_RTTI; class names and bases as the image's type descriptors give them
+// bhkNiCollisionObject, bhkCollisionObject, BhkCartTether: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BhkCartTether: EXE_RTTI; the RTTI name is bhkCartTether, capitalised as the file name must be
+// Object10::Function104ca70: GUESS(low); named after the address, signature as the call shows it
 #pragma once
 
 #include <cstddef>
@@ -19,10 +20,16 @@ public:
     void Function104ca70(bool, bool);  // callee at 0x104ca70
 };
 
-class bhkCollisionObject
+class bhkNiCollisionObject
 {
 public:
-    virtual ~bhkCollisionObject();  // callee at 0x106ae50
+    virtual ~bhkNiCollisionObject();  // callee at 0x106ae50
+};
+
+class bhkCollisionObject : public bhkNiCollisionObject
+{
+public:
+    virtual ~bhkCollisionObject() = default;
 };
 
 class BhkCartTether : public bhkCollisionObject

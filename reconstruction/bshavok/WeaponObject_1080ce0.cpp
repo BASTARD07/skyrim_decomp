@@ -8,10 +8,8 @@
 
 WeaponObject::~WeaponObject()
 {
-    {
-        MemoryContextScope context(0x45);
-        if (unk10) {
-            unk10->Function104ca70(true, true);
-        }
+    MemoryContextScope context(0x45);
+    if (unk10) {
+        unk10->Function104ca70(true, true);
     }
 }

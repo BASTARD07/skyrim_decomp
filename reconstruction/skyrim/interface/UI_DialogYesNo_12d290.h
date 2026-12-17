@@ -1,8 +1,8 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// UI_Dialog, UI_DialogYesNo: EXE_RTTI; class names and bases as the image's type descriptors give them
-// UI_DialogYesNo::unk08, UI_DialogYesNo::unkC8, UI_DialogYesNo::unk108: GUESS(low); offsets from the image, purposes unknown
+// UI_Dialog, UI_DialogYesNo: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// UI_DialogYesNo::unk08, UI_DialogYesNo::unkC8, UI_DialogYesNo::unk108: GUESS(low); offsets from the image, purposes unknown; the call signature of the two callbacks is not shown and is a guess
 #pragma once
 
 #include <cstddef>

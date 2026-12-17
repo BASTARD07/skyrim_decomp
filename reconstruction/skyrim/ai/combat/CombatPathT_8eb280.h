@@ -1,8 +1,9 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatPath, CombatPathRequestWeightedMultiGoal, CombatPathT, CombatPathDestinationLocations: EXE_RTTI; class names and bases as the image's type descriptors give them
-// CombatPathRequestWeightedMultiGoal::unk38, CombatPathT::unk40, CombatPathT::unk58, CombatPath::unk08: GUESS(low); offsets from the image, purposes unknown
+// CombatPath, CombatPathRequestWeightedMultiGoal, CombatPathT, CombatPathDestinationLocations: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// CombatPathRequestWeightedMultiGoal::unk00, CombatPathT::unk40, CombatPathT::unk58, CombatPath::unk08: GUESS(low); offsets from the image, purposes unknown
+// CombatPathT::Function8d91d0: GUESS(low); named after the address, signature as the call shows it
 #pragma once
 
 #include <cstddef>
@@ -30,7 +31,7 @@ class CombatPathRequestWeightedMultiGoal
 public:
     ~CombatPathRequestWeightedMultiGoal();  // callee at 0x8ef750
 
-    std::uint64_t unk38;  // 38
+    std::uint64_t unk00;  // 00
 };
 
 template <>

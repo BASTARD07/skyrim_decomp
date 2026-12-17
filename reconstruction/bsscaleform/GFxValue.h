@@ -2,7 +2,7 @@
 // Code origin: original; the release follows the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectRelease, GFxValue::kManagedBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxValue::pad0C, GFxValue::IsManaged, GFxValue::~GFxValue: GUESS(low)
+// GFxValue::unk0C, GFxValue::IsManaged, GFxValue::~GFxValue: GUESS(low)
 // GFxValue::objectInterface, GFxValue::type, GFxValue::value: GUESS(low)
 #pragma once
 
@@ -32,7 +32,7 @@ public:
 
     ObjectInterface* objectInterface;  // 00
     std::uint32_t type;                // 08
-    std::uint32_t pad0C;               // 0C
+    std::uint32_t unk0C;               // 0C
     void* value;                       // 10
 };
 static_assert(sizeof(GFxValue) == 0x18, "GFxValue size");

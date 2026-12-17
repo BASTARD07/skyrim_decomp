@@ -8,10 +8,8 @@
 
 BhkCartTether::~BhkCartTether()
 {
-    {
-        MemoryContextScope context(0x32);
-        if (unk10) {
-            unk10->Function104ca70(true, true);
-        }
+    MemoryContextScope context(0x32);
+    if (unk10) {
+        unk10->Function104ca70(true, true);
     }
 }

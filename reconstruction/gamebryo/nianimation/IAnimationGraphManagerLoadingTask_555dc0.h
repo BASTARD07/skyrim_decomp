@@ -1,9 +1,9 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Element19aa10, Element19aa10::unk00: GUESS(low) STANDIN
-// BSQueuedResourceCollection, BSResource::IEntryDB::PostFlushNotify, BShkbHkxDB::QueuedHandles, IAnimationGraphManagerLoadingTask, BShkbHkxDB::DBTraits, BSResource::EntryDB: EXE_RTTI; class names and bases as the image's type descriptors give them
-// IAnimationGraphManagerLoadingTask::unk40, IAnimationGraphManagerLoadingTask::unk98, IAnimationGraphManagerLoadingTask::unk2C8, BSQueuedResourceCollection::unk08: GUESS(low); offsets from the image, purposes unknown
+// Element19aa10, Element19aa10::unk00, Partbc5f70, Partbc5f70::unk00: GUESS(low) STANDIN
+// QueuedFile, BSResource::IEntryDB::PostFlushNotify, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BShkbHkxDB::QueuedHandles, IAnimationGraphManagerLoadingTask, BShkbHkxDB::DBTraits, BSResource::EntryDB: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// IAnimationGraphManagerLoadingTask::unk98, IAnimationGraphManagerLoadingTask::unk2C8, QueuedFile::unk08, BSQueuedResourceCollection::unk40, BSQueuedResourceCollection::unk58, BSQueuedResourceCollection::unk60, QueuedHandles::unk88: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -33,34 +33,63 @@ public:
 };
 static_assert(sizeof(Element19aa10) == 0x118, "the element size the array destructor steps by");
 
-template <>
-class BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>, 2>
+// A member destroyed out of line; only its first word is declared.
+class Partbc5f70
 {
 public:
-    virtual ~BSQueuedResourceCollection() = default;
+    ~Partbc5f70();  // callee at 0xbc5f70
+
+    std::uint64_t unk00;  // 00
+};
+
+class QueuedFile
+{
+public:
+    virtual ~QueuedFile();  // callee at 0xfc79a0
 
     std::uint8_t unk08[0x30];  // 08
 };
 
 namespace BSResource
 {
-    namespace IEntryDB
+    class IEntryDB
     {
+    public:
         class PostFlushNotify
         {
         public:
-            virtual ~PostFlushNotify() = default;
+            virtual ~PostFlushNotify();  // callee at 0xecd3f0
         };
-    }
+    };
 }
+
+class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEntryDB::PostFlushNotify
+{
+public:
+    virtual ~BSQueuedResourceCollectionBase() = default;
+};
+
+template <>
+class BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>, 2> : public BSQueuedResourceCollectionBase
+{
+public:
+    virtual ~BSQueuedResourceCollection() = default;
+
+    std::uint8_t unk40[0x18];  // 40
+    Partbc5f70 unk58;  // 58
+    std::uint8_t unk60[0x28];  // 60
+};
 
 namespace BShkbHkxDB
 {
-    class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>, 2>, public BSResource::IEntryDB::PostFlushNotify
+    class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>, 2>
     {
     public:
         virtual ~QueuedHandles();  // callee at 0xbc55e0
+
+        std::uint8_t unk88[0x10];  // 88
     };
+    static_assert(sizeof(QueuedHandles) == 0x98, "the size its own deleting destructor frees");
 }
 
 class IAnimationGraphManagerLoadingTask : public BShkbHkxDB::QueuedHandles
@@ -68,7 +97,6 @@ class IAnimationGraphManagerLoadingTask : public BShkbHkxDB::QueuedHandles
 public:
     virtual ~IAnimationGraphManagerLoadingTask();
 
-    std::uint8_t unk40[0x58];  // 40
     Element19aa10 unk98[0x2];  // 98
     std::uint8_t unk2C8[0x8];  // 2C8
 };

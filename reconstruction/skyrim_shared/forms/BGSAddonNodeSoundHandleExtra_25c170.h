@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Partcc96a0, Partcc96a0::Clear, Partcc96a0::unk00: GUESS(low) STANDIN
-// NiExtraData, BGSAddonNodeSoundHandleExtra: EXE_RTTI; class names and bases as the image's type descriptors give them
+// NiExtraData, BGSAddonNodeSoundHandleExtra: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BGSAddonNodeSoundHandleExtra::unk08, BGSAddonNodeSoundHandleExtra::unk18, BGSAddonNodeSoundHandleExtra::unk20: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

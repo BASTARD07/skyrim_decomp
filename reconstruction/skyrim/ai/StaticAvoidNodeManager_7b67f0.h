@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Part7b66b0, Part7b66b0::unk00, SingletonSlot3230a10: GUESS(low) STANDIN
-// IStaticAvoidNodeManager, BSTEventSink, StaticAvoidNodeManager, CellAttachDetachEvent: EXE_RTTI; class names and bases as the image's type descriptors give them
+// IStaticAvoidNodeManager, BSTEventSink, StaticAvoidNodeManager, CellAttachDetachEvent: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // StaticAvoidNodeManager::unk10, StaticAvoidNodeManager::unk20, StaticAvoidNodeManager::unk28: GUESS(low); offsets from the image, purposes unknown
 // g_instance3230a10: GUESS(low)
 #pragma once

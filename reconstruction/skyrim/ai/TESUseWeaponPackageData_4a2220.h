@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Owned4a5a20, Owned4a5a20::unk00, OwnedObject: GUESS(low) STANDIN
-// TESPackageData, TESUseWeaponPackageData: EXE_RTTI; class names and bases as the image's type descriptors give them
+// TESPackageData, TESUseWeaponPackageData: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // TESUseWeaponPackageData::unk08, TESUseWeaponPackageData::unk10, TESUseWeaponPackageData::unk18: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

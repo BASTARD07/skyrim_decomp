@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Owned1f3ad0, Owned1f3ad0::unk00: GUESS(low) STANDIN
-// BSExtraData, ExtraAnimationSequencer: EXE_RTTI; class names and bases as the image's type descriptors give them
+// BSExtraData, ExtraAnimationSequencer: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // ExtraAnimationSequencer::unk08, ExtraAnimationSequencer::unk10: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

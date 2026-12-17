@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part6606a0, Part6606a0::unk00, SingletonSlot31dfd70: GUESS(low) STANDIN
-// BSTEventSink, BGSImpactManager, BGSFootstepEvent, BGSCombatImpactEvent, BGSCollisionSoundEvent: EXE_RTTI; class names and bases as the image's type descriptors give them
+// BSTEventSink, BGSImpactManager, BGSFootstepEvent, BGSCombatImpactEvent, BGSCollisionSoundEvent: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BGSImpactManager::unk18, BGSImpactManager::unk20, BGSImpactManager::unk28, BGSImpactManager::unk40: GUESS(low); offsets from the image, purposes unknown
 // g_instance31dfd70: GUESS(low)
 #pragma once

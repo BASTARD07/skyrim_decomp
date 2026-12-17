@@ -2,9 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_global219ded8, g_global3230018, operator delete, BarterMenu::unk08, BarterMenu::unk48: GUESS(low); offsets from the image, purposes unknown
-// IMenu, BarterMenu: EXE_RTTI; class names and bases as the image's type descriptors give them
+// IMenu, BarterMenu: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // Global219ded8, Global3230018: GUESS(low) STANDIN
 // BarterMenu::unk60, BarterMenu::unk80, BarterMenu::unk98: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
+// Global219ded8::Function1c2b70, Global3230018::Function98caa0: GUESS(low); named after the address, signature as the call shows it
 #pragma once
 
 #include <cstddef>

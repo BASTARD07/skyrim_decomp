@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part152970, Part152970::Clear, Part152970::unk00, Part152970::count: GUESS(low) STANDIN
-// QueuedFile, BSResource::IEntryDB::PostFlushNotify, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSModelDB::DBTraits, BSResource::EntryDB: EXE_RTTI; class names and bases as the image's type descriptors give them
+// QueuedFile, BSResource::IEntryDB::PostFlushNotify, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSModelDB::DBTraits, BSResource::EntryDB: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BSQueuedResourceCollection::unk40, BSQueuedResourceCollection::unk58, QueuedFile::unk08: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
@@ -46,14 +46,15 @@ public:
 
 namespace BSResource
 {
-    namespace IEntryDB
+    class IEntryDB
     {
+    public:
         class PostFlushNotify
         {
         public:
             virtual ~PostFlushNotify();  // callee at 0xecd3f0
         };
-    }
+    };
 }
 
 class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEntryDB::PostFlushNotify

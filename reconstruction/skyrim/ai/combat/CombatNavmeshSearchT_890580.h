@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part891cd0, Part891cd0::unk00: GUESS(low) STANDIN
-// CombatNavmeshSearch, CombatNavmeshSearchT, CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard: EXE_RTTI; class names and bases as the image's type descriptors give them
+// CombatNavmeshSearch, CombatNavmeshSearchT, CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // CombatNavmeshSearchT::unk08, CombatNavmeshSearchT::unk1E8, CombatNavmeshSearchT::unk1F0, CombatNavmeshSearchT::unk208, CombatNavmeshSearchT::unk210: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

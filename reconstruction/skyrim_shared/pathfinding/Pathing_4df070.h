@@ -1,10 +1,11 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Part4de820, Part4de820::unk00, Part4de970, Part4de970::unk00, Part11fd7a0, Part11fd7a0::unk00, SingletonSlot31df208, SingletonSlot31eccb8: GUESS(low) STANDIN
-// BSPathing, BSPathingCellManager, BSTEventSink, Pathing, CellAttachDetachEvent: EXE_RTTI; class names and bases as the image's type descriptors give them
-// BSTEventSink::unk28, BSTEventSink::unk30, Pathing::unk38, Pathing::unk78, Pathing::unk80, Pathing::unkA0, Pathing::unkA8, BSPathing::unk08: GUESS(low); offsets from the image, purposes unknown
+// Part4de820, Part4de820::unk00, Part4de970, Part4de970::unk00, SingletonSlot31df208, SingletonTraits31df208, SingletonBuffer31df208, SingletonSlot31eccb8: GUESS(low) STANDIN
+// BSPathing, BSPathingCellManager, BSTEventSink, MovementManager, Pathing, CellAttachDetachEvent: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// MovementManager::unk00, Pathing::unk78, Pathing::unk80, Pathing::unkA0, Pathing::unkA8, BSPathing::unk08: GUESS(low); offsets from the image, purposes unknown
 // g_instance31eccb8, g_instance31df208: GUESS(low)
+// Pathing::Function11cba80: GUESS(low); named after the address, signature as the call shows it
 #pragma once
 
 #include <cstddef>
@@ -33,20 +34,20 @@ public:
     std::uint64_t unk00;  // 00
 };
 
-// A member destroyed out of line; only its first word is declared.
-class Part11fd7a0
-{
-public:
-    ~Part11fd7a0();  // callee at 0x11fd7a0
-
-    std::uint64_t unk00;  // 00
-};
-
 extern void* g_instance31eccb8;  // cleared when the object goes away
 extern void* g_instance31df208;  // cleared when the object goes away
 
+// The two empty bases the type descriptors place under this singleton, at 28 and 29; the next base starts at 30.
+class SingletonTraits31df208
+{
+};
+
+class SingletonBuffer31df208
+{
+};
+
 // Empties the global slot of a one-instance class (a BSTSingletonSDM base in the type descriptors).
-class SingletonSlot31df208
+class SingletonSlot31df208 : public SingletonTraits31df208, public SingletonBuffer31df208
 {
 public:
     ~SingletonSlot31df208() { g_instance31df208 = nullptr; }
@@ -78,18 +79,24 @@ class BSTEventSink<CellAttachDetachEvent>
 {
 public:
     virtual ~BSTEventSink() {}
-
-    std::uint8_t unk28[0x8];  // 28
-    Part11fd7a0 unk30;  // 30
 };
 
-class Pathing : public SingletonSlot31df208, public BSPathing, public BSPathingCellManager, public BSTEventSink<CellAttachDetachEvent>
+// Where it ends is not shown here; it is taken to reach the first member of Pathing.
+class MovementManager
+{
+public:
+    ~MovementManager();  // callee at 0x11fd7a0
+
+    std::uint64_t unk00[0x9];  // 00
+};
+static_assert(sizeof(MovementManager) == 0x48, "MovementManager size");
+
+class Pathing : public SingletonSlot31df208, public BSPathing, public BSPathingCellManager, public MovementManager, public BSTEventSink<CellAttachDetachEvent>
 {
 public:
     virtual ~Pathing();
     void Function11cba80();  // callee at 0x11cba80
 
-    std::uint8_t unk38[0x40];  // 38
     Part4de970 unk78;  // 78
     std::uint8_t unk80[0x20];  // 80
     Part4de820 unkA0;  // A0

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Ownedff9de0, Ownedff9de0::unk00, OwnedObject, Part5350d0, Part5350d0::unk00, SingletonSlot21a3700: GUESS(low) STANDIN
 // BGSStoryManager::unk08, BGSStoryManager::unk20, BGSStoryManager::unk28, BGSStoryManager::unk48, BGSStoryManager::unk50, BGSStoryManager::unk58: GUESS(low); offsets from the image, purposes unknown
-// BGSStoryManager: EXE_RTTI; class names and bases as the image's type descriptors give them
+// BGSStoryManager: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // g_instance21a3700: GUESS(low)
 #pragma once
 

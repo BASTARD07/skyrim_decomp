@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_count33377f0, operator delete, BhkRigidBodyT::unk08: GUESS(low); offsets from the image, purposes unknown
-// bhkRigidBody, BhkRigidBodyT: EXE_RTTI; class names and bases as the image's type descriptors give them
+// bhkRigidBody, BhkRigidBodyT: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BhkRigidBodyT: EXE_RTTI; the RTTI name is bhkRigidBodyT, capitalised as the file name must be
+// BhkRigidBodyT::Function105a760: GUESS(low); named after the address, signature as the call shows it
 #pragma once
 
 #include <cstddef>

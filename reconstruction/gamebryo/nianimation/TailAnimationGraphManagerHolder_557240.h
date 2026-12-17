@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part557160, Part557160::unk00: GUESS(low) STANDIN
-// IAnimationGraphManagerHolder, WeaponAnimationGraphManagerHolder, TailAnimationGraphManagerHolder: EXE_RTTI; class names and bases as the image's type descriptors give them
+// IAnimationGraphManagerHolder, WeaponAnimationGraphManagerHolder, TailAnimationGraphManagerHolder: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // WeaponAnimationGraphManagerHolder::unk08, WeaponAnimationGraphManagerHolder::unk10, TailAnimationGraphManagerHolder::unk18, TailAnimationGraphManagerHolder::unk20: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

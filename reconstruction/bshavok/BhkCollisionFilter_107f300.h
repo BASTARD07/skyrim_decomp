@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Elementeb1100, Elementeb1100::unk00, SingletonSlot21a3e00: GUESS(low) STANDIN
-// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, BhkCollisionFilter: EXE_RTTI; class names and bases as the image's type descriptors give them
+// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, BhkCollisionFilter: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // operator delete, BhkCollisionFilter::unk30, BhkCollisionFilter::unk3E0, BhkCollisionFilter::unk5E0, BhkCollisionFilter::unk6E0: GUESS(low); offsets from the image, purposes unknown
 // g_instance21a3e00: GUESS(low)
 // BhkCollisionFilter: EXE_RTTI; the RTTI name is bhkCollisionFilter, capitalised as the file name must be

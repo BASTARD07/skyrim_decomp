@@ -8,10 +8,8 @@
 
 BhkRefObject::~BhkRefObject()
 {
-    {
-        MemoryContextScope context(0x2f);
-        if (unk10) {
-            unk10->Release();
-        }
+    MemoryContextScope context(0x2f);
+    if (unk10) {
+        unk10->Release();
     }
 }

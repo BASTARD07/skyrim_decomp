@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part11b6ab0, Part11b6ab0::unk00: GUESS(low) STANDIN
 // BSPathingSearchRayCast::unk08, BSPathingSearchRayCast::unk10, BSPathingSearchRayCast::unk38, BSPathingSearchRayCast::unk40, BSPathingSearchRayCast::unk68, BSPathingSearchRayCast::unk70: GUESS(low); offsets from the image, purposes unknown
-// BSPathingSearchRayCast: EXE_RTTI; class names and bases as the image's type descriptors give them
+// BSPathingSearchRayCast: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 #pragma once
 
 #include <cstddef>

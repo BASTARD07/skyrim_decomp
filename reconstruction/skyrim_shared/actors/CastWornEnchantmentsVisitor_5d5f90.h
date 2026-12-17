@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// InventoryChanges::IItemChangeVisitor, CastWornEnchantmentsVisitor: EXE_RTTI; class names and bases as the image's type descriptors give them
+// InventoryChanges::IItemChangeVisitor, CastWornEnchantmentsVisitor: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // CastWornEnchantmentsVisitor::unk08, CastWornEnchantmentsVisitor::unk18: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

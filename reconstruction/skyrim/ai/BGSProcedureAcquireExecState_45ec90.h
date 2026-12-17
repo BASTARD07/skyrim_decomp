@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // PooledState, PooledState::GetKind, PooledState::Slot00, PooledState::Slot01, PooledState::Slot02, PooledState::Slot03, PooledState::Slot04, StatePool, StatePool::Slot00, StatePool::Slot01, StatePool::Give, StatePools, StatePools::Get45adc0, StatePools::Find45d070, Part454360, Part454360::unk00: GUESS(low) STANDIN
-// IProcedureTreeExecState, BGSTypedItem, BGSProcedureAcquireExecState: EXE_RTTI; class names and bases as the image's type descriptors give them
+// IProcedureTreeExecState, BGSTypedItem, BGSProcedureAcquireExecState: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BGSProcedureAcquireExecState::unk08, BGSProcedureAcquireExecState::unk18, BGSProcedureAcquireExecState::unk20, BGSProcedureAcquireExecState::unk28, BGSProcedureAcquireExecState::unk30: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

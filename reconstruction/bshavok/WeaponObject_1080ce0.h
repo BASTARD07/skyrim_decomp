@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // WeaponObject::unk08, WeaponObject::unk10, WeaponObject::unk18: GUESS(low); offsets from the image, purposes unknown
 // Object10: GUESS(low) STANDIN
-// bhkBlendCollisionObject, WeaponObject: EXE_RTTI; class names and bases as the image's type descriptors give them
+// bhkBlendCollisionObject, WeaponObject: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// Object10::Function104ca70: GUESS(low); named after the address, signature as the call shows it
 #pragma once
 
 #include <cstddef>

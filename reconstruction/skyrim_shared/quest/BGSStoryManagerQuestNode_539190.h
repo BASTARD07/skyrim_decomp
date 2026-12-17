@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part5396f0, Part5396f0::unk00, Part539630, Part539630::unk00, Part4a6810, Part4a6810::unk00: GUESS(low) STANDIN
-// BGSStoryManagerTreeForm, BGSStoryManagerNodeBase, BGSStoryManagerQuestNode: EXE_RTTI; class names and bases as the image's type descriptors give them
+// TESForm, BGSStoryManagerTreeForm, BGSStoryManagerNodeBase, BGSStoryManagerQuestNode: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // BGSStoryManagerNodeBase::unk08, BGSStoryManagerNodeBase::unk40, BGSStoryManagerQuestNode::unk48, BGSStoryManagerQuestNode::unk60, BGSStoryManagerQuestNode::unk68, BGSStoryManagerQuestNode::unk70, BGSStoryManagerQuestNode::unk98, BGSStoryManagerQuestNode::unkA0, BGSStoryManagerQuestNode::unkC8: GUESS(low); offsets from the image, purposes unknown
+// BGSStoryManagerNodeBase::Function536120: GUESS(low); named after the address, signature as the call shows it
 #pragma once
 
 #include <cstddef>
@@ -38,10 +39,16 @@ public:
     std::uint64_t unk00;  // 00
 };
 
-class BGSStoryManagerTreeForm
+class TESForm
 {
 public:
-    virtual ~BGSStoryManagerTreeForm();  // callee at 0x1e3350
+    virtual ~TESForm();  // callee at 0x1e3350
+};
+
+class BGSStoryManagerTreeForm : public TESForm
+{
+public:
+    virtual ~BGSStoryManagerTreeForm() = default;
 };
 
 class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm

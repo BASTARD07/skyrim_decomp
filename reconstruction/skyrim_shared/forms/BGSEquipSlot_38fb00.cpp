@@ -8,8 +8,6 @@
 
 BGSEquipSlot::~BGSEquipSlot()
 {
-    {
-        MemoryContextScope context(0x65);
-        unk20.Clear();
-    }
+    MemoryContextScope context(0x65);
+    unk20.Clear();
 }

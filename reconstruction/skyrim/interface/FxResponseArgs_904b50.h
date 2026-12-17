@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Element575960, Element575960::unk00: GUESS(low) STANDIN
-// FxResponseArgsBase, FxResponseArgs: EXE_RTTI; class names and bases as the image's type descriptors give them
+// FxResponseArgsBase, FxResponseArgs: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
 // FxResponseArgs::unk08, FxResponseArgs::unk20: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
