@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandleSmartPointer, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same declarations as the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h, here with a visible lookup body
-// BSHandleRefObject::refCount, BSHandleRefObject::unk0C, NiPointer::ptr, BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, LookupHandle, a_out: STANDIN GUESS(low)
+// BSHandleRefObject::refCount, BSHandleRefObject::unk0C, NiPointer::ptr, BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, a_out: STANDIN GUESS(low)
 // HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer: STANDIN GUESS(low); the image looks some handles up through 0x17ebe0, a second copy of the lookup; the merged units skyrim_shared/pathfinding/Pathing_4d7130.h and skyrim/ai/HandleOwner71fc90_71fc90.h use the same name
 #pragma once
 
@@ -104,29 +104,33 @@ public:
 // The body follows the listings of the lookups but is not compared: its register choice and block order
 // differ. The managers below keep it visible so the compiler sees that the output's address is not kept,
 // which the callers' code shows (they keep the pointer in a register across later calls and stores).
-template <class T>
-inline bool LookupHandle(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
+class BSPointerHandleLookup
 {
-    constexpr std::uint32_t kIndexMask = 0xFFFFF;
-    constexpr std::uint32_t kAgeMask = 0x3F00000;
-    constexpr std::uint32_t kInUseBit = 1 << 26;
-    constexpr std::uint32_t kIndexShift = 11;
+public:
+    template <class T>
+    static bool Lookup(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
+    {
+        constexpr std::uint32_t kIndexMask = 0xFFFFF;
+        constexpr std::uint32_t kAgeMask = 0x3F00000;
+        constexpr std::uint32_t kInUseBit = 1 << 26;
+        constexpr std::uint32_t kIndexShift = 11;
 
-    const std::uint32_t handle = a_handle.handle;
-    if (handle) {
-        const std::uint32_t index = handle & kIndexMask;
-        const std::uint32_t age = handle & kAgeMask;
-        const HandleEntry&  entry = g_handleTable[index];
-        a_out = static_cast<T*>(entry.ptr);
-        if ((entry.flags & kInUseBit) == 0 || (entry.flags & kAgeMask) != age ||
-            (static_cast<std::uint32_t>(a_out->refCount) >> kIndexShift) != index) {
+        const std::uint32_t handle = a_handle.handle;
+        if (handle) {
+            const std::uint32_t index = handle & kIndexMask;
+            const std::uint32_t age = handle & kAgeMask;
+            const HandleEntry&  entry = g_handleTable[index];
+            a_out = static_cast<T*>(entry.ptr);
+            if ((entry.flags & kInUseBit) == 0 || (entry.flags & kAgeMask) != age ||
+                (static_cast<std::uint32_t>(a_out->refCount) >> kIndexShift) != index) {
+                a_out.reset();
+            }
+        } else {
             a_out.reset();
         }
-    } else {
-        a_out.reset();
+        return static_cast<bool>(a_out);
     }
-    return static_cast<bool>(a_out);
-}
+};
 
 template <class T>
 class BSPointerHandleManagerInterface
@@ -137,7 +141,7 @@ public:
     // noinline: own body at 0x17ed00 (TESObjectREFR) and 0x2676c0 (Actor); the image calls it out of line from every function that uses this header
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
-        return LookupHandle(a_handle, a_out);
+        return BSPointerHandleLookup::Lookup(a_handle, a_out);
     }
 };
 
@@ -150,7 +154,7 @@ public:
     // noinline: own body at 0x17ebe0; the image calls it out of line from every function that uses this manager
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
-        return LookupHandle(a_handle, a_out);
+        return BSPointerHandleLookup::Lookup(a_handle, a_out);
     }
 };
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess, AIProcess::middleHigh, AIProcess::high, AIProcess::target, MiddleHighProcessData, MiddleHighProcessData::lastSeenPosition, HighProcessData, NiPoint3, OBJ_REFR::location, TESObjectREFR::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// AIProcess::Function6f12d0, AIProcess::unk00, AIProcess::unk18, MiddleHighProcessData::unk00, OBJ_REFR::unk00: GUESS(low); Actor::MoveToHigh (CRASHLOGGER_PDB(59818@2026.10.24)) calls it with the actor's process
+// AIProcess::Function6f12d0, AIProcess::unk00, AIProcess::unk18, MiddleHighProcessData::unk00, OBJ_REFR::unk00: GUESS(low); Actor::MoveToHigh calls it with the actor's process (that name is from the CrashLogger PDB)
 // RefrPointer17ebe0: GUESS(low); a smart pointer filled through the 0x17ebe0 lookup
 // TESForm, TESObjectREFR, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::unk08, TESObjectREFR::unk30: GUESS(low)
