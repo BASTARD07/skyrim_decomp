@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part5396f0, Part5396f0::unk00, Part539630, Part539630::unk00, Part4a6810, Part4a6810::unk00: GUESS(low) STANDIN
 // TESForm, BGSStoryManagerTreeForm, BGSStoryManagerNodeBase, BGSStoryManagerQuestNode: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// BGSStoryManagerNodeBase::unk08, BGSStoryManagerNodeBase::unk40, BGSStoryManagerQuestNode::unk48, BGSStoryManagerQuestNode::unk60, BGSStoryManagerQuestNode::unk68, BGSStoryManagerQuestNode::unk70, BGSStoryManagerQuestNode::unk98, BGSStoryManagerQuestNode::unkA0, BGSStoryManagerQuestNode::unkC8: GUESS(low); offsets from the image, purposes unknown
+// TESForm::unk08, BGSStoryManagerNodeBase::unk20, BGSStoryManagerNodeBase::unk40, BGSStoryManagerQuestNode::unk48, BGSStoryManagerQuestNode::unk60, BGSStoryManagerQuestNode::unk68, BGSStoryManagerQuestNode::unk70, BGSStoryManagerQuestNode::unk98, BGSStoryManagerQuestNode::unkA0, BGSStoryManagerQuestNode::unkC8: GUESS(low); offsets from the image, purposes unknown
 // BGSStoryManagerNodeBase::Function536120: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
@@ -43,6 +43,8 @@ class TESForm
 {
 public:
     virtual ~TESForm();  // callee at 0x1e3350
+
+    std::uint8_t unk08[0x18];  // 08
 };
 
 class BGSStoryManagerTreeForm : public TESForm
@@ -60,7 +62,7 @@ public:
     }
     void Function536120();  // callee at 0x536120
 
-    std::uint8_t unk08[0x38];  // 08
+    std::uint8_t unk20[0x20];  // 20
     Part4a6810 unk40;  // 40
 };
 

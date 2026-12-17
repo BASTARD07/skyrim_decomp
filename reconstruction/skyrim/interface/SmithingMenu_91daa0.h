@@ -4,7 +4,8 @@
 // Owned228110, Owned228110::unk00, Owned228110HolderReset, Owned228110HolderReset::ptr, Part91be00, Part91be00::unk00, Part91b920, Part91b920::unk00: GUESS(low) STANDIN
 // FxDelegateHandler, BSTEventSink, CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::SmithingMenu, TESFurnitureEvent: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // operator delete, SmithingMenu::unk108, SmithingMenu::unk120, SmithingMenu::unk128, SmithingMenu::unk148, FxDelegateHandler::unk08: GUESS(low); offsets from the image, purposes unknown
-// SmithingMenu::unk18, SmithingMenu::unk100, SmithingMenu::unk150, SmithingMenu::unk160: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
+// SmithingMenu::unk100, SmithingMenu::unk150, SmithingMenu::unk160: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
+// SmithingMenu::unk18: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>

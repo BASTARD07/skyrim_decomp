@@ -1,10 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBehaviorResource::unk10, CombatBehaviorResource::unk18, CombatBehaviorResource::unk20, CombatBehaviorResource::unk28, CombatBehaviorResource::unk40: GUESS(low); offsets from the image, purposes unknown
 // CombatBehaviorResource: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// Object10: GUESS(low) STANDIN
-// Object10::Function86e4b0: GUESS(low); named after the address; which class owns it and its signature are guesses
+// CombatBehaviorController, CombatBehaviorController::RemoveResource: CRASHLOGGER_PDB(59818@2026.10.24); names of the callee
 #pragma once
 
 #include <cstddef>
@@ -15,10 +14,12 @@
 #include "bscore/BSTArray.h"
 #include "gamebryo/nimain/NiPointer.h"
 
-class Object10
+class CombatBehaviorResource;
+
+class CombatBehaviorController
 {
 public:
-    void Function86e4b0(void*);  // callee at 0x86e4b0
+    void RemoveResource(CombatBehaviorResource* a_resource);  // callee at 0x86e4b0
 };
 
 // The destructor is inline here because the compared function contains it.
@@ -33,7 +34,7 @@ class CombatBehaviorResource : public NiRefObject
 public:
     virtual ~CombatBehaviorResource();
 
-    Object10* unk10;  // 10
+    CombatBehaviorController* unk10;  // 10
     BSFixedString unk18;  // 18
     std::uint8_t unk20[0x8];  // 20
     BSTArray<void*> unk28;  // 28

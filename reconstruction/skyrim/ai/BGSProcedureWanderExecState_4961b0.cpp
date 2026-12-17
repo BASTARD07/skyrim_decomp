@@ -9,7 +9,7 @@
 BGSProcedureWanderExecState::~BGSProcedureWanderExecState()
 {
     if (PooledState* held = unk08) {
-        std::uint64_t kind = held->GetKind();
+        const void* const& kind = held->GetKind();
         StatePool* pool = StatePools::Get449860()->Find461a70(kind);
         if (pool) {
             pool->Give(held);

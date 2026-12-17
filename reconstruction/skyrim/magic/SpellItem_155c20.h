@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, BaseFormComponent, BGSEquipType, BGSMenuDisplayObject, TESDescription, SpellItem: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // SpellItem::unkB8, TESBoundObject::unk08, TESFullName::unk08, MagicItem::unk48, BGSEquipType::unk08, BGSMenuDisplayObject::unk08: GUESS(low); offsets from the image, purposes unknown
-// SpellItem::Function151700: GUESS(low); named after the address; which class owns it and its signature are guesses
+// MagicItem::Function151700: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>
@@ -35,6 +35,7 @@ class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordFo
 {
 public:
     virtual ~MagicItem();  // callee at 0x1500c0
+    void Function151700();  // callee at 0x151700
 
     std::uint8_t unk48[0x48];  // 48
 };
@@ -71,7 +72,6 @@ class SpellItem : public MagicItem, public BGSEquipType, public BGSMenuDisplayOb
 {
 public:
     virtual ~SpellItem();
-    void Function151700();  // callee at 0x151700
 
     std::uint8_t unkB8[0x30];  // B8
 };

@@ -4,7 +4,7 @@
 // NiBoneMatrixSetterI, BSReloadShaderI, BSShader, BSParticleShader: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BSParticleShader::unk20: GUESS(low); offsets from the image, purposes unknown
 // g_instance3698c10: GUESS(low)
-// BSParticleShader::Function1579050: GUESS(low); named after the address; which class owns it and its signature are guesses
+// BSShader::Function1579050: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>
@@ -30,13 +30,13 @@ class BSShader : public NiRefObject, public NiBoneMatrixSetterI, public BSReload
 {
 public:
     virtual ~BSShader();  // callee at 0x1578a30
+    void Function1579050();  // callee at 0x1579050
 };
 
 class BSParticleShader : public BSShader
 {
 public:
     virtual ~BSParticleShader();
-    void Function1579050();  // callee at 0x1579050
 
     std::uint8_t unk20[0x70];  // 20
 };

@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IMenu, LoadingMenu: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// operator delete, LoadingMenu::unk08, LoadingMenu::unk48, LoadingMenu::unk58: GUESS(low); offsets from the image, purposes unknown
-// LoadingMenu::unk30, LoadingMenu::unk70: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
+// operator delete, IMenu::unk08, LoadingMenu::unk48, LoadingMenu::unk58: GUESS(low); offsets from the image, purposes unknown
+// LoadingMenu::unk70: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
+// LoadingMenu::unk30: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -17,6 +18,8 @@ class IMenu
 {
 public:
     virtual ~IMenu();  // callee at 0x116ed80
+
+    std::uint8_t unk08[0x28];  // 08
 };
 
 class LoadingMenu : public IMenu
@@ -26,7 +29,6 @@ public:
 
     static void operator delete(void* a_ptr) { g_globalHeap->Free(a_ptr); }
 
-    std::uint8_t unk08[0x28];  // 08
     GFxValue unk30;  // 30
     std::uint8_t unk48[0x10];  // 48
     BSTArray<void*> unk58;  // 58

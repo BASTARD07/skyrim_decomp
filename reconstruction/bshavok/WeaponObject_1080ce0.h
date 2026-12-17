@@ -1,10 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // WeaponObject::unk08, WeaponObject::unk10, WeaponObject::unk18: GUESS(low); offsets from the image, purposes unknown
-// Object10: GUESS(low) STANDIN
 // bhkBlendCollisionObject, WeaponObject: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// Object10::Function104ca70: GUESS(low); named after the address; which class owns it and its signature are guesses
+// NiAVObject, NiAVObject::MarkCollisionObjectsSyncOnUpdateRecursive: CRASHLOGGER_PDB(59818@2026.10.24); names of the callee
 #pragma once
 
 #include <cstddef>
@@ -12,10 +11,10 @@
 
 #include "bscore/MemoryContextScope.h"
 
-class Object10
+class NiAVObject
 {
 public:
-    void Function104ca70(bool, bool);  // callee at 0x104ca70
+    static void MarkCollisionObjectsSyncOnUpdateRecursive(NiAVObject* a_object, bool, bool);  // callee at 0x104ca70
 };
 
 class bhkBlendCollisionObject
@@ -30,7 +29,7 @@ public:
     virtual ~WeaponObject();
 
     std::uint8_t unk08[0x8];  // 08
-    Object10* unk10;  // 10
+    NiAVObject* unk10;  // 10
     std::uint8_t unk18[0x30];  // 18
 };
 static_assert(sizeof(WeaponObject) == 0x48, "the size the deleting destructor frees");

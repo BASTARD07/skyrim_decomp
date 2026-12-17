@@ -1,11 +1,10 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BhkCartTether::unk08, BhkCartTether::unk10, BhkCartTether::unk18, BhkCartTether::unk28, BhkCartTether::unk30: GUESS(low); offsets from the image, purposes unknown
-// Object10: GUESS(low) STANDIN
 // bhkNiCollisionObject, bhkCollisionObject, BhkCartTether: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BhkCartTether: EXE_RTTI; the RTTI name is bhkCartTether, capitalised as the file name must be
-// Object10::Function104ca70: GUESS(low); named after the address; which class owns it and its signature are guesses
+// NiAVObject, NiAVObject::MarkCollisionObjectsSyncOnUpdateRecursive: CRASHLOGGER_PDB(59818@2026.10.24); names of the callee
 #pragma once
 
 #include <cstddef>
@@ -14,10 +13,10 @@
 #include "bscore/MemoryContextScope.h"
 #include "gamebryo/nimain/NiPointer.h"
 
-class Object10
+class NiAVObject
 {
 public:
-    void Function104ca70(bool, bool);  // callee at 0x104ca70
+    static void MarkCollisionObjectsSyncOnUpdateRecursive(NiAVObject* a_object, bool, bool);  // callee at 0x104ca70
 };
 
 class bhkNiCollisionObject
@@ -38,7 +37,7 @@ public:
     virtual ~BhkCartTether();
 
     std::uint8_t unk08[0x8];  // 08
-    Object10* unk10;  // 10
+    NiAVObject* unk10;  // 10
     std::uint8_t unk18[0x10];  // 18
     NiPointer<NiRefObject> unk28;  // 28
     std::uint8_t unk30[0x8];  // 30

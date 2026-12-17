@@ -1,9 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, Projectile, ConeProjectile, BSAnimationGraphEvent: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // ConeProjectile::unk40, ConeProjectile::unk200, ConeProjectile::unk208, TESObjectREFR::unk08, BSHandleRefObject::unk08: GUESS(low); offsets from the image, purposes unknown
-// ConeProjectile::Function2dd930: GUESS(low); named after the address; which class owns it and its signature are guesses
+// TESObjectREFR::Predestroy: CRASHLOGGER_PDB(59818@2026.10.24); name of the callee
 #pragma once
 
 #include <cstddef>
@@ -21,6 +21,7 @@ class TESObjectREFR
 {
 public:
     virtual ~TESObjectREFR() = default;
+    void Predestroy();  // callee at 0x2dd930
 
     std::uint8_t unk08[0x18];  // 08
 };
@@ -56,7 +57,6 @@ class ConeProjectile : public Projectile
 {
 public:
     virtual ~ConeProjectile();
-    void Function2dd930();  // callee at 0x2dd930
 
     std::uint8_t unk40[0x1c0];  // 40
     NiPointer<NiRefObject> unk200;  // 200

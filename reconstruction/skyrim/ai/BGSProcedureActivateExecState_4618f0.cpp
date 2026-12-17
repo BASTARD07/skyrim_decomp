@@ -11,7 +11,7 @@ BGSProcedureActivateExecState::~BGSProcedureActivateExecState()
     unk08 = 0;
     unk10 = 0;
     if (PooledState* held = unk18) {
-        std::uint64_t kind = held->GetKind();
+        const void* const& kind = held->GetKind();
         StatePool* pool = StatePools::Get449860()->Find461a70(kind);
         if (pool) {
             pool->Give(held);

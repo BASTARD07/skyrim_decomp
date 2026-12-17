@@ -27,7 +27,7 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
-    virtual std::uint64_t GetKind();  // 05
+    virtual const void* const& GetKind();  // 05
 };
 
 class StatePool45d070
@@ -43,7 +43,7 @@ class StatePools45d070
 {
 public:
     static StatePools45d070* Get45adc0();              // callee at 0x45adc0
-    StatePool45d070* Find45d070(std::uint64_t a_kind);  // callee at 0x45d070
+    StatePool45d070* Find45d070(const void* const& a_kind);  // callee at 0x45d070
 };
 
 class IProcedureTreeExecState

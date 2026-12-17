@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPath, CombatPathRequestWeightedMultiGoal, CombatPathT, CombatPathDestinationLocations: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // CombatPathRequestWeightedMultiGoal::unk00, CombatPathT::unk40, CombatPathT::unk58, CombatPath::unk08: GUESS(low); offsets from the image, purposes unknown
-// CombatPathT::Function8d91d0: GUESS(low); named after the address; which class owns it and its signature are guesses
+// CombatPath::Function8d91d0: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>
@@ -22,6 +22,7 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();  // callee at 0x8d8c20
+    void Function8d91d0();  // callee at 0x8d91d0
 
     std::uint8_t unk08[0x30];  // 08
 };
@@ -39,7 +40,6 @@ class CombatPathT<CombatPathRequestWeightedMultiGoal, CombatPathDestinationLocat
 {
 public:
     virtual ~CombatPathT();
-    void Function8d91d0();  // callee at 0x8d91d0
 
     std::uint8_t unk40[0x18];  // 40
     BSTArray<void*> unk58;  // 58

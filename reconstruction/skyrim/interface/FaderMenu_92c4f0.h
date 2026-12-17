@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IMenu, FaderMenu: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// operator delete, FaderMenu::unk08: GUESS(low); offsets from the image, purposes unknown
+// operator delete, IMenu::unk08: GUESS(low); offsets from the image, purposes unknown
 // FaderMenu::unk30, FaderMenu::unk38: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
 #pragma once
 
@@ -16,6 +16,8 @@ class IMenu
 {
 public:
     virtual ~IMenu();  // callee at 0x116ed80
+
+    std::uint8_t unk08[0x28];  // 08
 };
 
 class FaderMenu : public IMenu
@@ -25,7 +27,6 @@ public:
 
     static void operator delete(void* a_ptr) { g_globalHeap->Free(a_ptr); }
 
-    std::uint8_t unk08[0x28];  // 08
     BSTSmartPointer<CountedObject> unk30;  // 30
     std::uint8_t unk38[0x8];  // 38
 };

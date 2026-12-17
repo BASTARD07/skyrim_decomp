@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPath, CombatPathT, CombatPathingGoalPolicyFindHideCover, CombatPathingSearchPolicyStandard, CombatPathRequestGeneric, CombatPathDestinationNone: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// CombatPathT::unk08, CombatPathT::unk38, CombatPathT::unk40, CombatPathT::unk48: GUESS(low); offsets from the image, purposes unknown
-// CombatPathT::Function8d91d0: GUESS(low); named after the address; which class owns it and its signature are guesses
+// CombatPath::unk08, CombatPathT::unk38, CombatPathT::unk40, CombatPathT::unk48: GUESS(low); offsets from the image, purposes unknown
+// CombatPath::Function8d91d0: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>
@@ -28,6 +28,9 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();  // callee at 0x8d8c20
+    void Function8d91d0();  // callee at 0x8d91d0
+
+    std::uint8_t unk08[0x30];  // 08
 };
 
 template <>
@@ -35,9 +38,7 @@ class CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,
 {
 public:
     virtual ~CombatPathT();
-    void Function8d91d0();  // callee at 0x8d91d0
 
-    std::uint8_t unk08[0x30];  // 08
     BSTSmartPointer<CountedObject> unk38;  // 38
     NiPointer<NiRefObject> unk40;  // 40
     std::uint8_t unk48[0x18];  // 48

@@ -9,7 +9,7 @@
 CustomActorPackageData::~CustomActorPackageData()
 {
     if (PooledState45d070* held = unk20) {
-        std::uint64_t kind = held->GetKind();
+        const void* const& kind = held->GetKind();
         StatePool45d070* pool = StatePools45d070::Get45adc0()->Find45d070(kind);
         if (pool) {
             pool->Give(held);

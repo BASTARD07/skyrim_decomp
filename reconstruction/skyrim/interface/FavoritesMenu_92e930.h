@@ -1,11 +1,12 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_global31dfd78, operator delete, FavoritesMenu::unk40, FavoritesMenu::unk58, IMenu::unk08: GUESS(low); offsets from the image, purposes unknown
 // IMenu, MenuEventHandler, FavoritesMenu: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// Global31dfd78: GUESS(low) STANDIN
-// FavoritesMenu::unk38, FavoritesMenu::unk70: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
-// Global31dfd78::Function95f580, FavoritesMenu::Function92d7a0: GUESS(low); named after the address; which class owns it and its signature are guesses
+// FavoritesMenu::unk70: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
+// FavoritesMenu::Function92d7a0: GUESS(low); named after the address; which class owns it and its signature are guesses
+// MenuControls, MenuControls::UnregisterHandler: CRASHLOGGER_PDB(59818@2026.10.24); names of the callee
+// FavoritesMenu::unk38: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -15,13 +16,15 @@
 #include "bsscaleform/GFxValue.h"
 #include "bsscaleform/GMemoryHeap.h"
 
-class Global31dfd78
+class MenuEventHandler;
+
+class MenuControls
 {
 public:
-    void Function95f580(void*);  // callee at 0x95f580
+    void UnregisterHandler(MenuEventHandler* a_handler);  // callee at 0x95f580
 };
 
-extern Global31dfd78* g_global31dfd78;
+extern MenuControls* g_global31dfd78;
 
 class IMenu
 {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part891cd0, Part891cd0::unk00: GUESS(low) STANDIN
 // CombatPathingRequest, CombatPathingRequestGeneric, CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// CombatPathingRequestGeneric::unk08, CombatPathingRequestGeneric::unk118, CombatPathingRequestGeneric::unk120, CombatPathingRequestGeneric::unk138, CombatPathingRequestGeneric::unk140: GUESS(low); offsets from the image, purposes unknown
+// CombatPathingRequest::unk08, CombatPathingRequestGeneric::unk118, CombatPathingRequestGeneric::unk120, CombatPathingRequestGeneric::unk138, CombatPathingRequestGeneric::unk140: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -31,6 +31,8 @@ class CombatPathingRequest
 {
 public:
     virtual ~CombatPathingRequest();  // callee at 0x8e4de0
+
+    std::uint8_t unk08[0x110];  // 08
 };
 
 template <>
@@ -40,7 +42,6 @@ public:
     CombatPathingRequestGeneric();
     virtual ~CombatPathingRequestGeneric() = default;
 
-    std::uint8_t unk08[0x110];  // 08
     NiPointer<NiRefObject> unk118;  // 118
     std::uint8_t unk120[0x18];  // 120
     Part891cd0 unk138;  // 138

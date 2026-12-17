@@ -30,7 +30,7 @@ public:
     virtual void Slot10();
     virtual void Slot11();
     virtual void Slot12();
-    virtual std::uint64_t GetKind();  // 13
+    virtual const void* const& GetKind();  // 13
 };
 
 class StatePool
@@ -46,5 +46,5 @@ class StatePools
 {
 public:
     static StatePools* Get449860();              // callee at 0x449860
-    StatePool* Find461a70(std::uint64_t a_kind);  // callee at 0x461a70
+    StatePool* Find461a70(const void* const& a_kind);  // callee at 0x461a70
 };

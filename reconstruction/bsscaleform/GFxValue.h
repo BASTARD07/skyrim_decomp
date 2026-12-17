@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community headers).
 // Code origin: original; the release follows the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectRelease, GFxValue::kManagedBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectRelease: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue::kManagedBit: GUESS(low); the index of the bit that the community header gives as a mask
 // GFxValue::unk0C, GFxValue::IsManaged, GFxValue::~GFxValue: GUESS(low)
 // GFxValue::objectInterface, GFxValue::type, GFxValue::value: GUESS(low)
 #pragma once
