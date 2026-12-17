@@ -6,13 +6,14 @@
 // ExtraDataList::GetRoomLightingTemplate: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger puts it on BSExtraDataList, the class CommonLibSSE-NG calls ExtraDataList
 // TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::unk08, TESObjectREFR::unk30, ExtraDataList::unk00: GUESS(low)
-// HandleOwner419c80, HandleOwner419c80::Function419c80, HandleOwner419c80::unk00, HandleOwner419c80::handle: GUESS(low); the owning class is unknown and the function is declared as a member of a stand-in
+// Sky, Sky::previousRoom, Sky::GetPreviousRoomLightingTemplate: CRASHLOGGER_PDB(59818@2026.10.24); the layout in reconstruction/generated/crashlogger_pdb/types/Sky.h puts previousRoom at 0x34
+// Sky::unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "BSPointerHandleLookup.h"
+#include "../refs/BSPointerHandleLookup.h"
 
 class TESForm
 {
@@ -44,12 +45,12 @@ static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraL
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
-class HandleOwner419c80
+class Sky
 {
 public:
-    BGSLightingTemplate* Function419c80() const;
+    BGSLightingTemplate* GetPreviousRoomLightingTemplate() const;
 
-    std::uint8_t    unk00[0x34];  // 00
-    ObjectRefHandle handle;       // 34
+    std::uint8_t    unk00[0x34];   // 00
+    ObjectRefHandle previousRoom;  // 34
 };
-static_assert(offsetof(HandleOwner419c80, handle) == 0x34, "HandleOwner419c80::handle offset");
+static_assert(offsetof(Sky, previousRoom) == 0x34, "Sky::previousRoom offset");
