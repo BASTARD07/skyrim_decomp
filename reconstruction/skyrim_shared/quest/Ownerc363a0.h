@@ -1,13 +1,14 @@
 // Source exposure: mixed (existing project stand-ins and the pinned image listing).
 // Code origin: original field reader from the listing, retaining the project's placeholder owner name
 // SPDX-License-Identifier: CC0-1.0
-// Ownerc363a0, GetValue38, unk00, value38: GUESS(low)
+// Ownerc363a0: GUESS(low) STANDIN
+// GetValue38, unk00, value38: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
 #include <cstdint>
 
-// Partial layout. The object's identity and the meaning of the field are unknown.
+// The owner's identity, complete size and field semantics are unknown.
 class Ownerc363a0
 {
 public:
