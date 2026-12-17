@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part1284e80, Part1284e80::Clear, Part1284e80::unk00: GUESS(low) STANDIN
 // BSAsyncRequestBase::unk08, BSAsyncRequestBase::unk18, BSAsyncRequestBase::unk20, BSAsyncRequestBase::unk38, BSAsyncRequestBase::unk40: GUESS(low); offsets from the image, purposes unknown
-// BSPlatform::BSAsyncRequestBase: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSPlatform::BSAsyncRequestBase: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 #pragma once
 
 #include <cstddef>

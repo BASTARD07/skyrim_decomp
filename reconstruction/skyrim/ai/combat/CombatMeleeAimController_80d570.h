@@ -1,10 +1,10 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// CombatObject, CombatAimControllerBase, CombatAimController, CombatTrackTargetAimController, CombatMeleeAimController: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// CombatObject, CombatAimControllerBase, CombatAimController, CombatTrackTargetAimController, CombatMeleeAimController: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // CombatAimController::unk08, CombatAimController::unk28, CombatMeleeAimController::unk30: GUESS(low); offsets from the image, purposes unknown
 // Object28: GUESS(low) STANDIN
-// Object28::Function5628c0: GUESS(low); named after the address, signature as the call shows it
+// Object28::Function5628c0: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>

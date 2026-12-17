@@ -1,8 +1,8 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// PooledState, PooledState::GetKind, PooledState::Slot00, PooledState::Slot01, PooledState::Slot02, PooledState::Slot03, PooledState::Slot04, StatePool, StatePool::Slot00, StatePool::Slot01, StatePool::Give, StatePools, StatePools::Get45adc0, StatePools::Find45d070, Part454360, Part454360::unk00: GUESS(low) STANDIN
-// IProcedureTreeExecState, BGSTypedItem, BGSProcedureAcquireExecState: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// PooledState45d070, PooledState45d070::GetKind, PooledState45d070::Slot00, PooledState45d070::Slot01, PooledState45d070::Slot02, PooledState45d070::Slot03, PooledState45d070::Slot04, StatePool45d070, StatePool45d070::Slot00, StatePool45d070::Slot01, StatePool45d070::Give, StatePools45d070, StatePools45d070::Get45adc0, StatePools45d070::Find45d070, Part454360, Part454360::unk00: GUESS(low) STANDIN
+// IProcedureTreeExecState, BGSTypedItem, BGSProcedureAcquireExecState: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BGSProcedureAcquireExecState::unk08, BGSProcedureAcquireExecState::unk18, BGSProcedureAcquireExecState::unk20, BGSProcedureAcquireExecState::unk28, BGSProcedureAcquireExecState::unk30: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
@@ -17,7 +17,7 @@ template <class, class>
 class BGSTypedItem;
 
 // An execution state that goes back to the pool its kind came from; only the slot that names the kind is known.
-class PooledState
+class PooledState45d070
 {
 public:
     virtual void Slot00();
@@ -28,20 +28,20 @@ public:
     virtual std::uint64_t GetKind();  // 05
 };
 
-class StatePool
+class StatePool45d070
 {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Give(PooledState* a_state);  // 02
+    virtual void Give(PooledState45d070* a_state);  // 02
 };
 
 // Every pool, looked up by kind.
-class StatePools
+class StatePools45d070
 {
 public:
-    static StatePools* Get45adc0();              // callee at 0x45adc0
-    StatePool* Find45d070(std::uint64_t a_kind);  // callee at 0x45d070
+    static StatePools45d070* Get45adc0();              // callee at 0x45adc0
+    StatePool45d070* Find45d070(std::uint64_t a_kind);  // callee at 0x45d070
 };
 
 // A member destroyed out of line; only its first word is declared.
@@ -73,7 +73,7 @@ public:
 
     std::uint8_t unk08[0x10];  // 08
     std::uint64_t unk18;  // 18
-    PooledState* unk20;  // 20
+    PooledState45d070* unk20;  // 20
     Part454360 unk28;  // 28
     std::uint8_t unk30[0x18];  // 30
 };

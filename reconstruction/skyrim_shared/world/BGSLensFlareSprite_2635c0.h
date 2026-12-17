@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part1f2a20, Part1f2a20::unk00: GUESS(low) STANDIN
-// BSLensFlareSpriteRenderData, BGSLensFlareSprite: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSLensFlareSpriteRenderData, BGSLensFlareSprite: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BGSLensFlareSprite::unk10, BGSLensFlareSprite::unk38, BGSLensFlareSprite::unk40, BGSLensFlareSprite::unk48, BGSLensFlareSprite::unk50: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

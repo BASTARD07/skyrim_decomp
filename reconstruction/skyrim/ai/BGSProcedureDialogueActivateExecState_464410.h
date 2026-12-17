@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part3ae560, Part3ae560::unk00: GUESS(low) STANDIN
-// IProcedureTreeExecState, BGSTypedItem, BGSProcedureDialogueActivateExecState: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// IProcedureTreeExecState, BGSTypedItem, BGSProcedureDialogueActivateExecState: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BGSProcedureDialogueActivateExecState::unk08, BGSProcedureDialogueActivateExecState::unk18, BGSProcedureDialogueActivateExecState::unk20, BGSProcedureDialogueActivateExecState::unk28, BGSProcedureDialogueActivateExecState::unk30: GUESS(low); offsets from the image, purposes unknown
-// BGSProcedureDialogueActivateExecState::Function462fe0: GUESS(low); named after the address, signature as the call shows it
+// BGSProcedureDialogueActivateExecState::Function462fe0: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>

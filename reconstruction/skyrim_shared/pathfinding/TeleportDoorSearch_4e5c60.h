@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part11b6ab0, Part11b6ab0::unk00: GUESS(low) STANDIN
-// AStarSearch, TeleportDoorSearch, ParentSpaceNode, TeleportLink: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// AStarSearch, TeleportDoorSearch, ParentSpaceNode, TeleportLink: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // TeleportDoorSearch::unk08, TeleportDoorSearch::unk168, TeleportDoorSearch::unk170, TeleportDoorSearch::unk1C0, TeleportDoorSearch::unk1D8: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

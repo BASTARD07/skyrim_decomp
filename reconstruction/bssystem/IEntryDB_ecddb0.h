@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Elementecdda0, Elementecdda0::unk00: GUESS(low) STANDIN
 // IEntryDB::unk08, IEntryDB::unkC8: GUESS(low); offsets from the image, purposes unknown
-// BSResource::IEntryDB: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSResource::IEntryDB: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 #pragma once
 
 #include <cstddef>

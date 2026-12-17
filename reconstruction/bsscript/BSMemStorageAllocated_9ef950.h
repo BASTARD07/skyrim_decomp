@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HeapBlock, HeapBlock::ptr: GUESS(low) STANDIN
-// BSMemStorage, BSMemStorageAllocated, BSMemStorageHeapAllocator: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSMemStorage, BSMemStorageAllocated, BSMemStorageHeapAllocator: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BSMemStorageAllocated::unk08, BSMemStorageAllocated::unk28: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

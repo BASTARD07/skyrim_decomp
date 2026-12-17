@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Partbd7de0, Partbd7de0::unk00, Element555d00, Element555d00::unk00: GUESS(low) STANDIN
-// bhkIWorldStepListener, GraphPhysicsStepListener: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// bhkIWorldStepListener, GraphPhysicsStepListener: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // GraphPhysicsStepListener::unk08, GraphPhysicsStepListener::unk18, GraphPhysicsStepListener::unk108, GraphPhysicsStepListener::unk110: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

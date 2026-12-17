@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BShkNonTransformController::unk08, BShkNonTransformController::unk10, BGShkPhonemeController::unk18, BGShkPhonemeController::unk20: GUESS(low); offsets from the image, purposes unknown
-// BShkNonTransformController, BShkFloatController, BGShkPhonemeController: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BShkNonTransformController, BShkFloatController, BGShkPhonemeController: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 #pragma once
 
 #include <cstddef>

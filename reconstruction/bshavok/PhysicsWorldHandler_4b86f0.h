@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSPSysHavokUpdateModifier::ICollisionObjectHandler, PhysicsWorldHandler: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSPSysHavokUpdateModifier::ICollisionObjectHandler, PhysicsWorldHandler: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // PhysicsWorldHandler::unk08, PhysicsWorldHandler::unk10: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
@@ -10,14 +10,15 @@
 
 #include "gamebryo/nimain/NiPointer.h"
 
-namespace BSPSysHavokUpdateModifier
+class BSPSysHavokUpdateModifier
 {
+public:
     class ICollisionObjectHandler
     {
     public:
         virtual ~ICollisionObjectHandler() {}
     };
-}
+};
 
 class PhysicsWorldHandler : public BSPSysHavokUpdateModifier::ICollisionObjectHandler
 {

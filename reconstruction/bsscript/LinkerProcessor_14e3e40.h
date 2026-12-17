@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Part3ba870, Part3ba870::unk00: GUESS(low) STANDIN
-// BSScript::IObjectProcessor, BSScript::LinkerProcessor: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSScript::IObjectProcessor, BSScript::LinkerProcessor: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // LinkerProcessor::unk08, LinkerProcessor::unk28, LinkerProcessor::unk30, LinkerProcessor::unk48, LinkerProcessor::unk50, LinkerProcessor::unk68, LinkerProcessor::unk70: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

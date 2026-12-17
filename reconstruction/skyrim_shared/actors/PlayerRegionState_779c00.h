@@ -1,11 +1,11 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTEventSink, PlayerRegionState, BGSActorCellEvent: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSTEventSink, PlayerRegionState, BGSActorCellEvent: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // SingletonSlot21a36f0, Object58: GUESS(low) STANDIN
 // PlayerRegionState::unk08, PlayerRegionState::unk10, PlayerRegionState::unk28, PlayerRegionState::unk40, PlayerRegionState::unk58: GUESS(low); offsets from the image, purposes unknown
 // g_instance21a36f0: GUESS(low)
-// Object58::Function5eba40: GUESS(low); named after the address, signature as the call shows it
+// Object58::Function5eba40: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>

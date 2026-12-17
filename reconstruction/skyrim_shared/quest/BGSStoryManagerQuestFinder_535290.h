@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part535020, Part535020::unk00, Part534f60, Part534f60::unk00: GUESS(low) STANDIN
 // BGSStoryManagerTreeVisitor::unk08, BGSStoryManagerTreeVisitor::unk20, BGSStoryManagerQuestFinder::unk38, BGSStoryManagerQuestFinder::unk68, BGSStoryManagerQuestFinder::unk70, BGSStoryManagerQuestFinder::unk98, BGSStoryManagerQuestFinder::unkA0: GUESS(low); offsets from the image, purposes unknown
-// BGSStoryManagerTreeVisitor, BGSStoryManagerQuestFinder: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BGSStoryManagerTreeVisitor, BGSStoryManagerQuestFinder: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 #pragma once
 
 #include <cstddef>

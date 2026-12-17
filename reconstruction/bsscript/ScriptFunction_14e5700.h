@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HeapBlock, HeapBlock::ptr, Part14a3150, Part14a3150::unk00, Part14dd0d0, Part14dd0d0::unk00: GUESS(low) STANDIN
-// BSScript::IFunction, BSScript::Internal::ScriptFunction: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSScript::IFunction, BSScript::Internal::ScriptFunction: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // ScriptFunction::unk08, ScriptFunction::unk10, ScriptFunction::unk18, ScriptFunction::unk20, ScriptFunction::unk28, ScriptFunction::unk30, ScriptFunction::unk38, ScriptFunction::unk48, ScriptFunction::unk50, ScriptFunction::unk60, ScriptFunction::unk68, ScriptFunction::unk70, ScriptFunction::unk78: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

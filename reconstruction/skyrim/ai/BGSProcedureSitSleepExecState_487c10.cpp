@@ -10,9 +10,9 @@ BGSProcedureSitSleepExecState::~BGSProcedureSitSleepExecState()
 {
     unk08 = 0;
     unk20 = 1;
-    if (PooledState* held = unk10) {
+    if (PooledState45d070* held = unk10) {
         std::uint64_t kind = held->GetKind();
-        StatePool* pool = StatePools::Get45adc0()->Find45d070(kind);
+        StatePool45d070* pool = StatePools45d070::Get45adc0()->Find45d070(kind);
         if (pool) {
             pool->Give(held);
         }

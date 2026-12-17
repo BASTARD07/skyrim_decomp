@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Partbc5f70, Partbc5f70::unk00: GUESS(low) STANDIN
-// QueuedFile, BSResource::IEntryDB::PostFlushNotify, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BShkbHkxDB::QueuedHandles, BShkbHkxDB::DBTraits, BSResource::EntryDB: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// QueuedFile, BSResource::IEntryDB::PostFlushNotify, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BShkbHkxDB::QueuedHandles, BShkbHkxDB::DBTraits, BSResource::EntryDB: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BSQueuedResourceCollection::unk40, BSQueuedResourceCollection::unk58, BSQueuedResourceCollection::unk60, QueuedHandles::unk88, QueuedFile::unk08: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

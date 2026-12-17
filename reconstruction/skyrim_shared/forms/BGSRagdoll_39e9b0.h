@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part10d6a0, Part10d6a0::unk00, Part39e820, Part39e820::unk00, Part39e8b0, Part39e8b0::unk00, Part39e790, Part39e790::unk00: GUESS(low) STANDIN
-// TESForm, TESModel, BGSRagdoll: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// TESForm, TESModel, BGSRagdoll: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BGSRagdoll::unk28, BGSRagdoll::unk98, BGSRagdoll::unkB0, BGSRagdoll::unkB8, TESForm::unk08: GUESS(low); offsets from the image, purposes unknown
 // BGSRagdoll::unk100, BGSRagdoll::unk108, BGSRagdoll::unk138, BGSRagdoll::unk140, BGSRagdoll::unk178, BGSRagdoll::unk180: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
-// BGSRagdoll::Function39de90: GUESS(low); named after the address, signature as the call shows it
+// BGSRagdoll::Function39de90: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>

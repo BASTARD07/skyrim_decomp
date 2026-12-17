@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_global31dfd78, operator delete, FavoritesMenu::unk40, FavoritesMenu::unk58, IMenu::unk08: GUESS(low); offsets from the image, purposes unknown
-// IMenu, MenuEventHandler, FavoritesMenu: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// IMenu, MenuEventHandler, FavoritesMenu: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // Global31dfd78: GUESS(low) STANDIN
 // FavoritesMenu::unk38, FavoritesMenu::unk70: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
-// Global31dfd78::Function95f580, FavoritesMenu::Function92d7a0: GUESS(low); named after the address, signature as the call shows it
+// Global31dfd78::Function95f580, FavoritesMenu::Function92d7a0: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>
@@ -50,4 +50,4 @@ public:
     BSTArray<void*> unk58;  // 58
     std::uint8_t unk70[0x8];  // 70
 };
-static_assert(sizeof(FavoritesMenu) == 0x78, "the size the deleting destructor frees");
+static_assert(sizeof(FavoritesMenu) == 0x78, "the size the deleting destructor passes on its other path, to the global delete");

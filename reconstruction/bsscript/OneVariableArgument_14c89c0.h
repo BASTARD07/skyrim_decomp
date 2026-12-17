@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Part1491a00, Part1491a00::Clear, Part1491a00::unk00: GUESS(low) STANDIN
-// BSScript::IFunctionArguments, BSScript::Internal::OneVariableArgument: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSScript::IFunctionArguments, BSScript::Internal::OneVariableArgument: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // OneVariableArgument::unk08, OneVariableArgument::unk10: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

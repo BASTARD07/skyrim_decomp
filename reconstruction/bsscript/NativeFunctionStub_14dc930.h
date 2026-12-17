@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part14dd0d0, Part14dd0d0::unk00: GUESS(low) STANDIN
-// BSScript::IFunction, BSScript::Internal::NativeFunctionStub: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSScript::IFunction, BSScript::Internal::NativeFunctionStub: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // NativeFunctionStub::unk08, NativeFunctionStub::unk10, NativeFunctionStub::unk18, NativeFunctionStub::unk20, NativeFunctionStub::unk28, NativeFunctionStub::unk30, NativeFunctionStub::unk38, NativeFunctionStub::unk48: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

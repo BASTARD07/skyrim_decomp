@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Part10d6a0, Part10d6a0::unk00, Partce7b10, Partce7b10::unk00, Part125ad10, Part125ad10::unk00: GUESS(low) STANDIN
 // Download::unk08, Download::unk10, Download::unk18, Download::unk20, Download::unk40, Download::unk48, Download::unk58, Download::unk60, Download::unk70, Download::unk78: GUESS(low); offsets from the image, purposes unknown
-// BSPlatform::BSBNETFile::Download: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSPlatform::BSBNETFile::Download: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // Download: EXE_RTTI; the RTTI name is download, capitalised as the file name must be
-// Download::Function1292e50: GUESS(low); named after the address, signature as the call shows it
+// Download::Function1292e50: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>

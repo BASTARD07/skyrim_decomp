@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_count3338818, BhkCompressedMeshShape::unk08, BhkCompressedMeshShape::unk28: GUESS(low); offsets from the image, purposes unknown
-// bhkShapeCollection, BhkCompressedMeshShape: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// bhkShapeCollection, BhkCompressedMeshShape: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BhkCompressedMeshShape: EXE_RTTI; the RTTI name is bhkCompressedMeshShape, capitalised as the file name must be
-// BhkCompressedMeshShape::Function1082b90: GUESS(low); named after the address, signature as the call shows it
+// BhkCompressedMeshShape::Function1082b90: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>

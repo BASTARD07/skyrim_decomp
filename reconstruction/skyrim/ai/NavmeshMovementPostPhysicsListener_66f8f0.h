@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part6bd730, Part6bd730::Clear, Part6bd730::unk00, Part6bd730::count: GUESS(low) STANDIN
-// hkpWorldPostSimulationListener, NavmeshMovementPostPhysicsListener: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// hkpWorldPostSimulationListener, NavmeshMovementPostPhysicsListener: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // NavmeshMovementPostPhysicsListener::unk08, NavmeshMovementPostPhysicsListener::unk108: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

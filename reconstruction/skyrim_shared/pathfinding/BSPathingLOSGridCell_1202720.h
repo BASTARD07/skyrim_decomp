@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPathingLOSGridCell::unk08, BSPathingLOSGridCell::unk10, BSPathingLOSGridCell::unk28: GUESS(low); offsets from the image, purposes unknown
-// BSPathingLOSGridCell: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSPathingLOSGridCell: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 #pragma once
 
 #include <cstddef>

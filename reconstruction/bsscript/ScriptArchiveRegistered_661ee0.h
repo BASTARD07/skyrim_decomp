@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sharedec6230: GUESS(low) STANDIN
-// BSTEventSink, ScriptArchiveRegistered, BSResource::ArchiveRegisteredEvent: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSTEventSink, ScriptArchiveRegistered, BSResource::ArchiveRegisteredEvent: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // ScriptArchiveRegistered::unk08: GUESS(low); offsets from the image, purposes unknown
-// ScriptArchiveRegistered::Functionecf260: GUESS(low); named after the address, signature as the call shows it
+// ScriptArchiveRegistered::Functionecf260: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>

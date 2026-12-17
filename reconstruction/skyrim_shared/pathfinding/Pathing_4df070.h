@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Part4de820, Part4de820::unk00, Part4de970, Part4de970::unk00, SingletonSlot31df208, SingletonTraits31df208, SingletonBuffer31df208, SingletonSlot31eccb8: GUESS(low) STANDIN
-// BSPathing, BSPathingCellManager, BSTEventSink, MovementManager, Pathing, CellAttachDetachEvent: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// BSPathing, BSPathingCellManager, BSTEventSink, MovementManager, Pathing, CellAttachDetachEvent: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // MovementManager::unk00, Pathing::unk78, Pathing::unk80, Pathing::unkA0, Pathing::unkA8, BSPathing::unk08: GUESS(low); offsets from the image, purposes unknown
 // g_instance31eccb8, g_instance31df208: GUESS(low)
-// Pathing::Function11cba80: GUESS(low); named after the address, signature as the call shows it
+// Pathing::Function11cba80: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>

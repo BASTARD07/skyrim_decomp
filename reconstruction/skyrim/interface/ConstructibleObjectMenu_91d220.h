@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part293b10, Part293b10::unk00: GUESS(low) STANDIN
-// CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::ConstructibleObjectMenu: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::ConstructibleObjectMenu: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // operator delete, ConstructibleObjectMenu::unk08, ConstructibleObjectMenu::unk100, ConstructibleObjectMenu::unk118, ConstructibleObjectMenu::unk120, ConstructibleObjectMenu::unk128: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
@@ -46,5 +46,5 @@ namespace CraftingSubMenus
         Part293b10 unk120;  // 120
         std::uint8_t unk128[0x38];  // 128
     };
-    static_assert(sizeof(ConstructibleObjectMenu) == 0x160, "the size the deleting destructor frees");
+    static_assert(sizeof(ConstructibleObjectMenu) == 0x160, "the size the deleting destructor passes on its other path, to the global delete");
 }

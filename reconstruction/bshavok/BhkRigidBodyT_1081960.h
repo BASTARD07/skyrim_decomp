@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_count33377f0, operator delete, BhkRigidBodyT::unk08: GUESS(low); offsets from the image, purposes unknown
-// bhkRigidBody, BhkRigidBodyT: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// bhkRigidBody, BhkRigidBodyT: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BhkRigidBodyT: EXE_RTTI; the RTTI name is bhkRigidBodyT, capitalised as the file name must be
-// BhkRigidBodyT::Function105a760: GUESS(low); named after the address, signature as the call shows it
+// BhkRigidBodyT::Function105a760: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>
@@ -30,4 +30,4 @@ public:
 
     std::uint8_t unk08[0x58];  // 08
 };
-static_assert(sizeof(BhkRigidBodyT) == 0x60, "the size the deleting destructor frees");
+static_assert(sizeof(BhkRigidBodyT) == 0x60, "the size the deleting destructor passes on its other path, to the global delete");

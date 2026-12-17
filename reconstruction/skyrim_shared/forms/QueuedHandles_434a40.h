@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part434ae0, Part434ae0::Clear, Part434ae0::unk00, Part434ae0::count: GUESS(low) STANDIN
-// QueuedFile, BSResource::IEntryDB::PostFlushNotify, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSFaceGenDB::TRI::QueuedHandles, BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
+// QueuedFile, BSResource::IEntryDB::PostFlushNotify, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSFaceGenDB::TRI::QueuedHandles, BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BSQueuedResourceCollection::unk40, BSQueuedResourceCollection::unk58, QueuedFile::unk08: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 

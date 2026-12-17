@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part1123d50, Part1123d50::unk00: GUESS(low) STANDIN
 // operator delete, hkAabbTree::unk08, hkAabbTree::unk20, hkAabbTree::unk28: GUESS(low); offsets from the image, purposes unknown
-// hkAabbTree, hkAabbTreeData::hkAabbTreeAabb: EXE_RTTI; class names as the image's type descriptors give them; bases that show nothing here may be left out
-// hkAabbTree::Function1134eb0: GUESS(low); named after the address, signature as the call shows it
+// hkAabbTree, hkAabbTreeData::hkAabbTreeAabb: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
+// hkAabbTree::Function1134eb0: GUESS(low); named after the address; which class owns it and its signature are guesses
 #pragma once
 
 #include <cstddef>
