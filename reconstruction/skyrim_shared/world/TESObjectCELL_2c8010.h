@@ -2,9 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESFullName, BaseFormComponent, cellFlags, cellGameFlags, ExtraDataList, TESObjectCELL::SaveGame, TESObjectCELL::GetOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSSaveGameBuffer, BGSSaveGameBuffer::SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSSaveGameBuffer::SaveForm: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
-// BGSSaveFormBuffer, unk1B, SeenData, SeenData::SaveGame, Function639b90: GUESS(low) STANDIN
+// BGSSaveGameBuffer, BGSSaveGameBuffer::SaveDataEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSSaveGameBuffer::SaveForm: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSSaveFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// BGSSaveFormBuffer::SaveDataEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// BGSSaveFormBuffer::SaveForm: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// unk1B, SeenData, SeenData::SaveGame, Function639b90: GUESS(low) STANDIN
 // TESFullName::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -27,7 +30,8 @@ public:
 };
 static_assert(sizeof(TESFullName) == 0x10, "layout");
 
-// Only the members the change-flag reads and the save calls touch.
+// Only the members the change-flag reads and the save calls touch; the base class's two save
+// methods are folded into this partial view.
 #pragma pack(push, 1)
 class BGSSaveFormBuffer
 {

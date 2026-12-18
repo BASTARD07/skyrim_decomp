@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; executable RTTI; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESForm, TESObjectREFR, NiRefObject, BSHandleRefObject: EXE_RTTI
-// NiPointer, NiPointer::~NiPointer, DecRefCount, DeleteThis, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCELL::Function2ca1a0, TESObjectCELL::Function2ca230, LookupRefByHandle17ebe0, RefHandle, NiRefObject::useCount, NiRefObject::unk0C, unk08, unk10, unk18, first, second: GUESS(low)
+// NiPointer, DecRefCount, DeleteThis, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::Function2ca1a0, TESObjectCELL::Function2ca230, LookupRefByHandle17ebe0, RefHandle, useCount, HandleReference, first, second, unk00, unk08, unk0C, unk30, pointee: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -58,7 +58,6 @@ class NiPointer
 {
 public:
     NiPointer() : pointee(nullptr) {}
-    explicit NiPointer(T* a_init) : pointee(a_init) {}
     ~NiPointer()
     {
         if (pointee) {
@@ -73,13 +72,13 @@ public:
 
 using RefHandle = std::uint32_t;
 
-// Guess: resolves a reference handle to the counted pointer that receives it.
-bool LookupRefByHandle17ebe0(const RefHandle& a_handle, NiPointer<TESObjectREFR>& a_out);
+// Guess: resolves a reference handle to a counted pointer to the reference.
+bool LookupRefByHandle17ebe0(const RefHandle& handle, NiPointer<TESObjectREFR>& out);
 
 // Guess: resolves a handle on construction and holds the counted pointer it gives.
 struct HandleReference
 {
-    explicit HandleReference(const RefHandle& a_handle) { LookupRefByHandle17ebe0(a_handle, reference); }
+    explicit HandleReference(const RefHandle& handle) { LookupRefByHandle17ebe0(handle, reference); }
 
     NiPointer<TESObjectREFR> reference;
 };
@@ -87,8 +86,6 @@ struct HandleReference
 class TESObjectCELL
 {
 public:
-    // Resolves the handle and hands the reference (null when the handle is stale) to the pointer
-    // form of the same operation; the counted pointer drops again at the end.
-    void Function2ca1a0(const RefHandle& a_handle, bool a_first, bool a_second);
-    void Function2ca230(TESObjectREFR* a_reference, bool a_first, bool a_second);
+    void Function2ca1a0(const RefHandle& handle, bool first, bool second);
+    void Function2ca230(TESObjectREFR* reference, bool first, bool second);
 };
