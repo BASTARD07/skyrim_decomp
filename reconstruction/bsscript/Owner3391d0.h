@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image, 2013 map and existing tree declarations).
+// Source exposure: mixed (pinned image listing and existing tree declarations).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // Code origin: original declarations for the Script condition callbacks and their console bindings. Stamped as a twin of matched 0x3340e0 (bsscript/Script_3340e0): source copied, names replaced by placeholders.

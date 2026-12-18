@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries; CrashLogger PDB names; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from pinned-image container patterns. Adapted bodies: none. Stamped as a twin of matched 0x4ebbf0 (leaves/EhBSTArraySmartDtor): source copied, names replaced by placeholders.
 // EhBSTArraySmartDtor: GUESS(low) STANDIN; original owner is unknown
 #pragma once

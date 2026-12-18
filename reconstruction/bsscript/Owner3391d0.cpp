@@ -1,7 +1,6 @@
-// Source exposure: mixed (pinned image, 2013 map, CommonLibSSE-NG@b93280e, AddressLibraryDatabase@0379cb6, CrashLogger PDB 59818@2026.10.24 and existing tree declarations).
+// Source exposure: mixed (pinned image listing, CommonLibSSE-NG@b93280e and existing tree declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction using the condition callback signature. Stamped as a twin of matched 0x3340e0 (bsscript/Script_3340e0): source copied, names replaced by placeholders.
-// Name override: CrashLogger has no name for this callback. Its console message in the pinned image names the condition GetIsUsedItemType, and the 2013 map orders the Script callbacks GetIsUsedItem, GetIsUsedItemType, GetIsRef and GetFactionRank like the callbacks at 0x334010, 0x3340e0, 0x334180 (CrashLogger: GetIsReference) and 0x334210.
 // Adapted bodies: none.
 // a_thisObj, a_param1, a_result: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // type, factory: GUESS(low)

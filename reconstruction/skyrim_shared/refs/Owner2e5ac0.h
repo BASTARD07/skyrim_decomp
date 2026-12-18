@@ -5,9 +5,8 @@
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
 // Because it includes TESObjectREFR.h, whose powerof3-derived names are GPL-3.0, this header is GPL-3.0-or-later. Every class other than TESObjectREFR is a minimal stand-in that declares only the members and virtual slots the compared code needs, so the layouts of the stand-ins are not claimed to match the game.
-// HasQuestObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function2e5ac0, Owner2e5ac0: GUESS(low) STANDIN
-// GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, GetBaseObject, GetContainer, Get3D2, Owner2e5ac0, GetSaveParentCell, GetDistanceBetweenSquared, SameWorldspace, Owner2e5ac0::GetContainer, GetReferenceName, GetTeleportData, GetWorldSpace, Owner2e5ac0::GetInventoryChanges, GetAllowPromoteToPersistent, ForwardExtraList, QueryExtraList, Function2ebcb0, Function2f5930, Function3002f0, Function300310, As, Function2e3c40, Function1e64c0, Function2e4920, Function2e49f0, Function2e4a30, Function2e4a60, Function2e4a90, Function2e4ae0, Function2e49c0, Function2e4800: GUESS(low) STANDIN
+// GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, GetBaseObject, GetContainer, Get3D2, Owner2e5ac0, GetSaveParentCell, GetDistanceBetweenSquared, SameWorldspace, GetContainer, GetReferenceName, GetTeleportData, GetWorldSpace, GetInventoryChanges, GetAllowPromoteToPersistent, ForwardExtraList, QueryExtraList, Function2ebcb0, Function2f5930, Function3002f0, Function300310, As, Function2e3c40, Function1e64c0, Function2e4920, Function2e49f0, Function2e4a30, Function2e4a60, Function2e4a90, Function2e4ae0, Function2e49c0, Function2e4800: GUESS(low) STANDIN
 #pragma once
 #include "TESObjectREFR.h"
 #include <limits>
