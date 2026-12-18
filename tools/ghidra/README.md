@@ -129,8 +129,11 @@ every one of them, one `--created <file>` each, so the method text counts all cr
 The candidates are `.pdata` begins, DIR64 relocation targets and, as byte heuristics, code on a
 16-byte boundary right after an int3 or right after a function that ends on that boundary. Ghidra's
 own body rules decide each extent. A function so created is an analysis result, not a proven
-boundary. A new function can expose the next one, so repeat the three commands until the candidate
-list stops shrinking. A chained `.pdata` entry is never a candidate (it continues another function),
+boundary. A new function can expose the next one, so repeat the three commands until a
+`CreateFunctions.java` pass creates nothing (no `created` line in its result file). Neither the build's
+exit code 0 nor a candidate count that holds is the end: on the pinned build the table passes
+`--max-unexplained` after the second pass, and the fifth pass still creates one function while the
+count stays at three. A chained `.pdata` entry is never a candidate (it continues another function),
 and neither byte heuristic takes a start that looks like a switch table.
 
 `--write-scope data/scope.json` writes only when the reconciliation passes. Add
