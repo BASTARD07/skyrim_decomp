@@ -870436,6 +870436,84 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0xa014e0.json",
       "report": "reports/sse-steam-1-7-104/0xa014e0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x6460a0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 6578336,
+      "size": 4,
+      "status": "matched",
+      "name": "Function6460a0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x6460a0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x6460a0.json",
+      "report": "reports/sse-steam-1-7-104/0x6460a0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xb33970",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 11745648,
+      "size": 4,
+      "status": "matched",
+      "name": "Functionb33970",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0xb33970; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xb33970.json",
+      "report": "reports/sse-steam-1-7-104/0xb33970.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xb76ee0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 12021472,
+      "size": 4,
+      "status": "matched",
+      "name": "Functionb76ee0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0xb76ee0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xb76ee0.json",
+      "report": "reports/sse-steam-1-7-104/0xb76ee0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xb78390",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 12026768,
+      "size": 4,
+      "status": "matched",
+      "name": "Functionb78390",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0xb78390; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xb78390.json",
+      "report": "reports/sse-steam-1-7-104/0xb78390.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xc363a0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 12805024,
+      "size": 4,
+      "status": "matched",
+      "name": "Functionc363a0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0xc363a0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xc363a0.json",
+      "report": "reports/sse-steam-1-7-104/0xc363a0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xc65770",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 12998512,
+      "size": 4,
+      "status": "matched",
+      "name": "Functionc65770",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0xc65770; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xc65770.json",
+      "report": "reports/sse-steam-1-7-104/0xc65770.json"
     }
   ],
   "milestones": [
@@ -870478,7 +870556,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-18T13:50:46Z",
+  "updated_at": "2026-12-18T14:06:36Z",
   "work_items": [
     {
       "id": "pin-target",
