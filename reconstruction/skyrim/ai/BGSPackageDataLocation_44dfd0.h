@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSPackageDataLocation, IPackageData, IAITarget, PackageLocation, BGSPackageDataLocation::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot is 06 of RE/I/IPackageData.h, reached through the IPackageData base at 0x08 as the RTTI shows
+// BGSPackageDataLocation, IPackageData, IAITarget, PackageLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot is 06 of RE/I/IPackageData.h, reached through the IPackageData base at 0x08 as the RTTI shows
 // PackageLocation::SetLocReference: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit skyrim/ai/PackageLocation_4a36b0.h uses the same name
 // PackageLocation::Function4a3480, PackageLocation::Function4a3630: GUESS(low); the merged units skyrim/ai/PackageLocation_4a3480.h and skyrim/ai/PackageLocation_4a3630.h use the same names
-// BGSPackageDataLocation::Unk06, BGSPackageDataLocation::unk10, IPackageData::Unk06, IPackageData::Unk01 to IPackageData::Unk05, PackageLocation::Function4a3490, kLocationType0A, kResetValue, a_unused, a_index, a_handle, a_value, a_refr: GUESS(low); the slot has no parameters in RE/I/IPackageData.h, the ones here follow the compared code
+// BGSPackageDataLocation::Unk06, BGSPackageDataLocation::unk10, BGSPackageDataLocation::location, IPackageData::Unk06, IPackageData::Unk01 to IPackageData::Unk05, PackageLocation::Function4a3490, kLocationType0A, kResetValue, a_unused, a_index, a_handle, a_value, a_refr: GUESS(low); the slot has no parameters in RE/I/IPackageData.h, the ones here follow the compared code
 // RefPtr17ebe0: STANDIN GUESS(low); a local name for the shared smart pointer
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the size is declared
 // TESForm::unk08: GUESS(low)
