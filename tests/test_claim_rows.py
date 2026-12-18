@@ -54,8 +54,10 @@ class OnDemandSelectionTests(unittest.TestCase):
         self.assertEqual(set(second), set(table))
 
     def test_earlier_rows_stay_until_recorded_or_no_longer_valid(self):
+        # 0x2400 is recorded and 0x2300 is no longer supported here, so both go. 0x9999 is not in this host's
+        # table at all: another operator's table published it, so it stays.
         got, refused = offers.select_on_demand(self.TABLE, {0x2400}, [], retained=[0x2000, 0x2400, 0x2300, 0x9999])
-        self.assertEqual((got, refused), ([0x2000], {}))
+        self.assertEqual((got, refused), ([0x2000, 0x9999], {}))
 
     def test_on_demand_refuses_outside_text_but_allows_unreferenced_claims(self):
         table = {0x2000: dict(row(), outside_text=True), 0x2100: dict(row(), unreferenced=True)}

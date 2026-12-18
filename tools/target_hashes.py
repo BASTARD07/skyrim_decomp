@@ -328,7 +328,7 @@ def main(argv=None):
             if stale.resolve() not in kept:
                 stale.unlink()
         report.update(shards=shards, function_count=len(rows))
-        a.out.write_text(json.dumps(report, indent=2) + '\n')
+        a.out.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')  # LF on Windows too
         print(json.dumps(dict(hashes=len(rows), unsupported=len(unsupported),
                               normalization_version=VERSION, acceptance='not-evaluated')))
     except (ValueError, OSError, KeyError, Reject, ImportError) as exc:

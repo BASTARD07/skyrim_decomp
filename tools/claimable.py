@@ -72,7 +72,10 @@ def write_sharded(root, path, data, key, size):
         written.append(rel)
     index = {k: v for k, v in data.items() if k != key}
     index['parts'] = parts
-    target.write_text(json.dumps(index, indent=2 if ordered else 1, sort_keys=not ordered) + '\n')
+    # Compact and LF on every platform: the index of the offered list carries every open claim's scope,
+    # which pretty-printed passed the 1 MiB tracked-file cap (1.11 MB on 2026-12-18), and the target-hash
+    # manifest pins the index's exact bytes, so a CRLF write on Windows would not match the committed file.
+    target.write_bytes((json.dumps(index, separators=(',', ':'), sort_keys=not ordered) + '\n').encode())
     return written
 
 

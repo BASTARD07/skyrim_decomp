@@ -303,6 +303,16 @@ class WindowPolicyTests(Fixture):
         with self.assertRaises(ValueError):
             claimable.sharded_json(self.repo, claimable.OFFERED, 'functions')
 
+    def test_offered_rows_stay_when_this_hosts_table_lacks_them(self):
+        # Another operator's table, built after a missed-function pass, published 0x300 and 0x500; this host's
+        # table only has 0x200. A refill here keeps every row, and the published sizes stand in for the table's.
+        table = {0x200: meta(0x200, 20)[1]}
+        classes, added, _left = target_hash_offers.plan_window(
+            self.repo, table, self.data, {0x100: {}}, set(), set(), 0, 5)
+        self.assertEqual(added, {})
+        self.assertTrue({0x200, 0x300, 0x500} <= set(classes))
+        self.assertEqual(target_hash_offers.published_sizes(self.repo)[0x300], 150)
+
     def test_an_unclaimed_reserved_row_is_withdrawn_but_a_claimed_one_stays(self):
         table = {0x200: meta(0x200, 20)[1], 0x300: meta(0x300, 150)[1], 0x500: meta(0x500, 300)[1]}
         classes, _added, _left = target_hash_offers.plan_window(
