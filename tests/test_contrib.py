@@ -59,6 +59,8 @@ class FakeGitHub:
         return 'gh' if self.can_create else None
 
     def api(self, path):
+        if path.startswith(f'repos/{self.repo}/pulls?'):
+            return []
         assert path == f'repos/{self.repo}'
         return {'permissions': {'push': False}}
 
@@ -1164,7 +1166,7 @@ class SubmitTests(Base):
                     '.github/PULL_REQUEST_TEMPLATE/function.md'):
             (self.repo / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / rel, self.repo / rel)
-        self.git('init', '-q')
+        self.git('init', '-q', '-b', 'contrib/synthetic')
         self.git('config', 'user.name', 'Synthetic Contributor')
         self.git('config', 'user.email', 'contributor@example.invalid')
         self.git('remote', 'add', 'fork', 'https://github.com/contributor/skyrim-research.git')
@@ -1787,12 +1789,15 @@ class SubmitPreflightTests(SubmitTests):
             return self.runner(cmd, **kw)
 
         ctx = self.ctx(repo=self.repo, github=gh, runner=runner)
-        with unittest.mock.patch.object(gh, 'api', return_value={'permissions': {'push': True}}), \
-                contextlib.redirect_stdout(io.StringIO()):
+        def api(path):
+            return {'permissions': {'push': True}} if path == f'repos/{gh.repo}' else FakeGitHub.api(gh, path)
+
+        with unittest.mock.patch.object(gh, 'api', side_effect=api), contextlib.redirect_stdout(io.StringIO()):
             code = contrib.main(['--json', 'submit', '--base', 'HEAD'], ctx=ctx)
         self.assertEqual(code, contrib.OK)
         ref = 'HEAD:refs/heads/contrib/toy'
-        self.assertEqual(commands[:2], [['git', 'push', '--dry-run', 'origin', ref], ['git', 'push', 'origin', ref]])
+        pushed = self.git('rev-parse', 'HEAD').strip() + ':refs/heads/contrib/toy'
+        self.assertEqual(commands[:2], [['git', 'push', '--dry-run', 'origin', ref], ['git', 'push', 'origin', pushed]])
         self.assertEqual(commands[2][commands[2].index('--head') + 1], 'contrib/toy')
 
     def test_upstream_permission_cannot_select_a_fork_via_origin_pushurl(self):
@@ -1893,7 +1898,7 @@ class SubmitPreflightTests(SubmitTests):
     def test_manual_browser_link_names_fork_owner_and_encoded_branch(self):
         self.git('switch', '-q', '-c', 'contrib/test')
         def runner(cmd, **kw):
-            if cmd[:2] == ['git', 'push'] or cmd[:2] == ['git', 'commit']:
+            if cmd[:2] == ['git', 'push']:
                 return subprocess.CompletedProcess(cmd, 0, '', '')
             return self.runner(cmd, **kw)
         ctx = self.ctx(repo=self.repo, github=FakeGitHub(can_create=False), runner=runner,

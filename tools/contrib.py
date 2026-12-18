@@ -12,7 +12,7 @@ compare locally and open a pull request. Python 3.11+ standard library only; Lin
     ./sr compare            # compile with the pinned MSVC and run the comparator
     ./sr bind               # resolve bindings for the most recent compiled candidate
     ./sr preflight          # shared deterministic intake checks, before or after compare
-    ./sr submit [--dry-run] # checks, commit, push, pull request
+    ./sr submit [--dry-run] # feature branch only; check, commit, push, open or update a pull request
     ./sr feedback          # review feedback and failing checks on your open PRs
     ./sr release 0x<rva>    # give a claim back
     ./sr intake --base REF  # contributor-scope checks of a diff (CI, maintainers)
@@ -4106,8 +4106,7 @@ def submit_remote(ctx, fork):
             raise Stop(NETWORK, 'upstream push permission probe did not complete; retry submit') from None
         if probe.returncode:
             return fork, False
-    if git(ctx, 'symbolic-ref', '--quiet', '--short', 'HEAD', check=False) in ('', 'main'):
-        raise Stop(USAGE, 'switch to a contribution branch before submitting to origin/main')
+    submit_branch(ctx)  # The internal override never enables direct pushes to upstream's default branch.
     return 'origin', True
 
 
@@ -4117,12 +4116,13 @@ GITHUB_REMOTE = re.compile(r'(?:https://github\.com/|git@github\.com:|ssh://git@
 
 def submit_preflight(ctx, push, internal=False):
     blockers, actions = [], []
-    owner = None
+    owner = head_repo = None
     if push:
         url = git(ctx, 'remote', 'get-url', '--push', push, check=False)
         match = GITHUB_REMOTE.fullmatch(url)
         if match:
             owner = match.group(1)
+            head_repo = '/'.join(match.groups())
         else:
             blockers.append('fork push remote must name a GitHub repository')
     else:
@@ -4137,6 +4137,7 @@ def submit_preflight(ctx, push, internal=False):
         actions.append('gh auth login (recommended for claims, API quota and automatic PR creation); '
                        'or configure Git push credentials and use the browser PR link')
     return dict(fork_remote=None if internal else push, fork_owner=None if internal else owner,
+                head_repo=head_repo,
                 push_remote=push, internal=internal, authenticated=authenticated, git_push_auth='not-checked',
                 blockers=blockers, actions=actions)
 
@@ -4173,6 +4174,7 @@ def select_tasks(ctx, args):
     changes with --all-dirty; one task when nothing is named, as before."""
     names = getattr(args, 'task', None) or []
     names = [names] if isinstance(names, str) else list(names)
+    names.extend(getattr(args, 'named_tasks', ()))
     if getattr(args, 'all_dirty', False):
         if names:
             raise Stop(USAGE, 'name tasks or pass --all-dirty, not both')
@@ -4232,9 +4234,19 @@ def submit_task_blockers(ctx, tdir, task):
     return blockers, summary
 
 
+def submit_branch(ctx, allow_default=False):
+    ref = git(ctx, 'symbolic-ref', '--quiet', 'HEAD', check=False)
+    default = ref.casefold() in ('refs/heads/main', 'refs/heads/master')
+    if not ref.startswith('refs/heads/') or (default and not allow_default):
+        raise Stop(USAGE, 'submit requires a feature branch; main, master and detached HEAD are not submission branches',
+                   'create a feature branch with git switch -c contrib/<topic> and retry')
+    return ref.removeprefix('refs/heads/')
+
+
 def cmd_submit(ctx, args):
+    branch = submit_branch(ctx, getattr(args, 'internal_allow_default_branch', False))
     if getattr(args, 'notes_only', False):
-        return submit_notes(ctx, args)
+        return submit_notes(ctx, args, branch)
     picked = select_tasks(ctx, args)
     tdir, task = picked[0]
     blockers, warnings = [], []
@@ -4289,7 +4301,9 @@ def cmd_submit(ctx, args):
     body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin)
     names = ', '.join(r['name'] for r in summary['functions'])
     title = f'Reconstruct {names} ({", ".join(r["rva"] for r in summary["functions"])})'
-    (tdir / 'pr-body.md').write_text(body)
+    if len(title) > 256:
+        title = f'Reconstruct {len(summary["functions"])} functions starting at {summary["functions"][0]["rva"]}'
+    (tdir / 'pr-body.md').write_text(submission_body(body), encoding='utf-8')
     for w in warnings:
         ctx.say(f'warning: {w}')
     for b in blockers:
@@ -4312,13 +4326,13 @@ def cmd_submit(ctx, args):
         ctx.say(f'Hint: this PR has {count} function(s). Bigger is welcome: 50 to 200 per PR, one PR per family. '
                 "Don't do it all in one go: split a family into batches of 10-15 and give each to a subagent "
                 '(recipe in docs/contributor-card.md), then submit them together with `--all-dirty`.')
-    return publish_submission(ctx, data, push, files, picked)
+    return publish_submission(ctx, data, push, files, picked, branch, args)
 
 
-def submit_notes(ctx, args):
+def submit_notes(ctx, args, branch):
     from contrib_publication import auxiliary
 
-    if args.task or args.all_dirty:
+    if args.task or getattr(args, 'named_tasks', ()) or args.all_dirty:
         raise Stop(USAGE, '--notes-only takes no tasks')
     unit = pending_notes(ctx)
     up, push = upstream_remote(ctx)
@@ -4336,30 +4350,166 @@ def submit_notes(ctx, args):
     title = 'Share contributor near-miss drafts and notes'
     body_file = ctx.private / 'notes-pr-body.md'
     body_file.parent.mkdir(parents=True, exist_ok=True)
-    body_file.write_text('Contributor drafts and notes for future attempts.\n\n## Files\n\n'
-                         + ''.join(f'- `{name}`\n' for _, name in files), encoding='utf-8')
+    body = 'Contributor drafts and notes for future attempts.\n\n## Files\n\n'
+    body_file.write_text(submission_body(body + ''.join(f'- `{name}`\n' for _, name in files)), encoding='utf-8')
     return publish_submission(ctx, dict(title=title, body_file=str(body_file), files=unit,
                                         blockers=blockers, dry_run=args.dry_run, base=base,
-                                        preflight=preflight, commit_message=title), push, files, [])
+                                        preflight=preflight, commit_message=title), push, files, [], branch, args)
 
 
-def publish_submission(ctx, data, push, files, picked):
+def submission_body(text):
+    """Only sr owns the generated block. Keep the checklist and author notes outside it."""
+    generated, separator, manual = text.partition('\n## Checklist')
+    digest = hashlib.sha256(generated.encode()).hexdigest()
+    return f'<!-- sr:begin {digest} -->\n{generated}\n<!-- sr:end -->\n{separator}{manual}'
+
+
+def updated_body(ctx, previous, draft):
+    """Keep edits outside the generated block, including claims, code fences and checked boxes."""
+    previous = previous.replace('\r\n', '\n')
+    replacement = draft.split('<!-- sr:end -->', 1)[0] + '<!-- sr:end -->'
+    managed = re.compile(r'^<!-- sr:begin ([a-f0-9]{64}) -->\n(.*?)\n<!-- sr:end -->$', re.M | re.S)
+    matches = list(managed.finditer(previous))
+    if '<!-- sr:' in previous:
+        if len(matches) != 1 or previous.count('<!-- sr:') != 2:
+            raise Stop(USAGE, 'ambiguous generated PR section; check the description manually')
+        section = matches[0]
+        if hashlib.sha256(section[2].encode()).hexdigest() != section[1]:
+            raise Stop(USAGE, 'generated PR section was edited manually; reconcile it before submitting')
+    else:
+        # Legacy function template: allow the table, revision and JSON to differ, but never guess
+        # where a hand-edited description ends. The provenance and surrounding prose must still agree.
+        template = (ctx.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').read_text(encoding='utf-8')
+        marker = '\n## Provenance and assistance'
+        layout = template.partition(marker)[0]
+        fields = re.split(r'{{(?:functions_table|tool_revision|report_json)}}', layout)
+        if len(fields) != 4 or marker not in draft:
+            raise Stop(USAGE, 'cannot identify the generated PR section; check the description manually')
+        start, middle, code, end = map(re.escape, fields)
+        provenance = marker + replacement.split(marker, 1)[1].removesuffix('\n<!-- sr:end -->')
+        legacy = (r'^' + start + r'\| `0x[0-9a-fA-F]+` \| [^\n]+(?:\n\| `0x[0-9a-fA-F]+` \| [^\n]+)*'
+                  + middle + r'(?:[a-f0-9]{12,40}|unknown)' + code + r'([^\x60]+)' + end + re.escape(provenance) + '$')
+        matches = list(re.finditer(legacy, previous, re.M))
+        if len(matches) != 1:
+            raise Stop(USAGE, 'unrecognized or edited PR description; reconcile the generated section manually')
+        section = matches[0]
+        json.loads(section[1])
+    row = re.compile(r'^\|\s*`(0x[0-9a-fA-F]+)`\s*\|', re.M)
+    if set(row.findall(section[0])) - set(row.findall(replacement)):
+        raise Stop(USAGE, 'this update omits functions already in the PR; repeat --task for every unit on this branch')
+    return previous[:section.start()] + replacement + previous[section.end():]
+
+
+def submit_again(ctx, args):
+    words = [flag for flag in ('--json', '--redact') if getattr(args, flag[2:], False)] + ['submit']
+    words.extend(args.task)
+    for name in args.named_tasks:
+        words.extend(['--task', name])
+    for key in ('all_dirty', 'notes_only', 'ack_collision', 'internal_allow_default_branch', 'base', 'drafted_by'):
+        value = getattr(args, key)
+        if value:
+            words.append('--' + key.replace('_', '-'))
+            if isinstance(value, str):
+                words.append(value)
+    rendered = shlex.join(words) if not ctx.windows else ' '.join(
+        word if re.fullmatch(r'[-./\w:=]+', word) else "'" + word.replace("'", "''") + "'" for word in words)
+    return f'{ctx.cli} {rendered}'
+
+
+def open_submission(ctx, branch, head_repo):
+    """Only update the authenticated author's exact open head in this project, targeting main."""
+    gh = ctx.github()
+    query = urllib.parse.urlencode({'state': 'open', 'head': f'{head_repo.split("/")[0]}:{branch}', 'per_page': 2})
+    try:
+        rows = gh.api(f'repos/{gh.repo}/pulls?{query}')
+        if rows == []:
+            return None
+        if not isinstance(rows, list) or len(rows) != 1:
+            raise Stop(USAGE, 'ambiguous open pull request for this branch; inspect it before submitting')
+        pr = rows[0]
+        head, base = pr['head'], pr['base']
+        author, login = pr['user']['login'], gh.api('user')['login']
+        if not (pr['state'] == 'open' and type(pr['number']) is int and pr['number'] > 0
+                and isinstance(pr['title'], str) and isinstance(pr['body'], str)
+                and head['ref'] == branch and repo_slug.same_repo(head['repo']['full_name'], head_repo)
+                and base['ref'] == 'main' and repo_slug.same_repo(base['repo']['full_name'], gh.repo)
+                and login and author.casefold() == login.casefold()):
+            raise Stop(USAGE, 'open pull request author, head or base differs; use a separate feature branch')
+    except (Offline, OSError, ValueError, TypeError, AttributeError, KeyError, subprocess.TimeoutExpired):
+        raise Stop(NETWORK, 'could not verify the open pull request; check GitHub access and retry') from None
+    return pr
+
+
+# GitHub moves a pull request's head a moment after it accepts the push; until then the PR still
+# reports the commit it had before. The recheck waits for that, briefly, and for nothing else.
+HEAD_SETTLE_ATTEMPTS = 5
+HEAD_SETTLE_SECONDS = 2
+
+
+def settled_submission(ctx, branch, head_repo, before, pushed):
+    """The open PR read again after the push; None when it cannot be read. While it still reports
+    the pre-push head `before`, read it again; any other state is returned at once for the caller to judge."""
+    for attempt in range(HEAD_SETTLE_ATTEMPTS):
+        try:
+            current = open_submission(ctx, branch, head_repo)
+        except Stop:
+            return None
+        sha = current and current['head'].get('sha')
+        if not current or sha == pushed or sha != before or attempt == HEAD_SETTLE_ATTEMPTS - 1:
+            return current
+        time.sleep(HEAD_SETTLE_SECONDS)
+
+
+def committed_submission(ctx, base, unit, picked):
+    """Reuse a clean, already committed feature branch only if the selected tasks account for it."""
+    from contrib_publication import auxiliary
+
+    if not picked or git(ctx, 'status', '--porcelain', '--untracked-files=all', '--', *unit):
+        return None  # The normal path stages the selected changes and makes a commit.
+    if base == 'HEAD':
+        raise Stop(USAGE, 'already committed tasks need a valid PR base; fetch it or specify --base')
+    if git(ctx, 'status', '--porcelain', '--untracked-files=all'):
+        raise Stop(USAGE, 'already committed tasks need a clean working tree')
+    head = git(ctx, 'rev-parse', 'HEAD')
+    rows = changed_files(ctx, base, head)
+    changed = {path for status, path in rows if status in ('A', 'M')}
+    if any(changed.isdisjoint(task['contrib']['unit']) for _, task in picked):
+        raise Stop(USAGE, 'each selected task must have committed changes relative to the PR base')
+    if any(path not in unit and not auxiliary(path) for _, path in rows):
+        raise Stop(USAGE, 'unrelated committed changes; repeat --task for every unit on this branch')
+    return head
+
+
+def publish_submission(ctx, data, push, files, picked, branch, args):
     title, body_file = data['title'], data['body_file']
     unit, base, blockers, preflight = (data[k] for k in ('files', 'base', 'blockers', 'preflight'))
     internal = preflight['internal']
-    branch = git(ctx, 'rev-parse', '--abbrev-ref', 'HEAD') if internal else None
-    refspec = f'HEAD:refs/heads/{branch}' if internal else 'HEAD'
+    refspec = f'HEAD:refs/heads/{branch}'
+    head = branch if internal else f"{preflight['fork_owner']}:{branch}"
+    repo = ctx.github().repo
+    committed = None if blockers else committed_submission(ctx, base, unit, picked)
+    pr = None
+    if not blockers and preflight['authenticated']:
+        pr = open_submission(ctx, branch, preflight['head_repo'])
+    action = ['edit', str(pr['number'])] if pr else ['create', '--head', head]
+    data['pr_action'] = action[0]
+    if pr:
+        data['pr_number'] = pr['number']
+        merged = updated_body(ctx, pr['body'], Path(body_file).read_text(encoding='utf-8'))
+        ctx.say(f"PR #{pr['number']}: replace the title and generated section; keep surrounding notes and checklist.")
     if data['dry_run']:
         plan = [f'git push --dry-run {push or "<your fork remote>"} {refspec}']
-        if unit:
+        if committed:
+            plan.append(f'{ctx.cli} preflight --staged --base {base}')
+        elif unit:
             plan += [f'git add {" ".join(unit)}', f'{ctx.cli} preflight --staged --base {base}',
                      f'git commit -m "{title}" -- {" ".join(unit)}']
         plan += [f'git push {push or "<your fork remote>"} {refspec}',
-                 f'gh pr create --repo {ctx.github().repo} --title "{title}" --body-file {body_file}']
+                 f'gh pr {" ".join(action)} --repo {repo} --title "{title}" --body-file {"-" if pr else body_file}']
         for p in plan:
             ctx.say(f'would run: {p}')
         return (OK if not blockers else FAILED), dict(data, plan=plan), \
-            ('fix the blockers listed' if blockers else f'{ctx.cli} submit' + ('' if picked else ' --notes-only'))
+            ('fix the blockers listed' if blockers else submit_again(ctx, args))
     if blockers:
         raise Stop(FAILED, f'{len(blockers)} blocker(s); nothing committed or pushed', 'fix the blockers listed', **data)
     other = [n for n in git(ctx, 'diff', '--cached', '--name-only').splitlines() if n and n not in unit]
@@ -4378,7 +4528,9 @@ def publish_submission(ctx, data, push, files, picked):
         raise Stop(NETWORK, f'{destination} push authentication/permission preflight failed; nothing committed',
                    f'configure Git push credentials for the {destination}, then rerun submit', **data)
     preflight['git_push_auth'] = 'passed'
-    if unit:
+    if submit_branch(ctx, allow_default=not internal) != branch:
+        raise Stop(USAGE, 'branch changed during submission; retry from the original feature branch')
+    if unit and not committed:
         git(ctx, 'add', '--', *unit)
     # Validate the immutable index that will be committed, without requiring project acceptance.
     index_tree = git(ctx, 'write-tree')
@@ -4386,25 +4538,47 @@ def publish_submission(ctx, data, push, files, picked):
     if staged_problems:
         raise Stop(FAILED, 'staged submission preflight failed', 'fix the listed findings',
                    blockers=staged_problems)
-    if unit:
+    if submit_branch(ctx, allow_default=not internal) != branch:
+        raise Stop(USAGE, 'branch changed during submission; check the staged files and retry')
+    if committed:
+        if (git(ctx, 'rev-parse', 'HEAD') != committed or index_tree != git(ctx, 'rev-parse', 'HEAD^{tree}')
+                or git(ctx, 'status', '--porcelain', '--untracked-files=all')):
+            raise Stop(USAGE, 'committed submission changed during preflight; check the branch and retry')
+    elif unit:
         git(ctx, 'commit', '-m', data['commit_message'], '--', *unit)
     if not push:
         raise Stop(USAGE, 'no fork remote to push to', 'fork the repository on GitHub, then '
                    f'git remote add fork https://github.com/<you>/{UPSTREAM.split("/")[-1]}.git and run submit again', **data)
-    branch = branch or git(ctx, 'rev-parse', '--abbrev-ref', 'HEAD')
-    git(ctx, 'push', push, refspec if internal else branch)
+    # A path-limited commit can pick up worktree edits after write-tree. Push only the
+    # commit whose tree passed preflight, even if HEAD moves while Git starts the push.
+    pushed = git(ctx, 'rev-parse', 'HEAD')
+    if (submit_branch(ctx, allow_default=not internal) != branch
+            or git(ctx, 'rev-parse', pushed + '^{tree}') != index_tree):
+        raise Stop(USAGE, 'branch or committed tree changed after preflight; inspect the commit before retrying')
+    git(ctx, 'push', push, f'{pushed}:refs/heads/{branch}')
     for tdir_i, task_i in picked:
         task_i['contrib']['submitted'] = branch
         (tdir_i / 'task.json').write_text(json.dumps(task_i, indent=2) + '\n')
-    head = branch if internal else f"{preflight['fork_owner']}:{branch}"
     gh = ctx.github().gh()
     if gh:
-        proc = ctx.run([gh, 'pr', 'create', '--repo', ctx.github().repo, '--head', head,
-                        '--title', title, '--body-file', body_file], capture_output=True, text=True)
+        command = [gh, 'pr', *action, '--repo', repo, '--title', title, '--body-file']
+        if pr:
+            current = settled_submission(ctx, branch, preflight['head_repo'], pr['head'].get('sha'), pushed)
+            if (not current or current['head'].get('sha') != pushed
+                    or any(current[k] != pr[k] for k in ('number', 'title', 'body'))
+                    or current['user']['login'] != pr['user']['login']):
+                raise Stop(NETWORK, f"branch pushed, but PR #{pr['number']} changed or could not be verified",
+                           'check the PR head and description before retrying', **data)
+            proc = ctx.run(command + ['-'], capture_output=True, input=merged.encode('utf-8'))
+        else:
+            proc = ctx.run(command + [body_file], capture_output=True, text=True)
         if proc.returncode == 0:
-            url = proc.stdout.strip().splitlines()[-1]
+            url = f"https://github.com/{repo}/pull/{pr['number']}" if pr else proc.stdout.strip().splitlines()[-1]
             ctx.say(f'pull request: {url}')
-            return OK, dict(data, pull_request=url), 'wait for the project to confirm; watch the pull request'
+            return OK, dict(data, pull_request=url), 'check feedback at the next work boundary'
+    if pr:
+        raise Stop(NETWORK, f"branch pushed, but updating PR #{pr['number']} failed",
+                   'check the existing PR and retry its title and body update', **data)
     head = urllib.parse.quote(head, safe=':')
     link = f'https://github.com/{ctx.github().repo}/compare/main...{head}?expand=1'
     ctx.say(f'open this link and paste {body_file} as the description: {link}')
@@ -4726,8 +4900,11 @@ def parser():
     s.add_argument('--attempts', type=int, default=0, help='attempt count for the template when there is no task')
     s.add_argument('--slug', help='short file-name slug (default: the function name)')
     s.add_argument('--force', action='store_true', help='replace an existing note')
-    s = sub.add_parser('submit')
+    s = sub.add_parser('submit', allow_abbrev=False)
     s.add_argument('task', nargs='*', help='one or more task names; several make one pull request')
+    s.add_argument('--task', dest='named_tasks', metavar='TASK', action='append', default=[],
+                   help='repeat for every task in the PR; updates replace the title and generated section')
+    s.add_argument('--internal-allow-default-branch', action='store_true', help=argparse.SUPPRESS)
     s.add_argument('--all-dirty', action='store_true',
                    help='every unsubmitted task whose unit has uncommitted changes, in one pull request')
     s.add_argument('--notes-only', action='store_true', help='submit drafts, give-ups or lessons without a matched unit')
