@@ -5,6 +5,7 @@
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/Objects/TESSoulGem.cpp:43
 // Owner270d70::~Owner270d70: SIBLING(fo4-private@1b765c70, author-permission)
 // Owner270d70: GUESS(low) STANDIN
+// ClearData: GUESS(low) STANDIN
 #pragma once
 #include "TESSoulGem_28eda0.h"
 

@@ -1,4 +1,5 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing; the memset name is from the CrashLogger PDB. Adapted bodies: none. Stamped as a twin of matched 0xaaaa30 (bshavok/hkLifoAllocator_aaaa30): source copied, names replaced by placeholders.
 // 0xeb0100 Ownereb0100::Functioneb0100
 // CI hash: 0xeb0100 ?Functioneb0100@Ownereb0100@@SAXPEAXHI@Z

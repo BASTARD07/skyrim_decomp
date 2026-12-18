@@ -6,6 +6,7 @@
 #include "Ownere14d80.h"
 bool Ownere14d80::Functione14d80()
 {
+    // RULE-EXCEPTION: R4, the image passes a pointer 0x18 bytes before this; no owning class layout is evidenced.
     Functione14e50(field08, reinterpret_cast<std::uint8_t*>(this) - 0x18);
     return true;
 }

@@ -7,5 +7,6 @@
 
 float Owner527430::Function527430() const
 {
+    // RULE-EXCEPTION: R4, the image reads a float 0x28 bytes before this; no owning class layout is evidenced.
     return *reinterpret_cast<const float*>(reinterpret_cast<const std::uint8_t*>(this) - 0x28);
 }

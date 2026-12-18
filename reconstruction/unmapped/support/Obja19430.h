@@ -13,6 +13,7 @@ class Refa19430
 public:
     ~Refa19430();
 
+    // Releases one reference to the wrapped object.
     void Release()
     {
         // the atomic decrement the release needs; the old count 1 was the last reference
@@ -74,7 +75,7 @@ public:
 class Resulta19430
 {
 public:
-    // Builds an empty result holding error code 1.
+    // Builds an empty result with a null object pointer.
     Resulta19430() :
         ref(nullptr)
     {}
