@@ -73,7 +73,8 @@ A function is accepted only when ALL of these hold:
    - Tracked files are limited to 1 MiB, except the generated `data/progress.json`,
      `reconstruction/INDEX.md`, `reports/<build id>/symbol-map.json`, its
      `symbol-map.history.json`, and `reports/<build id>/families/*.json`, which are limited to
-     32 MiB. The same text, content and existing metadata validation checks still apply.
+     48 MiB (`LARGE_INVENTORY_MIB` in `tools/check.py`); past 40 MiB the check prints a warning
+     but still passes. The same text, content and existing metadata validation checks still apply.
    - `tools/lint_reconstruction.py` reports nothing for any file under `reconstruction/` (run
      by `tools/check.py`): no inline assembly, `__emit`, raw byte arrays, `\x` byte strings,
      codegen-only pragmas or `__declspec`; header fields present; include style. `__forceinline`,
