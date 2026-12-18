@@ -3,9 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL::GetRegionList: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESRegionList, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::cellFlags, TESObjectCELL::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: GUESS(low); the memory manager singleton guard, instance, init and allocation callees, named by address, as in the shared audio/BGSMusicTrack_326df0.h
 // g_threadMarker_tls_0x768: GUESS(low); the per-thread marker of the shared sky/Sun_41ad30.h, at offset 0x768 of the thread block
-// TESObjectCELL::cellFlags, unk042, unk044, extraList, Function16f540, Function16e3f0, RegionList2550a0, Function2550a0: GUESS(low) STANDIN
+// unk042, unk044, Function16f540, Function16e3f0, RegionList2550a0, Function2550a0: GUESS(low) STANDIN
+// ThreadMarkerGuard: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -50,6 +52,7 @@ class RegionList2550a0 : public TESRegionList
 public:
     explicit RegionList2550a0(bool a_flag);
 
+    // New region lists come from the game's memory manager rather than the C++ heap.
     static void* operator new(std::size_t size)
     {
         if (MemMgrGuard_369ac98 != 2u) {

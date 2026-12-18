@@ -34,11 +34,11 @@ public:
                 // lock protocol: the cleared owner is published before the count is released.
                 _mm_mfence();
                 // the last holder releases the count atomically, as the engine lock does
-                _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 0, 1);
+                _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 0, 1);  // volatile: the interlocked intrinsics take a volatile long pointer
             }
             else {
                 // a nested holder drops one level of the recursive count atomically
-                _InterlockedDecrement(reinterpret_cast<volatile long*>(&lockCount));
+                _InterlockedDecrement(reinterpret_cast<volatile long*>(&lockCount));  // volatile: the interlocked intrinsics take a volatile long pointer
             }
         }
     }

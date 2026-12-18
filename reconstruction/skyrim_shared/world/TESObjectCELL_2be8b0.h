@@ -4,7 +4,8 @@
 // NiRefObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code touches
 // TESObjectCELL::IsOnLockList2be800: GUESS(low); the name of the matched unit TESObjectCELL_2be800
 // Function2be8b0, unk00, ReferenceList90, unk90, Function2cec80, Function4daf00, Finder4daf00, g_finder31df208, LookupVisitor, cell, member, found, result, visitorPtr: GUESS(low) STANDIN
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
@@ -26,6 +27,7 @@ class NiPointer
 public:
     NiPointer() : _ptr(nullptr) {}
 
+    // Releasing the pointer drops the object's count and deletes it at zero.
     ~NiPointer()
     {
         T* old = _ptr;

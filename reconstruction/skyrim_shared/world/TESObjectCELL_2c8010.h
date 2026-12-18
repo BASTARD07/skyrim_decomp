@@ -4,7 +4,8 @@
 // TESForm, TESFullName, BaseFormComponent, cellFlags, cellGameFlags, ExtraDataList, TESObjectCELL::SaveGame, TESObjectCELL::GetOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveGameBuffer, BGSSaveGameBuffer::SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveGameBuffer::SaveForm: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
-// BGSSaveFormBuffer, unk1B, TESFullName::CopyComponent, SeenData, SeenData::SaveGame, Function639b90: GUESS(low) STANDIN
+// BGSSaveFormBuffer, unk1B, SeenData, SeenData::SaveGame, Function639b90: GUESS(low) STANDIN
+// TESFullName::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>

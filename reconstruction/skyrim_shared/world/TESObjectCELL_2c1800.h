@@ -5,6 +5,8 @@
 // BSSpinLock::Lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared noexcept, the spin loop never lets an exception escape
 // g_threadMarker_tls_0x768: GUESS(low); the per-thread marker of the shared sky/Sun_41ad30.h, at offset 0x768 of the thread block
 // TESObjectCELL::Function2c1800, ReferenceList90, refList90, Function2ce1f0, CellRefVisitor, member, visitorPtr, unk00, unk00ReferenceList, unkA0: GUESS(low) STANDIN
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ThreadMarkerGuard: GUESS(low)
 #pragma once
 
 #include <cstdint>

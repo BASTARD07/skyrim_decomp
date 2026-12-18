@@ -1,9 +1,11 @@
 // Source exposure: mixed (shared engine declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// bhkWorld, ExtraDataList, NiAVObject, LOADED_CELL_DATA, cellFlags, extraList, loadedData, GetbhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Names derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
+// bhkWorld, ExtraDataList, NiAVObject, LOADED_CELL_DATA, cellFlags, extraList, loadedData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetCellMopp, CellMopp, CellMopp::sub_14039B740, BGSAcousticSpaceListener, BGSAcousticSpaceListener::Entries_Clear, NiAVObject::MarkCollisionObjectsSyncOnUpdateRecursive, TESObjectCELL::sub_140267520, TESObjectCELL::UnloadCellMopp, TESObjectCELL::sub_140271BE0: CRASHLOGGER_PDB(59818@2026.10.24)
-// gExteriorbhkWorld, listener, unk18, unkC701, unk08, Unk08, unk118, ShapeGroup, unk10, unk124: GUESS(low)
+// gExteriorbhkWorld, listener, GetbhkWorld, unkC701, unk08, Unk08, unk118, ShapeGroup, unk10, unk124: GUESS(low)
+// BGSAcousticSpaceListener::unk18: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 #pragma once
 
 #include <cstddef>
@@ -47,7 +49,7 @@ public:
 class ExtraDataList
 {
 public:
-    // GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); callee at 0x16f140.
+    // GetbhkWorld: GUESS(low); callee at 0x16f140.
     bhkWorld* GetbhkWorld() const;
     // GetCellMopp: CRASHLOGGER_PDB(59818@2026.10.24); callee at 0x16f330.
     CellMopp* GetCellMopp() const;

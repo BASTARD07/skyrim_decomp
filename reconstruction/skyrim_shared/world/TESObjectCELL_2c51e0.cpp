@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the method shape and the
-// trailing-value name follow momusdigital/fnv_decomp (read for shape and names only).
+// GetInteriorOffset name follow momusdigital/fnv_decomp (read for shape and names only).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2c51e0 TESObjectCELL::FindInFileFast

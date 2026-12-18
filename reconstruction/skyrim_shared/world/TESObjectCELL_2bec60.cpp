@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "TESObjectCELL_2bec60.h"
 
-// Returns the cell's region list; exterior cells have none, and interior cells get one built
+// Returns the cell's region list; interior cells have none, and an exterior cell gets one built
 // through the memory manager when the caller asks for it.
 TESRegionList* TESObjectCELL::GetRegionList(bool a_create)
 {

@@ -1,13 +1,14 @@
 // Source exposure: mixed (community declarations; sibling source; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the method shape and the
-// trailing-value name follow momusdigital/fnv_decomp (read for shape and names only).
+// GetInteriorOffset name follow momusdigital/fnv_decomp (read for shape and names only).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL, TESObjectCELL::FindInFileFast, TESForm, TESFile, TESWorldSpace, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL, TESObjectCELL::FindInFileFast, TESForm, TESFile, TESWorldSpace, FormType, cellData, worldSpace, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::FindInFileFast: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESFile::GetLastParent, TESFile::GetInteriorOffsetForCell: CRASHLOGGER_PDB(59818@2026.10.24); merged leaves TESFile_1ce8b0 and TESFile_1cb6a0
 // TESFile::Seek, TESFile::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RVAs 0x1cd860, 0x1cd7d0
-// FindInFileFast shape, trailingValue: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESFile::IsRecordFileLoaded, currentFormID, TESWorldSpace::Function30cb50, GetInteriorOffset, cellData, CellData2c51e0, kInteriorFlag, worldSpace, a_mod: GUESS(low)
+// FindInFileFast shape: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// GetInteriorOffset: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESFile::IsRecordFileLoaded, currentFormID, TESWorldSpace::Function30cb50, trailingValue, CellData2c51e0, kInteriorFlag: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -150,7 +151,7 @@ public:
         kInteriorFlag = 1 << 0
     };
 
-    // GetInteriorOffset: GUESS(low); the trailing value of the cell's data record, guarded by the
+    // GetInteriorOffset: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the trailing value of the cell's data record, guarded by the
     // interior flag and the record pointer.
     std::uint32_t GetInteriorOffset() const
     {

@@ -5,7 +5,7 @@
 // TESRace::SetEditorId: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, _data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the constructor, destructor and operator= are declared here and live out of line in the image
 // TESRace::formEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRace::SetEditorId, unk00: GUESS(low)
+// unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -23,6 +23,7 @@ public:
     const char* _data;
 };
 
+// Two fixed strings are equal when they share one data entry.
 inline bool operator==(const BSFixedString& a_lhs, const BSFixedString& a_rhs)
 {
     return a_lhs._data == a_rhs._data;
