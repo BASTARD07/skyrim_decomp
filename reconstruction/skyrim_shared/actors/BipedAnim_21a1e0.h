@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BipedAnim, BipedAnim::objects, BipedAnim::actorRef, BIPOBJECT, BIPOBJECT::weaponManager, kBipedSlotCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); objects at 0x10 and actorRef at 0x2770 as in RE/B/BipedAnim.h, weaponManager at 0x60 of a 0x78-byte slot
+// BipedAnim, BipedAnim::objects, BipedAnim::actorRef, BIPOBJECT, BIPOBJECT::weaponManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); objects at 0x10 and actorRef at 0x2770 as in RE/B/BipedAnim.h, weaponManager at 0x60 of a 0x78-byte slot
+// kBipedSlotCount: GUESS(low); the merged unit skyrim_shared/actors/BipedAnim_217d30.h uses the same name for the 42 slots
 // BipedAnim::Function21a1e0, BipedAnim::Function21e080, BipedAnim::unk00, BipedAnim::unk13C0, BipedAnim::unk2774, BIPOBJECT::unk00, BIPOBJECT::unk68, a_slot, a_actor: GUESS(low)
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the size is declared
 // TESForm::unk08: GUESS(low)

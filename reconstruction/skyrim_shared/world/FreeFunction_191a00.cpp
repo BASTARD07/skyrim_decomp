@@ -16,7 +16,7 @@ TESWorldSpace* Function191a00(const ObjectRefHandle& a_handle)
         if (!cell) {
             cell = refr->GetSaveParentCell();
         }
-        if (cell && !(cell->cellFlags & TESObjectCELL::Flag::kInterior)) {
+        if (cell && !(cell->cellFlags & TESObjectCELL::Flag::kIsInteriorCell)) {
             worldSpace = cell->worldSpace;
         }
     }

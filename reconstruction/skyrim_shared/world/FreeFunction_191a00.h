@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR::GetSaveParentCell, TESObjectREFR::parentCell, TESObjectCELL, TESObjectCELL::cellFlags, TESObjectCELL::worldSpace, TESObjectCELL::Flag::kInterior, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetSaveParentCell is slot 97 (the CrashLogger vtable names the slot at 0x4B8 the same), worldSpace at 0x128 as RE/T/TESObjectCELL.h gives it for this runtime
+// TESObjectREFR::GetSaveParentCell, TESObjectREFR::parentCell, TESObjectCELL, TESObjectCELL::cellFlags, TESObjectCELL::worldSpace, TESObjectCELL::Flag::kIsInteriorCell, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetSaveParentCell is slot 97 (the CrashLogger vtable names the slot at 0x4B8 the same), worldSpace at 0x128 as RE/T/TESObjectCELL.h gives it for this runtime
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot96, TESObjectREFR::unk30, TESObjectCELL::unk00, TESObjectCELL::unk42, Function191a00, a_handle: GUESS(low)
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the size is declared
 // TESForm::unk08: GUESS(low)
@@ -197,7 +197,7 @@ public:
     {
         enum : std::uint16_t
         {
-            kInterior = 1 << 0
+            kIsInteriorCell = 1 << 0
         };
     };
 

@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SoulTrapEffect, SoulTrapEffect::Finish, ActiveEffect, ActiveEffect::caster, ActiveEffect::target, MagicTarget, MagicTarget::GetOwnerActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Finish is slot 15 of RE/S/SoulTrapEffect.h, caster at 0x34 and target at 0x50 as in RE/A/ActiveEffect.h; the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h uses the same GetOwnerActor name
+// SoulTrapEffect, SoulTrapEffect::Finish, ActiveEffect, ActiveEffect::caster, ActiveEffect::target, MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Finish is slot 15 of RE/S/SoulTrapEffect.h, caster at 0x34 and target at 0x50 as in RE/A/ActiveEffect.h
+// MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h uses the same name
 // ActiveEffect::Slot00 to ActiveEffect::Slot14, ActiveEffect::unk08, ActiveEffect::unk38, Actor::Function6d95d0, a_target: GUESS(low)
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the size is declared
 // TESForm::unk08: GUESS(low)
