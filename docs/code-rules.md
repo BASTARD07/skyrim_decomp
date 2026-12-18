@@ -157,8 +157,11 @@ which over-reports for functions that never touch the flagged declaration.
   permitted sibling decompilations (`SIBLING`, never evidence about this image). Symbol files of
   sibling builds corroborate names and show original object files; what they give is in
   `data/name-corroboration.json` and `data/symbol-names.json`, and their status and limits are in
-  `findings/sibling-symbol-files.md`. A unit cannot carry a name from them until the maintainer
-  records the decision and its label.
+  `findings/sibling-symbol-files.md`. The maintainer permits units to take names from them
+  (`docs/authorizations.md`, Notes; widened for some of them on 2026-11-22): such a name carries
+  `SYMBOLS(<source-id>)`, as AGENTS.md "Keep private inputs private" lists. Names from meh321's
+  Address Library database are also permitted, cited as "used with the author's permission as
+  reported by the maintainer" (`docs/authorizations.md`, 2026-11-12).
 - **Line information.** Not established: no finding records whether the image embeds source
   line numbers. It does not matter for the process, because every edit is recompiled and
   compared; treat a layout change in a unit as [checked] all the same.
