@@ -3551,7 +3551,7 @@ def retry_under_alternatives(ctx, root, tdir, task, recipe, results, exe, target
         return notes
     try:
         frames = alts.EhFrames.from_bytes(Path(exe).read_bytes()) if any(
-            a['requires'] == 'target-no-eh-frame' for a in alts.alternatives(root, recipe)) else None
+            a['requires'] in alts.REQUIRES for a in alts.alternatives(root, recipe)) else None
     except (OSError, ValueError, Reject):
         frames = None
     for alt in alts.alternatives(root, recipe):

@@ -33,6 +33,8 @@ import time
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
+# The checkout whose committed CrashLogger names map names statically linked EH handlers.
+CRASHLOGGER_ROOT = REPO
 
 
 def class_dirname(cls):
@@ -44,6 +46,7 @@ def class_dirname(cls):
 
 sys.path.insert(0, str(REPO / 'tools'))
 sys.path.insert(0, str(HERE))
+import crashlogger_pdb  # noqa: E402
 from pecoff import (EH_HANDLERS, EH_LAYOUTS, FUNCINFO_MAGIC, TYPE_DESCRIPTOR_NAME, UNW_FLAG_CHAININFO,  # noqa: E402
                     UNW_FLAG_EHANDLER, UNW_FLAG_UHANDLER, CoffObject, PeImage, Reject, eh_size, unwind_header)
 import community_ids  # noqa: E402
@@ -341,6 +344,12 @@ def handler_name(img, handler_rva, addrlib, communities):
             return img.imports[slot][1]
     named = getattr(img, 'handler_names', {}).get(handler_rva)
     if named:
+        return named
+    # Statically linked CRT handlers (__GSHandlerCheck, __GSHandlerCheck_EH) have no import; the
+    # committed CrashLogger PDB names map (docs/authorizations.md) names them. A wrong name costs
+    # nothing: the comparator binds the handler by RVA and checks its data layout.
+    named = crashlogger_pdb.committed_name(CRASHLOGGER_ROOT, handler_rva)
+    if named in EH_HANDLERS:
         return named
     for c in communities:
         for n in c.names(addrlib['by_rva'].get(handler_rva, [])):

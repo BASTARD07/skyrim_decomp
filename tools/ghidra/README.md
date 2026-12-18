@@ -195,8 +195,9 @@ functions with class material 11.5 s (9.3 s Ghidra); `refresh --tasks` for them 
 `unsupported` when any of these hold (each is a contract v2 refusal, `docs/comparator-contract.md`,
 or something the exporter cannot give the map): `unwind-version`, `unsupported-unwind` (a chain
 combined with a handler), `unsupported-eh-handler` (a handler outside the contract's list, such as
-`__CxxFrameHandler4`), `eh-handler-unidentified` (no import thunk, configured name or community
-name names the handler RVA; add it to `eh_handler_names` in the private config, `{"0x<rva>": "<name>"}`),
+`__CxxFrameHandler4`), `eh-handler-unidentified` (no import thunk, configured name, committed CrashLogger
+PDB name (`reconstruction/generated/crashlogger_pdb/names/`, which names the statically linked `/GS` handlers) or
+community name names the handler RVA; add it to `eh_handler_names` in the private config, `{"0x<rva>": "<name>"}`),
 `eh-funcinfo-unsupported`, `eh-funclet-without-pdata`, `eh-code-outside-function-and-funclets`,
 `multiple-pdata` (a `.pdata` entry in the range that is neither chained to the function nor one of its
 funclets), `pdata-not-at-entry`, `split-body` (analysis body or a chained entry outside the

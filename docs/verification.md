@@ -754,8 +754,11 @@ and outcome criteria. Update `updated_at` when the data changes. Git history is 
 
 A failed compare is retried under the alternative flag sets `data/recipe-alternatives.json` lists for the unit's
 recipe (`tools/recipe_alternatives.py`; `./sr compare` and `tools/verifier/attempt`, `--no-retry` skips it). Each
-alternative is a recipe file of its own, the base recipe's flags with the declared change (today `-noeh`: no `/EHsc`),
-tried in order for a function the pinned image's unwind data gives no exception handler. A pass prints
+alternative is a recipe file of its own, the base recipe's flags with the declared change, tried in order for the
+functions its condition selects: `-noeh` (no `/EHsc`) for a function the pinned image's unwind data gives no exception
+handler, and `-gs` (`/GS` instead of `/GS-`) for one whose handler the committed CrashLogger PDB names map names a `/GS`
+handler (`__GSHandlerCheck`, `__GSHandlerCheck_EH`, `__GSHandlerCheck_SEH`), i.e. one that checks a security cookie.
+The name only picks which functions are retried; the comparator binds the handler by RVA and checks its data. A pass prints
 `MATCH (under <flags>)` and the `Recipe:` line to add. The retry is advisory and never a match: the verdict under the
 unit's recipe stands. The unit is accepted under the other flags only when its own `Recipe:` line names the alternative
 recipe, because the CI hash job and the second host compile with the recipe the unit names and the target-hash manifest

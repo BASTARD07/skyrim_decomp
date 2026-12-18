@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
@@ -153,6 +154,56 @@ class ExportV2Tests(unittest.TestCase):
         unit = fx.chain_unit()
         fact, *_ = self.facts(unit, fx.CHAIN_FUNCTION, computed_jumps=1, computed_targets=3)
         self.assertIn('jump-table', fact['reasons'])
+
+    def test_static_gs_handler_is_named_by_the_committed_crashlogger_map(self):
+        unit = fx.seh_unit('__GSHandlerCheck_SEH', fx.dwords(0x61))
+        image = unit.link(fx.image_externals())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'image.bin'
+            path.write_bytes(image)
+            img = ep.ImageFacts(path)
+            img.handler_names = {}
+            rva = fx.section_rva(unit, fx.SEH_FUNCTION)
+            size = len(fx.SEH_CODE)
+            names = Path(tmp) / 'reconstruction/generated/crashlogger_pdb/names'
+            names.mkdir(parents=True)
+            with mock.patch.object(ep, 'CRASHLOGGER_ROOT', Path(tmp)):
+                fact = ep.classify(img, ADDRLIB, [], rva, gmeta(rva, size), [])
+                self.assertIn('eh-handler-unidentified', fact['reasons'])
+                (names / '00.tsv').write_text('# CRASHLOGGER_PDB(59818@2026.10.24)\n0x%x\tFID_conflict:__GSHandlerCheck_SEH\n'
+                                              % fx.HANDLER_THUNKS['__GSHandlerCheck_SEH'])
+                ep.crashlogger_pdb._COMMITTED.clear()
+                fact = ep.classify(img, ADDRLIB, [], rva, gmeta(rva, size), [])
+            ep.crashlogger_pdb._COMMITTED.clear()
+        self.assertEqual(fact['reasons'], [])
+        self.assertEqual(fact['eh']['handlers'], {'__GSHandlerCheck_SEH': hex(fx.HANDLER_THUNKS['__GSHandlerCheck_SEH'])})
+        self.assertEqual(self.comparator_with_exporter_map(unit, fx.SEH_FUNCTION, fact, image)['result'], 'pass')
+
+    def test_committed_name_must_be_a_handler_and_a_configured_name_comes_first(self):
+        unit = fx.seh_unit('__GSHandlerCheck_SEH', fx.dwords(0x61))
+        image = unit.link(fx.image_externals())
+        handler = fx.HANDLER_THUNKS['__GSHandlerCheck_SEH']
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'image.bin'
+            path.write_bytes(image)
+            img = ep.ImageFacts(path)
+            rva = fx.section_rva(unit, fx.SEH_FUNCTION)
+            size = len(fx.SEH_CODE)
+            names = Path(tmp) / 'reconstruction/generated/crashlogger_pdb/names'
+            names.mkdir(parents=True)
+            (names / '00.tsv').write_text('# CRASHLOGGER_PDB(59818@2026.10.24)\n0x%x\tFID_conflict:memcpy\n' % handler)
+            ep.crashlogger_pdb._COMMITTED.clear()
+            try:
+                with mock.patch.object(ep, 'CRASHLOGGER_ROOT', Path(tmp)):
+                    img.handler_names = {}
+                    unnamed = ep.classify(img, ADDRLIB, [], rva, gmeta(rva, size), [])
+                    img.handler_names = {handler: '__GSHandlerCheck_SEH'}
+                    configured = ep.classify(img, ADDRLIB, [], rva, gmeta(rva, size), [])
+            finally:
+                ep.crashlogger_pdb._COMMITTED.clear()
+        self.assertIn('eh-handler-unidentified', unnamed['reasons'])  # a name that is no EH handler is not taken
+        self.assertEqual(configured['reasons'], [])
+        self.assertEqual(configured['eh']['handlers'], {'__GSHandlerCheck_SEH': hex(handler)})
 
     def test_cxx_catch_emits_handler_caught_type_and_funclets(self):
         unit = fx.catch_unit()
