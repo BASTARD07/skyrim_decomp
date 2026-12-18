@@ -201,14 +201,19 @@ name names the handler RVA; add it to `eh_handler_names` in the private config, 
 `multiple-pdata` (a `.pdata` entry in the range that is neither chained to the function nor one of its
 funclets), `pdata-not-at-entry`, `split-body` (analysis body or a chained entry outside the
 function's contiguous range and funclets), `addr64` (a DIR64 base relocation patches the range),
-`jump-table` (two or more recovered switch targets but no table after the code), `thunk`,
+`jump-table` (two or more recovered switch targets, not counting the import slots of tail jumps
+through them, but no table after the code and no table the function references inside its range;
+when the analysis reports fewer computed jumps or targets than there are import tail jumps or
+slots, nothing is taken out), `thunk`,
 `import-thunk`, `unresolvable-reference` (a reference into the middle of another function, or
 outside the image), `not-a-function`.
 
 Exception handlers, chained unwind and switch tables are not reasons by themselves. The size runs
 to the last chained `.pdata` entry and then over the switch tables after the code (a dword table
-of image-relative entries into the function, and a byte index table when the function references
-the byte after it). The handler data is walked with the comparator's own layouts
+of image-relative entries into the function after int3 or one-nop alignment, and a byte index
+table when the function references the byte after it). When no table follows the code (as when the
+last `.pdata` entry already covers the tables), the size stays and a table counts when the function
+has a read or data reference to it at a 4-byte aligned address inside the range. The handler data is walked with the comparator's own layouts
 (`tools/pecoff.py`: `unwind_header`, `EH_HANDLERS`, `EH_LAYOUTS`) on the image: the handler and each
 caught type are listed as references (`eh-handler` with the handler's name, `eh-type` with the
 `??_R0...@8` TypeDescriptor symbol read from the image) and so reach the task's `symbols.json`;

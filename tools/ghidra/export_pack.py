@@ -249,6 +249,16 @@ def is_padding(blob):
     return all(b == 0xCC for b in blob)
 
 
+# The fill MSVC puts between a switch's code and its 4-byte aligned table: int3, or one nop of the
+# gap's width. Measured with 19.16: `66 90` before a table in a leaf function. `90` and `0f 1f 00` are
+# the one-instruction nops of the other two widths, assumed by analogy, not measured.
+TABLE_ALIGN_NOPS = {b'\x90', b'\x66\x90', b'\x0f\x1f\x00'}
+
+
+def is_table_alignment(blob):
+    return is_padding(blob) or blob in TABLE_ALIGN_NOPS
+
+
 def function_extent(img, rva, end):
     """(end, chained entries, split): the range grows over chained entries that follow it with
     only int3 padding between; a chained entry elsewhere means a split function (unsupported)."""
@@ -273,13 +283,13 @@ def switch_tables(img, rva, code_end, referenced):
     """End of the switch tables MSVC places after the code in the function's section, or code_end.
 
     A dword table is a run of two or more image-relative entries into [rva, code_end), starting at
-    the next 4-byte boundary after int3 padding. A byte index table follows it when the function
+    the next 4-byte boundary after int3 or nop alignment. A byte index table follows it when the function
     references the byte after the dword table (`referenced`: data targets the analysis saw); its
     length is not encoded anywhere, so it runs to int3 padding or the next .pdata entry.
     """
     limit = next_boundary(img, code_end)
     start = (code_end + 3) & ~3
-    if start + 8 > limit or not is_padding(img.read(code_end, start - code_end)):
+    if start + 8 > limit or not is_table_alignment(img.read(code_end, start - code_end)):
         return code_end, 0
     pos, entries = start, 0
     while pos + 4 <= limit and rva <= struct.unpack('<I', img.read(pos, 4))[0] < code_end:
@@ -291,6 +301,31 @@ def switch_tables(img, rva, code_end, referenced):
         while pos < limit and img.read(pos, 1)[0] < entries:
             pos += 1
     return pos, entries
+
+
+def tables_in_range(img, rva, end, referenced):
+    """Entries of switch tables that already lie inside the compared range [rva, end).
+
+    MSVC places a switch's tables after the code in the function's section; when the last .pdata
+    entry (often a chained one) also covers them, the range from .pdata already holds them and
+    `switch_tables` finds nothing after it. A table here is a run of two or more image-relative
+    entries into [rva, end) at a 4-byte aligned address the function references (`referenced`: the
+    DATA and READ targets the analysis saw). A byte index table after it needs nothing more: it is inside the
+    range and compared as bytes. Returns the number of dword entries found; a reference into a table
+    already counted (its base and base+4, say) does not count that table again.
+    """
+    total, counted_to = 0, rva
+    for t in sorted(x for x in referenced if rva <= x < end and not x & 3):
+        if t < counted_to:
+            continue
+        pos, entries = t, 0
+        while pos + 4 <= end and rva <= struct.unpack('<I', img.read(pos, 4))[0] < end:
+            pos += 4
+            entries += 1
+        if entries >= 2:
+            total += entries
+            counted_to = pos
+    return total
 
 
 def handler_name(img, handler_rva, addrlib, communities):
@@ -767,7 +802,10 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
                 cautions.append('code, not int3 padding, follows the analysis body: an unaligned compiler '
                                 'thunk (adjustor, EH helper) or a wrong size')
     # A switch's tables follow the code inside the function's section, so they belong to its size.
+    data_targets = {r['target'] for r in grefs if r['ref_type'] in ('DATA', 'READ')}
     table_end, tables = switch_tables(img, rva, rva + size, {r['target'] for r in grefs})
+    if not tables:
+        tables = tables_in_range(img, rva, rva + size, data_targets)
     size = table_end - rva
     if own:
         try:
@@ -796,10 +834,25 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
             reasons.append('unwind-version')
     if img.dir64_in(rva, rva + size):
         reasons.append('addr64')
-    if gmeta['computed_targets'] >= 2 and not tables:
-        # Recovered switch targets but no table after the code: a layout contract v2 does not compare.
+    # A tail jump through an import slot (`jmp [rip+__imp_X]`) is an ordinary import reference to the
+    # comparator, not a switch. To the analysis it is a computed jump whose INDIRECTION reference is a flow
+    # reference, so the slot is one of the computed targets: ExportPack.java counts `computed_jumps` per
+    # instruction and `computed_targets` per distinct target, and two jumps through one slot add one target.
+    # So take the distinct slots out of the targets and the instructions out of the jumps. When the analysis
+    # did not count them (more import jumps or slots than it reports, or targets left with no computed jump
+    # to own them), take nothing out: a switch must not lose its reason to counts that do not add up.
+    import_rows = [r for r in grefs if r['mnemonic'] == 'JMP' and r['ref_type'] == 'INDIRECTION'
+                   and r['target'] in img.imports]
+    import_jumps = len({r['offset'] for r in import_rows})
+    import_slots = len({r['target'] for r in import_rows})
+    if (import_jumps > gmeta['computed_jumps'] or import_slots > gmeta['computed_targets']
+            or (gmeta['computed_targets'] > import_slots and gmeta['computed_jumps'] == import_jumps)):
+        import_jumps = import_slots = 0
+    if gmeta['computed_targets'] - import_slots >= 2 and not tables:
+        # Recovered switch targets but no table after the code or inside the range: a layout contract
+        # v2 does not compare.
         reasons.append('jump-table')
-    elif gmeta['computed_jumps'] and not tables:
+    elif gmeta['computed_jumps'] > import_jumps and not tables:
         cautions.append('indirect jump without recovered targets (tail call through a register or memory, '
                         'or an unrecovered switch)')
     if funclets:
