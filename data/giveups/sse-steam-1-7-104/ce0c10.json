@@ -9,15 +9,14 @@
         "Reversed the growth comparison operands and improved from 116 to 121. An early return after the zero count call tied that result."
       ],
       "still_differs": "Both versions have 39 operations. Two register assignments still differ.",
-      "suspected_cause": "Value lifetimes across the virtual dispatch may differ. Refer the best version to an Engineer for a permuter run.",
+      "suspected_cause": "Value lifetimes across virtual calls may differ. The growth comparison variant is a candidate for an Engineer permuter run.",
       "best_similarity": 95.28,
       "similarity_basis": "121 of 127 aligned matching bytes in best comparison",
       "model": "deepseek-v4.1-flash",
       "harness": "sr",
       "lane": "contributor",
       "best_code": {
-        "kind": "draft",
-        "ref": "drafts/sse-steam-1-7-104/ce0c10.cpp"
+        "kind": "none"
       }
     }
   ]
