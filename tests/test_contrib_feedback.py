@@ -451,6 +451,77 @@ class GhTests(unittest.TestCase):
                 self.assertEqual(data['model'], model)
         self.assertEqual(len(posts), 2)
 
+    def test_a_ready_self_review_hands_a_draft_pr_to_the_bot(self):
+        path = Path(self.tmp.name) / 'self-review.txt'
+        model = 'provider/example-model-2026'
+        checks = '\n'.join(f'- {label}: none found' for label in self_review.CHECKS)
+        ready = (f'Model: {model} · {self_review.CONTEXT} · Head: {HEAD}\n\n'
+                 f'Verdict: ready\n\nChecked\n\n{checks}\n\nFindings\n\n- None.\n')
+        not_ready = ready.replace('Verdict: ready', 'Verdict: not-ready').replace(
+            '- None.', '- Blocking: a synthetic finding.')
+        for draft, body, readied in ((True, ready, True), (False, ready, False), (True, not_ready, False)):
+            with self.subTest(draft=draft, verdict=body.split('Verdict: ')[1].split('\n')[0]):
+                marked = []
+
+                def posting(argv, **kw):
+                    if argv[1:3] == ['pr', 'comment']:
+                        return subprocess.CompletedProcess(argv, 0, URL + '\n', '')
+                    if argv[1:3] == ['pr', 'ready']:
+                        marked.append(argv[3])
+                        return subprocess.CompletedProcess(argv, 0, '', '')
+                    result = self.run_gh(argv, **kw)
+                    if argv[1:3] == ['api', 'repos/example/project/pulls/1']:
+                        return subprocess.CompletedProcess(argv, 0, json.dumps(
+                            dict(json.loads(result.stdout), draft=draft)), '')
+                    return result
+
+                self.ctx.runner = posting
+                path.write_text(body)
+                code, data = self.invoke(('self-review', '1', '--post', str(path), '--json'))
+                self.assertEqual(code, contrib.OK)
+                self.assertEqual(marked, ['1'] if readied else [])
+                self.assertEqual(data.get('ready_for_review'), True if readied else None)
+                if 'not-ready' in body:
+                    self.assertIn('fix the blocking findings', data['next'])
+
+    def test_a_failed_ready_step_recovers_only_the_transition(self):
+        path = Path(self.tmp.name) / 'self-review.txt'
+        model = 'provider/example-model-2026'
+        checks = '\n'.join(f'- {label}: none found' for label in self_review.CHECKS)
+        path.write_text(f'Model: {model} · {self_review.CONTEXT} · Head: {HEAD}\n\n'
+                        f'Verdict: ready\n\nChecked\n\n{checks}\n\nFindings\n\n- None.\n')
+        # After the posted comment, `gh pr ready` fails; a fresh read then shows the PR as it is.
+        for later, ready, words in (({'draft': False}, True, None),
+                                    ({'draft': True}, False, 'gh pr ready 1'),
+                                    ({'draft': True, 'head': OLD}, False, 'head moved')):
+            with self.subTest(later=later):
+                reads, comments = [], []
+
+                def posting(argv, **kw):
+                    if argv[1:3] == ['pr', 'comment']:
+                        comments.append(argv)
+                        return subprocess.CompletedProcess(argv, 0, URL + '\n', '')
+                    if argv[1:3] == ['pr', 'ready']:
+                        return subprocess.CompletedProcess(argv, 1, '', 'synthetic failure')
+                    result = self.run_gh(argv, **kw)
+                    if argv[1:3] == ['api', 'repos/example/project/pulls/1']:
+                        reads.append(1)
+                        value = dict(json.loads(result.stdout), draft=True)
+                        if comments:
+                            value['draft'] = later['draft']
+                            if 'head' in later:
+                                value['head'] = dict(value['head'], sha=later['head'])
+                        return subprocess.CompletedProcess(argv, 0, json.dumps(value), '')
+                    return result
+
+                self.ctx.runner = posting
+                code, data = self.invoke(('self-review', '1', '--post', str(path), '--json'))
+                self.assertEqual(code, contrib.OK)
+                self.assertEqual(len(comments), 1)
+                self.assertEqual(data['ready_for_review'], ready)
+                if words:
+                    self.assertIn(words, data['next'])
+
     def coverage_fixture(self):
         """One unit that keeps 0x10 from the merge base and adds 0x20 (header) and 0x30 (source)."""
         unit = 'reconstruction/synthetic/Unit'

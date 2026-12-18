@@ -1,7 +1,10 @@
 # Contributor drafting card
 
-Use `./sr` (Windows: `.\sr.cmd`) in your own clone: `go --drafted-by "<person>, assisted by
-<model>"`, edit the two source files it creates, `compare`, then `submit --dry-run` and `submit`.
+Use `./sr` (Windows: `.\sr.cmd`) in your own clone. Your first function: `go --drafted-by
+"<person>, assisted by <model>"`, edit the two source files it creates, `compare`, then
+`submit --dry-run`, `submit` and the self-review. That is your only single-function PR; after it,
+`go` claims nothing and you work a family at a time with one claim and one PR ([go.md](go.md),
+steps 5 to 9; [playbook](contributor-playbook.md)).
 Open a PR that touches only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and `drafts/**`; checks run; the bot reviews and merges.
 
 Follow [Self-review before any review](../AGENTS.md#self-review-before-any-review) and use [the fresh-context brief](self-review.md).

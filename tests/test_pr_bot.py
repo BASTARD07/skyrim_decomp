@@ -1741,6 +1741,23 @@ class Host1Tests(unittest.TestCase):
         self.bot.gh_json = lambda *a: pages
         self.assertEqual(self.bot.latest_hash_run(HEAD)['name'], 'hash')
 
+    def test_a_hash_job_skipped_on_a_draft_is_no_run(self):
+        # pr-check.yml skips the hash job while the PR is a draft; that run compiled nothing about the head.
+        skipped = dict(self.job, conclusion='skipped', started_at='2026-12-18T10:00:00Z',
+                       details_url='https://github.com/o/r/actions/runs/554/job/8')
+        older = dict(self.job, started_at='2026-12-18T09:00:00Z')
+        for runs, expected in (([skipped], None), ([older, skipped], older)):
+            with self.subTest(runs=len(runs)):
+                self.bot.gh_json = lambda *a, runs=runs: [{'check_runs': runs}]
+                self.assertEqual(self.bot.latest_hash_run(HEAD), expected)
+        # The carried-records lane waits for the ready run instead of counting the skipped one as failed.
+        self.bot.approve_pending = lambda head: None
+        self.bot.latest_check_run = lambda head, names, unusable=(): (
+            dict(self.job, name=names[0]) if names is not pr_bot.HASH_CHECKS
+            else (skipped if skipped.get('details_url') not in unusable else None))
+        with self.assertRaisesRegex(pr_bot.Stop, 'no run on this head yet'):
+            self.bot.carried_ci(HEAD)
+
 
 class NewFunctionRecordTests(unittest.TestCase):
     """Records for functions that have no accepted record yet: a public unit map is frozen first."""

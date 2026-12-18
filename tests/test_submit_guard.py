@@ -1,6 +1,7 @@
 """Exercise contributor publication with synthetic tasks, fake git and fake GitHub only."""
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -43,6 +44,7 @@ class SubmitGuardTests(unittest.TestCase):
         template = self.repo / '.github/PULL_REQUEST_TEMPLATE/function.md'
         template.parent.mkdir(parents=True)
         template.write_text('{{functions_table}}\n{{report_json}}')
+        self.enterContext(patch('contrib.target_manifest', return_value={'build_id': 'synthetic-build'}))  # PR claim block
         self.enterContext(patch('contrib.note_reminders', return_value=[]))
         self.enterContext(patch('contrib.pending_notes', return_value=[]))
         self.enterContext(patch('contrib_validation.project_reconfirmation', return_value=[]))
@@ -128,7 +130,8 @@ class SubmitGuardTests(unittest.TestCase):
             body = Path(data['body_file']).read_text()
             reports = json.loads(body[body.index('['):body.rindex(']') + 1])
             self.assertEqual([r['functions'][0]['rva'] for r in reports], ['0x1', '0x2'])
-            self.assertIn('toy-1, toy-2', data['title'])
+            self.assertEqual(data['title'], 'Reconstruct 2 functions')  # addresses go in the body (#3065)
+            self.assertIn('synthetic-build\n0x1\n0x2\n```', body)  # the claim block names both
             self.assertFalse(self.writes())
 
     def test_task_selection_conflicts(self):
@@ -231,12 +234,17 @@ class SubmitGuardTests(unittest.TestCase):
         _, data, _ = self.submit('--dry-run', 'toy-1')
         draft = Path(data['body_file']).read_text()
         old = draft.split('\n', 1)[1].replace('\n<!-- sr:end -->\n', '').replace('[ ]', '[x]')
+        # A description from before the markers also predates the claim block (#3065).
+        claim_block = re.compile(r'## Functions this pull request holds\n\n```text\n[^`]*```\n\n')
+        self.assertRegex(old, claim_block)
+        old = claim_block.sub('', old)
         self.pr['body'] = 'Closes #8\n\n' + old + '\nTail'
         self.submit('toy-1', 'toy-2')
         self.assertTrue(self.upload.startswith('Closes #8\n\n'))
         self.assertTrue(self.upload.endswith('\nTail'))
         self.assertIn('- [x]', self.upload)
         self.assertIn('toy-2', self.upload)
+        self.assertIn('synthetic-build\n0x1\n0x2\n```', self.upload)  # the update adds the claim block
 
     def test_dry_run_next_keeps_selectors_and_options(self):
         flags = ['--dry-run', '--base', 'up/main', '--drafted-by', 'Test Agent', '--ack-collision']

@@ -4,6 +4,9 @@ You are helping an **external contributor** match functions of Skyrim Special Ed
 here runs on the contributor's computer. Do not use the project's internal runners, queues or
 verifier hosts.
 
+New here? Follow [go.md](go.md) first: it is the whole route, batch by batch. This guide is the
+reference for each step, and [the playbook](contributor-playbook.md) explains what works and why.
+
 Follow [Self-review before any review](../AGENTS.md#self-review-before-any-review) and use [the fresh-context brief](self-review.md).
 
 ## The flow

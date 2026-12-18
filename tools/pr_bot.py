@@ -4542,7 +4542,15 @@ class Bot:
         return found
 
     def latest_hash_run(self, head, unusable=()):
-        return self.latest_check_run(head, HASH_CHECKS, unusable)
+        """The newest `hash` run on the head that ran. A job its `if:` skipped (the head was a draft, pr-check.yml)
+        compiled nothing and says nothing about the head: until the run that marking the PR ready starts is
+        listed, the head has no run yet, rather than a finished run without a result to probe or count as failed."""
+        unusable = set(unusable)
+        while True:
+            run = self.latest_check_run(head, HASH_CHECKS, unusable)
+            if not run or run.get('conclusion') != 'skipped':
+                return run
+            unusable.add(run.get('id', run.get('details_url')))
 
     def latest_check_run(self, head, names, unusable=()):
         """The newest check run of that name on the head, from every page: a head with many checks spills past page one."""
@@ -5682,7 +5690,7 @@ class Bot:
         """([failed job names]) from the head's `check` and `hash` runs; a missing or running one is a retry."""
         failed = []
         for names in (CHECK_JOBS, HASH_CHECKS):
-            run = self.latest_check_run(head, names)
+            run = self.latest_hash_run(head) if names is HASH_CHECKS else self.latest_check_run(head, names)
             if run is None:
                 self.approve_pending(head)
                 raise Stop(f'{names[0]} check has no run on this head yet')

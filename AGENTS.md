@@ -8,8 +8,11 @@ else here protects that claim or keeps private inputs private.
 **Told only "go"** (or "start", "contribute", "help out"), with no internal role brief? You are an
 external contributor: follow [docs/go.md](docs/go.md) now.
 
-**External contributor:** follow [docs/contributing-agent.md](docs/contributing-agent.md) and
-[the contributor card](docs/contributor-card.md). Use `tools/contrib.py` on your own machine.
+**External contributor:** start with [docs/go.md](docs/go.md), the whole route (work in families:
+one claim, one PR per batch), and [the contributor playbook](docs/contributor-playbook.md), what
+earlier contributors learned. [docs/contributing-agent.md](docs/contributing-agent.md) and
+[the contributor card](docs/contributor-card.md) hold each tool's detail. Use `tools/contrib.py`
+on your own machine.
 Read the common publication and evidence rules below. Internal runners, queues and role briefs
 are not prerequisites for drafting or submitting a function.
 
