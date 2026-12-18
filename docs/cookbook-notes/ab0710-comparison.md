@@ -3,7 +3,7 @@
 <!-- tags: abi/virtual, wall/callee, wall/register-schedule -->
 
 - Function: 0xab0710 Functionab0710
-- Label: none
+- Label: GUESS(low)
 - Outcome: fixed
 - Cause: integer-width-or-cast
 - Best score: 72/72 aligned matching bytes
@@ -11,11 +11,11 @@
 
 ## What differed
 
-A zero request returns the second argument. Other requests go to a virtual method on the current thread handler. The zero path returned the saved argument copy instead of moving the original argument register while the dispatch path already matched.
+A zero request returns the second argument. Other requests go to a virtual method on the current thread handler. The dispatch path already matched, but widening the fallback to 64 bits left the zero path different.
 
 ## Spellings tried that did not help
 
-- Checked zero first with early return and returned the widened saved argument copy.
+- Checked zero first and returned the widened argument early.
 - Tested nonzero first but kept a 64-bit function return type.
 - Widened the fallback return explicitly while keeping the 64-bit virtual return.
 

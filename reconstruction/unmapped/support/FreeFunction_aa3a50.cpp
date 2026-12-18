@@ -7,7 +7,7 @@
 #include "FreeFunction_aa3a50.h"
 
 // Reads a signed 32-bit value eight bytes before the supplied pointer.
-std::int64_t Functionaa3a50(std::uint64_t a_unused, const std::uint8_t* a_ptr)
+std::int64_t Functionaa3a50(std::uint64_t a_unused, const Prefixaa3a50* a_end)
 {
-    return *reinterpret_cast<const std::int32_t*>(a_ptr - 8);
+    return a_end[-1].value;
 }

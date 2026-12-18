@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "include/ce0c10/FreeFunction_ce0c10.h"
 
-// Requests a resize through the object's virtual interface when the clamped count differs.
+// Dispatches when the clamped count grows or drops to zero. Other cases return success.
 bool Functionce0c10(std::uint32_t* a_count, Interface* a_obj, std::uint32_t a_req,
     std::uint32_t a_newCount, std::uint32_t a_extra)
 {
