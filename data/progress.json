@@ -440512,12 +440512,13 @@
       "build_id": "sse-steam-1-7-104",
       "rva": 21937920,
       "size": 49,
-      "status": "mapped",
+      "status": "matched",
       "name": "Function14ebf00",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): placeholder name from the RVA; no owner or signature claimed. RVA 0x14ebf00; size from the image function table.",
       "owner": "awarebayes",
-      "evidence": "findings/contributor-address-list-313.md"
+      "evidence": "reports/sse-steam-1-7-104/0x14ebf00.json",
+      "report": "reports/sse-steam-1-7-104/0x14ebf00.json"
     },
     {
       "id": "sse-steam-1-7-104-0x14ec040",
@@ -868017,6 +868018,32 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0x143640.json",
       "report": "reports/sse-steam-1-7-104/0x143640.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xd06f30",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 13659952,
+      "size": 80,
+      "status": "matched",
+      "name": "Functiond06f30",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0xd06f30; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xd06f30.json",
+      "report": "reports/sse-steam-1-7-104/0xd06f30.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xea4380",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 15352704,
+      "size": 66,
+      "status": "matched",
+      "name": "Functionea4380",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0xea4380; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xea4380.json",
+      "report": "reports/sse-steam-1-7-104/0xea4380.json"
     }
   ],
   "milestones": [
@@ -868059,7 +868086,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-18T06:03:15Z",
+  "updated_at": "2026-12-18T12:52:29Z",
   "work_items": [
     {
       "id": "pin-target",
