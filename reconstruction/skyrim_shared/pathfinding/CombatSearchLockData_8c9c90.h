@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatSearchLockData, PathingLockData: EXE_RTTI; the compared function is slot 02 of the CombatSearchLockData vftable, and slot 02 of the PathingLockData vftable is the compared callee 0x4e26d0
-// PathingLockData::Slot00, PathingLockData::Slot01, PathingLockData::Slot02, BSTSmartPointer, BSTSmartPointer::ptr, a_door, a_arg: GUESS(low)
+// PathingLockData::Slot01, PathingLockData::Slot02, BSTSmartPointer, BSTSmartPointer::ptr, a_door, a_arg: GUESS(low)
 // PathingDoor, PathingDoor::Function4e1d00, a_out: GUESS(low); the names the merged unit skyrim_shared/pathfinding/PathingDoor_4e1d00.h uses
 // TESObjectDOOR, TESObjectDOOR::flags, TESObjectDOOR::Flag, TESObjectDOOR::Flag::kDoNotOpenInCombatSearch, FormType, FormType::Door, TESForm::formType, TESBoundObject, OBJ_REFR, OBJ_REFR::objectReference, TESObjectREFR::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); flags at 0xB0 as in RE/T/TESObjectDOOR.h, only the members the compared code uses are declared
 // TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

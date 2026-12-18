@@ -94,7 +94,6 @@ class CommandEffect : public ActiveEffect
 public:
     void Finish() override;  // 15
 
-    ActorHandle   commandedActor;  // 90
-    std::uint32_t pad94;           // 94
+    ActorHandle commandedActor;  // 90
 };
 static_assert(offsetof(CommandEffect, commandedActor) == 0x90, "CommandEffect::commandedActor offset");

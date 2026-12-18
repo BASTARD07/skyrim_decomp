@@ -5,7 +5,8 @@
 // Adapted bodies: none
 #include "CommandEffect_5c4d80.h"
 
-// Hands this effect to the commanded actor, unless it no longer resolves or is the caster itself.
+// Calls the actor routine at 0x6d8ac0 on the commanded actor with this effect, unless that actor no
+// longer resolves or is the caster itself (guess: it releases the actor from the command).
 void CommandEffect::Finish()
 {
     const ActorPointer18ff80 commanded(commandedActor);

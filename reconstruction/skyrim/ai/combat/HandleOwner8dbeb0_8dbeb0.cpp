@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "HandleOwner8dbeb0_8dbeb0.h"
 
-// For a request in the second state that is not marked 1: reports a reference that no longer
+// For a request whose unk14 is 2 and whose unk18 is not 1: reports a reference that no longer
 // resolves, or, once more than unk28 has passed since unk24, the result of the member check.
 std::uint32_t HandleOwner8dbeb0::Function8dbeb0(Request8dbeb0* a_request)
 {

@@ -4,7 +4,7 @@
 // ReanimateEffect, ReanimateEffect::Update, ReanimateEffect::unk98, CommandEffect, CommandEffect::Update, CommandEffect::commandedActor, ActiveEffect, ActiveEffect::Update, a_delta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 04 and the members of RE/R/ReanimateEffect.h and RE/C/CommandEffect.h; the RTTI of the vftables holding 0x5da5b0 and 0x5c4970 agrees
 // ActorState, ActorState::actorState1, ActorState::ActorState1, ActorState1::lifeState, ActorState::GetLifeState, ACTOR_LIFE_STATE, ACTOR_LIFE_STATE::kReanimate, MagicTarget, ActorValueOwner, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; base offsets are those RE/A/Actor.h gives for builds after 1.6.629
 // TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the sizes are declared
-// ActiveEffect::Slot00 to ActiveEffect::Slot03, ActiveEffect::unk08, ActorState1::unk00, ActorState1::unk25, ActorState::unk0C, TESForm::unk08, TESObjectREFR::unk30, MagicTarget::unk08: STANDIN GUESS(low)
+// ActiveEffect::Slot01 to ActiveEffect::Slot03, ActiveEffect::unk08, ActorState1::unk00, ActorState1::unk25, ActorState::unk0C, TESForm::unk08, TESObjectREFR::unk30, MagicTarget::unk08: STANDIN GUESS(low)
 // ActorRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
@@ -97,8 +97,7 @@ class CommandEffect : public ActiveEffect
 public:
     void Update(float a_delta) override;  // 04, compared callee: 0x5c4970
 
-    ActorHandle   commandedActor;  // 90
-    std::uint32_t pad94;           // 94
+    ActorHandle commandedActor;  // 90
 };
 
 class ReanimateEffect : public CommandEffect

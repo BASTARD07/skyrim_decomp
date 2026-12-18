@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::currentProcess, AIProcess, MagicTarget, MagicTarget::ForEachActiveEffectVisitor, ForEachActiveEffectVisitor::Accept, MagicTarget::VisitEffects, BSContainer::ForEachResult, ActiveEffect, a_effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); currentProcess at 0xF8 and MagicTarget at 0xA0 as RE/A/Actor.h gives them after 1.6.629; the merged unit skyrim_shared/magic/MagicTarget_5d2ed0.h uses the same visitor names
-// CheckSummonedActorEffect: EXE_RTTI; the vftable the compared code stores names it, in an anonymous namespace
+// CheckSummonedActorEffect: EXE_RTTI; the vftable the compared code stores names it. The image's RTTI places it in an anonymous namespace; it is declared at file scope here because a reconstruction cannot reproduce that namespace's mangled hash, and the vftable it stores binds by the class name
 // CheckSummonedActorEffect::found, CheckSummonedActorEffect::actor, CheckSummonedActorEffect::flag, Actor::Function6d8d00, AIProcess::Function726eb0, a_actor, a_flag, a_handle, a_visitor, g_invalidHandle219e55c: GUESS(low); 0x726eb0 is declared with an ActorHandle as in the merged unit skyrim_shared/actors/Actor_6d8710.h, and the global name is the one the merged unit skyrim_shared/actors/HandleOwner66c100_66c100.h uses
 // TESForm, TESObjectREFR, ObjectRefHandle, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// TESForm::unk08, TESObjectREFR::unk30, Actor::unk108: GUESS(low)
+// TESForm::unk08, TESObjectREFR::unk30, MagicTarget::unk08, Actor::unkB8: GUESS(low)
 // ActorRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
