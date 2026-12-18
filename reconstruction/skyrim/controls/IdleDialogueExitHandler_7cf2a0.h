@@ -36,7 +36,7 @@ using RefPtr17ed00 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface
 
 class Actor;
 
-// The default object the idle is set up for.
+// The value passed as the action argument of SetupSpecialIdle; its meaning is not known.
 constexpr std::uint32_t kDefaultObject40 = 0x40;
 
 class AIProcess

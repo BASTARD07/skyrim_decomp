@@ -5,7 +5,7 @@
 // TESForm, TESObjectREFR, Actor, PlayerCharacter, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
 // Actor::Function692580: GUESS(low); the name the merged unit skyrim_shared/actors/Character_692580.h gives the callee
 // g_player3230778: GUESS(low); the merged units bsscript/Actor_6abc00.h and skyrim/ai/ProcessLists_786610.h use the same name
-// PlayerCharacter::Function75dc50, PlayerCharacter::unk9CC, PlayerCharacter::unkBED, PlayerCharacter::kFlagBED4, PlayerCharacter::unk0F0, PlayerCharacter::unk9D0, Unk31a5698, Unk31a5698::Function7ae440, g_unk31a5698, kEvent3B, kMode2, ButtonEvent::unk00, TESForm::unk08, Actor::unk030, a_actor, a_id, a_mode, mount: GUESS(low)
+// PlayerCharacter::Function75dc50, PlayerCharacter::unk9CC, PlayerCharacter::unkBED, PlayerCharacter::kFlagBED4, PlayerCharacter::unk0F0, PlayerCharacter::unk9D0, Unk31a5698, Unk31a5698::Function7ae440, g_unk31a5698, kEvent3B, kMode2, ButtonEvent::unk00, TESForm::unk08, Actor::unk030, a_actor, a_id, a_mode, unsetActor: GUESS(low)
 // a_event, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of PlayerInputHandler::ProcessButton there
 // ActorRefPtr2676c0: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup at 0x2676c0
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there

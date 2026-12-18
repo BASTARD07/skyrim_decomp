@@ -14,8 +14,8 @@ void SneakHandler::ProcessButton(ButtonEvent* a_event, PlayerControlsData*)
         return;
     }
     if (g_player3230778->unkBED & PlayerCharacter::kFlagBED4) {
-        // The unwind data of the image destroys a second actor smart pointer here that is never set.
-        NiPointer<Actor>        mount;
+        // RULE-EXCEPTION: R17, the unwind data of the image destroys a second actor smart pointer here that is never set
+        NiPointer<Actor>        unsetActor;
         const ActorHandle       handle = g_player3230778->unk9CC;
         const ActorRefPtr2676c0 actor(handle);
         g_player3230778->Function75dc50(actor.get());
