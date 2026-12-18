@@ -4,14 +4,16 @@
 // Owner1305600, g_zero1b58020, Function1307c10, Function1305600: GUESS(low) STANDIN
 #pragma once
 
-extern const float g_zero1b58020;
-
-const float* Function1307c10(const float* a_value);
+#include <cstdint>
 
 struct Owner1305600
 {
-    unsigned char unk00[0x18];  // 00
-    const float* unk18;         // 18
+    std::uint8_t unk00[24];  // 00
+    const void* unk18;       // 18
 };
 
-const float* Function1305600(Owner1305600* a_self);  // compared: 0x1305600
+extern const std::uint8_t g_zero1b58020[];  // a shared zero-filled static object
+
+const void* Function1307c10(const void* a_value);
+
+const void* Function1305600(Owner1305600* a_self);  // compared: 0x1305600

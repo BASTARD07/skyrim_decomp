@@ -5,10 +5,10 @@
 // Adapted bodies: none
 #include "FreeFunction_1305730.h"
 
-// guess: reads the pointer at offset 24 of the owner, forwards it to the resolver at another address when it is set, and otherwise returns the address of a shared zero-filled constant.
-Target1305730* Function1305730(Owner1305730* a_self)
+// guess: reads the pointer at offset 24 of the owner, forwards it to the resolver at another address when it is set, and otherwise returns the address of a shared zero-filled static object.
+const void* Function1305730(Owner1305730* a_self)
 {
-    Target1305730* resolved = a_self->unk18;
+    const void* resolved = a_self->unk18;
     if (resolved != nullptr) {
         return Function1307af0(resolved);
     }

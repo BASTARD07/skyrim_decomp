@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "FreeFunction_1350ca0.h"
 
-// guess: returns the address of the entry five slots past the start of the record's entry range, using the out-of-line buffer when the two range pointers differ and inline storage otherwise.
+// guess: returns the address of the entry five times the record's count field (at offset 0x18) past the start of its entry range, using the out-of-line buffer when the two range pointers differ and inline storage otherwise.
 Entry1350ca0* Function1350ca0(const Owner1350ca0* a_self)
 {
     if (a_self->unk00 != a_self->unk08) {
