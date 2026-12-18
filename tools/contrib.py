@@ -86,8 +86,8 @@ MAX_UNIT_FILE_BYTES = 64 * 1024
 DEFAULT_RECIPE = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
 # A matched function with a two-file unit, used by `setup` to prove the whole local chain works.
 SELF_TEST_RVA = 0xef8900
-UNIT_PATH = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)')
-PLAIN_NAME = re.compile(r'((?:hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)::(~?[A-Za-z_][A-Za-z0-9_]*)')
+UNIT_PATH = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)')
+PLAIN_NAME = re.compile(r'((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)::(~?[A-Za-z_][A-Za-z0-9_]*)')
 FREE_NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
 # A claim-time entry with no class: the bare RVA placeholder (tools/claimable.py).
 BARE_PLACEHOLDER = re.compile(r'Function[0-9a-f]+')
@@ -2767,6 +2767,21 @@ def cmd_release(ctx, args):
         (f'{ctx.cli} submit --notes-only --dry-run' if filed else f'{ctx.cli} next')
 
 
+def giveup_model(credit):
+    """The model ids of a `--drafted-by "<person>, assisted by <model>"` credit, joined with `+`.
+
+    A give-up record's `model` holds ids only (giveup.LABEL refuses the comma of the credit), so the
+    person is dropped; a credit without "assisted by" is kept whole, as before.
+    """
+    import drafter_claim
+    text = str(credit or '').strip()
+    if assisted := drafter_claim.ASSISTED.search(text):
+        text = assisted.group(1)
+    text = re.sub(r'\.(\s+\S.*)?$', '', text).strip()
+    parts = [p for p in re.split(r'\s*(?:,|\+|\band\b)\s*', text) if p]
+    return '+'.join(parts)[:60] or 'unknown'
+
+
 def file_giveup(ctx, rva, args):
     """Write the give-up record for a released function from the arguments and the task's last compare."""
     similarity, model = None, None
@@ -2786,7 +2801,7 @@ def file_giveup(ctx, rva, args):
     config = load_config(ctx)
     model = model or config.get('model') or config.get('drafted_by') or 'unknown'
     rec = dict(category=args.category, tried=args.tried or [], still_differs=args.still_differs or '',
-               suspected_cause=args.suspected_cause or '', model=str(model)[:59], harness=harness_label(ctx.cli),
+               suspected_cause=args.suspected_cause or '', model=giveup_model(model), harness=harness_label(ctx.cli),
                lane='contributor', best_code=dict(kind='note', ref=args.note) if args.note else dict(kind='none'))
     if distance is not None:
         rec['best_distance'] = distance
@@ -4141,8 +4156,11 @@ def check_dependents(ctx, changes, head, problems, warnings):
         return None
     try:
         result = recheck(ctx, changes, head)
-    except (OSError, ValueError, subprocess.SubprocessError):
-        problems.append('dependent recheck could not read the source snapshot or published target manifest')
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        # The reason (git's own message when the archive fails, #2123) is printed through ctx.scrub.
+        said = str(exc).strip()
+        problems.append('dependent recheck could not read the source snapshot or published target manifest'
+                        + (f': {said}' if said else ''))
         return None
     for row in result['functions']:
         if row['result'] == 'hash-match':
@@ -4864,11 +4882,15 @@ def cmd_self_review(ctx, args):
                 raise Stop(FAILED, 'self-review comment refused by leakgrep: ' + ', '.join(hits))
             if reader.read(endpoint)['head']['sha'] != head:
                 raise Stop(FAILED, 'PR head moved; start a new self-review')
-            posted = ctx.run([reader.gh, 'pr', 'comment', str(args.pr), '--repo', reader.repo,
-                              '--body-file', '-'], input=body, capture_output=True, text=True,
-                             encoding='utf-8', timeout=20)
+            # REST, not `gh pr comment`: that one speaks GraphQL, which an organisation restricting
+            # OAuth apps refuses whatever the token's scopes (#2161).
+            posted = ctx.run([reader.gh, 'api', '-X', 'POST', f'repos/{reader.repo}/issues/{args.pr}/comments',
+                              '--input', '-', '--jq', '.html_url'], input=json.dumps({'body': body}),
+                             capture_output=True, text=True, encoding='utf-8', timeout=20)
             if posted.returncode:
-                raise Stop(NETWORK, 'could not post the self-review; check GitHub access')
+                said = next((line.strip() for line in (posted.stderr or '').splitlines() if line.strip()), '')
+                raise Stop(NETWORK, 'could not post the self-review through the GitHub REST API'
+                           + (f' ({said[:200]})' if said else ''))
     except Unavailable as exc:
         raise Stop(NETWORK, str(exc)) from None
     except self_review.FormatError as exc:

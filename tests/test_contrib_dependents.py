@@ -56,6 +56,65 @@ class DependentChecks(unittest.TestCase):
                 dict(source=dict(compiled=unit, translation_unit=closure),
                      runs=[{'report': dict(contract_version=2, function={'symbol': fx.FUNCTION})}]))
 
+    def commit_all(self):
+        self.git('init', '-q')
+        self.git('add', '.')
+        self.git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'toy')
+
+    def test_a_clean_checkout_at_head_is_used_in_place_and_an_edited_one_is_copied(self):
+        self.commit_all()
+        self.assertTrue(dependents.checkout_is(self.ctx, 'HEAD'))
+        with tempfile.TemporaryDirectory() as work, dependents.source_tree(self.ctx, 'HEAD', Path(work)) as root:
+            self.assertEqual(root, self.repo)
+        self.write(self.other, 'int Unrelated = 2;\n')
+        self.assertFalse(dependents.checkout_is(self.ctx, 'HEAD'))
+        self.assertFalse(dependents.checkout_is(self.ctx, 'no-such-revision'))
+        with tempfile.TemporaryDirectory() as work, dependents.source_tree(self.ctx, 'HEAD', Path(work)) as root:
+            self.assertNotEqual(root, self.repo)
+            self.assertEqual((root / self.other).read_text(), 'int Unrelated = 1;\n')
+
+    def test_a_failed_archive_names_what_git_said(self):
+        self.commit_all()
+        self.write(self.other, 'int Unrelated = 2;\n')
+        with tempfile.TemporaryDirectory() as work, self.assertRaises(Exception) as caught:
+            with dependents.source_tree(self.ctx, 'HEAD~5', Path(work)):
+                pass
+        self.assertIn('HEAD~5', str(caught.exception))
+
+    def test_files_git_status_does_not_show_keep_the_copy(self):
+        self.commit_all()
+        self.assertTrue(dependents.checkout_is(self.ctx, 'HEAD'))
+        # An ignored header is read in place but is not in HEAD's tree.
+        self.write('.gitignore', 'reconstruction/toy/Scratch.h\n')
+        self.git('add', '.gitignore')
+        self.git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'ignore')
+        self.write('reconstruction/toy/Scratch.h', 'int Scratch;\n')
+        self.assertFalse(dependents.checkout_is(self.ctx, 'HEAD'))
+        (self.repo / 'reconstruction/toy/Scratch.h').unlink()
+        self.assertTrue(dependents.checkout_is(self.ctx, 'HEAD'))
+        # A tracked file whose edit git is told not to look at, either way.
+        for flag in ('--assume-unchanged', '--skip-worktree'):
+            self.git('update-index', flag, self.other)
+            self.write(self.other, 'int Unrelated = 2;\n')
+            self.assertEqual(self.git('status', '--porcelain', '--', 'reconstruction'), '')
+            self.assertFalse(dependents.checkout_is(self.ctx, 'HEAD'), flag)
+            self.git('update-index', flag.replace('--', '--no-'), self.other)
+            self.git('checkout', '--', self.other)
+        self.assertTrue(dependents.checkout_is(self.ctx, 'HEAD'))
+
+    def test_the_preflight_problem_carries_the_snapshot_error(self):
+        problems, warnings = [], []
+        failure = ValueError('could not read reconstruction from the index tree: fatal: not a valid object name')
+        with patch.object(dependents, 'recheck', side_effect=failure):
+            self.assertIsNone(contrib.check_dependents(self.ctx, [('M', self.shared)], 'HEAD', problems, warnings))
+        self.assertEqual(len(problems), 1)
+        self.assertIn('fatal: not a valid object name', problems[0])
+        # check_dependents does nothing once a problem is known, so the empty-message case starts afresh.
+        problems = []
+        with patch.object(dependents, 'recheck', side_effect=OSError()):
+            contrib.check_dependents(self.ctx, [('M', self.shared)], 'HEAD', problems, warnings)
+        self.assertEqual(problems, ['dependent recheck could not read the source snapshot or published target manifest'])
+
     def test_staged_preflight_rechecks_transitive_includes_and_deduplicates_the_compile(self):
         self.git('init', '-q')
         self.git('add', '--', 'reconstruction')

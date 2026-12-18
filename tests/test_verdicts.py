@@ -139,6 +139,21 @@ class BotMethods(unittest.TestCase):
             found = pr_bot.Bot.lint_problems(bot, [dict(filename='reconstruction/area/W.cpp', status='added')])
         self.assertTrue(any('R38' in line and 'W.cpp' in line for line in found), found)
 
+    def test_drafts_beside_units_are_neither_linted_nor_read_as_unit_claims(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp)
+            (tree / 'builds').mkdir()
+            (tree / 'builds/target.json').write_text(json.dumps(dict(build_id='sse-steam-1-7-104')))
+            draft = tree / 'drafts/sse-steam-1-7-104'
+            (draft / 'include/1000').mkdir(parents=True)
+            (draft / '1000.cpp').write_text('// 0x1000 W::f\nint f() { return 0; }\n')
+            (draft / 'include/1000/W_1000.h').write_text('#pragma once\n')
+            files = [dict(filename='drafts/sse-steam-1-7-104/1000.cpp', status='added'),
+                     dict(filename='drafts/sse-steam-1-7-104/include/1000/W_1000.h', status='added')]
+            bot = types.SimpleNamespace(tree=tree)
+            self.assertEqual(pr_bot.Bot.lint_problems(bot, files), [])
+            self.assertEqual(pr_bot.Bot.unit_claims(bot, files), {})
+
     def test_the_rules_at_the_base_come_from_the_document_at_that_revision(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

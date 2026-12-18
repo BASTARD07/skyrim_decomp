@@ -218,6 +218,31 @@ class Release(Repo):
         with mock.patch.object(contrib, 'load_config', lambda c: {}), self.assertRaises(contrib.Stop):
             contrib.file_giveup(ctx, 0x2000, args)
 
+    def test_the_documented_drafter_credit_becomes_a_model_id(self):
+        import contrib
+        import types
+        from unittest import mock
+        private = self.root / 'private'
+        (private / 'tasks').mkdir(parents=True)
+        ctx = types.SimpleNamespace(repo=self.root, private=private, cli='./sr', say=lambda *a: None)
+        args = types.SimpleNamespace(category='control-flow', tried=['a short try'], still_differs='the loop exits elsewhere',
+                                     suspected_cause='a different loop shape', note=None)
+        credit = {'drafted_by': 'Some Person, assisted by claude-haiku-5-5 and claude-sonnet-5-5.'}
+        with mock.patch.object(contrib, 'load_config', lambda c: credit):
+            contrib.file_giveup(ctx, 0x1000, args)
+        self.assertEqual(giveup.load(self.root, '0x1000')[0]['model'], 'claude-haiku-5-5+claude-sonnet-5-5')
+        self.assertEqual(contrib.giveup_model('claude-opus-5-5'), 'claude-opus-5-5')
+        self.assertEqual(contrib.giveup_model('a, assisted by gpt-6.2-sol'), 'gpt-6.2-sol')
+        self.assertEqual(contrib.giveup_model(''), 'unknown')
+
+    def test_the_add_command_runs_without_draft_options(self):
+        code = giveup.main(['--root', str(self.root), 'add', '0x1000', '--category', 'control-flow',
+                            '--tried', 'a short try', '--still-differs', 'the loop exits elsewhere',
+                            '--suspected-cause', 'a different loop shape', '--model', 'claude-haiku-5-5',
+                            '--harness', 'sr.cmd', '--lane', 'contributor'])
+        self.assertEqual(code, 0)
+        self.assertEqual(giveup.load(self.root, '0x1000')[0]['model'], 'claude-haiku-5-5')
+
 
 class Scope(unittest.TestCase):
     def test_a_contributor_pr_may_carry_a_record_but_no_other_data_file(self):

@@ -3546,8 +3546,10 @@ class Bot:
         """
         import lint_reconstruction
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
+        # A draft under drafts/ is not a unit: the drafts and leak checks read it, and the unit lint would
+        # refuse its path (#1966).
         names = sorted(f['filename'] for f in files if f.get('status') != 'removed'
-                       and f['filename'].endswith(('.h', '.cpp')))
+                       and f['filename'].endswith(('.h', '.cpp')) and not draft_bundle.owner(f['filename']))
         found = [line for name in names for line in lint_reconstruction.lint_file(self.tree, name, build)]
         # The hash job's contributor intake also refuses R38-R40 in the files the PR changes; saying it here
         # puts the rule in the comment instead of leaving a host that produced no result.
@@ -6320,7 +6322,7 @@ class Bot:
         """{unit .cpp: {rva}} the changed units' headers claim, before any is checked against the target rows."""
         units = {}
         for item in files:
-            if item.get('status') == 'removed':
+            if item.get('status') == 'removed' or draft_bundle.owner(item['filename']):
                 continue
             cpp = item['filename'].rsplit('.', 1)[0] + '.cpp'
             if not (self.tree / cpp).is_file():

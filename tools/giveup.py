@@ -646,6 +646,8 @@ def main(argv=None):
     where.add_argument('--best-from', nargs='+', metavar='FILE', help='copy the best source files under .local/giveups/')
     where.add_argument('--note', help='docs/cookbook-notes/<rva>-<slug>.md that holds the lesson')
     where.add_argument('--draft-from', type=Path, help='publish original best source with --best-similarity')
+    s.add_argument('--draft-declarations', type=Path, metavar='DIR',
+                   help='with --draft-from: directory holding the declarations if separate from the draft source')
     s.set_defaults(func=command_add)
     s = sub.add_parser('show')
     s.add_argument('rva')
