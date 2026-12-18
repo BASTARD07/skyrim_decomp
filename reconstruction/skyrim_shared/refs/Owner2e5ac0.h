@@ -1,5 +1,6 @@
 // Code origin: original; the listing and community declarations only. Stamped as a twin of matched 0x2e5a60 (skyrim_shared/refs/TESObjectREFR): source copied, names replaced by placeholders.
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Names follow CharmedBaryon/CommonLibSSE-NG b93280e832f263dbef44e44cbe2936622a02f91a (MIT) and powerof3/CommonLibSSE 654e55f7979c1733033d5dbef176e43827bac944 (GPL-3.0), and callee names from meh321/AddressLibraryDatabase 0379cb6 (used with the author's permission as reported by the maintainer).
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)

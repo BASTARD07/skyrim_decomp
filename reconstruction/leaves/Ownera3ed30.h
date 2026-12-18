@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // TESObjectCELL, GetOwner: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESForm, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
