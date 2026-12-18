@@ -870514,6 +870514,19 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0xc65770.json",
       "report": "reports/sse-steam-1-7-104/0xc65770.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xf26290",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 15884944,
+      "size": 11,
+      "status": "matched",
+      "name": "NiOBBRoot::Functionf26290",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xf26290; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xf26290.json",
+      "report": "reports/sse-steam-1-7-104/0xf26290.json"
     }
   ],
   "milestones": [
@@ -870556,7 +870569,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-18T14:06:36Z",
+  "updated_at": "2026-12-18T14:08:51Z",
   "work_items": [
     {
       "id": "pin-target",
