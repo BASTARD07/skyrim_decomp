@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 31 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 38 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 476 | 441 | 92.6% | 0 | 3 | 32 | 0 | 16228 |
-| B: Shaders and materials | 500 | 342 | 68.4% | 1 | 29 | 128 | 0 | 78028 |
+| B: Shaders and materials | 500 | 342 | 68.4% | 2 | 29 | 127 | 0 | 77735 |
 | C: Batching, passes, camera, culling | 365 | 314 | 86.0% | 0 | 10 | 41 | 0 | 29720 |
 | D: Image space, sky, water system | 808 | 745 | 92.2% | 1 | 6 | 56 | 0 | 55129 |
 | E: Shadows | 133 | 107 | 80.5% | 0 | 0 | 26 | 0 | 42578 |
-| **Total A-E** | 2282 | 1949 | 85.4% | 2 | 48 | 283 | 0 | 221683 |
-| Adjacent, not assigned | 1230 | 942 | 76.6% | 8 | 44 | 236 | 0 | 133745 |
+| **Total A-E** | 2282 | 1949 | 85.4% | 3 | 48 | 282 | 0 | 221390 |
+| Adjacent, not assigned | 1230 | 942 | 76.6% | 9 | 44 | 235 | 0 | 133509 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -196,7 +196,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 57 | 26 | 0 | 5 | 26 | 0 | absent from the ready queue (25) | bsshader |
+| B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 57 | 26 | 1 | 5 | 25 | 0 | absent from the ready queue (24) | bsshader |
 | B2 Shader properties and their controllers | 217 | 143 | 1 | 13 | 60 | 0 | absent from the ready queue (57) | bsshader |
 | B3 Shader materials and texture sets | 171 | 135 | 0 | 10 | 26 | 0 | absent from the ready queue (19) | bsshader |
 | B4 Sky and water shaders, properties and materials | 55 | 38 | 0 | 1 | 16 | 0 | absent from the ready queue (15) | bsshader |
@@ -205,7 +205,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BSLightingShader | B1 | 13 | 8 | 0 | 1 | 4 | 0 | 70 |
+| BSLightingShader | B1 | 13 | 8 | 1 | 1 | 3 | 0 | 70 |
 | BSUtilityShader | B1 | 9 | 5 | 0 | 1 | 3 | 0 | 25 |
 | BSEffectShader | B1 | 7 | 2 | 0 | 1 | 4 | 0 | 26 |
 | BSGrassShader | B1 | 6 | 1 | 0 | 0 | 5 | 0 | 24 |
@@ -372,7 +372,7 @@ Scope: listed for context, owned by the general rounds.
 | X1 Particle systems and emitters | 755 | 627 | 3 | 27 | 98 | 0 | absent from the ready queue (91) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 19 | 1 | 7 | 22 | 0 | absent from the ready queue (22) | unmapped |
 | X3 Game cameras and camera states | 163 | 115 | 0 | 4 | 44 | 0 | absent from the ready queue (40) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 263 | 181 | 4 | 6 | 72 | 0 | absent from the ready queue (68) | skyrim_shared |
+| X4 Render-related forms, decals, effects, grass and LOD | 263 | 181 | 5 | 6 | 71 | 0 | absent from the ready queue (67) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
@@ -459,7 +459,7 @@ Scope: listed for context, owned by the general rounds.
 | RaceSexCamera | X3 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 | TESGrass | X4 | 32 | 31 | 0 | 0 | 1 | 0 | 22 |
 | BGSLightingTemplate | X4 | 21 | 19 | 0 | 0 | 2 | 0 | 67 |
-| ReferenceEffect | X4 | 19 | 14 | 0 | 1 | 4 | 0 | 0 |
+| ReferenceEffect | X4 | 19 | 14 | 1 | 1 | 3 | 0 | 0 |
 | BSTerrainEffect | X4 | 17 | 9 | 0 | 0 | 8 | 0 | 0 |
 | ShaderReferenceEffect | X4 | 16 | 7 | 0 | 0 | 9 | 0 | 0 |
 | TESLandTexture | X4 | 15 | 10 | 0 | 0 | 5 | 0 | 0 |
