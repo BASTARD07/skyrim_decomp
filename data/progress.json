@@ -869383,6 +869383,45 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0x159ed30.json",
       "report": "reports/sse-steam-1-7-104/0x159ed30.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x21fe70",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 2227824,
+      "size": 18,
+      "status": "matched",
+      "name": "Function21fe70",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x21fe70; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x21fe70.json",
+      "report": "reports/sse-steam-1-7-104/0x21fe70.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x95b110",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 9810192,
+      "size": 17,
+      "status": "matched",
+      "name": "Function95b110",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x95b110; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x95b110.json",
+      "report": "reports/sse-steam-1-7-104/0x95b110.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xcb20b0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 13312176,
+      "size": 18,
+      "status": "matched",
+      "name": "Functioncb20b0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; no class claimed. RVA 0xcb20b0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xcb20b0.json",
+      "report": "reports/sse-steam-1-7-104/0xcb20b0.json"
     }
   ],
   "milestones": [
@@ -869425,7 +869464,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-18T13:24:49Z",
+  "updated_at": "2026-12-18T13:30:38Z",
   "work_items": [
     {
       "id": "pin-target",
