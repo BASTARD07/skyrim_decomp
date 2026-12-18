@@ -14,7 +14,7 @@ bool IdleDialogueExitHandler::Handle(Actor& a_handler, const BSFixedString&)
         TESIdleForm* const idle = process->Function6ff3e0();
         const RefPtr17ed00 target(process->Function6ff420());
         if (idle) {
-            process->SetupSpecialIdle(&a_handler, kDefaultObject40, idle, true, true, target.get());
+            process->SetupSpecialIdle(&a_handler, kUnknownAction40, idle, true, true, target.get());
         }
     }
     return true;

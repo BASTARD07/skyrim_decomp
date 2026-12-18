@@ -4,8 +4,8 @@
 // SoulTrapEffect, ActiveEffect, ActiveEffect::Update, ActiveEffect::caster, ActiveEffect::target, MagicTarget, a_delta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Update is slot 04 of RE/A/ActiveEffect.h, caster at 0x34 and target at 0x50
 // ActiveEffect::Dispel: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h uses the same name
-// Actor::IsDead: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x99 of RE/T/TESObjectREFR.h, the earlier slots are placeholders
-// ActiveEffect::Slot01 to ActiveEffect::Slot03, TESForm::Slot01 to TESForm::Slot98, ActiveEffect::unk08, ActiveEffect::unk38, TESForm::unk08, a_notEssential: GUESS(low)
+// TESObjectREFR::IsDead: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x99 of RE/T/TESObjectREFR.h, the earlier slots are placeholders
+// ActiveEffect::Slot01 to ActiveEffect::Slot03, TESObjectREFR::Slot01 to TESObjectREFR::Slot98, ActiveEffect::unk08, ActiveEffect::unk38, TESForm::unk08, a_notEssential: GUESS(low)
 // a_force: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of ActiveEffect::Dispel there
 // TESForm, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
 // ActorRefPtr: STANDIN GUESS(low); the local name the merged unit skyrim/magic/SoulTrapEffect_5e2ae0.h gives the shared smart pointer
@@ -21,6 +21,14 @@ class TESForm
 {
 public:
     virtual ~TESForm();  // 00
+
+    std::uint8_t unk08[0x18];  // 08
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
     virtual void Slot01();  // 01
     virtual void Slot02();  // 02
     virtual void Slot03();  // 03
@@ -174,13 +182,6 @@ public:
     virtual void Slot97();  // 97
     virtual void Slot98();  // 98
     virtual bool IsDead(bool a_notEssential = true) const;  // 99
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
 };
 
 class Actor : public TESObjectREFR

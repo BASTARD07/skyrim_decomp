@@ -5,7 +5,7 @@
 // IHandlerFunctor, a_handler, a_parameter, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the handler interface of RE/I/IHandlerFunctor.h, reduced to the slots used here
 // AIProcess, AIProcess::SetupSpecialIdle, a_actor, a_action, a_idle, a_arg5, a_arg6, a_target, Actor::currentProcess, TESIdleForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); SetupSpecialIdle at 0x6f0a20 (CrashLogger names it the same), currentProcess at 0xF8 of RE/A/Actor.h
 // TESForm, TESObjectREFR, Actor, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
-// AIProcess::Function6ff3e0, AIProcess::Function6ff420, IHandlerFunctor::unk08, TESForm::unk08, Actor::unk30, kDefaultObject40: GUESS(low)
+// AIProcess::Function6ff3e0, AIProcess::Function6ff420, IHandlerFunctor::unk08, TESForm::unk08, Actor::unk30, kUnknownAction40: GUESS(low)
 // RefPtr17ed00: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup at 0x17ed00
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
@@ -37,7 +37,7 @@ using RefPtr17ed00 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface
 class Actor;
 
 // The value passed as the action argument of SetupSpecialIdle; its meaning is not known.
-constexpr std::uint32_t kDefaultObject40 = 0x40;
+constexpr std::uint32_t kUnknownAction40 = 0x40;
 
 class AIProcess
 {
