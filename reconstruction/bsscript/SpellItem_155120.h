@@ -1,8 +1,8 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, BaseFormComponent, BGSEquipType, BGSMenuDisplayObject, TESDescription, SpellItem: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// SpellItem::unkC0, TESBoundObject::unk08, TESFullName::unk08, BGSKeywordForm::unk08, MagicItem::unk58, BGSEquipType::unk08, BGSMenuDisplayObject::unk08, TESDescription::unk08: GUESS(low); offsets from the image, purposes unknown
+// TESForm, TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, BaseFormComponent, BGSEquipType, BGSMenuDisplayObject, TESDescription, SpellItem: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
+// SpellItem::unkC0, TESForm::unk08, TESBoundObject::unk20, TESFullName::unk08, BGSKeywordForm::unk08, MagicItem::unk58, BGSEquipType::unk08, BGSMenuDisplayObject::unk08, TESDescription::unk08: GUESS(low); offsets from the image, purposes unknown
 // MagicItem::sub_1401019B0: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -11,12 +11,20 @@
 
 #include "bscore/BSFixedString.h"
 
-class TESBoundObject
+class TESForm
+{
+public:
+    virtual ~TESForm();  // callee at 0x1e3350
+
+    std::uint8_t unk08[0x18];  // 08
+};
+
+class TESBoundObject : public TESForm
 {
 public:
     virtual ~TESBoundObject();  // callee at 0x276980
 
-    std::uint8_t unk08[0x28];  // 08
+    std::uint8_t unk20[0x10];  // 20
 };
 
 class BaseFormComponent

@@ -8,7 +8,8 @@
 // destructor of the same class, show that it is this destructor.
 #include "Pathing_4d6d20.h"
 
-// Does its own cleanup, then destroys the members at 0xa0 and 0x78, then hands over to BSPathing, BSPathingCellManager and BSTEventSink.
+// Does its own cleanup, then destroys the members at 0xa0 and 0x78, then hands over to BSPathing,
+// BSPathingCellManager, MovementManager and BSTEventSink. The singleton bases empty their global slots.
 Pathing::~Pathing()
 {
     Function11cba80();

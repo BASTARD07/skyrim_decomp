@@ -1,9 +1,9 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESBoundObject, TESFullName, TESModelTextureSwap, TESIcon, TESValueForm, TESWeightForm, BGSDestructibleObjectForm, BGSMessageIcon, BGSPickupPutdownSounds, BGSKeywordForm, TESObjectMISC, TESQualityForm, BaseFormComponent, TESDescription, BGSApparatus, TESModel: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// TESBoundObject::unk08, TESFullName::unk08, TESModelTextureSwap::unk28, TESIcon::unk08, TESValueForm::unk08, TESWeightForm::unk08, BGSDestructibleObjectForm::unk08, BGSMessageIcon::unk08, BGSPickupPutdownSounds::unk08, BGSKeywordForm::unk08, TESQualityForm::unk08, TESDescription::unk08, TESModel::unk08: GUESS(low); offsets from the image, purposes unknown
-// TESObjectMISC::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESBoundObject, TESFullName, TESModelTextureSwap, TESIcon, TESValueForm, TESWeightForm, BGSDestructibleObjectForm, BGSMessageIcon, BGSPickupPutdownSounds, BGSKeywordForm, TESObjectMISC, TESQualityForm, BaseFormComponent, TESDescription, BGSApparatus, TESModel: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
+// TESForm::unk08, TESBoundObject::unk20, TESFullName::unk08, TESModelTextureSwap::unk28, TESIcon::unk08, TESValueForm::unk08, TESWeightForm::unk08, BGSDestructibleObjectForm::unk08, BGSMessageIcon::unk08, BGSPickupPutdownSounds::unk08, BGSKeywordForm::unk08, TESQualityForm::unk08, TESDescription::unk08, TESModel::unk08: GUESS(low); offsets from the image, purposes unknown
+// TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -11,12 +11,21 @@
 
 #include "bscore/BSFixedString.h"
 
-class TESBoundObject
+class TESForm
+{
+public:
+    virtual ~TESForm();  // callee at 0x1e3350
+    void ClearData();  // callee at 0x1e36b0
+
+    std::uint8_t unk08[0x18];  // 08
+};
+
+class TESBoundObject : public TESForm
 {
 public:
     virtual ~TESBoundObject();  // callee at 0x276980
 
-    std::uint8_t unk08[0x28];  // 08
+    std::uint8_t unk20[0x10];  // 20
 };
 
 class BaseFormComponent
@@ -109,7 +118,6 @@ class TESObjectMISC : public TESBoundObject, public TESFullName, public TESModel
 {
 public:
     virtual ~TESObjectMISC();  // callee at 0x286830
-    void ClearData();  // callee at 0x1e36b0, inherited from TESForm
 };
 
 class TESQualityForm

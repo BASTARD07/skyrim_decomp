@@ -8,7 +8,8 @@
 // destructor of the same class, show that it is this destructor.
 #include "BSSpeedSamplerDBManager_bdd620.h"
 
-// Destroys the member at 0x18, then hands over to BSISpeedSamplerDB.
+// Destroys the member at 0x18, then hands over to BSISpeedSamplerDB. The singleton base
+// empties its global slot.
 BSSpeedSamplerDBManager::~BSSpeedSamplerDBManager()
 {
 }

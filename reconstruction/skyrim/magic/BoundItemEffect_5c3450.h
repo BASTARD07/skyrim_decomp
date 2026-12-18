@@ -46,3 +46,4 @@ public:
 
     Part6dd900 unk98;  // 98
 };
+// No size assertion: where the class ends is not established.

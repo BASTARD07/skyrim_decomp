@@ -6,7 +6,8 @@
 // CI hash: 0x5340e0 ??1BGSStoryManager@@UEAA@XZ
 #include "BGSStoryManager_5340e0.h"
 
-// Gives back what it holds, then destroys the member at 0x20.
+// Gives back what it holds, then destroys the member at 0x20. The singleton base
+// empties its global slot.
 BGSStoryManager::~BGSStoryManager()
 {
     delete unk58;

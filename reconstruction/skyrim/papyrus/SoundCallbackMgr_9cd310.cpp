@@ -6,7 +6,8 @@
 // CI hash: 0x9cd310 ??1SoundCallbackMgr@SkyrimScript@@UEAA@XZ
 #include "SoundCallbackMgr_9cd310.h"
 
-// Destroys the member at 0x20.
+// Destroys the member at 0x20. The singleton base
+// empties its global slot.
 SkyrimScript::SoundCallbackMgr::~SoundCallbackMgr()
 {
 }

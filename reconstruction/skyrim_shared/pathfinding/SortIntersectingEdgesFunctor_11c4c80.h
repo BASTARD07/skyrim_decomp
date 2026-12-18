@@ -10,14 +10,15 @@
 
 #include "bscore/BSTArray.h"
 
-namespace BSPathing
+class BSPathing
 {
+public:
     struct EdgeFoundVisitor
     {
     public:
         virtual ~EdgeFoundVisitor() {}
     };
-}
+};
 
 struct SortIntersectingEdgesFunctor : public BSPathing::EdgeFoundVisitor
 {

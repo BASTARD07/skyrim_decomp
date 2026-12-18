@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part4a6810, Part4a6810::unk00: GUESS(low) STANDIN
-// TESForm, BGSStoryManagerNodeBase, BGSStoryManagerBranchNode: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
+// TESForm, BGSStoryManagerTreeForm, BGSStoryManagerNodeBase, BGSStoryManagerBranchNode: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // BGSStoryManagerNodeBase::unk20, BGSStoryManagerNodeBase::unk40, BGSStoryManagerBranchNode::unk48, TESForm::unk08: GUESS(low); offsets from the image, purposes unknown
 // BGSStoryManagerNodeBase::ClearData: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
@@ -29,7 +29,13 @@ public:
     std::uint8_t unk08[0x18];  // 08
 };
 
-class BGSStoryManagerNodeBase : public TESForm
+class BGSStoryManagerTreeForm : public TESForm
+{
+public:
+    virtual ~BGSStoryManagerTreeForm() = default;
+};
+
+class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm
 {
 public:
     virtual ~BGSStoryManagerNodeBase()

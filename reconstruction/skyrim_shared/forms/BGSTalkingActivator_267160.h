@@ -60,7 +60,7 @@ public:
 class BGSOpenCloseForm
 {
 public:
-    virtual ~BGSOpenCloseForm() = default;
+    virtual ~BGSOpenCloseForm() {}
 };
 
 class BGSKeywordForm

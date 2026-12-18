@@ -6,7 +6,7 @@
 // CI hash: 0xbdc810 ??1BShkbVisitor@BSAnimGraphVisit@@UEAA@XZ
 #include "BShkbVisitor_bdc810.h"
 
-// Gives back what it holds, then destroys the member at 0x08.
+// Gives back the object it holds.
 BSAnimGraphVisit::BShkbVisitor::~BShkbVisitor()
 {
     if (unk08) {

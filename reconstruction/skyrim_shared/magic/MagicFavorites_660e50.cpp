@@ -8,7 +8,8 @@
 // destructor of the same class, show that it is this destructor.
 #include "MagicFavorites_660e50.h"
 
-// Destroys the members at 0x28 and 0x10.
+// Destroys the members at 0x28 and 0x10. The singleton base
+// empties its global slot.
 MagicFavorites::~MagicFavorites()
 {
 }

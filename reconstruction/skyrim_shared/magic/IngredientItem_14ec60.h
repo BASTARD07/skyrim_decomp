@@ -1,9 +1,9 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, TESModelTextureSwap, TESTexture, TESWeightForm, BaseFormComponent, BGSEquipType, BGSDestructibleObjectForm, BGSPickupPutdownSounds, TESValueForm, IngredientItem, TESModel: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// IngredientItem::unk130, TESBoundObject::unk08, TESFullName::unk08, BGSKeywordForm::unk08, MagicItem::unk58, TESModelTextureSwap::unk28, TESTexture::unk08, TESWeightForm::unk08, BGSEquipType::unk08, BGSDestructibleObjectForm::unk08, BGSPickupPutdownSounds::unk08, TESValueForm::unk08, TESModel::unk08: GUESS(low); offsets from the image, purposes unknown
-// MagicItem::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, TESModelTextureSwap, TESTexture, TESWeightForm, BaseFormComponent, BGSEquipType, BGSDestructibleObjectForm, BGSPickupPutdownSounds, TESValueForm, IngredientItem, TESModel: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
+// IngredientItem::unk130, TESForm::unk08, TESBoundObject::unk20, TESFullName::unk08, BGSKeywordForm::unk08, MagicItem::unk58, TESModelTextureSwap::unk28, TESTexture::unk08, TESWeightForm::unk08, BGSEquipType::unk08, BGSDestructibleObjectForm::unk08, BGSPickupPutdownSounds::unk08, TESValueForm::unk08, TESModel::unk08: GUESS(low); offsets from the image, purposes unknown
+// TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem::sub_1401019B0: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -12,12 +12,21 @@
 
 #include "bscore/BSFixedString.h"
 
-class TESBoundObject
+class TESForm
+{
+public:
+    virtual ~TESForm();  // callee at 0x1e3350
+    void ClearData();  // callee at 0x1e36b0
+
+    std::uint8_t unk08[0x18];  // 08
+};
+
+class TESBoundObject : public TESForm
 {
 public:
     virtual ~TESBoundObject();  // callee at 0x276980
 
-    std::uint8_t unk08[0x28];  // 08
+    std::uint8_t unk20[0x10];  // 20
 };
 
 class BaseFormComponent
@@ -47,7 +56,6 @@ class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordFo
 public:
     virtual ~MagicItem();  // callee at 0x1500c0
     void sub_1401019B0();  // callee at 0x151700
-    void ClearData();  // callee at 0x1e36b0, inherited from TESForm
 
     std::uint8_t unk58[0x38];  // 58
 };

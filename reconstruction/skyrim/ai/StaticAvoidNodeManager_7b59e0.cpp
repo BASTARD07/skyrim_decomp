@@ -6,7 +6,8 @@
 // CI hash: 0x7b59e0 ??1StaticAvoidNodeManager@@UEAA@XZ
 #include "StaticAvoidNodeManager_7b59e0.h"
 
-// Destroys the member at 0x20, then hands over to IStaticAvoidNodeManager and BSTEventSink.
+// Destroys the member at 0x20, then hands over to IStaticAvoidNodeManager and BSTEventSink. The singleton base
+// empties its global slot.
 StaticAvoidNodeManager::~StaticAvoidNodeManager()
 {
 }

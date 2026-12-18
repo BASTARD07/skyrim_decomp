@@ -19,7 +19,7 @@ public:
     void RemoveReference();  // callee at 0xaa2770
 };
 
-// Releases its object on destruction and clears the pointer.
+// Releases its object on destruction and clears the pointer if it was set.
 class Sharedaa2770HolderReset
 {
 public:

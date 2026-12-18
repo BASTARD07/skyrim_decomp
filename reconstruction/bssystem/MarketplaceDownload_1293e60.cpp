@@ -6,7 +6,7 @@
 // CI hash: 0x1293e60 ??1MarketplaceDownload@BSBNETFile@BSPlatform@@UEAA@XZ
 #include "MarketplaceDownload_1293e60.h"
 
-// Destroys the members at 0xa0, 0x90 and 0x80, then hands over to BSPlatform::BSBNETFile::download.
+// Destroys the members at 0xa0, 0x90 and 0x80, then hands over to BSPlatform::BSBNETFile::Download.
 BSPlatform::BSBNETFile::MarketplaceDownload::~MarketplaceDownload()
 {
 }

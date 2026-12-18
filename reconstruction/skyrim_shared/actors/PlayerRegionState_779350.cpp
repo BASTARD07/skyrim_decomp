@@ -6,7 +6,8 @@
 // CI hash: 0x779350 ??1PlayerRegionState@@UEAA@XZ
 #include "PlayerRegionState_779350.h"
 
-// Does its own cleanup, then destroys the members at 0x28 and 0x10, then hands over to BSTEventSink.
+// Does its own cleanup, then destroys the members at 0x28 and 0x10, then hands over to BSTEventSink. The singleton base
+// empties its global slot.
 PlayerRegionState::~PlayerRegionState()
 {
     if (unk58) {

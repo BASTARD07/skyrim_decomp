@@ -27,3 +27,4 @@ public:
     std::uint8_t unk90[0x20];  // 90
     NiPointer<NiRefObject> unkB0;  // B0
 };
+// No size assertion: where the class ends is not established.

@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiKeyBasedInterpolator, NiPathInterpolator: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// NiPathInterpolator::unk18, NiPathInterpolator::unk28, NiPathInterpolator::unk30, NiPathInterpolator::unk38, NiPathInterpolator::unk40, NiKeyBasedInterpolator::unk08, Object38::Functioneaca30: GUESS(low); offsets from the image, purposes unknown
-// Object38: GUESS(low) STANDIN
+// NiPathInterpolator::unk18, NiPathInterpolator::unk28, NiPathInterpolator::unk30, NiPathInterpolator::unk38, NiPathInterpolator::unk40, NiKeyBasedInterpolator::unk08, Objecteaca30::Functioneaca30: GUESS(low); offsets from the image, purposes unknown
+// Objecteaca30: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -11,7 +11,7 @@
 
 #include "gamebryo/nimain/NiPointer.h"
 
-class Object38
+class Objecteaca30
 {
 public:
     void Functioneaca30();  // callee at 0xeaca30
@@ -33,7 +33,7 @@ public:
     std::uint8_t unk18[0x10];  // 18
     NiPointer<NiRefObject> unk28;  // 28
     NiPointer<NiRefObject> unk30;  // 30
-    Object38* unk38;  // 38
+    Objecteaca30* unk38;  // 38
     std::uint8_t unk40[0x38];  // 40
 };
 static_assert(sizeof(NiPathInterpolator) == 0x78, "the size its deleting destructor passes to the delete");

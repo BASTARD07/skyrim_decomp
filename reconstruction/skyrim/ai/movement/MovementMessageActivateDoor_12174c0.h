@@ -13,7 +13,7 @@
 class MovementMessage
 {
 public:
-    virtual ~MovementMessage();  // callee at 0x1236d50
+    virtual ~MovementMessage();  // callee at 0x1236d50; called out of line here, inline in the path event messages
 
     std::uint8_t unk08[0x8];  // 08
 };

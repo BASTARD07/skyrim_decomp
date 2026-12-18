@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Part10d6a0, Part10d6a0::unk00, Partce7b10, Partce7b10::unk00, Part125ad10, Part125ad10::unk00: GUESS(low) STANDIN
-// download::unk08, download::unk10, download::unk18, download::unk20, download::unk40, download::unk48, download::unk58, download::unk60, download::unk70, MarketplaceDownload::unk80, MarketplaceDownload::unk88, MarketplaceDownload::unk90, MarketplaceDownload::unk98, MarketplaceDownload::unkA0, MarketplaceDownload::unkA8, download::unk78, download::Function1292e50: GUESS(low); offsets from the image, purposes unknown
-// BSPlatform::BSBNETFile::download, BSPlatform::BSBNETFile::MarketplaceDownload: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
+// Download::unk08, Download::unk10, Download::unk18, Download::unk20, Download::unk40, Download::unk48, Download::unk58, Download::unk60, Download::unk70, MarketplaceDownload::unk80, MarketplaceDownload::unk88, MarketplaceDownload::unk90, MarketplaceDownload::unk98, MarketplaceDownload::unkA0, MarketplaceDownload::unkA8, Download::unk78, Download::Function1292e50: GUESS(low); offsets from the image, purposes unknown
+// BSPlatform::BSBNETFile::Download, BSPlatform::BSBNETFile::MarketplaceDownload: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
+// Download: EXE_RTTI; the name in the image is download, capitalised as in Download_1292df0.h, which has the same class
 // MarketplaceDownload: EXE_RTTI; the name in the image is marketplaceDownload, capitalised as the file name must be
 #pragma once
 
@@ -41,10 +42,10 @@ namespace BSPlatform
 {
     namespace BSBNETFile
     {
-        class download
+        class Download
         {
         public:
-            virtual ~download()
+            virtual ~Download()
             {
                 Function1292e50();
             }
@@ -68,7 +69,7 @@ namespace BSPlatform
 {
     namespace BSBNETFile
     {
-        class MarketplaceDownload : public BSPlatform::BSBNETFile::download
+        class MarketplaceDownload : public BSPlatform::BSBNETFile::Download
         {
         public:
             virtual ~MarketplaceDownload();

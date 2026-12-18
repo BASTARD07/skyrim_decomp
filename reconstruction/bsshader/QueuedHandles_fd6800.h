@@ -42,8 +42,9 @@ public:
 
 namespace BSResource
 {
-    namespace IEntryDB
+    class IEntryDB
     {
+    public:
         class PostFlushNotify
         {
         public:
@@ -51,7 +52,7 @@ namespace BSResource
 
             std::uint8_t unk08[0x10];  // 08
         };
-    }
+    };
 }
 
 class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEntryDB::PostFlushNotify

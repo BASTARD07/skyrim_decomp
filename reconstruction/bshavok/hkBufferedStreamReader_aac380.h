@@ -1,10 +1,10 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Partaac680, Partaac680::unk00, Object10: GUESS(low) STANDIN
+// Partaac680, Partaac680::unk00, Sharedaa2770: GUESS(low) STANDIN
 // hkStreamReader, hkBufferedStreamReader: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // hkBufferedStreamReader::unk10, hkBufferedStreamReader::unk18, hkBufferedStreamReader::unk20: GUESS(low); offsets from the image, purposes unknown
-// Object10::RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
+// Sharedaa2770::RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -21,7 +21,8 @@ public:
     std::uint64_t unk00;  // 00
 };
 
-class Object10
+// An object its holder releases.
+class Sharedaa2770
 {
 public:
     void RemoveReference();  // callee at 0xaa2770
@@ -38,7 +39,7 @@ class hkBufferedStreamReader : public hkStreamReader
 public:
     virtual ~hkBufferedStreamReader();
 
-    Object10* unk10;  // 10
+    Sharedaa2770* unk10;  // 10
     Partaac680 unk18;  // 18
     std::uint8_t unk20[0x18];  // 20
 };

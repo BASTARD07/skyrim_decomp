@@ -24,7 +24,7 @@ static_assert(sizeof(Shared11d7300) == 0xb0, "the size the holder frees");
 class MovementMessage
 {
 public:
-    virtual ~MovementMessage() {}
+    virtual ~MovementMessage() {}  // inline here; the door and jump messages call it out of line
 
     std::uint8_t unk08[0x8];  // 08
 };
