@@ -24,7 +24,7 @@ A private config, by default `.local/config/export_pack.json`, holds every machi
 | key | meaning |
 |---|---|
 | `analyze_headless`, `java_home`, `maxmem` | Ghidra 12.2 `support/analyzeHeadless`, a JDK it accepts, heap size |
-| `project_dir`, `project_name`, `program` | an analysed project of the pinned image, opened `-readOnly` |
+| `project_dir`, `project_name`, `program` | an analysed project of the pinned image, opened `-readOnly`. Ghidra rejects a project path with a dot-prefixed folder such as `.local`; the tools then open it through a temporary junction (Windows) or symlink, so no manual junction is needed |
 | `image` | the pinned executable; its SHA-256 must equal `builds/target.json` or the tool stops |
 | `addrlib` | Address Library database for the pinned version (format 5, as shipped for 1.7.x) |
 | `ng_root`, `ng_revision` | CommonLibSSE-NG checkout (MIT) and its commit |

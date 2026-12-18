@@ -82,7 +82,9 @@ def recommended_setup(ctx, no_install=False):
         if reason:
             return dict(state='skipped', reason=reason)
         return setup(ctx, no_install)
-    except (api().Stop, OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
+    except api().Stop as exc:
+        return dict(state='skipped', reason=exc.message + (f' ({exc.next_action})' if exc.next_action else ''))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
         return dict(state='skipped', reason='decompiler installation or analysis launch unavailable; '
                     'check the private decompiler logs and network')
 
@@ -361,6 +363,44 @@ def status(project):
     return state
 
 
+def unsafe_for_batch(path):
+    """True when cmd.exe would misparse this path inside analyzeHeadless.bat's parenthesised blocks:
+    the ')' of 'C:\\Program Files (x86)' ends the block even when quoted (issue #1351)."""
+    return any(c in str(path) for c in '()')
+
+
+def ghidra_input(ctx, exe, project):
+    """The executable path to give Ghidra's -import. On Windows a path with parentheses (the default
+    Steam library is under Program Files (x86)) gets a hard link, or a copy on another volume, under
+    the private project, with the same file name so -process still finds the program."""
+    exe = Path(exe)
+    if not (ctx.windows and unsafe_for_batch(exe)):
+        return exe
+    staged = project / 'input' / exe.name
+    staged.parent.mkdir(parents=True, exist_ok=True)
+    staged.unlink(missing_ok=True)
+    try:
+        os.link(exe, staged)
+    except OSError:
+        shutil.copy2(exe, staged)
+    if staged.stat().st_size != exe.stat().st_size:
+        staged.unlink(missing_ok=True)
+        raise ValueError('staged executable copy is incomplete')
+    return staged
+
+
+def check_batch_paths(ctx, project):
+    """Stop before launching when a path the worker hands analyzeHeadless.bat would break cmd.exe;
+    the executable itself is staged by ghidra_input, so only the checkout and temp folder remain."""
+    if not ctx.windows:
+        return
+    bad = [p for p in (ctx.repo, project, tempfile.gettempdir()) if unsafe_for_batch(p)]
+    if bad:
+        raise api().Stop(api().USAGE, f'the decompiler cannot run from a path with parentheses ({bad[0]}): '
+                         'cmd.exe misreads them inside Ghidra\'s launch script',
+                         'move the checkout (or set TEMP) to a path without ( or ) and rerun setup')
+
+
 def windows_command(ctx, args, *, junction=False):
     # cmd.exe parses batch files even with shell=False. Quote every path, including '&'.
     # Refuse expansion/control characters rather than execute a changed owner-supplied path.
@@ -427,11 +467,33 @@ def setup(ctx, no_install=False):
     with project_lock(project) as acquired:
         if not acquired:
             return status(project)
-        return setup_locked(ctx, exe, project, no_install)
+        state = setup_locked(ctx, exe, project, no_install)
+    # The worker waits for the lock released above. A launch that cannot work (a path cmd.exe
+    # misreads, a missing runtime) fails within seconds; report that here instead of 'starting'.
+    return early_outcome(project, state) if state['state'] == 'starting' else state
+
+
+EARLY_FAILURE_SECONDS = 10
+
+
+def early_outcome(project, started):
+    deadline = time.monotonic() + EARLY_FAILURE_SECONDS
+    while time.monotonic() < deadline:
+        state = status(project)
+        if state['state'] in ('failed', 'interrupted'):
+            return dict(started, state='failed',
+                        reason=f'the analysis stopped after {state.get("elapsed_seconds", 0)} s; '
+                               f'see the private logs {project / "analysis.log"} (Ghidra) and '
+                               f'{project / "worker.log"} (helper)')
+        if state['state'] == 'ready' or state.get('phase') == 'analysis':
+            break
+        time.sleep(0.5)
+    return started
 
 
 def setup_locked(ctx, exe, project, no_install):
     c = api()
+    check_batch_paths(ctx, project)
     install(ctx, no_install)
     c.save_config(ctx, decompiler=True)
     project.mkdir(parents=True, exist_ok=True)
@@ -481,7 +543,8 @@ def run_analysis(ctx, project):
         with (project / 'analysis.log').open('ab') as log, project_alias(ctx, project) as alias:
             log_start = log.tell()
             if not ((project / 'imported').is_file() and (project / 'skyrim.gpr').is_file()):
-                cmd, env = launch_command(ctx, alias, '-import', exe, '-overwrite', '-noanalysis')
+                source = ghidra_input(ctx, exe, project)
+                cmd, env = launch_command(ctx, alias, '-import', source, '-overwrite', '-noanalysis')
                 try:
                     subprocess.run(cmd, env=env, stdout=log, stderr=log, check=True)
                     if not (project / 'skyrim.gpr').is_file():
@@ -490,6 +553,9 @@ def run_analysis(ctx, project):
                 except Exception:
                     (project / 'imported').unlink(missing_ok=True)
                     raise
+                finally:
+                    if source != Path(exe):
+                        source.unlink(missing_ok=True)
             (project / 'analyzed').unlink(missing_ok=True)
             state['phase'] = 'analysis'
             write_json(project / 'state.json', state)

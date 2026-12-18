@@ -1879,6 +1879,29 @@ def licence_url(vsman):
     return None
 
 
+# Windows Installer ignores LongPathsEnabled: `msiexec /a` fails (1603, Error 1304) once a file's full
+# path passes 259 characters (MAX_PATH less its terminator). On Windows vsdownload.py runs msiexec into
+# <dest>\unpack with the same relative layout it keeps. The longest file there is 213 characters: a
+# localized CommunicationBlockingContract .xml under Windows Kits\10\References, measured on an installed
+# pinned toolchain. That count misses the folders vsdownload.py deletes after unpacking, so a full system
+# SDK 10.0.26100 install was measured as well: also 213 under Windows Kits\10, 119 under Microsoft SDKs.
+MSI_MAX_PATH = 259
+SDK_LONGEST_RELATIVE_PATH = 213
+
+
+def check_unpack_path(ctx, dest):
+    """Stop before the 0.75 GB download when the SDK cannot unpack under `dest` on Windows (#1351)."""
+    unpack = os.path.abspath(Path(dest) / 'unpack')
+    longest = len(unpack) + 1 + SDK_LONGEST_RELATIVE_PATH
+    if ctx.windows and longest > MSI_MAX_PATH:
+        limit = MSI_MAX_PATH - 1 - SDK_LONGEST_RELATIVE_PATH - len(r'\unpack')
+        raise Stop(USAGE, f'the Windows SDK cannot unpack under {dest}: its longest file would have a '
+                   f'{longest}-character path, and Windows Installer stops at {MSI_MAX_PATH} even with long '
+                   f'paths enabled; nothing was downloaded',
+                   f'$env:SR_MSVC = "C:\\sr-msvc"; {ctx.cli} setup --accept-microsoft-license   '
+                   f'(any empty folder path of at most {limit} characters; setup records it)')
+
+
 def install_toolchain(ctx, accept):
     """The verifier recipe (see tools/verifier/recipe_pins.py) on this machine: msvc-wine at its
     pinned commit, the pinned VS 2017 15.9 manifest, toolset and SDK from Microsoft's servers, then
@@ -1906,6 +1929,9 @@ def install_toolchain(ctx, accept):
             vsman.unlink()
             raise Stop(FAILED, 'the installer manifest does not match its pinned SHA-256; the recipe stops here '
                        '(tools/verifier/README.md, "Known limits of the recipe")')
+    dest = toolchain_root(ctx)
+    if not toolchain_bins(dest):
+        check_unpack_path(ctx, dest)  # before the licence and the 0.75 GB download
     url = licence_url(vsman)
     if not url:
         # Acceptance needs a licence a person can read; without a concrete link nothing is accepted.
@@ -1922,7 +1948,6 @@ def install_toolchain(ctx, accept):
                        licence=url)
         if input('Do you accept this licence? Type "yes": ').strip().lower() != 'yes':
             raise Stop(CONSENT, 'licence not accepted; no compiler installed')
-    dest = toolchain_root(ctx)
     common = [sys.executable, '-I', str(src / 'vsdownload.py'), '--manifest', str(vsman), '--major', '15',
               '--host-arch', 'x64', '--architecture', 'x64', '--with-default', 'no', '--with-msvc', 'yes',
               '--with-sdk', 'yes', '--sdk-version', pins['SDK_VERSION'], '--accept-license']
@@ -2102,8 +2127,9 @@ def cmd_setup(ctx, args):
     if getattr(args, 'decompiler', True):
         import contrib_decompiler
         decompiler = contrib_decompiler.recommended_setup(ctx, args.no_install)
-        detail = (decompiler['reason'] + f'; run {ctx.cli} --yes setup later to retry'
-                  if decompiler['state'] == 'skipped' else
+        detail = (decompiler.get('reason', f'decompiler {decompiler["state"]}; see the private decompiler logs')
+                  + f'; run {ctx.cli} --yes setup later to retry'
+                  if decompiler['state'] in ('skipped', 'failed') else
                   f'private background analysis; rerun {ctx.cli} setup --no-self-test for progress')
         step('decompiler', decompiler['state'], detail)
     # 3. Community sources for the label and origin checks.

@@ -17,6 +17,7 @@ under .local/ only; the tool itself contains no game data.
 import argparse
 import bisect
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -27,6 +28,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = Path(__file__).resolve().parent
@@ -555,13 +557,42 @@ def short_name(name):
 # ---------------------------------------------------------------------------------------------
 # Ghidra run.
 
+@contextmanager
+def project_locator(project_dir):
+    """A project directory Ghidra will open. Ghidra 12.2 rejects any path element starting with '.'
+    in a project locator ('Path element starting with '.' is not permitted'), which every project
+    under .local/ has (issue #2140); such a directory is opened through a temporary junction
+    (Windows) or symlink elsewhere. The project itself stays where it is."""
+    resolved = Path(project_dir).resolve()
+    if not any(part.startswith('.') for part in resolved.parts[1:]):
+        yield str(resolved)  # the path checked, so a relative or linked path cannot reintroduce a dot
+        return
+    with tempfile.TemporaryDirectory(prefix='sr-ghidra-') as temp:
+        alias = Path(temp) / 'project'
+        if any(part.startswith('.') for part in alias.parts[1:]):
+            raise SystemExit(f'project_dir {project_dir} has a dot-prefixed folder, which Ghidra rejects, and '
+                             f'the temporary folder {temp} has one too; set TMP/TEMP to a folder without one')
+        if sys.platform == 'win32':
+            import _winapi
+            _winapi.CreateJunction(str(resolved), str(alias))
+        else:
+            alias.symlink_to(resolved, target_is_directory=True)
+        try:
+            yield str(alias)
+        finally:
+            if sys.platform == 'win32':
+                os.rmdir(alias)  # removes the junction only, never the project behind it
+            else:
+                alias.unlink()
+
+
 def run_ghidra(cfg, selector, out_dir, mode, log):
     env = dict(os.environ, JAVA_HOME=cfg['java_home'], GHIDRA_HEADLESS_MAXMEM=cfg.get('maxmem', '8G'))
-    cmd = [cfg['analyze_headless'], cfg['project_dir'], cfg['project_name'], '-process', cfg['program'],
-           '-noanalysis', '-readOnly', '-scriptPath', str(HERE), '-postScript', 'ExportPack.java',
-           selector, str(out_dir), mode]
     t0 = time.monotonic()
-    with open(log, 'w') as fh:
+    with open(log, 'w') as fh, project_locator(cfg['project_dir']) as project_dir:
+        cmd = [cfg['analyze_headless'], project_dir, cfg['project_name'], '-process', cfg['program'],
+               '-noanalysis', '-readOnly', '-scriptPath', str(HERE), '-postScript', 'ExportPack.java',
+               selector, str(out_dir), mode]
         rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, env=env)
     if rc != 0 or not (Path(out_dir) / 'meta.tsv').is_file():
         raise SystemExit(f'Ghidra failed (exit {rc}); see {log}')
