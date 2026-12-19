@@ -291,6 +291,77 @@ class FailureLedgerTests(unittest.TestCase):
         self.assertEqual((other['count'], other['next'], other['posted']), (1, 0, False))
 
 
+class ToolErrorTests(unittest.TestCase):
+    def test_the_error_line_is_read_with_its_advice_not_the_advice_alone(self):
+        err = (b'compiling 3 functions\nattempt: reconstruction/a/B.cpp does not exist yet\n'
+               b'Next: run python3 tools/skeleton.py .local/tasks/t-0\n')
+        self.assertEqual(pr_bot.tool_error_lines(err), ['attempt: reconstruction/a/B.cpp does not exist yet',
+                                                        'Next: run python3 tools/skeleton.py .local/tasks/t-0'])
+
+    def test_a_traceback_gives_its_exception_line_and_stdout_is_the_fallback(self):
+        err = b'Traceback (most recent call last):\n  File "x.py", line 3, in <module>\nKeyError: \'rva\'\n'
+        self.assertEqual(pr_bot.tool_error_lines(err), ["KeyError: 'rva'"])
+        self.assertEqual(pr_bot.tool_error_lines(b'', b'group g\n  t-0 pending\n  t-1 done\n'), ['t-1 done'])
+
+    def test_tree_paths_become_repo_relative_and_other_host_paths_are_replaced(self):
+        tree = Path('C:/bot/work/tree') if sys.platform == 'win32' else Path('/bot/work/tree')
+        err = (f'attempt: {tree.as_posix()}/reconstruction/a/B.cpp not found; toolchain at /opt/msvc/bin/cl.exe or '
+               'C:\\Users\\op\\cl.exe, digest ' + 'ab' * 12 + ', `x`').encode()
+        text = pr_bot.tool_error_text(err, tree=tree)
+        self.assertIn('reconstruction/a/B.cpp not found', text)
+        self.assertNotIn('bot/work', text)
+        self.assertNotIn('/opt/msvc', text)
+        self.assertNotIn('Users', text)
+        self.assertIn('<path>', text)
+        self.assertIn('<hex>', text)
+        self.assertNotIn('`', text)
+
+    def test_publishable_error_censors_flagged_spans_and_keeps_the_rest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / '.local').mkdir()
+            (root / '.local/leakgrep-private.txt').write_text('zorblax\n')
+            bot = mock.Mock(tree=root / 'tree', root=root)
+            err = b'attempt: task t-0 names FUN_00aabbcc from Zorblax\nNext: rebuild the task\n'
+            text = pr_bot.Bot.publishable_error(bot, err)
+            self.assertEqual(text, 'attempt: task t-0 names <decompiler-ident> from <private-name> | Next: rebuild the task')
+            self.assertEqual(pr_bot.Bot.publishable_error(bot, b''), 'the tool wrote no error text')
+
+    def test_each_line_is_censored_before_the_join_so_a_disassembly_line_is_caught(self):
+        # leakgrep's asm rule is line-anchored: scanned after the ` | ` join, this line came through unflagged.
+        err = b'attempt: compare failed\nmov eax, dword ptr [rcx+8]\nNext: rebuild the task\n'
+        self.assertEqual(pr_bot.tool_error_text(err), 'attempt: compare failed | <asm-mnemonic> | Next: rebuild the task')
+
+    def test_the_cut_comes_after_censoring_so_no_piece_of_a_private_name_is_left(self):
+        # Cut first, `zorblaxian` at the limit became `zorb`, which the name list no longer matches.
+        err = ('attempt: ' + 'x' * (pr_bot.TOOL_ERROR_LIMIT - 14) + ' zorblaxian').encode()
+        text = pr_bot.tool_error_text(err, private=('zorblaxian',))
+        self.assertNotIn('zorb', text)
+        self.assertLessEqual(len(text), pr_bot.TOOL_ERROR_LIMIT)
+
+
+class FailureSignatureTests(unittest.TestCase):
+    def failure(self, error):
+        return pr_bot.HostFailure(f'verifier host did not complete (exit 2, t-0): {error}',
+                                  public='verifier host did not complete (exit 2, t-0)', error=error)
+
+    def test_a_host_failure_that_differs_only_in_numbers_is_the_same_failure(self):
+        # Keyed on the raw message, a duration or count in the tool's error restarted the count on every run, so
+        # neither the backoff nor the host breaker tripped (#3048).
+        one = pr_bot.failure_signature(self.failure('attempt: runner gave up after 31 s (3 queued)'))
+        two = pr_bot.failure_signature(self.failure('attempt: runner gave up after 47 s (5 queued)'))
+        self.assertEqual(one, two)
+        self.assertTrue(one.startswith('HostFailure: verifier host did not complete (exit 2, t-0)'))
+
+    def test_a_different_error_or_stage_is_a_different_failure(self):
+        base = pr_bot.failure_signature(self.failure('attempt: reconstruction/a/B.cpp does not exist yet'))
+        self.assertNotEqual(base, pr_bot.failure_signature(self.failure('attempt: task.json has no rva')))
+        self.assertNotEqual(base, pr_bot.failure_signature(pr_bot.HostFailure('pack export did not complete (Stop)')))
+
+    def test_other_stops_keep_their_message(self):
+        self.assertEqual(pr_bot.failure_signature(pr_bot.Stop('git failed (fetch: x)')), 'Stop: git failed (fetch: x)')
+
+
 class AttemptTests(WorkDir):
     def bot_failing_with(self, exc):
         bot = FakeBot(self.work)
@@ -332,6 +403,17 @@ class AttemptTests(WorkDir):
         # The one sticky is edited in place, with the count kept current.
         self.assertEqual(len(bot.comments), 1)
         self.assertIn('Same failure 4 times in a row', bot.comments[0]['body'])
+
+    def test_the_sticky_quotes_the_tools_own_error(self):
+        bot = self.bot_failing_with(pr_bot.HostFailure(
+            'verifier host did not complete (exit 2, t-0): attempt: x', public='verifier host did not complete (exit 2, t-0)',
+            error='attempt: reconstruction/a/B.cpp does not exist yet | Next: run tools/skeleton.py'))
+        for _ in range(pr_bot.FAILURE_THRESHOLD):
+            with self.assertRaises(pr_bot.HostFailure):
+                bot.attempt(PR, now=10_000.0)
+        body = bot.comments[0]['body']
+        self.assertIn('- Error: `attempt: reconstruction/a/B.cpp does not exist yet | Next: run tools/skeleton.py`', body)
+        self.assertIn('- Reason: `verifier host did not complete (exit 2, t-0)`', body)
 
     def fail_until_blocked(self, bot, now=1000.0, already=0):
         """Run the head each time it is due until the host breaker blocks it; the time of the last run."""
