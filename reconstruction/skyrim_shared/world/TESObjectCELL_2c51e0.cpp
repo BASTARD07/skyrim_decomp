@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; sibling source; the pinned image listing).
-// Code origin: FindInFileFast written from the pinned image listing; the inline helper
-// GetInteriorOffset is adapted from the sibling method cited below, then checked against the listing.
+// Code origin: original reconstruction from the pinned image listing; the method shape and the
+// GetInteriorOffset helper follow momusdigital/fnv_decomp (read for shape and names only; the helper is adapted).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2c51e0 TESObjectCELL::FindInFileFast

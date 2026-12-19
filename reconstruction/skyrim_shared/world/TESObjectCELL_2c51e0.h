@@ -1,13 +1,14 @@
 // Source exposure: mixed (community declarations; sibling source; the pinned image listing).
-// Code origin: FindInFileFast written from the pinned image listing; the inline helper
-// GetInteriorOffset is adapted from the sibling method cited below, then checked against the listing.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:1473
+// Code origin: original reconstruction from the pinned image listing; the method shape and the
+// GetInteriorOffset helper follow momusdigital/fnv_decomp (read for shape and names only; the helper is adapted).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESObjectCELL::FindInFileFast, TESForm, TESFile, TESWorldSpace, FormType, cellData, worldSpace, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::FindInFileFast: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESFile::GetLastParent, TESFile::GetInteriorOffsetForCell: CRASHLOGGER_PDB(59818@2026.10.24); merged leaves TESFile_1ce8b0 and TESFile_1cb6a0
 // TESFile::Seek, TESFile::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RVAs 0x1cd860, 0x1cd7d0
 // TESFile::IsESM: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit forms/TESFile_1cd5d0 spells the same address IsRecordFileLoaded
+// FindInFileFast shape: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:1473
 // GetInteriorOffset: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // currentFormID, TESWorldSpace::Function30cb50, trailingValue, CellData2c51e0, kInteriorFlag: GUESS(low)
 #pragma once
