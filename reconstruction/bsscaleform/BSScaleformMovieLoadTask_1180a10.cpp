@@ -7,4 +7,4 @@
 #include "BSScaleformMovieLoadTask_1180a10.h"
 
 // Constructor emitting the vtables, including the secondary base's 0x10 destructor adjustor thunk.
-BSScaleformMovieLoadTask_1180a10::BSScaleformMovieLoadTask_1180a10() {}
+BSScaleformMovieLoadTask_1180a10::BSScaleformMovieLoadTask_1180a10() {}  // emission helper, not compared

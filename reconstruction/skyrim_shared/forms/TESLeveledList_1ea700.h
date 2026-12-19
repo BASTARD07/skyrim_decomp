@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; struct layout and member names adapted from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESLeveledList, TESLeveledList::entries, LEVELED_OBJECT::form, LEVELED_OBJECT::count, LEVELED_OBJECT::level, LEVELED_OBJECT::itemExtra, TESForm, ContainerItemExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESLeveledList, TESLeveledList::entries, LEVELED_OBJECT, LEVELED_OBJECT::form, LEVELED_OBJECT::count, LEVELED_OBJECT::level, LEVELED_OBJECT::itemExtra, TESForm, ContainerItemExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LEVELED_OBJECT::LEVELED_OBJECT, LEVELED_OBJECT::unk0C, TESLeveledList::unk00: OBSERVED; constructor initializes pointers to null and count/level to 1
 #pragma once
 

@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community declarations, CrashLogger PDB names, and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names from CommonLibSSE-NG and CrashLogger PDB as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x985890 TrainingMenu::Function985890
 // CI hash: 0x985890 ?Function985890@TrainingMenu@@SAXAEBUFxDelegateArgs@@@Z

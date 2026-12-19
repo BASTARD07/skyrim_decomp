@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSmallBlockAllocator, BSSmallBlockAllocatorUtil::FreeBlock, BSSmallBlockAllocatorUtil::BlockPage, BSSmallBlockAllocatorUtil::Pool, BSSmallBlockAllocator::Pool, BSCriticalSection, CRITICAL_SECTION: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pageList, currAlloc, totalFreeBlocks, totalAllocatedBlocks, totalBytes, elementSize, lock, criticalSection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSmallBlockAllocator::Pool::~Pool, DeleteCriticalSection: OBSERVED; tail-jumps to DeleteCriticalSection at pool offset 0x20
+// BSSmallBlockAllocator::Pool::~Pool, DeleteCriticalSection: OBSERVED; forwards to DeleteCriticalSection on the pool lock at offset 0x20
 #pragma once
 
 #include <cstddef>
