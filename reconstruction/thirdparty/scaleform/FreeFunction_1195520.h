@@ -1,4 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // freeSegmentTiny: CRASHLOGGER_PDB(59818@2026.10.24); Scaleform::HeapPT::AllocEngine::freeSegmentTiny
 // Function1195520Seg, Function1195520Root, Function1195520Root: :GetLock, Function1195520Bin, Function1195520Bin::GetTotalFreeSpace, Function1195520Allocator, Function1195520Allocator::GetTotalFreeSpace, Function1195520Engine, Function1195520Engine::FreeSegment, Function1195520Engine::GetUsedSpace, g_unk14333fdf0, CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, unk00, useCount, unk28, dataSize, Function1195520Root::lock, freeUnits, alignShift, bin, allocator, unk658, limit, unk708, footprint, overhead, unk728, cachedSeg, section, lockToHold, shift, seg: GUESS(low)

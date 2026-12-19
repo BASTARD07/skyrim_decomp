@@ -1,4 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // ReleaseLineMeshEntry: CRASHLOGGER_PDB(59818@2026.10.24); Scaleform::Render::Text::ReleaseLineMeshEntry
 // Functione70130Mesh, Functione70130Mesh: :Destroy, Functione70130Entry, Functione70130Cache, CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, prev, next, mesh, owner, unk00, freeHead, unk78, Functione70130Cache::lock, section, flags, lockToHold: GUESS(low)

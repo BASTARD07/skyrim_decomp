@@ -1,4 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // TryAcquireCommit: CRASHLOGGER_PDB(59818@2026.10.24)
 // EventWithCommit, CommitLock, CommitLock::Locker: STANDIN GUESS(low)
