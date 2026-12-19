@@ -196,7 +196,11 @@ batch, not once per function.
   with its context, not restarted from scratch.
 - **Cheap GitHub reads.** `gh pr view --json files` stops at 100 files and `gh pr diff` fails on PRs
   over 300 files; fetch `refs/pull/<N>/head` and use `git diff`. `./sr` caches the claim and open-PR
-  listings for a few minutes; do not refetch them in a loop.
+  listings for a few minutes; do not refetch them in a loop. `gh run view --log` waits for the whole
+  run, but a failed test shard's first eight failed tests are `::error` annotations with their id and
+  exception line, and a ninth names the rest (GitHub keeps 10 error annotations per step): read
+  `gh api repos/Mudcrab-Team/skyrim_decomp/check-runs/<job id>/annotations` first, and fetch the log
+  once after the run completes instead of polling it.
 - **Act, then measure.** For cleanups, act on what you know and ask once; long size or history scans
   before acting have cost a fifth of a usage window.
 - **Give up early.** The stop rule exists for usage as much as for time: a wall costs as much on its
