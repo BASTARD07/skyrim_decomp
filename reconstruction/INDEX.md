@@ -49080,6 +49080,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/LeafAddress10c92a0` | `LeafAddress10c92a0::Address` (GUESS) | `sse-steam-1-7-104` / `0x10c92a0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10c92a0.json` | matched | family | open |
 | `unmapped/wrappers/TableTailCleanups` | `Function10c92b0` (GUESS) | `sse-steam-1-7-104` / `0x10c92b0` / 15 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10c92b0.json` | matched | full | - |
 | `unmapped/support/Globals_10c9b50` | `Function10c9b50` (GUESS) | `sse-steam-1-7-104` / `0x10c9b50` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10c9b50.json` | matched | full | - |
+| `bshavok/bhkQuadOrientationController` | `Function10c9c50` (GUESS) | `sse-steam-1-7-104` / `0x10c9c50` / 25 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10c9c50.json` | matched | full | - |
 | `unmapped/leaves/Leaf10c9c90` | `Leaf10c9c90::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x10c9c90` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10c9c90.json` | matched | full | checked |
 | `unmapped/leaves/Leaf10ca140` | `Leaf10ca140::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x10ca140` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10ca140.json` | matched | family | open |
 | `unmapped/support/Obj10ca590` | `Function10ca590` (GUESS) | `sse-steam-1-7-104` / `0x10ca590` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10ca590.json` | matched | full | - |
