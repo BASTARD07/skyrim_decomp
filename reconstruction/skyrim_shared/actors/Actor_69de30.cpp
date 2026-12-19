@@ -1,0 +1,36 @@
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: CC0-1.0
+// 0x69de30 Actor_69de30::AddToFaction
+// TestBit: GUESS(low)
+// Adapted bodies: none
+#include "Actor_69de30.h"
+
+// Tests bit a_bit of a_flags by value.
+static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+{
+    return ((a_flags >> a_bit) & 1u) != 0;
+}
+
+// Adds this actor to a_faction at a_rank, updating base or extra faction changes and clearing the combatant cache flag.
+void Actor_69de30::AddToFaction(TESFaction_69de30* a_faction, std::int32_t a_rank)
+{
+    if (TestBit(baseObject->actorData.actorBaseFlags, 5)) {
+        baseObject->actorData.AddFaction(a_faction, a_rank);
+    } else {
+        AddChange(0x80000000u);
+        ExtraFactionChanges_69de30* changes = extraList.GetFactionChanges();
+        if (!changes) {
+            extraList.AddFactionChanges();
+            changes = extraList.GetFactionChanges();
+        }
+        if (changes) {
+            changes->SetFactionRank(a_faction, a_rank);
+        }
+    }
+    UpdateFactionsA(true);
+    UpdateFactionsB();
+    if (currentProcess && currentProcess->cachedValues) {
+        currentProcess->cachedValues->flags &= ~CachedValues_69de30::kCombatantFactionBit;
+    }
+}
