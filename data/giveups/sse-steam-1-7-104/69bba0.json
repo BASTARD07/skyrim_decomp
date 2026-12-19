@@ -7,7 +7,7 @@
       "category": "control-flow",
       "tried": [
         "Early return on null process with inline RTTI loop (209 vs 231 B)",
-        "Outer if(currentProcess) with nested if(!face) and CastToFaceGenNiNode helper (226 vs 231 B, shrink-wraps rbx)",
+        "Outer if(currentProcess) with nested if(!face) and CastToFaceGenNiNode helper (226 vs 231 B, shrink-wraps a callee-saved register)",
         "Early return on cached face and early return on resolved faceNode (181 B and 216 B)"
       ],
       "still_differs": "Candidate either merges the cached-face and non-playable-race exits into one shared return block or assigns the resolved face pointer into the cached-face register instead of returning it via a separate epilogue",

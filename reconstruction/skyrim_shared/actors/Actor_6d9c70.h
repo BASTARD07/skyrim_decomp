@@ -6,7 +6,7 @@
 // Bounds727200, ActorProcess::Function727200, ActorProcess::Function720f80, ActorProcess::Function727e10, ActorProcess::Function727e30, ActorProcess::processLevel, ActorProcess::gap00, Actor::Function6a6250, Actor::Function69dce0, Actor::Function6d9c70, Actor::Function679a70, Actor::Function6cf240, Actor::Function67e340, Actor::Function792650, Actor::Function6b2570, Actor::Function6797a0, Actor::Function6b5240, Actor::Function3bef50, Actor::Function693200, Slot001 to Slot05B, Slot05D to Slot108, OwnerSlot03 to OwnerSlot05, TESForm::gap08, TESForm::gap14, TESForm::gap1B, TESObjectREFR::gap30, TESObjectREFR::baseNpc, TESObjectREFR::gap48, MagicTarget::gap08, ActorState1::bitsLo, ActorState1::bitsHi, Actor::gapD0, Actor::gap100, Actor::gap168, Actor::gap1F0, Actor::gap200, rhs, castSrc, av, modifier, val, subject, flag, form, arg1, arg2, arg3, arg4, timer, spell, targetRef, magicItem, delta, outMount: GUESS(low)
 // MagicItem::GetCostActorValue, MagicFormulas::GetActorSoulLevel, TESSoulGem::GetSoulLevelValue: CRASHLOGGER_PDB(59818@2026.10.24)
 // HandleEntryPoint38cff0, MagicFormulas, TESSoulGem, entryPoint, outMult, level, isNpc, soulLevel: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

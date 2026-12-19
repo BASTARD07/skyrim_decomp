@@ -1,5 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // IsMoving: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor_756950, PlayerCharacter_756950, ActorState_756950, Manager3254a78, Manager219e570, Function852450, Function786350, Function6e1530, Function285a30, Function935340, Function421800, Function756950, IsSneakingStanding, g_manager3254a78, g_manager219e570, singleton, actorState, gap08, Slot00 to SlotF7: GUESS(low) STANDIN
 #pragma once

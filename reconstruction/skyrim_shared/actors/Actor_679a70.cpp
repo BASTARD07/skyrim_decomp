@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -9,7 +9,7 @@
 #include <cmath>
 
 // Returns the ratio of an actor's current value to its permanent value, or 1.0f if permanent is zero.
-static float GetActorValueRatio(Actor* actor, ActorValue av)
+static inline float GetActorValueRatio(Actor* actor, ActorValue av)
 {
     const float permanent = actor->GetPermanentActorValue(av);
     return (permanent != 0.0f) ? (actor->GetActorValue(av) / permanent) : 1.0f;

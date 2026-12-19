@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BGSRelationship::GetRelationshipLevel: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor_a02960, Actor_a02960::Functiona02960, Actor_a02960::GetBase69dcd0, Actor_a02960::Function69d1f0, Actor_a02960::Function69d0d0, Actor_a02960::gap00, Actor_a02960::formType, Actor_a02960::gap1B, Actor_a02960::baseNpc, IVirtualMachine_a02960, IVirtualMachine_a02960::Slot01, IVirtualMachine_a02960::TraceStack, Npc_a02960, Npc_a02960::GetRelationshipLevel, Npc_a02960::SetRelationshipLevel3a4c00, RelEvent_a02960, RelEvent_a02960::gap00, StoryEventMgr_a02960, StoryEventMgr_a02960::AddEvent5339b0, ClampRank3a4ba0, g_player3230778, g_rankMap209a548, g_eventId20b3aa4, kErrNull1995bb0, vm, stackId, subject, other, rankVal, msg, severity, enabledFlag, oldMapped, newMapped, eventId, evPtr: GUESS(low) STANDIN
 #pragma once

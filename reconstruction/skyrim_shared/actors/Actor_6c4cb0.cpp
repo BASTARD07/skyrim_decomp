@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names, and the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x6c4cb0 Actor_6c4cb0::GetActorValue
 #include "Actor_6c4cb0.h"
@@ -45,6 +45,7 @@ float Actor_6c4cb0::GetActorValue(std::int32_t a_av)
         result += baseVal;
         if (cacheable)
         {
+            // Returns the actor's current process pointer.
             auto getProcess = [](Actor_6c4cb0* a_actor) { return a_actor->currentProcess; };
             getProcess(this)->GetCachedValues()->SetCachedActorValue(a_av, result);
         }

@@ -191,7 +191,7 @@ public:
     // Updates actor state following application of an active magic effect.
     void Function69bc90(bool a_arg1, bool a_arg2);
 
-    // Virtual override of MagicTarget::Func8 for Actor.
+    // Virtual override for Actor.
     void Function6d50c0(ActiveEffect* a_effect) override;
 
     std::uint8_t  unkB8[64];

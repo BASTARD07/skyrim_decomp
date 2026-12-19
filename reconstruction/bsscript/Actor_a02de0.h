@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // GiftMenu::OpenMenu_Impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor_a02de0, Actor_a02de0::Functiona02de0, IVirtualMachine_a02de0, IVirtualMachine_a02de0::gap00, IVirtualMachine_a02de0::refCount, GiftCallback_a02de0, GiftCallback_a02de0::refCount, GiftCallback_a02de0::stackId, GiftCallback_a02de0::vmPtr, GiftCallbackPtr_a02de0, GiftCallbackPtr_a02de0::ptr, GiftMenu, MemMgrEnsure_a02de0, MemMgrAlloc_a02de0, g_memMgrState369ac98, g_memMgr369a810, g_player3230778, vm, stackId, subject, givingGift, filterList, showStolen, useFavor, giver, receiver, cbPtr, memPtr, statePtr, sizeArg, alignArg, alignReq, rawPtr: GUESS(low) STANDIN
 #pragma once

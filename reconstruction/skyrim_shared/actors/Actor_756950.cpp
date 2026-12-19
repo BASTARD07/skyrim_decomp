@@ -1,5 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // 0x756950 Actor_756950::Function756950
 // Adapted bodies: none
 #include "Actor_756950.h"

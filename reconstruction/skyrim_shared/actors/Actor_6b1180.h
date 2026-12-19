@@ -250,7 +250,7 @@ public:
     // Resets ragdoll animation graph state with the provided flags.
     void Function671dc0(const Arg671dc0& a_arg);
 
-    // Virtual override of IAnimationGraphManagerHolder::Func12 for Actor.
+    // Virtual override for Actor.
     void Function6b1180() override;
 
     std::uint8_t  unk98[96];

@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names, and the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Actor::sub_140622490, Actor::GetActorValueModifier: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor_6c6590, CachedValues_6c6590, AIProcess_6c6590, PlayerHud_6c6590, g_player, g_playerHud, GetPermanentActorValue, NotifyValueRatio, flags, cachedValues, currentProcess: GUESS(low) STANDIN
 #pragma once

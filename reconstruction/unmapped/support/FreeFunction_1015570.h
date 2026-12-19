@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; class layout and member names adapted from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// RenderTargetProperties, DepthStencilTargetProperties, CubeMapRenderTargetProperties, RenderTargetManager, renderTargetData, depthStencilTargetData, cubeMapRenderTargetData, width, height, format: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kCubeMapRenderTargetTotal, g_index20cfc40, Function1015570: GUESS(low)
+// RenderTargetProperties, DepthStencilTargetProperties, CubeMapRenderTargetProperties, RenderTargetManager, renderTargetData, depthStencilTargetData, cubeMapRenderTargetData, width, height, format, copyable, supportUnorderedAccess, allowMipGeneration, mipLevel, textureTarget, arraySize, stencil, use16BitsDepth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kCubeMapRenderTargetTotal, g_index20cfc40, Function1015570, unk0C, unk0F, unk18: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -6,7 +6,7 @@
 #include "Actor_6a50d0.h"
 
 // Tests whether a single bit is set in a flag word.
-static bool TestBit(std::uint32_t word, std::uint32_t bit)
+static inline bool TestBit(std::uint32_t word, std::uint32_t bit)
 {
     return ((word >> bit) & 1u) != 0;
 }

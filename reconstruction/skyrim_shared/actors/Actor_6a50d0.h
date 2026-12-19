@@ -7,7 +7,7 @@
 // CreateRefHandleId: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESNPC::race, ProcessLists, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESNPC::actorDataFlags, TESNPC::gap00, TESNPC::gap3C, State3223e18, State3223e18::gap00, State3223e18::unk340, g_state3223e18, g_player31df300, g_invalidHandle219e55c, g_processLists219e570, ProcessLists::Function7882b0, ProcessLists::Function7812e0, TestBit, handle, word, bit: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
