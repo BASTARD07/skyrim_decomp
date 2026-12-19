@@ -1,0 +1,25 @@
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xff4410 BSAnimInteractionMarker::CreateObject
+// The same code sits at 0xff4410 and 0xff45a0; which name goes to which address is a guess.
+// Adapted bodies: none
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+#include "BSAnimInteractionMarker_ff4410.h"
+
+BSAnimInteractionMarker::BSAnimInteractionMarker()
+{
+    markerX = g_pointOrigin331c458.x;
+    markerY = g_pointOrigin331c458.y;
+    markerZ = g_pointOrigin331c458.z;
+    markerFlags = 0;
+    SetName(g_fixedString332e3f8);
+}
+
+// Builds an object and gives it the shared default name.
+BSAnimInteractionMarker* BSAnimInteractionMarker::CreateObject()
+{
+    BSAnimInteractionMarker* extra = new BSAnimInteractionMarker;
+    extra->SetName(g_fixedString331d820);
+    return extra;
+}
