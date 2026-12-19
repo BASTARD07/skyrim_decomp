@@ -1,12 +1,12 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; written from the pinned image listing
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community declarations and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; class layout and member names adapted from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1015570 Function1015570
 // Adapted bodies: none
 #include "FreeFunction_1015570.h"
 
-// guess: reads the leading 32-bit field of the 12-byte entry at offset 0xD70 selected by the global index.
-std::uint32_t Function1015570(const Table1015570* a_self)
+// Returns the width of the active cubemap render target entry (RENDER_TARGETS_CUBEMAP::kTOTAL is 1 in CommonLibSSE-NG).
+std::uint32_t Function1015570(const RenderTargetManager* a_self)
 {
-    return a_self->unkD70[g_index20cfc40].unk00;
+    return a_self->cubeMapRenderTargetData[g_index20cfc40].width;
 }
