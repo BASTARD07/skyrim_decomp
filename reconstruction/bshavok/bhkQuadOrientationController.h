@@ -1,9 +1,9 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
-// bhkQuadOrientationController: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view, only the fields the constructor writes
+// bhkQuadOrientationController: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view: the fields the constructor writes and the unknown range between them
 // bhkQuadOrientationController::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk00, unk08: GUESS(low); unknown fields named by their offsets
+// unk00, unk08, unk50, Value10c9c50::unk00, Value10c9c50::unk04, Value10c9c50::unk08, Value10c9c50::unk0C: GUESS(low); unknown fields named by their offsets
 // Value10c9c50, g_blob1a92d08, g_value1a92d80: GUESS(low) STANDIN
 #pragma once
 
@@ -21,7 +21,8 @@ struct alignas(16) Value10c9c50
 extern const Value10c9c50 g_value1a92d80;
 extern const std::uint8_t g_blob1a92d08[];
 
-// Constructor of the orientation controller; the other members are left out.
+// A partial view of the orientation controller: the fields the constructor writes and the unknown
+// range between them; its other members are left out.
 class bhkQuadOrientationController
 {
 public:
