@@ -5,7 +5,16 @@
 // Slot32: GUESS(low)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // 0x45cf10 BGSProcedureBase::Slot32
+// 0x45eaa0 BGSProcedureBase::BGSProcedureBase
 #include "BGSProcedureBase.h"
+
+BGSProcedureBase::BGSProcedureBase()
+    : unk08()
+    , unk28(0)
+    , unk30(nullptr)
+{
+}
+
 // Slot32: GUESS(low); method name inferred from vtable owner and slot
 std::uint8_t BGSProcedureBase::Slot32() const
 {
