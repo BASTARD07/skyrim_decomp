@@ -302,8 +302,10 @@ class AttemptTests(WorkDir):
         bot.process = process
         return bot
 
-    def test_identical_verifier_failures_back_off_and_are_said_once(self):
-        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host did not complete (exit 5, t-0): no error text'))
+    def test_identical_verifier_failures_back_off_and_the_sticky_says_why(self):
+        bot = self.bot_failing_with(pr_bot.HostFailure(
+            'verifier host did not complete (exit 5, t-0): C:\\host\\path no error text',
+            public='verifier host did not complete (exit 5, t-0)'))
         now = 10_000.0
         for _ in range(2):
             with self.assertRaises(pr_bot.HostFailure):
@@ -312,8 +314,13 @@ class AttemptTests(WorkDir):
         with self.assertRaises(pr_bot.HostFailure):
             bot.attempt(PR, now=now)
         self.assertEqual(len(bot.comments), 1)
-        self.assertIn('verifier host did not complete', bot.comments[0]['body'])
-        self.assertNotIn('exit 5', bot.comments[0]['body'])
+        body = bot.comments[0]['body']
+        self.assertIn('verifier host did not complete (exit 5, t-0)', body)
+        self.assertIn('Same failure 3 times in a row', body)
+        self.assertIn('Next try: about ' + time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(now + 300)), body)
+        # The tool's own stderr line and host paths stay in the service log.
+        self.assertNotIn('no error text', body)
+        self.assertNotIn('C:\\host', body)
         self.assertEqual(bot.runs, 3)
         # Backing off: the head is not due, so the failing stage is not run again.
         self.assertIsNone(bot.attempt(PR, now=now + 299))
@@ -322,7 +329,92 @@ class AttemptTests(WorkDir):
             bot.attempt(PR, now=now + 301)
         self.assertEqual(bot.runs, 4)
         self.assertIsNone(bot.attempt(PR, now=now + 301 + 599))
+        # The one sticky is edited in place, with the count kept current.
         self.assertEqual(len(bot.comments), 1)
+        self.assertIn('Same failure 4 times in a row', bot.comments[0]['body'])
+
+    def fail_until_blocked(self, bot, now=1000.0, already=0):
+        """Run the head each time it is due until the host breaker blocks it; the time of the last run."""
+        for _ in range(pr_bot.HOST_BREAKER_THRESHOLD - 1 - already):
+            with self.assertRaises(pr_bot.HostFailure):
+                bot.attempt(PR, now=now)
+            now = pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'] + 1
+        self.assertIsNone(bot.attempt(PR, now=now))
+        return now
+
+    def test_the_same_host_failure_again_and_again_stops_the_retries_until_a_push_or_deploy(self):
+        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        now = self.fail_until_blocked(bot)
+        self.assertEqual(bot.runs, pr_bot.HOST_BREAKER_THRESHOLD)
+        self.assertTrue(bot.bot_error_blocked(PR))
+        body = bot.comments[0]['body']
+        self.assertIn('stopped retrying', body)
+        self.assertIn(f'Same failure {pr_bot.HOST_BREAKER_THRESHOLD} times in a row', body)
+        self.assertNotIn('Next try', body)
+        self.assertIn('kind=host-failure', body)  # a peer bot does not adopt it, so its host may try the head
+        self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], now)  # the block holds it
+        self.assertIsNone(bot.attempt(PR, now=now + 10 ** 6))
+        self.assertEqual(bot.runs, pr_bot.HOST_BREAKER_THRESHOLD)
+        # A new head has its own ledger and runs at once.
+        with self.assertRaises(pr_bot.HostFailure):
+            bot.attempt(dict(PR, headRefOid='b' * 40), now=now)
+
+    def test_after_a_deploy_a_blocked_head_runs_again_with_a_fresh_count(self):
+        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        bot.code_sha_cache = 'a' * 40
+        bot.code_is_newer = lambda old: bool(old) and old != bot.code_sha
+        now = self.fail_until_blocked(bot)
+        bot.code_sha_cache = 'b' * 40  # a deploy
+        self.assertFalse(bot.bot_error_blocked(PR))
+        # At once: the block cleared the last backoff, so the deploy does not wait out its delay.
+        with self.assertRaises(pr_bot.HostFailure):
+            bot.attempt(PR, now=now)
+        state = pr_bot.State(self.work / 'state', 7, HEAD)
+        self.assertEqual(state.get('failure')['count'], 1)
+        self.assertIsNone(state.get('blocked'))
+        self.fail_until_blocked(bot, now=state.get('failure')['next'] + 1, already=1)
+        self.assertTrue(bot.bot_error_blocked(PR))
+
+    def test_after_a_deploy_one_unexpected_error_does_not_block_the_head_again(self):
+        # The stale block is cleared before the run, not only on a Stop: left in place, count_error saving the new
+        # revision would make it hold again after one error, under the BREAKER_THRESHOLD count.
+        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        bot.code_sha_cache = 'a' * 40
+        bot.code_is_newer = lambda old: bool(old) and old != bot.code_sha
+        now = self.fail_until_blocked(bot)
+        bot.code_sha_cache = 'b' * 40  # a deploy
+
+        def process(pr, base=None):
+            bot.runs += 1
+            raise RuntimeError('a bug in the bot')
+        bot.process = process
+        with self.assertRaises(RuntimeError):
+            bot.attempt(PR, now=now)
+        self.assertFalse(bot.bot_error_blocked(PR))
+        state = pr_bot.State(self.work / 'state', 7, HEAD)
+        self.assertEqual(state.get('bot_error')['count'], 1)
+        self.assertIsNone(state.get('failure'))
+        with self.assertRaises(RuntimeError):
+            bot.attempt(PR, now=now)  # still run, not held by the old block
+
+    def test_a_failed_sticky_write_still_counts_the_failure(self):
+        # The count must survive a gh failure on the comment, or a head whose sticky cannot be written never
+        # reaches the breaker and its compare reruns at the same count.
+        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        now = 10_000.0
+        for _ in range(pr_bot.FAILURE_THRESHOLD - 1):
+            with self.assertRaises(pr_bot.HostFailure):
+                bot.attempt(PR, now=now)
+
+        def say(number, body, create=True):
+            raise pr_bot.GhFailure('HTTP 403: rate limited')
+        bot.say = say
+        with self.assertRaises(pr_bot.GhFailure):
+            bot.attempt(PR, now=now)
+        ledger = pr_bot.State(self.work / 'state', 7, HEAD).get('failure')
+        self.assertEqual(ledger['count'], pr_bot.FAILURE_THRESHOLD)
+        self.assertEqual(ledger['next'], now + pr_bot.FAILURE_BACKOFF_FIRST)
+        self.assertFalse(ledger['posted'])
 
     def test_other_infrastructure_failures_back_off_without_a_comment(self):
         bot = self.bot_failing_with(pr_bot.Waiting('hash check has not finished'))
