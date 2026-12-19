@@ -5,8 +5,8 @@
 // Adapted bodies: none
 #include "FreeFunction_ea5b80.h"
 
-// guess: reports its own pinned message text through the fixed helper and never returns.
+// guess: hands its own pinned static object to the terminating helper and does not come back.
 void Functionea5b80()
 {
-    Function15a6ca9(g_text1a412f8);
+    Function15a6ca9(g_object1a412f8);
 }

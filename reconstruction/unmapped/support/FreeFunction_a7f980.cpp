@@ -5,8 +5,8 @@
 // Adapted bodies: none
 #include "FreeFunction_a7f980.h"
 
-// guess: reports the pinned message text through the fixed helper and never returns.
+// guess: hands the same pinned static object to the terminating helper and does not come back.
 void Functiona7f980()
 {
-    Function15a6ca9(g_text19b6960);
+    Function15a6ca9(g_object19b6960);
 }
