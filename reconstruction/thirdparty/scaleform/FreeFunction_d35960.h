@@ -28,7 +28,7 @@ struct GMatrix2D {
 static_assert(sizeof(GMatrix2D) == 0x18, "GMatrix2D size");
 
 // Combines the target matrix with another (external).
-void PrependMatrix(GMatrix2D* target, const GMatrix2D& other);  // compared: 0xd039e0
+void PrependMatrix(GMatrix2D* target, const GMatrix2D& other);  // external
 
 class DisplayObjectBase {
 public:

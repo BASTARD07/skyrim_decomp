@@ -10,7 +10,7 @@
 #include <cstdint>
 #include <cstddef>
 
-// The C runtime's bounded string comparison, reached through the image's own jump stub at 0x15a98e2.
+// C runtime bounded string comparison.
 extern "C" int strncmp(const char* left, const char* right, std::size_t count);
 
 struct OpLhsStandIn {

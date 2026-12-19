@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Adapted bodies: none
 // 0x364c70 GameFunc__handler::SetNoActivationSound_1403078F0
+// 0x364b00 GameFunc__handler::ResetInventory_140307780
 // 0x363c10 GameFunc__handler::ClearFactionPlayerEnemyFlag_1403068A0
 // 0x35ff20 GameFunc__handler::SetTalkingActivatorActor_140302EE0
 // 0x360db0 GameFunc__handler::RemoveImageSpaceModifierCrossFade_140303D70

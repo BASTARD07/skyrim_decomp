@@ -24,7 +24,7 @@ static_assert(sizeof(SnapshotColor) == 0x4, "SnapshotColor size");
 struct SnapshotTarget;
 
 // Applies the colour to the target (external; its owner class is unknown).
-void SetTargetColor(SnapshotTarget* target, const SnapshotColor& color);  // compared: 0xe77bd0
+void SetTargetColor(SnapshotTarget* target, const SnapshotColor& color);  // external
 
 struct SnapshotCharacter {
     std::uint8_t    unk00[0x1E0];

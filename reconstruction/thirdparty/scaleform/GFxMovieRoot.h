@@ -9,7 +9,7 @@
 // GMemoryHeap, GArrayDefaultPolicy, GConstructorMov, GArrayDataBase, GArrayBase, GPointF: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Alloc, Realloc, Free, AllocAutoHeap, GetMinCapacity, GetGranularity, NeverShrinking, GetCapacity, SetCapacity, capacity, CopyArrayForward, IsMovable, Reserve, ResizeNoConstruct, GetSize, Clear, RemoveAt, GArrayDataBase::data, GArrayDataBase::size, GArrayBase::data, policy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: Reserve, ResizeNoConstruct, Clear, RemoveAt, CopyArrayForward and the policy accessors are adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 94, GArrayBase.h:281 to 304 and 410 to 424, GConstructorMov.h:62 to 75 and GArrayDefaultPolicy.h:16 to 21 (MIT), with the template arguments reduced to the element type.
-// Origin note: GArrayBase::operator[] resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayBase.h:337 (MIT); that file was not opened while drafting and nothing was adapted from it.
+// Adapted body: GArrayBase::operator[] from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayBase.h:337 (MIT).
 #pragma once
 
 #include <cstddef>

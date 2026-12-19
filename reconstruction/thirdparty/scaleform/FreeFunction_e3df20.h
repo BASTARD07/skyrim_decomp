@@ -17,14 +17,14 @@ struct ParagraphText {
 };
 
 // Inserts text into the storage (external).
-void InsertText(ParagraphText* text, const wchar_t* chars, std::uintptr_t length);  // compared: 0xe3e690
+void InsertText(ParagraphText* text, const wchar_t* chars, std::uintptr_t length);  // external
 
 class Paragraph {
 public:
     // Creates a position and records the inserted text range.
     void* CreatePosition(std::uintptr_t arg, const wchar_t* chars, std::uintptr_t length);  // compared: 0xe3df20
     // Allocates the position for the text range (external); it receives the same three arguments.
-    void* AllocPosition(std::uintptr_t arg, const wchar_t* chars, std::uintptr_t length);  // compared: 0xe3df90
+    void* AllocPosition(std::uintptr_t arg, const wchar_t* chars, std::uintptr_t length);  // external
 
     std::uint8_t  unk00[0x20];
     ParagraphText text;

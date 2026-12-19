@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // WaitConditionImpl, WaitConditionBase, WaitNode, Heap: STANDIN GUESS(low)
 // WaitConditionImpl::~WaitConditionImpl, WaitConditionImpl::head, WaitConditionImpl::count, WaitConditionImpl::tail: GUESS(low)
-// WaitConditionBase::~WaitConditionBase, WaitNode::handle, WaitNode::next, g_heap, Heap::Slot00, Heap::Free, FreeWaitNode, CloseHandle: GUESS(low)
+// WaitConditionBase::~WaitConditionBase, WaitNode::handle, WaitNode::next, g_heap, Heap::Slot00, Heap::Free, CloseHandle: GUESS(low)
 // unk00, unk30: GUESS(low)
 // Adapted bodies: none
 #pragma once
@@ -36,8 +36,6 @@ public:
 
 extern Heap* g_heap;
 
-// Returns a wait node to the global heap.
-void FreeWaitNode(WaitNode* node);
 
 class WaitConditionBase {
 public:

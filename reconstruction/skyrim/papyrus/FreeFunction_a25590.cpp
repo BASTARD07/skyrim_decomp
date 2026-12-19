@@ -4,7 +4,8 @@
 // Adapted bodies: none
 #include "FreeFunction_a25590.h"
 
-static float ClampUnit(float value)
+// Clamps a strength value into the closed unit interval [0, 1].
+static inline float ClampUnit(float value)
 {
     const float lowClamped = (value > 0.0f) ? value : 0.0f;
     return (lowClamped < 1.0f) ? lowClamped : 1.0f;

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // BSEffectShaderProperty_d6e9e0, BSEffectShaderProperty_d6e9e0::Functiond6e9e0, DisplayParamsd6e9e0: STANDIN GUESS(low)
 // DisplayParamsd6e9e0::widthCm, DisplayParamsd6e9e0::diagonalInches, DisplayParamsd6e9e0::aspectRatio: GUESS(low)

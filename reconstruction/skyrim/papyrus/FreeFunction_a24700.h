@@ -8,9 +8,9 @@
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 // volatile: MSVC _InterlockedDecrement intrinsic requires a volatile long* parameter for atomic refcount decrement.
-extern "C" long _InterlockedDecrement(long volatile* value);
 
 struct Vec3 {
     float x;
@@ -40,7 +40,7 @@ struct ActorPtr {
     {
         if (ptr) {
             RefCountBase* const ref = &ptr->refBase;
-            // Atomic decrement matches the target lock xadd release sequence.
+            // Atomically decrement the shared reference count.
             if ((_InterlockedDecrement(&ref->refCount) & 0x3FF) == 0) {
                 ref->Slot01();
             }

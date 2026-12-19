@@ -7,7 +7,7 @@
 namespace {
 
 // Maps a C runtime error number to a file error code.
-std::uint32_t ErrnoToFileError()
+inline std::uint32_t ErrnoToFileError()
 {
     if (*_errno() == 2) {
         return 0x1001;
