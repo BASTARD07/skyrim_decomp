@@ -6,7 +6,7 @@
 #include "FreeFunction_145cfa0.h"
 
 // guess: writes the pinned table pointer into the record and tail-calls the registered setup callback when the shared flag and callback are present.
-void Function145cfa0(Target145cfa0* a_self)
+void Function145cfa0(Target3356370* a_self)
 {
     if (a_self != nullptr) {
         a_self->unk00 = g_unknown1b1d820;

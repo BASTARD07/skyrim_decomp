@@ -11,7 +11,7 @@ std::uint32_t Function443260(std::int32_t a_index)
     if (a_index < 0 || a_index > 163) {
         return 0xFFFFFFFFu;
     }
-    const Target443260* target = g_entryTable219dec8->unk08[a_index];
+    const Target219dec8* target = g_entryTable219dec8->unk08[a_index];
     if (target == nullptr) {
         return 0xFFFFFFFFu;
     }
