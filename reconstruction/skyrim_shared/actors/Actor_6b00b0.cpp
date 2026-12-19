@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
-// 0x6b00b0 Actor_6b00b0::ConstructAnimationGraph
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x6b00b0 Actor::ConstructAnimationGraph
 // TestBit: GUESS(low)
 // Adapted bodies: none
 #include "Actor_6b00b0.h"
@@ -13,9 +13,9 @@ static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 
 // Allocates and assigns a new animation graph for this actor based on its race flags.
-bool Actor_6b00b0::ConstructAnimationGraph(GraphPtr_6b00b0& a_out)
+bool Actor::ConstructAnimationGraph(GraphPtr_6b00b0& a_out)
 {
-    BShkbAnimationGraph_6b00b0* graph = new BShkbAnimationGraph_6b00b0(this, !TestBit(race->flags, 7));
+    BShkbAnimationGraph* graph = new BShkbAnimationGraph(this, !TestBit(race->flags, 7));
     a_out.Reset(graph);
     return a_out.ptr != nullptr;
 }

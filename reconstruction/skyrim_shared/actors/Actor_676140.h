@@ -1,32 +1,32 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
-// Actor_676140, TESObjectREFR_676140, ActorProcess_676140, Manager676140, PlayerCharacter_676140: GUESS(low) STANDIN
-// Func150_1405D2FC0, StartCombat, Func150_140299370, sub_140681B50: CRASHLOGGER_PDB(59818@2026.10.24)
-// currentProcess, myKiller, boolFlags: CRASHLOGGER_PDB(59818@2026.10.24)
-// formFlags, IsDead, kNullHandle, g_player, g_manager, QueueActor, unk08, unk14, unk100, unk10C, vslot00: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Func150_1405D2FC0, StartCombat, Func150_140299370, sub_140681B50, currentProcess, myKiller, boolFlags, ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor, TESObjectREFR, PlayerCharacter, formFlags, IsDead: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Manager676140: GUESS(low) STANDIN
+// kNullHandle, g_player, g_manager, QueueActor, unk08, unk14, unk100, unk10C, vslot00: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class PlayerCharacter_676140;
+class PlayerCharacter;
 
-class ActorProcess_676140
+class ActorProcess
 {
 public:
     bool sub_140681B50();
 };
 
-class Actor_676140;
+class Actor;
 
 class Manager676140
 {
 public:
-    void QueueActor(Actor_676140* a_actor, float a_delay, void* a_arg3, bool a_arg4, bool a_arg5);
+    void QueueActor(Actor* a_actor, float a_delay, void* a_arg3, bool a_arg4, bool a_arg5);
 };
 
-class TESObjectREFR_676140
+class TESObjectREFR
 {
 public:
     virtual void vslot00();
@@ -190,25 +190,25 @@ public:
     std::uint32_t formFlags;  // 10
     std::uint8_t  unk14[0xE4];
 };
-static_assert(offsetof(TESObjectREFR_676140, formFlags) == 0x10, "formFlags offset");
-static_assert(sizeof(TESObjectREFR_676140) == 0xF8, "TESObjectREFR_676140 size");
+static_assert(offsetof(TESObjectREFR, formFlags) == 0x10, "formFlags offset");
+static_assert(sizeof(TESObjectREFR) == 0xF8, "TESObjectREFR size");
 
-class Actor_676140 : public TESObjectREFR_676140
+class Actor : public TESObjectREFR
 {
 public:
     void Func150_1405D2FC0();
-    void StartCombat(PlayerCharacter_676140* a_target, bool a_arg2);
+    void StartCombat(PlayerCharacter* a_target, bool a_arg2);
 
-    ActorProcess_676140* currentProcess;  // F8
+    ActorProcess* currentProcess;  // F8
     std::uint64_t        unk100;          // 100
     std::uint32_t        myKiller;        // 108
     std::uint8_t         unk10C[0xF8];    // 10C
     std::uint32_t        boolFlags;       // 204
 };
-static_assert(offsetof(Actor_676140, currentProcess) == 0xF8, "currentProcess offset");
-static_assert(offsetof(Actor_676140, myKiller) == 0x108, "myKiller offset");
-static_assert(offsetof(Actor_676140, boolFlags) == 0x204, "boolFlags offset");
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");
+static_assert(offsetof(Actor, myKiller) == 0x108, "myKiller offset");
+static_assert(offsetof(Actor, boolFlags) == 0x204, "boolFlags offset");
 
-extern PlayerCharacter_676140* g_player;
+extern PlayerCharacter* g_player;
 extern std::uint32_t           kNullHandle;
 extern Manager676140*          g_manager;

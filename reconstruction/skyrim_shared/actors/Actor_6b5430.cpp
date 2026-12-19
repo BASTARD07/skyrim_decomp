@@ -1,12 +1,12 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
-// 0x6b5430 Actor_6b5430::ShouldRespondToActorCollision
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x6b5430 Actor::ShouldRespondToActorCollision
 // Adapted bodies: none
 #include "Actor_6b5430.h"
 
 // Determines whether this actor should respond to a collision with *a_otherPtr, resetting process state on early reject.
-bool Actor_6b5430::ShouldRespondToActorCollision(void* a_arg1, Actor_6b5430** a_otherPtr)
+bool Actor::ShouldRespondToActorCollision(void* a_arg1, Actor** a_otherPtr)
 {
     (void)a_arg1;
     if (currentProcess && !currentProcess->unk137 && !g_singleton31df408_6b5430->unkB1 &&

@@ -1,16 +1,16 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
-// Actor_6d6c50, MagicItem_6d6c50, MagicCaster_6d6c50: GUESS(low) STANDIN
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // sub_140632180: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetSpellType, AddSpell, GetMagicCaster, CastSpellImmediate, vslot00: GUESS(low)
+// Actor, MagicItem, MagicCaster, GetSpellType, AddSpell, GetMagicCaster, CastSpellImmediate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// vslot00: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
-class Actor_6d6c50;
+class Actor;
 
-class MagicItem_6d6c50
+class MagicItem
 {
 public:
     virtual void vslot00();
@@ -99,14 +99,14 @@ public:
     virtual std::uint32_t GetSpellType() const;  // 53 (0x298)
 };
 
-class MagicCaster_6d6c50
+class MagicCaster
 {
 public:
     virtual void vslot00();
-    virtual void CastSpellImmediate(MagicItem_6d6c50* a_spell, bool a_noHitEffectArt, Actor_6d6c50* a_target, float a_effectiveness, bool a_hostileEffectivenessOnly, float a_magnitudeOverride, Actor_6d6c50* a_blameActor);  // 01 (0x08)
+    virtual void CastSpellImmediate(MagicItem* a_spell, bool a_noHitEffectArt, Actor* a_target, float a_effectiveness, bool a_hostileEffectivenessOnly, float a_magnitudeOverride, Actor* a_blameActor);  // 01 (0x08)
 };
 
-class Actor_6d6c50
+class Actor
 {
 public:
     virtual void vslot00();
@@ -201,8 +201,8 @@ public:
     virtual void vslot59();
     virtual void vslot5A();
     virtual void vslot5B();
-    virtual MagicCaster_6d6c50* GetMagicCaster(std::uint32_t a_source);  // 5C (0x2E0)
+    virtual MagicCaster* GetMagicCaster(std::uint32_t a_source);  // 5C (0x2E0)
 
-    void AddSpell(MagicItem_6d6c50* a_spell);
-    void sub_140632180(MagicItem_6d6c50* a_spell);
+    void AddSpell(MagicItem* a_spell);
+    void sub_140632180(MagicItem* a_spell);
 };

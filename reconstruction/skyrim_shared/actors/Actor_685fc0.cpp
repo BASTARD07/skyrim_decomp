@@ -1,17 +1,17 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
-// 0x685fc0 Actor_685fc0::IsOverEncumbered
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x685fc0 Actor::IsOverEncumbered
 // Adapted bodies: none
 #include "Actor_685fc0.h"
 
 // Returns whether the actor is the player, not in god mode or mounted, and carrying more than their modified carry weight.
-bool Actor_685fc0::IsOverEncumbered()
+bool Actor::IsOverEncumbered()
 {
     if (this != g_playerActor || IsGodMode() || IsOnMount()) {
         return false;
     }
-    Actor_685fc0* player = g_playerSingleton;
+    Actor* player = g_playerSingleton;
     float carryWeight = player->avOwner.GetActorValue(0x20);
     HandleEntryPoint(10, player, &carryWeight);
     const float maxCarry = carryWeight;

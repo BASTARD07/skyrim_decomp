@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; sibling AutoMemContext via bscore/AutoMemContext.h).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling AutoMemContext via bscore/AutoMemContext.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
-// Actor_67fc60, ActorProcess_67fc60, TESPackage_67fc60: GUESS(low) STANDIN
-// InitiateDoNothingPackage, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// processLevel, flags20, SetTarget, CreatePackage, PutCreatedPackage, unk00, unk08, vslot00: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// InitiateDoNothingPackage, currentProcess, PutCreatedPackage, ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor, TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// flags20, SetTarget, CreatePackage, unk00, unk08, vslot00, processLevel: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -11,7 +11,7 @@
 
 #include "bscore/AutoMemContext.h"
 
-class TESPackage_67fc60
+class TESPackage
 {
 public:
     void SetTarget(void* a_target);
@@ -19,19 +19,19 @@ public:
     std::uint8_t  unk00[0x20];  // 00
     std::uint32_t flags20;      // 20
 };
-static_assert(offsetof(TESPackage_67fc60, flags20) == 0x20, "flags20 offset");
+static_assert(offsetof(TESPackage, flags20) == 0x20, "flags20 offset");
 
-TESPackage_67fc60* CreatePackage(std::uint32_t a_type);
+TESPackage* CreatePackage(std::uint32_t a_type);
 
-class ActorProcess_67fc60
+class ActorProcess
 {
 public:
     std::uint8_t unk00[0x137];  // 000
     std::uint8_t processLevel;  // 137
 };
-static_assert(offsetof(ActorProcess_67fc60, processLevel) == 0x137, "processLevel offset");
+static_assert(offsetof(ActorProcess, processLevel) == 0x137, "processLevel offset");
 
-class Actor_67fc60
+class Actor
 {
 public:
     virtual void vslot00();
@@ -257,11 +257,11 @@ public:
     virtual void vslotDC();
     virtual void vslotDD();
     virtual void vslotDE();
-    virtual void PutCreatedPackage(TESPackage_67fc60* a_package, bool a_tempPackage, bool a_isACreatedPackage);  // DF (0x6F8)
+    virtual void PutCreatedPackage(TESPackage* a_package, bool a_tempPackage, bool a_isACreatedPackage);  // DF (0x6F8)
 
     void InitiateDoNothingPackage();
 
     std::uint8_t         unk08[0xF0];     // 08
-    ActorProcess_67fc60* currentProcess;  // F8
+    ActorProcess* currentProcess;  // F8
 };
-static_assert(offsetof(Actor_67fc60, currentProcess) == 0xF8, "currentProcess offset");
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");

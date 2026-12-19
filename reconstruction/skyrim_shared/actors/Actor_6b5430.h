@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::ShouldRespondToActorCollision, ShouldRespondToActorCollision: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor_6b5430, ActorState_6b5430, AIProcess_6b5430, TESRace_6b5430, Singleton31df408_6b5430, g_singleton31df408_6b5430, DoGetMoveModeBits, Function702520, IsRunning, Function6756b0, IsMoving, unk00, unk08, unkB1, unkC8, unk100, unk137, size, actorState, currentProcess, race, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot48, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D, Slot5E, Slot5F, Slot60, Slot61, Slot62, Slot63, Slot64, Slot65, Slot66, Slot67, Slot68, Slot69, Slot6A, Slot6B, Slot6C, Slot6D, Slot6E, Slot6F, Slot70, Slot71, Slot72, Slot73, Slot74, Slot75, Slot76, Slot77, Slot78, Slot79, Slot7A, Slot7B, Slot7C, Slot7D, Slot7E, Slot7F, Slot80, Slot81, Slot82, Slot83, Slot84, Slot85, Slot86, Slot87, Slot88, Slot89, Slot8A, Slot8B, Slot8C, Slot8D, Slot8E, Slot8F, Slot90, Slot91, Slot92, Slot93, Slot94, Slot95, Slot96, Slot97, Slot98, Slot99, Slot9A, Slot9B, Slot9C, Slot9D, Slot9E, Slot9F, SlotA0, SlotA1, SlotA2, SlotA3, SlotA4, SlotA5, SlotA6, SlotA7, SlotA8, SlotA9, SlotAA, SlotAB, SlotAC, SlotAD, SlotAE, SlotAF, SlotB0, SlotB1, SlotB2, SlotB3, SlotB4, SlotB5, SlotB6, SlotB7, SlotB8, SlotB9, SlotBA, SlotBB, SlotBC, SlotBD, SlotBE, SlotBF, SlotC0, SlotC1, SlotC2, SlotC3, SlotC4, SlotC5, SlotC6, SlotC7, SlotC8, SlotC9, SlotCA, SlotCB, SlotCC, SlotCD, SlotCE, SlotCF, SlotD0, SlotD1, SlotD2, SlotD3, SlotD4, SlotD5, SlotD6, SlotD7, SlotD8, SlotD9, SlotDA, SlotDB, SlotDC, SlotDD, SlotDE, SlotDF, SlotE0, SlotE1, SlotE2, SlotE3: GUESS(low) STANDIN
+// Actor, ActorState, AIProcess, TESRace, currentProcess, race, IsRunning, IsMoving, unk00: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Singleton31df408_6b5430, g_singleton31df408_6b5430, Function702520, Function6756b0, unk08, unkB1, unkC8, unk100, unk137, size, actorState, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot48, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D, Slot5E, Slot5F, Slot60, Slot61, Slot62, Slot63, Slot64, Slot65, Slot66, Slot67, Slot68, Slot69, Slot6A, Slot6B, Slot6C, Slot6D, Slot6E, Slot6F, Slot70, Slot71, Slot72, Slot73, Slot74, Slot75, Slot76, Slot77, Slot78, Slot79, Slot7A, Slot7B, Slot7C, Slot7D, Slot7E, Slot7F, Slot80, Slot81, Slot82, Slot83, Slot84, Slot85, Slot86, Slot87, Slot88, Slot89, Slot8A, Slot8B, Slot8C, Slot8D, Slot8E, Slot8F, Slot90, Slot91, Slot92, Slot93, Slot94, Slot95, Slot96, Slot97, Slot98, Slot99, Slot9A, Slot9B, Slot9C, Slot9D, Slot9E, Slot9F, SlotA0, SlotA1, SlotA2, SlotA3, SlotA4, SlotA5, SlotA6, SlotA7, SlotA8, SlotA9, SlotAA, SlotAB, SlotAC, SlotAD, SlotAE, SlotAF, SlotB0, SlotB1, SlotB2, SlotB3, SlotB4, SlotB5, SlotB6, SlotB7, SlotB8, SlotB9, SlotBA, SlotBB, SlotBC, SlotBD, SlotBE, SlotBF, SlotC0, SlotC1, SlotC2, SlotC3, SlotC4, SlotC5, SlotC6, SlotC7, SlotC8, SlotC9, SlotCA, SlotCB, SlotCC, SlotCD, SlotCE, SlotCF, SlotD0, SlotD1, SlotD2, SlotD3, SlotD4, SlotD5, SlotD6, SlotD7, SlotD8, SlotD9, SlotDA, SlotDB, SlotDC, SlotDD, SlotDE, SlotDF, SlotE0, SlotE1, SlotE2, SlotE3: GUESS(low) STANDIN
+// DoGetMoveModeBits: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,7 +19,7 @@ static_assert(offsetof(Singleton31df408_6b5430, unkB1) == 0xb1, "unkB1 offset mi
 
 extern Singleton31df408_6b5430* g_singleton31df408_6b5430;
 
-class AIProcess_6b5430
+class AIProcess
 {
 public:
     void Function702520();
@@ -25,26 +27,26 @@ public:
     std::uint8_t unk00[0x137];  // 000
     std::uint8_t unk137;        // 137
 };
-static_assert(offsetof(AIProcess_6b5430, unk137) == 0x137, "unk137 offset mismatch");
+static_assert(offsetof(AIProcess, unk137) == 0x137, "unk137 offset mismatch");
 
-class TESRace_6b5430
+class TESRace
 {
 public:
     std::uint8_t unk00[0x128];  // 000
     std::int32_t size;          // 128
 };
-static_assert(offsetof(TESRace_6b5430, size) == 0x128, "size offset mismatch");
+static_assert(offsetof(TESRace, size) == 0x128, "size offset mismatch");
 
-class ActorState_6b5430
+class ActorState
 {
 public:
     bool DoGetMoveModeBits(std::uint16_t a_bits) const;
 
     std::uint8_t unk00[0x08];  // 00
 };
-static_assert(sizeof(ActorState_6b5430) == 0x08, "ActorState_6b5430 size mismatch");
+static_assert(sizeof(ActorState) == 0x08, "ActorState size mismatch");
 
-class Actor_6b5430
+class Actor
 {
 public:
     virtual void Slot00();
@@ -279,15 +281,15 @@ public:
     bool IsRunning() const;
     bool Function6756b0() const;
     bool IsMoving() const;
-    bool ShouldRespondToActorCollision(void* a_arg1, Actor_6b5430** a_otherPtr);
+    bool ShouldRespondToActorCollision(void* a_arg1, Actor** a_otherPtr);
 
     std::uint8_t unk08[0xb8];          // 008
-    ActorState_6b5430 actorState;      // 0C0
+    ActorState actorState;      // 0C0
     std::uint8_t unkC8[0x30];          // 0C8
-    AIProcess_6b5430* currentProcess;  // 0F8
+    AIProcess* currentProcess;  // 0F8
     std::uint8_t unk100[0xf8];         // 100
-    TESRace_6b5430* race;              // 1F8
+    TESRace* race;              // 1F8
 };
-static_assert(offsetof(Actor_6b5430, actorState) == 0xc0, "actorState offset mismatch");
-static_assert(offsetof(Actor_6b5430, currentProcess) == 0xf8, "currentProcess offset mismatch");
-static_assert(offsetof(Actor_6b5430, race) == 0x1f8, "race offset mismatch");
+static_assert(offsetof(Actor, actorState) == 0xc0, "actorState offset mismatch");
+static_assert(offsetof(Actor, currentProcess) == 0xf8, "currentProcess offset mismatch");
+static_assert(offsetof(Actor, race) == 0x1f8, "race offset mismatch");

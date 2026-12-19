@@ -1,34 +1,34 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
-// Actor_685fc0, ActorValueOwner_685fc0, PlayerCharacter_685fc0: GUESS(low) STANDIN
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IsOverEncumbered, IsOnMount: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetActorValue, HandleEntryPoint, IsGodMode, g_playerActor, g_playerSingleton, unk00, avOwner, vslot00: GUESS(low)
+// Actor, ActorValueOwner, PlayerCharacter, GetActorValue, HandleEntryPoint, IsGodMode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// g_playerActor, g_playerSingleton, unk00, avOwner, vslot00: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class ActorValueOwner_685fc0
+class ActorValueOwner
 {
 public:
     virtual void  vslot00();
     virtual float GetActorValue(std::uint32_t a_av);  // 01 (0x08)
 };
 
-class Actor_685fc0
+class Actor
 {
 public:
     bool IsOverEncumbered();
     bool IsOnMount();
 
     std::uint8_t           unk00[0xB8];  // 00
-    ActorValueOwner_685fc0 avOwner;      // B8
+    ActorValueOwner avOwner;      // B8
 };
-static_assert(offsetof(Actor_685fc0, avOwner) == 0xB8, "avOwner offset");
+static_assert(offsetof(Actor, avOwner) == 0xB8, "avOwner offset");
 
-extern Actor_685fc0* g_playerActor;
-extern Actor_685fc0* g_playerSingleton;
+extern Actor* g_playerActor;
+extern Actor* g_playerSingleton;
 
 bool IsGodMode();
-void HandleEntryPoint(std::uint32_t a_entryPoint, Actor_685fc0* a_perkOwner, float* a_out);
+void HandleEntryPoint(std::uint32_t a_entryPoint, Actor* a_perkOwner, float* a_out);

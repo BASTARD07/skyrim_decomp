@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
-// 0x8f2830 Actor_8f2830::GetAttackChance
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x8f2830 Actor::GetAttackChance
 // TestBit: GUESS(low)
 // Adapted bodies: none
 #include "Actor_8f2830.h"
@@ -13,7 +13,7 @@ static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 
 // Scales an attack's base chance using combat-style multipliers based on target state and blocking.
-float Actor_8f2830::GetAttackChance(const Actor_8f2830* a_target, const AttackData_8f2830* a_attack) const
+float Actor::GetAttackChance(const Actor* a_target, const AttackData* a_attack) const
 {
     float chance = a_attack->attackChance;
     if (a_target->Function86aa30()) {

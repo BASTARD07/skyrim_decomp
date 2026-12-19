@@ -1,14 +1,14 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
-// 0x6d3050 Actor_6d3050::PutActorOnMountQuick
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x6d3050 Actor::PutActorOnMountQuick
 // Adapted bodies: none
 #include "Actor_6d3050.h"
 
 // Resolves this actor's current mount via its mount interaction and places the actor on it quickly.
-bool Actor_6d3050::PutActorOnMountQuick()
+bool Actor::PutActorOnMountQuick()
 {
-    NiPointer_6d3050 mount;
+    NiPointer mount;
     if (IsOnMount()) {
         InteractionPtr_6d3050 interaction;
         if (GetMountInteraction(interaction)) {

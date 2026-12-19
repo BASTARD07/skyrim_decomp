@@ -1,18 +1,21 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
-// Actor::PutActorOnMountQuick, PutActorOnMountQuick: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor_6d3050, BSHandleRefObject_6d3050, ActorBase_6d3050, NiPointer_6d3050, MountInteraction_6d3050, InteractionPtr_6d3050, DeleteThis, DecRefCount, IsOnMount, GetMountInteraction, GetMount, PutOnMount, refCount, ptr, unk00: GUESS(low) STANDIN
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Actor::PutActorOnMountQuick, PutActorOnMountQuick, IsOnMount: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor, BSHandleRefObject, NiPointer, DeleteThis, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetMountInteraction: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// ActorBase_6d3050, MountInteraction_6d3050, InteractionPtr_6d3050, PutOnMount, unk00: GUESS(low) STANDIN
+// unk08, GetMount, refCount, ptr: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-class BSHandleRefObject_6d3050
+class BSHandleRefObject
 {
 public:
-    virtual ~BSHandleRefObject_6d3050();
+    virtual ~BSHandleRefObject();
     virtual void DeleteThis();
 
     // Decrements the reference count and deletes the object if the masked count reaches zero.
@@ -27,7 +30,7 @@ public:
     // volatile: updated with interlocked operations in this unit
     volatile long refCount;  // 08
 };
-static_assert(offsetof(BSHandleRefObject_6d3050, refCount) == 0x08, "refCount offset mismatch");
+static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "refCount offset mismatch");
 
 class ActorBase_6d3050
 {
@@ -38,20 +41,20 @@ public:
 };
 static_assert(sizeof(ActorBase_6d3050) == 0x20, "ActorBase_6d3050 size mismatch");
 
-class Actor_6d3050;
+class Actor;
 
-struct NiPointer_6d3050
+struct NiPointer
 {
     // Initializes a null smart pointer.
-    NiPointer_6d3050()
+    NiPointer()
         : ptr(nullptr)
     {
     }
 
     // Releases the referenced actor on destruction.
-    ~NiPointer_6d3050();
+    ~NiPointer();
 
-    Actor_6d3050* ptr;  // 00
+    Actor* ptr;  // 00
 };
 
 class MountInteraction_6d3050
@@ -59,16 +62,7 @@ class MountInteraction_6d3050
 public:
     virtual ~MountInteraction_6d3050();
 
-    void GetMount(NiPointer_6d3050& a_out) const;
-
-    // Decrements the intrusive reference count and deletes the object when it reaches zero.
-    void DecRef()
-    {
-        // Atomically decrement the intrusive reference count.
-        if (_InterlockedDecrement(&refCount) == 0) {
-            delete this;
-        }
-    }
+    void GetMount(NiPointer& a_out) const;
 
     // volatile: updated with interlocked operations in this unit
     volatile long refCount;  // 08
@@ -96,17 +90,17 @@ struct InteractionPtr_6d3050
     MountInteraction_6d3050* ptr;  // 00
 };
 
-class Actor_6d3050 : public ActorBase_6d3050, public BSHandleRefObject_6d3050
+class Actor : public ActorBase_6d3050, public BSHandleRefObject
 {
 public:
     bool IsOnMount() const;
     bool GetMountInteraction(InteractionPtr_6d3050& a_out) const;
-    bool PutOnMount(Actor_6d3050* a_mount, bool a_quick);
+    bool PutOnMount(Actor* a_mount, bool a_quick);
     bool PutActorOnMountQuick();
 };
 
 // Releases the referenced actor on destruction.
-inline NiPointer_6d3050::~NiPointer_6d3050()
+inline NiPointer::~NiPointer()
 {
     if (ptr) {
         ptr->DecRefCount();

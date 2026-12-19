@@ -1,36 +1,36 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
-// Actor_6d3c80, ActorProcess_6d3c80, NiAVObject_6d3c80, ExtraDataList_6d3c80: GUESS(low) STANDIN
-// SetRefraction_14062F480, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// Get3D2, GetRefractionPower, SetRefraction, extraList, unk08, unk88, vslot00: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SetRefraction_14062F480, currentProcess, ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor, NiAVObject, ExtraDataList, Get3D2, extraList, unk88: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetRefractionPower, SetNodeRefraction, unk08, vslot00: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class NiAVObject_6d3c80
+class NiAVObject
 {
 public:
-    void SetRefraction(bool a_enable, float a_power, bool a_arg3);
+    void SetNodeRefraction(bool a_enable, float a_power, bool a_arg3);
 };
 
-class ExtraDataList_6d3c80
+class ExtraDataList
 {
 public:
-    void SetRefraction(bool a_enable, float a_power);
+    void SetNodeRefraction(bool a_enable, float a_power);
 
     std::uint8_t unk00[0x18];  // 00
 };
-static_assert(sizeof(ExtraDataList_6d3c80) == 0x18, "ExtraDataList_6d3c80 size");
+static_assert(sizeof(ExtraDataList) == 0x18, "ExtraDataList size");
 
-class ActorProcess_6d3c80
+class ActorProcess
 {
 public:
     float GetRefractionPower();
 };
 
-class Actor_6d3c80
+class Actor
 {
 public:
     virtual void vslot00();
@@ -145,14 +145,14 @@ public:
     virtual void vslot6D();
     virtual void vslot6E();
     virtual void vslot6F();
-    virtual NiAVObject_6d3c80* Get3D2() const;  // 70 (0x380)
+    virtual NiAVObject* Get3D2() const;  // 70 (0x380)
 
     void SetRefraction_14062F480(bool a_enable, float a_refraction);
 
     std::uint8_t         unk08[0x68];     // 08
-    ExtraDataList_6d3c80 extraList;       // 70
+    ExtraDataList extraList;       // 70
     std::uint8_t         unk88[0x70];     // 88
-    ActorProcess_6d3c80* currentProcess;  // F8
+    ActorProcess* currentProcess;  // F8
 };
-static_assert(offsetof(Actor_6d3c80, extraList) == 0x70, "extraList offset");
-static_assert(offsetof(Actor_6d3c80, currentProcess) == 0xF8, "currentProcess offset");
+static_assert(offsetof(Actor, extraList) == 0x70, "extraList offset");
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");

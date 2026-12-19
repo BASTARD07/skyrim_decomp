@@ -1,20 +1,20 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
-// 0x676140 Actor_676140::Func150_1405D2FC0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x676140 Actor::Func150_1405D2FC0
 // Cookbook: 0x676140 16, 59
 // TestBit, IsEssential: GUESS(low)
 // Adapted bodies: none
 #include "Actor_676140.h"
 
 // Tests a single bit in a 32-bit flag word by bit index using byte remainder.
-static bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return static_cast<std::uint8_t>(a_flags >> a_bit) % 2 == 1;
 }
 
 // Returns whether bit 18 (essential) of boolFlags is set.
-static bool IsEssential(std::uint32_t a_flags, bool a_includeProtected)
+static inline bool IsEssential(std::uint32_t a_flags, bool a_includeProtected)
 {
     bool essential = ((a_flags >> 18) & 1) != 0;
     if (essential || !a_includeProtected) {
@@ -24,7 +24,7 @@ static bool IsEssential(std::uint32_t a_flags, bool a_includeProtected)
 }
 
 // Calls the base hook and, if the actor is active and alive, starts combat with the player and queues a follow-up update.
-void Actor_676140::Func150_1405D2FC0()
+void Actor::Func150_1405D2FC0()
 {
     Func150_140299370();
     if (IsEssential(boolFlags, false)) {

@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
-// 0x6b60d0 Actor_6b60d0::SetAnimationGraphManagerImpl
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x6b60d0 Actor::SetAnimationGraphManagerImpl
 // TestBit: GUESS(low)
 // Adapted bodies: none
 #include "Actor_6b60d0.h"
@@ -13,7 +13,7 @@ static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 
 // Registers animation-graph callbacks unless loading a save, then stores the graph manager on currentProcess.
-bool Actor_6b60d0::SetAnimationGraphManagerImpl(AnimGraphPtr_6b60d0& a_in)
+bool Actor::SetAnimationGraphManagerImpl(AnimGraphPtr_6b60d0& a_in)
 {
     AnimGraphManager_6b60d0* mgr = a_in.ptr;
     if (mgr && (!g_saveLoadGame6b60d0 || !TestBit(g_saveLoadGame6b60d0->flags, 1))) {

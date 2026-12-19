@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// 0x6874c0 Actor_6874c0::GetEyeVector
+// 0x6874c0 Actor::GetEyeVector
 // IsBitClear: GUESS(low)
 // Adapted bodies: none
 #include "Actor_6874c0.h"
@@ -16,7 +16,7 @@ static inline bool IsBitClear(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 
 // Computes the actor's eye origin and unit horizontal facing direction.
-void Actor_6874c0::GetEyeVector(NiPoint3_6874c0& a_origin, NiPoint3_6874c0& a_dir)
+void Actor::GetEyeVector(NiPoint3& a_origin, NiPoint3& a_dir)
 {
     a_origin.x = position.x;
     a_origin.y = position.y;

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; sibling AutoMemContext via bscore/AutoMemContext.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Actor_6a58b0, ActorProcess_6a58b0, PathHandle_6a58b0, Ref_6a58b0: GUESS(low) STANDIN
+// Actor_6a58b0, ActorProcess_6a58b0, PathManager_6a58b0, Ref_6a58b0: GUESS(low) STANDIN
 // PathToReference, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetPathingTarget, GetPathManager, PathToTarget, unk00: GUESS(low)
 #pragma once

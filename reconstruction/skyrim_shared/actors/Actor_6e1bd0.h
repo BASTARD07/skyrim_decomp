@@ -1,25 +1,25 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
-// Actor_6e1bd0, ActorProcess_6e1bd0, ActorState_6e1bd0: GUESS(low) STANDIN
-// currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function6e1bd0, GetProcessLevel, GetStatePtr, GetStateValue, GetThing, DoWork, SetValue, actorState, unk00, unkC8, vslot00: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// currentProcess, ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor, ActorState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function6e1bd0, GetProcessLevel, GetStatePtr, GetStateValue, GetThing, DoWork, SetValue, unk00, unkC8, vslot00, actorState: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class Actor_6e1bd0;
+class Actor;
 
-class ActorProcess_6e1bd0
+class ActorProcess
 {
 public:
     std::uint32_t* GetStatePtr(std::uint32_t* a_out);
     std::uint32_t  GetStateValue();
-    void           DoWork(Actor_6e1bd0* a_actor, std::uint32_t a_arg2, void* a_arg3, std::uint32_t a_arg4);
+    void           DoWork(Actor* a_actor, std::uint32_t a_arg2, void* a_arg3, std::uint32_t a_arg4);
 };
 
-class ActorState_6e1bd0
+class ActorState
 {
 public:
     virtual void vslot00();
@@ -45,18 +45,18 @@ public:
     virtual void SetValue(std::uint32_t a_val);  // 14 (0xA0)
 };
 
-class Actor_6e1bd0
+class Actor
 {
 public:
-    static void Function6e1bd0(Actor_6e1bd0* a_actor, std::uint32_t a_arg1);
+    static void Function6e1bd0(Actor* a_actor, std::uint32_t a_arg1);
 
     std::int32_t GetProcessLevel();
     void*        GetThing(std::uint64_t* a_out);
 
     std::uint8_t         unk00[0xC0];     // 00
-    ActorState_6e1bd0    actorState;      // C0
+    ActorState    actorState;      // C0
     std::uint8_t         unkC8[0x30];     // C8
-    ActorProcess_6e1bd0* currentProcess;  // F8
+    ActorProcess* currentProcess;  // F8
 };
-static_assert(offsetof(Actor_6e1bd0, actorState) == 0xC0, "actorState offset");
-static_assert(offsetof(Actor_6e1bd0, currentProcess) == 0xF8, "currentProcess offset");
+static_assert(offsetof(Actor, actorState) == 0xC0, "actorState offset");
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");

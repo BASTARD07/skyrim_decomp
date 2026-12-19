@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
-// 0x6c4e20 Actor_6c4e20::GetActorValueMax
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x6c4e20 Actor::GetActorValueMax
 // TestBit: GUESS(low)
 // Adapted bodies: none
 #include "Actor_6c4e20.h"
@@ -13,9 +13,9 @@ static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 
 // Returns the maximum value for a_actorValue, using and populating AIProcess::cachedValues when bit 19 is set.
-float Actor_6c4e20::GetActorValueMax(std::int32_t a_actorValue) const
+float Actor::GetActorValueMax(std::int32_t a_actorValue) const
 {
-    ActorValueInfo_6c4e20* info = g_actorValueList6c4e20->actorValues[a_actorValue];
+    ActorValueInfo* info = g_actorValueList6c4e20->actorValues[a_actorValue];
     bool cached = TestBit(info->flags, 19) && currentProcess && currentProcess->cachedValues;
     float value = 0.0f;
     if (cached && currentProcess->cachedValues->GetCachedValue(a_actorValue, value)) {

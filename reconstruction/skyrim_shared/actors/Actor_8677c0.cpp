@@ -12,7 +12,7 @@
 #include <cmath>
 
 // Tests a single bit in a 32-bit flag word by bit index.
-static bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }

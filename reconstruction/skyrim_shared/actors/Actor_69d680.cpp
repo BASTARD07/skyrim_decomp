@@ -1,18 +1,18 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
-// 0x69d680 Actor_69d680::ModFactionRank
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x69d680 Actor::ModFactionRank
 // Adapted bodies: none
 #include "Actor_69d680.h"
 
 // Modifies the actor's rank in the given faction by a signed delta, clamping negative results to zero.
-void Actor_69d680::ModFactionRank(TESFaction_69d680* a_faction, std::int8_t a_delta, bool a_arg3)
+void Actor::ModFactionRank(TESFaction* a_faction, std::int8_t a_delta, bool a_arg3)
 {
     if (!a_faction) {
         return;
     }
     std::int32_t extraRank = -1;
-    ExtraFactionChanges_69d680* changes = extraList.GetFactionChanges();
+    ExtraFactionChanges* changes = extraList.GetFactionChanges();
     std::int32_t rank;
     if (changes && changes->GetRank(a_faction, extraRank)) {
         rank = extraRank;

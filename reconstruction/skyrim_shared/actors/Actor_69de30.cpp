@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
-// 0x69de30 Actor_69de30::AddToFaction
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x69de30 Actor::AddToFaction
 // TestBit: GUESS(low)
 // Adapted bodies: none
 #include "Actor_69de30.h"
@@ -13,13 +13,13 @@ static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 
 // Adds this actor to a_faction at a_rank, updating base or extra faction changes and clearing the combatant cache flag.
-void Actor_69de30::AddToFaction(TESFaction_69de30* a_faction, std::int32_t a_rank)
+void Actor::AddToFaction(TESFaction* a_faction, std::int32_t a_rank)
 {
     if (TestBit(baseObject->actorData.actorBaseFlags, 5)) {
         baseObject->actorData.AddFaction(a_faction, a_rank);
     } else {
         AddChange(0x80000000u);
-        ExtraFactionChanges_69de30* changes = extraList.GetFactionChanges();
+        ExtraFactionChanges* changes = extraList.GetFactionChanges();
         if (!changes) {
             extraList.AddFactionChanges();
             changes = extraList.GetFactionChanges();

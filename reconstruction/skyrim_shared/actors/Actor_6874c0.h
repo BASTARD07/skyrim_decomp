@@ -1,14 +1,16 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::GetEyeVector, GetEyeVector: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor_6874c0, NiPoint3_6874c0, CachedValues_6874c0, AIProcess_6874c0, PlayerCamera_6874c0, g_player6874c0, g_playerCamera6874c0, Unitize, GetZ, UpdateCachedEyeLevel, GetHeading, x, y, z, eyeLevel, flags, cachedValues, position, currentProcess, unk00, unk08, unk18, unk60, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot48, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D, Slot5E, Slot5F, Slot60, Slot61, Slot62, Slot63, Slot64, Slot65, Slot66, Slot67, Slot68, Slot69, Slot6A, Slot6B, Slot6C, Slot6D, Slot6E, Slot6F, Slot70, Slot71, Slot72, Slot73, Slot74, Slot75, Slot76, Slot77, Slot78, Slot79, Slot7A, Slot7B, Slot7C, Slot7D, Slot7E, Slot7F, Slot80, Slot81, Slot82, Slot83, Slot84, Slot85, Slot86, Slot87, Slot88, Slot89, Slot8A, Slot8B, Slot8C, Slot8D, Slot8E, Slot8F, Slot90, Slot91, Slot92, Slot93, Slot94, Slot95, Slot96, Slot97, Slot98, Slot99, Slot9A, Slot9B, Slot9C, Slot9D, Slot9E, Slot9F, SlotA0, SlotA1, SlotA2, SlotA3: GUESS(low) STANDIN
+// Actor, NiPoint3, AIProcess, PlayerCamera, Unitize, GetHeading, currentProcess, x, y, z, cachedValues, unk00: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// position: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// CachedValues_6874c0, g_player6874c0, g_playerCamera6874c0, GetZ, UpdateCachedEyeLevel, eyeLevel, flags, unk08, unk18, unk60, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot48, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D, Slot5E, Slot5F, Slot60, Slot61, Slot62, Slot63, Slot64, Slot65, Slot66, Slot67, Slot68, Slot69, Slot6A, Slot6B, Slot6C, Slot6D, Slot6E, Slot6F, Slot70, Slot71, Slot72, Slot73, Slot74, Slot75, Slot76, Slot77, Slot78, Slot79, Slot7A, Slot7B, Slot7C, Slot7D, Slot7E, Slot7F, Slot80, Slot81, Slot82, Slot83, Slot84, Slot85, Slot86, Slot87, Slot88, Slot89, Slot8A, Slot8B, Slot8C, Slot8D, Slot8E, Slot8F, Slot90, Slot91, Slot92, Slot93, Slot94, Slot95, Slot96, Slot97, Slot98, Slot99, Slot9A, Slot9B, Slot9C, Slot9D, Slot9E, Slot9F, SlotA0, SlotA1, SlotA2, SlotA3: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct NiPoint3_6874c0
+struct NiPoint3
 {
     float Unitize();
 
@@ -16,7 +18,7 @@ struct NiPoint3_6874c0
     float y;  // 04
     float z;  // 08
 };
-static_assert(sizeof(NiPoint3_6874c0) == 0x0c, "NiPoint3_6874c0 size mismatch");
+static_assert(sizeof(NiPoint3) == 0x0c, "NiPoint3 size mismatch");
 
 struct CachedValues_6874c0
 {
@@ -28,20 +30,20 @@ struct CachedValues_6874c0
 static_assert(offsetof(CachedValues_6874c0, eyeLevel) == 0x14, "eyeLevel offset mismatch");
 static_assert(offsetof(CachedValues_6874c0, flags) == 0x2c, "flags offset mismatch");
 
-struct AIProcess_6874c0
+struct AIProcess
 {
     std::uint8_t unk00[0x50];          // 00
     CachedValues_6874c0* cachedValues; // 50
 };
-static_assert(offsetof(AIProcess_6874c0, cachedValues) == 0x50, "cachedValues offset mismatch");
+static_assert(offsetof(AIProcess, cachedValues) == 0x50, "cachedValues offset mismatch");
 
-class PlayerCamera_6874c0
+class PlayerCamera
 {
 public:
     float GetZ() const;
 };
 
-class Actor_6874c0
+class Actor
 {
 public:
     virtual void Slot00();
@@ -211,15 +213,15 @@ public:
     virtual float GetHeading(bool a_ignoreRaceSettings) const;
 
     float UpdateCachedEyeLevel();
-    void GetEyeVector(NiPoint3_6874c0& a_origin, NiPoint3_6874c0& a_dir);
+    void GetEyeVector(NiPoint3& a_origin, NiPoint3& a_dir);
 
     std::uint8_t unk08[0x4c];          // 08
-    NiPoint3_6874c0 position;          // 54
+    NiPoint3 position;          // 54
     std::uint8_t unk60[0x98];          // 60
-    AIProcess_6874c0* currentProcess;  // F8
+    AIProcess* currentProcess;  // F8
 };
-static_assert(offsetof(Actor_6874c0, position) == 0x54, "position offset mismatch");
-static_assert(offsetof(Actor_6874c0, currentProcess) == 0xf8, "currentProcess offset mismatch");
+static_assert(offsetof(Actor, position) == 0x54, "position offset mismatch");
+static_assert(offsetof(Actor, currentProcess) == 0xf8, "currentProcess offset mismatch");
 
-extern Actor_6874c0* g_player6874c0;
-extern PlayerCamera_6874c0* g_playerCamera6874c0;
+extern Actor* g_player6874c0;
+extern PlayerCamera* g_playerCamera6874c0;
