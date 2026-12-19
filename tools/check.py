@@ -1116,7 +1116,7 @@ def _load_uncached(staged=False):
         lint_args = (ROOT, sorted({n for n in names if n and (ROOT / n).is_file()}), set(untracked) - {''})
         # Lint and the picture check read only the tree, not the inventory result.
         with background([(lint, lint_args), (check_progress_svg, (ROOT,))]):
-            data = validate(json.loads(read_text(ROOT / 'data/progress.json')),
+            data = validate(inventory_document(read_text(ROOT / 'data/progress.json')),
                             json.loads(read_text(ROOT / 'builds/target.json')))
             check_index(ROOT, data)
             check_costs(ROOT, data)
@@ -1127,7 +1127,7 @@ def _load_uncached(staged=False):
     with staged_exports.directory(ROOT) as tmp:
         subprocess.check_call(['git', 'checkout-index', '--all', f'--prefix={tmp}/'], cwd=ROOT)
         root = Path(tmp)
-        data = validate(json.loads(read_text(root / 'data/progress.json')),
+        data = validate(inventory_document(read_text(root / 'data/progress.json')),
                         json.loads(read_text(root / 'builds/target.json')), root, staged=True)
         lint(root)
         check_index(root, data)
@@ -1135,6 +1135,20 @@ def _load_uncached(staged=False):
         check_contributor_ledger(root)
         check_progress_svg(root)
         return data
+
+
+def inventory_document(text):
+    """The parsed data/progress.json, refused unless it is in the one canonical form (tools/progress_io.py).
+
+    A tool that writes it with `json.dumps(indent=2)` adds about 6.6 MB, so the next writer would grow the file
+    back towards its size cap (#3116); this names the fix instead.
+    """
+    import progress_io
+    data = json.loads(text)
+    require(text == progress_io.dumps(data),
+            'data/progress.json is not in the canonical form; write it with progress_io.write() '
+            '(tools/progress_io.py), or rewrite it once with python3 tools/progress_io.py')
+    return data
 
 
 # Only generated, validated inventories may grow past the ordinary publication size cap.
