@@ -1,6 +1,6 @@
-// Source exposure: mixed (pinned image listing; FO4 PDB and sibling AutoMemContext via bscore/AutoMemContext.h).
+// Source exposure: mixed (community declarations via skyrim_shared/refs/BSPointerHandleLookup.h; FO4 PDB and sibling AutoMemContext via bscore/AutoMemContext.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6a6330 Actor_6a6330::Function6a6330
 // Adapted bodies: none

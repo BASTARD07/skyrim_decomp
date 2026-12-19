@@ -1,6 +1,6 @@
-// Source exposure: mixed (pinned image listing; FO4 PDB and sibling AutoMemContext via bscore/AutoMemContext.h).
+// Source exposure: mixed (community declarations via skyrim_shared/refs/BSPointerHandleLookup.h; FO4 PDB and sibling AutoMemContext via bscore/AutoMemContext.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor_6a6330, TESForm_6a6330, Manager31df208, ScopedData11b6ab0, Function4d75a0, Function6d3890, Function792650, Function6a6330, g_manager31df208, fields, gap00: GUESS(low) STANDIN
 #pragma once
 
