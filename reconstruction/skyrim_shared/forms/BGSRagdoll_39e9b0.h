@@ -5,7 +5,7 @@
 // TESForm, TESModel, BGSRagdoll: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // TESModel::unk08, BGSRagdoll::unk48, BGSRagdoll::unk98, BGSRagdoll::unkB0, BGSRagdoll::unkB8, TESForm::unk08: GUESS(low); offsets from the image, purposes unknown
 // BGSRagdoll::unk100, BGSRagdoll::unk108, BGSRagdoll::unk138, BGSRagdoll::unk140, BGSRagdoll::unk178, BGSRagdoll::unk180: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header declares a member of this name; the type here follows the image
-// BGSRagdoll::ClearData: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSRagdoll::ClearData: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name ends in an address, dropped here
 #pragma once
 
 #include <cstddef>

@@ -4,7 +4,7 @@
 // Part5396f0, Part5396f0::unk00, Part539630, Part539630::unk00, Part4a6810, Part4a6810::unk00: GUESS(low) STANDIN
 // TESForm, BGSStoryManagerTreeForm, BGSStoryManagerNodeBase, BGSStoryManagerQuestNode: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // TESForm::unk08, BGSStoryManagerNodeBase::unk20, BGSStoryManagerNodeBase::unk40, BGSStoryManagerQuestNode::unk48, BGSStoryManagerQuestNode::unk60, BGSStoryManagerQuestNode::unk68, BGSStoryManagerQuestNode::unk70, BGSStoryManagerQuestNode::unk98, BGSStoryManagerQuestNode::unkA0, BGSStoryManagerQuestNode::unkC8: GUESS(low); offsets from the image, purposes unknown
-// BGSStoryManagerNodeBase::ClearData: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSStoryManagerNodeBase::ClearData: CRASHLOGGER_PDB(59818@2026.10.24); the PDB prototype has another object type, so owner and signature are not proven
 #pragma once
 
 #include <cstddef>
