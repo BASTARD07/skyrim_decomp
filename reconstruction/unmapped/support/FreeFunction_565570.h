@@ -11,8 +11,8 @@ struct Tagged565570
     std::uint32_t unk00;  // 00
 };
 
-using Handler565570 = void (*)(const Tagged565570*, const Tagged565570*);
+using Handler565570 = bool (*)(const Tagged565570*, const Tagged565570*);
 
 extern Handler565570* const* g_dispatch3204990;
 
-void Function565570(const Tagged565570* a_lhs, const Tagged565570* a_rhs);  // compared: 0x565570
+bool Function565570(const Tagged565570* a_lhs, const Tagged565570* a_rhs);  // compared: 0x565570
