@@ -1,6 +1,6 @@
 """Validate metadata and common publication mistakes; never compares Skyrim bytes."""
 import argparse
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from contextvars import ContextVar
 from datetime import datetime
 import functools
@@ -769,16 +769,21 @@ def _check_function(fn, target, root):
     return None
 
 
-# Entries are independent of each other, so a large inventory is split across forked workers.
+# Entries are independent of each other, so a large inventory is split across worker processes.
 # Validating an entry reads its match and review records, which live in xz shards (record_store);
-# a worker keeps only a few decompressed, so entries are dispatched shard by shard and a shard is
-# unpacked about once per worker instead of once per run of 64 neighbours in inventory order.
-# Outcomes are still handed back in inventory order and an exception is raised where that entry
-# comes up, so the first failure reported is the one a serial run would report. Small inventories
-# (tests, fresh checkouts) stay in-process.
+# a process keeps only a few decompressed, so entries are run shard by shard, in a pool and in
+# this process alike, and a shard is unpacked about once instead of once per run of 64 neighbours
+# in inventory order. Outcomes are still handed back in inventory order and an exception is raised
+# where that entry comes up, so the first failure reported is the one an in-order run would report.
+# A failing run therefore stops only once every entry before the failure has been checked, which in
+# shard order can be most of the inventory. Small inventories (tests, fresh checkouts) stay
+# in-process. Without fork (Windows) workers are spawned: each starts cold, importing the tools and
+# refilling its own caches, so they are used only for an inventory far past the fork threshold.
 _PARALLEL_MIN = 512
+_SPAWN_MIN = 8192
 _CHUNK = 64
 _WORK = None
+_SPAWN_SCOPES = None
 
 
 def _shard_key(fn):
@@ -795,20 +800,22 @@ def _shard_groups(entries):
     return sorted(groups.values(), key=len, reverse=True)
 
 
-def _run_group(indices):
-    """[(index, ('ok', outcome) | ('err', exception), staleness learned)] for entries of one shard."""
-    entries, target, root = _WORK
+def _run_group(items, carried=True):
+    """[(index, ('ok', outcome) | ('err', exception), staleness learned)] for the (index, entry)
+    pairs of one shard. `carried` results go back through a pool, so an exception that cannot be
+    pickled is replaced by a ValueError with its text; in this process it is kept as raised."""
+    target, root = _WORK
     memo = _STALE_MEMO.get()
     results = []
-    for index in indices:
-        fn = entries[index]
+    for index, fn in items:
         try:
             result = ('ok', _check_function(fn, target, root))
         except Exception as exc:  # noqa: BLE001 - re-raised in inventory order by the caller
-            try:
-                pickle.dumps(exc)
-            except Exception:  # noqa: BLE001 - an exception the pool could not carry back
-                exc = ValueError(str(exc) or type(exc).__name__)
+            if carried:
+                try:
+                    pickle.dumps(exc)
+                except Exception:  # noqa: BLE001 - an exception the pool could not carry back
+                    exc = ValueError(str(exc) or type(exc).__name__)
             result = ('err', exc)
         learned = None
         if memo is not None and fn['status'] == 'matched':
@@ -836,6 +843,7 @@ def _in_inventory_order(count, batches, memo=None):
 
 
 def _check_functions(entries, target, root, *, staged=False):
+    global _WORK
     jobs = int(os.environ.get('SR_CHECK_JOBS') or os.cpu_count() or 1)
     if staged and local_load.limit() is not None:
         # Staged validation can hand the slot back between groups without losing its read and digest caches.
@@ -844,25 +852,56 @@ def _check_functions(entries, target, root, *, staged=False):
                 for fn in entries[start:start + _CHUNK]:
                     yield _check_function(fn, target, root)
         return
-    if jobs < 2 or len(entries) < _PARALLEL_MIN or 'fork' not in multiprocessing.get_all_start_methods():
-        for fn in entries:
-            yield _check_function(fn, target, root)
+    groups = [[(index, entries[index]) for index in group] for group in _shard_groups(entries)]
+    method = _start_method()
+    if jobs < 2 or len(entries) < (_PARALLEL_MIN if method == 'fork' else _SPAWN_MIN):
+        yield from _in_process(len(entries), groups, target, root)
         return
-    global _WORK
     # A machine capped by local_max_heavy gets no more workers than the slots it was granted.
     with local_load.heavy('check', want=jobs, foreground=False) as granted:
-        _WORK = (entries, target, root)
+        if granted < 2:
+            yield from _in_process(len(entries), groups, target, root)
+            return
+        if method == 'spawn':
+            # A spawned worker imports its own copy of this module, so it is given the tree this
+            # process resolved instead of working out ROOT again.
+            tree = ROOT if root is None else root
+            with multiprocessing.get_context('spawn').Pool(granted, _spawn_init, (target, tree)) as pool:
+                yield from _in_inventory_order(len(entries), pool.imap_unordered(_run_group, groups),
+                                               _STALE_MEMO.get())
+            return
+        _WORK = (target, root)
         try:
-            groups = _shard_groups(entries)
-            if granted < 2:
-                # The staleness memo is filled in this process, so nothing needs handing back.
-                yield from _in_inventory_order(len(entries), map(_run_group, groups))
-                return
             with multiprocessing.get_context('fork').Pool(granted) as pool:
                 yield from _in_inventory_order(len(entries), pool.imap_unordered(_run_group, groups),
                                                _STALE_MEMO.get())
         finally:
             _WORK = None
+
+
+def _start_method():
+    return 'fork' if 'fork' in multiprocessing.get_all_start_methods() else 'spawn'
+
+
+def _in_process(count, groups, target, root):
+    """The shard-ordered run without a pool; the staleness memo is filled here, so nothing is handed back."""
+    global _WORK
+    saved, _WORK = _WORK, (target, root)
+    try:
+        yield from _in_inventory_order(count, (_run_group(group, carried=False) for group in groups))
+    finally:
+        _WORK = saved
+
+
+def _spawn_init(target, root):
+    """Pool initializer of a spawned worker: the shared arguments, and the per-load read, staleness and
+    digest scopes a forked worker would inherit, kept open for the worker's life. They only memoize
+    reads of a tree that does not change during one validation, so opening them changes no result."""
+    global _WORK, _SPAWN_SCOPES
+    _WORK = (target, root)
+    _SPAWN_SCOPES = ExitStack()
+    for scope in (read_once, staleness_scope, source_digest_cache):
+        _SPAWN_SCOPES.enter_context(scope())
 
 
 def _record_evidence_exists(functions, root):
