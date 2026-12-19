@@ -1413,8 +1413,22 @@ COMPILE_FIX = ('the unit did not compile on the compare host, by an error or a t
                'compile it locally with the unit\'s recipe to see the error')
 REFERENCE_FIX = ('a reference in the function resolves to a different address than the game encodes (the other '
                  'bytes may match); check the global or callee it names')
+# The CI hash job bound the symbol but its relocation layout differs from the published target's inference
+# (#2778, #1403). A differing layout alone does not say whose side is wrong: a reference the source adds,
+# drops or changes in kind differs the same way. Only when host 2 matched the bytes is it a gap in the
+# target extraction (`layout`); otherwise the text names both causes (`layout-or-source`).
+LAYOUT_FIX = ('the CI hash check bound the function but cannot compare this relocation shape with the published '
+              'target (nothing was compared); host 2 matched the bytes, so this is a tooling gap, not your source: '
+              'a maintainer extends the target extraction and the bot re-checks')
+LAYOUT_OR_SOURCE_FIX = ('the CI hash check bound the function but its relocation layout differs from the published '
+                        'target\'s (nothing was compared): either a reference in the source differs from the game\'s '
+                        '(a call or global the game does not have, or one of another kind or at another offset) or '
+                        'the target extraction lacks this shape; compare the unit locally with its recipe, and if '
+                        'it matches there, file a tooling issue naming the function')
 CATEGORY_FIX = {'unbound': UNBOUND_FIX, 'include': INCLUDE_FIX, 'compile': COMPILE_FIX,
-                'reference': REFERENCE_FIX}
+                'reference': REFERENCE_FIX, 'layout': LAYOUT_FIX, 'layout-or-source': LAYOUT_OR_SOURCE_FIX}
+# ci_target_hash_check.LAYOUT_DIFFERS: the CI row's reason for a bound function whose layout differs.
+LAYOUT_DIFFERS = 'target-layout-differs'
 HOST_NAMES = {'host1': 'host 1 (CI hash check)', 'host2': 'host 2 (compiled and compared locally)'}
 
 
@@ -3993,7 +4007,13 @@ class Bot:
             if host1.get(r) not in (None, 'pass', 'preexisting-fail'):
                 ci = rows.get(str(r)) or {}
                 reason = str(ci.get('reason') or '').partition('\n')[0]
-                row['host1'] = 'compile' if reason == 'compile-failed' else host_category(ci.get('result'))
+                if reason == 'compile-failed':
+                    row['host1'] = 'compile'
+                elif ci.get('result') == 'no-target' and reason == LAYOUT_DIFFERS:
+                    # Only host 2's byte match makes the layout gap ours; without it the source may differ.
+                    row['host1'] = 'layout' if host2.get(r) == 'pass' else 'layout-or-source'
+                else:
+                    row['host1'] = host_category(ci.get('result'))
             if host2.get(r) not in (None, 'pass', 'preexisting-fail'):
                 row['host2'] = mac.get(str(r)) or 'bytes differ'
             if row:

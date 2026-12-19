@@ -44,6 +44,12 @@ class Classification(unittest.TestCase):
 
     def test_a_missing_host_result_is_ours_and_needs_review(self):
         self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'missing'}}), 'needs_review')
+        # The CI hash job bound the function but cannot compare its relocation layout (#2778).
+        self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'layout'}}), 'needs_review')
+        # Without host 2's match the layout may be the source's: a mismatch only when host 2 failed too.
+        self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'layout-or-source'}}), 'needs_review')
+        self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'layout-or-source',
+                                                                   'host2': 'bytes differ'}}), 'mismatch')
         self.assertEqual(self.kind('fail:missing'), 'needs_review')
         self.assertEqual(self.kind('fail:record'), 'needs_review')
 

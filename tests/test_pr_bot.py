@@ -1528,6 +1528,36 @@ class Host1Tests(unittest.TestCase):
         self.assertEqual(stored.get('ci')['rows']['32']['reason'], reason)
         self.assertEqual(self.bot.host_failures(state, '', [0x20], got, {}), {0x20: {'host1': 'compile'}})
 
+    def test_a_bound_function_whose_layout_differs_is_a_tooling_gap_only_when_host2_matched(self):
+        # #2778: the CI job bound the symbol but cannot compare its relocation shape with the target.
+        self.files['target-result.json']['functions'] += [
+            dict(rva='0x20', unit='reconstruction/a/B.cpp', status='fail', result='no-target',
+                 reason=pr_bot.LAYOUT_DIFFERS),
+            dict(rva='0x30', unit='reconstruction/a/C.cpp', status='fail', result='no-target',
+                 reason='published-target-or-binding-unavailable')]
+        got, state = self.host1()
+        host1 = dict(got) | {0x30: 'fail'}
+        self.assertEqual(self.bot.host_failures(state, '', [0x20, 0x30], host1, {0x20: 'pass'}),
+                         {0x20: {'host1': 'layout'}, 0x30: {'host1': 'unbound'}})
+        d = dict(pr_bot.decide([0x20], {0x20: 'fail'}, {0x20: 'pass'}, {0x20: 'approve'}),
+                 host_why={'32': {'host1': 'layout'}})
+        body = pr_bot.comment_body(HEAD, d)
+        self.assertIn('a tooling gap, not your source', body)
+        self.assertNotIn('no symbol the compare could bind', body)
+        # Without host 2's match the layout alone does not say whose side differs, so both causes are named.
+        for host2 in ({}, {0x20: 'fail'}):
+            self.assertEqual(self.bot.host_failures(state, '', [0x20], host1, host2)[0x20]['host1'],
+                             'layout-or-source')
+        d = dict(pr_bot.decide([0x20], {0x20: 'fail'}, {0x20: 'fail'}, {0x20: 'approve'}),
+                 host_why={'32': {'host1': 'layout-or-source', 'host2': 'bytes differ'}})
+        body = pr_bot.comment_body(HEAD, d)
+        self.assertIn('either a reference in the source differs', body)
+        self.assertNotIn('a tooling gap, not your source', body)
+
+    def test_the_layout_reason_is_the_ci_jobs_own_word(self):
+        import ci_target_hash_check
+        self.assertEqual(pr_bot.LAYOUT_DIFFERS, ci_target_hash_check.LAYOUT_DIFFERS)
+
     def test_a_run_that_skipped_its_compile_has_an_empty_map_instead_of_a_reprobe(self):
         self.files = {}
         self.jobs_of_run = [{'name': 'hash', 'steps': [
