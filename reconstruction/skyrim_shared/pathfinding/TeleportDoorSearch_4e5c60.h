@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part11b6ab0, Part11b6ab0::unk00: GUESS(low) STANDIN
 // AStarSearch, TeleportDoorSearch, ParentSpaceNode, TeleportLink: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// TeleportDoorSearch::unk08, TeleportDoorSearch::unk168, TeleportDoorSearch::unk170, TeleportDoorSearch::unk1C0, TeleportDoorSearch::unk1D8: GUESS(low); offsets from the image, purposes unknown
+// AStarSearch::unk08, TeleportDoorSearch::unk150, TeleportDoorSearch::unk168, TeleportDoorSearch::unk170, TeleportDoorSearch::unk1C0, TeleportDoorSearch::unk1D8: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -32,6 +32,8 @@ class AStarSearch<ParentSpaceNode, TeleportLink, 1>
 {
 public:
     virtual ~AStarSearch();  // callee at 0x4e5920
+
+    std::uint8_t unk08[0x148];  // 08
 };
 
 class TeleportDoorSearch : public AStarSearch<ParentSpaceNode, TeleportLink, 1>
@@ -39,7 +41,7 @@ class TeleportDoorSearch : public AStarSearch<ParentSpaceNode, TeleportLink, 1>
 public:
     virtual ~TeleportDoorSearch();
 
-    std::uint8_t unk08[0x160];  // 08
+    std::uint8_t unk150[0x18];  // 150
     Part11b6ab0 unk168;  // 168
     std::uint8_t unk170[0x50];  // 170
     BSTArray<void*> unk1C0;  // 1C0

@@ -44,7 +44,7 @@ public:
 class IAnimationGraphManagerHolder
 {
 public:
-    virtual ~IAnimationGraphManagerHolder() = default;
+    virtual ~IAnimationGraphManagerHolder();  // callee at 0x553600
 };
 
 class Projectile : public TESObjectREFR, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder

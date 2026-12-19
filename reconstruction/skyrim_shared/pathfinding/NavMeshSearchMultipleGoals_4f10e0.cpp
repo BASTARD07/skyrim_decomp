@@ -6,6 +6,7 @@
 // CI hash: 0x4f10e0 ??_GNavMeshSearchMultipleGoals@@UEAAPEAXI@Z
 #include "NavMeshSearchMultipleGoals_4f10e0.h"
 
+// Frees the scratch array at 0x1b0.
 NavMeshSearchMultipleGoals::~NavMeshSearchMultipleGoals()
 {
 }

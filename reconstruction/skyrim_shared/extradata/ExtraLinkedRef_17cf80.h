@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSExtraData, ExtraLinkedRef: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// ExtraLinkedRef::unk08, ExtraLinkedRef::unk10: GUESS(low); offsets from the image, purposes unknown
+// BSExtraData::unk08, ExtraLinkedRef::unk10: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -14,15 +14,16 @@ class BSExtraData
 {
 public:
     virtual ~BSExtraData() {}
+
+    std::uint8_t unk08[0x8];  // 08
 };
 
 class ExtraLinkedRef : public BSExtraData
 {
 public:
     ExtraLinkedRef();
-    virtual ~ExtraLinkedRef() = default;
+    virtual ~ExtraLinkedRef() = default;  // frees the small array at 0x10
 
-    std::uint8_t unk08[0x8];  // 08
     BSTSmallArray<void*> unk10;  // 10
 };
 static_assert(sizeof(ExtraLinkedRef) == 0x30, "the size the deleting destructor frees");

@@ -6,6 +6,7 @@
 // CI hash: 0x4e5c60 ??_GTeleportDoorSearch@@UEAAPEAXI@Z
 #include "TeleportDoorSearch_4e5c60.h"
 
+// Frees the array at 0x1c0 and destroys the member at 0x168.
 TeleportDoorSearch::~TeleportDoorSearch()
 {
 }

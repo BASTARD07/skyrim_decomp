@@ -64,7 +64,7 @@ class BGSImpactManager : public BSTEventSink<BGSFootstepEvent>, public BSTEventS
 {
 public:
     BGSImpactManager();
-    virtual ~BGSImpactManager() = default;
+    virtual ~BGSImpactManager() = default;  // empties the global slot, frees the array at 0x28 and destroys the member at 0x20
 
     std::uint8_t unk18[0x8];  // 18
     Part6606a0 unk20;  // 20

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part152970, Part152970::Clear, Part152970::unk00, Part152970::count: GUESS(low) STANDIN
 // QueuedFile, BSResource::IEntryDB::PostFlushNotify, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSModelDB::DBTraits, BSResource::EntryDB: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// BSQueuedResourceCollection::unk40, BSQueuedResourceCollection::unk58, QueuedFile::unk08: GUESS(low); offsets from the image, purposes unknown
+// PostFlushNotify::unk08, BSQueuedResourceCollectionBase::unk50, BSQueuedResourceCollection::unk58, QueuedFile::unk08: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -53,6 +53,8 @@ namespace BSResource
         {
         public:
             virtual ~PostFlushNotify();  // callee at 0xecd3f0
+
+            std::uint8_t unk08[0x10];  // 08
         };
     };
 }
@@ -61,6 +63,8 @@ class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEn
 {
 public:
     virtual ~BSQueuedResourceCollectionBase() = default;
+
+    std::uint8_t unk50[0x8];  // 50
 };
 
 template <>
@@ -68,9 +72,8 @@ class BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2> : 
 {
 public:
     BSQueuedResourceCollection();
-    virtual ~BSQueuedResourceCollection() = default;
+    virtual ~BSQueuedResourceCollection() = default;  // clears the container at 0x58
 
-    std::uint8_t unk40[0x18];  // 40
     Part152970 unk58;  // 58
 };
 static_assert(sizeof(BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>) == 0x88, "the size the deleting destructor frees");

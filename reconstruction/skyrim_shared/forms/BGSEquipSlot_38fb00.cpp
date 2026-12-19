@@ -6,6 +6,7 @@
 // CI hash: 0x38fb00 ??_GBGSEquipSlot@@UEAAPEAXI@Z
 #include "BGSEquipSlot_38fb00.h"
 
+// Empties the array at 0x20 under allocation context 0x65.
 BGSEquipSlot::~BGSEquipSlot()
 {
     MemoryContextScope context(0x65);

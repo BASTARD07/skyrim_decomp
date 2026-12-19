@@ -24,7 +24,7 @@ class CastWornEnchantmentsVisitor : public InventoryChanges::IItemChangeVisitor
 {
 public:
     CastWornEnchantmentsVisitor();
-    virtual ~CastWornEnchantmentsVisitor() = default;
+    virtual ~CastWornEnchantmentsVisitor() = default;  // frees the scratch array at 0x18
 
     std::uint8_t unk08[0x10];  // 08
     BSScrapArray<void*> unk18;  // 18

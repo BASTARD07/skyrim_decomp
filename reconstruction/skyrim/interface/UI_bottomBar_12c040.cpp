@@ -6,6 +6,7 @@
 // CI hash: 0x12c040 ??_GUI_bottomBar@@UEAAPEAXI@Z
 #include "UI_bottomBar_12c040.h"
 
+// Frees the array at 0x78, then hands over to UI_bar.
 UI_bottomBar::~UI_bottomBar()
 {
 }

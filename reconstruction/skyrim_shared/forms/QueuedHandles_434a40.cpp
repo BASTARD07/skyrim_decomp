@@ -6,6 +6,7 @@
 // CI hash: 0x434a40 ??_GQueuedHandles@TRI@BSFaceGenDB@@UEAAPEAXI@Z
 #include "QueuedHandles_434a40.h"
 
+// Nothing of its own: the collection it derives from clears itself.
 BSFaceGenDB::TRI::QueuedHandles::~QueuedHandles()
 {
 }

@@ -32,7 +32,7 @@ class NavmeshMovementPostPhysicsListener : public hkpWorldPostSimulationListener
 {
 public:
     NavmeshMovementPostPhysicsListener();
-    virtual ~NavmeshMovementPostPhysicsListener() = default;
+    virtual ~NavmeshMovementPostPhysicsListener() = default;  // clears the container at 0x08
 
     Part6bd730 unk08;  // 08
     std::uint8_t unk108[0x8];  // 108

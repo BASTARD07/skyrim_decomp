@@ -6,6 +6,7 @@
 // CI hash: 0x11c5460 ??_GPathSmootherRayCastBuildNodesForLargeZDelta@@UEAAPEAXI@Z
 #include "PathSmootherRayCastBuildNodesForLargeZDelta_11c5460.h"
 
+// Frees the scratch array at 0x10.
 PathSmootherRayCastBuildNodesForLargeZDelta::~PathSmootherRayCastBuildNodesForLargeZDelta()
 {
 }
