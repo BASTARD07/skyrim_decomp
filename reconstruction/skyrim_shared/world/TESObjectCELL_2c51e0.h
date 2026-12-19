@@ -1,14 +1,15 @@
 // Source exposure: mixed (community declarations; sibling source; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the method shape and the
-// GetInteriorOffset name follow momusdigital/fnv_decomp (read for shape and names only).
+// Code origin: FindInFileFast written from the pinned image listing; the inline helper
+// GetInteriorOffset is adapted from the sibling method cited below, then checked against the listing.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:1473
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESObjectCELL::FindInFileFast, TESForm, TESFile, TESWorldSpace, FormType, cellData, worldSpace, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::FindInFileFast: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESFile::GetLastParent, TESFile::GetInteriorOffsetForCell: CRASHLOGGER_PDB(59818@2026.10.24); merged leaves TESFile_1ce8b0 and TESFile_1cb6a0
 // TESFile::Seek, TESFile::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RVAs 0x1cd860, 0x1cd7d0
-// FindInFileFast shape: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESFile::IsESM: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit forms/TESFile_1cd5d0 spells the same address IsRecordFileLoaded
 // GetInteriorOffset: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESFile::IsRecordFileLoaded, currentFormID, TESWorldSpace::Function30cb50, trailingValue, CellData2c51e0, kInteriorFlag: GUESS(low)
+// currentFormID, TESWorldSpace::Function30cb50, trailingValue, CellData2c51e0, kInteriorFlag: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -40,7 +41,7 @@ public:
     std::uint32_t GetInteriorOffsetForCell(const class TESObjectCELL* a_cell) const;
     bool          Seek(std::uint32_t a_offset);
     FormType      GetFormType();
-    bool          IsRecordFileLoaded();
+    bool          IsESM();
 
     std::uint8_t  unk000[0x290];  // 000
     std::uint32_t currentFormID;  // 290
