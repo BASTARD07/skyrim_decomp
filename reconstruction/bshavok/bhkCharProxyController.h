@@ -11,6 +11,7 @@
 // CFilter::filter: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetLayer, GetGroup: SYMBOLS(tesv-2013-map); f3_decomp also declares CFilter and CFilter::GetGroup in a staging file, which the label checker does not resolve
 // hkpCharacterProxyListener::~hkpCharacterProxyListener, hkpCharacterProxyListener::ContactPointRemovedCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpCharacterProxyListener::ProcessConstraintsCallback, hkpCharacterProxyListener::ContactPointAddedCallback, a_manifold, a_input, hkArray, hkpSimplexSolverInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00: GUESS(low)
 #pragma once
 
@@ -20,6 +21,9 @@
 #include "bshavok/bhkCharacterController.h"
 
 class hkpCharacterProxy;
+class hkpSimplexSolverInput;
+template <class T>
+class hkArray;
 
 enum class COL_LAYER
 {
@@ -64,8 +68,9 @@ class hkpCharacterProxyListener
 {
 public:
     virtual ~hkpCharacterProxyListener();  // 00
-    // the slots before ContactPointRemovedCallback are not declared here
-    virtual void ContactPointRemovedCallback(const hkpCharacterProxy* a_proxy, const hkpRootCdPoint& a_point);
+    virtual void ProcessConstraintsCallback(const hkpCharacterProxy* a_proxy, const hkArray<hkpRootCdPoint>& a_manifold, hkpSimplexSolverInput& a_input);  // 01
+    virtual void ContactPointAddedCallback(const hkpCharacterProxy* a_proxy, const hkpRootCdPoint& a_point);  // 02
+    virtual void ContactPointRemovedCallback(const hkpCharacterProxy* a_proxy, const hkpRootCdPoint& a_point);  // 03
 };
 
 class bhkCharProxyController : public hkpCharacterProxyListener, public bhkCharacterController

@@ -58,7 +58,8 @@ class bhkSerializable : public bhkRefObject
 {
 public:
     virtual hkpWorld*  GetWorld1();  // 27
-    virtual ahkpWorld* GetWorld2();  // 28
+    // const: the 2013 map declares this slot's counterpart GethkWorldRw as a const method
+    virtual ahkpWorld* GetWorld2() const;  // 28
 
     bhkSerializable* serializable;  // 18
 };
