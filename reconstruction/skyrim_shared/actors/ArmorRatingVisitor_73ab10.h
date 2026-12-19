@@ -30,7 +30,7 @@ class ArmorRatingVisitor : public ArmorRatingVisitorBase
 {
 public:
     ArmorRatingVisitor();
-    virtual ~ArmorRatingVisitor() = default;
+    virtual ~ArmorRatingVisitor() = default;  // frees the scratch array at 0x20
 
     std::uint8_t unk08[0x18];  // 08
     BSScrapArray<void*> unk20;  // 20

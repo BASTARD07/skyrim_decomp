@@ -54,7 +54,7 @@ class BGSProcedureTreeRandomExecState : public BGSTypedItem<BGSProcedureTreeRand
 {
 public:
     BGSProcedureTreeRandomExecState();
-    virtual ~BGSProcedureTreeRandomExecState() = default;
+    virtual ~BGSProcedureTreeRandomExecState() = default;  // frees the array at 0x18; the base gives up its child
 
     std::uint8_t unk10[0x8];  // 10
     BSTArray<void*> unk18;  // 18

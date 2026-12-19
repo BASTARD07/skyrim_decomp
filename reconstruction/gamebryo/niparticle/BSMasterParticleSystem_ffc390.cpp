@@ -6,6 +6,7 @@
 // CI hash: 0xffc390 ??_GBSMasterParticleSystem@@UEAAPEAXI@Z
 #include "BSMasterParticleSystem_ffc390.h"
 
+// Frees the array at 0x140 and destroys the member at 0x128.
 BSMasterParticleSystem::~BSMasterParticleSystem()
 {
 }

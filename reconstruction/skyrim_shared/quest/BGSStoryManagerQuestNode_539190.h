@@ -1,10 +1,10 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part5396f0, Part5396f0::unk00, Part539630, Part539630::unk00, Part4a6810, Part4a6810::unk00: GUESS(low) STANDIN
 // TESForm, BGSStoryManagerTreeForm, BGSStoryManagerNodeBase, BGSStoryManagerQuestNode: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // TESForm::unk08, BGSStoryManagerNodeBase::unk20, BGSStoryManagerNodeBase::unk40, BGSStoryManagerQuestNode::unk48, BGSStoryManagerQuestNode::unk60, BGSStoryManagerQuestNode::unk68, BGSStoryManagerQuestNode::unk70, BGSStoryManagerQuestNode::unk98, BGSStoryManagerQuestNode::unkA0, BGSStoryManagerQuestNode::unkC8: GUESS(low); offsets from the image, purposes unknown
-// BGSStoryManagerNodeBase::Function536120: GUESS(low); named after the address; which class owns it and its signature are guesses
+// BGSStoryManagerNodeBase::ClearData: CRASHLOGGER_PDB(59818@2026.10.24); the PDB prototype has another object type, so owner and signature are not proven
 #pragma once
 
 #include <cstddef>
@@ -58,9 +58,9 @@ class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm
 public:
     virtual ~BGSStoryManagerNodeBase()
     {
-        Function536120();
+        ClearData();
     }
-    void Function536120();  // callee at 0x536120
+    void ClearData();  // callee at 0x536120
 
     std::uint8_t unk20[0x20];  // 20
     Part4a6810 unk40;  // 40
@@ -70,7 +70,7 @@ class BGSStoryManagerQuestNode : public BGSStoryManagerNodeBase
 {
 public:
     BGSStoryManagerQuestNode();
-    virtual ~BGSStoryManagerQuestNode() = default;
+    virtual ~BGSStoryManagerQuestNode() = default;  // destroys the members at 0xc8, 0x98, 0x68 and 0x48; the base clears its own data
 
     BSTArray<void*> unk48;  // 48
     std::uint8_t unk60[0x8];  // 60

@@ -6,6 +6,7 @@
 // CI hash: 0x1202720 ??_GBSPathingLOSGridCell@@UEAAPEAXI@Z
 #include "BSPathingLOSGridCell_1202720.h"
 
+// Frees the array at 0x10.
 BSPathingLOSGridCell::~BSPathingLOSGridCell()
 {
 }

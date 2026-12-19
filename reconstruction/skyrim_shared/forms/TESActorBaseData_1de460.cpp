@@ -6,6 +6,7 @@
 // CI hash: 0x1de460 ??_GTESActorBaseData@@UEAAPEAXI@Z
 #include "TESActorBaseData_1de460.h"
 
+// Frees the array at 0x40.
 TESActorBaseData::~TESActorBaseData()
 {
     unk40.Clear();

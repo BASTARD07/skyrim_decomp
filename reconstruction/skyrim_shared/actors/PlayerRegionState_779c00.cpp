@@ -6,6 +6,8 @@
 // CI hash: 0x779c00 ??_GPlayerRegionState@@UEAAPEAXI@Z
 #include "PlayerRegionState_779c00.h"
 
+// Calls out through the object at 0x58 when there is one, then frees the arrays at 0x28 and 0x10. The singleton base
+// empties its global slot.
 PlayerRegionState::~PlayerRegionState()
 {
     if (unk58) {

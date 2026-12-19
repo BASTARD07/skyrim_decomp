@@ -6,6 +6,7 @@
 // CI hash: 0x1ecb00 ??_GTESModelLODList@@UEAAPEAXI@Z
 #include "TESModelLODList_1ecb00.h"
 
+// Calls a helper first, presumably its own cleanup, then frees the array at 0x08.
 TESModelLODList::~TESModelLODList()
 {
     Function1eca50();

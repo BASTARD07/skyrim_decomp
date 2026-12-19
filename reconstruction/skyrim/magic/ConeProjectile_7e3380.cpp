@@ -6,6 +6,7 @@
 // CI hash: 0x7e3380 ??_GConeProjectile@@UEAAPEAXI@Z
 #include "ConeProjectile_7e3380.h"
 
+// Prepares the reference for destruction, then frees the array at 0x208 and releases the object at 0x200.
 ConeProjectile::~ConeProjectile()
 {
     Predestroy();

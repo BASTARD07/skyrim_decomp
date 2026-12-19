@@ -6,6 +6,7 @@
 // CI hash: 0x11c54e0 ??_GSortIntersectingEdgesFunctor@@UEAAPEAXI@Z
 #include "SortIntersectingEdgesFunctor_11c54e0.h"
 
+// Frees the scratch array at 0x08.
 SortIntersectingEdgesFunctor::~SortIntersectingEdgesFunctor()
 {
 }

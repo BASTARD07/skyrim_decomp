@@ -6,6 +6,7 @@
 // CI hash: 0x11d2a50 ??_GCheckEndReachedFunctorMapper@@UEAAPEAXI@Z
 #include "CheckEndReachedFunctorMapper_11d2a50.h"
 
+// Frees the scratch array at 0x08.
 CheckEndReachedFunctorMapper::~CheckEndReachedFunctorMapper()
 {
 }

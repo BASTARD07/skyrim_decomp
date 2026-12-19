@@ -44,7 +44,7 @@ public:
 class IAnimationGraphManagerHolder
 {
 public:
-    virtual ~IAnimationGraphManagerHolder() = default;
+    virtual ~IAnimationGraphManagerHolder();  // not called here; Projectile destroys its own bases
 };
 
 class Projectile : public TESObjectREFR, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder

@@ -6,6 +6,7 @@
 // CI hash: 0x467d70 ??_GBGSProcedureEscortExecState@@UEAAPEAXI@Z
 #include "BGSProcedureEscortExecState_467d70.h"
 
+// Gives the state at 0x08 back to the pool its kind came from, then releases the object at 0x28 and frees the array at 0x10.
 BGSProcedureEscortExecState::~BGSProcedureEscortExecState()
 {
     if (PooledState* held = unk08) {

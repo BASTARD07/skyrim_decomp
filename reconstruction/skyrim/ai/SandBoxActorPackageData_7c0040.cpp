@@ -6,6 +6,7 @@
 // CI hash: 0x7c0040 ??_GSandBoxActorPackageData@@UEAAPEAXI@Z
 #include "SandBoxActorPackageData_7c0040.h"
 
+// Calls a helper first, presumably its own cleanup, then frees the array at 0x28.
 SandBoxActorPackageData::~SandBoxActorPackageData()
 {
     Function7bfc40();

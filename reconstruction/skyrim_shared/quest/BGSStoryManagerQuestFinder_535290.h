@@ -42,7 +42,7 @@ class BGSStoryManagerQuestFinder : public BGSStoryManagerTreeVisitor
 {
 public:
     BGSStoryManagerQuestFinder();
-    virtual ~BGSStoryManagerQuestFinder() = default;
+    virtual ~BGSStoryManagerQuestFinder() = default;  // destroys the members at 0x98, 0x68 and, in the base, 0x20
 
     std::uint8_t unk38[0x30];  // 38
     Part534f60 unk68;  // 68

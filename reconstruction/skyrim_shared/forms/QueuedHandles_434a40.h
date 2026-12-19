@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part434ae0, Part434ae0::Clear, Part434ae0::unk00, Part434ae0::count: GUESS(low) STANDIN
 // QueuedFile, BSResource::IEntryDB::PostFlushNotify, BSQueuedResourceCollectionBase, BSQueuedResourceCollection, BSFaceGenDB::TRI::QueuedHandles, BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// BSQueuedResourceCollection::unk40, BSQueuedResourceCollection::unk58, QueuedFile::unk08: GUESS(low); offsets from the image, purposes unknown
+// PostFlushNotify::unk08, BSQueuedResourceCollectionBase::unk50, BSQueuedResourceCollection::unk58, QueuedFile::unk08: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -56,6 +56,8 @@ namespace BSResource
         {
         public:
             virtual ~PostFlushNotify();  // callee at 0xecd3f0
+
+            std::uint8_t unk08[0x10];  // 08
         };
     };
 }
@@ -64,6 +66,8 @@ class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEn
 {
 public:
     virtual ~BSQueuedResourceCollectionBase() = default;
+
+    std::uint8_t unk50[0x8];  // 50
 };
 
 template <>
@@ -72,7 +76,6 @@ class BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>
 public:
     virtual ~BSQueuedResourceCollection() = default;
 
-    std::uint8_t unk40[0x18];  // 40
     Part434ae0 unk58;  // 58
 };
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part222980, Part222980::unk00: GUESS(low) STANDIN
 // NiNode, BSMasterParticleSystem: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// BSMasterParticleSystem::unk08, BSMasterParticleSystem::unk128, BSMasterParticleSystem::unk130, BSMasterParticleSystem::unk140, BSMasterParticleSystem::unk158: GUESS(low); offsets from the image, purposes unknown
+// NiNode::unk08, BSMasterParticleSystem::unk128, BSMasterParticleSystem::unk130, BSMasterParticleSystem::unk140, BSMasterParticleSystem::unk158: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -24,6 +24,8 @@ class NiNode
 {
 public:
     virtual ~NiNode();  // callee at 0xee19d0
+
+    std::uint8_t unk08[0x120];  // 08
 };
 
 class BSMasterParticleSystem : public NiNode
@@ -31,7 +33,6 @@ class BSMasterParticleSystem : public NiNode
 public:
     virtual ~BSMasterParticleSystem();
 
-    std::uint8_t unk08[0x120];  // 08
     Part222980 unk128;  // 128
     std::uint8_t unk130[0x10];  // 130
     BSTArray<void*> unk140;  // 140
