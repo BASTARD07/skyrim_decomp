@@ -1,19 +1,21 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; sibling source; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the method shape and the
-// GetInteriorOffset name follow momusdigital/fnv_decomp (read for shape and names only).
+// GetInteriorOffset helper follow momusdigital/fnv_decomp (read for shape and names only; the helper is adapted).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2c51e0 TESObjectCELL::FindInFileFast
 // CI hash: 0x2c51e0 ?FindInFileFast@TESObjectCELL@@UEAA_NPEAVTESFile@@@Z
-// Adapted bodies: none
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:1473
+// Adapted bodies: TESObjectCELL::GetInteriorOffset (momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:1473), defined and labelled in the header.
 #include "TESObjectCELL_2c51e0.h"
 
-// Guess: positions the plugin file on this cell's record without a full scan: an interior cell
-// seeks to the offset its source file recorded, an exterior cell asks its world space for the
-// grid seek; the record must be a cell of this form's id.
+// Guess: positions the plugin file on this cell's record without a full scan; a plugin that is
+// not a master file is left alone. An interior cell seeks to the offset its source file
+// recorded, an exterior cell asks its world space for the grid seek; the record must be a cell
+// of this form's id.
 bool TESObjectCELL::FindInFileFast(TESFile* a_mod)
 {
-    if (a_mod == nullptr || !a_mod->IsRecordFileLoaded()) {
+    if (a_mod == nullptr || !a_mod->IsESM()) {
         return false;
     }
     if ((cellFlags & kInteriorFlag) != 0) {
