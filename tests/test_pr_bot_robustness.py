@@ -204,6 +204,30 @@ class PrecheckTests(WorkDir):
         self.assertEqual(found, {0x10: ['1 more finding(s) withheld because they quote text a public comment may '
                                         'not carry; run `python3 tools/prereview.py` locally']})
 
+    def test_long_private_sibling_origin_finding_is_published(self):
+        unit = 'reconstruction/skyrim_shared/audio/BGSMaterialObject_320fc0.cpp'
+        fn = 'BGSMaterialObject::~BGSMaterialObject'
+        hit = {'function': fn, 'file': unit, 'repo': 'fo4-private@1b765c70',
+               'path': 'src/Secret/Path.cpp', 'trivial': False, 'declared': None, 'fork_of': None}
+        [(_, text)] = prereview.origin_problems([hit], {})
+        line = f'{unit}: {text}'
+        published = pr_bot.publishable_finding(line)
+        self.assertIsNotNone(published)
+        self.assertIn(fn, published)
+        self.assertIn('fix:', published)
+        self.assertNotIn('fo4-private', published)
+        self.assertNotIn('src/Secret', published)
+
+    def test_withheld_origin_finding_points_to_operator_log_not_prereview(self):
+        hit = {'function': 'B::f' + 'é', 'file': 'reconstruction/a/B.cpp', 'repo': 'fo4-private@1b765c70',
+               'path': 'src/Secret/Path.cpp', 'trivial': False, 'declared': None, 'fork_of': None}
+        found = self.run_precheck(self.evidence(), origin=[hit])
+        self.assertEqual(len(found[0x10]), 1)
+        self.assertIn('origin finding(s) withheld', found[0x10][0])
+        self.assertIn("operator's bot log", found[0x10][0])
+        self.assertIn('does not run the origin check', found[0x10][0])
+        self.assertNotIn('run `python3 tools/prereview.py` locally', found[0x10][0])
+
 
 class PrereviewUnitTests(unittest.TestCase):
     def test_origin_problems_skip_trivial_fork_and_declared_bodies(self):

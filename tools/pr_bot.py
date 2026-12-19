@@ -5550,7 +5550,9 @@ class Bot:
         hits, headers, _unverified = self.origin_hits(paths)
         old_flags = self.base_origin_flags(paths, state.get('base_sha'), tag)
         hits = [h for h in hits if not inherited_origin(h, old_flags)]
-        findings += [(file, f'{file}: {text}') for file, text in prereview.origin_problems(hits, headers)]
+        origin_lines = [(file, f'{file}: {text}') for file, text in prereview.origin_problems(hits, headers)]
+        origin_text = {line for _file, line in origin_lines}
+        findings += origin_lines
         evidence = self.review_evidence(tag, sorted(passed), host1, host2, state)
         out, bot_side = {}, []
         for cpp, rvas in sorted(units.items()):
@@ -5574,15 +5576,28 @@ class Bot:
         for rva, lines in out.items():
             # 220 cut the "fix:" half of a finding off, leaving the contributor the problem without the remedy.
             unique = list(dict.fromkeys(lines))
-            shown = [t for t in map(publishable_finding, unique) if t is not None]
-            hidden = len(unique) - len(shown)
+            shown, hidden_lint, hidden_origin = [], 0, 0
             for line in unique:
-                if publishable_finding(line) is None:
-                    # The comment can only count it; the bot's own log keeps the words for the operator.
-                    print(f'{stamp()} {tag}: precheck finding for 0x{rva:x} withheld from the comment: {line[:600]}',
-                          file=sys.stderr, flush=True)
-            safe[rva] = shown + ([f'{hidden} more finding(s) withheld because they quote text a public comment may '
-                                  'not carry; run `python3 tools/prereview.py` locally'] if hidden else [])
+                published = publishable_finding(line)
+                if published is not None:
+                    shown.append(published)
+                    continue
+                if line in origin_text:
+                    hidden_origin += 1
+                else:
+                    hidden_lint += 1
+                # The comment can only count it; the bot's own log keeps the words for the operator.
+                print(f'{stamp()} {tag}: precheck finding for 0x{rva:x} withheld from the comment: {line[:600]}',
+                      file=sys.stderr, flush=True)
+            notes = []
+            if hidden_lint:
+                notes.append(f'{hidden_lint} more finding(s) withheld because they quote text a public comment may '
+                             'not carry; run `python3 tools/prereview.py` locally')
+            if hidden_origin:
+                notes.append(f'{hidden_origin} more origin finding(s) withheld because they cannot be shown in a '
+                             "public comment; only the operator's bot log has them (`prereview.py` does not run "
+                             'the origin check)')
+            safe[rva] = shown + notes
         return safe
 
     def base_origin_flags(self, units, base, tag):
