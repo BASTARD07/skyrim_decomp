@@ -2782,9 +2782,55 @@ def giveup_model(credit):
     return '+'.join(parts)[:60] or 'unknown'
 
 
+# The basis a measured score is recorded under, by the progress metric that produced it (#2163): only an
+# alignment is "aligned matching bytes"; the fallback counts exact and by-reference bytes, a different measure.
+MEASURED_BASIS = {'aligned_matching_bytes': 'aligned matching bytes of the last compare',
+                  'compared_code_bytes': 'compared code bytes of the last compare'}
+UNVERIFIED = giveup.UNVERIFIED
+
+
+def aligned_receipts(measured):
+    """[(basis, matching, total, percent)] for the last compare's aligned matching bytes and the task's best."""
+    if measured.get('metric') != 'aligned_matching_bytes' or not measured.get('total'):
+        return []
+    total = measured['total']
+    out = [(MEASURED_BASIS['aligned_matching_bytes'], measured['value'], total,
+            round(100 * measured['value'] / total, 2))]
+    if isinstance(measured.get('best'), int) and measured['best'] != measured['value']:
+        out.append(('best aligned matching bytes over the task compares', measured['best'], total,
+                    round(100 * measured['best'] / total, 2)))
+    return out
+
+
+def explicit_basis(score, basis, receipts):
+    """The basis to record for a typed `--best-similarity`, or a Stop when it contradicts the measurement.
+
+    A basis naming another measure (shape similarity, byte coverage) is kept as given. A basis that claims
+    aligned matching bytes, or none at all, must agree with a measured aligned score of this RVA when there is
+    one (any of the measurements in `receipts`); with no measurement it is recorded as unverified.
+    """
+    if basis is not None and not giveup.ALIGNED_BASIS.search(basis):
+        return basis
+    if receipts:
+        for label, _value, _total, percent in receipts:
+            if abs(percent - score) <= giveup.SCORE_SLACK:
+                return basis or label
+        measured = '; '.join(dict.fromkeys(f'{label}: {value} of {total} ({percent:g}%)'
+                                           for label, value, total, percent in receipts))
+        raise Stop(USAGE, f'--best-similarity {score:g} contradicts the measured score ({measured}); drop '
+                   '--best-similarity to record the measured value, or name the other measure with --similarity-basis')
+    if basis is not None and basis.endswith(UNVERIFIED):
+        basis = basis[:-len(UNVERIFIED)]
+    given = (basis or 'explicit value') + UNVERIFIED
+    if len(given) > 80:
+        raise Stop(USAGE, f'--similarity-basis is too long to be marked unverified; keep it under '
+                   f'{80 - len(UNVERIFIED)} characters')
+    return given
+
+
 def file_giveup(ctx, rva, args):
     """Write the give-up record for a released function from the arguments and the task's last compare."""
-    similarity, model = None, None
+    similarity, model, basis, receipts = None, None, None, []
     source = getattr(args, 'draft_from', None)
     explicit_score = getattr(args, 'best_similarity', None)
     distance = getattr(args, 'best_distance', None)
@@ -2797,6 +2843,10 @@ def file_giveup(ctx, rva, args):
                 measured = (last.get('progress') or {}).get(f'0x{rva:x}') or {}
                 if measured.get('total'):
                     similarity = round(100 * measured['value'] / measured['total'], 2)
+                    basis = MEASURED_BASIS.get(measured.get('metric'), 'compared bytes of the last compare')
+                # Every task that measured this RVA is a receipt: one without a measurement must not
+                # erase another's, and a score from either task's compare agrees with the measurement.
+                receipts += aligned_receipts(measured)
                 model = last.get('model')
     config = load_config(ctx)
     model = model or config.get('model') or config.get('drafted_by') or 'unknown'
@@ -2807,11 +2857,12 @@ def file_giveup(ctx, rva, args):
         rec['best_distance'] = distance
     elif explicit_score is not None:
         rec['best_similarity'] = explicit_score
-        if basis := getattr(args, 'similarity_basis', None):
-            rec['similarity_basis'] = basis
+        if given := explicit_basis(explicit_score, getattr(args, 'similarity_basis', None),
+                                   [] if source else receipts):
+            rec['similarity_basis'] = given
     elif similarity is not None:
         rec['best_similarity'] = similarity
-        rec['similarity_basis'] = 'aligned matching bytes of the last compare'
+        rec['similarity_basis'] = basis
     try:
         path, added = giveup.add(ctx.repo, f'0x{rva:x}', {k: rec[k] for k in giveup.KEYS if k in rec},
                                  draft_from=source, draft_declarations=getattr(args, 'draft_declarations', None))
