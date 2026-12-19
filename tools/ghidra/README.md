@@ -77,7 +77,11 @@ pass (16 s), both cached under `.local/analysis/cache/`, then writes in about 10
 vftable: chain, slot targets, size from the deleting destructor, checks C1 to C4, RTTI name and base
 chain per community source, slot names from passing classes or meh321) and `callsites.json`. Timings
 go to `table-meta.json`. The config key `meh321_names` names meh321's rename list; `objdump` the
-disassembler. `--write-scope` adds the sanitized area and class breakdown to `data/scope.json`.
+disassembler. `--write-scope` adds the sanitized area and class breakdown to `data/scope.json`, and
+writes `data/scope-map.json` beside it: each function's scope bucket (its kind, or the area and, for a
+class `scope.json` names, the class of its code) as runs over the RVA order, which the progress
+pictures use to place accepted functions (#1567). `--write-scope-map data/scope-map.json --from-table`
+rewrites only that file from the `functions.jsonl` and `classes.jsonl` already in `--out`.
 
 `class_skeleton.py` turns a class row into a header: base chain as stand-ins, every slot in order
 (checked names or `Unk_NN`, overrides under the base's name), size as `OBSERVED` comment, padding and

@@ -1442,6 +1442,65 @@ def display_class(name):
     return name
 
 
+SCOPE_MAP = 'data/scope-map.json'
+
+
+def row_bucket(r, classes, listed=frozenset()):
+    """The scope bucket of one table row: its kind, or for ordinary code the area of its measured class, as
+    `<area>/<class>` when data/scope.json names that class in the area (`listed`: (area, class) pairs)."""
+    if r.get('outside_text'):
+        return 'outside-text'
+    if r['kind'] != 'ordinary':
+        return r['kind']
+    owner = r.get('owner') or {}
+    if owner.get('how') in MEASURED_OWNER:
+        c = classes.get(owner['class'])
+        area = c['area'] if c else area_of(owner['class'])
+        name = display_class(owner['class'])
+        return f'{area}/{name}' if (area, name) in listed else area
+    return 'unattributed'
+
+
+def scope_map(rows, classes, build_id):
+    """Which scope bucket each function of the table falls in, as runs: no bytes.
+
+    The progress pictures need to place each accepted function (#1567): a static initializer or teardown is
+    compiler-generated, a thunk is outside the denominator, and an area, or a class the class map names, is known
+    only per function. A run starts at a table row whose bucket differs from the row before and lasts until the
+    next run; starts are stored as differences from the previous start. Class names are the ones data/scope.json
+    already publishes.
+    """
+    listed = {(b['id'], c['name']) for b in scope_areas(rows, classes) for c in b['classes']}
+    buckets, runs, last, prev = [], [], None, 0
+    counts = Counter()
+    for r in sorted(rows, key=lambda r: r['rva']):
+        b = row_bucket(r, classes, listed)
+        counts[b] += 1
+        if b == last:
+            continue
+        if b not in buckets:
+            buckets.append(b)
+        runs.append([r['rva'] - prev, buckets.index(b)])
+        prev, last = r['rva'], b
+    return {'schema': 1, 'build_id': build_id,
+            'note': ('Scope bucket of every function entry of the private function table '
+                     '(tools/ghidra/build_function_table.py), as runs over the RVA order: [start minus the previous '
+                     'start, bucket index]. A function is in the bucket of the last run that starts at or before its '
+                     'RVA. Buckets are the table kinds, and for ordinary code the area of its measured class '
+                     '(data/scope.json areas), as area/class for the classes data/scope.json names. `functions` '
+                     'counts the table rows of each bucket, so the map can be checked against data/scope.json. '
+                     'No bytes.'),
+            'buckets': buckets, 'functions': [counts[b] for b in buckets], 'runs': runs}
+
+
+def write_scope_map(path, rows, classes, build_id):
+    data = scope_map(rows, classes, build_id)
+    # One run per line keeps a rebuilt table's diff readable; the file stays well under the 1 MiB cap.
+    body = ',\n'.join(json.dumps(run, separators=(',', ':')) for run in data.pop('runs'))
+    head = json.dumps(data, indent=2)[:-2]
+    Path(path).write_text(f'{head},\n  "runs": [\n{body}\n]\n}}\n', newline='\n')
+
+
 def scope_areas(rows, classes, top=30):
     """Sanitized per-area and per-class breakdown of ordinary functions (no addresses).
 
@@ -1614,9 +1673,24 @@ def main(argv=None):
                         '(default %(default)s)')
     p.add_argument('--write-candidates', default=None, metavar='FILE',
                    help='Write the probably missed function starts for CreateFunctions.java (private)')
+    p.add_argument('--write-scope-map', default=None, metavar=SCOPE_MAP,
+                   help='Write the per-function scope buckets the progress pictures place accepted functions with; '
+                        '--write-scope also writes it next to the scope file')
+    p.add_argument('--from-table', action='store_true',
+                   help='With --write-scope-map: read functions.jsonl and classes.jsonl from --out instead of '
+                        'rebuilding the table')
     a = p.parse_args(argv)
-    cfg = ep.load_config(a.config)
     out = Path(a.out)
+    build_id = json.loads((REPO / 'builds/target.json').read_text())['build_id']
+    if a.from_table:
+        if not a.write_scope_map or a.write_scope:
+            p.error('--from-table writes only --write-scope-map')
+        rows = [json.loads(line) for line in (out / 'functions.jsonl').read_text().splitlines() if line]
+        classes = {c['class']: c for c in map(json.loads, (out / 'classes.jsonl').read_text().splitlines()) if c}
+        write_scope_map(a.write_scope_map, rows, classes, build_id)
+        print(f'wrote {a.write_scope_map} from {len(rows):,} table rows')
+        return
+    cfg = ep.load_config(a.config)
     gdir = Path(a.ghidra_dir) if a.ghidra_dir else out / 'cache' / 'ghidra-all'
     t0 = time.monotonic()
     rows, classes, m = build(cfg, gdir, out, a.rerun_ghidra, a.rerun_disasm, a.write_candidates)
@@ -1627,6 +1701,9 @@ def main(argv=None):
     check_reconciliation(m['reconciliation'], a.max_unexplained)
     if a.write_scope:
         write_scope(a.write_scope, rows, classes, m, created_starts(a.created), a.ghidra_functions)
+    if a.write_scope or a.write_scope_map:
+        # The map must describe the same table as the scope file, so a scope rewrite always rewrites it.
+        write_scope_map(a.write_scope_map or Path(a.write_scope).with_name('scope-map.json'), rows, classes, build_id)
 
 
 def check_reconciliation(counts, limit):

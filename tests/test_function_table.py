@@ -440,6 +440,32 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(blocks['havok']['treatment'], 'out_of_scope')
         self.assertEqual(blocks['unattributed']['adjacent_estimate']['functions'], 1)
 
+    def test_scope_map_places_every_row_and_reads_back_from_the_table(self):
+        # #1567: the progress pictures place each accepted function by these buckets.
+        classes = {'TESAlpha': {'area': 'forms'}, 'hkpGamma': {'area': 'havok'}}
+        rows = [row(0x100, 'TESAlpha'), row(0x110, 'TESAlpha'), row(0x120, 'hkpGamma'),
+                dict(row(0x130, 'X'), owner=None), dict(row(0x140, 'X'), kind='static-initializer'),
+                dict(row(0x150, 'X'), kind='thunk'), dict(row(0x160, 'X'), owner=None, outside_text=True)]
+        data = bft.scope_map(rows, classes, 'b1')
+        find = {}
+        at = 0
+        for delta, index in data['runs']:
+            at += delta
+            find[at] = data['buckets'][index]
+        self.assertEqual(find, {0x100: 'forms/TESAlpha', 0x120: 'havok/hkpGamma', 0x130: 'unattributed',
+                                0x140: 'static-initializer', 0x150: 'thunk', 0x160: 'outside-text'})
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            (out / 'functions.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+            (out / 'classes.jsonl').write_text(''.join(json.dumps(dict(c, **{'class': k})) + '\n'
+                                                       for k, c in classes.items()))
+            with mock.patch('builtins.print'):
+                bft.main(['--out', d, '--from-table', '--write-scope-map', str(out / 'scope-map.json')])
+            written = json.loads((out / 'scope-map.json').read_text())
+            self.assertEqual((written['buckets'], written['runs']), (data['buckets'], data['runs']))
+            with self.assertRaises(SystemExit), mock.patch('sys.stderr'):
+                bft.main(['--out', d, '--from-table'])
+
 
 class CommandLineTests(unittest.TestCase):
     def test_main_reaches_the_private_config(self):
