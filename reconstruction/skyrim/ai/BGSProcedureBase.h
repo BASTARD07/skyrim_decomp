@@ -1,11 +1,11 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; community declarations and sibling symbol-file names through the included header).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; community declarations and sibling symbol-file names through the included header).
 // Code origin: original; the base, slot count and member offsets read from the image's vftable and constructor
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureBase: EXE_RTTI STANDIN
 // BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // Slot31, Slot32, Slot33, unk28, unk30: GUESS(low)
-// ProcedureArrayData, ProcedureArray, allocator, base, flag18, unk00, unk08, unk10: GUESS(low) STANDIN; array subobject and flag initialized by the constructor
+// ProcedureArrayData, ProcedureArray, flag18, unk00, unk08: GUESS(low) STANDIN; array subobject and flag initialized by the constructor
 #pragma once
 
 #include "IProcedure.h"
