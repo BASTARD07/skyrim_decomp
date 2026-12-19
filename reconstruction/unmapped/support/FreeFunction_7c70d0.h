@@ -27,7 +27,7 @@ struct Target7c70d0
 
 struct Owner7c70d0
 {
-    unsigned char unk00[0x38];  // 00
+    unsigned char unk00[56];  // 00
     Target7c70d0 unk38;         // 38
 };
 

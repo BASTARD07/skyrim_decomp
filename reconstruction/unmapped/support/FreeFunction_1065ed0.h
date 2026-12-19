@@ -30,7 +30,7 @@ struct Pair1065ed0
 
 struct Target1065ed0
 {
-    std::uint8_t unk000[272];   // 000
+    std::uint8_t unk00[272];   // 00
     Pair1065ed0 unk110;         // 110
     std::uint8_t unk120[112];   // 120
     Owner1065ed0* unk190;       // 190

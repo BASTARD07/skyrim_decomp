@@ -8,7 +8,7 @@
 
 struct Target14aafc0
 {
-    unsigned char unk00[0x10];  // 00
+    unsigned char unk00[16];  // 00
     std::uint32_t unk10;        // 10
 };
 

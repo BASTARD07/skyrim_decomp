@@ -9,16 +9,16 @@
 struct Entryaedb30
 {
     std::int16_t value;       // 00
-    std::uint8_t unk02[0xA];  // 02
+    std::uint8_t unk02[10];  // 02
     std::uint8_t flags;       // 0C
-    std::uint8_t unk0D[0x3];  // 0D
+    std::uint8_t unk0D[3];  // 0D
 };
 
 struct Targetaedb30
 {
-    std::uint8_t unk00[0x4];  // 00
+    std::uint8_t unk00[4];  // 00
     std::int32_t count;       // 04
-    std::uint8_t unk08[0x8];  // 08
+    std::uint8_t unk08[8];  // 08
     Entryaedb30 entries[1];   // 10
 };
 

@@ -10,7 +10,7 @@
 
 struct Target11a7790
 {
-    std::uint8_t unk000[340];   // 000
+    std::uint8_t unk00[340];   // 00
     std::uint32_t unk154;       // 154
     std::uint8_t unk158[381];   // 158
     std::uint32_t unk2d5;       // 2d5
@@ -21,8 +21,8 @@ struct Target11a7790
 
 struct Owner11a7790
 {
-    std::uint32_t unk000;       // 000
-    std::uint8_t unk004;        // 004
+    std::uint32_t unk00;       // 00
+    std::uint8_t unk04;        // 04
 };
 
 void Function11a7790(Target11a7790* a_self, const Owner11a7790* a_data);  // compared: 0x11a7790

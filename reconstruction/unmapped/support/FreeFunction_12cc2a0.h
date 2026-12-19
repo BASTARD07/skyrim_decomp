@@ -8,9 +8,9 @@
 
 struct Pair12cc2a0
 {
-    unsigned char unk00[0x18];  // 00
+    unsigned char unk00[24];  // 00
     std::int64_t unk18;         // 18
-    unsigned char unk20[0x8];   // 20
+    unsigned char unk20[8];   // 20
     std::uint64_t unk28;        // 28
 };
 

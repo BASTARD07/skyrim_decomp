@@ -8,7 +8,7 @@
 
 struct Target86fae0
 {
-    unsigned char unk00[0x20];  // 00
+    unsigned char unk00[32];  // 00
     std::uint32_t unk20;        // 20
 };
 

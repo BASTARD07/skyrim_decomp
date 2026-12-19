@@ -6,6 +6,7 @@
 
 #include <cstdint>
 
+// alignas(16): the compared code copies this constant as one aligned 16-byte block
 struct alignas(16) Pair10c9c50
 {
     std::uint8_t data[16];

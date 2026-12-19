@@ -8,7 +8,7 @@ struct Targeta69260;
 
 struct Ownera69260
 {
-    unsigned char unk00[0x8];  // 00
+    unsigned char unk00[8];  // 00
     Targeta69260* unk08;       // 08
 };
 

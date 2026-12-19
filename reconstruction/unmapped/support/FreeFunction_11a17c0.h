@@ -6,7 +6,7 @@
 
 struct Target11a17c0
 {
-    unsigned char unk00[0x280];             // 00
+    unsigned char unk00[640];             // 00
     void (*unk280)(Target11a17c0* a_self);  // 280
 };
 

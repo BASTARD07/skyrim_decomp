@@ -8,9 +8,9 @@
 // guess: lowers a budget by however far a counter exceeds eight, and never reports more than the budget itself.
 std::int32_t Function112d3c0(Target112d3c0* a_self, Owner112d3c0* a_limit, Pair112d3c0* a_extra)
 {
-    std::int32_t overhang = a_extra->unk008 - 8;
+    std::int32_t overhang = a_extra->unk08 - 8;
     std::int32_t relief = overhang > 0 ? overhang : 0;
-    std::int32_t limit = a_limit->unk024;
+    std::int32_t limit = a_limit->unk24;
     std::int32_t result = limit - relief;
     result = result > limit ? limit : result;
     return result;

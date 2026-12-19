@@ -10,7 +10,7 @@ void Function11a7790(Target11a7790* a_self, const Owner11a7790* a_data)
 {
     if (a_self != nullptr) {
         a_self->unk154 |= 8u;
-        a_self->unk2d5 = a_data->unk000;
-        a_self->unk2d9 = a_data->unk004;
+        a_self->unk2d5 = a_data->unk00;
+        a_self->unk2d9 = a_data->unk04;
     }
 }
