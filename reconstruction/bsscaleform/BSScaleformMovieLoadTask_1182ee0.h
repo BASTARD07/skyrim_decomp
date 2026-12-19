@@ -11,7 +11,7 @@
 
 struct Target1182ee0
 {
-    std::uint8_t unk00[0x1C6];  // 000
+    std::uint8_t unk00[454];  // 000
     std::uint8_t flags1C6;      // 1C6
 };
 static_assert(offsetof(Target1182ee0, flags1C6) == 0x1C6, "flags1C6 offset");
@@ -21,7 +21,7 @@ class BSScaleformMovieLoadTask_1182ee0
 public:
     bool GetFlag1C6Bit2() const;
 
-    std::uint8_t   unk00[0x18];  // 00
+    std::uint8_t   unk00[24];  // 00
     Target1182ee0* target18;     // 18
 };
 static_assert(offsetof(BSScaleformMovieLoadTask_1182ee0, target18) == 0x18, "target18 offset");

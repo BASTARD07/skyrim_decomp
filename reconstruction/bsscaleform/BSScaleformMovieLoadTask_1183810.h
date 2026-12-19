@@ -20,7 +20,7 @@ class BSScaleformMovieLoadTask_1183810
 public:
     void SetBlock40(const Block32_1183810& value);
 
-    std::uint8_t    unk00[0x40];  // 00
+    std::uint8_t    unk00[64];  // 00
     Block32_1183810 block40;      // 40
 };
 static_assert(offsetof(BSScaleformMovieLoadTask_1183810, block40) == 0x40, "block40 offset");

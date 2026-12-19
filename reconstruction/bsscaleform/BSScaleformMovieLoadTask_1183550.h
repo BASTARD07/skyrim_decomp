@@ -21,7 +21,7 @@ struct TextDoc1183550
         flags &= static_cast<std::uint8_t>(~0x40u);
     }
 
-    std::uint8_t unk00[0x1c6];  // 000
+    std::uint8_t unk00[454];  // 000
     std::uint8_t flags;         // 1c6
 };
 static_assert(offsetof(TextDoc1183550, flags) == 0x1c6, "flags offset mismatch");
@@ -31,7 +31,7 @@ class BSScaleformMovieLoadTask_1183550
 public:
     void Function1183550(std::uint32_t mode);
 
-    std::uint8_t unk00[0x18];  // 00
+    std::uint8_t unk00[24];  // 00
     TextDoc1183550* doc;       // 18
 };
 static_assert(offsetof(BSScaleformMovieLoadTask_1183550, doc) == 0x18, "doc offset mismatch");

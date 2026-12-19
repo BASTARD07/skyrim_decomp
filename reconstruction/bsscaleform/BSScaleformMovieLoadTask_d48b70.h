@@ -14,7 +14,7 @@ struct StateBagd48b70
 
 struct MovieDefd48b70
 {
-    std::uint8_t unk00[0x10];  // 00
+    std::uint8_t unk00[16];  // 00
     StateBagd48b70 stateBag;   // 10
 };
 static_assert(offsetof(MovieDefd48b70, stateBag) == 0x10, "stateBag offset mismatch");
@@ -24,7 +24,7 @@ class BSScaleformMovieLoadTask_d48b70
 public:
     StateBagd48b70* Functiond48b70() const;
 
-    std::uint8_t unk00[0x130];  // 000
+    std::uint8_t unk00[304];  // 000
     MovieDefd48b70* movieDef;   // 130
 };
 static_assert(offsetof(BSScaleformMovieLoadTask_d48b70, movieDef) == 0x130, "movieDef offset mismatch");

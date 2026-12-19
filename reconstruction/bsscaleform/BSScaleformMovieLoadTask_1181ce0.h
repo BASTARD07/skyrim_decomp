@@ -23,7 +23,7 @@ class BSScaleformMovieLoadTask_1181ce0
 public:
     Value32_1181ce0 GetField7C() const;
 
-    std::uint8_t    unk00[0x7C];  // 00
+    std::uint8_t    unk00[124];  // 00
     Value32_1181ce0 field7C;      // 7C
 };
 static_assert(offsetof(BSScaleformMovieLoadTask_1181ce0, field7C) == 0x7C, "field7C offset");

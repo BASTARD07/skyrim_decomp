@@ -18,7 +18,7 @@ class BSScaleformMovieLoadTask_11825f0
 public:
     Matrix2D11825f0 Function11825f0() const;
 
-    std::uint8_t unk00[0x20];  // 00
+    std::uint8_t unk00[32];  // 00
     Matrix2D11825f0 matrix;    // 20
 };
 static_assert(offsetof(BSScaleformMovieLoadTask_11825f0, matrix) == 0x20, "matrix offset mismatch");

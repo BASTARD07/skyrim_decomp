@@ -9,7 +9,7 @@
 
 struct UserData1182660
 {
-    std::uint8_t unk00[0x08];  // 00
+    std::uint8_t unk00[8];  // 00
     float value;               // 08
 };
 static_assert(offsetof(UserData1182660, value) == 0x08, "value offset mismatch");
@@ -19,7 +19,7 @@ class BSScaleformMovieLoadTask_1182660
 public:
     float Function1182660() const;
 
-    std::uint8_t unk00[0x68];   // 00
+    std::uint8_t unk00[104];   // 00
     UserData1182660* userData;  // 68
 };
 static_assert(offsetof(BSScaleformMovieLoadTask_1182660, userData) == 0x68, "userData offset mismatch");

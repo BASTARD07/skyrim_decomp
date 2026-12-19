@@ -17,7 +17,7 @@ static_assert(offsetof(Entry7b82d0, unk08) == 0x08, "Entry7b82d0::unk08 offset")
 
 struct Owner7b82d0
 {
-    std::uint8_t unk00[0xE0];  // 00
+    std::uint8_t unk00[224];  // 00
     Entry7b82d0 unkE0;         // E0
 };
 static_assert(offsetof(Owner7b82d0, unkE0) == 0xE0, "Owner7b82d0::unkE0 offset");

@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9590e0 MainMenu::Function9590e0
 // CI hash: 0x9590e0 ?Function9590e0@MainMenu@@SAXXZ

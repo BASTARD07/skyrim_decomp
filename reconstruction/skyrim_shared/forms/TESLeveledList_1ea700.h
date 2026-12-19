@@ -15,7 +15,7 @@ struct LEVELED_OBJECT;
 class TESLeveledList
 {
 public:
-    std::uint8_t    unk00[0x8];  // 00
+    std::uint8_t    unk00[8];  // 00
     LEVELED_OBJECT* entries;     // 08
 };
 static_assert(offsetof(TESLeveledList, entries) == 0x08, "TESLeveledList::entries offset");

@@ -14,7 +14,7 @@ struct Value11826c0
 
 struct Entry11826c0
 {
-    std::uint8_t unk00[0x10];  // 00
+    std::uint8_t unk00[16];  // 00
     Value11826c0 value;        // 10
 };
 static_assert(offsetof(Entry11826c0, value) == 0x10, "value offset mismatch");
@@ -30,7 +30,7 @@ class BSScaleformMovieLoadTask_11826c0
 public:
     Value11826c0* Function11826c0() const;
 
-    std::uint8_t unk00[0x08];  // 00
+    std::uint8_t unk00[8];  // 00
     Slot11826c0* slot;         // 08
 };
 static_assert(offsetof(BSScaleformMovieLoadTask_11826c0, slot) == 0x08, "slot offset mismatch");

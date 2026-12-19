@@ -21,7 +21,7 @@ class BSScaleformMovieLoadTask_1184db0
 public:
     void DispatchByFlag(bool flag);
 
-    std::uint8_t   unk00[0x18];  // 00
+    std::uint8_t   unk00[24];  // 00
     Target1184db0* target18;     // 18
 };
 static_assert(offsetof(BSScaleformMovieLoadTask_1184db0, target18) == 0x18, "target18 offset");
