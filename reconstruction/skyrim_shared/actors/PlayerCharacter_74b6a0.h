@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, Function74b6a0, BSSpinLock, BSSpinLockGuard, Lock, Unlock, _owningThread, _lockCount, _lock, Lookup772010, unk3E8, unk5A8, a_key: GUESS(low); stand-in members and classes
+// PlayerCharacter, Function74b6a0, Lock, _lock, Lookup772010, unk3E8, unk5A8, a_key: GUESS(low); stand-in members and classes
+// BSSpinLock, BSSpinLockGuard, Unlock, _owningThread, _lockCount, GetCurrentThreadId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none known. The origin check reports BSSpinLock::Unlock as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT) and powerof3/CommonLibSSE@654e55f src/RE/B/BSAtomic.cpp (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
 #pragma once
 
@@ -16,14 +17,14 @@ class BSSpinLock
 public:
     void Unlock()
     {
-        _mm_lfence();  // Match load fence placement
+        _mm_lfence();  // Orders the unlock owner check.
         if (_owningThread == GetCurrentThreadId()) {
             if (_lockCount == 1) {
                 _owningThread = 0;
-                _mm_mfence();  // Match store fence placement
-                _InterlockedCompareExchange(&_lockCount, 0, 1);  // Match atomic release exchange
+                _mm_mfence();  // Publishes the cleared owner before release.
+                _InterlockedCompareExchange(&_lockCount, 0, 1);  // Releases the final hold atomically.
             } else {
-                _InterlockedDecrement(&_lockCount);  // Match atomic count decrement
+                _InterlockedDecrement(&_lockCount);  // Drops one recursive hold atomically.
             }
         }
     }
@@ -38,7 +39,7 @@ class BSSpinLockGuard
 public:
     explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;
 
-    ~BSSpinLockGuard()
+    ~BSSpinLockGuard() noexcept
     {
         if (_lock) {
             _lock->Unlock();

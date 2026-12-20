@@ -17,14 +17,16 @@ public:
     // Releases one recursive hold and clears the owner on the final hold.
     void Unlock()
     {
-        _mm_lfence();  // Match load fence placement
+        _mm_lfence();  // Orders the unlock owner check.
         if (_owningThread == GetCurrentThreadId()) {
             if (_lockCount == 1) {
                 _owningThread = 0;
-                _mm_mfence();  // Match store fence placement
-                _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&_lockCount), 0, 1);  // Match atomic release exchange
+                _mm_mfence();  // Publishes the cleared owner before release.
+                // volatile: atomic lock count shared with the owning thread.
+                _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&_lockCount), 0, 1);  // Releases the final hold atomically.
             } else {
-                _InterlockedDecrement(reinterpret_cast<volatile long*>(&_lockCount));  // Match atomic count decrement
+                // volatile: atomic lock count shared with the owning thread.
+                _InterlockedDecrement(reinterpret_cast<volatile long*>(&_lockCount));  // Drops one recursive hold atomically.
             }
         }
     }

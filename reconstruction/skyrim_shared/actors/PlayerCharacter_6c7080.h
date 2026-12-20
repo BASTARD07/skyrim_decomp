@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter::sub_140622F80: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerCharacter, Character, ActorValueOwner, ActorValueStorage, ActorValueChange, GetActorValue, Function6c6250, Function6c54c0, Function6e2de0, Function6e2e80, avOwner, avStorage, unk00, unkC0, actor, actorValue, value, a_actorValue, a_change, a_source, current, previous, changeValue, delta: GUESS(low)
+// PlayerCharacter::Function6c7080: GUESS(low)
+// PlayerCharacter, Character, ActorValueOwner, ActorValueStorage, ActorValueChange, GetActorValue, Function6c6250, Function6c54c0, Function6e2de0, Function6e2e80, avOwner, avStorage, unk00, unkC0, actor, actorValue, value, a_actorValue, a_change, a_source, a_value, a_old, a_delta, current, previous, changeValue, delta: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -55,5 +55,5 @@ static_assert(offsetof(Character, avStorage) == 0x208, "Character::avStorage off
 class PlayerCharacter : public Character
 {
 public:
-    void sub_140622F80(std::int32_t a_actorValue, ActorValueChange* a_change, Character* a_source);
+    void Function6c7080(std::int32_t a_actorValue, ActorValueChange* a_change, Character* a_source);
 };

@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "PlayerCharacter_74b6a0.h"
 
-// Looks a key up while holding the lock at this+0x3E8.
+// Looks a key up in the table at this+0x5A8 while holding the lock at this+0x3E8.
 void PlayerCharacter::Function74b6a0(std::uint64_t a_key)
 {
     BSSpinLockGuard guard(unk3E8);

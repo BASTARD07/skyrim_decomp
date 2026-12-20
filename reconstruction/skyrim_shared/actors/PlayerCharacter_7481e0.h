@@ -2,8 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter, NiAVObject, ExtraDataList, ActorProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SetRefraction_1406A0CF0: CRASHLOGGER_PDB(59818@2026.10.24)
-// VirtualSlot01 to VirtualSlot6E, Function1519b70, Function164010, Function7270f0, Get3D1, extraList, currentProcess: GUESS(low)
+// PlayerCharacter::Function7481e0, VirtualSlot01 to VirtualSlot6E, Function1519b70, Function164010, Function7270f0, Get3D1, extraList, currentProcess: GUESS(low)
 // a_enable, a_power, enable, enabled, power, a_object, a_value, a_passOn, a_firstPerson: GUESS(low)
 #pragma once
 
@@ -63,7 +62,7 @@ public:
     virtual void VirtualSlot6D(); virtual void VirtualSlot6E();
     virtual NiAVObject* Get3D1(bool a_firstPerson) const;                  // 6F
 
-    void SetRefraction_1406A0CF0(bool a_enable, float a_power);
+    void Function7481e0(bool a_enable, float a_power);
 
     std::uint8_t unknown08[0x68]; // 08
     ExtraDataList extraList;      // 70

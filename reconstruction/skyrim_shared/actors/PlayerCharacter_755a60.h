@@ -45,12 +45,12 @@ public:
 
     void IncRefCount()
     {
-        _InterlockedIncrement(&refCount);  // Match atomic reference increment
+        _InterlockedIncrement(&refCount);  // Adds one strong reference atomically.
     }
 
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {  // Match atomic reference decrement
+        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {  // Drops one strong reference atomically.
             DeleteThis();
         }
     }

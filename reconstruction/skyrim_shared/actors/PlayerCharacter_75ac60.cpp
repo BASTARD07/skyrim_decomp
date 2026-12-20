@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0x75ac60 PlayerCharacter::WeaponSwingCallBack_1406B34E0
+// 0x75ac60 PlayerCharacter::Function75ac60
 // Adapted bodies: none
 #include "PlayerCharacter_75ac60.h"
 
 // Runs the base swing callback, then dispatches the swing event for melee weapons.
-void PlayerCharacter::WeaponSwingCallBack_1406B34E0()
+void PlayerCharacter::Function75ac60()
 {
     Actor::WeaponSwingCallBack();
     TESObjectWEAP* weapon = GetEquippedWeapon(unknownB00 == 0x2D || unknownB00 == 0x45);

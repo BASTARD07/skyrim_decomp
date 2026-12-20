@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// PlayerCharacter::Func180_1406A1BF0: CRASHLOGGER_PDB(59818@2026.10.24)
+// PlayerCharacter::Function7490c0: GUESS(low)
 // PlayerCharacter, NiAVObject, TaskQueueInterface, IsTaskPoolRequired, g_taskQueue3242650, Get3D1, Function6b2330, Function668a00, Slot00 to Slot6E: GUESS(low)
 #pragma once
 
@@ -134,6 +134,6 @@ public:
     virtual void Slot6E();
     virtual NiAVObject* Get3D1(bool a_firstPerson) const;
 
-    void Func180_1406A1BF0(void* a_object, std::uint8_t a_argument, std::uint8_t a_extra);
+    void Function7490c0(void* a_object, std::uint8_t a_argument, std::uint8_t a_extra);
     void Function6b2330(void* a_object, std::uint8_t a_argument, NiAVObject* a_node, std::uint8_t a_extra);
 };

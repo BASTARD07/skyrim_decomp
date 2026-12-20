@@ -38,7 +38,7 @@ class StolenValueTable
 public:
     bool Lookup(const TESFaction* owner, StolenItemValueStruct& found) const
     {
-        std::uint32_t hash;
+        std::uint32_t hash;  // written by SizeOf64 before use
         CRC32Calculator::SizeOf64(hash, owner);
         if (!entries) {
             return false;

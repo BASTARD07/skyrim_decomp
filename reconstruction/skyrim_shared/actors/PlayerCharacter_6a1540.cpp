@@ -18,11 +18,12 @@ void PlayerCharacter::Function6a1540()
         return;
     }
     Local6a1540 local;
-    __m128 angle = _mm_set_ss(field50 * -0.5f);  // Match single scalar conversion
-    __m128 rotation = Function15a8050(_mm_cvtss_f32(angle));  // Match scalar argument extraction
-    __m128 high = _mm_shuffle_ps(rotation, rotation, 1);  // Match shuffled vector lane
+    __m128 angle = _mm_set_ss(field50 * -0.5f);  // Builds the steering-angle scalar.
+    __m128 rotation = Function15a8050(_mm_cvtss_f32(angle));  // Extracts the angle for the rotation helper.
+    __m128 high = _mm_shuffle_ps(rotation, rotation, 1);  // Selects the perpendicular rotation component.
     local.x = 0.0f;
     local.y = 0.0f;
+    // Stores the leading lanes of the rotated steering vector.
     local.z = rotation.m128_f32[0];
     local.w = high.m128_f32[0];
     Function1066290(controller, &local);
