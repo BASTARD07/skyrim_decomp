@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names and layout).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layout).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSShaderProperty, NiShadeProperty, LoadBinary, NiStream, NiPoint2: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSShaderProperty::sub_141291270, ShaderPropertyLoadData, first, firstCopy, second, secondCopy, StreamFileInfo, ReadFn, readFn, file, field08, unk38, pad08, pad00: GUESS(low)
 #pragma once

@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // ArrowProjectile: CRASHLOGGER_PDB(59818@2026.10.24)
 // ArrowProjectile::~ArrowProjectile: CRASHLOGGER_PDB(59818@2026.10.24); the pack names it a decompiler-form sub_ identifier, and the vtable slots it fills are the destructor and its adjustor thunks

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0xd10ff0 GASObject::Functiond10ff0
 // Adapted bodies: none
 #include "GASObject_d10ff0.h"

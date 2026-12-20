@@ -47,7 +47,11 @@ struct NiPointerStandin
 // UnkA0Member: GUESS(low); member at 0xA0 whose cleanup the listing calls directly
 struct UnkA0Member
 {
-    std::uint8_t unk00[0x28];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
     ~UnkA0Member();
 };
 
@@ -55,7 +59,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObjectStandin, public BS
 {
 public:
     virtual ~TESObjectREFR();  // 00
-    std::uint8_t unk40[0x58];  // 40
+    std::uint64_t unk40_q[11];
 };
 static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
 
@@ -63,9 +67,9 @@ class Hazard : public TESObjectREFR
 {
 public:
     virtual ~Hazard();  // 00
-    std::uint8_t unk98[0x8];  // 98
+    std::uint64_t unk98;  // 98
     UnkA0Member unkA0;  // A0
     NiPointerStandin light;  // C8
-    std::uint8_t unkD0[0x8];  // D0
+    std::uint64_t unkD0;  // D0
 };
 static_assert(sizeof(Hazard) == 0xD8, "Hazard size");

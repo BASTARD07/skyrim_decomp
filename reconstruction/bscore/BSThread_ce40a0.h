@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned-image observations; the shared AutoMemContext header; CrashLogger PDB names labelled below).
+// Source exposure: mixed (pinned-image observations; the shared AutoMemContext header; CrashLogger PDB names labelled below; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSThread: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)

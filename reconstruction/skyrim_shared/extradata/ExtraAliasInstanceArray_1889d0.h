@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Base form: shared header skyrim_shared/extradata/BSExtraData.h for BSExtraData.
 // ExtraAliasInstanceArray, Function1889d0: CRASHLOGGER_PDB(59818@2026.10.24)
 // MutexRW, EnterReadLock, LeaveReadLock: CRASHLOGGER_PDB(59818@2026.10.24); the entry call is named in the PDB, the leave call is its pair

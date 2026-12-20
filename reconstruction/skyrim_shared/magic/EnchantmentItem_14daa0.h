@@ -17,7 +17,8 @@ public:
 
     std::uint8_t unknown08[0x12];  // 08
     std::uint8_t formTypeByte;     // 1a
-    std::uint8_t unknown1b[0x5];   // 1b
+    std::uint32_t unk1B;  // 1B
+    std::uint8_t unk1F;  // 1F
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -33,7 +34,8 @@ class TESBoundObject : public TESObject
 public:
     virtual ~TESBoundObject();
 
-    std::uint8_t unknown20[0x10];  // 20
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
@@ -69,7 +71,14 @@ public:
     virtual ~EnchantmentItem();
     EnchantmentItem();  // compared: 0x14daa0
 
-    std::uint8_t unknown50[0x40];  // 50
+    std::uint64_t unk50;  // 50
+    std::uint64_t unk58;  // 58
+    std::uint64_t unk60;  // 60
+    std::uint64_t unk68;  // 68
+    std::uint64_t unk70;  // 70
+    std::uint64_t unk78;  // 78
+    std::uint64_t unk80;  // 80
+    std::uint64_t unk88;  // 88
     std::int32_t field90;          // 90
     std::int32_t field94;          // 94
     std::int32_t field98;          // 98
@@ -77,7 +86,7 @@ public:
     std::int32_t fieldA0;          // a0
     std::int32_t fieldA4;          // a4
     std::int32_t fieldA8;          // a8
-    std::uint8_t unknownAc[0x4];   // ac
+    std::uint32_t unkAC;  // AC
     void* fieldB0;                 // b0
     void* fieldB8;                 // b8
 };

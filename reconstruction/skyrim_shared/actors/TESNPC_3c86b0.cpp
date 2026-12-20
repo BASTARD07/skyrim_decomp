@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; member offsets read from the listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // 0x3c86b0 TESNPC::Function3c86b0

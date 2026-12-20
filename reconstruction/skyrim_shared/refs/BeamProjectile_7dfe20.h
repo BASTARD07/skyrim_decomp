@@ -49,7 +49,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
 {
 public:
     virtual ~TESObjectREFR();
-    std::uint8_t unk40[0x60];  // 40
+    std::uint64_t unk40_q[12];
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "reference prefix");
 
@@ -58,7 +58,7 @@ class ProjectileStorage : public TESObjectREFR
 public:
     ProjectileStorage();
     virtual ~ProjectileStorage();
-    std::uint8_t unkA0[0x140];  // A0
+    std::uint64_t unkA0_q[40];
 };
 static_assert(sizeof(ProjectileStorage) == 0x1E0, "projectile body");
 
@@ -93,7 +93,9 @@ public:
     ~BeamProjectile() override;
 
     std::uint8_t unk240;    // 240
-    std::uint8_t pad241[7]; // 241
+    std::uint32_t unkAD241;  // AD241
+    std::uint16_t unkAD245;  // AD245
+    std::uint8_t unkAD247;  // AD247
 };
 static_assert(offsetof(BeamProjectile, unk240) == 0x240, "beam projectile tail");
 static_assert(sizeof(BeamProjectile) == 0x248, "beam projectile size");

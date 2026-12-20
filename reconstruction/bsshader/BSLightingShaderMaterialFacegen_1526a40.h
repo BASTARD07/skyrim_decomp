@@ -72,10 +72,13 @@ public:
 
     virtual std::uint32_t ComputeCRC32(unsigned int a_seed);  // 01
 
-    std::uint8_t unk08[0x70];  // 08
+    std::uint64_t unk08_q[14];
     // 78
     NiPointer<BSTextureSet> textureSet;
-    std::uint8_t unk80[0x20];  // 80
+    std::uint64_t unk80;  // 80
+    std::uint64_t unk88;  // 88
+    std::uint64_t unk90;  // 90
+    std::uint64_t unk98;  // 98
 };
 static_assert(offsetof(BSLightingShaderMaterialBase, textureSet) == 0x78, "textureSet offset");
 static_assert(sizeof(BSLightingShaderMaterialBase) == 0xA0, "BSLightingShaderMaterialBase size");
@@ -85,6 +88,8 @@ class BSLightingShaderMaterialFacegen : public BSLightingShaderMaterialBase
 public:
     std::uint32_t ComputeCRC32(unsigned int a_seed) override;  // 01, compared: 0x1526a40
 
-    std::uint8_t unkA0[0x18];  // A0
+    std::uint64_t unkA0;  // A0
+    std::uint64_t unkA8;  // A8
+    std::uint64_t unkB0;  // B0
 };
 static_assert(sizeof(BSLightingShaderMaterialFacegen) == 0xB8, "BSLightingShaderMaterialFacegen size");

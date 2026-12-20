@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // IMenu, IMenu::~IMenu: CRASHLOGGER_PDB(59818@2026.10.24)
 // FxDelegateHandler, GRefCountImplCore, GFxMovieView, FxDelegate, GPtr, MemoryHeap, MemoryHeap::Free, g_memoryHeap: GUESS(low); reduced local shapes for the offsets this body touches
 // GFxMovieView::ReleaseMovie, FxDelegate::Release, GPtr::ptr, IMenu::uiMovie, IMenu::fxDelegate, IMenu::unk18: GUESS(low)

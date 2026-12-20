@@ -57,7 +57,7 @@ public:
     std::uint8_t unk38[0x10];  // 38
     NiTransform  local;        // 48
     NiTransform  world;        // 7C
-    std::uint8_t unkB0[0x60];  // B0
+    std::uint64_t unkB0_q[12];
 };
 static_assert(offsetof(NiAVObject, parent) == 0x30, "NiAVObject::parent offset");
 static_assert(offsetof(NiAVObject, local) == 0x48, "NiAVObject::local offset");
@@ -67,7 +67,9 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 class NiNode : public NiAVObject
 {
 public:
-    std::uint8_t unknown110[0x18];  // 110
+    std::uint64_t unk110;  // 110
+    std::uint64_t unk118;  // 118
+    std::uint64_t unk120;  // 120
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 
@@ -76,6 +78,6 @@ class NiBillboardNode : public NiNode
 public:
     void UpdateWorldData(NiUpdateData* a_data) override;  // compared: 0xf02f60
 
-    std::uint8_t unknown128[0x8];  // 128
+    std::uint64_t unk128;  // 128
 };
 static_assert(sizeof(NiBillboardNode) == 0x130, "NiBillboardNode size");

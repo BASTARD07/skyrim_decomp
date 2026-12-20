@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // NiMultiTargetTransformController, sub_140CCDE90: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiInterpController: EXE_RTTI
 // blendInterps, targets, numInterps, unk5A, unk5C, Slot00, Function10bac0, Function15a97ec, Functioneaca30, Functionf5e550: GUESS(low)

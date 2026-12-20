@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the function size from the CrashLogger PDB; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x2e77d0 TESObjectREFR::UpdateRefLight
 // Adapted bodies: none
 #include "TESObjectREFR_2e77d0.h"

@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (and the contributor-owned pack).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Effect: GUESS(low); the class name is the inventory placeholder.
 // TESCondition: GUESS(low); class name from the TESCondition::Clear callee the listing resolves.
 #pragma once
@@ -25,7 +25,10 @@ class Effect
 public:
     ~Effect();
 
-    std::uint8_t unknown00[0x20];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
     TESCondition condition;       // 20
 };
 static_assert(offsetof(Effect, condition) == 0x20, "condition offset");

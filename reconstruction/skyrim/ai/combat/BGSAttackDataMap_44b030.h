@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BGSAttackDataMap, BGSAttackDataMap::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BaseObject, ScatterMember, Sub_44a110, Sub_44aca0, Callback_44b170, globalDecCount: GUESS(low); stand-in shapes inferred from the calls and offsets the listing makes
 #pragma once

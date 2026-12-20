@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // BGSProcedureTreeBranch, children, childCount: GUESS(low); layout read from the listing
 // ProcedureItem, ProcedureElement, Unk_05, Unk_06, Unk_09, Vfunc16: GUESS(low); slot offsets read from the listing

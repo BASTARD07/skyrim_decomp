@@ -29,11 +29,11 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    std::uint8_t unk08[8];
+    std::uint64_t unk08;  // 08
     std::uint32_t unk10;
     // 14
     std::uint32_t FormId_14;
-    std::uint8_t unk18[8];
+    std::uint64_t unk18;  // 18
 };
 static_assert(sizeof(TESForm) == 0x20, "form size");
 
@@ -49,7 +49,10 @@ static_assert(sizeof(TESFullName) == 0x10, "full name size");
 
 struct SoundCategoryLookupResult
 {
-    std::uint8_t unk00[0x20];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
     // 20
     float volumeMult;
 };
@@ -63,7 +66,7 @@ public:
 
     static constexpr float kDefaultMenuScale = 1.5259021893143654e-05f;
 
-    std::uint8_t unk40[8];
+    std::uint64_t unk40;  // 40
     // 48
     std::uint16_t unk48;
     std::uint16_t attenuation;

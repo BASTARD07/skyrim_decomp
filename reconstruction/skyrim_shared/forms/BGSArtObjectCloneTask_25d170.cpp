@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // 0x25d170 BGSArtObjectCloneTask::Function25d170

@@ -16,7 +16,7 @@ class ResView;
 class RefViewVTable
 {
 public:
-    std::uint8_t leadingSlots[0x380];
+    std::uint64_t leadingSlots_q[112];
     ResView* (*unknown380)(RefView*);
 };
 
@@ -58,9 +58,10 @@ struct PlayParams
 {
     std::int32_t unknown00;  // 00
     std::uint8_t unknown04;  // 04
-    std::uint8_t unknown05[0x3];
+    std::uint16_t unk05;  // 05
+    std::uint8_t unk07;  // 07
     std::int32_t unknown08;  // 08
-    std::uint8_t unknown0C[0x4];
+    std::uint32_t unk0C;  // 0C
 };
 static_assert(sizeof(PlayParams) == 0x10, "PlayParams size");
 

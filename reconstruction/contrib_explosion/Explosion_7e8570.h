@@ -11,7 +11,7 @@ class RefTarget;
 
 struct OwnerObject
 {
-    std::uint8_t unknown000[0x98];
+    std::uint64_t unknown000_q[19];
     void* field098;
 };
 

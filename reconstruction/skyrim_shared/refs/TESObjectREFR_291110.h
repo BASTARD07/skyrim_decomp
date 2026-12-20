@@ -23,7 +23,8 @@ static_assert(offsetof(TESObjectREFRVtbl, GetFullLODRef) == 0x218, "GetFullLODRe
 class TESObjectCELL
 {
 public:
-    std::uint8_t unk00[0x10];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
     std::uint32_t cellFlags;  // 10
 };
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x10, "cell flags offset");
@@ -33,7 +34,11 @@ class ExtraDataList
 public:
     void* GetByType(std::uint32_t type);
 
-    std::uint8_t storage[0x28];
+    std::uint64_t unk0E;  // 0E
+    std::uint64_t unk16;  // 16
+    std::uint64_t unk1E;  // 1E
+    std::uint64_t unk26;  // 26
+    std::uint64_t unk2E;  // 2E
 };
 
 // Reads the flag kept in the 0xA5 extra-data record; the second parameter is the out flag.
@@ -51,7 +56,7 @@ public:
     TESObjectREFRVtbl* vtable;  // 00
     std::uint8_t unk08[0x58];  // 08
     TESObjectCELL* parentCell;  // 60
-    std::uint8_t unk68[0x08];  // 68
+    std::uint64_t unk68;  // 68
     ExtraDataList extraList;  // 70
 };
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "parent cell offset");

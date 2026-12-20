@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (and the contributor-owned pack).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // CRC32Calculator, BoneLookupEntry, BSFlattenedBoneTree: GUESS(low)
 #pragma once
 

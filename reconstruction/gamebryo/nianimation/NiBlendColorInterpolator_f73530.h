@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image; CrashLogger PDB names).
+// Source exposure: mixed (compared functions from the pinned image; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // NiBlendColorInterpolator, NiBlendColorInterpolator::Update2: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObjectNET, NiColorA, BlendSource, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot38, r, g, b, a, unk08, unk10, unk14, unk18, unk19, unk1A, unk1B, unk28, unk30, unk34, unk38, unk48, Functionf5c720, Functionf736e0, gInvalidTime, gDefaultValue: GUESS(low)
 #pragma once

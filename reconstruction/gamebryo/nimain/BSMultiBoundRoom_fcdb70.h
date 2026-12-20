@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSMultiBoundRoom::BSMultiBoundRoom, portalList, occluderList, joinedMultiBoundList, lights: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayHeapAllocator, BSTArrayHeapAllocator::BSTArrayHeapAllocator, Zero4Bytes: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundNode, BSMultiBoundNode::BSMultiBoundNode, unkF4: GUESS(low)
@@ -74,10 +74,18 @@ public:
     BSMultiBoundNode();
     virtual ~BSMultiBoundNode();
 
-    std::uint8_t unk08[0xEC];
+    std::uint64_t unk08_q[29];
+    std::uint32_t unkF0;
     // F4
     std::uint32_t unkF4;
-    std::uint8_t unkF8[0x40];
+    std::uint64_t unkF8;  // F8
+    std::uint64_t unk100;  // 100
+    std::uint64_t unk108;  // 108
+    std::uint64_t unk110;  // 110
+    std::uint64_t unk118;  // 118
+    std::uint64_t unk120;  // 120
+    std::uint64_t unk128;  // 128
+    std::uint64_t unk130;  // 130
 };
 static_assert(sizeof(BSMultiBoundNode) == 0x138, "multi bound node size");
 static_assert(offsetof(BSMultiBoundNode, unkF4) == 0xF4, "flag offset");

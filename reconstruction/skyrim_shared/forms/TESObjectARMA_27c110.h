@@ -25,7 +25,12 @@ public:
     virtual ~TESModelTextureSwap();  // 00
     virtual void InitializeData();  // 01
 
-    std::uint8_t unk08[0x30];  // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
 };
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 

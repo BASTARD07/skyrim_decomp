@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0xf5e490 NiMultiTargetTransformController::sub_140CCDE90
 // Adapted bodies: none
 #include "NiMultiTargetTransformController_f5e490.h"

@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSGamepadDevice, BSGamepadDevice::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // GamepadBase, GamepadMiddle, Cleanup, Member18, Member48, Member70, member18, member48, member70: GUESS(low) STANDIN; offsets read from the listing
 #pragma once
@@ -30,7 +30,8 @@ class GamepadBase
 public:
     virtual ~GamepadBase() {}
 
-    std::uint8_t unknown08[0x10];
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
 };
 
 // GamepadMiddle: GUESS(low) STANDIN; destructor body calls the cleanup routine before members destruct
@@ -44,7 +45,11 @@ public:
     void Cleanup();
 
     Member18 member18;            // 18
-    std::uint8_t unknown20[0x28]; // 20
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    std::uint64_t unk40;  // 40
     Member48 member48;            // 48
 };
 

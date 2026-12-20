@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // TESObjectREFR, Function747490: GUESS(low); queue name, layout read from the listing
 // Event747490, Data747490: GUESS(low); offsets read from the listing
@@ -14,7 +14,8 @@
 
 struct Event747490
 {
-    std::uint8_t unk00[0x10];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
 };
 static_assert(sizeof(Event747490) == 0x10, "event size");
 

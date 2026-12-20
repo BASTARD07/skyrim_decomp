@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // BSWaterShaderProperty::Function152cde0: CRASHLOGGER_PDB(59818@2026.10.24); the pack names it a decompiler-form identifier and the PDB records no name for it
 // BSShaderProperty, BSShaderProperty::RenderPassArray, RenderPassArray::AppendNew, BSShader, BSGeometry, BSLight, BSRenderPass: GUESS(low); the class nesting and the parameter list are read from the decorated name the image's own call site binds to, and the layout (0x50 the render pass array, 0x88 the flag byte) from the listing

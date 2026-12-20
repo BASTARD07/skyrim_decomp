@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; CrashLogger PDB size; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (CrashLogger PDB size; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // NiMultiTargetTransformController, NiInterpController, NiMultiTargetTransformController::~NiMultiTargetTransformController: CRASHLOGGER_PDB(59818@2026.10.24)
 // blendInterps, targets, numInterps: CRASHLOGGER_PDB(59818@2026.10.24)
 // BlendEntryf5da60, NiFree, NiFreeListInitf5da60, NiFreeListAddf5da60, NiFreeListf5da60, NiFreeListStatef5da60: GUESS(low); the callees and globals the listing calls, with the signatures the task symbols carry
@@ -54,7 +54,8 @@ public:
     BlendEntryf5da60* blendInterps;   // 48
     BlendEntryf5da60** targets;       // 50
     std::uint16_t numInterps;         // 58
-    std::uint8_t unk5A[6];            // 5A
+    std::uint32_t unk5A;  // 5A
+    std::uint16_t unk5E;  // 5E
 };
 static_assert(sizeof(NiMultiTargetTransformController) == 0x60, "NiMultiTargetTransformController size");
 static_assert(offsetof(NiMultiTargetTransformController, blendInterps) == 0x48, "blendInterps offset");

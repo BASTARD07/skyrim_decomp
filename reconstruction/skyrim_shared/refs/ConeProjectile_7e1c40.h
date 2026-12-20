@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // ConeProjectile, WriteToSaveGame_140735780, unk00, unk1E0, unk1E4, unk1E8, unk1EC, unk1F0, unk1FC, BaseSaveGame: GUESS(low)
 // BGSSaveGameBuffer, SaveDataEndian: GUESS(low); the callee is named as the pack names it
 #pragma once

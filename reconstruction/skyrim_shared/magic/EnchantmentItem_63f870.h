@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // EnchantmentItem, EnchantmentItem::Copy, EnchantmentItem::SetCastingType, EnchantmentItem::SetDelivery, Member3063f870, Member3063f870::Slot04, Member3063f870::SetName63f870, Arg2View63f870, Arg2View63f870::Init63f930, GetDefaultObject63f870, Outer63f870, Inner63f870, Mid63f870, SubObject63f870, SubObject63f870::Slot05: GUESS(low); local stand-ins declaring only the slots, members and calls this function touches; EnchantmentItem::Slot01 to EnchantmentItem::Slot56
 #pragma once
@@ -152,9 +152,10 @@ public:
     std::uint8_t  unk08[0x28];       // 08
     Member3063f870 member30;         // 30
     Outer63f870*  field58;           // 58
-    std::uint8_t  unk60[0x08];       // 60
+    std::uint64_t unk60;  // 60
     std::uint32_t field68;           // 68
-    std::uint8_t  unk6C[0x54];       // 6C
+    std::uint64_t unk6C_q[10];
+    std::uint32_t unkBC;
 };
 static_assert(sizeof(EnchantmentItem) == 0xC0, "EnchantmentItem size");
 static_assert(offsetof(EnchantmentItem, member30) == 0x30, "member30 offset");

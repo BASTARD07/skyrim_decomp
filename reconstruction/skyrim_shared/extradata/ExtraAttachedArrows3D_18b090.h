@@ -22,9 +22,9 @@ public:
     virtual ~ExtraAttachedArrows3D();  // 00
     bool IsEqual(ExtraAttachedArrows3D* a_other);  // compared: 0x18b090
 
-    std::uint8_t unk08[0x8];     // 08
+    std::uint64_t unk08;  // 08
     Unk18B090Entry* entries;     // 10
-    std::uint8_t unk18[0x8];     // 18
+    std::uint64_t unk18;  // 18
     std::uint32_t count;         // 20
     std::uint32_t unk24;         // 24
     std::uint16_t nextStorage;   // 28

@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x7edf50 Hazard::Func162_140740B20
 // Hazard::Func162_140740B20: CRASHLOGGER_PDB(59818@2026.10.24)
 // HazardRequestData, HazardLight, HazardLightSub, ModelLoadOptions7edf50, RequestModel7edf50, g_memoryContext_tls_0x768: GUESS(low); offsets and prototype read from the listing

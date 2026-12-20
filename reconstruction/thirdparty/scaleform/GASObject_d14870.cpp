@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing
 // 0xd14870 GASObject::Functiond14870
 // Adapted bodies: none

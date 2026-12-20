@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0xfbb110 NiPSysTurbulenceFieldModifier::Functionfbb110

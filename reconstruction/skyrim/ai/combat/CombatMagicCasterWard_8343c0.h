@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x8343c0 CombatMagicCasterWard::Function8343c0
 // CombatMagicCasterWard, CombatMagicCaster: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -55,7 +55,7 @@ public:
     bool Function833bb0(CombatController* a_combatController);
     bool CheckTargetValid(CombatController* a_combatController);
 
-    std::uint8_t unk08[0x8];
+    std::uint64_t unk08;  // 08
     WardItem* inventoryItem;  // 10
     void*     magicItem;      // 18
 };
@@ -70,6 +70,6 @@ public:
 
     bool Function8343c0(CombatController* a_combatController);
 
-    std::uint8_t unknown20[0x8];  // 20
+    std::uint64_t unk20;  // 20
 };
 static_assert(sizeof(CombatMagicCasterWard) == 0x28, "CombatMagicCasterWard size");

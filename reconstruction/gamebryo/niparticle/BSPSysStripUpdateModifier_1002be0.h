@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names; sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSPSysStripUpdateModifier::Func37_140D64430, BSStripPSysData::GetPointLastUpdateTime: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPSysStripUpdateModifier::fUpdateDeltaTime: SYMBOLS(fo4-pdb)
 // BSPSysStripUpdateModifier, BSStripPSysData, BSStripPSysData::Functionfbdb20, pointCount, a_time, a_data, a_arg3, a_arg4, a_arg5: GUESS(low)

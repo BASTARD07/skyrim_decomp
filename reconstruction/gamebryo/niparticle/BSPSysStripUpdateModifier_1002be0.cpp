@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names; sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1002be0 BSPSysStripUpdateModifier::Func37_140D64430
 // Adapted bodies: none

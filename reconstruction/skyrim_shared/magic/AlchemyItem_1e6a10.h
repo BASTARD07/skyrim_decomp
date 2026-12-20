@@ -15,7 +15,7 @@ public:
     ~Obj1dbb40();
     Obj1dbb40& operator=(const Obj1dbb40& a_other);
 
-    std::uint8_t unknown00[0x130];
+    std::uint64_t unknown00_q[38];
 };
 static_assert(sizeof(Obj1dbb40) == 0x130, "Obj1dbb40 size");
 

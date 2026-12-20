@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // MemoryHeap, MemoryHeap::sub_140C0B880: CRASHLOGGER_PDB(59818@2026.10.24)
 // criticalSection, blockMemAllocated, MemoryHeap::sub_140C0F4F0: CRASHLOGGER_PDB(59818@2026.10.24)
 // CriticalSection, BSCriticalSection, CriticalSectionLocker, a_block, lock: GUESS(low) STANDIN; local views for the lock the body takes

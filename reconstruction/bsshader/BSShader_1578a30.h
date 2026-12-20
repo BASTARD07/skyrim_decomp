@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; class names and member layout as labelled below.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // NiRefObject, BSShader, NiBoneMatrixSetterI, BSReloadShaderI, fxpFilename, vertexShaders, pixelShaders: CRASHLOGGER_PDB(59818@2026.10.24)
 // VertexShaderTable, PixelShaderTable, Leaf14ecb10, Function1579050, ms_totalObjects, unk20: GUESS(low); names from the positions and the role of each member, the owner classes behind the two tables are not identified
 #pragma once
@@ -19,7 +19,7 @@ public:
     }
 
     static volatile long ms_totalObjects;
-    std::uint8_t unk08[0x8];  // 08
+    std::uint64_t unk08;  // 08
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 

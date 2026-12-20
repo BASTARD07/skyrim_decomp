@@ -19,9 +19,12 @@ public:
     virtual ~TESForm();
     bool IsTemporaryFormID() const;
 
-    std::uint8_t unknown08[0x12];  // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint16_t unk18;  // 18
     std::uint8_t formType;        // 1A
-    std::uint8_t unknown1B[0x5];   // 1B
+    std::uint32_t unk1B;  // 1B
+    std::uint8_t unk1F;  // 1F
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 static_assert(offsetof(TESForm, formType) == 0x1A, "form type offset");
@@ -63,10 +66,18 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public EventSink
 public:
     virtual ~TESObjectREFR();
 
-    std::uint8_t unk40[0x40];  // 40
+    std::uint64_t unk40;  // 40
+    std::uint64_t unk48;  // 48
+    std::uint64_t unk50;  // 50
+    std::uint64_t unk58;  // 58
+    std::uint64_t unk60;  // 60
+    std::uint64_t unk68;  // 68
+    std::uint64_t unk70;  // 70
+    std::uint64_t unk78;  // 78
     void* unk80;              // 80
     void* unk88;              // 88
-    std::uint8_t unk90[0x10];  // 90
+    std::uint64_t unk90;  // 90
+    std::uint64_t unk98;  // 98
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
@@ -75,7 +86,7 @@ class Projectile : public TESObjectREFR
 public:
     virtual ~Projectile();
 
-    std::uint8_t unkA0[0x140];  // A0
+    std::uint64_t unkA0_q[40];
 };
 static_assert(sizeof(Projectile) == 0x1E0, "Projectile size");
 
@@ -106,7 +117,7 @@ public:
     virtual ~BGSSaveLoadGame();
     bool IsBusy() const;
 
-    std::uint8_t unk08[0x338];  // 08
+    std::uint64_t unk08_q[103];
     std::uint32_t flags340;    // 340
 };
 

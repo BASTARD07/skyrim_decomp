@@ -13,7 +13,12 @@ class CloneTaskPrimary
 public:
     virtual ~CloneTaskPrimary();
 
-    std::uint8_t unk08[0x30];
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
 };
 static_assert(sizeof(CloneTaskPrimary) == 0x38, "CloneTaskPrimary size");
 
@@ -29,7 +34,10 @@ class SubObject58
 public:
     ~SubObject58();
 
-    std::uint8_t unk00[0x20];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
 };
 static_assert(sizeof(SubObject58) == 0x20, "SubObject58 size");
 
@@ -70,11 +78,13 @@ class BGSArtObjectCloneTask : public CloneTaskPrimary, public CloneTaskSecondary
 public:
     virtual ~BGSArtObjectCloneTask();
 
-    std::uint8_t unk40[0x18];
+    std::uint64_t unk40;  // 40
+    std::uint64_t unk48;  // 48
+    std::uint64_t unk50;  // 50
     SubObject58 subObject58;
     void* sourceObject;
     CloneTaskSmartPtr cloned;
-    std::uint8_t unk88[0x08];
+    std::uint64_t unk88;  // 88
 };
 static_assert(offsetof(BGSArtObjectCloneTask, subObject58) == 0x58, "subObject58 offset");
 static_assert(offsetof(BGSArtObjectCloneTask, sourceObject) == 0x78, "sourceObject offset");

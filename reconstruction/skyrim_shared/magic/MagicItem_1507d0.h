@@ -148,10 +148,14 @@ public:
     virtual void InitFromChunk(TESFile* a_mod) = 0;  // 6F
     virtual void InitChunk() = 0;  // 70
 
-    std::uint8_t unk30[0x10];  // 30
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
     KeywordFormComponent1507d0 keywordForm;  // 40
     EffectArray1507d0 effects;  // 58
     std::int32_t hostileCount;  // 70
-    std::uint8_t unk74[0x1C];  // 74
+    std::uint64_t unk74;  // 74
+    std::uint64_t unk7C;  // 7C
+    std::uint64_t unk84;  // 84
+    std::uint32_t unk8C;  // 8C
 };
 static_assert(sizeof(MagicItem) == 0x90, "MagicItem size");

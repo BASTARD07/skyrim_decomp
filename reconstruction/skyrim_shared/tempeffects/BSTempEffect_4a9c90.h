@@ -19,7 +19,10 @@ struct Entry4a9c90
     virtual void DeleteThis();
 
     long refCount;  // 0x08
-    std::uint8_t unk0C[0x1C];
+    std::uint64_t unk0C;  // 0C
+    std::uint64_t unk14;  // 14
+    std::uint64_t unk1C;  // 1C
+    std::uint32_t unk24;  // 24
     std::uint32_t key;  // 0x28
 };
 

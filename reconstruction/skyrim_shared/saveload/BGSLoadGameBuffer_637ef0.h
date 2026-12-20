@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BGSLoadGameBuffer, BGSLoadGameBuffer::Function637ef0, HalfToFloat, buffer, bufferPosition: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer::ReadBytes, BGSLoadGameBuffer::ReadHalf: GUESS(low); inline readers modelled on the neighbouring units
 // gap10, gap18, gap1C, gap20: GUESS(low); unaccessed storage

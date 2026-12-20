@@ -18,9 +18,12 @@ public:
     void Function798330();  // compared: 0x798330
     void Function798b40();
 
-    std::uint8_t unk000[0x87];  // 000
+    std::uint64_t unk000_q[16];
+    std::uint32_t unk80;
+    std::uint16_t unk84;
+    std::uint8_t unk86;
     std::uint8_t unk087;        // 087
-    std::uint8_t unk088[0x148]; // 088
+    std::uint64_t unk088_q[41];
 };
 static_assert(offsetof(MovementControllerNPC, unk087) == 0x87, "flag offset");
 

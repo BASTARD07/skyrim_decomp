@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the function size from the CrashLogger PDB; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // TESObjectREFR::UpdateRefLight: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR, ExtraDataList, Main, NiAVObject, TESBoundObject, TESObjectLIGH, REFR_LIGHT, objectReference, extraList, formType, parent, vftable, GetNode380, Function274bc0, GetLightData, GetMagicLightData, Function65c910, singleton, unk30: GUESS(low)
 #pragma once

@@ -22,7 +22,14 @@ public:
     virtual void SaveGame();  // 18
     virtual void LoadGame();  // 19
 
-    std::uint8_t pad08[0x40];  // 08
+    std::uint64_t unkAD08;  // AD08
+    std::uint64_t unkAD10;  // AD10
+    std::uint64_t unkAD18;  // AD18
+    std::uint64_t unkAD20;  // AD20
+    std::uint64_t unkAD28;  // AD28
+    std::uint64_t unkAD30;  // AD30
+    std::uint64_t unkAD38;  // AD38
+    std::uint64_t unkAD40;  // AD40
 };
 static_assert(sizeof(MagicCaster) == 0x48, "MagicCaster size");
 

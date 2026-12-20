@@ -16,7 +16,8 @@ public:
 
 struct WaterItem
 {
-    std::uint8_t unk00[0x10];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
     // 10
     TESWaterForm* water;
     // 18
@@ -30,10 +31,10 @@ public:
 
     WaterItem* Function52cfd0(float a_value, TESWaterForm* a_water);
 
-    std::uint8_t unk08[0x48];
+    std::uint64_t unk08_q[9];
     // 50
     WaterItem** items;
-    std::uint8_t unk58[8];
+    std::uint64_t unk58;  // 58
     // 60
     std::uint32_t count;
 };

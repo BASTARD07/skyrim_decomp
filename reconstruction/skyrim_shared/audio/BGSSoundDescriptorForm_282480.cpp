@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; task symbol map).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // 0x282480 BGSSoundDescriptorForm::Function282480
 // Adapted bodies: none

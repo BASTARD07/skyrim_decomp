@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; pack reference names).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // 0x64c130 ChainExplosion::Function64c130

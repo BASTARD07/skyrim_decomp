@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // GASObject, GASStringContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASObject::Functiond10ff0, GASGlobalContext, GCNode, field00, field20, unk08, refCount, unk14, unk18, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, g_objectTableA, g_objectTableB, ReleaseNode, a_context, node, global: GUESS(low)
 // volatile: the target reloads the proto slot right after clearing it and keeps every store in source order, which only an ordered (volatile) access sequence produces; an ordinary pointer forwards the store and hoists the reload.

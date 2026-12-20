@@ -41,13 +41,23 @@ public:
     float sub_140739080();
     ResultHolder* Function7e59f0();
 
-    std::uint8_t unk08[0x38];          // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
     void* unk40;                       // 40
-    std::uint8_t unk48[0x74];          // 48
+    std::uint64_t unk48_q[14];
+    std::uint32_t unkB8;
     float unkBC;                       // BC
-    std::uint8_t unkC0[0x58];          // C0
+    std::uint64_t unkC0_q[11];
     TypeHolder* unk118;                // 118
-    std::uint8_t unk120[0x1C];         // 120
+    std::uint64_t unk120;  // 120
+    std::uint64_t unk128;  // 128
+    std::uint64_t unk130;  // 130
+    std::uint32_t unk138;  // 138
     float unk13C;                      // 13C
 };
 static_assert(offsetof(Explosion, unk40) == 0x40, "unk40 position");

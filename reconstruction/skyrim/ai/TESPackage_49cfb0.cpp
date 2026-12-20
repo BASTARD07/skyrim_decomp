@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; task symbol map).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // 0x49cfb0 TESPackage::Function49cfb0
 // Adapted bodies: none

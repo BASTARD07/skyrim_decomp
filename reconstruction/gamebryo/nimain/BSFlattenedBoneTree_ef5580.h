@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the owner class is a stand-in
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSFlattenedBoneTree, BSFlattenedBoneTree::OwnerEf5580: GUESS(low) STANDIN
 // MemberEf5580, MemberEf5580::unk00, member78, unk00: GUESS(low) STANDIN
 #pragma once

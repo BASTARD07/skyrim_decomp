@@ -17,7 +17,7 @@ struct Holder11cf220
 {
     std::uint8_t unk00[0x90];  // 00
     Entry11cf220* array;      // 90
-    std::uint8_t unk98[0x8];   // 98
+    std::uint64_t unk98;  // 98
     std::uint32_t count;      // A0
 };
 
@@ -28,9 +28,15 @@ public:
 
     std::uint8_t unk00[0xF0];         // 00
     std::uint32_t typeF0;            // F0
-    std::uint8_t unkF4[0xC];          // F4
+    std::uint64_t unkF4;  // F4
+    std::uint32_t unkFC;  // FC
     Holder11cf220* holder100;        // 100
-    std::uint8_t unk108[0x2C];        // 108
+    std::uint64_t unk108;  // 108
+    std::uint64_t unk110;  // 110
+    std::uint64_t unk118;  // 118
+    std::uint64_t unk120;  // 120
+    std::uint64_t unk128;  // 128
+    std::uint32_t unk130;  // 130
     std::uint32_t index134;          // 134
 };
 static_assert(offsetof(MovementAgentPathFollowerStandard, typeF0) == 0xF0, "type offset");

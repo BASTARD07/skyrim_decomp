@@ -10,7 +10,11 @@
 
 struct CriticalSection
 {
-    std::uint8_t bytes[40];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
 };
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* a_section);
@@ -39,7 +43,8 @@ public:
     std::uint8_t unk5c[0x114];
     // 170
     std::uint32_t position;
-    std::uint8_t unk174[0x6c];
+    std::uint64_t unk174_q[13];
+    std::uint32_t unk1DC;
     // 1e0
     CriticalSection lock;
 };
@@ -59,7 +64,7 @@ public:
     std::uint32_t position;
     // 174
     std::uint32_t fileSize;
-    std::uint8_t unk178[8];
+    std::uint64_t unk178;  // 178
     // 180
     Stream* stream;
     // 188

@@ -1,7 +1,7 @@
 // CI hash: 0xce40a0 ?Functionce40a0@BSThread@@QEAA_NH@Z
-// Source exposure: mixed (pinned-image observations; the shared AutoMemContext header; through AutoMemContext.h, BSThread_ce40a0.h, CrashLogger PDB names, sibling decompilation code, sibling symbol-file names).
+// Source exposure: mixed (pinned-image observations; the shared AutoMemContext header; through AutoMemContext.h, BSThread_ce40a0.h, CrashLogger PDB names, sibling decompilation code, sibling symbol-file names; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from pinned-image observations.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xce40a0 BSThread::Functionce40a0
 // Adapted bodies: none; AutoMemContext comes from the shared header, which carries its own credit
 #include "BSThread_ce40a0.h"
