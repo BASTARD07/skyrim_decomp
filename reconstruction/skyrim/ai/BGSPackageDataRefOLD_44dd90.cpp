@@ -5,8 +5,7 @@
 // Adapted bodies: none
 #include "BGSPackageDataRefOLD_44dd90.h"
 
-// Describes the stored reference by editor ID and form ID, with its cell when it has one. The form IDs are read
-// before the editor-ID calls.
+// Describes the stored reference by editor ID and form ID, with its cell when it has one.
 void BGSPackageDataRefOLD::GetDataAsString(BSString* a_dst, std::uint32_t a_unused) const
 {
     const ObjectRefHandle handle(data);

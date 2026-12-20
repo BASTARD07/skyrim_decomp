@@ -5,6 +5,8 @@
 // Adapted bodies: none known. The origin check reports TestBit (header) as similar to momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it. TestBit is the helper docs/matching-cookbook.md rule 16 gives.
 #include "TESQuestTarget_3e2be0.h"
 
+// The reference the target's alias names in the quest; when asked to, a deleted reference is replaced by the one
+// its extra data names, if that one still exists.
 ObjectRefHandle TESQuestTarget::GetTargetReference(bool a_resolveDeleted, TESQuest* a_quest) const
 {
     ObjectRefHandle result = reinterpret_cast<const ObjectRefHandle&>(g_invalidRefHandle);

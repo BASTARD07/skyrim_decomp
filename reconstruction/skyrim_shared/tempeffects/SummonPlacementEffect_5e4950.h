@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SummonPlacementEffect, SummonPlacementEffect::Update: CRASHLOGGER_PDB(59818@2026.10.24); slot 0x28 of BSTempEffect, as in the merged header skyrim_shared/tempeffects/ReferenceEffect_5db4e0.h
-// SimpleAnimationGraphManagerHolder, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::UpdateAnimationGraphManager, a_updateData, BSAnimationUpdateData, BSAnimationUpdateData::deltaTime, BSAnimationUpdateData::pad04, BSAnimationUpdateData::refr, BSAnimationUpdateData::optionalEyePosition, BSAnimationUpdateData::updateFunctor, BSAnimationUpdateData::flags, BSAnimationUpdateData::unk2A, BSAnimationUpdateData::unk2B, BSAnimationUpdateData::unk2C, BSAnimationUpdateData::unk2D, BSAnimationUpdateData::unk2E, BSAnimationUpdateData::unk2F, NiPoint3, IPostAnimationChannelUpdateFunctor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the holder sits at 0x48 of RE/S/SummonPlacementEffect.h and the update data follows RE/B/BSAnimationUpdateData.h
+// SimpleAnimationGraphManagerHolder, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::UpdateAnimationGraphManager, a_updateData, BSAnimationUpdateData, BSAnimationUpdateData::deltaTime, BSAnimationUpdateData::refr, BSAnimationUpdateData::optionalEyePosition, BSAnimationUpdateData::updateFunctor, BSAnimationUpdateData::flags, BSAnimationUpdateData::unk2A, BSAnimationUpdateData::unk2B, BSAnimationUpdateData::unk2C, BSAnimationUpdateData::unk2D, BSAnimationUpdateData::unk2E, BSAnimationUpdateData::unk2F, NiPoint3, IPostAnimationChannelUpdateFunctor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the holder sits at 0x48 of RE/S/SummonPlacementEffect.h and the update data follows RE/B/BSAnimationUpdateData.h
 // BSAnimationUpdateData::unkFunctionPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name and offset from RE/B/BSAnimationUpdateData.h; typing it as a function pointer is a guess, where CommonLibSSE-NG declares void*
 // SummonPlacementEffect::Function5e4ee0, SummonPlacementEffect::kLifetimeGrace, SimpleAnimationGraphManagerHolder::unk08: GUESS(low)
 // ReferenceEffect, BSTempEffect, TESObjectREFR, RefPtr17ebe0: from the merged header skyrim_shared/tempeffects/ReferenceEffect_5db4e0.h, labelled there
@@ -19,7 +19,6 @@ class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData
 {
     float                               deltaTime;            // 00
-    std::uint32_t                       pad04;                // 04
     void                                (*unkFunctionPtr)();  // 08; typed as a function pointer, which its name suggests
     TESObjectREFR*                      refr;                 // 10
     NiPoint3*                           optionalEyePosition;  // 18

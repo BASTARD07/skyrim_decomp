@@ -7,7 +7,7 @@
 // Actor::GetIsDualCasting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSEquipSlot, BGSEquipSlot::Function1536e0: GUESS(low); the merged unit skyrim_shared/forms/BGSEquipSlot_1536e0.h uses the same names
 // CombatController, CombatController::attackerHandle, CombatController::handleCount, CombatController::cachedAttacker: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the PDB types the cached actor as NiPointer<Actor>, read here as a plain pointer because the compared code takes no reference
-// CombatController::unk00, CombatController::unk2C, CombatController::GetAttackerRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, a_source, TESForm::unk08, TESObjectREFR::Slot01..Slot5B, MagicCaster::Slot00..Slot14, MagicCaster::unk08, CombatInventoryItem::unk1C, CombatInventoryItemSlot::pad0C: STANDIN GUESS(low); the lock and controller follow the shared header CombatActorRef.h, whose Actor cannot gain the slot this function calls
+// CombatController::unk00, CombatController::unk2C, CombatController::GetAttackerRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, a_source, TESForm::unk08, TESObjectREFR::Slot01..Slot5B, MagicCaster::Slot00..Slot14, MagicCaster::unk08, CombatInventoryItem::unk1C: STANDIN GUESS(low); the lock and controller follow the shared header CombatActorRef.h, whose Actor cannot gain the slot this function calls
 // BSPointerHandleManagerInterface, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -236,7 +236,6 @@ struct CombatInventoryItemSlot
 {
     BGSEquipSlot* equipSlot;  // 00
     std::uint32_t slot;       // 08
-    std::uint32_t pad0C;      // 0C
 };
 
 class CombatInventoryItemMagic : public CombatInventoryItem

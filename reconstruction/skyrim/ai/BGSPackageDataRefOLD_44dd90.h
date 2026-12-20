@@ -4,9 +4,9 @@
 // BGSPackageDataRefOLD, BGSPackageDataBasicTemplate, BGSNamedPackageData, IAITarget, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle, IPackageData: EXE_RTTI; the bases and their offsets follow the RTTI of the BGSPackageDataRefOLD vftable that holds 0x44dd90 (IPackageData at 0x8)
 // IPackageData::GetDataAsString: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0A of RE/I/IPackageData.h, which returns bool and takes only a_dst; the compared code leaves no return value, so it is declared void here
 // IPackageDataAIWorldLocationHandle, BSString, a_dst, TESForm, TESForm::formID, TESForm::GetFormEditorID, TESObjectREFR, TESObjectREFR::parentCell, TESObjectCELL, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormEditorID is slot 32 of RE/T/TESForm.h; parentCell is at 0x60 of RE/T/TESObjectREFR.h; only the members the compared code uses are declared
-// BSString::Set: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence) OBSERVED; name only, as in the merged headers skyrim_shared/forms/TESGlobal.h and skyrim_shared/world/TESImageSpaceModifier.h (the callee at RVA 0x10d710)
+// BSString::Set: GUESS(low); the name the merged headers skyrim_shared/forms/TESGlobal.h and skyrim_shared/world/TESImageSpaceModifier.h give the callee at RVA 0x10d710
 // BGSPackageDataBasicTemplate::data, BGSNamedPackageData::unk10, BSString::Function127190, a_fmt, a_str, a_len, kRefInCellFormat, kRefFormat, kNoRefText, IPackageData::Slot01..Slot09, TESForm::Slot01..Slot31, TESForm::unk08, TESForm::unk18, TESObjectREFR::unk30, RefPtr17ebe0: GUESS(low)
-// a_unused: GUESS(low); never read. The compared code keeps its smart pointer in the home slot of the fourth argument register (r9), with the third (r8) left for another value; an unread second parameter after a_dst gives that layout. The merged units BGSPackageDataRefOLD_44dc70.cpp, BGSPackageDataRefOLD_44dcf0.cpp and BGSPackageDataObjectList_451e30.h also keep arguments the image never reads
+// a_unused: GUESS(low); never read; the compared code shows a second, unread argument after a_dst. The merged units BGSPackageDataRefOLD_44dc70.cpp, BGSPackageDataRefOLD_44dcf0.cpp and BGSPackageDataObjectList_451e30.h also keep arguments the image never reads
 // HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -150,6 +150,6 @@ public:
 };
 static_assert(offsetof(BGSPackageDataRefOLD, data) == 0x18, "BGSPackageDataRefOLD::data offset");
 
-extern const char kRefInCellFormat[];  // "%s (%08X) in %s (%08X)"
-extern const char kRefFormat[];        // "%s (%08X)"
-extern const char kNoRefText[];        // "(none)"
+extern const char kRefInCellFormat[];  // format text for a reference in a cell
+extern const char kRefFormat[];        // format text for a reference without a cell
+extern const char kNoRefText[];        // text for no reference

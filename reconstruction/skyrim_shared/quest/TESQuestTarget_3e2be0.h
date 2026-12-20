@@ -5,7 +5,7 @@
 // TESQuest, TESQuest::CreateRefHandleByAliasID, a_aliasID, TESForm, TESForm::formFlags, TESObjectREFR, TESObjectREFR::extraList, ObjectRefHandle, TESCondition: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::kDeletedBit: GUESS(low); the bit number of CommonLibSSE-NG's RecordFlags::kDeleted (RE/T/TESForm.h)
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value (docs/matching-cookbook.md, rule 16)
-// a_flags, a_bit, a_resolveDeleted, a_quest, TESForm::unk08, TESForm::unk14, TESObjectREFR::unk30, TESQuestTarget::pad01, TESCondition::head, ReferenceRefLock: GUESS(low)
+// a_flags, a_bit, a_resolveDeleted, a_quest, TESForm::unk08, TESForm::unk14, TESObjectREFR::unk30, TESCondition::head, ReferenceRefLock: GUESS(low)
 // ExtraDataList, ExtraDataList::GetReferenceHandle, g_invalidRefHandle: from the merged unit skyrim_shared/extradata/ExtraDataList_164c80.h, labelled there
 // HandleManager17ebe0, BSPointerHandleSmartPointer, BSPointerHandleLock, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h and BSPointerHandleLock.h, labelled there
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -67,7 +67,6 @@ public:
     ObjectRefHandle GetTargetReference(bool a_resolveDeleted, TESQuest* a_quest) const;
 
     std::uint8_t  flags;       // 00
-    std::uint8_t  pad01[7];    // 01
     TESCondition  conditions;  // 08
     std::uint32_t alias;       // 10
 };
