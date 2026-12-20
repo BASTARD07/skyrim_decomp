@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; merged units of this project).
+// Source exposure: mixed (the pinned image listing; merged units of this project; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x1a2520 TES::Function1a2520
 // Adapted bodies: none
+// TESDataHandler: GUESS(low)
 #include "TES_1a2520.h"
 
 // callee at 0xfccc30, not compared here: unnamed in the local index

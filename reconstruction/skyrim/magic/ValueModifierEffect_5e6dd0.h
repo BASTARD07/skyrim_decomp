@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; community class declarations, stand-in layouts.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: local stand-ins (no ancestor has a shared header).
@@ -29,7 +29,7 @@ class EffectSetting
 public:
     std::uint8_t unk00[0x68];  // 00
     std::uint32_t flags;       // 68
-    std::uint8_t unk6C[0x58];  // 6C
+    std::uint64_t unk6C_q[11];
     ActorValue actorValue;     // C4
 };
 
@@ -69,9 +69,11 @@ public:
     virtual bool CanFinish();  // 16
     virtual bool CheckCustomSkillUseConditions() const;  // 17
     virtual float GetCustomSkillUseMagnitudeMultiplier(float a_mult) const;  // 18
-    std::uint8_t unknown08[0x70];  // 08
+    std::uint64_t unknown08_q[14];
     float magnitude;              // 78
-    std::uint8_t unknown7C[0x14];  // 7C
+    std::uint64_t unk7C;  // 7C
+    std::uint64_t unk84;  // 84
+    std::uint32_t unk8C;  // 8C
 };
 static_assert(sizeof(ActiveEffect) == 0x90, "ActiveEffect size");
 

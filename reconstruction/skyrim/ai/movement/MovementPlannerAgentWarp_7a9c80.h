@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; Address Library names; CommonLibSSE-NG declarations).
+// Source exposure: mixed (pinned image listing; Address Library names; CommonLibSSE-NG declarations; community declarations).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7a9c80 MovementPlannerAgentWarp::Function7a9c80
@@ -27,6 +27,7 @@ public:
 // in its destructor. Only the pointer member is read by the compared function.
 struct LocalLock
 {
+    // noexcept: non-throwing operation matching the target signature
     explicit LocalLock(BSSpinLock& a_lock) noexcept;
     ~LocalLock() { if (lock) { lock->Unlock(); } }
 

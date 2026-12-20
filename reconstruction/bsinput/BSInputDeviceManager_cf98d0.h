@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // BSInputDeviceManager, Functioncf98d0, devices, unk00: GUESS(low)
-// BSIInputDevice, Release, Unk00..Unk07: GUESS(low)
+// BSIInputDevice, Release: GUESS(low); Unk00..Unk07
 // Objcfba10, Functioncfba10, g_global325A7D8: GUESS(low)
 #pragma once
 

@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names labelled below).
 // Code origin: original reconstruction from the pinned image listing; the object layout follows the committed CrashLogger-derived BSTreeNode layout
 // SPDX-License-Identifier: CC0-1.0
 // BSTreeNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTreeNode size: CRASHLOGGER_PDB(59818@2026.10.24); 0x1B8 bytes
+// BSTreeNode: CRASHLOGGER_PDB(59818@2026.10.24); 0x1B8 bytes; BSTreeNode size
 // TreeArrayAllocator, TreeArraySize, TreeArray, BSLeafAnimNode, unk170, array1, array2, data, capacity, size, unk04: GUESS(low)
 #pragma once
 

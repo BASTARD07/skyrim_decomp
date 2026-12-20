@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -8,6 +8,7 @@
 // SetFormFlag: GUESS(low); a non-virtual TESForm helper at 0x1e60b0, the tail call of this body
 // g_lightFadeStartDefault, g_lightFadeEndDefault: GUESS(low); the two floats the body loads by address, named for the member they feed
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it)
+// TESFormFlagWord: GUESS(low)
 #pragma once
 
 #include <cstdint>

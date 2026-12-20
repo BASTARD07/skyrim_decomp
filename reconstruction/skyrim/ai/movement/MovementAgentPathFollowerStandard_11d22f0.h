@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // MovementAgentPathFollowerStandard, MovementAgentPathFollowerStandard::Function11d22f0: GUESS(low); the class view and the 0x128, 0x90 and 0xA0 offsets are read from the listing

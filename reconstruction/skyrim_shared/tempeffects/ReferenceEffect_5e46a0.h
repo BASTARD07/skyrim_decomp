@@ -4,10 +4,11 @@
 // Base form: shared header skyrim_shared/tempeffects/BSTempEffect.h for BSTempEffect.
 // ReferenceEffect, ReferenceEffect::~ReferenceEffect, ReferenceEffect::GetRTTI, ReferenceEffect::Detach, ReferenceEffect::Update, ReferenceEffect::GetManagerHandlesSaveLoad, ReferenceEffect::GetClearWhenCellIsUnloaded, ReferenceEffect::GetType, ReferenceEffect::SaveGame, ReferenceEffect::LoadGame, ReferenceEffect::FinishLoadGame, ReferenceEffect::Init, ReferenceEffect::Suspend, ReferenceEffect::Resume, ReferenceEffect::ClearTarget, ReferenceEffect::UpdateParentCell, ReferenceEffect::UpdatePosition, ReferenceEffect::GetAttachRoot, ReferenceEffect::GetAttached, ReferenceEffect::DetachImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SimpleAnimationGraphManagerHolder, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSink<BSAnimationGraphEvent>: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReferenceEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSTEventSink<BSAnimationGraphEvent>
 // SummonPlacementEffect: EXE_RTTI; the image RTTI names it the owner of all three vtables this unit writes, so the queue's ReferenceEffect placeholder is not the whole class
 // ReferenceEffect::ReferenceEffect: GUESS(low); the base constructor is a callee, its parameter list is not public
 // SummonPlacementEffect::SummonPlacementEffect, TableStore2f8030, OwnerRef5d8760, TargetGraphOwner, PlacementData, unk68, unk70, unk74, unk78, unk80, unk90, unk98, unk99, unknown30: GUESS(low); offsets and call shapes are read from the listing
+// BSTEventSink_BSAnimationGraphEvent: GUESS(low)
 #pragma once
 
 #include <cstdint>

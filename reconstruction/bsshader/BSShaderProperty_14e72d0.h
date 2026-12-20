@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; the layout, the offsets and the prototypes are read from it
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSShaderProperty, NiShadeProperty, BSShaderMaterial, controllers, material, flags, lastRenderPassState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -6,6 +6,7 @@
 // CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24); the base entry point the target calls, named by the CrashLogger map
 // ShaderMaterialManager, g_shaderMaterialManager, Acquire, Release: GUESS(low); the singleton and the two out-of-line entry points are read from the target's calls
 // unk30: GUESS(low); the PDB names the 0x30 slot alpha, but the target copies it with integer moves, which a float copy would not produce
+// NiObject: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -32,7 +33,8 @@ public:
 
     std::uint8_t unk08[0x10];        // 08
     NiTimeController* controllers;  // 18
-    std::uint8_t unk20[0x10];        // 20
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
 };
 static_assert(sizeof(NiShadeProperty) == 0x30, "NiShadeProperty size");
 static_assert(offsetof(NiShadeProperty, controllers) == 0x18, "controllers offset");
@@ -69,9 +71,15 @@ public:
     std::uint32_t unk30;              // 30
     std::int32_t lastRenderPassState;  // 34
     std::uint64_t flags;              // 38
-    std::uint8_t unk40[0x38];         // 40
+    std::uint64_t unk40;  // 40
+    std::uint64_t unk48;  // 48
+    std::uint64_t unk50;  // 50
+    std::uint64_t unk58;  // 58
+    std::uint64_t unk60;  // 60
+    std::uint64_t unk68;  // 68
+    std::uint64_t unk70;  // 70
     BSShaderMaterial* material;      // 78
-    std::uint8_t unk80[0x8];          // 80
+    std::uint64_t unk80;  // 80
 };
 static_assert(offsetof(BSShaderProperty, unk30) == 0x30, "unk30 offset");
 static_assert(offsetof(BSShaderProperty, lastRenderPassState) == 0x34, "lastRenderPassState offset");

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and offsets as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // ConeProjectile::Func189_140735AA0: GUESS(low); the queue's placeholder name

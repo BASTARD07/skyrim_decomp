@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
-// Code origin: original reconstruction from the pinned image listing
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; sibling decompilation code).
+// Code origin: adapted in part (see Adapted bodies below).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x14e7dd0 BSShaderProperty::Function14e7dd0
@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation-context save and install).
 // AutoMemContext, renderPassMemoryContext: GUESS(low); same allocation-context scope as the matched AppendNew unit
 // AutoMemContext::AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b, CC0-1.0); allocation-context save and install
+// BSShaderPropertyVFTable: GUESS(low)
 #include "BSShaderProperty_14e7dd0.h"
 
 class AutoMemContext

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectLAND: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectLAND local view, NiPoint3, LandHeightmap, WorldCell and WorldHeight: GUESS(low); offsets read from the listing.
+// NiPoint3, LandHeightmap: GUESS(low); offsets read from the listing.; TESObjectLAND local view, WorldCell and WorldHeight
 #pragma once
 
 #include <cstdint>

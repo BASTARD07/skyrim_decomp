@@ -1,6 +1,6 @@
-// Source exposure: mixed (pinned image listing; community declarations).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSEffectShaderMaterial, ComputeCRC32_1412FE8C0: CRASHLOGGER_PDB(59818@2026.10.24); the class and function names come from the PDB name map, never identity evidence
 // HashStringField, FlagHash, HashRecord: GUESS(low); free function names and prototypes are read from the task function table, not from the image
 // unk38, unk48, unk58, unk68, unk6C, unk70, unk78, unk80, unk81: GUESS(low); offsets are read from the pinned listing

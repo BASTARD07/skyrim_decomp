@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSEffectShaderProperty, BSEffectShaderProperty::~BSEffectShaderProperty, BSEffectShaderProperty::unk88, BSEffectShaderProperty::unk98, BSShaderProperty, BSShaderProperty::~BSShaderProperty, BSShaderProperty::lightData, BSShaderPropertyLightData, BSShaderProperty::RenderPassArray, NiColor, BSLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -1,11 +1,11 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; compared functions from the pinned image; CrashLogger PDB names; sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing; names and declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFaceGenKeyframe, type, unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, Allocate, Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFaceGenKeyframeExclusive: GUESS(low)
 // BSFaceGenKeyframeExclusive::Func5_1403D0790: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFaceGenKeyframe::BSFaceGenKeyframe, VirtualSlot01 through VirtualSlot11, their parameters, field10, pad11, field14: GUESS(low)
+// BSFaceGenKeyframe::BSFaceGenKeyframe, field10, pad11, field14: GUESS(low); VirtualSlot01 through VirtualSlot11, their parameters
 // MemoryManager::Instance, SetUpOnce, g_memoryManager, g_memoryManagerState, g_memoryContext_tls_0x768, AutoMemContext: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)

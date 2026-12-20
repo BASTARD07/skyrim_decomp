@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x5c5b10 DisarmEffect::ShouldApply
 // Adapted bodies: none
 #include "DisarmEffect_5c5b10.h"

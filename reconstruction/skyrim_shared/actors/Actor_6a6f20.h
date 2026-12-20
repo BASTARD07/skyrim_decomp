@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Actor, Function6a6f20, GetActorMover: GUESS(low)
 // ThreadTagScope6a6f20, threadTag6a61f0_tls768: GUESS(low); the per-thread tag lives at TLS offset 0x768, as in matched Actor_6a61f0
-// Local6a6f20, pointer, unk00..unk18: GUESS(low) STANDIN; the owner class is unknown
+// Local6a6f20, pointer: GUESS(low) STANDIN; the owner class is unknown; unk00..unk18
 // Function4d75a0, Obj4d75a0, g_global31DF208: GUESS(low)
 // ActorMover, Function792160: GUESS(low)
 #pragma once

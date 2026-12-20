@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSCounterStorage: EXE_RTTI
 // storageBase, size, position: GUESS(low); names follow the accepted sibling unit
 // Functionec1870: GUESS(low); no community declaration, the signature is the mangled one

@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Hazard, Hazard::sub_140741450: CRASHLOGGER_PDB(59818@2026.10.24)
-// HazardVTable, BGSHazard, HazardFieldD0, the member names and the callee prototypes: GUESS(low); slots, offsets and signatures read from the listing.
+// HazardVTable, BGSHazard, HazardFieldD0: GUESS(low); slots, offsets and signatures read from the listing.; the member names and the callee prototypes
 // Adapted bodies: none
+// BSSoundHandle, TESObjectREFR: GUESS(low)
 #pragma once
 
 #include <cstdint>

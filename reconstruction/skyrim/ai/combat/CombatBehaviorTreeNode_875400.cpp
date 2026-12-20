@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later
 // 0x875400 CombatBehaviorTreeNode::init_childrens_parents_1407C8D40
 // Adapted bodies: none
 #include "CombatBehaviorTreeNode_875400.h"

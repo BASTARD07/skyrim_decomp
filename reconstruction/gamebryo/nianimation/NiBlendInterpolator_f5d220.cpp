@@ -1,6 +1,6 @@
-// Source exposure: mixed (local target observations; community declarations).
+// Source exposure: mixed (local target observations; sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0xf5d220 NiBlendInterpolator::Functionf5d220
 // Adapted bodies: none.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinecomppoint3interpolator.cpp

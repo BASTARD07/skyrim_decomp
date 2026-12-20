@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSMusicTrackFormWrapper, BGSMusicTrackSecondary, musicTrack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -57,11 +57,12 @@ static_assert(offsetof(Entry_3276e0, next) == 0x10, "entry next offset");
 
 struct Table_3276e0
 {
-    std::uint8_t unk00[0xC];   // 00
+    std::uint64_t unk00;  // 00
+    std::uint32_t unk08;  // 08
     std::uint32_t capacity;    // 0C
-    std::uint8_t unk10[0x8];   // 10
+    std::uint64_t unk10;  // 10
     Entry_3276e0* sentinel;    // 18
-    std::uint8_t unk20[0xC0];  // 20
+    std::uint64_t unk20_q[24];
     Entry_3276e0* entries;     // E0
 };
 static_assert(offsetof(Table_3276e0, capacity) == 0xC, "capacity offset");

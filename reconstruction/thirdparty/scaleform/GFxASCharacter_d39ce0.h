@@ -4,7 +4,7 @@
 // GFxASCharacter, GFxCharacter, GASObject, GASObjectInterface: EXE_RTTI
 // GFxASCharacter::GASObjectInterface_Func13, GRefCountBaseGC, GRefCountBaseGC::refCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASStringContext, GASObjectInterface::unk08, GASObjectInterface::__proto__, GASObject::unk38: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxCharacter::GetScriptObject, GFxCharacter::Slot01 to Slot40, GASObjectInterface::Slot01 to Slot12, GRefCountBaseGC::Slot00, GRefCountBaseGC::AddRef, GRefCountBaseGC::Release, GRefCountBaseGC::ReleaseInternal, GRefCountBaseGC::unk14, GFxCharacter::unk08: GUESS(low)
+// GFxCharacter::GetScriptObject, GRefCountBaseGC::Slot00, GRefCountBaseGC::AddRef, GRefCountBaseGC::Release, GRefCountBaseGC::ReleaseInternal, GRefCountBaseGC::unk14, GFxCharacter::unk08: GUESS(low); GFxCharacter::Slot01 to Slot40, GASObjectInterface::Slot01 to Slot12
 #pragma once
 
 #include <cstddef>

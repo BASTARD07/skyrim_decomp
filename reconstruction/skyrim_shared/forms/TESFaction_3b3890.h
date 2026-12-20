@@ -4,7 +4,7 @@
 // TESFaction: EXE_RTTI
 // crimeData, vendorData, data, majorCrime, minorCrime, crimeGoldMap, resistArrestTimeStamp, pcEnemyFlagTimeStamp, AITimeStamp, timeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FACTION_DATA, FACTION_CRIME_DATA, FACTION_CRIME_DATA_VALUES, FACTION_VENDOR_DATA, crimevalues, arrest, attackOnSight, lastDayReset: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESFaction::ResetOwnData, kNeverTime17f4248, unk*: GUESS(low)
+// TESFaction::ResetOwnData, kNeverTime17f4248: GUESS(low); unk*
 #pragma once
 
 #include <cstdint>
@@ -63,13 +63,19 @@ public:
     virtual void InitItemImpl();                    // 13
     void ResetOwnData();  // compared: 0x3b3890
 
-    std::uint8_t unknown20[0x30];        // 20
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    std::uint64_t unk40;  // 40
+    std::uint64_t unk48;  // 48
     void* crimeGoldMap;                  // 50
     FACTION_DATA data;                   // 58
     std::uint32_t unk5C;                 // 5C
     FACTION_CRIME_DATA crimeData;        // 60
     FACTION_VENDOR_DATA vendorData;      // A8
-    std::uint8_t unkE0[0x10];            // E0
+    std::uint64_t unkE0;  // E0
+    std::uint64_t unkE8;  // E8
     std::int32_t majorCrime;             // F0
     std::int32_t minorCrime;             // F4
     AITimeStamp resistArrestTimeStamp;   // F8

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSGameSound_cd56b0.h, CommonLibSSE-NG declarations, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xcd56b0 BSGameSound::Functioncd56b0
 // CI hash: 0xcd56b0 ??0BSGameSound@@QEAA@AEBVSoundInit@@@Z

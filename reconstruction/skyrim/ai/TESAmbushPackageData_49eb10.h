@@ -4,6 +4,7 @@
 // BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, MemoryManager::Instance, MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; from bscore/MemoryManager.h
 // TESAmbushPackageData, TESAmbushPackageData::Function49eb10, TESAmbushPackageData::payload, AmbushPayload49eb10, AmbushPayload49eb10::Function4a5460, AmbushPayload49eb10::operator new: GUESS(low); read from the listing, target type names unverified
+// TESPackageData: GUESS(low)
 #pragma once
 
 #include <cstddef>

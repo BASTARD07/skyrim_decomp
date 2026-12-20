@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names).
 // Code origin: original; written for this reconstruction from the pinned listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiInterpolator, NiInterpolator::GetSequenceInterpolator: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -47,7 +47,7 @@ class NiFloatInterpolator : public NiInterpolator
 public:
     NiSequenceInterpolator* GetSequenceInterpolator(float a_start, float a_end) override;  // compared: 0xf619a0
 
-    std::uint8_t unk18[0x8];  // 18
+    std::uint64_t unk18;  // 18
     NiFloatData* floatData;  // 20
     std::uint8_t unk28[0x8];  // 28
 };

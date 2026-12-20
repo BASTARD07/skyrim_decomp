@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSReadWriteLock.h, CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MovementAgentPathFollowerStandard, MovementAgentPathFollowerStandard::Function11ce770, PathContainer, PathFollowerSub, Element72, Callee1204080: GUESS(low); the class is a partial view whose member offsets are read from the listing
@@ -19,12 +19,12 @@ struct PathContainer
 {
     std::uint8_t unk00[0x80];
     std::uint32_t count80;    // 80
-    std::uint8_t unk84[0x08];
+    std::uint64_t unk84;  // 84
     std::uint32_t count8C;    // 8C
     Element72* data90;       // 90
-    std::uint8_t unk98[0x08];
+    std::uint64_t unk98;  // 98
     std::uint32_t countA0;    // A0
-    std::uint8_t unkA4[0x04];
+    std::uint32_t unkA4;  // A4
     bool flagA8;             // A8
 };
 

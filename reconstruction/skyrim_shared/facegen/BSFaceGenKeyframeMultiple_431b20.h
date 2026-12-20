@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/facegen/BSFaceGenKeyframe.h for BSFaceGenKeyframe.
@@ -59,6 +59,9 @@ public:
         return g_memoryManager.Allocate(static_cast<std::uint32_t>(a_size), 0, false);
     }
 
-    std::uint8_t unk00[0x20];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
 };
 static_assert(sizeof(FaceGenKeyframeSlot) == 0x20, "FaceGenKeyframeSlot size");

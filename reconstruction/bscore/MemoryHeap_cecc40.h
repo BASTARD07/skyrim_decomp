@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // MemoryHeap, AbstractHeap, HeapBlock: CRASHLOGGER_PDB(59818@2026.10.24)
 // MergeFreeBlocks, RemoveFreeBlock, AddFreeBlock: GUESS(low); the names and the prototypes are read from the listing
 #pragma once

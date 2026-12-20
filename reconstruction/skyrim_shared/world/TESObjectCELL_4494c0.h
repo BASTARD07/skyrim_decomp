@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
@@ -27,7 +27,7 @@ static_assert(sizeof(CellInfoSeed) == 0xC, "seed size");
 struct CellInfoNode
 {
 public:
-    std::uint8_t pad00[0x8];
+    std::uint64_t unkAD00;  // AD00
     void*        owner;  // 08
     void*        info;   // 10
 };

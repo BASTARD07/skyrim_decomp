@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; merged units of this project).
+// Source exposure: mixed (the pinned image listing; merged units of this project; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // TES, currentGridX, currentGridY, worldSpace, interiorCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_gridsToLoad2079eb0, g_tes32303b8, g_dataHandler219ded8: GUESS(low); addressed globals named by their RVA in the merged units that share them
 // TES::Function1a2520, GridRect, FunctionFccc30: GUESS(low); the callee at 0xfccc30 is unnamed in every local index

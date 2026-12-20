@@ -33,7 +33,7 @@ public:
 
     void SetFlags(EShaderPropertyFlag8 a_flag, bool a_set);
 
-    std::uint8_t unk00[0xA0];
+    std::uint64_t unk00_q[20];
 };
 static_assert(sizeof(BSShaderProperty) == 0xA0, "BSShaderProperty size");
 

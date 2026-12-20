@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (and the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // DisarmEffect, MagicTarget, Actor: GUESS(low)
 // DisarmEffect::ShouldApply: CRASHLOGGER_PDB(59818@2026.10.24)
 // target, unknown08, unk20, GetTargetAsActor, GetCurrentProcess, IsInAttackState, GetLevel, CheckDisarmLevel, MagicItemView: GUESS(low); member and callee roles read from the listing

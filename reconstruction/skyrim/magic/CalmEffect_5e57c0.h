@@ -283,9 +283,9 @@ public:
     virtual void Function228();    // e4
     virtual void Function229();    // e5
 
-    std::uint8_t unk08[0xF0];       // 08
+    std::uint64_t unk08_q[30];
     AIProcess*   currentProcess;   // F8
-    std::uint8_t unk100[0x60];      // 100
+    std::uint64_t unk100_q[12];
     void*        combatController; // 160
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor currentProcess offset");

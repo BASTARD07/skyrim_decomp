@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names).
 // Code origin: original; the class view follows the matched BSSkyShaderProperty units (0x1553840)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later
 // BSSkyShaderProperty: EXE_RTTI
 // BSSkyShaderProperty::~BSSkyShaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSShaderProperty, BSShaderProperty::~BSShaderProperty, NiRefObject, NiPointer, BSFixedString, BSFixedString::~BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

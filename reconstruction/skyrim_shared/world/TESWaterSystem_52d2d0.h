@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (and the contributor-owned pack).
 // Code origin: original reconstruction from the pinned image listing; declarations narrowed to the fields the body reads
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // TESWaterSystem, TESWaterObject, BSTriShape, BSTArray, enabled, waterVisible, unknownD0: GUESS(low); offsets read from the listing
 // ReleaseWaterArray0, ReleaseWaterArray1, ReleaseWaterArray2, WaterEnableRequested: GUESS(low)
 // BSTSingletonSDM: STANDIN GUESS(low)

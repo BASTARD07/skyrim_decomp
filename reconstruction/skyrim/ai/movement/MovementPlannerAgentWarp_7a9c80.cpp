@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; Address Library names; CommonLibSSE-NG declarations).
+// Source exposure: mixed (pinned image listing; Address Library names; CommonLibSSE-NG declarations; community declarations).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7a9c80 MovementPlannerAgentWarp::Function7a9c80

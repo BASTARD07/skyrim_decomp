@@ -1,6 +1,6 @@
-// Source exposure: mixed (pinned image listing; community declarations).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BGSStandardSoundDef, InitSound, outputModel, conditions, BGSSoundOutput: CRASHLOGGER_PDB(59818@2026.10.24); PDB names for the class, its members and the cast target, never identity evidence
 // GetFile, AddCompileIndex, LookupByID: GUESS(low); free-function spellings of the TESForm members this body calls (header-gap TESForm)
 // BGSSoundDescriptor_InitSound, TESCondition::InitItem: GUESS(low); callees named from their call position only

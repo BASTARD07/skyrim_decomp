@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned target listing; community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later
 // BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiExtraData, NiExtraData::SetName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate, g_memoryManager, g_memoryManagerGuard: GUESS(low); the general heap the allocation goes through, named after the callees the listing shows

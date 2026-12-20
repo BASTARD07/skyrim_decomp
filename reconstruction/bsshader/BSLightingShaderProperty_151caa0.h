@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header generated/crashlogger_pdb/types/BSShaderProperty.h for BSShaderProperty.
 // BSLightingShaderProperty, ForEachTexture, ForEachVisitor, NiSourceTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TextureSet, Unk_00..Unk_0A, GetTextures, ShaderPropertyView, unk78: GUESS(low); the vtable slots and the field offset are read from the listing.
+// TextureSet, GetTextures, ShaderPropertyView, unk78: GUESS(low); the vtable slots and the field offset are read from the listing.; Unk_00..Unk_0A
 #pragma once
 
 #include <cstdint>

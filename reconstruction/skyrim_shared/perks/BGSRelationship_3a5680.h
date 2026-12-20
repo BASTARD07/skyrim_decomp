@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (community declarations and the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSRelationship, BGSRelationship::npc1, ::npc2, ::assocType, ::level, ::flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSRelationship, BGSRelationship::npc1: CRASHLOGGER_PDB(59818@2026.10.24); ::npc2, ::assocType, ::level, ::flags
 // BGSRelationship::~BGSRelationship: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members this destructor calls
 // TESNPC, TESNPC::formID, TESDataHandler, TESDataHandler::singleton, g_relationshipMap, sub_3A59C0: GUESS(low); call sites and offsets read from the listing

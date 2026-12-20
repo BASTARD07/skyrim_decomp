@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later
 // CombatBehaviorTreeNode, CombatBehaviorTreeNode::~CombatBehaviorTreeNode, CombatBehaviorTreeNode::GetName, CombatBehaviorTreeNode::Enter, CombatBehaviorTreeNode::Exit, CombatBehaviorTreeNode::Update, CombatBehaviorTreeNode::Abort, CombatBehaviorTreeNode::SaveGame, CombatBehaviorTreeNode::LoadGame, CombatBehaviorTreeNode::Validate, CombatBehaviorTreeNode::GetType: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // CombatBehaviorTreeNode::init_childrens_parents_1407C8D40: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, CombatBehaviorThread, BGSSaveFormBuffer, BGSLoadFormBuffer: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)

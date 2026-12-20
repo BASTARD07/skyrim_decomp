@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x41ff60 ActorValueOwner::Function41ff60
 // ActorValueOwner, ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor, ActorValueModifier and the actor field offsets: GUESS(low); offsets read from the listing
+// Actor: GUESS(low); offsets read from the listing; ActorValueModifier and the actor field offsets
 #pragma once
 
 #include <cstddef>

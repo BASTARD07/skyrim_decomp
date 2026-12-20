@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and offsets as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0x9ed2c0 ObjectBindPolicy::Function9ed2c0

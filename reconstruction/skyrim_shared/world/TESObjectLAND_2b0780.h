@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing and community declarations).
+// Source exposure: mixed (the pinned image listing and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectLAND, ::Function2b0780: GUESS(low); the class comes from the queue row, the signature from the listing.
-// TESObjectLAND::unk30, ::unk40: GUESS(low); both offsets are read from the compared body.
+// SPDX-License-Identifier: CC0-1.0
+// TESObjectLAND: GUESS(low); the class comes from the queue row, the signature from the listing.; ::Function2b0780
+// TESObjectLAND::unk30: GUESS(low); both offsets are read from the compared body.; ::unk40
 // LANDCellView, LANDHeightField: GUESS(low); local stand-ins for the pointees the body walks.
 // TESWorldSpace, GetDefaultLandHeight: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once

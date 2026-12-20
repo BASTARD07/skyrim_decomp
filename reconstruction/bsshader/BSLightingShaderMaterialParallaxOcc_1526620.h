@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLightingShaderMaterialBase, BSLightingShaderMaterialParallaxOcc, BSLightingShaderMaterialBase::SaveBinary, NiStream, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSLightingShaderMaterialParallaxOcc::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiBinaryStream::write, ::binary_write, ::_writeFn, ::_absoluteCurrentPos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream::write: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ::binary_write, ::_writeFn, ::_absoluteCurrentPos
 // unkA8, unkAC: GUESS(low); the two dwords the compared body writes
 // Adapted bodies: NiBinaryStream::write, NiBinaryStream::binary_write from
 // CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiBinaryStream.h and src/RE/N/NiBinaryStream.cpp (MIT).

@@ -11,7 +11,7 @@
 // TESForm, TESObjectREFR, BSHandleRefObject, NiPointer, formFlags, formID, formType, refCount, DeleteThis, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsDead, GetObjectReference: CRASHLOGGER_PDB(59818@2026.10.24); vtable entry names at byte offsets 0x4c8 and 0x160
 // actorState1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the word at 0xc8 whose bits 21-24 hold the life state
-// Unk_01..Unk_2C, Unk_2D..Unk_98: GUESS(low); placeholders that keep GetObjectReference and IsDead at their vtable slots
+// ExtraPatrolRefInUseData: GUESS(low); placeholders that keep GetObjectReference and IsDead at their vtable slots; Unk_01..Unk_2C, Unk_2D..Unk_98
 // GetFormID: GUESS(low); inline accessor for formID, added so the compared read materialises in a register as the listing shows
 // a_form, a_ptr, a_notEssential, kRefCountMask: GUESS(low); parameter names and the handle bits of the count
 #pragma once

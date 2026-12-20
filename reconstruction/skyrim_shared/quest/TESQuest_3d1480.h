@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (and the contributor-owned pack).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x3d1480 TESQuest::Function3d1480
 // Adapted bodies: none
 // BGSScene, Function3a8060, flags: GUESS(low); the callee prototype (element pointer in RCX, byte
@@ -29,7 +29,7 @@ public:
 
     std::uint8_t unk00[0x208];
     BGSScene** data;     // 208
-    std::uint8_t unk210[0x8];
+    std::uint64_t unk210;  // 210
     std::uint32_t count;  // 218
     std::uint8_t unk21c[0x268 - 0x21C];
 };

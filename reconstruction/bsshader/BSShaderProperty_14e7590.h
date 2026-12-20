@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (community declarations and the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and layout as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSShaderProperty, BSShaderProperty::ctor, BSShaderProperty::~BSShaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -29,7 +29,8 @@ public:
     std::uint8_t unk08[0x08];  // 08
     void*        name;        // 10
     void*        controllers;  // 18
-    std::uint8_t unk20[0x10];  // 20
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
 };
 static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
@@ -92,7 +93,7 @@ public:
     void*         lightData;            // 70
     BSShaderMaterial* material;         // 78
     std::uint32_t lastAccumulatedFrameCount;  // 80
-    std::uint8_t  undefined84[4];       // 84
+    std::uint32_t unkED84;  // ED84
 };
 static_assert(sizeof(BSShaderProperty) == 0x88, "BSShaderProperty size");
 static_assert(offsetof(BSShaderProperty, flags) == 0x38, "flags offset");
@@ -104,7 +105,7 @@ static_assert(offsetof(BSShaderProperty, lightData) == 0x70, "lightData offset")
 static_assert(offsetof(BSShaderProperty, material) == 0x78, "material offset");
 static_assert(offsetof(BSShaderProperty, lastAccumulatedFrameCount) == 0x80, "lastAccumulatedFrameCount offset");
 
-// Globals and the factory the ctor reaches: GUESS(low); no community name exists for them.
+// BSShaderProperty: GUESS(low); no community name exists for them.; Globals and the factory the ctor reaches
 extern void*       g_shaderMaterialManager;
 extern void*       g_materialSource;
 extern BSFadeNode* g_defaultFadeNode;

@@ -1,10 +1,11 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
 // TESAmmo, TESAmmo::HandleRemoveItemFromContainer, TESBoundObject, TESBoundObject::HandleRemoveItemFromContainer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESAmmo::HandleRemoveItemFromContainer: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR, ContainerData70, ContainerData70::SomeMethod, SomeFlagsObject, unk110, unk70, unk80, lock, unknown30, unknown118: GUESS(low); offsets read from the listing
+// TESObject: GUESS(low)
 #pragma once
 
 #include <cstdint>

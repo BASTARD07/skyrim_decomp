@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSKeywordForm, BGSKeywordForm::ClearDataComponent, BaseFormComponent, BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext, AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); shared helper bscore/AutoMemContext.h
 // MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrFree_cde6a0, ReleaseBlockToPool: GUESS(low); names follow the task bind hints
 // keywords, numKeywords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); offsets read from the listing
-// allocation context 0x65: GUESS(low)
+// BGSKeywordForm: GUESS(low); allocation context 0x65
 #pragma once
 
 #include <cstdint>

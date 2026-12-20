@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSParabolicCullingProcess, backHemisphereAccumulator, equatorialPlane, lightPosition, lightRadius, normal, constant: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSParabolicCullingProcess::GetHemisphereMask: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3, NiBound, center, radius, NiPlane: GUESS(low); the offsets are read from the pinned listing
+// BSCullingProcess: GUESS(low)
 #pragma once
 
 #include <cstdint>

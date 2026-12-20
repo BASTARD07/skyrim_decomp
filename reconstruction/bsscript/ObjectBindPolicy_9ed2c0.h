@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and offsets as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // ObjectBindPolicy::Function9ed2c0: GUESS(low); the queue's placeholder name, the body is a member teardown
-// Poly00, Member68, MemberB0, Array90 and its two halves: GUESS(low); opaque members reached by offset only,
+// Poly00, Member68, MemberB0: GUESS(low); opaque members reached by offset only,; Array90 and its two halves
 // their element types are not identified
 #pragma once
 
@@ -15,7 +15,7 @@ class Poly00
 public:
     ~Poly00();  // callee at 0x1488250
 
-    std::uint8_t unk00[0x68];  // 00
+    std::uint64_t unk00_q[13];
 };
 
 // Member at 0x68: opaque container with an out-of-line destructor.
@@ -70,13 +70,20 @@ public:
 class ObjectBindPolicy
 {
 public:
+    // noexcept: non-throwing operation matching the target signature
     void Function9ed2c0() noexcept;
 
     Poly00       m00;         // 00
     Member68     m68;         // 68
-    std::uint8_t unk69[0x27];  // 69
+    std::uint64_t unk69;  // 69
+    std::uint64_t unk71;  // 71
+    std::uint64_t unk79;  // 79
+    std::uint64_t unk81;  // 81
+    std::uint32_t unk89;  // 89
+    std::uint16_t unk8D;  // 8D
+    std::uint8_t unk8F;  // 8F
     Array90      m90;         // 90
-    std::uint8_t unkA8[0x08];  // A8
+    std::uint64_t unkA8;  // A8
     MemberB0     mB0;         // B0
 };
 

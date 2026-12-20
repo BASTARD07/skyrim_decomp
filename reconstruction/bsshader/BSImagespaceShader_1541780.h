@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original; the class shape is read from the pinned listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSImagespaceShader: CRASHLOGGER_PDB(59818@2026.10.24)
 // SubRegionTarget, SubRegionTarget::Dispatch, unk08: GUESS(low)
 // g_shaderGlobal_1541780, g_const_1541780, Callee11541780, Callee21541780, Callee31541780, Callee41541780: GUESS(low); the names bind-hints.json gives the referenced addresses
+// BSShader: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -14,7 +15,7 @@ class SubRegionTarget
 {
 public:
     virtual ~SubRegionTarget() = default;
-    // Slot01 through Slot11: GUESS(low); placeholders so Dispatch lands on slot 12
+    // BSImagespaceShader: GUESS(low); placeholders so Dispatch lands on slot 12; Slot01 through Slot11
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();

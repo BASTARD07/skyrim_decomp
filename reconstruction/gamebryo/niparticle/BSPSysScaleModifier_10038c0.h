@@ -7,6 +7,7 @@
 // NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, _refCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_memoryManager, g_memoryManagerState, ParticleScaleData, ParticleScaleData::LoadBinary, scaleData: GUESS(low); the allocation size, the member offset and the callee are read from the listing
+// BSPSysScaleModifier, NiObject: GUESS(low)
 #pragma once
 
 #include <cstdint>

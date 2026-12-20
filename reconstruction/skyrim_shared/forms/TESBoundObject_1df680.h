@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, formType, TESBipedModelForm, TESModelTextureSwap, TESIcon, TESTexture, BSFixedString, worldModels, inventoryIcons, textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, GetOwner, TESNPC, IsFemale, HasValue: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESMessageIcon, messageIcons: GUESS(low); the compared body indexes messageIcons at 0xA8 with a 0x18 stride
+// TESBoundObject: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -28,9 +29,12 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    std::uint8_t unk008[0x12];  // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint16_t unk18;  // 18
     std::uint8_t formType;     // 1A
-    std::uint8_t unk01B[5];     // 1B
+    std::uint32_t unk1B;  // 1B
+    std::uint8_t unk1F;  // 1F
 };
 static_assert(sizeof(TESForm) == 0x20, "form size");
 static_assert(offsetof(TESForm, formType) == 0x1A, "form type offset");

@@ -41,9 +41,11 @@ public:
     virtual ~ActiveEffect();
     const EffectSetting* GetBaseObject() const noexcept;
 
-    std::uint8_t unk08[0x70];  // 08
+    std::uint64_t unk08_q[14];
     float        magnitude;   // 78
-    std::uint8_t unk7C[0x14];  // 7C
+    std::uint64_t unk7C;  // 7C
+    std::uint64_t unk84;  // 84
+    std::uint32_t unk8C;  // 8C
 };
 static_assert(sizeof(ActiveEffect) == 0x90, "ActiveEffect size");
 

@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // ShaderReferenceEffect, textureRequests, TextureRequest: CRASHLOGGER_PDB(59818@2026.10.24); array at 0x48, element size 16 and class size 0x138
 // TexturePointer, ReleaseTexture, TextureRequestArray, data, capacity, size: GUESS(low); the release callee and the member offsets are read from the pinned listing
 #pragma once

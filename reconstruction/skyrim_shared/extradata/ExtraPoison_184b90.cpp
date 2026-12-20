@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; written from the pinned image listing.
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names; sibling decompilation code).
+// Code origin: adapted in part (see Adapted bodies below).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x184b90 ExtraPoison::SetPoison

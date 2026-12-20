@@ -1,6 +1,6 @@
-// Source exposure: mixed (pinned image listing; community declarations).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // NavMeshInfoMap, BSNavmeshInfoMap, BSNavmeshInfo, GetNavMeshInfoFixID: CRASHLOGGER_PDB(59818@2026.10.24); names from the PDB name map, never identity evidence
 // BSReadWriteLock, ReadGuard, NavEntry, NavMap, NavMapTail, BSCRC32, GetFile, AddCompileIndex: GUESS(low); layout and prototypes are read from the pinned listing
 #pragma once
@@ -110,11 +110,16 @@ public:
     virtual ~BSNavmeshInfoMap();
     virtual BSNavmeshInfo* GetNavMeshInfoFixID(std::uint32_t a_id);
 
-    std::uint8_t unk08[0x58];  // 08
+    std::uint64_t unk08_q[11];
     NavMap m_infoMap;         // 60
-    std::uint8_t unk90[0x30];  // 90
+    std::uint64_t unk90;  // 90
+    std::uint64_t unk98;  // 98
+    std::uint64_t unkA0;  // A0
+    std::uint64_t unkA8;  // A8
+    std::uint64_t unkB0;  // B0
+    std::uint64_t unkB8;  // B8
     BSReadWriteLock m_lock;   // C0
-    std::uint8_t unkC8[0x08];  // C8
+    std::uint64_t unkC8;  // C8
 };
 
 // NavMeshInfoMapObject: GUESS(low); the complete object, TESForm first so that the BSNavmeshInfoMap

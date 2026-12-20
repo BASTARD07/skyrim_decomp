@@ -1,6 +1,6 @@
-// Source exposure: mixed (local target observations; community declarations).
+// Source exposure: mixed (local target observations; sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // InterpItem, InterpItem::WriteToStream: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); shape lead from the x64 sibling index, never evidence
 // NiBlendInterpolator, NiBlendInterpolator::Functionf5d220, blendSource, blendWeight, normalizedWeight, rank, easeTimer: GUESS(low)
 // NiStream, NiStream::SaveLinkID, NiBinaryStream, NiBinaryStream::Write, _absoluteCurrentPos, _writeFn, oStr: GUESS(low); slot and member offsets observed in this unit only
@@ -43,7 +43,7 @@ public:
     virtual void unk0C();                                       // 58
     virtual void SaveLinkID(NiInterpolator* object);            // 60
 
-    std::uint8_t unobserved08[0x298];                            // 08
+    std::uint64_t unobserved08_q[83];
     NiBinaryStream* oStr;                                       // 2A0
 };
 static_assert(offsetof(NiStream, oStr) == 0x2A0, "output stream offset");
@@ -58,7 +58,8 @@ public:
         float blendWeight;              // 08
         float normalizedWeight;         // 0C
         std::uint8_t rank;              // 10
-        std::uint8_t unobserved11[3];    // 11
+        std::uint16_t unkED11;  // ED11
+        std::uint8_t unkED13;  // ED13
         float easeTimer;                // 14
     };
     static_assert(offsetof(InterpItem, blendWeight) == 0x08, "blend weight offset");

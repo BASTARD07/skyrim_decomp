@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the carrier object is unproven
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // NiControllerSequence, NiControllerSequence::Functionf5b0c0: GUESS(low); the class is the queue's placeholder owner, the body takes no parameters
 // StorageGuard, ReleaseStorage, storage00, _ptr: GUESS(low); a scoped owner whose inline noexcept destructor frees the first pointer is the construct that produces the target's single terminate unwind state (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md)

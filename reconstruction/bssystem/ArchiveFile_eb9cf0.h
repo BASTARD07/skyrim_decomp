@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; Windows API declarations).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ArchiveFile, ArchiveStream, ArchiveStream::seek, ArchiveStream::read, ArchiveFile::Functioneb9cf0: GUESS(low); no public name for this address

@@ -1,8 +1,9 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSFixedString, BSFixedString::ctor, BSFixedString::~BSFixedString, NiPSysModifier, NiPSysModifier::Functionfa12f0: CRASHLOGGER_PDB(59818@2026.10.24)
 // Vectors, g_defaultVectors: GUESS(low); member offsets read from the compared body
+// BSParentVelocityModifier: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -21,7 +22,11 @@ class NiPSysModifier
 public:
     virtual ~NiPSysModifier();
     NiPSysModifier(const BSFixedString& a_name, std::uint32_t a_order);
-    std::uint8_t unk08[0x28];  // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
 };
 static_assert(sizeof(NiPSysModifier) == 0x30, "modifier size");
 

@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (and the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // FirstPersonState, firstPersonCameraObj, NiAVObject, world, rotate, NiMatrix3: CRASHLOGGER_PDB(59818@2026.10.24)
 // ToEulerAngles, PlayerCharacterSub38, VFunc80, GetRotationX, g_playerCharacter, g_255ab8: GUESS(low); callee names read from the listing's call sites
 // unk00, unk38, sub38: GUESS(low); offsets read from the listing
+// NiTransform: GUESS(low)
 #pragma once
 
 #include <cstdint>

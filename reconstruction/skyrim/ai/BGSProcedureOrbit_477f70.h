@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (compared functions from the pinned image; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BGSProcedureOrbit: GUESS(low)
@@ -18,7 +18,7 @@ struct GrabState
 {
     std::uint8_t unknown00[8];  // 00
     void*        field8;        // 08
-    std::uint8_t unknown10[8];  // 10
+    std::uint64_t unk10;  // 10
     bool         done;         // 18
 };
 
