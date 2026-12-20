@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GetMountedBy, GetDistanceBetweenSquared: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, BSHandleRefObject, NiPointer, DeleteThis, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::Function675c30, ActorBase_675c30, g_setting207ba40_675c30, g_scale18215d4_675c30, g_player675c30, unk00: GUESS(low) STANDIN
+// Actor, BSHandleRefObject, DeleteThis, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::Function675c30, ActorBase_675c30, NiPointer_675c30, g_setting207ba40_675c30, g_scale18215d4_675c30, g_player675c30, unk00: GUESS(low) STANDIN
 // unk08, refCount, ptr: GUESS(low)
 #pragma once
 
@@ -42,16 +42,16 @@ static_assert(sizeof(ActorBase_675c30) == 0x20, "ActorBase_675c30 size mismatch"
 
 class Actor;
 
-struct NiPointer
+struct NiPointer_675c30
 {
     // Initializes a null smart pointer.
-    NiPointer()
+    NiPointer_675c30()
         : ptr(nullptr)
     {
     }
 
     // Releases the referenced actor on destruction.
-    ~NiPointer();
+    ~NiPointer_675c30();
 
     Actor* ptr;  // 00
 };
@@ -59,13 +59,13 @@ struct NiPointer
 class Actor : public ActorBase_675c30, public BSHandleRefObject
 {
 public:
-    bool GetMountedBy(NiPointer& a_out) const;
+    bool GetMountedBy(NiPointer_675c30& a_out) const;
     float GetDistanceBetweenSquared(const Actor* a_other, bool a_arg2, bool a_arg3) const;
     bool Function675c30() const;
 };
 
 // Releases the referenced actor on destruction.
-inline NiPointer::~NiPointer()
+inline NiPointer_675c30::~NiPointer_675c30()
 {
     if (ptr) {
         ptr->DecRefCount();

@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::PutActorOnMountQuick, PutActorOnMountQuick, IsOnMount: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, BSHandleRefObject, NiPointer, DeleteThis, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, BSHandleRefObject, DeleteThis, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetMountInteraction: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// ActorBase_6d3050, MountInteraction_6d3050, InteractionPtr_6d3050, PutOnMount, unk00: GUESS(low) STANDIN
+// ActorBase_6d3050, NiPointer_6d3050, MountInteraction_6d3050, InteractionPtr_6d3050, PutOnMount, unk00: GUESS(low) STANDIN
 // unk08, GetMount, refCount, ptr: GUESS(low)
 #pragma once
 
@@ -43,16 +43,16 @@ static_assert(sizeof(ActorBase_6d3050) == 0x20, "ActorBase_6d3050 size mismatch"
 
 class Actor;
 
-struct NiPointer
+struct NiPointer_6d3050
 {
     // Initializes a null smart pointer.
-    NiPointer()
+    NiPointer_6d3050()
         : ptr(nullptr)
     {
     }
 
     // Releases the referenced actor on destruction.
-    ~NiPointer();
+    ~NiPointer_6d3050();
 
     Actor* ptr;  // 00
 };
@@ -62,7 +62,7 @@ class MountInteraction_6d3050
 public:
     virtual ~MountInteraction_6d3050();
 
-    void GetMount(NiPointer& a_out) const;
+    void GetMount(NiPointer_6d3050& a_out) const;
 
     // volatile: updated with interlocked operations in this unit
     volatile long refCount;  // 08
@@ -100,7 +100,7 @@ public:
 };
 
 // Releases the referenced actor on destruction.
-inline NiPointer::~NiPointer()
+inline NiPointer_6d3050::~NiPointer_6d3050()
 {
     if (ptr) {
         ptr->DecRefCount();

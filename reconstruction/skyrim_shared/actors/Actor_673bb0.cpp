@@ -6,7 +6,7 @@
 #include "Actor_673bb0.h"
 
 // Tests whether a single bit is set in a flag word.
-static inline bool TestBit(std::uint32_t word, std::uint32_t bit)
+static inline bool TestBit_673bb0(std::uint32_t word, std::uint32_t bit)
 {
     return ((word >> bit) & 1u) != 0;
 }
@@ -15,7 +15,7 @@ static inline bool TestBit(std::uint32_t word, std::uint32_t bit)
 // flight is allowed and unblocked in actor state, and current health is positive.
 bool Actor::CanFly()
 {
-    if (!TestBit(race->data.flags, 7)) {
+    if (!TestBit_673bb0(race->data.flags, 7)) {
         return false;
     }
 
@@ -27,7 +27,7 @@ bool Actor::CanFly()
     }
 
     const std::uint32_t state2 = actorState2;
-    if (!TestBit(state2, 12) || TestBit(state2, 9)) {
+    if (!TestBit_673bb0(state2, 12) || TestBit_673bb0(state2, 9)) {
         return false;
     }
 

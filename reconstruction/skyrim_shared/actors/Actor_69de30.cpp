@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x69de30 Actor::AddToFaction
-// TestBit: GUESS(low)
+// TestBit_69de30: GUESS(low)
 // Adapted bodies: none
 #include "Actor_69de30.h"
 
 // Tests bit a_bit of a_flags by value.
-static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+static inline bool TestBit_69de30(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1u) != 0;
 }
@@ -15,7 +15,7 @@ static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 // Adds this actor to a_faction at a_rank, updating base or extra faction changes and clearing the combatant cache flag.
 void Actor::AddToFaction(TESFaction* a_faction, std::int32_t a_rank)
 {
-    if (TestBit(baseObject->actorData.actorBaseFlags, 5)) {
+    if (TestBit_69de30(baseObject->actorData.actorBaseFlags, 5)) {
         baseObject->actorData.AddFaction(a_faction, a_rank);
     } else {
         AddChange(0x80000000u);

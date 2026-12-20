@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x676140 Actor::Func150_1405D2FC0
 // Cookbook: 0x676140 16, 59
-// TestBit, IsEssential: GUESS(low)
+// TestBit_676140, IsEssential: GUESS(low)
 // Adapted bodies: none
 #include "Actor_676140.h"
 
 // Tests a single bit in a 32-bit flag word by bit index using byte remainder.
-static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+static inline bool TestBit_676140(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return static_cast<std::uint8_t>(a_flags >> a_bit) % 2 == 1;
 }
@@ -31,7 +31,7 @@ void Actor::Func150_1405D2FC0()
         return;
     }
     std::uint32_t flags = formFlags;
-    if (TestBit(flags, 11) || TestBit(flags, 5)) {
+    if (TestBit_676140(flags, 11) || TestBit_676140(flags, 5)) {
         return;
     }
     if (IsDead(false)) {

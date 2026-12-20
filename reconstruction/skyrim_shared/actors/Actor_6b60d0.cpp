@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6b60d0 Actor::SetAnimationGraphManagerImpl
-// TestBit: GUESS(low)
+// TestBit_6b60d0: GUESS(low)
 // Adapted bodies: none
 #include "Actor_6b60d0.h"
 
 // Tests bit a_bit of a_flags by value.
-static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+static inline bool TestBit_6b60d0(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1u) != 0;
 }
@@ -16,7 +16,7 @@ static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 bool Actor::SetAnimationGraphManagerImpl(AnimGraphPtr_6b60d0& a_in)
 {
     AnimGraphManager_6b60d0* mgr = a_in.ptr;
-    if (mgr && (!g_saveLoadGame6b60d0 || !TestBit(g_saveLoadGame6b60d0->flags, 1))) {
+    if (mgr && (!g_saveLoadGame6b60d0 || !TestBit_6b60d0(g_saveLoadGame6b60d0->flags, 1))) {
         Functor_6b60d0 functor(this);
         EventDispatcher_6b60d0::GetDispatcher()->RegisterFunctor(mgr, false, &functor);
         std::uint32_t event = 0x43u;

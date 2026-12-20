@@ -13,7 +13,7 @@ bool Actor::Function675c30() const
     Actor* player = g_player675c30;
     bool mountedByPlayer;
     {
-        NiPointer rider;
+        NiPointer_675c30 rider;
         mountedByPlayer = GetMountedBy(rider) && rider.ptr == player;
     }
     if (!mountedByPlayer && g_player675c30->GetDistanceBetweenSquared(this, false, true) > thresholdSq) {

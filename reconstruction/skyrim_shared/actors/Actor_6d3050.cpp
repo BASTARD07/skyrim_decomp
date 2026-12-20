@@ -8,7 +8,7 @@
 // Resolves this actor's current mount via its mount interaction and places the actor on it quickly.
 bool Actor::PutActorOnMountQuick()
 {
-    NiPointer mount;
+    NiPointer_6d3050 mount;
     if (IsOnMount()) {
         InteractionPtr_6d3050 interaction;
         if (GetMountInteraction(interaction)) {
