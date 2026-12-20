@@ -1501,6 +1501,16 @@ def task_files(ctx):
     return out
 
 
+def task_unit_claims(ctx, task, rva):
+    """Whether the task's compiled unit (with its header) exists here and still claims `rva`."""
+    unit = ctx.repo / task['compiled']
+    if not unit.is_file():
+        return False
+    header = unit.with_suffix('.h')
+    texts = [p.read_text(encoding='utf-8-sig', errors='replace') for p in (unit, header) if p.is_file()]
+    return rva in rva_headers.claimed_rvas(texts)
+
+
 def load_task(ctx, ident=None, pick_current=False):
     """The contributor task named by id, RVA or unit; the only one when none is named (with
     `pick_current`, the current one when several exist)."""
@@ -1518,10 +1528,22 @@ def load_task(ctx, ident=None, pick_current=False):
         pick = real or loaded
     if not pick:
         raise Stop(USAGE, 'no contributor task' + (f' for {ident}' if ident else ''), f'{ctx.cli} start 0x<rva>')
+    if len(pick) > 1 and ident and rva is not None:
+        # An RVA can sit in two tasks (a consolidation copied it into another unit); the task started for it is
+        # named after it, so that one is meant (#2160) while its unit still claims the RVA. A consolidation that
+        # moved the function leaves that task stale, so then it stays a tie; the choice is always said.
+        named = [(d, t) for d, t in pick if d.name.endswith(f'-{rva:x}') and task_unit_claims(ctx, t, rva)]
+        if len(named) == 1:
+            others = ', '.join(d.name for d, _ in pick if d != named[0][0])
+            ctx.say(f'using task {named[0][0].name} for 0x{rva:x}; also in {others} (name a task to use another)')
+            pick = named
     if len(pick) > 1:
         if pick_current and not ident:
             return pick_current_task(ctx, pick)
-        raise Stop(USAGE, 'several tasks: name one (' + ', '.join(d.name for d, _ in pick) + ')')
+        # Say that nothing ran: a verify loop read this exit as a failed compare of the RVA (#2160).
+        raise Stop(USAGE, 'nothing was run: several tasks fit' + (f' {ident}' if ident else '') + '; name one ('
+                   + ', '.join(d.name for d, _ in pick) + ')',
+                   f'rerun the same command with the task name, for example {pick[0][0].name}')
     return pick[0]
 
 

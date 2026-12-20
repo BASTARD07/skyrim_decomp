@@ -583,7 +583,7 @@ class GhTests(unittest.TestCase):
         self.assertTrue(posts[-1].endswith(f'\n\nCoverage\n\n{complete}\n'))
         self.assertEqual(self_review.parse(posts[-1]), (HEAD, 'ready', model))
         self.assertEqual(self_review.body_coverage(posts[-1]),
-                         {0x10: (unit, 'unchanged'), 0x20: (unit, 'advisory'), 0x30: (unit, 'ok')})
+                         {(unit, 0x10): 'unchanged', (unit, 0x20): 'advisory', (unit, 0x30): 'ok'})
 
     def test_go_and_submit_print_advisory_without_changing_their_result(self):
         for command in ('go', 'submit'):

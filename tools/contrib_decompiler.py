@@ -3,6 +3,7 @@
 Original tooling only; no internal project, private config or analysis data is reused.
 """
 from contextlib import contextmanager
+import errno
 import hashlib
 import json
 import os
@@ -319,19 +320,51 @@ def process_alive(pid):
         return True
 
 
+LOCK_POLL = 0.25
+LOCK_WAIT = 30 * 60  # seconds a blocking wait lasts before it reports the holder as stuck
+LOCK_SAY_EVERY = 30  # seconds between "still waiting" lines
+LOCK_HELD = {errno.EACCES, getattr(errno, 'EDEADLOCK', errno.EDEADLK)}
+
+
+def windows_lock(lock, blocking, sleep=time.sleep, wait=LOCK_WAIT, clock=time.monotonic):
+    """Take a byte-range lock on byte 0 of the open file `lock`; False when it is held and `blocking` is False,
+    or still held after `wait` seconds.
+
+    Windows byte-range locks are mandatory, so nothing may read or write the locked byte first: the old code read
+    it to see whether the file was empty and failed with Errno 13 whenever another drafter held it (#3156). A lock
+    may cover bytes past the end of the file, so an empty lock file needs no content. `LK_LOCK` gives up after ten
+    one-second tries, shorter than a decompile, so a blocking wait polls, saying it waits, until the holder lets
+    go or `wait` runs out (a hung holder must not hang every other drafter in silence). Only "held" errors are
+    retried; any other error is raised.
+    """
+    import msvcrt
+    start = said = clock()
+    while True:
+        lock.seek(0)
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            return True
+        except OSError as error:
+            if error.errno not in LOCK_HELD:
+                raise
+            if not blocking:
+                return False
+        now = clock()
+        if now - start >= wait:
+            return False
+        if now - said >= LOCK_SAY_EVERY:
+            said = now
+            print(f'waiting for {getattr(lock, "name", "the lock")}, held by another process for '
+                  f'{int(now - start)} s', file=sys.stderr, flush=True)
+        sleep(LOCK_POLL)
+
+
 @contextmanager
 def project_lock(project, blocking=False, name='worker.lock'):
     with (project / name).open('a+b') as lock:
         lock.seek(0)
         if sys.platform == 'win32':
-            import msvcrt
-            if not lock.read(1):
-                lock.write(b'0')
-                lock.flush()
-            lock.seek(0)
-            try:
-                msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK if blocking else msvcrt.LK_NBLCK, 1)
-            except OSError:
+            if not windows_lock(lock, blocking):
                 yield False
                 return
         else:
@@ -345,6 +378,7 @@ def project_lock(project, blocking=False, name='worker.lock'):
             yield True
         finally:
             if sys.platform == 'win32':
+                import msvcrt
                 lock.seek(0)
                 msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
             else:

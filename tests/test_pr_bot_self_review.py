@@ -93,7 +93,7 @@ class CoverageFormatTests(unittest.TestCase):
     def test_coverage_is_optional_strict_and_keeps_v2_parsing(self):
         covered = review(coverage=f'- {UNIT}: 0x10 unchanged, 0x20 ok')['body']
         self.assertEqual(self_review.parse(covered), (HEAD, 'ready', MODEL))
-        self.assertEqual(self_review.body_coverage(covered), {0x10: (UNIT, 'unchanged'), 0x20: (UNIT, 'ok')})
+        self.assertEqual(self_review.body_coverage(covered), {(UNIT, 0x10): 'unchanged', (UNIT, 0x20): 'ok'})
         self.assertEqual(self_review.coverage_problems(self_review.body_coverage(covered), self.EXPECTED), [])
         self.assertIsNone(self_review.body_coverage(review()['body']))
         self.assertEqual(self_review.coverage_problems(None, {}), [])
@@ -120,6 +120,25 @@ class CoverageFormatTests(unittest.TestCase):
         files = [dict(filename='reconstruction/a/B.h', status='modified'), dict(filename=UNIT, status='modified'),
                  dict(filename='reconstruction/a/Gone.cpp', status='removed'), dict(filename='docs/x.md')]
         self.assertEqual(self_review.changed_units(files), [UNIT])
+
+    def test_one_rva_claimed_by_two_units_is_listed_and_accepted_under_both(self):
+        # #3156: a function moved to a new unit while a stale claim line stayed in the old one. The brief lists it
+        # under both; filling the brief in as given read as "no Coverage section".
+        old, new = 'reconstruction/a/Old.cpp', 'reconstruction/a/New_123.cpp'
+        expected = {old: {0x123: True}, new: {0x123: False}}
+        template = self_review.coverage_template(expected)
+        filled = template.replace('<status or unchanged>', 'unchanged').replace('<status>', 'ok')
+        found = self_review.coverage(filled.splitlines())
+        self.assertEqual(found, {(old, 0x123): 'unchanged', (new, 0x123): 'ok'})
+        self.assertEqual(self_review.coverage_problems(found, expected), [])
+        # Listing it under one unit only is a gap, not a silent pass; the same unit twice is still malformed.
+        self.assertEqual(self_review.coverage_problems({(new, 0x123): 'ok'}, expected), ['missing 0x123'])
+        self.assertIsNone(self_review.coverage([f'- {new}: 0x123 ok, 0x123 ok']))
+        # A function listed under the wrong unit is still called that.
+        self.assertEqual(self_review.coverage_problems({(old, 0x20): 'ok'}, {new: {0x20: False}}),
+                         ['listed under another unit 0x20'])
+        self.assertEqual(self_review.coverage_problems({(old, 0x123): 'unchanged'}, {old: {0x123: False}}),
+                         ['marked unchanged but new in the PR 0x123'])
 
     def test_gap_list_is_capped(self):
         expected = {UNIT: {r: False for r in range(0x100, 0x100 + 30)}}
