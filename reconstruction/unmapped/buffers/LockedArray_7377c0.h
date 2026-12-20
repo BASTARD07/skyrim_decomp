@@ -24,8 +24,8 @@ struct ArrayBase { unsigned size; void Move(void*,unsigned,unsigned,unsigned,uns
 template<class T> struct ArrayStorage { T* data; unsigned capacity; };
 template<class T> inline void CopyRange(T* destination,const T* source,unsigned count) { for(unsigned i=0;i<count;++i) destination[i]=source[i]; }
 template<class T> struct LockedArray_7377c0 : ArrayStorage<T>, ArrayBase {
- // RULE-EXCEPTION: R17, keeping `entries` and `index` as loop-local copies prevents MSVC from
- // strength-reducing the subscript into a stepping pointer and orders the base load before the index move.
+ // RULE-EXCEPTION: R17, loop-local `entries` and `index` copies are kept because direct `this->data[i]`
+ // and `i` subscripts let MSVC 19.16 optimize the loop differently (seven simpler spellings failed to match).
  unsigned Find(const T& value) const {
   unsigned found=~0u;
   const unsigned count=this->size;
