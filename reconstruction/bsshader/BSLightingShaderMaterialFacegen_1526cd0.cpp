@@ -6,8 +6,7 @@
 // Adapted bodies: none
 #include "BSLightingShaderMaterialFacegen_1526cd0.h"
 
-// TODO body: RVA 0x1526cd0, 163 bytes,
-// BSLightingShaderMaterialFacegen::ReceiveValuesFromRootMaterial.
+// Forwards root material parameters to the base implementation and fills missing facegen textures with defaults.
 void BSLightingShaderMaterialFacegen::ReceiveValuesFromRootMaterial(bool a_skinned, bool a_rimLighting, bool a_softLighting, bool a_backLighting, bool a_MSN, std::uint64_t a_arg6, std::uint64_t a_arg7)
 {
     reinterpret_cast<BaseReceiver1526cd0*>(this)->ReceiveValuesFromRootMaterial(a_skinned, a_rimLighting, a_softLighting, a_backLighting, a_MSN, a_arg6, a_arg7);

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; accepted ).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // 0x668eb0 TaskQueueInterface::Function668eb0
