@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obj92990.h"
 
-extern const char g_arg1_92990;
-extern char g_arg2_92990;
-const char g_arg1_92990 = 0;
+extern const char g_arg1_92990 = 0;
 char g_arg2_92990 = 0;
 Objef2640 Obj92990::g_unk32118f8(const_cast<char*>(&g_arg1_92990), &g_arg2_92990);

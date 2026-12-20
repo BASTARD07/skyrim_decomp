@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obj1bc70.h"
 
-extern const char g_arg1_1bc70;
-extern char g_arg2_1bc70;
-const char g_arg1_1bc70 = 0;
+extern const char g_arg1_1bc70 = 0;
 char g_arg2_1bc70 = 0;
 Objef2640 Obj1bc70::g_unk31df440(const_cast<char*>(&g_arg1_1bc70), &g_arg2_1bc70);

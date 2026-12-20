@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obje7b40.h"
 
-extern const char g_arg1_e7b40;
-extern char g_arg2_e7b40;
-const char g_arg1_e7b40 = 0;
+extern const char g_arg1_e7b40 = 0;
 char g_arg2_e7b40 = 0;
 Objef2640 Obje7b40::g_unk331f498(const_cast<char*>(&g_arg1_e7b40), &g_arg2_e7b40);

@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obje6200.h"
 
-extern const char g_arg1_e6200;
-extern char g_arg2_e6200;
-const char g_arg1_e6200 = 0;
+extern const char g_arg1_e6200 = 0;
 char g_arg2_e6200 = 0;
 Objef2640 Obje6200::g_unk331ed88(const_cast<char*>(&g_arg1_e6200), &g_arg2_e6200);

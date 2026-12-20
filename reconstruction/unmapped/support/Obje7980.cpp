@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obje7980.h"
 
-extern const char g_arg1_e7980;
-extern char g_arg2_e7980;
-const char g_arg1_e7980 = 0;
+extern const char g_arg1_e7980 = 0;
 char g_arg2_e7980 = 0;
 Objef2640 Obje7980::g_unk331f398(const_cast<char*>(&g_arg1_e7980), &g_arg2_e7980);

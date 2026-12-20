@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obje6240.h"
 
-extern const char g_arg1_e6240;
-extern char g_arg2_e6240;
-const char g_arg1_e6240 = 0;
+extern const char g_arg1_e6240 = 0;
 char g_arg2_e6240 = 0;
 Objef2640 Obje6240::g_unk331eda8(const_cast<char*>(&g_arg1_e6240), &g_arg2_e6240);

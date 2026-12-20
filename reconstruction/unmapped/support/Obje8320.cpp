@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obje8320.h"
 
-extern const char g_arg1_e8320;
-extern char g_arg2_e8320;
-const char g_arg1_e8320 = 0;
+extern const char g_arg1_e8320 = 0;
 char g_arg2_e8320 = 0;
 Objef2640 Obje8320::g_unk332e1a0(const_cast<char*>(&g_arg1_e8320), &g_arg2_e8320);

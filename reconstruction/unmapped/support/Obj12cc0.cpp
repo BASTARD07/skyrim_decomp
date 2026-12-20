@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obj12cc0.h"
 
-extern const char g_arg1_12cc0;
-extern char g_arg2_12cc0;
-const char g_arg1_12cc0 = 0;
+extern const char g_arg1_12cc0 = 0;
 char g_arg2_12cc0 = 0;
 Objef2640 Obj12cc0::g_unk31a4fc0(const_cast<char*>(&g_arg1_12cc0), &g_arg2_12cc0);

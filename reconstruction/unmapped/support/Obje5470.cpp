@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obje5470.h"
 
-extern const char g_arg1_e5470;
-extern char g_arg2_e5470;
-const char g_arg1_e5470 = 0;
+extern const char g_arg1_e5470 = 0;
 char g_arg2_e5470 = 0;
 Objef2640 Obje5470::g_unk331d9b0(const_cast<char*>(&g_arg1_e5470), &g_arg2_e5470);

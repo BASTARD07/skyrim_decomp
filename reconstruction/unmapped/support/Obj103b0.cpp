@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obj103b0.h"
 
-extern const char g_arg1_103b0;
-extern char g_arg2_103b0;
-const char g_arg1_103b0 = 0;
+extern const char g_arg1_103b0 = 0;
 char g_arg2_103b0 = 0;
 Objef2640 Obj103b0::g_unk21a3e10(const_cast<char*>(&g_arg1_103b0), &g_arg2_103b0);

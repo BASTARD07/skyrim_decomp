@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obje63e0, g_unk331ee78: GUESS(low) STANDIN; owner and pointed-to globals are unknown
+// Obje63e0, g_unk331ee78, g_arg1_e63e0, g_arg2_e63e0: GUESS(low) STANDIN; owner class and pointed-to globals are unknown (stand-ins for the two Objef2640 constructor arguments)
 #pragma once
 #include "Objef2640.h"
 

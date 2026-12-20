@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obje52f0.h"
 
-extern const char g_arg1_e52f0;
-extern char g_arg2_e52f0;
-const char g_arg1_e52f0 = 0;
+extern const char g_arg1_e52f0 = 0;
 char g_arg2_e52f0 = 0;
 Objef2640 Obje52f0::g_unk331d800(const_cast<char*>(&g_arg1_e52f0), &g_arg2_e52f0);

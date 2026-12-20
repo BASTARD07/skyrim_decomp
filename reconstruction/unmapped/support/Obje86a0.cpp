@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obje86a0.h"
 
-extern const char g_arg1_e86a0;
-extern char g_arg2_e86a0;
-const char g_arg1_e86a0 = 0;
+extern const char g_arg1_e86a0 = 0;
 char g_arg2_e86a0 = 0;
 Objef2640 Obje86a0::g_unk332e2d8(const_cast<char*>(&g_arg1_e86a0), &g_arg2_e86a0);

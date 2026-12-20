@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obje7700.h"
 
-extern const char g_arg1_e7700;
-extern char g_arg2_e7700;
-const char g_arg1_e7700 = 0;
+extern const char g_arg1_e7700 = 0;
 char g_arg2_e7700 = 0;
 Objef2640 Obje7700::g_unk331f258(const_cast<char*>(&g_arg1_e7700), &g_arg2_e7700);

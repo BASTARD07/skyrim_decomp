@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Obj8c0a0.h"
 
-extern const char g_arg1_8c0a0;
-extern char g_arg2_8c0a0;
-const char g_arg1_8c0a0 = 0;
+extern const char g_arg1_8c0a0 = 0;
 char g_arg2_8c0a0 = 0;
 Objef2640 Obj8c0a0::g_unk3204020(const_cast<char*>(&g_arg1_8c0a0), &g_arg2_8c0a0);
