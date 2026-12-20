@@ -1,0 +1,22 @@
+// Source exposure: mixed (CommonLibSSE-NG declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x38cf60 BGSDialogueBranch::dtor_deleting
+// Adapted bodies: none
+#include "BGSDialogueBranch_38cf60.h"
+
+BGSDialogueBranch::~BGSDialogueBranch()
+{
+    if (startingTopic) {
+        if (startingTopic->ownerQuest) {
+            startingTopic->ownerQuest->DropBranch3dad50(type, this);
+        }
+        if (startingTopic->ownerBranch == this) {
+            startingTopic->SetBranch3efd70(nullptr);
+        }
+    }
+    // Reset through the base-class view of this form; the slot is resolved at run time.
+    TESForm* form = this;
+    form->InitializeData();
+}
