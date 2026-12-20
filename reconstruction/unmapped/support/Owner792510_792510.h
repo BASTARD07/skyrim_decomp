@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of 0x792450 (unmapped/support/Owner792450_792450): source copied, the class names replaced.
 // ActorMover: EXE_RTTI; declared in the included header
 // Owner792510, Function792510, RefObject792510, SharedRef792510, AddReference, Release, references, ptr: GUESS(low); a stand-in view of ActorMover, only what the code uses is declared; the pointed-to type of the argument is a guess
+// ActorMover::Function78fca0: GUESS(low); declared in the included header
 #pragma once
 #include <intrin.h>
 

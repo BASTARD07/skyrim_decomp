@@ -4,6 +4,8 @@
 // GASAmpMarkerCtorFunction, a_context: GUESS(low) STANDIN; named after the script class, whose static function addMarker stands first in the table
 // Functiondc6e60, g_functions1a36d38: GUESS(low); used here, but not yet defined in this repository
 // GASCFunctionObject: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared in the included header
+// GASStringContext: GUESS(low); declared in the included header
+// AddConstMembers, kConstMemberFlags, NameFunction: GUESS(low) STANDIN; declared in the included header
 #pragma once
 
 #include "GASCFunctionObject.h"

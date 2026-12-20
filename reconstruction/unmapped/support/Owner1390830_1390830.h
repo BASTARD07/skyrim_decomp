@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner1390830, Owned1390830, owned, object, release, unk18, unk38: GUESS(low) STANDIN; only what the code uses is declared
-// DeletingLeaf13826f0: GUESS(low) STANDIN; declared in the included header, the class whose table the destructor stores last
+// DeletingLeaf13826f0: GUESS(low) STANDIN; declared in the included header; the base class, destroyed last
 #pragma once
 
 #include <cstdint>

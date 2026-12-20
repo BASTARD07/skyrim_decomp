@@ -3,6 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing; the type ActorMover is declared after CommonLibSSE-NG in the included header.
 // ActorMover: EXE_RTTI; declared in the included header
 // Owner792450, Function792450, RefObject792450, SharedRef792450, AddReference, Release, references, ptr: GUESS(low); a stand-in view of ActorMover, only what the code uses is declared; the pointed-to type of the argument is a guess
+// ActorMover::Function78fca0: GUESS(low); declared in the included header
 #pragma once
 #include <intrin.h>
 

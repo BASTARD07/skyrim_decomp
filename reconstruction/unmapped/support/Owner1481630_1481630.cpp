@@ -8,7 +8,7 @@
 // Adapted bodies: none.
 #include "Owner1481630_1481630.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the two destructors. Both only clean up
+// Emission helper, not compared: defined so that the compiler emits the vftable and, beside it, the two destructors. Both only clean up
 // the owned object.
 Owner1481630::Owner1481630()
 {

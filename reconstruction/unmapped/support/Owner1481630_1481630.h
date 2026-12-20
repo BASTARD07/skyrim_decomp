@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x1390830 (unmapped/support/Owner1390830_1390830): source copied, the class names replaced.
 // Owner1481630, Owned1481630, owned, object, release, unk18, unk38: GUESS(low) STANDIN; only what the code uses is declared
-// DeletingLeaf13826f0: GUESS(low) STANDIN; declared in the included header, the class whose table the destructor stores last
+// DeletingLeaf13826f0: GUESS(low) STANDIN; declared in the included header; the base class, destroyed last
 #pragma once
 
 #include <cstdint>

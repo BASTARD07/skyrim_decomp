@@ -4,7 +4,6 @@
 // Owner992de0, Owner992de0::Function992de0, Owner992de0::head: GUESS(low) STANDIN; the owner class is not identified, only the pointer to the ring's head node is used
 // Node992de0, Node992de0::next, Node992de0::prev: GUESS(low) STANDIN; one node of a ring whose head node is a node like the others
 // g_memoryManager, g_memoryManagerState, MemoryManagerReady, EnsureInit, Free: GUESS(low); declared in the included header
-// MemoryManager: declared in the included header, which labels it and carries the MIT licence; nothing is copied from it here, so this unit stays CC0
 #pragma once
 
 #include "../../bsscript/BSTScatterTableBase_9bb380.h"

@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of 0x14652f0 (unmapped/support/Owner14652f0_14652f0): source copied, the class names and the function that the guard calls replaced.
 // Owner1465350, Copy1465350, Holder1465350, Guard1465350, Unk_00, Unk_01, Function1465350, Function145d000, unk08, object, function: GUESS(low) STANDIN; classes unknown, only what the function uses is declared; Function145d000 is declared only
 // Function145cfa0, Target3356370: GUESS(low) STANDIN; declared in the included headers
+// acquire, g_allocator3356368: GUESS(low) STANDIN; declared in the included header
 #pragma once
 
 #include <cstdint>
@@ -27,16 +28,16 @@ struct Holder1465350
     void (*function)(Target3356370* a_arg);  // 08
 };
 
-// Scope guard without data; leaving its scope, also when an exception passes, calls the shared function with null. The
-// function has exception data for this cleanup, so the call belongs to a local's destructor and not to the body.
+// Scope guard without data: its destructor calls the shared function with null, so the call is made however the
+// scope ends, by a return or by an exception passing through. The function makes the call on both ways out.
 struct Guard1465350
 {
     // Calls the shared function with null.
     ~Guard1465350() { Function145cfa0(nullptr); }
 };
 
-// Function whose address is stored in the result; not reconstructed in this unit.
-void Function145d000(Target3356370* a_arg);  // 0x145d000
+// Function whose address is stored in the result; not reconstructed in this unit (0x145d000).
+void Function145d000(Target3356370* a_arg);
 
 class Owner1465350
 {
