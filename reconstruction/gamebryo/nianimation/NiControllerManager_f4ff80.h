@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, with the reference-release body attributed to CommonLibSSE-NG as stated below; names as labelled below
+// Source exposure: mixed (community headers; a function size from the CrashLogger PDB, no names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiControllerManager, NiControllerSequence, NiTimeController, NiObjectNET, NiObject, NiRefObject: EXE_RTTI
 // NiRefObject, ~NiRefObject, DeleteThis, _refCount, NiObjectNET, NiTimeController, target, name, accumRootName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,7 +7,7 @@
 // BSFixedString::value: GUESS(low); CommonLibSSE-NG calls it _data
 // NiControllerManager::Functionf4ff80, AddSequence, SequenceSource, Functionf55750, unk10, unk18, SequenceArray, SequenceSet, SequenceMap, data, capacity, firstFree, count, growBy, unk00, unk08, free, good, sentinel, unk20, entries, unk0E: GUESS(low)
 // NiControllerManager::sequenceArray, NiControllerManager::activeSequences, NiControllerManager::stringMap, NiControllerManager::listener, NiControllerManager::cumulative, NiControllerManager::tempBlendSeqs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the stand-in types are sized as the layout gives
-// Adapted bodies: none; NiPointer comes from the shared header reconstruction/gamebryo/nimain/NiPointer_f15600.h, which states its own origin.
+// Adapted bodies: none; no body is taken from CommonLibSSE-NG (declarations only). NiPointer comes from the shared header reconstruction/gamebryo/nimain/NiPointer_f15600.h, which states its own origin.
 #pragma once
 
 #include <cstddef>

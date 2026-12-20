@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing and labelled names).
 // Code origin: original reconstruction.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9e37f0 SkyrimVM::GetCurrentVMDaysPassed
 // Adapted bodies: none
 #include "SkyrimVM_9e37f0.h"

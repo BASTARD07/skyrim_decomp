@@ -7,15 +7,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "BSAnimInteractionMarker_ff4410.h"
 
-BSAnimInteractionMarker::BSAnimInteractionMarker()
-{
-    markerX = g_pointOrigin331c458.x;
-    markerY = g_pointOrigin331c458.y;
-    markerZ = g_pointOrigin331c458.z;
-    markerFlags = 0;
-    SetName(g_fixedString332e3f8);
-}
-
 // Builds an object and gives it the shared default name.
 BSAnimInteractionMarker* BSAnimInteractionMarker::CreateObject()
 {

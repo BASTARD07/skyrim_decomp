@@ -85,3 +85,8 @@ static_assert(sizeof(BSBoneLODExtraData) == 0x30, "BSBoneLODExtraData size");
 
 extern BSFixedString g_fixedString332fe80;
 extern BSFixedString g_fixedString331d820;
+
+inline BSBoneLODExtraData::BSBoneLODExtraData()
+{
+    SetName(g_fixedString332fe80);
+}

@@ -13,7 +13,7 @@
 struct InterfaceStrings985120
 {
     std::uint64_t unk00[0x36];
-    // 98
+    // 1B0
     std::uint64_t menuName;
 };
 static_assert(offsetof(InterfaceStrings985120, menuName) == 0x1B0, "menu name slot offset");

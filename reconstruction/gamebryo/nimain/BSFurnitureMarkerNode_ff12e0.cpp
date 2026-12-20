@@ -6,11 +6,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "BSFurnitureMarkerNode_ff12e0.h"
 
-BSFurnitureMarkerNode::BSFurnitureMarkerNode()
-{
-    SetName(g_fixedString332e398);
-}
-
 // Builds a node and gives it the shared default name.
 BSFurnitureMarkerNode* BSFurnitureMarkerNode::Create()
 {

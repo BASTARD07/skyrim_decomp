@@ -7,11 +7,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "BSBoneLODExtraData_fff720.h"
 
-BSBoneLODExtraData::BSBoneLODExtraData()
-{
-    SetName(g_fixedString332fe80);
-}
-
 // Builds a node and gives it the shared default name.
 BSBoneLODExtraData* BSBoneLODExtraData::CreateObject()
 {

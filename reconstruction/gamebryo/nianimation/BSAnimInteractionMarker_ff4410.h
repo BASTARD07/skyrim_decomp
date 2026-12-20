@@ -66,3 +66,12 @@ static_assert(sizeof(BSAnimInteractionMarker) == 0x28, "BSAnimInteractionMarker 
 extern const NiPoint3 g_pointOrigin331c458;
 extern BSFixedString g_fixedString332e3f8;
 extern BSFixedString g_fixedString331d820;
+
+inline BSAnimInteractionMarker::BSAnimInteractionMarker()
+{
+    markerX = g_pointOrigin331c458.x;
+    markerY = g_pointOrigin331c458.y;
+    markerZ = g_pointOrigin331c458.z;
+    markerFlags = 0;
+    SetName(g_fixedString332e3f8);
+}

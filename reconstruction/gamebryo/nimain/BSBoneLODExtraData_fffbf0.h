@@ -110,7 +110,7 @@ public:
                 std::uint32_t middle = low + ((high - low) >> 1);
                 const T* entry = static_cast<const T*>(this->block) + middle;
                 std::uint32_t probe = entry->key;
-                                                std::int32_t order = a_item.key > probe ? 1 : (a_item.key < probe ? -1 : 0);
+                std::int32_t order = a_item.key > probe ? 1 : (a_item.key < probe ? -1 : 0);
                 if (order < 0) {
                     high = middle - 1;
                 } else if (order == 0) {

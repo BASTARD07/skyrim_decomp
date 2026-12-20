@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing and labelled names).
 // Code origin: original reconstruction.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9e3770 SkyrimVM::GetCurrentVMGameTime
 // Adapted bodies: none
 #include "SkyrimVM_9e3770.h"

@@ -8,12 +8,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "BSNonUniformScaleExtraData_1004d80.h"
 
-BSNonUniformScaleExtraData::BSNonUniformScaleExtraData()
-{
-    scale = g_unitPoint20ced78;
-    SetName(g_fixedString332ff48);
-}
-
 // Builds an object and gives it the shared default name.
 BSNonUniformScaleExtraData* BSNonUniformScaleExtraData::CreateObject()
 {

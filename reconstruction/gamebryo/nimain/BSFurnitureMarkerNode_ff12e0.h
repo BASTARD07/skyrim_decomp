@@ -86,3 +86,8 @@ static_assert(sizeof(BSFurnitureMarkerNode) == 0x30, "BSFurnitureMarkerNode size
 
 extern BSFixedString g_fixedString332e398;
 extern BSFixedString g_fixedString331d820;
+
+inline BSFurnitureMarkerNode::BSFurnitureMarkerNode()
+{
+    SetName(g_fixedString332e398);
+}

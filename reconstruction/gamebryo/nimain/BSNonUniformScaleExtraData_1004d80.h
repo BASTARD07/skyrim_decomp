@@ -71,3 +71,9 @@ static_assert(sizeof(BSNonUniformScaleExtraData) == 0x28, "BSNonUniformScaleExtr
 extern const NiPoint3 g_unitPoint20ced78;
 extern BSFixedString g_fixedString332ff48;
 extern BSFixedString g_fixedString331d820;
+
+inline BSNonUniformScaleExtraData::BSNonUniformScaleExtraData()
+{
+    scale = g_unitPoint20ced78;
+    SetName(g_fixedString332ff48);
+}
