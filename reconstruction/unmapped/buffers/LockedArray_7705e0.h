@@ -1,14 +1,13 @@
 // Source exposure: mixed (binary-analysis, community-headers).
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT.
 // Array storage, indexed search, append and removal reconstructed from the selected build.
-// LockedArray_7705e0, Sink, Event, ArrayFunctor, ArrayStorage, ArrayBase, Lock, Guard: GUESS(low) STANDIN
-// Add, Remove, Push, Find, At, Erase, EraseExternal, Reserve, Move, Allocate, Reallocate, Deallocate, Unlock: GUESS(low)
-// data, capacity, size, array, owner, count, sinks, pendingRegisters, pendingUnregisters, lock, notifying, ProcessEvent: GUESS(low)
-// GetCurrentThreadId: OBSERVED
+// LockedArray_7705e0, Sink, Event, ArrayFunctor, ArrayStorage, ArrayBase: GUESS(low) STANDIN
+// Add, Remove, Push, CopyRange, Find, At, Erase, EraseExternal, Reserve, Move: GUESS(low)
+// ArrayFunctor::Allocate, ArrayFunctor::Reallocate, ArrayFunctor::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// data, capacity, size, array, entries, index, ProcessEvent: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include <cstdint>
-#include <new>
 namespace p117_7705e0 {
 struct Event;
 class LockedSource_F063_7705e0;
@@ -23,18 +22,26 @@ struct ArrayFunctor {
 };
 struct ArrayBase { unsigned size; void Move(void*,unsigned,unsigned,unsigned,unsigned); unsigned Reserve(ArrayFunctor&&,unsigned,unsigned); };
 template<class T> struct ArrayStorage { T* data; unsigned capacity; };
-template<class T> inline void Construct(T* destination,const T& value) { ::new(static_cast<void*>(destination)) T(value); }
+template<class T> inline void CopyRange(T* destination,const T* source,unsigned count) { for(unsigned i=0;i<count;++i) destination[i]=source[i]; }
 template<class T> struct LockedArray_7705e0 : ArrayStorage<T>, ArrayBase {
+ // RULE-EXCEPTION: R17, keeping `entries` and `index` as loop-local copies prevents MSVC from
+ // strength-reducing the subscript into a stepping pointer and orders the base load before the index move.
  unsigned Find(const T& value) const {
-  unsigned found=~0u; unsigned count=this->size;
-  for(unsigned i=0;i<count;++i) { if(found!=~0u) break; auto* entries=this->data; const unsigned index=i; if(entries[index]==value) found=index; }
+  unsigned found=~0u;
+  const unsigned count=this->size;
+  for(unsigned i=0;i<count&&found==~0u;++i) {
+   const T* entries=this->data;
+   const unsigned index=i;
+   if(entries[index]==value) found=index;
+  }
   return found;
  }
  T& At(unsigned index) const { return this->data[index]; }
- // noinline: The selected append has its own body at the independently extracted append RVA; retain that call boundary while comparing it separately.
- __declspec(noinline) void Push(const T& value) {
+ // Reserve one slot, copy the element through CopyRange, and return its index (~0u if none).
+ unsigned Push(const T& value) {
   unsigned index=Reserve(ArrayFunctor(this),this->capacity,sizeof(T));
-  if(index!=~0u) Construct(this->data+index,value);
+  if(index!=~0u) CopyRange(this->data+index,&value,1u);
+  return index;
  }
  void Erase(unsigned index,unsigned amount=1) {
   unsigned remaining=this->size-index-amount;

@@ -9,6 +9,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x915980 p117_915980::LockedSource_F063_915980::Add
 // CI hash: 0x915980 ?Add@LockedSource_F063_915980@p117_915980@@QEAAXPEAUSink@2@@Z
+// 0x915db0 p117_915980::LockedSource_F063_915980::Remove
+// CI hash: 0x915db0 ?Remove@LockedSource_F063_915980@p117_915980@@QEAAXPEAUSink@2@@Z
 #include "LockedSource_F063_915980.h"
 namespace p117_915980 {
 void LockedSource_F063_915980::Add(Sink* const sink) {
@@ -21,5 +23,17 @@ void LockedSource_F063_915980::Add(Sink* const sink) {
     }
     unsigned index = pendingUnregisters.Find(sink);
     if (index != ~0u) pendingUnregisters.Erase(index);
+}
+void LockedSource_F063_915980::Remove(Sink* sink) {
+    if (!sink) return;
+    Guard guard(lock);
+    if (notifying) {
+        if (pendingUnregisters.Find(sink) == ~0u) pendingUnregisters.Push(sink);
+    } else {
+        unsigned index = sinks.Find(sink);
+        if (index != ~0u) sinks.EraseExternal(index, 1);
+    }
+    unsigned index = pendingRegisters.Find(sink);
+    if (index != ~0u) pendingRegisters.Erase(index);
 }
 }
