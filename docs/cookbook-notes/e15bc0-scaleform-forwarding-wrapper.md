@@ -6,7 +6,7 @@
 - Label: GUESS(low) STANDIN
 - Outcome: fixed
 - Cause: vtable-or-virtual
-- Best score: full pass on the first compare
+- Best score: full pass in the local compare
 - Attempts: 1
 
 ## What differed
@@ -22,8 +22,8 @@ functions at once.
 - Every script object overrides slot 04 of its interface with the same body: the form that takes an environment hands
   over to the form that takes a string context. The matched unit of 0xd12890 declares the types, so a unit for another
   class needs that header, its own class and the override. 37 functions came from that.
-- Take the slot number from the table, not from neighbours in memory. A table starts where code loads its address. All
-  37 sit at slot 04 and at no other.
+- Take the slot number from the table, and check that the start of the table is right: the same functions should have the
+  same slots in the other tables they appear in. All 37 sit at slot 04 and at no other.
 - A twin that is copied together with its class brings along that class's name, size and folder, which nobody has shown
   for the copy. Declare only what the function uses.
 
