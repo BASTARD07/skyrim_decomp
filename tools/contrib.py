@@ -4237,6 +4237,11 @@ def check_dependents(ctx, changes, head, problems, warnings):
         return None
     for row in result['functions']:
         if row['result'] == 'hash-match':
+            if row.get('re_recorded'):
+                warnings.append(
+                    f'dependent recheck {row["rva"]} {row["name"] or ""} in {row["unit"]}: '
+                    f'symbol re-recorded ({row["old_symbol"]} -> {row["new_symbol"]}); '
+                    'name this function in the PR description (#2266)')
             continue
         line = (f'dependent recheck {row["rva"]} {row["name"] or ""} in {row["unit"]}: '
                 f'{row["reason"]} after editing {", ".join(row["includes"])}')
