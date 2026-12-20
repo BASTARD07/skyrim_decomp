@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing; the class name from the CrashLogger PDB.
 // GFxSprite: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// GFxSpriteBase00, GFxSpriteBase18, GFxSpriteBase98, unk08: GUESS(low) STANDIN; partial views, the base offsets are observed, and the destructor slots that have a number
+// GFxSpriteBase00, GFxSpriteBase18, GFxSpriteBase98, unk08: GUESS(low) STANDIN; partial views, the base offsets and destructor slots are observed
 #pragma once
 
 #include <cstdint>
@@ -20,7 +20,7 @@ static_assert(sizeof(GFxSpriteBase00) == 0x18, "GFxSpriteBase00 size");
 class GFxSpriteBase18
 {
 public:
-    virtual ~GFxSpriteBase18();  // slot not established
+    virtual ~GFxSpriteBase18();  // 00
     std::uint64_t unk08[0xF];  // 08, up to the next base
 };
 static_assert(sizeof(GFxSpriteBase18) == 0x80, "GFxSpriteBase18 size");

@@ -3,6 +3,7 @@
 // Code origin: original, from the pinned image listing; the names of the table and its method come with the included header.
 // Owner3de570, Function3de570, unk00, unk08: GUESS(low) STANDIN; the owner is unknown, a partial view up to the member it uses
 // BSTScatterTableBase, KillTable: SYMBOLS(tesv-2013-map)
+// Key3de6c0, Value3de6c0: GUESS(low); declared in the included header
 #pragma once
 
 #include <cstdint>

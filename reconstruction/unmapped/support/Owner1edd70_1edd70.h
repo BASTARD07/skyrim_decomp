@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner1edd70, unk00, unk10: GUESS(low) STANDIN; the owner is unknown, a partial view up to the member it uses
+// Objeb1100: GUESS(low) STANDIN; declared in the included header
 #pragma once
 
 #include <cstdint>
