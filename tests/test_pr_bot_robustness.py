@@ -134,6 +134,7 @@ class PrecheckTests(WorkDir):
 
     def test_base_flags_come_from_the_units_text_at_base_and_skip_trivial_hits(self):
         import check_origin
+        del self.bot.base_origin_flags  # the shared setUp stubs it; this test exercises the real method
         shown = {'base:reconstruction/a/B.cpp': b'int B::f() { return 1; }\n'}
 
         def run(argv, **kw):

@@ -2071,6 +2071,7 @@ class ReviewContextTests(unittest.TestCase):
         bot = pr_bot.Bot(root=ROOT, work=self.tree / '.w')
         bot.tree = self.tree
         bot.run = self.fake_run
+        bot.base_origin_flags = lambda units, base, tag: set()
         self.bot = bot
 
     def fake_run(self, argv, **kw):
