@@ -7,7 +7,7 @@
 // CI hash: 0xc46e50 ?FinishLoadedObject@hkxAnimatedQuaternion@@SAXPEAXH@Z
 #include "hkxAnimatedQuaternion_c46e50.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxAnimatedQuaternion::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

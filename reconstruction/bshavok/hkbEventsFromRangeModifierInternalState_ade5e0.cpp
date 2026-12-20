@@ -7,7 +7,7 @@
 // CI hash: 0xade5e0 ?FinishLoadedObject@hkbEventsFromRangeModifierInternalState@@SAXPEAXH@Z
 #include "hkbEventsFromRangeModifierInternalState_ade5e0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbEventsFromRangeModifierInternalState::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

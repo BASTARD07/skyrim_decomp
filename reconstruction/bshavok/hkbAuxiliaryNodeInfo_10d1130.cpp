@@ -7,7 +7,7 @@
 // CI hash: 0x10d1130 ?FinishLoadedObject@hkbAuxiliaryNodeInfo@@SAXPEAXH@Z
 #include "hkbAuxiliaryNodeInfo_10d1130.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbAuxiliaryNodeInfo::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

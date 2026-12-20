@@ -7,7 +7,7 @@
 // CI hash: 0xaa9ef0 ?FinishLoadedObject@Owneraa9ef0@@SAXPEAXH@Z
 #include "Owneraa9ef0_aa9ef0.h"
 
-// Runs the loaded-object constructor of hkReferencedObject in place. A null object is left alone.
+// Runs the loaded-object constructor of hkReferencedObject in place.
 void Owneraa9ef0::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

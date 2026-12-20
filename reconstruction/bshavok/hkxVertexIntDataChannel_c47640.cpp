@@ -7,7 +7,7 @@
 // CI hash: 0xc47640 ?FinishLoadedObject@hkxVertexIntDataChannel@@SAXPEAXH@Z
 #include "hkxVertexIntDataChannel_c47640.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxVertexIntDataChannel::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

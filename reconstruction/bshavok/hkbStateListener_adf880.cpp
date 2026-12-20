@@ -7,7 +7,7 @@
 // CI hash: 0xadf880 ?FinishLoadedObject@hkbStateListener@@SAXPEAXH@Z
 #include "hkbStateListener_adf880.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbStateListener::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

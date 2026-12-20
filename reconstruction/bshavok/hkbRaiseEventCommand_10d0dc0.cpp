@@ -7,7 +7,7 @@
 // CI hash: 0x10d0dc0 ?FinishLoadedObject@hkbRaiseEventCommand@@SAXPEAXH@Z
 #include "hkbRaiseEventCommand_10d0dc0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbRaiseEventCommand::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

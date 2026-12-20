@@ -7,7 +7,7 @@
 // CI hash: 0xadd1e0 ?FinishLoadedObject@hkbExpressionCondition@@SAXPEAXH@Z
 #include "hkbExpressionCondition_add1e0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbExpressionCondition::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

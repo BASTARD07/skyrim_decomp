@@ -7,7 +7,7 @@
 // CI hash: 0xc46fe0 ?FinishLoadedObject@hkxSparselyAnimatedBool@@SAXPEAXH@Z
 #include "hkxSparselyAnimatedBool_c46fe0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxSparselyAnimatedBool::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

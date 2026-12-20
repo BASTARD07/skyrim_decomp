@@ -7,7 +7,7 @@
 // CI hash: 0xb3d570 ?FinishLoadedObject@hkpConvexVerticesConnectivity@@SAXPEAXH@Z
 #include "hkpConvexVerticesConnectivity_b3d570.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpConvexVerticesConnectivity::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

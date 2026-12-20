@@ -7,7 +7,7 @@
 // CI hash: 0x10d1040 ?FinishLoadedObject@hkbBehaviorInfo@@SAXPEAXH@Z
 #include "hkbBehaviorInfo_10d1040.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbBehaviorInfo::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

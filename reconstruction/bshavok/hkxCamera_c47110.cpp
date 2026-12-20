@@ -7,7 +7,7 @@
 // CI hash: 0xc47110 ?FinishLoadedObject@hkxCamera@@SAXPEAXH@Z
 #include "hkxCamera_c47110.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxCamera::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

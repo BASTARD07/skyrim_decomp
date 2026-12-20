@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xaddc20 (bshavok/hkbAttributeModifier_addc20): source copied, class and base replaced.
-// hkpDisplayBindingData::RigidBody: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, its members are not declared
-// hkpDisplayBindingData::PhysicsSystem: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, its members are not declared
-// hkpDisplayBindingData: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, its members are not declared
+// hkpDisplayBindingData::RigidBody: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, only what the code uses is declared
+// hkpDisplayBindingData::PhysicsSystem: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, only what the code uses is declared
+// hkpDisplayBindingData: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, only what the code uses is declared
 // FinishLoadedObject: GUESS(low); named for what the bodies do
 #pragma once
 

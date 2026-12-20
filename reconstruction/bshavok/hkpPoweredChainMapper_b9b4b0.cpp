@@ -7,7 +7,7 @@
 // CI hash: 0xb9b4b0 ?FinishLoadedObject@hkpPoweredChainMapper@@SAXPEAXH@Z
 #include "hkpPoweredChainMapper_b9b4b0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpPoweredChainMapper::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

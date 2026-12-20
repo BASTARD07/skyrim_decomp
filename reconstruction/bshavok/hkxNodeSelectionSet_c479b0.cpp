@@ -7,7 +7,7 @@
 // CI hash: 0xc479b0 ?FinishLoadedObject@hkxNodeSelectionSet@@SAXPEAXH@Z
 #include "hkxNodeSelectionSet_c479b0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxNodeSelectionSet::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

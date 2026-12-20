@@ -7,7 +7,7 @@
 // CI hash: 0xb9b7e0 ?FinishLoadedObject@hkpSerializedDisplayRbTransforms@@SAXPEAXH@Z
 #include "hkpSerializedDisplayRbTransforms_b9b7e0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpSerializedDisplayRbTransforms::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

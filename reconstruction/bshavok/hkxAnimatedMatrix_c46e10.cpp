@@ -7,7 +7,7 @@
 // CI hash: 0xc46e10 ?FinishLoadedObject@hkxAnimatedMatrix@@SAXPEAXH@Z
 #include "hkxAnimatedMatrix_c46e10.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxAnimatedMatrix::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

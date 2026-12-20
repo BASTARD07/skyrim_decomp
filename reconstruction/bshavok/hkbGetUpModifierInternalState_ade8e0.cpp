@@ -7,7 +7,7 @@
 // CI hash: 0xade8e0 ?FinishLoadedObject@hkbGetUpModifierInternalState@@SAXPEAXH@Z
 #include "hkbGetUpModifierInternalState_ade8e0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbGetUpModifierInternalState::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

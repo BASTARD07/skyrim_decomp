@@ -7,7 +7,7 @@
 // CI hash: 0xbfaf00 ?FinishLoadedObject@hkaDefaultAnimatedReferenceFrame@@SAXPEAXH@Z
 #include "hkaDefaultAnimatedReferenceFrame_bfaf00.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkaDefaultAnimatedReferenceFrame::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

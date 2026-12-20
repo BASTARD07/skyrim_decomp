@@ -7,7 +7,7 @@
 // CI hash: 0xb50b60 ?FinishLoadedObject@hkpRotationalConstraintData@@SAXPEAXH@Z
 #include "hkpRotationalConstraintData_b50b60.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpRotationalConstraintData::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

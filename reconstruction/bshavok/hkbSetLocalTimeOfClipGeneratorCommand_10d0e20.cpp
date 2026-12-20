@@ -7,7 +7,7 @@
 // CI hash: 0x10d0e20 ?FinishLoadedObject@hkbSetLocalTimeOfClipGeneratorCommand@@SAXPEAXH@Z
 #include "hkbSetLocalTimeOfClipGeneratorCommand_10d0e20.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbSetLocalTimeOfClipGeneratorCommand::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

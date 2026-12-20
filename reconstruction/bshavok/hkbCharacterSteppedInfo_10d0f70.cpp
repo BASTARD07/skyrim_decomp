@@ -7,7 +7,7 @@
 // CI hash: 0x10d0f70 ?FinishLoadedObject@hkbCharacterSteppedInfo@@SAXPEAXH@Z
 #include "hkbCharacterSteppedInfo_10d0f70.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbCharacterSteppedInfo::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

@@ -7,7 +7,7 @@
 // CI hash: 0xc479e0 ?FinishLoadedObject@hkxSkinBinding@@SAXPEAXH@Z
 #include "hkxSkinBinding_c479e0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxSkinBinding::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

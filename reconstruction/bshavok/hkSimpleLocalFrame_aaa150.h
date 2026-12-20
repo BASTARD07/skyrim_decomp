@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xaddc20 (bshavok/hkbAttributeModifier_addc20): source copied, class and base replaced, one member added.
-// hkSimpleLocalFrame: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view straight on hkReferencedObject; hkLocalFrame between them and the members are left out
+// hkSimpleLocalFrame: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view straight on hkReferencedObject, without hkLocalFrame between them; only what the code uses is declared
 // hkSimpleLocalFrame::FinishLoadedObject, unk10, unk70: GUESS(low); named for what the body does and by offset
 #pragma once
 

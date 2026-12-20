@@ -7,7 +7,7 @@
 // CI hash: 0xade0b0 ?FinishLoadedObject@hkbDampingModifierInternalState@@SAXPEAXH@Z
 #include "hkbDampingModifierInternalState_ade0b0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbDampingModifierInternalState::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

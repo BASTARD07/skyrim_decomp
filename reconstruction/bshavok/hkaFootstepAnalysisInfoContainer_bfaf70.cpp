@@ -7,7 +7,7 @@
 // CI hash: 0xbfaf70 ?FinishLoadedObject@hkaFootstepAnalysisInfoContainer@@SAXPEAXH@Z
 #include "hkaFootstepAnalysisInfoContainer_bfaf70.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkaFootstepAnalysisInfoContainer::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

@@ -10,7 +10,7 @@
 namespace
 {
     // The bits of userData that this class sets.
-    constexpr std::uint64_t kUserDataBits = 3;
+    constexpr std::uint64_t kUserDataBits = 0x3;
 }
 
 // Sets the class's bits of userData after the node base is rebuilt.

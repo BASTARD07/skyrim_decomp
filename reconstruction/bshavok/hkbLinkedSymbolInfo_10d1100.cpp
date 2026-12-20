@@ -7,7 +7,7 @@
 // CI hash: 0x10d1100 ?FinishLoadedObject@hkbLinkedSymbolInfo@@SAXPEAXH@Z
 #include "hkbLinkedSymbolInfo_10d1100.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbLinkedSymbolInfo::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

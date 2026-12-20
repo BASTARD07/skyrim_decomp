@@ -7,7 +7,7 @@
 // CI hash: 0xaddde0 ?FinishLoadedObject@hkbCombineTransformsModifierInternalState@@SAXPEAXH@Z
 #include "hkbCombineTransformsModifierInternalState_addde0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbCombineTransformsModifierInternalState::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

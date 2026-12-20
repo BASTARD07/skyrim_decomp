@@ -7,7 +7,7 @@
 // CI hash: 0xadd830 ?FinishLoadedObject@hkbClipTriggerArray@@SAXPEAXH@Z
 #include "hkbClipTriggerArray_add830.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbClipTriggerArray::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

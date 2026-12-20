@@ -7,7 +7,7 @@
 // CI hash: 0xb3d890 ?FinishLoadedObject@hkpSingleShapeContainer@@SAXPEAXH@Z
 #include "hkpSingleShapeContainer_b3d890.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpSingleShapeContainer::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

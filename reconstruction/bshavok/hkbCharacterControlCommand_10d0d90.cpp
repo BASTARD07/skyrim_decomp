@@ -7,7 +7,7 @@
 // CI hash: 0x10d0d90 ?FinishLoadedObject@hkbCharacterControlCommand@@SAXPEAXH@Z
 #include "hkbCharacterControlCommand_10d0d90.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbCharacterControlCommand::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

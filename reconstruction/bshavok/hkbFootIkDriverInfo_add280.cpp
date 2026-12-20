@@ -7,7 +7,7 @@
 // CI hash: 0xadd280 ?FinishLoadedObject@hkbFootIkDriverInfo@@SAXPEAXH@Z
 #include "hkbFootIkDriverInfo_add280.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbFootIkDriverInfo::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

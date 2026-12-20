@@ -7,7 +7,7 @@
 // CI hash: 0x10d0b50 ?FinishLoadedObject@hkbCameraShakeEventPayload@@SAXPEAXH@Z
 #include "hkbCameraShakeEventPayload_10d0b50.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbCameraShakeEventPayload::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

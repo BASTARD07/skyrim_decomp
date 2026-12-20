@@ -7,7 +7,7 @@
 // CI hash: 0xbfb0b0 ?FinishLoadedObject@hkaAnimationContainer@@SAXPEAXH@Z
 #include "hkaAnimationContainer_bfb0b0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkaAnimationContainer::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

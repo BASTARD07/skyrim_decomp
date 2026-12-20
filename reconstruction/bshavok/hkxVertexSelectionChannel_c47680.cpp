@@ -7,7 +7,7 @@
 // CI hash: 0xc47680 ?FinishLoadedObject@hkxVertexSelectionChannel@@SAXPEAXH@Z
 #include "hkxVertexSelectionChannel_c47680.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxVertexSelectionChannel::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

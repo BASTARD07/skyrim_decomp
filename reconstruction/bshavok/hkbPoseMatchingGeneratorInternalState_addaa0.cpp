@@ -7,7 +7,7 @@
 // CI hash: 0xaddaa0 ?FinishLoadedObject@hkbPoseMatchingGeneratorInternalState@@SAXPEAXH@Z
 #include "hkbPoseMatchingGeneratorInternalState_addaa0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbPoseMatchingGeneratorInternalState::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

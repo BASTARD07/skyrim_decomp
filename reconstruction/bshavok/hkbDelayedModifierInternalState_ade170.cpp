@@ -7,7 +7,7 @@
 // CI hash: 0xade170 ?FinishLoadedObject@hkbDelayedModifierInternalState@@SAXPEAXH@Z
 #include "hkbDelayedModifierInternalState_ade170.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbDelayedModifierInternalState::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

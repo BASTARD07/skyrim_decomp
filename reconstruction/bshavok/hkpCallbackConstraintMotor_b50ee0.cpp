@@ -7,7 +7,7 @@
 // CI hash: 0xb50ee0 ?FinishLoadedObject@hkpCallbackConstraintMotor@@SAXPEAXH@Z
 #include "hkpCallbackConstraintMotor_b50ee0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpCallbackConstraintMotor::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

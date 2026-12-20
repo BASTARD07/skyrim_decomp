@@ -7,7 +7,7 @@
 // CI hash: 0xadd780 ?FinishLoadedObject@hkbBlenderGeneratorInternalState@@SAXPEAXH@Z
 #include "hkbBlenderGeneratorInternalState_add780.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbBlenderGeneratorInternalState::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

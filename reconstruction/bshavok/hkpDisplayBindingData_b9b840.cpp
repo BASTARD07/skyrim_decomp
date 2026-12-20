@@ -11,7 +11,7 @@
 // CI hash: 0xb9b8a0 ?FinishLoadedObject@hkpDisplayBindingData@@SAXPEAXH@Z
 #include "hkpDisplayBindingData_b9b840.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpDisplayBindingData::RigidBody::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;
@@ -19,7 +19,7 @@ void hkpDisplayBindingData::RigidBody::FinishLoadedObject(void* a_object, std::i
     new (a_object) RigidBody(flag);
 }
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpDisplayBindingData::PhysicsSystem::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;
@@ -27,7 +27,7 @@ void hkpDisplayBindingData::PhysicsSystem::FinishLoadedObject(void* a_object, st
     new (a_object) PhysicsSystem(flag);
 }
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpDisplayBindingData::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

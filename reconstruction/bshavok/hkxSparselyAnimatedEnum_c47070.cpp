@@ -7,7 +7,7 @@
 // CI hash: 0xc47070 ?FinishLoadedObject@hkxSparselyAnimatedEnum@@SAXPEAXH@Z
 #include "hkxSparselyAnimatedEnum_c47070.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxSparselyAnimatedEnum::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

@@ -7,7 +7,7 @@
 // CI hash: 0xb51460 ?FinishLoadedObject@hkpDefaultWorldMemoryWatchDog@@SAXPEAXH@Z
 #include "hkpDefaultWorldMemoryWatchDog_b51460.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpDefaultWorldMemoryWatchDog::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

@@ -7,7 +7,7 @@
 // CI hash: 0xade220 ?FinishLoadedObject@hkbDetectCloseToGroundModifierInternalState@@SAXPEAXH@Z
 #include "hkbDetectCloseToGroundModifierInternalState_ade220.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbDetectCloseToGroundModifierInternalState::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

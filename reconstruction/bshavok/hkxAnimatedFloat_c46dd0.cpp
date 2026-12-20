@@ -7,7 +7,7 @@
 // CI hash: 0xc46dd0 ?FinishLoadedObject@hkxAnimatedFloat@@SAXPEAXH@Z
 #include "hkxAnimatedFloat_c46dd0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxAnimatedFloat::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

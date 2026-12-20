@@ -7,7 +7,7 @@
 // CI hash: 0xb506d0 ?FinishLoadedObject@hkpCogWheelConstraintData@@SAXPEAXH@Z
 #include "hkpCogWheelConstraintData_b506d0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpCogWheelConstraintData::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xaddc20 (bshavok/hkbAttributeModifier_addc20): source copied, class and base replaced, one member added.
-// hkaSkeletonMapper: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, its members are not declared
+// hkaSkeletonMapper: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, only what the code uses is declared
 // hkaSkeletonMapper::FinishLoadedObject, Partc45080, unk00, unk10: GUESS(low) STANDIN; named for what the body does, by address and by offset
 #pragma once
 

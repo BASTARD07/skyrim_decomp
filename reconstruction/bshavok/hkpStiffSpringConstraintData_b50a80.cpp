@@ -10,7 +10,7 @@
 #include "hkpStiffSpringConstraintData_b50a80.h"
 #include "Owneraa5f70.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpStiffSpringConstraintData::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

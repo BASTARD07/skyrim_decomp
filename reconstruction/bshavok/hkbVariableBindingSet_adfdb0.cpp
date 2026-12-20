@@ -7,7 +7,7 @@
 // CI hash: 0xadfdb0 ?FinishLoadedObject@hkbVariableBindingSet@@SAXPEAXH@Z
 #include "hkbVariableBindingSet_adfdb0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbVariableBindingSet::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

@@ -7,7 +7,7 @@
 // CI hash: 0xadd8b0 ?FinishLoadedObject@hkbClipGeneratorInternalState@@SAXPEAXH@Z
 #include "hkbClipGeneratorInternalState_add8b0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbClipGeneratorInternalState::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

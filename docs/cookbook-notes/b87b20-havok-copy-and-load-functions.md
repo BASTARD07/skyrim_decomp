@@ -11,9 +11,9 @@
 
 ## What differed
 
-The function makes a new object of its class and copies one block of members over. With the usual Havok recipe the draft also
-had the clean-up for a constructor that throws. The target has none, because Havok is built without exception handling, and
-the project has a recipe for that.
+The function makes a new object of its class and copies one block of members over. The draft was too long: with the usual
+Havok recipe it also had the clean-up for a constructor that throws. The project's recipe without exception handling leaves
+that out, and the rest stays the same.
 
 This is also the family note for 172 small Havok functions in `bshavok`:
 

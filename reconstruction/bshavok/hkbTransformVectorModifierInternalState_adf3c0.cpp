@@ -7,7 +7,7 @@
 // CI hash: 0xadf3c0 ?FinishLoadedObject@hkbTransformVectorModifierInternalState@@SAXPEAXH@Z
 #include "hkbTransformVectorModifierInternalState_adf3c0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbTransformVectorModifierInternalState::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

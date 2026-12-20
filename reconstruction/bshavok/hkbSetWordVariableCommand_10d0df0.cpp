@@ -7,7 +7,7 @@
 // CI hash: 0x10d0df0 ?FinishLoadedObject@hkbSetWordVariableCommand@@SAXPEAXH@Z
 #include "hkbSetWordVariableCommand_10d0df0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbSetWordVariableCommand::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

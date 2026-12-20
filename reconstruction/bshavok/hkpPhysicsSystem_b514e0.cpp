@@ -7,7 +7,7 @@
 // CI hash: 0xb514e0 ?FinishLoadedObject@hkpPhysicsSystem@@SAXPEAXH@Z
 #include "hkpPhysicsSystem_b514e0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpPhysicsSystem::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

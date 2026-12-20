@@ -7,7 +7,7 @@
 // CI hash: 0x10d0fa0 ?FinishLoadedObject@hkbCharacterSkinInfo@@SAXPEAXH@Z
 #include "hkbCharacterSkinInfo_10d0fa0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbCharacterSkinInfo::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

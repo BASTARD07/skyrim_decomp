@@ -7,7 +7,7 @@
 // CI hash: 0xb50f60 ?FinishLoadedObject@hkpSpringDamperConstraintMotor@@SAXPEAXH@Z
 #include "hkpSpringDamperConstraintMotor_b50f60.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpSpringDamperConstraintMotor::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

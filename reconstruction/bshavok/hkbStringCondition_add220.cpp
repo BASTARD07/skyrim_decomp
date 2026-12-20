@@ -7,7 +7,7 @@
 // CI hash: 0xadd220 ?FinishLoadedObject@hkbStringCondition@@SAXPEAXH@Z
 #include "hkbStringCondition_add220.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbStringCondition::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

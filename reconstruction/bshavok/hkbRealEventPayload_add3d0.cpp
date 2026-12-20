@@ -7,7 +7,7 @@
 // CI hash: 0xadd3d0 ?FinishLoadedObject@hkbRealEventPayload@@SAXPEAXH@Z
 #include "hkbRealEventPayload_add3d0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbRealEventPayload::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

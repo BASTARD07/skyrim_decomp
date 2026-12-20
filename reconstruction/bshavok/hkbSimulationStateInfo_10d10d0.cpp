@@ -7,7 +7,7 @@
 // CI hash: 0x10d10d0 ?FinishLoadedObject@hkbSimulationStateInfo@@SAXPEAXH@Z
 #include "hkbSimulationStateInfo_10d10d0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbSimulationStateInfo::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

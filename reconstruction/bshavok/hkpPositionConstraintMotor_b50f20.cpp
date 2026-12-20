@@ -7,7 +7,7 @@
 // CI hash: 0xb50f20 ?FinishLoadedObject@hkpPositionConstraintMotor@@SAXPEAXH@Z
 #include "hkpPositionConstraintMotor_b50f20.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpPositionConstraintMotor::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

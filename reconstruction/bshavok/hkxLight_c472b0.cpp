@@ -7,7 +7,7 @@
 // CI hash: 0xc472b0 ?FinishLoadedObject@hkxLight@@SAXPEAXH@Z
 #include "hkxLight_c472b0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxLight::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

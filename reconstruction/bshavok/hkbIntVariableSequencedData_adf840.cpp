@@ -7,7 +7,7 @@
 // CI hash: 0xadf840 ?FinishLoadedObject@hkbIntVariableSequencedData@@SAXPEAXH@Z
 #include "hkbIntVariableSequencedData_adf840.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbIntVariableSequencedData::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

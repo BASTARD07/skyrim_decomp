@@ -7,7 +7,7 @@
 // CI hash: 0xadd460 ?FinishLoadedObject@hkbNamedEventPayload@@SAXPEAXH@Z
 #include "hkbNamedEventPayload_add460.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbNamedEventPayload::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

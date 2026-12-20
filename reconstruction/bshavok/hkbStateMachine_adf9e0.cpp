@@ -9,7 +9,7 @@
 // CI hash: 0xadfa10 ?FinishLoadedObject@EventPropertyArray@hkbStateMachine@@SAXPEAXH@Z
 #include "hkbStateMachine_adf9e0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbStateMachine::TransitionInfoArray::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;
@@ -17,7 +17,7 @@ void hkbStateMachine::TransitionInfoArray::FinishLoadedObject(void* a_object, st
     new (a_object) TransitionInfoArray(flag);
 }
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbStateMachine::EventPropertyArray::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

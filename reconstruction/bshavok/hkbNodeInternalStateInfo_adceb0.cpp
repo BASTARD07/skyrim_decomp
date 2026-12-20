@@ -7,7 +7,7 @@
 // CI hash: 0xadceb0 ?FinishLoadedObject@hkbNodeInternalStateInfo@@SAXPEAXH@Z
 #include "hkbNodeInternalStateInfo_adceb0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkbNodeInternalStateInfo::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

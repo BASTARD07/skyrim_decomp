@@ -7,7 +7,7 @@
 // CI hash: 0xb9b700 ?FinishLoadedObject@hkpSerializedAgentNnEntry@@SAXPEAXH@Z
 #include "hkpSerializedAgentNnEntry_b9b700.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpSerializedAgentNnEntry::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

@@ -7,7 +7,7 @@
 // CI hash: 0xc470a0 ?FinishLoadedObject@hkxSparselyAnimatedInt@@SAXPEAXH@Z
 #include "hkxSparselyAnimatedInt_c470a0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkxSparselyAnimatedInt::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;

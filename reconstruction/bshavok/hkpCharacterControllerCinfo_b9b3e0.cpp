@@ -7,7 +7,7 @@
 // CI hash: 0xb9b3e0 ?FinishLoadedObject@hkpCharacterControllerCinfo@@SAXPEAXH@Z
 #include "hkpCharacterControllerCinfo_b9b3e0.h"
 
-// Runs the loaded-object constructor on an object in place. A null object is left alone.
+// Runs the loaded-object constructor on an object in place.
 void hkpCharacterControllerCinfo::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
     hkFinishLoadedObjectFlag flag;
