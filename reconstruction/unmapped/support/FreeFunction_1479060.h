@@ -1,0 +1,17 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original; written from the pinned image listing. Stamped as a twin of matched 0x14261c0 (unmapped/support/FreeFunction_14261c0): source copied, names replaced by placeholders.
+// SPDX-License-Identifier: CC0-1.0
+// Function1479060: GUESS(low)
+#pragma once
+#include <cstddef>
+#include <cstdint>
+
+using AllocFn = void* (*)(std::size_t);
+
+using FreeFn = void (*)(void*);
+
+extern AllocFn gGlobalAllocFn;
+
+extern FreeFn gGlobalFreeFn;
+
+void Function1479060(void* block);
