@@ -1,10 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB layout).
+// Source exposure: mixed (community declarations).
 // Code origin: original reconstruction from the pinned image listing
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSLightingShader, BSLightingShader::Function15475d0: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// BSLightingShader: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// BSLightingShader::Function15475d0: GUESS(low)
 // unknown94, ShaderThing1C0, ShaderHolder33D40A0, g_shaderPtr20CFDB0, g_shaderPtr20CFDB8: GUESS(low); placeholder fields and globals for measured offsets
 // g_shaderDirtyFlags20CFC04, g_shaderHolder33D40A0, unk10, unk11, unk1C0, Function1579240: GUESS(low); names invented for the measured globals and trailing call
 #pragma once
