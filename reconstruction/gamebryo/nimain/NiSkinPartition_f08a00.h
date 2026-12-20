@@ -1,7 +1,8 @@
 // Source exposure: mixed (sibling decompilation; the pinned image listing).
-// Code origin: declaration from the matched callers' units; body adapted from the sibling decompilation named in the unit
 // SPDX-License-Identifier: CC0-1.0
-// NiSkinPartition: EXE_RTTI
+// Code origin: declaration as in the accepted unit NiSkinPartition_f08880; body adapted from the sibling decompilation named in the unit
+// NiSkinPartition: EXE_RTTI STANDIN; partial view, only the comparison is declared
+// NiSkinPartition::CompareBoneIndices: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); body adapted, name not taken from it
 // CompareBoneIndices, lhs, rhs, left, right: GUESS(low)
 #pragma once
 
@@ -10,6 +11,6 @@
 class NiSkinPartition
 {
 public:
-    // Orders two bone indices for the standard library's sort and search.
+    // Three-way comparison of two 16-bit bone indices.
     static int __cdecl CompareBoneIndices(const void* lhs, const void* rhs);
 };
