@@ -13,8 +13,8 @@
 class hkpRagdollConstraintData : public hkReferencedObject
 {
 public:
-    // noexcept: Havok is built without exceptions, so nothing is undone when it runs.
-    hkpRagdollConstraintData() noexcept;
+    // Called by Clone; not reconstructed here.
+    hkpRagdollConstraintData();
 
     hkpRagdollConstraintData* Clone() const;
 

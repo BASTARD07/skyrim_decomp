@@ -13,8 +13,8 @@
 class Partc45080
 {
 public:
-    // noexcept: Havok is built without exceptions, so nothing is undone when it runs.
-    Partc45080(hkFinishLoadedObjectFlag a_flag) noexcept;
+    // Called by the class below; not reconstructed here.
+    Partc45080(hkFinishLoadedObjectFlag a_flag);
 
     std::uint64_t unk00;  // 00
 };

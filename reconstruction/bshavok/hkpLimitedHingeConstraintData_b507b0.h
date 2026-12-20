@@ -19,8 +19,8 @@ public:
 
     static void FinishLoadedObject(void* a_object, std::int32_t a_finishing);
 
-    // noexcept: Havok is built without exceptions, so nothing is undone when it runs.
-    hkpLimitedHingeConstraintData() noexcept;
+    // Called by Clone; not reconstructed here.
+    hkpLimitedHingeConstraintData();
 
     hkpLimitedHingeConstraintData* Clone() const;
 

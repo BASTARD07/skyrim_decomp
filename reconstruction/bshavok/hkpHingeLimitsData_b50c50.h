@@ -4,7 +4,7 @@
 // hkpHingeLimitsData: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view straight on hkReferencedObject; hkpConstraintData between them and the members are left out
 // hkpHingeLimitsData::FinishLoadedObject: GUESS(low); named for what the body does
 // Clone, unk00, unk10, unkA4: GUESS(low); named for what the code does and by offset
-// Atoms, atoms: GUESS(medium); named as in the CrashLogger type of hkpRagdollConstraintData
+// Atoms, atoms: GUESS(medium) CRASHLOGGER_PDB(59818@2026.10.24); the names come from the type of hkpRagdollConstraintData there, their use for this class is a guess
 #pragma once
 
 #include <cstdint>
@@ -19,8 +19,8 @@ public:
 
     static void FinishLoadedObject(void* a_object, std::int32_t a_finishing);
 
-    // noexcept: Havok is built without exceptions, so nothing is undone when it runs.
-    hkpHingeLimitsData() noexcept;
+    // Called by Clone; not reconstructed here.
+    hkpHingeLimitsData();
 
     hkpHingeLimitsData* Clone() const;
 

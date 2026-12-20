@@ -10,6 +10,6 @@
 class BSDecomposeVectorModifier : public hkbNode
 {
 public:
-    // Used on an object that was loaded from a file; it leaves the loaded data as it is.
+    // Used on an object that was loaded from a file. It sets bits of userData and leaves the other loaded data as it is.
     BSDecomposeVectorModifier(hkFinishLoadedObjectFlag a_flag);
 };

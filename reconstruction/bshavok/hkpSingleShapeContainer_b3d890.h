@@ -15,6 +15,7 @@ class hkpShapeContainer
 public:
     // Used on an object that was loaded from a file; it leaves the loaded data as it is.
     hkpShapeContainer(hkFinishLoadedObjectFlag a_flag) { static_cast<void>(a_flag); }
+    // Stands for the virtual functions of the class, which are not reconstructed here.
     virtual ~hkpShapeContainer();
 };
 

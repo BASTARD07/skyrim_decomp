@@ -11,14 +11,14 @@
 
 ## What differed
 
-The function makes a new object of its class and copies one block of members over. The draft had extra code that gives the
-memory back when the constructor throws. Havok is built without exceptions, so the target has none.
+The function makes a new object of its class and copies one block of members over. With the usual Havok recipe the draft also
+had the clean-up for a constructor that throws. The target has none, because Havok is built without exception handling, and
+the project has a recipe for that.
 
 This is also the family note for 172 small Havok functions in `bshavok`:
 
-- 147 functions rebuild an object that was loaded from a file: they store the flag in a local, test the pointer and run the
-  constructor for loaded objects in place. Nothing in the body names the class. The table that the constructor stores does,
-  through the type information.
+- 147 functions rebuild an object that was loaded from a file: a placement `new` with the constructor for loaded objects.
+  Nothing in the body names the class. Its virtual table does, through the type information.
 - 18 of them construct one more member with the flag, in most cases a `hkStringPtr`.
 - Most of these classes derive from `hkReferencedObject` directly. Where the type information lists a class between them,
   its constructor for loaded objects adds no code, so a partial view straight on `hkReferencedObject` gives the same result.
@@ -29,12 +29,16 @@ This is also the family note for 172 small Havok functions in `bshavok`:
 
 ## Spellings tried that did not help
 
-- A constructor declared without `noexcept`: the cleanup code for an exception appears.
+- The recipe `msvc-19.00.23918-o2.json`: the clean-up for an exception appears.
+- `noexcept` on the constructor gives equal bytes with that recipe too, but nothing in the image speaks for it.
 
 ## Spelling that fixed it
 
+The recipe without exception handling, and the plain source:
+
 ```cpp
-hkpBallAndSocketConstraintData() noexcept;
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
+hkpBallAndSocketConstraintData();
 
 hkpBallAndSocketConstraintData* hkpBallAndSocketConstraintData::Clone() const
 {
