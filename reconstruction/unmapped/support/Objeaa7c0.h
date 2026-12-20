@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: Stamped as a twin of matched 0x120dc0 (unmapped/support/Obj120dc0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: Stamped as a twin of matched 0x120dc0 (unmapped/support/Obj120dc0): source copied, names replaced by placeholders.
 // Objeaa7c0, Objeaa7c0::Functioneaa7c0, Objeaa7c0::unk00, Objeaa7c0::unk08, Objeaa7c0::unk10: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
 #pragma once
 #include <cstdint>

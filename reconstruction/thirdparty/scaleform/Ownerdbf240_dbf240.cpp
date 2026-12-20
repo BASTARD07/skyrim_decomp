@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included GASObject.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original, from the pinned image listing; the same body as matched 0xd12890 (thirdparty/scaleform/GASObject), whose header supplies the types.
+// Code origin: Stamped as a twin of matched 0xd12890 (thirdparty/scaleform/GASObject): source copied, names replaced by placeholders.
 // 0xdbf240 Ownerdbf240::GASObjectInterface_04
 // CI hash: 0xdbf240 ?GASObjectInterface_04@Ownerdbf240@@UEAAXPEAVGASEnvironment@@AEBUGASString@@PEAVGASValue@@@Z
 // Adapted bodies: none

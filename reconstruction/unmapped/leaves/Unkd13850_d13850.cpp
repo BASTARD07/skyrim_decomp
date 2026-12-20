@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: Stamped as a twin of matched 0xcf6770 (unmapped/leaves/Unkcf6770_cf6770): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: Stamped as a twin of matched 0xcf6770 (unmapped/leaves/Unkcf6770_cf6770): source copied, names replaced by placeholders.
 // Adapted bodies: none
 // 0xd13850 Unkd13850::Functiond13850
 // CI hash: 0xd13850 ?Functiond13850@Unkd13850@@QEBA_NXZ

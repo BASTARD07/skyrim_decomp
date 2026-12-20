@@ -5,9 +5,10 @@
 #pragma once
 
 
-// Two pointers, empty by default.
+// Two pointers.
 struct Pairdd7ca0
 {
+    // Starts out empty.
     Pairdd7ca0() : unk00(nullptr), unk08(nullptr) {}
 
     void* unk00;  // 00

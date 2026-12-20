@@ -12,5 +12,5 @@ std::int32_t Ownere9c0d0::Slot08()
     if (unk10) {
         return unk10->Slot08();
     }
-    return 0x1001;
+    return kNothingHeld;
 }

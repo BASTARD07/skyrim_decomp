@@ -8,4 +8,6 @@
 #include "Owner456b10.h"
 
 // guess: a state that adds nothing to the one-child state it derives from; only the parent's cleanup is left to do.
-Owner456b10::~Owner456b10() {}
+Owner456b10::~Owner456b10()
+{
+}

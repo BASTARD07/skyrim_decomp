@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: Stamped as a twin of matched 0x12834f0 (unmapped/support/Obj12834f0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: Stamped as a twin of matched 0x12834f0 (unmapped/support/Obj12834f0): source copied, names replaced by placeholders.
 // Obj130dd90, Function130dd90, Sink130dd90, Unk01, sink, state, State130dd90, Unk00, a_state, unk00, unk10: GUESS(low) STANDIN; original owner is unknown
 #pragma once
 #include <cstdint>

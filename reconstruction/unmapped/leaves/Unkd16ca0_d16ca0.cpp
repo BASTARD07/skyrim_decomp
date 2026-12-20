@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: Stamped as a twin of matched 0xcf58d0 (unmapped/leaves/Unkcf58d0_cf58d0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: Stamped as a twin of matched 0xcf58d0 (unmapped/leaves/Unkcf58d0_cf58d0): source copied, names replaced by placeholders.
 // Adapted bodies: none
 // 0xd16ca0 Unkd16ca0::Functiond16ca0
 // CI hash: 0xd16ca0 ?Functiond16ca0@Unkd16ca0@@QEBAPEAXPEBUObjectd16ca0@@@Z

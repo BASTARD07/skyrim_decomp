@@ -7,4 +7,6 @@
 #include "Owner1050bb0_1050bb0.h"
 
 // Starts out empty.
-Owner1050bb0::Owner1050bb0() : unk00(0), unk08(nullptr) {}
+Owner1050bb0::Owner1050bb0() : unk00(0), unk08(nullptr)
+{
+}

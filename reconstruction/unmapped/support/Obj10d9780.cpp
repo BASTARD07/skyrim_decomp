@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: Stamped as a twin of matched 0xba4430 (unmapped/support/Objba4430): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: Stamped as a twin of matched 0xba4430 (unmapped/support/Objba4430): source copied, names replaced by placeholders.
 // Adapted bodies: none.
 // 0x10d9780 Obj10d9780::Function10d9780
 // CI hash: 0x10d9780 ?Function10d9780@Obj10d9780@@QEAAAEAV1@PEAUDataA10d9780@@PEAUDataB10d9780@@@Z

@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: Stamped as a twin of matched 0x3379b0 (unmapped/support/Obj3379b0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: Stamped as a twin of matched 0x3379b0 (unmapped/support/Obj3379b0): source copied, names replaced by placeholders.
 // Adapted bodies: none.
 // 0x3380a0 Obj3380a0::Function3380a0
 // CI hash: 0x3380a0 ?Function3380a0@Obj3380a0@@QEBA_NPEAX0PEAUDataC3380a0@@@Z

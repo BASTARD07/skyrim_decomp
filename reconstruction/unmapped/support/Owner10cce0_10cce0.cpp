@@ -7,4 +7,6 @@
 #include "Owner10cce0_10cce0.h"
 
 // Starts out empty.
-Owner10cce0::Owner10cce0() : unk00(nullptr), unk08(0) {}
+Owner10cce0::Owner10cce0() : unk00(nullptr), unk08(0)
+{
+}
