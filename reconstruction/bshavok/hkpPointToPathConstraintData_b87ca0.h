@@ -1,0 +1,31 @@
+// Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: Stamped as a twin of 0xb87b20 (bshavok/hkpBallAndSocketConstraintData_b50660): source copied, class and sizes replaced.
+// hkpPointToPathConstraintData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view straight on hkReferencedObject
+// Clone, unk00, unk10, unk30: GUESS(low); named for what the code does and by offset
+// Atoms, atoms: GUESS(medium); named as in the CrashLogger type of hkpRagdollConstraintData
+#pragma once
+
+#include <cstdint>
+
+#include "hkbNode.h"
+
+class hkpPointToPathConstraintData : public hkReferencedObject
+{
+public:
+    // noexcept: Havok is built without exceptions, so nothing is undone when it runs.
+    hkpPointToPathConstraintData() noexcept;
+
+    hkpPointToPathConstraintData* Clone() const;
+
+    // The part that Clone copies; its members are not declared.
+    struct Atoms
+    {
+        std::uint32_t unk00[6];  // 00
+    };
+
+    std::uint64_t unk10[1];   // 10
+    Atoms         atoms;      // 18
+    std::uint32_t unk30[36];  // 30
+};
+static_assert(sizeof(hkpPointToPathConstraintData) == 0xC0, "the size that Clone asks for");
