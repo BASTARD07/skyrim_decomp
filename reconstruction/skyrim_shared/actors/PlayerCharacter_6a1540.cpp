@@ -1,0 +1,29 @@
+// Source exposure: mixed (community headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x6a1540 PlayerCharacter::Function6a1540
+// Adapted bodies: none
+#include "PlayerCharacter_6a1540.h"
+
+// Updates the actor and passes the controller a local four-float value built from the angle.
+void PlayerCharacter::Function6a1540()
+{
+    Function2f0c30(this);
+    if (currentProcess == nullptr) {
+        return;
+    }
+    Controller6a1540* controller = currentProcess->Function722110();
+    if (controller == nullptr) {
+        return;
+    }
+    Local6a1540 local;
+    __m128 angle = _mm_set_ss(field50 * -0.5f);  // Match single scalar conversion
+    __m128 rotation = Function15a8050(_mm_cvtss_f32(angle));  // Match scalar argument extraction
+    __m128 high = _mm_shuffle_ps(rotation, rotation, 1);  // Match shuffled vector lane
+    local.x = 0.0f;
+    local.y = 0.0f;
+    local.z = rotation.m128_f32[0];
+    local.w = high.m128_f32[0];
+    Function1066290(controller, &local);
+}
