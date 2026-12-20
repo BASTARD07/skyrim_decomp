@@ -8,7 +8,7 @@
 // Non-polymorphic part that follows the table pointer (offsets are relative to this part).
 struct ArrayBlockadd730
 {
-    // Sets the array header to its empty, non-owning state and clears the flag byte.
+    // Sets the array header to its empty state, with only the top bit of the capacity word set, and clears the flag byte.
     ArrayBlockadd730()
     {
         capacityAndFlags = 0x80000000;

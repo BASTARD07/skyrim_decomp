@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xa6c980 (unmapped/support/Ownera6c980_a6c980): source copied, the class names and the type of the second captured object replaced.
 // 0xa6c9e0 Ownera6c9e0::Functiona6c9e0

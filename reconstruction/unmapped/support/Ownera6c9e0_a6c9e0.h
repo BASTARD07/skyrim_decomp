@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xa6c980 (unmapped/support/Ownera6c980_a6c980): source copied, the class names and the type of the second captured object replaced.
 // Ownera6c9e0, Ownera6c9e0::Unk_00, Ownera6c9e0::Functiona6c9e0, Ownera6c9e0::unk08, Functora6c9e0, Functora6c9e0::unk00, Functora6c9e0::unk08, a_where: GUESS(low) STANDIN; the class stands for a stored callable wrapper whose type information names it, only what the function uses is declared

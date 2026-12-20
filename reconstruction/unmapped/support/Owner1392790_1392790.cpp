@@ -6,8 +6,6 @@
 // Adapted bodies: none.
 #include "Owner1392790_1392790.h"
 
-// Emission helper, not compared: defined so that the compiler emits the vftable and, beside it, the deleting destructor (0x1392790),
+// Makes the compiler emit the vftable and, beside it, the deleting destructor (0x1392790),
 // which drops the weak pointer and frees the object.
-Owner1392790::Owner1392790()
-{
-}
+Owner1392790::Owner1392790() {}  // emission helper, not compared

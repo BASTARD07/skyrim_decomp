@@ -19,7 +19,8 @@ public:
     // Drops one count and deletes the object when none is left.
     void Release()
     {
-        // volatile: other threads hold counts too, so the count drops atomically.
+        // volatile: the interlocked intrinsic takes a pointer to volatile long, and the function
+        // drops the count with a locked instruction.
         if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)) == 0) {
             delete this;
         }

@@ -9,7 +9,7 @@
 class Ownerfd6f10
 {
 public:
-    // Fills both words with the pattern that marks unset memory.
+    // Fills both words with the same filler constant.
     Ownerfd6f10();
 
     std::uint64_t unk00;  // 00

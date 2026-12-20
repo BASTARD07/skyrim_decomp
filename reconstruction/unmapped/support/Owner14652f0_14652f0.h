@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
-// Owner14652f0, Copy14652f0, Holder14652f0, Guard14652f0, Unk_00, Unk_01, Function14652f0, Function145d000, unk08, object, function: GUESS(low) STANDIN; classes unknown, only what the function uses is declared; Function145d000 is declared only
+// Owner14652f0, Copy14652f0, Holder14652f0, Guard14652f0, Unk_00, Unk_01, Function14652f0, Function145d000, unk08, object, function: GUESS(low) STANDIN; classes unknown, only what the function uses is declared; Function145d000 is declared here and defined elsewhere
 // Function145cf70, Target3356370: GUESS(low) STANDIN; declared in the included headers
 // acquire, g_allocator3356368: GUESS(low) STANDIN; declared in the included header
 #pragma once

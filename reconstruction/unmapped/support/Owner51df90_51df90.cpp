@@ -6,10 +6,10 @@
 // Adapted bodies: none.
 #include "Owner51df90_51df90.h"
 
-// The pattern that marks unset memory.
+// Every byte is 0xCD; guess: a marker for memory that is not yet set.
 constexpr std::uint64_t kFiller51df90 = 0xCDCDCDCDCDCDCDCD;
 
-// Fills both words with the pattern.
+// Fills both words with the filler.
 Owner51df90::Owner51df90() : unk00(kFiller51df90), unk08(kFiller51df90)
 {
 }

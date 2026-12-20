@@ -9,7 +9,7 @@
 class Owner42a1d0
 {
 public:
-    // Fills both words with the pattern that marks unset memory.
+    // Fills both words with the same filler constant.
     Owner42a1d0();
 
     std::uint64_t unk00;  // 00

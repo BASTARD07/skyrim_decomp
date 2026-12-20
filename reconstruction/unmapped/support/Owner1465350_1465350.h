@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x14652f0 (unmapped/support/Owner14652f0_14652f0): source copied, the class names and the function that the guard calls replaced.
-// Owner1465350, Copy1465350, Holder1465350, Guard1465350, Unk_00, Unk_01, Function1465350, Function145d000, unk08, object, function: GUESS(low) STANDIN; classes unknown, only what the function uses is declared; Function145d000 is declared only
+// Owner1465350, Copy1465350, Holder1465350, Guard1465350, Unk_00, Unk_01, Function1465350, Function145d000, unk08, object, function: GUESS(low) STANDIN; classes unknown, only what the function uses is declared; Function145d000 is declared here and defined elsewhere
 // Function145cfa0, Target3356370: GUESS(low) STANDIN; declared in the included headers
 // acquire, g_allocator3356368: GUESS(low) STANDIN; declared in the included header
 #pragma once

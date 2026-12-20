@@ -6,7 +6,8 @@
 
 #include <cstdint>
 
-// A place in the array; a class of its own, because the caller passes the memory for it.
+// A place in the array. The function writes it into memory that the caller passes and returns that address,
+// which shows a class type: a bare pointer would come back in a register.
 struct Iterator427110
 {
     explicit Iterator427110(void* a_at) : at(a_at) {}

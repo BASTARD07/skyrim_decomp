@@ -6,10 +6,10 @@
 // Adapted bodies: none.
 #include "Owner42a1b0_42a1b0.h"
 
-// The pattern that marks unset memory.
+// Every byte is 0xCD; guess: a marker for memory that is not yet set.
 constexpr std::uint64_t kFiller42a1b0 = 0xCDCDCDCDCDCDCDCD;
 
-// Fills both words with the pattern.
+// Fills both words with the filler.
 Owner42a1b0::Owner42a1b0() : unk00(kFiller42a1b0), unk08(kFiller42a1b0)
 {
 }
