@@ -3406,9 +3406,161 @@ class Bot:
         if problems:
             raise ClaimHold(claim_first_hold_text(problems))
 
-    def check_self_review(self, pr, state):
+    @staticmethod
+    def _cat_file_batch(run, specs):
+        """Read git blob objects in one `git cat-file --batch` call; None on error, missing entries mapped to None."""
+        if not specs:
+            return {}
+        payload = ('\n'.join(specs) + '\n').encode('utf-8')
+        res = run(['git', 'cat-file', '--batch'], input=payload, check=False)
+        if res.returncode != 0:
+            return None
+        data = res.stdout
+        pos = 0
+        out = {}
+        for spec in specs:
+            nl = data.find(b'\n', pos)
+            if nl < 0:
+                return None
+            header = data[pos:nl]
+            pos = nl + 1
+            if header.endswith(b' missing'):
+                out[spec] = None
+                continue
+            parts = header.split()
+            if len(parts) != 3 or parts[1] != b'blob':
+                return None
+            try:
+                size = int(parts[2])
+            except ValueError:
+                return None
+            end = pos + size
+            if end + 1 > len(data) or data[end:end + 1] != b'\n':
+                return None
+            out[spec] = data[pos:end]
+            pos = end + 1
+        return out
+
+    def is_comment_only_pr(self, pr, files=None):
+        """True when a PR only edits comments in existing reconstruction/ .h/.cpp files with unchanged claims.
+
+        Matches #3237: every changed file satisfies digest_v2.same_code(base, head, name), every changed unit
+        claims the same RVAs at head as at the merge base (rva_headers.claimed_rvas), no file is added or
+        deleted, and nothing outside reconstruction/ is touched. Uses `git diff --raw --no-renames -z` against a
+        freshly fetched `origin/main` as the authoritative file list and reads blobs in one `git cat-file --batch`.
+        Only the author's self-review is skipped; the bot still compares every function on its host, re-records
+        stale records, and makes its one review.
+        """
+        from digest_v2 import same_code
+        number, head = pr['number'], pr['headRefOid']
+        if files is not None:
+            if not files:
+                return False
+            for item in files:
+                name = item.get('filename', '')
+                if (item.get('status') != 'modified' or item.get('previous_filename')
+                        or '..' in Path(name).parts or not name.startswith(SCOPE_PREFIX)
+                        or not name.endswith(self_review.UNIT_SUFFIXES)):
+                    return False
+        with self.root_lock:
+            self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False)
+            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
+                if self.run(['git', 'fetch', '--quiet', 'origin', head], check=False).returncode:
+                    return False
+            merged = self.run(['git', 'merge-base', 'origin/main', head], check=False)
+            base = merged.stdout.decode().strip() if merged.returncode == 0 else ''
+            if not base:
+                return False
+            diff = self.run(['git', 'diff', '--raw', '--no-renames', '-z', base, head], check=False)
+            if diff.returncode != 0 or not diff.stdout:
+                return False
+            tokens = diff.stdout.split(b'\0')
+            if tokens and tokens[-1] == b'':
+                tokens.pop()
+            if not tokens or len(tokens) % 2 != 0:
+                return False
+            entries = []
+            modified = {}
+            for i in range(0, len(tokens), 2):
+                meta = tokens[i].decode('utf-8', 'strict')
+                path = tokens[i + 1].decode('utf-8', 'strict')
+                if not meta.startswith(':'):
+                    return False
+                parts = meta[1:].split()
+                if len(parts) != 5:
+                    return False
+                old_mode, new_mode, old_sha, new_sha, status = parts
+                if (status != 'M' or old_mode not in ('100644', '100755')
+                        or new_mode not in ('100644', '100755') or '..' in Path(path).parts
+                        or not path.startswith(SCOPE_PREFIX) or not path.endswith(self_review.UNIT_SUFFIXES)):
+                    return False
+                entries.append((path, old_sha, new_sha))
+                modified[path] = (old_sha, new_sha)
+            stems = sorted({path.rsplit('.', 1)[0] for path, _, _ in entries})
+            specs = []
+            seen_specs = set()
+
+            def add_spec(spec):
+                if spec not in seen_specs:
+                    seen_specs.add(spec)
+                    specs.append(spec)
+
+            for _, old_sha, new_sha in entries:
+                add_spec(old_sha)
+                add_spec(new_sha)
+            for stem in stems:
+                for suffix in self_review.UNIT_SUFFIXES:
+                    companion = f'{stem}{suffix}'
+                    if companion not in modified:
+                        add_spec(f'{base}:{companion}')
+            blobs = self._cat_file_batch(self.run, specs)
+        if blobs is None:
+            return False
+        for path, old_sha, new_sha in entries:
+            old_bytes = blobs.get(old_sha)
+            new_bytes = blobs.get(new_sha)
+            if old_bytes is None or new_bytes is None:
+                return False
+            try:
+                old_bytes.decode('utf-8', 'strict')
+                new_bytes.decode('utf-8', 'strict')
+            except UnicodeDecodeError:
+                return False
+            if not same_code(old_bytes, new_bytes, path):
+                return False
+        for stem in stems:
+            before = []
+            after = []
+            for suffix in self_review.UNIT_SUFFIXES:
+                companion = f'{stem}{suffix}'
+                if companion in modified:
+                    old_sha, new_sha = modified[companion]
+                    before.append(blobs[old_sha].decode('utf-8', 'strict'))
+                    after.append(blobs[new_sha].decode('utf-8', 'strict'))
+                else:
+                    raw = blobs.get(f'{base}:{companion}')
+                    if raw is not None:
+                        try:
+                            text = raw.decode('utf-8', 'strict')
+                        except UnicodeDecodeError:
+                            return False
+                        before.append(text)
+                        after.append(text)
+            if rva_headers.claimed_rvas(before) != rva_headers.claimed_rvas(after):
+                return False
+        return True
+
+    def check_self_review(self, pr, state, files=None):
         self.check_claim_first(pr, state)
         if self.config['require_self_review']:
+            cached = state.get('comment_only_pr')
+            if cached is None:
+                eff_files = state.get('scope') if files is None else files
+                cached = self.is_comment_only_pr(pr, files=eff_files)
+                if cached:
+                    state.set('comment_only_pr', True)
+            if cached:
+                return
             verdict, review, notice = self.self_review_view(pr)
             if state.get('self_review_notice') != notice:
                 state.set('self_review_notice', notice)
@@ -5485,7 +5637,7 @@ class Bot:
         files = state.once('scope', lambda: self.changed_files(number))
         if any((f.get(field) or '').startswith(SCOPE_PREFIX)
                for f in files for field in ('filename', 'previous_filename')):
-            self.check_self_review(pr, state)
+            self.check_self_review(pr, state, files=files)
         if mapping_lane(files):
             return self.process_mapping(pr, state, files, started)
         if notes_lane(files):
@@ -7983,6 +8135,17 @@ def recheck_self_review(slots, gh, pr):
             gh.succeeded()
             print(f'{stamp()} pr {pr["number"]}: prior claim valid; queued for review', flush=True)
             return
+        if slot.config['require_self_review']:
+            cached = state.get('comment_only_pr')
+            if cached is None:
+                cached = slot.is_comment_only_pr(pr, files=state.get('scope'))
+                if cached:
+                    state.set('comment_only_pr', True)
+            if cached:
+                state.drop('summary')
+                gh.succeeded()
+                print(f'{stamp()} pr {pr["number"]}: comment-only PR; self-review skipped, queued for review', flush=True)
+                return
         verdict, _, notice = slot.self_review_view(pr)
         if verdict == 'ready':
             state.drop('summary')
