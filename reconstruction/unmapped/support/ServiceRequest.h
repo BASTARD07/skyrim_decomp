@@ -39,11 +39,13 @@ public:
         }
     }
 
+    // Returns how many characters the block has room for.
     std::size_t Size() const
     {
         return static_cast<std::size_t>(capacityEnd - begin);
     }
 
+    // Empties the block without giving it back.
     void Clear()
     {
         end = begin;
@@ -70,6 +72,7 @@ public:
 
     void Append(const Char* a_text, std::size_t a_count);
 
+    // Returns the text: from the heap block when there is one, from inside the object otherwise.
     const Char* Get() const
     {
         return heap.Size() > 0 ? heap.begin : inlineText;
@@ -85,6 +88,7 @@ template <std::size_t Room>
 class FixedText
 {
 public:
+    // Empties the text, then passes a_text on. guess: the called function stores a copy of it here.
     void Set(const char* a_text)
     {
         length = 0;
@@ -110,10 +114,10 @@ public:
 };
 static_assert(sizeof(RequestBody) == 0x1070, "RequestBody size");
 
-// The name of the header that names the sending program.
+// guess: the name of the header that tells which program sends the request.
 extern const wchar_t gText1af2148[];
 
-// Returns the value of that header.
+// guess: returns the value of that header.
 HeaderValue MakeAgentText();
 
 // The part that every request has. Only the functions and members that the requests use are named.
@@ -215,7 +219,7 @@ public:
         unk23038 = a_value;
     }
 
-    // Adds the header that names the sending program.
+    // Adds one header to the request. guess: it tells which program sends the request.
     void AddAgentHeader()
     {
         AddHeader(HeaderName(gText1af2148), MakeAgentText());

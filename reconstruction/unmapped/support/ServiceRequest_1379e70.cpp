@@ -24,5 +24,15 @@
 // CI hash: 0x137a160 ?SetUnk23038@?$ServiceRequest@UResponse1379e70@@@@UEAAX_K@Z
 #include "ServiceRequest_1379e70.h"
 
-// The functions are written in ServiceRequest.h.
-template class ServiceRequest<Response1379e70>;
+// The functions are written in ServiceRequest.h. They are instantiated one by one, because the AddAgentHeader of this
+// class is not reconstructed here.
+template std::uint64_t ServiceRequest<Response1379e70>::GetUnk23038() const;
+template const char* ServiceRequest<Response1379e70>::GetResponseText() const;
+template void ServiceRequest<Response1379e70>::SetResponseText(const char* a_text);
+template std::int64_t ServiceRequest<Response1379e70>::GetResponseUnk78() const;
+template void ServiceRequest<Response1379e70>::SetResponseUnk78(std::int64_t a_value);
+template const char* ServiceRequest<Response1379e70>::GetBody() const;
+template std::size_t ServiceRequest<Response1379e70>::GetBodyLength() const;
+template const char* ServiceRequest<Response1379e70>::GetBody2() const;
+template std::size_t ServiceRequest<Response1379e70>::GetBodyLength2() const;
+template void ServiceRequest<Response1379e70>::SetUnk23038(std::uint64_t a_value);

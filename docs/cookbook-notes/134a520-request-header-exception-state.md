@@ -21,8 +21,11 @@ This is also the family note for the 62 request classes around it, 657 functions
 - 59 classes have the same members in the same order. Their response types differ only in the offset of one text. One class
   template in `ServiceRequest.h` holds every body, and a unit only declares its response type and instantiates the
   template.
-- The function that adds the header stands right before the function of the class's first slot. That assigns 55 of the 58
-  functions of this kind to a class. The other three stand next to no class of this layout and stay on placeholder owners.
+- The function that adds the header has no virtual slot, so no table names its class. The callers do: each of them builds
+  requests of one class only. For 55 of the 58 functions of this kind it is the class whose first slot's function stands
+  right after it. The other three stand elsewhere, and only the callers show where they belong.
+- One class has no such function. Its unit instantiates the members one by one, because instantiating the whole class would
+  also generate the one that has no address.
 - Two classes send a heap block instead of a text and have a template of their own.
 
 ## Spellings tried that did not help
@@ -41,7 +44,7 @@ template <class Char, std::size_t Room>
 class InlineText
 {
 public:
-    InlineText(const Char* a_text);  // stores the length and the first character, then calls heap.Clear()
+    InlineText(const Char* a_text);  // empties the text (length, first character, heap.Clear()), then appends a_text
 
     HeapBlock<Char> heap;  // gives its block back in its own destructor
     std::size_t     length;

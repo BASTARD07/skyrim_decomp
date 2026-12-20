@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Adapted bodies: none.
 // 0x1328b00 ServiceRequest<Response1328b00>::GetResponseText
 // 0x1328b20 ServiceRequest<Response1328b00>::GetBody
@@ -12,6 +13,7 @@
 // 0x132ae00 ServiceRequest<Response1328b00>::SetResponseText
 // 0x132ae80 ServiceRequest<Response1328b00>::SetResponseUnk78
 // 0x132ae90 ServiceRequest<Response1328b00>::SetUnk23038
+// 0x1381ab0 ServiceRequest<Response1328b00>::AddAgentHeader
 // CI hash: 0x1328b00 ?GetResponseText@?$ServiceRequest@UResponse1328b00@@@@UEBAPEBDXZ
 // CI hash: 0x1328b20 ?GetBody@?$ServiceRequest@UResponse1328b00@@@@UEBAPEBDXZ
 // CI hash: 0x1328b40 ?GetBodyLength@?$ServiceRequest@UResponse1328b00@@@@UEBA_KXZ
@@ -22,6 +24,7 @@
 // CI hash: 0x132ae00 ?SetResponseText@?$ServiceRequest@UResponse1328b00@@@@UEAAXPEBD@Z
 // CI hash: 0x132ae80 ?SetResponseUnk78@?$ServiceRequest@UResponse1328b00@@@@UEAAX_J@Z
 // CI hash: 0x132ae90 ?SetUnk23038@?$ServiceRequest@UResponse1328b00@@@@UEAAX_K@Z
+// CI hash: 0x1381ab0 ?AddAgentHeader@?$ServiceRequest@UResponse1328b00@@@@QEAAXXZ
 #include "ServiceRequest_1328b00.h"
 
 // The functions are written in ServiceRequest.h.
