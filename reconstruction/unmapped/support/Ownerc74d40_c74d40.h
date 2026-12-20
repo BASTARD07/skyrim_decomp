@@ -4,7 +4,8 @@
 // Ownerc74d40, Ownerc74d40::Functionc74d40, Ownerc74d40::slots, Ownerc74d40::unk10, Ownerc74d40::unk18, Ownerc74d40::freeHead: GUESS(low) STANDIN; the owner class is not identified, only the slot array and the free-list head are used
 // Slotc74d40, Slotc74d40::unk00, Slotc74d40::next: GUESS(low) STANDIN; one eight-byte slot whose second word links the free list
 // _capacityAndFlags, _data, _size, hkArray, hkContainerHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
-// size: GUESS(low); declared in the included header
+// getAllocator: GUESS(low); declared in the included header
+// kCapacityMask: GUESS(low); the low 30 bits of the capacity word hold the capacity, the bits above them flags
 // hkArrayUtil, hkArrayUtil::_reserveMore: SYMBOLS(tesv-2013-map); declared in the included header
 #pragma once
 

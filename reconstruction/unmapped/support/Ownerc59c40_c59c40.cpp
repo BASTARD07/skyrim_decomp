@@ -10,6 +10,9 @@
 #include "../../bshavok/hkArrayUtil.h"
 #include "../../bshavok/hkContainerHeapAllocator.h"
 
+// The low 30 bits of the capacity word hold the capacity; the bits above them hold flags.
+constexpr std::int32_t kCapacityMask = 0x3FFFFFFF;
+
 // Hands out the index of a free slot: the head of the free list when there is one, otherwise a new slot at the end of the array, which is grown first when full.
 std::int32_t Ownerc59c40::Functionc59c40()
 {
@@ -20,7 +23,7 @@ std::int32_t Ownerc59c40::Functionc59c40()
         return index;
     }
     const std::int32_t size = slots._size;
-    if (size == (slots._capacityAndFlags & 0x3FFFFFFF))
+    if (size == (slots._capacityAndFlags & kCapacityMask))
     {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator::getAllocator(), &slots, sizeof(Slotc59c40));
     }
