@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xd111a0 (thirdparty/scaleform/GASObjectCtorFunction_d111a0): source copied, the class name, the function that makes the objects and the table replaced.
 // 0xdae8b0 GASPointCtorFunction::GASPointCtorFunction
-// CI hash: 0xdae8b0 ??0GASObjectCtorFunction@@QEAA@PEAVGASStringContext@@@Z
+// CI hash: 0xdae8b0 ??0GASPointCtorFunction@@QEAA@PEAVGASStringContext@@@Z
 // Adapted bodies: none.
 #include "GASPointCtorFunction_dae8b0.h"
 

@@ -17,7 +17,7 @@ struct Big12caa60
 
     std::uint64_t unk00[66];  // 00
 };
-static_assert(sizeof(Big12caa60) == 0x210, "Big12caa60 size");
+static_assert(sizeof(Big12caa60) == 528, "Big12caa60 size");
 
 // The tail of the argument block, handed on by value.
 struct Rest12caa60
@@ -28,7 +28,7 @@ struct Rest12caa60
     Big12caa60 second;     // 218
     std::uint64_t unk428;  // 428
 };
-static_assert(sizeof(Rest12caa60) == 0x430, "Rest12caa60 size");
+static_assert(sizeof(Rest12caa60) == 1072, "Rest12caa60 size");
 
 // The argument block the stored callable receives.
 struct Params12caa60
@@ -46,7 +46,7 @@ struct Params12caa60
     const void* unk10;      // 10
     Rest12caa60 rest;       // 18
 };
-static_assert(sizeof(Params12caa60) == 0x448, "Params12caa60 size");
+static_assert(sizeof(Params12caa60) == 1096, "Params12caa60 size");
 
 class Owner12caa60
 {

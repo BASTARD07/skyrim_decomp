@@ -3,7 +3,8 @@
 // Code origin: Stamped as a twin of 0x6627b0 (unmapped/support/Owner6627b0_6627b0): source copied, the class names replaced.
 // Ownercd3060, Ownercd3060::Functioncd3060, Ownercd3060::head: GUESS(low) STANDIN; the owner class is not identified, only the pointer to the ring's head node is used
 // Nodecd3060, Nodecd3060::next, Nodecd3060::prev: GUESS(low) STANDIN; one node of a ring whose head node is a node like the others
-// MemoryManager, g_memoryManager, g_memoryManagerState, MemoryManagerReady, EnsureInit, Free: declared in the included header
+// g_memoryManager, g_memoryManagerState, MemoryManagerReady, EnsureInit, Free: GUESS(low); declared in the included header
+// MemoryManager: declared in the included header, which labels it and carries the MIT licence; nothing is copied from it here, so this unit stays CC0
 #pragma once
 
 #include "../../bsscript/BSTScatterTableBase_9bb380.h"

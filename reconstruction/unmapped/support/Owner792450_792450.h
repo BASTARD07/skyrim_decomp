@@ -1,7 +1,7 @@
 // Source exposure: mixed (through ActorMover_78fca0.h: CommonLibSSE-NG declarations, the image's run-time type information, the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction written from the pinned image listing; the type ActorMover is declared after CommonLibSSE-NG in the included header.
-// ActorMover: declared in the included header; see the labels there
+// ActorMover: EXE_RTTI; declared in the included header
 // Owner792450, Function792450, RefObject792450, SharedRef792450, AddReference, Release, references, ptr: GUESS(low); a stand-in view of ActorMover, only what the code uses is declared; the pointed-to type of the argument is a guess
 #pragma once
 #include <intrin.h>

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xd111a0 (thirdparty/scaleform/GASObjectCtorFunction_d111a0): source copied, the class name, the function that makes the objects and the table replaced.
 // 0xdac330 GASBitmapDataCtorFunction::GASBitmapDataCtorFunction
-// CI hash: 0xdac330 ??0GASObjectCtorFunction@@QEAA@PEAVGASStringContext@@@Z
+// CI hash: 0xdac330 ??0GASBitmapDataCtorFunction@@QEAA@PEAVGASStringContext@@@Z
 // Adapted bodies: none.
 #include "GASBitmapDataCtorFunction_dac330.h"
 

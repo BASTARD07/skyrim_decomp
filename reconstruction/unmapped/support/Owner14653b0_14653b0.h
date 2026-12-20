@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x14652f0 (unmapped/support/Owner14652f0_14652f0): source copied, the class names and the function that the guard calls replaced.
 // Owner14653b0, Copy14653b0, Holder14653b0, Guard14653b0, Unk_00, Unk_01, Function14653b0, Function145d000, unk08, object, function: GUESS(low) STANDIN; classes unknown, only what the function uses is declared; Function145d000 is declared only
+// Function145cfd0, Target3356370: GUESS(low) STANDIN; declared in the included headers
 #pragma once
 
 #include <cstdint>
@@ -26,7 +27,8 @@ struct Holder14653b0
     void (*function)(Target3356370* a_arg);  // 08
 };
 
-// Scope guard without data; leaving its scope calls the shared function with null.
+// Scope guard without data; leaving its scope, also when an exception passes, calls the shared function with null. The
+// function has exception data for this cleanup, so the call belongs to a local's destructor and not to the body.
 struct Guard14653b0
 {
     // Calls the shared function with null.

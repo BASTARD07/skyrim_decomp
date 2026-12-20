@@ -8,7 +8,7 @@
 // Adapted bodies: none.
 #include "Owner1390830_1390830.h"
 
-// Not compared: defined so that the compiler writes the table and, beside it, the two destructors. Both only clean up
+// Not compared: defined so that the compiler emits the vftable and, beside it, the two destructors. Both only clean up
 // the owned object.
 Owner1390830::Owner1390830()
 {

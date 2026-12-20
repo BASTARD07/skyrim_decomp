@@ -6,7 +6,8 @@
 // Adapted bodies: none.
 #include "Owner128c100_128c100.h"
 
-// Unless told to stay quiet, or channel 3 is already handled, passes the warning text to each of two reporting functions when its own condition holds.
+// Unless a_quiet is set or Check1258690(3) holds, passes 3, a fixed text and the given text to each of two functions,
+// to each only when its own condition holds.
 void Owner128c100::Function128c100(bool a_quiet, const char* a_text)
 {
     if (!a_quiet && !Check1258690(3)) {

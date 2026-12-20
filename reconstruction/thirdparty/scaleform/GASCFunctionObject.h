@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // GASCFunctionObject: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view, its constructor is called but not reconstructed here

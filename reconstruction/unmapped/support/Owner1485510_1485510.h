@@ -8,7 +8,9 @@
 #include <cstdint>
 #include "Nested1460320.h"
 
-// The part of the request that is kept on a 16-byte boundary.
+// The part of the request that starts on a 16-byte boundary. Its members are copied one by one, because the nested part
+// has a copy constructor of its own, and the copy leaves out the eight bytes in front of the part, so they are padding;
+// what in the part needs that alignment is not known here.
 struct alignas(16) Inner1485510
 {
     std::uint64_t unk00;   // 00

@@ -19,7 +19,7 @@ public:
     // Drops one count and deletes the object when none is left.
     void Release()
     {
-        // Other threads hold counts too, so the count drops atomically.
+        // volatile: other threads hold counts too, so the count drops atomically.
         if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)) == 0) {
             delete this;
         }

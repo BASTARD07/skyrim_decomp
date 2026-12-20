@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Ownerc59c40, Ownerc59c40::Functionc59c40, Ownerc59c40::slots, Ownerc59c40::unk10, Ownerc59c40::unk18, Ownerc59c40::freeHead: GUESS(low) STANDIN; the owner class is not identified, only the slot array and the free-list head are used
 // Slotc59c40, Slotc59c40::unk00, Slotc59c40::next: GUESS(low) STANDIN; one eight-byte slot whose second word links the free list
-// hkArray, _data, _size, _capacityAndFlags: declared in the included header
+// hkArray, _data, _size, _capacityAndFlags: declared in the included header, which labels them and carries the MIT licence; nothing is copied from it here, so this unit stays CC0
 #pragma once
 
 #include <cstdint>

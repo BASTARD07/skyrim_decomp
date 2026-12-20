@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xd111a0 (thirdparty/scaleform/GASObjectCtorFunction_d111a0): source copied, the class name, the function that makes the objects and the table replaced.
 // 0xd8c6b0 GASTextFieldCtorFunction::GASTextFieldCtorFunction
-// CI hash: 0xd8c6b0 ??0GASObjectCtorFunction@@QEAA@PEAVGASStringContext@@@Z
+// CI hash: 0xd8c6b0 ??0GASTextFieldCtorFunction@@QEAA@PEAVGASStringContext@@@Z
 // Adapted bodies: none.
 #include "GASTextFieldCtorFunction_d8c6b0.h"
 

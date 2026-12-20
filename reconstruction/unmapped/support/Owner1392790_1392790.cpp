@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Owner1392790_1392790.h"
 
-// Not compared: defined so that the compiler writes the table and, beside it, the deleting destructor (0x1392790),
+// Not compared: defined so that the compiler emits the vftable and, beside it, the deleting destructor (0x1392790),
 // which drops the weak pointer and frees the object.
 Owner1392790::Owner1392790()
 {

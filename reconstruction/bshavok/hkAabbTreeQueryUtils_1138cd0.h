@@ -3,7 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // hkAabbTreeQueryUtils, hkAabbTreeData, hkAabbTreeData::hkAabbTreeAabb16, hkAabbTreeData::hkAabbTreeAabb, Collector, AllHitsCollector, AllHitsNodeCollector, TreeTreeCollector, TreeTreeNodePairCollector: EXE_RTTI; the names of the tables that the code stores, and of their bases
 // ProcessLeaf, ProcessPair, HitArray, NodePair, hits, pairs, data, size, capacityAndFlags, storage, first, second, kHitCapacity, a_leaf, a_first, a_second, a_where: GUESS(low) STANDIN; named for what the code does; only what it uses is declared
-// hkArray, hkArrayUtil::_reserveMore, hkContainerHeapAllocator: declared in the included headers; see the labels there
+// hkArray, hkArrayUtil::_reserveMore, hkContainerHeapAllocator: declared in the included headers, which label them and carry the MIT licence; nothing is copied from them here, so this unit stays CC0
 #pragma once
 
 #include <cstddef>
