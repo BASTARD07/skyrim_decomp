@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7f0690",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Original Actor_7f0690 draft under o2-fpfast.json (389 vs 396 B, 133/396 aligned bytes)",
+        "Hoisted defender actor-value owner local and shared null weapon pointer across bash and weapon stagger calls (384 to 396 B)",
+        "Replaced bitfield flag test with shift-based helper returning bool or byte and tested inline clamp helper versus std::fmaxf and conditional branch",
+        "Swapped minimum-stagger comparison operand order and moved attacker owner ternary before the bash check (386 to 409 B, best 144/396 aligned bytes)"
+      ],
+      "still_differs": "Candidate picks a different pair of callee-saved general and floating-point registers, swaps the frame prologue save order, and folds the top-bit flag check into a signed comparison rather than a shift-and-test sequence",
+      "suspected_cause": "MSVC 19.16 register allocation and floating-point comparison selection under fast-math interact with the lifetime of the shared null weapon local and the defender owner subobject pointer",
+      "best_similarity": 36.36,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-carbon-high",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

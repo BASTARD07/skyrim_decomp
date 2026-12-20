@@ -8,7 +8,7 @@
 // Computes the actor's current actor value from base value plus modifiers, using the AI process cache when enabled.
 float Actor_6c4cb0::GetActorValue(std::int32_t a_av)
 {
-    bool cacheable = TestBit(g_actorValueList->actorValues[a_av]->flags, 18) && currentProcess && currentProcess->cachedValues;
+    bool cacheable = TestBit_6c4cb0(g_actorValueList->actorValues[a_av]->flags, 18) && currentProcess && currentProcess->cachedValues;
     float result = 0.0f;
     float cachedVal = 0.0f;
     if (cacheable && currentProcess->cachedValues->GetCachedActorValue(a_av, &cachedVal))

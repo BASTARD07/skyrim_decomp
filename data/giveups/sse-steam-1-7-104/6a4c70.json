@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6a4c70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Constructing the action data with default-object hover-start action and querying the fly-hover pathing request via an intrusive smart pointer",
+        "Using a member distance helper on the start-point field with the end-point field matched exact size (397 bytes) and all 17 relocations",
+        "Separating the intrusive reference-count base class from the polymorphic request class",
+        "Aggregate-initializing the offset point before passing it with the target point",
+        "Storing the action manager return value in a boolean local before reverting fly state on failure",
+        "Storing the actor mover pointer in a local variable before creating the smart pointer",
+        "Extracting a static inline helper predicate for checking the hover request runtime type"
+      ],
+      "still_differs": "Exact size (397 bytes), exact instruction count, and all 17 relocations match; 17 non-relocation bytes differ due to the same home-space slot order swap and scratch-register reload choice as the sibling fly-stop unit",
+      "suspected_cause": "Stack home-space slot assignment and scratch-register allocation tie-break for the spilled smart pointer next to the large action data local object",
+      "best_similarity": 56.42,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-carbon-high",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

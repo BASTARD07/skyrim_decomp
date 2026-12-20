@@ -1,13 +1,14 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations via skyrim_shared/refs/BSPointerHandleLookup.h; CrashLogger PDB name; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::StartVampireFeed, StartVampireFeed: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor_a03320, IVirtualMachine_a03320, TESForm_a03320, BSHandleRefObject_a03320, TESObjectREFR_a03320, ObjectRefHandle_a03320, HandleEntry_a03320, g_handleTable_a03320, NiPointer_a03320, HandleManager_a03320, HandleSmartPointer_a03320, AIProcess_a03320, SkyrimVM_a03320, g_skyrimVM_a03320, kText1995dc8_a03320, kText1995e00_a03320, kText1995e38_a03320, WritePapyrusLog_a03320, TraceStack, DeleteThis, IncRefCount, DecRefCount, GetSmartPointer, GetFurnitureHandle, Function9e1560, AsActor, VFunc4C8, VFunc600, get, reset, kRefCountMask, formType, refCount, handle, flags, ptr, currentProcess, unk00, unk04, unk08, unk0C, unk1B, unk30, Slot00 to SlotBF: GUESS(low) STANDIN
+// Actor_a03320, IVirtualMachine_a03320, TESForm_a03320, TESObjectREFR_a03320, RefPtr17ed00_a03320, AIProcess_a03320, SkyrimVM_a03320, g_skyrimVM_a03320, kText1995dc8_a03320, kText1995e00_a03320, kText1995e38_a03320, WritePapyrusLog_a03320, TraceStack, GetFurnitureHandle, Function9e1560, AsActor, VFunc4C8, VFunc600, formType, currentProcess, unk08, unk1B, unk30, Slot00 to SlotBF: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+
+#include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class Actor_a03320;
 
@@ -18,36 +19,6 @@ public:
     virtual void Slot01();
     virtual void TraceStack(const char* a_text, std::uint32_t a_stackId, std::uint32_t a_severity);
 };
-
-class BSHandleRefObject_a03320
-{
-public:
-    virtual ~BSHandleRefObject_a03320();
-    virtual void DeleteThis();
-
-    // Increments the intrusive reference count on the handle object.
-    void IncRefCount()
-    {
-        // Intrusive reference count increment on handle object.
-        _InterlockedIncrement(&refCount);
-    }
-
-    // Decrements the intrusive reference count and deletes the object when the lower 10 bits reach zero.
-    void DecRefCount()
-    {
-        // Intrusive reference count decrement on handle object.
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3ffu;
-
-    long refCount;        // 08
-    std::uint32_t unk0C;  // 0C
-};
-static_assert(offsetof(BSHandleRefObject_a03320, refCount) == 0x08, "refCount offset mismatch");
-static_assert(sizeof(BSHandleRefObject_a03320) == 0x10, "BSHandleRefObject_a03320 size mismatch");
 
 class TESForm_a03320
 {
@@ -61,118 +32,24 @@ public:
     }
 
     std::uint8_t unk08[18];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[5];  // 1B
+    std::uint8_t formType;   // 1A
+    std::uint8_t unk1B[5];   // 1B
 };
 static_assert(offsetof(TESForm_a03320, formType) == 0x1a, "formType offset mismatch");
 static_assert(sizeof(TESForm_a03320) == 0x20, "TESForm_a03320 size mismatch");
 
-class TESObjectREFR_a03320 : public TESForm_a03320, public BSHandleRefObject_a03320
+class TESObjectREFR_a03320 : public TESForm_a03320, public BSHandleRefObject
 {
 public:
 };
 static_assert(sizeof(TESObjectREFR_a03320) == 0x30, "TESObjectREFR_a03320 size mismatch");
 
-struct ObjectRefHandle_a03320
-{
-    std::uint32_t handle;  // 00
-};
-
-struct HandleEntry_a03320
-{
-    std::uint32_t flags;             // 00
-    std::uint32_t unk04;             // 04
-    BSHandleRefObject_a03320* ptr;   // 08
-};
-static_assert(sizeof(HandleEntry_a03320) == 0x10, "HandleEntry_a03320 size mismatch");
-
-extern HandleEntry_a03320 g_handleTable_a03320[];
-
-template <class T>
-class NiPointer_a03320
-{
-public:
-    // Constructs a null intrusive pointer.
-    NiPointer_a03320() : ptr(nullptr) {}
-
-    // Releases the owned reference, if any.
-    ~NiPointer_a03320()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-
-    // Assigns a raw pointer, updating intrusive reference counts.
-    NiPointer_a03320& operator=(T* a_rhs)
-    {
-        T* const old = ptr;
-        if (old != a_rhs) {
-            if (a_rhs) {
-                a_rhs->IncRefCount();
-            }
-            ptr = a_rhs;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    // Releases the currently held reference and clears the pointer.
-    void reset()
-    {
-        T* const old = ptr;
-        if (old) {
-            ptr = nullptr;
-            old->DecRefCount();
-        }
-    }
-
-    // Returns the managed raw pointer.
-    T* get() const { return ptr; }
-
-    T* ptr;  // 00
-};
-
-class HandleManager_a03320
-{
-public:
-    // noinline: own body at 0x17ed00; kept visible so the compiler sees a_out does not escape
-    __declspec(noinline) static bool GetSmartPointer(const ObjectRefHandle_a03320& a_handle,
-                                                     NiPointer_a03320<TESObjectREFR_a03320>& a_out)
-    {
-        const std::uint32_t h = a_handle.handle;
-        if (h) {
-            const std::uint32_t idx = h & 0xfffffu;
-            const std::uint32_t age = h & 0x3f00000u;
-            const HandleEntry_a03320& entry = g_handleTable_a03320[idx];
-            a_out = static_cast<TESObjectREFR_a03320*>(entry.ptr);
-            if ((entry.flags & (1u << 26)) == 0 || (entry.flags & 0x3f00000u) != age ||
-                (static_cast<std::uint32_t>(a_out.get()->refCount) >> 11) != idx) {
-                a_out.reset();
-            }
-        } else {
-            a_out.reset();
-        }
-        return a_out.get() != nullptr;
-    }
-};
-
-class HandleSmartPointer_a03320 : public NiPointer_a03320<TESObjectREFR_a03320>
-{
-public:
-    // Resolves a_handle into a reference-counted TESObjectREFR pointer.
-    explicit HandleSmartPointer_a03320(const ObjectRefHandle_a03320& a_handle)
-    {
-        HandleManager_a03320::GetSmartPointer(a_handle, *this);
-    }
-};
+using RefPtr17ed00_a03320 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR_a03320>>;
 
 class AIProcess_a03320
 {
 public:
-    ObjectRefHandle_a03320* GetFurnitureHandle(ObjectRefHandle_a03320& a_out);
+    BSPointerHandle<TESObjectREFR_a03320>* GetFurnitureHandle(BSPointerHandle<TESObjectREFR_a03320>& a_out);
 };
 
 class SkyrimVM_a03320

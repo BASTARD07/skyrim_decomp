@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa00f50",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "early return on missing item and result variable instead of nested branches",
+        "switch over the form type byte instead of an equality branch",
+        "free helper and functor wrappers for the form list traversal",
+        "array iterator wrapper passed by value and by reference, including copy and destructor diagnostics",
+        "range-for traversal and explicit end-pointer locals",
+        "compiler recipe sweep across fast-float, size optimization, stack-guard, and exception-handling options"
+      ],
+      "still_differs": "All eighty-nine body instructions align identically, but the target allocates sixteen extra bytes of frame space and places two of the four saved non-volatile values in local slots instead of using the last two incoming argument home slots.",
+      "suspected_cause": "Incoming argument home-slot reservation and frame-size assignment differ under the available compiler toolset; likely driven by a subtle inline container helper or an earlier compiler version.",
+      "best_similarity": 68.06,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-carbon-high",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
