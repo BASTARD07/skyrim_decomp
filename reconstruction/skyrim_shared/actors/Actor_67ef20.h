@@ -141,7 +141,7 @@ class BSPointerHandleManagerInterface_67ef20
 public:
     using value_type = T;
 
-    // noinline: own body at 0x17ed00; kept visible so the compiler sees a_out does not escape; local BSHandleRefObject_67ef20 names the decremented count to match this caller's register schedule
+    // noinline: own body at 0x17ed00; kept visible so the compiler sees a_out does not escape
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle_67ef20<T>& a_handle, NiPointer_67ef20<T>& a_out)
     {
         return BSPointerHandleLookup_67ef20::Lookup(a_handle, a_out);

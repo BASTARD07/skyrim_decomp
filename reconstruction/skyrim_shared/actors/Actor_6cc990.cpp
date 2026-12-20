@@ -11,7 +11,7 @@ static inline Actor* AsActor(TESObjectREFR* a_ref)
     return (a_ref->formType == 62) ? reinterpret_cast<Actor*>(a_ref) : nullptr;
 }
 
-/// Computes disease-resistance roll threshold and returns whether the target resists.
+/// Computes disease-resistance roll threshold and returns whether the disease applies.
 static inline bool CheckDiseaseApply(std::int32_t a_chance)
 {
     constexpr float kRollScale = 100.0f / 4294967296.0f;
