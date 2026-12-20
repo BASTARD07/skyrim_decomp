@@ -66,6 +66,11 @@ def main_checkout_local(root):
     """
     root = Path(root)
     try:
+        dotgit = root / '.git'
+        if (not os.environ.get('GIT_DIR') and not os.environ.get('GIT_COMMON_DIR')
+                and dotgit.is_dir() and (dotgit / 'HEAD').is_file()
+                and not (dotgit / 'commondir').exists()):
+            return None
         proc = subprocess.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir', '--git-dir'],
                               cwd=root, capture_output=True, text=True, timeout=20)
     except (OSError, subprocess.SubprocessError):

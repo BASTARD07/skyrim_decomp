@@ -85,6 +85,44 @@ class WorktreeFallbackTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertIsNone(main_worktree_local(tmp))
 
+    def test_main_checkout_fast_path_and_edge_cases(self):
+        import local_paths
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp).resolve() / 'repo'
+            dotgit = repo / '.git'
+            dotgit.mkdir(parents=True)
+            (dotgit / 'HEAD').write_text('ref: refs/heads/main\n')
+            with patch.dict('os.environ', {'GIT_DIR': '', 'GIT_COMMON_DIR': ''}, clear=False):
+                with patch.object(local_paths.subprocess, 'run', side_effect=AssertionError('should not spawn git')):
+                    self.assertIsNone(local_paths.main_checkout_local(repo))
+                # GIT_DIR override must bypass the fast path
+                with patch.dict('os.environ', {'GIT_DIR': str(dotgit)}, clear=False):
+                    with patch.object(local_paths.subprocess, 'run') as run:
+                        run.return_value.returncode = 1
+                        run.return_value.stdout = ''
+                        self.assertIsNone(local_paths.main_checkout_local(repo))
+                        run.assert_called_once()
+            # commondir inside .git/ must bypass the fast path
+            (dotgit / 'commondir').write_text('../..\n')
+            with patch.dict('os.environ', {'GIT_DIR': '', 'GIT_COMMON_DIR': ''}, clear=False):
+                with patch.object(local_paths.subprocess, 'run') as run:
+                    run.return_value.returncode = 1
+                    run.return_value.stdout = ''
+                    self.assertIsNone(local_paths.main_checkout_local(repo))
+                    run.assert_called_once()
+            # Non-git empty .git/ directory must bypass the fast path
+            empty_repo = Path(tmp).resolve() / 'empty'
+            (empty_repo / '.git').mkdir(parents=True)
+            with patch.dict('os.environ', {'GIT_DIR': '', 'GIT_COMMON_DIR': ''}, clear=False):
+                with patch.object(local_paths.subprocess, 'run') as run:
+                    run.return_value.returncode = 1
+                    run.return_value.stdout = ''
+                    self.assertIsNone(local_paths.main_checkout_local(empty_repo))
+                    run.assert_called_once()
+            # PermissionError on .git inspection must return None instead of raising
+            with patch.object(Path, 'is_dir', side_effect=PermissionError('denied')):
+                self.assertIsNone(local_paths.main_checkout_local(repo))
+
 
 if __name__ == '__main__':
     unittest.main()
