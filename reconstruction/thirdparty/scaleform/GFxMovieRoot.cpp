@@ -12,7 +12,6 @@
 // 0xd49780 GFxMovieRoot::GetVariableArraySize
 // 0xd49900 GFxMovieRoot::GotoLabeledFrame
 // 0xd4b070 GFxMovieRoot::Invoke
-// 0xd4a270 GFxMovieRoot::HideFocusRect
 // 0xd4b430 GFxMovieRoot::InvokeArgs
 // Adapted bodies: none in this file; the header states the adapted array bodies (CommonLibSSE-NG, MIT).
 #include "GFxMovieRoot.h"
@@ -205,32 +204,6 @@ bool GFxMovieRoot::Invoke(const char* methodName, void* result, const char* fmt,
     }
     va_end(args);
     return ok;
-}
-
-// Hides the focus rectangle for the controller's focus group.
-void GFxMovieRoot::HideFocusRect(std::uint32_t controllerIdx)
-{
-    GFxFocusGroupDescr& group = focusGroups[controllerGroups[controllerIdx]];
-    if (group.focusRectShown && group.lastFocused) {
-        GFxWeakCharProxy* proxy = group.lastFocused;
-        GFxASCharacter* ch = proxy->character;
-        if (ch) {
-            ++ch->refCount;
-            ++ch->refCount;
-            ch->Release();
-            if (ch->parent && !ch->OnHideFocusRect(nullptr, controllerIdx, 2)) {
-                ch->Release();
-                return;
-            }
-            ch->Release();
-        } else {
-            if (--proxy->refCount == 0) {
-                gGlobalHeap->Free(proxy);
-            }
-            group.lastFocused = nullptr;
-        }
-    }
-    group.focusRectShown = false;
 }
 
 // Invokes a script method using a format string and va_list arguments.
