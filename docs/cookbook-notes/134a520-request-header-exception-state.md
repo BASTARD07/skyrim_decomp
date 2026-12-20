@@ -24,8 +24,9 @@ This is also the family note for the 62 request classes around it, 657 functions
 - The function that adds the header has no virtual slot, so no table names its class. The callers do: each of them builds
   requests of one class only. For 55 of the 58 functions of this kind it is the class whose first slot's function stands
   right after it. The other three stand elsewhere, and only the callers show where they belong.
-- One class has no such function. Its unit instantiates the members one by one, because instantiating the whole class would
-  also generate the one that has no address.
+- Two units instantiate the members one by one, because instantiating the whole class would also generate a function without
+  an address line. One of the two classes has no function that adds the header. In the other, the text getter at 0x139fd90
+  is not part of this batch.
 - Two classes send a heap block instead of a text and have a template of their own.
 
 ## Spellings tried that did not help

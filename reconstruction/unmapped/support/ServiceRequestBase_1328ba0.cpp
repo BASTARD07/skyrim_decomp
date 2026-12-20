@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h).
+// Source exposure: mixed (the pinned image listing; the included NullCheckedLogForwarders.h took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Adapted bodies: none.
 // kNoValue: GUESS(low)
 // 0x1328ba0 ServiceRequestBase::GetUnk3B8
