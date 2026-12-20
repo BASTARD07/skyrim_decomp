@@ -1,4 +1,4 @@
-// Source exposure: mixed (and the contributor-owned pack).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; declarations narrowed to the fields the body reads
 // SPDX-License-Identifier: CC0-1.0
 // TESWaterSystem, TESWaterObject, BSTriShape, BSTArray, enabled, waterVisible, unknownD0: GUESS(low); offsets read from the listing
