@@ -9,9 +9,10 @@
 class Owner244970
 {
 public:
-    // A link of the list. A new one has no next link.
+    // A link of the list.
     struct Link
     {
+        // Starts without a next link.
         Link() :
             next(nullptr)
         {

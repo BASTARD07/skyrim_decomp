@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names through GASRefCountCollector.h).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xd12510 (thirdparty/scaleform/Ownerd12510_d12510): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of 0xd12510 (thirdparty/scaleform/Ownerd12510_d12510): source copied, the class name and the size of the first base replaced.
 // Adapted bodies: none.
 // 0xde35c0 Ownerde35c0::Unk_00
 // 0xde35a0 Ownerde35c0::Unk_05
