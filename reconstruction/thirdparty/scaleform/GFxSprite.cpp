@@ -371,7 +371,7 @@ void GFxSprite::Functiond66970(float value)
                 GFxRefCounted* ref = Functiond09c80(environment.stringContext.globalContext->source4F8, 0);
                 block->target00 = ref;
                 ++ref->refCount10;
-                block->unk08 = 0;
+                block->value08 = 0.0f;
                 block->field50 = nullptr;
                 block->field58 = nullptr;
                 block->field60 = nullptr;
@@ -402,7 +402,7 @@ void GFxSprite::Functiond66a20(void* data, std::uint32_t count)
                 GFxRefCounted* ref = Functiond09c80(environment.stringContext.globalContext->source4F8, 0);
                 block->target00 = ref;
                 ++ref->refCount10;
-                block->unk08 = 0;
+                block->value08 = 0.0f;
                 block->field50 = nullptr;
                 block->field58 = nullptr;
                 block->field60 = nullptr;
@@ -434,7 +434,7 @@ void GFxSprite::Functiond66b00(GFxRefCounted** source)
                 GFxRefCounted* ref = Functiond09c80(environment.stringContext.globalContext->source4F8, 0);
                 block->target00 = ref;
                 ++ref->refCount10;
-                block->unk08 = 0;
+                block->value08 = 0.0f;
                 block->field50 = nullptr;
                 block->field58 = nullptr;
                 block->field60 = nullptr;

@@ -5,6 +5,7 @@
 // GFxSprite::OnGettingKeyboardFocus, GFxSprite::OnLosingKeyboardFocus: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxSprite::Functiond5d550, GFxSprite::Functiond5d6d0, GFxSprite::Functiond5de50, GFxSprite::Functiond5f910, GFxSprite::Functiond5f9b0, GFxSprite::Functiond60f20, GFxSprite::Functiond623e0, GFxSprite::Functiond62c30, GFxSprite::Functiond62e30, GFxSprite::Functiond63c50, GFxSprite::Functiond64690, GFxSprite::Functiond64780, GFxSprite::Functiond64890, GFxSprite::Functiond66180, GFxSprite::Functiond66970, GFxSprite::Functiond66a20, GFxSprite::Functiond66b00, GFxArray::Functiond656a0, GFxSprite::Functiond62d50, GFxMovieRoot, GFxSpriteDef, GFxLayerEntry, GFxFontSize, GFxAux, LogContext, GFxMovieClipData, GFxRefCounted, GFxAllocator, GFxChild, GFxAuxObj, GFxReplacementObject, GFxArray, GFxDisplayObject, GFxObjectContainer, GFxStringNode, GFxLocalRef, GFxLocalFrame, GFxQueryObject, GFxDisplayFactory, GFxFactoryResult, GFxEventState, GFxMovieClipObject, GFxSource, GASEvent, GASValue, GASObject, Functiond09c80: GUESS(low)
 // GASObjectInterface, GASEnvironment, GASStringContext, GASGlobalContext, GASString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GRefCountImplCore::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -314,7 +315,7 @@ class GFxLocalRef
 {
 public:
     std::uint8_t            gap00[8];
-    volatile std::uint32_t  refCount08; // volatile: community reference count (read-modify-write observed)
+    volatile std::uint32_t  refCount08; // volatile: GRefCountImplCore::_refCount is volatile in CommonLibSSE-NG (label above)
 };
 
 struct GFxLocalFrame
@@ -381,11 +382,7 @@ class GFxMovieClipData
 {
 public:
     GFxRefCounted* target00;
-    union
-    {
-        float                   value08;
-        volatile std::uint32_t  unk08; // volatile: zero store precedes the value assignment
-    };
+    float          value08;
     std::uint32_t items[0x11];
     void*          field50;
     void*          field58;
@@ -549,7 +546,7 @@ public:
     virtual void Slot51(int frame);
     virtual void Slot52(int mode);
 
-    volatile std::uint32_t   refCount; // volatile: community reference count (read-modify-write observed)
+    volatile std::uint32_t   refCount; // volatile: GRefCountImplCore::_refCount is volatile in CommonLibSSE-NG (label above)
     std::uint32_t            unk0C;
     void*                    unk10;
     std::uint8_t             unk18[0x18];
@@ -584,11 +581,7 @@ public:
     void*                    unk330;
     std::uint8_t             unk338[8];
     GFxMovieClipData*        clipData340;
-    union
-    {
-        std::uint8_t          flags348;
-        volatile std::uint8_t flags348Volatile; // volatile: load/store form observed at 0xd658f0
-    };
+    std::uint8_t             flags348;
     std::uint8_t             unk349[3];
     std::uint32_t            unk34C;
 
