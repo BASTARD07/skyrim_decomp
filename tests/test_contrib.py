@@ -99,6 +99,7 @@ class Base(unittest.TestCase):
         kw.setdefault('interactive', False)
         kw.setdefault('as_json', True)
         kw.setdefault('private', self.private)
+        kw.setdefault('github', FakeGitHub())
         return contrib.Ctx(**kw)
 
 
@@ -1410,6 +1411,7 @@ class FollowUpTests(Base):
 
     def test_area_must_be_a_plain_directory_name(self):
         ctx = self.ctx(env={'PATH': ''})
+        self.assertIsInstance(ctx.github(), FakeGitHub)
         for bad in ('../tools', 'Forms', 'a/b', ''):
             args = contrib.parser().parse_args(['start', f'0x{MAPPED:x}', '--area', bad])
             with self.assertRaises(contrib.Stop) as cm:

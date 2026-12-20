@@ -2,6 +2,7 @@
 """Run the full unittest inventory in isolated processes, with no exclusions."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
+import http.client
 import json
 import multiprocessing
 from multiprocessing.connection import wait
@@ -15,6 +16,7 @@ import threading
 import time
 import traceback
 import unittest
+from unittest import mock
 
 
 # Whole-tree fixtures, mutation sweeps and bot replays take more time per test than
@@ -170,9 +172,15 @@ def failures_of(result):
     return out
 
 
+def _forbid_http(conn):
+    raise AssertionError(f'unmocked HTTP connection in unit test: {conn.host}:{conn.port}')
+
+
 def run_module(ids, result_path):
     suite = unittest.defaultTestLoader.loadTestsFromNames(ids)
-    result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2, resultclass=NamingResult).run(suite)
+    with mock.patch.object(http.client.HTTPConnection, 'connect', _forbid_http), \
+            mock.patch.object(http.client.HTTPSConnection, 'connect', _forbid_http):
+        result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2, resultclass=NamingResult).run(suite)
     result_path.write_text(json.dumps(dict(run=result.testsRun, skipped=len(result.skipped),
                                            failures=failures_of(result))))
     return 0 if result.wasSuccessful() else 1
