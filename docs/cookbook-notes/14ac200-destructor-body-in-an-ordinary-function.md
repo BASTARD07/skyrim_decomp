@@ -18,8 +18,8 @@ ordinary function that runs the owner's destructor in place, and the compiler co
 as a second copy of the destructor, it has the right code but the wrong unwind information. 0x14aca40 is its twin: the
 same code as 0x14ac6d0, the twin of 0x14ab970.
 
-This is also the family note for the 202 functions of this pull request, in 174 units. They fall into 40 groups of equal
-code, 27 of them with four members. One member of each group was written by hand, or drafted and then checked against the
+This is also the family note for the 190 functions of this pull request, in 166 units. They fall into 37 groups of equal
+code, 24 of them with four members. One member of each group was written by hand, or drafted and then checked against the
 rules. The other members are copies of it with their own class names, and with their own tables, called functions, members
 or sizes where those differ. Each unit's origin line says which of these were replaced. Some of the families:
 
