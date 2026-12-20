@@ -9,7 +9,7 @@
 // Creates an animation graph manager for the owning object and stores it in the out pointer.
 bool PlayerCharacter::Function760e90(BSTSmartPointer<BSAnimationGraphManager>& a_out)
 {
-    // RULE-EXCEPTION: R4, the manager constructor receives the owner pointer 0x38 bytes before this subobject.
+    // RULE-EXCEPTION: R4, the constructor is called with the address 0x38 bytes before this pointer.
     a_out = new BSAnimationGraphManager(reinterpret_cast<std::uint8_t*>(this) - 0x38, 0);
     return static_cast<bool>(a_out);
 }

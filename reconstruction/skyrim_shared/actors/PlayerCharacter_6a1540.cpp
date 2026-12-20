@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "PlayerCharacter_6a1540.h"
 
-// Updates the actor and passes the controller a local four-float value built from the angle.
+// Calls Function2f0c30 on this and passes the controller a local vector built from field50.
 void PlayerCharacter::Function6a1540()
 {
     Function2f0c30(this);

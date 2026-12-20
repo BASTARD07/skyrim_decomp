@@ -77,4 +77,4 @@ public:
     bool Function760e90(BSTSmartPointer<BSAnimationGraphManager>& a_out);
 };
 
-// The constructor owner pointer is the address 0x38 bytes before this subobject.
+// The constructor receives the address 0x38 bytes before this pointer.

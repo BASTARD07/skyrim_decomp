@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "PlayerCharacter_7481e0.h"
 
-// Applies refraction to both model views and forwards the original power to the extra data list.
+// Calls Function1519b70 for both Get3D views with the adjusted state, then passes the original power to Function164010.
 void PlayerCharacter::Function7481e0(bool a_enable, float a_power)
 {
     float power = a_power;

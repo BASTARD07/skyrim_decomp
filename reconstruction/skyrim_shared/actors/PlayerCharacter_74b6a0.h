@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, Function74b6a0, Lock, _lock, Lookup772010, unk3E8, unk5A8, a_key: GUESS(low); stand-in members and classes
-// BSSpinLock, BSSpinLockGuard, Unlock, _owningThread, _lockCount, GetCurrentThreadId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter, Function74b6a0, BSSpinLockGuard, Lock, _lock, Lookup772010, unk3E8, unk5A8, a_key: GUESS(low); stand-in members and classes
+// BSSpinLock, Unlock, _owningThread, _lockCount, GetCurrentThreadId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none known. The origin check reports BSSpinLock::Unlock as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT) and powerof3/CommonLibSSE@654e55f src/RE/B/BSAtomic.cpp (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
 #pragma once
 
@@ -37,8 +37,10 @@ static_assert(sizeof(BSSpinLock) == 0x08, "BSSpinLock size");
 class BSSpinLockGuard
 {
 public:
+    // noexcept: the target exception data has a terminate state covering this guard.
     explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;
 
+    // noexcept: the target exception data has a terminate state covering this guard.
     ~BSSpinLockGuard() noexcept
     {
         if (_lock) {

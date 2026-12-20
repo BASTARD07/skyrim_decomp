@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, TESObjectREFR, TESForm, Actor, Character, OBJ_REFR, NiPoint3, PlayerCharacter::PlayMagicFailureSound, MagicSystem::GetMagicFailureSound, Character::PlayASound_1405FC040: GUESS(low); stand-in owners and layout as labelled below
+// PlayerCharacter, TESObjectREFR, TESForm, Actor, Character, OBJ_REFR, NiPoint3, PlayerCharacter::PlayMagicFailureSound, MagicSystem::GetMagicFailureSound, Character::PlayASound: GUESS(low); stand-in owners and layout as labelled below
 // BSSoundHandle, BSSoundHandle::IsValid, BSSoundHandle::Stop, BSSoundHandle::SetPosition, BSSoundHandle::SetObjectToFollow, BSSoundHandle::Play: CRASHLOGGER_PDB(59818@2026.10.24)
 // sound6A4, sound6B0, PlayASound parameters: GUESS(low)
 #pragma once

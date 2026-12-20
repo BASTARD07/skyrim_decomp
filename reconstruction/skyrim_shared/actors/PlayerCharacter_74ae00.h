@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter::Function74ae00, PlayerObjectAt5A8, lockMember, objectAt5A8, Function76ac30: GUESS(low)
-// BSSpinLock, BSSpinLockGuard, Unlock, _owningThread, _lockCount, GetCurrentThreadId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::Function74ae00, PlayerObjectAt5A8, BSSpinLockGuard, lockMember, objectAt5A8, Function76ac30: GUESS(low)
+// BSSpinLock, Unlock, _owningThread, _lockCount, GetCurrentThreadId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -39,7 +39,9 @@ static_assert(sizeof(BSSpinLock) == 0x8, "lock size");
 class BSSpinLockGuard
 {
 public:
+    // noexcept: the target exception data has a terminate state covering this guard.
     explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;
+    // noexcept: the target exception data has a terminate state covering this guard.
     ~BSSpinLockGuard() noexcept
     {
         if (_lock) {

@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "PlayerCharacter_761690.h"
 
-// Warns once per effect value when a poison effect is applied, then runs the base effect handler.
+// Calls Callee991a30 when the spell reports IsPoison and unk34 changed, then calls the base handler.
 void PlayerCharacter::Function761690(ActiveEffect* a_effect)
 {
     if (a_effect && a_effect->spell && a_effect->spell->IsPoison()) {
