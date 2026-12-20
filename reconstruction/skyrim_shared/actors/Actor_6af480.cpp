@@ -5,6 +5,16 @@
 // Adapted bodies: none
 #include "Actor_6af480.h"
 
+/// Fetches the ambient sound handle from an optional extra-data list.
+static inline bool GetExtraSoundHandle_6af480(ExtraDataList* a_extra, BSSoundHandle* a_out)
+{
+    if (!a_extra) {
+        return false;
+    }
+    a_extra->GetSoundHandle(a_out);
+    return true;
+}
+
 /// Starts or stops the actor's awake ambient sound based on dead, sitting, or sleeping state.
 void Actor::Function6af480(Actor* a_actor, NiAVObject* a_node)
 {
@@ -18,16 +28,12 @@ void Actor::Function6af480(Actor* a_actor, NiAVObject* a_node)
     }
 
     ExtraDataList* extra = &a_actor->extraList;
-    // Original binary behavior: null-tests the extraList subobject pointer (likely from an inlined helper taking ExtraDataList*).
-    if (!extra) {
+    if (!GetExtraSoundHandle_6af480(extra, &handle)) {
         return;
     }
-
-    extra->GetSoundHandle(&handle);
     if (!handle.IsValid()) {
         TESBoundObject* base = a_actor->baseObject;
-        // Exact read-only sound-tag string literal passed by the target function (not a placeholder).
-        BGSSoundDescriptorForm* sound = base ? base->GetAwakeSound("enum_awake") : nullptr;
+        BGSSoundDescriptorForm* sound = base ? base->GetAwakeSound(g_awakeSoundTag_6af480) : nullptr;
         if (sound) {
             BSAudioManager::GetSingleton()->BuildSoundDataFromDescriptor(
                 handle,

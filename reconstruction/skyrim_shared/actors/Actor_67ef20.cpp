@@ -5,16 +5,21 @@
 // Adapted bodies: none
 #include "Actor_67ef20.h"
 
+// Resolves the cached reference handle stored in an optional extra-data list.
+static inline void ResolveExtraRef_67ef20(ExtraDataList_67ef20* a_extraList, TESObjectREFR_67ef20*& a_out)
+{
+    if (a_extraList)
+    {
+        BSPointerHandle_67ef20<TESObjectREFR_67ef20> handle;
+        a_out = BSPointerHandleSmartPointer_67ef20<BSPointerHandleManagerInterface_67ef20<TESObjectREFR_67ef20>>(*a_extraList->Function1722a0(&handle)).get();
+    }
+}
+
 // Resolves a cached reference from extra data or falls back to querying the actor's worldspace with mount-adjusted flags.
 void* Actor_67ef20::Function67ef20(void* a_arg1, bool a_arg2, bool a_arg3)
 {
     TESObjectREFR_67ef20* cached = nullptr;
-    // Original binary behavior: null-tests the extraList subobject pointer (likely from an inlined helper taking ExtraDataList*).
-    if (&extraList)
-    {
-        BSPointerHandle_67ef20<TESObjectREFR_67ef20> handle;
-        cached = BSPointerHandleSmartPointer_67ef20<BSPointerHandleManagerInterface_67ef20<TESObjectREFR_67ef20>>(*extraList.Function1722a0(&handle)).get();
-    }
+    ResolveExtraRef_67ef20(&extraList, cached);
 
     bool mountedByPlayer = IsMountedBy(PlayerCharacter_67ef20::singleton);
 

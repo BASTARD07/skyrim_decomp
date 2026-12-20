@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6b5ce0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Uniform loops over four directional walk/run speed pairs with scale, speed multiplier, and clamping under o2-fpfast matched exact 371-byte size",
+        "Five-entry directional speed array layout with uniform int, unsigned, and size_t loops in the non-running copy branch under o2-fpfast",
+        "Fully unrolled four-entry and five-entry assignments in both the non-running copy branch and the run-speed clamp helper",
+        "In-place multiply-then-clamp, ternary conditional selection in both operand directions, do-while, range-for, pointer-loop, countdown, and fmaxf loop spellings",
+        "Local block reference and extracted inline helper for clearing run speeds to walk speeds"
+      ],
+      "still_differs": "Under pinned MSVC 19.16.27054 with o2-fpfast, uniform loops match total function size (371 bytes) with 325 of 371 bytes matching, differing in unroll grouping and operand scheduling inside the run-speed clamp and copy loops",
+      "suspected_cause": "Compiler loop-unrolling and scheduling difference when peeling leading iterations versus compiling uniform loops across the directional speed array",
+      "best_similarity": 87.6,
+      "similarity_basis": "exact byte coverage",
+      "model": "gemini-carbon-high",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

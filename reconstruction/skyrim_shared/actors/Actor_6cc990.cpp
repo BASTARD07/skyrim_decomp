@@ -55,7 +55,7 @@ void Actor::DoCombatSpellApply(MagicItem* a_spell, TESObjectREFR* a_target)
         char buf[512];
         const char* prefix = g_diseaseContractedText;
         const char* spellName = a_spell->fullName.GetFullName();
-        Function118990(buf, 512, "%s %s.", prefix, spellName);
+        Function118990(buf, 512, g_diseaseFormat_6cc990, prefix, spellName);
         ShowNotification(buf, nullptr, true);
         Event_6d0eb0 event;
         GetDiseaseEventSource()->SendEvent(&event);

@@ -4,7 +4,7 @@
 // Actor, Actor::IsDead, Actor::baseObject, Actor::data, Actor::extraList, Actor::actorState1, ActorState::ActorState1, SIT_SLEEP_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
 // BSSoundHandle, BSSoundHandle::IsValid, ::Play, ::Stop, ::SetPosition, ::SetObjectToFollow: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAudioManager::BuildSoundDataFromDescriptor, BSFixedString::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::Function6af480: GUESS(low)
+// Actor::Function6af480, g_awakeSoundTag_6af480, GetExtraSoundHandle_6af480: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -277,3 +277,5 @@ static_assert(offsetof(Actor, baseObject) == 64, "baseObject offset");
 static_assert(offsetof(Actor, position) == 84, "position offset");
 static_assert(offsetof(Actor, extraList) == 112, "extraList offset");
 static_assert(offsetof(Actor, actorState1) == 200, "actorState1 offset");
+
+extern const char g_awakeSoundTag_6af480[];

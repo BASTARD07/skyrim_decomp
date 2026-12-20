@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, Actor::DoCombatSpellApply, ActorValueOwner, ActorValue::kResistDisease, FormType::ActorCharacter, MagicItem, MagicCaster, TESFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
 // Actor::DoCombatSpellApply, ShowNotification, GetRandomNumber: CRASHLOGGER_PDB(59818@2026.10.24)
-// Event_6d0eb0, g_player, g_diseaseContractedText, Function1ea850, Function422080, Function118990: GUESS(low)
+// Event_6d0eb0, g_player, g_diseaseContractedText, g_diseaseFormat_6cc990, GetDiseaseEventSource, AsActor, CheckDiseaseApply, Function1ea850, Function422080, Function118990: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -262,3 +262,4 @@ extern BSTEventSource<Event_6d0eb0>* GetDiseaseEventSource();
 
 extern PlayerCharacter* g_player;
 extern const char* g_diseaseContractedText;
+extern const char g_diseaseFormat_6cc990[];
