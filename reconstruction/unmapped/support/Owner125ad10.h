@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Owner125ad10, unk00, unk08, unk10, unk18: GUESS(low) STANDIN; the original owner is unknown
+// Owner125ad10, unk00, unk08, unk10, unk18, a_other: GUESS(low) STANDIN; the original owner is unknown
 #pragma once
 
 #include <cstddef>
@@ -12,6 +12,8 @@
 class Owner125ad10
 {
 public:
+    // Called but not reconstructed here (0x584b00).
+    Owner125ad10(const Owner125ad10& a_other);
     ~Owner125ad10();
 
     std::uint64_t   unk00;  // 00
