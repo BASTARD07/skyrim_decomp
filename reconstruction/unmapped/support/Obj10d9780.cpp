@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0xba4430 (unmapped/support/Objba4430): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of matched 0xba4430 (unmapped/support/Objba4430): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // 0x10d9780 Obj10d9780::Function10d9780

@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0x32ff30 (unmapped/support/Obj32ff30): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of matched 0x32ff30 (unmapped/support/Obj32ff30): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Obj332090, Obj332090::Function332090, a_arg1, a_arg2, a_arg3, DataC332090, DataC332090::unk00: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
 #pragma once

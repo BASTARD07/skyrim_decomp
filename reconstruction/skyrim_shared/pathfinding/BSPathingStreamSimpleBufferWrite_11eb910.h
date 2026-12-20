@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // BSPathingStreamSimpleBufferWrite, BSPathingStreamWrite: EXE_RTTI STANDIN; partial views up to the last slot used here
-// Append, start, cursor, capacity, a_value, fits, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B: GUESS(low); the value sizes are observed, their signedness is not
+// Append, start, cursor, capacity, a_value, fits, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B: GUESS(low); the sizes of the values are observed, whether they are signed is a guess
 #pragma once
 
 #include <cstdint>

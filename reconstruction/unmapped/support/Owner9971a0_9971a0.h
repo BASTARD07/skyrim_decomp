@@ -6,7 +6,7 @@
 
 #include <intrin.h>
 
-// Deletes itself through its virtual destructor when nobody holds it any more.
+// Shared by its owners; the last one to let go deletes it through its virtual destructor.
 class Object9971a0
 {
 public:

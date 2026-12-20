@@ -1,8 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; written from the pinned image listing. Stamped as a twin of matched 0x95b110 (unmapped/support/FreeFunction_95b110): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of matched 0x95b110 (unmapped/support/FreeFunction_95b110): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x959e80 Function959e80
+// CI hash: 0x959e80 ?Function959e80@@YAXXZ
 #include "FreeFunction_959e80.h"
 
 // guess: dispatches to the global singleton instance when initialized.

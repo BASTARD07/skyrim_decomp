@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included GASObject.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted from matched 0xd12890 (thirdparty/scaleform/GASObject), whose header supplies the types.
+// Code origin: original, from the pinned image listing; the same body as matched 0xd12890 (thirdparty/scaleform/GASObject), whose header supplies the types.
 // Ownerdddc50: GUESS(low) STANDIN; some implementation of the interface, its other bases are not established
 #pragma once
 

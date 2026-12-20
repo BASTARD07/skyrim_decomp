@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "GFxMovieRoot_d49860.h"
 
-// Returns how the movie is scaled to its viewport.
+// guess, from the name of the method: how the movie is scaled to its viewport.
 std::uint32_t GFxMovieRoot::GetViewScaleMode() const
 {
     return unkC0;
