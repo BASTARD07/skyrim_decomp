@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing; the class name from the CrashLogger PDB.
 // GFxMovieDef: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// GFxMovieDefBase00, GFxMovieDefBase18, unk08, Slot00, Slot01: GUESS(low) STANDIN; partial views, the base offsets and destructor slots are observed
+// GFxMovieDefBase00, GFxMovieDefBase18, unk08, Slot00, Slot01: GUESS(low) STANDIN; partial views, the base offsets are observed, and the destructor slots that have a number
 #pragma once
 
 #include <cstdint>

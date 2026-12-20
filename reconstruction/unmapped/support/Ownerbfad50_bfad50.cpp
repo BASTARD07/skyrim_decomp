@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Ownerbfad50_bfad50.h"
 
-// guess: hands the member at 0x8 to the function that resets it.
+// Passes the member at 0x8 on.
 void Ownerbfad50::Functionbfad50()
 {
     Functionaa77d0(&unk08);

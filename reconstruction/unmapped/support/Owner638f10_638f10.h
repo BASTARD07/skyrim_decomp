@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; names from the 2013 linker map symbol file, through the included header of 0x638f20).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing.
+// Code origin: original, from the pinned image listing; the names of the table and its method come with the included header.
 // Owner638f10, Function638f10, unk00, unk08: GUESS(low) STANDIN; the owner is unknown, a partial view up to the member it uses
+// BSTScatterTableBase, KillTable: SYMBOLS(tesv-2013-map)
 #pragma once
 
 #include <cstdint>

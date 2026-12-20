@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Ownerb3d350_b3d350.h"
 
-// guess: hands the member at 0x8 to the function that resets it.
+// Passes the member at 0x8 on.
 void Ownerb3d350::Functionb3d350()
 {
     Functionaa77d0(&unk08);

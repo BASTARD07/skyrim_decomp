@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing; the class name from the CrashLogger PDB.
 // GASTextField: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// GASTextFieldBase00, GASTextFieldBase18, GASTextFieldBase98, unk08, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09: GUESS(low) STANDIN; partial views, the base offsets and destructor slots are observed
+// GASTextFieldBase00, GASTextFieldBase18, GASTextFieldBase98, unk08, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09: GUESS(low) STANDIN; partial views, the base offsets are observed, and the destructor slots that have a number
 #pragma once
 
 #include <cstdint>

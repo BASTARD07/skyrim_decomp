@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Ownerc47230_c47230.h"
 
-// guess: hands the member at 0x8 to the function that resets it.
+// Passes the member at 0x8 on.
 void Ownerc47230::Functionc47230()
 {
     Functionaa77d0(&unk08);

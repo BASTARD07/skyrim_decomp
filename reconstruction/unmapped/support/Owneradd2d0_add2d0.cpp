@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Owneradd2d0_add2d0.h"
 
-// guess: hands the member at 0x58 to the function that resets it.
+// Passes the member at 0x58 on.
 void Owneradd2d0::Functionadd2d0()
 {
     Functionaa77d0(&unk58);

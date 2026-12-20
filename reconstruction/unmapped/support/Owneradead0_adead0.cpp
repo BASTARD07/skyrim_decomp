@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Owneradead0_adead0.h"
 
-// guess: hands the member at 0x58 to the function that resets it.
+// Passes the member at 0x58 on.
 void Owneradead0::Functionadead0()
 {
     Functionaa77d0(&unk58);
