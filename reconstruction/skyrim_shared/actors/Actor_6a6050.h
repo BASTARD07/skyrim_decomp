@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB and sibling symbol names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::GetMount, Actor::GetActorMover, IAnimationGraphManagerHolder::SetGraphVariable: CRASHLOGGER_PDB(59818@2026.10.24)
 // parentCell, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
-// Actor_6a6050, Actor_6a6050::Function6a6050, Actor_6a6050::GetMount, Actor_6a6050::GetActorMover, Actor_6a6050::Function6a4470, Actor_6a6050::gap00, Actor_6a6050::refObj, Actor_6a6050::gap30, Actor_6a6050::animGraphHolder, Actor_6a6050::gap40, Actor_6a6050::gap68, Actor_6a6050::stateFlagsC8, Actor_6a6050::gapCC, Actor_6a6050::actorMover, RefObj_6a6050, RefObj_6a6050::DeleteThis, RefObj_6a6050::refCount, AnimGraphHolder_6a6050, AnimGraphHolder_6a6050::SetGraphVariable, AnimGraphHolder_6a6050::gap00, GraphVarTable_6a6050, GraphVarTable_6a6050::gap00, GraphVarTable_6a6050::var358, Mover_6a6050, Mover_6a6050::Function790400, Mover_6a6050::Function790790, ActorPtr_6a6050, ActorPtr_6a6050::ptr, GetGraphVarTable1544f0, varName, boolVal, deltaSec, outMount: GUESS(low) STANDIN
+// AutoMemContext: SYMBOLS(fo4-pdb)
+// Actor_6a6050, Actor_6a6050::Function6a6050, Actor_6a6050::Function6a4470, Actor_6a6050::gap00, Actor_6a6050::refObj, Actor_6a6050::gap30, Actor_6a6050::animGraphHolder, Actor_6a6050::gap40, Actor_6a6050::gap68, Actor_6a6050::stateFlagsC8, Actor_6a6050::gapCC, Actor_6a6050::actorMover, RefObj_6a6050, RefObj_6a6050::refCount, AnimGraphHolder_6a6050, AnimGraphHolder_6a6050::gap00, GraphVarTable_6a6050, GraphVarTable_6a6050::gap00, GraphVarTable_6a6050::var358, Mover_6a6050, Mover_6a6050::Function790400, Mover_6a6050::Function790790, ActorPtr_6a6050, ActorPtr_6a6050::ptr, GetGraphVarTable1544f0, varName, boolVal, deltaSec, outMount: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::RemoveFromAllFactions, RemoveFromAllFactions: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESActorBaseData::factions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
-// Actor_a01ab0, IVirtualMachine_a01ab0, TESFaction_a01ab0, TESActorBaseData_a01ab0, TESNPC_a01ab0, FACTION_RANK_a01ab0, FactionArray_a01ab0, ExtraFactionChanges_a01ab0, ExtraDataList_a01ab0, ArraySize_a01ab0, SmallFactionArray_a01ab0, TestBit_a01ab0, CollectFactions_a01ab0, AddChange, GetActorBase, InvalidateCache, AddFaction, ClearFactions, GetFactionChanges, AddFactionChanges, Deallocate, data, begin, end, size, capacityAndFlags, heapData, inlineData, count, actorBaseData, flags38, factions, faction, rank, capacity, baseObject, extraList, unk00, unk08, unk0C, unk14, unk3C, unk48, Slot00 to Slot09: GUESS(low) STANDIN
+// Actor_a01ab0, IVirtualMachine_a01ab0, TESFaction_a01ab0, TESActorBaseData_a01ab0, TESNPC_a01ab0, FACTION_RANK_a01ab0, FactionArray_a01ab0, ExtraFactionChanges_a01ab0, ExtraDataList_a01ab0, ArraySize_a01ab0, SmallFactionArray_a01ab0, TestBit_a01ab0, CollectFactions_a01ab0, AddChange, GetActorBase, InvalidateCache, AddFaction, ClearFactions, GetFactionChanges, AddFactionChanges, Deallocate, data, begin, end, size, capacityAndFlags, heapData, inlineData, count, actorBaseData, flags38, faction, rank, capacity, baseObject, extraList, unk00, unk08, unk0C, unk14, unk3C, unk48, Slot00 to Slot09: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

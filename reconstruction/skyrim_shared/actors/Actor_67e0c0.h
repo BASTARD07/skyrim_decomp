@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Character::GetCrimeFaction: CRASHLOGGER_PDB(59818@2026.10.24)
 // formType, currentProcess, dialogueItemTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
-// Actor_67e0c0, Actor_67e0c0::Function67e0c0, Actor_67e0c0::GetCrimeFaction67ea40, Actor_67e0c0::VFunc4F, Actor_67e0c0::VFunc99, Actor_67e0c0::gap48, Actor_67e0c0::currentProcess, Actor_67e0c0::dialogueItemTarget, Form_67e0c0, Form_67e0c0::gap08, Form_67e0c0::formType, Form_67e0c0::gap1B, Form_67e0c0::Function300440, Ref_67e0c0, Ref_67e0c0::gap20, Ref_67e0c0::refCount, Ref_67e0c0::gap2C, Ref_67e0c0::baseObject, RefHandle_67e0c0, RefHandle_67e0c0::value, Process_67e0c0, Process_67e0c0::Function6f45c0, CreateRefHandle17e4b0, g_invalidHandle219e55c, g_tls658_67e0c0, a_type, a_ref, a_form, a_arg4, a_flag, a_outHandle, a_actor, a_arg1, a_arg2, a_arg3, a_arg5, a_arg6, a_arg7, a_arg8: GUESS(low) STANDIN
+// Actor_67e0c0, Actor_67e0c0::Function67e0c0, Actor_67e0c0::GetCrimeFaction67ea40, Actor_67e0c0::VFunc4F, Actor_67e0c0::VFunc99, VSlot01 to VSlot98, Actor_67e0c0::gap48, Form_67e0c0, Form_67e0c0::gap08, Form_67e0c0::Function300440, Ref_67e0c0, Ref_67e0c0::gap20, Ref_67e0c0::refCount, Ref_67e0c0::gap2C, Ref_67e0c0::baseObject, Process_67e0c0, Process_67e0c0::Function6f45c0, CreateRefHandle17e4b0, g_invalidHandle219e55c, g_tls658_67e0c0, a_type, a_ref, a_form, a_arg4, a_flag, a_outHandle, a_actor, a_arg1, a_arg2, a_arg3, a_arg5, a_arg6, a_arg7, a_arg8: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
