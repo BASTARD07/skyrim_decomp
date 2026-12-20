@@ -4,7 +4,6 @@
 // Base form: shared header declarations/TESForm.h for TESForm.
 // TESObjectARMA, TESObjectARMA::InitializeData, TESObjectARMA::~TESObjectARMA, TESObjectARMA::ClearData, TESObjectARMA::Load, TESObjectARMA::InitItemImpl, TESObject::~TESObject, TESObject::IsObject, TESObject::GetRefCount, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObject, TESWaterForm, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// : CRASHLOGGER_PDB(59818@2026.10.24)
 // armorAddonData, bipedModels, bipedModel1stPersons, skinTextures, skinTextureSwapLists, additionalRaces, footstepSet, artObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESModelTextureSwap, TESModelTextureSwap::InitializeData, ArmorData, field00, field08, pad0C, BSTArray, BSTArrayAllocator, BSTArraySize, data, capacity, size, unk04, Deallocate, Clear: GUESS(low)
 // unknown20: GUESS(low)

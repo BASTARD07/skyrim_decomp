@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; accepted ).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // TaskQueueInterface, BSPackedTask668eb0, PackedTaskData668eb0, QueueIfActivef668eb0: GUESS(low); stand-in shapes read from the listing offsets

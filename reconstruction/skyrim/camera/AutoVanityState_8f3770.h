@@ -1,6 +1,7 @@
 // Source exposure: mixed (public community declarations, community PDB layouts, and the pinned image listing; CrashLogger PDB names).
 // Code origin: minimal layout declarations from the cited public sources and pinned local observations.
-// SPDX-License-Identifier: MIT AND GPL-3.0-or-later (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // AutoVanityState, AutoVanityState::Begin: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // TESCameraState, TESCameraState::camera, TESCameraState::Begin, TESCamera, PlayerCamera, TESForm, TESObjectREFR, Actor, Actor::GetHeading, NiRefObject, NiRefObject::DeleteThis, BSHandleRefObject, BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

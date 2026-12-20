@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through Actor_a02070.h, declarations from outside the image).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // 0xa02070 Actor::Functiona02070
 // Adapted bodies: none

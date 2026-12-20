@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// : CRASHLOGGER_PDB(59818@2026.10.24)
+// BSLightingShaderMaterialFacegen: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSLightingShaderMaterialBase, BSLightingShaderMaterialBase::ComputeCRC32, textureSet, CRC32Calculator, BSTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_25, field00, field04, field08, field0C: GUESS(low)
 // NiPointer: GUESS(low)
