@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner1347068, Owner1347068Base00, Owner1347068Base08, Owner1347068Base10, unk08, Slot00, Slot01, Slot02, Slot03: GUESS(low) STANDIN; partial views, the base offsets and destructor slots are observed
+// Owner1347068, Owner1347068Base00, Owner1347068Base08, Owner1347068Base10, Slot00, Slot01, Slot02, Slot03: GUESS(low) STANDIN; partial views, the base offsets and destructor slots are observed
 #pragma once
 
 #include <cstdint>

@@ -6,7 +6,7 @@
 - Label: GUESS(low) STANDIN
 - Outcome: fixed
 - Cause: vtable-or-virtual
-- Best score: full pass
+- Best score: full pass in the local compare
 - Attempts: 1
 
 ## What differed
@@ -21,10 +21,10 @@ it.
   offset, and assert the size of each.
 - Find the destructor's slot in the primary table and in each secondary table, and declare the virtuals in front of it.
   The two often differ.
-- Check every slot that a script finds. Some tables are loaded by no code, often those of abstract classes. A search for
-  loaded addresses then counts on from the table before and gives a slot that is too high. Two signs show it: a second
-  destructor between the assumed start and the entry, and neighbours that have another slot in every other table they
-  appear in. The neighbours also tell the right slot.
+- Check every slot that a script finds. A script that misses the start of a table counts on from the table before and
+  gives a slot that is too high; that happens most with abstract classes. Two signs show it: a second destructor between
+  the assumed start and the entry, and neighbours that have another slot in every other table they appear in. The
+  neighbours also tell the right slot.
 - The decorated name carries the offset. 1 to 10 is written as one digit less than the number; a larger offset is
   written in base 16 with the letters A to P for 0 to 15, then an at sign. 0x20 gives CA@, 0x68 gives GI@, 0x120 gives
   BCA@.
