@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BGSAIWorldLocationPointRadius, BGSAIWorldLocationPointRadius::sub_1403E6F20, unk08, unk18, unk20, unk28, unk2C, unk30, unk31: GUESS(low)

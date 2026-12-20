@@ -1,5 +1,5 @@
 // CI hash: 0xf17880 ?Functionf17880@NiTriShapeData@@QEAAXGPEAG00@Z
-// Source exposure: mixed (community PDB layout; pinned-image observations).
+// Source exposure: mixed (pinned-image observations; CrashLogger PDB names).
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MemoryHeap, AbstractHeap, deletingHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MemoryHeap teardown step, ReleaseAllPages, unk08, unk2A9: GUESS(low); callee shapes and layout read from the pinned listing
+// ReleaseAllPages, unk08, unk2A9: GUESS(low); callee shapes and layout read from the pinned listing; MemoryHeap teardown step
 #pragma once
 
 #include <cstddef>

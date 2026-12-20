@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // 0x25d170 BGSArtObjectCloneTask::Function25d170

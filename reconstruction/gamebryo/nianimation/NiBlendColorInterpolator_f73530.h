@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; compared functions from the pinned image; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendColorInterpolator, NiBlendColorInterpolator::Update2: CRASHLOGGER_PDB(59818@2026.10.24)

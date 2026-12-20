@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names labelled below).
 // Code origin: original, from the pinned image listing.
 // BGSProcedureHover, Process: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSProcedureHover: GUESS(low)

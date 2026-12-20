@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (community declarations and the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFile, AllocateBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // _absoluteCurrentPos, _pad0C, _readFn, _writeFn, bufferAllocSize, bufferReadSize, pos, pad2C, buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250, operator delete[](void*, unsigned __int64): GUESS(low); heap singleton, its init guard, its allocation call and the sized deallocation entry, all read from the listing
+// MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250, operator delete[](void*: GUESS(low); heap singleton, its init guard, its allocation call and the sized deallocation entry, all read from the listing; unsigned __int64)
 // unk38: GUESS(low); trailing storage the body does not touch
 #pragma once
 

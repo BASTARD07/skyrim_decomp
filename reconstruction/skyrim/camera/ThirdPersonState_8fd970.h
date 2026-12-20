@@ -4,7 +4,7 @@
 // ThirdPersonState, ThirdPersonState::ProcessWeaponDrawnChange, ThirdPersonState::~ThirdPersonState, ThirdPersonState::Begin, ThirdPersonState::CanProcess, ThirdPersonState::End, ThirdPersonState::Update, ThirdPersonState::GetRotation, ThirdPersonState::ProcessButton, ThirdPersonState::GetTranslation, ThirdPersonState::SaveGame, ThirdPersonState::LoadGame, ThirdPersonState::Revert, ThirdPersonState::SetCameraHandle, ThirdPersonState::Unk_0A, ThirdPersonState::GetFreeRotationMode, ThirdPersonState::SetFreeRotationMode, ThirdPersonState::UpdateRotation, ThirdPersonState::HandleLookInput, ThirdPersonState::posOffsetExpected: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InputEvent, ButtonEvent, PlayerControlsData, BGSSaveFormBuffer, RefHandle, NiPoint2: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3 constructor, NiPoint3 copy assignment, TESCameraState: GUESS(low)
+// TESCameraState: GUESS(low); NiPoint3 constructor, NiPoint3 copy assignment
 // g_cameraOverShoulderPosX, g_cameraOverShoulderPosZ, g_cameraOverShoulderCombatPosX, g_cameraOverShoulderCombatPosZ, g_cameraOverShoulderCombatAddY, unk20, unk68: GUESS(low)
 #pragma once
 

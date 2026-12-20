@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x7a9e60 MovementPlannerAgentWarp::Func12_1407013C0

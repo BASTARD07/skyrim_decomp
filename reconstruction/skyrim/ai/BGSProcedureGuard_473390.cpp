@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BGSProcedureGuard_473390.h, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0x473390 BGSProcedureGuard::Func12_1404113C0

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; 2013 map names; the pinned image listing).
+// Source exposure: mixed (community declarations; 2013 map names; the pinned image listing; CrashLogger PDB names; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; reduced declaration views.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x3463b0 Script::ClearAllProfilerTimers

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the pinned image listing; community declarations through the included shared headers; sibling decompilation code; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; the factory form follows matched 0xf74ce0, with the constructor inline.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AutoMemContext: SYMBOLS(fo4-pdb)

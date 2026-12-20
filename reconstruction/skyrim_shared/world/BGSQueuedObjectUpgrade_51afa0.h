@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BGSQueuedObjectUpgrade, BGSQueuedObjectUpgrade::Function51afa0, QueuedTarget51afa0, unk0C, state, target0, target1, target2, target3, needs0, needs1, needs2, needs3: GUESS(low)

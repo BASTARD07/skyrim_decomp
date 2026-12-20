@@ -1,4 +1,4 @@
-// Source exposure: mixed (public community declarations, community PDB layouts, and the pinned image listing).
+// Source exposure: mixed (public community declarations, community PDB layouts, and the pinned image listing; CrashLogger PDB names).
 // Code origin: minimal layout declarations from the cited public sources and pinned local observations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -9,7 +9,7 @@
 // AutoVanityState::rotation: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorPointer, ActorPointer::~ActorPointer, ActorPointer::pointer, NiRefObject::refCount, PlayerCamera::Function8fb240, Call747d10, Call935090, g_global747d10, g_global935090, target: GUESS(low)
 // TESForm::unknown08, TESCameraState::unknown08, TESCameraState::unknown18, AutoVanityState::pad24: GUESS(low)
-// TESForm::Unk_01..Unk_3A, TESObjectREFR::Unk_3B..Unk_A1, Actor::Unk_A2..Unk_A3: GUESS(low); padding slots up to the compared call
+// AutoVanityState: GUESS(low); padding slots up to the compared call; TESForm::Unk_01..Unk_3A, TESObjectREFR::Unk_3B..Unk_A1, Actor::Unk_A2..Unk_A3
 #pragma once
 
 #include <cstddef>

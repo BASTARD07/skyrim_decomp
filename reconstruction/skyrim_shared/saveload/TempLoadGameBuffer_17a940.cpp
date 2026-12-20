@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from CrashLogger output and RTTI).
+// Source exposure: mixed (the pinned image listing; names from CrashLogger output and RTTI; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x17a940 TempLoadGameBuffer::Function17a940

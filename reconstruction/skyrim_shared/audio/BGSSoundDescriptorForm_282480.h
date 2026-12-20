@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; task symbol map).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // BGSSoundDescriptorForm, Function282480: GUESS; the class name comes from the task symbol map.
 // RefView, ResView, LookupView, ArgView, AudioManager, PlayParams, vtable, unknown380, formID,

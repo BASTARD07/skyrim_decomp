@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing; through MemoryManager.h, sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; allocator form follows the merged BSFadeNode_14e57e0 unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundNode, BSNiNode, NiNode, NiAVObject, NiObjectNET, NiObject, NiRefObject, BSMultiBound, CreateClone, GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, AsLinesGeom, AsBhkNiCollisionObject, AsBhkBlendCollisionObject, AsBhkAttachmentCollisionObject, AsBhkRigidBody, AsBhkLimitedHingeConstraint, multiBound, cullingMode, lastAccumTime, _refCount, DeleteThis, CopyChildTransformsAndCollision: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

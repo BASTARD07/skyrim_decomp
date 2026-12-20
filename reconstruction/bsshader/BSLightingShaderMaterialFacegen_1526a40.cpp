@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; community declarations).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1526a40 BSLightingShaderMaterialFacegen::ComputeCRC32

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BGSProcedureHover_474b30.h, CrashLogger PDB names).
 // Code origin: original, from the pinned image listing.
 // 0x474b30 BGSProcedureHover::Process
 // Adapted bodies: none

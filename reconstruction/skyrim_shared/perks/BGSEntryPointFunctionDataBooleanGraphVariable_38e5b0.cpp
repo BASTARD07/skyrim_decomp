@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // 0x38e5b0 BGSEntryPointFunctionDataBooleanGraphVariable::LoadFunctionData_1403300A0

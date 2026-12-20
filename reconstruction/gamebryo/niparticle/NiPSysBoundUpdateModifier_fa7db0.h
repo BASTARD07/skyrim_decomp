@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and local layout guesses).
+// Source exposure: mixed (pinned image listing and local layout guesses; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysBoundUpdateModifier, NiPSysModifier, NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched twin 0x8f6630 (reconstruction/skyrim/camera/FurnitureCameraState_8f6630.cpp).
 // 0x8f6810 FurnitureCameraState::End
 // Adapted bodies: none
-// refObject, remaining, target (local names): GUESS(low)
+// refObject, remaining: GUESS(low); target (local names)
 #include "FurnitureCameraState_8f6810.h"
 
 #include <intrin.h>

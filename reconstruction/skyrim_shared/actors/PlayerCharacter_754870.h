@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing only).
+// Source exposure: mixed (pinned image listing only; CrashLogger PDB names labelled below).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // TESImageSpaceModifier::Apply, TESForm::LookupByID, g_imageSpaceModifier754870: CRASHLOGGER_PDB(59818@2026.10.24)

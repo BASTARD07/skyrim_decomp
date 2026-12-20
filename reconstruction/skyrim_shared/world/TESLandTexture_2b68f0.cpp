@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names; sibling declarations).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; sibling declarations; CommonLibSSE-NG declarations).
 // Code origin: original; written from the pinned image listing.
 // Adapted bodies: the RemoveAll loop is shaped like BSSimpleList<T>::RemoveAll in the sibling header cited below (CC0-1.0).
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:49

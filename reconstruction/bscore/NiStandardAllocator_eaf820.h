@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // NiStandardAllocator, NiStandardAllocator::Deallocate, SmallBlockPool3281568, Functioneacd60, SizeWordEaf820, SizeReadEaf820, g_smallBlockPool3281568: GUESS(low)

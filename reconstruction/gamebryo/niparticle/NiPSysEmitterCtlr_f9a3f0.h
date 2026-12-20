@@ -4,7 +4,7 @@
 // NiRefObject, NiObject, NiInterpolator, NiTimeController, NiPSysModifierCtlr, NiPSysEmitterCtlr: EXE_RTTI
 // NiRefObject, NiObject, NiInterpolator, NiTimeController, NiPSysModifierCtlr, NiPSysEmitterCtlr, NiPointer, NiCloningProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots and members the body needs
 // DeleteThis, CreateClone, IncRefCount, DecRefCount, CopyMembers, flags, phase, _refCount, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// visibilityInterpolator, Unk_02 to Unk_16, unk12, unk1C, kCycleTypeMask, kMaxRandomPhase, a_rhs, a_dest, a_cloning, old, count: GUESS(low)
+// visibilityInterpolator, unk12, unk1C, kCycleTypeMask, kMaxRandomPhase, a_rhs, a_dest, a_cloning, old, count: GUESS(low); Unk_02 to Unk_16
 #pragma once
 
 #include <cstdint>

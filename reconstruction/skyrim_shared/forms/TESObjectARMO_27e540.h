@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; executable RTTI; 2013 map names; the pinned image listing).
+// Source exposure: mixed (community headers; executable RTTI; 2013 map names; the pinned image listing; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; members and array declarations from community headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectARMO, TESObjectARMA, BSTArrayBase::IAllocatorFunctor, BSTArrayAllocatorFunctor: EXE_RTTI

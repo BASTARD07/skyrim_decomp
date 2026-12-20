@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; names from CrashLogger output and RTTI).
+// Source exposure: mixed (the pinned image listing; names from CrashLogger output and RTTI; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TempLoadGameBuffer, TESForm, TESObjectREFR: EXE_RTTI
 // TempLoadGameBuffer::ReadFormID, TESForm::LookupFormById, kNullHandle: CRASHLOGGER_PDB(59818@2026.10.24)
 // CreateRefHandle: GUESS(low); no PDB prototype, two conflicting community names in the index
-// member offsets, TempLoadGameBuffer::Function17a940: GUESS(low); read from the listing
+// TempLoadGameBuffer::Function17a940: GUESS(low); read from the listing; member offsets
 #pragma once
 #include <cstdint>
 #include <cstddef>

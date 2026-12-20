@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "TESObjectARMA_27cf80.h"
 
-// Callees of the compared member below: GUESS(low); declared without bodies; the compare binds each call by position.
+// TESObjectARMA: GUESS(low); declared without bodies; the compare binds each call by position.; Callees of the compared member below
 TESForm*      TESObjectARMAGetOwner(TESObjectREFR* a_ref);                       // RVA 0x300440
 std::int32_t  TESObjectARMAGetIndex(TESForm* a_form);                            // RVA 0x3afeb0
 std::int32_t  TESObjectARMAHasValue(std::uint8_t* a_string);                     // RVA 0xeb1380

@@ -1,5 +1,5 @@
 // Code origin: original stand-in layout using CommonLibSSE-NG declarations.
-// Source exposure: mixed
+// Source exposure: mixed (community declarations; sibling source; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EnhanceWeaponEffect, ClearTargetImpl, Revert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect, ValueModifierEffect, MagicTarget, GetTargetAsActor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // EnhanceWeaponEffect, EnhanceWeaponEffect::ShouldApply: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function64d460, ActorView and its dummy slots: GUESS(low)
+// Function64d460: GUESS(low); ActorView and its dummy slots
 #pragma once
 
 #include <cstdint>

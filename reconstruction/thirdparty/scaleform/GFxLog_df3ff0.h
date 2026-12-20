@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; the class and method names come from the CrashLogger PDB.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxLog, GFxLog::~GFxLog, GFxState, GFxLogBase, GRefCountBase, LogMessageVarg, LogScriptError: CRASHLOGGER_PDB(59818@2026.10.24)
-// Heap, Heap::Free, g_pHeap, the 0x60 free slot: GUESS(low); the allocator global and the virtual slot are read from the listing.
+// Heap, Heap::Free, g_pHeap: GUESS(low); the allocator global and the virtual slot are read from the listing.; the 0x60 free slot
 #pragma once
 
 #include <cstdarg>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (compared functions from the pinned image; through NiBlendInterpolator_f72bc0.h, community headers).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendPoint3Interpolator, NiBlendPoint3Interpolator::Functionf74110: GUESS(low)

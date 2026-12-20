@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original; the listing and community names only
 // NiBSplineFloatInterpolator: EXE_RTTI
 // NiBSplineFloatInterpolator::Functionf7a850: GUESS(low); a per-channel query that answers only for channel 0

@@ -1,5 +1,5 @@
 // CI hash: 0xce40a0 ?Functionce40a0@BSThread@@QEAA_NH@Z
-// Source exposure: binary-analysis (pinned-image observations; the shared AutoMemContext header).
+// Source exposure: mixed (pinned-image observations; the shared AutoMemContext header; through AutoMemContext.h, BSThread_ce40a0.h, CrashLogger PDB names, sibling decompilation code, sibling symbol-file names).
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
 // 0xce40a0 BSThread::Functionce40a0

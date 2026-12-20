@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations, pinned-image observations).
 // Code origin: original; observed accesses and labelled declarations.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSaveLoadGame::HasChange3b03c0: GUESS(low); placeholder name, the callee is bound by position
 // TESNPC, BGSSaveLoadGame, formFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESNPC::Function3b03c0, TESObjectREFR (the parameter's class), TESObjectREFR::Function3b03c0Check, vslot*, unk*, flags340, gSaveLoadGame3223e18: GUESS(low) STANDIN
+// TESNPC::Function3b03c0, TESObjectREFR::Function3b03c0Check, flags340, gSaveLoadGame3223e18: GUESS(low) STANDIN; TESObjectREFR (the parameter's class), vslot*, unk*
 #pragma once
 #include <cstddef>
 #include <cstdint>

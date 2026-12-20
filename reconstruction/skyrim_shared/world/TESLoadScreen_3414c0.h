@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // unk28, unknown30, LoadScreenObj3414c0, Callee4a6940, Callee1e5ae0, Callee1e6d00, Callee1e5860, Callee15a97da, Callee1ea9e0, Callee1e60b0, g_unk3414c0_a, g_unk3414c0_b: GUESS(low) STANDIN; offsets, declared-only callees and globals from the listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

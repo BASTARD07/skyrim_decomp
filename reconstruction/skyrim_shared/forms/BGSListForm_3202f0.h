@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations; 2013 map names; the pinned image listing).
+// Source exposure: mixed (community declarations; 2013 map names; the pinned image listing; sibling symbol-file names).
 // Code origin: original; pinned-image observations, inferred ownership; the array container follows reconstruction/bsscript/SkyrimVM_9d9fa0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSListForm: EXE_RTTI
 // TESForm, TESForm::formType, BGSListForm::forms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// BSTArray, BSTArrayBase, BSTArrayBase::QSize, BSTArrayHeapAllocator, QBuffer, BSTArrayConstIterator, BSTArrayIterator, their operators, BSTArray::Begin, End: SYMBOLS(tesv-2013-map)
-// BSTArrayHeapAllocator fields, iterator member, BSTArrayConstIterator::operator!= taking its operand by value (the map lists a const reference): GUESS(low)
+// BSTArray, BSTArrayBase, BSTArrayBase::QSize, BSTArrayHeapAllocator, QBuffer, BSTArrayConstIterator, BSTArrayIterator, BSTArray::Begin, End: SYMBOLS(tesv-2013-map); their operators
+// BGSListForm: GUESS(low); BSTArrayHeapAllocator fields, iterator member, BSTArrayConstIterator::operator!= taking its operand by value (the map lists a const reference)
 // Function3202f0, Iterator, a_type, item, other, ptr, data, allocSize, size, unk00: GUESS(low); provisional names and shapes
 #pragma once
 #include <cstdint>

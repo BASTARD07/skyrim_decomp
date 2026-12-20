@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (the pinned image listing).
 // Code origin: original; the listing and community names only
 // SPDX-License-Identifier: CC0-1.0
 // 0xf7a850 NiBSplineFloatInterpolator::Functionf7a850

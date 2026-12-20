@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (CrashLogger PDB names; through AutoMemContext.h, BSExtraData.h, community declarations and the contributor-owned pack and sibling decompilation code and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MemoryManager, MemoryManager::Allocate, MemoryManager::EnsureInit, MutexRW::EnterWriteLock_140C07350, BSReadWriteLock::UnlockWrite, ExtraDataList::Add: CRASHLOGGER_PDB(59818@2026.10.24)

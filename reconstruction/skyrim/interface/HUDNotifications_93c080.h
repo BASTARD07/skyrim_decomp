@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// HUDNotifications, HUDNotifications::~HUDNotifications, ::queue, ::root, ::objectives, ::time, ::levelPoints, HUDNotifications::Notification, HUDObject, HUDObject::~HUDObject, BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxValue, GFxValue::~GFxValue, GFxValue::IsManagedValue, GFxValue::ReleaseManagedValue, ::_objectInterface, ::_type, ::_value, GFxValue::ObjectInterface, ObjectInterface::ObjectRelease: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HUDObject::unk08, GFxValue::pad0C, BSTArray::~BSTArray, ::unk00: GUESS(low); the managed-value test reads bit 6 of the type, as the listing does
+// HUDNotifications, HUDNotifications::~HUDNotifications, HUDNotifications::Notification, HUDObject, HUDObject::~HUDObject, BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ::queue, ::root, ::objectives, ::time, ::levelPoints
+// GFxValue, GFxValue::~GFxValue, GFxValue::IsManagedValue, GFxValue::ReleaseManagedValue, GFxValue::ObjectInterface, ObjectInterface::ObjectRelease: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ::_objectInterface, ::_type, ::_value
+// HUDObject::unk08, GFxValue::pad0C, BSTArray::~BSTArray: GUESS(low); the managed-value test reads bit 6 of the type, as the listing does; ::unk00
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:551 resembles GFxValue::~GFxValue (found by the origin check after drafting; nothing was adapted from it; MIT)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:1008 resembles GFxValue::ReleaseManagedValue (found by the origin check after drafting; nothing was adapted from it; MIT)
 #pragma once

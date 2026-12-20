@@ -1,10 +1,10 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // CombatTargetSelector, CombatTargetSelector::Function861e80: GUESS(low)
 // Arg636ab0, Arg636ab0::ReadFormID, Arg636ab0::LoadDataEndian, Local17d4b0, Function17d4b0, Function853f90: GUESS(low)
 // TESForm, TESForm::LookupByID, Actor, kNullHandle: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatTargetSelector::unk10, ::unk18, ::unk1C, ::unk20, ::unk24, Actor::unk28: GUESS(low)
+// CombatTargetSelector::unk10, Actor::unk28: GUESS(low); ::unk18, ::unk1C, ::unk20, ::unk24
 // Adapted bodies: none
 #pragma once
 

@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
 // BGSEncounterZone, SetAttachTime, location, detachTime, attachTime, resetTime, isCellReset: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLocation, unkEC: GUESS(low); only the byte at 0xEC of the object behind location is read
-// isCellReset parameter types: GUESS(low); read from the listing's argument registers
+// BGSEncounterZone: GUESS(low); read from the listing's argument registers; isCellReset parameter types
 #pragma once
 
 #include <cstdint>

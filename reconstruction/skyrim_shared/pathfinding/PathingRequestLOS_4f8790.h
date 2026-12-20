@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations, image RTTI and the contributor-owned pack).
+// Source exposure: mixed (community declarations, image RTTI and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathingRequestLOS, PathingRequestLOS::~PathingRequestLOS, PathingRequest, PathingRequest::~PathingRequest: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSmartPointer, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PathingRequest::unk08, PathingRequestLOS::unk100, ::unk108, ::unk120, RefCounted80, RefCounted80::~RefCounted80, ::unk08, ::refCount, ::pad84, BSTSmartPointer::~BSTSmartPointer: GUESS(low); the pointed-to object keeps its count at 0x80, as the listing's release reads it
-// BSTArray, BSTArray::clear, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, ::capacity, BSTArrayBase, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, ::pad0C, BSTArrayBase::pad04, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
+// PathingRequest::unk08, PathingRequestLOS::unk100, RefCounted80, RefCounted80::~RefCounted80, BSTSmartPointer::~BSTSmartPointer: GUESS(low); the pointed-to object keeps its count at 0x80, as the listing's release reads it; ::unk108, ::unk120, ::unk08, ::refCount, ::pad84
+// BSTArray, BSTArray::clear, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayBase, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ::capacity
+// BSTArrayHeapAllocator::Free, BSTArrayBase::pad04, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository; ::pad0C
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 resembles BSTArray::~BSTArray (found by the origin check after drafting; nothing was adapted from it; MIT)
 #pragma once
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; executable RTTI; 2013 map names; the pinned image listing).
+// Source exposure: mixed (community headers; executable RTTI; 2013 map names; the pinned image listing; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x27e540 TESObjectARMO::Function27e540

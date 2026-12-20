@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations; 2013 map names; the pinned image listing).
+// Source exposure: mixed (community declarations; 2013 map names; the pinned image listing; CrashLogger PDB names; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; reduced declaration views.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Script, TESForm, TESDataHandler, TESDataHandler::formArrays: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler::singleton: GUESS(low); the global pointer other merged units bind under this name
 // ClearProfilerTimersFunctor: CRASHLOGGER_PDB(59818@2026.10.24); a function in an unnamed namespace there, declared here at file scope as in Script.h
-// BSTArray, BSTArrayBase, BSTArrayBase::QSize, BSTArrayHeapAllocator, QBuffer, QAllocSize, BSTArrayConstIterator, BSTArrayIterator, their operators, BSTArray::Begin, End: SYMBOLS(tesv-2013-map)
-// BSTArrayHeapAllocator fields, iterator member, BSTArrayConstIterator::operator!= taking its operand by value, Script::ClearAllProfilerTimers, kKeepVisiting, kScriptFormType, unk00, unk08: GUESS(low)
+// BSTArray, BSTArrayBase, BSTArrayBase::QSize, BSTArrayHeapAllocator, QBuffer, QAllocSize, BSTArrayConstIterator, BSTArrayIterator, BSTArray::Begin, End: SYMBOLS(tesv-2013-map); their operators
+// Script::ClearAllProfilerTimers, kKeepVisiting, kScriptFormType, unk00, unk08: GUESS(low); BSTArrayHeapAllocator fields, iterator member, BSTArrayConstIterator::operator!= taking its operand by value
 #pragma once
 
 #include <cstddef>

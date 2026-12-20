@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing only).
+// Source exposure: mixed (pinned image listing only; CrashLogger PDB names labelled below; through PlayerCharacter_754870.h, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json

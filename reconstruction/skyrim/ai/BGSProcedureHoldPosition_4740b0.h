@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names labelled below).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BGSProcedureHoldPosition, BGSProcedureHoldPosition::Func12_140412190, GrabArgs, GrabState, Character, SlotInner: GUESS(low)

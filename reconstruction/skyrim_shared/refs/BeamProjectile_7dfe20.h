@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through TESForm.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // BeamProjectile, Projectile, BSTEventSink, BSTEventSource, BSProceduralGeomEvent, BeamProjectileImpactEvent, BSAnimationGraphEvent, IAnimationGraphManagerHolder: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR, BSHandleRefObject, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ProjectileStorage, and the placement of the procedural-geometry event sink inside Projectile: GUESS(low); the compared constructor writes that sink's vftable from the complete object's group, which only happens for an inherited subobject.
+// ProjectileStorage: GUESS(low); the compared constructor writes that sink's vftable from the complete object's group, which only happens for an inherited subobject.; and the placement of the procedural-geometry event sink inside Projectile
 // BGSProjectile: GUESS(low); only the byte the constructor copies from its argument is declared.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once

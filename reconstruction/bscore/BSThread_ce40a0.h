@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (pinned-image observations; the shared AutoMemContext header).
+// Source exposure: mixed (pinned-image observations; the shared AutoMemContext header; CrashLogger PDB names labelled below).
 // Code origin: original reconstruction from pinned-image observations.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSThread: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// CriticalSection, BSThread::Functionce40a0, BSThread::Functionce4290, BSThread::lock, BSThread::thread, BSThread::ownerThread, BSThread::threadID, BSThread::ownerThreadID, BSThread::initialized, kThreadMemoryContext, kThreadPriority: GUESS(low)
+// BSThread::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CriticalSection, BSThread::Functionce40a0, BSThread::Functionce4290, BSThread::thread, BSThread::ownerThread, BSThread::threadID, BSThread::ownerThreadID, BSThread::initialized, kThreadMemoryContext, kThreadPriority: GUESS(low)
 // EnterCriticalSection, LeaveCriticalSection, GetCurrentThread, GetCurrentThreadId, CreateThread, SetThreadPriority, ResumeThread: OBSERVED
 #pragma once
 

@@ -1,5 +1,5 @@
 // Exposure detail: (local binary analysis and labelled declarations).
-// Source exposure: mixed
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling symbol-file names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPackageDataLocation, PackageLocation, AIWorldLocationContext, TESObjectREFR, pointer, GetAsPackageLocation, AllocateLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

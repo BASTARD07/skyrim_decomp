@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, sibling spellings and cited public declarations).
+// Source exposure: mixed (pinned image listing, sibling spellings and cited public declarations; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

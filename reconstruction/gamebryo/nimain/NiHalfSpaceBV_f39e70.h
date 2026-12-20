@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // NiHalfSpaceBV, NiHalfSpaceBV::Func5_140CA3120: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTransformF39e70, coefficients, rotate, translate, scale: GUESS(low); member roles inferred from the listing offsets

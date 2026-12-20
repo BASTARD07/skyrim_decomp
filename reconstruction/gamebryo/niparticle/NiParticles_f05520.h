@@ -4,7 +4,7 @@
 // 0xf05520 NiParticles::~NiParticles
 // NiParticles, BSGeometry: EXE_RTTI
 // rendererData, particleData: CRASHLOGGER_PDB(59818@2026.10.24)
-// GeometryRenderer331d7c0, g_geometryRenderer331d7c0, FreeGeometry, Slot00..Slot11, unk08, geometryTail140: GUESS(low)
+// GeometryRenderer331d7c0, g_geometryRenderer331d7c0, FreeGeometry, unk08, geometryTail140: GUESS(low); Slot00..Slot11
 // NiParticlesData, NiParticlesData::DeleteThis, refCount, NiPointer: GUESS(low); refcounted object released by the destructor
 #pragma once
 

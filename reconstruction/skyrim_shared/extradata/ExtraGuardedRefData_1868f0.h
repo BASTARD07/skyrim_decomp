@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/extradata/BSExtraData.h for BSExtraData.
 // ExtraGuardedRefData, ExtraGuardedRefData::Function1868f0, ExtraGuardedRefData::~ExtraGuardedRefData, ExtraGuardedRefData::GetType, ExtraGuardedRefData::IsNotEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GuardedEntry1868f0, GuardedEntry1868f0::formID, GuardedEntry1868f0::field04, GuardedEntry1868f0::byte08, ExtraGuardedRefData::entries, ExtraGuardedRefData::count, FormView1868f0, FormView1868f0::Slot01 to FormView1868f0::Slot2C, ObjView1868f0, ObjView1868f0::byte1A, ObjView1868f0::fieldF8, CalleeView1868f0, CalleeView1868f0::Process1868f0, LookupByID1868f0, g_counterValue3275610: GUESS(low); local stand-ins for the entry array, the looked-up form, the checked object and the final callee
+// GuardedEntry1868f0, GuardedEntry1868f0::formID, GuardedEntry1868f0::field04, GuardedEntry1868f0::byte08, ExtraGuardedRefData::entries, ExtraGuardedRefData::count, FormView1868f0, ObjView1868f0, ObjView1868f0::byte1A, ObjView1868f0::fieldF8, CalleeView1868f0, CalleeView1868f0::Process1868f0, LookupByID1868f0, g_counterValue3275610: GUESS(low); local stand-ins for the entry array, the looked-up form, the checked object and the final callee; FormView1868f0::Slot01 to FormView1868f0::Slot2C
 #pragma once
 
 #include <cstdint>

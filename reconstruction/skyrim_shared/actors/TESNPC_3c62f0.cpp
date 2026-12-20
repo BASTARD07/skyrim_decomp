@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB layout, pinned-image observations).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
 // Code origin: original; observed accesses and labelled declarations.
 // SPDX-License-Identifier: CC0-1.0
 // 0x3c62f0 TESNPC::Function3c62f0

@@ -1,12 +1,12 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (compared functions from the pinned image; CrashLogger PDB names; through TESForm.h, community headers).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSMusicType, BGSMusicType::~BGSMusicType, BGSMusicType::GetFormEditorID, BGSMusicType::SetFormEditorID, BGSMusicType::DoPause, BGSMusicType::formEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSIMusicType, BSIMusicType::DoUpdate, ::DoPlay, ::DoPause, ::DoFinish, ::DoApplyDuckingAttenuation, ::DoClearDucking, ::DoPrepare, ::flags, ::priority, ::ducksOtherMusicBy, ::fadeTime, ::currentTrackIndex, ::trackHistory, ::tracks, ::typeStatus: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in NG, size 0x50
+// BSIMusicType, BSIMusicType::DoUpdate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in NG, size 0x50; ::DoPlay, ::DoPause, ::DoFinish, ::DoApplyDuckingAttenuation, ::DoClearDucking, ::DoPrepare, ::flags, ::priority, ::ducksOtherMusicBy, ::fadeTime, ::currentTrackIndex, ::trackHistory, ::tracks, ::typeStatus
 // BSIMusicType::~BSIMusicType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); last slot, 07
-// BSIMusicTrack, BSIMusicTrack::DoUpdate, ::DoPlay, ::DoPause: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slot order 00 to 03 is claimed
+// BSIMusicTrack, BSIMusicTrack::DoUpdate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slot order 00 to 03 is claimed; ::DoPlay, ::DoPause
 // BSTArray, BSTArray::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; data, capacity and size read from the listing
-// BSTArray::_data, ::_capacity, ::Clear: GUESS(low); the allocator pointer and capacity (with the padding after it); Clear releases the storage and zeroes the count
+// BSTArray::_data: GUESS(low); the allocator pointer and capacity (with the padding after it); Clear releases the storage and zeroes the count; ::_capacity, ::Clear
 // ReleaseMusicArray: GUESS(low); the allocator release the target calls
 // BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; a single string pointer
 // BGSMusicType::~BGSMusicType: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name at this RVA reads ctor, the body is the plain destructor

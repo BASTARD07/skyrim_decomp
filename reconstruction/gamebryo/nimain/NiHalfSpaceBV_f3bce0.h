@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiHalfSpaceBV, Functionf3bce0, Unk_14369ac98, Unk_14369a810, Unk_cde810, Unk_cde250, Unk_15a743c, Unk_331c458, Unk_20ced58: GUESS(low); placeholder spellings for the callees and globals read from the listing

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -10,7 +10,7 @@
 
 void TESObjectARMA::InitializeData()
 {
-    // armorAddonData clear: GUESS(low); clears field00 and field08 only, leaving pad0C untouched.
+    // TESObjectARMA: GUESS(low); clears field00 and field08 only, leaving pad0C untouched.; armorAddonData clear
     std::memset(&armorAddonData, 0, 12);
     bipedModels[0].InitializeData();
     bipedModels[1].InitializeData();

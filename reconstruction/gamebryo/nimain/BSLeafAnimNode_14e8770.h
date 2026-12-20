@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing; through MemoryManager.h, sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; the allocator and clone form follow the matched BSFadeNode_14e57e0 unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLeafAnimNode::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)

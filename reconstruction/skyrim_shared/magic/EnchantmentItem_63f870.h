@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// EnchantmentItem, EnchantmentItem::Slot01 to EnchantmentItem::Slot56, EnchantmentItem::Copy, EnchantmentItem::SetCastingType, EnchantmentItem::SetDelivery, Member3063f870, Member3063f870::Slot04, Member3063f870::SetName63f870, Arg2View63f870, Arg2View63f870::Init63f930, GetDefaultObject63f870, Outer63f870, Inner63f870, Mid63f870, SubObject63f870, SubObject63f870::Slot05: GUESS(low); local stand-ins declaring only the slots, members and calls this function touches
+// EnchantmentItem, EnchantmentItem::Copy, EnchantmentItem::SetCastingType, EnchantmentItem::SetDelivery, Member3063f870, Member3063f870::Slot04, Member3063f870::SetName63f870, Arg2View63f870, Arg2View63f870::Init63f930, GetDefaultObject63f870, Outer63f870, Inner63f870, Mid63f870, SubObject63f870, SubObject63f870::Slot05: GUESS(low); local stand-ins declaring only the slots, members and calls this function touches; EnchantmentItem::Slot01 to EnchantmentItem::Slot56
 #pragma once
 
 #include <cstdint>

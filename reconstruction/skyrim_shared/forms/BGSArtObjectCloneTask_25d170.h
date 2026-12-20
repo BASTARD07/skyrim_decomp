@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // BGSArtObjectCloneTask, CloneTaskPrimary, CloneTaskSecondary, SubObject58, CloneTaskRefObject, CloneTaskSmartPtr: GUESS(low); stand-in shapes read from the listing offsets, not taken from a source

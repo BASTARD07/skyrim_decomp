@@ -1,11 +1,11 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x4c6b60 NavMeshInfoMap::sub_140462A80
 // NavMeshInfoMap::sub_140462A80: CRASHLOGGER_PDB(59818@2026.10.24)
 // NavMeshInfoMap, BSNavmeshInfoMap, PrecomputedNavmeshInfoPathMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unknown28, ckNavMeshInfoMap layout fields: GUESS(low); offsets read from the pinned image listing
+// unknown28: GUESS(low); offsets read from the pinned image listing; ckNavMeshInfoMap layout fields
 #pragma once
 
 #include <cstdint>

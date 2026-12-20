@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; sibling symbol-file names; through NiObject.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x157c870 (reconstruction/gamebryo/nianimation/BSNiAlphaPropertyTestRefController_157c870.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xfb03f0 NiPSysGravityFieldModifier::CreateClone

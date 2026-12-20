@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; task symbol map).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // BSLight, Function1577940: GUESS; the class name comes from the task symbol map.
 // TargetList, EntryView, HolderView, ItemView, vtable, count, items, holder, unknown70,

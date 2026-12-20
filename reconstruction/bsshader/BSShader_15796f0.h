@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSShader, BSShader::dtor_deleting, BSShader::~BSShader, BSShader::SetupTechnique, BSShader::RestoreTechnique, BSShader::SetupMaterial, BSShader::RestoreMaterial, BSShader::SetupGeometry, BSShader::RestoreGeometry, BSShader::GetTechniqueName, BSShader::ReloadShaders, NiRefObject, NiRefObject::ms_totalObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

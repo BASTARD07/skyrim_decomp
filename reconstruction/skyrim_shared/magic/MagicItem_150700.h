@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicItem::Copy_140100A60: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicItem, MagicItem::CopyMagicItemData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate, g_memoryManager369a810, g_memoryManagerState369ac98: CRASHLOGGER_PDB(59818@2026.10.24)
-// Unk_01..Unk_68, Function1e6a10, Function151700, Function151140, Effect, Effect::Effect, Effect::operator new, EffectArray, effects, data, size, unk08, unk0C, unk18, unk1C, unk70: GUESS(low); slots and offsets read from the listing
+// Function1e6a10, Function151700, Function151140, Effect, Effect::Effect, Effect::operator new, EffectArray, effects, data, size, unk08, unk0C, unk18, unk1C, unk70: GUESS(low); slots and offsets read from the listing; Unk_01..Unk_68
 #pragma once
 
 #include <cstddef>

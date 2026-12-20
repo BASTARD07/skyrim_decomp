@@ -4,7 +4,7 @@
 // IMenu, GFxMovieView, IUIMessageData, BSUIScaleformData: EXE_RTTI
 // UIMessage, UIMessage::menu, UIMessage::type, UIMessage::data, UI_MESSAGE_TYPE, kScaleformEvent, UI_MESSAGE_RESULTS, kHandled, kPassOn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxEvent, BSUIScaleformData::scaleformEvent, GFxMovieView::HandleEvent, IMenu::uiMovie: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IMenu::ProcessMessage, kInventoryUpdate, Slot01 to Slot2C, IMenu::Slot01 to Slot03, unk08, messageUnk08, message, result: GUESS(low)
+// IMenu::ProcessMessage, kInventoryUpdate, unk08, messageUnk08, message, result: GUESS(low); Slot01 to Slot2C, IMenu::Slot01 to Slot03
 #pragma once
 
 #include <cstddef>

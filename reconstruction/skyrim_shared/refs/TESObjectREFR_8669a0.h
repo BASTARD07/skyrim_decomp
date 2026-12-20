@@ -1,11 +1,11 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, Character: EXE_RTTI
 // TESObjectREFR::GetBoundMax, TESObjectREFR::GetScale, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetBoundMax returns its result through an out-parameter here, unlike the community's by-value declaration (see the comment at the declaration)
 // TESObjectREFR::sub_1407BA9C0: CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::GetCachedForwardLength: CRASHLOGGER_PDB(59818@2026.10.24)
-// AsCharacter8669a0, NiPoint3Stand8669a0, Slot00 and the other Slot placeholders: GUESS(low); the slot numbers only keep GetBoundMax in its vtable position
+// AsCharacter8669a0, NiPoint3Stand8669a0: GUESS(low); the slot numbers only keep GetBoundMax in its vtable position; Slot00 and the other Slot placeholders
 // NiPoint3Stand8669a0::x, NiPoint3Stand8669a0::y, NiPoint3Stand8669a0::z: GUESS(low); names not taken from a source
 #pragma once
 

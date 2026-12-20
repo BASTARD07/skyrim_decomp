@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -8,7 +8,7 @@
 
 // __RTDynamicCast: GUESS(low); runtime cast helper taking the object, a zero offset, the source and target type descriptors and a zero flag
 extern void* __RTDynamicCast(void* a_object, int a_offset, void* a_from, void* a_to, int a_flag);
-// Type descriptors: GUESS(low); stand-ins for the source and two target runtime type descriptors, bound by position
+// TESObjectLIGH: GUESS(low); stand-ins for the source and two target runtime type descriptors, bound by position; Type descriptors
 struct TypeDescriptorStandin;
 extern TypeDescriptorStandin g_tesFormTypeDesc;
 extern TypeDescriptorStandin g_firstTargetTypeDesc;

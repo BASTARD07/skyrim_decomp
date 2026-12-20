@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB layout; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB layout; the pinned image listing; CrashLogger PDB names; through MemoryManager.h, sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; allocator form follows BSFadeNode_14e57e0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiNode, NiCloningProcess, CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

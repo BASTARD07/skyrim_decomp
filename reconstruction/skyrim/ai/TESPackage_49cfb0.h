@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; task symbol map).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // TESPackage, PackageLocArg, FirstView24, SecondView24, TargetView24, Function49cfb0, Unk2F05B0,
 // Unk6A05C0, Unk69FF10, s_unkGlobal: GUESS(low); the class and member names come from the task

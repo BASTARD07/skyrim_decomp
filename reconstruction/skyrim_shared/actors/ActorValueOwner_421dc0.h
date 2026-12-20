@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorValueOwner, ActorValueOwner::~ActorValueOwner, ActorValueOwner::Unk_01 to Unk_07, ActorValueOwner::GetIsPlayerOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorValueOwner, ActorValueOwner::~ActorValueOwner, ActorValueOwner::GetIsPlayerOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ActorValueOwner::Unk_01 to Unk_07
 // g_playerCurveBase, g_playerCurveExponent, g_playerCurveScale, g_npcCurveBase, g_npcCurveExponent, g_npcCurveScale: GUESS(low); the six float globals the body reads from .data, named by their role in the curve.
 // Function421dc0: GUESS(low); the PDB name is decompiler-form and the behaviour is a curve factor, not an identified engine method.
 #pragma once

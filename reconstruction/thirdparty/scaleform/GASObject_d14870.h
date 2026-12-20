@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // GASObject, GASObject::Functiond14870, GASRef, GASInner, Functiond127d0, Functiond13860, Functiond115b0, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, GlobalSink, g_sink, Arg2, unk00, unk08, ptr, m_unk38: GUESS(low)
 #pragma once
