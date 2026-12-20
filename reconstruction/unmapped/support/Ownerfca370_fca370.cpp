@@ -6,11 +6,9 @@
 // CI hash: 0xfca370 ??0Ownerfca370@@QEAA@XZ
 #include "Ownerfca370_fca370.h"
 
-// Starts empty: the count is zero, the head is null, and the tail points to the head.
-Ownerfca370::Ownerfca370()
+// Starts empty: the count is zero, the head has no next link, and the head is also the tail.
+Ownerfca370::Ownerfca370() :
+    count(0),
+    tail(&head)
 {
-    void** slot = &head;
-    count = 0;
-    *slot = nullptr;
-    tail = slot;
 }

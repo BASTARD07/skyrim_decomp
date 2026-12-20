@@ -6,11 +6,9 @@
 // CI hash: 0xfd6ef0 ??0Ownerfd6ef0@@QEAA@XZ
 #include "Ownerfd6ef0_fd6ef0.h"
 
-// Starts empty: the count is zero, the head is null, and the tail points to the head.
-Ownerfd6ef0::Ownerfd6ef0()
+// Starts empty: the count is zero, the head has no next link, and the head is also the tail.
+Ownerfd6ef0::Ownerfd6ef0() :
+    count(0),
+    tail(&head)
 {
-    void** slot = &head;
-    count = 0;
-    *slot = nullptr;
-    tail = slot;
 }

@@ -6,11 +6,9 @@
 // CI hash: 0x42a170 ??0Owner42a170@@QEAA@XZ
 #include "Owner42a170_42a170.h"
 
-// Starts empty: the count is zero, the head is null, and the tail points to the head.
-Owner42a170::Owner42a170()
+// Starts empty: the count is zero, the head has no next link, and the head is also the tail.
+Owner42a170::Owner42a170() :
+    count(0),
+    tail(&head)
 {
-    void** slot = &head;
-    count = 0;
-    *slot = nullptr;
-    tail = slot;
 }

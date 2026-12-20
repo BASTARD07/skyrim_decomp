@@ -6,11 +6,9 @@
 // CI hash: 0x50d040 ??0Owner50d040@@QEAA@XZ
 #include "Owner50d040_50d040.h"
 
-// Starts empty: the count is zero, the head is null, and the tail points to the head.
-Owner50d040::Owner50d040()
+// Starts empty: the count is zero, the head has no next link, and the head is also the tail.
+Owner50d040::Owner50d040() :
+    count(0),
+    tail(&head)
 {
-    void** slot = &head;
-    count = 0;
-    *slot = nullptr;
-    tail = slot;
 }

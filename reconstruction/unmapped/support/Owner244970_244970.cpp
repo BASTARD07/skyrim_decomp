@@ -6,11 +6,9 @@
 // CI hash: 0x244970 ??0Owner244970@@QEAA@XZ
 #include "Owner244970_244970.h"
 
-// Starts empty: the count is zero, the head is null, and the tail points to the head.
-Owner244970::Owner244970()
+// Starts empty: the count is zero, the head has no next link, and the head is also the tail.
+Owner244970::Owner244970() :
+    count(0),
+    tail(&head)
 {
-    void** slot = &head;
-    count = 0;
-    *slot = nullptr;
-    tail = slot;
 }

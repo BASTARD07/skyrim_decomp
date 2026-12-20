@@ -6,11 +6,9 @@
 // CI hash: 0xecdd80 ??0Ownerecdd80@@QEAA@XZ
 #include "Ownerecdd80_ecdd80.h"
 
-// Starts empty: the count is zero, the head is null, and the tail points to the head.
-Ownerecdd80::Ownerecdd80()
+// Starts empty: the count is zero, the head has no next link, and the head is also the tail.
+Ownerecdd80::Ownerecdd80() :
+    count(0),
+    tail(&head)
 {
-    void** slot = &head;
-    count = 0;
-    *slot = nullptr;
-    tail = slot;
 }

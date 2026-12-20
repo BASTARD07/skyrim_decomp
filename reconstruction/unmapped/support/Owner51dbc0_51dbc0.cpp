@@ -6,11 +6,9 @@
 // CI hash: 0x51dbc0 ??0Owner51dbc0@@QEAA@XZ
 #include "Owner51dbc0_51dbc0.h"
 
-// Starts empty: the count is zero, the head is null, and the tail points to the head.
-Owner51dbc0::Owner51dbc0()
+// Starts empty: the count is zero, the head has no next link, and the head is also the tail.
+Owner51dbc0::Owner51dbc0() :
+    count(0),
+    tail(&head)
 {
-    void** slot = &head;
-    count = 0;
-    *slot = nullptr;
-    tail = slot;
 }
