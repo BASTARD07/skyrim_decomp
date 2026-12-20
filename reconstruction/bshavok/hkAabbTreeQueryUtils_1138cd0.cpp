@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; CommonLibSSE-NG declarations through the included headers).
+// Source exposure: mixed (the pinned image listing and its RTTI; CommonLibSSE-NG declarations through the included headers; CrashLogger PDB names, names from the 2013 linker map).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json

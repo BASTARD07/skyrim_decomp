@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, the image's run-time type information).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x11d3190 (skyrim/ai/movement/MovementPathManagerAgent_11d3190): source copied, the class, the interface and its key replaced.
 // 0x1232990 MovementTweenerAgentAnimationDriven::QueryInterface

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, the image's run-time type information).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x121db60 (skyrim/ai/movement/MovementAgentActorAvoider_121db60): source copied, the class name replaced.
 // MovementPlannerAgentNavmeshBounds, IMovementPlannerAgent, IMovementPathManagerAgent: EXE_RTTI STANDIN; partial views, only what the code uses is declared; the interfaces leave out their base IPipelineStageInterface

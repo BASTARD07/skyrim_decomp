@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner13909c0: GUESS(low) STANDIN; only what the code uses is declared
-// Owner1390830: GUESS(low) STANDIN; declared in the included header, the class whose table the destructor stores
+// Owner1390830: GUESS(low) STANDIN; declared in the included header; the base class
 #pragma once
 
 #include "Owner1390830_1390830.h"
