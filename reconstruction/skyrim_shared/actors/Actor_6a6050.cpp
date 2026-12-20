@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6a6050 Actor_6a6050::Function6a6050
 // Adapted bodies: none

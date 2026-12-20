@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x67e0c0 Actor_67e0c0::Function67e0c0
 // CI hash: 0x67e0c0 ?Function67e0c0@Actor_67e0c0@@QEAAXIPEAVRef_67e0c0@@PEAVForm_67e0c0@@I@Z
@@ -37,6 +37,7 @@ void Actor_67e0c0::Function67e0c0(std::uint32_t a_type, Ref_67e0c0* a_ref, Form_
         } else {
             g_tls658_67e0c0 = a_form->Function300440();
         }
+        // Original binary behavior: action types 3 and 4 expect an actor form and dereference targetRef directly.
         if (a_type == 3 || a_type == 4) {
             g_tls658_67e0c0 = targetRef->baseObject;
             dialogueItemTarget = RefHandle_67e0c0(targetRef).value;

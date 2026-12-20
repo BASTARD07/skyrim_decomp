@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; names and layout as labelled below.
+// Source exposure: mixed (community headers via skyrim_shared/refs/BSPointerHandleLookup.h; CrashLogger PDB names; compared functions from the pinned image).
+// Code origin: original reconstruction from the pinned image listing; names and layout as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6b5f30 Actor::Function6b5f30
 // Adapted bodies: none
@@ -52,6 +52,7 @@ static inline void ForEachHighActor(ProcessLists* a_lists, Fn& a_fn)
     }
 }
 
+/// Returns the first nearby high-process actor matching target and ownership filters.
 Actor* Actor::Function6b5f30(bool a_ignoreOwnership)
 {
     ActorFinder6b5f30 finder{this, a_ignoreOwnership, nullptr};

@@ -9,6 +9,7 @@
 void* Actor_67ef20::Function67ef20(void* a_arg1, bool a_arg2, bool a_arg3)
 {
     TESObjectREFR_67ef20* cached = nullptr;
+    // Original binary behavior: null-tests the extraList subobject pointer (likely from an inlined helper taking ExtraDataList*).
     if (&extraList)
     {
         BSPointerHandle_67ef20<TESObjectREFR_67ef20> handle;

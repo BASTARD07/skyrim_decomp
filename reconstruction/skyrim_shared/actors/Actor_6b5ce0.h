@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::SetMaximumMovementSpeed, Actor::CanRun, Actor::GetMovementWeightEffect, TESObjectREFR::GetScale: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorValueOwner::GetActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorValueOwner::GetActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
 // Actor_6b5ce0, ActorValueOwner_6b5ce0, MovementSpeedData_6b5ce0, Block, Scale, ClampRun, block, Slot00, GetEquippedWeight, speeds, rotateWalk, rotateRun, actorValueOwner, actorState2: GUESS(low) STANDIN
 #pragma once
 

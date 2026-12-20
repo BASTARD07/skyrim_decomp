@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, GetWorldSpace, TESWorldSpace: CRASHLOGGER_PDB(59818@2026.10.24)
-// extraList, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// extraList, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
 // Actor_67ef20, PlayerCharacter_67ef20, TESForm_67ef20, TESObjectREFR_67ef20, ExtraDataList_67ef20, TESWorldSpace_67ef20, Manager1c8530, Function1722a0, Function6d33d0, Function1c8530, Function310470, Function67ef20, IsMountedBy, singleton, unk4F8, unkC5B, Slot00 to Slot48, gap00, gap08, gap30, gap500, refCount, unk0C, ptr, handle, HandleEntry_67ef20, flags, unk04, g_handleTable_67ef20, BSPointerHandleLookup_67ef20, BSPointerHandleSmartPointer_67ef20: GUESS(low) STANDIN
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -141,7 +141,7 @@ class BSPointerHandleManagerInterface_67ef20
 public:
     using value_type = T;
 
-    // Out-of-line lookup matching the pinned image's call boundary.
+    // noinline: own body at 0x17ed00; kept visible so the compiler sees a_out does not escape; local BSHandleRefObject_67ef20 names the decremented count to match this caller's register schedule
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle_67ef20<T>& a_handle, NiPointer_67ef20<T>& a_out)
     {
         return BSPointerHandleLookup_67ef20::Lookup(a_handle, a_out);

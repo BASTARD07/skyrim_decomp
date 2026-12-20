@@ -1,10 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; names and layout as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names and layout as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6d5ea0 Actor::UpdateWeaponAbility
 // Adapted bodies: none
 #include "Actor_6d5ea0.h"
 
+/// Updates an equipped weapon's enchantment actor value and applies its ability effects.
 void Actor::UpdateWeaponAbility(TESForm* a_weapon, ExtraDataList* a_extraData, bool a_leftHand)
 {
     if (!a_weapon) {

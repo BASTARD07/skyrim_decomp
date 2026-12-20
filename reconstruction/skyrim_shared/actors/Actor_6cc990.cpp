@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; names and layout as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names and layout as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6cc990 Actor::DoCombatSpellApply
 // Adapted bodies: none
@@ -20,6 +20,7 @@ static inline bool CheckDiseaseApply(std::int32_t a_chance)
     return static_cast<float>(raw) * kRollScale < Function422080(a_chance);
 }
 
+/// Applies a combat spell or rolled disease effect from this actor to the target reference.
 void Actor::DoCombatSpellApply(MagicItem* a_spell, TESObjectREFR* a_target)
 {
     const bool isDisease = a_spell->GetSpellType() == 1;

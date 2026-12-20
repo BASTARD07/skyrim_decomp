@@ -10,6 +10,7 @@
 struct Owner148f3f0
 {
     std::uint8_t unk00[24];            // 00
+    // volatile: flag word updated concurrently across threads via interlocked compare-exchange.
     volatile std::uint32_t unk18;      // 18
 };
 

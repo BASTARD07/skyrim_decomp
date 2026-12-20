@@ -1,10 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; names and layout as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names and layout as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6af480 Actor::Function6af480
 // Adapted bodies: none
 #include "Actor_6af480.h"
 
+/// Starts or stops the actor's awake ambient sound based on dead, sitting, or sleeping state.
 void Actor::Function6af480(Actor* a_actor, NiAVObject* a_node)
 {
     if (!a_actor) {
@@ -17,6 +18,7 @@ void Actor::Function6af480(Actor* a_actor, NiAVObject* a_node)
     }
 
     ExtraDataList* extra = &a_actor->extraList;
+    // Original binary behavior: null-tests the extraList subobject pointer (likely from an inlined helper taking ExtraDataList*).
     if (!extra) {
         return;
     }
@@ -24,6 +26,7 @@ void Actor::Function6af480(Actor* a_actor, NiAVObject* a_node)
     extra->GetSoundHandle(&handle);
     if (!handle.IsValid()) {
         TESBoundObject* base = a_actor->baseObject;
+        // Exact read-only sound-tag string literal passed by the target function (not a placeholder).
         BGSSoundDescriptorForm* sound = base ? base->GetAwakeSound("enum_awake") : nullptr;
         if (sound) {
             BSAudioManager::GetSingleton()->BuildSoundDataFromDescriptor(

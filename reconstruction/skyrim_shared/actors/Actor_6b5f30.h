@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image).
+// Source exposure: mixed (community headers via skyrim_shared/refs/BSPointerHandleLookup.h; CrashLogger PDB names; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and layout as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, Actor::boolFlags, TESObjectREFR::IsAnOwner, BSHandleRefObject, ProcessLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
@@ -24,77 +24,77 @@ static_assert(sizeof(TESForm) == 32, "TESForm size");
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    virtual void PadRefr001();
-    virtual void PadRefr002();
-    virtual void PadRefr003();
-    virtual void PadRefr004();
-    virtual void PadRefr005();
-    virtual void PadRefr006();
-    virtual void PadRefr007();
-    virtual void PadRefr008();
-    virtual void PadRefr009();
-    virtual void PadRefr010();
-    virtual void PadRefr011();
-    virtual void PadRefr012();
-    virtual void PadRefr013();
-    virtual void PadRefr014();
-    virtual void PadRefr015();
-    virtual void PadRefr016();
-    virtual void PadRefr017();
-    virtual void PadRefr018();
-    virtual void PadRefr019();
-    virtual void PadRefr020();
-    virtual void PadRefr021();
-    virtual void PadRefr022();
-    virtual void PadRefr023();
-    virtual void PadRefr024();
-    virtual void PadRefr025();
-    virtual void PadRefr026();
-    virtual void PadRefr027();
-    virtual void PadRefr028();
-    virtual void PadRefr029();
-    virtual void PadRefr030();
-    virtual void PadRefr031();
-    virtual void PadRefr032();
-    virtual void PadRefr033();
-    virtual void PadRefr034();
-    virtual void PadRefr035();
-    virtual void PadRefr036();
-    virtual void PadRefr037();
-    virtual void PadRefr038();
-    virtual void PadRefr039();
-    virtual void PadRefr040();
-    virtual void PadRefr041();
-    virtual void PadRefr042();
-    virtual void PadRefr043();
-    virtual void PadRefr044();
-    virtual void PadRefr045();
-    virtual void PadRefr046();
-    virtual void PadRefr047();
-    virtual void PadRefr048();
-    virtual void PadRefr049();
-    virtual void PadRefr050();
-    virtual void PadRefr051();
-    virtual void PadRefr052();
-    virtual void PadRefr053();
-    virtual void PadRefr054();
-    virtual void PadRefr055();
-    virtual void PadRefr056();
-    virtual void PadRefr057();
-    virtual void PadRefr058();
-    virtual void PadRefr059();
-    virtual void PadRefr060();
-    virtual void PadRefr061();
-    virtual void PadRefr062();
-    virtual void PadRefr063();
-    virtual void PadRefr064();
-    virtual void PadRefr065();
-    virtual void PadRefr066();
-    virtual void PadRefr067();
-    virtual void PadRefr068();
-    virtual void PadRefr069();
-    virtual void PadRefr070();
-    virtual void PadRefr071();
+    virtual void Unk_Refr001();
+    virtual void Unk_Refr002();
+    virtual void Unk_Refr003();
+    virtual void Unk_Refr004();
+    virtual void Unk_Refr005();
+    virtual void Unk_Refr006();
+    virtual void Unk_Refr007();
+    virtual void Unk_Refr008();
+    virtual void Unk_Refr009();
+    virtual void Unk_Refr010();
+    virtual void Unk_Refr011();
+    virtual void Unk_Refr012();
+    virtual void Unk_Refr013();
+    virtual void Unk_Refr014();
+    virtual void Unk_Refr015();
+    virtual void Unk_Refr016();
+    virtual void Unk_Refr017();
+    virtual void Unk_Refr018();
+    virtual void Unk_Refr019();
+    virtual void Unk_Refr020();
+    virtual void Unk_Refr021();
+    virtual void Unk_Refr022();
+    virtual void Unk_Refr023();
+    virtual void Unk_Refr024();
+    virtual void Unk_Refr025();
+    virtual void Unk_Refr026();
+    virtual void Unk_Refr027();
+    virtual void Unk_Refr028();
+    virtual void Unk_Refr029();
+    virtual void Unk_Refr030();
+    virtual void Unk_Refr031();
+    virtual void Unk_Refr032();
+    virtual void Unk_Refr033();
+    virtual void Unk_Refr034();
+    virtual void Unk_Refr035();
+    virtual void Unk_Refr036();
+    virtual void Unk_Refr037();
+    virtual void Unk_Refr038();
+    virtual void Unk_Refr039();
+    virtual void Unk_Refr040();
+    virtual void Unk_Refr041();
+    virtual void Unk_Refr042();
+    virtual void Unk_Refr043();
+    virtual void Unk_Refr044();
+    virtual void Unk_Refr045();
+    virtual void Unk_Refr046();
+    virtual void Unk_Refr047();
+    virtual void Unk_Refr048();
+    virtual void Unk_Refr049();
+    virtual void Unk_Refr050();
+    virtual void Unk_Refr051();
+    virtual void Unk_Refr052();
+    virtual void Unk_Refr053();
+    virtual void Unk_Refr054();
+    virtual void Unk_Refr055();
+    virtual void Unk_Refr056();
+    virtual void Unk_Refr057();
+    virtual void Unk_Refr058();
+    virtual void Unk_Refr059();
+    virtual void Unk_Refr060();
+    virtual void Unk_Refr061();
+    virtual void Unk_Refr062();
+    virtual void Unk_Refr063();
+    virtual void Unk_Refr064();
+    virtual void Unk_Refr065();
+    virtual void Unk_Refr066();
+    virtual void Unk_Refr067();
+    virtual void Unk_Refr068();
+    virtual void Unk_Refr069();
+    virtual void Unk_Refr070();
+    virtual void Unk_Refr071();
     virtual bool VFunc240(TESObjectREFR* a_ref);  // 72 (0x240)
 };
 
@@ -107,7 +107,7 @@ public:
 
     Actor* Function6b5f30(bool a_ignoreOwnership);  // compared: 0x6b5f30
 
-    std::uint8_t pad30[468];
+    std::uint8_t unk30[468];
     std::uint32_t boolFlags;  // 516
 };
 static_assert(offsetof(Actor, boolFlags) == 516, "Actor::boolFlags offset");
@@ -158,7 +158,7 @@ public:
 class ProcessLists
 {
 public:
-    std::uint8_t pad00[48];
+    std::uint8_t unk00[48];
     BSTArray_6b5f30<ActorHandle> highActorHandles;  // 48
 };
 static_assert(offsetof(ProcessLists, highActorHandles) == 48, "highActorHandles offset");
@@ -173,9 +173,9 @@ public:
         return unkC5B ? unk4F8 : nullptr;
     }
 
-    std::uint8_t pad00[1272];
+    std::uint8_t unk00[1272];
     TESObjectREFR* unk4F8;  // 1272
-    std::uint8_t pad500[1883];
+    std::uint8_t unk500[1883];
     std::uint8_t unkC5B;    // 3163
 };
 static_assert(offsetof(Owner1c8530, unk4F8) == 1272, "unk4F8 offset");

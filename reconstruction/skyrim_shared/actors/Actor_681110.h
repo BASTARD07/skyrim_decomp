@@ -48,8 +48,9 @@ public:
     virtual ~BSPathingRequest();
     virtual std::uint32_t GetType() const;
 
+    // volatile: reference count updated concurrently across threads via interlocked intrinsics.
     volatile long refCount;  // 0x08
-    std::uint32_t pad0C;     // 0x0C
+    std::uint32_t unk0C;     // 0x0C
 };
 
 class PathingRequestFlyLand : public BSPathingRequest

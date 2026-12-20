@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraDataList::GetInventoryChanges, InventoryChanges::GetGoldAmount, TESActorBaseData::GetLevel: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetActorValue, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetActorValue, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
 // Actor_6882e0, Actor_6882e0::Function6882e0, Actor_6882e0::gap00, Actor_6882e0::baseNpc, Actor_6882e0::gap48, Actor_6882e0::gap78, Actor_6882e0::avOwner, ExtraDataList_6882e0, ExtraDataList_6882e0::gap00, ExtraDataList_6882e0::GetInventoryChanges, InventoryChanges_6882e0, InventoryChanges_6882e0::GetGoldAmount, ActorBaseData_6882e0, ActorBaseData_6882e0::gap00, ActorBaseData_6882e0::GetLevel, Npc_6882e0, Npc_6882e0::gap00, Npc_6882e0::baseData, ActorValueOwner_6882e0, ActorValueOwner_6882e0::GetActorValue, ApplyPerkEntry38cff0, g_player3230778, g_fBribeMult209f6b0, g_fBribeScale209f650, g_fBribeSpeech209f698, g_fBribeExp209f680, g_fBribeBase209f668, avId, entryId, perkOwner, targetActor, valuePtr: GUESS(low) STANDIN
 #pragma once
 
