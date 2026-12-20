@@ -23,7 +23,7 @@ from unittest import mock
 # the usual small synthetic cases. Keep their observed costs spread across runners.
 SHARD_WEIGHTS = {
     'test_pr_bot_replay.ChunkedReviewTests': 185,
-    'test_contrib.IntakeTests': 180,
+    'test_contrib.IntakeTests': 55,
     'test_match_gate.IntegratedRecordFirst': 160,
     'test_match_gate.IntegratedRecordSecond': 160,
     'test_match_gate.IntegratedRecordThird': 160,
