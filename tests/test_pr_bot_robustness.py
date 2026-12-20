@@ -961,7 +961,7 @@ class PoolTests(WorkDir):
         bot.work.mkdir(parents=True, exist_ok=True)
         pr_bot.poll(bot, 0, workers=1, sleep=lambda s: None, rounds=3, restart_on=marker)
 
-    def test_restart_after_keeps_taking_work_while_busy_and_exits_only_when_idle(self):
+    def test_restart_after_drains_without_force_exit_when_restart_on_is_unset(self):
         release, first, second = threading.Event(), threading.Event(), threading.Event()
         self.addCleanup(release.set)
         now, listing, ticks, forced = [0.0], [1], [], []
@@ -974,18 +974,46 @@ class PoolTests(WorkDir):
 
         def sleep(seconds):
             ticks.append(1)
+            self.assertLess(len(ticks), 500, 'the loop never drained and exited')
+            if len(ticks) == 1:
+                first.wait(5)
+                now[0] = 100000.0  # past both restart_after and drain_timeout; must drain, NOT start PR 2 or force-exit
+                listing.append(2)
+            elif len(ticks) == 2:
+                release.set()
+            time.sleep(0.01)
+        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, drain_timeout=120, workers=2, sleep=sleep,
+                                     clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
+        self.assertFalse(second.is_set())
+        self.assertEqual(forced, [])
+
+    def test_restart_after_keeps_taking_work_when_restart_on_is_set(self):
+        release, first, second = threading.Event(), threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+        now, listing, ticks, forced = [0.0], [1], [], []
+
+        def arrived(pr, tree):
+            (first if pr['number'] == 1 else second).set()
+            release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(*listing), arrived)
+        bot.work.mkdir(parents=True, exist_ok=True)
+        pin = bot.work / 'approved-revision'
+        pin.write_text('same\n')
+
+        def sleep(seconds):
+            ticks.append(1)
             self.assertLess(len(ticks), 500, 'the loop never took PR 2 or never exited')
             if len(ticks) == 1:
                 first.wait(5)
-                now[0] = 100000.0  # far past restart_after and the drain timeout, PR 1 still running
+                now[0] = 100000.0
                 listing.append(2)
             elif second.is_set():
                 listing.clear()
                 release.set()
             time.sleep(0.01)
-        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, drain_timeout=120, workers=2, sleep=sleep,
-                                     clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
-        self.assertTrue(second.is_set())  # a free slot still took new work after restart_after
+        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, restart_on=pin, drain_timeout=120, workers=2,
+                                     sleep=sleep, clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
+        self.assertTrue(second.is_set())
         self.assertEqual(forced, [])
 
     def test_restart_after_exits_an_idle_bot_only_once_the_time_has_passed(self):

@@ -8183,8 +8183,9 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     `restart_on` names a deploy marker file: once its text differs from what it held at start the loop stops
     taking new work, lets the running PRs finish up to `drain_timeout` seconds (default `drain_cap`) and exits,
     so a busy queue (which is never idle at the `restart_after` check) still moves onto the newly pinned
-    revision when the supervisor restarts it. `restart_after` never drains: the loop keeps taking work and
-    returns only once that many seconds have passed and nothing is running.
+    revision when the supervisor restarts it. With `restart_on` unset (for example `pr_bot_run.sh`),
+    `restart_after` stops taking new work and drains running work without forcing exit; with `restart_on` set,
+    `restart_after` exits only when idle and only a new pin drains.
     `watcher` (see pr_bot_deploy.MainWatcher) is looked at every `watch_every` seconds beside the loop and pins a
     new origin/main itself, so the pin watch above sees a merged fix within a tick instead of at the next restart.
     """
@@ -8230,6 +8231,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     print(f'{stamp()} poll: running revision {(bot.code_sha or "unknown")[:10]}; pin '
           f'{(marker_at_start or "none")[:10]}', flush=True)
     draining = False
+    timer_draining = False
     drain_started = None
     watch_job, watched = None, None
     reported, listings = time.time(), 0
@@ -8289,6 +8291,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             expired = restart_after and tick_now - started > restart_after
             if (draining or expired) and not inflight and maint is None:
                 return 0  # between cycles only; the supervisor restarts it on freshly fetched tools
+            if expired and not restart_on and not draining and not timer_draining:
+                timer_draining = True
+                tail = ' and housekeeping' if maint is not None else ''
+                print(f'{stamp()} poll: restart_after ({restart_after}s) reached; taking no new work until '
+                      f'{len(inflight)} running PR(s){tail} finish, then restarting', flush=True)
             if draining and tick_now - drain_started >= drain_timeout:
                 waiting = sorted(inflight)
                 tail = ' and housekeeping' if maint is not None else ''
@@ -8302,6 +8309,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 watch_job = watch_pool.submit(watch_main, watcher)
             if draining:
                 sleep(min(interval, DRAIN_TICK, max(0.0, drain_timeout - (tick_now - drain_started))))
+                continue
+            if timer_draining:
+                sleep(min(interval, DRAIN_TICK))
                 continue
             wait = gh.remaining()
             if wait:
