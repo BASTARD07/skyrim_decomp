@@ -4582,11 +4582,21 @@ def cmd_submit(ctx, args):
         # at least CLAIM_MIN_AGE old so a claim and batch PR cannot be opened together.
         if not internal:
             fns = [f for _d, t_ in picked for f in t_['functions']]
-            need_age = batch_claims.effective_min_age(len({parse_rva(fn['rva']) for fn in fns}))
+            matched_rvas = set()
+            try:
+                target_build = json.loads((ctx.repo / 'builds/target.json').read_text())['build_id']
+                progress = json.loads((ctx.repo / 'data/progress.json').read_text())
+                matched_rvas = {fn['rva'] for fn in progress.get('functions') or ()
+                                if fn.get('build_id') == target_build and fn.get('status') == 'matched'
+                                and isinstance(fn.get('rva'), int)}
+            except (OSError, ValueError, KeyError):
+                matched_rvas = set()
+            unmatched_fns = [f for f in fns if parse_rva(f['rva']) not in matched_rvas]
+            need_age = batch_claims.effective_min_age(len({parse_rva(fn['rva']) for fn in unmatched_fns}))
             need_min = int(need_age.total_seconds() // 60)
             me_key = (me or '').casefold()
             now = datetime.now(timezone.utc)
-            for fn in fns:
+            for fn in unmatched_fns:
                 rva = parse_rva(fn['rva'])
                 prior = []
                 for i in open_items.get(rva, []):

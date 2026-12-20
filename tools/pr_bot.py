@@ -3347,15 +3347,41 @@ class Bot:
         return verdict, review, notice
 
     def claim_first_problems(self, pr, functions=None):
-        """Why the PR did not claim first (empty when it did, is a maintainer's, or predates the rule).
+        """Why the PR did not claim first (empty when it did, is a maintainer's, predates the rule, or only touches matched functions).
 
-        `functions` is the head's function set as read from its changed units (`state_functions`). The author's
-        description cannot widen or shrink it: its claim block stands in only until the units have been read, and
-        the check runs again with the real set once they are.
+        `functions` is the head's function set as read from its changed units (`state_functions`). When not
+        yet cached in `state['units']`, resolve the real changed-unit RVAs from git via `self_review_expected`
+        so initial intake and `recheck_self_review` apply the same already-matched exemption without trusting
+        the PR description. Only non-matched RVAs are checked against prior claims and `effective_min_age`.
         """
         number = pr['number']
         if number < batch_claims.CLAIM_FIRST_FROM_PR or is_maintainer(pr, self.maintainers):
             return []
+        tree_target = self.tree / 'builds/target.json'
+        target_path = tree_target if tree_target.is_file() else self.root / 'builds/target.json'
+        build = json.loads(target_path.read_text())['build_id']
+        effective_functions = functions
+        if not effective_functions and hasattr(self, 'self_review_expected'):
+            expected = self.self_review_expected(pr)
+            resolved = {rva for mapping in (expected or {}).values() for rva in mapping}
+            if resolved:
+                effective_functions = resolved
+        if effective_functions:
+            # Already-accepted (matched) functions being corrected/updated do not require a new claim.
+            # Prefer self.tree when populated, falling back to self.root for recheck/fresh slots.
+            inv_root = self.tree if (self.tree / 'data/progress.json').is_file() else self.root
+            try:
+                inventory = self.progress_inventory(inv_root)
+                matched = {fn['rva'] for fn in inventory.get('functions') or ()
+                           if fn.get('build_id') == build and fn.get('status') == 'matched'
+                           and isinstance(fn.get('rva'), int)}
+            except (OSError, ValueError, KeyError):
+                matched = set()
+            rvas = sorted(set(effective_functions) - matched)
+            if not rvas:
+                return []
+        else:
+            rvas = None
         raw = self.gh_json('api', f'repos/{REPOSITORY}/pulls/{number}')
         # No title fallback: RVAs in a PR title are not a list of its functions.
         held = batch_claims.parse_issue(dict(raw, number=number, title=''))
@@ -3370,11 +3396,7 @@ class Bot:
                 except (Stop, RuntimeError):
                     continue  # reported as unreadable by prior_claim_problems
                 issues[linked] = issue
-        build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
-        if functions:
-            rvas, entries = sorted(functions), None
-        else:
-            rvas, entries = None, held['entries']
+        entries = None if effective_functions else held['entries']
         return batch_claims.prior_claim_problems(
             rvas, build, (raw.get('user') or {}).get('login'), held['body'], issues,
             opened_at=raw.get('created_at'), entries=entries)

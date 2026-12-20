@@ -123,7 +123,8 @@ class BotGateTests(unittest.TestCase):
                 raise pr_bot.Stop('not found')
             return dict(issues[n])
         root = Path(__file__).resolve().parents[1]
-        bot = types.SimpleNamespace(gh_json=gh_json, maintainers=set(maintainers), tree=root)
+        bot = types.SimpleNamespace(gh_json=gh_json, maintainers=set(maintainers), tree=root, root=root,
+                                    progress_inventory=lambda _t: {'functions': []})
         build = json.loads((root / 'builds/target.json').read_text())['build_id']
         body = body.replace('BUILD', build)
         pr_raw['body'] = body
@@ -206,7 +207,8 @@ class BotGateTests(unittest.TestCase):
             said = []
             slot = types.SimpleNamespace(
                 work=Path(tmp), dry_run=False, config={'require_self_review': False},
-                maintainers=set(), tree=root, gh_json=gh_json,
+                maintainers=set(), tree=root, root=root, gh_json=gh_json,
+                progress_inventory=lambda _t: {'functions': []},
                 claim_first_problems=lambda p, functions=None: pr_bot.Bot.claim_first_problems(slot, p, functions),
                 adopt_peer_sticky=lambda _p, _s: False, claim_pr=lambda _p: contextlib.nullcontext(),
                 hold_for_self_review=lambda _p, status, release=False, text=None: said.append(status),

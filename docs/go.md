@@ -146,6 +146,9 @@ claim is what stops someone else spending those hours on the same function. So t
   units define (and is old enough for multi-function PRs). A claim that closes after the PR opened, for
   example when it lapses while the PR waits, still counts. It says so in its comment. If you opened the PR first, close it, claim, do the work and open a new PR;
   adding a claim afterwards does not help because it is younger than the PR.
+- Already-accepted (`matched`) functions being corrected or updated do not need a claim (and `claim`
+  refuses them). In a mixed PR, only the non-matched functions count toward claim coverage and the
+  15-minute wait.
 
 A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself
 holds the functions it lists (its body carries a claim block) until it is merged or closed.
