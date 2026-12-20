@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a80000_o2.cpp:83
 // 0xf08a00 NiSkinPartition::CompareBoneIndices
 // CI hash: 0xf08a00 ?CompareBoneIndices@NiSkinPartition@@SAHPEBX0@Z
-// NiSkinPartition::CompareBoneIndices: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); body adapted, name not taken from it
+// NiSkinPartition::CompareBoneIndices: GUESS(low) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name is our own, the body is adapted from the sibling
 // Adapted bodies: NiSkinPartition::CompareBoneIndices from momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a80000_o2.cpp (CC0-1.0)
 #include "NiSkinPartition_f08a00.h"
 

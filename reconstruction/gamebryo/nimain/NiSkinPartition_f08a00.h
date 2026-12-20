@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: declaration as in the accepted unit NiSkinPartition_f08880; body adapted from the sibling decompilation named in the unit
 // NiSkinPartition: EXE_RTTI STANDIN; partial view, only the comparison is declared
-// NiSkinPartition::CompareBoneIndices: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); body adapted, name not taken from it
-// CompareBoneIndices, lhs, rhs, left, right: GUESS(low)
+// NiSkinPartition::CompareBoneIndices: GUESS(low) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name is our own, the body is adapted from the sibling
+// lhs, rhs, left, right: GUESS(low)
 #pragma once
 
 #include <cstdint>
