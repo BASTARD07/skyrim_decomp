@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the pinned image listing and its RTTI).
 // Code origin: original, from the pinned image listing; partial views below are cut to what the two functions use.
-// SPDX-License-Identifier: CC0-1.0
+// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLimbIKModifierUtility, BSILimbIKModifierSingleton, BSTSingletonSDM, BSLimbIKModifierUtilityCastInfo, BSLimbIKModifierCastInfo: EXE_RTTI
 // hkbContext, hkbContext::character, hkbCharacter, hkbCharacter::behaviorGraph, hkbBehaviorGraph, hkbNode::userData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BShkbAnimationGraph, BShkbAnimationGraph::holder, hkBool, hkAabb, hkpWorld::broadPhase, hkpBroadPhase: CRASHLOGGER_PDB(59818@2026.10.24)
