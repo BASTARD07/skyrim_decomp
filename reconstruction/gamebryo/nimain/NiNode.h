@@ -2,20 +2,9 @@
 // Code origin: brown-room reconstruction from disassembly
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG (MIT). No community body copied.
 // Origin: original reconstruction; types informed by CommonLibSSE-NG.
-// NiNode: EXE_RTTI
-// NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// Function4182a0, UpdateFirst, UpdateSecond, Function152a290, Function14e7f80, Functionfde7a0, UpdateFloat, QueryFlag, UpdateNode, Function6e9a50, GetPackageThatIsRunning, GetSpecialPackage, GetRunningOverride, Function639890, ConvertPosition, CountPosition: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Functionee2310: GUESS(low); the unit's task name for the compared routine
-// PerformOpFunc, operator(), PerformOp, UpdateControllers, NiTObjectArray, _data, _capacity, _size, _freeIdx, _growthSize, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiAVObject, NiTransform, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shared NiAVObject.h also declares NiNode, which this unit defines, so the base is modelled here
-// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base that places the vftable and the refcount
-// NiPoint3, NiMatrix3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); transform members only
-// name, controllers, extra, extraDataSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, unk108: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// maxExtraData, unk2C, unk3C, unk10C: GUESS(low); members the compared code does not read, named after the shared header's stand-in
-// _freeIdx, _growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG lists both after the count
+// PerformOpFunc, operator(), NiTObjectArray, _data, _capacity, _size, _freeIdx, _growthSize, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot01..Slot26, unk08: GUESS(low); placeholders
-// i, count, child: GUESS(low); loop index, hoisted child count and loop-local child pointer
 #pragma once
 
 #include "NiAVObject.h"

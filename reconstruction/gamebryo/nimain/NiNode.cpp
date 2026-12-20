@@ -6,7 +6,8 @@
 // NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BSTempNodeManager, BSNiNode, NodeInFrustum, BoundInFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiNodeBase: GUESS(low)
-// PerformOpFunc, operator(), PerformOp, children, _data, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PerformOpFunc, operator(), PerformOp, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// childrenSize: GUESS(low)
 // Function4182a0, UpdateFirst, UpdateSecond, Function152a290, Function14e7f80, Functionfde7a0, UpdateFloat, QueryFlag, UpdateNode, Function6e9a50, GetPackageThatIsRunning, GetSpecialPackage, GetRunningOverride, Function639890, ConvertPosition, CountPosition: GUESS(low)
 // 0xee2420 NiNode::UpdateControllers
 // CI hash: 0xee2420 ?UpdateControllers@NiNode@@UEAAXAEAVNiUpdateData@@@Z
