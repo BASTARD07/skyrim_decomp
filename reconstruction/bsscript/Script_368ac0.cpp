@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its table of script commands; CommonLibSSE-NG declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: original reconstruction written from the pinned image listing; the types Script, SCRIPT_PARAMETER, ScriptLocals and TESObjectREFR are declared after CommonLibSSE-NG.
 // Adapted bodies: none.
 // 0x368ac0 Script::GetDaysInJailFunction
 // 0x368ae0 Script::IsEnteringInteractionQuickFunction

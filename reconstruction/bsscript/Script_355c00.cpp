@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its table of script commands; CommonLibSSE-NG declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: original reconstruction written from the pinned image listing; the types Script, SCRIPT_PARAMETER, ScriptLocals and TESObjectREFR are declared after CommonLibSSE-NG.
 // Adapted bodies: none known. The origin check reports Script::IsIdlePlayingFunction as similar to momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesscriptfunctions.cpp:1466 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesscriptfunctions.cpp:1466 resembles Script::IsIdlePlayingFunction (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x355c00 Script::GetRandomPercentFunction
