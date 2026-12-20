@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x7a7480 Obj7a7480::Function7a7480
+// CI hash: 0x7a7480 ?Function7a7480@Obj7a7480@@QEAAXPEAX@Z
 #include "Obj7a7480.h"
 
 // Applies a_value to both parts.

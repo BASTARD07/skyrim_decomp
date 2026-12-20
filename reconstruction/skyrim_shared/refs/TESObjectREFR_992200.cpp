@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x992200 TESObjectREFR::Function992200
+// CI hash: 0x992200 ?Function992200@TESObjectREFR@@QEAAXXZ
 #include "TESObjectREFR_992200.h"
 
 void TESObjectREFR::Function992200()

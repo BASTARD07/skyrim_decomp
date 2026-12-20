@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x4f47f0 PathingCoverLocation::Write
+// CI hash: 0x4f47f0 ?Write@PathingCoverLocation@@UEBAXAEAVBSPathingStreamWrite@@@Z
 // Adapted bodies: PathingCoverLocation::Write from the sibling source named in the header
 #include "PathingCoverLocation_4f47f0.h"
 

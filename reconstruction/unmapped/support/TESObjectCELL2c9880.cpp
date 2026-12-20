@@ -3,6 +3,7 @@
 // Cookbook: 0x2c9880 16
 // SPDX-License-Identifier: CC0-1.0
 // 0x2c9880 TESObjectCELL2c9880::IncQueuedDistantRefCount
+// CI hash: 0x2c9880 ?IncQueuedDistantRefCount@TESObjectCELL2c9880@@QEAAXPEBURef2c9880@@@Z
 // Adapted bodies: none
 #include "TESObjectCELL2c9880.h"
 

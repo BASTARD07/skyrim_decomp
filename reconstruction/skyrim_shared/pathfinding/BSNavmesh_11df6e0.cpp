@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSNavmesh: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // 0x11df6e0 BSNavmesh::GetEdgeVertexIndices
+// CI hash: 0x11df6e0 ?GetEdgeVertexIndices@BSNavmesh@@QEBA_NGIAEAG0@Z
 #include "BSNavmesh_11df6e0.h"
 
 // GetEdgeVertexIndices: GUESS(low); original body from the assigned local target.

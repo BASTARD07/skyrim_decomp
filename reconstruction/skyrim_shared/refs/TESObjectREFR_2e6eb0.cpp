@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2e6eb0 TESObjectREFR::PauseCurrentDialogue_14028CBE0
+// CI hash: 0x2e6eb0 ?PauseCurrentDialogue_14028CBE0@TESObjectREFR@@QEAAXXZ
 // BSSoundHandle::IsValid, BSSoundHandle::IsPlaying, BSSoundHandle::Stop: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSoundHandle soundID, assumeSuccess, state: CRASHLOGGER_PDB(59818@2026.10.24)
 // DialogueExtraDataView, ExtraDataListView, BSSoundHandleView, kDefaultBSSoundHandle, unk18, Functioncc9dd0: GUESS(low)

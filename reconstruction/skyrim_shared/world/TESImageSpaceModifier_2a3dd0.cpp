@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the pinned image listing and community declarations
 // 0x2a3dd0 TESImageSpaceModifier::Remove
+// CI hash: 0x2a3dd0 ?Remove@TESImageSpaceModifier@@QEAAXXZ
 // Adapted bodies: none; the list layout follows reconstruction/bscore/BSSimpleList_1d08f0.h, and the origin check reports NiPointer::NiPointer as similar to the sibling files cited below.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectwaterdisplacement.cpp:247
 #include "TESImageSpaceModifier_2a3dd0.h"

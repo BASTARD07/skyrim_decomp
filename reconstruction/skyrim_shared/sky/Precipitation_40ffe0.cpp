@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // 0x40ffe0 OcclusionMapData::OcclusionMapData
+// CI hash: 0x40ffe0 ??0OcclusionMapData@@QEAA@XZ
 #include "Precipitation_40ffe0.h"
 
 // Allocates the occlusion camera, shader accumulator, and geometry culling process.

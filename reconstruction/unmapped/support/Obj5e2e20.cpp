@@ -5,6 +5,7 @@
 // Instance: SYMBOLS(fo4-pdb)
 // Adapted bodies: none
 // 0x5e2e20 Obj5e2e20::Function5e2e20
+// CI hash: 0x5e2e20 ?Function5e2e20@Obj5e2e20@@QEAAPEAVItem5e2e20@@XZ
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "Obj5e2e20.h"
 

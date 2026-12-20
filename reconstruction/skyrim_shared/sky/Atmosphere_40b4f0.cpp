@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none. The origin check reports NiPointer::~NiPointer as similar to the sibling file cited in Atmosphere_40b4f0.h; ours is a short form written from the pinned image listing and SkyObject_41a320.h.
 // 0x40b4f0 Atmosphere::ctor
+// CI hash: 0x40b4f0 ??0Atmosphere@@QEAA@XZ
 #include "Atmosphere_40b4f0.h"
 
 Atmosphere::Atmosphere()

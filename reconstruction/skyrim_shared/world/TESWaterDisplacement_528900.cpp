@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x528900 TESWaterDisplacement::ctor
+// CI hash: 0x528900 ??0TESWaterDisplacement@@QEAA@MPEAVTESWaterForm@@@Z
 #include "TESWaterDisplacement_528900.h"
 
 TESWaterDisplacement::TESWaterDisplacement(float a_waterHeight, TESWaterForm* a_waterType)

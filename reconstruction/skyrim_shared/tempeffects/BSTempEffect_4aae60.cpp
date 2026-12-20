@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x4aae60 BSTempEffectGeometryDecal::BSTempEffectGeometryDecal
+// CI hash: 0x4aae60 ??0BSTempEffectGeometryDecal@@QEAA@XZ
 // Adapted bodies: none
 #include "BSTempEffect_4aae60.h"
 

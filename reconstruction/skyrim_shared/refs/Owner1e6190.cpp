@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // 0x1e6190 Owner1e6190::Function1e6190
+// CI hash: 0x1e6190 ?Function1e6190@Owner1e6190@@QEAAX_N@Z
 #include "Owner1e6190.h"
 
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value.

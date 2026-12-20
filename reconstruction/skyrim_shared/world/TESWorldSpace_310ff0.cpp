@@ -1,4 +1,5 @@
 // 0x310ff0 TESWorldSpace::GetLocationFromPosition
+// CI hash: 0x310ff0 ?GetLocationFromPosition@TESWorldSpace@@QEBAPEAVBGSLocation@@AEBUNiPoint3@@@Z
 // Source exposure: mixed (pinned image analysis and community declarations).
 // Code origin: project-authored reconstruction restored from an archived draft.
 // TESWorldSpace::GetLocationFromPosition: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)

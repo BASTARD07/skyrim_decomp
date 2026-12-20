@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x2a8170 TESImageSpaceModifier::ClearData
+// CI hash: 0x2a8170 ?ClearData@TESImageSpaceModifier@@UEAAXXZ
 #include "TESImageSpaceModifier_2a8170.h"
 
 void TESImageSpaceModifier::ClearData()

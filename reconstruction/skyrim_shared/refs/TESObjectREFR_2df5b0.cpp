@@ -10,6 +10,7 @@
 // 0x2e4b10 TESObjectREFR::Function2e4b10
 // 0x2e6600 TESObjectREFR::Function2e6600
 // 0x2e6a70 TESObjectREFR::Function2e6a70
+// CI hash: 0x2e6a70 ?Function2e6a70@TESObjectREFR@@QEAAXXZ
 // 0x2e7b40 TESObjectREFR::Function2e7b40
 // 0x2f39c0 TESObjectREFR::Function2f39c0
 // 0x2f9f50 TESObjectREFR::GetBiped

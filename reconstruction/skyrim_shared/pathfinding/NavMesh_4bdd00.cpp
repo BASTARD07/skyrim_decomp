@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: none
 // 0x4bdd00 NavMesh::IsValidVertexLocation
+// CI hash: 0x4bdd00 ?IsValidVertexLocation@NavMesh@@SA_NAEBUNiPoint34bdd00@@@Z
 #include "NavMesh_4bdd00.h"
 
 #include <cmath>

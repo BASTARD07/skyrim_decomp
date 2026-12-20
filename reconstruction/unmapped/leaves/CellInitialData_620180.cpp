@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Game/SaveGame/BGSSaveLoadInitialData.cpp:75
 // 0x620180 CellInitialData::Initialize
+// CI hash: 0x620180 ?Initialize@CellInitialData@@QEAAXPEAUExteriorCellInitialDataChar@@@Z
 // Adapted bodies: CellInitialData::Initialize from the sibling source named above
 #include "CellInitialData_620180.h"
 
