@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Console, Console::~Console, IMenu, IMenu::~IMenu, GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::pad0C, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::pad04, BSTArrayBase::~BSTArrayBase, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
+// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::unk0C, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::unk04, BSTArrayBase::~BSTArrayBase, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
 // GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B, g_globalHeap3275ae0, IMenu::unk08, Console::unk30, Console::unk48, block, bytes: GUESS(low)
 #pragma once
 
@@ -52,7 +52,7 @@ struct BSTArrayHeapAllocator
 
     void* data;              // 00
     std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
+    std::uint32_t unk0C;     // 0C
 };
 
 struct BSTArrayBase
@@ -60,7 +60,7 @@ struct BSTArrayBase
     ~BSTArrayBase();  // out of line
 
     std::uint32_t size;   // 00
-    std::uint32_t pad04;  // 04
+    std::uint32_t unk04;  // 04
 };
 
 template <class T>

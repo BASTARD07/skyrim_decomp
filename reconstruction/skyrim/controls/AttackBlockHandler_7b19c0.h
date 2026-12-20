@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations, image RTTI, CrashLogger PDB size and the contributor-owned pack).
+// Source exposure: mixed (community declarations, image RTTI, CrashLogger PDB size and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// AttackBlockHandler, HeldStateHandler, ::heldStateActive, ::triggerReleaseEvent, ::pad12, ::pad14, PlayerInputHandler, PlayerInputHandler::~PlayerInputHandler, ::inputEventHandlingEnabled, ::pad09, ::pad0A, ::pad0C, BSFixedString, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// AttackBlockHandler, HeldStateHandler, ::heldStateActive, ::triggerReleaseEvent, ::unk12, ::unk14, PlayerInputHandler, PlayerInputHandler::~PlayerInputHandler, ::inputEventHandlingEnabled, ::unk09, ::unk0A, ::unk0C, BSFixedString, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // AttackBlockHandler::~AttackBlockHandler: CRASHLOGGER_PDB(59818@2026.10.24); the class size 0xC0 is the PDB's and the listing's sized delete (community headers for other runtimes declare a smaller class)
 // AttackBlockHandler::string18, ::string20, ::string28, ::string30, ::string38, ::string40, ::string48, ::string50, ::unk58, ::string60, ::unk68, ::string88, ::unk90: GUESS(low); the ten fixed strings are the ones the listing destroys
 #pragma once
@@ -23,9 +23,9 @@ public:
     virtual ~PlayerInputHandler() {}
 
     bool inputEventHandlingEnabled;  // 08
-    std::uint8_t pad09;              // 09
-    std::uint16_t pad0A;             // 0A
-    std::uint32_t pad0C;             // 0C
+    std::uint8_t unk09;              // 09
+    std::uint16_t unk0A;             // 0A
+    std::uint32_t unk0C;             // 0C
 };
 
 class HeldStateHandler : public PlayerInputHandler
@@ -33,8 +33,8 @@ class HeldStateHandler : public PlayerInputHandler
 public:
     bool heldStateActive;      // 10
     bool triggerReleaseEvent;  // 11
-    std::uint16_t pad12;       // 12
-    std::uint32_t pad14;       // 14
+    std::uint16_t unk12;       // 12
+    std::uint32_t unk14;       // 14
 };
 
 class AttackBlockHandler : public HeldStateHandler

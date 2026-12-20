@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; Fallout 4 PDB names; 2013 Skyrim map names; the pinned image listing).
+// Source exposure: mixed (community headers; Fallout 4 PDB names; 2013 Skyrim map names; the pinned image listing; CrashLogger PDB names; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json

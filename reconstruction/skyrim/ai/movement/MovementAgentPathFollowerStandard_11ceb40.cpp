@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original; the listing, CommonLibSSE-NG declarations and CrashLogger PDB declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x11ceb40 MovementAgentPathFollowerStandard::Function11ceb40

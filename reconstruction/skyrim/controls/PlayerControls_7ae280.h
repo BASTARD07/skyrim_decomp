@@ -1,6 +1,5 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerControls, BSTEventSink: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function7ae280, curveA, curveB, CurveKey, Curve, unk08, unk14C, a_second, a_unused0, a_unused1, a_time: GUESS(low)
 #pragma once

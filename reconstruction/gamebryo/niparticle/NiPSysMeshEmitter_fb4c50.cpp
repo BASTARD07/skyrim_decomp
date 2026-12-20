@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; through NiPointer.h, community headers and sibling source; the contributor-owned pack).
+// Source exposure: mixed (community declarations; the executable's RTTI; through NiPointer.h, community headers and sibling source; the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original; the listing, the executable's RTTI and community declarations only (NiPointer comes from the shared NiPointer.h)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

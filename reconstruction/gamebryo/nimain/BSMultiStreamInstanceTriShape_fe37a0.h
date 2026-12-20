@@ -1,6 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiStreamInstanceTriShape, BSMultiStreamInstanceTriShape::RemoveGroup: CRASHLOGGER_PDB(59818@2026.10.24)
 // InstanceGroup, instanceGroups, _data, _size, activeGroupCount, NiRefObject, BSMultiBoundAABB, BSMultiBoundShape, NiObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_refObjectCount331c620, g_groupLock332e210, g_geometryRenderer331d7c0, GeometryRenderer331d7c0, ReleaseVertexBuffer, GroupLockGuard, held, RendererSlot00, RendererSlot1E, vertexBuffer, unk0C, unk10, unk18, unk48, unk178, unk00, unk0C, unk14, refCount: GUESS(low)

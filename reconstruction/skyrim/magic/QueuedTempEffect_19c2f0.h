@@ -4,7 +4,7 @@
 // QueuedTempEffect, BSTask, BSTempEffect: EXE_RTTI
 // NiRefObject, NiRefObject::~NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QueuedTempEffect::tempEffect, BSTask::unk08, NiRefObject::pad0C: GUESS(low); the release is read from the listing (one interlocked decrement, then DeleteThis)
+// QueuedTempEffect::tempEffect, BSTask::unk08, NiRefObject::unk0C: GUESS(low); the release is read from the listing (one interlocked decrement, then DeleteThis)
 // QueuedTempEffect deriving from BSTask: GUESS(low); the base destructor called is BSTask::~BSTask (bscore/BSTask_fc26b0.cpp)
 #pragma once
 
@@ -19,7 +19,7 @@ public:
 
     // volatile: the reference count is changed by interlocked operations from several threads
     volatile long _refCount;  // 08
-    std::uint32_t pad0C;      // 0C
+    std::uint32_t unk0C;      // 0C
 };
 
 template <class T>

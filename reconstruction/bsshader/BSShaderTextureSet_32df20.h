@@ -5,7 +5,7 @@
 // BSShaderTextureSet::textures as BSFixedString: OBSERVED; the listing destroys the nine entries with the fixed-string destructor
 // ms_uiObjects: GUESS(low); the count of live reference-counted objects, as in BSFaceGenMorphDataHair_4387f0.h
 // BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::pad0C: GUESS(low)
+// NiRefObject::unk0C: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -33,7 +33,7 @@ public:
 
     // volatile: the reference count is changed by interlocked operations from several threads
     volatile long _refCount;  // 08
-    std::uint32_t pad0C;      // 0C
+    std::uint32_t unk0C;      // 0C
 };
 
 class NiObject : public NiRefObject

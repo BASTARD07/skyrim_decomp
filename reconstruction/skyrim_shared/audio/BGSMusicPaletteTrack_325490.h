@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSMusicPaletteTrack, BGSMusicPaletteTrack::~BGSMusicPaletteTrack, ::layers, ::playingIndexes, ::duration, ::fadeOutTime, ::pad7C, ::playTime, ::pauseTime, BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::data, ::capacity, ::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::pad0C, ::pad14: GUESS(low)
+// BSTArray::unk0C, ::pad14: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -18,7 +18,7 @@ public:
 
     T* data;                 // 00
     std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
+    std::uint32_t unk0C;     // 0C
     std::uint32_t size;      // 10
     std::uint32_t pad14;     // 14
 };

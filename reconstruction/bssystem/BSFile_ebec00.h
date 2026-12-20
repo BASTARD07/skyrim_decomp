@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; 2013 linker map; the pinned image listing).
+// Source exposure: mixed (community declarations; 2013 linker map; the pinned image listing; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; class declaration informed by CommonLibSSE-NG headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; only the members ChangeBufferSize touches

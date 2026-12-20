@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original; handwritten from pinned-image behavior
 // SPDX-License-Identifier: CC0-1.0
 // 0x614290 Win32FileType::Function614290

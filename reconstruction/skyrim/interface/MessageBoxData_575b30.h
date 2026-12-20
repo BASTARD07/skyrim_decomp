@@ -2,9 +2,9 @@
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MessageBoxData, MessageBoxData::~MessageBoxData, ::bodyText, ::buttonText, ::unk38, ::unk3C, ::callback, ::unk48, ::unk4C, ::unk4D, ::unk4E, ::unk4F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IUIMessageData, IUIMessageData::~IUIMessageData, ::unk08, ::pad0A, ::pad0C, IMessageBoxCallback, BSString, BSTArray, BSTSmartPointer, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IUIMessageData, IUIMessageData::~IUIMessageData, ::unk08, ::unk0A, ::unk0C, IMessageBoxCallback, BSString, BSTArray, BSTSmartPointer, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::data, ::capacity, ::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSString::data, ::size, ::capacity, ::pad0C, IMessageBoxCallback::refCount, ::pad0C, BSTArray::pad0C, ::pad14, BSTSmartPointer::~BSTSmartPointer: GUESS(low); the release is read from the listing (one interlocked decrement, then the virtual deleting destructor)
+// BSString::data, ::size, ::capacity, ::unk0C, IMessageBoxCallback::refCount, ::unk0C, BSTArray::unk0C, ::unk14, BSTSmartPointer::~BSTSmartPointer: GUESS(low); the release is read from the listing (one interlocked decrement, then the virtual deleting destructor)
 #pragma once
 
 #include <cstdint>
@@ -19,7 +19,7 @@ public:
     char* data;              // 00
     std::uint16_t size;      // 08
     std::uint16_t capacity;  // 0A
-    std::uint32_t pad0C;     // 0C
+    std::uint32_t unk0C;     // 0C
 };
 
 template <class T>
@@ -30,9 +30,9 @@ public:
 
     T* data;                 // 00
     std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
+    std::uint32_t unk0C;     // 0C
     std::uint32_t size;      // 10
-    std::uint32_t pad14;     // 14
+    std::uint32_t unk14;     // 14
 };
 
 template <class T>
@@ -58,7 +58,7 @@ public:
 
     // volatile: the reference count is changed by interlocked operations from several threads
     volatile long refCount;  // 08
-    std::uint32_t pad0C;     // 0C
+    std::uint32_t unk0C;     // 0C
 };
 
 class IUIMessageData
@@ -67,8 +67,8 @@ public:
     virtual ~IUIMessageData() {}  // 00
 
     std::uint16_t unk08;  // 08
-    std::uint16_t pad0A;  // 0A
-    std::uint32_t pad0C;  // 0C
+    std::uint16_t unk0A;  // 0A
+    std::uint32_t unk0C;  // 0C
 };
 
 class MessageBoxData : public IUIMessageData
