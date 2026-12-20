@@ -72,6 +72,7 @@ import traceback
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
+import claims as batch_claims  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
 import record_store  # noqa: E402
@@ -442,6 +443,32 @@ class Waiting(Stop):
 
 class SelfReviewHold(Exception):
     """The author needs to post a ready self-review before review can start."""
+
+
+class ClaimHold(SelfReviewHold):
+    """The PR does not link a claim opened (and old enough) before it; `text` is the sticky that tells the author."""
+
+    def __init__(self, text):
+        super().__init__('claim-first')
+        self.text = text
+
+
+def claim_first_hold_text(problems):
+    """The sticky for a PR that did not claim first."""
+    lines = '\n'.join(f'- {p}' for p in problems)
+    return ('This PR does not link a prior claim, so it is not reviewed. The rule: claim the functions first '
+            '(for multi-function PRs, wait at least '
+            f'{int(batch_claims.CLAIM_MIN_AGE.total_seconds() // 60)} minutes while you work), then '
+            'open the PR with a `Claim: #<issue>` line (`python3 tools/contrib.py submit` adds it). A PR is not its '
+            f'own claim, and a claim opened after the PR (or just before a multi-function PR) does not count.\n\n{lines}\n\n'
+            'If the claim exists and qualifies, add the `Claim:` line to the description and this re-checks. '
+            'Otherwise close this PR, claim, do the work, and open a new one.')
+
+
+def state_functions(state):
+    """The head's functions from its saved unit read (`units`), or None before the units were read."""
+    units = state.get('units') if state is not None else None
+    return sorted({int(r) for rs in units.values() for r in rs}) if units else None
 
 
 class WouldSpend(Exception):
@@ -3270,7 +3297,46 @@ class Bot:
                     notice, 'A self-review comment for this head was not counted: ' + '; '.join(skipped) + '.')))
         return verdict, review, notice
 
+    def claim_first_problems(self, pr, functions=None):
+        """Why the PR did not claim first (empty when it did, is a maintainer's, or predates the rule).
+
+        `functions` is the head's function set as read from its changed units (`state_functions`). The author's
+        description cannot widen or shrink it: its claim block stands in only until the units have been read, and
+        the check runs again with the real set once they are.
+        """
+        number = pr['number']
+        if number < batch_claims.CLAIM_FIRST_FROM_PR or is_maintainer(pr, self.maintainers):
+            return []
+        raw = self.gh_json('api', f'repos/{REPOSITORY}/pulls/{number}')
+        # No title fallback: RVAs in a PR title are not a list of its functions.
+        held = batch_claims.parse_issue(dict(raw, number=number, title=''))
+        linked_numbers = batch_claims.linked_claims(held['body'])
+        issues = {}
+        if len(linked_numbers) <= batch_claims.MAX_LINKED_CLAIMS:
+            for linked in linked_numbers:
+                try:
+                    issue = self.gh_json('api', f'repos/{REPOSITORY}/issues/{linked}')
+                    # The timeline carries takeovers: a range someone else took over is no longer the author's.
+                    batch_claims.activity(lambda path: self.gh_json('api', path), REPOSITORY, issue)
+                except (Stop, RuntimeError):
+                    continue  # reported as unreadable by prior_claim_problems
+                issues[linked] = issue
+        build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
+        if functions:
+            rvas, entries = sorted(functions), None
+        else:
+            rvas, entries = None, held['entries']
+        return batch_claims.prior_claim_problems(
+            rvas, build, (raw.get('user') or {}).get('login'), held['body'], issues,
+            opened_at=raw.get('created_at'), entries=entries)
+
+    def check_claim_first(self, pr, state=None):
+        problems = self.claim_first_problems(pr, functions=state_functions(state))
+        if problems:
+            raise ClaimHold(claim_first_hold_text(problems))
+
     def check_self_review(self, pr, state):
+        self.check_claim_first(pr, state)
         if self.config['require_self_review']:
             verdict, review, notice = self.self_review_view(pr)
             if state.get('self_review_notice') != notice:
@@ -3278,12 +3344,13 @@ class Bot:
             if verdict != 'ready':
                 raise SelfReviewHold(verdict)
 
-    def hold_for_self_review(self, pr, status, release=False):
+    def hold_for_self_review(self, pr, status, release=False, text=None):
         number, head = pr['number'], pr['headRefOid']
         state = State(self.work / ('dry' if self.dry_run else 'state'), number, head)
+        # A claim-first hold shares the self-review hold's state, sticky and recheck lane; only its text differs.
         summary = dict(pr=number, head=head, blocked='self-review', self_review=status, merge=False, verdicts={})
         if not self.dry_run:
-            text = self_review_hold_text(number, status, state.get('self_review_notice'))
+            text = text or self_review_hold_text(number, status, state.get('self_review_notice'))
             meta = dict(head=head, kind='self-review', status=status,
                         code=(self.code_sha if self.code_sha != 'unknown' else None))
             self.say(number, sticky_body(head, text, meta=meta))
@@ -5134,7 +5201,7 @@ class Bot:
                 state.set('rejected', dict(reason=str(exc), code=self.code_sha))
             raise
         except SelfReviewHold as exc:
-            return self.hold_for_self_review(pr, str(exc), release=True)
+            return self.hold_for_self_review(pr, str(exc), release=True, text=getattr(exc, 'text', None))
 
     def bot_error_blocked(self, pr):
         """True when this head hit the same bot error BREAKER_THRESHOLD times on this revision of the code.
@@ -5355,6 +5422,9 @@ class Bot:
         if not functions:
             raise Rejected('functions', 'No function headers were found in the changed units, so there is nothing '
                            'to compare. Each function needs its `// RVA 0x..., N bytes` header; fix that and push.')
+        # The earlier check had only the description's claim block; the linked claims must cover what the units
+        # actually define, and the 15-minute rule counts those functions.
+        self.check_claim_first(pr, state)
         new = len(self.new_functions(base, units))
         if new > self.config['max_functions']:
             raise Rejected('functions', f'This PR adds {new} functions, over the limit of '
@@ -7772,8 +7842,27 @@ def recheck_self_review(slots, gh, pr):
         pr = current(slot, pr)
         if pr is None:
             return
-        verdict, _, notice = slot.self_review_view(pr)
         state = State(slot.work / ('dry' if slot.dry_run else 'state'), pr['number'], pr['headRefOid'])
+        problems = slot.claim_first_problems(pr, functions=state_functions(state))
+        if problems:
+            text = claim_first_hold_text(problems)
+            if state.get('self_review_said') == text or (
+                    not slot.dry_run and slot.adopt_peer_sticky(pr, state) and state.get('self_review_said') == text):
+                if pr.get('updatedAt') and not slot.dry_run:
+                    state.set('recheck_seen', dict(updated=pr['updatedAt'], at=time.time()))
+            else:
+                with slot.claim_pr(pr):
+                    slot.hold_for_self_review(pr, 'claim-first', release=True, text=text)
+            gh.succeeded()
+            return
+        # Only a claim-first hold ends here when self-reviews are not required; any other self-review hold is
+        # looked at below as before.
+        if not slot.config['require_self_review'] and (state.get('summary') or {}).get('self_review') == 'claim-first':
+            state.drop('summary')
+            gh.succeeded()
+            print(f'{stamp()} pr {pr["number"]}: prior claim valid; queued for review', flush=True)
+            return
+        verdict, _, notice = slot.self_review_view(pr)
         if verdict == 'ready':
             state.drop('summary')
             gh.succeeded()
@@ -7791,7 +7880,7 @@ def recheck_self_review(slots, gh, pr):
             try:
                 slot.check_self_review(pr, state)
             except SelfReviewHold as exc:
-                slot.hold_for_self_review(pr, str(exc), release=True)
+                slot.hold_for_self_review(pr, str(exc), release=True, text=getattr(exc, 'text', None))
             else:  # ready between the two reads
                 state.drop('summary')
         gh.succeeded()

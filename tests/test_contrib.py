@@ -1210,8 +1210,18 @@ class SubmitTests(Base):
             return subprocess.CompletedProcess(cmd, 0, '', '')
         return subprocess.run(cmd, **kw)
 
+    def fake(self, gh=None, **kw):
+        """A FakeGitHub where the author holds an old claim issue on every function of the task (claim first)."""
+        gh = gh or FakeGitHub(**kw)
+        old = (datetime.now(timezone.utc) - timedelta(hours=5)).isoformat().replace('+00:00', 'Z')
+        for fn in self.task['functions']:
+            gh.items.setdefault(int(fn['rva'], 16), []).append({
+                'number': 7, 'title': 'claim: x', 'url': 'https://github.com/x/y/issues/7', 'author': 'me',
+                'assignees': ['me'], 'created_at': old, 'updated_at': old, 'pull_request': False})
+        return gh
+
     def submit(self, gh=None, *extra, env=None):
-        ctx = self.ctx(repo=self.repo, github=gh or FakeGitHub(), runner=self.runner,
+        ctx = self.ctx(repo=self.repo, github=self.fake(gh), runner=self.runner,
                        env=dict({'PATH': '/usr/bin:/bin', 'HOME': str(self.tmp)}, **(env or {})))
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -1311,7 +1321,7 @@ class SubmitTests(Base):
     def test_other_staged_files_stop_a_real_submit(self):
         (self.repo / 'notes.txt').write_text('x\n')
         self.git('add', 'notes.txt')
-        ctx = self.ctx(repo=self.repo, github=FakeGitHub(), runner=self.runner,
+        ctx = self.ctx(repo=self.repo, github=self.fake(), runner=self.runner,
                        env={'PATH': '/usr/bin:/bin', 'HOME': str(self.tmp)})
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -2176,7 +2186,7 @@ class SubmitPreflightTests(SubmitTests):
             if cmd[:3] == ['git', 'push', '--dry-run']:
                 return subprocess.CompletedProcess(cmd, 128, '', 'synthetic auth refusal')
             return self.runner(cmd, **kw)
-        ctx = self.ctx(repo=self.repo, github=FakeGitHub(can_create=False), runner=runner,
+        ctx = self.ctx(repo=self.repo, github=self.fake(can_create=False), runner=runner,
                        env={'PATH': '/usr/bin:/bin', 'HOME': str(self.tmp)})
         with contextlib.redirect_stdout(io.StringIO()):
             code = contrib.main(['--json', 'submit', '--base', 'HEAD'], ctx=ctx)
@@ -2205,7 +2215,7 @@ class SubmitPreflightTests(SubmitTests):
             if cmd[:2] == ['git', 'push']:
                 return subprocess.CompletedProcess(cmd, 0, '', '')
             return self.runner(cmd, **kw)
-        ctx = self.ctx(repo=self.repo, github=FakeGitHub(can_create=False), runner=runner,
+        ctx = self.ctx(repo=self.repo, github=self.fake(can_create=False), runner=runner,
                        env={'PATH': '/usr/bin:/bin', 'HOME': str(self.tmp)})
         out = io.StringIO()
         with contextlib.redirect_stdout(out):

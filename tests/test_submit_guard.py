@@ -1,4 +1,5 @@
 """Exercise contributor publication with synthetic tasks, fake git and fake GitHub only."""
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import re
@@ -29,7 +30,8 @@ class SubmitGuardTests(unittest.TestCase):
         self.rows = [self.pr]
         self.gh = Mock(repo=contrib.UPSTREAM)
         self.gh.gh.return_value = 'gh'
-        self.gh.open_items.return_value = {}
+        self.gh.user.return_value = 'me'
+        self.gh.open_items.return_value = self.old_claims()
         self.gh.api.side_effect = self.api
         self.ctx = contrib.Ctx(repo=self.repo, runner=self.run_cmd, private=self.repo / 'private',
                                github=self.gh, env={}, as_json=True)
@@ -50,6 +52,13 @@ class SubmitGuardTests(unittest.TestCase):
         self.enterContext(patch('contrib_validation.project_reconfirmation', return_value=[]))
         self.gate = self.enterContext(patch('contrib.intake_problems', return_value=[]))
         self.tasks = self.enterContext(patch('contrib.submit_task_blockers', side_effect=self.summary))
+
+    @staticmethod
+    def old_claims():
+        old = (datetime.now(timezone.utc) - timedelta(hours=5)).isoformat().replace('+00:00', 'Z')
+        return {rva: [{'number': 7, 'title': 'claim: synthetic-build', 'url': 'https://github.com/x/y/issues/7',
+                       'author': 'me', 'assignees': ['me'], 'created_at': old, 'updated_at': old,
+                       'pull_request': False}] for rva in (0x1, 0x2)}
 
     def api(self, path):
         if path == 'user':
@@ -235,7 +244,7 @@ class SubmitGuardTests(unittest.TestCase):
         draft = Path(data['body_file']).read_text()
         old = draft.split('\n', 1)[1].replace('\n<!-- sr:end -->\n', '').replace('[ ]', '[x]')
         # A description from before the markers also predates the claim block (#3065).
-        claim_block = re.compile(r'## Functions this pull request holds\n\n```text\n[^`]*```\n\n')
+        claim_block = re.compile(r'## Functions this pull request holds\n\n(?:Claims?: [^\n]+\n\n)?```text\n[^`]*```\n\n')
         self.assertRegex(old, claim_block)
         old = claim_block.sub('', old)
         self.pr['body'] = 'Closes #8\n\n' + old + '\nTail'
