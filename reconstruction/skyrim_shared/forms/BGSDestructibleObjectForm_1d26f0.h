@@ -23,8 +23,7 @@ static_assert(sizeof(BaseFormComponent) == 0x8, "BaseFormComponent size");
 
 struct DestructibleObjectData
 {
-    // noexcept: non-throwing operation matching the target signature
-    void Destroy(std::uint32_t a_flags) noexcept;
+    void Destroy(std::uint32_t a_flags);
     std::uint8_t unk00[0x20];  // 00
 };
 static_assert(sizeof(DestructibleObjectData) == 0x20, "DestructibleObjectData size");

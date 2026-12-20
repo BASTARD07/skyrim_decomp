@@ -1,7 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; the shadow state follows the merged BSBatchRenderer units
-// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RendererShadowState154a900, g_shadowState20cfc00: GUESS(low)
 // BSLightingShader: GUESS(low)
 #pragma once

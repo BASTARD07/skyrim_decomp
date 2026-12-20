@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/BaseFormComponent.h for BaseFormComponent.
-// BGSPerkRankArray, BGSPerkRankArray::CopyComponent_14018A7A0, BGSPerkRankArray::~BGSPerkRankArray, BGSPerkRankArray::InitializeDataComponent, BGSPerkRankArray::ClearDataComponent, BGSPerkRankArray::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSPerkRankArray, BGSPerkRankArray::~BGSPerkRankArray, BGSPerkRankArray::InitializeDataComponent, BGSPerkRankArray::ClearDataComponent, BGSPerkRankArray::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPerkRankArray::CopyComponent_14018A7A0: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown08: GUESS(low)
 // perks, perkCount: GUESS(low); array and count the copy loop reads at +0x08 and +0x10

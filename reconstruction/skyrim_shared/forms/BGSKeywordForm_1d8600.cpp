@@ -11,7 +11,7 @@ inline BaseFormComponent::~BaseFormComponent() {}
 namespace
 {
 // ReclaimKeywordStorage: GUESS(low); the initialized heap owns the keyword-pointer array.
-inline void ReclaimKeywordStorage(void* keywordArray) noexcept
+inline void ReclaimKeywordStorage(void* keywordArray)
 {
     if (g_memoryManagerGuard != 2)
         g_memoryManager.EnsureInit(&g_memoryManagerGuard);

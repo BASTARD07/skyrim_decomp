@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "MovementAgentPathFollowerStandard_11d23e0.h"
 
-// The listing branches on the negated >= comparison (JAE) with the call path laid out first, so
+// Compares the unsigned difference against the limit before updating state.
 // the condition is kept in that spelling.
 bool MovementAgentPathFollowerStandard::sub_1410BFC60(float a_arg, float* a_out)
 {

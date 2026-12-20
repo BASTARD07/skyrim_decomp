@@ -1,4 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // TESObjectREFR, TESObjectREFR::Function291110, vtable, parentCell, extraList: GUESS(low)
 // TESObjectREFRVtbl, TESObjectCELL, TESObjectCELL::cellFlags: GUESS(low)

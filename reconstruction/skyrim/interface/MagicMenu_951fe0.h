@@ -2,9 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; declarations reduced to the accessed state
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicMenu, IMenu, GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicMenu::~MagicMenu: GUESS(high); the vptr store and the exception-handling state in the listing are a destructor's
+// MagicMenu::~MagicMenu: GUESS(high)
 // Inventory3DManager, readyForRender, InventoryManager, UIBlurManager, BlurManager, MenuState, FinishMagicMenu, PopMenuHUD, ReleaseMenuObject, GFxValue, objectInterface, type, value, root, controlsReady, itemList, itemCard, bottomBar: GUESS(low); storage names invented for the measured offsets
+// kInventoryModeMenuName: GUESS(low) STANDIN
 #pragma once
+
+extern const char kInventoryModeMenuName[];
 
 #include <cstddef>
 #include <cstdint>

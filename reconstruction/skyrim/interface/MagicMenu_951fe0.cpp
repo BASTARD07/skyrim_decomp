@@ -11,6 +11,6 @@ MagicMenu::~MagicMenu()
 {
     InventoryManager->readyForRender = true;
     BlurManager->DecrementBlurCount();
-    PopMenuHUD("InventoryMode");
+    PopMenuHUD(kInventoryModeMenuName);
     FinishMagicMenu(MenuState, true);
 }

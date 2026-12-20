@@ -6,22 +6,22 @@
 #include "ValueModifierEffect_5e7ab0.h"
 // IsSkillValue, IsDerivedValue, IsFlagSet, ClampToZero: GUESS(low) STANDIN
 // True for the eighteen skill values.
-static bool IsSkillValue(std::uint32_t actorValue)
+static inline bool IsSkillValue(std::uint32_t actorValue)
 {
     return actorValue >= 6 && actorValue <= 23;
 }
 // True for health and the values that follow it up to the regeneration rates.
-static bool IsDerivedValue(std::uint32_t actorValue)
+static inline bool IsDerivedValue(std::uint32_t actorValue)
 {
     return actorValue >= 24 && actorValue <= 38;
 }
 // Tests one bit of an effect flag word.
-static bool IsFlagSet(std::uint32_t flags, int bit)
+static inline bool IsFlagSet(std::uint32_t flags, int bit)
 {
     return (flags >> bit) & 1;
 }
 // Shrinks a negative change so the current value does not fall below zero.
-static float ClampToZero(Actor* actor, std::uint32_t actorValue, float delta)
+static inline float ClampToZero(Actor* actor, std::uint32_t actorValue, float delta)
 {
     if (delta > 0.0f)
         return delta;

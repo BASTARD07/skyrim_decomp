@@ -37,8 +37,7 @@ public:
     // 10
     std::uint8_t unk10[0x50];
     // 60
-    // volatile: the pinned listing loads this value only after the increment store completes
-    volatile std::size_t value;
+    std::size_t value;
 };
 
 struct TextPart91f90

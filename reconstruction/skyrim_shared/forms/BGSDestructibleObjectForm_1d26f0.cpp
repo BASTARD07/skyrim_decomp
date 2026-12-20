@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "BGSDestructibleObjectForm_1d26f0.h"
 
+// Not compared: defined to emit the base component vtable alongside the deleting destructor.
 void BGSDestructibleObjectForm::InitializeDataComponent()
 {
 }

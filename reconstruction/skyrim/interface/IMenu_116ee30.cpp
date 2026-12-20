@@ -15,6 +15,6 @@ void IMenu::AdvanceMovie(float a_interval, std::uint32_t a_currentTime)
     value.field00 = nullptr;
     value.type = 3;
     value.time = static_cast<double>(a_currentTime);
-    uiMovie->VSlot10("CurrentTime", &value, 0);
+    uiMovie->VSlot10(kCurrentTimePropertyName, &value, 0);
     uiMovie->Advance(a_interval, 2);
 }

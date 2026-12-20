@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names labelled below).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// BGSProcedureHoldPosition, BGSProcedureHoldPosition::Func12_140412190, GrabArgs, GrabState, Character, SlotInner: GUESS(low)
+// BGSProcedureHoldPosition, GrabArgs, GrabState, Character, SlotInner: GUESS(low)
 // BGSProcedureHoldPosition::Func12_140412190: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function45c070, Function496600, Function562e80, Function90, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, actor, args, slot, target, unk00, unk08, unk160, unk18: GUESS(low)
 #pragma once

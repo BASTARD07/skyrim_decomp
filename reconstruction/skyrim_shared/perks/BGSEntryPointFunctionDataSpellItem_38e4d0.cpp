@@ -12,9 +12,8 @@ bool BGSEntryPointFunctionDataSpellItem::Function38e4d0(TESFileView38e4d0* a_fil
 {
     if (a_file->field2A0 != 4)
         return false;
-    // volatile: the pinned listing stores and reloads the value around the conditional swap
-    volatile std::uint32_t value = 0;
-    Func1cdd10_38e4d0(a_file, const_cast<std::uint32_t*>(&value), 4);
+    std::uint32_t value = 0;
+    Func1cdd10_38e4d0(a_file, &value, 4);
     if (a_file->flag2E9 != 0)
         value = _byteswap_ulong(value); // _byteswap_ulong reverses the stored byte order
     field08 = value;

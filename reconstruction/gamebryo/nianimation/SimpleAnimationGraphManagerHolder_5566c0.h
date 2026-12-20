@@ -4,11 +4,12 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5566c0 SimpleAnimationGraphManagerHolder::ConstructAnimationGraph
 // Adapted bodies: none
-// SimpleAnimationGraphManagerHolder: GUESS(low); queue grouping, neighbour names from the PDB map
+// SimpleAnimationGraphManagerHolder: GUESS(low); queue grouping, neighbour names labelled below
 // BShkbAnimationGraph, refCount, operator new, operator delete: GUESS(low) STANDIN; allocated size, count offset and constructor read from the listing
 // MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_memoryManager, g_memoryManagerGuard: GUESS(low)
 // BSTSmartPointer: GUESS(low); assignment shape read from the listing
+// SimpleAnimationGraphManagerHolder: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>

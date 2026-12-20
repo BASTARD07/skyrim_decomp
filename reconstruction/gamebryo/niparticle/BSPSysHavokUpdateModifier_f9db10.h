@@ -27,7 +27,7 @@ class BSPSysHavokUpdateModifier : public Basef9dbe0
 {
 public:
     // Instances come from the game heap, whose singleton is initialised on first use.
-    static void* operator new(std::size_t a_size) throw()
+    static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }

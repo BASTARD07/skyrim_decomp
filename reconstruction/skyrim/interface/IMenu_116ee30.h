@@ -5,7 +5,10 @@
 // IMenu, GFxMovieView, AdvanceMovie: CRASHLOGGER_PDB(59818@2026.10.24)
 // uiMovie: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CurrentTimeValue, ObjectRelease: GUESS(low); shapes read from the listing
+// kCurrentTimePropertyName: GUESS(low) STANDIN
 #pragma once
+
+extern const char kCurrentTimePropertyName[];
 
 #include <cstddef>
 #include <cstdint>

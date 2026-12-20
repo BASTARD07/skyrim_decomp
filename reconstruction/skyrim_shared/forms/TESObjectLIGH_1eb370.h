@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/forms/TESBoundAnimObject.h for TESBoundAnimObject.
-// TESObjectLIGH, TESObjectLIGH::sub_140199900, TESObjectLIGH::~TESObjectLIGH, TESObjectLIGH::InitializeData, TESObjectLIGH::GetEquipSlot, TESObjectLIGH::SetEquipSlot, TESObjectLIGH::Load, TESObjectLIGH::SaveGame, TESObjectLIGH::LoadGame, TESObjectLIGH::InitItemImpl, TESObjectLIGH::Activate, TESObjectLIGH::UnClone3D, TESObjectLIGH::LoadGraphics, TESObjectLIGH::Clone3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectLIGH, TESObjectLIGH::~TESObjectLIGH, TESObjectLIGH::InitializeData, TESObjectLIGH::GetEquipSlot, TESObjectLIGH::SetEquipSlot, TESObjectLIGH::Load, TESObjectLIGH::SaveGame, TESObjectLIGH::LoadGame, TESObjectLIGH::InitItemImpl, TESObjectLIGH::Activate, TESObjectLIGH::UnClone3D, TESObjectLIGH::LoadGraphics, TESObjectLIGH::Clone3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLIGH::sub_140199900: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSEquipSlot, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown30: GUESS(low)

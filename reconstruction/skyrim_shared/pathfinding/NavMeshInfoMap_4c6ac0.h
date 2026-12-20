@@ -4,7 +4,7 @@
 // Base form: shared header declarations/TESForm.h for TESForm.
 // NavMeshInfoMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NavMeshInfoMap::sub_1404629E0, NavMeshInfoMap::sub_140462A80: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectCELL, TESObjectCELL::GetCoordinates, cellFlags, unk128, Function4c6c30: GUESS(low); the offsets and the callee prototypes are read from the listing.
+// TESObjectCELL, TESObjectCELL::GetDataXandY, cellFlags, unk128, Function4c6c30: GUESS(low); the offsets and the callee prototypes are read from the listing.
 #pragma once
 
 #include <cstdint>

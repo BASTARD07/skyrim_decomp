@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSKeyword: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EffectSetting, EffectSetting::Function14b150, EffectSetting::~EffectSetting, EffectSetting::HasKeyword, EffectSetting::ClearData, EffectSetting::Load, EffectSetting::InitItemImpl, EffectSetting::Copy, EffectSetting::GetObjectTypeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EffectSetting, EffectSetting::~EffectSetting, EffectSetting::HasKeyword, EffectSetting::ClearData, EffectSetting::Load, EffectSetting::InitItemImpl, EffectSetting::Copy, EffectSetting::GetObjectTypeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function14b150, a_name: GUESS(low)
 #pragma once
 

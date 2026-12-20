@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/BaseFormComponent.h for BaseFormComponent.
-// BGSPickupPutdownSounds, BGSPickupPutdownSounds::Function1db770, BGSPickupPutdownSounds::~BGSPickupPutdownSounds, BGSPickupPutdownSounds::InitializeDataComponent, BGSPickupPutdownSounds::ClearDataComponent, BGSPickupPutdownSounds::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSPickupPutdownSounds, BGSPickupPutdownSounds::~BGSPickupPutdownSounds, BGSPickupPutdownSounds::InitializeDataComponent, BGSPickupPutdownSounds::ClearDataComponent, BGSPickupPutdownSounds::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pickupSound, putdownSound: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSPickupPutdownSounds::Function1db770: GUESS(low)
 #pragma once
 
 #include <cstdint>

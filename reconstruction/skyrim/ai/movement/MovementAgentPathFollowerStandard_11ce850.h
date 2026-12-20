@@ -19,7 +19,7 @@ struct QueryObject15418
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual float GetValue();  // slot 5, called as [vtable + 0x28]
+    virtual float GetValue();  // slot 5
 };
 
 // The path target; the body reads one flag word at 0xA0 and calls one member.

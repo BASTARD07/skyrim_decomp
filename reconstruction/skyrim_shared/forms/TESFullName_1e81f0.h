@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/BaseFormComponent.h for BaseFormComponent.
-// TESFullName, TESFullName::Function1e81f0, TESFullName::InitializeDataComponent, TESFullName::ClearDataComponent, TESFullName::CopyComponent, TESFullName::GetFullNameLength, TESFullName::GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFullName, TESFullName::InitializeDataComponent, TESFullName::ClearDataComponent, TESFullName::CopyComponent, TESFullName::GetFullNameLength, TESFullName::GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown08: GUESS(low)
+// TESFullName::Function1e81f0: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -27,8 +27,7 @@ public:
     virtual void Unused09();
     virtual void Unused10();
     virtual void Unused11();
-    // noexcept: non-throwing operation matching the target signature
-    virtual void Free(void* a_ptr) noexcept;  // 60
+    virtual void Free(void* a_ptr);  // 60
 };
 extern Heap* g_pHeap;
 

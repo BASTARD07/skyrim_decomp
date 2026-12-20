@@ -1,4 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // 0x622780 BGSSaveLoadManager::Function622780
 // Adapted bodies: none

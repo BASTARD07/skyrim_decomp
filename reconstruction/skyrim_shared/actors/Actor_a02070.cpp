@@ -1,4 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // 0xa02070 Actor::Functiona02070
 // Adapted bodies: none

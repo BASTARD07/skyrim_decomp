@@ -11,7 +11,6 @@ bool BGSHeadPart::Function391040(std::uint32_t a_idx, const std::uint64_t& a_val
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     bool ok = base.Function0ce0ab0(&functor, data, capacity, a_idx, 8);
-    __nop();  // nop after the guarded grow call per target listing
     if (ok)
         static_cast<std::uint64_t*>(data)[a_idx] = a_value;
     return ok;

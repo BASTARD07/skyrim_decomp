@@ -4,7 +4,7 @@
 // Base form: shared header declarations/BaseFormComponent.h for BaseFormComponent.
 // BGSBipedObjectForm, BGSBipedObjectForm::CopyComponent_140182040, BGSBipedObjectForm::~BGSBipedObjectForm, BGSBipedObjectForm::InitializeDataComponent, BGSBipedObjectForm::ClearDataComponent, BGSBipedObjectForm::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSBipedObjectForm::CopyComponent_140182040: CRASHLOGGER_PDB(59818@2026.10.24)
-// BIPED_MODEL, field00, field04: GUESS(low); float members so the copy goes through a vector register as the listing shows
+// BIPED_MODEL, field00, field04: GUESS(low); two 4-byte float fields in the model layout
 #pragma once
 
 #include <cstdint>

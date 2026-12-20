@@ -7,7 +7,6 @@
 // armorAddonData, bipedModels, bipedModel1stPersons, skinTextures, skinTextureSwapLists, additionalRaces, footstepSet, artObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESModelTextureSwap, TESModelTextureSwap::InitializeData, ArmorData, field00, field08, pad0C, BSTArray, BSTArrayAllocator, BSTArraySize, data, capacity, size, unk04, Deallocate, Clear: GUESS(low)
 // unknown20: GUESS(low)
-// TESObjectARMA::InitializeData: GUESS(low)
 #pragma once
 
 #include <cstdint>

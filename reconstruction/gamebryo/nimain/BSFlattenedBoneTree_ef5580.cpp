@@ -16,7 +16,7 @@ BSFlattenedBoneTree::OwnerEf5580::OwnerEf5580()
 // Not compared: deleting an array uses the vector deleting destructor, which
 // makes the compiler emit it beside the vtable instead of folding it onto the
 // scalar deleting destructor.
-void DeleteArrayEf5580(BSFlattenedBoneTree::OwnerEf5580* a_p)
+inline void DeleteArrayEf5580(BSFlattenedBoneTree::OwnerEf5580* a_p)
 {
     BSFlattenedBoneTree::OwnerEf5580* p = new BSFlattenedBoneTree::OwnerEf5580[4];
     delete[] p;

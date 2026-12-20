@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ImageSpaceEffect, ImageSpaceEffect::Function1553df0, ImageSpaceEffect::~ImageSpaceEffect, ImageSpaceEffect::Render, ImageSpaceEffect::Setup, ImageSpaceEffect::ShutDown, ImageSpaceEffect::BorrowTextures, ImageSpaceEffect::ReturnTextures, ImageSpaceEffect::IsActive, ImageSpaceEffect::UpdateParams, ImageSpaceEffect::SetRenderStates, ImageSpaceEffect::RestoreRenderStates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ImageSpaceEffect, ImageSpaceEffect::~ImageSpaceEffect, ImageSpaceEffect::Render, ImageSpaceEffect::Setup, ImageSpaceEffect::ShutDown, ImageSpaceEffect::BorrowTextures, ImageSpaceEffect::ReturnTextures, ImageSpaceEffect::IsActive, ImageSpaceEffect::UpdateParams, ImageSpaceEffect::SetRenderStates, ImageSpaceEffect::RestoreRenderStates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTriShape, ImageSpaceEffectParam, ImageSpaceManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectArray1553df0, items, allotted, used, occupied, Reallot, AcquireBlockeac790, ReleaseBlockeaca30, Function1553df0: GUESS(low); minimal array view read from the listing
 #pragma once
@@ -22,8 +22,7 @@ template <class T>
 class EffectArray1553df0
 {
 public:
-    // inlined at every call site here
-    __forceinline void Reallot(std::uint32_t newAllotted)
+    void Reallot(std::uint32_t newAllotted)
     {
         if (newAllotted == allotted) {
             return;

@@ -9,7 +9,7 @@
 EnchantmentItem::EnchantmentItem() :
     field90(-1)
 {
-    reinterpret_cast<volatile std::uint8_t*>(this)[0x1A] = 0x15;
+    reinterpret_cast<std::uint8_t*>(this)[0x1A] = 0x15;
     field90 = -1;
     field94 = 0;
     field9c = -1;

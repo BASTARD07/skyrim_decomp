@@ -1,4 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // ChainExplosion, ActorRef64c130, ChainFunctor64c130, ChainContainer64c130, ChainArrayBase64c130, CreateRefHandle64c130, kNullHandle: GUESS(low); stand-in shapes read from the listing offsets and pack references

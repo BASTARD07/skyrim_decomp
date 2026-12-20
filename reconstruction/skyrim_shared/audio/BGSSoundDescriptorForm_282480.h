@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// BGSSoundDescriptorForm, Function282480: GUESS; the class name comes from the task symbol map.
+// BGSSoundDescriptorForm, Function282480: GUESS(low)
 // RefView, ResView, LookupView, ArgView, AudioManager, PlayParams, vtable, unknown380, formID,
 // unknown54, unknown58, unknown5C, unknown5A, unknownB9: GUESS(low); offsets read from the listing.
 #pragma once

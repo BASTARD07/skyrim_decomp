@@ -9,7 +9,7 @@
 // context, clears the proto slot (dropping the reference it held) and zeroes the rest.
 GASObject* GASObject::Functiond10ff0(GASStringContext* a_context)
 {
-    volatile GASObject* self = this;
+    GASObject* self = this;
     GASGlobalContext* global = a_context->globalContext;
     self->unk08 = global ? global->Acquire() : nullptr;
     self->refCount = 1;
