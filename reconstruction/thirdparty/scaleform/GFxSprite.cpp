@@ -60,35 +60,9 @@ void Functiond5dff0(GFxSprite* a_sprite, int a_zero);
 void Functiond3bd30(void* a_children);
 void Functiond66070(GFxSprite* a_sprite, void* a_zero);
 void Functiond599d0(GFxSprite* a_sprite, GFxMovieRoot* a_movie);
-GFxRefCounted* Functiond09c80(GFxSource* a_source, int a_zero);
 void Functione08350(void* a_value, GFxChild* a_child);
 void Functiond65440(GFxArray* a_array, void* a_data, std::uint64_t a_capacity);
 
-// forceinline: shared accessor inlined by all three clip-data functions
-static __forceinline GFxMovieClipData* EnsureMovieClipData(GFxSprite* self)
-{
-    GFxMovieClipData* block = self->clipData340;
-    if (block == nullptr) {
-        GFxMovieClipData* created = static_cast<GFxMovieClipData*>(self->movie->allocator38->Slot0A(0x70, nullptr));
-        if (created != nullptr) {
-            block = created;
-            GFxRefCounted* ref = Functiond09c80(self->environment.stringContext.globalContext->source4F8, 0);
-            block->target00 = ref;
-            ++ref->refCount10;
-            block->unk08 = 0;
-            block->field50 = nullptr;
-            block->field58 = nullptr;
-            block->field60 = nullptr;
-            block->count68 = 0;
-            block->flags6C = 0;
-            goto store;
-        }
-        block = created;
-    store:
-        self->clipData340 = block;
-    }
-    return block;
-}
 
 std::uint32_t GFxSprite::Functiond5d550(std::uint8_t b)
 {
@@ -388,7 +362,30 @@ void GFxSprite::Functiond66180(void* object)
 
 void GFxSprite::Functiond66970(float value)
 {
-    GFxMovieClipData* block = EnsureMovieClipData(this);
+    auto ensureBlock = [this]() -> GFxMovieClipData* {
+        GFxMovieClipData* block = clipData340;
+        if (block == nullptr) {
+            GFxMovieClipData* created = static_cast<GFxMovieClipData*>(movie->allocator38->Slot0A(0x70, nullptr));
+            if (created != nullptr) {
+                block = created;
+                GFxRefCounted* ref = Functiond09c80(environment.stringContext.globalContext->source4F8, 0);
+                block->target00 = ref;
+                ++ref->refCount10;
+                block->unk08 = 0;
+                block->field50 = nullptr;
+                block->field58 = nullptr;
+                block->field60 = nullptr;
+                block->count68 = 0;
+                block->flags6C = 0;
+                goto store;
+            }
+            block = created;
+        store:
+            clipData340 = block;
+        }
+        return block;
+    };
+    GFxMovieClipData* block = ensureBlock();
     block->value08 = value;
     clipData340->flags6C |= 2u;
     clipData340->field58 = &clipData340->value08;
@@ -396,7 +393,30 @@ void GFxSprite::Functiond66970(float value)
 
 void GFxSprite::Functiond66a20(void* data, std::uint32_t count)
 {
-    GFxMovieClipData* block = EnsureMovieClipData(this);
+    auto ensureBlock = [this]() -> GFxMovieClipData* {
+        GFxMovieClipData* block = clipData340;
+        if (block == nullptr) {
+            GFxMovieClipData* created = static_cast<GFxMovieClipData*>(movie->allocator38->Slot0A(0x70, nullptr));
+            if (created != nullptr) {
+                block = created;
+                GFxRefCounted* ref = Functiond09c80(environment.stringContext.globalContext->source4F8, 0);
+                block->target00 = ref;
+                ++ref->refCount10;
+                block->unk08 = 0;
+                block->field50 = nullptr;
+                block->field58 = nullptr;
+                block->field60 = nullptr;
+                block->count68 = 0;
+                block->flags6C = 0;
+                goto store;
+            }
+            block = created;
+        store:
+            clipData340 = block;
+        }
+        return block;
+    };
+    GFxMovieClipData* block = ensureBlock();
     clipData340->flags6C |= 3u;
     std::memcpy(clipData340->items, data, static_cast<std::size_t>(count) << 2);
     clipData340->field60 = &clipData340->items[0];
@@ -405,7 +425,30 @@ void GFxSprite::Functiond66a20(void* data, std::uint32_t count)
 
 void GFxSprite::Functiond66b00(GFxRefCounted** source)
 {
-    GFxMovieClipData* block = EnsureMovieClipData(this);
+    auto ensureBlock = [this]() -> GFxMovieClipData* {
+        GFxMovieClipData* block = clipData340;
+        if (block == nullptr) {
+            GFxMovieClipData* created = static_cast<GFxMovieClipData*>(movie->allocator38->Slot0A(0x70, nullptr));
+            if (created != nullptr) {
+                block = created;
+                GFxRefCounted* ref = Functiond09c80(environment.stringContext.globalContext->source4F8, 0);
+                block->target00 = ref;
+                ++ref->refCount10;
+                block->unk08 = 0;
+                block->field50 = nullptr;
+                block->field58 = nullptr;
+                block->field60 = nullptr;
+                block->count68 = 0;
+                block->flags6C = 0;
+                goto store;
+            }
+            block = created;
+        store:
+            clipData340 = block;
+        }
+        return block;
+    };
+    GFxMovieClipData* block = ensureBlock();
     GFxRefCounted* incoming = *source;
     ++incoming->refCount10;
     GFxRefCounted* previous = block->target00;

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxSprite: EXE_RTTI
 // GFxSprite::OnGettingKeyboardFocus, GFxSprite::OnLosingKeyboardFocus: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxSprite::Functiond5d550, GFxSprite::Functiond5d6d0, GFxSprite::Functiond5de50, GFxSprite::Functiond5f910, GFxSprite::Functiond5f9b0, GFxSprite::Functiond60f20, GFxSprite::Functiond623e0, GFxSprite::Functiond62c30, GFxSprite::Functiond62e30, GFxSprite::Functiond63c50, GFxSprite::Functiond64690, GFxSprite::Functiond64780, GFxSprite::Functiond64890, GFxSprite::Functiond66180, GFxSprite::Functiond66970, GFxSprite::Functiond66a20, GFxSprite::Functiond66b00, GFxArray::Functiond656a0, GFxSprite, GFxMovieRoot, GFxSpriteDef, GFxLayerEntry, GFxFontSize, GFxAux, LogContext, GFxMovieClipData, GFxRefCounted, GFxAllocator, GFxChild, GFxAuxObj, GFxReplacementObject, GFxArray, GFxDisplayObject, GFxObjectContainer, GFxStringNode, GFxLocalRef, GFxLocalFrame, GFxQueryObject, GFxDisplayFactory, GFxFactoryResult, GFxEventState, GFxMovieClipObject, GFxSource, GASEvent, GASValue: GUESS(low)
+// GFxSprite::Functiond5d550, GFxSprite::Functiond5d6d0, GFxSprite::Functiond5de50, GFxSprite::Functiond5f910, GFxSprite::Functiond5f9b0, GFxSprite::Functiond60f20, GFxSprite::Functiond623e0, GFxSprite::Functiond62c30, GFxSprite::Functiond62e30, GFxSprite::Functiond63c50, GFxSprite::Functiond64690, GFxSprite::Functiond64780, GFxSprite::Functiond64890, GFxSprite::Functiond66180, GFxSprite::Functiond66970, GFxSprite::Functiond66a20, GFxSprite::Functiond66b00, GFxArray::Functiond656a0, GFxSprite::Functiond62d50, GFxMovieRoot, GFxSpriteDef, GFxLayerEntry, GFxFontSize, GFxAux, LogContext, GFxMovieClipData, GFxRefCounted, GFxAllocator, GFxChild, GFxAuxObj, GFxReplacementObject, GFxArray, GFxDisplayObject, GFxObjectContainer, GFxStringNode, GFxLocalRef, GFxLocalFrame, GFxQueryObject, GFxDisplayFactory, GFxFactoryResult, GFxEventState, GFxMovieClipObject, GFxSource, GASEvent, GASValue, GASObject, Functiond09c80: GUESS(low)
 // GASObjectInterface, GASEnvironment, GASStringContext, GASGlobalContext, GASString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -459,6 +459,8 @@ public:
     virtual void Slot09();
     virtual void Slot0A(void* a, void* b, void* c);
 };
+
+GFxRefCounted* Functiond09c80(GFxSource* a_source, int a_zero);
 
 class GFxSprite
 {
