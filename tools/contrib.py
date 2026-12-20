@@ -2755,6 +2755,7 @@ def cmd_claim(ctx, args):
                                 for a, b in entries[offset:offset + 500])
             gh.comment(it['number'], f'Taking over overlapping functions after 24 hours without activity. '
                        f'New claim: #{issue_number(urls[0])}.\n' + markers)
+    ctx.say('claims policy: ' + batch_claims.CLAIM_RULES)
     return OK, {**{'rva': f'0x{first:x}', 'claim': urls[0], 'claims': urls}, **extra}, f'{ctx.cli} start 0x{first:x}'
 
 
@@ -4409,7 +4410,8 @@ def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     }
     for k, v in fields.items():
         template = template.replace('{{' + k + '}}', v)
-    # An open pull request holds its functions until it is merged or closed (claims.live). The title names only
+    # An open pull request holds its functions until it is merged or closed (claims.live; the bot closes one left
+    # waiting on its author for 24 hours, claims.CLAIM_RULES). The title names only
     # the count and the class (submission_title), so the addresses go in a claim block that claims.parse_issue
     # reads; without it the PR would hold nothing and its claim issue would lapse under it.
     # It goes before the provenance section, inside the part submission_body marks as generated, so
