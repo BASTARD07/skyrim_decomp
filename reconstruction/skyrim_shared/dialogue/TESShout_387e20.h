@@ -16,13 +16,13 @@ class TESShout
 public:
     struct Variation
     {
-        TESWordOfPower* word;
-        SpellItem* spell;
-        float recoveryTime;
+        TESWordOfPower* word;  // 00
+        SpellItem* spell;      // 08
+        float recoveryTime;    // 10
     };
-    std::uint32_t Function387e20() const;
-    std::uint8_t opaquePrefix[0x60];
-    Variation variations[3];
+    std::uint32_t Function387e20() const;  // compared: 0x387e20
+    std::uint8_t opaquePrefix[0x60];       // 00
+    Variation variations[3];               // 60
 };
 static_assert(sizeof(TESShout::Variation) == 0x18, "community layout");
 static_assert(offsetof(TESShout, variations) == 0x60, "community layout");
