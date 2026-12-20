@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 35 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 49 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 476 | 441 | 92.6% | 0 | 3 | 32 | 0 | 16228 |
 | B: Shaders and materials | 500 | 343 | 68.6% | 1 | 28 | 128 | 0 | 77688 |
-| C: Batching, passes, camera, culling | 365 | 314 | 86.0% | 0 | 10 | 41 | 0 | 29720 |
+| C: Batching, passes, camera, culling | 366 | 315 | 86.1% | 2 | 8 | 41 | 0 | 29327 |
 | D: Image space, sky, water system | 808 | 745 | 92.2% | 1 | 6 | 56 | 0 | 55029 |
 | E: Shadows | 133 | 107 | 80.5% | 0 | 0 | 26 | 0 | 42578 |
-| **Total A-E** | 2282 | 1950 | 85.5% | 2 | 47 | 283 | 0 | 221243 |
-| Adjacent, not assigned | 1231 | 946 | 76.8% | 9 | 41 | 235 | 0 | 133202 |
+| **Total A-E** | 2283 | 1951 | 85.5% | 4 | 45 | 283 | 0 | 220850 |
+| Adjacent, not assigned | 1233 | 949 | 77.0% | 9 | 41 | 234 | 0 | 133150 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -258,14 +258,14 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| C1 Render passes, batch renderer, accumulators | 137 | 118 | 0 | 0 | 19 | 0 | absent from the ready queue (13) | bsshader |
-| C2 Camera, frustum, culling, occlusion and portals | 228 | 196 | 0 | 10 | 22 | 0 | absent from the ready queue (20) | gamebryo |
+| C1 Render passes, batch renderer, accumulators | 138 | 119 | 0 | 0 | 19 | 0 | absent from the ready queue (13) | bsshader |
+| C2 Camera, frustum, culling, occlusion and portals | 228 | 196 | 2 | 8 | 22 | 0 | absent from the ready queue (20) | gamebryo |
 
 <details><summary>Classes of workstream C with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BSShaderAccumulator | C1 | 48 | 43 | 0 | 0 | 5 | 0 | 145 |
+| BSShaderAccumulator | C1 | 49 | 44 | 0 | 0 | 5 | 0 | 145 |
 | BSBatchRenderer | C1 | 37 | 27 | 0 | 0 | 10 | 0 | 0 |
 | NiAlphaAccumulator | C1 | 12 | 11 | 0 | 0 | 1 | 0 | 12 |
 | BSShaderProperty::RenderPassArray | C1 | 7 | 6 | 0 | 0 | 1 | 0 | 0 |
@@ -274,10 +274,10 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 | NiCamera | C2 | 34 | 30 | 0 | 0 | 4 | 0 | 36 |
 | BSCompoundFrustum | C2 | 29 | 22 | 0 | 4 | 3 | 0 | 0 |
 | BSCullingProcess | C2 | 29 | 25 | 0 | 1 | 3 | 0 | 0 |
-| BSPortalGraph | C2 | 22 | 19 | 0 | 2 | 1 | 0 | 0 |
+| BSPortalGraph | C2 | 22 | 19 | 1 | 1 | 1 | 0 | 0 |
 | BSOcclusionPlane | C2 | 18 | 16 | 0 | 1 | 1 | 0 | 30 |
 | BSOcclusionBox | C2 | 17 | 14 | 0 | 0 | 3 | 0 | 19 |
-| BSParabolicCullingProcess | C2 | 14 | 12 | 0 | 1 | 1 | 0 | 0 |
+| BSParabolicCullingProcess | C2 | 14 | 12 | 1 | 0 | 1 | 0 | 0 |
 | BSPortalGraphEntry | C2 | 12 | 10 | 0 | 1 | 1 | 0 | 19 |
 | BSCubeMapCamera | C2 | 7 | 6 | 0 | 0 | 1 | 0 | 11 |
 | BSGeometryListCullingProcess | C2 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
@@ -369,10 +369,10 @@ Scope: listed for context, owned by the general rounds.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| X1 Particle systems and emitters | 755 | 628 | 5 | 24 | 98 | 0 | absent from the ready queue (91) | gamebryo |
+| X1 Particle systems and emitters | 755 | 629 | 5 | 24 | 97 | 0 | absent from the ready queue (90) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 19 | 0 | 8 | 22 | 0 | absent from the ready queue (22) | unmapped |
 | X3 Game cameras and camera states | 164 | 116 | 0 | 4 | 44 | 0 | absent from the ready queue (40) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 263 | 183 | 4 | 5 | 71 | 0 | absent from the ready queue (67) | skyrim_shared |
+| X4 Render-related forms, decals, effects, grass and LOD | 265 | 185 | 4 | 5 | 71 | 0 | absent from the ready queue (67) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
@@ -393,7 +393,7 @@ Scope: listed for context, owned by the general rounds.
 | NiParticles | X1 | 13 | 8 | 0 | 0 | 5 | 0 | 24 |
 | BSPSysMultiTargetEmitterCtlr | X1 | 12 | 11 | 0 | 0 | 1 | 0 | 0 |
 | NiPSysBoundUpdateModifier | X1 | 12 | 10 | 0 | 0 | 2 | 0 | 16 |
-| NiParticleMeshes | X1 | 12 | 9 | 0 | 1 | 2 | 0 | 0 |
+| NiParticleMeshes | X1 | 12 | 9 | 1 | 1 | 1 | 0 | 0 |
 | BSPSysLODModifier | X1 | 11 | 10 | 0 | 1 | 0 | 0 | 0 |
 | BSPSysScaleModifier | X1 | 11 | 9 | 0 | 0 | 2 | 0 | 0 |
 | NiPSysGravityFieldModifier | X1 | 11 | 9 | 0 | 0 | 2 | 0 | 0 |
@@ -408,7 +408,7 @@ Scope: listed for context, owned by the general rounds.
 | NiPSysSphereEmitter | X1 | 9 | 8 | 0 | 1 | 0 | 0 | 0 |
 | BSPSysArrayEmitter | X1 | 8 | 6 | 0 | 0 | 2 | 0 | 23 |
 | BSPSysRecycleBoundModifier | X1 | 8 | 5 | 0 | 1 | 2 | 0 | 0 |
-| NiPSysCollider | X1 | 8 | 2 | 1 | 3 | 2 | 0 | 0 |
+| NiPSysCollider | X1 | 8 | 3 | 0 | 3 | 2 | 0 | 0 |
 | NiPSysCylinderEmitter | X1 | 8 | 6 | 0 | 2 | 0 | 0 | 0 |
 | NiPSysFieldModifier | X1 | 8 | 7 | 0 | 0 | 1 | 0 | 0 |
 | NiPSysModifierBoolCtlr | X1 | 8 | 7 | 0 | 1 | 0 | 0 | 0 |
@@ -458,9 +458,9 @@ Scope: listed for context, owned by the general rounds.
 | BleedoutCameraState | X3 | 5 | 2 | 0 | 0 | 3 | 0 | 0 |
 | RaceSexCamera | X3 | 4 | 3 | 0 | 0 | 1 | 0 | 0 |
 | TESGrass | X4 | 32 | 31 | 0 | 0 | 1 | 0 | 22 |
-| BGSLightingTemplate | X4 | 21 | 19 | 0 | 0 | 2 | 0 | 67 |
+| BGSLightingTemplate | X4 | 22 | 20 | 0 | 0 | 2 | 0 | 67 |
 | ReferenceEffect | X4 | 19 | 16 | 0 | 0 | 3 | 0 | 0 |
-| BSTerrainEffect | X4 | 17 | 9 | 0 | 0 | 8 | 0 | 0 |
+| BSTerrainEffect | X4 | 18 | 10 | 0 | 0 | 8 | 0 | 0 |
 | ShaderReferenceEffect | X4 | 16 | 7 | 0 | 0 | 9 | 0 | 0 |
 | TESLandTexture | X4 | 15 | 10 | 0 | 0 | 5 | 0 | 0 |
 | TESEffectShader | X4 | 14 | 10 | 0 | 0 | 4 | 0 | 83 |
@@ -516,8 +516,6 @@ Scope: listed for context, owned by the general rounds.
 |---|---|---:|---|---:|
 | `0xff91e0` | BSCompoundFrustum::GetActivePlaneState | 66 | ready | 0 |
 | `0xff9230` | BSCompoundFrustum::SetActivePlaneState | 67 | ready | 0 |
-| `0xfda080` | BSPortalGraph::AddRoom | 171 | ready | 0 |
-| `0x1587150` | BSParabolicCullingProcess::GetHemisphereMask | 222 | ready | 1 |
 | `0xfdacc0` | BSPortalGraph::RemoveByPointer | 228 | ready | 0 |
 | `0xfd97a0` | BSPortalGraphEntry::HasSharedRoomVisibility | 250 | ready | 0 |
 | `0xf049c0` | BSCullingProcess::CullNodeAgainstFrustum | 273 | ready | 0 |
