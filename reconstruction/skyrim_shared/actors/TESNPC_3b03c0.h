@@ -1,0 +1,183 @@
+// Source exposure: mixed (community declarations, pinned-image observations).
+// Code origin: original; observed accesses and labelled declarations.
+// SPDX-License-Identifier: CC0-1.0
+// BGSSaveLoadGame::HasChange3b03c0: GUESS(low); placeholder name, the callee is bound by position
+// TESNPC, BGSSaveLoadGame, formFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESNPC::Function3b03c0, TESObjectREFR (the parameter's class), TESObjectREFR::Function3b03c0Check, vslot*, unk*, flags340, gSaveLoadGame3223e18: GUESS(low) STANDIN
+#pragma once
+#include <cstddef>
+#include <cstdint>
+class TESObjectREFR {
+public:
+    virtual void vslot0();
+    virtual void vslot1();
+    virtual void vslot2();
+    virtual void vslot3();
+    virtual void vslot4();
+    virtual void vslot5();
+    virtual void vslot6();
+    virtual void vslot7();
+    virtual void vslot8();
+    virtual void vslot9();
+    virtual void vslot10();
+    virtual void vslot11();
+    virtual void vslot12();
+    virtual void vslot13();
+    virtual void vslot14();
+    virtual void vslot15();
+    virtual void vslot16();
+    virtual void vslot17();
+    virtual void vslot18();
+    virtual void vslot19();
+    virtual void vslot20();
+    virtual void vslot21();
+    virtual void vslot22();
+    virtual void vslot23();
+    virtual void vslot24();
+    virtual void vslot25();
+    virtual void vslot26();
+    virtual void vslot27();
+    virtual void vslot28();
+    virtual void vslot29();
+    virtual void vslot30();
+    virtual void vslot31();
+    virtual void vslot32();
+    virtual void vslot33();
+    virtual void vslot34();
+    virtual void vslot35();
+    virtual void vslot36();
+    virtual void vslot37();
+    virtual void vslot38();
+    virtual void vslot39();
+    virtual void vslot40();
+    virtual void vslot41();
+    virtual void vslot42();
+    virtual void vslot43();
+    virtual void vslot44();
+    virtual void vslot45();
+    virtual void vslot46();
+    virtual void vslot47();
+    virtual void vslot48();
+    virtual void vslot49();
+    virtual void vslot50();
+    virtual void vslot51();
+    virtual void vslot52();
+    virtual void vslot53();
+    virtual void vslot54();
+    virtual void vslot55();
+    virtual void vslot56();
+    virtual void vslot57();
+    virtual void vslot58();
+    virtual void vslot59();
+    virtual void vslot60();
+    virtual void vslot61();
+    virtual void vslot62();
+    virtual void vslot63();
+    virtual void vslot64();
+    virtual void vslot65();
+    virtual void vslot66();
+    virtual void vslot67();
+    virtual void vslot68();
+    virtual void vslot69();
+    virtual void vslot70();
+    virtual void vslot71();
+    virtual void vslot72();
+    virtual void vslot73();
+    virtual void vslot74();
+    virtual void vslot75();
+    virtual void vslot76();
+    virtual void vslot77();
+    virtual void vslot78();
+    virtual void vslot79();
+    virtual void vslot80();
+    virtual void vslot81();
+    virtual void vslot82();
+    virtual void vslot83();
+    virtual void vslot84();
+    virtual void vslot85();
+    virtual void vslot86();
+    virtual void vslot87();
+    virtual void vslot88();
+    virtual void vslot89();
+    virtual void vslot90();
+    virtual void vslot91();
+    virtual void vslot92();
+    virtual void vslot93();
+    virtual void vslot94();
+    virtual void vslot95();
+    virtual void vslot96();
+    virtual void vslot97();
+    virtual void vslot98();
+    virtual void vslot99();
+    virtual void vslot100();
+    virtual void vslot101();
+    virtual void vslot102();
+    virtual void vslot103();
+    virtual void vslot104();
+    virtual void vslot105();
+    virtual void vslot106();
+    virtual void vslot107();
+    virtual void vslot108();
+    virtual void vslot109();
+    virtual void vslot110();
+    virtual void vslot111();
+    virtual void vslot112();
+    virtual void vslot113();
+    virtual void vslot114();
+    virtual void vslot115();
+    virtual void vslot116();
+    virtual void vslot117();
+    virtual void vslot118();
+    virtual void vslot119();
+    virtual void vslot120();
+    virtual void vslot121();
+    virtual void vslot122();
+    virtual void vslot123();
+    virtual void vslot124();
+    virtual void vslot125();
+    virtual void vslot126();
+    virtual void vslot127();
+    virtual void vslot128();
+    virtual void vslot129();
+    virtual void vslot130();
+    virtual void vslot131();
+    virtual void vslot132();
+    virtual void vslot133();
+    virtual void vslot134();
+    virtual void vslot135();
+    virtual void vslot136();
+    virtual void vslot137();
+    virtual void vslot138();
+    virtual void vslot139();
+    virtual void vslot140();
+    virtual void vslot141();
+    virtual void vslot142();
+    virtual void vslot143();
+    virtual void vslot144();
+    virtual void vslot145();
+    virtual void vslot146();
+    virtual void vslot147();
+    virtual void vslot148();
+    virtual void vslot149();
+    virtual void vslot150();
+    virtual void vslot151();
+    virtual void vslot152();
+    virtual bool Function3b03c0Check(bool a_flag);
+
+    std::uint8_t unk08[0x8];
+    std::uint32_t formFlags;
+};
+class BGSSaveLoadGame {
+public:
+    bool HasChange3b03c0(TESObjectREFR* a_form, std::uint32_t a_changeFlags);
+
+    std::uint8_t unk000[0x340];
+    std::uint32_t flags340;
+};
+extern BGSSaveLoadGame* gSaveLoadGame3223e18;
+class TESNPC {
+public:
+    bool Function3b03c0(TESObjectREFR* a_ref);
+};
+static_assert(offsetof(TESObjectREFR, formFlags) == 0x10, "form flags offset");
+static_assert(offsetof(BGSSaveLoadGame, flags340) == 0x340, "save-load flag word offset");

@@ -1,0 +1,43 @@
+// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Code origin: original reconstruction from the pinned image listing
+// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSLightingShader, BSLightingShader::Function15475d0: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// unknown94, ShaderThing1C0, ShaderHolder33D40A0, g_shaderPtr20CFDB0, g_shaderPtr20CFDB8: GUESS(low); placeholder fields and globals for measured offsets
+// g_shaderDirtyFlags20CFC04, g_shaderHolder33D40A0, unk10, unk11, unk1C0, Function1579240: GUESS(low); names invented for the measured globals and trailing call
+#pragma once
+
+#include <cstdint>
+#include <cstddef>
+#include "generated/crashlogger_pdb/types/BSShader.h"
+
+struct ShaderThing1C0
+{
+    std::uint8_t unk00[0x10];
+    std::uint8_t unk10;
+    std::uint8_t unk11;
+};
+
+struct ShaderHolder33D40A0
+{
+    std::uint8_t unk00[0x1C0];
+    ShaderThing1C0* unk1C0;
+};
+
+extern std::uint32_t g_shaderDirtyFlags20CFC04;
+extern void* g_shaderPtr20CFDB0;
+extern void* g_shaderPtr20CFDB8;
+extern ShaderHolder33D40A0* g_shaderHolder33D40A0;
+
+class BSLightingShader : public BSShader
+{
+public:
+    void Function15475d0();  // compared: 0x15475d0
+    void Function1579240();
+
+    std::uint8_t unk90[4];       // 90
+    std::uint32_t unknown94;     // 94
+    std::uint8_t unk98[0x60];    // 98
+};
+static_assert(sizeof(BSLightingShader) == 0xF8, "BSLightingShader size");
