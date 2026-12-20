@@ -721,6 +721,12 @@ def decompile(ctx, rva, dest, *, required=True):
         text = source.read_text(encoding='utf-8') if source.is_file() else ''
     if result.returncode or not text.startswith('// ' + WARNING) \
             or not text.rstrip().endswith('// END PRIVATE DECOMPILER HINT'):
+        # The hint is optional for a pack: a function Ghidra cannot export (for example one this
+        # project's analysis cannot disassemble) must not stop the pack or `start`.
+        if not required:
+            ctx.say(f'decompiler: no hint for 0x{rva:x} (inspect private {export / "headless.log"}); '
+                    f'the pack is complete without it')
+            return None
         raise c.Stop(c.FAILED, 'local decompilation failed; inspect private headless.log',
                      f'{ctx.cli} decomp 0x{rva:x}')
     dest.mkdir(parents=True, exist_ok=True)

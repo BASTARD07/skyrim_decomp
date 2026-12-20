@@ -438,6 +438,17 @@ class DecompilerTests(unittest.TestCase):
             with self.assertRaises(contrib.Stop):
                 d.decompile(self.ctx, 0x1234, self.root)
 
+    def test_failed_export_is_optional_for_a_pack_and_fatal_for_decomp(self):
+        d.write_json(self.project / 'state.json', dict(state='ready'))
+        dest = self.ctx.private / 'packs/synthetic-build/0x1234'
+        # The headless run exits 0 but writes no decomp.c (the function was not found or created).
+        self.ctx.runner = lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0)
+        with patch.object(d, 'identity', return_value=('synthetic.exe', self.project)):
+            self.assertIsNone(d.decompile(self.ctx, 0x1234, dest, required=False))
+            self.assertFalse((dest / 'decomp.c').exists())
+            with self.assertRaisesRegex(contrib.Stop, 'local decompilation failed'):
+                d.decompile(self.ctx, 0x1234, dest)
+
     def test_write_pack_adds_optional_hint_beside_existing_listing(self):
         exe = self.root / 'synthetic.exe'
         exe.write_bytes(b'synthetic')
