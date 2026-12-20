@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obje7570.h"
 
-extern const char g_arg1_e7570 = 0;
-char g_arg2_e7570 = 0;
-Objef2640 Obje7570::g_unk331f190(const_cast<char*>(&g_arg1_e7570), &g_arg2_e7570);
+static char g_arg1_e7570 = 0;
+static char g_arg2_e7570 = 0;
+Objef2640 Obje7570::g_unk331f190(&g_arg1_e7570, &g_arg2_e7570);

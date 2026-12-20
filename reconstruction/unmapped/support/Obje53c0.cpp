@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obje53c0.h"
 
-extern const char g_arg1_e53c0 = 0;
-char g_arg2_e53c0 = 0;
-Objef2640 Obje53c0::g_unk331d8a0(const_cast<char*>(&g_arg1_e53c0), &g_arg2_e53c0);
+static char g_arg1_e53c0 = 0;
+static char g_arg2_e53c0 = 0;
+Objef2640 Obje53c0::g_unk331d8a0(&g_arg1_e53c0, &g_arg2_e53c0);

@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obje8150.h"
 
-extern const char g_arg1_e8150 = 0;
-char g_arg2_e8150 = 0;
-Objef2640 Obje8150::g_unk332de20(const_cast<char*>(&g_arg1_e8150), &g_arg2_e8150);
+static char g_arg1_e8150 = 0;
+static char g_arg2_e8150 = 0;
+Objef2640 Obje8150::g_unk332de20(&g_arg1_e8150, &g_arg2_e8150);

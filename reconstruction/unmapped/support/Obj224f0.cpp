@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obj224f0.h"
 
-extern const char g_arg1_224f0 = 0;
-char g_arg2_224f0 = 0;
-Objef2640 Obj224f0::g_unk31e0ab8(const_cast<char*>(&g_arg1_224f0), &g_arg2_224f0);
+static char g_arg1_224f0 = 0;
+static char g_arg2_224f0 = 0;
+Objef2640 Obj224f0::g_unk31e0ab8(&g_arg1_224f0, &g_arg2_224f0);

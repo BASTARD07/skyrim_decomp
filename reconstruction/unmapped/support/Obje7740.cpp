@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obje7740.h"
 
-extern const char g_arg1_e7740 = 0;
-char g_arg2_e7740 = 0;
-Objef2640 Obje7740::g_unk331f278(const_cast<char*>(&g_arg1_e7740), &g_arg2_e7740);
+static char g_arg1_e7740 = 0;
+static char g_arg2_e7740 = 0;
+Objef2640 Obje7740::g_unk331f278(&g_arg1_e7740, &g_arg2_e7740);

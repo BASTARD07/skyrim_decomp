@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obj87650.h"
 
-extern const char g_arg1_87650 = 0;
-char g_arg2_87650 = 0;
-Objef2640 Obj87650::g_unk31ecc20(const_cast<char*>(&g_arg1_87650), &g_arg2_87650);
+static char g_arg1_87650 = 0;
+static char g_arg2_87650 = 0;
+Objef2640 Obj87650::g_unk31ecc20(&g_arg1_87650, &g_arg2_87650);

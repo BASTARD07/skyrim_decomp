@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obj92ae0.h"
 
-extern const char g_arg1_92ae0 = 0;
-char g_arg2_92ae0 = 0;
-Objef2640 Obj92ae0::g_unk3211930(const_cast<char*>(&g_arg1_92ae0), &g_arg2_92ae0);
+static char g_arg1_92ae0 = 0;
+static char g_arg2_92ae0 = 0;
+Objef2640 Obj92ae0::g_unk3211930(&g_arg1_92ae0, &g_arg2_92ae0);

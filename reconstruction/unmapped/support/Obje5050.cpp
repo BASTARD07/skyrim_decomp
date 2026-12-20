@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obje5050.h"
 
-extern const char g_arg1_e5050 = 0;
-char g_arg2_e5050 = 0;
-Objef2640 Obje5050::g_unk331c670(const_cast<char*>(&g_arg1_e5050), &g_arg2_e5050);
+static char g_arg1_e5050 = 0;
+static char g_arg2_e5050 = 0;
+Objef2640 Obje5050::g_unk331c670(&g_arg1_e5050, &g_arg2_e5050);

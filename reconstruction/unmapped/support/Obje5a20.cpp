@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obje5a20.h"
 
-extern const char g_arg1_e5a20 = 0;
-char g_arg2_e5a20 = 0;
-Objef2640 Obje5a20::g_unk331dd78(const_cast<char*>(&g_arg1_e5a20), &g_arg2_e5a20);
+static char g_arg1_e5a20 = 0;
+static char g_arg2_e5a20 = 0;
+Objef2640 Obje5a20::g_unk331dd78(&g_arg1_e5a20, &g_arg2_e5a20);

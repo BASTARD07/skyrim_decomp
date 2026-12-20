@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obje64e0.h"
 
-extern const char g_arg1_e64e0 = 0;
-char g_arg2_e64e0 = 0;
-Objef2640 Obje64e0::g_unk331ef00(const_cast<char*>(&g_arg1_e64e0), &g_arg2_e64e0);
+static char g_arg1_e64e0 = 0;
+static char g_arg2_e64e0 = 0;
+Objef2640 Obje64e0::g_unk331ef00(&g_arg1_e64e0, &g_arg2_e64e0);

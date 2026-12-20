@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obj92d30.h"
 
-extern const char g_arg1_92d30 = 0;
-char g_arg2_92d30 = 0;
-Objef2640 Obj92d30::g_unk3211990(const_cast<char*>(&g_arg1_92d30), &g_arg2_92d30);
+static char g_arg1_92d30 = 0;
+static char g_arg2_92d30 = 0;
+Objef2640 Obj92d30::g_unk3211990(&g_arg1_92d30, &g_arg2_92d30);

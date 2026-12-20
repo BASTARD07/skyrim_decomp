@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obje5800.h"
 
-extern const char g_arg1_e5800 = 0;
-char g_arg2_e5800 = 0;
-Objef2640 Obje5800::g_unk331db98(const_cast<char*>(&g_arg1_e5800), &g_arg2_e5800);
+static char g_arg1_e5800 = 0;
+static char g_arg2_e5800 = 0;
+Objef2640 Obje5800::g_unk331db98(&g_arg1_e5800, &g_arg2_e5800);

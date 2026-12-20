@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "Obj22530.h"
 
-extern const char g_arg1_22530 = 0;
-char g_arg2_22530 = 0;
-Objef2640 Obj22530::g_unk31e0ad8(const_cast<char*>(&g_arg1_22530), &g_arg2_22530);
+static char g_arg1_22530 = 0;
+static char g_arg2_22530 = 0;
+Objef2640 Obj22530::g_unk31e0ad8(&g_arg1_22530, &g_arg2_22530);
