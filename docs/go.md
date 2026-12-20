@@ -135,8 +135,11 @@ what you ship, so the rest goes back to the pool:
 claim is what stops someone else spending those hours on the same function. So the rule is:
 
 - Every function in a PR must be covered by an open claim issue **you opened before the PR**, and the PR
-  description must link it with a `Claim: #<issue>` line. `submit` adds the line and refuses to open
-  a PR when a function has no claim of yours.
+  description must link it with a `Claim: #<issue>` line. `submit` adds the line. It refuses to open
+  a PR when it cannot reach GitHub to look the claim up (without `gh auth login` the anonymous API quota
+  can run out; sign in, then submit again; never open the PR by hand without the line), when a function
+  has no claim of yours, and when your `tools/` is not the one on upstream `main` (an older copy may not
+  write the line at all). To update: `git fetch origin main && git merge origin/main`.
 - Single-function PRs (including the first-function walkthrough) only need the claim to be opened before
   the PR — there is no waiting period. Multi-function PRs (2+ functions, or a hand-opened PR with no
   generated claim block) require the claim to be **at least 15 minutes old** when the PR is opened.

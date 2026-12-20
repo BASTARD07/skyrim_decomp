@@ -13,6 +13,8 @@ from urllib.parse import parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import contrib  # noqa: E402
 
+STALE_TOOLS = contrib.stale_tools  # setUp patches it out; the tools/ tests put the real one back
+
 
 class SubmitGuardTests(unittest.TestCase):
     def setUp(self):
@@ -23,6 +25,8 @@ class SubmitGuardTests(unittest.TestCase):
         self.tree = 'new'
         self.committed_tree = 'new'
         self.committed = None
+        self.upstream_tools = 'old'  # the fake git answers rev-parse HEAD:tools with 'old': tools are current
+        self.tools_edited = False
         self.pr = {'number': 42, 'state': 'open', 'user': {'login': 'me'}, 'title': 'old',
                    'body': contrib.submission_body('| `0x1` | old |'),
                    'head': {'ref': self.branch, 'repo': {'full_name': 'me/fork'}, 'sha': 'old'},
@@ -52,6 +56,7 @@ class SubmitGuardTests(unittest.TestCase):
         self.enterContext(patch('contrib_validation.project_reconfirmation', return_value=[]))
         self.gate = self.enterContext(patch('contrib.intake_problems', return_value=[]))
         self.tasks = self.enterContext(patch('contrib.submit_task_blockers', side_effect=self.summary))
+        self.stale = self.enterContext(patch('contrib.stale_tools', return_value=''))
 
     @staticmethod
     def old_claims():
@@ -63,6 +68,8 @@ class SubmitGuardTests(unittest.TestCase):
     def api(self, path):
         if path == 'user':
             return {'login': 'Me'}
+        if path == f'repos/{contrib.UPSTREAM}/git/trees/main':
+            return {'tree': [{'path': 'tools', 'type': 'tree', 'sha': self.upstream_tools}]}
         route, query = path.split('?')
         self.assertEqual(route, f'repos/{contrib.UPSTREAM}/pulls')
         self.assertEqual(parse_qs(query)['head'], ['me:' + self.branch])
@@ -93,6 +100,8 @@ class SubmitGuardTests(unittest.TestCase):
                 return subprocess.CompletedProcess(cmd, 0, rows, '')
             if cmd[1:3] == ['rev-parse', '--verify'] and cmd[-1] == 'missing':
                 return subprocess.CompletedProcess(cmd, 1, '', '')
+        if cmd[1:] == ['diff', '--quiet', 'HEAD', '--', 'tools']:
+            return subprocess.CompletedProcess(cmd, int(self.tools_edited), '', '')
         if cmd[1:] == ['rev-parse', 'old^{tree}']:
             return subprocess.CompletedProcess(cmd, 0, 'old' if self.committed else self.committed_tree, '')
         if cmd[1:3] == ['rev-parse', '--short=12']:
@@ -316,6 +325,82 @@ class SubmitGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(contrib.Stop, 'could not verify'):
             self.submit('toy-1')
         self.assertFalse(self.writes())
+
+    def test_offline_claim_lookup_blocks_instead_of_dropping_the_claim_line(self):
+        # Before, this lookup only warned, and the PR body was written without its `Claim: #<issue>` line.
+        self.gh.open_items.side_effect = contrib.Offline('unavailable')
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+        self.assertFalse(self.writes())
+
+    def test_tools_behind_upstream_main_block_submit(self):
+        # PR #3230 came from a clone older than the `Claim:` line (#3213); its submit could not write it.
+        self.stale.side_effect = STALE_TOOLS
+        self.upstream_tools = 'newer'
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+        self.assertFalse(self.writes())
+        self.assertIn('git merge upstream/main', '\n'.join(self.ctx.log))
+
+    def test_local_tool_edits_block_submit(self):
+        self.stale.side_effect = STALE_TOOLS
+        self.tools_edited = True
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+        self.assertIn('git restore --staged --worktree tools', '\n'.join(self.ctx.log))
+
+    def test_current_tools_add_no_blocker(self):
+        self.stale.side_effect = STALE_TOOLS
+        code, data, _ = self.submit('--dry-run', 'toy-1')
+        self.assertEqual(code, contrib.OK)
+        self.assertFalse(data['blockers'])
+
+    def test_stale_tools_offline_reports_tools_freshness_not_claim_lookup(self):
+        self.stale.side_effect = contrib.Offline('network down')
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+        log = '\n'.join(self.ctx.log)
+        self.assertIn('tools/ freshness not checked', log)
+        self.assertNotIn('GitHub claims not checked', log)
+        self.assertFalse(self.writes())
+
+    def test_offline_claim_lookup_deduplicates_gh_auth_login_hint(self):
+        self.gh.open_items.side_effect = contrib.Offline('run gh auth login first')
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+        log = '\n'.join(self.ctx.log)
+        self.assertEqual(log.count('gh auth login'), 1)
+
+    def test_stale_tools_remote_missing_or_local_empty_fails_closed(self):
+        self.stale.side_effect = STALE_TOOLS
+        self.upstream_tools = None
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+        self.ctx.log.clear()
+        self.upstream_tools = 'same'
+        self.local_tools = ''
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+
+    def test_offline_claim_lookup_with_dry_run_blocks_without_writing(self):
+        self.gh.open_items.side_effect = contrib.Offline('unavailable')
+        code, data, _ = self.submit('--dry-run', 'toy-1')
+        self.assertEqual(code, contrib.FAILED)
+        self.assertTrue(any('GitHub claims not checked' in b for b in data['blockers']))
+        self.assertFalse(self.writes())
+
+    def test_offline_claim_lookup_warns_when_all_functions_are_already_matched(self):
+        (self.repo / 'builds').mkdir(parents=True, exist_ok=True)
+        (self.repo / 'builds/target.json').write_text(json.dumps({'build_id': 'toy'}))
+        (self.repo / 'data').mkdir(parents=True, exist_ok=True)
+        (self.repo / 'data/progress.json').write_text(json.dumps({
+            'functions': [{'build_id': 'toy', 'status': 'matched', 'rva': 0x1}],
+        }))
+        self.gh.open_items.side_effect = contrib.Offline('unavailable')
+        code, data, _ = self.submit('--dry-run', 'toy-1')
+        self.assertEqual(code, contrib.OK)
+        self.assertFalse(data['blockers'])
+        self.assertTrue(any('GitHub claims not checked' in w for w in data['warnings']))
 
     def test_update_failure_does_not_open_another_pr(self):
         self.failure = True

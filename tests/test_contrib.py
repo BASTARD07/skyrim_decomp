@@ -1161,6 +1161,8 @@ class SubmitTests(Base):
 
     def setUp(self):
         super().setUp()
+        # The temporary repository has no tools/ to compare with upstream main; test_submit_guard covers stale_tools.
+        self.enterContext(unittest.mock.patch('contrib.stale_tools', return_value=''))
         self.repo = self.tmp / 'repo'
         for rel in ('builds/target.json', contrib.DEFAULT_RECIPE, 'findings/fifth-batch-selection.md',
                     '.github/PULL_REQUEST_TEMPLATE/function.md'):

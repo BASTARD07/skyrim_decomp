@@ -1148,7 +1148,7 @@ class GitHub:
                                                 timeout=20).returncode == 0
                 self._gh = exe if ok else False
                 if not ok:
-                    self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; browser/manual submission remains available.')
+                    self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; without it the claim checks use the small anonymous quota.')
         return self._gh or None
 
     def api(self, path):
@@ -4376,8 +4376,9 @@ def submit_preflight(ctx, push, internal=False):
             actions.append('git config user.' + field + ' <your-' + field + '>')
     authenticated = bool(ctx.github().gh())
     if not authenticated:
-        actions.append('gh auth login (recommended for claims, API quota and automatic PR creation); '
-                       'or configure Git push credentials and use the browser PR link')
+        actions.append('gh auth login (recommended for claims, API quota and automatic PR creation). Without it, '
+                       'submit reads the claim list anonymously and refuses if that quota runs out; the PR itself '
+                       'can still be opened from the browser PR link after a Git push')
     return dict(fork_remote=None if internal else push, fork_owner=None if internal else owner,
                 head_repo=head_repo,
                 push_remote=push, internal=internal, authenticated=authenticated, git_push_auth='not-checked',
@@ -4523,6 +4524,30 @@ def submit_branch(ctx, allow_default=False):
     return ref.removeprefix('refs/heads/')
 
 
+def stale_tools(ctx, up=None):
+    """A blocker when this clone's tools/ is not upstream main's, else ''. Raises Offline.
+
+    PR #3230 was opened from a clone 12 commits behind main, from before submit wrote the `Claim:` line
+    (#3213), so its PR had no line and the bot held it. One API call compares the committed tools/ tree,
+    and local edits under tools/ count as a difference too.
+    """
+    gh = ctx.github()
+    remote = next((e.get('sha') for e in gh.api(f'repos/{gh.repo}/git/trees/main').get('tree') or []
+                   if e.get('path') == 'tools' and e.get('type') == 'tree'), None)
+    local = git(ctx, 'rev-parse', '--verify', '--quiet', 'HEAD:tools', check=False)
+    edited = ctx.run(['git', 'diff', '--quiet', 'HEAD', '--', 'tools'], cwd=ctx.repo,
+                     capture_output=True).returncode == 1
+    if remote and local == remote and not edited:
+        return ''
+    if edited and remote and local == remote:
+        return ('tools/ has local edits, so this submit may miss rules the PR bot applies. '
+                'Revert or stash them, then run submit again: git restore --staged --worktree tools')
+    update = (f'git fetch {up} main && git merge {up}/main'
+              if up else f'git remote add upstream https://github.com/{gh.repo}.git && git fetch upstream main && git merge upstream/main')
+    return (f'tools/ differs from {gh.repo} main' + (' (local edits under tools/)' if edited else '')
+            + f', so this submit may miss rules the PR bot applies. Update, then run submit again: {update}')
+
+
 def cmd_submit(ctx, args):
     branch = submit_branch(ctx, getattr(args, 'internal_allow_default_branch', False))
     if getattr(args, 'notes_only', False):
@@ -4566,6 +4591,27 @@ def cmd_submit(ctx, args):
     for item in reconfirmation:
         warnings.append(f'{item["file"]}:1: {item["rva"]}: {item["status"]}')
     claim_numbers = set()
+    if not internal:
+        try:
+            stale = stale_tools(ctx, up=up)
+            if stale:
+                blockers.append(stale)
+        except Offline as exc:
+            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            blockers.append(f'tools/ freshness not checked: {exc}; restore GitHub access{hint} and run submit again')
+    unmatched_fns = []
+    if not internal:
+        fns = [f for _d, t_ in picked for f in t_['functions']]
+        matched_rvas = set()
+        try:
+            target_build = json.loads((ctx.repo / 'builds/target.json').read_text())['build_id']
+            progress = json.loads((ctx.repo / 'data/progress.json').read_text())
+            matched_rvas = {fn['rva'] for fn in progress.get('functions') or ()
+                            if fn.get('build_id') == target_build and fn.get('status') == 'matched'
+                            and isinstance(fn.get('rva'), int)}
+        except (OSError, ValueError, KeyError):
+            matched_rvas = set()
+        unmatched_fns = [f for f in fns if parse_rva(f['rva']) not in matched_rvas]
     try:
         open_items = ctx.github().open_items(refresh=True)
         me = ctx.github().user()
@@ -4581,17 +4627,6 @@ def cmd_submit(ctx, args):
         # Single-function submits only need the claim to exist first; multi-function submits need it
         # at least CLAIM_MIN_AGE old so a claim and batch PR cannot be opened together.
         if not internal:
-            fns = [f for _d, t_ in picked for f in t_['functions']]
-            matched_rvas = set()
-            try:
-                target_build = json.loads((ctx.repo / 'builds/target.json').read_text())['build_id']
-                progress = json.loads((ctx.repo / 'data/progress.json').read_text())
-                matched_rvas = {fn['rva'] for fn in progress.get('functions') or ()
-                                if fn.get('build_id') == target_build and fn.get('status') == 'matched'
-                                and isinstance(fn.get('rva'), int)}
-            except (OSError, ValueError, KeyError):
-                matched_rvas = set()
-            unmatched_fns = [f for f in fns if parse_rva(f['rva']) not in matched_rvas]
             need_age = batch_claims.effective_min_age(len({parse_rva(fn['rva']) for fn in unmatched_fns}))
             need_min = int(need_age.total_seconds() // 60)
             me_key = (me or '').casefold()
@@ -4615,7 +4650,14 @@ def cmd_submit(ctx, args):
                 else:
                     claim_numbers.update(i['number'] for i in prior)
     except Offline as exc:
-        warnings.append(f'GitHub claims not checked: {exc}; the PR bot still requires a prior claim')
+        if internal or not unmatched_fns:
+            warnings.append(f'GitHub claims not checked: {exc}')
+        else:
+            # Without the lookup the body would carry no `Claim: #<issue>` line, and the bot holds such a PR
+            # unreviewed. Refuse rather than open it.
+            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            blockers.append(f'GitHub claims not checked: {exc}. The PR needs a `Claim: #<issue>` line, which '
+                            f'cannot be written without that check; restore GitHub access{hint} and run submit again')
     body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin,
                    claim_numbers=sorted(claim_numbers))
     title = submission_title(summary['functions'], getattr(args, 'title', None))
