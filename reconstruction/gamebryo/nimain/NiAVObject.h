@@ -68,11 +68,17 @@ class bhkCollisionObject;
 class NiNode;
 class NiExtraData;
 class NiTimeController;
-class NiUpdateData;
 class NiCullingProcess;
 class TESObjectREFR;
 class NiAVObject;
 class PerformOpFunc;
+
+// NiUpdateData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); merged from NiNode.h (#2266)
+class NiUpdateData {
+public:
+	float         time;   // 00
+	std::uint32_t flags;  // 04
+};
 
 enum class COL_LAYER : std::uint32_t {};
 
@@ -193,7 +199,7 @@ class NiAVObject : public NiObjectNET {
 public:
 	bool RegisterStreamables(NiStream& a_stream) override;  // 1A
 
-	virtual void UpdateControllers();                                   // 25
+	virtual void UpdateControllers(NiUpdateData& a_data);               // 25
 	virtual void PerformOp(PerformOpFunc& a_func);                      // 26
 	virtual void AttachProperty();                                      // 27
 	virtual void SetMaterialNeedsUpdate();                              // 28
@@ -261,11 +267,17 @@ public:
     // Parent update dispatch. The pinned callers supply only the receiver.
     virtual void Unk_1E8();  // 3D
 
+    bool Functionfde7a0();
+    void QueryFlag(bool* value);
+    void Functionee2310(PerformOpFunc& a_func);
+    void UpdateControllers(NiUpdateData& a_data) override;  // 25
+
     std::uint64_t unk110;        // 110
     NiAVObject**  children;      // 118
     std::uint16_t unk120;        // 120
     std::uint16_t childrenSize;  // 122
 };
+static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 
 void ApplyCollisionLayer(NiAVObject* a_object, const COL_LAYER& a_layer);
 struct CollisionLayerAndGroup {

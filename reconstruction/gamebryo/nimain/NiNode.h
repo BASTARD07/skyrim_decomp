@@ -18,53 +18,9 @@
 // i, count, child: GUESS(low); loop index, hoisted child count and loop-local child pointer
 #pragma once
 
-#include "NiObject.h"
+#include "NiAVObject.h"
 
 #include <cstdint>
-
-class NiNode;
-class NiAVObject;
-class NiTimeController;
-struct NiUpdateData;
-class NiExtraData;
-class NiCollisionObject;
-class TESObjectREFR;
-
-// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); three floats
-struct NiPoint3
-{
-	float x, y, z;
-};
-
-// NiMatrix3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); three rows of three floats
-struct NiMatrix3
-{
-	float entry[3][3];
-};
-
-// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sizeof 0x34 as in the image
-struct NiTransform
-{
-	NiMatrix3 rotate;     // 00
-	NiPoint3  translate;  // 24
-	float     scale;      // 30
-};
-static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
-
-// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); center and radius
-struct NiBound
-{
-	NiPoint3 center;  // 00
-	float    radius;  // 0C
-};
-static_assert(sizeof(NiBound) == 0x10, "NiBound size");
-
-// NiUpdateData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the flag word the compared code tests
-struct NiUpdateData
-{
-	float         time;   // 00
-	std::uint32_t flags;  // 04
-};
 
 // NiTimeController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot placeholders so Update lands on slot 27
 class NiTimeController
@@ -137,45 +93,3 @@ public:
 	std::uint16_t _growthSize;  // 16
 };
 static_assert(sizeof(NiTObjectArray<void*>) == 0x18, "NiTObjectArray size");
-
-// NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members up to sizeof 0x110
-class NiAVObject : public NiObject
-{
-public:
-	virtual void UpdateControllers(NiUpdateData& a_data);  // 25
-	virtual void PerformOp(PerformOpFunc& a_func);  // 26
-
-	void*              name;                    // 10
-	NiTimeController*  controllers;             // 18
-	NiExtraData**      extra;                   // 20
-	std::uint16_t      extraDataSize;           // 28
-	std::uint16_t      maxExtraData;            // 2A
-	std::uint32_t      unk2C;                   // 2C
-	NiNode*            parent;                  // 30
-	std::uint32_t      parentIndex;             // 38
-	std::uint32_t      unk3C;                   // 3C
-	NiCollisionObject* collisionObject;         // 40
-	NiTransform        local;                   // 48
-	NiTransform        world;                   // 7C
-	NiTransform        previousWorld;           // B0
-	NiBound            worldBound;              // E4
-	std::uint32_t      flags;                   // F4
-	TESObjectREFR*     userData;                // F8
-	float              fadeAmount;              // 100
-	std::uint32_t      lastUpdatedFrameCounter; // 104
-	std::uint32_t      unk108;                  // 108
-	std::uint32_t      unk10C;                  // 10C
-};
-static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
-
-class NiNode : public NiAVObject
-{
-public:
-	bool Functionfde7a0();
-	void QueryFlag(bool* value);
-	void Functionee2310(PerformOpFunc& a_func);
-	void UpdateControllers(NiUpdateData& a_data) override;  // 25
-
-	NiTObjectArray<NiAVObject*> children;  // 110
-};
-static_assert(sizeof(NiNode) == 0x128, "NiNode size");

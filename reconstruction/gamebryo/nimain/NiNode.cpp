@@ -9,7 +9,7 @@
 // PerformOpFunc, operator(), PerformOp, children, _data, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function4182a0, UpdateFirst, UpdateSecond, Function152a290, Function14e7f80, Functionfde7a0, UpdateFloat, QueryFlag, UpdateNode, Function6e9a50, GetPackageThatIsRunning, GetSpecialPackage, GetRunningOverride, Function639890, ConvertPosition, CountPosition: GUESS(low)
 // 0xee2420 NiNode::UpdateControllers
-// CI hash: 0xee2420 ?UpdateControllers@NiNode@@UEAAXAEAUNiUpdateData@@@Z
+// CI hash: 0xee2420 ?UpdateControllers@NiNode@@UEAAXAEAVNiUpdateData@@@Z
 // 0xee2310 NiNode::Functionee2310
 // 0xfde7a0 NiNode::Functionfde7a0
 // 0xfd8fa0 BSTempNodeManager::~BSTempNodeManager
@@ -65,9 +65,9 @@ bool NodeInFrustum(NiAVObject* a_object, NiCamera* a_camera)
 void NiNode::Functionee2310(PerformOpFunc& a_func)
 {
 	if (a_func(this)) {
-		const std::uint16_t count = children._size;
+		const std::uint16_t count = childrenSize;
 		for (std::uint16_t i = 0; i < count; ++i) {
-			NiAVObject* child = children._data[i];
+			NiAVObject* child = children[i];
 			if (child) {
 				child->PerformOp(a_func);
 			}
@@ -82,9 +82,9 @@ void NiNode::UpdateControllers(NiUpdateData& a_data)
 			controller->Update(a_data);
 		}
 	}
-	const std::uint16_t count = children._size;
+	const std::uint16_t count = childrenSize;
 	for (std::uint16_t i = 0; i < count; ++i) {
-		NiAVObject* child = children._data[i];
+		NiAVObject* child = children[i];
 		if (child) {
 			child->UpdateControllers(a_data);
 		}
