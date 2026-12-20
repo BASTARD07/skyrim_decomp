@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, TESObjectREFR, TESForm, TESNPC, AIProcess, NiAVObject: EXE_RTTI
 // Actor::ResetInventory, TESObjectREFR::ResetInventory, TESObjectREFR::Get3D2, TESObjectREFR::data, OBJ_REFR::objectReference, TESForm::formType, Actor::currentProcess, AIProcess::processLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MiddleHighProcessData, flags24, TestBit, sub_14067E3B0, Function17fcd0, Function6eb430, Function2e3c90, Function672b90, Function7220d0, Function3c4440, Slot00 to Slot6F: GUESS(low)
+// MiddleHighProcessData, flags24, TestBit_678950, sub_14067E3B0, Function17fcd0, Function6eb430, Function2e3c90, Function672b90, Function7220d0, Function3c4440, Slot00 to Slot6F: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -13,7 +13,7 @@ class NiAVObject;
 class Actor;
 
 // Tests whether the specified bit index is set in a flag word.
-inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+inline bool TestBit_678950(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }

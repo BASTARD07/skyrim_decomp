@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x867a90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "default optimizing recipe and fast floating-point recipe",
+        "flipped outer gravity threshold branch so the straight-line path sits at the tail",
+        "pre-initialized the default quarter-turn angle before the discriminant check versus assigning it in an else arm",
+        "factored gravity override check into an inline helper and tested a bitfield layout",
+        "reordered root subtraction/addition, ternary minimum, standard minimum, and inline helper forms for the launch angle",
+        "varied standard math and C math headers plus inlining, security cookie, language standard, and SSA optimizer flags"
+      ],
+      "still_differs": "two floating-point temporary assignments stay swapped across the body, the quarter-turn constant is hoisted before the discriminant branch instead of remaining inside the fallback arm, and the final two-root minimum keeps the opposite operand order",
+      "suspected_cause": "fast floating-point scheduling and floating-point temporary assignment diverge from the original build inside the single-body discriminant branch",
+      "best_similarity": 62.24,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-carbon-high",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

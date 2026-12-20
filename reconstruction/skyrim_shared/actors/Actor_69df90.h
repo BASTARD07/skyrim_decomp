@@ -5,7 +5,7 @@
 // Actor::RemoveFromFaction, TESNPC::crimeFaction, ExtraFactionChanges::crimeFaction, Actor::currentProcess, AIProcess::cachedValues, CachedValues::flags, TESObjectREFR::extraList, TESObjectREFR::data, OBJ_REFR::objectReference, TESForm::AddChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetFactionChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ExtraFactionChanges::RemoveFaction: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESActorBaseData::actorBaseFlags, TESActorBaseData::AddFaction, ExtraDataList::AddFactionChanges, Actor::UpdateFactionsA, Actor::UpdateFactionsB, CachedValues, actorBaseData, TestBit, Slot00 to Slot09: GUESS(low)
+// TESActorBaseData::actorBaseFlags, TESActorBaseData::AddFaction, ExtraDataList::AddFactionChanges, Actor::UpdateFactionsA, Actor::UpdateFactionsB, CachedValues, actorBaseData, TestBit_69df90, Slot00 to Slot09: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,7 +14,7 @@
 class TESFaction;
 
 // Tests whether the specified bit index is set in a flag word.
-inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+inline bool TestBit_69df90(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
@@ -96,7 +96,7 @@ public:
 
     void UpdateFactionsA(bool a_flag);               // callee at 0x69cf00
     void UpdateFactionsB();                          // callee at 0x6acc90
-    void RemoveFromFaction(TESFaction* a_faction);   // compared: 0x69df90
+    void RemoveFromFaction(TESFaction* a_faction);   // compared: 0x69df90 (CrashLogger PDB lists 0 params; takes TESFaction* per calling convention)
 
     std::uint8_t  unk08[56];     // 08
     OBJ_REFR      data;            // 40

@@ -9,7 +9,7 @@
 void Actor::RemoveFromFaction(TESFaction* a_faction)
 {
     TESNPC* npc = data.objectReference;
-    if (TestBit(npc->actorBaseData.actorBaseFlags, 5))
+    if (TestBit_69df90(npc->actorBaseData.actorBaseFlags, 5))
     {
         npc->actorBaseData.AddFaction(a_faction, -1);
         if (npc->crimeFaction == a_faction)

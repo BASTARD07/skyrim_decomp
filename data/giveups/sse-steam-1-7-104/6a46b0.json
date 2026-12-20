@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6a46b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Constructing the action data with default-object action and querying the fly-land pathing request via an intrusive smart pointer",
+        "Using a two-argument distance helper on the embedded pathing goal subobject matched exact size (394 bytes) and all 17 relocations",
+        "Capturing the smart-pointer value in a local before the atomic decrement in the destructor",
+        "Templated cast helper for checking the request runtime type and returning the derived pointer",
+        "Nulling the stored pointer inside the destructor after releasing the reference count",
+        "Declaring the smart pointer before constructing the action data object",
+        "Binding a base-class pointer local before casting to the derived request type"
+      ],
+      "still_differs": "Exact size (394 bytes), exact instruction count, and all 17 relocations match; 17 non-relocation bytes differ because the compiler swaps the shadow home-space slot order for the smart pointer and one saved register, and chooses a different scratch register on reload",
+      "suspected_cause": "Stack home-space slot assignment and scratch-register allocation tie-break for the spilled smart pointer next to the large action data local object",
+      "best_similarity": 56.09,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-carbon-high",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

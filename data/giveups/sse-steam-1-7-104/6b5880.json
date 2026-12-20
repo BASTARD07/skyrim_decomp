@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6b5880",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "nested two-dimensional loops in both the default speed initializer and both copy sites",
+        "multiple-inheritance self-pointer local matching the subobject adjustment before default initialization",
+        "inner speeds block struct with aligned tail layout to match the fallback base offset",
+        "signed, unsigned, and pointer-sized loop counters across initializer and copy helpers",
+        "member and free copy helpers, reversed parameter orders, and separate lookup branches",
+        "compiler flag variations including architecture tuning, fast-float, and optimizer options"
+      ],
+      "still_differs": "All ninety-three instructions share the exact target structure with the counted initializer loop and both counted copy loops, but two callee-saved register roles remain swapped and the fallback copy loop picks a different temporary and addressing register order (two bytes shorter).",
+      "suspected_cause": "Register allocator tie-breaking between two callee-saved roles and the scratch addressing choice inside the second counted copy loop.",
+      "best_similarity": 61.13,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-carbon-high",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

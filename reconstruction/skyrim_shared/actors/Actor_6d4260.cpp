@@ -17,7 +17,6 @@ bool Actor_6d4260::RemoveShout(TESShout_6d4260* a_shout)
         TESForm_6d4260* currentShout = (selectedPower && selectedPower->formType == 0x77) ? selectedPower : nullptr;
         if (currentShout == reinterpret_cast<TESForm_6d4260*>(a_shout))
         {
-            TESForm_6d4260* const nextPower = nullptr;
             if (selectedPower)
             {
                 BSPointerHandle<TESObjectREFR_6d4260> handle;
@@ -25,7 +24,6 @@ bool Actor_6d4260::RemoveShout(TESShout_6d4260* a_shout)
                 std::uint32_t formID = selectedPower->formID;
                 ScriptEventSourceHolder_6d4260::Function1da8f0()->Function6c2af0(&ref, formID, 0, 0, false);
             }
-
             if (selectedPower)
             {
                 switch (selectedPower->formType)
@@ -40,14 +38,7 @@ bool Actor_6d4260::RemoveShout(TESShout_6d4260* a_shout)
                     break;
                 }
             }
-            selectedPower = nextPower;
-            if (nextPower)
-            {
-                BSPointerHandle<TESObjectREFR_6d4260> handle;
-                RefPtr17ed00_6d4260 ref(*Function2f60c0(&handle));
-                std::uint32_t formID = nextPower->formID;
-                ScriptEventSourceHolder_6d4260::Function1da8f0()->Function6c2af0(&ref, formID, 0, 0, true);
-            }
+            selectedPower = nullptr;
         }
 
         if (unk160)

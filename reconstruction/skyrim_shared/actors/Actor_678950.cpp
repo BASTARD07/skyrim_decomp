@@ -34,7 +34,7 @@ void Actor::ResetInventory(bool a_leveledOnly)
         bool equipFlag = true;
         TESNPC* npc = base->formType == 0x2B ? static_cast<TESNPC*>(base) : nullptr;
         MiddleHighProcessData* mid = currentProcess->Function7220d0();
-        if (mid && TestBit(mid->flags24, 21))
+        if (mid && TestBit_678950(mid->flags24, 21))
         {
             equipFlag = false;
         }

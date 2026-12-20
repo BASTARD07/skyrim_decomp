@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // ActorValueOwner::GetActorValue: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor_6c4cb0, ActorValueInfo_6c4cb0, ActorValueList_6c4cb0, CachedValues_6c4cb0, AIProcess_6c4cb0, Modifiers_6c4cb0, ActorValueStorage_6c4cb0, ScopedCtx_147420, g_actorValueList, g_tlsMemCtx, TestBit, Slot00, Slot01, Slot02, GetBaseActorValue, GetModifiers, GetTotal, GetCachedActorValue, SetCachedActorValue, actorValues, flags, cachedValues, currentProcess, avStorage, healthModifiers, magickaModifiers, staminaModifiers, voicePointsModifiers, prev: GUESS(low) STANDIN
+// Actor_6c4cb0, ActorValueInfo_6c4cb0, ActorValueList_6c4cb0, CachedValues_6c4cb0, AIProcess_6c4cb0, Modifiers_6c4cb0, ActorValueStorage_6c4cb0, ScopedCtx_147420, g_actorValueList, g_tlsMemCtx, TestBit_6c4cb0, Slot00, Slot01, Slot02, GetBaseActorValue, GetModifiers, GetTotal, GetCachedActorValue, SetCachedActorValue, actorValues, flags, cachedValues, currentProcess, avStorage, healthModifiers, magickaModifiers, staminaModifiers, voicePointsModifiers, prev: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -29,7 +29,7 @@ struct ScopedCtx_147420
 };
 
 // Tests whether the specified bit index is set in a flag word.
-inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+inline bool TestBit_6c4cb0(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }

@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB name; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa01ab0 Actor_a01ab0::RemoveFromAllFactions
 // Adapted bodies: none
 #include "Actor_a01ab0.h"
@@ -13,7 +13,7 @@ void Actor_a01ab0::RemoveFromAllFactions(IVirtualMachine_a01ab0*, std::uint32_t,
     if (npc && TestBit_a01ab0(npc->flags38, 5u)) {
         TESNPC_a01ab0* base = a_self->baseObject;
         SmallFactionArray_a01ab0 factions;
-        CollectFactions_a01ab0(&factions, &base->factions70);
+        CollectFactions_a01ab0(&factions, &base->factions);
         for (TESFaction_a01ab0** it = factions.begin(); factions.end() != it; ++it) {
             npc->actorBaseData.AddFaction(*it, -1);
         }

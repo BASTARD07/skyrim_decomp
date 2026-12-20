@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (community declarations; CrashLogger PDB name; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::RemoveFromAllFactions, RemoveFromAllFactions: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor_a01ab0, IVirtualMachine_a01ab0, TESFaction_a01ab0, TESActorBaseData_a01ab0, TESNPC_a01ab0, ExtraFactionChanges_a01ab0, ExtraDataList_a01ab0, ArraySize_a01ab0, SmallFactionArray_a01ab0, TestBit_a01ab0, CollectFactions_a01ab0, AddChange, GetActorBase, InvalidateCache, AddFaction, ClearFactions, GetFactionChanges, AddFactionChanges, Deallocate, data, begin, end, size, capacityAndFlags, heapData, inlineData, count, actorBaseData, flags38, factions70, baseObject, extraList, unk00, unk08, unk3C, unk48, Slot00 to Slot09: GUESS(low) STANDIN
+// TESActorBaseData::factions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
+// Actor_a01ab0, IVirtualMachine_a01ab0, TESFaction_a01ab0, TESActorBaseData_a01ab0, TESNPC_a01ab0, FACTION_RANK_a01ab0, FactionArray_a01ab0, ExtraFactionChanges_a01ab0, ExtraDataList_a01ab0, ArraySize_a01ab0, SmallFactionArray_a01ab0, TestBit_a01ab0, CollectFactions_a01ab0, AddChange, GetActorBase, InvalidateCache, AddFaction, ClearFactions, GetFactionChanges, AddFactionChanges, Deallocate, data, begin, end, size, capacityAndFlags, heapData, inlineData, count, actorBaseData, flags38, factions, faction, rank, capacity, baseObject, extraList, unk00, unk08, unk0C, unk14, unk3C, unk48, Slot00 to Slot09: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -78,6 +79,22 @@ public:
     void AddFaction(TESFaction_a01ab0* a_faction, std::int8_t a_rank);
 };
 
+struct FACTION_RANK_a01ab0
+{
+    TESFaction_a01ab0* faction;  // 00
+    std::int8_t rank;            // 08
+};
+
+struct FactionArray_a01ab0
+{
+    FACTION_RANK_a01ab0* data;  // 00
+    std::uint32_t capacity;     // 08
+    std::uint32_t unk0C;        // 0C
+    std::uint32_t size;         // 10
+    std::uint32_t unk14;        // 14
+};
+static_assert(sizeof(FactionArray_a01ab0) == 24, "FactionArray_a01ab0 size mismatch");
+
 class TESNPC_a01ab0
 {
 public:
@@ -86,11 +103,11 @@ public:
     std::uint8_t unk31[7];                // 31
     std::uint32_t flags38;                   // 38
     std::uint8_t unk3C[52];                // 3C
-    std::uint8_t factions70[16];           // 70
+    FactionArray_a01ab0 factions;          // 70
 };
 static_assert(offsetof(TESNPC_a01ab0, actorBaseData) == 0x30, "actorBaseData offset mismatch");
 static_assert(offsetof(TESNPC_a01ab0, flags38) == 0x38, "flags38 offset mismatch");
-static_assert(offsetof(TESNPC_a01ab0, factions70) == 0x70, "factions70 offset mismatch");
+static_assert(offsetof(TESNPC_a01ab0, factions) == 0x70, "factions offset mismatch");
 
 class ExtraFactionChanges_a01ab0
 {
@@ -134,4 +151,4 @@ public:
 static_assert(offsetof(Actor_a01ab0, baseObject) == 0x40, "baseObject offset mismatch");
 static_assert(offsetof(Actor_a01ab0, extraList) == 0x70, "extraList offset mismatch");
 
-void CollectFactions_a01ab0(SmallFactionArray_a01ab0* a_out, void* a_factions);
+void CollectFactions_a01ab0(SmallFactionArray_a01ab0* a_out, FactionArray_a01ab0* a_factions);

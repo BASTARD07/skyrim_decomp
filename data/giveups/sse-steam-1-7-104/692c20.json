@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x692c20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Per-component zero-point initialization with override race fallback and look-at then head bone lookup matched exact size (365 bytes) and all 13 relocations",
+        "Struct assignment and component-wise assignment for the found bone translation",
+        "Reversed operand order in scalar additions for the fallback position sum",
+        "Inline helper returning a reference for component-wise point addition",
+        "Inline helper returning a new point by value for point addition",
+        "Fast floating-point recipe versus precise floating-point recipe",
+        "Swapping horizontal and vertical addition statement order",
+        "Binding height and position reference locals before the fallback addition"
+      ],
+      "still_differs": "All 365 bytes match through the bone lookup branch and height scaling; 20 bytes differ inside the fallback point addition due to one commutative operand order choice on the first coordinate",
+      "suspected_cause": "Compiler operand canonicalization or scheduling tie-break on the fallback scalar floating-point addition between the local result and the actor position",
+      "best_similarity": 74.52,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-carbon-high",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
