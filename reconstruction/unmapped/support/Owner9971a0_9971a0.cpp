@@ -10,7 +10,7 @@
 Owner9971a0::~Owner9971a0()
 {
     Object9971a0* held = object;
-    // other threads may hold references to the same object
+    // guess: the count is shared between threads, so it changes in one step
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }

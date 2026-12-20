@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0x32ff30 (unmapped/support/Obj32ff30): source copied, names replaced by placeholders.
-// Obj332090, Obj332090::Function332090, a_arg1, a_arg2, a_arg3, DataC332090, DataC332090::unk00: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Obj332090, Obj332090::Function332090, a_arg1, a_arg2, a_arg3, DataC332090, DataC332090::unk00: GUESS(low) STANDIN; the owner class and the fields are not identified, only what the function does with them is known
 #pragma once
 #include <cstdint>
 

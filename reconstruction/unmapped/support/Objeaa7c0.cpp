@@ -6,7 +6,7 @@
 // CI hash: 0xeaa7c0 ?Functioneaa7c0@Objeaa7c0@@QEBA_KXZ
 #include "Objeaa7c0.h"
 
-// guess: a pointer that keeps flags in its two low bits; the result is the address 0xC bytes past the one it holds.
+// guess: the field holds an address with flags in its two low bits; the result is 0xC bytes past that address.
 std::uint64_t Objeaa7c0::Functioneaa7c0() const
 {
     return (unk10 & 0xFFFFFFFFFFFFFFFC) + 0xC;
