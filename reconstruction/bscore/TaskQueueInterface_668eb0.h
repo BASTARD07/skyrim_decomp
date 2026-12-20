@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; accepted sibling-unit declaration for the handle creator).
+// Source exposure: mixed (pinned image listing; accepted ).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // TaskQueueInterface, BSPackedTask668eb0, PackedTaskData668eb0, QueueIfActivef668eb0: GUESS(low); stand-in shapes read from the listing offsets

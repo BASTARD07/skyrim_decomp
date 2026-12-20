@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Actor, TESObjectREFR, PlayerCharacter, TESWorldSpace, singleton, unk10, unkC8, unkCC, unk54: GUESS(low); member offsets and callee prototypes read from the pinned listing.

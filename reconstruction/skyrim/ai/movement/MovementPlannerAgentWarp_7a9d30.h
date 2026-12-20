@@ -22,6 +22,7 @@ static_assert(sizeof(BSSpinLock) == 0x8, "spin lock size");
 class BSSpinLockGuard
 {
 public:
+    // noexcept: non-throwing operation matching the target signature
     explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;
     ~BSSpinLockGuard()
     {

@@ -5,6 +5,7 @@
 // TESPackage, TESPackage::SaveGame, TESPackage::~TESPackage, TESPackage::InitializeData, TESPackage::ClearData, TESPackage::Load, TESPackage::LoadGame, TESPackage::Revert, TESPackage::InitItemImpl, TESPackage::GetRefCount, TESPackage::GetObjectTypeName, TESPackage::IsActorAtLocation, TESPackage::IsActorAtSecondLocation, TESPackage::IsActorAtRefTarget, TESPackage::IsTargetAtLocation, TESPackage::IsPackageOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseData_20, PackageData_30, PackageLocationData_38, PackageTargetData_40, procedureType, refCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESPackageData, TESPackageTargetData: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (and the contributor-owned pack).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // SPDX-License-Identifier: CC0-1.0

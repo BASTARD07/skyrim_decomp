@@ -5,6 +5,7 @@
 // ExtraActivateRef, ExtraActivateRef::Function182fb0, BSSimpleList, item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); stand-ins reduced to what the body uses
 // REF_ACTIVATE_DATA, handle: GUESS(low)
 // GetHandle2f60c0: GUESS(low)
+// TESObjectREFR: GUESS(low)
 #pragma once
 
 #include <cstdint>

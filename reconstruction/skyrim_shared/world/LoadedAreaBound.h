@@ -1,8 +1,9 @@
-// Source exposure: mixed (and the contributor-owned pack).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names from the CrashLogger PDB where labelled.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // SPDX-License-Identifier: CC0-1.0
 // RefCounted, LoadedAreaBound: GUESS(low)
+// BSTScatterTable, NiPointer: GUESS(low)
 #pragma once
 
 #include <cstdint>

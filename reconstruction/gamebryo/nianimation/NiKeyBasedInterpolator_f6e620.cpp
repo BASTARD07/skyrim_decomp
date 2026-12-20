@@ -14,6 +14,7 @@ std::int32_t NiKeyBasedInterpolator::Functionf6e620(std::uint16_t a_ch) const
         if (arr) {
             total = 0x58;
             const std::uint8_t* bytePtr = arr + 0x2C;
+            // RULE-EXCEPTION: R4, member offset layout is only partially modelled in this stand-in
             const std::int32_t* intPtr = reinterpret_cast<const std::int32_t*>(arr + 0x14);
             std::uint64_t remaining = 3;
             do {

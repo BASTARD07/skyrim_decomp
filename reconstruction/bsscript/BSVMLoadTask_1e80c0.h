@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSVMLoadTask: CRASHLOGGER_PDB(59818@2026.10.24); the PDB names this routine with an address suffix, the name below is invented
 // LoadHolder1e80c0, HolderBase1e80c0, Unk1e80c0, MemStorage1e80c0, StorageBase1e80c0, LoadTaskQueue1e80c0, LoadTaskGlobals1e80c0, Nested1e80c0, Enqueue, held, refCount, swapBytes, unk0d, unk0e, buffer, unk18, unk19, size, position, data, flag, data18, nested20, size28, unk2c, arg30, g_loadTaskGlobals1e80c0: GUESS(low); local stand-ins read from the listing, the vtable addresses are in the listing
+// BSMemStorage: GUESS(low)
 #pragma once
 
 #include <cstddef>

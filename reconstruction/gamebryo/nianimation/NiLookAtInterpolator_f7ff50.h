@@ -6,6 +6,7 @@
 // NiLookAtInterpolator, m_pkLookAt, m_kLookAtName, m_kTransformValue, m_aspInterpolators: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSFixedString, NiInterpolator, NiStream, NiObject, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::LoadFixedString, NiStream::Functionee5310, NiQuatTransform, NiQuatTransform::LoadBinary, NiInterpolator::LoadBinary, m_uFlags, _refCount, IncRefCount, DecRefCount, DeleteThis, input, position, read: GUESS(low); the called slots and member offsets are read from the listing
+// NiBinaryStream: GUESS(low)
 #pragma once
 
 #include <cstddef>

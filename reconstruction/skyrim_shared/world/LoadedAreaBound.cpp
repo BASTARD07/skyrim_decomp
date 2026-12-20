@@ -1,7 +1,6 @@
 // Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
-// SPDX-License-Identifier: CC0-1.0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x400d80 LoadedAreaBound::Clear

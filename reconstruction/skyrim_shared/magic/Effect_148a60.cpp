@@ -9,6 +9,7 @@ float Effect::GetCost(Actor* a_caster) const
 {
 	float result = cost;
 	if (a_caster) {
+		// RULE-EXCEPTION: R4, member offset layout is only partially modelled in this stand-in
 		const std::uint32_t actorValue = *reinterpret_cast<const std::uint32_t*>(baseEffect + 0x78);
 		const std::uint32_t adjusted = actorValue - 6;
 		if (adjusted <= 0x11) {

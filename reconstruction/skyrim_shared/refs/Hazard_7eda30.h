@@ -4,6 +4,7 @@
 // Base form: shared header declarations/TESForm.h for TESForm.
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObjectStandin, BSHandleRefObjectStandin, BSTEventSinkStandin, IAnimationGraphManagerHolderStandin, NiPointerStandin, NiLightStandin, UnkA0Member: GUESS(low); local stand-in views placed at the offsets the listing reads
+// TESObjectREFR: GUESS(low)
 #pragma once
 
 #include <cstdint>

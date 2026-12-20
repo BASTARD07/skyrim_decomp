@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1eb370 TESObjectLIGH::sub_140199900
 // Adapted bodies: none
+// BSFixedString: GUESS(low)
 #include "TESObjectLIGH_1eb370.h"
 
 // __RTDynamicCast: GUESS(low); runtime cast helper taking the object, a zero offset, the source and target type descriptors and a zero flag
@@ -31,6 +32,7 @@ bool TESObjectLIGH::sub_140199900()
         if (!result) {
             return false;
         }
+    // RULE-EXCEPTION: R4, member offset layout is only partially modelled in this stand-in
     }
     return reinterpret_cast<BSFixedString*>(result + 8)->HasValue();
 }

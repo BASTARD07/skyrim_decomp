@@ -6,6 +6,7 @@
 // ActiveEffect::Revert, ActorProcess::Function728540: OBSERVED; callee identities from the listing annotations
 // target, currentProcess, inventoryEventSink, unk00, unk58, unkA8: OBSERVED; offsets taken from the listing
 // Actor::GetCurrentProcess: GUESS(low); inline accessor over the observed field
+// BSTEventSink: GUESS(low)
 #pragma once
 
 #include <cstddef>

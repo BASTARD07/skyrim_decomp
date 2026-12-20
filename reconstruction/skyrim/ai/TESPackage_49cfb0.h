@@ -4,6 +4,7 @@
 // Unk6A05C0, Unk69FF10, s_unkGlobal: GUESS(low); the class and member names come from the task
 // symbol map, the shapes from the listing.
 // vtable, formFlags, formType, first, second, flag, value: GUESS(low); offsets read from the listing.
+// TESPackageVTable: GUESS(low)
 #pragma once
 
 #include <cstddef>

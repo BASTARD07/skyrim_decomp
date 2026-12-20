@@ -6,6 +6,7 @@
 // TESObject, TESBoundObject, MagicItem, SkillUsageData, Actor, TESWaterForm, NiAVObject, BGSVoiceType, BSString, BGSKeyword, Data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpellItem::sub_1406BC050: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown20, unknown30, unknown90: GUESS(low)
+// TESDescription: GUESS(low)
 #pragma once
 
 #include <cstdint>

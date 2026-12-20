@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; accepted sibling-unit declaration for the handle creator).
+// Source exposure: mixed (pinned image listing; accepted ).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // 0x668eb0 TaskQueueInterface::Function668eb0

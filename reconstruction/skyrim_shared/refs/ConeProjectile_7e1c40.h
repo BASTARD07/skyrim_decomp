@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // ConeProjectile, WriteToSaveGame_140735780, unk00, unk1E0, unk1E4, unk1E8, unk1EC, unk1F0, unk1FC, BaseSaveGame: GUESS(low)

@@ -7,6 +7,7 @@
 // NotifySaveLoad, g_unk219e588: GUESS(low)
 // formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadGame, gBGSSaveLoadGame, IsBusy, flags340, unk80, unk88, unk1E0, unk1E8, form1F0: GUESS(low); the manager view and the offsets are read from the listing
+// BSHandleRefObject, NiRefObject, TESObjectREFR: GUESS(low)
 #pragma once
 
 #include <cstddef>

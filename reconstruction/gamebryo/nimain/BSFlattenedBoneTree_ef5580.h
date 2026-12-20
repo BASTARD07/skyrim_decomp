@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the owner class is a stand-in
 // SPDX-License-Identifier: CC0-1.0
 // BSFlattenedBoneTree, BSFlattenedBoneTree::OwnerEf5580: GUESS(low) STANDIN

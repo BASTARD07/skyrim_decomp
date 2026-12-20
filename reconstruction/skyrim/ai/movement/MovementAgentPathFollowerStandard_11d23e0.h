@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // MovementAgentPathFollowerStandard, MovementPath, state, path, unk100: GUESS(low); sub_1410BFC60 is the task's decompiler-form name

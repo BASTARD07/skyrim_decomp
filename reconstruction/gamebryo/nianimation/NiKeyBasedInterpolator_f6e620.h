@@ -1,4 +1,4 @@
-// Source exposure: mixed (and the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // NiKeyBasedInterpolator, NiKeyBasedInterpolator::Functionf6e620: GUESS(low); name from the skeleton declaration

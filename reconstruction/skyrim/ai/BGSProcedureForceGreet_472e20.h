@@ -4,6 +4,7 @@
 // 0x472e20 BGSProcedureForceGreet::Function472e20
 // Adapted bodies: none
 // BGSProcedureForceGreet::Function472e20, BGSProcedureForceGreet::InitExecState, BGSProcedureForceGreet::Unk_01, BGSProcedureForceGreet::Unk_02, BGSProcedureForceGreet::Unk_03, BGSProcedureForceGreet::Unk_04, BGSProcedureForceGreet::Unk_05, BGSProcedureForceGreet::Unk_06, BGSProcedureForceGreet::Unk_07, BGSProcedureForceGreet::Unk_08, Context, Context::inner, Context::holder, Context::Inner, Context::Inner::actor, Holder, Holder::handle, Holder::Function463150, ActorView, ActorView::currentProcess, HandleEntry, g_handleTable: GUESS(low)
+// BSHandleRefObject: GUESS(low)
 #pragma once
 
 #include <cstddef>

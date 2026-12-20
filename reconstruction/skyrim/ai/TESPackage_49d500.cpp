@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x49d500 TESPackage::SaveGame
 // Adapted bodies: none
+// TESDataHandler: GUESS(low)
 #include "TESPackage_49d500.h"
 
 class TESDataHandler

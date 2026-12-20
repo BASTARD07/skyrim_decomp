@@ -6,6 +6,7 @@
 // NavMeshInfoMap, BSNavmeshInfoMap, PrecomputedNavmeshInfoPathMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown28: GUESS(low); offsets read from the pinned image listing; ckNavMeshInfoMap layout fields
+// TESForm: GUESS(low)
 #pragma once
 
 #include <cstdint>

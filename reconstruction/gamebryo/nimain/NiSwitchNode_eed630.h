@@ -1,8 +1,7 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; declarations derived from the skeleton and the community headers named in the labels
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MIT AND GPL-3.0-or-later (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSwitchNode, NiSwitchNode::ctor, NiSwitchNode::~NiSwitchNode, NiSwitchNode::GetRTTI, NiSwitchNode::AsSwitchNode, NiSwitchNode::CreateClone, NiSwitchNode::LoadBinary, NiSwitchNode::LinkObject, NiSwitchNode::RegisterStreamables, NiSwitchNode::SaveBinary, NiSwitchNode::IsEqual, NiSwitchNode::UpdateControllers, NiSwitchNode::UpdateDownwardPass, NiSwitchNode::UpdateSelectedDownwardPass, NiSwitchNode::UpdateRigidDownwardPass, NiSwitchNode::UpdateWorldBound, NiSwitchNode::OnVisible, NiSwitchNode::AttachChild, NiSwitchNode::DetachChild1, NiSwitchNode::DetachChild2, NiSwitchNode::DetachChildAt1, NiSwitchNode::DetachChildAt2, NiSwitchNode::SetAt1, NiSwitchNode::SetAt2: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // NiSwitchNode::ctor: CRASHLOGGER_PDB(59818@2026.10.24)

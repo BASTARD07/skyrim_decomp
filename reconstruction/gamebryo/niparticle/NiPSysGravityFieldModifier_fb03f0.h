@@ -6,6 +6,7 @@
 // NiObject, NiCloningProcess, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // CopyMembers, SetDirection, direction, unitDirection: GUESS(low)
+// NiPSysFieldModifier, NiPoint3: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -6,6 +6,7 @@
 // TESObjectLIGH::sub_140199900: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSEquipSlot, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown30: GUESS(low)
+// TESFullName, TESIcon, TESModelTextureSwap, TESValueForm, TESWeightForm: GUESS(low)
 #pragma once
 
 #include <cstdint>

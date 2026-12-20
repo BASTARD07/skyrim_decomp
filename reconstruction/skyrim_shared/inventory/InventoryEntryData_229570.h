@@ -4,6 +4,7 @@
 // InventoryEntryData::GetTemper: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESBoundObject, formType, object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function229570, Function41e980, a_2, a_3, a_4, a_5: GUESS(low)
+// TESForm: GUESS(low)
 #pragma once
 
 #include <cstddef>

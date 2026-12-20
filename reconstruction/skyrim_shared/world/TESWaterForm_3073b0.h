@@ -7,6 +7,7 @@
 // g_memoryManager3073b0, g_memoryInitState3073b0: GUESS(low)
 // CreatedObject3073b0::waterForm, CreatedObject3073b0::flags, TESWaterForm::placeableLODWater: CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: none
+// TESObjectACTI: GUESS(low)
 #pragma once
 
 #include <cstddef>

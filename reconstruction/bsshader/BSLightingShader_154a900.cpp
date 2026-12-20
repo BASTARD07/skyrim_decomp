@@ -1,11 +1,11 @@
 // Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the shadow state follows the merged BSBatchRenderer units
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
-// SPDX-License-Identifier: CC0-1.0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x154a900 BSLightingShader::Function154a900
 // Adapted bodies: none
+// BSLightingShader: GUESS(low)
 #include "BSLightingShader_154a900.h"
 
 // arg: GUESS(low); the byte at offset 0x1C selects the first update

@@ -4,6 +4,7 @@
 // NiStringsExtraData, NiStringsExtraData::Functioneeec80, NiStringsExtraData::~NiStringsExtraData, NiStringsExtraData::GetRTTI, NiStringsExtraData::CreateClone, NiStringsExtraData::LoadBinary, NiStringsExtraData::LinkObject, NiStringsExtraData::RegisterStreamables, NiStringsExtraData::SaveBinary, NiStringsExtraData::IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRTTI, NiObject, NiCloningProcess, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // field18, field20, NiFreeStorage, NiMalloc: GUESS(low)
+// NiExtraData: GUESS(low)
 #pragma once
 
 #include <cstdint>

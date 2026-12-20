@@ -1,8 +1,9 @@
-// Source exposure: mixed (and the contributor-owned pack).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the shadow state follows the merged BSBatchRenderer units
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // SPDX-License-Identifier: CC0-1.0
 // RendererShadowState154a900, g_shadowState20cfc00: GUESS(low)
+// BSLightingShader: GUESS(low)
 #pragma once
 
 #include <cstdint>

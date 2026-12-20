@@ -1,9 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiStringsExtraData, NiStringsExtraData::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiStringsExtraData, : CRASHLOGGER_PDB(59818@2026.10.24)
 // NiExtraData, NiExtraData::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream, NiStream, NiObject, NiRefObject, streamPos, readFn, writeFn, outputStream, inputStream, refCount, name, size, strings, WriteString: GUESS(low)
+// NiStringsExtraData::SaveBinary: GUESS(low)
 #pragma once
 
 #include <cstddef>

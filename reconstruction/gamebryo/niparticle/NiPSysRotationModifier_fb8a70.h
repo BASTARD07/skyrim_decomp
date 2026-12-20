@@ -4,6 +4,7 @@
 // NiPSysRotationModifier: GUESS(low)
 // NiPSysRotationModifier::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
 // initialRotationSpeed, initialRotationSpeedVariance, initialRotationAngle, initialRotationAngleVariance: GUESS(low)
+// NiPSysModifier: GUESS(low)
 #pragma once
 
 #include <cstddef>
