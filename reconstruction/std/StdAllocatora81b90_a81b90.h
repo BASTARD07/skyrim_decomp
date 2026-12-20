@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; explicit instantiation of a standard template over a stand-in element type.
-// StdAllocatora81b90, Elementa81b90, unk00: GUESS(low) STANDIN; an element of the size that the code counts in
+// StdAllocatora81b90, Elementa81b90, unk00: GUESS(low) STANDIN; an element of the size that the code multiplies the count by
 #pragma once
 
 #include <cstdint>

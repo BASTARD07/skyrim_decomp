@@ -18,22 +18,21 @@ ordinary function that runs the owner's destructor in place, and the compiler co
 as a second copy of the destructor, it has the right code but the wrong unwind information. 0x14aca40 is its twin: the
 same code as 0x14ac6d0, the twin of 0x14ab970.
 
-This is also the family note for the 219 functions of this pull request, in 191 units. They fall into 44 groups of equal
-code, 32 of them with four members. One member of each group was written by hand, or drafted and then checked against the
+This is also the family note for the 202 functions of this pull request, in 174 units. They fall into 40 groups of equal
+code, 27 of them with four members. One member of each group was written by hand, or drafted and then checked against the
 rules. The other members are copies of it with their own class names, and with their own tables, called functions, members
 or sizes where those differ. Each unit's origin line says which of these were replaced. Some of the families:
 
 - 16 collectors of the queries on Havok's bounding-box trees, in one unit: the template `hkAabbTreeQueryUtils` with its
   four instances (two kinds of box, 16-bit or 32-bit indices), named after the type information. The collector that keeps
   every hit has an array with room for 128 hits in place. Its destructor gives the memory back only if the array grew.
-- Functions that hand an argument on by value: the caller makes the copy and the function called destroys it. The request
-  of 0x1468790 and the shared pointer of 0x131e770 are passed on this way, so their copy constructors are called there.
+- Functions that hand an argument on by value: the caller makes the copy and the function called destroys it. The shared
+  pointer of 0x131e770 is passed on this way, so its copy constructor is called there.
 - Destructors whose members clean up after themselves, where the body is empty, and the deleting forms beside them.
 - Eight constructors of the function objects that make Scaleform script objects. Each adds its class's static functions
   from a table that ends with a null name.
 - A second base that passes a fixed value to a slot of the first base, and four slots of one table that write two numbers,
   cut to 16 bits, to the pair they are given.
-- A check of the console log: the level of a log channel is read from a table of levels, one per channel.
 
 ## Spellings tried that did not help
 
