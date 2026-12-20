@@ -77,4 +77,4 @@ public:
     bool Function760e90(BSTSmartPointer<BSAnimationGraphManager>& a_out);
 };
 
-// The 0x38 bytes before the PlayerCharacter subobject are the host prefix passed as the manager owner.
+// The constructor owner pointer is the address 0x38 bytes before this subobject.

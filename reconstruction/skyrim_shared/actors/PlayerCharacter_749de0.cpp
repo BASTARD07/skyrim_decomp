@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "PlayerCharacter_749de0.h"
 
-// True when the actor passes the state checks, has no running procedure package and follows the tracked target.
+// Returns true when the actor state checks pass and the procedure handle matches the expected value.
 bool PlayerCharacter::Function749de0(Character* a_actor)
 {
     bool result = false;

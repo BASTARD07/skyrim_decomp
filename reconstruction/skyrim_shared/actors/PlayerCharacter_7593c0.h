@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CRC32Calculator, SizeOf64, crimeGoldMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::Function7593c0, CrimeGold7593c0, CrimeGoldEntry7593c0, CrimeGoldTable7593c0: GUESS(low)
+// PlayerCharacter::Function7593c0, TESFaction, CrimeGold7593c0, CrimeGoldEntry7593c0, CrimeGoldTable7593c0: GUESS(low)
 // unk00, unk04, unk08, unk0C, creditor, gold, next, unknown00, unknown08, capacity, freeCount, freeIndex, sentinel, unknown20, entries: GUESS(low)
 #pragma once
 

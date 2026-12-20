@@ -21,9 +21,7 @@ void PlayerCharacter::Function7481e0(bool a_enable, float a_power)
     }
     NiAVObject::Function1519b70(Get3D1(true), enabled, power, true);
     NiAVObject::Function1519b70(Get3D1(false), enabled, power, true);
-    // The embedded extra list is guarded before it is updated.
-    ExtraDataList* const extra = &extraList;
-    if (extra != nullptr) {
+    if (ExtraDataList* extra = GetExtraDataList()) {
         extra->Function164010(enabled, a_power);
     }
 }
