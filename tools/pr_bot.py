@@ -7856,18 +7856,8 @@ def is_maintainer(pr, maintainers):
 
 
 def outside_first(prs, maintainers):
-    """The PRs with outside contributors' first, in the order GitHub listed them, then the owner's oldest first.
-
-    The pool takes work in submission order, so a contributor's PR must not queue behind the owner's own
-    long-running ones. GitHub lists newest first, and every tick refills the free slots from the front, so
-    a newer owner PR that keeps coming back (a head waiting on CI, a new push) would starve an older one
-    for hours; the owner's PRs therefore run in number order. With SR_PR_ORDER=oldest the operator asks for
-    every PR in number order instead, outside and owner alike.
-    """
-    if os.environ.get('SR_PR_ORDER', '').strip().lower() == 'oldest':
-        # Operator choice: every PR in number order, oldest first, so a backlog drains from the bottom.
-        return sorted(prs, key=lambda pr: pr['number'])
-    return sorted(prs, key=lambda pr: (1, pr['number']) if is_maintainer(pr, maintainers) else (0, 0))
+    """Order PRs oldest first by PR number so no backlog item starves behind newer pushes."""
+    return sorted(prs, key=lambda pr: pr['number'])
 
 
 def outcome(result, pr):
@@ -8228,7 +8218,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     inflight = {}  # PR number -> future
     fast_lanes = {}  # PR number -> executor for the single-slot conflict and merge lanes
     on_pool = set()  # the inflight PRs that hold one of the `workers` slots (the conflict lane has its own)
-    owner_on_pool = set()  # those of them that are the owner's
     # A conflicting PR is answered from a scratch worktree without touching a slot's tree; its own lane keeps
     # that quick answer from waiting behind compiles that hold every slot.
     conflict_slots = queue.Queue()
@@ -8267,7 +8256,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 del inflight[number]
                 fast_lanes.pop(number, None)
                 on_pool.discard(number)
-                owner_on_pool.discard(number)
             if maint is not None and maint.done():
                 maint = None
             tick_now = now_fn()
@@ -8391,13 +8379,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
                         continue
-                    internal = is_maintainer(pr, bot.maintainers)
                     if pr.get('mergeable') == 'CONFLICTING':
                         executor, lane = conflict_pool, conflict_slots
                     elif merge_ready(state, pr, bot.maintainers):
                         executor, lane = merge_pool, merge_slots
-                    elif (slot_free(len(on_pool), workers) and
-                          (not internal or len(owner_on_pool) < max(1, workers - 1))):
+                    elif slot_free(len(on_pool), workers):
                         executor, lane = pool, slots
                     else:
                         bot.demand[0] += 1
@@ -8436,8 +8422,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     continue
                 if executor == pool:
                     on_pool.add(number)
-                    if internal:
-                        owner_on_pool.add(number)
                 else:
                     fast_lanes[number] = executor
             if at_claim_limit:
