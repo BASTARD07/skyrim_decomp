@@ -37,8 +37,8 @@ public:
 class NiUnionBV : public NiBoundingVolume
 {
 public:
-    // noexcept: non-throwing operation matching the target signature
-    void RemoveAllChildren() noexcept;
+    //: non-throwing operation matching the target signature
+    void RemoveAllChildren();
     virtual ~NiUnionBV();
 
     NiTArrayF3E2F0 array;  // 08

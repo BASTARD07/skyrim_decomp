@@ -8,7 +8,7 @@
 // Resemblance only: the origin check reports NiBinaryStream::Write as similar to those short stream helpers, but neither file was opened while drafting and nothing was adapted from them; the body was written from the pinned image listing.
 #include "NiBlendInterpolator_f5d220.h"
 
-void NiBinaryStream::Write(const void* data, std::uint32_t size)
+inline void NiBinaryStream::Write(const void* data, std::uint32_t size)
 {
     std::uint32_t width = size;
     _absoluteCurrentPos += _writeFn(this, data, size, &width, 1);

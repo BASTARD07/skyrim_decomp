@@ -8,7 +8,7 @@
 
 #include <intrin.h>
 
-bool NiRefObject::DecRefCount()
+inline bool NiRefObject::DecRefCount()
 {
     // the count is shared between threads, so it changes atomically
     return _InterlockedExchangeAdd(&useCount, -1) == 1;
@@ -24,6 +24,6 @@ NiPointer<T>::~NiPointer()
 }
 
 // The deleting destructor inlines both destructors, so they are defined here.
-TESObjectREFR::~TESObjectREFR() {}
+inline TESObjectREFR::~TESObjectREFR() {}
 
 Hazard::~Hazard() {}

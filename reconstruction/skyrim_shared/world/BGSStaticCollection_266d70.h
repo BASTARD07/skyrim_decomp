@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack; sibling decompilation code; sibling symbol-file names).
-// Code origin: original; written from the pinned image listing.
+// Code origin: adapted in part (see Adapted bodies in .cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStaticCollection, BGSStaticCollection::InitItemImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESForm::formFlags, kInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

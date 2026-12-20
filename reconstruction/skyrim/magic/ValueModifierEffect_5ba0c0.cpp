@@ -11,7 +11,7 @@ public:
     float GetMagnitude() const;
 };
 
-// Function4220b0: GUESS(low); free helper at 0x4220b0, the parameter list is read from the call registers.
+// Function4220b0: GUESS(low); free helper at 0x4220b0, the parameter list is read from call sites.
 float Function4220b0(std::int32_t a_actorValue, float a_value, float a_scale);
 
 AccumulatingValueModifierEffect::AccumulatingValueModifierEffect(MagicTarget* a_target, MagicItem* a_spell, EffectItem* a_item)

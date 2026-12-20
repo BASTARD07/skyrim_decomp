@@ -6,12 +6,12 @@
 // Adapted bodies: none
 #include "BSFaceGenKeyframeExclusive_430dc0.h"
 
-void* BSFaceGenKeyframeExclusive::operator new(std::size_t a_size)
+inline void* BSFaceGenKeyframeExclusive::operator new(std::size_t a_size)
 {
     return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
-bool BSFaceGenKeyframeExclusive::Function432550(float a_value)
+inline bool BSFaceGenKeyframeExclusive::Function432550(float a_value)
 {
     if (a_value != unk0C) {
         unk0C = a_value;

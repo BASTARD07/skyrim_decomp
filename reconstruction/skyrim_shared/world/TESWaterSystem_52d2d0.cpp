@@ -28,6 +28,5 @@ bool TESWaterSystem::Function52d2d0(bool a_release, bool a_hide)
     return false;
 
 done:
-    // the early-out above resumes at the shared epilogue
-    ;
+    return false;
 }

@@ -41,8 +41,7 @@ struct UtilView
 
 namespace BSWin32SystemUtility
 {
-    // Callee named by the pack's reference entry; the prototype is read from the listing
-    // (this in RCX, pointer result in RAX).
+    // External utility getter taking an opaque context pointer and returning UtilView*.
     UtilView* Function1598ef0(void* a_self);
 }
 

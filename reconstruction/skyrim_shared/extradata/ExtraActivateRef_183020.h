@@ -2,10 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/extradata/BSExtraData.h for BSExtraData.
-// ExtraActivateRef, ExtraActivateRef::Function183020, ExtraActivateRef::~ExtraActivateRef, ExtraActivateRef::GetType, ExtraActivateRef::IsNotEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraActivateRef, ExtraActivateRef::~ExtraActivateRef, ExtraActivateRef::GetType, ExtraActivateRef::IsNotEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList, Node, item, next, _listHead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); stand-in reduced to what the body walks.
 // parents, activateFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActivateEntryStand, BSPointerHandle, handle, ExtraDataType: GUESS(low); names from the target's decorated symbol and the listing.
+// Function183020: GUESS(low)
 #pragma once
 
 #include <cstdint>

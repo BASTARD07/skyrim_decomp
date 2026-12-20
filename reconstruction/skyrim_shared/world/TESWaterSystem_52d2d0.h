@@ -54,9 +54,7 @@ public:
     BSTArray<void*> unknown38;               // 38
     BSTArray<void*> unknown50;               // 50
     std::uint8_t unknown68[0x48];            // 68
-    // volatile: the pinned listing loads the byte into a register and tests it (movzx eax / test al)
-    // instead of folding the test into the compare, which is how MSVC reads a volatile member.
-    volatile bool enabled;                  // B0
+    bool enabled;                           // B0
     std::uint8_t unknownB1[0x09];            // B1
     bool waterVisible;                      // BA
     std::uint8_t unknownBB[0x15];            // BB

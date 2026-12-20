@@ -70,8 +70,8 @@ public:
 class ObjectBindPolicy
 {
 public:
-    // noexcept: non-throwing operation matching the target signature
-    void Function9ed2c0() noexcept;
+    //: non-throwing operation matching the target signature
+    void Function9ed2c0();
 
     Poly00       m00;         // 00
     Member68     m68;         // 68

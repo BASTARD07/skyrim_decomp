@@ -8,8 +8,7 @@
 // TESObjectCONT: GUESS(low)
 #include "BGSStaticCollection_266d70.h"
 
-// Same bit-test helper as the accepted TESObjectCONT::InitItemImpl: a flag word by value and a
-// bit index, so the extraction stays a shift-and-test rather than folding into a mask test.
+// Tests whether bit a_bit is set in a_flags.
 static bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;

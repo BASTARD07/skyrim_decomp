@@ -2,10 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header generated/crashlogger_pdb/types/NiShadeProperty.h for NiShadeProperty.
-// BSShaderProperty, BSShaderProperty::Function14e7dd0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSShaderProperty, : COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiShadeProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RenderPassArray, AppendNew, BSRenderPass, BSShader, BSGeometry, BSLight, head, next: CRASHLOGGER_PDB(59818@2026.10.24)
 // determineUtilityShaderDecl, renderPasses, g_memoryContext_tls_0x768, g_shader_3698b60: GUESS(low); the slot index and the 30 allocation context are read from the listing and the matched AppendNew unit
+// Function14e7dd0: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -5,8 +5,8 @@
 #include "ObjectBindPolicy_9ed2c0.h"
 
 // Tears the members down in reverse declaration order and finishes with the
-// object at offset 0; noexcept keeps the teardown a terminate boundary.
-void ObjectBindPolicy::Function9ed2c0() noexcept
+// object at offset 0; keeps the teardown a terminate boundary.
+void ObjectBindPolicy::Function9ed2c0()
 {
     mB0.~MemberB0();
     m90.~Array90();

@@ -27,8 +27,8 @@ public:
 // in its destructor. Only the pointer member is read by the compared function.
 struct LocalLock
 {
-    // noexcept: non-throwing operation matching the target signature
-    explicit LocalLock(BSSpinLock& a_lock) noexcept;
+    //: non-throwing operation matching the target signature
+    explicit LocalLock(BSSpinLock& a_lock);
     ~LocalLock() { if (lock) { lock->Unlock(); } }
 
     BSSpinLock* lock;  // 00

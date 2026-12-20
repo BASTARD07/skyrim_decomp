@@ -7,7 +7,6 @@
 #include "PlayerCharacter_74c500.h"
 
 // Marks the player as a murderer and counts it. The counter is held by
-// reference: with a plain member access MSVC hoists the counter increment
 // above the flag store, while the listing keeps the flag store first.
 void PlayerCharacter::SetIsAMurderer()
 {

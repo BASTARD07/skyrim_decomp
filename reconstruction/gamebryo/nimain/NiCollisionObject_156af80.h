@@ -2,10 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/NiObject.h for NiObject.
-// NiCollisionObject, NiCollisionObject::Function156af80, NiCollisionObject::~NiCollisionObject, NiCollisionObject::GetRTTI, NiCollisionObject::LoadBinary, NiCollisionObject::LinkObject, NiCollisionObject::RegisterStreamables, NiCollisionObject::SaveBinary, NiCollisionObject::IsEqual, NiCollisionObject::Unk_25, NiCollisionObject::Unk_26, NiCollisionObject::Unk_27, NiCollisionObject::Unk_28, NiCollisionObject::Unk_29: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiCollisionObject, NiCollisionObject::~NiCollisionObject, NiCollisionObject::GetRTTI, NiCollisionObject::LoadBinary, NiCollisionObject::LinkObject, NiCollisionObject::RegisterStreamables, NiCollisionObject::SaveBinary, NiCollisionObject::IsEqual, NiCollisionObject::Unk_25, NiCollisionObject::Unk_26, NiCollisionObject::Unk_27, NiCollisionObject::Unk_28, NiCollisionObject::Unk_29: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject, NiAVObject::collisionObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the member the listing reads is declared
 // unk10, RefCountOf, a_object: GUESS(low); the back pointer at 0x10 and the reference count at 0x8 are read from the listing
+// Function156af80: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -39,7 +39,7 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    const EffectSetting* GetBaseObject() const noexcept;
+    const EffectSetting* GetBaseObject() const;
 
     std::uint64_t unk08_q[14];
     float        magnitude;   // 78

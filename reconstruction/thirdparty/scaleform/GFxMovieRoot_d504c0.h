@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: adapted in part (see Adapted bodies below).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: GFxMovieRoot::Functiond504c0 is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GMemory::AllocAutoHeap, GMemory::Realloc and GMemory::Free follow src/RE/G/GMemory.cpp:47 to 74 there, and the GArrayDefaultPolicy accessors include/RE/G/GArrayDefaultPolicy.h:16 to 21 (MIT).
 // GMemoryHeap, GMemory, AllocInfo, GArrayDefaultPolicy, GMemory::AllocAutoHeap, GMemory::Realloc, GMemory::Free, GMemoryHeap::Realloc, GMemoryHeap::Free, GMemoryHeap::AllocAutoHeap, UPInt, a_oldPtr, a_newSize, a_ptr, a_this, a_size, a_info, a_count, a_newCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

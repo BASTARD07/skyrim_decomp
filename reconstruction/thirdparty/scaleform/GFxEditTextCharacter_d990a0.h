@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and CommonLibSSE-NG src/RE/G/GMemory.cpp; the pinned image listing).
-// Code origin: declarations adapted from the cited CommonLibSSE-NG headers; the member layout and the Reserve body are an original reconstruction from the pinned image listing.
+// Code origin: declarations and Reserve body adapted in part from the cited CommonLibSSE-NG sources.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GMemoryHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap: EXE_RTTI

@@ -6,12 +6,11 @@
 // Adapted bodies: none
 #include "BeamProjectile_7e07f0.h"
 
-// Returns the float stored at +0x70 of the bone named "BeamEnd" under the
-// projectile's 3D root, or 0.0 when the bone is missing. The root is used
-// without a null check, exactly as the target does.
+// Returns the float stored at +0x70 of the bone named kBeamEndBoneName under the
+// projectile's 3D root, or 0.0 when the bone is missing.
 float BeamProjectile::Function7e07f0()
 {
-    static BSFixedString s_beamEndName("BeamEnd");
+    static BSFixedString s_beamEndName(kBeamEndBoneName);
     NiAVObject* node = Get3D2();
     NiAVObject* bone = node->LookupBoneNodeByName(&s_beamEndName, true);
     if (bone) {

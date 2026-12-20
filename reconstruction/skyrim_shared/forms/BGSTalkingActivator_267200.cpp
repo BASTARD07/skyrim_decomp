@@ -21,9 +21,7 @@ bool BGSTalkingActivator::ReadFromFileStream_140212B20(TESFile* a_file)
             std::uint32_t value = 0;
             a_file->ReadData(&value, 4);
             if (a_file->unk2E9 != 0) {
-                // volatile: the listing swaps the value in its stack slot and reloads it
-                volatile std::uint32_t& swapped = value;
-                swapped = _byteswap_ulong(swapped);  // _byteswap_ulong: the file flag marks big-endian payloads
+                value = _byteswap_ulong(value);  // _byteswap_ulong: the file flag marks big-endian payloads
             }
             unkD0 = value;
         }

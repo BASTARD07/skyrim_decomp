@@ -5,7 +5,7 @@
 // BSShaderProperty::sub_1412910F0: CRASHLOGGER_PDB(59818@2026.10.24)
 // CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24); the base entry point the target calls, named by the CrashLogger map
 // ShaderMaterialManager, g_shaderMaterialManager, Acquire, Release: GUESS(low); the singleton and the two out-of-line entry points are read from the target's calls
-// unk30: GUESS(low); the PDB names the 0x30 slot alpha, but the target copies it with integer moves, which a float copy would not produce
+// unk30: GUESS(low); the PDB names the 0x30 slot alpha, but the target copies it with 32-bit field storage, which a float copy would not produce
 // NiObject: GUESS(low)
 #pragma once
 

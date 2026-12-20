@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x3d1480 TESQuest::Function3d1480
 // Adapted bodies: none
-// BGSScene, Function3a8060, flags: GUESS(low); the callee prototype (element pointer in RCX, byte
-// flag in DL) and the flag offset 0xA0 are read from the listing
+// BGSScene, Function3a8060, flags: GUESS(low); flag offset 0xA0 and callee prototype inferred from call sites
 // data, count: GUESS(low); the pointer at 0x208 and the element count at 0x218 are read from the
 // listing, inside the padding the skeleton reserved for TESQuest
 #pragma once

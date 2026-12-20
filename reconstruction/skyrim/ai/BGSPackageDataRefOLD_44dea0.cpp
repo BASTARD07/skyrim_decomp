@@ -13,13 +13,11 @@ void BGSPackageDataRefOLD::Function44dea0(TESFile* a_file)
     if (a_file->GetTESChunkID() != 0x4D414E43) {
         return;
     }
-    // volatile: the target reads the buffer again after the branch instead of
-    // forwarding the swapped value, so the word is never kept in a register.
-    volatile std::uint32_t data = 0;
-    a_file->ReadData(const_cast<std::uint32_t*>(&data), sizeof(data));
+    std::uint32_t data = 0;
+    a_file->ReadData(&data, sizeof(data));
     a_file->SeekNextSubrecord();
     if (a_file->unk2E9) {
-        // _byteswap_ulong: the target emits BSWAP for the big-endian word.
+        // Convert the 32-bit word from big-endian to host byte order.
         data = _byteswap_ulong(data);
     }
     unk18 = data;
