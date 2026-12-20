@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1107f0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "clear the global pair, store the call's result in it, return its address",
+        "placement new into the global with an inline constructor",
+        "a static helper that takes the object and returns it",
+        "a member that clears the object and returns this",
+        "a constructor of a global with a dynamic initializer",
+        "the size-optimising recipe"
+      ],
+      "still_differs": "The target keeps the global's address in a callee-saved register across the call and returns it from there, while it writes the two members through the global's address directly; every spelling tried loads the address again after the call or writes through the register, and comes out shorter.",
+      "suspected_cause": "Link-time code generation: nothing in the image refers to these functions; they read like copies of a tree constructor made for one global object and then left without callers, which a compile to an object file does not produce.",
+      "best_similarity": 20.0,
+      "similarity_basis": "aligned matching bytes of the best compare, 10 of 50 (unverified)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1107f0.cpp"
+      }
+    }
+  ]
+}
