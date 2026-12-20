@@ -12,7 +12,7 @@ class Object9971a0
 public:
     virtual ~Object9971a0();  // 00
 
-    volatile long refCount;  // 08
+    long refCount;  // 08
 };
 
 class Owner9971a0

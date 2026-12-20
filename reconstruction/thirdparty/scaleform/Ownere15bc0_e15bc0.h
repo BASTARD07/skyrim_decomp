@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Ownere15bc0, Ownere15bc0Base, unk08, unk10, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12: GUESS(low) STANDIN; partial views, the slots and the held object are observed, further arguments and the results are not
+// Ownere15bc0, Ownere15bc0Base, unk08, unk10, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12: GUESS(low) STANDIN; partial views, the slots and the held object are observed, further arguments and the results are not, filed under Scaleform by its place among that library's functions
 #pragma once
 
 #include <cstdint>

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Ownere13f50, Ownere13f50Base00, Ownere13f50Base18, Functione13f50, Functione14d70, Slot01, unk08: GUESS(low) STANDIN; partial views, the offset of the second base and the slots are observed
+// Ownere13f50, Ownere13f50Base00, Ownere13f50Base18, Functione13f50, Functione14d70, Slot01, unk08: GUESS(low) STANDIN; partial views, the offset of the second base and the slots are observed, filed under Scaleform by its place among that library's functions
 #pragma once
 
 #include <cstdint>

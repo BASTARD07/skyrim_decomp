@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Ownerd38380, Functiond38380, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A: GUESS(low) STANDIN; the owner is unknown, slot 0A is observed
+// Ownerd38380, Functiond38380, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A: GUESS(low) STANDIN; the owner is unknown, slot 0A is observed, filed under Scaleform by its place among that library's functions
 #pragma once
 
 

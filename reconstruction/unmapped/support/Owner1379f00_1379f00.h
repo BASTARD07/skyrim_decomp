@@ -11,6 +11,6 @@ class Owner1379f00
 public:
     std::uint64_t Function1379f00() const;
 
-    std::uint64_t unk00[0x43f7];  // 00, not used here
+    std::uint64_t unk00[0x43F7];  // 00, not used here
     std::uint64_t unk21FB8;  // 21FB8
 };
