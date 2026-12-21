@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through hkArray.h and hkArrayUtil.h, CommonLibSSE-NG declarations; names from the 2013 linker map; declarations from the included hkContainerHeapAllocator.h).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction written from the pinned image listing; the type hkArray is declared after CommonLibSSE-NG.
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction written from the pinned image listing; hkArray comes from the included bshavok/hkArray.h.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xad97d0 Ownerad97d0::Functionad97d0
 // CI hash: 0xad97d0 ?Functionad97d0@Ownerad97d0@@QEAAXPEAX@Z

@@ -16,7 +16,6 @@ public:
     virtual void DeleteThis();
 
     // Drops one reference and frees the object when none is left.
-
     void DecRef()
     {
         // drops the shared reference count atomically
@@ -36,7 +35,6 @@ public:
     virtual ~SharedB8c1850();
 
     // Drops one reference and frees the object when none is left.
-
     void DecRef()
     {
         // drops the shared reference count atomically
@@ -54,6 +52,7 @@ template <class T>
 class Handle8c1850
 {
 public:
+    // Drops the reference to the object it points to, if any.
     ~Handle8c1850()
     {
         T* object = ptr;

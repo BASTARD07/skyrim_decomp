@@ -14,11 +14,11 @@
 The function hashes two coordinates into a non-negative integer and multiplies it by a float scale that it reads
 from the program's constant data. Its representative, 0x256310, has the scale 1.0f / 1073741824.0f, which is
 exactly two to the power of minus thirty. The copies of 0x256310 have the same code but each reads its own scale,
-a few units in the last place larger. Each of the three scales equals 1.0f / N, computed in float, for a whole number N a little below
+50, 151 and 214 float steps above it. Each of the three scales equals 1.0f / N, computed in float, for a whole number N a little below
 two to the thirty: 1073735424 for 0x256360, 1073722496 for 0x2563b0 and 1073714432 for
 0x256400.
 
-This is also the family note for the 75 functions of this pull request, in 22 groups of equal code that no matched
+This is also the family note for the 71 functions of this pull request, in 21 groups of equal code that no matched
 function shares (two of them ship their representative alone). One member of each group was drafted by hand. A generator copied it to the other members with
 their own names; where a value differs between members (an offset, a size, a constant, a table slot), it was then
 set to the member's own, and compare checked every member. Each copy's `Code origin:` line names its representative

@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; through ScopedEffectFactory.h, CrashLogger PDB function boundaries and names).
+// Source exposure: mixed (the pinned image listing; names from the included leaves/ScopedEffectFactory.h, whose own labels cite CrashLogger PDB function boundaries and names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner5c51c0, Owner5c51c0::Function5c51c0, Derived_5c51c0, unk90, unk94, a, b, c: GUESS(low) STANDIN; the classes are not identified, only what the function uses is declared
-// Base_5baa30_90, ScopedCtx_147420: declared in the included header, which labels them; nothing is copied from it here
 // ctx: GUESS(low) STANDIN; placeholder names
-// ScopedEffectFactory: OBSERVED; declared in the included header
+// Base_5baa30_90, ScopedEffectFactory: from leaves/ScopedEffectFactory.h, labelled there
+// ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
 #pragma once
 
 #include <cstdint>
@@ -20,6 +20,7 @@ struct Derived_5c51c0 : Base_5baa30_90
     std::int32_t unk90;  // 90
     std::int32_t unk94;  // 94
 };
+static_assert(sizeof(Derived_5c51c0) == 0x98, "Derived_5c51c0 size");
 
 // Creates one such effect under the thread's allocation context 0x5f.
 class Owner5c51c0

@@ -3,10 +3,11 @@
 // Code origin: Stamped as a twin of 0x130ae00 (unmapped/support/Owner130ae00_130ae00): source copied, names replaced by placeholders, and the values that differ set to this function's; parts it does not use are left out.
 // Owner146b0e0, SharedState146b0e0, SharedLock146b0e0, Unk_00, Unk_01, Clear, unk00, unk08, lock, shared, cleared: GUESS(low) STANDIN; only what the code uses is declared
 // EnterShared12ed490, LeaveShared12ed4a0: GUESS(low) STANDIN; entry points of the lock, not reconstructed here
-// CriticalSection: declared in the included header
 // a_lock, guard, state: GUESS(low) STANDIN; placeholder names
+// CriticalSection: from bscore/BSThread_ce3fe0.h, labelled there
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/BSThread_ce3fe0.h"

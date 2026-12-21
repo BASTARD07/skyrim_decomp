@@ -6,5 +6,6 @@
 // CI hash: 0x12ff980 ?clear@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UP8@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UP8@@@std@@@2@$0A@@std@@@std@@QEAAXXZ
 #include "Owner12ff980_12ff980.h"
 
-// Empties the map: erases every node, then points the head's links back at the head and sets the size to zero.
+// Instantiates the standard map's clear, which empties the map.
+// noexcept: as the standard <xtree> declares clear, which an explicit instantiation repeats.
 template void std::_Tree<std::_Tmap_traits<std::string, P8, std::less<std::string>, std::allocator<std::pair<const std::string, P8>>, false>>::clear() noexcept;

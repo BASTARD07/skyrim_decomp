@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x887cf0 (unmapped/support/Owner887cf0_887cf0): source copied, names replaced by placeholders, and the values that differ set to this function\'s; parts it does not use are left out.
+// Code origin: Stamped as a twin of 0x887cf0 (unmapped/support/Owner887cf0_887cf0): source copied, names replaced by placeholders, and the values that differ set to this function's; parts it does not use are left out.
 // Owner8a66b0, SharedA8a66b0, SharedB8a66b0, DecRef, DeleteThis, refCount, first, second, unk10, unk18, unk20: GUESS(low); no header declares these
 // Handle8a66b0, T, count, object, ptr: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -16,7 +16,6 @@ public:
     virtual void DeleteThis();
 
     // Drops one reference and frees the object when none is left.
-
     void DecRef()
     {
         // drops the shared reference count atomically
@@ -36,7 +35,6 @@ public:
     virtual ~SharedB8a66b0();
 
     // Drops one reference and frees the object when none is left.
-
     void DecRef()
     {
         // drops the shared reference count atomically
@@ -54,6 +52,7 @@ template <class T>
 class Handle8a66b0
 {
 public:
+    // Drops the reference to the object it points to, if any.
     ~Handle8a66b0()
     {
         T* object = ptr;

@@ -2,11 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner8fc2d0, Owner8fc2d0::~Owner8fc2d0, Owner8fc2d0::unk18, Owner8fc2d0::count, Object8fc2d0, Object8fc2d0::refCount, Ref8fc2d0, Ref8fc2d0::ptr: GUESS(low)
-// BSTSmallArrayHeapAllocator, BSTArrayBase: declared in the included header, which labels them; nothing is copied from it here, so this unit stays CC0
 // object: GUESS(low) STANDIN; placeholder names
-// BSTSmallArrayHeapAllocator::GetData: GUESS(low); declared in the included header
-// BSTArray, BSTArrayBase::size: declared in the included header, which labels it; nothing is copied from it here
-// BSTSmallArrayHeapAllocator::Free: GUESS(low); declared in the included header
+// BSTArray, BSTArrayBase, BSTArrayBase::size, BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::Free, BSTSmallArrayHeapAllocator::GetData: from bscore/BSTArray.h, labelled there
 #pragma once
 
 #include "../../bscore/BSTArray.h"
@@ -31,7 +28,7 @@ struct Ref8fc2d0
     ~Ref8fc2d0()
     {
         Object8fc2d0* object = ptr;
-        // volatile: the interlocked intrinsics take a volatile long pointer
+        // drops the shared reference count atomically
         if (object && _InterlockedExchangeAdd(&object->refCount, -1) == 1) {
             delete object;
         }

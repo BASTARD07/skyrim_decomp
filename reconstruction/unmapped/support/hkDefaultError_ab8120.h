@@ -1,12 +1,12 @@
-// Source exposure: mixed (the pinned image listing; through hkArray.h, CommonLibSSE-NG declarations; names from the 2013 linker map, the image's run-time type information; declarations from the included hkArrayUtil.h and hkContainerHeapAllocator.h).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; through hkArray.h, CommonLibSSE-NG declarations; names from the 2013 linker map, the image's run-time type information; declarations from hkArrayUtil.h and hkContainerHeapAllocator.h, which the .cpp includes).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // hkDefaultError: EXE_RTTI STANDIN; only what the code uses is declared
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Functionab8120, unk08, unk10, unk18, values: GUESS(low); slot 07 per the image's table
 // a_value: GUESS(low) STANDIN; placeholder names
-// _capacityAndFlags, _data, _size, hkArray, hkContainerHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
-// hkArrayUtil, hkArrayUtil::_reserveMore: SYMBOLS(tesv-2013-map); declared in the included header
-// getAllocator: GUESS(low); declared in the included header
+// _capacityAndFlags, _data, _size, hkArray: from bshavok/hkArray.h, labelled there
+// getAllocator, hkContainerHeapAllocator: from bshavok/hkContainerHeapAllocator.h (included by the .cpp), labelled there
+// hkArrayUtil, hkArrayUtil::_reserveMore: from bshavok/hkArrayUtil.h (included by the .cpp), labelled there
 #pragma once
 
 #include <cstdint>

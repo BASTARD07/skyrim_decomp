@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner4e59e0, Owner4e59e0::~Owner4e59e0, Page4e59e0, kElementSize4e59e0, kPageSize4e59e0, bytes, next, head, self, first, spare, unk20, cursor, count: GUESS(low) STANDIN; only what the function uses is declared; the owner is a pool that hands out fixed size elements from linked pages
-// Objce3eb0, Objce3eb0::Functionce3eb0: declared in the included header; main's unit for 0xce3eb0
-// Functionce3eb0: GUESS(low) STANDIN; placeholder names
+// Objce3eb0, Objce3eb0::Functionce3eb0: from unmapped/support/Objce3eb0.h, labelled there; main's unit for 0xce3eb0
 #pragma once
 
 #include <cstddef>
@@ -21,11 +20,11 @@ struct Page4e59e0
     Page4e59e0* next;                     // end of the bytes
 };
 
-// A pool of fixed size elements kept in linked pages; the base class Objce3eb0 frees them.
+// A pool of fixed size elements kept in linked pages; it frees each page through the inherited Functionce3eb0. Objce3eb0 has no data members, so the fields start at 00.
 class Owner4e59e0 : public Objce3eb0
 {
 public:
-    // Gives back every element, then every page, and clears the bookkeeping.
+    // Steps over the counted elements, freeing each used-up page, then frees the pages that are left.
     ~Owner4e59e0();
 
     Page4e59e0* head;        // 00

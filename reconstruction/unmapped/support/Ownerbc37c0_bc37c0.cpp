@@ -7,7 +7,7 @@
 #include "Ownerbc37c0_bc37c0.h"
 
 // Destroys every element, returns the buffer to its heap and clears the count.
-Ownerbc37c0::~Ownerbc37c0() noexcept
+Ownerbc37c0::~Ownerbc37c0()
 {
     Elementbc37c0* element = static_cast<Elementbc37c0*>(data);
     if (element)

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through hkArrayUtil.h and hkContainerHeapAllocator.h, CommonLibSSE-NG declarations; names from the 2013 linker map, the image's run-time type information; declarations from the included hkArray.h).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xab8120 hkDefaultError::Functionab8120

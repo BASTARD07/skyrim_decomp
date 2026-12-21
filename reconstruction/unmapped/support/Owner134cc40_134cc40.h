@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x12a1fb0 (unmapped/support/Owner12a1fb0_12a1fb0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner134cc40, Base134cc40, Block134cc40, Block134cc40::data, Block134cc40::unk08, Block134cc40::unk10, Owner134cc40::block, Base134cc40::unk00: GUESS(low) STANDIN; the owner is not identified, only the three words at 0x5A8 and the base destructor are reached
-// GuardedCallbacks: GUESS(low) STANDIN; declared in the included header
-// CallbackGuard3356368, CallbackSlot3356370: GUESS(low) STANDIN; declared in the included header
+// CallbackGuard3356368, CallbackSlot3356370, GuardedCallbacks: from leaves/GuardedCallbacks.h, labelled there
 #pragma once
 
 #include <cstdint>

@@ -1,9 +1,9 @@
 // Source exposure: mixed (GMemoryHeap comes from the included header, which draws on community source; the rest from the pinned image listing).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xd1c9c0 (unmapped/support/Ownerd1c9c0_d1c9c0): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them.
 // Ownerd31410, Ownerd31410::Cleard31410, Ownerd31410::table, Tabled31410, Tabled31410::unk00, ::mask, ::entries, Entryd31410, Entryd31410::key, ::unk08, ::value, Valued31410, Valued31410::unk00: GUESS(low); only what the code uses is declared
-// GMemoryHeap, g_globalHeap3275ae0: declared in the included header, which labels them
 // Free: GUESS(low) STANDIN; placeholder names
+// g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h, labelled there
 #pragma once
 
 #include <cstdint>

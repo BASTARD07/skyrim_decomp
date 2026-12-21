@@ -1,5 +1,5 @@
 // Source exposure: mixed (GMemoryHeap comes from the included header, which draws on community source; the rest from the pinned image listing).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // 0xd1c9c0 Ownerd1c9c0::Cleard1c9c0
 // CI hash: 0xd1c9c0 ?Cleard1c9c0@Ownerd1c9c0@@QEAAXXZ

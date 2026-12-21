@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner6e5ab0, Owner6e5ab0::Function6e5ab0, Target6e5ab0, Target6e5ab0::Callee4c9e50, g_target6e5ab0: GUESS(low)
-// AutoMemContext: declared in the included header, which labels it and carries the sibling's CC0 licence; nothing is copied from it here.
 // context: GUESS(low) STANDIN; placeholder names
+// AutoMemContext: from bscore/AutoMemContext.h (included by the .cpp), labelled there
 #pragma once
 
 #include <cstdint>

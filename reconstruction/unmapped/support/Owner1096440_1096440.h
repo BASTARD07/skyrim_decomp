@@ -1,12 +1,11 @@
-// Source exposure: mixed (the pinned image listing; through MemoryManager.h, BhkWorldObject_1047aa0.h and AutoMemContext.h, community declarations and sibling-project names).
+// Source exposure: mixed (the pinned image listing; names from the included MemoryManager.h, BhkWorldObject_1047aa0.h and AutoMemContext.h, whose own labels cite community declarations and a sibling project).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x1087860 (unmapped/support/Owner1087860_1087860): source copied, names replaced by placeholders.
-// Owner1096440, Owner1096440::Function1096440, Phantom1096440, ShapePhantom1096440, SimplePhantom1096440: GUESS(low) STANDIN; three classes below the world object, each counting its instances; only what the code uses is declared
-// BhkWorldObject, MemoryManager, AutoMemContext: declared in the included headers, which label them; nothing is copied from them here, so this unit stays CC0
+// Owner1096440, Owner1096440::Function1096440, Phantom1096440, ShapePhantom1096440, SimplePhantom1096440, sInstanceCount: GUESS(low) STANDIN; three classes below the world object, each counting its instances; only what the code uses is declared
 // a_size, context, flag: GUESS(low) STANDIN; placeholder names
-// Allocate: declared in the included header, which labels it; nothing is copied from it here
-// Instance: SYMBOLS(fo4-pdb); declared in the included header
-// sInstanceCount: GUESS(medium); declared in the included header
+// BhkWorldObject: from bshavok/BhkWorldObject_1047aa0.h, labelled there
+// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h (included by the .cpp), labelled there
 #pragma once
 
 #include <cstddef>
@@ -23,6 +22,7 @@ public:
     Phantom1096440() { ++sInstanceCount; }
     ~Phantom1096440() override;  // not reconstructed here
 
+    // The count of live instances; it is game data, which no unit defines.
     static int sInstanceCount;
 };
 
@@ -42,6 +42,7 @@ public:
 class SimplePhantom1096440 : public ShapePhantom1096440
 {
 public:
+    // Allocates the object from the game's memory manager.
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);

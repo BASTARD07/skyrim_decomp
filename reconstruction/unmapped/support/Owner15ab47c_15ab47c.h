@@ -6,6 +6,22 @@
 // kStandardSnprintfBehavior: GUESS(low); named after the C runtime option it stands for
 #pragma once
 
+#include <cstdarg>
+#include <cstddef>
+#include <cstdint>
+
+// The C runtime's print functions that the wrapper calls.
+extern "C" {
+std::uint64_t* __cdecl __local_stdio_printf_options();
+int __cdecl __stdio_common_vswprintf(
+    std::uint64_t a_options,
+    wchar_t* a_buffer,
+    std::size_t a_bufferCount,
+    const wchar_t* a_format,
+    void* a_locale,
+    std::va_list a_argList);
+}
+
 class Owner15ab47c
 {
 public:

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through MemoryManager.h, BhkWorldObject_1047aa0.h and AutoMemContext.h, community declarations and sibling-project names).
+// Source exposure: mixed (the pinned image listing; names from the included MemoryManager.h, BhkWorldObject_1047aa0.h and AutoMemContext.h, whose own labels cite community declarations and a sibling project).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // 0x1087860 Owner1087860::Function1087860
