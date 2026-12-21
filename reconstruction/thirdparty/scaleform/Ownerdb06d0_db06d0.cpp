@@ -1,0 +1,13 @@
+// Source exposure: mixed (the pinned image listing; community declarations through the included GASObject.h).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: Stamped as a twin of matched 0xd12890 (thirdparty/scaleform/GASObject): source copied, names replaced by placeholders.
+// 0xdb06d0 Ownerdb06d0::GASObjectInterface_04
+// CI hash: 0xdb06d0 ?GASObjectInterface_04@Ownerdb06d0@@UEAAXPEAVGASEnvironment@@AEBUGASString@@PEAVGASValue@@@Z
+// Adapted bodies: none
+#include "Ownerdb06d0_db06d0.h"
+
+// The environment form forwards to the string-context form.
+void Ownerdb06d0::GASObjectInterface_04(GASEnvironment* a_env, const GASString& a_name, GASValue* a_value)
+{
+    GASObjectInterface_0B(&a_env->stringContext, a_name, a_value);
+}

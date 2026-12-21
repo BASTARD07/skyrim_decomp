@@ -1,0 +1,17 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing.
+// Owner1196000, Function1196000, unk00, unk08, unk10: GUESS(low) STANDIN; the owner is unknown, a partial view up to the field it uses
+#pragma once
+
+#include <cstdint>
+
+class Owner1196000
+{
+public:
+    bool Function1196000() const;
+
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+};
