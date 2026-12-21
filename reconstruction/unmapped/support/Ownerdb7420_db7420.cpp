@@ -5,6 +5,7 @@
 // 0xdb7420 Ownerdb7420::Ownerdb7420
 // CI hash: 0xdb7420 ??0Ownerdb7420@@QEAA@PEAVGASEnvironment@@@Z
 // Adapted bodies: none.
+// kBuiltinTypedb7420: GUESS(low); the number of the built-in type this constructor asks the global context for
 #include "Ownerdb7420_db7420.h"
 
 // guess: the number of the built-in prototype this object type uses.

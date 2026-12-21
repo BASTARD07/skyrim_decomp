@@ -6,14 +6,6 @@
 // Adapted bodies: none.
 #include "Owner13747f0_13747f0.h"
 
-// Not compared: defined so that the compiler emits the vftable and the scalar deleting destructor.
-Owner13747f0::Owner13747f0() = default;
+// Emission helper, not compared (docs/declaration-kit.md).
+Owner13747f0::Owner13747f0() {}
 
-// guess: calls the callback with the context when a callback is set, then clears the context.
-Cleanup13747f0::~Cleanup13747f0()
-{
-    if (callback) {
-        callback(context);
-    }
-    context = nullptr;
-}

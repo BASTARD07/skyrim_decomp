@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included reconstruction/bshavok/hkArray.h, labelled there; names from the included reconstruction/bshavok/hkArrayUtil.h, labelled there; names from the included reconstruction/bshavok/hkContainerHeapAllocator.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from the included reconstruction/bshavok/hkArray.h, labelled there; names from reconstruction/bshavok/hkArrayUtil.h (included by the .cpp), labelled there; names from reconstruction/bshavok/hkContainerHeapAllocator.h (included by the .cpp), labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xaaa250 (unmapped/support/Owneraaa250_aaa250): source copied, names replaced by placeholders.
 // Ownerc68b00, Ownerc68b00::Functionc68b00, Ownerc68b00::first, Ownerc68b00::second, Ownerc68b00::kNotOwned, ElementFirstc68b00, ElementFirstc68b00::unk00, ElementFirstc68b00::unk08, ElementSecondc68b00, ElementSecondc68b00::unk00, ElementSecondc68b00::unk08: GUESS(low); only what the code uses is declared, element types are placeholders sized by the shift in the listing

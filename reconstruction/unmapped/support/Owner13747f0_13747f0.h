@@ -20,7 +20,14 @@ class Cleanup13747f0
 {
 public:
     // guess: calls the callback with the context when a callback is set, then clears the context.
-    ~Cleanup13747f0();
+    // guess: calls the callback with the context when a callback is set, then clears the context.
+    ~Cleanup13747f0()
+    {
+        if (callback) {
+            callback(context);
+        }
+        context = nullptr;
+    }
 
     void* context;  // 00
     void (*callback)(void*);  // 08
@@ -29,7 +36,7 @@ public:
 class Owner13747f0 : public Base13747f0
 {
 public:
-    // Not compared: defined so that the compiler emits the vftable and the scalar deleting destructor.
+    // Emission helper, not compared (docs/declaration-kit.md).
     Owner13747f0();
 
     Cleanup13747f0 cleanup;  // 21FC0

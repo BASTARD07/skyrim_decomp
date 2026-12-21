@@ -5,6 +5,7 @@
 // 0xdb0180 Ownerdb0180::Ownerdb0180
 // CI hash: 0xdb0180 ??0Ownerdb0180@@QEAA@PEAVGASEnvironment@@@Z
 // Adapted bodies: none.
+// kBuiltinTypedb0180: GUESS(low); the number of the built-in type this constructor asks the global context for
 #include "Ownerdb0180_db0180.h"
 
 // guess: the number of the built-in prototype this object type uses.

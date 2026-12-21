@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the header named below; names from the included reconstruction/bscore/MemoryContextImpl_d7d810.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from the included reconstruction/bscore/MemoryContextImpl_d7d810.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerd7d5b0, Ownerd7d5b0::Ownerd7d5b0, Ownerd7d5b0::~Ownerd7d5b0, Ownerd7d5b0::member20, BaseOwnerd7d5b0, BaseOwnerd7d5b0::~BaseOwnerd7d5b0, BaseOwnerd7d5b0::unk08, Member20d7d5b0, Member20d7d5b0::~Member20d7d5b0, Member20d7d5b0::unk00: GUESS(low); the owner is a heap-allocated object with a member that has an out-of-line destructor; its real class is not identified
@@ -21,7 +21,8 @@ public:
 };
 static_assert(sizeof(Member20d7d5b0) == 0xD0, "Member20d7d5b0 size");
 
-// The base of the owner: it carries the table the finished destructor leaves behind and the heap the objects go back to.
+// The base of the owner: polymorphic, with words the code does not use, and a class-level delete that gives the
+// memory back to the global heap.
 class BaseOwnerd7d5b0
 {
 public:

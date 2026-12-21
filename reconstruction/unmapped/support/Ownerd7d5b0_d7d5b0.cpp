@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the header named below; names from the included reconstruction/bscore/MemoryContextImpl_d7d810.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from the included reconstruction/bscore/MemoryContextImpl_d7d810.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
@@ -7,8 +7,7 @@
 // Adapted bodies: none.
 #include "Ownerd7d5b0_d7d5b0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the deleting destructor
-// that is compared (the destructor itself is the implicit one: it destroys the member).
+// Emission helper, not compared (docs/declaration-kit.md).
 Ownerd7d5b0::Ownerd7d5b0()
 {
 }

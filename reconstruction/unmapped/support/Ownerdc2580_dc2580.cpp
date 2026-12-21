@@ -5,6 +5,7 @@
 // 0xdc2580 Ownerdc2580::Ownerdc2580
 // CI hash: 0xdc2580 ??0Ownerdc2580@@QEAA@PEAVGASEnvironment@@@Z
 // Adapted bodies: none.
+// kBuiltinTypedc2580: GUESS(low); the number of the built-in type this constructor asks the global context for
 #include "Ownerdc2580_dc2580.h"
 
 // guess: the number of the built-in prototype this object type uses.
