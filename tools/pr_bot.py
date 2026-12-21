@@ -60,7 +60,7 @@ import copy
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import queue
 import posixpath
 import re
@@ -3340,6 +3340,38 @@ class Bot:
         from_ours, from_theirs = self.touched(ours, merge), self.touched(theirs, merge)
         return from_ours is not None and from_theirs is not None and not (from_ours & from_theirs)
 
+    def only_removes_pr_units(self, before, after):
+        """True when the commit's reviewed changes only delete whole units that this PR itself added.
+
+        What stays is then byte for byte what the reviewer read (#3386). A file the branch took from main is not the
+        PR's to drop unreviewed. That is judged at the merge base: a unit main gained later, such as the fixed
+        version from another PR, is untouched by this deletion. Half a unit (the header without its source, or the
+        reverse) is a changed unit, and a header with no source of its own may be what a remaining unit includes."""
+        base = self.run(['git', 'merge-base', 'origin/main', before], check=False)
+        if base.returncode:
+            return False
+        diff = self.run(['git', 'diff', '--name-status', '--no-renames', '-z', before, after, '--',
+                         *self.REVIEWED_PATHS], check=False)
+        if diff.returncode:
+            return False
+        fields = diff.stdout.decode('utf-8', 'surrogateescape').split('\0')[:-1]
+        removed = fields[1::2]
+        if not removed or any(status != 'D' for status in fields[::2]):
+            return False
+        if any(path.startswith('reconstruction/') and str(PurePosixPath(path).with_suffix('.cpp')) not in removed
+               for path in removed):
+            return False
+        # A tree listing that fails must not read as "the file is absent", so the exit status is checked.
+        kept = {str(PurePosixPath(path).with_suffix(suffix)) for path in removed
+                for suffix in self_review.UNIT_SUFFIXES}
+        for tree, paths in ((base.stdout.decode().strip(), removed), (after, sorted(kept))):
+            for start in range(0, len(paths), 100):
+                listed = self.run(['git', 'ls-tree', '--name-only', '-z', tree, '--', *paths[start:start + 100]],
+                                  check=False)
+                if listed.returncode or listed.stdout:
+                    return False
+        return True
+
     def self_review_rows(self, pr):
         pages = self.gh_json('api', '--paginate', '--slurp',
                              f'repos/{REPOSITORY}/issues/{pr["number"]}/comments?per_page=100', timeout=30)
@@ -3382,7 +3414,8 @@ class Bot:
                         return False
                     # otherwise the commit's own change against its first parent, as before
                     changed = self.touched(parents[0], commit)
-                    if changed is None or changed:
+                    if changed is None or (changed and not (
+                            len(parents) == 1 and self.only_removes_pr_units(parents[0], commit))):
                         return False
                 return True
 

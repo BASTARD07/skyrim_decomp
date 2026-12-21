@@ -387,6 +387,102 @@ class SelfReviewGateTests(unittest.TestCase):
         git('commit', '-qm', 'Merge main with an edit')
         self.assertEqual(bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD'))), ('stale', None))
 
+    def test_only_deleting_whole_units_the_pr_added_carries_the_review(self):
+        def git(*args):
+            return subprocess.check_output(['git', '-C', str(self.work), *args], text=True,
+                                           stderr=subprocess.PIPE).strip()
+
+        def write(name, contents):
+            path = self.work / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents)
+
+        def commit():
+            git('add', '-A')
+            git('commit', '-qm', 'step')
+            return git('rev-parse', 'HEAD')
+
+        def status(coverage=None, expected=None):
+            bot = pr_bot.Bot(root=self.work)
+            bot.gh_json = lambda *args, **kwargs: [[review(old, coverage=coverage)]]
+            bot.changed_files = lambda number: []
+            if expected is not None:
+                bot.self_review_expected = lambda pr: expected
+            return bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD')))[0]
+
+        git('init', '-q', '-b', 'main')
+        git('config', 'user.name', 'Fixture')
+        git('config', 'user.email', 'fixture@example.test')
+        write('reconstruction/accepted.cpp', 'int accepted;')
+        commit()
+        git('update-ref', 'refs/remotes/origin/main', 'main')
+        git('checkout', '-q', '-b', 'feature')
+        for name in ('keep', 'drop'):
+            write(f'reconstruction/{name}.cpp', f'int {name};')
+            write(f'reconstruction/{name}.h', f'extern int {name};')
+        write('reconstruction/shared.h', 'extern int shared;')
+        old = commit()
+        keep, drop = 'reconstruction/keep.cpp', 'reconstruction/drop.cpp'
+        drop_unit = (drop, 'reconstruction/drop.h')
+
+        cases = {
+            'whole unit': (drop_unit, {}, 'ready'),
+            'whole unit and a note': (drop_unit, {'docs/note.md': 'n'}, 'ready'),
+            'with an edit to a remaining file': (drop_unit, {keep: 'int edited;'}, 'stale'),
+            'with a new unit': (drop_unit, {'reconstruction/new.cpp': 'int n;'}, 'stale'),
+            'source without its header': ((drop,), {}, 'stale'),
+            'header without its source': ((drop_unit[1],), {}, 'stale'),
+            'a header with no source of its own': (('reconstruction/shared.h',), {}, 'stale'),
+            'a unit main has': (('reconstruction/accepted.cpp',), {}, 'stale'),
+        }
+        for label, (gone, written, wanted) in cases.items():
+            with self.subTest(label):
+                git('reset', '-q', '--hard', old)
+                for name in gone:
+                    (self.work / name).unlink()
+                for name, contents in written.items():
+                    write(name, contents)
+                commit()
+                self.assertEqual(status(), wanted)
+
+        # An edit after a carried removal is still seen, and so is one that a later commit undoes.
+        git('reset', '-q', '--hard', old)
+        for name in drop_unit:
+            (self.work / name).unlink()
+        commit()
+        both = f'- {drop}: 0x20 ok\n- {keep}: 0x10 ok'
+        self.assertEqual(status(both, {keep: {0x10: False}}), 'ready')  # the removed unit stays in its Coverage
+        self.assertEqual(status(both, {keep: {0x10: False, 0x30: False}}), 'incomplete')
+        removed = git('rev-parse', 'HEAD')
+        write(keep, 'int edited;')
+        commit()
+        self.assertEqual(status(), 'stale')
+        git('revert', '--no-edit', 'HEAD')
+        self.assertEqual(status(), 'stale')
+
+        # The fixed version of the removed unit lands on main through another PR: before or after main is merged
+        # here, and also when main had it before this PR dropped its own copy, the review still applies.
+        git('checkout', '-q', 'main')
+        write(drop, 'int drop_fixed;')
+        commit()
+        git('update-ref', 'refs/remotes/origin/main', 'main')
+        git('checkout', '-q', 'feature')
+        git('reset', '-q', '--hard', removed)
+        self.assertEqual(status(), 'ready')
+        git('merge', '-q', '--no-ff', '-m', 'Merge main', 'main')
+        self.assertEqual(status(), 'ready')
+        # From here on the unit is main's, so dropping it is a change nobody reviewed.
+        (self.work / drop).unlink()
+        commit()
+        self.assertEqual(status(), 'stale')
+
+    def test_coverage_of_a_unit_outside_the_pr_is_refused_when_the_review_is_not_carried(self):
+        body = review(coverage='- reconstruction/gone.cpp: 0x20 ok\n- reconstruction/keep.cpp: 0x10 ok')
+        verdict, _, gaps = self_review.assess([body], HEAD, {'alice'}, lambda older: False,
+                                              expected=lambda: {'reconstruction/keep.cpp': {0x10: False}})
+        self.assertEqual(verdict, 'incomplete')
+        self.assertIn('0x20', gaps[0])
+
     def test_merging_a_branch_that_is_not_main_does_not_carry_its_units(self):
         def git(*args):
             return subprocess.check_output(['git', '-C', str(self.work), *args], text=True,

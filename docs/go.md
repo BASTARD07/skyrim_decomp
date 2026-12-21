@@ -248,8 +248,8 @@ keep up with.
   and rewrites it on each pass; its table names each function it did not accept and why.
 - A merge does not mean every function was accepted: the bot drops the ones it rejects and merges
   the rest. Fix the dropped ones in your next batch.
-- To fix units in a PR that already has a review, **remove** them from it (a removal needs no new
-  review) and ship the fixed versions in the next batch, instead of reworking them in place.
+- To fix units in a PR that already has a review, **remove** them from it (removing whole units this
+  PR added needs no new review; see [self-review.md](self-review.md)) and ship the fixed versions in the next batch, instead of reworking them in place.
 - Never force-push over reviewed commits; after merging `main` into the branch, post a fresh ready
   self-review for the new head.
 - Questions or findings for maintainers go in a **new issue** ([how](contributing-agent.md#getting-help)),

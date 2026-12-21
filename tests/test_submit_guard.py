@@ -315,6 +315,65 @@ class SubmitGuardTests(unittest.TestCase):
             self.assertTrue(any(c[1] == 'commit' for c in self.calls))
             self.assertFalse(any(c[0] == 'gh' or c[1] == 'push' and '--dry-run' not in c for c in self.calls))
 
+    def test_bulk_paths_stage_and_commit_past_the_windows_command_line_limit(self):
+        repo = Path(self.enterContext(tempfile.TemporaryDirectory()))
+
+        def git(*args):
+            return subprocess.run(['git', *args], cwd=repo, check=True, capture_output=True, text=True).stdout
+
+        git('init', '-q')
+        git('config', 'user.name', 'Fixture')
+        git('config', 'user.email', 'fixture@example.test')
+        git('commit', '-q', '--allow-empty', '-m', 'base')
+        (repo / 'reconstruction').mkdir()
+        unit = [f'reconstruction/SyntheticUnitWithALongName_{i:04d}.cpp' for i in range(800)]
+        self.assertGreater(len(' '.join(unit)), 32767)
+        for name in unit:
+            (repo / name).write_text('// toy\n')
+        (repo / 'other.txt').write_text('not part of the unit\n')
+        longest = []
+
+        def run(cmd, **kw):
+            longest.append(len(subprocess.list2cmdline(cmd)))
+            return subprocess.run(cmd, **kw)
+
+        ctx = contrib.Ctx(repo=repo, runner=run, private=repo / 'private', github=self.gh, env={}, as_json=True)
+        self.assertTrue(contrib.uncommitted(ctx, unit))
+        contrib.git_with_paths(ctx, unit, 'add')
+        contrib.git_with_paths(ctx, unit, 'commit', '-m', 'bulk')
+        self.assertFalse(contrib.uncommitted(ctx, unit))
+        self.assertEqual(sorted(git('show', '--name-only', '--format=').split()), unit)
+        self.assertEqual(git('status', '--porcelain').split(), ['??', 'other.txt'])
+        self.assertLess(max(longest), 32767)
+        (repo / unit[-1]).write_text('// edited\n')  # in the last part asked about
+        self.assertTrue(contrib.uncommitted(ctx, unit))
+        with self.assertRaisesRegex(contrib.Stop, 'git add of 1 files failed'):
+            contrib.git_with_paths(ctx, ['reconstruction/missing.cpp'], 'add')
+
+    def test_a_bulk_body_keeps_counts_and_the_holds_list(self):
+        import claims
+        rows = [dict(rva=f'{0x1000 + i:#x}', name=f'Synthetic::Function{i}', result='pass', reason='ok', coverage=1,
+                     target_size=1, candidate_size=1, code_section_sha256='aa' * 32) for i in range(2000)]
+        summaries = [self.summary(None, Path('t'), {'compiled': f'U{r["rva"]}.cpp', 'functions': [r]})[1] for r in rows]
+        args = contrib.parser().parse_args(['submit'])
+        small = contrib.pr_body(self.ctx, {}, summaries[:2], args, [], [], [7])
+        self.assertIn('| `0x1000` |', small)
+        body = contrib.pr_body(self.ctx, {}, summaries, args, [], [], [7])
+        self.assertLess(len(body), claims.BODY_LIMIT)
+        self.assertNotIn('| `0x1000` |', body)
+        self.assertIn('2000 functions', body)
+        self.assertIn('2000 pass', body)
+        self.assertEqual(claims.linked_claims(body), [7])
+        held = claims.parse_issue({'number': 1, 'title': '', 'body': body})
+        self.assertEqual(len(held['entries']), 2000)
+        # An update that drops functions is refused from the holds list too, in either body form.
+        with self.assertRaisesRegex(contrib.Stop, 'repeat --task'):
+            contrib.updated_body(self.ctx, contrib.submission_body(body), contrib.submission_body(small))
+        merged = contrib.updated_body(self.ctx, contrib.submission_body(small), contrib.submission_body(body))
+        self.assertIn('2000 functions', merged)
+        with self.assertRaisesRegex(contrib.Stop, 'GitHub allows'):
+            contrib.updated_body(self.ctx, contrib.submission_body(small) + 'n' * 60000, contrib.submission_body(body))
+
     def test_existing_functions_must_stay_in_updated_body(self):
         with self.assertRaisesRegex(contrib.Stop, 'repeat --task'):
             self.submit('toy-2')

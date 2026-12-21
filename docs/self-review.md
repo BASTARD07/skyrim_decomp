@@ -16,8 +16,13 @@ the author's own pre-filter.
 
 For `not-ready`, fix the blocking findings, push, start a new fresh-context subagent and post its
 new result. Reviewers wait for `ready` for the current head. An older result still applies if
-every subsequent commit stayed outside `reconstruction/` and `drafts/`, or merged `main` without changing any of
-the PR's own files (each reviewed file in the merge equals one parent).
+every subsequent commit did one of these:
+
+- stayed outside `reconstruction/` and `drafts/`;
+- merged `main` without changing any of the PR's own files (each reviewed file in the merge equals one parent);
+- only deleted whole units (the `.cpp` and its `.h`, or a file under `drafts/`) that this PR added, so every
+  remaining file is the one reviewed. Editing a remaining file in the same commit, deleting half a unit or a
+  header that has no `.cpp`, or deleting a file the branch took from `main` needs a new result.
 
 ## Brief
 
@@ -42,7 +47,11 @@ diff does not touch it). Do not sample. Count the definitions in each unit again
 A definition with no `// 0x` line is a blocking finding, since nothing compares or attributes it. A helper that is
 `inline`, `constexpr` or a lambda and is used only by compared functions of the unit is not such a
 definition: each caller's compare covers its code, and a helper the compiler does not inline leaves a call
-the caller's compare must bind. Do not count it; a missing comment on it is advisory (docs/code-rules.md, R33). A definition the
+the caller's compare must bind. Do not count it; a missing comment on it is advisory (docs/code-rules.md, R33). A constructor with an empty
+body (a base-class initializer is allowed) and a comment that says it is an emission helper or is not compared, for example
+`// emission helper, not compared` (docs/declaration-kit.md), is not such a definition either, when
+the unit compares the deleting destructor of the same class: the constructor only makes the compiler emit that
+destructor. Do not count it; if it has any other body, or no compared deleting destructor needs it, it is blocking. A definition the
 unit already has on main, which the diff does not change, is not this PR's finding: note it as advisory
 at most. A function that is a compiler-generated static initialiser or teardown (`??__E`/`??__F` on its `// CI hash:` line) has no hand-written
 body by design: do not count its missing definition. Check that the line names the helper, of the kind its row has, and that the

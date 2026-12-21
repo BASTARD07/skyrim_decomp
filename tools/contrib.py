@@ -37,6 +37,7 @@ changes what counts as a match. `python3 tools/profiles.py` prints a rough cost 
 """
 import argparse
 from bisect import bisect_left
+from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -371,6 +372,24 @@ def git(ctx, *args, check=True, cwd=None):
     if check and proc.returncode != 0:
         raise Stop(USAGE, f'git {" ".join(args)} failed: {proc.stderr.strip()[:300]}')
     return proc.stdout.strip()
+
+
+PATHS_PER_CALL = 100  # keeps one command line well under the 32,767 characters Windows allows (#3313)
+
+
+def git_with_paths(ctx, paths, *args):
+    """git add or git commit limited to `paths`, passed on stdin so that a bulk unit list has no length limit."""
+    proc = ctx.run(['git', *args, '--pathspec-from-file=-', '--pathspec-file-nul'], cwd=ctx.repo,
+                   input='\0'.join(paths), capture_output=True, text=True, encoding='utf-8')
+    if proc.returncode != 0:
+        raise Stop(USAGE, f'git {args[0]} of {len(paths)} files failed: {proc.stderr.strip()[:300]}')
+    return proc.stdout.strip()
+
+
+def uncommitted(ctx, paths):
+    """Whether any of `paths` has uncommitted changes. git status has no --pathspec-from-file, so ask in parts."""
+    return any(git(ctx, 'status', '--porcelain', '--untracked-files=all', '--', *paths[start:start + PATHS_PER_CALL])
+               for start in range(0, len(paths), PATHS_PER_CALL))
 
 
 # ------------------------------------------------------------------ inventory
@@ -3263,6 +3282,14 @@ def start(ctx, args, quiet=False):
     if not claimed_unit:
         if free and len(fns) != 1:
             raise Stop(USAGE, 'one unit per task: start free functions one RVA at a time')
+        nested = [fn for fn, match in zip(fns, member_names) if not match and (fn.get('name') or '').count('::') > 1]
+        if nested:
+            owners = {(fn.get('name') or '').split('::')[-2] for fn in fns if '::' in (fn.get('name') or '')}
+            owner = owners.pop() if len(owners) == 1 else ''
+            owner = owner if PLAIN_NAME.fullmatch(f'{owner}::Function') else '<ClassName>'
+            raise Stop(USAGE, f'{nested[0]["name"]} has a namespace or outer class in front of Class::Method; '
+                       'start needs --class with the plain class name',
+                       f'{ctx.cli} start {" ".join(f"{fn["rva"]:#x}" for fn in fns)} --class {owner}')
         if not free and not all(member_names):
             raise Stop(USAGE, 'start takes one plain free-function name or plain Class::Method names from one class',
                        f'{ctx.cli} next')
@@ -4400,6 +4427,17 @@ def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
                                                   'coverage', 'code_section_sha256')} for r in one['functions']]
         reports.append(report)
     report = reports[0] if not isinstance(summary, list) else reports
+    compact = getattr(args, 'compact_body', False)
+    if compact:
+        results = Counter(r['result'] for one in summaries for r in one['functions'])
+        total = sum(results.values())
+        rows = (f'| {total} functions | listed under "Functions this pull request holds" | '
+                + ', '.join(f'{n} {result}' for result, n in sorted(results.items())) + ' | | | |')
+        report = {'per_function_report': 'left out: the full table does not fit in a GitHub description',
+                  'units': len(summaries), 'functions': total, 'results': dict(sorted(results.items()))}
+        for key in ('recipe', 'recipe_sha256', 'compiler', 'image_sha256_pinned', 'comparator', 'contract_version'):
+            seen = {json.dumps(one[key], sort_keys=True): one[key] for one in summaries}
+            report[key] = [seen[k] for k in sorted(seen)]
     fields = {
         'functions_table': rows,
         'report_json': json.dumps(report, indent=1),
@@ -4428,10 +4466,15 @@ def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
             template = head.rstrip('\n') + '\n\n' + block + marker + tail
         else:
             template = template.rstrip('\n') + '\n\n' + block
+    if not compact and len(template) >= batch_claims.BODY_LIMIT:
+        # GitHub refuses a description over 65,536 characters; a bulk PR keeps the counts and the holds list.
+        return pr_body(ctx, task, summary, argparse.Namespace(**dict(vars(args), compact_body=True)), labels, origin,
+                       claim_numbers)
     return template
 
 
 TITLE_LIMIT = 100
+GITHUB_BODY_LIMIT = 65536
 
 
 def submission_title(functions, override=None):
@@ -4662,6 +4705,9 @@ def cmd_submit(ctx, args):
                             f'cannot be written without that check; restore GitHub access{hint} and run submit again')
     body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin,
                    claim_numbers=sorted(claim_numbers))
+    if len(body) >= batch_claims.BODY_LIMIT:
+        blockers.append(f'the PR description is {len(body)} characters even without the per-function table, over the '
+                        f'{batch_claims.BODY_LIMIT} allowed; fix: resolve the label and origin findings it lists')
     title = submission_title(summary['functions'], getattr(args, 'title', None))
     (tdir / 'pr-body.md').write_text(submission_body(body), encoding='utf-8')
     for w in warnings:
@@ -4724,6 +4770,13 @@ def submission_body(text):
     return f'<!-- sr:begin {digest} -->\n{generated}\n<!-- sr:end -->\n{separator}{manual}'
 
 
+def body_addresses(text):
+    """Every function a generated PR section names: its table rows, and the holds list a compact body keeps."""
+    rows = re.findall(r'^\|\s*`(0x[0-9a-fA-F]+)`\s*\|', text, re.M)
+    held = batch_claims.parse_issue({'number': 0, 'title': '', 'body': text})['entries']
+    return {parse_rva(row) for row in rows} | {start for start, _end in held}
+
+
 def updated_body(ctx, previous, draft):
     """Keep edits outside the generated block, including claims, code fences and checked boxes."""
     previous = previous.replace('\r\n', '\n')
@@ -4754,10 +4807,13 @@ def updated_body(ctx, previous, draft):
             raise Stop(USAGE, 'unrecognized or edited PR description; reconcile the generated section manually')
         section = matches[0]
         json.loads(section[1])
-    row = re.compile(r'^\|\s*`(0x[0-9a-fA-F]+)`\s*\|', re.M)
-    if set(row.findall(section[0])) - set(row.findall(replacement)):
+    if body_addresses(section[0]) - body_addresses(replacement):
         raise Stop(USAGE, 'this update omits functions already in the PR; repeat --task for every unit on this branch')
-    return previous[:section.start()] + replacement + previous[section.end():]
+    merged = previous[:section.start()] + replacement + previous[section.end():]
+    if len(merged) > GITHUB_BODY_LIMIT:
+        raise Stop(USAGE, f'the updated PR description would be {len(merged)} characters; GitHub allows '
+                   f'{GITHUB_BODY_LIMIT}. Shorten your own notes in it, then submit again')
+    return merged
 
 
 def submit_again(ctx, args):
@@ -4824,7 +4880,7 @@ def committed_submission(ctx, base, unit, picked):
     """Reuse a clean, already committed feature branch only if the selected tasks account for it."""
     from contrib_publication import auxiliary
 
-    if not picked or git(ctx, 'status', '--porcelain', '--untracked-files=all', '--', *unit):
+    if not picked or uncommitted(ctx, unit):
         return None  # The normal path stages the selected changes and makes a commit.
     if base == 'HEAD':
         raise Stop(USAGE, 'already committed tasks need a valid PR base; fetch it or specify --base')
@@ -4892,7 +4948,7 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
     if submit_branch(ctx, allow_default=not internal) != branch:
         raise Stop(USAGE, 'branch changed during submission; retry from the original feature branch')
     if unit and not committed:
-        git(ctx, 'add', '--', *unit)
+        git_with_paths(ctx, unit, 'add')
     # Validate the immutable index that will be committed, without requiring project acceptance.
     index_tree = git(ctx, 'write-tree')
     staged_problems = intake_problems(ctx, base, head=index_tree, files=files)
@@ -4906,7 +4962,7 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
                 or git(ctx, 'status', '--porcelain', '--untracked-files=all')):
             raise Stop(USAGE, 'committed submission changed during preflight; check the branch and retry')
     elif unit:
-        git(ctx, 'commit', '-m', data['commit_message'], '--', *unit)
+        git_with_paths(ctx, unit, 'commit', '-m', data['commit_message'])
     if not push:
         raise Stop(USAGE, 'no fork remote to push to', 'fork the repository on GitHub, then '
                    f'git remote add fork https://github.com/<you>/{UPSTREAM.split("/")[-1]}.git and run submit again', **data)

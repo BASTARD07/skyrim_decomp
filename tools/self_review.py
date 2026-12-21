@@ -269,7 +269,11 @@ def assess(comments, head, authors, carries, *, allow_v1=True, expected=None):
             continue
         if review.head == head or carries(review.head):
             if review.verdict == 'ready' and expected is not None:
-                if problems := coverage_problems(body_coverage(body), expected(), limit=GAP_LIMIT):
+                found, wanted = body_coverage(body), expected()
+                if found and review.head != head:
+                    # A review carried over a removal still lists the units that left the PR.
+                    found = {key: state for key, state in found.items() if key[0] in wanted}
+                if problems := coverage_problems(found, wanted, limit=GAP_LIMIT):
                     return 'incomplete', review, problems
             return review.verdict, review, []
         stale = True

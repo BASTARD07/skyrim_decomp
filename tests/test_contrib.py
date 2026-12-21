@@ -1509,6 +1509,17 @@ class FollowUpTests(Base):
         self.assertTrue(seen.get('named'), stop.message)
         self.assertEqual(seen['class'], 'TESObjectCELL')
 
+    def test_start_names_the_namespace_prefix_and_the_class_option_that_resolves_it(self):
+        stop, seen = self._bare_entry_start(name='P2061::Example::GetValue')
+        self.assertIn('P2061::Example::GetValue has a namespace', stop.message)
+        self.assertIn('start 0x2c5ce0 --class Example', stop.next_action)
+        self.assertNotIn('named', seen)
+        stop, seen = self._bare_entry_start(name='Example::handler::GetValue')  # --class would refuse `handler`
+        self.assertIn('--class <ClassName>', stop.next_action)
+        stop, seen = self._bare_entry_start('--class', 'Example', name='P2061::Example::GetValue')
+        self.assertTrue(seen.get('named'), stop.message)
+        self.assertEqual(seen['class'], 'Example')
+
     def test_start_explains_why_class_does_not_apply_to_a_named_free_function(self):
         stop, seen = self._bare_entry_start('--class', 'TESObjectCELL', name='RunExample')
         self.assertIn('--class does not apply to free function RunExample', stop.message)
