@@ -7,12 +7,12 @@
 #pragma once
 
 #include <cstdint>
+#include <intrin.h>
 
-// A 16-byte aligned pair of 64-bit values.
-struct alignas(16) TinyLeafVec16
+// A 16-byte vector value.
+struct TinyLeafVec16
 {
-    std::uint64_t first;
-    std::uint64_t second;
+    __m128 value;
 };
 static_assert(sizeof(TinyLeafVec16) == 0x10, "TinyLeafVec16 size");
 
