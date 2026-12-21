@@ -17,7 +17,7 @@ static_assert(sizeof(Element1410420) == 6336, "element size");
 class Owner1410420
 {
 public:
-    // Appends a zeroed, constructed element when there is room, otherwise hands over to the growing function.
+    // Appends a zeroed element and passes it to a callee when there is room, otherwise hands over to the growing function.
     void Function1410420();  // compared: 0x1410420
 
     Element1410420* unk00;  // 00

@@ -28,10 +28,11 @@ public:
     std::int32_t  kind;   // 18
 };
 
-// Small member object that only holds its own table.
+// Small polymorphic member object; nothing else of it is known.
 class Ownerb3d510Part
 {
 public:
+    // Empty: the part has nothing of its own to set.
     Ownerb3d510Part() {}
 
     virtual void Unk_00();
@@ -54,7 +55,7 @@ public:
 class Ownerb3d510 : public Ownerb3d510Mid
 {
 public:
-    // Builds the base parts, then sets the own table and the kind word.
+    // Builds the base parts, then sets the kind word.
     Ownerb3d510(std::int32_t a_flag);
 
     virtual void Unk_00();

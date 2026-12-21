@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of 0xd06700 (unmapped/support/Ownerd06700_d06700): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Ownere7ce90, Ownere7ce90::Functione7ce90, Entrye7ce90, Valuee7ce90, Headere7ce90, Calleee82060, header, count, mask, entries, next, hash, value, unk00, unk04, unk08, unk0C, kFree, kEnd: GUESS(low) STANDIN; only what the code uses is declared
 // a_allocator, a_hash, a_slots, a_table, a_value: GUESS(low) STANDIN; placeholder names
+// homeNext: GUESS(low); placeholder name of a local
 #pragma once
 
 #include <cstdint>
@@ -34,7 +35,7 @@ struct Headere7ce90
 
 class Ownere7ce90;
 
-// Callee at 0xe82060: grows the table to the given number of slots; declared only, not reconstructed here.
+// Callee at 0xe82060: guess: grows the table to the given number of slots; declared only, not reconstructed here.
 void Calleee82060(Ownere7ce90* a_table, void* a_allocator, std::uint64_t a_slots);
 
 class Ownere7ce90

@@ -4,7 +4,6 @@
 // 0x1410420 Owner1410420::Function1410420
 // CI hash: 0x1410420 ?Function1410420@Owner1410420@@QEAAXXZ
 // Adapted bodies: none.
-
 #include "Owner1410420_1410420.h"
 #include <cstring>
 

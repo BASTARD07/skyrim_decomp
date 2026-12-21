@@ -13,8 +13,9 @@
 
 The function looks up a value for a handle and calls a virtual function of the object's second part. That part
 starts 0x20 bytes into the object, after a first part made of a table pointer and three words. The first draft
-declared the first part without virtual functions. MSVC lays out a base that has a virtual table before a base that
-has none, whatever the order of the base list, so the second part moved to the start of the object.
+declared the first part without virtual functions. The compiler then laid out the base that has a virtual table
+before the base that has none, although the base list names them the other way round, so the second part moved to
+the start of the object.
 
 This is also the family note for the 107 functions of this pull request, in 30 groups of equal code that no
 matched function shares. One member of each group was drafted by hand. A generator copied it to the other members

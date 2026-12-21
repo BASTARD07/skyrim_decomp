@@ -9,10 +9,10 @@
 
 struct Writeraaf0d0;
 
-// Callee at 0xaa57b0: formats text into a buffer of the given size; declared only, not reconstructed here.
+// Callee at 0xaa57b0: guess: formats text into a buffer of the given size; declared only, not reconstructed here.
 void Calleeaa57b0(char* a_buffer, std::uint32_t a_size, const char* a_format, ...);
 
-// Callee at 0xaaf830: writes a text to a writer; declared only, not reconstructed here.
+// Callee at 0xaaf830: guess: writes a text to a writer; declared only, not reconstructed here.
 void Calleeaaf830(Writeraaf0d0* a_writer, const char* a_text);
 
 // The format text of the owner; it lives in the image's data and is not defined here.

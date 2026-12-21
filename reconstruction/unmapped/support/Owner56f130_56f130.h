@@ -40,7 +40,7 @@ struct Source56f130
     float v10;
 };
 
-// Callee at 0x56daa0: takes the part and the data; declared only, not reconstructed here.
+// Callee at 0x56daa0: guess: takes the part and the data; declared only, not reconstructed here.
 void Callee56daa0(Part56f130* a_part, const Data56f130* a_data);
 
 class Owner56f130

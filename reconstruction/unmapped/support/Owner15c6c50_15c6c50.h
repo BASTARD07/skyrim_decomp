@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of 0x15c5d20 (unmapped/support/Owner15c5d20_15c5d20): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner15c6c50, Owner15c6c50::Function15c6c50, Callee15c1930, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, target68: GUESS(low) STANDIN; only what the code uses is declared
 // a_code, a_target: GUESS(low) STANDIN; placeholder names
+// kCode: GUESS(low); the code value the call passes, named for its use in Function15c6c50
 #pragma once
 
 #include <cstdint>

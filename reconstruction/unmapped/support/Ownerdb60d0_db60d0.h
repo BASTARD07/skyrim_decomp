@@ -3,11 +3,12 @@
 // Code origin: Stamped as a twin of 0xdb4190 (unmapped/support/Ownerdb4190_db4190): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Ownerdb60d0, Ownerdb60d0::Functiondb60d0, Calleed27de0, Prefixdb60d0, Prefixdb60d0::Unk_00, unk00, handle, unk08, unk10, unk18: GUESS(low) STANDIN; only what the code uses is declared
 // Paramdb60d0, Sinkdb60d0, Sinkdb60d0::Unk_00 to Sinkdb60d0::Unk_0C, Sinkdb60d0::Slot0D, a_handle, a_kind, a_param, a_value: GUESS(low) STANDIN; placeholder names
+// kKind: GUESS(low); the kind value the lookup passes, named for its use in Functiondb60d0
 #pragma once
 
 #include <cstdint>
 
-// Callee at 0xd27de0: looks up a value for a handle and a kind; declared only, not reconstructed here.
+// Callee at 0xd27de0: guess: looks up a value for a handle and a kind; declared only, not reconstructed here.
 void* Calleed27de0(void* a_handle, std::uint32_t a_kind);
 
 // The parameter object; only the handle slot is declared.

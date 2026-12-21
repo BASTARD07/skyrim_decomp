@@ -3,6 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner15c5d20, Owner15c5d20::Function15c5d20, Callee15c1930, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, target68: GUESS(low) STANDIN; only what the code uses is declared
 // a_code, a_target: GUESS(low) STANDIN; placeholder names
+// kCode: GUESS(low); the code value the call passes, named for its use in Function15c5d20
 #pragma once
 
 #include <cstdint>

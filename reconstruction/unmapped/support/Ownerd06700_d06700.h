@@ -3,6 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // Ownerd06700, Ownerd06700::Functiond06700, Entryd06700, Valued06700, Headerd06700, Calleed08720, header, count, mask, entries, next, hash, value, unk00, unk04, unk08, unk0C, kFree, kEnd: GUESS(low) STANDIN; only what the code uses is declared
 // a_allocator, a_hash, a_slots, a_table, a_value: GUESS(low) STANDIN; placeholder names
+// homeNext: GUESS(low); placeholder name of a local
 #pragma once
 
 #include <cstdint>
@@ -34,7 +35,7 @@ struct Headerd06700
 
 class Ownerd06700;
 
-// Callee at 0xd08720: grows the table to the given number of slots; declared only, not reconstructed here.
+// Callee at 0xd08720: guess: grows the table to the given number of slots; declared only, not reconstructed here.
 void Calleed08720(Ownerd06700* a_table, void* a_allocator, std::uint64_t a_slots);
 
 class Ownerd06700

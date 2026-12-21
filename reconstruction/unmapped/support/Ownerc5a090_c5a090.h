@@ -10,7 +10,7 @@
 // Value source read through a helper that also sets a flag through a pointer; only what the function uses is declared.
 struct Sourcec5a090
 {
-    // Reads the value and reports through the flag whether to negate it; not reconstructed here.
+    // guess: reads the value and reports through the flag whether to negate it; not reconstructed here.
     std::int16_t Callee5a740(bool* a_negate);
 };
 

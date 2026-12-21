@@ -6,6 +6,7 @@
 // Ownerc60af0::Functionc60af0: GUESS(low); forwards its sub-object, its argument and an all-ones size
 // Ownerc60af0::Calleeaa6960: GUESS(low); called, not reconstructed here
 // a_key, a_object, a_size: GUESS(low) STANDIN; placeholder names
+// kWholeLength: GUESS(low); named for what the all-ones length passes
 #pragma once
 
 #include <cstdint>
