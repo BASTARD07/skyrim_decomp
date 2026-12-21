@@ -17495,6 +17495,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/world/TESObjectCELL` | `TESObjectCELL::CreateDuplicateForm` (COMMUNITY) | `sse-steam-1-7-104` / `0x2b82a0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b82a0.json` | matched | full | open |
 | - | `Function2b82b0` (GUESS) | `sse-steam-1-7-104` / `0x2b82b0` / 2988 | - | - | mapped | - | - |
 | `skyrim_shared/world/TESObjectCELL_2b8e70` | `TESObjectCELL::Function2b8e70` (GUESS) | `sse-steam-1-7-104` / `0x2b8e70` / 87 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x2b8e70.json` | matched | full | - |
+| `skyrim_shared/world/TESObjectCELL_2b94b0` | `TESObjectCELL::Function2b94b0` (GUESS) | `sse-steam-1-7-104` / `0x2b94b0` / 399 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b94b0.json` | matched | full | - |
 | `skyrim_shared/world/TESObjectCELL_2b9650` | `TESObjectCELL::Function2b9650` (GUESS) | `sse-steam-1-7-104` / `0x2b9650` / 76 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b9650.json` | matched | full | - |
 | `skyrim_shared/world/TESObjectCELL_2b96b0` | `TESObjectCELL::Function2b96b0` (GUESS) | `sse-steam-1-7-104` / `0x2b96b0` / 79 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b96b0.json` | matched | full | - |
 | `skyrim_shared/world/TESObjectCELL_2b9710` | `TESObjectCELL::Function2b9710` (GUESS) | `sse-steam-1-7-104` / `0x2b9710` / 18 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2b9710.json` | matched | full | - |
