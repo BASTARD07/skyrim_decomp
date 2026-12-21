@@ -1,0 +1,32 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction written from the pinned image listing.
+// 0x1273de0 Owner1273de0::Clear
+// CI hash: 0x1273de0 ?Clear@Owner1273de0@@QEAAXXZ
+// Adapted bodies: none.
+#include "Owner1273de0_1273de0.h"
+
+// Releases every element, gives the block back through the global function when both of its
+// words are set, then empties the owner.
+void Owner1273de0::Clear()
+{
+    Element1273de0* element = begin;
+    if (element) {
+        Element1273de0* const last = end;
+        if (element != last) {
+            do {
+                if (element) {
+                    element->Release126fe60(0);
+                }
+                ++element;
+            } while (element != last);
+            element = begin;
+        }
+        if (g_hooks3356368.unk00 && g_hooks3356368.release) {
+            g_hooks3356368.release(element);
+        }
+        begin = nullptr;
+        end = nullptr;
+        capacityEnd = nullptr;
+    }
+}
