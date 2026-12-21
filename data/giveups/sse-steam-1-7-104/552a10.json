@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x552a10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "world scale copied then multiplied in place by each argument, which matched that region",
+        "reference and value parameters, swapped operands, a local vector, a non-constant global and an aligned load",
+        "about 160 local compiles over constant order, zero spelling, operand order and in-place or fresh normalisation"
+      ],
+      "still_differs": "register and schedule difference in the inline normalisation of the hit normal; the draft is three bytes shorter",
+      "suspected_cause": "the original normalisation is probably a differently shaped helper than the one inlined here",
+      "best_similarity": 92.57,
+      "similarity_basis": "aligned matching bytes of compare --draft",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/552a10.cpp"
+      }
+    }
+  ]
+}
