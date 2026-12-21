@@ -3,7 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // GRefCountImpl: from thirdparty/scaleform/GRefCountImpl.h, labelled there
 // Ownerde6fe0, Ownerde6fe0::Ownerde6fe0, Ownerde6fe0::unk00, Ownerde6fe0::unk08, Ownerde6fe0::unk10, Ownerde6fe0::unk18, a_other: GUESS(low) STANDIN; the owner class is not identified, only what the copy uses
-// AddRef: GUESS(low) STANDIN; placeholder names
+// AddRef: from thirdparty/scaleform/GRefCountImpl.h, labelled there
 #pragma once
 
 #include <cstdint>

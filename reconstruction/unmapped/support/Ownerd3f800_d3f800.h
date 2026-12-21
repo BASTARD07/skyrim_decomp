@@ -3,7 +3,8 @@
 // Code origin: Stamped as a twin of 0xd3f730 (unmapped/support/Ownerd3f730_d3f730): source copied, names replaced by placeholders.
 // Ownerd3f800, Based3f800, Based3f800::Destroyd40be0, Payloadd3f800, SharedPtrd3f800, ptr, unk08, payload, first, second: GUESS(low) STANDIN; only what the code uses is declared
 // GRefCountImpl: from reconstruction/thirdparty/scaleform/GRefCountImpl.h, labelled there
-// Release, a_flags, a_payload: GUESS(low) STANDIN; placeholder names
+// a_flags, a_payload: GUESS(low) STANDIN; placeholder names
+// Release: from thirdparty/scaleform/GRefCountImpl.h, labelled there
 #pragma once
 
 #include <cstdint>

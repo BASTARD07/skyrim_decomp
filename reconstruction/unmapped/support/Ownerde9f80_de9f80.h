@@ -24,4 +24,3 @@ public:
 };
 static_assert(offsetof(Ownerde9f80, lock) == 0x70, "lock at 0x70");
 static_assert(offsetof(Ownerde9f80, value) == 0xb8, "value at 0xb8");
-static_assert(offsetof(Ownerde9f80, value) == 0xb8, "value offset");

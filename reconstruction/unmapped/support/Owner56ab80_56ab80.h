@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of 0x56a4c0 (unmapped/support/Owner56a4c0_56a4c0): source copied, names replaced by placeholders.
 // Owner56ab80: GUESS(low) STANDIN; empty on purpose, the compared function instantiates a function template of the included skyrim/ai/SweptShape_56b580.h
 // CombatMathUtilities, CalculateSupport, Cone, SweptShape: SYMBOLS(fo4-pdb); from skyrim/ai/SweptShape_56b580.h, labelled there
+// NiPoint3: from skyrim/ai/SweptShape_56b580.h, labelled there
 #pragma once
 
 #include "../../skyrim/ai/SweptShape_56b580.h"

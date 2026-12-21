@@ -15,6 +15,7 @@ void Owner10b40e0::ReleaseHeldObject()
     if (holder != nullptr && holder->link28 != nullptr && holder->link28->counted10 != nullptr) {
         Counted10b40e0* counted = holder->link28->counted10;
         // The count is shared between threads, so it is updated atomically; the interlocked intrinsic takes a volatile long pointer.
+        // volatile: the interlocked intrinsics take a volatile pointer to the count
         const long previous = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&counted->refCount), -1);
         if (previous == 1) {
             counted->Slot01();

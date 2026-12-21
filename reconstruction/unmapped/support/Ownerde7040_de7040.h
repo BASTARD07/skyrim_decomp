@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of 0xde6fe0 (unmapped/support/Ownerde6fe0_de6fe0): source copied, names replaced by placeholders.
 // GRefCountImpl: from thirdparty/scaleform/GRefCountImpl.h, labelled there
 // Ownerde7040, Ownerde7040::Ownerde7040, Ownerde7040::unk00, Ownerde7040::unk08, Ownerde7040::unk10, Ownerde7040::unk18, a_other: GUESS(low) STANDIN; the owner class is not identified, only what the copy uses
-// AddRef: GUESS(low) STANDIN; placeholder names
+// AddRef: from thirdparty/scaleform/GRefCountImpl.h, labelled there
 #pragma once
 
 #include <cstdint>

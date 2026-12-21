@@ -16,8 +16,7 @@ struct SharedText156e2c0
     {
         text = a_other.text;
         if (text) {
-            // volatile: the count is the 64-bit word 16 bytes before the text, changed only through the interlocked
-            // intrinsics, which take a volatile pointer.
+            // volatile: the count is the 64-bit word 16 bytes before the text, changed only through the interlocked intrinsics, which take a volatile pointer.
             _InterlockedIncrement64(reinterpret_cast<volatile long long*>(text - 16));
         }
     }

@@ -5,6 +5,7 @@
 // Leaf56b0d0, CalculateSupport(Leaf56b0d0): GUESS(low) STANDIN; shape type of this function, only its base is declared; the overload is not defined in this repository
 // a_direction, a_shape, unk04: GUESS(low) STANDIN; placeholder names
 // CombatMathUtilities, CalculateSupport, Shape, SweptShape: SYMBOLS(fo4-pdb); from skyrim/ai/SweptShape_56b580.h, labelled there
+// NiPoint3: from skyrim/ai/SweptShape_56b580.h, labelled there
 #pragma once
 
 #include <cstdint>
