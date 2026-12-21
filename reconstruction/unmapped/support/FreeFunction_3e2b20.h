@@ -11,4 +11,4 @@
 
 extern void FunctionTinyInitItem(void*, void*);
 
-void Function3e2b20(void* self, void* owner);
+void Function3e2b20(std::intptr_t address, void* owner);

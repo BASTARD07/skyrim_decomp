@@ -7,4 +7,4 @@
 
 #include <cstdint>
 
-std::uint32_t Functionc74560(void* unused, std::uint64_t value);
+std::uint32_t Functionc74560(void*, std::uint64_t value);

@@ -11,6 +11,6 @@ void* Functionc74d10(void* self, std::int32_t value)
 {
     return FunctionTinyAlt6960(
         reinterpret_cast<char*>(self) + 0x10,
-        static_cast<std::uintptr_t>(static_cast<std::intptr_t>(value)),
+        value,
         static_cast<std::uint64_t>(-1));
 }

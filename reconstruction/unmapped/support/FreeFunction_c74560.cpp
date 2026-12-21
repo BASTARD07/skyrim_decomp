@@ -6,8 +6,7 @@
 #include "FreeFunction_c74560.h"
 
 // Returns the high 32 bits of a 64-bit value.
-std::uint32_t Functionc74560(void* unused, std::uint64_t value)
+std::uint32_t Functionc74560(void*, std::uint64_t value)
 {
-    (void)unused;
     return static_cast<std::uint32_t>(value >> 32);
 }

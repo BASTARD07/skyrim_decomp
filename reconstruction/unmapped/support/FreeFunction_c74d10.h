@@ -9,6 +9,6 @@
 
 #include <cstdint>
 
-extern void* FunctionTinyAlt6960(void*, std::uintptr_t, std::uint64_t);
+extern void* FunctionTinyAlt6960(void*, std::int64_t, std::uint64_t);
 
 void* Functionc74d10(void* self, std::int32_t value);

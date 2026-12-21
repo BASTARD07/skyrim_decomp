@@ -6,9 +6,8 @@
 #include "FreeFunction_ce59e0.h"
 
 // Reads a pointer stored before the referenced object.
-void* Functionce59e0(void* unused, void* arg)
+void* Functionce59e0(void*, void* arg)
 {
-    (void)unused;
     std::uintptr_t* inner = reinterpret_cast<std::uintptr_t*>(arg);
     return reinterpret_cast<void*>(*reinterpret_cast<std::uintptr_t*>(*inner - 0x10));
 }

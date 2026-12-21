@@ -6,9 +6,8 @@
 #include "FreeFunction_8f2cc0.h"
 
 // Clears a four-byte output slot when present.
-void Function8f2cc0(void* unused, std::uint32_t* out)
+void Function8f2cc0(void*, std::uint32_t* out)
 {
-    (void)unused;
     if (out)
         std::memset(out, 0, sizeof(*out));
 }

@@ -7,4 +7,4 @@
 
 #include <cstdint>
 
-void* Functionce59e0(void* unused, void* arg);
+void* Functionce59e0(void*, void* arg);

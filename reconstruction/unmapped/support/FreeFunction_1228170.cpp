@@ -5,7 +5,7 @@
 // 0x1228170 Function1228170
 #include "FreeFunction_1228170.h"
 
-// Calls the trailing object method when the tag is one.
+// Calls the target ahead of the object when the field equals one.
 void Function1228170(TinyLeafObject1228170* self)
 {
     if (self->field_20 == 1)

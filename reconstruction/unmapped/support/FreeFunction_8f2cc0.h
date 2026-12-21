@@ -8,4 +8,4 @@
 #include <cstdint>
 #include <cstring>
 
-void Function8f2cc0(void* unused, std::uint32_t* out);
+void Function8f2cc0(void*, std::uint32_t* out);

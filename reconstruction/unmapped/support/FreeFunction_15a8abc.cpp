@@ -6,7 +6,7 @@
 // 0x15a8abc Function15a8abc
 #include "FreeFunction_15a8abc.h"
 
-// Clears a global flag word.
+// Clears a 32-bit global.
 void Function15a8abc()
 {
     g_TinyLeafGlobal369a800 = 0;

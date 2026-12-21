@@ -5,10 +5,10 @@
 // 0x3e2b20 Function3e2b20
 #include "FreeFunction_3e2b20.h"
 
-// Conditionally forwards to the trailing object at offset 8.
-void Function3e2b20(void* self, void* owner)
+// Forwards an adjusted address to the condition initializer.
+void Function3e2b20(std::intptr_t address, void* owner)
 {
-    void* adjusted = reinterpret_cast<char*>(self) + 8;
-    if (adjusted)
-        FunctionTinyInitItem(adjusted, owner);
+    address += 8;
+    if (address != 0)
+        FunctionTinyInitItem(reinterpret_cast<void*>(address), owner);
 }
