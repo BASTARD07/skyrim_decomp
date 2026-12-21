@@ -1,4 +1,4 @@
-// Source exposure: mixed (published project source with community adaptations, local automated binary analysis).
+// Source exposure: mixed (CommonLibSSE-NG declarations, also in the included ScaleformArrayStorage.h; local binary analysis of the pinned image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: Stamped as a twin of matched 0xd98f60 (thirdparty/scaleform/Arrayd98f60): source copied, names replaced by placeholders.
 // Adapted bodies: none in this header.

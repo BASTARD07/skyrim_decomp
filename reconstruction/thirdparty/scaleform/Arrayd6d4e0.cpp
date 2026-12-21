@@ -1,6 +1,6 @@
-// Source exposure: mixed (published project source with community adaptations, local automated binary analysis).
+// Source exposure: mixed (CommonLibSSE-NG source, also in the included ScaleformArrayStorage.h and FreeFunction_cff340.h; local binary analysis of the pinned image, also in FreeFunction_e81170.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: Stamped as a twin of matched 0xd98f60 (thirdparty/scaleform/Arrayd98f60): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of matched 0xd98f60 (thirdparty/scaleform/Arrayd98f60): source copied, names replaced by placeholders. That unit's Reserve is itself adapted from CommonLibSSE-NG GArrayDataBase::Reserve, as the Adapted bodies line says.
 // Adapted bodies: Arrayd6d4e0::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT). The allocation calls use the heap declaration in reconstruction/unmapped/support/FreeFunction_cff340.h and the descriptor type in reconstruction/unmapped/support/FreeFunction_e81170.h.
 // gran, newCapacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // desc: GUESS(low)
