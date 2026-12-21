@@ -16,8 +16,7 @@ class Ownerf63620 : public NiInterpolator
 {
 public:
     // Allocates from the engine heap; the factories test the allocation before constructing.
-    // noexcept: the target factories have one EH state per scope and no terminate state for this inlined allocator.
-    static void* operator new(std::size_t a_size) throw()
+    static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
