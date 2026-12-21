@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "Ownerc61b20_c61b20.h"
 
-// Frees the slot of an entry that leaves its chain; see the declaration for the three ways it is unlinked.
+// Frees the slot of an entry that leaves its chain; see the declaration for the four ways it is unlinked.
 std::int32_t Ownerc61b20::Functionc61b20(const void* a_key, std::int32_t a_index)
 {
     std::int32_t index = entries._data[a_index].link;

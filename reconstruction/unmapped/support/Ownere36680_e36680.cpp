@@ -6,7 +6,7 @@
 // CI hash: 0xe36680 ?Functione36680@Ownere36680@@QEAAXPEAUTargetse36680@@PEAUArgumentse36680@@@Z
 #include "Ownere36680_e36680.h"
 
-// Reads a float from the arguments and stores it in every target, marking each as holding a value.
+// Reads a float from the arguments and when it is not 0, stores it, converted to a 16-bit integer, in every target, marking each as holding a value.
 void Ownere36680::Functione36680(Targetse36680* a_targets, Argumentse36680* a_arguments)
 {
     std::uint64_t index = 0;

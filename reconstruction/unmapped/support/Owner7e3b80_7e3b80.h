@@ -3,6 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner7e3b80, Item7e3b80, g_default7e3b80, Resolve7e3b80: GUESS(low); placeholders, g_default7e3b80 is not yet defined in this repository
 // Function7e3b80, a_item, a_out, flags, unk00, value: GUESS(low) STANDIN; placeholder names
+// kValueMask: GUESS(low); named for its use in the function
 #pragma once
 
 #include <cstdint>

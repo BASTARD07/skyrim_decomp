@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner1490290, Owner1490290::kStride: GUESS(low); placeholder, the class has no data members
-// Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there (included by the .cpp)
+// Function10c240: from unmapped/support/FreeFunction_10c240.h (included by the .cpp), labelled there (included by the .cpp)
 // Function1490290, a_count, a_dst, a_dstIndex, a_src, a_srcIndex: GUESS(low) STANDIN; placeholder names
 #pragma once
 

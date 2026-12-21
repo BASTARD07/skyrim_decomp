@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names from the included unmapped/support/Allocator3356368.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // 0x1273de0 Owner1273de0::Clear
@@ -22,8 +22,8 @@ void Owner1273de0::Clear()
             } while (element != last);
             element = begin;
         }
-        if (g_hooks3356368.unk00 && g_hooks3356368.release) {
-            g_hooks3356368.release(element);
+        if (g_allocator3356368.acquire && g_allocator3356368.release) {
+            g_allocator3356368.release(element);
         }
         begin = nullptr;
         end = nullptr;

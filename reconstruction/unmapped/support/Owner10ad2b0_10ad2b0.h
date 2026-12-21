@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; AutoMemContext from the included header, which draws on the FO4 PDB hints and a sibling source; names from the included bscore/AutoMemContext.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from the included bscore/AutoMemContext.h, labelled there; FO4 PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h, labelled there
 // Owner10ad2b0, Owner10ad2b0::ReleaseHeldObject, Owner10ad2b0::unk00, Owner10ad2b0::holder, HolderNode10ad2b0, HolderNode10ad2b0::unk00, HolderNode10ad2b0::link30, LinkNode10ad2b0, LinkNode10ad2b0::unk00, LinkNode10ad2b0::counted10, Counted10ad2b0, Counted10ad2b0::Unk_00, Counted10ad2b0::Slot01, Counted10ad2b0::refCount, kMemoryContext10ad2b0: GUESS(low) STANDIN; the classes are not identified, only what the function uses
 // context: GUESS(low) STANDIN; placeholder names
 #pragma once

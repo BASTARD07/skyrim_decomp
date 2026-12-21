@@ -55,7 +55,7 @@ public:
     Shared10ab780* object;
 };
 
-// Placeholder class that holds a shared object at offset 10; only what the code uses is declared.
+// Placeholder class that holds a shared object at offset 08; only what the code uses is declared.
 class Owner10ab780
 {
 public:

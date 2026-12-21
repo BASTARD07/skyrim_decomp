@@ -1,4 +1,4 @@
-// Source exposure: mixed (names from the included headers, which draw on community source, the 2013 map and the CrashLogger PDB; the pinned image listing; names from the included bshavok/hkArray.h, labelled there; names from the included bshavok/hkArrayUtil.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from the included bshavok/hkArray.h, labelled there; names from the included bshavok/hkArrayUtil.h, labelled there; names from the 2013 linker map).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xb5ce10 (unmapped/support/Ownerb5ce10_b5ce10): source copied, names replaced by placeholders.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

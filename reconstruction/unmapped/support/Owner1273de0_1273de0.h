@@ -1,12 +1,15 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names from the included unmapped/support/Allocator3356368.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
-// Owner1273de0, Owner1273de0::Clear, Owner1273de0::begin, Owner1273de0::end, Owner1273de0::capacityEnd, Element1273de0, Element1273de0::unk00, Element1273de0::Release126fe60, Hooks1273de0, Hooks1273de0::unk00, Hooks1273de0::release, g_hooks3356368: GUESS(low) STANDIN; only what the code uses is declared
+// Owner1273de0, Owner1273de0::Clear, Owner1273de0::begin, Owner1273de0::end, Owner1273de0::capacityEnd, Element1273de0, Element1273de0::unk00, Element1273de0::Release126fe60, Hooks1273de0::unk00, Hooks1273de0::release: GUESS(low) STANDIN; only what the code uses is declared
 // a_flags, element: GUESS(low) STANDIN; placeholder names
+// Allocator3356368, Allocator3356368::acquire, Allocator3356368::release, g_allocator3356368: from unmapped/support/Allocator3356368.h, labelled there
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+
+#include "Allocator3356368.h"
 
 // One element of the owner's block of elements; only its size is known.
 struct Element1273de0
@@ -17,14 +20,6 @@ struct Element1273de0
     std::uint64_t unk00[256];
 };
 static_assert(sizeof(Element1273de0) == 0x800, "element size");
-
-// A global pair: a word that is tested for zero, and the function that gives a block back.
-struct Hooks1273de0
-{
-    std::uint64_t unk00;
-    void (*release)(void* a_block);
-};
-extern Hooks1273de0 g_hooks3356368;
 
 class Owner1273de0
 {

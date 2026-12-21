@@ -6,7 +6,7 @@
 // CI hash: 0x200b40 ??1Owner200b40@@QEAA@XZ
 #include "Owner200b40_200b40.h"
 
-// Resets the held reference; the held member then drops whatever remains.
+// Resets the held reference, then destroys the held member.
 Owner200b40::~Owner200b40()
 {
     held.Reset();

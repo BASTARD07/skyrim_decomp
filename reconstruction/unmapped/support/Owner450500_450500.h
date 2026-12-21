@@ -14,7 +14,7 @@
 class Owner450500Base0
 {
 public:
-    // Base destructor, defined here so a derived destructor runs it in place.
+    // Base destructor; the owner's destructor ends by running it.
     virtual ~Owner450500Base0() {}
 };
 
@@ -22,7 +22,7 @@ public:
 class Owner450500Base1
 {
 public:
-    // Base destructor, defined here so a derived destructor runs it in place.
+    // Base destructor; the owner's destructor ends by running it.
     virtual ~Owner450500Base1() {}
 };
 

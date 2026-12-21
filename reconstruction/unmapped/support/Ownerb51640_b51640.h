@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; hkpWorldObject_b5dc00.h labelled there).
+// Source exposure: mixed (the pinned image listing; hkpWorldObject_b5dc00.h labelled there; CrashLogger PDB names; names from a sibling project).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xb51560 (unmapped/support/Ownerb51560_b51560): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Ownerb51640, Baseb51640, Arrayb51640, arrayD0, arrayE0, unkF0, arrayF0: GUESS(low) STANDIN; original owner is unknown, only what the code uses is declared
-// hkpWorldObject, FinishingFlag: from bshavok/hkpWorldObject_b5dc00.h, labelled there
+// hkpWorldObject: CRASHLOGGER_PDB(59818@2026.10.24); from bshavok/hkpWorldObject_b5dc00.h, labelled there
+// FinishingFlag: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); from bshavok/hkpWorldObject_b5dc00.h, labelled there
 // capacityAndFlags, data, flag, size: GUESS(low) STANDIN; placeholder names
 #pragma once
 

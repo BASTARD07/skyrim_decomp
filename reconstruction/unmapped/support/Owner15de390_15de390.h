@@ -6,7 +6,8 @@
 
 #include <cstdint>
 
-// Callback that is asked for the rest of a skip; the arguments are member 28 and the count still to skip.
+// Callback that is asked for the rest of a skip, when member 10 is set; the arguments are member 28 and the count
+// still to skip.
 using SkipCallback15de390 = void (*)(void* a_context, std::int32_t a_count);
 
 // A partial view of a buffered reader; only what the code uses is declared.

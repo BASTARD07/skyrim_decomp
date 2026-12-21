@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of 0x7e3b80 (unmapped/support/Owner7e3b80_7e3b80): source copied, names replaced by placeholders.
 // Owner7ed820, Item7ed820, g_default7ed820, Resolve7ed820: GUESS(low); placeholders, g_default7ed820 is not yet defined in this repository
 // Function7ed820, a_item, a_out, flags, unk00, value: GUESS(low) STANDIN; placeholder names
+// kValueMask: GUESS(low); named for its use in the function
 #pragma once
 
 #include <cstdint>

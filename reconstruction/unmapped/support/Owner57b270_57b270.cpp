@@ -9,7 +9,7 @@
 namespace
 {
     // Reverses the order of the low 16 bits by swapping neighbouring bit groups of growing width.
-    int ReverseBits16(int a_value)
+    inline int ReverseBits16(int a_value)
     {
         a_value = ((a_value >> 1) & 0x5555) | ((a_value & 0x5555) << 1);
         a_value = ((a_value >> 2) & 0x3333) | ((a_value & 0x3333) << 2);
@@ -24,6 +24,7 @@ int Owner57b270::DecodeSlow(const CodeTable57b270& a_table)
 {
     int reversed = ReverseBits16(static_cast<int>(codeBuffer));
     int length = kFirstSlowLength57b270;
+    // NOTE: original does not bound the length here; a valid table ends the search before its last entry.
     while (!(reversed < a_table.maxCode[length])) {
         ++length;
     }

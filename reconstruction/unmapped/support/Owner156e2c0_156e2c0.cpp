@@ -7,15 +7,6 @@
 #include "Owner156e2c0_156e2c0.h"
 #include <intrin.h>
 
-// Copies the text pointer and adds one reference to it when it is set.
-SharedText156e2c0::SharedText156e2c0(const SharedText156e2c0& a_other)
-{
-    text = a_other.text;
-    if (text) {
-        // The count is a 64-bit value in front of the text and shared between threads.
-        _InterlockedIncrement64(reinterpret_cast<volatile long long*>(text - 16));
-    }
-}
 
 // Copies a_source into the result, lets the helper work on the result and returns it.
 SharedText156e2c0 Owner156e2c0::Function156e2c0(const SharedText156e2c0& a_source, ArgBox156e2c0* a_arg3)

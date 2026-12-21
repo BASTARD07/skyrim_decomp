@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; AutoMemContext from the included header, which draws on the FO4 PDB hints and a sibling source; names from the included bscore/AutoMemContext.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from the included bscore/AutoMemContext.h, labelled there; FO4 PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // 0x10ad2b0 Owner10ad2b0::ReleaseHeldObject

@@ -6,12 +6,21 @@
 #pragma once
 
 #include <cstdint>
+#include <intrin.h>
 
-// A handle to text whose reference count sits just before the text; only what the code uses is declared.
+// A handle to text whose reference count is the 64-bit word 16 bytes before the text; only what the code uses is declared.
 struct SharedText156e120
 {
     // Copy: shares the text and counts one more reference.
-    SharedText156e120(const SharedText156e120& a_other);
+    SharedText156e120(const SharedText156e120& a_other)
+    {
+        text = a_other.text;
+        if (text) {
+            // volatile: the count is the 64-bit word 16 bytes before the text, changed only through the interlocked
+            // intrinsics, which take a volatile pointer.
+            _InterlockedIncrement64(reinterpret_cast<volatile long long*>(text - 16));
+        }
+    }
     // Destructor: not reconstructed here.
     ~SharedText156e120();
 

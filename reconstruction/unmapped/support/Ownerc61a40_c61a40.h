@@ -38,7 +38,10 @@ public:
 class Ownerc61a40
 {
 public:
-    // Takes the entry out of its chain and frees its slot: either the chained entry is moved into place and its slot freed, or the entry is unlinked from the bucket or from the entry before it. Returns the index moved into place, or -1 when nothing was moved.
+    // Takes the entry out of its chain and frees one slot. When the entry has a successor, the successor is moved
+    // into its place and the successor's slot is freed. Otherwise: when the entry is the bucket's only entry the bucket
+    // is emptied; when it follows the bucket's head, the head's link is cleared; else the head's payload moves into the
+    // entry's slot, the head's successor becomes the head and the head's slot is freed. The freed slot goes on the free list.
     std::int32_t Functionc61a40(const void* a_key, std::int32_t a_index);
 
     hkArray<Slotc61a40> entries;  // 00

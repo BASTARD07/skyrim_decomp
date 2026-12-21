@@ -3,6 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // Ownerb3d150, Bank0b3d150, Bank10b3d150, Bank18b3d150, Bank20b3d150, Bank28b3d150: GUESS(low); placeholders
 // Functionb3d150, Unk_00, a_set, a_where, mode, unk08, unk30: GUESS(low) STANDIN; placeholder names
+// kMode: GUESS(low); named for its use in the function
 #pragma once
 
 #include <cstdint>
@@ -39,7 +40,7 @@ struct Bank28b3d150
 class Ownerb3d150 : public Bank0b3d150, public Bank10b3d150, public Bank18b3d150, public Bank20b3d150, public Bank28b3d150
 {
 public:
-    // Stores the five tables and, when the flag is set, the mode value; inlined into Functionb3d150.
+    // Stores the five tables and, when the flag is set, the mode value.
     Ownerb3d150(std::int32_t a_set)
     {
         if (a_set) {

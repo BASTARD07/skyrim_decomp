@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; SweptShape_56b580.h labelled there).
+// Source exposure: mixed (the pinned image listing; SweptShape_56b580.h labelled there; FO4 PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x56a4c0 (unmapped/support/Owner56a4c0_56a4c0): source copied, names replaced by placeholders; declarations added where its code needs them, and the names it refers to set to this function's own (Leaf56b0d0).
 // Recipe: reconstruction/recipes/o2-fpfast.json

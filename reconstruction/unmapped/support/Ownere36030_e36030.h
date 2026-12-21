@@ -55,7 +55,7 @@ struct Targetse36030
 class Ownere36030
 {
 public:
-    // Reads a float from the arguments and stores it in every target, marking each as holding a value.
+    // Reads a float from the arguments and when it is not 0, stores it, converted to a 16-bit integer, in every target, marking each as holding a value.
     void Functione36030(Targetse36030* a_targets, Argumentse36030* a_arguments);  // compared: 0xe36030
 
     // Reads a float from two words; called here, not reconstructed in this unit.
