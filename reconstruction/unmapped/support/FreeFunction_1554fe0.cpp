@@ -13,11 +13,11 @@ void Function1554fe0(TextureSlot1554fe0* a_self, RefObject1554fe0* a_next)
     RefObject1554fe0* old = a_self->ptr;
     if (old != a_next) {
         if (a_next != nullptr) {
-            // Atomic reference count increment matches lock inc instruction.
+            // Atomic reference count increment.
             _InterlockedIncrement(&a_next->refCount);
         }
         a_self->ptr = a_next;
-        // Atomic decrement matches lock xadd instruction before release check.
+        // Atomic reference count decrement.
         if (old != nullptr && _InterlockedExchangeAdd(&old->refCount, -1) == 1) {
             old->ReleaseStorage();
         }

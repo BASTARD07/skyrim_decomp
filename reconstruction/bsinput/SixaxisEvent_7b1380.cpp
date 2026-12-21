@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the executable's RTTI; CrashLogger PDB names and sizes).
 // Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x7b1380 SixaxisEvent::SixaxisEvent
 // Adapted bodies: none

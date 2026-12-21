@@ -14,7 +14,7 @@ void Function1554f90(TextureSlot1554f90* a_self, std::int32_t a_target)
     RefObject1554f90* old = a_self->ptr;
     if (old != nullptr) {
         a_self->ptr = nullptr;
-        // Atomic decrement matches lock xadd instruction before release check.
+        // Atomic reference count decrement.
         if (_InterlockedExchangeAdd(&old->refCount, -1) == 1) {
             old->ReleaseStorage();
         }

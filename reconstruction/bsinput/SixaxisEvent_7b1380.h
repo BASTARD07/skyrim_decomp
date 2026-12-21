@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the executable's RTTI; CrashLogger PDB names and sizes).
 // Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // InputEvent, IDEvent, SixaxisEvent: EXE_RTTI; SixaxisEvent derives from IDEvent, which derives from InputEvent
 // InputEvent::device, InputEvent::eventType, InputEvent::next, IDEvent::userEvent, IDEvent::idCode, SixaxisEvent::orientation, BSFixedString, NiPoint3, NiQuaternion: CRASHLOGGER_PDB(59818@2026.10.24)
 // SixaxisEvent::SixaxisEvent: CRASHLOGGER_PDB(59818@2026.10.24)

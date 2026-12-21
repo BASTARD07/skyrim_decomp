@@ -35,7 +35,7 @@ namespace
 void Function1086d10(Source1086d10* a_src, Dest1086d10* a_dst)
 {
     a_dst->tag = a_src->tag;
-    // Unaligned 16-byte vector copy matching the target load and store.
+    // Atomic vector load and store.
     _mm_storeu_ps(a_dst->vec.values, _mm_loadu_ps(a_src->vec.values));
     CopyRef(a_dst, a_src);
 }

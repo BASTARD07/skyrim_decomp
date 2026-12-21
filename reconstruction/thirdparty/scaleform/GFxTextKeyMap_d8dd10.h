@@ -14,7 +14,7 @@ public:
     GRefCountImplCore() : refCount(1) {}
     virtual ~GRefCountImplCore();  // 00
 
-    // volatile: Scaleform GRefCountImplCore reference count uses volatile storage (matches GRefCountNTSImpl.h)
+    // volatile: atomic reference count shared across threads
     volatile std::uint32_t refCount;  // 08
     std::uint32_t unk0C;              // 0C
 };

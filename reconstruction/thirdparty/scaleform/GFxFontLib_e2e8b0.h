@@ -34,7 +34,7 @@ class GRefCountBase
 public:
     virtual ~GRefCountBase();
 
-    // volatile: Scaleform's GRefCountImplCore refcount is atomic, and target keeps the base vtable store ordered before it.
+    // volatile: atomic reference count shared across threads
     volatile std::int32_t refCount;  // 08
 
 protected:
