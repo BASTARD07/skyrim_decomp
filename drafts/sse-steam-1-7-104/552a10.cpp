@@ -1,4 +1,4 @@
-// Near miss: 97.78% | register-schedule
+// Near miss: 92.57% | register-schedule
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the pinned image listing and its RTTI).
 // Code origin: original, from the pinned image listing; no sibling or community body adapted.
 // SPDX-License-Identifier: CC0-1.0
