@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
-// CombatActionArg, CombatActionArg::Function637ab0, Form8bccd0, Form8bccd0::flags, LookupFormById,
-// Function8ae8c0, Owner8ae8c0: GUESS(low) STANDIN
+// CombatActionArg, CombatActionArg::Function637ab0, Form8bccd0, Form8bccd0::flags, LookupFormById, Function8ae8c0, Owner8ae8c0: GUESS(low) STANDIN
 // Function854f90, unk00, unk10: GUESS(low) STANDIN
 #pragma once
 #include "CombatDisableActionController_8bccd0.h"

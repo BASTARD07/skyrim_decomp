@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0xfff130 (gamebryo/nimain/BSInvMarker_fff130): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later
-// NiExtraData::SetName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiExtraData, NiExtraData::SetName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager::EnsureInit, g_memoryManager, g_memoryManagerGuard: GUESS(low); the general heap the allocation goes through, named after the callees the listing shows
 // g_name1: GUESS(low); read from the listing, no community declaration
-// Functionffefe0, Ownerffefe0: GUESS(low) STANDIN
-// NiExtraData, zoom, rotationX, rotationY, rotationZ, unk22: GUESS(low) STANDIN
+// Functionffefe0, Ownerffefe0, unk22: GUESS(low) STANDIN
+// zoom, rotationX, rotationY, rotationZ: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 #pragma once
 #include "BSInvMarker_fff130.h"
 

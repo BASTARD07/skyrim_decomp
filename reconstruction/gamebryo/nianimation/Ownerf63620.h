@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image; sibling decompilation code; sibling symbol-file names).
+// Source exposure: mixed (community headers; compared functions from the pinned image; included headers carry sibling-derived declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below. Stamped as a twin of matched 0xf64340 (gamebryo/nianimation/NiTransformInterpolator_f64340): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiQuatTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name only, layout from the listing
@@ -15,9 +15,8 @@
 class Ownerf63620 : public NiInterpolator
 {
 public:
-    // The engine heap; the factories test the allocation before constructing.
-    // throw(): the compared factories have one EH state per scope and none for the inlined allocator, which a noexcept
-    // one would add (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
+    // Allocates from the engine heap; the factories test the allocation before constructing.
+    // noexcept: the target factories have one EH state per scope and no terminate state for this inlined allocator.
     static void* operator new(std::size_t a_size) throw()
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
