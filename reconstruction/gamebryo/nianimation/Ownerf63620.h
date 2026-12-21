@@ -23,7 +23,7 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    // Initialises the transform to the default bind pose and clears the override data.
+    // Copies the default bind pose and clears the override data, then writes the negative FLT_MAX sentinel into translate.x, rotate.x and scale.
     Ownerf63620()
     {
         transformValue.translate.x = g_defaultTranslation.x;
