@@ -2,6 +2,7 @@
 // Code origin: original; written from the pinned image listing. Stamped as a twin of matched 0x100c6a0 (unmapped/support/FreeFunction_100c6a0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Target100d3c0, Process, Entry100d3c0, g_object143331f30, g_handlers1433301a0, g_index1433301b8, Function100d3c0: GUESS(low) STANDIN
+// Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14: GUESS(low) STANDIN
 #pragma once
 #include <cstdint>
 

@@ -8,6 +8,7 @@
 // BShkbAnimationGraph: GUESS(low) STANDIN; allocated size, count offset and constructor read from the listing
 // BSTSmartPointer: GUESS(low); assignment shape read from the listing
 // Function556c70, Owner556c70: GUESS(low) STANDIN
+// animationGraphManager, unk10: GUESS(low) STANDIN
 #pragma once
 #include "SimpleAnimationGraphManagerHolder_5566c0.h"
 

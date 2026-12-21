@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Unlock575550: GUESS(low) STANDIN; original owner is unknown
 // Function575550: GUESS(low); provisional entry name
+// HeapStorage575550, _data, _capacity: GUESS(low) STANDIN
 #pragma once
 #include <cstdint>
 #include <cstddef>
