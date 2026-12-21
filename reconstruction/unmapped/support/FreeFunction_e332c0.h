@@ -1,0 +1,29 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Functione332c0, SpanItemE332c0, SpanListE332c0, unk00, value, items, count, unk10, index, a_self: GUESS(low)
+#pragma once
+
+#include <cstdint>
+#include <cstddef>
+
+struct SpanItemE332c0
+{
+    std::uint8_t unk00[0x10];  // 00
+    std::int32_t value;        // 10
+};
+static_assert(offsetof(SpanItemE332c0, value) == 0x10, "SpanItemE332c0::value offset");
+
+struct SpanListE332c0
+{
+    SpanItemE332c0* const* items;  // 00
+    std::size_t count;             // 08
+    std::uint8_t unk10[0x18];      // 10
+    std::uint32_t index;           // 28
+};
+static_assert(offsetof(SpanListE332c0, items) == 0x00, "SpanListE332c0::items offset");
+static_assert(offsetof(SpanListE332c0, count) == 0x08, "SpanListE332c0::count offset");
+static_assert(offsetof(SpanListE332c0, index) == 0x28, "SpanListE332c0::index offset");
+
+// Returns items[index]->value - items[0]->value when index is nonzero and in range, else 0.
+std::int32_t Functione332c0(const SpanListE332c0* a_self);  // compared: 0xe332c0
