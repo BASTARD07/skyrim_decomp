@@ -21,7 +21,7 @@ private:
     std::uint8_t unk04[16];  // 04
 };
 
-// Support point of the placeholder shape; declared for the template below.
+// Support point of the placeholder shape; declared for the template of the included header to call.
 NiPoint3 CalculateSupport(const Leaf56b0d0& a_shape, const NiPoint3& a_direction);
 }  // namespace CombatMathUtilities
 

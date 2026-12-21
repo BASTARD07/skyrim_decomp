@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included bshavok/hkArray.h, labelled there; names from the included bshavok/hkArrayUtil.h, labelled there; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; names from the included bshavok/hkArray.h, labelled there; names from bshavok/hkArrayUtil.h (included by the .cpp), labelled there; names from the 2013 linker map).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xb5ce10 (unmapped/support/Ownerb5ce10_b5ce10): source copied, names replaced by placeholders.
 // Ownerc68d50, Ownerc68d50::AppendPointers, Ownerc68d50::kPointerSize, a_allocator, a_source, a_count: GUESS(low); placeholder names

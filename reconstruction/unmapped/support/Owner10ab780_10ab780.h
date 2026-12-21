@@ -15,7 +15,7 @@ public:
     virtual void Unk_00();
     virtual void Release10ab780();
 
-    // The count of references, changed only through the interlocked intrinsics.
+    // The count of references.
     long refCount;  // 08
     std::uint32_t unk0C;     // 0C
 

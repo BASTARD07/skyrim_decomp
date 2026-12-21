@@ -6,8 +6,8 @@
 // Adapted bodies: none.
 #include "Owner1273de0_1273de0.h"
 
-// Releases every element, gives the block back through the global function when both of its
-// words are set, then empties the owner.
+// Releases every element, gives the block back through the global function when its acquire and release are both
+// set, then empties the owner.
 void Owner1273de0::Clear()
 {
     Element1273de0* element = begin;

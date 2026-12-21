@@ -24,7 +24,7 @@ int Owner5a7680::DecodeSlow(const CodeTable5a7680& a_table)
 {
     int reversed = ReverseBits16(static_cast<int>(codeBuffer));
     int length = kFirstSlowLength5a7680;
-    // NOTE: original does not bound the length here; a valid table ends the search before its last entry.
+    // NOTE: original does not bound the length here.
     while (!(reversed < a_table.maxCode[length])) {
         ++length;
     }

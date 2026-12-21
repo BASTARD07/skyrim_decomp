@@ -26,6 +26,7 @@ void Ownere360d0::Functione360d0(Targetse360d0* a_targets, Argumentse360d0* a_ar
     Functione36e10(&result, first, second);
     std::uint64_t i = 0;
     if (result != 0.0f && i < a_targets->count) {
+        // The float goes through a 64-bit integer; its low 16 bits are the stored value.
         const std::int16_t stored = static_cast<std::int16_t>(static_cast<std::int64_t>(result));
         do {
             Targete360d0* target = a_targets->items[i];

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerd3f730, Ownerd3f730::~Ownerd3f730, Based3f730, Based3f730::~Based3f730, Based3f730::Destroyd40be0, Payloadd3f730, SharedPtrd3f730, SharedPtrd3f730::~SharedPtrd3f730, ptr, unk08, payload, first, second: GUESS(low) STANDIN; only what the code uses is declared
-// GRefCountImpl: from reconstruction/thirdparty/scaleform/GRefCountImpl.h, labelled there
+// GRefCountImpl: from thirdparty/scaleform/GRefCountImpl.h, labelled there
 // a_flags, a_payload: GUESS(low) STANDIN; placeholder names
 // Release: from thirdparty/scaleform/GRefCountImpl.h, labelled there
 #pragma once

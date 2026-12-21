@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerc61a40, Ownerc61a40::Functionc61a40, Slotc61a40, Slotc61a40::payload, Slotc61a40::link, Slotc61a40::unk0C, Bucketc61a40, Bucketc61a40::unk00, Bucketc61a40::link, Tablec61a40, Tablec61a40::Findaa6700, Tablec61a40::buckets, entries, table, unk18, freeHead: GUESS(low) STANDIN; only what the code uses is declared
-// hkArray: from bshavok/hkArray.h, labelled there
+// hkArray, _data: from bshavok/hkArray.h, labelled there
 // a_index, a_key: GUESS(low) STANDIN; placeholder names
 #pragma once
 

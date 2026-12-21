@@ -10,7 +10,7 @@
 // still to skip.
 using SkipCallback57aec0 = void (*)(void* a_context, std::int32_t a_count);
 
-// A partial view of a buffered reader; only what the code uses is declared.
+// A partial view of the owner, which is not identified; only what the code uses is declared.
 class Owner57aec0
 {
 public:

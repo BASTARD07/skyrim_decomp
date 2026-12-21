@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x450470 (unmapped/support/Owner450470_450470): source copied, names replaced by placeholders.
 // Owner450500, Owner450500Base0, Owner450500Base1, Owner450500Link: GUESS(low) STANDIN; original owner is unknown, only what the code uses is declared
-// Objeb1100: from reconstruction/unmapped/support/Objeb1100.h, labelled there
+// Objeb1100: from unmapped/support/Objeb1100.h, labelled there
 // bits, link: GUESS(low) STANDIN; placeholder names
 #pragma once
 

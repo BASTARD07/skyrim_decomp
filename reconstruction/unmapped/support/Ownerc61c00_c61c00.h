@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xc61a40 (unmapped/support/Ownerc61a40_c61a40): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Ownerc61c00, Ownerc61c00::Functionc61c00, Slotc61c00, Slotc61c00::payload, Slotc61c00::link, Slotc61c00::unk0C, Bucketc61c00, Bucketc61c00::unk00, Bucketc61c00::link, Tablec61c00, Tablec61c00::Findaa6700, Tablec61c00::buckets, entries, table, unk18, freeHead: GUESS(low) STANDIN; only what the code uses is declared
-// hkArray: from bshavok/hkArray.h, labelled there
+// hkArray, _data: from bshavok/hkArray.h, labelled there
 // a_index, a_key: GUESS(low) STANDIN; placeholder names
 #pragma once
 
