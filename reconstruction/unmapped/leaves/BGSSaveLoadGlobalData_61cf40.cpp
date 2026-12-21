@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Game/SaveGame/BGSSaveLoadGlobalData.cpp:787
 // 0x61cf40 BGSSaveLoadGlobalData::RevertGlobalDataRange
+// CI hash: 0x61cf40 ?RevertGlobalDataRange@BGSSaveLoadGlobalData@@SAXII_N@Z
 // Adapted bodies: BGSSaveLoadGlobalData::RevertGlobalDataRange from the sibling source named above
 #include "BGSSaveLoadGlobalData_61cf40.h"
 

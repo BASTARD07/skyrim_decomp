@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/MuzzleFlash.cpp:186
 // 0x7f6300 MuzzleFlash::DetachLight
+// CI hash: 0x7f6300 ?DetachLight@MuzzleFlash@@QEAAXXZ
 #include "MuzzleFlash_7f6300.h"
 
 // Take the muzzle light out of the scene before dropping the effect's reference to it.

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0x11f4940 PathingTaskData::ProcessPhysicsPath
+// CI hash: 0x11f4940 ?ProcessPhysicsPath@PathingTaskData@@QEAAXXZ
 // Adapted bodies: none
 #include "PathingTaskData_11f4940.h"
 

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x14f3b0 IngredientItem::SaveGame
+// CI hash: 0x14f3b0 ?SaveGame@IngredientItem@@UEAAXPEAVBGSSaveFormBuffer@@@Z
 // Adapted bodies: none
 #include "IngredientItem_14f3b0.h"
 

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2c7200 TESObjectCELL::GetLoadedObject2c7200
+// CI hash: 0x2c7200 ?GetLoadedObject2c7200@TESObjectCELL@@QEAAPEAVNiRefObject@@XZ
 // Cookbook: 0x2c7200 29
 // Adapted bodies: none.
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:22, src/RE/N/NiRefObject.cpp:28, include/RE/N/NiSmartPointer.h:17 and include/RE/N/NiSmartPointer.h:75 (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)

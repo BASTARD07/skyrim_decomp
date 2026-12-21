@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // 0x847d40 Obj847d40::Function847d40
+// CI hash: 0x847d40 ?Function847d40@Obj847d40@@SAPEAVItem847d40@@PEAVOwner847d40@@@Z
 #include "Obj847d40.h"
 
 // Allocates a new item for the owner.

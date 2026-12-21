@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the pinned image listing and community declarations
 // 0x52d410 TESWaterSystem::AddRipple
+// CI hash: 0x52d410 ?AddRipple@TESWaterSystem@@QEAAXAEBUNiPoint2@@M@Z
 // Adapted bodies: none
 #include "TESWaterSystem_52d410.h"
 

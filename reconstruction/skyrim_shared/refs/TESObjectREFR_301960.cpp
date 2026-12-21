@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x301960 TESObjectREFR::IsInsideRegion301960
+// CI hash: 0x301960 ?IsInsideRegion301960@TESObjectREFR@@QEAA_NPEAVPointRegion301960@@_N@Z
 // Adapted bodies: none
 #include "TESObjectREFR_301960.h"
 

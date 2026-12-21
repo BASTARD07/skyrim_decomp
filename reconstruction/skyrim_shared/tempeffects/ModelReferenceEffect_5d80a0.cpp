@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5d80a0 SimpleAnimationGraphManagerHolder::PostChangeAnimationManager
+// CI hash: 0x5d80a0 ?PostChangeAnimationManager@ModelReferenceEffect@@UEAAXAEBV?$BSTSmartPointer@VBShkbAnimationGraph@@@@0@Z
 // SimpleAnimationGraphManagerHolder::PostChangeAnimationManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: none
 #include "ModelReferenceEffect_5d80a0.h"

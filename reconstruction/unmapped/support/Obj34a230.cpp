@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesscriptcompiler.cpp:30
 // SPDX-License-Identifier: CC0-1.0
 // 0x34a230 Obj34a230::LocateCommand
+// CI hash: 0x34a230 ?LocateCommand@Obj34a230@@SAPEAUScriptCommand34a230@@H@Z
 #include "Obj34a230.h"
 
 // Looks up a console or script command table entry by opcode, or returns nullptr if out of range.

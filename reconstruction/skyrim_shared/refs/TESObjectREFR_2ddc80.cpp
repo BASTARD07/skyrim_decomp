@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2ddc80 TESObjectREFR::Function2ddc80
+// CI hash: 0x2ddc80 ?Function2ddc80@TESObjectREFR@@QEAAXXZ
 // Adapted bodies: none
 #include "TESObjectREFR_2ddc80.h"
 

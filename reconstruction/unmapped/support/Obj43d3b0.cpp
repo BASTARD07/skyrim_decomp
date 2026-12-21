@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x43d3b0 Obj43d3b0::MapCode
+// CI hash: 0x43d3b0 ?MapCode@Obj43d3b0@@SAHH@Z
 // Adapted bodies: none
 #include "Obj43d3b0.h"
 

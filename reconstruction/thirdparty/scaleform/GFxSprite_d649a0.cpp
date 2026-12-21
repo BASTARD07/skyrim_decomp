@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0xd649a0 GFxSprite::PropagateScale9GridExists
+// CI hash: 0xd649a0 ?PropagateScale9GridExists@GFxSprite@@UEAAXXZ
 // Adapted bodies: none
 #include "GFxSprite_d649a0.h"
 

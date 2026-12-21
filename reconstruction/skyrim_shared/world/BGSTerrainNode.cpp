@@ -4,6 +4,7 @@
 // Code origin: original reconstruction from the pinned image listing; class names and member
 // layout from the pinned community headers, marked with labels below. No game bytes are stored here.
 // 0x5188b0 BGSTerrainNode::UnloadDataRecurse
+// CI hash: 0x5188b0 ?UnloadDataRecurse@BGSTerrainNode@@QEAAXI@Z
 // 0x519dd0 BGSTerrainNode::IsWithinObjectLevel0Distance
 // 0x519e00 BGSTerrainNode::IsWithinObjectLevel1Distance
 // IsWithinObjectLevel0Distance, IsWithinObjectLevel1Distance, UnloadDataRecurse, UnloadData,

@@ -2,6 +2,7 @@
 // Code origin: original; reconstructed from the pinned image listing only.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1066070 Function1066070
+// CI hash: 0x1066070 ?Function1066070@@YAXPEAUbhkCharRigidBodyController@@MM@Z
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 #include "FreeFunction_1066070.h"
