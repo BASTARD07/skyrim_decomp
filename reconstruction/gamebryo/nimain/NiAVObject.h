@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, Fallout 3 sibling, CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction with the cited Fallout 3 sibling helpers.
 // Adapted bodies: TestBit, NiPoint3::operator=.
