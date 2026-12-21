@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; names from the included thirdparty/scaleform/GASObject.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xdb0180 (unmapped/support/Ownerdb0180_db0180): source copied, names replaced by placeholders, and the values that differ set to this function's.
-// GASEnvironment, GASStringContext, GASGlobalContext, GASObject: from thirdparty/scaleform/GASObject.h, labelled there
+// GASEnvironment, GASStringContext, GASGlobalContext, GASObject, GASEnvironment::stringContext, GASStringContext::globalContext: from thirdparty/scaleform/GASObject.h, labelled there
 // Ownerdc2580, Ownerdc2580::Ownerdc2580, Ownerdc2580::Slot0, Ownerdc2580::Slot1, Basedc2580_0, Basedc2580_0::Basedc2580_0, Basedc2580_0::Slot0, Basedc2580_0::unk08, Basedc2580_1, Basedc2580_1::Slot1, Basedc2580_1::Calleecf8630, Calleed27de0: GUESS(low) STANDIN; only what the code uses is declared
 // a_env, a_globalContext, a_prototype, a_stringContext, a_type: GUESS(low) STANDIN; placeholder names
 #pragma once

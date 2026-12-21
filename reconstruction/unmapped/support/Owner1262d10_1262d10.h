@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner1262d10, Owner1262d10::first, Owner1262d10::unk18, Owner1262d10::second, Owner1262d10::unk78, Owner1262d10::third: GUESS(low) STANDIN; the owner holds three buffers and its class is not identified; only the buffers are declared, the gaps between them are unknown
-// Array1264e70, Array1264e70::first, Array1264e70::last, Array1264e70::end, DestroyObject1264e70, Element1264e70: from unmapped/support/Element1264e70.h, labelled there
+// Array1264e70, Array1264e70::first, DestroyObject1264e70, Element1264e70: from unmapped/support/Element1264e70.h, labelled there
 #pragma once
 
 #include <cstdint>

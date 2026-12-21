@@ -20,7 +20,6 @@ class Cleanup13429a0
 {
 public:
     // guess: calls the callback with the context when a callback is set, then clears the context.
-    // guess: calls the callback with the context when a callback is set, then clears the context.
     ~Cleanup13429a0()
     {
         if (callback) {

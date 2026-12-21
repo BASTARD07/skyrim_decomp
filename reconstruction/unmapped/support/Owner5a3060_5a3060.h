@@ -11,7 +11,7 @@
 class Owner5a3060
 {
 public:
-    // Callee at 0x5a7260, declared only: refills the buffer.
+    // Callee at 0x5a7260, declared only; guess: it refills the buffer.
     void Callee5a7260();
 
     // Reads two bytes, the first being the high one, and returns them as a 16-bit value.

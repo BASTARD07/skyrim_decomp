@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; thirdparty/scaleform/ASConstString_d36040.h names a string node, and bscore/MemoryContextImpl_d7d810.h, whose labels there cite CommonLibSSE-NG, names the heap).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// GASStringNode, GASStringNode::Release, GASStringNode::refCount: from thirdparty/scaleform/ASConstString_d36040.h, labelled there (included by the .cpp)
+// GASStringNode, GASStringNode::Release: from thirdparty/scaleform/ASConstString_d36040.h, labelled there (included by the .cpp)
 // GMemoryHeap, GMemoryHeap::Free, g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h, labelled there
 // Ownerd1c880, Ownerd1c880::Cleard1c880, Ownerd1c880::table, StringTableEntryd1c880, StringTableEntryd1c880::next, StringTableEntryd1c880::key, StringTableEntryd1c880::unk10, StringTableHeaderd1c880, StringTableHeaderd1c880::entryCount, StringTableHeaderd1c880::sizeMask, StringTableHeaderd1c880::entries, kEmptyEntryd1c880: GUESS(low) STANDIN; only what the code uses is declared
 #pragma once

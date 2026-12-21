@@ -11,7 +11,7 @@
 class Owner15de200
 {
 public:
-    // Callee at 0x15de4b0, declared only: refills the buffer.
+    // Callee at 0x15de4b0, declared only; guess: it refills the buffer.
     void Callee15de4b0();
 
     // Reads two bytes, the first being the high one, and returns them as a 16-bit value.

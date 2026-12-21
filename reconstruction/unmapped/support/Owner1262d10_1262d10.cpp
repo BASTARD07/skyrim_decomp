@@ -6,5 +6,5 @@
 // Adapted bodies: none.
 #include "Owner1262d10_1262d10.h"
 
-// Destroys the owner in place, unless the pointer is null: its three buffers are released from the last to the first.
+// The explicit instantiation of main's DestroyObject1264e70 for this owner; the body is main's template.
 template void DestroyObject1264e70<Owner1262d10>(Owner1262d10*);
