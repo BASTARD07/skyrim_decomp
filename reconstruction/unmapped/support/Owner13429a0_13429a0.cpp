@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing.).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0x13429a0 Owner13429a0::~Owner13429a0

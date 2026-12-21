@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; names from the included reconstruction/bshavok/hkArray.h, labelled there; names from reconstruction/bshavok/hkArrayUtil.h (included by the .cpp), labelled there; names from reconstruction/bshavok/hkContainerHeapAllocator.h (included by the .cpp), labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owneraaa250, Owneraaa250::Functionaaa250, Owneraaa250::first, Owneraaa250::second, Owneraaa250::kNotOwned, ElementFirstaaa250, ElementFirstaaa250::unk00, ElementFirstaaa250::unk08, ElementSecondaaa250, ElementSecondaaa250::unk00, ElementSecondaaa250::unk08: GUESS(low); only what the code uses is declared, element types are placeholders sized by the shift in the listing
+// Owneraaa250, Owneraaa250::Functionaaa250, Owneraaa250::first, Owneraaa250::second, Owneraaa250::kNotOwned, ElementFirstaaa250, ElementFirstaaa250::unk00, ElementFirstaaa250::unk08, ElementSecondaaa250, ElementSecondaaa250::unk00, ElementSecondaaa250::unk08: GUESS(low); only what the code uses is declared, element types are placeholders of the size each array's elements take
 // hkArray, hkArray::_data, hkArray::_size, hkArray::_capacityAndFlags: from reconstruction/bshavok/hkArray.h, labelled there
 // hkArrayUtil, hkArrayUtil::kCapacityMask: from reconstruction/bshavok/hkArrayUtil.h, labelled there (included by the .cpp)
 // hkContainerHeapAllocator, hkContainerHeapAllocator::getAllocator, hkMemoryAllocator::BufFree: from reconstruction/bshavok/hkContainerHeapAllocator.h, labelled there (included by the .cpp)

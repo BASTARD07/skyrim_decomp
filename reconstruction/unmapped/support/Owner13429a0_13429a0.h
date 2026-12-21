@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing.).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner13429a0, Base13429a0, Base13429a0::unk08, Owner13429a0::unk21fd0, Owner13429a0::cleanup, Cleanup13429a0, Cleanup13429a0::context, Cleanup13429a0::callback: GUESS(low); the owner is a large object whose base is not known; only what the destructor touches is declared

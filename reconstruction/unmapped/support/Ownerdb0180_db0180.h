@@ -29,7 +29,7 @@ struct Basedb0180_1
     void Calleecf8630(GASStringContext* a_stringContext, GASObject* a_prototype);
 };
 
-// Callee at 0xd27de0, declared only: looks up a built-in prototype object by type number.
+// Callee at 0xd27de0, declared only; guess: it looks up a built-in prototype object by type number.
 GASObject* Calleed27de0(GASGlobalContext* a_globalContext, int a_type);
 
 // A partial view of the class that owns the constructor.
