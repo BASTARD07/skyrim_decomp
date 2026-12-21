@@ -13,6 +13,7 @@
 // g_player3230778: GUESS(low); the player pointer
 // kMaxStrength: GUESS(low); the largest strength the handler passes on
 // TESObjectREFR::unk00, OBJ_REFR::unk00, strength, duration, position: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
