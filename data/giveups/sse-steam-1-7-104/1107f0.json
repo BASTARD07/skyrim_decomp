@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1107f0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "clear the global pair, store the call's result in it, return its address",
+        "placement new into the global with an inline constructor",
+        "a static helper that takes the object and returns it",
+        "a member that clears the object and returns this",
+        "a constructor of a global with a dynamic initializer",
+        "the size-optimising recipe"
+      ],
+      "still_differs": "None of the spellings tried compiles to the function in the image.",
+      "suspected_cause": "Link-time code generation is suspected; a compile of one object file does not reproduce it.",
+      "best_similarity": 20.0,
+      "similarity_basis": "aligned matching bytes of the best compare, 10 of 50 (unverified)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

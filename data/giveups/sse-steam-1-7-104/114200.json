@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x114200",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the spellings recorded for 0x1107f0"
+      ],
+      "still_differs": "None of the spellings tried compiles to the function in the image.",
+      "suspected_cause": "Link-time code generation is suspected; a compile of one object file does not reproduce it.",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
