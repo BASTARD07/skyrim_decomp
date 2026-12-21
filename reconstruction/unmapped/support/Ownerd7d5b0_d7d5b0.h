@@ -27,6 +27,7 @@ class BaseOwnerd7d5b0
 {
 public:
     // Nothing of its own to destroy.
+    // RULE-EXCEPTION: R17, a user-provided empty destructor; with = default the compared deleting destructor differs.
     virtual ~BaseOwnerd7d5b0() {}
 
     // Gives the memory back to the global heap.
