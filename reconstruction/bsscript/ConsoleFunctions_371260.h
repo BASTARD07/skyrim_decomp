@@ -15,7 +15,8 @@
 // g_tes32303b8: GUESS(low); the merged unit bsmain/TES_1a4c20.h uses the same name
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h
 // g_format1841510, g_string18414f0, g_string1841500: GUESS(low); the format the console line is printed with and the two states it is given
-// NiAVObject::unk00, GrassManager::unk00, a_cull, hide: GUESS(low)
+// a_cull: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of NiAVObject::SetAppCulled there
+// NiAVObject::unk00, GrassManager::unk00, hide: GUESS(low)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 

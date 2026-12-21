@@ -67,7 +67,7 @@ public:
 class TES
 {
 public:
-    void Function1a3f40(TESObjectCELL* a_cell);  // compared callee: 0x1a3f40
+    void Function1a3f40(TESObjectCELL* a_interior);  // compared callee: 0x1a3f40
 
     std::uint8_t   unk00[0xC0];   // 00
     TESObjectCELL* interiorCell;  // C0

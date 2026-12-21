@@ -10,25 +10,25 @@
 bool ConsoleFunctions::ToggleSky(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR*, TESObjectREFR*, Script*,
                                  ScriptLocals*, double&, std::uint32_t&)
 {
-    Sky::Mode mode;
+    Sky::Mode newMode;
     if (Sky::GetSingleton()->mode == Sky::Mode::kNone) {
         TESObjectCELL* const cell = g_tes32303b8->interiorCell;
-        mode = Sky::Mode::kFull;
+        newMode = Sky::Mode::kFull;
         if (cell) {
             if (!TestBit16(cell->cellFlags, TESObjectCELL::kShowSkyBit)) {
-                mode = Sky::Mode::kInterior;
+                newMode = Sky::Mode::kInterior;
             } else if (!TestBit16(cell->cellFlags, TESObjectCELL::kUseSkyLightingBit)) {
-                mode = Sky::Mode::kSkyDomeOnly;
+                newMode = Sky::Mode::kSkyDomeOnly;
             }
         }
-        Sky::GetSingleton()->SetMode(mode);
+        Sky::GetSingleton()->SetMode(newMode);
         g_tes32303b8->Function1a3f40(cell);
     } else {
-        mode = Sky::Mode::kNone;
+        newMode = Sky::Mode::kNone;
         Sky::GetSingleton()->SetMode(Sky::Mode::kNone);
     }
     if (Script_tls_0x600) {
-        ConsoleLog::GetSingleton()->Function90f1b0(g_format18405f0, mode == Sky::Mode::kNone ? g_string17f40fc : g_string17f4100);
+        ConsoleLog::GetSingleton()->Function90f1b0(g_format18405f0, newMode == Sky::Mode::kNone ? g_string17f40fc : g_string17f4100);
     }
     return true;
 }

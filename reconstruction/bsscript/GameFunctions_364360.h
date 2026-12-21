@@ -12,7 +12,8 @@
 // TESQuest::ResetQuest: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSStoryTeller, BGSStoryTeller::BeginStartUpQuest, BGSStoryTeller::BeginShutDownQuest: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_storyTeller21a36e8: GUESS(low); the story teller pointer the merged unit unmapped/support/Obj382a30.h passes to 0x53aa50 as g_unk382a30_0
-// TESQuest::unk00, QUEST_DATA::unk00, a_quest, quest, enabled, startsEnabled: GUESS(low)
+// a_quest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name CommonLibSSE-NG gives on BGSStoryTeller
+// TESQuest::unk00, QUEST_DATA::unk00, quest, enabled, startsEnabled: GUESS(low)
 #pragma once
 
 #include <cstddef>
