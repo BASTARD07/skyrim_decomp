@@ -5,7 +5,6 @@
 // CI hash: 0x156e2c0 ?Function156e2c0@Owner156e2c0@@SA?AUSharedText156e2c0@@AEBU2@PEAUArgBox156e2c0@@@Z
 // Adapted bodies: none.
 #include "Owner156e2c0_156e2c0.h"
-#include <intrin.h>
 
 
 // Copies a_source into the result, lets the helper work on the result and returns it.

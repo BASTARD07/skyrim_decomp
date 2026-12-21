@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included header unmapped/support/Allocator3356368.h).
+// Source exposure: mixed (the pinned image listing; names from unmapped/support/Allocator3356368.h, which the .cpp includes).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner1280660, Owner1280660::Detach, Base1280660, Derived1280660, Unk_00, first, second, a_source: GUESS(low); placeholder names, the real classes are unidentified

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkArray.h, CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; through hkArray.h, whose labels there cite CommonLibSSE-NG).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xc61a40 (unmapped/support/Ownerc61a40_c61a40): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Ownerc61b20, Ownerc61b20::Functionc61b20, Slotc61b20, Slotc61b20::payload, Slotc61b20::link, Slotc61b20::unk0C, Bucketc61b20, Bucketc61b20::unk00, Bucketc61b20::link, Tablec61b20, Tablec61b20::Findaa6700, Tablec61b20::buckets, entries, table, unk18, freeHead: GUESS(low) STANDIN; only what the code uses is declared
@@ -22,7 +22,7 @@ struct Slotc61b20
 struct Bucketc61b20
 {
     std::uint64_t unk00;  // 00
-    std::int64_t link;    // 08, written with 64-bit stores and read as a 32-bit index
+    std::int64_t link;    // 08
 };
 
 // The bucket table; only the lookup and the bucket array are declared.

@@ -14,7 +14,7 @@ using SkipCallback57aec0 = void (*)(void* a_context, std::int32_t a_count);
 class Owner57aec0
 {
 public:
-    // Moves the position by a_count; a negative count goes to the end, and a count past the end hands the rest to the callback when member 10 is set.
+    // Moves the position by a_count; a negative count goes to the end, and when member 10 is set a count past the end goes to the end and hands the rest to the callback.
     void Function57aec0(std::int32_t a_count);  // compared: 0x57aec0
 
     std::uint64_t unk00;        // 00

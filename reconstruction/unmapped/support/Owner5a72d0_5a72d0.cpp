@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Owner5a72d0_5a72d0.h"
 
-// Skips a_count positions: a negative count jumps to the end, a count within the buffer moves forward, and a longer one jumps to the end and, when member 10 is set, hands the rest to the callback.
+// Skips a_count positions: a negative count jumps to the end; when member 10 is set and fewer than a_count are left, it jumps to the end and hands the rest to the callback; otherwise it moves forward by a_count.
 void Owner5a72d0::Function5a72d0(std::int32_t a_count)
 {
     if (a_count < 0) {

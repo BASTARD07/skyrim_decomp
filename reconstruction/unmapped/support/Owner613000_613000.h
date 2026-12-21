@@ -32,7 +32,7 @@ public:
 class Part613000
 {
 public:
-    // Stores the part's table.
+    // Constructs the part, which sets nothing of its own.
     Part613000() {}
     // First virtual function of the part; not reconstructed here.
     virtual void Unk_00();
