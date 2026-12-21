@@ -28,7 +28,7 @@ public:
     virtual void Unk_0F();
     virtual void Unk_10();
     virtual void Unk_11();
-    virtual void Dispatch(std::uint32_t a_value, std::uint32_t a_arg);  // slot 12
+    virtual void Dispatch(std::uint32_t a_value, std::uint32_t a_arg);  // slot 0x12
 };
 
 struct Slotc5fd70
@@ -65,7 +65,7 @@ public:
     virtual void Unk_0E();
     virtual void Unk_0F();
     virtual void Unk_10();
-    virtual void Forward(std::uint64_t a_key, std::uint32_t a_arg);  // slot 11
+    virtual void Forward(std::uint64_t a_key, std::uint32_t a_arg);  // slot 0x11
 
     // Called but not reconstructed here (0xc5ec50).
     static std::int32_t Lookup(Storec5fd70* a_store, std::uint64_t a_key);

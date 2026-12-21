@@ -19,7 +19,7 @@ public:
     void DecRef()
     {
         // drops the shared reference count atomically
-        std::uint32_t count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&refCount);
         if (count == 0) {
             DeleteThis();
         }
@@ -38,7 +38,7 @@ public:
     void DecRef()
     {
         // drops the shared reference count atomically
-        std::uint32_t count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&refCount);
         if (count == 0) {
             delete this;
         }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; names from the included bscore/AutoMemContext.h, labelled there).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; names from the included bscore/AutoMemContext.h, labelled there; FO4 PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // UIMessageQueue9354b0, UIMessageQueue9354b0::CreateUIMessageData, UIMessageQueue9354b0::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24); names only, as UIMessageQueue::CreateUIMessageData and UIMessageQueue::AddMessage

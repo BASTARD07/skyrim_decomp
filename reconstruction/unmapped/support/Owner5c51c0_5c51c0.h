@@ -22,7 +22,7 @@ struct Derived_5c51c0 : Base_5baa30_90
 };
 static_assert(sizeof(Derived_5c51c0) == 0x98, "Derived_5c51c0 size");
 
-// Creates one such effect under the thread's allocation context 0x5f.
+// Creates one such effect with the scoped context 0x5f held.
 class Owner5c51c0
 {
 public:

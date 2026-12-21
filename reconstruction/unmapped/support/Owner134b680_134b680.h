@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; declarations from the included GuardedCallbacks.h).
+// Source exposure: mixed (the pinned image listing; declarations from the included GuardedCallbacks.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x12a1fb0 (unmapped/support/Owner12a1fb0_12a1fb0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner134b680, Base134b680, Block134b680, Block134b680::data, Block134b680::unk08, Block134b680::unk10, Owner134b680::block, Base134b680::unk00: GUESS(low) STANDIN; the owner is not identified, only the three words at 0x5A8 and the base destructor are reached

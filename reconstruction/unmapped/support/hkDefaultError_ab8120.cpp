@@ -14,7 +14,7 @@
 void hkDefaultError::Functionab8120(std::int32_t a_value)
 {
     hkArray<std::int32_t>& array = values;
-    if (array._size == (array._capacityAndFlags & 0x3FFFFFFF)) {
+    if (array._size == (array._capacityAndFlags & hkArrayUtil::kCapacityMask)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator::getAllocator(), &array, sizeof(std::int32_t));
     }
     array._data[array._size] = a_value;

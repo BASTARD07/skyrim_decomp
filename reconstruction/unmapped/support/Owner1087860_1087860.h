@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included bscore/MemoryManager.h and bshavok/BhkWorldObject_1047aa0.h, labelled there; names from the included bscore/AutoMemContext.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from the included bscore/MemoryManager.h and bshavok/BhkWorldObject_1047aa0.h, labelled there; names from the included bscore/AutoMemContext.h, labelled there; FO4 PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner1087860, Owner1087860::Function1087860, Phantom1087860, ShapePhantom1087860, SimplePhantom1087860, sInstanceCount: GUESS(low) STANDIN; three classes below the world object, each counting its instances; only what the code uses is declared
@@ -26,6 +26,8 @@ public:
     // The count of live instances; it is game data, which no unit defines.
     static int sInstanceCount;
 };
+// The flag of the next class follows the phantom's 0x28 bytes.
+static_assert(sizeof(Phantom1087860) == 0x28, "Phantom1087860 size");
 
 // The second class: adds a flag byte at 0x28.
 class ShapePhantom1087860 : public Phantom1087860

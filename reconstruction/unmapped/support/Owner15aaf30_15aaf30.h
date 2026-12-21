@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; one CrashLogger PDB name, the C runtime function the image imports).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x15aae94 (unmapped/support/Owner15aae94_15aae94): source copied, names replaced by placeholders.
 // Owner15aaf30, CountFormattedLocale: GUESS(low) STANDIN; only what the code uses is declared

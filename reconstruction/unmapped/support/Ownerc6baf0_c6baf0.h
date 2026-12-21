@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of 0xc669b0 (unmapped/support/Ownerc669b0_c669b0): source copied, names replaced by placeholders.
 // Ownerc6baf0, Ownerc6baf0::Functionc6baf0, Keyc6baf0, Entryc6baf0, entries, unk08, mask, first, second, value: GUESS(low); only what the code uses is declared
 // a_key, key: GUESS(low) STANDIN; placeholder names
+// kHashMultiplier, kEmptyKey: GUESS(low); named for their use in the lookup
 #pragma once
 
 #include <cstdint>

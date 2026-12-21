@@ -3,6 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing
 // Ownerc669b0, Ownerc669b0::Functionc669b0, Keyc669b0, Entryc669b0, entries, unk08, mask, first, second, value: GUESS(low); only what the code uses is declared
 // a_key, key: GUESS(low) STANDIN; placeholder names
+// kHashMultiplier, kEmptyKey: GUESS(low); named for their use in the lookup
 #pragma once
 
 #include <cstdint>

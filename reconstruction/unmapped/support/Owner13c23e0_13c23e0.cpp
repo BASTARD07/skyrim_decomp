@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names from the included unmapped/support/DualBufferHolder12dc260.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing; the buffer slot follows the shape of the matched 0x12dc260 unit (reconstruction/unmapped/support/DualBufferHolder12dc260.cpp).
 // 0x13c23e0 Owner13c23e0::~Owner13c23e0
