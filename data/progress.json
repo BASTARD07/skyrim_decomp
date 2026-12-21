@@ -79670,7 +79670,11 @@
 {"id":"sse-steam-1-7-104-0x14256b0","build_id":"sse-steam-1-7-104","rva":21124784,"size":12,"status":"matched","name":"Function14256b0","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x14256b0; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x14256b0.json","report":"reports/sse-steam-1-7-104/0x14256b0.json"},
 {"id":"sse-steam-1-7-104-0x14256c0","build_id":"sse-steam-1-7-104","rva":21124800,"size":8,"status":"matched","name":"Function14256c0","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x14256c0; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x14256c0.json","report":"reports/sse-steam-1-7-104/0x14256c0.json"},
 {"id":"sse-steam-1-7-104-0x14258c0","build_id":"sse-steam-1-7-104","rva":21125312,"size":12,"status":"matched","name":"Function14258c0","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x14258c0; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x14258c0.json","report":"reports/sse-steam-1-7-104/0x14258c0.json"},
-{"id":"sse-steam-1-7-104-0x1465e00","build_id":"sse-steam-1-7-104","rva":21388800,"size":12,"status":"matched","name":"Function1465e00","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x1465e00; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1465e00.json","report":"reports/sse-steam-1-7-104/0x1465e00.json"}
+{"id":"sse-steam-1-7-104-0x1465e00","build_id":"sse-steam-1-7-104","rva":21388800,"size":12,"status":"matched","name":"Function1465e00","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x1465e00; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1465e00.json","report":"reports/sse-steam-1-7-104/0x1465e00.json"},
+{"id":"sse-steam-1-7-104-0x32fdf0","build_id":"sse-steam-1-7-104","rva":3341808,"size":306,"status":"matched","name":"Function32fdf0","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x32fdf0; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x32fdf0.json","report":"reports/sse-steam-1-7-104/0x32fdf0.json"},
+{"id":"sse-steam-1-7-104-0x3347e0","build_id":"sse-steam-1-7-104","rva":3360736,"size":325,"status":"matched","name":"Function3347e0","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x3347e0; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3347e0.json","report":"reports/sse-steam-1-7-104/0x3347e0.json"},
+{"id":"sse-steam-1-7-104-0x3757c0","build_id":"sse-steam-1-7-104","rva":3626944,"size":362,"status":"matched","name":"Function3757c0","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x3757c0; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3757c0.json","report":"reports/sse-steam-1-7-104/0x3757c0.json"},
+{"id":"sse-steam-1-7-104-0x37ad20","build_id":"sse-steam-1-7-104","rva":3648800,"size":346,"status":"matched","name":"Function37ad20","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; no class claimed. RVA 0x37ad20; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x37ad20.json","report":"reports/sse-steam-1-7-104/0x37ad20.json"}
   ],
   "milestones": [
     {
@@ -79712,7 +79716,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-21T17:46:43Z",
+  "updated_at": "2026-12-21T17:50:52Z",
   "work_items": [
     {
       "id": "pin-target",
