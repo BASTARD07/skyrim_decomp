@@ -1,0 +1,39 @@
+// Source exposure: mixed (the pinned image listing; names from the included unmapped/support/Objce3eb0.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction written from the pinned image listing.
+// Owner4e59e0, Owner4e59e0::~Owner4e59e0, Page4e59e0, kElementSize4e59e0, kPageSize4e59e0, bytes, next, head, self, first, spare, unk20, cursor, count: GUESS(low) STANDIN; only what the function uses is declared; the owner is a pool of fixed size elements kept in linked pages
+// Objce3eb0, Objce3eb0::Functionce3eb0: from unmapped/support/Objce3eb0.h, labelled there; main's unit for 0xce3eb0
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "Objce3eb0.h"
+
+constexpr std::size_t kElementSize4e59e0 = 0x58;
+constexpr std::size_t kPageSize4e59e0 = kElementSize4e59e0 * 512;
+
+// A page of elements; the last word links to the next page.
+struct Page4e59e0
+{
+    std::uint8_t bytes[kPageSize4e59e0];  // 00
+    Page4e59e0* next;                     // end of the bytes
+};
+
+// A pool of fixed size elements kept in linked pages; it frees each page through the inherited Functionce3eb0. Objce3eb0 has no data members, so the fields start at 00.
+class Owner4e59e0 : public Objce3eb0
+{
+public:
+    // Steps over the counted elements, freeing each used-up page, then frees the pages that are left.
+    ~Owner4e59e0();
+
+    Page4e59e0* head;        // 00
+    Owner4e59e0* self;       // 08
+    Page4e59e0* first;       // 10
+    Page4e59e0* spare;       // 18
+    std::uint64_t unk20;     // 20
+    std::uint8_t* cursor;    // 28
+    std::uint32_t count;     // 30
+};
+static_assert(offsetof(Owner4e59e0, head) == 0x00, "the base Objce3eb0 takes no bytes");
+static_assert(offsetof(Owner4e59e0, count) == 0x30, "count offset");

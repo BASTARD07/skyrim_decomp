@@ -1,0 +1,32 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: Stamped as a twin of 0xc669b0 (unmapped/support/Ownerc669b0_c669b0): source copied, names replaced by placeholders.
+// 0xc6baf0 Ownerc6baf0::Functionc6baf0
+// Adapted bodies: none.
+// CI hash: 0xc6baf0 ?Functionc6baf0@Ownerc6baf0@@QEBA_JAEBUKeyc6baf0@@@Z
+#include "Ownerc6baf0_c6baf0.h"
+
+// The multiplier of the key hash.
+constexpr std::uint32_t kHashMultiplier = 0x9e3779b1u;
+// The first word of an empty slot.
+constexpr std::uint64_t kEmptyKey = 0xffffffffffffffffull;
+
+// Hashes the first word, then probes forward until the key or an empty slot is found; returns the slot of the key,
+// or mask + 1 when it is missing.
+// NOTE: original skips the probe when the mask is 0, so a one-slot table reports every key as missing.
+std::int64_t Ownerc6baf0::Functionc6baf0(const Keyc6baf0& a_key) const
+{
+    if (mask > 0) {
+        std::uint32_t probe = static_cast<std::uint32_t>(a_key.first >> 4) * kHashMultiplier & static_cast<std::uint32_t>(mask);
+        std::uint32_t slot = probe;
+        while (entries[slot].key.first != kEmptyKey) {
+            const Entryc6baf0* entry = &entries[slot];
+            if (entry->key.first == a_key.first && entry->key.second == a_key.second) {
+                return slot;
+            }
+            probe = (probe + 1) & static_cast<std::uint32_t>(mask);
+            slot = probe;
+        }
+    }
+    return mask + 1;
+}
