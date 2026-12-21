@@ -6,12 +6,11 @@
 // CI hash: 0xb1d260 ?Functionb1d260@Objb1d260@@QEAAXXZ
 #include "Objb1d260.h"
 
-// Calls a function with the first word and 1 when that word is set.
+// Calls a function with the first member and 1 when that member is set.
 void Objb1d260::Functionb1d260()
 {
     if (unk00 != nullptr)
     {
         Callee15a743c(unk00, 1);
-        return;
     }
 }
