@@ -1,0 +1,10 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing. Stamped as a twin of matched 0x137a968 (unmapped/support/Owner137a968_137a968): source copied, names replaced by placeholders.
+// Adapted bodies: none
+// 0x13c9dac Owner13c9dac::~Owner13c9dac
+// CI hash: 0x13c9dac ??_EOwner13c9dac@@WBCA@EAAPEAXI@Z
+#include "Owner13c9dac_13c9dac.h"
+
+// Out-of-line destructor; the compiler emits the vtable and the destructor entries compared here.
+Owner13c9dac::~Owner13c9dac() {}
