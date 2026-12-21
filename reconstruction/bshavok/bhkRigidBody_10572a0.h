@@ -19,13 +19,13 @@ struct bhkRigidBodyCinfoBefore35 : bhkEntityCinfo  // destructor copy at 0x105c6
 {
     std::uint32_t bodyFilterInfo;            // 30
     hkpShape*     bodyShape;                 // 38
-    std::int8_t   bodyCollisionResponse;     // 40
+    std::int8_t   bodyResponseType;     // 40
     std::uint16_t bodyContactCallbackDelay;  // 42
     hkVector4     position;                  // 50
     hkQuaternion  rotation;                  // 60
     hkVector4     linearVelocity;            // 70
     hkVector4     angularVelocity;           // 80
-    hkMatrix3     inertiaTensor;             // 90
+    hkMatrix3     inertiaLocal;             // 90
     hkVector4     centerOfMass;              // C0
     float         mass;                      // D0
     float         linearDamping;             // D4
@@ -36,9 +36,9 @@ struct bhkRigidBodyCinfoBefore35 : bhkEntityCinfo  // destructor copy at 0x105c6
     float         maxAngularVelocity;        // E8
     float         allowedPenetrationDepth;   // EC
     std::int8_t   motionType;                // F0
-    std::int8_t   deactivatorType;           // F1
-    std::int8_t   solverDeactivation;        // F2
-    std::int8_t   qualityType;               // F3
+    std::int8_t   deactivationKind;           // F1
+    std::int8_t   solverSetting;        // F2
+    std::int8_t   collisionQuality;               // F3
 };
 static_assert(sizeof(bhkRigidBodyCinfoBefore35) == 0x100, "cinfo size before version 35");
 
@@ -48,13 +48,13 @@ struct bhkRigidBodyCinfoBefore37 : bhkEntityCinfo  // destructor copy at 0x105c7
     std::uint32_t bodyFilterInfo;            // 30
     hkpShape*     bodyShape;                 // 38
     void*         localFrame;                // 40
-    std::int8_t   bodyCollisionResponse;     // 48
+    std::int8_t   bodyResponseType;     // 48
     std::uint16_t bodyContactCallbackDelay;  // 4A
     hkVector4     position;                  // 50
     hkQuaternion  rotation;                  // 60
     hkVector4     linearVelocity;            // 70
     hkVector4     angularVelocity;           // 80
-    hkMatrix3     inertiaTensor;             // 90
+    hkMatrix3     inertiaLocal;             // 90
     hkVector4     centerOfMass;              // C0
     float         mass;                      // D0
     float         linearDamping;             // D4
@@ -65,9 +65,9 @@ struct bhkRigidBodyCinfoBefore37 : bhkEntityCinfo  // destructor copy at 0x105c7
     float         maxAngularVelocity;        // E8
     float         allowedPenetrationDepth;   // EC
     std::int8_t   motionType;                // F0
-    std::int8_t   deactivatorType;           // F1
-    std::int8_t   solverDeactivation;        // F2
-    std::int8_t   qualityType;               // F3
+    std::int8_t   deactivationKind;           // F1
+    std::int8_t   solverSetting;        // F2
+    std::int8_t   collisionQuality;               // F3
 };
 static_assert(sizeof(bhkRigidBodyCinfoBefore37) == 0x100, "cinfo size before version 37");
 
@@ -77,13 +77,13 @@ struct bhkRigidBodyCinfoBefore59 : bhkEntityCinfo  // destructor copy at 0x105c7
     std::uint32_t bodyFilterInfo;            // 30
     hkpShape*     bodyShape;                 // 38
     void*         localFrame;                // 40
-    std::int8_t   bodyCollisionResponse;     // 48
+    std::int8_t   bodyResponseType;     // 48
     std::uint16_t bodyContactCallbackDelay;  // 4A
     hkVector4     position;                  // 50
     hkQuaternion  rotation;                  // 60
     hkVector4     linearVelocity;            // 70
     hkVector4     angularVelocity;           // 80
-    hkMatrix3     inertiaTensor;             // 90
+    hkMatrix3     inertiaLocal;             // 90
     hkVector4     centerOfMass;              // C0
     float         mass;                      // D0
     float         linearDamping;             // D4
@@ -95,9 +95,9 @@ struct bhkRigidBodyCinfoBefore59 : bhkEntityCinfo  // destructor copy at 0x105c7
     float         maxAngularVelocity;        // EC
     float         allowedPenetrationDepth;   // F0
     std::int8_t   motionType;                // F4
-    std::int8_t   deactivatorType;           // F5
-    std::int8_t   solverDeactivation;        // F6
-    std::int8_t   qualityType;               // F7
+    std::int8_t   deactivationKind;           // F5
+    std::int8_t   solverSetting;        // F6
+    std::int8_t   collisionQuality;               // F7
 };
 static_assert(sizeof(bhkRigidBodyCinfoBefore59) == 0x100, "cinfo size before version 59");
 
@@ -111,7 +111,7 @@ inline void SetDefaultMotionState(Record& a_record)
     _mm_store_ps(a_record.rotation.vec.quad, _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f));  // Havok vectors are four-float SSE values
     SetZero(a_record.linearVelocity);
     SetZero(a_record.angularVelocity);
-    a_record.inertiaTensor.SetIdentity();
+    a_record.inertiaLocal.SetIdentity();
     SetZero(a_record.centerOfMass);
     a_record.mass = 1.0f;
     a_record.linearDamping = 0.0f;
@@ -128,9 +128,9 @@ inline void SetDefaultLimitsAndFlags(Record& a_record)
     a_record.allowedPenetrationDepth = -1.0f;
     a_record.motionType = kMotionDynamic;
     a_record.enableDeactivation = true;
-    a_record.solverDeactivation = kSolverDeactivationLow;
-    a_record.qualityType = kQualityInvalid;
-    a_record.bodyCollisionResponse = kResponseSimpleContact;
+    a_record.solverSetting = kSolverSettingDefault;
+    a_record.collisionQuality = kQualityUnset;
+    a_record.bodyResponseType = kResponseSimpleContact;
     a_record.bodyContactCallbackDelay = 0xFFFF;
     a_record.bodyFilterInfo = 0;
     a_record.bodyShape = nullptr;
@@ -154,13 +154,13 @@ struct bhkRigidBodyCinfoBefore61 : bhkEntityCinfo  // destructor copy at 0x105c7
     std::uint32_t bodyFilterInfo;                        // 30
     hkpShape*     bodyShape;                             // 38
     void*         localFrame;                            // 40
-    std::int8_t   bodyCollisionResponse;                 // 48
+    std::int8_t   bodyResponseType;                 // 48
     std::uint16_t bodyContactCallbackDelay;              // 4A
     hkVector4     position;                              // 50
     hkQuaternion  rotation;                              // 60
     hkVector4     linearVelocity;                        // 70
     hkVector4     angularVelocity;                       // 80
-    hkMatrix3     inertiaTensor;                         // 90
+    hkMatrix3     inertiaLocal;                         // 90
     hkVector4     centerOfMass;                          // C0
     float         mass;                                  // D0
     float         linearDamping;                         // D4
@@ -173,8 +173,8 @@ struct bhkRigidBodyCinfoBefore61 : bhkEntityCinfo  // destructor copy at 0x105c7
     float         allowedPenetrationDepth;               // F0
     std::int8_t   motionType;                            // F4
     bool          enableDeactivation;                    // F5
-    std::int8_t   solverDeactivation;                    // F6
-    std::int8_t   qualityType;                           // F7
+    std::int8_t   solverSetting;                    // F6
+    std::int8_t   collisionQuality;                           // F7
     std::int8_t   autoRemoveLevel;                       // F8
     std::uint8_t  responseModifierFlags;                 // F9
     std::int8_t   numShapeKeysInContactPointProperties;  // FA
@@ -198,13 +198,13 @@ struct bhkRigidBodyCinfoBefore77 : bhkEntityCinfo  // destructor copy at 0x105c6
     std::uint32_t bodyFilterInfo;                        // 30
     hkpShape*     bodyShape;                             // 38
     void*         localFrame;                            // 40
-    std::int8_t   bodyCollisionResponse;                 // 48
+    std::int8_t   bodyResponseType;                 // 48
     std::uint16_t bodyContactCallbackDelay;              // 4A
     hkVector4     position;                              // 50
     hkQuaternion  rotation;                              // 60
     hkVector4     linearVelocity;                        // 70
     hkVector4     angularVelocity;                       // 80
-    hkMatrix3     inertiaTensor;                         // 90
+    hkMatrix3     inertiaLocal;                         // 90
     hkVector4     centerOfMass;                          // C0
     float         mass;                                  // D0
     float         linearDamping;                         // D4
@@ -217,8 +217,8 @@ struct bhkRigidBodyCinfoBefore77 : bhkEntityCinfo  // destructor copy at 0x105c6
     float         allowedPenetrationDepth;               // F0
     std::int8_t   motionType;                            // F4
     bool          enableDeactivation;                    // F5
-    std::int8_t   solverDeactivation;                    // F6
-    std::int8_t   qualityType;                           // F7
+    std::int8_t   solverSetting;                    // F6
+    std::int8_t   collisionQuality;                           // F7
     std::int8_t   autoRemoveLevel;                       // F8
     std::uint8_t  responseModifierFlags;                 // F9
     std::int8_t   numShapeKeysInContactPointProperties;  // FA
@@ -245,13 +245,13 @@ struct bhkRigidBodyCinfoUpto100 : bhkEntityCinfo  // destructor copy at 0x105c66
     std::uint32_t bodyFilterInfo;                        // 30
     hkpShape*     bodyShape;                             // 38
     void*         localFrame;                            // 40
-    std::int8_t   bodyCollisionResponse;                 // 48
+    std::int8_t   bodyResponseType;                 // 48
     std::uint16_t bodyContactCallbackDelay;              // 4A
     hkVector4     position;                              // 50
     hkQuaternion  rotation;                              // 60
     hkVector4     linearVelocity;                        // 70
     hkVector4     angularVelocity;                       // 80
-    hkMatrix3     inertiaTensor;                         // 90
+    hkMatrix3     inertiaLocal;                         // 90
     hkVector4     centerOfMass;                          // C0
     float         mass;                                  // D0
     float         linearDamping;                         // D4
@@ -266,8 +266,8 @@ struct bhkRigidBodyCinfoUpto100 : bhkEntityCinfo  // destructor copy at 0x105c66
     float         allowedPenetrationDepth;               // F8
     std::int8_t   motionType;                            // FC
     bool          enableDeactivation;                    // FD
-    std::int8_t   solverDeactivation;                    // FE
-    std::int8_t   qualityType;                           // FF
+    std::int8_t   solverSetting;                    // FE
+    std::int8_t   collisionQuality;                           // FF
     std::int8_t   autoRemoveLevel;                       // 100
     std::uint8_t  responseModifierFlags;                 // 101
     std::int8_t   numShapeKeysInContactPointProperties;  // 102
@@ -287,7 +287,8 @@ struct FixedString260
         }
     }
 
-    void        Format(const char* a_format, ...) noexcept;  // callee at 0x1c9390; the unwind table expects no exception from it
+    // noexcept: inferred; the unwind map of 0x10575c0 has no state change around this call.
+    void        Format(const char* a_format, ...) noexcept;  // callee at 0x1c9390
     const char* c_str() const { return data ? data : ""; }
 
     char          buffer[260];  // 000

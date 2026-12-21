@@ -1,15 +1,14 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling-build symbol names and sibling sources through the included headers).
 // Code origin: original, from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x10575c0 bhkRigidBody::Unk_2D
 // CI hash: 0x10575c0 ?Unk_2D@bhkRigidBody@@UEAAIAEAVNiStream@@@Z
-// 0x1058180 bhkRigidBody::Unk_2B
-// CI hash: 0x1058180 ?Unk_2B@bhkRigidBody@@UEAAX_N@Z
 // 0x10583d0 bhkRigidBody::MoveToWorld
 // CI hash: 0x10583d0 ?MoveToWorld@bhkRigidBody@@UEAA_NPEAVbhkWorld@@@Z
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// every k constant, enumerator, helper function and template of this file: GUESS(low)
+// kLayerBipedNoCharController: GUESS(low); prefixed forms of COL_LAYER in CommonLibSSE-NG (MIT)
+// every other k constant, enumerator, helper function and template of this file: GUESS(low)
 #include "bhkRigidBody_10572a0.h"
 
 #include "../bscore/AutoMemContext.h"
@@ -23,24 +22,6 @@ const std::uint32_t kLayerBipedNoCharController = 33;
 const std::int32_t kErrorReport = 0;
 
 const std::uint32_t kPropertyCollisionObject = 2;
-
-// The records live in the calling thread's scrap heap.
-inline void bhkRigidBodyCinfo::operator delete(void* a_ptr)
-{
-    GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Deallocate(a_ptr);
-}
-
-// Frees the settings record once the caller no longer needs it.
-void bhkRigidBody::Unk_2B(bool a_free)
-{
-    AutoMemContext context(kWrapperMemoryContext);
-    if (a_free && cinfo) {
-        bhkRigidBodyCinfo* info = static_cast<bhkRigidBodyCinfo*>(cinfo);
-        info->~bhkRigidBodyCinfo();
-        GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Deallocate(info);
-        cinfo = nullptr;
-    }
-}
 
 // Puts the body into a world, unless its animation blend makes a simulated body pointless.
 bool bhkRigidBody::MoveToWorld(bhkWorld* a_world)
@@ -74,41 +55,37 @@ bool bhkRigidBody::MoveToWorld(bhkWorld* a_world)
     return true;
 }
 
-// The motion types older files use; two stabilised variants were dropped later.
-enum hkpOldMotionType : std::uint32_t
+// Older files number two more motion types, which were dropped later.
+enum OldMotionNumber : std::uint32_t
 {
-    kOldMotionStabilizedSphereInertia = 3,
-    kOldMotionStabilizedBoxInertia = 5,
+    kOldFirstExtraMotion = 3,
+    kOldSecondExtraMotion = 5,
 };
 
-const std::int8_t kOldDeactivatorSpatial = 2;
-
-inline void CopyVector(hkVector4& a_to, const hkVector4& a_from)
-{
-    _mm_store_ps(a_to.quad, _mm_load_ps(a_from.quad));  // Havok vectors are four-float SSE values
-}
+const std::int8_t kOldDeactivationOn = 2;
 
 // Copies what every version stores alike, from the contact response to the damping.
 template <class Old>
-inline void CopyBodyState(hkpRigidBodyCinfo& a_body, const Old& a_old)
+inline void CopyBodyState(HavokBodySettings& a_body, const Old& a_old)
 {
-    a_body.collisionResponse = static_cast<hkpCollisionResponse>(a_old.bodyCollisionResponse);
+    a_body.responseType = static_cast<ContactResponse>(a_old.bodyResponseType);
     a_body.contactPointCallbackDelay = a_old.bodyContactCallbackDelay;
     CopyVector(a_body.position, a_old.position);
     CopyVector(a_body.rotation.vec, a_old.rotation.vec);
     CopyVector(a_body.linearVelocity, a_old.linearVelocity);
     CopyVector(a_body.angularVelocity, a_old.angularVelocity);
-    CopyVector(a_body.inertiaTensor.columns[0], a_old.inertiaTensor.columns[0]);
-    CopyVector(a_body.inertiaTensor.columns[1], a_old.inertiaTensor.columns[1]);
-    CopyVector(a_body.inertiaTensor.columns[2], a_old.inertiaTensor.columns[2]);
+    CopyVector(a_body.inertiaLocal.columns[0], a_old.inertiaLocal.columns[0]);
+    CopyVector(a_body.inertiaLocal.columns[1], a_old.inertiaLocal.columns[1]);
+    CopyVector(a_body.inertiaLocal.columns[2], a_old.inertiaLocal.columns[2]);
     CopyVector(a_body.centerOfMass, a_old.centerOfMass);
     a_body.mass = a_old.mass;
     a_body.linearDamping = a_old.linearDamping;
     a_body.angularDamping = a_old.angularDamping;
 }
 
+// Copies friction, restitution and the speed and penetration limits.
 template <class Old>
-inline void CopyMaterialAndLimits(hkpRigidBodyCinfo& a_body, const Old& a_old)
+inline void CopyMaterialAndLimits(HavokBodySettings& a_body, const Old& a_old)
 {
     a_body.friction = a_old.friction;
     a_body.restitution = a_old.restitution;
@@ -117,6 +94,7 @@ inline void CopyMaterialAndLimits(hkpRigidBodyCinfo& a_body, const Old& a_old)
     a_body.allowedPenetrationDepth = a_old.allowedPenetrationDepth;
 }
 
+// Copies the collision filter to both places that keep it, and the shape.
 template <class Old>
 inline void CopyFilterAndShape(bhkRigidBodyCinfo& a_info, const Old& a_old)
 {
@@ -125,37 +103,40 @@ inline void CopyFilterAndShape(bhkRigidBodyCinfo& a_info, const Old& a_old)
     a_info.rigidBody.shape = a_old.bodyShape;
 }
 
-// Renumbers a motion type from the time of the stabilised variants, which become the plain ones.
-inline hkpMotionType ConvertOldMotionType(std::int8_t a_type)
+// Renumbers a motion type from an older file; each dropped type becomes the one before it.
+inline BodyMotionType ConvertOldMotionType(std::int8_t a_type)
 {
     std::uint32_t type = a_type;
-    if (type >= kOldMotionStabilizedBoxInertia) {
+    if (type >= kOldSecondExtraMotion) {
         type -= 2;
-    } else if (type >= kOldMotionStabilizedSphereInertia) {
+    } else if (type >= kOldFirstExtraMotion) {
         type -= 1;
     }
-    return static_cast<hkpMotionType>(type);
+    return static_cast<BodyMotionType>(type);
 }
 
+// Copies the motion settings of a format that still used the old numbering.
 template <class Old>
-inline void CopyOldMotionSettings(hkpRigidBodyCinfo& a_body, const Old& a_old)
+inline void CopyOldMotionSettings(HavokBodySettings& a_body, const Old& a_old)
 {
     a_body.motionType = ConvertOldMotionType(a_old.motionType);
-    a_body.enableDeactivation = a_old.deactivatorType == kOldDeactivatorSpatial;
-    a_body.solverDeactivation = static_cast<hkpSolverDeactivation>(a_old.solverDeactivation);
-    a_body.qualityType = static_cast<hkpCollidableQualityType>(a_old.qualityType);
+    a_body.enableDeactivation = a_old.deactivationKind == kOldDeactivationOn;
+    a_body.solverSetting = static_cast<SolverSetting>(a_old.solverSetting);
+    a_body.collisionQuality = static_cast<CollisionQuality>(a_old.collisionQuality);
 }
 
+// Copies the motion settings of a format with the current numbering.
 template <class Old>
-inline void CopyMotionSettings(hkpRigidBodyCinfo& a_body, const Old& a_old)
+inline void CopyMotionSettings(HavokBodySettings& a_body, const Old& a_old)
 {
-    a_body.motionType = static_cast<hkpMotionType>(a_old.motionType);
+    a_body.motionType = static_cast<BodyMotionType>(a_old.motionType);
     a_body.enableDeactivation = a_old.enableDeactivation;
-    a_body.solverDeactivation = static_cast<hkpSolverDeactivation>(a_old.solverDeactivation);
-    a_body.qualityType = static_cast<hkpCollidableQualityType>(a_old.qualityType);
+    a_body.solverSetting = static_cast<SolverSetting>(a_old.solverSetting);
+    a_body.collisionQuality = static_cast<CollisionQuality>(a_old.collisionQuality);
     a_body.autoRemoveLevel = a_old.autoRemoveLevel;
 }
 
+// Converts a record that already has the current motion types.
 template <class Old>
 inline void ConvertSince59(bhkRigidBodyCinfo& a_info, const Old& a_old)
 {
@@ -167,8 +148,10 @@ inline void ConvertSince59(bhkRigidBodyCinfo& a_info, const Old& a_old)
     CopyMotionSettings(a_info.rigidBody, a_old);
 }
 
+// Havok's error reporter as a reference.
 inline hkError& GetHkError() { return *g_hkError; }
 
+// NOTE: original drops what only the newer old formats hold: time factor, rolling friction, response flags, shape key count and the processor flag.
 // Reads the settings record in the format of the file's version and brings it to the current one.
 std::uint32_t bhkRigidBody::Unk_2D(NiStream& a_stream)
 {

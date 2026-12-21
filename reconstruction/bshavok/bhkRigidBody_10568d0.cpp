@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling-build symbol names and sibling sources through the included headers).
 // Code origin: original, from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x10568d0 bhkRigidBody::LoadBinary
@@ -17,7 +17,8 @@
 // CI hash: 0x1058610 ?RemoveFromCurrentWorld@bhkRigidBody@@UEAAXXZ
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// every k constant and helper function of this file: GUESS(low)
+// kLayerAnimStatic, kLayerTrap, kLayerTransparentSmallAnim, kLayerClutterLarge: GUESS(low); prefixed forms of COL_LAYER in CommonLibSSE-NG (MIT)
+// every other k constant and every helper function of this file: GUESS(low)
 #include "bhkRigidBody_10568d0.h"
 
 #include "../bscore/AutoMemContext.h"
@@ -38,9 +39,9 @@ const std::uint32_t kVersionChildMass = 83;
 // Collision layers that decide the motion type of a body without mass.
 const std::uint32_t kLayerMask = 0x7F;
 const std::uint32_t kLayerAnimStatic = 2;
-const std::uint32_t kLayerProps = 14;
-const std::uint32_t kLayer28 = 28;
-const std::uint32_t kLayer29 = 29;
+const std::uint32_t kLayerTrap = 14;
+const std::uint32_t kLayerTransparentSmallAnim = 28;
+const std::uint32_t kLayerClutterLarge = 29;
 
 // The body flags a clone keeps, and the flag that makes it a simulated one.
 const std::uint16_t kClonedFlags = 0xFC07;
@@ -65,7 +66,7 @@ inline bhkRigidBodyCinfo* GetSettings(bhkRigidBody& a_body)
 inline hkpMotion* GetStoredMotion(const bhkRigidBody& a_body)
 {
     hkpRigidBody* body = a_body.GetHavokBody();
-    return body ? static_cast<hkpMotion*>(body->sub_140A6EBA0()) : nullptr;
+    return body ? body->GetStoredMotion() : nullptr;
 }
 
 // The mass the body has when it is simulated, or zero without a body.
@@ -80,8 +81,9 @@ inline float GetSimulatedMass(const bhkRigidBody& a_body)
     return 0.0f;
 }
 
-// True for the motion types that move by their mass; written out here because the shared range test compiles differently.
-inline bool HasMovingMotion(hkpMotionType a_type)
+// True for the motion types that move by their mass.
+// It accepts the same types as IsMovingMotionType, which MoveToWorld uses and which tests a range instead.
+inline bool HasMovingMotion(BodyMotionType a_type)
 {
     return a_type != kMotionInvalid && (a_type <= kMotionBoxInertia || a_type == kMotionThinBoxInertia);
 }
@@ -90,12 +92,6 @@ inline bool HasMovingMotion(hkpMotionType a_type)
 inline bool IsFlagSet(std::uint16_t a_flags, std::uint32_t a_flag)
 {
     return ((a_flags >> a_flag) & 1) != 0;
-}
-
-// Copies all four lanes in one move.
-inline void CopyVector(hkVector4& a_out, const hkVector4& a_in)
-{
-    reinterpret_cast<__m128&>(a_out.quad) = reinterpret_cast<const __m128&>(a_in.quad);
 }
 
 // Widens the upper half of a float, the form motions keep their damping in.
@@ -127,14 +123,14 @@ void bhkRigidBody::LoadBinary(NiStream& a_stream)
         info->rigidBody.maxLinearVelocity = kMaxLinearVelocity;
     }
 
-    // A body without mass stands still, or follows its animation on the prop layers.
+    // A body without mass stands still, or follows its animation on the trap and large clutter layers.
     if (info->rigidBody.mass == 0.0f) {
         if (GetSimulatedMass(*this) == 0.0f) {
             const std::uint32_t layer = info->collisionFilterInfo & kLayerMask;
-            if (layer != kLayerAnimStatic && layer != kLayer28) {
+            if (layer != kLayerAnimStatic && layer != kLayerTransparentSmallAnim) {
                 info->rigidBody.motionType = kMotionFixed;
             }
-            if (layer == kLayerProps || layer == kLayer29) {
+            if (layer == kLayerTrap || layer == kLayerClutterLarge) {
                 info->rigidBody.motionType = kMotionKeyframed;
             }
         }
@@ -171,7 +167,7 @@ void bhkRigidBody::LinkObject(NiStream& a_stream)
     // Older files count the whole mass once for every child shape.
     if (a_stream.bsVersion < kVersionChildMass) {
         hkpRigidBody* body = GetHavokBody();
-        if (body && HasMovingMotion(static_cast<hkpMotionType>(body->motion.type))) {
+        if (body && HasMovingMotion(static_cast<BodyMotionType>(body->motion.type))) {
             hkpShape* shape = static_cast<hkpShape*>(body->m_kCollidable.m_shape);
             if (shape && shape->type == kShapeTypeList) {
                 hkpShapeContainer* children = static_cast<hkpShapeCollection*>(shape);
@@ -205,7 +201,7 @@ void bhkRigidBody::SaveBinary(NiStream& a_stream)
     }
 }
 
-// Clones the body with its constraints; a scaled clone gets scaled settings and collision filter bit 13.
+// Clones the body with its constraints; a scaled clone gets scaled settings, and bit 13 of the filter is set when the source has it or the clone is scaled.
 NiObject* bhkRigidBody::CreateClone(NiCloningProcess& a_cloning)
 {
     AutoMemContext context(kWrapperMemoryContext);
@@ -263,7 +259,8 @@ bhkRigidBodyCinfo* bhkRigidBody::Unk_2F(bool& a_created)
                     CopyVector(info->rigidBody.centerOfMass, stored->motionState.centerOfMassLocal);
                     info->rigidBody.linearDamping = FloatFromUpperHalf(stored->motionState.linearDamping);
                     info->rigidBody.angularDamping = FloatFromUpperHalf(stored->motionState.angularDamping);
-                    stored->GetInertiaLocal(info->rigidBody.inertiaTensor);
+                    stored->GetInertiaLocal(info->rigidBody.inertiaLocal);
+                    // NOTE: original copies the center of mass a second time.
                     CopyVector(info->rigidBody.centerOfMass, stored->motionState.centerOfMassLocal);
                 }
                 if (GetCollidable()) {

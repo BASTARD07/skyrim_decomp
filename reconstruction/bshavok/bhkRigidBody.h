@@ -10,7 +10,7 @@
 // ahkpWorld, ahkpWorld::userData, hkpRigidBody::activate, hkpRigidBody::setPosition, hkpRigidBody::setRotation, hkpRigidBody::setPositionAndRotation: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkWorld, LockForRead, UnlockForRead, LockForWrite, UnlockForWrite, bhkRigidBody::SetHavokAssertState, bhkConstraint: SYMBOLS(tesv-2013-map)
 // hkpShape, hkError, hkAabb, hkTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial declarations
-// hkError::Message, hkError::SetEnabled, hkError::IsEnabled, hkError::EnableAll, hkError::Unk_07, hkError::Unk_08, g_hkError, hkCinfo, cinfo, WorldLock, WorldLockMode, kRead, kWrite, kReleased, bhkConstraintArray, constraints, GetHavokBody, GetCollidable, GetRigidMotion, DecRefCount, IncRefCount: GUESS(low)
+// hkError::Message, hkError::SetEnabled, hkError::IsEnabled, hkError::EnableAll, hkError::Unk_07, hkError::Unk_08, g_hkError, bhkCinfo, cinfo, WorldLock, WorldLockMode, kRead, kWrite, kReleased, bhkConstraintArray, constraints, CopyVector, GetHavokBody, GetCollidable, GetRigidMotion, DecRefCount, IncRefCount: GUESS(low)
 // bhkWorldObject::unk20, bhkWorldObject::unk22, bhkWorldObject::unk24: GUESS(low)
 // bhkRigidBody::Unk_2F, bhkRigidBody::Unk_32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRigidBody::Function105ca70, bhkRigidBody::Function105ca20: GUESS(low)
@@ -21,8 +21,22 @@
 // hkpShape::userData, hkpShape::type, hkpShapeContainer, hkpShapeContainer::GetNumChildShapes, hkpShapeCollection, hkpEntity::localFrame, NiStream::SaveLinkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
 // bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkCinfoArray, hkCinfoArray::Release, hkCinfoArray::FreeElements, hkByteEnum, bhkCinfoProperty, bhkWorldObjectCinfo, bhkEntityCinfo, bhkRigidBodyCinfo, hkpRigidBodyCinfo and its members: GUESS(low)
-// hkpMotionType, hkpCollisionResponse, hkpSolverDeactivation, hkpCollidableQualityType and their enumerators: GUESS(low)
+// bhkCinfoArray, bhkCinfoArray::Release, bhkCinfoArray::FreeElements, hkByteEnum, bhkCinfo, bhkCinfoProperty, bhkWorldObjectCinfo, bhkEntityCinfo, bhkRigidBodyCinfo, HavokBodySettings: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
+// BodyMotionType and its enumerators: GUESS(low); prefixed forms of the enumerators CommonLibSSE-NG (MIT) lists in hkpMotion::MotionType
+// ContactResponse and its enumerators: GUESS(low); prefixed forms of hkpMaterial::ResponseType in CommonLibSSE-NG (MIT)
+// contactPointCallbackDelay, autoRemoveLevel, responseModifierFlags, numShapeKeysInContactPointProperties: GUESS(low); the settings that end up in the hkpEntity members CommonLibSSE-NG (MIT) names so
+// collisionFilterInfo, allowedPenetrationDepth, forceCollideOntoPpu, enableDeactivation: GUESS(low); as hkpCollidable, its broad phase handle and hkpWorldCinfo are named in CommonLibSSE-NG (MIT)
+// inertiaLocal, position, rotation, centerOfMass, mass, shape, solverSetting, SolverSetting, kSolverSettingDefault, collisionQuality, CollisionQuality, kQualityUnset, kQualityStatic, kQualityCheap, kQualityContinuous: GUESS(low)
+// responseType, linearDamping, angularDamping, timeFactor, maxLinearVelocity, maxAngularVelocity, linearVelocity, angularVelocity, gravityFactor, friction, restitution, rollingFrictionMultiplier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpMotion::GetInertiaLocal, hkpMotion::GetInertiaWorld, hkpMotion::SetInertiaLocal, hkpMotion::SetInertiaInvLocal, hkpMotion::GetInertiaInvLocal, hkpMotion::GetInertiaInvWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpMotion::SetCenterOfMassInLocal, hkpMotion::GetProjectedPointVelocity, hkpMotion::ApplyForce, hkpMotion::ApplyTorque, hkpMotion::GetMotionStateAndVelocitiesAndDeactivationType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// deactivationIntegrateCounter, deactivationNumInactiveFrames, motionState, inertiaAndMassInv, deactivationRefPosition, deactivationRefOrientation, savedMotion, savedQualityTypeIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// centerOfMass0, centerOfMass1, rotation0, rotation1, centerOfMassLocal: CRASHLOGGER_PDB(59818@2026.10.24); hkSweptTransform
+// deltaAngle, objectRadius, deactivationClass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream, NiBinaryStream::ReadFn, NiBinaryStream::WriteFn, NiStream, iStr, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// absoluteCurrentPos, readFn, writeFn, hkpMotion::ApplyForceAtPoint: GUESS(low)
+// NiBinaryStream::Read, bsVersion, fileName, hkpRigidBody::GetStoredMotion: GUESS(low)
+// hkpRigidBody::removeReference: SYMBOLS(tesv-2013-map)
 // CFilter, CFilter::GetLayer: SYMBOLS(tesv-2013-map)
 // GetCollisionFilter, GetFilterLayer, IsKeptOutOfWorld, IsInWorld, IsMoving, IsMovingMotionType, GetCollidableRW, AddConstraintsToWorld: GUESS(low)
 #pragma once
@@ -47,7 +61,13 @@ struct bhkWorldObjectCinfo;
 class hkpShape;
 
 // The settings record a serializable object is built from; each class has its own, so this is only its base.
-struct hkCinfo;
+struct bhkCinfo;
+
+// Copies all four lanes in one move.
+inline void CopyVector(hkVector4& a_out, const hkVector4& a_in)
+{
+    reinterpret_cast<__m128&>(a_out.quad) = reinterpret_cast<const __m128&>(a_in.quad);
+}
 
 struct hkQuaternion
 {
@@ -97,18 +117,19 @@ class hkpShapeCollection : public hkpShape, public hkpShapeContainer
 
 // An array that is empty when built and hands its storage back to the container heap when destroyed.
 template <class T>
-struct hkCinfoArray : hkArray<T>
+struct bhkCinfoArray : hkArray<T>
 {
-    hkCinfoArray()
+    bhkCinfoArray()
     {
         this->_data = nullptr;
         this->_size = 0;
         this->_capacityAndFlags = static_cast<std::int32_t>(0x80000000);
     }
 
-    ~hkCinfoArray() { Release(); }
+    ~bhkCinfoArray() { Release(); }
 
-    // Empties the array and gives its storage back; it cannot fail.
+    // Empties the array and gives its storage back.
+    // noexcept: the unwind tables of the callers end an exception from the allocator call in a terminate state.
     void Release() noexcept
     {
         this->_size = 0;
@@ -126,7 +147,7 @@ struct hkCinfoArray : hkArray<T>
 };
 
 // Havok's motion types; the numbering of the current format.
-enum hkpMotionType
+enum BodyMotionType
 {
     kMotionInvalid = 0,
     kMotionDynamic = 1,
@@ -136,7 +157,7 @@ enum hkpMotionType
     kMotionFixed = 5,
     kMotionThinBoxInertia = 6,
     kMotionCharacter = 7,
-    kMotionMaxID = 8,
+    kMotionTotal = 8,
 };
 
 // An enumeration kept in one byte.
@@ -150,27 +171,25 @@ struct hkByteEnum
     std::int8_t value;
 };
 
-enum hkpCollisionResponse
+enum ContactResponse
 {
     kResponseInvalid = 0,
     kResponseSimpleContact = 1,
 };
 
-enum hkpSolverDeactivation
+// A one-byte solver setting; only the value a new record starts with is known.
+enum SolverSetting
 {
-    kSolverDeactivationInvalid = 0,
-    kSolverDeactivationOff = 1,
-    kSolverDeactivationLow = 2,
+    kSolverSettingDefault = 2,
 };
 
-enum hkpCollidableQualityType
+// How carefully Havok checks a body's collisions; named after what the wrapper uses each value for.
+enum CollisionQuality
 {
-    kQualityInvalid = -1,
-    kQualityFixed = 0,
-    kQualityKeyframed = 1,
-    kQualityDebris = 2,
-    kQualityDebrisSimpleTOI = 3,
-    kQualityMoving = 4,
+    kQualityUnset = -1,
+    kQualityStatic = 0,
+    kQualityCheap = 2,
+    kQualityContinuous = 4,
 };
 
 class hkMatrix3
@@ -191,20 +210,20 @@ public:
 static_assert(sizeof(hkMatrix3) == 0x30, "hkMatrix3 size");
 
 // What Havok needs to build a rigid body, in the current format.
-struct hkpRigidBodyCinfo
+struct HavokBodySettings
 {
-    hkpRigidBodyCinfo();  // callee at 0xb69bd0, not compared
+    HavokBodySettings();  // callee at 0xb69bd0, not compared
 
     std::uint32_t                         collisionFilterInfo;                   // 00
     hkpShape*                             shape;                                 // 08
     void*                                 localFrame;                            // 10
-    hkByteEnum<hkpCollisionResponse>      collisionResponse;                     // 18
+    hkByteEnum<ContactResponse>      responseType;                     // 18
     std::uint16_t                         contactPointCallbackDelay;             // 1A
     hkVector4                             position;                              // 20
     hkQuaternion                          rotation;                              // 30
     hkVector4                             linearVelocity;                        // 40
     hkVector4                             angularVelocity;                       // 50
-    hkMatrix3                             inertiaTensor;                         // 60
+    hkMatrix3                             inertiaLocal;                         // 60
     hkVector4                             centerOfMass;                          // 90
     float                                 mass;                                  // A0
     float                                 linearDamping;                         // A4
@@ -217,16 +236,16 @@ struct hkpRigidBodyCinfo
     float                                 maxLinearVelocity;                     // C0
     float                                 maxAngularVelocity;                    // C4
     float                                 allowedPenetrationDepth;               // C8
-    hkByteEnum<hkpMotionType>             motionType;                            // CC
+    hkByteEnum<BodyMotionType>             motionType;                            // CC
     bool                                  enableDeactivation;                    // CD
-    hkByteEnum<hkpSolverDeactivation>     solverDeactivation;                    // CE
-    hkByteEnum<hkpCollidableQualityType>  qualityType;                           // CF
+    hkByteEnum<SolverSetting>             solverSetting;                    // CE
+    hkByteEnum<CollisionQuality>  collisionQuality;                           // CF
     std::int8_t                           autoRemoveLevel;                       // D0
     std::uint8_t                          responseModifierFlags;                 // D1
     std::int8_t                           numShapeKeysInContactPointProperties;  // D2
     bool                                  forceCollideOntoPpu;                   // D3
 };
-static_assert(sizeof(hkpRigidBodyCinfo) == 0xE0, "hkpRigidBodyCinfo size");
+static_assert(sizeof(HavokBodySettings) == 0xE0, "HavokBodySettings size");
 
 struct bhkCinfoProperty
 {
@@ -234,12 +253,12 @@ struct bhkCinfoProperty
 };
 
 // The common base of the settings records; it holds nothing itself.
-struct hkCinfo
+struct bhkCinfo
 {
 };
 
 // What every world object keeps from the file before its Havok body exists.
-struct bhkWorldObjectCinfo : hkCinfo
+struct bhkWorldObjectCinfo : bhkCinfo
 {
     bhkWorldObjectCinfo()
     {
@@ -251,15 +270,15 @@ struct bhkWorldObjectCinfo : hkCinfo
     std::uint32_t                  collisionFilterInfo;  // 00
     hkpShape*                      shape;                // 08
     std::uint8_t                   unk10;                // 10
-    hkCinfoArray<bhkCinfoProperty> properties;           // 18
+    bhkCinfoArray<bhkCinfoProperty> properties;           // 18
 };
 static_assert(sizeof(bhkWorldObjectCinfo) == 0x28, "bhkWorldObjectCinfo size");
 
 struct bhkEntityCinfo : bhkWorldObjectCinfo
 {
-    bhkEntityCinfo() : collisionResponse(kResponseSimpleContact), contactPointCallbackDelay(0xFFFF) {}
+    bhkEntityCinfo() : responseType(kResponseSimpleContact), contactPointCallbackDelay(0xFFFF) {}
 
-    hkByteEnum<hkpCollisionResponse> collisionResponse;          // 28
+    hkByteEnum<ContactResponse> responseType;          // 28
     std::uint16_t                    contactPointCallbackDelay;  // 2A
 };
 static_assert(sizeof(bhkEntityCinfo) == 0x30, "bhkEntityCinfo size");
@@ -284,7 +303,7 @@ struct bhkRigidBodyCinfo : bhkEntityCinfo
     {
         rigidBody.maxLinearVelocity = 100.0f;
         rigidBody.maxAngularVelocity = 31.415901f;
-        rigidBody.qualityType = kQualityInvalid;
+        rigidBody.collisionQuality = kQualityUnset;
     }
 
     void ApplyScale(float a_scale);  // callee at 0x10565d0
@@ -293,9 +312,8 @@ struct bhkRigidBodyCinfo : bhkEntityCinfo
     // The records are built in storage the caller has already taken from a heap.
     static void* operator new(std::size_t, void* a_storage) { return a_storage; }
     static void operator delete(void*, void*) {}  // out-of-line copy at 0x105c8a0
-    static void operator delete(void* a_ptr);     // back to the calling thread's scrap heap
 
-    hkpRigidBodyCinfo rigidBody;  // 30
+    HavokBodySettings rigidBody;  // 30
 };
 static_assert(offsetof(bhkRigidBodyCinfo, rigidBody) == 0x30, "bhkRigidBodyCinfo rigid body offset");
 static_assert(sizeof(bhkRigidBodyCinfo) == 0x110, "bhkRigidBodyCinfo size");
@@ -366,10 +384,12 @@ public:
     std::uint32_t deactivationRefOrientation[2];  // 120
     hkpMotion*    savedMotion;                    // 128
     std::uint16_t savedQualityTypeIndex;          // 130
+    std::uint16_t unk132;                         // 132
     std::int16_t  gravityFactor;                  // 134, the upper half of a float
 };
 static_assert(offsetof(hkpMotion, motionState) == 0x20, "hkpMotion motionState offset");
 static_assert(offsetof(hkpMotion, savedMotion) == 0x128, "hkpMotion savedMotion offset");
+static_assert(offsetof(hkpMotion, gravityFactor) == 0x134, "hkpMotion gravityFactor offset");
 static_assert(sizeof(hkpMotion) == 0x140, "hkpMotion size");
 
 class hkpMaterial
@@ -395,44 +415,13 @@ public:
 static_assert(offsetof(hkpEntity, localFrame) == 0x2B0, "hkpEntity localFrame offset");
 static_assert(sizeof(hkpEntity) == 0x2D0, "hkpEntity size");
 
-// A partial view of the thread's memory router: only the heap allocator at 0x58 is reached here.
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
-
-struct hkMemoryRouter
-{
-    std::uint8_t       unk00[0x58];  // 00
-    hkMemoryAllocator* heap;         // 58
-};
-
-extern std::uint32_t g_hkMemoryRouterTlsSlot;  // rva: 0x325a844
-
 class hkpRigidBody : public hkpEntity
 {
 public:
-    explicit hkpRigidBody(const hkpRigidBodyCinfo& a_cinfo);  // callee at 0xb4c880
-
-    // Havok objects come from the thread's heap and remember their size.
-    static void* operator new(std::size_t a_size)
-    {
-        hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
-        hkReferencedObject* object = static_cast<hkReferencedObject*>(router->heap->BlockAlloc(static_cast<int>(a_size)));
-        object->memSizeAndFlags = static_cast<std::uint16_t>(a_size);
-        return object;
-    }
-
-    static void operator delete(void* a_ptr, std::size_t a_size)
-    {
-        const std::uint16_t taggedSize = static_cast<hkReferencedObject*>(a_ptr)->memSizeAndFlags;
-        const int size = taggedSize == 0xFFFF ? static_cast<int>(a_size) : taggedSize;
-        hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
-        router->heap->BlockFree(a_ptr, size);
-    }
-
     hkMotionState* GetMotionState() override;
-    void setMotionType(hkpMotionType a_type, std::int32_t a_activation, std::int32_t a_updateFilter);  // callee at 0xb4d3f0
     void SetMass(float a_mass);                                                                        // callee at 0xb4cdd0
-    void GetCinfo(hkpRigidBodyCinfo& a_cinfoOut);                                                      // callee at 0xb4cbd0
-    void* sub_140A6EBA0();                                                                             // callee at 0xb4d460, the stored dynamic motion or null
+    void GetCinfo(HavokBodySettings& a_cinfoOut);                                                      // callee at 0xb4cbd0
+    hkpMotion* GetStoredMotion();                                                                      // callee at 0xb4d460, the stored dynamic motion or null
     void removeReference();                                                                            // callee at 0xaa2770
 
     void activate();                                                                                   // callee at 0xb4aff0
@@ -644,15 +633,15 @@ public:
     virtual void Unk_2B(bool a_free);                  // 2B, frees cinfo
     virtual std::uint32_t Unk_2C();                    // 2C, returns the byte size of the class's cinfo
     virtual std::uint32_t Unk_2D(NiStream& a_stream);  // 2D, reads cinfo from the stream
-    virtual void Unk_2E(hkCinfo* a_cinfo) = 0;         // 2E, builds the Havok object from a cinfo
-    virtual hkCinfo* Unk_2F(bool& a_created) = 0;      // 2F, returns cinfo and creates it when it is missing
+    virtual void Unk_2E(bhkCinfo* a_cinfo) = 0;         // 2E, builds the Havok object from a cinfo
+    virtual bhkCinfo* Unk_2F(bool& a_created) = 0;      // 2F, returns cinfo and creates it when it is missing
     virtual void Unk_30();                             // 30
-    virtual void Unk_31(hkCinfo* a_cinfo);             // 31
+    virtual void Unk_31(bhkCinfo* a_cinfo);             // 31
 
     static void CloneCritLock();    // callee at 0x1082bf0
     static void CloneCritUnlock();  // callee at 0x1082ca0
 
-    hkCinfo* cinfo;  // 18
+    bhkCinfo* cinfo;  // 18
 };
 static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
 
@@ -763,7 +752,7 @@ public:
     virtual void GetCenterOfMassLocal(hkVector4& a_outCenterOfMassLocal);                        // 38
     virtual void GetCenterOfMassWorld(hkVector4& a_outCenterOfMassWorld);                        // 39
     virtual void GetTransform(hkTransform& a_outTransform);                                      // 3A
-    virtual void GetAabbWorldspace(hkAabb& a_outAabb);                                           // 3B, compared: 0x1058bb0
+    virtual void GetAabbWorldspace(hkAabb& a_outAabb);                                           // 3B, not compared: 0x1058bb0
     virtual void SetHavokAssertState(bool a_enabled);                                            // 3C, compared: 0x105a830
 
     void SetLinearVelocity(const hkVector4& a_newVel);   // compared: 0x1058d70
@@ -813,9 +802,9 @@ public:
 
     bhkConstraintArray constraints;  // 28
 
-    void Unk_2E(hkCinfo* a_cinfo) override;         // 2E, compared: 0x10572a0
+    void Unk_2E(bhkCinfo* a_cinfo) override;         // 2E, not compared: 0x10572a0
     std::uint32_t Unk_2D(NiStream& a_stream) override;  // 2D, compared: 0x10575c0
-    void Unk_2B(bool a_free) override;              // 2B, compared: 0x1058180
+    void Unk_2B(bool a_free) override;              // 2B, not compared: 0x1058180
     bool MoveToWorld(bhkWorld* a_world) override;   // 29, compared: 0x10583d0
 };
 static_assert(sizeof(bhkRigidBody) == 0x40, "bhkRigidBody size");
