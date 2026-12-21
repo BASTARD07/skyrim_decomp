@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1058180",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "delete expression, with and without noexcept(false) on the class's operator delete: 242 bytes, the saved context is no longer kept for unwinding",
+        "Explicit call of the class's operator delete: the extra state has another parent and action",
+        "User-written destructors on each level of the record, release helper with and without noexcept, a shared destroy-and-free helper",
+        "An uncalled operator delete with a body passes locally; rejected because no compared code uses it"
+      ],
+      "still_differs": "All 245 code bytes match; the unwind table of the target has one more state, without an action",
+      "suspected_cause": "The record class has a deallocation function of its own. Defining one that nothing calls adds the missing state, so the original probably reaches it in a form not found yet.",
+      "best_similarity": 76.73,
+      "similarity_basis": "aligned matching bytes of compare --draft",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1058180.cpp"
+      }
+    }
+  ]
+}
