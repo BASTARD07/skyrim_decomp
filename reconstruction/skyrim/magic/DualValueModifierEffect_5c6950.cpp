@@ -1,0 +1,31 @@
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x5c6950 DualValueModifierEffect::ReadFromStream_140548AC0
+// Adapted bodies: none
+#include "DualValueModifierEffect_5c6950.h"
+
+namespace
+{
+    struct TlsGuard326750
+    {
+        std::uint32_t previous;
+
+        explicit TlsGuard326750(std::uint32_t a_tag) : previous(g_tlsPtr326750)
+        {
+            g_tlsPtr326750 = a_tag;
+        }
+
+        ~TlsGuard326750()
+        {
+            g_tlsPtr326750 = previous;
+        }
+    };
+}
+
+void DualValueModifierEffect::ReadFromStream_140548AC0(BGSLoadFormBuffer* a_buf)
+{
+    TlsGuard326750 guard(0x5F);
+    Function5bbc00();
+    a_buf->ReadBytes_637e70(&secondaryAVWeight, 4, 4);
+}

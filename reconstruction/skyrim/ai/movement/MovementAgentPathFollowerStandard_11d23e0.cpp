@@ -1,0 +1,25 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: CC0-1.0
+// 0x11d23e0 MovementAgentPathFollowerStandard::sub_1410BFC60
+// Adapted bodies: none
+#include "MovementAgentPathFollowerStandard_11d23e0.h"
+
+// Compares the unsigned difference against the limit before updating state.
+// the condition is kept in that spelling.
+bool MovementAgentPathFollowerStandard::sub_1410BFC60(float a_arg, float* a_out)
+{
+    const std::uint32_t state = this->state;
+    if ((state >= 1 && state <= 8) || state == 13) {
+        MovementPath* const p = path;
+        if (p != nullptr && p->nodeCount != 0) {
+            if (!(unk100 >= a_arg)) {
+                *a_out = p->ComputePathMetric(unk100, a_arg);
+                return true;
+            }
+            *a_out = 0.0f;
+            return true;
+        }
+    }
+    return false;
+}
