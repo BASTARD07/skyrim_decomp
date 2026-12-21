@@ -14133,6 +14133,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/forms/TESFile_1cd5d0` | `TESFile::Function1ce2d0` (GUESS) | `sse-steam-1-7-104` / `0x1ce2d0` / 76 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1ce2d0.json` | matched | full | - |
 | `skyrim_shared/forms/TESFile_1cd5d0` | `TESFile::IsESM_14017E130` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x1ce3e0` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1ce3e0.json` | matched | full | - |
 | `skyrim_shared/forms/TESFile_1cd5d0` | `TESFile::Function1ce420` (GUESS) | `sse-steam-1-7-104` / `0x1ce420` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1ce420.json` | matched | full | - |
+| `skyrim_shared/forms/TESFile_1ce440` | `TESFile::Function1ce440` (GUESS) | `sse-steam-1-7-104` / `0x1ce440` / 66 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1ce440.json` | matched | full | - |
 | `skyrim_shared/forms/TESFile_1cd5d0` | `TESFile::IsOptimizedFile` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x1ce4c0` / 13 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1ce4c0.json` | matched | full | - |
 | `skyrim_shared/forms/TESFile_1cd5d0` | `TESFile::SetChecked` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x1ce4e0` / 31 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1ce4e0.json` | matched | full | - |
 | `skyrim_shared/forms/TESFile_1cd5d0` | `TESFile::IsChecked` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x1ce510` / 13 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1ce510.json` | matched | full | - |
@@ -31090,7 +31091,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/movement/MovementControllerNPC_7969f0` | `MovementControllerNPC::Unk_0D` (COMMUNITY) | `sse-steam-1-7-104` / `0x7969f0` / 170 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7969f0.json` | matched | full | - |
 | `skyrim/ai/movement/MovementControllerNPC_796aa0` | `MovementControllerNPC::Unk_0E` (COMMUNITY) | `sse-steam-1-7-104` / `0x796aa0` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x796aa0.json` | matched | full | - |
 | `skyrim/ai/movement/MovementControllerNPC` | `MovementControllerNPC::Unk_0F` (COMMUNITY) | `sse-steam-1-7-104` / `0x796ac0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x796ac0.json` | matched | full | - |
-| - | `MovementControllerNPC::Unk_10` (COMMUNITY) | `sse-steam-1-7-104` / `0x796ad0` / 114 | - | - | mapped | - | - |
+| `skyrim/ai/movement/MovementControllerNPC_796ad0` | `MovementControllerNPC::Unk_10` (COMMUNITY) | `sse-steam-1-7-104` / `0x796ad0` / 114 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x796ad0.json` | matched | full | - |
 | `skyrim/ai/movement/MovementControllerNPC_796b50` | `MovementControllerNPC::Unk_11` (COMMUNITY) | `sse-steam-1-7-104` / `0x796b50` / 128 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x796b50.json` | matched | full | - |
 | - | `MovementControllerNPC::Unk_12` (COMMUNITY) | `sse-steam-1-7-104` / `0x796be0` / 1787 | - | - | mapped | - | - |
 | `skyrim/ai/movement/MovementControllerNPC_795ea0` | `MovementControllerNPC::Function797d00` (GUESS) | `sse-steam-1-7-104` / `0x797d00` / 29 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x797d00.json` | matched | full | - |
@@ -48132,6 +48133,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bssystem/BSFile_eade30` | `BSFile::Functioneade30` (GUESS) | `sse-steam-1-7-104` / `0xeade30` / 83 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xeade30.json` | matched | full | - |
 | `bssystem/BSFile_eadeb0` | `BSFile::HasStatus` (GUESS) | `sse-steam-1-7-104` / `0xeadeb0` / 21 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xeadeb0.json` | matched | full | open |
 | `bssystem/BSFile_eaded0` | `BSFile::Functioneaded0` (GUESS) | `sse-steam-1-7-104` / `0xeaded0` / 32 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xeaded0.json` | matched | full | open |
+| `bssystem/BSFile_eadf00` | `BSFile::Functioneadf00` (GUESS) | `sse-steam-1-7-104` / `0xeadf00` / 227 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xeadf00.json` | matched | full | - |
 | `bssystem/NiFile_eae0b0` | `NiFile::~NiFile` (COMMUNITY) | `sse-steam-1-7-104` / `0xeae0b0` / 118 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xeae0b0.json` | matched | full | - |
 | `bssystem/NiBinaryStream` | `NiBinaryStream::ctor` (COMMUNITY) | `sse-steam-1-7-104` / `0xeae130` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xeae130.json` | matched | full | open |
 | `unmapped/leaves/TableStoreLeafeae160` | `NiBinaryStream::dtor` (COMMUNITY) | `sse-steam-1-7-104` / `0xeae160` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xeae160.json` | matched | family | open |
