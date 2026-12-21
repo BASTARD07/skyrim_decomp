@@ -11,8 +11,8 @@ void FreeCameraState::OnExitState()
     if (gCameraMover != nullptr) {
         ResetMoverDistance(gCameraMover, this != nullptr ? &translation : nullptr);
     }
-    gZoomSpeed = 0.05f;
-    gZoomTarget = 0.15f;
+    gZoomSpeed = gZoomSpeedDefault;
+    gZoomTarget = gZoomTargetDefault;
     if (gCameraState != nullptr) {
         SetZoomLimits(gCameraState, gMoverDistanceMin, gMoverDistanceMax);
     }

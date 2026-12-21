@@ -31,11 +31,11 @@ bool BSParticleSystemManager::Functionff0440(BSParticleSystemManager* a_manager,
     }
     const std::uint32_t count = node->children.size;
     for (std::uint32_t i = 0; i < count; ++i) {
-        BSParticleSystemManager* child = static_cast<BSParticleSystemManager*>(node->children.data[i]);
-        if (!child) {
+        NiObject* childObj = node->children.data[i];
+        if (!childObj) {
             continue;
         }
-        if (!Functionff0440(child, a_target)) {
+        if (!Functionff0440(static_cast<BSParticleSystemManager*>(childObj), a_target)) {
             return false;
         }
     }

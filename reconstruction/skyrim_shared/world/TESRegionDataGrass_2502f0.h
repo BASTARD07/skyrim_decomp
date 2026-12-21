@@ -22,11 +22,12 @@ public:
 
 inline MemoryManager& MemoryManager::Instance()
 {
-    static char cbuffer[sizeof(MemoryManager)];
-    static unsigned int uiinitFence;
-    if (uiinitFence != 2)
-        UpdateInitState(cbuffer, &uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(cbuffer);
+    static char storageBytes[sizeof(MemoryManager)];
+    static unsigned int initState = 0;
+    if (initState != 2u) {
+        UpdateInitState(storageBytes, &initState);
+    }
+    return *reinterpret_cast<MemoryManager*>(storageBytes);
 }
 
 inline void* operator new(unsigned long long uiSize)
@@ -54,7 +55,11 @@ public:
 class TESRegionDataGrass : public TESRegionData
 {
 public:
-    TESRegionDataGrass(const TESRegionDataGrass& a_other);
+    TESRegionDataGrass(const TESRegionDataGrass& a_other)
+        : TESRegionData(a_other)
+        , pObjects(a_other.pObjects->Unk_05(0))
+    {
+    }
     ~TESRegionDataGrass() override;
 
     TESRegionDataGrass* ConstructSelf();

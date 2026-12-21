@@ -71,9 +71,9 @@ public:
     virtual float GetCustomSkillUseMagnitudeMultiplier(float a_mult) const;  // 18
     std::uint64_t unknown08_q[14];
     float magnitude;              // 78
-    std::uint64_t unk7C;  // 7C
-    std::uint64_t unk84;  // 84
-    std::uint32_t unk8C;  // 8C
+    std::uint32_t unk7C;          // 7C
+    std::uint64_t unk80;          // 80
+    std::uint64_t unk88;          // 88
 };
 static_assert(sizeof(ActiveEffect) == 0x90, "ActiveEffect size");
 

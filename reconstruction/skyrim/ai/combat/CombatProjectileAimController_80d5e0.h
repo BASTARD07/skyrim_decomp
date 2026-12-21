@@ -82,12 +82,14 @@ public:
 class CombatAimController : public CombatAimControllerBase
 {
 public:
-    // Leaves the combat controller that still lists it.
+    // Detaches this aim controller from its owning combat controller, if bound.
     ~CombatAimController() override
     {
-        if (combat_control) {
-            combat_control->RemoveAimController(this);
+        CombatController* owner = combat_control;
+        if (owner == nullptr) {
+            return;
         }
+        owner->RemoveAimController(this);
     }
 
     MagicCaster* mcaster;               // 10

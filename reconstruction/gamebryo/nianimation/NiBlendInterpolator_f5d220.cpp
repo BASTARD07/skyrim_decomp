@@ -8,12 +8,16 @@
 // Resemblance only: the origin check reports NiBinaryStream::Write as similar to those short stream helpers, but neither file was opened while drafting and nothing was adapted from them; the body was written from the pinned image listing.
 #include "NiBlendInterpolator_f5d220.h"
 
+// Writes size bytes from data through the stream's write callback and advances
+// the absolute position by the count the callback returns.
 inline void NiBinaryStream::Write(const void* data, std::uint32_t size)
 {
     std::uint32_t width = size;
     _absoluteCurrentPos += _writeFn(this, data, size, &width, 1);
 }
 
+// Saves the item to the stream: the blend source's link ID, then the blend
+// weight, normalized weight, rank and ease timer in that order.
 void NiBlendInterpolator::Functionf5d220(NiStream* stream)
 {
     stream->SaveLinkID(item.blendSource);

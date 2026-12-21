@@ -58,8 +58,7 @@ public:
         float blendWeight;              // 08
         float normalizedWeight;         // 0C
         std::uint8_t rank;              // 10
-        std::uint16_t unkED11;  // ED11
-        std::uint8_t unkED13;  // ED13
+        std::uint8_t unkED11[3];        // 11
         float easeTimer;                // 14
     };
     static_assert(offsetof(InterpItem, blendWeight) == 0x08, "blend weight offset");

@@ -11,9 +11,10 @@ public:
     float GetMagnitude() const;
 };
 
-// Function4220b0: GUESS(low); free helper at 0x4220b0, the parameter list is read from call sites.
-float Function4220b0(std::int32_t a_actorValue, float a_value, float a_scale);
-
+// Runs the base constructor, clears the accumulated magnitude and hold timer, takes
+// the maximum magnitude from the effect item, then sets the magnitude from the
+// actor value, that maximum and a scale the target's subobject at 0xB8 returns for
+// the effect's skill (0 when there is no target or the skill is outside 6..0x17).
 AccumulatingValueModifierEffect::AccumulatingValueModifierEffect(MagicTarget* a_target, MagicItem* a_spell, EffectItem* a_item)
     : ValueModifierEffect(a_target, a_spell, a_item)
 {

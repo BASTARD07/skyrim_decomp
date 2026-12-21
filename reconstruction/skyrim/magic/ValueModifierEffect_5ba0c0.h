@@ -12,6 +12,9 @@
 class EffectItem;
 class MagicItem;
 
+// Function4220b0: GUESS(low); free helper at 0x4220b0, the parameter list is read from call sites.
+float Function4220b0(std::int32_t a_actorValue, float a_value, float a_scale);
+
 struct EffectSetting
 {
     std::uint8_t unk00[0x78];      // 00
@@ -43,9 +46,9 @@ public:
 
     std::uint64_t unk08_q[14];
     float        magnitude;   // 78
-    std::uint64_t unk7C;  // 7C
-    std::uint64_t unk84;  // 84
-    std::uint32_t unk8C;  // 8C
+    std::uint32_t unk7C;  // 7C
+    std::uint64_t unk80;  // 80
+    std::uint64_t unk88;  // 88
 };
 static_assert(sizeof(ActiveEffect) == 0x90, "ActiveEffect size");
 

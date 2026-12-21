@@ -2,8 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names and offsets as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // ObjectBindPolicy::Function9ed2c0: GUESS(low); the queue's placeholder name, the body is a member teardown
-// Poly00, Member68, MemberB0: GUESS(low); opaque members reached by offset only,; Array90 and its two halves
-// their element types are not identified
+// Poly00, Member68, MemberB0, Array90: GUESS(low); opaque members reached by offset only; element types are not identified
 #pragma once
 
 #include <cstdint>
@@ -70,19 +69,16 @@ public:
 class ObjectBindPolicy
 {
 public:
-    //: non-throwing operation matching the target signature
     void Function9ed2c0();
 
     Poly00       m00;         // 00
-    Member68     m68;         // 68
-    std::uint64_t unk69;  // 69
-    std::uint64_t unk71;  // 71
-    std::uint64_t unk79;  // 79
-    std::uint64_t unk81;  // 81
-    std::uint32_t unk89;  // 89
-    std::uint16_t unk8D;  // 8D
-    std::uint8_t unk8F;  // 8F
-    Array90      m90;         // 90
+    Member68      m68;         // 68
+    std::uint8_t  unk69[7];    // 69
+    std::uint64_t unk70;       // 70
+    std::uint64_t unk78;       // 78
+    std::uint64_t unk80;       // 80
+    std::uint64_t unk88;       // 88
+    Array90       m90;         // 90
     std::uint64_t unkA8;  // A8
     MemberB0     mB0;         // B0
 };

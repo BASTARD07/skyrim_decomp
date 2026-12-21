@@ -5,7 +5,8 @@
 #include "ObjectBindPolicy_9ed2c0.h"
 
 // Tears the members down in reverse declaration order and finishes with the
-// object at offset 0; keeps the teardown a terminate boundary.
+// object at offset 0. The function is not declared noexcept; only the
+// destructors it calls are, implicitly.
 void ObjectBindPolicy::Function9ed2c0()
 {
     mB0.~MemberB0();

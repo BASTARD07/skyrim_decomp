@@ -6,12 +6,6 @@
 // Adapted bodies: none
 #include "TESRegionDataGrass_2502f0.h"
 
-TESRegionDataGrass::TESRegionDataGrass(const TESRegionDataGrass& a_other)
-    : TESRegionData(a_other)
-{
-    pObjects = a_other.pObjects->Unk_05(0);
-}
-
 // Builds a copy of this region data entry through the game memory manager.
 TESRegionDataGrass* TESRegionDataGrass::ConstructSelf()
 {

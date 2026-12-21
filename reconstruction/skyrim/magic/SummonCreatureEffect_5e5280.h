@@ -82,7 +82,11 @@ public:
     virtual void FinishLoadGame(void* a_buf) override;  // 0A
     virtual void HandleEvent(const void* a_eventName) override;  // 0D
     virtual void ClearTargetImpl() override;  // 12
-    virtual ~SummonCreatureEffect() override { Function5bcbc0(); }  // 13
+    virtual ~SummonCreatureEffect() override
+    {
+        ActiveEffect* base = this;
+        base->Function5bcbc0();
+    }  // 13
     virtual void Start() override;  // 14
     virtual void Finish() override;  // 15
 

@@ -41,19 +41,27 @@ struct TESCondition
 };
 
 // Evaluation context filled by its constructor; the body reads unk10 and unk28.
+struct ConditionOwner
+{
+    std::uint8_t unk00[0x108];
+    TESCondition conditions;  // 108
+};
+static_assert(offsetof(ConditionOwner, conditions) == 0x108, "owner conditions offset");
+
 struct ConditionContext
 {
     ConditionContext(void* a_speaker, void* a_target, TESQuest* a_quest);
 
     void* unk00;
     void* unk08;
-    void* unk10;
+    ConditionOwner* unk10;
     void* unk18;
     void* unk20;
     std::uint8_t unk28;
-    std::uint8_t pad29[7];
     void* unk30;
 };
+static_assert(offsetof(ConditionContext, unk28) == 0x28, "context byte offset");
+static_assert(offsetof(ConditionContext, unk30) == 0x30, "context pointer offset");
 static_assert(sizeof(ConditionContext) == 0x38, "condition context size");
 
 class TESTopicInfo : public TESForm
@@ -81,10 +89,10 @@ public:
     std::uint16_t dataFlags;      // 3C
     std::uint16_t timeUntilReset;  // 3E
     std::uint32_t fileOffset;     // 40
-    std::uint32_t pad44;          // 44
 };
 static_assert(sizeof(TESTopicInfo) == 0x48, "TESTopicInfo size");
 static_assert(offsetof(TESTopicInfo, parentTopic) == 0x20, "parent topic offset");
 static_assert(offsetof(TESTopicInfo, objConditions) == 0x30, "conditions offset");
 static_assert(offsetof(TESTopicInfo, saidOnce) == 0x3A, "said once offset");
 static_assert(offsetof(TESTopicInfo, dataFlags) == 0x3C, "data flags offset");
+static_assert(offsetof(TESTopicInfo, fileOffset) == 0x40, "file offset offset");

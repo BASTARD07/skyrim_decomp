@@ -32,8 +32,8 @@ public:
     std::uint64_t unk10;  // 10
     std::uint16_t unk18;  // 18
     std::uint8_t formType;     // 1A
-    std::uint32_t unk1B;  // 1B
-    std::uint8_t unk1F;  // 1F
+    std::uint8_t unk1B;        // 1B
+    std::uint32_t unk1C;       // 1C
 
     const char* Function1df5b0(TESObjectREFR* a_owner);
 };

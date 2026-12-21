@@ -24,8 +24,7 @@ bool TESTopicInfo::Function3f2b00(std::uint8_t* a_out, void* a_arg2, void* a_arg
 
     bool result = false;
     ConditionContext context(a_arg2, a_arg3, parentTopic->ownerQuest);
-    if (context.unk10 == nullptr ||
-        reinterpret_cast<TESCondition*>(static_cast<char*>(context.unk10) + 0x108)->IsTrue(&context))
+    if (context.unk10 == nullptr || context.unk10->conditions.IsTrue(&context))
     {
         result = objConditions.IsTrue(&context);
     }
