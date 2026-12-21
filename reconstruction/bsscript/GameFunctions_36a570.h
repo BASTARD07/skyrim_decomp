@@ -15,7 +15,7 @@
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value (docs/matching-cookbook.md, rule 16); the merged unit skyrim_shared/quest/TESQuestTarget_3e2be0.h declares the same helper
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check on the merged unit skyrim_shared/quest/TESQuestTarget_3e2be0.h; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // g_format183f2d8, g_format183f300, g_format183f320: GUESS(low); the messages for a target that is not a mount, for an invalid pair and for a failed mount
-// TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, Actor::unkA0, a_target, a_flags, a_bit, target, rider, mount, mounted: GUESS(low)
+// TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, Actor::unkA0, a_mountActor, a_flags, a_bit, target, rider, mount, mounted: GUESS(low)
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
@@ -69,7 +69,7 @@ class Actor : public TESObjectREFR
 public:
     static constexpr std::uint32_t kIsAMountBit = 1;
 
-    bool Function6abe40(Actor* a_target);  // compared callee: 0x6abe40
+    bool Function6abe40(Actor* a_mountActor);  // compared callee: 0x6abe40
 
     std::uint8_t  unkA0[0x164];  // A0
     std::uint32_t boolFlags;     // 204
