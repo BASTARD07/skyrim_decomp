@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x12bd9c0 (unmapped/support/Owner12bd9c0_12bd9c0): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of 0x12bd9c0 (unmapped/support/Owner12bd9c0_12bd9c0): source copied, names replaced by placeholders, and the function it calls set to this function's own (0x12c0760).
 // 0x12be2b0 Owner12be2b0::Function12be2b0
 // Adapted bodies: none.
 // CI hash: 0x12be2b0 ?Function12be2b0@Owner12be2b0@@QEAA_KV?$function@$$A6AXXZ@std@@@Z

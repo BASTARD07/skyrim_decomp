@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x887cf0 (unmapped/support/Owner887cf0_887cf0): source copied, names replaced by placeholders, and the values that differ set to this function's; parts it does not use are left out.
+// Code origin: Stamped as a twin of 0x887cf0 (unmapped/support/Owner887cf0_887cf0): source copied, names replaced by placeholders, and the values that differ set to this function's; the words it does not touch are declared as unk10, unk18 and unk20.
 // Owner8d6710, SharedA8d6710, SharedB8d6710, DecRef, DeleteThis, refCount, first, second, unk10, unk18, unk20: GUESS(low); no header declares these
 // Handle8d6710, T, count, object, ptr: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -75,3 +75,4 @@ public:
     std::uint64_t unk18;                 // 18
     std::uint64_t unk20;                 // 20
 };
+static_assert(sizeof(Owner8d6710) == 0x28, "Owner8d6710 size");

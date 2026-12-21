@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x12bd9c0 (unmapped/support/Owner12bd9c0_12bd9c0): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of 0x12bd9c0 (unmapped/support/Owner12bd9c0_12bd9c0): source copied, names replaced by placeholders, and the function it calls set to this function's own (0x12c05e0).
 // Owner12bde20, Owner12bde20::Function12bde20, Owner12bde20::Function12c05e0, State12bde20, Item12bde20, state, enabled, unk00, id: GUESS(low) STANDIN; only what the code uses is declared
 // a_callback: GUESS(low) STANDIN; placeholder names
 #pragma once
