@@ -9,7 +9,6 @@
 // 0xd5f9b0 GFxSprite::Functiond5f9b0
 // 0xd60f20 GFxSprite::Functiond60f20
 // 0xd623e0 GFxSprite::Functiond623e0
-// 0xd62c30 GFxSprite::Functiond62c30
 // 0xd62e30 GFxSprite::Functiond62e30
 // 0xd63c50 GFxSprite::Functiond63c50
 // 0xd63cf0 GFxSprite::OnGettingKeyboardFocus
@@ -45,8 +44,6 @@ bool Functiond359f0(GFxSprite* a_sprite);
 void Functiond27890(void* a_event, GASString* a_string, GASStringContext* a_context);
 void Functiond0a7e0(void* a_object);
 void Functiond3b160(void* a_children, void* a_first, void* a_second);
-LogContext* Functiond31c90(GFxSprite* a_sprite);
-void Functiond634e0(void* a_log, const char* a_format, const char* a_name, const char* a_label);
 void Functiond7f720(void* a_context, GFxFactoryResult* a_result, std::uint32_t* a_cid);
 void Functiond63420(void* a_log, const char* a_format, const char* a_name, int a_cid);
 void Functiond652c0(GFxSprite* a_sprite, GFxDisplayObject* a_display, GFxReplacementObject* a_object, void* a_extra);
@@ -224,23 +221,6 @@ void GFxSprite::Functiond623e0(void* value)
         }
     }
 }
-
-std::uint8_t GFxSprite::Functiond62c30(const char* label, int delta)
-{
-    int frame = -1;
-    if (spriteDef->Slot0D(label, &frame, 0)) {
-        Slot51(frame + delta);
-        return 1;
-    }
-    LogContext* log = logD0;
-    if (log == nullptr) {
-        log = Functiond31c90(this);
-    }
-    const char* name = *log->field18;
-    Functiond634e0(&unk18, "Error: %s, MovieImpl::GotoLabeledFrame('%s') unknown label\n", name, label);
-    return 0;
-}
-
 
 void GFxSprite::Functiond62e30()
 {
