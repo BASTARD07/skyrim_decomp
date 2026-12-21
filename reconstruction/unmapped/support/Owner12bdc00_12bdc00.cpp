@@ -6,7 +6,7 @@
 // CI hash: 0x12bdc00 ?Function12bdc00@Owner12bdc00@@QEAA_KV?$function@$$A6AXXZ@std@@@Z
 #include "Owner12bdc00_12bdc00.h"
 
-// When the registry is enabled, hands the callback to Function12c05e0 and returns the id of the item it makes;
+// When the registry is enabled, hands the callback to Function12c0450 and returns the id of the item it makes;
 // otherwise returns -1.
 std::size_t Owner12bdc00::Function12bdc00(std::function<void()> a_callback)
 {

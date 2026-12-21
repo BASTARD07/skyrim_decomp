@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; names from the included unmapped/support/Objce3eb0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x4e59e0 (unmapped/support/Owner4e59e0_4e59e0): source copied, names replaced by placeholders, and the values that differ set to this function's.
-// Owner4e92b0, Page4e92b0, kElementSize4e92b0, kPageSize4e92b0, bytes, next, head, self, first, spare, unk20, cursor, count: GUESS(low) STANDIN; only what the function uses is declared; the owner is a pool that hands out fixed size elements from linked pages
+// Owner4e92b0, Page4e92b0, kElementSize4e92b0, kPageSize4e92b0, bytes, next, head, self, first, spare, unk20, cursor, count: GUESS(low) STANDIN; only what the function uses is declared; the owner is a pool of fixed size elements kept in linked pages
 // Objce3eb0, Objce3eb0::Functionce3eb0: from unmapped/support/Objce3eb0.h, labelled there; main's unit for 0xce3eb0
 #pragma once
 

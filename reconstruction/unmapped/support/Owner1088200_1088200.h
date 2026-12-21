@@ -23,7 +23,7 @@ public:
     Phantom1088200() { ++sInstanceCount; }
     ~Phantom1088200() override;  // not reconstructed here
 
-    // The count of live instances; it is game data, which no unit defines.
+    // The count of instances made; it is game data, which no unit defines.
     static int sInstanceCount;
 };
 // The flag of the next class follows the phantom's 0x28 bytes.
