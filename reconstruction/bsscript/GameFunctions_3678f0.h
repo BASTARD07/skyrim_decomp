@@ -16,6 +16,7 @@
 // g_player3230778: GUESS(low); the spelling of the merged unit bsscript/Actor_6abc00.h
 // TESForm::unk08, TESObjectREFR::unk20, TESObjectREFR::unk68, TESObjectCELL::unk00, a_handle, a_point, destination, travel: GUESS(low)
 // ConsoleLog: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
