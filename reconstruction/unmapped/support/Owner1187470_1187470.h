@@ -40,7 +40,7 @@ struct ElementPtr1187470
     Element1187470* element;  // 00
 };
 
-// A growable array of counted pointers.
+// An array of counted pointers.
 class Owner1187470
 {
 public:

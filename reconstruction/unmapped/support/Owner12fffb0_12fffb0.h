@@ -5,6 +5,7 @@
 // Obj1301390, Function1301390: GUESS(low) STANDIN; declared in the included header
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include "Obj1301390.h"
 
@@ -38,3 +39,4 @@ public:
     std::uint64_t unk18;   // 18
     bool          flag;    // 20
 };
+static_assert(offsetof(Owner12fffb0, buffer) == 0x00, "the base Obj1301390 takes no bytes");

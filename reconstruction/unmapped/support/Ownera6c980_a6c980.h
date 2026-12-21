@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
-// Ownera6c980, Ownera6c980::Unk_00, Ownera6c980::Functiona6c980, Ownera6c980::unk08, Functora6c980, Functora6c980::unk00, Functora6c980::unk08, a_other, a_where: GUESS(low) STANDIN; the class stands for a stored callable wrapper whose type information names it, only what the function uses is declared
+// Ownera6c980, Ownera6c980::Unk_00, Ownera6c980::Functiona6c980, Ownera6c980::unk08, Functora6c980, Functora6c980::unk00, Functora6c980::unk08, a_other, a_where: GUESS(low) STANDIN; the class stands for a stored callable wrapper, which the image's type information shows at this place; the name here is a placeholder, only what the function uses is declared
 // Capturea6c980, Capturea6c980::Capturea6c980, Capturea6c980::~Capturea6c980, Capturea6c980::unk00: GUESS(low) STANDIN; the second captured value, only its copy is used
 #pragma once
 
