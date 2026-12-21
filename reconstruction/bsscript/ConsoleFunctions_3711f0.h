@@ -48,7 +48,7 @@ extern const char  g_string18414a0[];
 class ConsoleFunctions
 {
 public:
-    static bool ToggleScripts(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                              TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                              std::uint32_t& a_opcodeOffsetPtr);
+    static bool ToggleScripts(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR*,
+                              TESObjectREFR*, Script*, ScriptLocals*, double&,
+                              std::uint32_t&);
 };

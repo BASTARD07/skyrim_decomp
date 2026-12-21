@@ -24,7 +24,7 @@ class BGSLocation
 {
 public:
     std::uint8_t          unk00[0xC8];  // 00
-    volatile std::int32_t loadedCount;  // C8
+    volatile std::int32_t loadedCount;  // C8; volatile: CommonLibSSE-NG declares this counter volatile (RE/B/BGSLocation.h)
 };
 static_assert(offsetof(BGSLocation, loadedCount) == 0xC8, "BGSLocation::loadedCount offset");
 
