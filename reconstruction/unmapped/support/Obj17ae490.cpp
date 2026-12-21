@@ -1,0 +1,9 @@
+// Source exposure: mixed (the pinned image listing; through BSFixedString.h, CommonLibSSE-NG declarations, community declarations).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0x17ae490 Obj17ae490::g_unk3259818 (teardown)
+// CI hash: 0x17ae490 ??__F?g_unk3259818@Obj17ae490@@2VBSFixedString@@A@@YAXXZ
+// Adapted bodies: none.
+#include "Obj17ae490.h"
+
+BSFixedString Obj17ae490::g_unk3259818;
