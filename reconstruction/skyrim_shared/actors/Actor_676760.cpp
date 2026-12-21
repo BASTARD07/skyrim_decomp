@@ -2,6 +2,7 @@
 // Code origin: original; the listing and CrashLogger PDB declarations only
 // SPDX-License-Identifier: CC0-1.0
 // 0x676760 Actor::GetRaceFullName
+// CI hash: 0x676760 ?GetRaceFullName@Actor@@QEBAPEBDXZ
 // Adapted bodies: none
 #include "Actor_676760.h"
 

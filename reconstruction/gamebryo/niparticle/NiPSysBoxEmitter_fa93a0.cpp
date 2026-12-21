@@ -2,6 +2,7 @@
 // Code origin: original; handwritten reconstruction from target observations
 // SPDX-License-Identifier: CC0-1.0
 // 0xfa93a0 NiPSysBoxEmitter::SaveBinary
+// CI hash: 0xfa93a0 ?SaveBinary@NiPSysBoxEmitter@@QEAAXAEAVNiStream@@@Z
 // Adapted bodies: none
 #include "NiPSysBoxEmitter_fa93a0.h"
 

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // 0x14ec290 BSShaderManager::SetRenderMode
+// CI hash: 0x14ec290 ?SetRenderMode@BSShaderManager@@SAXW4RenderMode@@@Z
 // Adapted bodies: none
 #include "BSShaderManager_14ec290.h"
 

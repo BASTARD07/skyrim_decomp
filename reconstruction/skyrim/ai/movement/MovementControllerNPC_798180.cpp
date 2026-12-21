@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x798180 MovementControllerNPC::Function798180
+// CI hash: 0x798180 ?Function798180@MovementControllerNPC@@QEAAXPEAX@Z
 // Adapted bodies: none
 #include "MovementControllerNPC_798180.h"
 

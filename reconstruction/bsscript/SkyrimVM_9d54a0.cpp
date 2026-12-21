@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and labelled names).
 // Code origin: original reconstruction.
 // 0x9d54a0 BuildReferenceScriptValue
+// CI hash: 0x9d54a0 ?BuildReferenceScriptValue@@YAXAEBIPEAVReferenceLookup@@PEAXPEAVScriptValue@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9d54a0.h"
 

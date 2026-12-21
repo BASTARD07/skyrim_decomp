@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image and sibling study reference).
 // Code origin: original reconstruction informed by the anonymous sibling study reference.
 // 0xfa0df0 ModifierControllerDtorLeaffa0df0::~ModifierControllerDtorLeaffa0df0
+// CI hash: 0xfa0df0 ??_GModifierControllerDtorLeaffa0df0@@UEAAPEAXI@Z
 #include "ModifierControllerDtorLeaffa0df0_fa0df0.h"
 #include <intrin.h>
 

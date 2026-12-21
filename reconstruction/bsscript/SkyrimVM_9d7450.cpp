@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // 0x9d7450 SkyrimVM::Update
+// CI hash: 0x9d7450 ?Update@SkyrimVM@@QEAAXM@Z
 // Adapted bodies: none
 #include "SkyrimVM_9d7450.h"
 

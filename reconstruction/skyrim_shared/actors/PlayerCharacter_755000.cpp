@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x755000 PlayerCharacter::Function755000
+// CI hash: 0x755000 ?Function755000@PlayerCharacter@@QEAAXPEAVBSLight@@_N@Z
 // Adapted bodies: none in this file; the header's reference count bodies resemble the sibling files it cites.
 #include "PlayerCharacter_755000.h"
 

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1df750 TESBoundObject::sub_14018EB20
+// CI hash: 0x1df750 ?sub_14018EB20@TESBoundObject@@QEAAPEAXPEAX@Z
 // Adapted bodies: none
 #include "TESBoundObject_1df750.h"
 

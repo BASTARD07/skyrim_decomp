@@ -10,6 +10,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Cookbook: 0x108cbd0 34, 48
 // 0x108cbd0 BhkBlendCollisionObject::IsEqual
+// CI hash: 0x108cbd0 ?IsEqual@BhkBlendCollisionObject@@UEAA_NPEAVNiObject@@@Z
 #include "BhkBlendCollisionObject.h"
 
 // Compare both blend fields only if the base collision objects compare equal.

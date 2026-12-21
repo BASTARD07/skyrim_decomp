@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x68c5e0 Character::Function68c5e0
+// CI hash: 0x68c5e0 ?Function68c5e0@Character@@QEAA_NPEAVActor@@@Z
 // Adapted bodies: none
 #include "Character_68c5e0.h"
 

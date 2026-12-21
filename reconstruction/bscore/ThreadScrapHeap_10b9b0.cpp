@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x10b9b0 ThreadScrapHeap::Instance
+// CI hash: 0x10b9b0 ?Instance@ThreadScrapHeap@@SAAEAV1@XZ
 // Sibling source: fo4-private@1b765c70 src/BSCore/MemoryManager.h:5
 #include "ThreadScrapHeap_10b9b0.h"
 

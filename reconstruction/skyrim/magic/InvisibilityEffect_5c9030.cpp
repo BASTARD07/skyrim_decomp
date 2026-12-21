@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5c9030 InvisibilityEffect::Revert
+// CI hash: 0x5c9030 ?Revert@InvisibilityEffect@@UEAAXPEAVBGSLoadFormBuffer@@@Z
 // Adapted bodies: none
 #include "InvisibilityEffect_5c9030.h"
 

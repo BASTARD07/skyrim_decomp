@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Shared/AI/BGSProcedureDialogueActivate.cpp:11
 // 0x472dd0 BGSProcedureForceGreet::InitActorLocation
+// CI hash: 0x472dd0 ?InitActorLocation@BGSProcedureForceGreet@@UEBAXAEAVBGSProcessContext@@AEAVBGSVisitProceduresInitActorLocation@@@Z
 // Adapted bodies: BGSProcedureDialogueActivate::InitActorLocation from the sibling source named above
 #include "BGSProcedureForceGreet_472dd0.h"
 

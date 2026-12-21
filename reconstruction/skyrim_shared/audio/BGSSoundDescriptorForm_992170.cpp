@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x992170 BGSSoundDescriptorForm::PlayMenuSound
+// CI hash: 0x992170 ?PlayMenuSound@BGSSoundDescriptorForm@@QEAAXXZ
 // Adapted bodies: none
 #include "BGSSoundDescriptorForm_992170.h"
 

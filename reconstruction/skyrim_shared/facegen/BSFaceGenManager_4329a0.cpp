@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x4329a0 BSFaceGenManager::ApplyCharGenMorphToHead
+// CI hash: 0x4329a0 ?ApplyCharGenMorphToHead@BSFaceGenManager@@QEAAXPEAVBSFaceGenNiNode@@PEBVTESNPC@@AEBVBSFixedString@@M@Z
 // Adapted bodies: BSFaceGenManager::ApplyCharGenMorphToHead from fo4-private@1b765c70 src/Shared/FaceGen/BSFaceGenManager.cpp:460 (see the header)
 #include "BSFaceGenManager_4329a0.h"
 

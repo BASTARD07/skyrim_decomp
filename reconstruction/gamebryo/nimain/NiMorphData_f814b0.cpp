@@ -2,6 +2,7 @@
 // Code origin: original; body and bounded accessor reconstructed from local target observations
 // SPDX-License-Identifier: CC0-1.0
 // 0xf814b0 NiMorphData::RegisterStreamables
+// CI hash: 0xf814b0 ?RegisterStreamables@NiMorphData@@UEAA_NAEAVNiStream@@@Z
 // NiMorphData::RegisterStreamables: CRASHLOGGER_PDB(59818@2026.10.24)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none

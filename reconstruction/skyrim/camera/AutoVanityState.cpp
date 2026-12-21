@@ -6,6 +6,7 @@
 // names: GUESS(low); names and original signatures are tentative.
 // 0x8f3980 AutoVanityState::End
 // 0x8f39c0 AutoVanityState::GetTranslation
+// CI hash: 0x8f39c0 ?GetTranslation@AutoVanityState@@QEBAXAEAVNiPoint3@f3m_008e2480@@@Z
 #include "AutoVanityState.h"
 void AutoVanityState::End() { SendUptimeEvent(resumeMessage); }
 

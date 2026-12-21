@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9d92a0 SkyrimVM::RegisterForUpdate
+// CI hash: 0x9d92a0 ?RegisterForUpdate@SkyrimVM@@QEAAXM_KW4UpdateType@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9d92a0.h"
 

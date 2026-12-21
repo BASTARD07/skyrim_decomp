@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbb48a0 BSOffsetAnimationGenerator::sub_140AD62B0
+// CI hash: 0xbb48a0 ?sub_140AD62B0@BSOffsetAnimationGenerator@@QEAAXPEAX@Z
 // Adapted bodies: none
 #include "BSOffsetAnimationGenerator_bb48a0.h"
 

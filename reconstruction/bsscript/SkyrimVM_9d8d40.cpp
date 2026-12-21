@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and labelled names).
 // Code origin: original reconstruction.
 // 0x9d8d40 SkyrimVM::WriteUserLog
+// CI hash: 0x9d8d40 ?WriteUserLog@SkyrimVM@@QEAA_NAEBQEBDPEBDI@Z
 // Adapted bodies: none
 #include "SkyrimVM_9d8d40.h"
 

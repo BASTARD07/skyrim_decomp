@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and labelled names).
 // Code origin: original reconstruction.
 // 0x9d8b30 SkyrimVM::CloseUserLog
+// CI hash: 0x9d8b30 ?CloseUserLog@SkyrimVM@@QEAAXAEBQEBD@Z
 // Adapted bodies: none
 #include "SkyrimVM_9d8b30.h"
 

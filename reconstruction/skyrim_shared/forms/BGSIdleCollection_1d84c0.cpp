@@ -2,6 +2,7 @@
 // Code origin: reconstruction from the pinned image listing, shaped after the sibling function.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1d84c0 BGSIdleCollection::~BGSIdleCollection
+// CI hash: 0x1d84c0 ??_GBGSIdleCollection@@UEAAPEAXI@Z
 // Adapted bodies: BGSIdleCollection::~BGSIdleCollection follows momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/bgsidlecollection.cpp
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/bgsidlecollection.cpp:182
 #include "BGSIdleCollection_1d84c0.h"

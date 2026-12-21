@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9db090 SkyrimVM::Handle
+// CI hash: 0x9db090 ?Handle@SkyrimVM@@UEAAIPEBUTESActivateEvent@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9db090.h"
 

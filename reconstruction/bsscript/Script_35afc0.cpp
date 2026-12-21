@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling bodies named in the header; names and prototypes as labelled there
 // 0x35afc0 Script::SetDestroyedFunction
+// CI hash: 0x35afc0 ?SetDestroyedFunction@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAV1@PEAVScriptLocals@@AEAMAEAI@Z
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/Gameplay/TESScriptFunctions.cpp:4734
 #include "Script_35afc0.h"
 

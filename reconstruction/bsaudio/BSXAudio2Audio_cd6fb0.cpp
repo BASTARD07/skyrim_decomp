@@ -5,6 +5,7 @@
 // AudioAllocationScope: GUESS(low); inline allocation-category lifetime guard.
 // Cookbook: 21
 // 0xcd6fb0 BSXAudio2Audio::ReleaseGameSound
+// CI hash: 0xcd6fb0 ?ReleaseGameSound@BSXAudio2Audio@@QEAAXPEAVBSGameSound@@@Z
 #include "BSXAudio2Audio_cd6fb0.h"
 
 void BSXAudio2Audio::ReleaseGameSound(BSGameSound* sound)

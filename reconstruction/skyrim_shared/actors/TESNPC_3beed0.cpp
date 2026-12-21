@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3beed0 TESNPC::Function3beed0
+// CI hash: 0x3beed0 ?Function3beed0@TESNPC@@QEAAIPEBUMenuOpenCloseEvent@@PEAX@Z
 // Adapted bodies: none
 #include "TESNPC_3beed0.h"
 

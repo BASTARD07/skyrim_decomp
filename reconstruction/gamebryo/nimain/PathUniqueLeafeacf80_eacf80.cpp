@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image and sibling study reference).
 // Code origin: original reconstruction informed by the anonymous sibling study reference.
 // 0xeacf80 PathUniqueLeafeacf80::IsUniqueAbsolute
+// CI hash: 0xeacf80 ?IsUniqueAbsolute@PathUniqueLeafeacf80@@SA_NPEBD@Z
 #include "PathUniqueLeafeacf80_eacf80.h"
 #include <cstring>
 

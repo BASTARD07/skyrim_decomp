@@ -2,6 +2,7 @@
 // Code origin: original; reconstructed from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x150a7e0 BSImagespaceShaderISLightingCompositeMenu::Unk_0D
+// CI hash: 0x150a7e0 ?Unk_0D@BSImagespaceShaderISLightingCompositeMenu@@QEAAPEAUUnk0DInfo@@PEAU2@@Z
 // Adapted bodies: none
 #include "BSImagespaceShaderISLightingCompositeMenu.h"
 

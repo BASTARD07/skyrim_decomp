@@ -2,6 +2,7 @@
 // Code origin: original, from the pinned image listing; class and field names from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // 0x85a770 CombatTargetLocationSearchResult::ctor
+// CI hash: 0x85a770 ??0CombatTargetLocationSearchResult@@QEAA@PEAVCombatTargetLocationSearch@@@Z
 // Cookbook: 0x85a770 31
 // Adapted bodies: none
 #include "CombatTargetLocationSearchResult_85a770.h"

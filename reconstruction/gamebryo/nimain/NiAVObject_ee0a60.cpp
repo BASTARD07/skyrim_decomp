@@ -6,6 +6,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niavobject.cpp:1250 (set or clear one flag mask).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xee0a60 NiAVObject::SetSelectiveUpdateFlags
+// CI hash: 0xee0a60 ?SetSelectiveUpdateFlags@NiAVObject@@UEAAXAEA_N_N0@Z
 // NiAVObject::SetSelectiveUpdateFlags, NiAVObject::HasTransformDriver, NiAVObject::ApplyFlag: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); bodies adapted, names not taken from it
 #include "NiAVObject_ee0a60.h"
 

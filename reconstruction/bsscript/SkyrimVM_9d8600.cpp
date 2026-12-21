@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and labelled names).
 // Code origin: original reconstruction.
 // 0x9d8600 SkyrimVM::PumpFunctorQueues
+// CI hash: 0x9d8600 ?PumpFunctorQueues@SkyrimVM@@QEAAXM@Z
 // Adapted bodies: none
 #include "SkyrimVM_9d8600.h"
 

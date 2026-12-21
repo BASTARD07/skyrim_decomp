@@ -2,6 +2,7 @@
 // Code origin: original; handwritten reconstruction from target observations
 // SPDX-License-Identifier: CC0-1.0
 // 0xfb9b10 NiPSysSphereEmitter::LoadBinary
+// CI hash: 0xfb9b10 ?LoadBinary@NiPSysSphereEmitter@@QEAAXAEAVNiStream@@@Z
 // Adapted bodies: none
 #include "NiPSysSphereEmitter_fb9b10.h"
 

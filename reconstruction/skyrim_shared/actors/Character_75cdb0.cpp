@@ -2,6 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x75cdb0 Character::Function75cdb0
+// CI hash: 0x75cdb0 ?Function75cdb0@Character@@QEAAXPEAVSource75cdb0@@@Z
 // Adapted bodies: none
 #include "Character_75cdb0.h"
 

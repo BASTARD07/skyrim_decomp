@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x81f390 CombatGroup::Function81f390
+// CI hash: 0x81f390 ?Function81f390@CombatGroup@@QEAAXPEAVTESObjectREFR@@@Z
 // Adapted bodies: none
 #include "CombatGroup_81f390.h"
 

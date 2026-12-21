@@ -15,6 +15,7 @@
 // 0x1ce5b0 TESFile::Function1ce5b0
 // 0x1ce650 TESFile::Function1ce650
 // 0x27d2e0 TESFile::Function27d2e0
+// CI hash: 0x27d2e0 ?Function27d2e0@TESFile@@QEAA_NAEAUSubrecordValue@@@Z
 #include "TESFile_1cd5d0.h"
 
 #include <cstring>

@@ -4,6 +4,7 @@
 // Code origin: original; the listing and community declarations
 // Adapted bodies: none
 // 0x150c280 ShadowSceneNode::OnVisible
+// CI hash: 0x150c280 ?OnVisible@ShadowSceneNode@@QEAAXAEAVBSCullingProcess@@I@Z
 #include "ShadowSceneNode_R5D2.h"
 #include <cstring>
 

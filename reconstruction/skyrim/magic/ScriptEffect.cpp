@@ -10,6 +10,7 @@
 // 0x5dd590 ScriptEffect::Update
 // 0x5dd5f0 ScriptEffect::SaveGame
 // 0x5dd660 ScriptEffect::LoadGame
+// CI hash: 0x5dd660 ?LoadGame@ScriptEffect@@UEAAXPEAVBGSLoadFormBuffer@@@Z
 #include "ScriptEffect.h"
 
 // Constructs the base active effect, looks up the effect's script, and initializes locals to null.

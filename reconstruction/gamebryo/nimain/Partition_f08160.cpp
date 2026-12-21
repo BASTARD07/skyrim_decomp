@@ -2,6 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: Partition::GetStripIndexCount.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/niskinpartition.cpp:11
 // 0xf08160 Partition::GetStripIndexCount
+// CI hash: 0xf08160 ?GetStripIndexCount@Partition@NiSkinPartition@@QEAAIXZ
 #include "Partition_f08160.h"
 
 unsigned int NiSkinPartition::Partition::GetStripIndexCount()

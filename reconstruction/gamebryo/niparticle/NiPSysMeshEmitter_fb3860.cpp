@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0xfb3860 NiPSysMeshEmitter::Func43_140D1B100
+// CI hash: 0xfb3860 ?Func43_140D1B100@NiPSysMeshEmitter@@QEAAXPEAX0@Z
 // Adapted bodies: none.
 #include "NiPSysMeshEmitter_fb3860.h"
 

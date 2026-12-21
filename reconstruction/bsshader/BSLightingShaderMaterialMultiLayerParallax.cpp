@@ -11,6 +11,7 @@
 // 0x15284c0 BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32
 // 0x15288d0 BSLightingShaderMaterialMultiLayerParallax::SaveBinary
 // 0x1528a00 BSLightingShaderMaterialMultiLayerParallax::LoadBinary
+// CI hash: 0x1528a00 ?LoadBinary@BSLightingShaderMaterialMultiLayerParallax@@UEAAXAEAVNiStream@@@Z
 // Code origin: bodies written from local listings of the pinned image; names and declarations follow CommonLibSSE-NG; the reference-count release spelling follows cookbook rule 29.
 #include <cstring>
 

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction using the condition callback signature.
 // 0x3318f0 Script::GetKeywordItemCountConditionFunction
+// CI hash: 0x3318f0 ?GetKeywordItemCountConditionFunction@Script@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z
 // Script::GetKeywordItemCountConditionFunction: SYMBOLS(tesv-2013-map)
 // Name override: CrashLogger names this GameFunc::native::GetKeywordItemCount. The 2013 map names the Script static GetKeywordItemCountConditionFunction.
 // Adapted bodies: none in this file. The header discloses its adapted bodies.

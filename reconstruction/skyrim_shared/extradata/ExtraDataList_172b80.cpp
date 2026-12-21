@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x172b80 ExtraDataList::Function172b80
+// CI hash: 0x172b80 ?Function172b80@ExtraDataList@@QEBAXAEAVAliasFunctor@@@Z
 // Adapted bodies: none
 #include "ExtraDataList_172b80.h"
 

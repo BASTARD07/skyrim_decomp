@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/Character/TESEyes.cpp:27 (TESEyes::InitializeData is close to it, similarity 0.75 by tools/check_origin.py)
 // 0x11b4290 Owner11b4290::InitializeData
+// CI hash: 0x11b4290 ?InitializeData@Owner11b4290@@UEAAXXZ
 #include "Owner11b4290.h"
 
 // Owner11b4290::InitializeData: GUESS(low) STANDIN

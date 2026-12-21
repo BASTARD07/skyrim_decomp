@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/niintegersextradata_o2_variant.cpp:205
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1550d20 ImageSpaceEffectDepthOfField::Setup
+// CI hash: 0x1550d20 ?Setup@ImageSpaceEffectDepthOfField@@QEAAXPEAUImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z
 #include "ImageSpaceEffectDepthOfField_1550d20.h"
 
 void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a_mgr, ImageSpaceEffectParam*)

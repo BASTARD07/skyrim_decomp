@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: reconstruction using the condition callback signature.
 // 0x332e50 Script::Function332e50
+// CI hash: 0x332e50 ?Function332e50@Script@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z
 // Script::Function332e50: GUESS(low)
 // Name override: CrashLogger names this GameFunc::native::IsFlyingMountPatrolQueued. The 2013 map has no corresponding Script callback name.
 // Adapted bodies: none in this file. The header discloses its adapted bodies.

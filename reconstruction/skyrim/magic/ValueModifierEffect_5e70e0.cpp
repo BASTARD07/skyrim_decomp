@@ -4,6 +4,7 @@
 // Sibling source: fo4-private@1b765c70 src/Game/Magic/ValueModifierEffect.cpp:100
 // Adapted bodies: ValueModifierEffect::IsZeroDurationException from the cited sibling, author-permission.
 // 0x5e70e0 ValueModifierEffect::IsZeroDurationException
+// CI hash: 0x5e70e0 ?IsZeroDurationException@ValueModifierEffect@@QEBA_NXZ
 // TestFlag: GUESS(low); by-value bit-index accessor.
 // TestFlag is original source following cookbook rule 16; its generic expression is not a sibling adaptation.
 #include "ValueModifierEffect_5e70e0.h"

@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image and sibling study reference).
 // Code origin: original reconstruction informed by the anonymous sibling study reference.
 // 0xfbf9c0 RefDtorLeaffbf9c0::~RefDtorLeaffbf9c0
+// CI hash: 0xfbf9c0 ??_GRefDtorLeaffbf9c0@@UEAAPEAXI@Z
 #include "RefDtorLeaffbf9c0_fbf9c0.h"
 #include <intrin.h>
 

@@ -9,6 +9,7 @@
 // Code origin: original; the listing and community declarations only
 // 0xcd6bf0 BSNullImplGameSound::Functioncd6bf0
 // 0xcd6bc0 BSNullImplGameSound::Functioncd6bc0
+// CI hash: 0xcd6bc0 ?Functioncd6bc0@BSNullImplGameSound@@QEAAXXZ
 #include "BSNullImplGameSound.h"
 
 // Functioncd6bf0: GUESS(low)

@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9da9f0 SkyrimVM::UnregisterForAllEvents
+// CI hash: 0x9da9f0 ?UnregisterForAllEvents@SkyrimVM@@QEAAX_K@Z
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #include "SkyrimVM_9da9f0.h"

@@ -2,6 +2,7 @@
 // Code origin: adapted from the permitted anonymous game-code sibling
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // 0x1f20e0 TESSpellList::HasShout
+// CI hash: 0x1f20e0 ?HasShout@TESSpellList@@QEBA_NPEAVTESShout@@@Z
 // Adapted bodies: TESSpellList::HasShout, fo4-private@1b765c70, Shared/FormComponents/TESSpellList.cpp:359-376, author-permission
 #include "TESSpellList_1f20e0.h"
 

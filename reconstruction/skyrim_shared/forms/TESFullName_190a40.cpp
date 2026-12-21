@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x190a40 MapMarkerData::Compare
+// CI hash: 0x190a40 ?Compare@MapMarkerData@@QEBA_NPEBV1@@Z
 // Adapted bodies: MapMarkerData::Compare from fo4-private@1b765c70 src/Shared/ExtraData/MapMarkerData.cpp:210 (see the header)
 #include "TESFullName_190a40.h"
 

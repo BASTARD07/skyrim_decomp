@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9db370 SkyrimVM::Handle
+// CI hash: 0x9db370 ?Handle@SkyrimVM@@UEAAIPEBUTESActorLocationChangeEvent@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9db370.h"
 

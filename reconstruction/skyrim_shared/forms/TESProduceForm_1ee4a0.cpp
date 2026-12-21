@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: fo4-private@1b765c70 src/Shared/FormComponents/TESProduceForm.cpp:48
 // 0x1ee4a0 TESProduceForm::CopyComponent
+// CI hash: 0x1ee4a0 ?CopyComponent@TESProduceForm@@UEAAXPEAVBaseFormComponent@@@Z
 #include "TESProduceForm_1ee4a0.h"
 
 void TESProduceForm::CopyComponent(BaseFormComponent* a_rhs)

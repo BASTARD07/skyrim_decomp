@@ -2,6 +2,7 @@
 // Code origin: original; the listing and CrashLogger PDB declarations only
 // SPDX-License-Identifier: CC0-1.0
 // 0x8730d0 CombatBehaviorThread::CheckRelated
+// CI hash: 0x8730d0 ?CheckRelated@CombatBehaviorThread@@QEBA_NPEBV1@@Z
 // Adapted bodies: none
 #include "CombatBehaviorThread_8730d0.h"
 

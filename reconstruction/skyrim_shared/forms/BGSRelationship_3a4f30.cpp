@@ -1,4 +1,5 @@
 // 0x3a4f30 BGSRelationship::SaveGame
+// CI hash: 0x3a4f30 ?SaveGame@BGSRelationship@@UEAAXPEAVBGSSaveFormBuffer@@@Z
 // Source exposure: mixed (pinned image analysis and community declarations).
 // Code origin: project-authored reconstruction restored from an archived draft.
 // BGSRelationship::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

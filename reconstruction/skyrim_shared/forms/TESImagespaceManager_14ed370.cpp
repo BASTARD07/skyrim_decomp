@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the pinned image listing and community declarations
 // 0x14ed370 TESImagespaceManager::TESImagespaceManager
+// CI hash: 0x14ed370 ??0TESImagespaceManager@@QEAA@XZ
 // Adapted bodies: none
 #include "TESImagespaceManager_14ed370.h"
 

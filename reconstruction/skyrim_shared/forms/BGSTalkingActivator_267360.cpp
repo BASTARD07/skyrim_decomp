@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x267360 BGSTalkingActivator::Activate
+// CI hash: 0x267360 ?Activate@BGSTalkingActivator@@UEAA_NPEAVTESObjectREFR@@0EPEAVTESBoundObject@@H@Z
 // Adapted bodies: none
 #include "BGSTalkingActivator_267360.h"
 

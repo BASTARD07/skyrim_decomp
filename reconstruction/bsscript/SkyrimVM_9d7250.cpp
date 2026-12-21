@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and labelled names; 2013 map names).
 // Code origin: original reconstruction.
 // 0x9d7250 SkyrimVMStackCallbacks::LoadStackCallback
+// CI hash: 0x9d7250 ?LoadStackCallback@SkyrimVMStackCallbacks@@QEAA_NAEAVBSStorage@@PEAVCallbackContext@@AEAVCallbackResult@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9d7250.h"
 

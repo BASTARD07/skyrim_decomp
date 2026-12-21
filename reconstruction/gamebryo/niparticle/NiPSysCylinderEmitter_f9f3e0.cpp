@@ -2,6 +2,7 @@
 // Code origin: original; handwritten reconstruction from target observations
 // SPDX-License-Identifier: CC0-1.0
 // 0xf9f3e0 NiPSysCylinderEmitter::LoadBinary
+// CI hash: 0xf9f3e0 ?LoadBinary@NiPSysCylinderEmitter@@QEAAXAEAVNiStream@@@Z
 // Adapted bodies: none
 #include "NiPSysCylinderEmitter_f9f3e0.h"
 

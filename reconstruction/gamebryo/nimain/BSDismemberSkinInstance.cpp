@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (a local listing of the contributor's own copy of the pinned image).
 // 0xef6180 BSDismemberSkinInstance::RegisterStreamables
 // 0xef6ca0 BSDismemberSkinInstance::Functionef6ca0
+// CI hash: 0xef6ca0 ?Functionef6ca0@BSDismemberSkinInstance@@QEAAXPEAXIPEBII@Z
 // Functionef6ca0: original reconstruction from the pinned image listing; the file-leading Taylor Turner
 // credit above covers the pre-existing RegisterStreamables only.
 #include "BSDismemberSkinInstance.h"

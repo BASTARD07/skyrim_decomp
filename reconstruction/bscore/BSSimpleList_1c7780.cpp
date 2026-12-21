@@ -2,6 +2,7 @@
 // Code origin: adapted from the sibling list header, then checked against the image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1c7780 BSSimpleList<TESPackage*>::AddTail
+// CI hash: 0x1c7780 ?AddTail@?$BSSimpleList@PEAVTESPackage@@@@QEAAXAEBQEAVTESPackage@@P6APEAV1@PEAV2@PEAX@Z2@Z
 // Adapted bodies: BSSimpleList::AddTail (fo4-private@1b765c70 src/BSCore/BSSimpleList.h:210), listed in the header.
 #include "BSSimpleList_1c7780.h"
 

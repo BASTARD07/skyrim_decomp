@@ -2,6 +2,7 @@
 // Code origin: original
 // SPDX-License-Identifier: CC0-1.0
 // 0x11a5390 Scaleform::HeapPT::Granulator::VisitMem
+// CI hash: 0x11a5390 ?VisitMem@Granulator@HeapPT@Scaleform@@QEAAXPEAVMemVisitor@23@II@Z
 // Adapted bodies: none
 #include "Granulator_11a5390.h"
 

@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niavobject.cpp:1137 (rigid downward pass: controllers under the object's selective bit, world data unless the caller skips it).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xee0bb0 NiAVObject::UpdateRigidDownwardPass
+// CI hash: 0xee0bb0 ?UpdateRigidDownwardPass@NiAVObject@@UEAAXAEAUNiUpdateData@@I@Z
 // NiAVObject::UpdateRigidDownwardPass: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); body adapted, name not taken from it
 #include "NiAVObject_ee0bb0.h"
 

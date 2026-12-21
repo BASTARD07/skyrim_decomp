@@ -2,6 +2,7 @@
 // Code origin: original implementation reconstructed for the pinned build.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9b9610 SkyrimScript::HandlePolicy::GetHandleForObject
+// CI hash: 0x9b9610 ?GetHandleForObject@HandlePolicy@SkyrimScript@@UEBA_KIPEBX@Z
 // Adapted bodies: none.
 // local and parameter names: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
