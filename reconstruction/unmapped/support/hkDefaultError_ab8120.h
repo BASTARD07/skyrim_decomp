@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkArray.h, CommonLibSSE-NG declarations; names from the 2013 linker map, the image's run-time type information; declarations from hkArrayUtil.h and hkContainerHeapAllocator.h, which the .cpp includes).
+// Source exposure: mixed (the pinned image listing; through bshavok/hkArray.h, which carries CommonLibSSE-NG declarations; names from the 2013 linker map, the image's run-time type information; declarations from hkArrayUtil.h and hkContainerHeapAllocator.h, which the .cpp includes).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // hkDefaultError: EXE_RTTI STANDIN; only what the code uses is declared

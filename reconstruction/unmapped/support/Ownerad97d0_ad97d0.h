@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkArray.h, CommonLibSSE-NG declarations; names from the 2013 linker map; declarations from hkArrayUtil.h and hkContainerHeapAllocator.h, which the .cpp includes).
+// Source exposure: mixed (the pinned image listing; through bshavok/hkArray.h, which carries CommonLibSSE-NG declarations; names from the 2013 linker map; declarations from hkArrayUtil.h and hkContainerHeapAllocator.h, which the .cpp includes).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing; hkArray comes from the included bshavok/hkArray.h.
 // Ownerad97d0, Ownerad97d0::Functionad97d0, Ownerad97d0::items, a_item, unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low) STANDIN; the owner class is not identified, only its pointer array at 0x30

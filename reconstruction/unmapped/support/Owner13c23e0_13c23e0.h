@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; names from the included unmapped/support/DualBufferHolder12dc260.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction written from the pinned image listing; the buffer slot follows the shape of the matched 0x12dc260 unit (reconstruction/unmapped/support/DualBufferHolder12dc260.cpp).
+// Code origin: original reconstruction written from the pinned image listing; the buffer slot is adapted from main's matched unit for 0x12dc260 (reconstruction/unmapped/support/DualBufferHolder12dc260.cpp).
 // Owner13c23e0, Owner13c23e0::primary, Owner13c23e0::unk18, Owner13c23e0::secondary, BufferSlot13c23e0: GUESS(low) STANDIN
 // gHeapContext12dc260, gHeapFree12dc260: from unmapped/support/DualBufferHolder12dc260.h, labelled there; main's unit for 0x12dc260
 // BufferSlot13c23e0::data, BufferSlot13c23e0::size, BufferSlot13c23e0::capacity: GUESS(low)

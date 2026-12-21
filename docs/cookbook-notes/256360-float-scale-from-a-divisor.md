@@ -18,7 +18,7 @@ exactly two to the power of minus thirty, and that unit is in this pull request.
 thirty. Each of those scales equals 1.0f / N, computed in float, for a whole number N a little below two to the
 thirty: 1073735424, 1073722496 and 1073714432.
 
-This is also the family note for the 68 functions of this pull request, in 21 groups of equal code that no matched
+This is also the family note for the 64 functions of this pull request, in 20 groups of equal code that no matched
 function shares (three of them ship their representative alone). One member of each group was drafted by hand. A
 generator copied it to the other members with their own names; where a value differs between members (an offset, a
 size, a constant, a table slot), it was then set to the member's own, and compare checked every member. Each copy's

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included bscore/AutoMemContext.h, labelled there; FO4 PDB names).
+// Source exposure: mixed (the pinned image listing; names from bscore/AutoMemContext.h (included by the .cpp), labelled there; FO4 PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x6e5ab0 (unmapped/support/Owner6e5ab0_6e5ab0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner6e5b70, Owner6e5b70::Function6e5b70, Target6e5b70, Target6e5b70::Callee7935f0, g_target6e5b70: GUESS(low) STANDIN
