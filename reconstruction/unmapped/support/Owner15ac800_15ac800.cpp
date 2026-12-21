@@ -7,9 +7,6 @@
 // Adapted bodies: none.
 #include "Owner15ac800_15ac800.h"
 
-// The C runtime option that asks for the standard snprintf behaviour.
-constexpr unsigned long long kStandardSnprintfBehavior = 2;
-
 // Returns the length of the formatted text, or -1 when formatting fails.
 int Owner15ac800::CountFormattedLocale(const wchar_t* a_format, void* a_locale, std::va_list a_argList)
 {

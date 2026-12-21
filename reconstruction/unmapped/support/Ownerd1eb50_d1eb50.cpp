@@ -6,6 +6,9 @@
 // Adapted bodies: none.
 #include "Ownerd1eb50_d1eb50.h"
 
+// The key of an empty entry.
+constexpr std::uint64_t kEmptyKey = ~std::uint64_t(1);
+
 // Destroys the value of every slot that is in use, frees the block through the global heap and clears the pointer.
 void Ownerd1eb50::Cleard1eb50()
 {
@@ -13,9 +16,9 @@ void Ownerd1eb50::Cleard1eb50()
         const std::uint64_t last = table->mask;
         for (std::uint64_t i = 0; i <= last; ++i) {
             Entryd1eb50& entry = table->entries[i];
-            if (entry.key != ~std::uint64_t(1)) {
+            if (entry.key != kEmptyKey) {
                 entry.value.~Valued1eb50();
-                entry.key = ~std::uint64_t(1);
+                entry.key = kEmptyKey;
             }
         }
         g_globalHeap3275ae0->Free(table);

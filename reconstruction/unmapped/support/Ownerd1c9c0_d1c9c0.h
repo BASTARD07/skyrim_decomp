@@ -3,6 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // Ownerd1c9c0, Ownerd1c9c0::Cleard1c9c0, Ownerd1c9c0::table, Tabled1c9c0, Tabled1c9c0::unk00, ::mask, ::entries, Entryd1c9c0, Entryd1c9c0::key, ::value, Valued1c9c0, Valued1c9c0::unk00: GUESS(low); only what the code uses is declared
 // GMemoryHeap::Free, g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h, labelled there
+// kEmptyKey: GUESS(low); named for its use in the table
 #pragma once
 
 #include <cstdint>
@@ -30,6 +31,7 @@ struct Tabled1c9c0
 {
     std::uint64_t unk00;   // 00
     std::uint64_t mask;    // 08, the number of slots minus one
+    // mask + 1 entries follow the table inline (the original's trailing array); the first is declared.
     Entryd1c9c0 entries[1];  // 10
 };
 

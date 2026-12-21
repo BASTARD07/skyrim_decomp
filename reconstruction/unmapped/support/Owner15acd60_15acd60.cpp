@@ -7,9 +7,6 @@
 // Adapted bodies: none.
 #include "Owner15acd60_15acd60.h"
 
-// The C runtime option that asks for the standard snprintf behaviour.
-constexpr unsigned long long kStandardSnprintfBehavior = 2;
-
 // Length of the formatted text for an argument list, or -1 when formatting fails; the list form that the
 // variadic function below hands its arguments to.
 static inline int CountFormattedList(const wchar_t* a_format, void* a_locale, std::va_list a_argList)

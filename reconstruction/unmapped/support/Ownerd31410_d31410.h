@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of 0xd1c9c0 (unmapped/support/Ownerd1c9c0_d1c9c0): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them.
 // Ownerd31410, Ownerd31410::Cleard31410, Ownerd31410::table, Tabled31410, Tabled31410::unk00, ::mask, ::entries, Entryd31410, Entryd31410::key, ::unk08, ::value, Valued31410, Valued31410::unk00: GUESS(low); only what the code uses is declared
 // GMemoryHeap::Free, g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h, labelled there
+// kEmptyKey: GUESS(low); named for its use in the table
 #pragma once
 
 #include <cstdint>
@@ -31,6 +32,7 @@ struct Tabled31410
 {
     std::uint64_t unk00;   // 00
     std::uint64_t mask;    // 08, the number of slots minus one
+    // mask + 1 entries follow the table inline (the original's trailing array); the first is declared.
     Entryd31410 entries[1];  // 10
 };
 

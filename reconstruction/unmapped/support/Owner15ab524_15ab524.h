@@ -24,6 +24,9 @@ int __cdecl __stdio_common_vswprintf(
     std::va_list a_argList);
 }
 
+// The C runtime option that asks for the standard snprintf behaviour.
+constexpr unsigned long long kStandardSnprintfBehavior = 2;
+
 class Owner15ab524
 {
 public:

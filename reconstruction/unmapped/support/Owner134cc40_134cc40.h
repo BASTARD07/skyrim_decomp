@@ -22,7 +22,7 @@ public:
 class Block134cc40
 {
 public:
-    // Hands the block to the guarded callback when there is one and clears the three words.
+    // When there is a block, hands it to the guarded callback if one is set, then clears the three words.
     ~Block134cc40()
     {
         if (data != nullptr)
