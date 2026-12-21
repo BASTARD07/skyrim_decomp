@@ -21,7 +21,7 @@ ScrapHeap* GetThreadScrapHeap(MemoryManager* a_manager, std::uint32_t a_reserved
 // A property value stored on a Havok object.
 struct HavokPropertyValue
 {
-    HavokPropertyValue();
+    HavokPropertyValue();  // declared because GetHavokProperty returns the value through memory, as a class with a constructor is
 
     void* data;  // 00
 };

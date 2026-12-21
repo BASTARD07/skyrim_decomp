@@ -13,7 +13,9 @@
 // hkError::Message, hkError::SetEnabled, hkError::IsEnabled, hkError::EnableAll, hkError::Unk_07, hkError::Unk_08, g_hkError, bhkCinfo, cinfo, WorldLock, WorldLockMode, kRead, kWrite, kReleased, bhkConstraintArray, constraints, CopyVector, GetHavokBody, GetCollidable, GetRigidMotion, DecRefCount, IncRefCount: GUESS(low)
 // bhkWorldObject::unk20, bhkWorldObject::unk22, bhkWorldObject::unk24: GUESS(low)
 // bhkRigidBody::Unk_2F, bhkRigidBody::Unk_32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// bhkRigidBody::Function105ca70, bhkRigidBody::Function105ca20: GUESS(low)
+// bhkRigidBody::Function105ca70, bhkRigidBody::Function105ca20, hkMatrix3::SetIdentity, bhkConstraintArray::Clear, bhkRigidBodyCinfo::rigidBody: GUESS(low)
+// hkpRigidBody::WakeAndSetLinearVelocity, hkpRigidBody::WakeAndSetAngularVelocity, hkpRigidBody::WakeAndApplyLinearImpulse, hkpRigidBody::WakeAndApplyAngularImpulse: GUESS(low)
+// hkpEntity, hkpEntity::motion, hkpMotion::type, hkMotionState::transform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRigidBody::LoadBinary, bhkRigidBody::LinkObject, bhkRigidBody::SaveBinary, bhkRigidBody::CreateClone, bhkRigidBody::RemoveFromCurrentWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRigidBody::AddActCon, bhkSerializable::CloneCritLock, bhkSerializable::CloneCritUnlock, bhkWorldObject::CopyMembers, bhkWorldObject::CopyCinfo: SYMBOLS(tesv-2013-map)
 // bhkWorldObject::UpdateCollisionFilter, bhkWorldObject::SetCollisionFilter, CFilter::IsBit13Set, CFilter::SetBit13, bhkRigidBodyCinfo::ApplyScale, bhkRigidBodyCinfo::SwapEndian: GUESS(low)
@@ -432,25 +434,25 @@ public:
     hkpMotion* GetRigidMotion() { return &motion; }
 
     // Wake the body, then change its motion.
-    void SetLinearVelocity(const hkVector4& a_newVel)
+    void WakeAndSetLinearVelocity(const hkVector4& a_newVel)
     {
         activate();
         GetRigidMotion()->SetLinearVelocity(a_newVel);
     }
 
-    void SetAngularVelocity(const hkVector4& a_newVel)
+    void WakeAndSetAngularVelocity(const hkVector4& a_newVel)
     {
         activate();
         GetRigidMotion()->SetAngularVelocity(a_newVel);
     }
 
-    void ApplyLinearImpulse(const hkVector4& a_impulse)
+    void WakeAndApplyLinearImpulse(const hkVector4& a_impulse)
     {
         activate();
         GetRigidMotion()->ApplyLinearImpulse(a_impulse);
     }
 
-    void ApplyAngularImpulse(const hkVector4& a_impulse)
+    void WakeAndApplyAngularImpulse(const hkVector4& a_impulse)
     {
         activate();
         GetRigidMotion()->ApplyAngularImpulse(a_impulse);
@@ -761,8 +763,8 @@ public:
     void SetAngularImpulse(const hkVector4& a_impulse);  // compared: 0x1058fb0
 
     void AddActCon(NiObject* a_constraint);    // callee at 0x1059220
-    float Function105ca70();                   // callee at 0x105ca70, the body's linear speed limit in game units
-    float Function105ca20();                   // callee at 0x105ca20, the body's angular speed limit
+    float Function105ca70();                   // callee at 0x105ca70, guess: the body's linear speed limit
+    float Function105ca20();                   // callee at 0x105ca20, guess: the body's angular speed limit
 
     // The Havok body this object wraps, or null.
     hkpRigidBody* GetHavokBody() const { return static_cast<hkpRigidBody*>(referencedObject); }

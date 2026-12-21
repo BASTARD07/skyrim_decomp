@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkMemoryRouter: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -8,9 +8,9 @@
 
 #include "../../../../reconstruction/bshavok/bhkRigidBody_10572a0.h"
 
-// A partial view of the thread's memory router: only the heap allocator at 0x58 is reached here.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
+// A partial view of the thread's memory router: only the heap allocator at 0x58 is reached here.
 struct hkMemoryRouter
 {
     std::uint8_t       unk00[0x58];  // 00

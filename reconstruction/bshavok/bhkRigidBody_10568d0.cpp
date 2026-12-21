@@ -123,7 +123,8 @@ void bhkRigidBody::LoadBinary(NiStream& a_stream)
         info->rigidBody.maxLinearVelocity = kMaxLinearVelocity;
     }
 
-    // A body without mass stands still, or follows its animation on the trap and large clutter layers.
+    // A body without mass is fixed, or keyframed on the trap and large clutter layers; on the static and small
+    // transparent animation layers it keeps the motion type from the file.
     if (info->rigidBody.mass == 0.0f) {
         if (GetSimulatedMass(*this) == 0.0f) {
             const std::uint32_t layer = info->collisionFilterInfo & kLayerMask;

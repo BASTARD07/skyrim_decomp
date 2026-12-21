@@ -16,14 +16,19 @@
 // The allocation context the wrapper objects switch to.
 const std::uint32_t kWrapperMemoryContext = 0x33;
 
-// The collision layer that keeps a fully blended body out of the simulation.
+// The collision layer whose bodies enter the world even when fully blended, but without their constraints.
 const std::uint32_t kLayerBipedNoCharController = 33;
 
 const std::int32_t kErrorReport = 0;
 
+// The id and source line reported with the message about an old file.
+const std::int32_t kOldVersionMessageId = 0x234F2250;
+const std::int32_t kOldVersionMessageLine = 790;
+
 const std::uint32_t kPropertyCollisionObject = 2;
 
-// Puts the body into a world, unless its animation blend makes a simulated body pointless.
+// Puts the body into a world. A fully blended body, or one with flag bit 6 set, is taken out of its world instead;
+// that counts as success as well.
 bool bhkRigidBody::MoveToWorld(bhkWorld* a_world)
 {
     AutoMemContext context(kWrapperMemoryContext);
@@ -153,6 +158,7 @@ inline hkError& GetHkError() { return *g_hkError; }
 
 // NOTE: original drops what only the newer old formats hold: time factor, rolling friction, response flags, shape key count and the processor flag.
 // Reads the settings record in the format of the file's version and brings it to the current one.
+// Each limit below is the version that ended the format its record is named after.
 std::uint32_t bhkRigidBody::Unk_2D(NiStream& a_stream)
 {
     const std::uint32_t size = Unk_2C();
@@ -208,7 +214,7 @@ std::uint32_t bhkRigidBody::Unk_2D(NiStream& a_stream)
         const char*    fileName = a_stream.fileName;
         FixedString260 message;
         message.Format(kOldVersionMessage, fileName);
-        GetHkError().Message(kErrorReport, 0x234F2250, message.c_str(), kSourceFile, 790);
+        GetHkError().Message(kErrorReport, kOldVersionMessageId, message.c_str(), kSourceFile, kOldVersionMessageLine);
     }
     return size;
 }

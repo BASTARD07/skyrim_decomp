@@ -61,7 +61,7 @@ void bhkRigidBody::SetLinearVelocity(const hkVector4& a_newVel)
     AutoMemContext context(kHavokMemoryContext);
     if (hkpRigidBody* body = GetHavokBody()) {
         WorldLock lock(GetWorld2(), WorldLockMode::kWrite);
-        body->SetLinearVelocity(a_newVel);
+        body->WakeAndSetLinearVelocity(a_newVel);
     }
 }
 
@@ -71,7 +71,7 @@ void bhkRigidBody::SetAngularVelocity(const hkVector4& a_newVel)
     AutoMemContext context(kHavokMemoryContext);
     if (hkpRigidBody* body = GetHavokBody()) {
         WorldLock lock(GetWorld2(), WorldLockMode::kWrite);
-        body->SetAngularVelocity(a_newVel);
+        body->WakeAndSetAngularVelocity(a_newVel);
     }
 }
 
@@ -80,7 +80,7 @@ void bhkRigidBody::SetLinearImpulse(const hkVector4& a_impulse)
 {
     if (hkpRigidBody* body = GetHavokBody()) {
         WorldLock lock(GetWorld2(), WorldLockMode::kWrite);
-        body->ApplyLinearImpulse(a_impulse);
+        body->WakeAndApplyLinearImpulse(a_impulse);
     }
 }
 
@@ -89,7 +89,7 @@ void bhkRigidBody::SetAngularImpulse(const hkVector4& a_impulse)
 {
     if (hkpRigidBody* body = GetHavokBody()) {
         WorldLock lock(GetWorld2(), WorldLockMode::kWrite);
-        body->ApplyAngularImpulse(a_impulse);
+        body->WakeAndApplyAngularImpulse(a_impulse);
     }
 }
 

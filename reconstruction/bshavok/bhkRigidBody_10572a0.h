@@ -287,7 +287,8 @@ struct FixedString260
         }
     }
 
-    // noexcept: inferred; the unwind map of 0x10575c0 has no state change around this call.
+    // noexcept: inferred; in 0x10575c0 the message object is alive during this call, yet the unwind map has no state
+    // for it there, which fits a formatter that cannot throw.
     void        Format(const char* a_format, ...) noexcept;  // callee at 0x1c9390
     const char* c_str() const { return data ? data : ""; }
 
