@@ -28,7 +28,7 @@ struct StringTableHeaderd45370
 {
     std::uint64_t entryCount;  // 00
     std::uint64_t sizeMask;  // 08
-    StringTableEntryd45370 entries[1];  // 10
+    StringTableEntryd45370 entries[1];  // 10; the table holds sizeMask + 1 entries, declared here with one
 };
 
 class Ownerd45370
