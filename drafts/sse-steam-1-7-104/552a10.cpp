@@ -5,13 +5,12 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x552a10 BSLimbIKModifierUtility::Unk_03
 // Adapted bodies: none
-#include "../../reconstruction/gamebryo/nianimation/BSLimbIKModifierUtility_5527d0.h"
+#include "include/552a10/BhkPickData_552a10.h"
 
 // guess: casts the limb IK ray from a_from to a_to through the cast info's physics world, with the
-// caster's collision group on the custom pick layer and the broad-phase cache from Unk_02. On a hit
+// caster's collision group, one fixed collision layer and the broad-phase cache from Unk_02. On a hit
 // it reports the hit fraction and the unit hit normal. Returns whether the ray hit anything.
-// Draft, not yet byte-identical: the normalisation's zero register and the destination of its final
-// multiply are allocated differently, and the function is three bytes shorter than the original.
+// Draft, not yet byte-identical: a register and schedule difference remains in Normalized3.
 hkBool BSLimbIKModifierUtility::Unk_03(BSLimbIKModifierCastInfo* a_castInfo, hkVector4 a_from, hkVector4 a_to, float& a_hitFraction, hkVector4& a_normal)
 {
     auto* castInfo = static_cast<BSLimbIKModifierUtilityCastInfo*>(a_castInfo);

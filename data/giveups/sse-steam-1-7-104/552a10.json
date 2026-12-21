@@ -10,7 +10,7 @@
         "reference and value parameters, swapped operands, a local vector, a non-constant global and an aligned load",
         "about 160 local compiles over constant order, zero spelling, operand order and in-place or fresh normalisation"
       ],
-      "still_differs": "in the inline normalisation the zero is made in one register and copied to another, and the last multiply writes the vector register; the draft is three bytes shorter",
+      "still_differs": "register and schedule difference in the inline normalisation of the hit normal; the draft is three bytes shorter",
       "suspected_cause": "the original normalisation is probably a differently shaped helper than the one inlined here",
       "best_similarity": 97.78,
       "similarity_basis": "aligned matching bytes of the last scored compare (unverified)",
