@@ -1,0 +1,11 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0x87540 Obj87540::g_unk31ecb48 (initializer)
+// CI hash: 0x87540 ??__E?g_unk31ecb48@Obj87540@@2VObjef2640@@A@@YAXXZ
+// Adapted bodies: none.
+#include "Obj87540.h"
+
+static char g_arg1_87540 = 0;
+static char g_arg2_87540 = 0;
+Objef2640 Obj87540::g_unk31ecb48(&g_arg1_87540, &g_arg2_87540);

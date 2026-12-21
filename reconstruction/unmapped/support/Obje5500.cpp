@@ -1,0 +1,11 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0xe5500 Obje5500::g_unk331d9e0 (initializer)
+// CI hash: 0xe5500 ??__E?g_unk331d9e0@Obje5500@@2VObjef2640@@A@@YAXXZ
+// Adapted bodies: none.
+#include "Obje5500.h"
+
+static char g_arg1_e5500 = 0;
+static char g_arg2_e5500 = 0;
+Objef2640 Obje5500::g_unk331d9e0(&g_arg1_e5500, &g_arg2_e5500);

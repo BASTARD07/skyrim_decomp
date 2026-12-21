@@ -1,0 +1,11 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0xe4f70 Obje4f70::g_unk331c4c8 (initializer)
+// CI hash: 0xe4f70 ??__E?g_unk331c4c8@Obje4f70@@2VObjef2640@@A@@YAXXZ
+// Adapted bodies: none.
+#include "Obje4f70.h"
+
+static char g_arg1_e4f70 = 0;
+static char g_arg2_e4f70 = 0;
+Objef2640 Obje4f70::g_unk331c4c8(&g_arg1_e4f70, &g_arg2_e4f70);

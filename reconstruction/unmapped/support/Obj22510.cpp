@@ -1,0 +1,11 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0x22510 Obj22510::g_unk31e0ac8 (initializer)
+// CI hash: 0x22510 ??__E?g_unk31e0ac8@Obj22510@@2VObjef2640@@A@@YAXXZ
+// Adapted bodies: none.
+#include "Obj22510.h"
+
+static char g_arg1_22510 = 0;
+static char g_arg2_22510 = 0;
+Objef2640 Obj22510::g_unk31e0ac8(&g_arg1_22510, &g_arg2_22510);
