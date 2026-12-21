@@ -15,7 +15,7 @@
 // g_sceneGraph3230740: GUESS(low); the scene graph the field of view is set on
 // g_playerCamera31a5478: GUESS(low); declared as in the merged unit skyrim/controls/PlayerControls_7b0790.h
 // g_worldFOV20cf9e0, g_firstPersonFOV20cf9f8: GUESS(low); the stored world and first-person fields of view
-// worldFOV, firstPersonFOV, kMaxFOV, kDefaultFOV, kInvertNumerator, ClampFOV, a_value: GUESS(low)
+// worldValue, firstPersonValue, world, firstPerson, kMaxFOV, kDefaultFOV, kInvertNumerator, ClampFOV, a_value: GUESS(low)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 #pragma once
 

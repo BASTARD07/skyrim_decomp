@@ -32,27 +32,27 @@ bool ConsoleFunctions::SetCameraFOV(const SCRIPT_PARAMETER* a_paramInfo, ScriptD
                        TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
                        std::uint32_t& a_opcodeOffsetPtr)
 {
-    float worldFOV = 0.0f;
-    float firstPersonFOV = 0.0f;
+    float worldValue = 0.0f;
+    float firstPersonValue = 0.0f;
     if (!Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj,
-                                 a_locals, &worldFOV, &firstPersonFOV)) {
+                                 a_locals, &worldValue, &firstPersonValue)) {
         return false;
     }
-    if (worldFOV >= kMaxFOV) {
-        worldFOV = kMaxFOV;
-    } else if (worldFOV == 0.0f) {
-        worldFOV = kDefaultFOV;
+    if (worldValue >= kMaxFOV) {
+        worldValue = kMaxFOV;
+    } else if (worldValue == 0.0f) {
+        worldValue = kDefaultFOV;
     }
-    if (firstPersonFOV >= kMaxFOV) {
-        firstPersonFOV = kMaxFOV;
-    } else if (firstPersonFOV == 0.0f) {
-        firstPersonFOV = kDefaultFOV;
+    if (firstPersonValue >= kMaxFOV) {
+        firstPersonValue = kMaxFOV;
+    } else if (firstPersonValue == 0.0f) {
+        firstPersonValue = kDefaultFOV;
     }
-    float world = worldFOV;
+    float world = worldValue;
     if (!(world > 0.0f)) {
         world = kInvertNumerator / world;
     }
-    float firstPerson = firstPersonFOV;
+    float firstPerson = firstPersonValue;
     if (!(firstPerson > 0.0f)) {
         firstPerson = kInvertNumerator / firstPerson;
     }
