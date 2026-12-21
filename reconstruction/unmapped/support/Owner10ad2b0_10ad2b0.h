@@ -22,7 +22,7 @@ public:
     // Slot 01: called once the last reference is gone (guess: it destroys the object); not reconstructed here.
     virtual void Slot01();
 
-    std::int32_t refCount;  // 08
+    long refCount;  // 08
 };
 
 // A partial view of a link record; only what the code uses is declared.
@@ -43,7 +43,7 @@ struct HolderNode10ad2b0
 class Owner10ad2b0
 {
 public:
-    // Drops one reference on the counted object, under its own allocation context, and destroys it after the last one.
+    // Drops one reference on the counted object, under its own allocation context, and calls its slot 01 after the last one.
     void ReleaseHeldObject();  // compared: 0x10ad2b0
 
     std::uint64_t unk00[2];     // 00

@@ -3,12 +3,21 @@
 // Code origin: Stamped as a twin of 0x156e120 (unmapped/support/Owner156e120_156e120): source copied, names replaced by placeholders.
 // Owner156e2c0, Owner156e2c0::Function156e2c0, Owner156e2c0::Callee156ca50, SharedText156e2c0, SharedText156e2c0::text, ArgBox156e2c0, ArgBox156e2c0::unk00, a_source, a_arg3: GUESS(low) STANDIN; the owner class and the fields are not identified, only what the function uses
 // a_arg2, a_other, a_text, result: GUESS(low) STANDIN; placeholder names
+// TextHeader156e2c0, TextHeader156e2c0::refCount, TextHeader156e2c0::unk08: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
 
-// A handle to text whose reference count is the 64-bit word 16 bytes before the text; only what the code uses is declared.
+// The header in front of the text: the reference count, then one word the code does not use.
+struct TextHeader156e2c0
+{
+    long long refCount;   // 00
+    std::uint64_t unk08;  // 08
+};
+static_assert(sizeof(TextHeader156e2c0) == 0x10, "TextHeader156e2c0 size");
+
+// A handle to text whose reference count sits in a header in front of the text; only what the code uses is declared.
 struct SharedText156e2c0
 {
     // Copy: shares the text and counts one more reference.
@@ -16,8 +25,8 @@ struct SharedText156e2c0
     {
         text = a_other.text;
         if (text) {
-            // volatile: the count is the 64-bit word 16 bytes before the text, the interlocked intrinsics take a volatile pointer.
-            _InterlockedIncrement64(reinterpret_cast<volatile long long*>(text - 16));
+            // adds one reference to the text atomically
+            _InterlockedIncrement64(&(reinterpret_cast<TextHeader156e2c0*>(text) - 1)->refCount);
         }
     }
     // Destructor: not reconstructed here.

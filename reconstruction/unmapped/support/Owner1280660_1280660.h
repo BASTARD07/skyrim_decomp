@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner1280660, Owner1280660::Detach, Base1280660, Derived1280660, Unk_00, first, second, a_source: GUESS(low); placeholder names, the real classes are unidentified
-// Allocator3356368, g_allocator3356368, acquire: from unmapped/support/Allocator3356368.h (included by the .cpp), labelled there (included by the .cpp)
+// Allocator3356368, g_allocator3356368, acquire: from unmapped/support/Allocator3356368.h (included by the .cpp), labelled there
 #pragma once
 
 #include <new>

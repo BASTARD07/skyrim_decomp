@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x1490290 (unmapped/support/Owner1490290_1490290): source copied, names replaced by placeholders.
 // Owner14ca7c0, Owner14ca7c0::kStride: GUESS(low); placeholder, the class has no data members
-// Function10c240: from unmapped/support/FreeFunction_10c240.h (included by the .cpp), labelled there (included by the .cpp)
+// Function10c240: from unmapped/support/FreeFunction_10c240.h (included by the .cpp), labelled there
 // Function14ca7c0, a_count, a_dst, a_dstIndex, a_src, a_srcIndex: GUESS(low) STANDIN; placeholder names
 #pragma once
 
