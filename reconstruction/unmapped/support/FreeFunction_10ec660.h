@@ -8,7 +8,7 @@
 
 #include <cstdint>
 
-// One 16-byte aligned pair, copied as a single vector.
+// A 16-byte aligned pair of 64-bit values.
 struct alignas(16) TinyLeafVec16
 {
     std::uint64_t first;

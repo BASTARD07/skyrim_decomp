@@ -5,7 +5,7 @@
 // 0x3e2b20 Function3e2b20
 #include "FreeFunction_3e2b20.h"
 
-// Forwards an adjusted address to the condition initializer.
+// Forwards the adjusted address when it is nonzero.
 void Function3e2b20(std::intptr_t address, void* owner)
 {
     address += 8;
