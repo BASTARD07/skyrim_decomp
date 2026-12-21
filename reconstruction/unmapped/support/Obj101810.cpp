@@ -1,0 +1,13 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0x101810 Obj101810::g_unk3435bf8 (initializer)
+// CI hash: 0x101810 ??__E?g_unk3435bf8@Obj101810@@2VObjef2640@@A@@YAXXZ
+// Adapted bodies: none.
+#include "Obj101810.h"
+
+extern const char g_arg1_101810;
+extern char g_arg2_101810;
+const char g_arg1_101810 = 0;
+char g_arg2_101810 = 0;
+Objef2640 Obj101810::g_unk3435bf8(const_cast<char*>(&g_arg1_101810), &g_arg2_101810);
