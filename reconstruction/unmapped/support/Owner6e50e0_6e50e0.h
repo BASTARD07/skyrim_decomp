@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner6e50e0, Owner6e50e0::Function6e50e0: GUESS(low) STANDIN; the owner class is not identified, only the call the function makes
-// Functionec1dd0: GUESS(low); declared in the included header, which labels it
+// Functionec1dd0: GUESS(low); declared in the included header
 #pragma once
 
 #include "FreeFunction_ec1dd0.h"

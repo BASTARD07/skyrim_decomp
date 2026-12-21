@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x1409280 (unmapped/support/Owner1409280_1409280): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner1409400, Function1409400, unk10: GUESS(low); placeholder names, only what the function uses is declared
-// Obj1458770, g_allocator3356368, acquire: GUESS(low); declared in the included headers
+// Obj1458770: GUESS(low); declared in the included header
+// g_allocator3356368, acquire: GUESS(low) STANDIN; declared in the included header
 #pragma once
 
 #include <cstdint>

@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Owner589030_589030.h"
 
-// Looks up the target object for this owner and, when there is one, calls its slot 0A with the flag.
+// guess: looks up the target object for this owner and, when there is one, calls its slot 0A with the flag.
 void Owner589030::Function589030(bool a_flag)
 {
     Target589030* const target = Callee5869a0(this);

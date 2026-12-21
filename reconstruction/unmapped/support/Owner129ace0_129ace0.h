@@ -15,7 +15,7 @@ public:
     // guess: checks the flag twice, each time reporting a failed assertion; returns the object itself.
     Owner129ace0* Function129ace0();  // compared: 0x129ace0
 
-    // Texts in the program's read-only data that the assertions pass as their three text arguments.
+    // guess: texts in the program's read-only data that the assertions pass as their three text arguments.
     static const char text1acd2d8[];
     static const char text1acd2e8[];
     static const char text1acd260[];

@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xaaef40 (unmapped/support/Owneraaef40_aaef40): source copied, names replaced by placeholders; declarations added where its code needs them.
+// Code origin: Stamped as a twin of 0xaaef40 (unmapped/support/Owneraaef40_aaef40): source copied, names replaced by placeholders, and the argument is a 32-bit value instead of a pointer; declarations added where its code needs them.
 // Owneraaf120, Owneraaf120::Functionaaf120, Writeraaf120, Calleeaa57b0, Calleeaaf830, kFormataaf120, kBufferSize, unk00, unk08, writer: GUESS(low) STANDIN; only what the code uses is declared
 // a_argument, a_buffer, a_format, a_size, a_text, a_writer: GUESS(low) STANDIN; placeholder names
 #pragma once

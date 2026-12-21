@@ -6,10 +6,9 @@
 // Adapted bodies: none.
 
 #include "Owner13f9600_13f9600.h"
-
 #include <cstring>
 
-// guess: when the vector has room, zeroes the next element, constructs it and moves the last pointer forward; when it is full, calls the growing function as its last statement.
+// guess: when the vector has room, zeroes the next element, passes it to a callee and moves the last pointer forward; when it is full, calls the growing function as its last statement.
 void Owner13f9600::Function13f9600()
 {
     Element13f9600* const where = last;

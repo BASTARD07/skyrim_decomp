@@ -25,7 +25,7 @@ public:
     virtual void Unk_05();
     virtual void Unk_06();
     virtual void Unk_07();
-    virtual void Function1374d70(void* a_value);  // 08; compared: 0x1374d70
+    virtual void Function1374d70(void* a_value);  // slot 08; compared: 0x1374d70
 
     std::uint64_t unk08[17399];        // 08; nothing touches this gap
     Owner1374d70Target* unk21FC0;       // 21FC0

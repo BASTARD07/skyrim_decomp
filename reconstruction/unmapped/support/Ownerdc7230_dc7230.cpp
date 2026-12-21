@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Ownerdc7230_dc7230.h"
 
-// Looks up a value for the parameter's handle and passes the handle slot and the value on to the sink.
+// guess: looks up a value for the parameter's handle and passes the handle slot and the value on to the sink.
 void Ownerdc7230::Functiondc7230(Paramdc7230* a_param)
 {
     constexpr std::uint32_t kKind = 0x9b;

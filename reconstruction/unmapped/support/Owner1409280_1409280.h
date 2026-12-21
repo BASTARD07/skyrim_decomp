@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner1409280, Function1409280, unk10: GUESS(low); placeholder names, only what the function uses is declared
-// Obj1458770, g_allocator3356368, acquire: GUESS(low); declared in the included headers
+// Obj1458770: GUESS(low); declared in the included header
+// g_allocator3356368, acquire: GUESS(low) STANDIN; declared in the included header
 #pragma once
 
 #include <cstdint>

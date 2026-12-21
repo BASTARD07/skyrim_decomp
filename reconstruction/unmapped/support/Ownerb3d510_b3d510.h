@@ -32,7 +32,6 @@ public:
 class Ownerb3d510Part
 {
 public:
-    // Sets the table.
     Ownerb3d510Part() {}
 
     virtual void Unk_00();

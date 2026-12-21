@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Ownerdd3560_dd3560.h"
 
-// Looks up a value for the parameter's handle and passes the handle slot and the value on to the sink.
+// guess: looks up a value for the parameter's handle and passes the handle slot and the value on to the sink.
 void Ownerdd3560::Functiondd3560(Paramdd3560* a_param)
 {
     constexpr std::uint32_t kKind = 0x16;

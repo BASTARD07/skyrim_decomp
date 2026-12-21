@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Ownerdb60d0_db60d0.h"
 
-// Looks up a value for the parameter's handle and passes the handle slot and the value on to the sink.
+// guess: looks up a value for the parameter's handle and passes the handle slot and the value on to the sink.
 void Ownerdb60d0::Functiondb60d0(Paramdb60d0* a_param)
 {
     constexpr std::uint32_t kKind = 5;

@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Ownerdb4ca0_db4ca0.h"
 
-// Looks up a value for the parameter's handle and passes the handle slot and the value on to the sink.
+// guess: looks up a value for the parameter's handle and passes the handle slot and the value on to the sink.
 void Ownerdb4ca0::Functiondb4ca0(Paramdb4ca0* a_param)
 {
     constexpr std::uint32_t kKind = 4;
