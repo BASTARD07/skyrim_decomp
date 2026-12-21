@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // 0xa6c980 Ownera6c980::Functiona6c980
-// Adapted bodies: none.
 // CI hash: 0xa6c980 ?Functiona6c980@Ownera6c980@@UEBAPEAXPEAX@Z
+// Adapted bodies: none.
 #include "Ownera6c980_a6c980.h"
 
 #include <new>

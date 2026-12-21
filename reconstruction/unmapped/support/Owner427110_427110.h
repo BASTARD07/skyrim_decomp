@@ -9,6 +9,7 @@
 // A place in the array, which the function returns by value.
 struct Iterator427110
 {
+    // Points at the given place in the array.
     explicit Iterator427110(void* a_at) : at(a_at) {}
 
     void* at;  // 00
