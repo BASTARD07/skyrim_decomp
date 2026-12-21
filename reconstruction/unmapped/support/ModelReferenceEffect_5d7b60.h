@@ -1,0 +1,103 @@
+// Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image).
+// Code origin: original reconstruction for this project.
+// SPDX-License-Identifier: CC0-1.0
+// ModelReferenceEffect, ReferenceEffect, RefAttachTechniqueInput: CRASHLOGGER_PDB(59818@2026.10.24)
+// Effect3DNode, EffectActor, EffectController, gPlayerEffectActor, GetAttachRoot, Get3DNode, OnNodeChanged, SetAttachNode, GetTargetActor, DetachEffect, ReattachEffect, UpdatePlayerEffectNode, unk00, controller, unk38, attachInput, attachNode, unk78, flags, unkD1: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+class Effect3DNode
+{
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void* GetAttachRoot();  // vtable +0x18
+};
+
+class EffectActor
+{
+public:
+    virtual void Slot000(); virtual void Slot001(); virtual void Slot002(); virtual void Slot003(); virtual void Slot004();
+    virtual void Slot005(); virtual void Slot006(); virtual void Slot007(); virtual void Slot008(); virtual void Slot009();
+    virtual void Slot010(); virtual void Slot011(); virtual void Slot012(); virtual void Slot013(); virtual void Slot014();
+    virtual void Slot015(); virtual void Slot016(); virtual void Slot017(); virtual void Slot018(); virtual void Slot019();
+    virtual void Slot020(); virtual void Slot021(); virtual void Slot022(); virtual void Slot023(); virtual void Slot024();
+    virtual void Slot025(); virtual void Slot026(); virtual void Slot027(); virtual void Slot028(); virtual void Slot029();
+    virtual void Slot030(); virtual void Slot031(); virtual void Slot032(); virtual void Slot033(); virtual void Slot034();
+    virtual void Slot035(); virtual void Slot036(); virtual void Slot037(); virtual void Slot038(); virtual void Slot039();
+    virtual void Slot040(); virtual void Slot041(); virtual void Slot042(); virtual void Slot043(); virtual void Slot044();
+    virtual void Slot045(); virtual void Slot046(); virtual void Slot047(); virtual void Slot048(); virtual void Slot049();
+    virtual void Slot050(); virtual void Slot051(); virtual void Slot052(); virtual void Slot053(); virtual void Slot054();
+    virtual void Slot055(); virtual void Slot056(); virtual void Slot057(); virtual void Slot058(); virtual void Slot059();
+    virtual void Slot060(); virtual void Slot061(); virtual void Slot062(); virtual void Slot063(); virtual void Slot064();
+    virtual void Slot065(); virtual void Slot066(); virtual void Slot067(); virtual void Slot068(); virtual void Slot069();
+    virtual void Slot070(); virtual void Slot071(); virtual void Slot072(); virtual void Slot073(); virtual void Slot074();
+    virtual void Slot075(); virtual void Slot076(); virtual void Slot077(); virtual void Slot078(); virtual void Slot079();
+    virtual void Slot080(); virtual void Slot081(); virtual void Slot082(); virtual void Slot083(); virtual void Slot084();
+    virtual void Slot085(); virtual void Slot086(); virtual void Slot087(); virtual void Slot088(); virtual void Slot089();
+    virtual void Slot090(); virtual void Slot091(); virtual void Slot092(); virtual void Slot093(); virtual void Slot094();
+    virtual void Slot095(); virtual void Slot096(); virtual void Slot097(); virtual void Slot098(); virtual void Slot099();
+    virtual void Slot100(); virtual void Slot101(); virtual void Slot102(); virtual void Slot103(); virtual void Slot104();
+    virtual void Slot105(); virtual void Slot106(); virtual void Slot107(); virtual void Slot108(); virtual void Slot109();
+    virtual void Slot110(); virtual void Slot111(); virtual void Slot112(); virtual void Slot113(); virtual void Slot114();
+    virtual void Slot115(); virtual void Slot116(); virtual void Slot117(); virtual void Slot118(); virtual void Slot119();
+    virtual void Slot120(); virtual void Slot121(); virtual void Slot122(); virtual void Slot123(); virtual void Slot124();
+    virtual void Slot125(); virtual void Slot126(); virtual void Slot127(); virtual void Slot128(); virtual void Slot129();
+    virtual void Slot130(); virtual void Slot131(); virtual void Slot132(); virtual void Slot133(); virtual void Slot134();
+    virtual void Slot135(); virtual void Slot136(); virtual void Slot137(); virtual void Slot138(); virtual void Slot139();
+    virtual void Slot140();
+    virtual Effect3DNode* Get3DNode();  // vtable +0x468
+};
+
+extern EffectActor* gPlayerEffectActor;
+
+class EffectController
+{
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void OnNodeChanged(void* prevNode, void* newNode);  // vtable +0x20
+};
+
+struct RefAttachTechniqueInput
+{
+    void SetAttachNode(void* node);
+
+    std::uint8_t unk00[0x08];
+};
+
+class ReferenceEffect
+{
+public:
+    EffectActor* GetTargetActor();
+
+    std::uint8_t unk00[0x30];
+    EffectController* controller;
+    std::uint8_t unk38[0x10];
+};
+static_assert(offsetof(ReferenceEffect, controller) == 0x30, "ReferenceEffect::controller offset");
+static_assert(sizeof(ReferenceEffect) == 0x48, "ReferenceEffect size");
+
+class ModelReferenceEffect : public ReferenceEffect
+{
+public:
+    void DetachEffect();
+    void ReattachEffect();
+    void UpdatePlayerEffectNode();  // compared: 0x5d7b60
+
+    std::uint8_t unk48[0x20];
+    RefAttachTechniqueInput attachInput;
+    void* attachNode;
+    std::uint8_t unk78[0x58];
+    std::uint8_t flags;
+    std::uint8_t unkD1[0x07];
+};
+static_assert(offsetof(ModelReferenceEffect, attachInput) == 0x68, "ModelReferenceEffect::attachInput offset");
+static_assert(offsetof(ModelReferenceEffect, attachNode) == 0x70, "ModelReferenceEffect::attachNode offset");
+static_assert(offsetof(ModelReferenceEffect, flags) == 0xD0, "ModelReferenceEffect::flags offset");
+static_assert(sizeof(ModelReferenceEffect) == 0xD8, "ModelReferenceEffect size");
