@@ -1,0 +1,13 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction written from the pinned image listing.
+// Owner15ab47c, CountFormatted: GUESS(low) STANDIN; only what the code uses is declared
+// CountFormattedList, a_argList, a_buffer, a_bufferCount, a_format, a_locale, a_options: GUESS(low) STANDIN; placeholder names
+#pragma once
+
+class Owner15ab47c
+{
+public:
+    // Counts the wide characters a formatted print of the arguments would produce.
+    static int CountFormatted(const wchar_t* a_format, ...);  // 0x15ab47c
+};

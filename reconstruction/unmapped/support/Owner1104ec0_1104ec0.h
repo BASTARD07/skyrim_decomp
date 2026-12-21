@@ -1,0 +1,27 @@
+// Source exposure: mixed (the pinned image listing; through hkArray.h and hkArrayUtil.h, CommonLibSSE-NG declarations; names from the 2013 linker map).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: Stamped as a twin of 0xad97d0 (unmapped/support/Ownerad97d0_ad97d0): source copied, names replaced by placeholders.
+// Owner1104ec0, Owner1104ec0::Function1104ec0, Owner1104ec0::items, a_item, unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low) STANDIN; the owner class is not identified, only its pointer array at 0x30
+// _capacityAndFlags, _data, _size, hkArray, hkContainerHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
+// hkArrayUtil, hkArrayUtil::_reserveMore: SYMBOLS(tesv-2013-map); declared in the included header
+#pragma once
+
+#include <cstdint>
+
+#include "../../bshavok/hkArray.h"
+
+// A partial view of Owner1104ec0: only what the code uses is declared.
+class Owner1104ec0
+{
+public:
+    // Appends a_item to the pointer array, growing it first when it is full.
+    void Function1104ec0(void* a_item);  // compared: 0x1104ec0
+
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    hkArray<void*> items;  // 30
+};

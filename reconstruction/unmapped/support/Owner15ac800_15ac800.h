@@ -1,0 +1,15 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: Stamped as a twin of 0x15aae94 (unmapped/support/Owner15aae94_15aae94): source copied, names replaced by placeholders.
+// Owner15ac800, CountFormattedLocale: GUESS(low) STANDIN; only what the code uses is declared
+// a_argList, a_buffer, a_bufferCount, a_format, a_locale, a_options: GUESS(low) STANDIN; placeholder names
+#pragma once
+
+#include <cstdarg>
+
+class Owner15ac800
+{
+public:
+    // Counts the wide characters a formatted print would produce for the given locale and argument list; -1 when formatting fails.
+    static int CountFormattedLocale(const wchar_t* a_format, void* a_locale, std::va_list a_argList);  // 0x15ac800
+};

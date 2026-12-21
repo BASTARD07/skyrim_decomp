@@ -1,0 +1,25 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction written from the pinned image listing
+// 0xc669b0 Ownerc669b0::Functionc669b0
+// Adapted bodies: none.
+// CI hash: 0xc669b0 ?Functionc669b0@Ownerc669b0@@QEBA_JAEBUKeyc669b0@@@Z
+#include "Ownerc669b0_c669b0.h"
+
+// Hashes the first word, then probes forward until the key or an empty slot is found.
+std::int64_t Ownerc669b0::Functionc669b0(const Keyc669b0& a_key) const
+{
+    if (mask > 0) {
+        std::uint32_t probe = static_cast<std::uint32_t>(a_key.first >> 4) * 0x9e3779b1u & static_cast<std::uint32_t>(mask);
+        std::uint32_t slot = probe;
+        while (entries[slot].key.first != 0xffffffffffffffffull) {
+            const Entryc669b0* entry = &entries[slot];
+            if (entry->key.first == a_key.first && entry->key.second == a_key.second) {
+                return slot;
+            }
+            probe = (probe + 1) & static_cast<std::uint32_t>(mask);
+            slot = probe;
+        }
+    }
+    return mask + 1;
+}
