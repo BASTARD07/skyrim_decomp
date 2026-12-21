@@ -1,0 +1,15 @@
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Code origin: original, from the pinned image listing; class and method names from the CrashLogger PDB.
+// SPDX-License-Identifier: CC0-1.0
+// 0x1007970 BSTableCurve::dtor_deleting
+// CI hash: 0x1007970 ??_GBSTableCurve@@UEAAPEAXI@Z
+// Adapted bodies: none
+#include "BSTableCurve_1007970.h"
+
+// Frees the curve sample table via the memory manager before running base destruction.
+BSTableCurve::~BSTableCurve()
+{
+    delete[] tableData;
+    tableData = nullptr;
+    count = 0;
+}
