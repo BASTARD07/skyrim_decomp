@@ -4,7 +4,9 @@
 // 0xf88f40 NiTextKey::NiTextKey
 // CI hash: 0xf88f40 ??0NiTextKey@@QEAA@XZ
 // Adapted bodies: none
+// NiTextKey: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTextKey::NiTextKey, unk00, text: GUESS(low)
 #include "NiTextKey_f88f40.h"
 
-// Default constructor; initializes the text handle to empty and leaves time uninitialized.
+// Default constructor; initializes the text handle to empty.
 NiTextKey::NiTextKey() = default;
