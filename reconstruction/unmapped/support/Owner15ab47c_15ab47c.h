@@ -3,6 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner15ab47c, CountFormatted: GUESS(low) STANDIN; only what the code uses is declared
 // CountFormattedList, a_argList, a_buffer, a_bufferCount, a_format, a_locale, a_options: GUESS(low) STANDIN; placeholder names
+// kStandardSnprintfBehavior: GUESS(low); named after the C runtime option it stands for
 #pragma once
 
 class Owner15ab47c

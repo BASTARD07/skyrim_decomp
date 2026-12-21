@@ -39,6 +39,6 @@ extern InterfaceStrings935cc0* g_interfaceStrings935cc0;  // not yet defined in 
 class Owner935cc0
 {
 public:
-    // Posts a UI message of kind 0x21 under the allocation context 0x46.
+    // Posts a UI message whose value is 0x21, under the allocation context 0x46.
     static void Function935cc0();  // compared: 0x935cc0
 };

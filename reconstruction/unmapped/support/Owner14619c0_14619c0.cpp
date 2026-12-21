@@ -7,4 +7,4 @@
 #include "Owner14619c0_14619c0.h"
 
 // Destroys both buffers: the members are destroyed in reverse order of their declaration.
-Owner14619c0::~Owner14619c0() noexcept = default;
+Owner14619c0::~Owner14619c0() = default;

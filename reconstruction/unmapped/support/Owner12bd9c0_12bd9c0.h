@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing
-// Owner12bd9c0, Owner12bd9c0::Function12bd9c0, Owner12bd9c0::Function12c02c0, State12bd9c0, Item12bd9c0, state, enabled, unk00, unk0A, id: GUESS(low) STANDIN; only what the code uses is declared
+// Owner12bd9c0, Owner12bd9c0::Function12bd9c0, Owner12bd9c0::Function12c02c0, State12bd9c0, Item12bd9c0, state, enabled, unk00, id: GUESS(low) STANDIN; only what the code uses is declared
+// a_callback: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

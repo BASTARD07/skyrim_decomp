@@ -32,7 +32,7 @@ public:
     virtual void Unk_13();
     virtual void Unk_14();
     virtual void Unk_15();
-    virtual void Dispatch(std::uint32_t a_value, std::uint64_t a_arg);  // slot 22
+    virtual void Dispatch(std::uint32_t a_value, std::uint64_t a_arg);  // slot 16
 };
 
 struct Slotc5fe60

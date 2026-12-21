@@ -4,7 +4,9 @@
 // Ownerbd7ae0, Elementbd7ae0, Elementbd7ae0::first, Elementbd7ae0::unk01, Elementbd7ae0::second, Elementbd7ae0::unk09: GUESS(low) STANDIN; the owner is not identified, it is a scrap array of two-object elements
 // BSScrapArrayAllocator, BSTArrayBase: declared in the included header, which labels them and carries the MIT licence; nothing is copied from it here, so this unit stays CC0
 // Objeb1100: declared in the included header
-// Free, Objeb1100: GUESS(low) STANDIN; placeholder names
+// Objeb1100: GUESS(low) STANDIN; placeholder names
+// BSScrapArrayAllocator::data, BSTArray, BSTArrayBase::size: declared in the included header, which labels it; nothing is copied from it here
+// BSScrapArrayAllocator::Free: GUESS(low); declared in the included header
 #pragma once
 
 #include <cstddef>

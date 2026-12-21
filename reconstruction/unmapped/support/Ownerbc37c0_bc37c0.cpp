@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through BSTArray.h, CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; through BSTArray.h, CommonLibSSE-NG declarations; declarations from the included Objeb1100.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // 0xbc37c0 Ownerbc37c0::~Ownerbc37c0

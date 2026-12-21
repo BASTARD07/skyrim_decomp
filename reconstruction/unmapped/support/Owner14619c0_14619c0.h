@@ -21,7 +21,7 @@ struct BufferSlot14619c0 {
     std::size_t capacity;
 
     // Gives the memory back to the heap and clears the three members.
-    ~BufferSlot14619c0() noexcept
+    ~BufferSlot14619c0()
     {
         if (data != nullptr) {
             if (gHeapContext12dc260 != nullptr && gHeapFree12dc260 != nullptr) {
@@ -41,6 +41,6 @@ struct Owner14619c0 {
     BufferSlot14619c0 secondary; // 60
 
     // Destroys the secondary buffer, then the primary one.
-    ~Owner14619c0() noexcept;
+    ~Owner14619c0();
 };
 static_assert(offsetof(Owner14619c0, secondary) == 0x60, "Owner14619c0::secondary offset");

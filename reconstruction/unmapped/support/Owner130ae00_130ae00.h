@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
-// Owner130ae00, SharedState130ae00, SharedLock130ae00, Unk_00, Unk_01, Clear, unk00, unk08, unk10, unk18, lock, shared, cleared: GUESS(low) STANDIN; only what the code uses is declared
+// Owner130ae00, SharedState130ae00, SharedLock130ae00, Unk_00, Unk_01, Clear, unk00, unk08, lock, shared, cleared: GUESS(low) STANDIN; only what the code uses is declared
 // EnterShared12ed490, LeaveShared12ed4a0: GUESS(low) STANDIN; entry points of the lock, not reconstructed here
 // CriticalSection: declared in the included header
 // a_lock, guard, state: GUESS(low) STANDIN; placeholder names

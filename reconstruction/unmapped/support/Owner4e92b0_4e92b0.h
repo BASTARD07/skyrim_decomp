@@ -21,7 +21,7 @@ struct Page4e92b0
     Page4e92b0* next;                     // end of the bytes
 };
 
-// A pool of fixed size elements kept in linked pages; the shared free function is the base.
+// A pool of fixed size elements kept in linked pages; the base class Objce3eb0 frees them.
 class Owner4e92b0 : public Objce3eb0
 {
 public:

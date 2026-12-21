@@ -7,6 +7,9 @@
 // Adapted bodies: none.
 #include "Owner15aae94_15aae94.h"
 
+// The C runtime's _CRT_INTERNAL_PRINTF_STANDARD_SNPRINTF_BEHAVIOR option.
+constexpr unsigned long long kStandardSnprintfBehavior = 2;
+
 #include <cstddef>
 #include <cstdint>
 
@@ -24,6 +27,6 @@ int __cdecl __stdio_common_vswprintf(
 // Returns the length of the formatted text, or -1 when formatting fails.
 int Owner15aae94::CountFormattedLocale(const wchar_t* a_format, void* a_locale, std::va_list a_argList)
 {
-    const int result = __stdio_common_vswprintf(*__local_stdio_printf_options() | 2, nullptr, 0, a_format, a_locale, a_argList);
+    const int result = __stdio_common_vswprintf(*__local_stdio_printf_options() | kStandardSnprintfBehavior, nullptr, 0, a_format, a_locale, a_argList);
     return result < 0 ? -1 : result;
 }

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x12bd9c0 (unmapped/support/Owner12bd9c0_12bd9c0): source copied, names replaced by placeholders.
 // Owner12bdc00, Owner12bdc00::Function12bdc00, Owner12bdc00::Function12c0450, State12bdc00, Item12bdc00, state, enabled, unk00, id: GUESS(low) STANDIN; only what the code uses is declared
+// a_callback: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkArray.h, CommonLibSSE-NG declarations; names from the 2013 linker map, the image's run-time type information).
+// Source exposure: mixed (the pinned image listing; through hkArray.h, CommonLibSSE-NG declarations; names from the 2013 linker map, the image's run-time type information; declarations from the included hkArrayUtil.h and hkContainerHeapAllocator.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction written from the pinned image listing.
 // hkDefaultError: EXE_RTTI STANDIN; only what the code uses is declared
@@ -6,6 +6,7 @@
 // a_value: GUESS(low) STANDIN; placeholder names
 // _capacityAndFlags, _data, _size, hkArray, hkContainerHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 // hkArrayUtil, hkArrayUtil::_reserveMore: SYMBOLS(tesv-2013-map); declared in the included header
+// getAllocator: GUESS(low); declared in the included header
 #pragma once
 
 #include <cstdint>

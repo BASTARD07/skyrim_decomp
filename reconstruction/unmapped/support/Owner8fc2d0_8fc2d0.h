@@ -3,8 +3,10 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner8fc2d0, Owner8fc2d0::~Owner8fc2d0, Owner8fc2d0::unk18, Owner8fc2d0::count, Object8fc2d0, Object8fc2d0::refCount, Ref8fc2d0, Ref8fc2d0::ptr: GUESS(low)
 // BSTSmallArrayHeapAllocator, BSTArrayBase: declared in the included header, which labels them; nothing is copied from it here, so this unit stays CC0
-// Free, object: GUESS(low) STANDIN; placeholder names
+// object: GUESS(low) STANDIN; placeholder names
 // BSTSmallArrayHeapAllocator::GetData: GUESS(low); declared in the included header
+// BSTArray, BSTArrayBase::size: declared in the included header, which labels it; nothing is copied from it here
+// BSTSmallArrayHeapAllocator::Free: GUESS(low); declared in the included header
 #pragma once
 
 #include "../../bscore/BSTArray.h"
@@ -19,7 +21,7 @@ class Object8fc2d0
 public:
     virtual ~Object8fc2d0();
 
-    std::uint32_t refCount;  // 08
+    long refCount;  // 08
 };
 
 // A counted reference to an object; releasing the last one deletes the object.
@@ -30,7 +32,7 @@ struct Ref8fc2d0
     {
         Object8fc2d0* object = ptr;
         // volatile: the interlocked intrinsics take a volatile long pointer
-        if (object && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&object->refCount), -1) == 1) {
+        if (object && _InterlockedExchangeAdd(&object->refCount, -1) == 1) {
             delete object;
         }
     }

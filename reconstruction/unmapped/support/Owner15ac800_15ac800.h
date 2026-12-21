@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of 0x15aae94 (unmapped/support/Owner15aae94_15aae94): source copied, names replaced by placeholders.
 // Owner15ac800, CountFormattedLocale: GUESS(low) STANDIN; only what the code uses is declared
 // a_argList, a_buffer, a_bufferCount, a_format, a_locale, a_options: GUESS(low) STANDIN; placeholder names
+// kStandardSnprintfBehavior: GUESS(low); named after the C runtime option it stands for
 #pragma once
 
 #include <cstdarg>

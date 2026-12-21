@@ -4,6 +4,7 @@
 // Owner5c51c0, Owner5c51c0::Function5c51c0, Derived_5c51c0, unk90, unk94, a, b, c: GUESS(low) STANDIN; the classes are not identified, only what the function uses is declared
 // Base_5baa30_90, ScopedCtx_147420: declared in the included header, which labels them; nothing is copied from it here
 // ctx: GUESS(low) STANDIN; placeholder names
+// ScopedEffectFactory: OBSERVED; declared in the included header
 #pragma once
 
 #include <cstdint>

@@ -6,7 +6,7 @@
 // CI hash: 0x8fc2d0 ??1Owner8fc2d0@@QEAA@XZ
 #include "Owner8fc2d0_8fc2d0.h"
 
-// Releases every reference in order, frees the heap block when the elements are not inline, then clears the count.
+// Releases every reference in order, frees the heap block, then clears the count.
 Owner8fc2d0::~Owner8fc2d0()
 {
     if (GetData()) {

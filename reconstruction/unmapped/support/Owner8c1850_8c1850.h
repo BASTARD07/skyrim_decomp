@@ -15,6 +15,8 @@ public:
     virtual ~SharedA8c1850();
     virtual void DeleteThis();
 
+    // Drops one reference and frees the object when none is left.
+
     void DecRef()
     {
         // drops the shared reference count atomically
@@ -32,6 +34,8 @@ class SharedB8c1850
 {
 public:
     virtual ~SharedB8c1850();
+
+    // Drops one reference and frees the object when none is left.
 
     void DecRef()
     {

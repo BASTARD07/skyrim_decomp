@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
-// Owner887cf0, Owner887cf0::~Owner887cf0, SharedA887cf0, SharedB887cf0, DecRef, DeleteThis, refCount, first, second, unk08, unk10, unk18, unk20, unk30: GUESS(low); no header declares these
+// Owner887cf0, Owner887cf0::~Owner887cf0, SharedA887cf0, SharedB887cf0, DecRef, DeleteThis, refCount, first, second, unk08, unk10, unk18, unk20: GUESS(low); no header declares these
 // Handle887cf0, T, count, object, ptr: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -14,6 +14,8 @@ class SharedA887cf0
 public:
     virtual ~SharedA887cf0();
     virtual void DeleteThis();
+
+    // Drops one reference and frees the object when none is left.
 
     void DecRef()
     {
@@ -32,6 +34,8 @@ class SharedB887cf0
 {
 public:
     virtual ~SharedB887cf0();
+
+    // Drops one reference and frees the object when none is left.
 
     void DecRef()
     {

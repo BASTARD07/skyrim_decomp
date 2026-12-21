@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x887cf0 (unmapped/support/Owner887cf0_887cf0): source copied, names replaced by placeholders; parts it does not use are left out.
+// Code origin: Stamped as a twin of 0x887cf0 (unmapped/support/Owner887cf0_887cf0): source copied, names replaced by placeholders, and the values that differ set to this function\'s; parts it does not use are left out.
 // Owner8d6710, SharedA8d6710, SharedB8d6710, DecRef, DeleteThis, refCount, first, second, unk10, unk18, unk20: GUESS(low); no header declares these
 // Handle8d6710, T, count, object, ptr: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -14,6 +14,8 @@ class SharedA8d6710
 public:
     virtual ~SharedA8d6710();
     virtual void DeleteThis();
+
+    // Drops one reference and frees the object when none is left.
 
     void DecRef()
     {
@@ -32,6 +34,8 @@ class SharedB8d6710
 {
 public:
     virtual ~SharedB8d6710();
+
+    // Drops one reference and frees the object when none is left.
 
     void DecRef()
     {
