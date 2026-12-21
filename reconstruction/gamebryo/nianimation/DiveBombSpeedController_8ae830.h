@@ -29,14 +29,12 @@ class CombatObject : public NiRefObject
 {
 public:
     virtual std::uint32_t GetObjectType() = 0;                     // 02
-    virtual void          SaveGame(BGSSaveGameBuffer* a_buffer);  // 03
+    virtual void          SaveGame(BGSSaveGameBuffer* a_buffer);  // 03; compared callee: 0x854f80
     virtual void          LoadGame(BGSLoadGameBuffer* a_buffer);  // 04
 };
 
 class CombatPathSpeedController : public CombatObject
 {
-public:
-    void SaveGame(BGSSaveGameBuffer* a_buffer) override;  // compared callee: 0x854f80
 };
 
 using RefrPointer18ff80 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;

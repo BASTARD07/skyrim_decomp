@@ -8,7 +8,7 @@
 // Saves the base state, then the form of the reference the target handle still names.
 void DiveBombSpeedController::SaveGame(BGSSaveGameBuffer* a_buffer)
 {
-    CombatPathSpeedController::SaveGame(a_buffer);
+    CombatObject::SaveGame(a_buffer);
     const ObjectRefHandle handle = targetHandle;
     const RefrPointer18ff80 target(handle);
     a_buffer->SaveForm(target.get(), 0);

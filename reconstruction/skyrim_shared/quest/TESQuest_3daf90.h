@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing; one function body read from the fnv_decomp sibling).
+// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing; two helper bodies, RemoveHead and the list destructor, read from the fnv_decomp sibling).
 // Code origin: original reconstruction from the pinned image listing; the list helpers follow the sibling body cited below
 // Adapted bodies: BSSimpleList::RemoveHead and BSSimpleList::~BSSimpleList follow the shape of momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:97 and :75 (CC0-1.0); IsEmpty is only declared in that file (no body), so nothing was adapted for it; names not taken from it beyond the shared class name.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:54 (IsEmpty; declaration only, no body there; CC0-1.0)
@@ -67,7 +67,7 @@ inline void DeleteAllItems3daf90(BSSimpleList<TESQuestStage>* a_list)
 class TESQuest
 {
 public:
-    // Deletes every executed stage.
+    // Deletes every stage.
     void Function3daf90();  // compared: 0x3daf90
 
     std::uint8_t                unk00[0xE8];  // 00
