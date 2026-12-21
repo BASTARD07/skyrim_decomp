@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis, community headers).
+// Source exposure: mixed (binary-analysis, community headers, CrashLogger PDB names; through NiAVObject.h, sibling decompilation code).
 // Origin: original reconstruction; types informed by CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: brown-room reconstruction from disassembly
@@ -6,10 +6,11 @@
 // NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BSTempNodeManager, BSNiNode, NodeInFrustum, BoundInFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiNodeBase: GUESS(low)
-// PerformOpFunc, operator(), PerformOp, children, _data, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PerformOpFunc, operator(), PerformOp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// children, childrenSize: GUESS(low)
 // Function4182a0, UpdateFirst, UpdateSecond, Function152a290, Function14e7f80, Functionfde7a0, UpdateFloat, QueryFlag, UpdateNode, Function6e9a50, GetPackageThatIsRunning, GetSpecialPackage, GetRunningOverride, Function639890, ConvertPosition, CountPosition: GUESS(low)
 // 0xee2420 NiNode::UpdateControllers
-// CI hash: 0xee2420 ?UpdateControllers@NiNode@@UEAAXAEAUNiUpdateData@@@Z
+// CI hash: 0xee2420 ?UpdateControllers@NiNode@@UEAAXAEAVNiUpdateData@@@Z
 // 0xee2310 NiNode::Functionee2310
 // 0xfde7a0 NiNode::Functionfde7a0
 // 0xfd8fa0 BSTempNodeManager::~BSTempNodeManager
@@ -65,9 +66,9 @@ bool NodeInFrustum(NiAVObject* a_object, NiCamera* a_camera)
 void NiNode::Functionee2310(PerformOpFunc& a_func)
 {
 	if (a_func(this)) {
-		const std::uint16_t count = children._size;
+		const std::uint16_t count = childrenSize;
 		for (std::uint16_t i = 0; i < count; ++i) {
-			NiAVObject* child = children._data[i];
+			NiAVObject* child = children[i];
 			if (child) {
 				child->PerformOp(a_func);
 			}
@@ -82,9 +83,9 @@ void NiNode::UpdateControllers(NiUpdateData& a_data)
 			controller->Update(a_data);
 		}
 	}
-	const std::uint16_t count = children._size;
+	const std::uint16_t count = childrenSize;
 	for (std::uint16_t i = 0; i < count; ++i) {
-		NiAVObject* child = children._data[i];
+		NiAVObject* child = children[i];
 		if (child) {
 			child->UpdateControllers(a_data);
 		}

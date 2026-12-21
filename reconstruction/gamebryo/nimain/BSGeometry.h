@@ -4,9 +4,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSGeometry::UpdateDownwardPass, BSGeometry::UpdateSelectedDownwardPass, BSGeometry::SetSelectiveUpdateFlags, BSGeometry::RegisterStreamables, BSGeometry::SaveBinary, BSGeometry::LoadBinary, BSGeometry::UpdateWorldBound, BSGeometry::ProcessClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiUpdateData, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// time, flags, modelBound, alphaProperty, shaderProperty, skinInstance: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiSkinInstance, NiProperty, NiShadeProperty, NiAlphaProperty, BSShaderProperty, kDirty, kSelectiveUpdate, kSelectiveUpdateTransforms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// modelBound, alphaProperty, shaderProperty, skinInstance: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiSkinInstance, NiProperty, NiShadeProperty, NiAlphaProperty, BSShaderProperty, kSelectiveUpdate, kSelectiveUpdateTransforms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Base-class calls and out-of-unit callees the compared code makes, declared only and bound by bind-hints.json: BaseUpdateDownwardPass, BaseUpdateSelectedDownwardPass, BaseSetSelectiveUpdateFlags, BaseRegisterStreamables, BaseSaveBinary, BaseLoadBinary,
 // UpdateBoundFromFlags: GUESS(low)
 // BSGeometryData110: GUESS(low); the object at +0x110, saved and loaded field by field
@@ -15,17 +15,6 @@
 #include <cstdint>
 #include <cstddef>
 #include "NiAVObject.h"
-
-class NiUpdateData
-{
-public:
-    enum : std::uint32_t { kDirty = 1u << 0 };
-
-    float time;
-    std::uint32_t flags;
-};
-
-static_assert(sizeof(NiUpdateData) == 8, "NiUpdateData size");
 
 class NiSkinInstance : public NiObject {};
 class NiProperty : public NiObjectNET {};

@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, Fallout 3 sibling, CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction with the cited Fallout 3 sibling helpers.
 // Adapted bodies: TestBit, NiPoint3::operator=.
@@ -34,13 +34,16 @@
 // RegisterStreamables, GetObjectByName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Clone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; signature restored from the listing
 // SetName, RecalculateWorldTransform, GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) OBSERVED; signatures restored from the listings
-// UpdateControllers, PerformOp, AttachProperty, SetMaterialNeedsUpdate, SetDefaultMaterialNeedsUpdateFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot placeholders so GetObjectByName lands on slot 42
+// UpdateControllers, PerformOp, AttachProperty, SetMaterialNeedsUpdate, SetDefaultMaterialNeedsUpdateFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk3C: GUESS(low); member not recovered
 // lodMode, flags02, unk10A: CRASHLOGGER_PDB(59818@2026.10.24)
 // kFlagBit9: GUESS; bit index of NG's kSaveExternalGeometryData (1 << 9), for TestBit
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value
-// NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base class, parent->world is all the unit reads
+// NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiUpdateData, kDirty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiUpdateData::time, NiUpdateData::flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiNode::Functionfde7a0, NiNode::QueryFlag, NiNode::Functionee2310: GUESS(low)
 // CloneHashMap: GUESS; the layout of NG's BSTHashMap, 0x30 bytes
 // _pad00, _pad08, _capacity, _free, _good, _sentinel, _pad20, _entries: GUESS(low); the first six follow NG's BSTScatterTable member names, the last two are unobserved by the compared code
 // NiCloningProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout and sizeof 0x78
@@ -68,11 +71,19 @@ class bhkCollisionObject;
 class NiNode;
 class NiExtraData;
 class NiTimeController;
-class NiUpdateData;
 class NiCullingProcess;
 class TESObjectREFR;
 class NiAVObject;
 class PerformOpFunc;
+
+class NiUpdateData {
+public:
+	enum : std::uint32_t { kDirty = 1u << 0 };
+
+	float         time;   // 00
+	std::uint32_t flags;  // 04
+};
+static_assert(sizeof(NiUpdateData) == 8, "NiUpdateData size");
 
 enum class COL_LAYER : std::uint32_t {};
 
@@ -193,7 +204,7 @@ class NiAVObject : public NiObjectNET {
 public:
 	bool RegisterStreamables(NiStream& a_stream) override;  // 1A
 
-	virtual void UpdateControllers();                                   // 25
+	virtual void UpdateControllers(NiUpdateData& a_data);               // 25
 	virtual void PerformOp(PerformOpFunc& a_func);                      // 26
 	virtual void AttachProperty();                                      // 27
 	virtual void SetMaterialNeedsUpdate();                              // 28
@@ -247,7 +258,6 @@ public:
 };
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
-// Only the parent link the unit reads; members after NiAVObject are not modelled.
 class NiNode : public NiAVObject {
 public:
     virtual void AttachChild(NiAVObject* a_child, bool a_firstAvailable);  // 35
@@ -261,11 +271,17 @@ public:
     // Parent update dispatch. The pinned callers supply only the receiver.
     virtual void Unk_1E8();  // 3D
 
+    bool Functionfde7a0();
+    void QueryFlag(bool* value);
+    void Functionee2310(PerformOpFunc& a_func);
+    void UpdateControllers(NiUpdateData& a_data) override;  // 25
+
     std::uint64_t unk110;        // 110
     NiAVObject**  children;      // 118
     std::uint16_t unk120;        // 120
     std::uint16_t childrenSize;  // 122
 };
+static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 
 void ApplyCollisionLayer(NiAVObject* a_object, const COL_LAYER& a_layer);
 struct CollisionLayerAndGroup {
