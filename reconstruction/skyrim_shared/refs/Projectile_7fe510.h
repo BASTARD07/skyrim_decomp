@@ -1,0 +1,52 @@
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// NiAVObject, NiAVObject::SetMotionType: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR, Projectile, Projectile::Function7fe510, CollisionBody, CollisionBody::Function1047f70, RunCollisionCommandE, kKeyframedMotion, unk98, unkE8, unkF0: GUESS(low)
+// TESForm: CRASHLOGGER_PDB(59818@2026.10.24)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include "declarations/TESForm.h"
+
+// The motion type the projectile's node is put in: keyframed, so the game drives the node instead
+// of Havok. The call site passes this value.
+constexpr std::uint32_t kKeyframedMotion = 4;
+
+class NiAVObject
+{
+public:
+    // Hands a motion type to the collision objects under the node and reports whether it ran.
+    bool SetMotionType(std::uint32_t a_motionType, bool a_includeChildren, bool a_force, bool a_activate);
+};
+
+// Hands one collision command to the collision objects of a node; returns whether it ran.
+bool RunCollisionCommandE(NiAVObject* a_object, bool a_option, bool a_intoChildren, bool a_force);
+
+// The object the projectile keeps at +0xE8, whose teardown is the callee the cell unit also
+// detaches rigid bodies with.
+class CollisionBody
+{
+public:
+    void Function1047f70(NiAVObject* a_node, bool a_flag);
+};
+
+// Storage of the reference only; the virtual table comes from the TESForm declaration.
+class TESObjectREFR : public TESForm
+{
+public:
+    std::uint8_t unknown20[0x78];  // 20
+};
+static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
+
+class Projectile : public TESObjectREFR
+{
+public:
+    void Function7fe510(NiAVObject* a_node);  // compared: 0x7fe510
+
+    std::uint8_t   unk98[0x50];  // 98
+    CollisionBody* unkE8;        // E8
+    std::uint8_t   unkF0[0xE8];  // F0
+};
+static_assert(sizeof(Projectile) == 0x1D8, "Projectile size");
+static_assert(offsetof(Projectile, unkE8) == 0xE8, "collision body offset");

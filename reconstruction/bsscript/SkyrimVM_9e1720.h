@@ -1,0 +1,131 @@
+// Source exposure: mixed (pinned image listing and labelled declarations; CommonLibSSE-NG declarations; CrashLogger PDB names).
+// Code origin: original reconstruction; names and declarations as labelled.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: none
+// SkyrimVM, impl, handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
+// IVirtualMachine, SendEvent, IFunctionArguments, IFunctionArguments::operator(), BSFixedString, ISendEventFilter, RelayEvent, VMHandle, TESForm, TESForm::formType, GetHandleForObject, HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM::SendVampirismStateChanged, MemoryContext, g_memoryContext_tls_0x768, kScriptMemoryContext, SingleSimpleArgument, ScriptArgumentArray, ScriptEventName, ReportMissingEventName, vm, value, entry: GUESS(low)
+#pragma once
+
+#include <cstdint>
+
+using VMHandle = std::uint64_t;
+class ISendEventFilter;
+class ScriptArgumentArray;
+
+struct TESForm
+{
+    std::uint8_t unk00[0x1a];
+    std::uint8_t formType; // 1A
+};
+
+class BSFixedString
+{
+public:
+    explicit BSFixedString(const char* a_text);
+    ~BSFixedString();
+
+private:
+    const char* entry;  // 00
+};
+
+void ReportMissingEventName();
+
+// A script event name. The missing-name check is folded away when the name is a literal.
+class ScriptEventName :
+    public BSFixedString
+{
+public:
+    explicit ScriptEventName(const char* a_name) :
+        BSFixedString(a_name)
+    {
+        if (!a_name) {
+            ReportMissingEventName();
+        }
+    }
+};
+
+class IFunctionArguments
+{
+public:
+    virtual ~IFunctionArguments();
+    virtual bool operator()(ScriptArgumentArray& arguments) const = 0;
+};
+
+class IVirtualMachine
+{
+public:
+    virtual ~IVirtualMachine();
+    virtual void Slot01() = 0;
+    virtual void Slot02() = 0;
+    virtual void Slot03() = 0;
+    virtual void Slot04() = 0;
+    virtual void Slot05() = 0;
+    virtual void Slot06() = 0;
+    virtual void Slot07() = 0;
+    virtual void Slot08() = 0;
+    virtual void Slot09() = 0;
+    virtual void Slot0a() = 0;
+    virtual void Slot0b() = 0;
+    virtual void Slot0c() = 0;
+    virtual void Slot0d() = 0;
+    virtual void Slot0e() = 0;
+    virtual void Slot0f() = 0;
+    virtual void Slot10() = 0;
+    virtual void Slot11() = 0;
+    virtual void Slot12() = 0;
+    virtual void Slot13() = 0;
+    virtual void Slot14() = 0;
+    virtual void Slot15() = 0;
+    virtual void Slot16() = 0;
+    virtual void Slot17() = 0;
+    virtual void Slot18() = 0;
+    virtual void Slot19() = 0;
+    virtual void Slot1a() = 0;
+    virtual void Slot1b() = 0;
+    virtual void Slot1c() = 0;
+    virtual void Slot1d() = 0;
+    virtual void Slot1e() = 0;
+    virtual void Slot1f() = 0;
+    virtual void Slot20() = 0;
+    virtual void Slot21() = 0;
+    virtual void Slot22() = 0;
+    virtual void Slot23() = 0;
+    virtual void SendEvent(VMHandle handle, const BSFixedString& event, IFunctionArguments* arguments) = 0;
+};
+
+class SingleSimpleArgument : public IFunctionArguments
+{
+public:
+    SingleSimpleArgument(bool value, IVirtualMachine* vm) : value(value), vm(vm) {}
+    bool operator()(ScriptArgumentArray& arguments) const override;
+
+private:
+    bool value; // 08
+    IVirtualMachine* vm; // 10
+};
+
+class HandlePolicy
+{
+public:
+    virtual ~HandlePolicy();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual VMHandle GetHandleForObject(std::uint32_t type, const void* object) const;
+};
+
+extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
+
+class SkyrimVM
+{
+public:
+    void SendVampirismStateChanged(const TESForm* subject, bool active);
+    void RelayEvent(VMHandle handle, const BSFixedString& event,
+        IFunctionArguments* arguments, ISendEventFilter* filter);
+
+    std::uint8_t unk000[0x210];
+    IVirtualMachine* impl; // 210
+    std::uint8_t unk218[0x120];
+    HandlePolicy handlePolicy; // 338
+};
