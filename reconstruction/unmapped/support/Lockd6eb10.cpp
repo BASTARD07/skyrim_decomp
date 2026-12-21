@@ -11,7 +11,7 @@ Lockd6eb10::Lockd6eb10(std::uint32_t spinCount)
 {
     InitSpinCountFn_d6eb10 initFn;
     if (!g_spinInitResolved_d6eb10) {
-        void* kernel32 = GetModuleHandleA("kernel32.dll");
+        void* kernel32 = LoadLibraryW(L"kernel32.dll");
         initFn = reinterpret_cast<InitSpinCountFn_d6eb10>(
             GetProcAddress(kernel32, "InitializeCriticalSectionAndSpinCount"));
         g_initSpinCountFn_d6eb10 = initFn;

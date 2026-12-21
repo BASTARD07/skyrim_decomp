@@ -2,8 +2,9 @@
 // Code origin: type-name accessor with a function-local static, adapted from the cited sibling body; class name is a placeholder.
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementHandlerAgentSprintActionTrigger.h:5
 // QClassType, typeString: SIBLING(fo4-private@1b765c70, author-permission)
-// ClassTypeLeaf8b1020, BSFixedString, data: GUESS(low) STANDIN
+// ClassTypeLeaf8b1020, BSFixedString, data, kTypeName8b1020: GUESS(low) STANDIN
 #pragma once
 struct BSFixedString { const char* data; BSFixedString(const char*); ~BSFixedString(); };
+extern const char kTypeName8b1020[];
 class ClassTypeLeaf8b1020 { public: static const BSFixedString & QClassType();  // compared: 0x8b1020
 };
