@@ -9,6 +9,8 @@
 // Manager21a36e8, g_21a36e8: GUESS(low); the names the merged unit skyrim_shared/actors/Character_2e01b0.h uses
 // LatentWaits, LatentWaits::Function9c81a0, g_latentWaits32590b0, KeywordStoryEvent, KeywordStoryEvent::GetIndex, KeywordStoryEvent::unk00, g_keywordStoryEventIndex20b3a6c, Manager21a36e8::unk00, Manager21a36e8::unkA0, kText199a450, VM::Slot01, VM::Slot03 to VM::Slot2A, a_vm, a_stackId, a_self, a_location, a_ref1, a_ref2, a_value1, a_value2, a_keyword, a_str, a_stackID, a_severity, a_eventID, info, event, eventID: GUESS(low)
 // a_val, a_event, a_index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names CommonLibSSE-NG gives Variable and BGSStoryEventManager::AddEvent
+// Community source: Variable::~Variable resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (found by the origin check after drafting; that file was not opened; the one-line destructor calls Cleanup, the name CommonLibSSE-NG declares; nothing was adapted from it; GPL-3.0)
+// Community source: BGSStoryEventManager::AddEvent adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26 (the template wrapper over AddEvent_Impl; MIT, licence notice as in the SPDX line above)
 #pragma once
 
 #include <cstddef>

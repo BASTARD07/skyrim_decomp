@@ -10,6 +10,7 @@
 // LatentWaits, LatentWaits::Function9c7f50, g_latentWaits32590b0, TESForm::unk00, TESForm::unk18, TESQuest::unk20, kText19b0720, kText19b0790, VM::Slot01 to VM::Slot2A, a_vm, a_stackId, a_self, a_value, a_started, a_formID, a_arg2, a_arg3, a_stackID, a_form, a_message, a_severity, info, returnNow, result, started: GUESS(low)
 // Severity, Severity::kInfo, Severity::kError: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the script log severities
 // a_startNow, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names CommonLibSSE-NG gives TESQuest::EnsureQuestStarted and Variable
+// Community source: Variable::~Variable resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (found by the origin check after drafting; that file was not opened; the one-line destructor calls Cleanup, the name CommonLibSSE-NG declares; nothing was adapted from it; GPL-3.0)
 #pragma once
 
 #include <cstddef>

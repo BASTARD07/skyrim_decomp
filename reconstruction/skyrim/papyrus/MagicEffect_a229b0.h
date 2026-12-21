@@ -10,6 +10,7 @@
 // Variable::Cleanup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bound by position to 0x1491a00
 // VM::ReturnFromLatent, a_val: GUESS(low); the CommonLibSSE-NG name of slot 2B of its IVirtualMachine
 // VM::Slot00 to VM::Slot2A, EffectSetting::unk00, EffectSettingData::unk00,  Variable::Function14906d0, MakeString, a_vm, a_stackId, a_self, a_index, a_text, a_stackID, skill, result: GUESS(low)
+// Community source: Variable::~Variable resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (found by the origin check after drafting; that file was not opened; the one-line destructor calls Cleanup, the name CommonLibSSE-NG declares; nothing was adapted from it; GPL-3.0)
 #pragma once
 
 #include <cstddef>

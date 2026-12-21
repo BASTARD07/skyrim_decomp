@@ -9,6 +9,7 @@
 // g_debugQuestId20bccc0: GUESS(low); the name the merged unit skyrim/papyrus/FreeFunction_a5f740.h uses
 // TESForm::unk00, TESForm::unk18, BGSQuestObjective::unk00, QUEST_DATA::unk0, TESQuest::unk20, TestBit, a_flags, a_bit, kCompletedBit, kText19b06f0, kText19b0700, kText19b06e0, kText19b06a0, IsShown, a_vm, a_stackId, a_self, a_index, a_displayed, a_force, a_state, a_form, a_message, a_severity, a_buffer, a_size, a_format, objective, message: GUESS(low)
 // Severity, Severity::kInfo, Severity::kError: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the script log severities
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa16010 papyrus::Keyword::SendStoryEventAndWait
-// Adapted bodies: none
+// Adapted bodies: BGSStoryEventManager::AddEvent (header), from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26 (MIT). The origin check reports Variable::~Variable (header) as similar to powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (GPL-3.0), not opened while drafting; nothing was adapted from those.
 #include "Keyword_a16010.h"
 
 // Latent native: sends the keyword's story event and makes the stack wait for its result. When the flag of the

@@ -12,6 +12,7 @@
 // VM::Slot00, VM::Slot01, TESForm::Slot01 to TESForm::Slot16, TESFullName::Slot01 to TESFullName::Slot04, PlayerCharacter::Slot18 to PlayerCharacter::SlotCE, TESForm::unk08, TESForm::unk14, TESFullName::unk08, TESShout::unk30, TESDataHandler::unk00, BSTArrayConstIterator::ptr, BSTArrayBase::elementCount, BSTArrayHeapAllocator::buffer, BSTArrayHeapAllocator::allocSize, Iterator, kShoutFormType, other, item, a_str, a_stackID, a_severity, a_on, a_word, a_vm, a_stackId, a_tag, a_flag, dataHandler, it, shout: GUESS(low)
 // Owner73e690, Owner73e690::Function73e690, Owner73e720, Owner73e720::Function73e720: GUESS(low); the names the merged units skyrim/interface/Owner73e690.h and Owner73e720.h use
 // TestBit, kUnlockedBit, kText19f898, a_flags, a_bit, wasLocked, firstWord, secondWord, found: GUESS(low); bit 16 of the form flags is read as the unlocked state, a guess
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

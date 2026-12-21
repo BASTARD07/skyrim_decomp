@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa5fd00 papyrus::Quest::Start
-// Adapted bodies: none
+// Adapted bodies: none known. The origin check reports Variable::~Variable (header) as similar to powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (GPL-3.0), not opened while drafting; nothing was adapted from those.
 #include "Quest_a5fd00.h"
 
 // Latent native: starts the quest unless it is started by a story event (that logs an error). When the start is
