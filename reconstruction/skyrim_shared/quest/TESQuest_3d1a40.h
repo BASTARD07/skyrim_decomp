@@ -5,7 +5,7 @@
 // TESQuest: EXE_RTTI
 // TESQuest::formEditorID, TESQuest::SetFormEditorID, BSStringT, BSStringT::_data, BSStringT::_size, BSStringT::_capacity, BSStringT::c_str, BSStringT::EMPTY: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSStringT is reduced to the members used here
 // TESQuest::SetFormEditorID: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESQuest::unk20, BSStringT::pad0C, BSStringT::AssignText: GUESS(low)
+// TESQuest::unk20, BSStringT::unk0C, BSStringT::AssignText: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,7 +27,7 @@ public:
     char*         _data;      // 00
     std::uint16_t _size;      // 08
     std::uint16_t _capacity;  // 0A
-    std::uint32_t pad0C;      // 0C
+    std::uint32_t unk0C;      // 0C
 };
 using BSString = BSStringT;
 static_assert(sizeof(BSStringT) == 0x10, "BSStringT size");

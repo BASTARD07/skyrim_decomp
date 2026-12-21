@@ -102,4 +102,4 @@ public:
     // 18
     QueuedTaskHandle51c3e0 task;
 };
-static_assert(sizeof(BGSQueuedTerrainInitialLoad) == 0x20, "downgrade record size");
+static_assert(sizeof(BGSQueuedTerrainInitialLoad) == 0x20, "BGSQueuedTerrainInitialLoad record size");

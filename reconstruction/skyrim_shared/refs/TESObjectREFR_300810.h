@@ -44,7 +44,7 @@ class DoorTeleportData
 {
 public:
     // Fills the out pointer with the reference on the other side of the door.
-    // noinline: the image calls it out of line (0x304ae0); the body is kept visible so the compiler sees that the out pointer is not kept
+    // noinline: the callee has its own body at 0x304ae0 and is not inlined in the target
     __declspec(noinline) void Function304ae0(NiPointer<TESObjectREFR>& a_out)
     {
         BSPointerHandleLookup::Lookup(linkedDoor, a_out);

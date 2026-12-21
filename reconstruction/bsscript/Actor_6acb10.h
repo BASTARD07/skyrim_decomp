@@ -4,7 +4,7 @@
 // Actor, TESForm, TESObjectREFR, BGSDefaultObjectManager: EXE_RTTI
 // Actor::currentProcess, ActorProcess, ActorProcess::cachedValueData: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows reconstruction/generated/crashlogger_pdb/types/ActorProcess.h
 // BGSDefaultObjectManager::objects, BGSDefaultObjectManager::objectInit, BGSKeyword, TESForm::formType, TESObjectREFR::HasKeywordHelper: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the object table offset follows the listing, not the community header
-// Actor::Function6acb10, BGSDefaultObjectManager::kKeywordUndead, BGSDefaultObjectManager::kTotalObjects, Actor::HasUndeadKeyword, Function1c8530, CachedValues, CachedValues::cachedFlags, CachedValues::dirtyFlags, TESForm::Slot01 to Slot47, TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, Actor::unk98: GUESS(low)
+// Actor::Function6acb10, BGSDefaultObjectManager::kKeywordUndead, BGSDefaultObjectManager::kKeywordNPC, BGSDefaultObjectManager::kTotalObjects, Actor::HasUndeadKeyword, Function1c8530, CachedValues, CachedValues::cachedFlags, CachedValues::dirtyFlags, TESForm::Slot01 to Slot47, TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, Actor::unk98: GUESS(low)
 #pragma once
 
 #include <cstddef>

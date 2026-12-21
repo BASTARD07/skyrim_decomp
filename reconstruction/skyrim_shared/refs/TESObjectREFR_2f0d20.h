@@ -6,7 +6,7 @@
 // TESObjectREFR: EXE_RTTI
 // TESObjectREFR::data, TESObjectREFR::loadedData, TESObjectREFR::parentCell, TESObjectREFR::AddChange, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x0A, data 0x40, loadedData 0x68
 // TESObjectREFR::SetRotationX, LOADED_REF_DATA::flags: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::ResetStartingPosition2e7310, TESObjectREFR::Slot000 to TESObjectREFR::Slot009, TESObjectREFR::unk08, LOADED_REF_DATA::head00, LOADED_REF_DATA::unk2A, kLoadedRefChangedFlag: GUESS(low)
+// TESObjectREFR::ResetStartingPosition2e7310, TESObjectREFR::Slot000 to TESObjectREFR::Slot009, TESObjectREFR::unk08, LOADED_REF_DATA::head00, LOADED_REF_DATA::unk2A, kLoadedRefChangedFlag, kLoadedRefChangedBit: GUESS(low)
 #pragma once
 
 #include <cstdint>

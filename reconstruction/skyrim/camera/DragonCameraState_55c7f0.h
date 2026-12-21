@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // DragonCameraState, ThirdPersonState, TESCameraState, PlayerInputHandler: EXE_RTTI STANDIN
-// ThirdPersonState::ProcessButton, PlayerInputHandler::ProcessButton, ThirdPersonState::freeRotation, ThirdPersonState::unkE2, PlayerInputHandler::inputEventHandlingEnabled, ButtonEvent, ButtonEvent::value, ButtonEvent::heldDownSecs, InputEvent, PlayerControlsData, NiPoint2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ThirdPersonState::ProcessButton, PlayerInputHandler::ProcessButton, PlayerInputHandler::CanProcess, PlayerInputHandler::ProcessThumbstick, PlayerInputHandler::ProcessMouseMove, ThirdPersonState::freeRotation, ThirdPersonState::unkE2, PlayerInputHandler::inputEventHandlingEnabled, ButtonEvent, ButtonEvent::value, ButtonEvent::heldDownSecs, InputEvent, PlayerControlsData, NiPoint2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InputEvent::GetEventNameSlot, UserEvents, UserEvents::field70, g_userEvents32048d0, g_freeRotationX331c658, g_freeRotationY331c65c, UserEvents::Matches70: GUESS(low)
 #pragma once
 

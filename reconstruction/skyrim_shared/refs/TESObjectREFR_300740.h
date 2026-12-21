@@ -5,6 +5,7 @@
 // TESObjectREFR::extraList, TESObjectREFR::AddChange, ObjectRefHandle, NiPointer, BSPointerHandleSmartPointer, DoorTeleportData, DoorTeleportData::linkedDoor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::SetOwnerForm, ExtraDataList::GetTeleportData: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::Slot01 to TESForm::Slot09, TESForm::unk08, TESObjectREFR::unk30, ExtraDataList::unk00, DoorTeleportData::Function304ae0, DoorTeleportData::unk04, g_nullRefHandle219e55c, RefPtr17ed00, a_ownerForm: GUESS(low)
+// TESObjectREFR::SetOwner300740: GUESS(low); 0x300740 and 0x300810 are twin overloads of the CrashLogger name SetOwner (labelled in the 0x300810 unit), so this one carries an address-derived placeholder
 // BSHandleRefObject, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -44,7 +45,7 @@ class DoorTeleportData
 {
 public:
     // Fills the out pointer with the reference on the other side of the door.
-    // noinline: the image calls it out of line (0x304ae0); the body is kept visible so the compiler sees that the out pointer is not kept
+    // noinline: the callee has its own body at 0x304ae0 and is not inlined in the target
     __declspec(noinline) void Function304ae0(NiPointer<TESObjectREFR>& a_out)
     {
         BSPointerHandleLookup::Lookup(linkedDoor, a_out);
@@ -67,7 +68,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     // Hands the reference an owner and clears the owner of the reference on the other side of its teleport.
-    void SetOwner(TESForm* a_ownerForm);  // compared: 0x300740
+    void SetOwner300740(TESForm* a_ownerForm);  // compared: 0x300740
 
     std::uint8_t  unk30[0x40];  // 30
     ExtraDataList extraList;    // 70

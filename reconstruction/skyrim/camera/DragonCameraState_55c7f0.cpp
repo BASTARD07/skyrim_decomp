@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x55c7f0 DragonCameraState::ProcessButton
-// Recipe: reconstruction/recipes/o2-fpfast.json (the zero comparisons of the button value and hold time use plain ucomiss and comiss tests)
+// Recipe: reconstruction/recipes/o2-fpfast.json (the fast floating point recipe is needed for the zero comparisons of the button value and hold time)
 #include "DragonCameraState_55c7f0.h"
 
 // Resets the free rotation when the flagged user event is released; other button events go to the base state.
