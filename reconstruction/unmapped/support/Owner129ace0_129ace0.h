@@ -12,7 +12,7 @@
 class Owner129ace0
 {
 public:
-    // Checks the flag twice, each time reporting a failed assertion; returns the object itself.
+    // guess: checks the flag twice, each time reporting a failed assertion; returns the object itself.
     Owner129ace0* Function129ace0();  // compared: 0x129ace0
 
     // Texts in the program's read-only data that the assertions pass as their three text arguments.

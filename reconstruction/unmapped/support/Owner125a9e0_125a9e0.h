@@ -14,7 +14,7 @@ struct Target125a9e0;
 
 void Callee125f640(Target125a9e0* a_target, const BSPlatform::BSUserContent& a_content);  // callee at 0x125f640, not reconstructed here
 
-// A lambda that captures two things by reference.
+// A lambda that holds two pointers.
 struct Lambda125a9e0
 {
     BSPlatform::BNetResult* resultOut;  // 00

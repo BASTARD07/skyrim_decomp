@@ -9,11 +9,11 @@
 
 #include <cstdint>
 
-// Base part: sets its table, and clears the kind word when asked to.
+// Base part: clears the kind word when asked to.
 class Ownerb3d4b0Base
 {
 public:
-    // Sets the table and, when the flag is not zero, clears the kind word.
+    // When the flag is not zero, clears the kind word.
     Ownerb3d4b0Base(std::int32_t a_flag)
     {
         if (a_flag) {

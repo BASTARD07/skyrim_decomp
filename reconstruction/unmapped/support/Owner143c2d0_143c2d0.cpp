@@ -17,8 +17,8 @@ const char* Owner143c2d0::Function143c2d0(std::uint64_t a_index)
     case 3:
         return kText143c2d0Three;
     case 4:
-        return kText133dcf0Four;
+        return kText143c2d0Four;
     default:
-        return kText133dcf0Default;
+        return kText143c2d0Default;
     }
 }

@@ -9,7 +9,7 @@
 // Formats the argument into a local buffer, writes the text out through the writer and returns itself.
 Owneraaef40* Owneraaef40::Functionaaef40(void* a_argument)
 {
-    constexpr std::uint32_t kBufferSize = 0x2728;
+    constexpr std::uint32_t kBufferSize = 10024;
     char buffer[kBufferSize];
     Calleeaa57b0(buffer, kBufferSize, kFormataaef40, a_argument);
     Calleeaaf830(writer, buffer);

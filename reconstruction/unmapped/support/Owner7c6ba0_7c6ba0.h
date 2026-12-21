@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x7c6b70 (unmapped/support/Owner7c6b70_7c6b70): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner7c6ba0, Function7c6ba0, Callee6af1f0, a_unk0, a_unk1, a_flag, a_value, a_out: GUESS(low); placeholder names
+// kDegreesPerRadian: GUESS(low); named for what the factor looks like
 #pragma once
 
 #include <cstdint>

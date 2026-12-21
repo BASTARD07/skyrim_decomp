@@ -11,7 +11,7 @@ struct Element14523a0
 {
     std::uint64_t unk00[288];  // 00
 };
-static_assert(sizeof(Element14523a0) == 0x900, "element size");
+static_assert(sizeof(Element14523a0) == 2304, "element size");
 
 // A partial view of the class that owns the function; only what the code uses is declared.
 class Owner14523a0

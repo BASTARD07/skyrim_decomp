@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x7c6b70 (unmapped/support/Owner7c6b70_7c6b70): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them; parts it does not use are left out.
+// Code origin: Stamped as a twin of 0x7c6b70 (unmapped/support/Owner7c6b70_7c6b70): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner7c6d20, Function7c6d20, Callee6af210, a_unk0, a_unk1, a_flag, a_value, a_out: GUESS(low); placeholder names
+// kDegreesPerRadian: GUESS(low); named for what the factor looks like
 #pragma once
 
 #include <cstdint>

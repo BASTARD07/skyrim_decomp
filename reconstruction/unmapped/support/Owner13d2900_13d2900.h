@@ -3,17 +3,17 @@
 // Code origin: Stamped as a twin of 0x133dcf0 (unmapped/support/Owner133dcf0_133dcf0): source copied, names replaced by placeholders.
 // Owner13d2900: GUESS(low) STANDIN; owner unknown, only what the code uses is declared
 // Owner13d2900::Function13d2900: GUESS(low); picks one of five texts by index
-// kText133dcf0Default, kText13d2900One, kText13d2900Two, kText13d2900Three, kText133dcf0Four: GUESS(low); texts of the image, declared only, not yet defined in this repository
+// kText13d2900Default, kText13d2900One, kText13d2900Two, kText13d2900Three, kText13d2900Four: GUESS(low); texts of the image, declared only, not yet defined in this repository
 // a_index: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
 
-extern const char kText133dcf0Default[];
+extern const char kText13d2900Default[];
 extern const char kText13d2900One[];
 extern const char kText13d2900Two[];
 extern const char kText13d2900Three[];
-extern const char kText133dcf0Four[];
+extern const char kText13d2900Four[];
 
 class Owner13d2900
 {

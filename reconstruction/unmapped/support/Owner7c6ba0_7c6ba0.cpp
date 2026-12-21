@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Owner7c6ba0_7c6ba0.h"
 
-// Converts radians to degrees; the literal is the factor the function uses.
+// guess: converts radians to degrees; the factor is close to 180 divided by pi.
 constexpr float kDegreesPerRadian = 57.295776f;
 
 // Calls a helper on the value argument and stores the result, scaled by a constant, through the last argument.

@@ -7,7 +7,7 @@
 
 #include <cstdint>
 
-// Value source read through a helper that also sets a flag through its second argument; only what the function uses is declared.
+// Value source read through a helper that also sets a flag through a pointer; only what the function uses is declared.
 struct Sourcec5a090
 {
     // Reads the value and reports through the flag whether to negate it; not reconstructed here.

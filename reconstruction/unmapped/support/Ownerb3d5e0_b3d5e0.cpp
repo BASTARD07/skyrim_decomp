@@ -9,7 +9,7 @@
 
 #include <new>
 
-// Sets the kind word and the own table after the base part is built.
+// Sets the kind word after the base part is built.
 inline Ownerb3d5e0::Ownerb3d5e0(std::int32_t a_flag) :
     Ownerb3d5e0Base(a_flag)
 {

@@ -9,11 +9,11 @@
 
 #include <cstdint>
 
-// Base part: sets its table, and clears the kind word when asked to.
+// Base part: clears the kind word when asked to.
 class Ownerb3f200Base
 {
 public:
-    // Sets the table and, when the flag is not zero, clears the kind word.
+    // When the flag is not zero, clears the kind word.
     Ownerb3f200Base(std::int32_t a_flag)
     {
         if (a_flag) {
@@ -31,7 +31,7 @@ public:
 class Ownerb3f200 : public Ownerb3f200Base
 {
 public:
-    // Builds the base part, then sets the kind word and the own table.
+    // Builds the base part, then sets the kind word.
     Ownerb3f200(std::int32_t a_flag);
 
     virtual void Unk_00();

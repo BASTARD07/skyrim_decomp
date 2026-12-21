@@ -16,7 +16,7 @@ starts 0x20 bytes into the object, after a first part made of a table pointer an
 declared the first part without virtual functions. MSVC lays out a base that has a virtual table before a base that
 has none, whatever the order of the base list, so the second part moved to the start of the object.
 
-This is also the family note for the 114 functions of this pull request, in 31 groups of equal code that no
+This is also the family note for the 110 functions of this pull request, in 31 groups of equal code that no
 matched function shares. One member of each group was drafted by hand. A generator copied it to the other members
 with their own names; where a value differs between members (an offset, a size, a constant, a table slot), it was
 then set to the member's own, and compare checked every member. Each copy's `Code origin:` line names its

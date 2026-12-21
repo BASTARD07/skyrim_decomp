@@ -9,6 +9,6 @@
 // Gets a block from the allocator and builds the object in it from the arguments.
 void* Owner14187d0::Function14187d0(void* a_first, void* a_second, void* a_third, void* a_fourth)
 {
-    void* block = g_allocator3356368.acquire(0x30);
+    void* block = g_allocator3356368.acquire(48);
     return Callee14606c0(block, a_first, a_second, a_third, a_fourth);
 }

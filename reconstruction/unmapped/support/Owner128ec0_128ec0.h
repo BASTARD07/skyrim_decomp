@@ -17,7 +17,7 @@ struct Node128ec0
     std::uint8_t unk1A[6];   // 1A
     std::uint64_t unk20[2];  // 20
 };
-static_assert(sizeof(Node128ec0) == 0x30, "node size");
+static_assert(sizeof(Node128ec0) == 48, "node size");
 
 Node128ec0* Callee10ec50(std::uint32_t a_size);  // callee at 0x10ec50, not reconstructed here
 

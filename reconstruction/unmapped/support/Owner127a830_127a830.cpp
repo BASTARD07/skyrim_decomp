@@ -6,9 +6,10 @@
 // Adapted bodies: none.
 #include "Owner127a830_127a830.h"
 
+// __debugbreak: the toolchain's own <intrin.h>
 #include <intrin.h>
 
-// __debugbreak: the toolchain's own <intrin.h>
+// guess: checks the flag twice, each time reporting a failed assertion when it is clear; returns the object itself.
 Owner127a830* Owner127a830::Function127a830()
 {
     // guess: two assertion checks on the same flag; the two numbers are the ones the image passes.

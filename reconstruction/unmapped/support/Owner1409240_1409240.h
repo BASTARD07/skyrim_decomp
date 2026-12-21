@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x1409140 (unmapped/support/Owner1409140_1409140): source copied, names replaced by placeholders.
-// Base1409240, Base1409240::Clone, Base1409240::unk08, Owner1409240, Owner1409240::Clone, Owner1409240::unk10: GUESS(low) STANDIN; a small polymorphic value that copies itself into memory taken from the hook; classes unknown, slot not established
+// Base1409240, Base1409240::Clone, Base1409240::unk08, Owner1409240, Owner1409240::Clone, Owner1409240::unk10: GUESS(low) STANDIN; a small polymorphic value that copies itself into memory from the allocator; classes unknown, slot not established
 // acquire, g_allocator3356368: GUESS(low) STANDIN; declared in the included header
 #pragma once
 
