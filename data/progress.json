@@ -73674,7 +73674,8 @@
 {"id":"sse-steam-1-7-104-0x1541780","build_id":"sse-steam-1-7-104","rva":22288256,"size":196,"status":"matched","name":"BSImagespaceShader::Function1541780","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x1541780; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1541780.json","report":"reports/sse-steam-1-7-104/0x1541780.json"},
 {"id":"sse-steam-1-7-104-0x1553470","build_id":"sse-steam-1-7-104","rva":22361200,"size":189,"status":"matched","name":"BSSkyShaderProperty::Function1553470","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x1553470; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1553470.json","report":"reports/sse-steam-1-7-104/0x1553470.json"},
 {"id":"sse-steam-1-7-104-0x1579050","build_id":"sse-steam-1-7-104","rva":22515792,"size":197,"status":"matched","name":"BSShader::Function1579050","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x1579050; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1579050.json","report":"reports/sse-steam-1-7-104/0x1579050.json"},
-{"id":"sse-steam-1-7-104-0x1587150","build_id":"sse-steam-1-7-104","rva":22573392,"size":222,"status":"matched","name":"BSParabolicCullingProcess::Function1587150","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x1587150; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1587150.json","report":"reports/sse-steam-1-7-104/0x1587150.json"}
+{"id":"sse-steam-1-7-104-0x1587150","build_id":"sse-steam-1-7-104","rva":22573392,"size":222,"status":"matched","name":"BSParabolicCullingProcess::Function1587150","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x1587150; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1587150.json","report":"reports/sse-steam-1-7-104/0x1587150.json"},
+{"id":"sse-steam-1-7-104-0xf08a00","build_id":"sse-steam-1-7-104","rva":15763968,"size":29,"status":"matched","name":"NiSkinPartition::Functionf08a00","name_origin":"GUESS","name_source":"GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xf08a00; size from the published function bounds.","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xf08a00.json","report":"reports/sse-steam-1-7-104/0xf08a00.json"}
   ],
   "milestones": [
     {
@@ -73716,7 +73717,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-21T00:43:24Z",
+  "updated_at": "2026-12-21T01:24:40Z",
   "work_items": [
     {
       "id": "pin-target",
