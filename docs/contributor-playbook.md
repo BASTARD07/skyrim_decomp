@@ -305,7 +305,8 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
 - A PR that edits a unit whose accepted functions already fail the second host is blocked as a
   whole. Put new functions in a new unit instead.
 - The PR's Bottlenecks section is for what other contributors would also hit (project tools, CI, the
-  bot, docs). Your own scripts and slips stay out of it.
+  bot, docs). Your own scripts and slips stay out of it. If you can fix one, send a separate PR
+  ([Fix a tool](contributing-agent.md#fix-a-tool)).
 
 ## Mistakes already made for you
 

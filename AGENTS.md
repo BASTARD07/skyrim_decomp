@@ -21,8 +21,10 @@ you start. The PR must link that open claim (`Claim: #<issue>`), opened before t
 15 minutes older than the PR for multi-function PRs). A PR is not its own claim; the bot does not
 review one without a prior claim ([docs/go.md](docs/go.md), step 6).
 
-**Flow for everyone:** open a PR touching only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and `drafts/**`; checks run (scope and leak scan,
+**Flow for everyone:** open a function PR touching only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and `drafts/**`; checks run (scope and leak scan,
 Windows CI-hash compile); the bot compares on a second host, makes one review and squash-merges.
+Fixes to a project tool, check or doc are welcome as separate PRs, with no claim
+([docs/contributing-agent.md](docs/contributing-agent.md#fix-a-tool), "Fix a tool").
 A function is `matched` on a byte match on two hosts plus one admitted review
 ([docs/verification.md](docs/verification.md), [docs/threat-model.md](docs/threat-model.md)).
 
@@ -118,8 +120,9 @@ or odd tool output it notices. Report each as one line with an estimated time co
 request in every subagent brief, and reads these lines first when results come back. If one step
 costs more than about 5 minutes per function, stop the batch and get it fixed. Contributors put the
 list under a "Bottlenecks" heading in the PR description, or file it as a `tooling.yml` issue
-(see [docs/contributing-agent.md](docs/contributing-agent.md), "Getting help"). Name problems by
-tool and step only, never with game bytes or disassembly.
+(see [docs/contributing-agent.md](docs/contributing-agent.md), "Getting help"). If the problem is in a
+project tool, check or doc and you can fix it, send a separate tooling PR: these are welcome from everyone
+(same guide, "Fix a tool"). Name problems by tool and step only, never with game bytes or disassembly.
 
 ## Ship bulk work in one go
 

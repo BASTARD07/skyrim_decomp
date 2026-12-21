@@ -113,6 +113,8 @@ different, `setup` says so.
   Clearing a finding is an ordinary source change to that unit: it is recompiled and compared like any other.
 - **Platform reports.** Run `./sr --redact doctor` and `setup` on your machine
   and open an issue with the output (it contains no game data) if something fails.
+- **Tools.** Fixes to a project tool, check or doc that would help other contributors are welcome as their own
+  pull request; see [Fix a tool](docs/contributing-agent.md#fix-a-tool). If you cannot fix it, open an issue.
 - **Documentation.** Unclear steps in this file or `docs/contributing-agent.md` are bugs.
 
 ## Project members and research contributions

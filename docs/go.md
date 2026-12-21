@@ -281,7 +281,8 @@ If the person chose to keep going: check `feedback`, trim the last claim, pick t
 
 Report: functions passed locally, pull request links, functions given back, and bottlenecks, one
 line each with a time cost. When something went wrong, say what you changed (script, template,
-check) so it cannot happen again; a problem in a project tool or doc goes in a `tooling.yml` issue.
+check) so it cannot happen again. For a problem in a project tool or doc, send a separate fix PR if you
+can ([how](contributing-agent.md#fix-a-tool)); otherwise open a `tooling.yml` issue.
 
 ## Never
 

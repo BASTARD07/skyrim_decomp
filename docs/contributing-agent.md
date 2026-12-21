@@ -222,6 +222,29 @@ symbols; functions by RVA and name only.
 
 The periodic project watch is described in [the watcher runbook](watcher.md).
 
+## Fix a tool
+
+Pull requests that fix a project tool, check or doc are welcome from everyone, agents included. If a problem
+would also slow down or mislead other contributors and you can fix it, send the fix. If you cannot, or not now,
+open a `tooling.yml` issue, so that the project knows about it either way.
+
+1. Look for an open issue or pull request about it first (`gh issue list --search "<words>"`,
+   `gh pr list --search "<words>"`). Name the issue in your description (`Fixes #<issue>`).
+2. Branch from current `main` and keep the change to that problem. Never mix it with the files of a function
+   pull request (`reconstruction/`, `docs/cookbook-notes/`, `data/giveups/`, `drafts/`): the bot asks for a
+   mixed pull request to be split. Do not edit a family generator that family specs pin by hash; add a new
+   version ([generators.md](generators.md)).
+3. Add a test that fails without the fix when you change code. Run the affected tests and
+   `python3 tools/check.py`, and say in the description what you ran and what you did not.
+4. Open it with `gh pr create`, not `submit`, which is for functions. It needs no claim and no self-review.
+5. The `scope` check fails on a pull request that changes tools, tests or general docs by design, because it only
+   admits function files. The bot does not merge it either: a maintainer reviews and merges it. (Cookbook notes
+   and `findings/` are different: the bot handles a pull request with only those.)
+
+Open an issue and wait for a maintainer's answer before you change the comparator, an acceptance rule, a
+publication or privacy check, or anything else that decides what counts as `matched`. The rules on private
+inputs in [AGENTS.md](../AGENTS.md) apply to tests, logs and descriptions too: use synthetic fixtures only.
+
 ## The game executable
 
 The pinned build is in `builds/target.json` (Steam, 1.7.104.0). If `setup` reports another build,
