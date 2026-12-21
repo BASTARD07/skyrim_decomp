@@ -11,7 +11,7 @@
 // TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formID at 0x14 (RE/T/TESForm.h), the BSHandleRefObject base at 0x20 (RE/T/TESObjectREFR.h)
 // PlaceAtMe362ab0: GUESS(low); creates the new reference next to the given one and returns its handle
 // SetFormResult345810, a_formID: GUESS(low); stores the form ID into the command result
-// TESForm::unk08, TESForm::unk18, a_out, a_ref, a_form, a_count, a_distance, a_direction, a_scale, a_persist, form, count, distance, direction, persist, ref, PlacedRefPointer: GUESS(low)
+// TESForm::unk08, TESForm::unk18, a_out, a_ref, a_form, a_count, a_distance, a_direction, a_scale, a_persist, form, count, distance, direction, persist, ref, PlacedRefPointer, handle: GUESS(low)
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 

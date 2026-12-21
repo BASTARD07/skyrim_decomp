@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x33c150 ConditionFunctions::GetMovementDirection
 // Recipe: reconstruction/recipes/o2-fpfast.json
+// Recipe reason: the inline round-down and the angle comparisons match only under the fast floating-point recipe.
 // Adapted bodies: none
 #include "ConditionFunctions_33c150.h"
 
@@ -12,7 +13,7 @@ constexpr float kQuartersPerRadian = 0.636619747f;
 constexpr float kQuarterTurns = 4.0f;
 
 // Rounds down to a whole number: truncates, then steps down by one when truncating rounded up.
-static float FloorOf(float a_value)
+inline float FloorOf(float a_value)
 {
     float whole = static_cast<float>(static_cast<int>(a_value));
     return a_value - whole < 0.0f ? whole - 1.0f : whole;

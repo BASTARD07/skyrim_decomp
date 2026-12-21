@@ -40,7 +40,7 @@ bool GameFunctions::Lock(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scri
             }
             if (Script_tls_0x600) {
                 ConsoleLog* const log = g_31dfb70;
-                log->Function90f1b0(g_format183e318, a_thisObj->Function2f0b30(), level);
+                log->Function90f1b0(g_format183e318, a_thisObj->GetReferenceName(), level);
             }
             return true;
         }

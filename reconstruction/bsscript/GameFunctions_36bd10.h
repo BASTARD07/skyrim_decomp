@@ -10,7 +10,7 @@
 // TESForm, TESObjectREFR, TESQuest, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::formID, TESQuest::CreateRefHandleByAliasID, a_handle, a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formID at 0x14 (RE/T/TESForm.h), the BSHandleRefObject base at 0x20 (RE/T/TESObjectREFR.h); CrashLogger also names 0x3d8590 TESQuest::CreateRefHandleByAliasID
 // SetFormResult345810, a_formID: GUESS(low); stores the form ID into the command result
-// TESForm::unk08, TESForm::unk18, ok, aliasID, refFormID, quest, ref, AliasRefPointer: GUESS(low)
+// TESForm::unk08, TESForm::unk18, ok, aliasID, refFormID, quest, ref, AliasRefPointer, handle: GUESS(low)
 // g_format183ed78: GUESS(low); the message printed in console mode with the form ID
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // Script_tls_0x620: GUESS(low); the quest whose script is running, as the merged unit bsscript/Script.h declares it

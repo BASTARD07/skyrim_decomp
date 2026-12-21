@@ -5,8 +5,8 @@
 // Adapted bodies: none
 #include "ConsoleFunctions_376450.h"
 
-// Reads an action and has the calling reference perform it. Prints whether it ran (with the animation event it
-// chose) and returns 1 when it did, 0 otherwise.
+// Reads an action and has the calling reference perform it. Sets the result to 1 when it ran and 0 otherwise, and
+// prints which (with the animation event it chose). Returns false when the action cannot be read, else true.
 bool ConsoleFunctions::PerformAction(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                                      TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals,
                                      double& a_result, std::uint32_t& a_opcodeOffsetPtr)

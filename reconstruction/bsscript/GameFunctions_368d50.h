@@ -7,7 +7,7 @@
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // TESForm, TESObjectREFR, Actor, TESWorldSpace, NiPoint3, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// FormType, FormType::ActorCharacter, TESForm::formFlags, TESForm::formType, TESObjectREFR::data, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3::x, NiPoint3::y, NiPoint3::z, TESObjectREFR::GetWorldspace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formFlags at 0x10, formType at 0x1A, data at 0x40 with location at 0x14 (RE/T/TESForm.h, RE/T/TESObjectREFR.h)
+// FormType, FormType::ActorCharacter, TESForm::formFlags, TESForm::formType, TESObjectREFR::data, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formFlags at 0x10, formType at 0x1A, data at 0x40 with location at 0x14 (RE/T/TESForm.h, RE/T/TESObjectREFR.h)
 // Actor::IsInActiveCombat: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names the callee at 0x6c9870 so
 // TESForm::kDisabledBit: GUESS(low); the bit number of CommonLibSSE-NG's RecordFlags::kDisabled (RE/T/TESForm.h)
 // Actor::kFlyStateMask, Actor::kFlyStatePerching, Actor::kAllowFlyingMask: GUESS(low); the masks of CommonLibSSE-NG's ActorState1::flyState field, its kPerching value, and ActorState2::allowFlying (RE/A/ActorState.h); the words sit 8 bytes later in this build
@@ -15,11 +15,13 @@
 // Actor::Function67ef20, Actor::Function680f20: GUESS(low); called as in the merged unit skyrim_shared/actors/Actor_a02070.h, which does the same flight update
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value (docs/matching-cookbook.md, rule 16); the merged unit skyrim_shared/quest/TESQuestTarget_3e2be0.h declares the same helper
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check on the merged unit skyrim_shared/quest/TESQuestTarget_3e2be0.h; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESObjectREFR::AsActor, TESForm::unk08, TESForm::unk14, TESForm::unk1B, TESObjectREFR::unk20, Actor::unk60, a_flags, a_bit, a_destination, a_flagA, a_flagB, a_landing, a_valueA, a_valueB, allow, actor, worldspace, landing, flyState, kEnabled: GUESS(low)
+// TESObjectREFR::AsActor, TESForm::unk08, TESForm::unk14, TESForm::unk1B, TESObjectREFR::unk20, Actor::unk60, a_flags, a_bit, a_destination, a_flagA, a_flagB, a_landing, a_valueA, a_valueB, allow, actor, worldspace, landing, flyState: GUESS(low)
 // g_format183eea0, g_format183eec0: GUESS(low); the messages for flight allowed and flight disallowed
 // g_player3230778: GUESS(low); the player reference, named as in the merged unit bsscript/Actor_6abc00.h
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
+// TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged header skyrim_shared/refs/TESObjectREFR.h declares it
 #pragma once
 
 #include <cstddef>
@@ -82,7 +84,7 @@ public:
     // Returns this reference as an Actor when its form type says it is one, otherwise null.
     Actor* AsActor() { return formType == FormType::ActorCharacter ? reinterpret_cast<Actor*>(this) : nullptr; }
 
-    TESWorldSpace* GetWorldspace() const;  // compared callee: 0x2f3e00
+    TESWorldSpace* GetWorldSpace() const;  // compared callee: 0x2f3e00
 
     std::uint8_t unk20[0x20];  // 20
     OBJ_REFR     data;         // 40

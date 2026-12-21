@@ -15,9 +15,10 @@
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value (docs/matching-cookbook.md, rule 16); the merged unit skyrim_shared/quest/TESQuestTarget_3e2be0.h declares the same helper
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check on the merged unit skyrim_shared/quest/TESQuestTarget_3e2be0.h; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // g_format183f338, g_format183f358, g_format183f378, g_format183f398: GUESS(low); the messages for an actor that cannot dismount, for a reference that is not an actor, for a missing reference and for a failed dismount
-// TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, TESObjectREFR::unk90, ExtraDataList::storage, BSReadWriteLock::storage, BSReadLockGuard::lock, Actor::unkA0, a_flags, a_bit, a_extraType, rider, riding, list, dismounted: GUESS(low)
+// TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, TESObjectREFR::unk90, ExtraDataList::storage, BSReadWriteLock::storage, BSReadLockGuard::lock, Actor::unkA0, a_flags, a_bit, a_extraType, rider, riding, list, dismounted, guard: GUESS(low)
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 #pragma once
 
 #include <cstddef>

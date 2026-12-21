@@ -118,6 +118,8 @@ public:
         return count.size == 0 ? nullptr : (capacity < 0 ? inlineData : heapData);
     }
 
+    // Returns one past the last entry, or null when empty. The inline-storage flag (the top bit of capacity) is
+    // tested as a bit here, not as a sign as in begin: only that spelling reproduces the compared caller.
     TESFaction** end()
     {
         return count.size == 0 ? nullptr : ((static_cast<std::uint32_t>(capacity) >> 31) ? inlineData : heapData) + count.size;

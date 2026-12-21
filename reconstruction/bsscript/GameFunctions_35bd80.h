@@ -16,7 +16,7 @@
 // ExtraDataList::RemoveSavedAnimation: SIBLING(fo4-private@1b765c70, author-permission); as the merged unit skyrim_shared/extradata/ExtraDataList_164600.h declares it
 // ExtraDataList::RemoveLastFinishedSequence: GUESS(low); the name the merged unit skyrim_shared/extradata/BSExtraDataList.h gives this address
 // g_format183e5d8: GUESS(low); the format the parameter is printed with
-// TESForm::unk08, TESObjectREFR::unk20, TESObjectREFR::unk78, ExtraDataList::unk00, Slot01 to Slot09, a_flags, a_changedForm, defaultOpen, wasOpen, isOpen: GUESS(low)
+// TESForm::unk08, TESObjectREFR::unk20, TESObjectREFR::unk78, ExtraDataList::unk00, Slot01 to Slot09, a_flags, a_changedForm, defaultOpen, wasOpen, isOpen, flag: GUESS(low)
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once

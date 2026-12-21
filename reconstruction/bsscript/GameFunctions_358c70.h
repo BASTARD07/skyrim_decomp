@@ -11,12 +11,14 @@
 // TESObjectREFR::AddLock: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names the callee at 0x301160 so
 // TESObjectREFR::HasAction: GUESS(low); named after the merged unit skyrim_shared/refs/TESObjectREFRExtraPrefixLayout.cpp
 // TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged header skyrim_shared/refs/TESObjectREFR.h gives the callee at RVA 0x301090
-// TESObjectREFR::Function2df840, TESObjectREFR::Function2f0b30, Function191c00: GUESS(low); a refresh run after the lock change, the reference display name, and an update of the linked door
+// TESObjectREFR::Function2df840, Function191c00: GUESS(low); a refresh run after the lock change and an update of the linked door
+// TESObjectREFR::GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); declared as in the merged header skyrim_shared/refs/TESObjectREFR.h
 // TESForm::unk08, TESForm::Slot01, TESForm::Slot02, TESForm::Slot03, TESForm::Slot04, TESForm::Slot05, TESForm::Slot06, TESForm::Slot07, TESForm::Slot08, TESForm::Slot09, TESForm::Slot0A, TESForm::Slot0B, TESForm::Slot0C, TESForm::Slot0D, TESForm::Slot0E, TESForm::Slot0F, TESForm::Slot10, TESForm::Slot11, TESForm::Slot12, TESForm::Slot13, TESForm::Slot14, TESForm::Slot15, TESForm::Slot16, TESForm::Slot17, TESForm::Slot18, TESForm::Slot19, TESForm::Slot1A, TESForm::Slot1B, TESForm::Slot1C, TESForm::Slot1D, TESForm::Slot1E, TESForm::Slot1F, TESForm::Slot20, TESForm::Slot21, TESForm::Slot22, TESForm::Slot23: GUESS(low); vtable padding up to slot 0x24
-// a_action, a_door, a_flag, ObjectRefHandle::value, level, ownerLock, lock, data: GUESS(low)
+// a_action, a_door, a_flag, ObjectRefHandle::value, level, ownerLock, lock, data, log: GUESS(low)
 // g_format183e318: GUESS(low); the message printed in console mode after locking
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 #pragma once
 
 #include <cstddef>
@@ -100,7 +102,7 @@ public:
     REFR_LOCK*        AddLock();                          // compared callee: 0x301160
     void              Function2df840();                   // compared callee: 0x2df840
     DoorTeleportData* GetTeleportData();                  // compared callee: 0x301090
-    const char*       Function2f0b30();                   // compared callee: 0x2f0b30
+    const char*       GetReferenceName();                 // compared callee: 0x2f0b30
 };
 
 class BGSOpenCloseForm

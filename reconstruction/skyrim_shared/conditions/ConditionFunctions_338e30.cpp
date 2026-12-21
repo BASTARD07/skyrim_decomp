@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x338e30 ConditionFunctions::IsMoving
 // Recipe: reconstruction/recipes/o2-fpfast.json
+// Recipe reason: the angle wrapping and comparisons match only under the fast floating-point recipe.
 // Adapted bodies: none
 #include "ConditionFunctions_338e30.h"
 
@@ -13,7 +14,7 @@ constexpr float kQuarterPi = 0.785398185f;
 constexpr float kThreeQuarterPi = 2.3561945f;
 
 // Wraps an angle above the maximum or below the minimum back into the range.
-static float WrapAngle(float a_angle, float a_min, float a_max)
+inline float WrapAngle(float a_angle, float a_min, float a_max)
 {
     if (a_angle > a_max) {
         a_angle = fmodf(a_angle - a_min, a_max - a_min) + a_min;
@@ -30,6 +31,7 @@ bool ConditionFunctions::IsMoving(TESObjectREFR* a_thisObj, void*, void*, double
     a_result = 0.0;
     Actor* const actor = a_thisObj ? a_thisObj->AsActor() : nullptr;
     if (actor) {
+        // The movement state is reached from the calling reference itself; the checked cast only decides whether to go on.
         IMovementState* const movement = static_cast<Actor*>(a_thisObj);
         if (movement->DoGetMovementSpeed() > kMinMovingSpeed) {
             NiPoint3 angles = g_pointOrigin331c458;

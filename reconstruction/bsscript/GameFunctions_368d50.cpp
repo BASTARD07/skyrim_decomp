@@ -27,10 +27,9 @@ bool GameFunctions::SetAllowFlying(const SCRIPT_PARAMETER* a_paramInfo, ScriptDa
                 const std::uint32_t flyState = actor->actorState1 & Actor::kFlyStateMask;
                 if (flyState && flyState != Actor::kFlyStatePerching && !TestBit(actor->formFlags, TESForm::kDisabledBit) &&
                     !actor->IsInActiveCombat()) {
-                    TESWorldSpace* const worldspace = actor->GetWorldspace();
-                    if (worldspace && worldspace == g_player3230778->GetWorldspace()) {
-                        const bool  kEnabled = true;
-                        void* const landing = actor->Function67ef20(&g_player3230778->data.location, kEnabled, kEnabled);
+                    TESWorldSpace* const worldspace = actor->GetWorldSpace();
+                    if (worldspace && worldspace == g_player3230778->GetWorldSpace()) {
+                        void* const landing = actor->Function67ef20(&g_player3230778->data.location, true, true);
                         if (landing) {
                             actor->Function680f20(landing, 0, 0);
                         }

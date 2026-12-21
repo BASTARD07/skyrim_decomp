@@ -28,7 +28,7 @@ bool GameFunctions::Activate(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_
             }
             if (activator && !TestBit(activator->formFlags, TESForm::kDisabledBit)) {
                 if (immediate == 0) {
-                    const bool hadFlag = a_thisObj->Function2e7a20(1);
+                    const bool hadFlag = a_thisObj->HasAction(1);
                     if (!hadFlag) {
                         a_thisObj->Function2e7a40(1);
                     }

@@ -10,7 +10,7 @@
 // Script_tls_0x658: GUESS(low); a per-thread base object the actor's base is compared with, read as the victim
 // g_format1837f78, g_format1837f90: GUESS(low); the messages for a victim and for a non-victim
 // g_double1829418: GUESS(low); as the merged unit bsscript/Script_330e90.h names it; the tolerance the result is tested against
-// TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, TESObjectREFR::unk48, a_thisObj, a_param1, a_param2, a_result, actor, base, value: GUESS(low)
+// TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, TESObjectREFR::unk48, a_thisObj, a_param1, a_param2, a_result, actor, base, value, log: GUESS(low)
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 

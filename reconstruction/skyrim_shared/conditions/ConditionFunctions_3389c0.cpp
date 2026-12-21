@@ -6,8 +6,8 @@
 #include "ConditionFunctions_3389c0.h"
 
 // Sets the result to 1 when the player views in first person, otherwise 0. During VATS the camera counts as first
-// person when the first-person state is among the states the camera will return to; otherwise the player counts
-// as first person when its third-person body is not visible.
+// person only while the camera is in its VATS state and the first-person state is among the states it will return
+// to; outside VATS the player counts as first person when its third-person body is not visible.
 bool ConditionFunctions::IsPC1stPerson(TESObjectREFR*, void*, void*, double& a_result)
 {
     a_result = 0.0;

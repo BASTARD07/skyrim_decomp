@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x372740 ConsoleFunctions::SetTargetRefraction
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Recipe reason: the refraction clamp is a single minimum and maximum instruction pair, which this compiler emits only with fast floating point.
+// Recipe reason: the refraction clamp matches only under the fast floating-point recipe, as in the merged unit gamebryo/nimain/NiAVObject_1519b70.cpp.
 // Adapted bodies: none
 #include "ConsoleFunctions_372740.h"
 
