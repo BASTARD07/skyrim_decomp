@@ -9,7 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// Holds the compared function as a static member; the class has no members of its own.
+// Holds the compared function as a static member; the class has no data members of its own.
 class Owner1490290
 {
 public:

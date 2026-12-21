@@ -12,7 +12,7 @@
 #include "../../bscore/Unlockce3230.h"
 
 // The first member of the owner. Its constructor clears three of its words; its destructor is
-// called when a later member's construction does not finish, and is not reconstructed here.
+// declared only; it is not reconstructed here.
 class Head85bd20
 {
 public:

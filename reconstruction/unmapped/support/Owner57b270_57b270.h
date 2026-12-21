@@ -23,7 +23,7 @@ static_assert(sizeof(CodeTable57b270) == 0x7e4, "CodeTable57b270 size");
 class Owner57b270
 {
 public:
-    // Code lengths up to this one are decoded elsewhere.
+    // The first code length this function decodes; shorter codes are decoded elsewhere.
     static constexpr int kFirstSlowLength57b270 = 10;
     // Longest code length; reaching it means the code is invalid.
     static constexpr int kMaxLength57b270 = 16;

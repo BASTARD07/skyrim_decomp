@@ -19,7 +19,7 @@ class Counted10ad2b0
 public:
     // Slot 00: not reconstructed here.
     virtual void Unk_00();
-    // Slot 01: destroys the object once the last reference is gone; not reconstructed here.
+    // Slot 01: called once the last reference is gone (guess: it destroys the object); not reconstructed here.
     virtual void Slot01();
 
     std::int32_t refCount;  // 08

@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of 0xc60b00 (unmapped/support/Ownerc60b00_c60b00): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Ownerc60b70, Ownerc60b70::Functionc60b70, Slotc60b70, Slotc60b70::unk00, Slotc60b70::next, Slotc60b70::unk0C, entries, unk10, unk18, freeHead: GUESS(low) STANDIN; only what the code uses is declared
 // hkArray, hkArrayUtil, hkContainerHeapAllocator: from bshavok/hkArray.h, bshavok/hkArrayUtil.h and bshavok/hkContainerHeapAllocator.h, labelled there (included by the .cpp)
-// _data, _size, _capacityAndFlags, size: from bshavok/hkArray.h, labelled there
+// _data, _size, _capacityAndFlags: from bshavok/hkArray.h, labelled there
 // hkArrayUtil::_reserveMore: SYMBOLS(tesv-2013-map); from bshavok/hkArrayUtil.h (included by the .cpp), labelled there
 // getAllocator: from bshavok/hkContainerHeapAllocator.h (included by the .cpp), labelled there
 #pragma once

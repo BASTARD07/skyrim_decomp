@@ -25,7 +25,7 @@ private:
 NiPoint3 CalculateSupport(const Leaf56b0d0& a_shape, const NiPoint3& a_direction);
 }  // namespace CombatMathUtilities
 
-// Empty: the compared function is a template instantiation, so the unit has no class of its own.
+// Empty: the compared function is a template instantiation, so the class the unit is named after stays empty.
 class Owner56b0d0
 {
 };

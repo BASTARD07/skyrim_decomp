@@ -8,7 +8,7 @@
 
 #include "../../skyrim/ai/SweptShape_56b580.h"
 
-// Empty: the compared function is a template instantiation, so the unit has no class of its own.
+// Empty: the compared function is a template instantiation, so the class the unit is named after stays empty.
 class Owner56ab80
 {
 };
