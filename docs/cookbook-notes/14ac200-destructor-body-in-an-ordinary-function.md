@@ -18,13 +18,13 @@ ordinary function that runs the owner's destructor in place, and the compiler co
 as a second copy of the destructor, it has the right code but the wrong unwind information. 0x14aca40 is its twin: the
 same code as 0x14ac6d0, the twin of 0x14ab970.
 
-This is also the family note for the 174 functions of this pull request, in 165 units. They fall into 36 groups of equal
-code, 24 of them with four members. One member of each group was written by hand, or drafted and then checked against the
+This is also the family note for the 161 functions of this pull request, in 152 units. They fall into 33 groups of equal
+code, 20 of them with four members. One member of each group was written by hand, or drafted and then checked against the
 rules. The other members are copies of it with their own class names, and with their own tables, called functions, members
 or sizes where those differ. Each unit's origin line says which of these were replaced. Some of the families:
 
-- Functions that hand an argument on by value: the caller makes the copy and the function called destroys it. The shared
-  pointer of 0x131e770 is passed on this way, so its copy constructor is called there.
+- Functions that hand an argument on by value: the caller makes the copy and the function called destroys it. The value that
+  0x1254db0 is given has its own copy constructor, which the caller runs.
 - Destructors whose members clean up after themselves, where the body is empty, and the deleting forms beside them.
 - Eight constructors of the function objects that make Scaleform script objects. Each adds its class's static functions
   from a table that ends with a null name.
