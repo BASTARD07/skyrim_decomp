@@ -6,7 +6,7 @@
 // a_value: GUESS(low) STANDIN; placeholder names
 // _capacityAndFlags, _data, _size, hkArray: from bshavok/hkArray.h, labelled there
 // getAllocator, hkContainerHeapAllocator: from bshavok/hkContainerHeapAllocator.h (included by the .cpp), labelled there
-// hkArrayUtil, hkArrayUtil::_reserveMore: from bshavok/hkArrayUtil.h (included by the .cpp), labelled there
+// hkArrayUtil, hkArrayUtil::_reserveMore: SYMBOLS(tesv-2013-map); from bshavok/hkArrayUtil.h (included by the .cpp), labelled there
 #pragma once
 
 #include <cstdint>

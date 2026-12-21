@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; names from the included leaves/ScopedEffectFactory.h, whose own labels cite CrashLogger PDB function boundaries and names).
+// Source exposure: mixed (the pinned image listing; names from the included leaves/ScopedEffectFactory.h, whose own labels cite CrashLogger PDB function boundaries and names; names from leaves/ScopedCtx_147420.h, which ScopedEffectFactory.h includes, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner5c51c0, Owner5c51c0::Function5c51c0, Derived_5c51c0, unk90, unk94, a, b, c: GUESS(low) STANDIN; the classes are not identified, only what the function uses is declared
 // ctx: GUESS(low) STANDIN; placeholder names
 // Base_5baa30_90, ScopedEffectFactory: from leaves/ScopedEffectFactory.h, labelled there
-// ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
+// ScopedCtx_147420: from leaves/ScopedCtx_147420.h (through leaves/ScopedEffectFactory.h), labelled there
 #pragma once
 
 #include <cstdint>

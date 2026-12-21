@@ -1,9 +1,8 @@
-// Source exposure: mixed (GMemoryHeap comes from the included header, which draws on community source; the rest from the pinned image listing).
+// Source exposure: mixed (GMemoryHeap comes from the included header, which draws on community source; the rest from the pinned image listing; names from the included bscore/MemoryContextImpl_d7d810.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Ownerd1c9c0, Ownerd1c9c0::Cleard1c9c0, Ownerd1c9c0::table, Tabled1c9c0, Tabled1c9c0::unk00, ::mask, ::entries, Entryd1c9c0, Entryd1c9c0::key, ::value, Valued1c9c0, Valued1c9c0::unk00: GUESS(low); only what the code uses is declared
-// Free: GUESS(low) STANDIN; placeholder names
-// g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h, labelled there
+// GMemoryHeap::Free, g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h, labelled there
 #pragma once
 
 #include <cstdint>

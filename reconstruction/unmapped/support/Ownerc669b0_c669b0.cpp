@@ -6,7 +6,9 @@
 // CI hash: 0xc669b0 ?Functionc669b0@Ownerc669b0@@QEBA_JAEBUKeyc669b0@@@Z
 #include "Ownerc669b0_c669b0.h"
 
-// Hashes the first word, then probes forward until the key or an empty slot is found.
+// Hashes the first word, then probes forward until the key or an empty slot is found; returns the slot of the key,
+// or mask + 1 when it is missing.
+// NOTE: original skips the probe when the mask is 0, so a one-slot table reports every key as missing.
 std::int64_t Ownerc669b0::Functionc669b0(const Keyc669b0& a_key) const
 {
     if (mask > 0) {

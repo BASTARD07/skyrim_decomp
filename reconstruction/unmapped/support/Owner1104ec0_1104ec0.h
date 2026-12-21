@@ -4,7 +4,7 @@
 // Owner1104ec0, Owner1104ec0::Function1104ec0, Owner1104ec0::items, a_item, unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low) STANDIN; the owner class is not identified, only its pointer array at 0x30
 // _capacityAndFlags, _data, _size, hkArray: from bshavok/hkArray.h, labelled there
 // getAllocator, hkContainerHeapAllocator: from bshavok/hkContainerHeapAllocator.h (included by the .cpp), labelled there
-// hkArrayUtil, hkArrayUtil::_reserveMore: from bshavok/hkArrayUtil.h (included by the .cpp), labelled there
+// hkArrayUtil, hkArrayUtil::_reserveMore: SYMBOLS(tesv-2013-map); from bshavok/hkArrayUtil.h (included by the .cpp), labelled there
 #pragma once
 
 #include <cstdint>

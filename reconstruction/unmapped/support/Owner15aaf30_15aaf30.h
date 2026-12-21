@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of 0x15aae94 (unmapped/support/Owner15aae94_15aae94): source copied, names replaced by placeholders.
 // Owner15aaf30, CountFormattedLocale: GUESS(low) STANDIN; only what the code uses is declared
 // a_argList, a_buffer, a_bufferCount, a_format, a_locale, a_options: GUESS(low) STANDIN; placeholder names
-// kStandardSnprintfBehavior: GUESS(low); named after the C runtime option it stands for
+// kStandardSnprintfBehavior: GUESS(low); named after _CRT_INTERNAL_PRINTF_STANDARD_SNPRINTF_BEHAVIOR, which the toolchain's corecrt_stdio_config.h defines as 2
 #pragma once
 
 #include <cstdarg>

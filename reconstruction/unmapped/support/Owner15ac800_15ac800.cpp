@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "Owner15ac800_15ac800.h"
 
-// The C runtime's _CRT_INTERNAL_PRINTF_STANDARD_SNPRINTF_BEHAVIOR option.
+// The C runtime's _CRT_INTERNAL_PRINTF_STANDARD_SNPRINTF_BEHAVIOR option, 2 in the toolchain's corecrt_stdio_config.h.
 constexpr unsigned long long kStandardSnprintfBehavior = 2;
 
 // Returns the length of the formatted text, or -1 when formatting fails.

@@ -7,5 +7,5 @@
 #include "Owner58fdc0_58fdc0.h"
 
 // Instantiates the standard map's clear, which empties the map.
-// noexcept: as the standard <xtree> declares clear, which an explicit instantiation repeats.
+// noexcept: <xtree> declares clear noexcept; an explicit instantiation must repeat it, or the compiler reports C2382.
 template void std::_Tree<std::_Tmap_traits<std::string, P8, std::less<std::string>, std::allocator<std::pair<const std::string, P8>>, false>>::clear() noexcept;

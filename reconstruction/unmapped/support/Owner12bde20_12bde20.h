@@ -14,7 +14,7 @@
 struct State12bde20
 {
     std::uint8_t unk00[10];  // 00
-    bool         enabled;      // 0A
+    std::uint8_t enabled;      // 0A
 };
 
 // One registration; only its id is declared.

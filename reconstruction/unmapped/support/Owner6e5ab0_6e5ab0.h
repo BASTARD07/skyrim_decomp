@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; AutoMemContext.h on main, which draws on a CC0 sibling source).
+// Source exposure: mixed (the pinned image listing; names from the included bscore/AutoMemContext.h, whose own labels cite the FO4 PDB and a CC0 sibling source).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner6e5ab0, Owner6e5ab0::Function6e5ab0, Target6e5ab0, Target6e5ab0::Callee4c9e50, g_target6e5ab0: GUESS(low)
 // context: GUESS(low) STANDIN; placeholder names
-// AutoMemContext: from bscore/AutoMemContext.h (included by the .cpp), labelled there
+// AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h (included by the .cpp), labelled there
 #pragma once
 
 #include <cstdint>

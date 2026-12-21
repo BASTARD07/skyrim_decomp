@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing; names from the included MemoryManager.h, BhkWorldObject_1047aa0.h and AutoMemContext.h, whose own labels cite community declarations and a sibling project).
+// Source exposure: mixed (the pinned image listing; names from the included bscore/MemoryManager.h and bshavok/BhkWorldObject_1047aa0.h, whose own labels cite community declarations; names from the included bscore/AutoMemContext.h, whose own labels cite the FO4 PDB and a CC0 sibling source).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner1087860, Owner1087860::Function1087860, Phantom1087860, ShapePhantom1087860, SimplePhantom1087860, sInstanceCount: GUESS(low) STANDIN; three classes below the world object, each counting its instances; only what the code uses is declared
 // a_size, context, flag: GUESS(low) STANDIN; placeholder names
 // BhkWorldObject: from bshavok/BhkWorldObject_1047aa0.h, labelled there
-// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h (included by the .cpp), labelled there
+// Allocate, MemoryManager: from bscore/MemoryManager.h, labelled there
+// Instance: SYMBOLS(fo4-pdb); from bscore/MemoryManager.h, labelled there
+// AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h (included by the .cpp), labelled there
 #pragma once
 
 #include <cstddef>

@@ -1,10 +1,10 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; AutoMemContext.h, which draws on a sibling project and the FO4 PDB names).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; names from the included bscore/AutoMemContext.h, whose own labels cite the FO4 PDB and a CC0 sibling source).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // UIMessageQueue9354b0, UIMessageQueue9354b0::CreateUIMessageData, UIMessageQueue9354b0::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24); names only, as UIMessageQueue::CreateUIMessageData and UIMessageQueue::AddMessage
 // Owner9354b0, Owner9354b0::Function9354b0, InterfaceStrings9354b0, InterfaceStrings9354b0::unk00, InterfaceStrings9354b0::dataName, InterfaceStrings9354b0::unk18, InterfaceStrings9354b0::menuName, UIMessageData9354b0, UIMessageData9354b0::unk00, UIMessageData9354b0::value, g_uiMessageQueue9354b0, g_interfaceStrings9354b0: GUESS(low) STANDIN; only what the code uses is declared
 // a_data, a_menuName, a_name, a_type, context: GUESS(low) STANDIN; placeholder names
-// AutoMemContext: from bscore/AutoMemContext.h (included by the .cpp), labelled there
+// AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h (included by the .cpp), labelled there
 #pragma once
 
 #include <cstdint>

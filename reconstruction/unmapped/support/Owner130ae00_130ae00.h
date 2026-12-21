@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names from the included bscore/BSThread_ce3fe0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner130ae00, SharedState130ae00, SharedLock130ae00, Unk_00, Unk_01, Clear, unk00, unk08, lock, shared, cleared: GUESS(low) STANDIN; only what the code uses is declared
@@ -19,9 +19,9 @@ void LeaveShared12ed4a0(CriticalSection* a_lock);
 // The object whose lock is taken: only its lock is declared.
 struct SharedState130ae00
 {
-    std::uint64_t unk00;
-    std::uint64_t unk08;
-    CriticalSection lock;
+    std::uint64_t unk00;    // 00
+    std::uint64_t unk08;    // 08
+    CriticalSection lock;   // 10
 };
 static_assert(offsetof(SharedState130ae00, lock) == 0x10, "lock offset");
 
@@ -59,8 +59,8 @@ public:
     // Compared: resets a member while holding the lock of the shared object.
     virtual void Clear();  // 0x130ae00
 
-    std::uint64_t unk08;
-    std::uint64_t cleared;
-    SharedState130ae00* shared;
+    std::uint64_t unk08;            // 08
+    std::uint64_t cleared;          // 10
+    SharedState130ae00* shared;  // 18
 };
 static_assert(offsetof(Owner130ae00, shared) == 0x18, "shared offset");

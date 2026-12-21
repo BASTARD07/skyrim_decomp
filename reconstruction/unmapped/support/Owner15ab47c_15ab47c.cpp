@@ -7,10 +7,11 @@
 // Adapted bodies: none.
 #include "Owner15ab47c_15ab47c.h"
 
-// The C runtime's _CRT_INTERNAL_PRINTF_STANDARD_SNPRINTF_BEHAVIOR option.
+// The C runtime's _CRT_INTERNAL_PRINTF_STANDARD_SNPRINTF_BEHAVIOR option, 2 in the toolchain's corecrt_stdio_config.h.
 constexpr unsigned long long kStandardSnprintfBehavior = 2;
 
-// Length of the formatted text for an argument list, or -1 when formatting fails.
+// Length of the formatted text for an argument list, or -1 when formatting fails; the list form that the
+// variadic function below hands its arguments to.
 static inline int CountFormattedList(const wchar_t* a_format, void* a_locale, std::va_list a_argList)
 {
     const int result = __stdio_common_vswprintf(*__local_stdio_printf_options() | kStandardSnprintfBehavior, nullptr, 0, a_format, a_locale, a_argList);

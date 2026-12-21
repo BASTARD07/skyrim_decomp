@@ -3,7 +3,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner15ab47c, CountFormatted: GUESS(low) STANDIN; only what the code uses is declared
 // CountFormattedList, a_argList, a_buffer, a_bufferCount, a_format, a_locale, a_options: GUESS(low) STANDIN; placeholder names
-// kStandardSnprintfBehavior: GUESS(low); named after the C runtime option it stands for
+// kStandardSnprintfBehavior: GUESS(low); named after _CRT_INTERNAL_PRINTF_STANDARD_SNPRINTF_BEHAVIOR, which the toolchain's corecrt_stdio_config.h defines as 2
 #pragma once
 
 #include <cstdarg>

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names from the included unmapped/support/Objce3eb0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x4e59e0 (unmapped/support/Owner4e59e0_4e59e0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner4e92b0, Page4e92b0, kElementSize4e92b0, kPageSize4e92b0, bytes, next, head, self, first, spare, unk20, cursor, count: GUESS(low) STANDIN; only what the function uses is declared; the owner is a pool that hands out fixed size elements from linked pages
@@ -35,3 +35,5 @@ public:
     std::uint8_t* cursor;    // 28
     std::uint32_t count;     // 30
 };
+static_assert(offsetof(Owner4e92b0, head) == 0x00, "the base Objce3eb0 takes no bytes");
+static_assert(offsetof(Owner4e92b0, count) == 0x30, "count offset");

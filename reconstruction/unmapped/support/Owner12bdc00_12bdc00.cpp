@@ -10,7 +10,7 @@
 std::size_t Owner12bdc00::Function12bdc00(std::function<void()> a_callback)
 {
     std::size_t id = static_cast<std::size_t>(-1);
-    if (state && state->enabled) {
+    if (state && state->enabled != 0) {
         std::shared_ptr<Item12bdc00> item = Function12c0450(a_callback);
         id = item->id;
     }

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names from the included bscore/BSThread_ce3fe0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x130ae00 (unmapped/support/Owner130ae00_130ae00): source copied, names replaced by placeholders, and the values that differ set to this function's; parts it does not use are left out.
 // Owner146b0e0, SharedState146b0e0, SharedLock146b0e0, Unk_00, Unk_01, Clear, unk00, unk08, lock, shared, cleared: GUESS(low) STANDIN; only what the code uses is declared
@@ -19,9 +19,9 @@ void LeaveShared12ed4a0(CriticalSection* a_lock);
 // The object whose lock is taken: only its lock is declared.
 struct SharedState146b0e0
 {
-    std::uint64_t unk00;
-    std::uint64_t unk08;
-    CriticalSection lock;
+    std::uint64_t unk00;    // 00
+    std::uint64_t unk08;    // 08
+    CriticalSection lock;   // 10
 };
 static_assert(offsetof(SharedState146b0e0, lock) == 0x10, "lock offset");
 
