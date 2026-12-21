@@ -834,11 +834,10 @@ def render_unit(unit, drafted_by=None, repo=None):
 
     gpl = any(is_gpl(label) for label in labels)
     label_lines = [f'// {", ".join(names)}: {label}' for label, names in labels.items() if names]
-    from declaration_kit import GPL_NOTICE
-    from lint_reconstruction import SPDX_CC0, SPDX_MIT
+    from lint_reconstruction import SPDX_CC0, SPDX_GPL_PO3, SPDX_MIT
     notices = list(unit.get('notices', []))
     for text, needed in ((SPDX_MIT, p['inline_base'] or any('CommonLibSSE' in label for label in labels)),
-                         (GPL_NOTICE, gpl)):
+                         (SPDX_GPL_PO3, gpl)):
         notice_text = '\n'.join('// ' + line if line else '//' for line in text.splitlines())
         if needed and not any(notice_text in n for n in notices):
             notices.append(notice_text)

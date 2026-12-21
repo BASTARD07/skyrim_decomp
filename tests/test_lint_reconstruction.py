@@ -537,3 +537,114 @@ class CompactHeaderTests(LintTests):
         many = ''.join(f'// 0x{0x2000 + i:x} Widget::F{i}\n' for i in range(30))
         labels = ''.join(f'// N{i}: GUESS(low)\n' for i in range(30))
         self.assertEqual(self.compact(HEADER.replace('#pragma once', labels + '#pragma once'), SOURCE + many), [])
+
+    def test_sibling_pin_rejects_short_prefix(self):
+        # Legacy mode keeps existing 7-char merged citations valid; strict mode rejects them.
+        self.assertEqual(lint.sibling_problems('a.h:1', 'momusdigital/fnv_decomp', '2b07cb3', 'CC0-1.0'), [])
+        self.assertTrue(lint.sibling_problems('a.h:1', 'momusdigital/fnv_decomp', '2b07cb3', 'CC0-1.0',
+                                              strict_pins=True))
+        self.assertEqual(lint.sibling_problems('a.h:1', 'momusdigital/fnv_decomp', '2b07cb3e', 'CC0-1.0',
+                                               strict_pins=True), [])
+
+    def test_compact_checks_source_exposure_against_labels(self):
+        sib = '// Foo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)\n'
+        probs = self.compact(header=HEADER.replace('#pragma once', sib + '#pragma once'))
+        self.assertTrue(any('Source exposure omits the sibling' in p for p in probs))
+        sym = '// Bar: SYMBOLS(tesv-2013-map)\n'
+        probs2 = self.compact(header=HEADER.replace('#pragma once', sym + '#pragma once'))
+        self.assertTrue(any('Source exposure omits the symbol' in p for p in probs2))
+        # `mixed` alone says several sources were seen, not which: it does not acknowledge either label.
+        bare = self.compact(header=HEADER.replace('binary-analysis', 'mixed (community headers; the pinned image listing)')
+                            .replace('#pragma once', sib + sym + '#pragma once'))
+        self.assertTrue(any('Source exposure omits the sibling' in p for p in bare))
+        self.assertTrue(any('Source exposure omits the symbol' in p for p in bare))
+        ok = self.compact(header=HEADER.replace('binary-analysis', 'mixed (FNV sibling; sibling symbol map)')
+                          .replace('#pragma once', sib + sym + '#pragma once'))
+        self.assertFalse(any('Source exposure omits' in p for p in ok))
+        # Word-boundary check: "bitmap" must not satisfy "map" for SYMBOLS(...).
+        probs3 = self.compact(header=HEADER.replace('binary-analysis', 'binary-analysis bitmap').replace(
+            '#pragma once', sym + '#pragma once'))
+        self.assertTrue(any('Source exposure omits the symbol' in p for p in probs3))
+
+    def test_compact_requires_spdx_for_gpl_community_label(self):
+        gpl = '// Widget, Get, value: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)\n'
+        probs = self.compact(header=HEADER.replace('// Widget, Get, value: GUESS(low)\n', gpl))
+        self.assertTrue(any('SPDX-License-Identifier: GPL-3.0' in p for p in probs))
+        # An MIT SPDX line must NOT satisfy a GPL-3.0 label.
+        mit_only = self.compact(header=HEADER.replace('// Widget, Get, value: GUESS(low)\n',
+                                                      f'// {lint.SPDX_MIT}\n' + gpl))
+        self.assertTrue(any('SPDX-License-Identifier: GPL-3.0' in p for p in mit_only))
+        ok = self.compact(header=HEADER.replace('// Widget, Get, value: GUESS(low)\n',
+                                                '// SPDX-License-Identifier: GPL-3.0-only\n' + gpl))
+        self.assertFalse(any('SPDX-License-Identifier: GPL-3.0' in p for p in ok))
+
+    def test_gpl_spdx_line_must_name_the_labels_own_licence(self):
+        gpl = '// W: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)\n'
+
+        def check(label, spdx=''):
+            header = label + (f'// SPDX-License-Identifier: {spdx}\n' if spdx else '')
+            return lint.gpl_spdx_problems('a.h', header, header)
+        # Another GPL-family id is not the label's licence.
+        self.assertTrue(check(gpl, 'LGPL-2.1-only'))
+        self.assertTrue(check(gpl, 'GPL-2.0-only'))
+        self.assertEqual(check(gpl, 'GPL-3.0-or-later'), [])
+        self.assertEqual(check(gpl, 'MIT AND GPL-3.0-only'), [])
+        # An LGPL label asks for LGPL, not GPL-3.0; a GPL id does not satisfy it.
+        lgpl = '// W: COMMUNITY(owner/lib@1234567, LGPL-2.1)\n'
+        self.assertIn('LGPL-2.1-only', check(lgpl)[0])
+        self.assertTrue(check(lgpl, 'GPL-3.0-only'))
+        self.assertEqual(check(lgpl, 'LGPL-2.1-or-later'), [])
+        # A label without a version takes any GPL-<version> id, but not LGPL.
+        bare = '// W: COMMUNITY(owner/lib@1234567, GPL)\n'
+        self.assertEqual(check(bare, 'GPL-3.0-only'), [])
+        self.assertTrue(check(bare, 'LGPL-3.0-only'))
+        # MIT labels need no GPL line.
+        self.assertEqual(check('// W: COMMUNITY(owner/lib@1234567, MIT)\n'), [])
+        # A GPL-family word without an SPDX version (GPLv3) is still a GPL label, as GPL_LABEL reads it.
+        self.assertIn('GPL-3.0-only', check('// W: COMMUNITY(owner/lib@1234567, GPLv3)\n', 'MIT')[0])
+        self.assertEqual(check('// W: COMMUNITY(owner/lib@1234567, GPLv3)\n', 'GPL-3.0-only'), [])
+        # An SPDX line in a block comment counts.
+        block = '/* SPDX-License-Identifier: GPL-3.0-only */\n' + gpl
+        self.assertEqual(lint.gpl_spdx_problems('a.h', block, lint.leading_comment(block)), [])
+
+    def test_source_exposure_reads_word_forms_wrapped_lines_and_real_labels(self):
+        sib = '// Foo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)\n'
+        sym = '// Bar: SYMBOLS(fo4-pdb)\n'
+
+        def check(exposure, labels):
+            text = f'// Source exposure: {exposure}\n{labels}int x;\n'
+            return lint.source_exposure_problems('a.h', text, lint.leading_comment(text))
+        for named in ('mixed (siblings; listing)', 'mixed (momusdigital/fnv_decomp@2b07cb3e; listing)',
+                      'mixed (f3_decomp; listing)', 'mixed (FO4-private; listing)'):
+            self.assertEqual(check(named, sib), [], named)
+        for named in ('mixed (FO4 PDBs; listing)', 'mixed (2013 linker maps; listing)', 'mixed (fo4-pdb names)'):
+            self.assertEqual(check(named, sym), [], named)
+        # Letters bound the words: 0xf3 is not f3, and bitmap is not map.
+        self.assertTrue(check('mixed (listing at 0xf3)', sib))
+        self.assertTrue(check('mixed (a bitmap)', sym))
+        # The CrashLogger PDB is not a SYMBOLS file, and a sibling build's symbol file is not the sibling's source.
+        self.assertTrue(check('mixed (CrashLogger PDB names; listing)', sym))
+        self.assertEqual(check('mixed (CrashLogger PDB names; FO4 PDB names)', sym), [])
+        self.assertEqual(check('mixed (CrashLogger and FO4 PDB names)', sym), [])
+        for symbols_only in ('mixed (FO4 PDB names)', 'mixed (sibling symbol map)', 'mixed (FNV x360 PDBs; listing)',
+                             'mixed (sibling-build symbol files)'):
+            self.assertTrue(check(symbols_only, sib), symbols_only)
+            self.assertEqual(check(symbols_only, sym), [], symbols_only)
+        self.assertEqual(check('mixed (FNV sibling body; FO4 PDB names)', sib + sym), [])
+        # An empty statement does not borrow the next comment line.
+        self.assertTrue(check('\n// Code origin: adapted from the FNV sibling', sib))
+        # A statement whose parenthesis is open at the end of its line continues on the next comment line.
+        self.assertEqual(check('mixed (the pinned listing;\n//   FNV sibling body)', sib), [])
+        self.assertTrue(check('mixed (the pinned listing).\n// FNV sibling body notes', sib))
+        # Prose that mentions a label is not a label.
+        self.assertEqual(check('binary-analysis', '// No SIBLING(...) label is needed here; no SYMBOLS( either.\n'), [])
+        text = '// Source exposure: binary-analysis\nint x; // unlike the SIBLING( version\n'
+        self.assertEqual(lint.source_exposure_problems('a.h', text, lint.leading_comment(text)), [])
+
+    def test_edited_header_problems_reports_only_what_strict_pins_add(self):
+        short = '// Source exposure: mixed (FNV sibling)\n// Foo: SIBLING(momusdigital/fnv_decomp@2b07cb3, CC0-1.0)\nint x;\n'
+        problems = lint.edited_header_problems('a.h', short, lint.leading_comment(short))
+        self.assertEqual(len(problems), 1)
+        self.assertIn('2b07cb3', problems[0])
+        full = short.replace('@2b07cb3,', '@2b07cb3e,')
+        self.assertEqual(lint.edited_header_problems('a.h', full, lint.leading_comment(full)), [])

@@ -6,8 +6,11 @@
 A unit file whose leading comment is the same at head as at base is skipped, so a PR that does not
 touch a header is never held to the rule, however old that header is. Every other .h/.cpp under
 reconstruction/ must pass `lint_reconstruction.header_budget_problems`: no licence text, the one
-SPDX line for CommonLibSSE-NG declarations, and a short header. Paths come from the PR, so only
-names made of safe characters are printed.
+SPDX line for CommonLibSSE-NG declarations, and a short header. It must also pass
+`lint_reconstruction.edited_header_problems`: its `Source exposure:` statement names the sibling or
+symbol file its labels cite, a GPL-family COMMUNITY label has an SPDX line for its licence, and a
+SIBLING pin is written in full. Paths come from the PR, so only names made of safe characters are
+printed.
 """
 import argparse
 from pathlib import Path
@@ -16,7 +19,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lint_reconstruction import header_budget_problems, leading_comment  # noqa: E402
+from lint_reconstruction import edited_header_problems, header_budget_problems, leading_comment  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SAFE = re.compile(r'reconstruction/[A-Za-z0-9_./+-]+')
@@ -46,7 +49,7 @@ def file_problems(name, new, old):
     if header == old_header:
         return []
     shown = name if SAFE.fullmatch(name) else 'reconstruction/<unprintable path>'
-    return header_budget_problems(shown, header, old_header)
+    return header_budget_problems(shown, header, old_header) + edited_header_problems(shown, new, header)
 
 
 def check(root, base, head):

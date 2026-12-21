@@ -15,7 +15,9 @@ as it is and reported:
 - its tu-sha256-v2 text (digest_v2.strip_comments) is identical before and after, so no digest,
   record or review of the v2 kind changes;
 - the file lints with no finding it did not already have, and passes the review-readiness checks
-  (tools/lint_review_readiness.py) the same way.
+  (tools/lint_review_readiness.py) the same way;
+- its new header meets lint_reconstruction.edited_header_problems, which tools/header_check.py holds
+  every changed header to (otherwise it is skipped as `edited-header-rules`).
 Comments that carry provenance are kept by the same predicate the digest uses
 (digest_v2.is_provenance), so what the label checker and the reviewers read is untouched.
 Without --apply nothing is written.
@@ -249,6 +251,11 @@ def process(root, rel, names, canon, apply):
         same = False
     if not same:
         return 'skipped', 'digest-text-differs'
+    # tools/header_check.py (the CI `scope` job) holds every changed header to these rules, so a
+    # rewrite that would be refused there is left for an author who can fix the provenance lines.
+    header = lint.leading_comment(new)
+    if header != lint.leading_comment(old) and lint.edited_header_problems(rel, new, header):
+        return 'skipped', 'edited-header-rules'
     before = problems_of(root, rel, old)
     path.write_text(new, encoding='utf-8')
     try:

@@ -1,4 +1,4 @@
-"""tools/header_check.py holds only the headers a pull request adds or changes to the compact-header rule."""
+"""tools/header_check.py holds only the headers a pull request adds or changes to the header rules."""
 import subprocess
 import sys
 import tempfile
@@ -75,6 +75,31 @@ class HeaderCheckTests(unittest.TestCase):
         problems = self.head()
         self.assertEqual(sorted(p.split(':')[0].rsplit('/', 1)[1] for p in problems),
                          ['NoRva.h', 'Prose.h', 'Trailing.h'])
+
+    def test_changed_header_is_held_to_the_provenance_rules(self):
+        sib = '// Widget: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)\n'
+        self.write('reconstruction/a/Sib.h', NEW.replace('// Widget: GUESS(low)\n', sib))
+        self.write('reconstruction/a/Named.h', NEW.replace('binary-analysis', 'mixed (FNV sibling)')
+                   .replace('// Widget: GUESS(low)\n', sib))
+        self.write('reconstruction/a/Short.h', NEW.replace('binary-analysis', 'mixed (FNV sibling)')
+                   .replace('// Widget: GUESS(low)\n', sib.replace('2b07cb3e', '2b07cb3')))
+        self.write('reconstruction/a/Gpl.h', NEW.replace(
+            '// Widget: GUESS(low)\n', '// Widget: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)\n'))
+        problems = self.head()
+        by_file = sorted(p.split(':')[0].rsplit('/', 1)[1] for p in problems)
+        self.assertEqual(by_file, ['Gpl.h', 'Short.h', 'Sib.h'])
+        self.assertTrue(any('Sib.h' in p and 'Source exposure omits the sibling' in p for p in problems))
+        self.assertTrue(any('Gpl.h' in p and 'SPDX-License-Identifier: GPL-3.0' in p for p in problems))
+        self.assertTrue(any('Short.h' in p and 'pin in full as 2b07cb3e, not 2b07cb3' in p for p in problems))
+
+    def test_unchanged_header_is_not_held_to_the_provenance_rules(self):
+        sib = NEW.replace('// Widget: GUESS(low)\n', '// Widget: SIBLING(momusdigital/fnv_decomp@2b07cb3, CC0-1.0)\n')
+        self.write('reconstruction/a/Old.h', sib)
+        run(self.root, 'add', '.')
+        run(self.root, 'commit', '-q', '-m', 'merged unit')
+        self.base = run(self.root, 'rev-parse', 'HEAD')
+        self.write('reconstruction/a/Old.h', sib + 'int y;\n')
+        self.assertEqual(self.head(), [])
 
     def test_unprintable_path_is_not_echoed(self):
         self.write('reconstruction/a/we ird;$(x).h', OLD)

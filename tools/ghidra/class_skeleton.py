@@ -22,6 +22,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from lint_reconstruction import SPDX_GPL_PO3  # noqa: E402
 
 
 def labels_for(cfg):
@@ -193,6 +195,7 @@ def render(classes, name, cfg=None, build_id='sse-steam-1-7-104'):
             '// Signatures are placeholders (void, no parameters) until the Drafter restores them from the',
             '// listing or the quoted community declaration; slot order and count come from the image.']
     if gpl:
+        head.append('// ' + SPDX_GPL_PO3)
         head.append('// Licence: this file carries declarations derived from powerof3/CommonLibSSE and is '
                     'GPL-3.0 (docs/authorizations.md).')
     if 'meh321' in sources:

@@ -129,6 +129,21 @@ class WrapTests(unittest.TestCase):
         self.assertEqual(self.rewrite(once)[0], once)
 
 
+class EditedHeaderTests(unittest.TestCase):
+    def test_a_rewrite_the_scope_check_would_refuse_is_skipped(self):
+        import tempfile
+        sib = OLD.replace(f'// Widget, Get: {NG}\n', f'// Widget, Get: {NG}\n'
+                          '// Widget: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / 'reconstruction/a/Widget.cpp'
+            path.parent.mkdir(parents=True)
+            path.write_text(sib)
+            result = c.process(root, 'reconstruction/a/Widget.cpp', {0x1000: 'Widget::Get'}, c.canonical_notice(), True)
+            self.assertEqual(result, ('skipped', 'edited-header-rules'))
+            self.assertEqual(path.read_text(), sib)
+
+
 class ScopeTests(unittest.TestCase):
     def test_default_scope_is_what_the_branch_changed(self):
         import subprocess

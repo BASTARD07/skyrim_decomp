@@ -170,7 +170,9 @@ class SkeletonText(Fixture):
                 self.assertNotIn(dropped, text)
             self.assertIn('Source exposure: mixed', text)
             self.assertIn('SPDX-License-Identifier: MIT (CommonLibSSE-NG', text)
-            self.assertIn('GPL-3.0', text)  # a po3 label makes both files state the licence
+            self.assertIn('// ' + lint.SPDX_GPL_PO3, text)  # a po3 label makes both files state the licence
+            self.assertNotIn('This file is free software', text)
+            self.assertEqual(lint.edited_header_problems('FancyWidget.h', text, lint.leading_comment(text)), [])
             self.assertLessEqual(len(lint.leading_comment(text).splitlines()), 40)
         self.assertIn(f'// FancyWidget: COMMUNITY({NG}) EXE_RTTI', h)
         self.assertIn(f'// FancyWidget::GetFlag, FancyWidget::Mystery: COMMUNITY({NG})', h)

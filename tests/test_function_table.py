@@ -198,7 +198,8 @@ class SkeletonTests(unittest.TestCase):
         self.assertIn('virtual void Gamma();', text)
         self.assertIn('static_assert(sizeof(Derived) == 0x28);', text)
         self.assertIn('std::uint8_t unk10[0x18];', text)
-        self.assertIn('GPL-3.0', text)
+        self.assertIn('// ' + lint.SPDX_GPL_PO3, text)
+        self.assertEqual(lint.gpl_spdx_problems('Derived.h', text, lint.leading_comment(text)), [])
         self.assertIn('permission as reported by the maintainer', text)
         self.assertIn('COMMUNITY(meh321/AddressLibrary@cccccccccccc, permission)', text)
         problems = lint.construct_problems('Derived.h', text) + \

@@ -2050,9 +2050,10 @@ def dropped_claims_text(rvas):
 
 
 def header_rejection(problems, shown=10):
-    """The sticky comment for a PR that breaks the compact-header rule: each problem as header_check words it."""
-    lines = ['This PR was held before any compile because a unit header it adds or changes breaks the compact-header '
-             'rule (the CI `scope` check fails on the same rule). Please fix it and push; the bot re-checks the new '
+    """The sticky comment for a PR whose new or changed unit headers break a header rule (compact header,
+    Source exposure, GPL SPDX line, full sibling pin): each problem as header_check words it."""
+    lines = ['This PR was held before any compile because a unit header it adds or changes breaks a header rule '
+             '(the CI `scope` check fails on the same rule). Please fix it and push; the bot re-checks the new '
              'head.']
     lines += [f'- {p}' for p in problems[:shown]]
     if len(problems) > shown:
