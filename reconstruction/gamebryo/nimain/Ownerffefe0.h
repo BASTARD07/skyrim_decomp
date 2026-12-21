@@ -14,6 +14,7 @@
 class Ownerffefe0 : public NiExtraData
 {
 public:
+    // Allocates a marker from the global memory manager.
     static void* operator new(std::size_t a_size)
     {
         if (g_memoryManagerGuard != 2) {
@@ -22,6 +23,7 @@ public:
         return g_memoryManager.Allocate(a_size, 0, false);
     }
 
+    // Initialises the marker's zoom and rotation fields and assigns its name.
     Ownerffefe0() : zoom(1.0f), rotationX(0), rotationY(0), rotationZ(0)
     {
         SetName(g_name1);

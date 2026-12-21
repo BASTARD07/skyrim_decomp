@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below. Stamped as a twin of matched 0x1348c30 (unmapped/support/FreeFunction_1348c30): source copied, names replaced by placeholders.
+// SPDX-License-Identifier: CC0-1.0
 // Key5ff8b0, Obj5ff8b0: STANDIN GUESS(low)
 // unk00, name, unk10, g_expected5ff8b0, StrCmp5ff8b0, Function5ff8b0: GUESS(low)
 // Adapted bodies: none

@@ -9,7 +9,5 @@
 class Ownerd5b088 : public Ownerd8768cBase00, public Ownerd8768cBase20, public Ownerd8768cBase78
 {
 public:
-    Ownerd5b088();
     ~Ownerd5b088() override;
 };
-

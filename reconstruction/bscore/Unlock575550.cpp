@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis
 // Code origin: Original reconstruction from pinned-image observations. Stamped as a twin of matched 0xce0cb0 (bscore/Unlockce0cb0): source copied, names replaced by placeholders.
+// SPDX-License-Identifier: CC0-1.0
 // Unlock575550: GUESS(low) STANDIN; original owner is unknown
 // Function575550: GUESS(low); provisional entry name
 // 0x575550 Unlock575550::Function575550

@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing following reconstruction/unmapped/support/Unit650300.cpp. Stamped as a twin of matched 0x650270 (skyrim_shared/world/Unit650270): source copied, names replaced by placeholders.
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x116c400 Unit116c400::~Unit116c400
 // CI hash: 0x116c400 ??1Unit116c400@@QEAA@XZ

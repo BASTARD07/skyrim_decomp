@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing. Stamped as a twin of matched 0xaaa4a0 (bshavok/hkSimpleLocalFrame_aaa4a0): source copied, names replaced by placeholders.
+// SPDX-License-Identifier: CC0-1.0
 // Functiond487d0, Ownerd487d0: GUESS(low) STANDIN
 // unk60: GUESS(low) STANDIN
 #pragma once

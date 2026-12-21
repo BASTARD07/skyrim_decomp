@@ -23,6 +23,5 @@ public:
 class Ownerd16428 : public Primaryd16428, public Secondaryd16428
 {
 public:
-    Ownerd16428();  // emission helper, not compared
     ~Ownerd16428() override;  // complete destructor, declaration only here
 };

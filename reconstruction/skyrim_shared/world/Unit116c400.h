@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original declarations written from the pinned image listing following reconstruction/unmapped/support/Unit650300.h. Stamped as a twin of matched 0x650270 (skyrim_shared/world/Unit650270): source copied, names replaced by placeholders.
+// SPDX-License-Identifier: CC0-1.0
 // CloneReserver116c400, CloneReserverPtr116c400, ArrayAllocator116c400, ArrayHeader116c400, Unit116c400, Release, ptr, data, unk08, Deallocate, count: GUESS(low)
 #pragma once
 #include <cstddef>
@@ -14,6 +15,7 @@ struct CloneReserverPtr116c400
 {
     CloneReserver116c400* ptr;  // 00
 
+    // Releases the held reservation when one is present.
     ~CloneReserverPtr116c400()
     {
         if (ptr) {

@@ -6,6 +6,5 @@
 // CI hash: 0xd5b088 ??_EOwnerd5b088@@WHI@EAAPEAXI@Z
 #include "Ownerd5b088.h"
 
-// Not compared: defined so that the compiler emits the tables and, beside the secondary
-// bases, the entries compared here.
-Ownerd5b088::Ownerd5b088() {}
+// Out-of-line destructor; the compiler emits the vtable and the destructor entries compared here.
+Ownerd5b088::~Ownerd5b088() {}

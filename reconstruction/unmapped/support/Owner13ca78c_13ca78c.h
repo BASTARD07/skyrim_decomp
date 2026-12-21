@@ -39,6 +39,5 @@ public:
 class Owner13ca78c : public Owner13ca78cBase00, public Owner13ca78cBase18, public Owner13ca78cBase120
 {
 public:
-    Owner13ca78c();
     ~Owner13ca78c() override;
 };

@@ -8,13 +8,6 @@
 #include <cstddef>
 #include <cstring>
 
-// Functioneac790_156a860, Functioneae2e0_156a860, Functioneaca30_156a860: GUESS(low) STANDIN
-void* Functioneac790_156a860(std::size_t size);
-
-void Functioneae2e0_156a860(void* data, std::uint32_t size, void* arg4, std::uint32_t arg5);
-
-void Functioneaca30_156a860(void* memory);
-
 // guess: same compiled code as matched 0xeaf320 apart from relocated fields; its role here is not established.
 std::uint32_t Owner156a860::Function156a860(const void* a_data, std::uint32_t a_size, void* a_arg4, std::uint32_t a_arg5)
 {

@@ -7,7 +7,7 @@
 // 0xffefe0 Ownerffefe0::Functionffefe0
 #include "Ownerffefe0.h"
 
-// its first name in the constructor, renames it and returns it.
+// Creates a marker with its default name, renames it and returns it.
 Ownerffefe0* Ownerffefe0::Functionffefe0()
 {
     Ownerffefe0* marker = new Ownerffefe0();
