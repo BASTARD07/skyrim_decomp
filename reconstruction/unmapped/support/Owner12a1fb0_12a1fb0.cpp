@@ -7,6 +7,4 @@
 #include "Owner12a1fb0_12a1fb0.h"
 
 // Destroys the block at 0xD0 (the member's destructor runs), then the base destructor.
-Owner12a1fb0::~Owner12a1fb0()
-{
-}
+Owner12a1fb0::~Owner12a1fb0() = default;

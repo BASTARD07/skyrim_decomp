@@ -5,6 +5,7 @@
 // _capacityAndFlags, _data, _size, hkArray: from bshavok/hkArray.h, labelled there
 // getAllocator, hkContainerHeapAllocator: from bshavok/hkContainerHeapAllocator.h (included by the .cpp), labelled there
 // hkArrayUtil, hkArrayUtil::_reserveMore: SYMBOLS(tesv-2013-map); from bshavok/hkArrayUtil.h (included by the .cpp), labelled there
+// hkArrayUtil::kCapacityMask: from bshavok/hkArrayUtil.h (included by the .cpp), labelled there; it repeats the community hkArray constant of that name and value
 #pragma once
 
 #include <cstdint>

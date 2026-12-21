@@ -7,6 +7,4 @@
 #include "Owner8a66b0_8a66b0.h"
 
 // Releases the two held objects, the later one first.
-Owner8a66b0::~Owner8a66b0()
-{
-}
+Owner8a66b0::~Owner8a66b0() = default;

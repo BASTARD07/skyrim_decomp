@@ -14,7 +14,7 @@
 void Owner1104ec0::Function1104ec0(void* a_item)
 {
     hkArray<void*>& array = items;
-    if (array._size == (array._capacityAndFlags & 0x3FFFFFFF)) {
+    if (array._size == (array._capacityAndFlags & hkArrayUtil::kCapacityMask)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator::getAllocator(), &array, sizeof(void*));
     }
     array._data[array._size] = a_item;

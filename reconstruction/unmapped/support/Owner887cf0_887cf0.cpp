@@ -7,6 +7,4 @@
 #include "Owner887cf0_887cf0.h"
 
 // Releases the two held objects, the later one first.
-Owner887cf0::~Owner887cf0()
-{
-}
+Owner887cf0::~Owner887cf0() = default;

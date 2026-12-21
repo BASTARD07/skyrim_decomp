@@ -7,6 +7,4 @@
 #include "Owner12a20d0_12a20d0.h"
 
 // Destroys the block at 0x5618 (the member's destructor runs), then the base destructor.
-Owner12a20d0::~Owner12a20d0()
-{
-}
+Owner12a20d0::~Owner12a20d0() = default;

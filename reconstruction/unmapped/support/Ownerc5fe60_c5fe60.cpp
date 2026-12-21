@@ -6,7 +6,7 @@
 // CI hash: 0xc5fe60 ?Forward@Ownerc5fe60@@UEAAX_K0@Z
 #include "Ownerc5fe60_c5fe60.h"
 
-// Finds the slot of the key in the store and passes the stored value and the argument to the object found there.
+// Finds the slot of the key in the store and passes the owner's own value and the argument to the object found there.
 void Ownerc5fe60::Forward(std::uint64_t a_key, std::uint64_t a_arg)
 {
     std::int32_t index = Lookup(store, a_key);

@@ -12,8 +12,8 @@
 class SharedA8a66b0
 {
 public:
-    virtual ~SharedA8a66b0();
-    virtual void DeleteThis();
+    virtual ~SharedA8a66b0();  // not reconstructed here
+    virtual void DeleteThis();  // not reconstructed here
 
     // Drops one reference and frees the object when none is left.
     void DecRef()
@@ -32,7 +32,7 @@ public:
 class SharedB8a66b0
 {
 public:
-    virtual ~SharedB8a66b0();
+    virtual ~SharedB8a66b0();  // not reconstructed here
 
     // Drops one reference and frees the object when none is left.
     void DecRef()

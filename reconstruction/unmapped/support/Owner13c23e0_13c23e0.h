@@ -2,19 +2,16 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing; the buffer slot follows the shape of the matched 0x12dc260 unit (reconstruction/unmapped/support/DualBufferHolder12dc260.cpp).
 // Owner13c23e0, Owner13c23e0::primary, Owner13c23e0::unk18, Owner13c23e0::secondary, BufferSlot13c23e0: GUESS(low) STANDIN
-// gHeapContext12dc260, gHeapFree12dc260: GUESS(low); the same targets the unit of 0x12dc260 uses, named after it
+// gHeapContext12dc260, gHeapFree12dc260: from unmapped/support/DualBufferHolder12dc260.h, labelled there; main's unit for 0x12dc260
 // BufferSlot13c23e0::data, BufferSlot13c23e0::size, BufferSlot13c23e0::capacity: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// Heap context word and heap free function of the process; defined in the game image, not in this repository.
-extern void* gHeapContext12dc260;
+#include "DualBufferHolder12dc260.h"
 
-extern void (*gHeapFree12dc260)(void*);
-
-// One growable buffer: pointer, size and capacity; the heap gets the memory back when it is destroyed.
+// One buffer: pointer, size and capacity; the heap gets the memory back when it is destroyed.
 struct BufferSlot13c23e0 {
     void* data;
     std::size_t size;
@@ -34,7 +31,7 @@ struct BufferSlot13c23e0 {
     }
 };
 
-// Only the two buffers are declared; the words between them are not touched by the compared function.
+// Only the two buffers are used; the six words between them (unk18) are declared but not touched by the compared function.
 struct Owner13c23e0 {
     BufferSlot13c23e0 primary;   // 00
     std::uint64_t unk18[6];      // 18

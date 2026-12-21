@@ -29,3 +29,6 @@ public:
     // Destroys every element, returns the buffer to its heap and clears the count.
     ~Ownerbc37c0();  // compared: 0xbc37c0
 };
+// The element count follows the allocator's 0x18 bytes.
+static_assert(sizeof(BSScrapArrayAllocator) == 0x18, "BSScrapArrayAllocator size");
+static_assert(sizeof(Ownerbc37c0) == 0x20, "Ownerbc37c0 size");

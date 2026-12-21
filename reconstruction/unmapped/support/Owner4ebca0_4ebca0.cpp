@@ -24,6 +24,7 @@ Owner4ebca0::~Owner4ebca0()
                 } else {
                     cursor = next->bytes;
                 }
+                // Objce3eb0's function on main takes its argument as an integer, so the page goes in as one.
                 Functionce3eb0(reinterpret_cast<std::uint64_t>(page));
                 head = next;
             }

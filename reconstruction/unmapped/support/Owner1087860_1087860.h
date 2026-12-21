@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included bscore/MemoryManager.h and bshavok/BhkWorldObject_1047aa0.h, whose own labels cite community declarations; names from the included bscore/AutoMemContext.h, whose own labels cite the FO4 PDB and a CC0 sibling source).
+// Source exposure: mixed (the pinned image listing; names from the included bscore/MemoryManager.h and bshavok/BhkWorldObject_1047aa0.h, labelled there; names from the included bscore/AutoMemContext.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Owner1087860, Owner1087860::Function1087860, Phantom1087860, ShapePhantom1087860, SimplePhantom1087860, sInstanceCount: GUESS(low) STANDIN; three classes below the world object, each counting its instances; only what the code uses is declared
@@ -32,7 +32,11 @@ class ShapePhantom1087860 : public Phantom1087860
 {
 public:
     // Counts one more instance, then clears the flag.
-    ShapePhantom1087860() { ++sInstanceCount; flag = 0; }
+    ShapePhantom1087860()
+    {
+        ++sInstanceCount;
+        flag = 0;
+    }
     ~ShapePhantom1087860() override;  // not reconstructed here
 
     std::uint8_t flag;  // 28
@@ -50,7 +54,11 @@ public:
     }
 
     // Counts one more instance and clears the flag.
-    SimplePhantom1087860() { ++sInstanceCount; flag = 0; }
+    SimplePhantom1087860()
+    {
+        ++sInstanceCount;
+        flag = 0;
+    }
     ~SimplePhantom1087860() override;  // not reconstructed here
 
     static int sInstanceCount;

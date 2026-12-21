@@ -7,6 +7,4 @@
 #include "Owner134cc40_134cc40.h"
 
 // Destroys the block at 0x5A8 (the member's destructor runs), then the base destructor.
-Owner134cc40::~Owner134cc40()
-{
-}
+Owner134cc40::~Owner134cc40() = default;

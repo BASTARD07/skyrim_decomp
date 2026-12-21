@@ -3,7 +3,9 @@
 // Code origin: Stamped as a twin of 0x15ab47c (unmapped/support/Owner15ab47c_15ab47c): source copied, names replaced by placeholders.
 // Owner15ab524, CountFormatted: GUESS(low) STANDIN; only what the code uses is declared
 // CountFormattedList, a_argList, a_buffer, a_bufferCount, a_format, a_locale, a_options: GUESS(low) STANDIN; placeholder names
-// kStandardSnprintfBehavior: GUESS(low); named after _CRT_INTERNAL_PRINTF_STANDARD_SNPRINTF_BEHAVIOR, which the toolchain's corecrt_stdio_config.h defines as 2
+// kStandardSnprintfBehavior: GUESS(medium); named after the C runtime option of this value, _CRT_INTERNAL_PRINTF_STANDARD_SNPRINTF_BEHAVIOR in the runtime's public headers
+// __stdio_common_vswprintf: CRASHLOGGER_PDB(59818@2026.10.24); the C runtime function that the image imports, as its thunk is named
+// __local_stdio_printf_options: GUESS(high); the C runtime's inline function, which main's unit for 0x1188b0 declares the same way
 #pragma once
 
 #include <cstdarg>

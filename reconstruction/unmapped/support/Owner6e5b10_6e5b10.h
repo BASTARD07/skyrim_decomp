@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included bscore/AutoMemContext.h, whose own labels cite the FO4 PDB and a CC0 sibling source).
+// Source exposure: mixed (the pinned image listing; names from the included bscore/AutoMemContext.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x6e5ab0 (unmapped/support/Owner6e5ab0_6e5ab0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner6e5b10, Owner6e5b10::Function6e5b10, Target6e5b10, Target6e5b10::Callee1212970, g_target6e5b10: GUESS(low)
@@ -13,7 +13,7 @@ class Owner6e5b10
 {
 public:
     // Runs the target's call with the thread's allocation context switched to a fixed value.
-    void Function6e5b10();
+    void Function6e5b10();  // compared: 0x6e5b10
 };
 
 // Placeholder for the object the function calls into; only the member this function calls is declared.

@@ -11,7 +11,7 @@
 #include "Objce3eb0.h"
 
 constexpr std::size_t kElementSize4ebca0 = 0x50;
-constexpr std::size_t kPageSize4ebca0 = kElementSize4ebca0 * 0x200;
+constexpr std::size_t kPageSize4ebca0 = kElementSize4ebca0 * 512;
 
 // A page of elements; the last word links to the next page.
 struct Page4ebca0
