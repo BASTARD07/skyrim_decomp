@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis, community headers).
+// Source exposure: mixed (binary-analysis, community headers, CrashLogger PDB names; through NiAVObject.h, sibling decompilation code).
 // Origin: original reconstruction; types informed by CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: brown-room reconstruction from disassembly
@@ -6,8 +6,8 @@
 // NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BSTempNodeManager, BSNiNode, NodeInFrustum, BoundInFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiNodeBase: GUESS(low)
-// PerformOpFunc, operator(), PerformOp, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// childrenSize: GUESS(low)
+// PerformOpFunc, operator(), PerformOp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// children, childrenSize: GUESS(low)
 // Function4182a0, UpdateFirst, UpdateSecond, Function152a290, Function14e7f80, Functionfde7a0, UpdateFloat, QueryFlag, UpdateNode, Function6e9a50, GetPackageThatIsRunning, GetSpecialPackage, GetRunningOverride, Function639890, ConvertPosition, CountPosition: GUESS(low)
 // 0xee2420 NiNode::UpdateControllers
 // CI hash: 0xee2420 ?UpdateControllers@NiNode@@UEAAXAEAVNiUpdateData@@@Z

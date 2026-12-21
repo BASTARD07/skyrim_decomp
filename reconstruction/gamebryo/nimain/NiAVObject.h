@@ -42,7 +42,7 @@
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value
 // NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiUpdateData, kDirty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// time: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiUpdateData::time, NiUpdateData::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiNode::Functionfde7a0, NiNode::QueryFlag, NiNode::Functionee2310: GUESS(low)
 // CloneHashMap: GUESS; the layout of NG's BSTHashMap, 0x30 bytes
 // _pad00, _pad08, _capacity, _free, _good, _sentinel, _pad20, _entries: GUESS(low); the first six follow NG's BSTScatterTable member names, the last two are unobserved by the compared code

@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis, community headers).
+// Source exposure: mixed (binary-analysis, community headers; through NiAVObject.h, CrashLogger PDB names and sibling decompilation code).
 // Code origin: brown-room reconstruction from disassembly
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG (MIT). No community body copied.
 // Origin: original reconstruction; types informed by CommonLibSSE-NG.
