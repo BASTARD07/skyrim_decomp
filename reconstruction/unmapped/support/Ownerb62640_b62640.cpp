@@ -14,6 +14,6 @@ void Ownerb62640::SortIfDirty()
             Lessb62640 less;
             SortRangeb62c00(items, 0, count - 1, less);
         }
-        dirty = false;
+        dirty = 0;
     }
 }

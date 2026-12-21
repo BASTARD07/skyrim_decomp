@@ -25,7 +25,7 @@ class Owner15d9460
 public:
     // The first code length this function decodes.
     static constexpr int kFirstSlowLength15d9460 = 10;
-    // Longest code length; reaching it means the code is invalid.
+    // The length limit; the function returns -1 when the length reaches it.
     static constexpr int kMaxLength15d9460 = 16;
 
     // Finds the code length from the bit-reversed buffer, consumes that many bits, and returns the symbol or -1.

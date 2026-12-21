@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and the image's type information; the image's run-time type information).
+// Source exposure: binary-analysis (the pinned image listing and the image's run-time type information).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0xc849b0 hkpCapsuleCapsuleAgent::ReleaseContactPointsAndDelete

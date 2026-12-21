@@ -1,14 +1,14 @@
-// Source exposure: mixed (the pinned image listing and the image's type information; the image's run-time type information).
+// Source exposure: binary-analysis (the pinned image listing and the image's run-time type information).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkpCapsuleCapsuleAgent: EXE_RTTI; class name as the image's type descriptor gives it
-// hkpCapsuleCapsuleAgent::Unk_00, hkpCapsuleCapsuleAgent::Unk_01, hkpCapsuleCapsuleAgent::Unk_02, hkpCapsuleCapsuleAgent::Unk_03, hkpCapsuleCapsuleAgent::Unk_04, hkpCapsuleCapsuleAgent::Unk_05, hkpCapsuleCapsuleAgent::Unk_06, hkpCapsuleCapsuleAgent::ReleaseContactPointsAndDelete, ContactMgrc849b0, ContactMgrc849b0::Unk_00, ContactMgrc849b0::Unk_01, ContactMgrc849b0::Unk_02, ContactMgrc849b0::Unk_03, ContactMgrc849b0::Unk_04, ContactMgrc849b0::ReleaseContactPoint, unk08, contactMgr, contactPointIds, kContactPointCount: GUESS(low) STANDIN; only what the code uses is declared
+// hkpCapsuleCapsuleAgent::Unk_01, hkpCapsuleCapsuleAgent::Unk_02, hkpCapsuleCapsuleAgent::Unk_03, hkpCapsuleCapsuleAgent::Unk_04, hkpCapsuleCapsuleAgent::Unk_05, hkpCapsuleCapsuleAgent::Unk_06, hkpCapsuleCapsuleAgent::ReleaseContactPointsAndDelete, ContactMgrc849b0, ContactMgrc849b0::Unk_00, ContactMgrc849b0::Unk_01, ContactMgrc849b0::Unk_02, ContactMgrc849b0::Unk_03, ContactMgrc849b0::Unk_04, ContactMgrc849b0::ReleaseContactPoint, unk08, contactMgr, contactPointIds, kContactPointCount: GUESS(low) STANDIN; only what the code uses is declared
 // a_arg, a_id: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
 
-// The object that hands out the contact points; only the slot that gives one back is declared.
+// The object that hands out the contact points; the slot that gives one back is named, the slots before it are placeholders.
 class ContactMgrc849b0
 {
 public:

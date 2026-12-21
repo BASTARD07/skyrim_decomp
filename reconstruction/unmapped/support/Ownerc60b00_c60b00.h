@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerc60b00, Ownerc60b00::Functionc60b00, Slotc60b00, Slotc60b00::unk00, Slotc60b00::next, Slotc60b00::unk0C, entries, unk10, unk18, freeHead: GUESS(low) STANDIN; only what the code uses is declared
-// hkArray, hkArrayUtil, hkContainerHeapAllocator: from bshavok/hkArray.h, bshavok/hkArrayUtil.h and bshavok/hkContainerHeapAllocator.h, labelled there (included by the .cpp)
-// _data, _size, _capacityAndFlags: from bshavok/hkArray.h, labelled there
+// hkArray, _data, _size, _capacityAndFlags: from bshavok/hkArray.h, labelled there
+// hkArrayUtil: from bshavok/hkArrayUtil.h (included by the .cpp), labelled there
+// hkContainerHeapAllocator, getAllocator: from bshavok/hkContainerHeapAllocator.h (included by the .cpp), labelled there
 // hkArrayUtil::_reserveMore: SYMBOLS(tesv-2013-map); from bshavok/hkArrayUtil.h (included by the .cpp), labelled there
-// getAllocator: from bshavok/hkContainerHeapAllocator.h (included by the .cpp), labelled there
 #pragma once
 
 #include <cstdint>

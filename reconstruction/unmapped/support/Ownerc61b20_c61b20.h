@@ -22,7 +22,7 @@ struct Slotc61b20
 struct Bucketc61b20
 {
     std::uint64_t unk00;  // 00
-    std::int64_t link;    // 08
+    std::int64_t link;    // 08, written with 64-bit stores and read as a 32-bit index
 };
 
 // The bucket table; only the lookup and the bucket array are declared.

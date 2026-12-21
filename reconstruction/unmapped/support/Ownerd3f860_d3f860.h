@@ -2,9 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xd3f730 (unmapped/support/Ownerd3f730_d3f730): source copied, names replaced by placeholders.
 // Ownerd3f860, Based3f860, Based3f860::Destroyd40be0, Payloadd3f860, SharedPtrd3f860, ptr, unk08, payload, first, second: GUESS(low) STANDIN; only what the code uses is declared
-// GRefCountImpl: from thirdparty/scaleform/GRefCountImpl.h, labelled there
+// GRefCountImpl, Release: from thirdparty/scaleform/GRefCountImpl.h, labelled there
 // a_flags, a_payload: GUESS(low) STANDIN; placeholder names
-// Release: from thirdparty/scaleform/GRefCountImpl.h, labelled there
 #pragma once
 
 #include <cstdint>

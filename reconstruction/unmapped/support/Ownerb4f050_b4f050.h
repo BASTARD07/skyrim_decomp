@@ -28,12 +28,12 @@ public:
     virtual void Unk_0A();  // 0A
     virtual void SortIfDirty();  // 0B
 
-    // Called here but not reconstructed in this unit: sorts items[low..high].
+    // Called here but not reconstructed in this unit; it is given the items, two bounds and the comparison.
     static void SortRangeb4f0a0(void* a_items, int a_low, int a_high, Lessb4f050 a_less);
 
     std::uint64_t unk08[33];  // 08
     void* items;              // 110
     int count;                // 118
     int capacity;             // 11C
-    bool dirty;               // 120
+    std::uint8_t dirty;               // 120
 };

@@ -26,7 +26,7 @@ public:
     virtual ~Owner450550Base1() {}
 };
 
-// Member holding a tagged word that the owner's destructor clears.
+// Member holding a word whose low two bits the owner's destructor clears.
 class Owner450550Link : public Objeb1100
 {
 public:
@@ -36,7 +36,7 @@ public:
 class Owner450550 : public Owner450550Base0, public Owner450550Base1
 {
 public:
-    // Clears the low two bits of the tagged word, then destroys the member.
+    // Clears the low two bits of the word, then destroys the member.
     ~Owner450550();
 
     Owner450550Link link;

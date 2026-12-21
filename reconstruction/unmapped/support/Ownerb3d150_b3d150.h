@@ -9,7 +9,7 @@
 #include <cstdint>
 #include <new>
 
-// Five polymorphic bases at their offsets; only their tables are known, so each declares one slot.
+// Five polymorphic bases at their offsets; each declares one slot, and the bases at offsets 00 and 28 also declare a data word.
 struct Bank0b3d150
 {
     virtual void Unk_00();
@@ -40,7 +40,7 @@ struct Bank28b3d150
 class Ownerb3d150 : public Bank0b3d150, public Bank10b3d150, public Bank18b3d150, public Bank20b3d150, public Bank28b3d150
 {
 public:
-    // Stores the five tables and, when the flag is set, the mode value.
+    // Constructs the five bases and, when the flag is set, stores the mode value.
     Ownerb3d150(std::int32_t a_set)
     {
         if (a_set) {
