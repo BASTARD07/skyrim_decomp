@@ -31,7 +31,7 @@ hkBool BSLimbIKModifierUtility::Unk_02(BSLimbIKModifierCastInfo*& a_castInfo, co
                         std::int32_t cacheSize = broadPhase->GetAabbCacheSize();
                         castInfo->aabbCacheSize = cacheSize;
                         if (cacheSize) {
-                            castInfo->aabbCache = static_cast<unsigned char*>(GetMemoryRouter().stack.BlockAlloc(cacheSize));
+                            castInfo->aabbCache = static_cast<unsigned char*>(GetMemoryRouter().stack.AllocateFromSlab(cacheSize));
                             if (castInfo->aabbCache) {
                                 hkAabb aabb;
                                 aabb.min = a_from;

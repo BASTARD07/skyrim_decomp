@@ -1,6 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the pinned image listing and its RTTI).
 // Code origin: original, from the pinned image listing; partial views below are cut to what the two functions use.
-// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLimbIKModifierUtility, BSILimbIKModifierSingleton, BSTSingletonSDM, BSLimbIKModifierUtilityCastInfo, BSLimbIKModifierCastInfo: EXE_RTTI
 // hkbContext, hkbContext::character, hkbCharacter, hkbCharacter::behaviorGraph, hkbBehaviorGraph, hkbNode::userData: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -13,9 +12,8 @@
 // bhkWorld::Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30, Unk_31, Unk_32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); placeholders named by vtable slot
 // hkpBroadPhase::Unk_01 - Unk_19, Unk_1B: GUESS(low); placeholders named by vtable slot
 // hkpBroadPhase::GetAabbCacheSize, hkpBroadPhase::CalcAabbCache: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkLifoAllocator::BlockAlloc: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// AllocateFromNewSlab, ScopedWorldReadLock, kActorCharacter, AsCharacter: GUESS(low)
-// BSLimbIKModifierUtilityCastInfo::collisionGroup, world, BSLimbIKModifierUtilityCastInfo::aabbCache, aabbCacheSize, unk20, unk060, unk00, unk010, unk028, unk030, mode: GUESS(low)
+// hkLifoAllocator::AllocateFromSlab, AllocateFromNewSlab, ScopedWorldReadLock, kActorCharacter, AsCharacter: GUESS(low)
+// BSLimbIKModifierUtilityCastInfo::collisionGroup, world, BSLimbIKModifierUtilityCastInfo::aabbCache, aabbCacheSize, unk00, unk000, unk010, unk020, unk08: GUESS(low)
 // FilterInfo690be0, Function104fca0, Function104fcc0: GUESS(low); the names the reconstructed callees carry on main
 // Actor::GetCollisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name the reconstructed callee carries on main
 // MemoryManager, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, g_hkMemoryRouterTlsSlot, g_havokWorldScale: GUESS(low)
@@ -23,8 +21,7 @@
 // hkpWorldRayCastOutput, normal, hitFraction, extraInfo, shapeKey, shapeKeys, shapeKeyIndex, rootCollidable: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkPickData, rayInput, rayOutput, ray, aabbCache, closestRayHitCollector, allRayHitCollector, allRayHitTempCollector, pickFailed: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpRayHitCollector, earlyOutHitFraction, hkpAllRayHitTempCollector, hkpClosestRayHitCollector, hkpAllRayHitCollector, hkMemoryAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpAllRayHitTempCollector::hits, hkpAllRayHitTempCollector::Reset: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// size, capacityAndFlags, storage: GUESS(low); the generated type nests these in an inline array
+// hkpAllRayHitTempCollector::elements, ClearCollected, size, capacityAndFlags, storage: GUESS(low); the generated type nests these in an inline array
 // hkpWorldRayCastInput, hkpWorldRayCastOutput, bhkPickData, hkpRayHitCollector, hkpAllRayHitTempCollector, hkMemoryAllocator: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // hkMemoryAllocator::BufFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kDontDeallocate, kCapacityMask, unk28, unk1C, unk44, unk48, unk58, unk0C: GUESS(low)
@@ -88,7 +85,7 @@ public:
     void* AllocateFromNewSlab(std::int32_t a_size);
 
     // Takes a_size bytes, rounded up to 128, from the current slab, or from a new one when it does not fit.
-    void* BlockAlloc(std::int32_t a_size)
+    void* AllocateFromSlab(std::int32_t a_size)
     {
         std::int32_t size = (a_size + 127) & ~127;
         void* block = cur;
@@ -185,7 +182,7 @@ public:
 class ScopedWorldReadLock
 {
 public:
-    explicit ScopedWorldReadLock(bhkWorld* a_world) : mode(0)
+    explicit ScopedWorldReadLock(bhkWorld* a_world) : unk08(0)
     {
         world = a_world->GetWorld2();
         if (world && world->getUserData()) {
@@ -201,7 +198,7 @@ public:
     }
 
     ahkpWorld*    world;  // 00
-    std::uint32_t mode;   // 08
+    std::uint32_t unk08;  // 08
 };
 
 // The value the collision filter info getter returns; the high half is the collision group.
@@ -265,6 +262,7 @@ public:
 class BSLimbIKModifierUtilityCastInfo : public BSLimbIKModifierCastInfo
 {
 public:
+    // Non-throwing: 0x5527d0 checks the result for null before it runs the constructor.
     static void* operator new(std::size_t a_size) throw()
     {
         if (g_memoryManagerGuard != 2) {
@@ -356,27 +354,27 @@ public:
     static constexpr std::int32_t kDontDeallocate = static_cast<std::int32_t>(0x80000000);
     static constexpr std::int32_t kCapacityMask = 0x3FFFFFFF;
 
-    hkpAllRayHitTempCollector() : hits(storage), size(0), capacityAndFlags(8 | kDontDeallocate)
+    hkpAllRayHitTempCollector() : elements(storage), size(0), capacityAndFlags(8 | kDontDeallocate)
     {
-        Reset();
+        ClearCollected();
     }
 
     ~hkpAllRayHitTempCollector() override
     {
         size = 0;
         if (capacityAndFlags >= 0) {
-            GetContainerHeapAllocator().BufFree(hits, (capacityAndFlags & kCapacityMask) * static_cast<std::int32_t>(sizeof(hkpWorldRayCastOutput)));
+            GetContainerHeapAllocator().BufFree(elements, (capacityAndFlags & kCapacityMask) * static_cast<std::int32_t>(sizeof(hkpWorldRayCastOutput)));
         }
     }
 
     // Forgets the hits collected so far.
-    void Reset()
+    void ClearCollected()
     {
         size = 0;
         earlyOutHitFraction = 1.0f;
     }
 
-    hkpWorldRayCastOutput* hits;              // 10
+    hkpWorldRayCastOutput* elements;          // 10
     std::int32_t           size;              // 18
     std::int32_t           capacityAndFlags;  // 1C
     hkpWorldRayCastOutput  storage[8];        // 20
@@ -412,7 +410,7 @@ extern bhkCollisionFilter* g_bhkCollisionFilter;
 constexpr std::int32_t  kLimbIKCastLayer = 43;
 constexpr std::uint64_t kLimbIKCastLayerMask = 0x10002200E;
 
-// Returns a_vector with its first three components scaled to unit length, or zero for a zero vector.
+// Returns a_vector, all four lanes, divided by the length of its first three components; zero for a zero vector.
 inline hkVector4 Normalized3(const hkVector4& a_vector)
 {
     const __m128 half = _mm_set_ss(0.5f);  // Newton step factor, scalar lane
