@@ -10,7 +10,8 @@
 // FormType, FormType::FormList, TESForm::formType, TESForm::GetFormEditorID, BGSListForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A, GetFormEditorID is slot 32 (RE/T/TESForm.h)
 // TESForm, BGSListForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // BGSListForm::AddForm: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm::Slot01..Slot31, TESForm::unk08, TESForm::unk1B, a_form, list, form, log: GUESS(low)
+// a_form: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of BGSListForm::AddForm there
+// TESForm::Slot01..Slot31, TESForm::unk08, TESForm::unk1B, list, form, log: GUESS(low)
 // g_format183f130, g_format183f140: GUESS(low); the formats the console lines are printed with
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
