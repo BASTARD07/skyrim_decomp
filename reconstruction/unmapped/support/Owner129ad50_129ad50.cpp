@@ -1,0 +1,24 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: Stamped as a twin of 0x127a830 (unmapped/support/Owner127a830_127a830): source copied, names replaced by placeholders; declarations added where its code needs them.
+// 0x129ad50 Owner129ad50::Function129ad50
+// CI hash: 0x129ad50 ?Function129ad50@Owner129ad50@@QEAAPEAV1@XZ
+// Adapted bodies: none.
+#include "Owner129ad50_129ad50.h"
+
+#include <intrin.h>
+
+// __debugbreak: the toolchain's own <intrin.h>
+Owner129ad50* Owner129ad50::Function129ad50()
+{
+    // guess: two assertion macros on the same flag; the line numbers are the ones the image passes.
+    if (!unk68 && TextViewShared::ReportFailure128e9d0(text1acd2d8, text1acd2e8, text1acd260, 356)) {
+        // the debugger break the assertion asks for when the report returns true
+        __debugbreak();
+    }
+    if (!unk68 && TextViewShared::ReportFailure128e9d0(text1acd2d8, text1acd2e8, text1acd260, 362)) {
+        // the same debugger break for the second assertion
+        __debugbreak();
+    }
+    return this;
+}
