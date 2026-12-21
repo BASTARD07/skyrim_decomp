@@ -16,6 +16,29 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a plain trivially copyable point (two members merged into one 8 byte move)",
+        "a three float constructor",
+        "aggregate initialisation of the temporary point",
+        "member by member copies in several orders",
+        "a user copy constructor copying x, y, z, with the member store before and after the copy",
+        "chained assignment",
+        "other recipes (19.00 gives a shorter body)"
+      ],
+      "still_differs": "only the schedule: the target stores the new member first, loads the two unchanged members, stores them to the stack temporary and the changed one last",
+      "suspected_cause": "scheduling of a by value point copy; a match exists only with a copy constructor whose member order is chosen per function, which was not kept",
+      "best_similarity": 67.31,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2f1050.cpp"
+      }
     }
   ]
 }

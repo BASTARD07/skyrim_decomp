@@ -18,6 +18,33 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the found flag in the loop condition and with break",
+        "the end marker in a local and read from the member",
+        "the key by const reference (needed for the prologue store)",
+        "the hash as a struct and as an inline function",
+        "the hash computed at the top and at use",
+        "several mask spellings and a named mask local",
+        "an iterator style find returning the entry or null",
+        "a while loop with early returns",
+        "the hash passed into find",
+        "the checksum routine declared returning a pointer or with a reference out parameter",
+        "recipe sweep"
+      ],
+      "still_differs": "two instructions: the target reads the hash word into one register where ours uses another, and the loop padding after it differs by one byte",
+      "suspected_cause": "register choice for one short lived temporary; the permuter was not available here",
+      "best_similarity": 95.48,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/12209b0.cpp"
+      }
     }
   ]
 }

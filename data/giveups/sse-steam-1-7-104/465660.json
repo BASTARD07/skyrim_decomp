@@ -23,6 +23,31 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/465660.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a byte helper with shift and mask",
+        "a byte helper with a compound shift",
+        "a signed byte helper",
+        "a byte bit index",
+        "a 32 bit word helper with shift and mask",
+        "a 32 bit word narrowed to a byte then modulo",
+        "a two step helper (shift then mask)",
+        "a bit loop",
+        "division by a power of two"
+      ],
+      "still_differs": "the target loads the flag byte into a register, shifts it and tests the low bit; every form here folds to a direct memory bit test, 4 bytes shorter",
+      "suspected_cause": "a by value flag helper on a byte field that this compiler does not keep as a shift (cookbook rule 16 does not survive for a byte field)",
+      "best_similarity": 79.27,
+      "similarity_basis": "similar bytes from align.py for the best draft",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/465660.cpp"
+      }
     }
   ]
 }

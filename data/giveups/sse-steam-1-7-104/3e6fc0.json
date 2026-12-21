@@ -35,6 +35,33 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "nested ifs with the per sex slot repeated",
+        "an early return on a null value",
+        "a reference to the slot",
+        "a temporary for the new result",
+        "a ternary create",
+        "operator new as throw() and as noexcept",
+        "the shared memory manager header instead of own declarations",
+        "a class operator delete",
+        "placement new on an explicit allocation, with and without a null test",
+        "constructor throw() or noexcept under 19.00 and 19.16",
+        "recipe sweep (no recipe lines up)"
+      ],
+      "still_differs": "the target has no exception data, a shrink wrapped prologue that saves one register late in its own unwind part, and still spills the allocation result to a stack slot before its null test",
+      "suspected_cause": "prologue shape and a spill of the new result without exception data; source of the spill not found",
+      "best_similarity": 45.93,
+      "similarity_basis": "similar bytes from align.py for the best draft",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3e6fc0.cpp"
+      }
     }
   ]
 }

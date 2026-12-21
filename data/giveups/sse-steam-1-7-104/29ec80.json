@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x29ec80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a stream class with constructor and destructor",
+        "an explicit close call instead of the destructor",
+        "a bool returning word read with a temporary and an if per field",
+        "separate temporaries per field",
+        "temporaries through pointers",
+        "memcpy for the word load",
+        "recipe sweep"
+      ],
+      "still_differs": "the target keeps the first two words in memory temporaries (swapped in place, reloaded, widened) and rereads the swap flag before every read; ours keeps them in registers and is 33 bytes shorter",
+      "suspected_cause": "memory bound temporaries, probably from aliasing between the destination stores and the stream object",
+      "best_similarity": 59.56,
+      "similarity_basis": "similar bytes from align.py for the best draft",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/29ec80.cpp"
+      }
+    }
+  ]
+}

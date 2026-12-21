@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1220410",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a clear member with a shared zeroing tail",
+        "an early return for the empty case",
+        "a for loop and a loop with the decrement first",
+        "the table kernel destructor with the hook callee declared noexcept (no frame at all)",
+        "the same destructor with the hook callee left throwing (all code bytes match)",
+        "a hook defined empty in the same file",
+        "a base or member with an empty user written destructor",
+        "an allocator member whose destructor frees the storage"
+      ],
+      "still_differs": "every code byte, the unwind data and the funclets agree; the exception data differs: the target frame has no ip to state entry, ours has one at the hook call",
+      "suspected_cause": "a throwing call present when the frame is laid out that later folds away; same wall as cookbook notes 155ee00 and 3253b0",
+      "best_similarity": 100.0,
+      "similarity_basis": "code bytes of the best compare (162 of 162); the exception data differs",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1220410.cpp"
+      }
+    }
+  ]
+}

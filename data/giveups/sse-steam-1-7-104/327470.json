@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x327470",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a loop with break inside",
+        "the entries in a local",
+        "the index in a named local",
+        "a 64 bit index with a separate test",
+        "a found flag loop as in merged 0x3e8b50, with the release after and inside the loop",
+        "an inline find member (worse)",
+        "a while (true) loop (longer)",
+        "pointer arithmetic for the bucket and 32 bit index locals",
+        "a static inline find helper with a bucket reference",
+        "recipe sweep"
+      ],
+      "still_differs": "five instructions: the target keeps the entries pointer in its own register and turns the scaled index register into the entry; ours shares a register between entries and the walking entry",
+      "suspected_cause": "register coalescing choice for the entries temporary; the permuter was not available here",
+      "best_similarity": 96.0,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/327470.cpp"
+      }
+    }
+  ]
+}
