@@ -13,8 +13,8 @@
         "a constructor of a global with a dynamic initializer",
         "the size-optimising recipe"
       ],
-      "still_differs": "The target keeps the global's address in a callee-saved register across the call and returns it from there, while it writes the two members through the global's address directly; every spelling tried loads the address again after the call or writes through the register, and comes out shorter.",
-      "suspected_cause": "Link-time code generation: nothing in the image refers to these functions; they read like copies of a tree constructor made for one global object and then left without callers, which a compile to an object file does not produce.",
+      "still_differs": "Every spelling tried compiles shorter than the copy in the image. The copy treats the global like an object handed to a constructor and returns it at the end; a function written for the global itself does not compile to that shape.",
+      "suspected_cause": "Link-time code generation is the likely cause. No reference to these six functions was found in the image, and they read like copies of a tree constructor made for one global object and left without callers, which a compile to an object file does not produce.",
       "best_similarity": 20.0,
       "similarity_basis": "aligned matching bytes of the best compare, 10 of 50 (unverified)",
       "model": "claude-sonnet-5-5",

@@ -1,4 +1,3 @@
-// Near miss: 20.0% | other
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.

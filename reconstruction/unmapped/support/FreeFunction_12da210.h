@@ -11,8 +11,8 @@ struct Handle12da210 {
     void* ptr;
     void (*release)(void*);
 
-    // noexcept: the target's exception data has a terminate state covering this call
     // Invokes the release callback if present and clears the stored pointer.
+    // noexcept: the target's exception data has a terminate state covering this call
     void Reset() noexcept
     {
         if (release != nullptr) {
