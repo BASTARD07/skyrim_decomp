@@ -38,16 +38,8 @@ bool ConsoleFunctions::SetCameraFOV(const SCRIPT_PARAMETER* a_paramInfo, ScriptD
                                  a_locals, &worldValue, &firstPersonValue)) {
         return false;
     }
-    if (worldValue >= kMaxFOV) {
-        worldValue = kMaxFOV;
-    } else if (worldValue == 0.0f) {
-        worldValue = kDefaultFOV;
-    }
-    if (firstPersonValue >= kMaxFOV) {
-        firstPersonValue = kMaxFOV;
-    } else if (firstPersonValue == 0.0f) {
-        firstPersonValue = kDefaultFOV;
-    }
+    ClampFOV(worldValue);
+    ClampFOV(firstPersonValue);
     float world = worldValue;
     if (!(world > 0.0f)) {
         world = kInvertNumerator / world;
