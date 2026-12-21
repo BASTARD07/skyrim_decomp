@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Ownerf671f0_f671f0.h"
 
-// Counts the objects made; the first one registers its two callbacks with the static data manager.
+// guess: counts the objects made; the first one hands its two callbacks to the static data manager.
 Ownerf671f0::Ownerf671f0()
 {
     if (s_count++ == 0)

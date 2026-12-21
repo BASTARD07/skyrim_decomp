@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xd06700 (unmapped/support/Ownerd06700_d06700): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of 0xd06700 (unmapped/support/Ownerd06700_d06700): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Ownere7ce90, Ownere7ce90::Functione7ce90, Entrye7ce90, Valuee7ce90, Headere7ce90, Calleee82060, header, count, mask, entries, next, hash, value, unk00, unk04, unk08, unk0C, kFree, kEnd: GUESS(low) STANDIN; only what the code uses is declared
 // a_allocator, a_hash, a_slots, a_table, a_value: GUESS(low) STANDIN; placeholder names
 #pragma once

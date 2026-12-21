@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x56ee80 (unmapped/support/Owner56ee80_56ee80): source copied, names replaced by placeholders; declarations added where its code needs them.
+// Code origin: Stamped as a twin of 0x56ee80 (unmapped/support/Owner56ee80_56ee80): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them.
 // Owner56f130, Owner56f130::Function56f130, Source56f130, Part56f130, Data56f130, Callee56daa0, g_value56f130, unk00, unk04, unk28, part04, x, y, z, v04, v08, v0C, v10, id, negX, negY, negZ, lengthSquared: GUESS(low) STANDIN; only what the code uses is declared
 // a_data, a_part, a_source: GUESS(low) STANDIN; placeholder names
 #pragma once

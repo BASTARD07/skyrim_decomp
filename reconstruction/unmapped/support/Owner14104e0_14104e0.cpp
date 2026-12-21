@@ -4,11 +4,12 @@
 // 0x14104e0 Owner14104e0::Function14104e0
 // CI hash: 0x14104e0 ?Function14104e0@Owner14104e0@@QEAAXXZ
 // Adapted bodies: none.
-#include <cstring>
 
 #include "Owner14104e0_14104e0.h"
 
-// guess: when the vector has room, zeroes the next element, constructs it and moves the end forward; when it is full, calls the growing function as its last statement.
+#include <cstring>
+
+// guess: when the vector has room, zeroes the next element, constructs it and moves the last pointer forward; when it is full, calls the growing function as its last statement.
 void Owner14104e0::Function14104e0()
 {
     Element14104e0* const where = last;

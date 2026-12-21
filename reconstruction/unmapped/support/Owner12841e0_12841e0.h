@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x127a830 (unmapped/support/Owner127a830_127a830): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of 0x127a830 (unmapped/support/Owner127a830_127a830): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner12841e0, Function12841e0, unk00, unk01, text1acd2d8, text1acd2e8, text1acd260: GUESS(low); placeholder names, the texts are not yet defined in this repository
 // TextViewShared, ReportFailure128e9d0: GUESS(low) STANDIN; declared in the included header
 #pragma once

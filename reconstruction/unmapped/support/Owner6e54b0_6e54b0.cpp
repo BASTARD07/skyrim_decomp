@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Owner6e54b0_6e54b0.h"
 
-// Waits on event 4 of job slot 1 by calling Functionec1dd0 as its last statement.
+// Calls Functionec1dd0 with 1 and 4 as its last statement.
 void Owner6e54b0::Function6e54b0()
 {
     return Functionec1dd0(1, 4);

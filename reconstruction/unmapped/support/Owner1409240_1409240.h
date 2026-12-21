@@ -21,7 +21,7 @@ public:
 class Owner1409240 : public Base1409240
 {
 public:
-    // Makes a copy of this value in memory from the hook allocator.
+    // Makes a copy of this value in memory from the allocator.
     Base1409240* Clone() const override;
 
     std::uint32_t unk10;  // 10

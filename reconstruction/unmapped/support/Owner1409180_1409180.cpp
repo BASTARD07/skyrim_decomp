@@ -8,7 +8,7 @@
 
 #include <new>
 
-// Takes memory from the hook allocator and builds a copy of this value in it.
+// Takes memory from the allocator and builds a copy of this value in it.
 Base1409180* Owner1409180::Clone() const
 {
     void* memory = g_allocator3356368.acquire(sizeof(Owner1409180));

@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x110d80 (unmapped/support/Owner110d80_110d80): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of 0x110d80 (unmapped/support/Owner110d80_110d80): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner1246b0, Owner1246b0::Function1246b0, Owner1246b0::Callee124e50, Slot1246b0, Slot1246b0::first, Slot1246b0::unk08, Owner1246b0::instance: GUESS(low); only what the function uses is declared; instance is not yet defined in this repository
 #pragma once
 

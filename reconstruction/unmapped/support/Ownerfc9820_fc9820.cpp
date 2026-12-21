@@ -12,6 +12,6 @@ void Ownerfc9820::Post(void* a_first, std::int32_t a_value)
     Messagefc9820 message;
     message.first = a_first;
     message.value18C = a_value;
-    a_first = &message;
-    g_managerfc9820->queue110.Push(&a_first);
+    void* pending = &message;
+    g_managerfc9820->queue110.Push(&pending);
 }

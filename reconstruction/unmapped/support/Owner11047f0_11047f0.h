@@ -27,7 +27,7 @@ public:
 class Owner11047f0
 {
 public:
-    // Builds a command with mode zero and passes it to the target member.
+    // Builds a command with mode one and passes it to the target member.
     void Function11047f0();
 
     std::uint64_t unk00;      // 00

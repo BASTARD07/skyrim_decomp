@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xd06700 (unmapped/support/Ownerd06700_d06700): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of 0xd06700 (unmapped/support/Ownerd06700_d06700): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // 0xe7cfd0 Ownere7cfd0::Functione7cfd0
 // CI hash: 0xe7cfd0 ?Functione7cfd0@Ownere7cfd0@@QEAAXPEAXPEBUValuee7cfd0@@_K@Z
 // Adapted bodies: none.

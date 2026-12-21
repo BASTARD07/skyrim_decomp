@@ -7,4 +7,5 @@
 // Adapted bodies: none.
 #include "Owner125a9e0_125a9e0.h"
 
+// Instantiates the compared member: the call of the std::function instance that holds the lambda.
 template void std::_Func_impl_no_alloc<Lambda125a9e0, void, BSPlatform::BNetResult, std::uint64_t, const BSPlatform::BSUserContent&>::_Do_call(BSPlatform::BNetResult&&, std::uint64_t&&, const BSPlatform::BSUserContent&);

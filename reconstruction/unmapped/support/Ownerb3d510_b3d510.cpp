@@ -10,7 +10,7 @@
 #include <new>
 
 // Builds the base parts, then sets the kind word.
-Ownerb3d510::Ownerb3d510(std::int32_t a_flag) :
+inline Ownerb3d510::Ownerb3d510(std::int32_t a_flag) :
     Ownerb3d510Mid(a_flag)
 {
     kind = 0xB;

@@ -11,7 +11,7 @@
 // __debugbreak: the toolchain's own <intrin.h>
 Owner127a830* Owner127a830::Function127a830()
 {
-    // guess: two assertion macros on the same flag; the line numbers are the ones the image passes.
+    // guess: two assertion checks on the same flag; the two numbers are the ones the image passes.
     if (!unk08 && TextViewShared::ReportFailure128e9d0(text1acd2d8, text1acd2e8, text1acd260, 356)) {
         // the debugger break the assertion asks for when the report returns true
         __debugbreak();

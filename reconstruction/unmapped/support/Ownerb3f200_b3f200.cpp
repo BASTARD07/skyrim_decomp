@@ -10,7 +10,7 @@
 #include <new>
 
 // Sets the kind word and the own table after the base part is built.
-Ownerb3f200::Ownerb3f200(std::int32_t a_flag) :
+inline Ownerb3f200::Ownerb3f200(std::int32_t a_flag) :
     Ownerb3f200Base(a_flag)
 {
     kind = 29;

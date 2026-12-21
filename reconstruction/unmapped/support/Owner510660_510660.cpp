@@ -12,6 +12,6 @@ void Owner510660::Post(void* a_first, std::int32_t a_value)
     Message510660 message;
     message.first = a_first;
     message.value18C = a_value;
-    a_first = &message;
-    g_manager510660->queue110.Push(&a_first);
+    void* pending = &message;
+    g_manager510660->queue110.Push(&pending);
 }

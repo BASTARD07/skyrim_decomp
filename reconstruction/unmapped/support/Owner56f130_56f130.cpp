@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x56ee80 (unmapped/support/Owner56ee80_56ee80): source copied, names replaced by placeholders; declarations added where its code needs them.
+// Code origin: Stamped as a twin of 0x56ee80 (unmapped/support/Owner56ee80_56ee80): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them.
 // 0x56f130 Owner56f130::Function56f130
 // CI hash: 0x56f130 ?Function56f130@Owner56f130@@QEAAXPEBUSource56f130@@@Z
 // Adapted bodies: none.

@@ -12,12 +12,11 @@
 ## What differed
 
 The function looks up a value for a handle and calls a virtual function of the object's second part. That part
-starts 0x20 bytes into the object, after a first part made of a table pointer and three words, so the call passes
-the object's address plus 0x20. The first draft declared the first part without virtual functions. MSVC lays out a
-base that has a virtual table before a base that has none, whatever the order of the base list, so the second part
-moved to the start of the object and the call passed the object's own address.
+starts 0x20 bytes into the object, after a first part made of a table pointer and three words. The first draft
+declared the first part without virtual functions. MSVC lays out a base that has a virtual table before a base that
+has none, whatever the order of the base list, so the second part moved to the start of the object.
 
-This is also the family note for the 119 functions of this pull request, in 32 groups of equal code that no
+This is also the family note for the 114 functions of this pull request, in 31 groups of equal code that no
 matched function shares. One member of each group was drafted by hand. A generator copied it to the other members
 with their own names; where a value differs between members (an offset, a size, a constant, a table slot), it was
 then set to the member's own, and compare checked every member. Each copy's `Code origin:` line names its
@@ -27,7 +26,7 @@ lookup passes is the one value that differs between them.
 ## Spellings tried that did not help
 
 - The first part as a plain struct of four words, the first standing for its table pointer: the compiler placed
-  the polymorphic second part first, and the adjustment of the object's address before the call went away.
+  the polymorphic second part first.
 
 ## Spelling that fixed it
 

@@ -4,11 +4,12 @@
 // 0x13f9600 Owner13f9600::Function13f9600
 // CI hash: 0x13f9600 ?Function13f9600@Owner13f9600@@QEAAXXZ
 // Adapted bodies: none.
-#include <cstring>
 
 #include "Owner13f9600_13f9600.h"
 
-// guess: when the vector has room, zeroes the next element, constructs it and moves the end forward; when it is full, calls the growing function as its last statement.
+#include <cstring>
+
+// guess: when the vector has room, zeroes the next element, constructs it and moves the last pointer forward; when it is full, calls the growing function as its last statement.
 void Owner13f9600::Function13f9600()
 {
     Element13f9600* const where = last;

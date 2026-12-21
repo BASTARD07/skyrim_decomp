@@ -27,7 +27,7 @@ public:
     {
         Shared8ce790* held = target;
         if (held) {
-            // the interlocked intrinsics take a volatile long pointer
+            // volatile: the interlocked intrinsics take a volatile long pointer
             if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&held->refCount08)) == 0) {
                 delete held;
             }

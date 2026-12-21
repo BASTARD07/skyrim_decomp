@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Ownerf9eb80_f9eb80.h"
 
-// Counts the objects made; the first one registers its two callbacks with the static data manager.
+// guess: counts the objects made; the first one hands its two callbacks to the static data manager.
 Ownerf9eb80::Ownerf9eb80()
 {
     if (s_count++ == 0)

@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x588fb0 (unmapped/support/Owner588fb0_588fb0): source copied, names replaced by placeholders; declarations added where its code needs them.
+// Code origin: Stamped as a twin of 0x588fb0 (unmapped/support/Owner588fb0_588fb0): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them.
 // Owner589130, Owner589130::Function589130, Target589130, Target589130::Unk_00, Target589130::Unk_01, Target589130::Unk_02, Target589130::Unk_03, Target589130::Unk_04, Target589130::Unk_05, Target589130::Unk_06, Target589130::Unk_07, Target589130::Unk_08, Target589130::Unk_09, Target589130::Unk_0A, Target589130::Unk_0B, Target589130::Unk_0C, Target589130::Unk_0D, Target589130::Unk_0E, Callee5869a0, a_flag: GUESS(low) STANDIN; neither class is identified, only what the code uses is declared; slot not established, 0E is the slot this function calls
 // a_owner: GUESS(low) STANDIN; placeholder names
 #pragma once

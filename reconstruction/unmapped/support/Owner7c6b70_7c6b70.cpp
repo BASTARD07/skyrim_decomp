@@ -6,8 +6,11 @@
 // Adapted bodies: none.
 #include "Owner7c6b70_7c6b70.h"
 
+// Converts radians to degrees; the literal is the factor the function uses.
+constexpr float kDegreesPerRadian = 57.295776f;
+
 // Calls a helper on the value argument and stores the result, scaled by a constant, through the last argument.
 void Owner7c6b70::Function7c6b70(std::uint64_t* a_unk0, void* a_unk1, bool a_flag, std::uint64_t a_value, float* a_out)
 {
-    *a_out = Callee6af1d0(a_value) * 57.295776f;
+    *a_out = Callee6af1d0(a_value) * kDegreesPerRadian;
 }

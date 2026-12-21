@@ -6,7 +6,7 @@
 // CI hash: 0x131ea00 ?Function131ea00@Owner131ea00@@SAPEAXPEAX000@Z
 #include "Owner131ea00_131ea00.h"
 
-// Gets a block of the object's size from the heap call and builds the object in it from the four arguments.
+// Gets a block from the allocator and builds the object in it from the arguments.
 void* Owner131ea00::Function131ea00(void* a_first, void* a_second, void* a_third, void* a_fourth)
 {
     void* block = g_allocator3356368.acquire(0x178);

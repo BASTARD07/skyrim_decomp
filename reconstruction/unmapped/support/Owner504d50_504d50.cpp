@@ -12,6 +12,6 @@ void Owner504d50::Post(void* a_first, std::int32_t a_value)
     Message504d50 message;
     message.first = a_first;
     message.value18C = a_value;
-    a_first = &message;
-    g_manager504d50->queue110.Push(&a_first);
+    void* pending = &message;
+    g_manager504d50->queue110.Push(&pending);
 }

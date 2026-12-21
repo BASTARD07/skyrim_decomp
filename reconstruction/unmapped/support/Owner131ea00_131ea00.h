@@ -14,7 +14,7 @@
 class Owner131ea00
 {
 public:
-    // compared: 0x131ea00; gets a block from the heap call and builds an object in it from four arguments
+    // compared: 0x131ea00; gets a block from the allocator and builds an object in it from the arguments
     static void* Function131ea00(void* a_first, void* a_second, void* a_third, void* a_fourth);
 
     // Not reconstructed here: builds the object in the block it is given.
