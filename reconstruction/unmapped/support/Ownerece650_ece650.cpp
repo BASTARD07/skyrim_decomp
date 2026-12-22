@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// AutoMemContext, g_memoryContext_tls_0x768: from bscore/AutoMemContext.h, labelled there (included by the .cpp)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there (included by the .cpp)
+// g_memoryContext_tls_0x768: from bscore/AutoMemContext.h, labelled there (included by the .cpp)
 // g_streamContext331B550: from unmapped/support/FreeFunction_ecef30.h, labelled there (included by the .cpp)
 // kPathContext: GUESS(low); the allocation context value used around the call
 // 0xece650 Ownerece650::RegisterGlobalPath

@@ -49,6 +49,7 @@ public:
     std::int32_t unk38;      // 38
     float unk3C;             // 3C
     float unk40;             // 40
+    std::uint32_t unk44;  // 44
     EntryArrayba8bc0 items48;  // 48
     void* unk58;             // 58
     void* unk60;             // 60

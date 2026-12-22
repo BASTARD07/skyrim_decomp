@@ -45,6 +45,7 @@ public:
 
     std::uint16_t unk08;     // 08
     std::uint16_t unk0A;     // 0A
+    std::uint32_t unk0C;  // 0C
     Handleaa76e0 unk10;      // 10
     void* unk18;             // 18
     EntryArrayb331c0 items20;  // 20
