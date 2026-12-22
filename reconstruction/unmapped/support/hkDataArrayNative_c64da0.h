@@ -13,7 +13,7 @@
 class hkDataArrayNative
 {
 public:
-    // guess: kinds of stored element, named by the width and sign of the value read.
+    // guess: kinds of stored element, named by the width of the value read, and by its sign where the code tells signed from unsigned apart.
     enum ElementKind : int
     {
         kSigned8A    = 1,

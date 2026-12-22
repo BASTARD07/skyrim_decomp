@@ -24,6 +24,7 @@ Ownere853c0::Ownere853c0()
     , unk60(0)
     , unk68(0)
 {
+    // The members after 68 are set in the order the compared code stores them.
     unk90 = 0;
     unk98 = 0;
     unk7C = 0;

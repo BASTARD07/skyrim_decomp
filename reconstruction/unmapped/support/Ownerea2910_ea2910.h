@@ -45,7 +45,7 @@ class Ownerea2910
 {
 public:
 
-    // Creates a node for the given source node with its two sizes moved by the amount, stores the amount as the source node's second size, and appends the new node to the three lists it belongs to.
+    // Creates a node for the given source node with its two sizes moved by the amount, stores the amount in the item's field at 2C and as the source node's second size, and appends the new node to the three lists it belongs to.
     void Functionea2910(Nodeea2910* source, int amount);  // compared: 0xea2910
 
     // Not reconstructed here; guess: creates a node from a payload pointer and two sizes.
