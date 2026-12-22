@@ -36,7 +36,7 @@ struct Element13e3a50
 };
 static_assert(sizeof(Element13e3a50) == 0x680, "Element13e3a50 size");
 
-// A holder for the compared function, which is free-standing.
+// A holder for the compared function, which is a static member function.
 class Owner13e3a50
 {
 public:

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; sibling source; the twin unit reconstruction/unmapped/support/Ownerc22ca0_c22ca0).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xc22ca0 (unmapped/support/Ownerc22ca0_c22ca0): source copied, names replaced by placeholders, and the values that differ set to this function's; the routine's and fields' names come from the sibling, the class and type names and the offset placeholders are this project's.
+// Code origin: Stamped as a twin of 0xc22ca0 (unmapped/support/Ownerc22ca0_c22ca0): source copied, names replaced by placeholders, and the values that differ set to this function's; the routine's name and the motor fields' names come from the sibling; the schema's first, type and schemas fields, the class and type names and the offset placeholders are this project's.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xc25ec0 Ownerc25ec0::CommitJacobian
 // Adapted bodies: Ownerc25ec0::CommitJacobian, copied from the twin unit reconstruction/unmapped/support/Ownerc22ca0_c22ca0 (this project, CC0-1.0), whose body is adapted from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_009e0000_o2.cpp (CC0-1.0).

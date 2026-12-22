@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; sibling source).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the Fallout 3 sibling decompilation's angular velocity motor commit; the class names and layouts are placeholders, and the routine's and fields' names come from the sibling.
+// Code origin: adapted from the Fallout 3 sibling decompilation's angular velocity motor commit; the class names and layouts are placeholders, and the routine's name and the motor fields' names come from the sibling (the schema's first, type and schemas fields are named in this project).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xc22ca0 Ownerc22ca0::CommitJacobian
 // Adapted bodies: Ownerc22ca0::CommitJacobian, momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_009e0000_o2.cpp (_hk1dAngularVelocityMotorCommitJacobian, CC0-1.0)

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; sibling source).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the Fallout 3 sibling decompilation's angular velocity motor commit; the class names and layouts are placeholders, and the routine's and fields' names come from the sibling.
+// Code origin: adapted from the Fallout 3 sibling decompilation's angular velocity motor commit; the class names and layouts are placeholders, and the routine's name and the motor fields' names come from the sibling (the schema's first, type and schemas fields are named in this project).
 // Ownerc22ca0, MotorInfoc22ca0, QueryInc22ca0, Jacobianc22ca0, SchemaOutc22ca0, Schemac22ca0, kEpsilon, kSchemaType: GUESS(low) STANDIN; partial views, only what the code uses is declared
 // Ownerc22ca0::CommitJacobian: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the sibling names the routine _hk1dAngularVelocityMotorCommitJacobian
 // targetPosition, targetVelocity, maxForce, minForce, tau, damping, microStepDeltaTime, substepInvDeltaTime, angularRhs, maxImpulse, minImpulse, velocity: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); field and value names of the sibling's body, which this unit adapts
