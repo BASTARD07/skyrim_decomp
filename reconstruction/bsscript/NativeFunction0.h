@@ -8,7 +8,7 @@
 // the call), runs the native callback and stores its result, or no value, for the script.
 #pragma once
 
-#include "NativeFunctionBase.h"
+#include "NativeFunctionResult.h"
 
 namespace BSScript
 {
@@ -26,13 +26,18 @@ namespace BSScript
             stack->GetPageForFrame(&a_frame);
             Stub callback = stub;
             Base* base = UnpackObject<Base>(a_baseValue, a_vm);
-            if (!base) {
-                return false;
+            bool success = true;
+            R value;
+            if (base) {
+                value = callback(&a_vm, a_stackID, base);
+            } else {
+                success = false;
             }
-            R value = callback(&a_vm, a_stackID, base);
-            Variable result = PackObject(value, a_vm);
-            a_resultValue = result;
-            return true;
+            if (success) {
+                Variable result = PackObject(value, a_vm);
+                a_resultValue = result;
+            }
+            return success;
         }
 
         Stub stub;  // 50
@@ -57,7 +62,7 @@ namespace BSScript
             } else {
                 success = false;
             }
-            Variable result(NoneVariable());
+            Variable result(NativeFunctionResult<NativeFunction0>::Empty());
             a_resultValue = result;
             return success;
         }

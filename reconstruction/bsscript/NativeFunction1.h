@@ -8,7 +8,7 @@
 // the call), runs the native callback and stores its result, or no value, for the script.
 #pragma once
 
-#include "NativeFunctionBase.h"
+#include "NativeFunctionResult.h"
 
 namespace BSScript
 {
@@ -59,7 +59,7 @@ namespace BSScript
             } else {
                 success = false;
             }
-            Variable result(NoneVariable());
+            Variable result(NativeFunctionResult<NativeFunction1>::Empty());
             a_resultValue = result;
             return success;
         }
