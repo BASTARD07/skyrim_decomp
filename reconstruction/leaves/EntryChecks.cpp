@@ -171,6 +171,7 @@ void EntryChecks::InitBuckets_c67200(Bucket32Table* table, Bucket32* buckets, un
 }
 
 // Set complementary switches and clear any linked points.
+// CrashLogger suggests a constraint-data owner. The flags and linked point stores support the operation name only.
 void EntryChecks::SwitchAndClear_b65880(SwitchState* state, PointOwner* owner, unsigned char enabled)
 {
     state->enabled = enabled;

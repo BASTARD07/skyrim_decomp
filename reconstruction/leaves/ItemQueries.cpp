@@ -65,12 +65,15 @@ bool ItemQueries::HasAllowedKinds_51a930(const FlagGroup* group)
 {
     // Empty slots are allowed; occupied slots need one of the two accepted kinds.
     auto allowed = [](const FlagWord* word) {
-        constexpr unsigned kKindMask = 0x70000000;
+        constexpr unsigned kKindShift = 28;
+        constexpr unsigned kKindMask = 7u << kKindShift;
+        constexpr unsigned kFirstKind = 3u << kKindShift;
+        constexpr unsigned kSecondKind = 4u << kKindShift;
         if (!word) {
             return true;
         }
         unsigned kind = word->flags & kKindMask;
-        return kind == 0x30000000 || kind == 0x40000000;
+        return kind == kFirstKind || kind == kSecondKind;
     };
     return allowed(group->items[0]) && allowed(group->items[1]) &&
            allowed(group->items[2]) && allowed(group->items[3]);
@@ -102,6 +105,7 @@ void ItemQueries::SetOption_6c2c10(OptionBits* options, bool enabled)
 }
 
 // Flush whole bytes from a sixteen-bit accumulator.
+// CrashLogger suggests a bit-buffer flush. The body supports the partial buffer operation, with the broader type unresolved.
 void ItemQueries::FlushBytes_a9c580(BitWriter* writer)
 {
     if (writer->bits == 16) {
@@ -176,18 +180,19 @@ Transform* ItemQueries::GetTransform_1058b40(const TransformSource* source, Tran
     if (source->data) {
         *out = source->data->value;
     } else {
-        _mm_storeu_ps(out->rows[0].values, _mm_setzero_ps()); // Clear four floats without assuming vector alignment.
-        _mm_storeu_ps(out->rows[1].values, _mm_setzero_ps()); // Clear four floats without assuming vector alignment.
-        _mm_storeu_ps(out->rows[2].values, _mm_setzero_ps()); // Clear four floats without assuming vector alignment.
-        out->rows[0].values[0] = 1.0f;
-        out->rows[1].values[1] = 1.0f;
-        out->rows[2].values[2] = 1.0f;
-        _mm_storeu_ps(out->rows[3].values, _mm_setzero_ps()); // Clear four floats without assuming vector alignment.
+        _mm_storeu_ps(&out->row00.x, _mm_setzero_ps()); // Clear four floats without assuming vector alignment.
+        _mm_storeu_ps(&out->row10.x, _mm_setzero_ps()); // Clear four floats without assuming vector alignment.
+        _mm_storeu_ps(&out->row20.x, _mm_setzero_ps()); // Clear four floats without assuming vector alignment.
+        out->row00.x = 1.0f;
+        out->row10.y = 1.0f;
+        out->row20.z = 1.0f;
+        _mm_storeu_ps(&out->row30.x, _mm_setzero_ps()); // Clear four floats without assuming vector alignment.
     }
     return out;
 }
 
 // Set each value to one and clear the dirty flag.
+// CrashLogger suggests a Havok owner. The stores establish the value reset, with the owner unresolved.
 void ItemQueries::ResetValues_10c59f0(StateValues* state)
 {
     for (int i = 0; i < state->count; ++i) {

@@ -45,6 +45,7 @@ void Dispatch::Assign_fd8aa0(Holder* holder, Counted* const* src)
 }
 
 // Request one byte per item and accumulate the transfer count.
+// CrashLogger suggests a stream buffer reader. The forwarded read identifies the operation, with the owner unresolved.
 void Dispatch::ReadBlock_3fdce0(Adapter* adapter, void* data, unsigned count)
 {
     auto stream = adapter->stream;
@@ -53,6 +54,7 @@ void Dispatch::ReadBlock_3fdce0(Adapter* adapter, void* data, unsigned count)
 }
 
 // Request one byte per item and accumulate the transfer count.
+// CrashLogger suggests a stream buffer writer. The forwarded write identifies the operation, with the owner unresolved.
 void Dispatch::WriteBlock_3fdee0(Adapter* adapter, void* data, unsigned count)
 {
     auto stream = adapter->stream;

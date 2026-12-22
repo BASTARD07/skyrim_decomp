@@ -210,12 +210,17 @@ struct RangeIdentity
 
 struct RangeVector
 {
-    float values[4];  // 0x00
+    float unk00;
+    float unk04;
+    float unk08;
+    float unk0c;
 };
 
 struct RangeAxes
 {
-    RangeVector axes[3];  // 0x00
+    RangeVector axis00;
+    RangeVector axis10;
+    RangeVector axis20;
 };
 
 struct RangeFrame

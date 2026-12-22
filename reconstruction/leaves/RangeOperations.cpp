@@ -107,6 +107,7 @@ int RangeOperations::LookupLink_ab7470(const RangeIndex* index, UInt id, RangeLi
 }
 
 // Total individual links, fixed-size entries and block counts.
+// CrashLogger suggests a free-list count. The count agrees, but the accessed fields alone leave the owning layout unresolved.
 Size RangeOperations::CountEntries_abc130(const RangePool* pool)
 {
     Size count = 0;
@@ -137,6 +138,7 @@ UInt RangeOperations::CountPairs_ac4de0(const RangeHash* table, Size key, Size v
 }
 
 // Update the state and its inverse flag and detach the optional chain.
+// CrashLogger suggests a constraint-data owner. The flag updates and optional chain reset support the operation name only.
 void RangeOperations::SetToggle_b64c60(RangeToggle* state, RangeContext* context, Byte enabled)
 {
     state->enabled = enabled;

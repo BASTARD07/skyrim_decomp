@@ -11,7 +11,10 @@ struct Item;
 
 struct Quad
 {
-    float values[4];  // 00
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+    float w;  // 0C
 };
 
 struct QueryOwner
@@ -33,7 +36,12 @@ struct ActiveQuery
 
 struct QuadGroup
 {
-    Quad rows[6];  // 00
+    Quad row00;
+    Quad row10;
+    Quad row20;
+    Quad row30;
+    Quad row40;
+    Quad row50;
 };
 
 struct GroupBuffer
@@ -153,7 +161,10 @@ struct ClassifiedList
 
 struct Transform
 {
-    Quad rows[4];  // 00
+    Quad row00;
+    Quad row10;
+    Quad row20;
+    Quad row30;
 };
 
 struct TransformData

@@ -18,7 +18,12 @@ struct Counted
 
 struct Holder
 {
-    Byte gap[40];
+    // Opaque prefix. The reconstruction only observes the object at 0x28.
+    unsigned long long unk00;
+    unsigned long long unk08;
+    unsigned long long unk10;
+    unsigned long long unk18;
+    unsigned long long unk20;
     Counted* object;
 };
 

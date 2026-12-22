@@ -246,6 +246,7 @@ int DataOperations::MapKind_12b4330(int kind)
 }
 
 // Measure the string when no cached length is available.
+// CrashLogger suggests a destructor. This body returns whether a string length is nonzero, so the owner stays unverified.
 bool DataOperations::HasText_12ec2d0(const SizedText* value)
 {
     return (value->length == 0xFFFF ? static_cast<unsigned>(strlen(value->text)) : value->length) != 0;
