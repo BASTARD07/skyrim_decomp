@@ -13,7 +13,7 @@ static inline bool TestBit_676140(std::uint32_t a_flags, std::uint32_t a_bit)
     return static_cast<std::uint8_t>(a_flags >> a_bit) % 2 == 1;
 }
 
-// Returns whether bit 18 (essential) of boolFlags is set.
+// Returns whether bit 18 (essential) of the flags is set; with the boolean true, bit 19 (protected) counts as well.
 static inline bool IsEssential(std::uint32_t a_flags, bool a_includeProtected)
 {
     bool essential = ((a_flags >> 18) & 1) != 0;

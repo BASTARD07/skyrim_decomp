@@ -17,6 +17,7 @@ bool Actor::ShouldRespondToActorCollision(void* a_arg1, Actor** a_otherPtr)
         }
         return false;
     }
+    // NOTE: original calls the process here without a null check, although the condition above tests it.
     currentProcess->Function702520();
     return false;
 }
