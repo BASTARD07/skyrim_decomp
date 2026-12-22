@@ -7,3 +7,5 @@
 
 // TESTexture.h has bytes in place of the name and no destructor. BGSMenuIcon.h declares both, and every slot of the class.
 #include "../../skyrim/interface/BGSMenuIcon.h"
+
+static_assert(sizeof(TESTexture) == 0x10, "TESTexture size");

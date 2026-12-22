@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations and CrashLogger PDB names, also through SkyrimVM_9dbac0.h, NativeFunctionBase.h and BSTArray.h; through AutoMemContext.h, sibling decompilation code and symbol-file names).
-// Code origin: written from the pinned image listing, on the project's script headers, as a twin of 0x9edd50 (bsscript/ActorEquipArguments_9edd50): source copied, the class and its members replaced.
+// Code origin: written from the pinned image listing, on the project's script headers, as a twin of 0x9edd50 (bsscript/ActorEquipArguments_9edd50): source copied, the class and its members replaced, and the script memory context entered through the merged AutoMemContext.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9ee180 ContainerChangedEventArguments::operator()
 // Adapted bodies: ActorEquipArguments::operator(), reconstruction/bsscript/ActorEquipArguments_9edd50.cpp, same change, MIT.

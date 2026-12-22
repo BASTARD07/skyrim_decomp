@@ -3,13 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiAVObject, NiNode, NiPointer, NiTArray, WalkResult1061340: from gamebryo/nimain/NiAVObject_1061340.h, which labels them
 // VisitSceneGraph201d80, SceneVisitor201d80, SceneVisitor201d80::operator(), unk00, object, visitor: GUESS(low)
-// The CrashLogger PDB files this address under NiAVObject::FindEligibleAttachNode with four parameters. The body takes two and only walks the graph, so that name is not used.
+// The CrashLogger PDB (59818@2026.10.24) files this address under NiAVObject::FindEligibleAttachNode with four parameters. The body takes two and only walks the graph, so that name is not used.
 // CommonLibSSE-NG calls a walk of this kind TraverseScenegraphObjects, but that one has no result that skips the children, so its name is not used either.
 #pragma once
 
 #include "NiAVObject_1061340.h"
 
-// Per-object callback of a scene graph walk. A partial view: its other members are not used here.
+// Per-object callback of a scene graph walk. A partial view: the walk only hands it on and reads none of its members.
 struct SceneVisitor201d80
 {
     WalkResult1061340 operator()(NiAVObject* object);

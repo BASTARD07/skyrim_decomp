@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing and its RTTI).
-// Code origin: adapted from the merged unit skyrim_shared/forms/TESFullName_1908c0 (0x1908c0): the same class and destructor, compared here for its deleting destructor.
+// Code origin: no declaration of its own; the class comes from the merged header TESFullName_1908c0.h (0x1908c0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESFullName: EXE_RTTI
 // BaseFormComponent, BSFixedString, fullName: as labelled in TESFullName_1908c0.h
