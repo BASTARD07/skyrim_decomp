@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Owner131e620, Function131e620, Callee13c8410, Referent131e620, Primary131e620, Secondary131e620, Derived131e620, Unk_00, ref: GUESS(low); placeholder names, only what the code uses is declared
 // Global3356368, unk: from unmapped/support/Global3356368.h, labelled there
-// base, fifth, kObjectSize, memory, second, sixth, third: GUESS(low) STANDIN; placeholder names
+// base, fifth, kObjectSize, memory, object, second, sixth, third: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

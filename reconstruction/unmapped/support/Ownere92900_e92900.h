@@ -35,9 +35,9 @@ public:
     // Not reconstructed here; guess: returns the slot record prepared for the index.
     Entry_e92900* Callee_e92f80(std::uint32_t a_index);  // external: 0xe92f80
 
-    // guess: when the index is enabled, gives the holder a record for it: creates one if it has none; when the holder's
-// record belongs to another index and is in use, copies it into a fresh record from the callee and resets the
-// holder's own; the holder's record is then tagged with the index.
+    // guess: when the index is enabled, gives the holder a record for it. With no record, the holder takes the callee's
+    // record and the function returns. Otherwise, when the holder's record belongs to another index and is in use, it
+    // is copied into a fresh record from the callee and reset; then the holder's record is tagged with the index.
     void Function_e92900(Holder_e92900* a_holder, std::uint32_t a_index);  // compared: 0xe92900
 
     std::uint8_t unk00[64];  // 00

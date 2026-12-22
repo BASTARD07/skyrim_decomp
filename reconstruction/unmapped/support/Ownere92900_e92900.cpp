@@ -6,9 +6,9 @@
 // CI hash: 0xe92900 ?Function_e92900@Ownere92900@@QEAAXPEAUHolder_e92900@@I@Z
 #include "Ownere92900_e92900.h"
 
-// guess: when the index is enabled, gives the holder a record for it: creates one if it has none; when the holder's
-// record belongs to another index and is in use, copies it into a fresh record from the callee and resets the
-// holder's own; the holder's record is then tagged with the index.
+// guess: when the index is enabled, gives the holder a record for it. With no record, the holder takes the callee's
+// record and the function returns. Otherwise, when the holder's record belongs to another index and is in use, it
+// is copied into a fresh record from the callee and reset; then the holder's record is tagged with the index.
 void Ownere92900::Function_e92900(Holder_e92900* a_holder, std::uint32_t a_index)
 {
     if (enabled[a_index] != 0) {
