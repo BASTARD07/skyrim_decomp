@@ -11,7 +11,7 @@ void Owner6410e0::Function6410e0(std::uint32_t a_index, std::uint32_t a_count)
 {
     std::uint8_t* element = items + a_index * kElementSize6410e0;
     for (std::uint32_t i = 0; i < a_count; ++i) {
-        Callee6410e0(element);
+        Callee148380(element);
         element += kElementSize6410e0;
     }
 }

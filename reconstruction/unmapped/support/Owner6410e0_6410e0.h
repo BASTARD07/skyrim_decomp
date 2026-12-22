@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner6410e0, Function6410e0, Callee6410e0, kElementSize6410e0, items, a_count, a_element, a_index: GUESS(low) STANDIN; only what the code uses is declared, the element class is not identified
+// Owner6410e0, Function6410e0, Callee148380, kElementSize6410e0, items, a_count, a_element, a_index: GUESS(low) STANDIN; only what the code uses is declared, the element class is not identified
 // element, i: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
@@ -11,7 +11,7 @@
 constexpr std::size_t kElementSize6410e0 = 0x28;
 
 // Called but not reconstructed here (0x148380).
-void Callee6410e0(void* a_element);
+void Callee148380(void* a_element);
 
 class Owner6410e0
 {
