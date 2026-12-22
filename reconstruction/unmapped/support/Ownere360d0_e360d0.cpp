@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xe36030 (unmapped/support/Ownere36030_e36030): source copied, names replaced by placeholders, and the values that differ set to this function's; parts it does not use are left out.
+// Code origin: original, from the pinned image listing; written in the shape of the draft for its twin 0xe36030.
 // 0xe360d0 Ownere360d0::Functione360d0
 // Adapted bodies: none.
 // CI hash: 0xe360d0 ?Functione360d0@Ownere360d0@@QEAAXPEAUTargetse360d0@@PEAUArgumentListe360d0@@@Z

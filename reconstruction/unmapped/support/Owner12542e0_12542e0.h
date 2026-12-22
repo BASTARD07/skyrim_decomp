@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner12542e0, Wallet12542e0, Owner12542e0::unk00, Owner12542e0::flag09, Owner12542e0::flag0a, Owner12542e0::unk0B, Owner12542e0::wallet0e0, Owner12542e0::ForwardToWallet: GUESS(low)
-// Wallet12542e0::Callee12c54f0, kNoResult12542e0: GUESS(low)
+// Owner12542e0, Wallet12542e0, Owner12542e0::unk00, Owner12542e0::flag09, Owner12542e0::flag0a, Owner12542e0::unk0B, Owner12542e0::wallet0e0, Owner12542e0::ForwardToWallet: GUESS(low) STANDIN; only what the code uses is declared
+// Wallet12542e0::Callee12c54f0, kNoResult12542e0: GUESS(low) STANDIN; only what the code uses is declared
 // a_arg, a_callback, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 

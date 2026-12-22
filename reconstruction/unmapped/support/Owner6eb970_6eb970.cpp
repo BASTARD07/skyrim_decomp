@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; the twin unit reconstruction/unmapped/support/Owner6eb8f0_6eb8f0).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x6eb8f0 (unmapped/support/Owner6eb8f0_6eb8f0): source copied, names replaced by placeholders; parts it does not use are left out; the sort is a helper that takes the list head.
-// Adapted bodies: Owner6eb970::SortByKey, copied from the twin unit reconstruction/unmapped/support/Owner6eb8f0_6eb8f0 (this project, CC0-1.0).
+// Code origin: original, from the pinned image listing; written in the shape of the draft for its twin 0x6eb8f0.
+// Adapted bodies: none.
 // 0x6eb970 Owner6eb970::SortByKey
 // CI hash: 0x6eb970 ?SortByKey@Owner6eb970@@QEAAXXZ
 #include "Owner6eb970_6eb970.h"

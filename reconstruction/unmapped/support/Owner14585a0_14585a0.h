@@ -54,8 +54,8 @@ public:
     // Copies the base, then copies the member; defined as the defaulted copy in the source file.
     Owner14585a0(const Owner14585a0& a_other);
 
-    // Declared only so that the class has its own table.
-    ~Owner14585a0() override;
+    // An empty inline virtual destructor: it gives the class the table that the compared code stores.
+    ~Owner14585a0() override {}
 
     Member14585a0 unk10;  // 10
 };

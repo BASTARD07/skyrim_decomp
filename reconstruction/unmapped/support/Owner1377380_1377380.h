@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner1377380, Base13d3800, Member12ffec0, Body1377380, BodyBuffer1377380, AddHeader1349740, unk00, unk08, begin, end, capacity, request, bodyBuffer: GUESS(low); guess: a request object built on a base class that gets an Accept header added
+// Owner1377380, Base13d3800, Member12ffec0, Body1377380, BodyBuffer1377380, AddHeader1349740, unk00, unk08, begin, end, capacity, request, bodyBuffer: GUESS(low) STANDIN; guess: a request object built on a base class that gets an Accept header added
 // a_body, a_first, a_flagOne, a_flagThree, a_flagTwo, a_name, a_number, a_second, a_third, a_value: GUESS(low) STANDIN; placeholder names
 #pragma once
 

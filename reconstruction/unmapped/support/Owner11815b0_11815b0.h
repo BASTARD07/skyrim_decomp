@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner11815b0, ObjectHeap11815b0, Object117f660, Context11815b0, Create, Allocate, SetName, SetValue, GetHandle, Register1184870, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, unk00, part330, context, heap: GUESS(low); guess: a factory that makes a named object from a heap and registers it
+// Owner11815b0, ObjectHeap11815b0, Object117f660, Context11815b0, Create, Allocate, SetName, SetValue, GetHandle, Register1184870, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, unk00, part330, context, heap: GUESS(low) STANDIN; guess: a factory that makes a named object from a heap and registers it
 // a_extra, a_flag, a_handle, a_length, a_name, a_owner, a_part, a_size, a_value, memory, object: GUESS(low) STANDIN; placeholder names
 #pragma once
 

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
-// Owner158f150, Target158f150, Data158f150, Factory331d7c0, g_factory331d7c0, Target158f150::unk00, Target158f150::data128, Owner158f150::Callee158f1e0, Owner158f150::AttachNewData: GUESS(low)
-// Factory331d7c0::Slot00 to Factory331d7c0::Slot1F, Factory331d7c0::Create, Data158f150::Slot02 to Data158f150::Slot26, Data158f150::Attach: GUESS(low)
+// Owner158f150, Target158f150, Data158f150, Factory331d7c0, g_factory331d7c0, Target158f150::unk00, Target158f150::data128, Owner158f150::Callee158f1e0, Owner158f150::AttachNewData: GUESS(low) STANDIN; only what the code uses is declared
+// Factory331d7c0::Slot00 to Factory331d7c0::Slot1F, Factory331d7c0::Create, Data158f150::Slot02 to Data158f150::Slot26, Data158f150::Attach: GUESS(low) STANDIN; only what the code uses is declared
 // a_flag, a_target, data, target: GUESS(low) STANDIN; placeholder names
 // Slot01, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25: GUESS(low) STANDIN; placeholder names
 #pragma once

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerf22180, Innerf22180, Nodef22180, Resultf22180, Calleef248b0, Calleef23b90: GUESS(low); placeholder names, only what the code uses is declared
-// Ownerf22180::Functionf22180, Nodef22180::inner, Innerf22180::value, Resultf22180::outValue20, Resultf22180::outValue24, Resultf22180::outValue30, Resultf22180::outValue3c: GUESS(low)
+// Ownerf22180::Functionf22180, Nodef22180::inner, Innerf22180::value, Resultf22180::outValue20, Resultf22180::outValue24, Resultf22180::outValue30, Resultf22180::outValue3c: GUESS(low) STANDIN; only what the code uses is declared
 // a_first, a_firstValue, a_flag, a_found, a_inner, a_result, a_second, a_secondValue, a_unk20, a_unk24, a_unk30, a_unk30_again, a_unk3c, a_unused, firstInner, secondInner: GUESS(low) STANDIN; placeholder names
 // Nodef22180::unk00, Innerf22180::unk00, Resultf22180::unk00, Resultf22180::unk28, Resultf22180::unk34: GUESS(low) STANDIN; placeholder names
 #pragma once

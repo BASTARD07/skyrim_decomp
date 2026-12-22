@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x5adb30 (unmapped/support/Owner5adb30_5adb30): source copied, the class names and the called function replaced.
+// Code origin: original, from the pinned image listing; written in the shape of the draft for its twin 0x5adb30.
 // 0x6410e0 Owner6410e0::Function6410e0
 // CI hash: 0x6410e0 ?Function6410e0@Owner6410e0@@QEAAXII@Z
 // Adapted bodies: none.

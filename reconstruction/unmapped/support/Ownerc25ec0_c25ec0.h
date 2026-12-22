@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing; the sibling decompilation named below).
+// Source exposure: mixed (the pinned image listing; sibling source; the twin unit reconstruction/unmapped/support/Ownerc22ca0_c22ca0).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xc22ca0 (unmapped/support/Ownerc22ca0_c22ca0): source copied, names replaced by placeholders, and the values that differ set to this function's; the routine's and fields' names come from the sibling, the class and type names and the offset placeholders are this project's.
+// Adapted bodies: Ownerc25ec0::CommitJacobian, copied from the twin unit reconstruction/unmapped/support/Ownerc22ca0_c22ca0 (this project, CC0-1.0), whose body is adapted from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_009e0000_o2.cpp (CC0-1.0).
 // Ownerc25ec0, MotorInfoc25ec0, QueryInc25ec0, Jacobianc25ec0, SchemaOutc25ec0, Schemac25ec0, kEpsilon, kSchemaType: GUESS(low) STANDIN; partial views, only what the code uses is declared
 // Ownerc25ec0::CommitJacobian: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the sibling names the routine _hk1dAngularVelocityMotorCommitJacobian
 // targetPosition, targetVelocity, maxForce, minForce, tau, damping, microStepDeltaTime, substepInvDeltaTime, angularRhs, maxImpulse, minImpulse, velocity: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); field and value names of the sibling's body, which this unit adapts

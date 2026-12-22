@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing and the executable's run-time type information; the twin unit reconstruction/unmapped/support/hkpCapsuleCapsuleAgent_c849b0).
+// Source exposure: mixed (the pinned image listing and the executable's run-time type information).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xc849b0 (unmapped/support/hkpCapsuleCapsuleAgent_c849b0): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them.
-// Adapted bodies: hkpMultiSphereTriangleAgent::ReleaseContactPointsAndDelete, copied from the twin unit reconstruction/unmapped/support/hkpCapsuleCapsuleAgent_c849b0 (this project, CC0-1.0).
+// Code origin: original, from the pinned image listing; written in the shape of the draft for its twin 0xc849b0.
+// Adapted bodies: none.
 // 0xc880d0 hkpMultiSphereTriangleAgent::ReleaseContactPointsAndDelete
 // CI hash: 0xc880d0 ?ReleaseContactPointsAndDelete@hkpMultiSphereTriangleAgent@@UEAAXPEAX@Z
 #include "hkpMultiSphereTriangleAgent_c880d0.h"

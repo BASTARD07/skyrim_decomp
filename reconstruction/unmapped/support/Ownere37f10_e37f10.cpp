@@ -1,9 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the twin unit reconstruction/unmapped/support/Ownerd8bd30_d8bd30).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xd8bd30 (unmapped/support/Ownerd8bd30_d8bd30): source copied, names replaced by placeholders; declarations added where its code needs them; parts it does not use are left out; its comparator takes the key by address.
 // 0xe37f10 Ownere37f10::LowerBounde37f10
 // CI hash: 0xe37f10 ?LowerBounde37f10@Ownere37f10@@SA_KPEAUItemse37f10@@_K1PEBIP6AHPEAX2@Z@Z
-// Adapted bodies: none.
+// Adapted bodies: Ownere37f10::LowerBounde37f10, copied from the twin unit reconstruction/unmapped/support/Ownerd8bd30_d8bd30 (this project, CC0-1.0).
 #include "Ownere37f10_e37f10.h"
 
 // Halves the range until it is empty, moving past the middle item whenever it orders before the key.

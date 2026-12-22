@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; the twin unit reconstruction/unmapped/support/Ownere36030_e36030).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xe36030 (unmapped/support/Ownere36030_e36030): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them.
-// Adapted bodies: Ownere36680::Functione36680, copied from the twin unit reconstruction/unmapped/support/Ownere36030_e36030 (this project, CC0-1.0).
+// Code origin: original, from the pinned image listing; written in the shape of the draft for its twin 0xe36030.
+// Adapted bodies: none.
 // 0xe36680 Ownere36680::Functione36680
 // CI hash: 0xe36680 ?Functione36680@Ownere36680@@QEAAXPEAUTargetse36680@@PEAUArgumentse36680@@@Z
 #include "Ownere36680_e36680.h"
