@@ -94,7 +94,7 @@ struct Context11815b0
 class Owner11815b0
 {
 public:
-    // guess: makes an object in memory from the heap, names it, stores the value, registers it with the given part (the context's own part when none is given) and returns it.
+    // guess: makes an object in memory from the heap, stores the value, names it, registers it with the given part (the context's own part when none is given) and returns it.
     Object117f660* Create(const char* a_name, void* a_value, void* a_part);  // compared: 0x11815b0
 
     // Not reconstructed here; guess: registers the handle with the part.

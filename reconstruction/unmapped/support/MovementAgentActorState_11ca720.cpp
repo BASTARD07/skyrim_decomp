@@ -12,5 +12,6 @@ void MovementAgentActorState::RegisterInterfaces(IMovementControllerRegisterInte
 {
     registerInterface = a_controller;
     a_controller->RegisterInterface(firstInterfaceName11ca720, static_cast<InterfaceA11ca720*>(this));
+    // NOTE: original makes the second call through the stored member, not through the parameter.
     registerInterface->RegisterInterface(secondInterfaceName11ca720, static_cast<InterfaceB11ca720*>(this));
 }

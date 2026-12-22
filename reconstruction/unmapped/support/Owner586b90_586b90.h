@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner586b90, Object586b90, g_map586b90, Object586b90::unk00, Object586b90::flag8b: GUESS(low) STANDIN; only what the code uses is declared
+// Owner586b90, Object586b90, g_map586b90, Object586b90::unk00, Object586b90::flag8b: GUESS(low) STANDIN; only what the code uses is declared; g_map586b90 is not yet defined in this repository
 // Owner586b90::VisitFlagged, Owner586b90::Callee58e060: GUESS(low)
 // a_slot, it: GUESS(low) STANDIN; placeholder names
 #pragma once
