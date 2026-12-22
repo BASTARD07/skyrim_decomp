@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing; written in the shape of the draft for its twin 0x6eb8f0.
+// Code origin: original, from the pinned image listing.
 // Adapted bodies: none.
 // 0x6eb970 Owner6eb970::SortByKey
 // CI hash: 0x6eb970 ?SortByKey@Owner6eb970@@QEAAXXZ

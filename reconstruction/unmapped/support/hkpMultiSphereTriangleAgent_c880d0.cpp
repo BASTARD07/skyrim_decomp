@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and the executable's run-time type information).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing; written in the shape of the draft for its twin 0xc849b0.
+// Code origin: original, from the pinned image listing.
 // Adapted bodies: none.
 // 0xc880d0 hkpMultiSphereTriangleAgent::ReleaseContactPointsAndDelete
 // CI hash: 0xc880d0 ?ReleaseContactPointsAndDelete@hkpMultiSphereTriangleAgent@@UEAAXPEAX@Z

@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing; written in the shape of the draft for its twin 0x5adb30.
+// Code origin: original, from the pinned image listing.
 // Owner6410e0, Function6410e0, Callee6410e0, kElementSize6410e0, items, a_count, a_element, a_index: GUESS(low) STANDIN; only what the code uses is declared, the element class is not identified
 // element, i: GUESS(low) STANDIN; placeholder names
 #pragma once

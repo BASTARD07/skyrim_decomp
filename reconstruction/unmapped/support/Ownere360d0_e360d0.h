@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing; written in the shape of the draft for its twin 0xe36030.
+// Code origin: original, from the pinned image listing.
 // Ownere360d0, Ownere360d0::Functione360d0, Ownere360d0::Functione36e10, ArgumentRecorde360d0, ArgumentRecorde360d0::type, ArgumentRecorde360d0::unk04, ArgumentRecorde360d0::first, ArgumentRecorde360d0::second, ArgumentListe360d0, ArgumentListe360d0::records, ArgumentListe360d0::numRecords, Targete360d0, Targete360d0::unk00, Targete360d0::value, Targete360d0::flags, Targetse360d0, Targetse360d0::targets, Targetse360d0::numTargets, kKindFloate360d0, kKindSkipe360d0, kFlagValueSete360d0: GUESS(low); placeholder names for the measured offsets and constants
 // a_arguments, a_first, a_result, a_second, a_targets, word0, word1, i, index, argv, result, stored, target: GUESS(low) STANDIN; placeholder names
 #pragma once

@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing; written in the shape of the draft for its twin 0xe36030.
+// Code origin: original, from the pinned image listing.
 // Adapted bodies: none.
 // 0xe36680 Ownere36680::Functione36680
 // CI hash: 0xe36680 ?Functione36680@Ownere36680@@QEAAXPEAUTargetse36680@@PEAUArgumentse36680@@@Z

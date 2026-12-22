@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner143a630, Owner143a630::Function143a630, Context143a630, Callee1448370, unk00, unk08, unk10, unk18, a_context, a_text, a_value, a_zero, a_flag, a_out, a_extra: GUESS(low) STANDIN; the owner is not identified, only the calls the function makes are declared
-// g_text143a630_1b172a0, g_text143a630_1b170d0: declared only, not yet defined in this repository
 // context: GUESS(low) STANDIN; placeholder names
+// g_text143a630_1b172a0, g_text143a630_1b170d0: GUESS(low); placeholders for two texts the function passes on, each named by its address; declared only
 #pragma once
 
 #include <cstdint>

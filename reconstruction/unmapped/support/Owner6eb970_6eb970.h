@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing; written in the shape of the draft for its twin 0x6eb8f0.
+// Code origin: original, from the pinned image listing.
 // Adapted bodies: none.
 // Owner6eb970, Owner6eb970::SortByKey, unk00, unk08, unk10, key, unk28, unk30, unk38, unk40, unk48, unk50, unk58, list, data, next: GUESS(low); no header declares these
 // Item6eb970, Node6eb970, SortList6eb970: GUESS(low) STANDIN; only what the code uses is declared
