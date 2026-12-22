@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing, except NiPoint3::Length in the header, which follows CommonLibSSE-NG; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x33d680 ConditionFunctions::GetPathingCurrentSpeed
 // Recipe: reconstruction/recipes/o2-fpfast.json

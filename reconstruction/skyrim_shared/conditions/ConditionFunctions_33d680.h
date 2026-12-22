@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing, except NiPoint3::Length, which follows CommonLibSSE-NG (Adapted bodies line); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::GetPathingCurrentSpeed: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
@@ -13,6 +13,9 @@
 // TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, Actor::unkA0, a_thisObj, a_result, actor, velocity: GUESS(low)
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // Recipe: reconstruction/recipes/o2-fpfast.json
+// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPoint3::Length (src/RE/N/NiPoint3.cpp:129, MIT)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenelight.cpp:477 (similar body: NiPoint3::Length; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:29576 (similar body: NiPoint3::Length; this body follows CommonLibSSE-NG)
 #pragma once
 
 #include <cmath>
