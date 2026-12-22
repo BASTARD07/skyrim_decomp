@@ -1,16 +1,17 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; unmapped/support/Global3356368.h for the allocation hook).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner13c6bd0, Obj_13c6bd0, Obj_13c6bd0::Init_1437410, g_3356368, Owner13c6bd0::Function13c6bd0: GUESS(low); partial views, only what the code uses is declared; g_3356368 is not defined in this repository yet
+// Owner13c6bd0, Obj_13c6bd0, Obj_13c6bd0::Init_1437410, Owner13c6bd0::Function13c6bd0: GUESS(low); partial views, only what the code uses is declared
 // a_first, a_p4, a_second, a_size, a_third, obj: GUESS(low) STANDIN; placeholder names
+// Global3356368, unk: from unmapped/support/Global3356368.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include "Global3356368.h"
 
 // Allocation hook of the image; not defined in this repository yet.
-extern void* (*g_3356368)(std::size_t a_size);
 
 // guess: object made and initialised by the function.
 struct Obj_13c6bd0

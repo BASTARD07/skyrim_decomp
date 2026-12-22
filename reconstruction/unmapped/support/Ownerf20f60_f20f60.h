@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerf20f60, Functionf20f60, Calleef20ec0, Itemf20f60, InfoBlockf20f60, SearchQueryf20f60, unk00, items, unk120, itemCount, source, unk10, value18, value1c, kind, item, unk01: GUESS(low); placeholder names, only what the code uses is declared
-// count, fourth, i, info, query, third, time, type: GUESS(low) STANDIN; placeholder names
+// count, fourth, i, info, kAnswerApplies, kQueryKind, query, third, time, type: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
@@ -12,7 +12,7 @@ struct Itemf20f60
 {
 };
 
-// guess: the caller's description of what is asked; only the fields this function copies are declared.
+// guess: the caller's description of what is asked; only the fields this function copies are named, the other words are gaps.
 struct InfoBlockf20f60
 {
     std::uint64_t unk00;    // 00

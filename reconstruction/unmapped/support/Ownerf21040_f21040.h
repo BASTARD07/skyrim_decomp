@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xf20f60 (unmapped/support/Ownerf20f60_f20f60): source copied, names replaced by placeholders; declarations added where its code needs them; parts it does not use are left out.
 // Ownerf21040, Functionf21040, Calleef20ec0, Itemf21040, InfoBlockf21040, SearchQueryf21040, unk00, items, unk120, itemCount, source, unk10, value18, value1c, kind, item, unk01: GUESS(low); placeholder names, only what the code uses is declared
-// count, extra, i, info, passed, query, time, type: GUESS(low) STANDIN; placeholder names
+// count, extra, i, info, kAnswerApplies, kQueryKind, passed, query, time, type: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
@@ -12,7 +12,7 @@ struct Itemf21040
 {
 };
 
-// guess: the caller's description of what is asked; only the fields this function copies are declared.
+// guess: the caller's description of what is asked; only the fields this function copies are named, the other words are gaps.
 struct InfoBlockf21040
 {
     std::uint64_t unk00;    // 00

@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-// guess: sub-object at the start of the target that takes a four-lane vector.
+// guess: sub-object of the target, at offset 0x20, that takes a four-lane vector.
 struct Inner_c3a840
 {
     // Not reconstructed here; guess: stores or applies the four-lane value to this sub-object.

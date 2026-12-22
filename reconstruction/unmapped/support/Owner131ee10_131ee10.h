@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of 0x131e620 (unmapped/support/Owner131e620_131e620): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner131ee10, Function131ee10, Callee13b7260, Referent131ee10, Primary131ee10, Secondary131ee10, Derived131ee10, Unk_00, ref: GUESS(low); placeholder names, only what the code uses is declared
 // Global3356368, unk: from unmapped/support/Global3356368.h, labelled there
-// base, fifth, memory, second, sixth, third: GUESS(low) STANDIN; placeholder names
+// base, fifth, kObjectSize, memory, second, sixth, third: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
