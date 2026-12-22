@@ -1,13 +1,13 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; class, member and slot declarations follow the community headers labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the virtual slots this unit needs
+// TESObjectREFR, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the virtual slots this unit needs; Character derives from TESObjectREFR directly, the Actor class between them is left out
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view that ends at firstPerson3D, the other bases are not declared
 // TESObjectREFR::Is3rdPersonVisible, TESObjectREFR::GetBiped1, a_firstPerson, TESObjectREFR::GetBiped2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Character::GetBiped2, PlayerCharacter::GetBiped2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); overrides named after the TESObjectREFR slot they replace; skyrim_shared/actors/Character.h declares the same name at 0x73a760
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // TESObjectREFR::Get3D2, PlayerCharacter::Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::firstPerson3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares NiPointer<NiNode>, read here as a raw pointer
+// PlayerCharacter::firstPerson3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares NiPointer<NiNode>, declared here as a raw pointer to the base class NiAVObject
 // PlayerCharacter::largeBiped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
 // Unk_00 to Unk_7D, unk008: GUESS(low); undeclared slots and members
