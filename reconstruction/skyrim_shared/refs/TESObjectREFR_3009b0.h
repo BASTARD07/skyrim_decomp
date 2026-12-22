@@ -46,7 +46,7 @@ public:
 
 struct DoorTeleportData
 {
-    // noinline: 0x304ae0; the image calls it out of line, and the caller keeps the output in a register after it
+    // This unverified stand-in preserves the linked-door lookup call boundary.
     __declspec(noinline) void GetLinkedDoor(NiPointer<TESObjectREFR>& a_out) const
     {
         BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(linkedDoor, a_out);

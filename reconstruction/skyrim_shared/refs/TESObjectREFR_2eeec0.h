@@ -89,7 +89,6 @@ class TESObjectREFR;
 extern __declspec(thread) TESObjectREFR* g_cachedRef_tls_0x5f8;
 extern __declspec(thread) NiAVObject* g_cached3D_tls_0x5f0;
 
-// "BBX", the bound extra data name.
 extern BSFixedString g_bbxName14332e3b0;
 // Scratch result of the bound query.
 extern NiPoint3 g_boundMin1431df348;

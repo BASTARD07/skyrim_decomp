@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Code origin: original; written from pinned-image observations, names from the cited sources
 // Adapted bodies: none

@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original; written from pinned-image observations, names from the cited sources
 // Adapted bodies: none
 // TESObjectREFR::sub_140750C20: CRASHLOGGER_PDB(59818@2026.10.24)
