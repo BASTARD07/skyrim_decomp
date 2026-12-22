@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner1b2aa0, Owner1b2aa0::~Owner1b2aa0, Owner1b2aa0::data, Owner1b2aa0::size, Owner1b2aa0::capacityAndFlags, kElementSize1b2aa0: GUESS(low) STANDIN; a growable array of fixed-size elements; element class and owner unknown
-// Global20bce08, Allocator20bce08, Allocator20bce08::BufFree: from unmapped/support/Global20bce08.h, labelled there
+// Global20bce08, Global20bce08::unk, Allocator20bce08, Allocator20bce08::BufFree: from unmapped/support/Global20bce08.h, labelled there
 // allocator: GUESS(low) STANDIN; placeholder names
 #pragma once
 

@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing and the executable's run-time type information; the included header draws on community source and the pinned image).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction written from the pinned image listing; the interface types are used from the included header.
 // MovementAgentActorState: STANDIN EXE_RTTI; only what the function uses is declared
 // MovementAgentActorState::RegisterInterfaces, MovementAgentActorState::Unk_01 to MovementAgentActorState::Unk_03, MovementAgentActorState::registerInterface, MovementAgentActorState::unk30, InterfaceA11ca720, InterfaceB11ca720, StageBase11ca720, firstInterfaceName11ca720, secondInterfaceName11ca720: GUESS(low)
-// MovementAgent, IMovementInterface, IPipelineStageInterface, IMovementControllerRegisterInterface, BSFixedString: from skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h, labelled there
+// MovementAgent, IMovementInterface, IPipelineStageInterface, IMovementControllerRegisterInterface, RegisterInterface, BSFixedString: from skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h, labelled there
 // a_controller: GUESS(low) STANDIN; placeholder names
 #pragma once
 

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; bshavok/hkHeapArray_b96a60.h draws on CommonLibSSE-NG declarations).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // 0xad8670 Ownerad8670::Fillad8670
 // Adapted bodies: none.
@@ -8,7 +8,8 @@
 #include "Ownerad8670_ad8670.h"
 
 // guess: builds a bit field over the record the block selects (the first record when the block holds two
-// entries or fewer), passes it to the callee together with both arguments, then frees its words when they are owned.
+// entries or fewer), passes it to the callee together with both arguments, then clears it; the words start out marked
+// as not owned, so they are freed only if the callee gave the bit field storage of its own.
 void Ownerad8670::Fillad8670(void* a_arg2, void* a_arg3)
 {
     Blockad8670* block = unk00;
