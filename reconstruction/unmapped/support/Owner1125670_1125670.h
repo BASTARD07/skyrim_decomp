@@ -11,7 +11,6 @@
 #include "../../bshavok/hkpWorld_b5a190.h"
 
 // timer name in the image, bound by address
-// The global is declared only here; it is defined in another unit of the game.
 extern const char g_timerName1125670[];
 
 class Owner1125670

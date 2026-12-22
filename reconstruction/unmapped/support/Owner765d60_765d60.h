@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x765b00 (unmapped/support/Owner765b00_765b00): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner765d60, Holder765d60, Counted765d60, Ref765d60 and their members, kDefaultIndex765d60: GUESS(low) STANDIN; only what the function uses is declared
-// a_arg, a_index, a_out, a_ref, Callee765b90, Fetch, Query, Ref765d60, Unk_00, Unk_01, _InterlockedDecrement, object, ref, refCount, storedIndex, unk00, unk0C, unk10, unk38, unkB0: GUESS(low) STANDIN; placeholder names
+// a_arg, a_index, a_out, a_ref, Callee765b90, Fetch, Query, Ref765d60, Unk_00, Unk_01, object, ref, refCount, storedIndex, unk00, unk0C, unk10, unk38, unkB0: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

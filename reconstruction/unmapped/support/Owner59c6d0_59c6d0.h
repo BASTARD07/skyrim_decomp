@@ -11,7 +11,8 @@ class Owner59c6d0
 {
 public:
     // guess: doubles a row of 8-bit samples. Each input sample gives two output samples, weighted
-    // three parts to the sample itself and one part to its neighbour; the two ends copy the edge sample.
+    // three parts to the sample itself and one part to its neighbour; the two ends copy the edge sample, and the
+    // last pair before the end is the exception the body notes.
     // Returns the output pointer.
     static std::uint8_t* Upsample2x(std::uint8_t* a_out, const std::uint8_t* a_in, std::uintptr_t a_unused,
                                     int a_count);  // compared: 0x59c6d0

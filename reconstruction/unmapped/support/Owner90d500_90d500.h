@@ -20,7 +20,6 @@ static_assert(sizeof(Element90d500) == 0x30, "Element90d500 size");
 // Value that FindIndexByName returns when no element has the name.
 constexpr std::uint32_t kNoIndex90d500 = 0xFFFFFFFF;
 
-// The global is declared only here; it is defined in another unit of the game.
 extern Element90d500* g_elements90d500;  // rva: 0x3256038
 extern std::uint32_t g_count90d500;      // rva: 0x3256048
 

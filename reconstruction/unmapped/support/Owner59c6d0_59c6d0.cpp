@@ -7,7 +7,8 @@
 #include "Owner59c6d0_59c6d0.h"
 
 // guess: doubles a row of 8-bit samples (see the header). The first and last output samples copy the
-// edge input samples; every other output sample is (3 * nearer input + farther input + 2) / 4.
+// edge input samples; every other output sample is (3 * nearer input + farther input + 2) / 4, except the first
+// of the last pair, which weights the farther input by 3 (see the NOTE in the body).
 // A single input sample is written twice. The third argument is not used.
 std::uint8_t* Owner59c6d0::Upsample2x(std::uint8_t* a_out, const std::uint8_t* a_in, std::uintptr_t, int a_count)
 {

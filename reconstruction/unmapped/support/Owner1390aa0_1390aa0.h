@@ -17,7 +17,7 @@ struct BufferSlot1390aa0 {
     std::size_t size;
     std::size_t capacity;
 
-    // Gives the memory back to the heap and clears the three members.
+    // When it holds memory, gives it back to the heap (if both heap hooks are set) and then clears the three members.
     ~BufferSlot1390aa0()
     {
         if (data != nullptr) {
