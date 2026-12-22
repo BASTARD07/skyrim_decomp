@@ -5,7 +5,7 @@
 // 0x1346a50 Function1346a50
 #include "FreeFunction_1346a50.h"
 
-// Initializes the embedded tail and forwards the subobject to the second helper.
+// Calls the first helper on the embedded tail and the second helper on the embedded subobject.
 void Function1346a50(TinyLeafObj1346a50* self)
 {
     TinyLeafSub1346a50* sub = &self->sub;

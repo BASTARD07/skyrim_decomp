@@ -5,7 +5,7 @@
 // 0x632c60 Function632c60
 #include "FreeFunction_632c60.h"
 
-// Compares the identifier and one masked flag bit.
+// Compares the first word and one masked bit of the second word.
 bool Function632c60(const TinyLeafObj632c60* left, const TinyLeafObj632c60* right)
 {
     if (left->field_00 == right->field_00)

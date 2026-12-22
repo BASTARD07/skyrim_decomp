@@ -19,6 +19,7 @@ struct TinyLeafObj4a2620
 };
 
 extern void FunctionTiny4A2C50(TinyLeafObj4a2620* self);
+// noexcept: the callee at 0x4a3040 is an implicitly noexcept destructor.
 extern void FunctionTiny4A3040(void* value) noexcept;
 
 void Function4a2620(TinyLeafObj4a2620* self) noexcept;

@@ -5,7 +5,7 @@
 // 0xce8230 Functionce8230
 #include "FreeFunction_ce8230.h"
 
-// Compares two identifiers, treating the sentinel as zero.
+// Compares the two words, treating 0xFFFFFFFF as zero.
 bool Functionce8230(const std::uint32_t* left, const std::uint32_t* right)
 {
     std::uint32_t zero = 0;

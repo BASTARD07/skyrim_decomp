@@ -19,6 +19,7 @@ struct TinyLeafObjbe3130
 };
 
 extern void FunctionTinyBE4330(TinyLeafObjbe3130* self, bool value);
+// noexcept: 0xce3f60 is a leaf with no exception data.
 extern void FunctionTinyCE3F60(void* value) noexcept;
 
 void Functionbe3130(TinyLeafObjbe3130* self) noexcept;

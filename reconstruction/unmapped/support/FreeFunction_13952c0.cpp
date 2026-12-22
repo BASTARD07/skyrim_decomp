@@ -5,7 +5,7 @@
 // 0x13952c0 Function13952c0
 #include "FreeFunction_13952c0.h"
 
-// Tears down the embedded field and marks the object atomically.
+// Calls the helper on the embedded field and updates the flag through the interlocked exchange helper.
 void Function13952c0(TinyLeafObj13952c0* self)
 {
     FunctionTiny12ED610(&self->field_50);

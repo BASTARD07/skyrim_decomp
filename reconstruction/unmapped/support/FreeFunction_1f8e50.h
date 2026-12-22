@@ -19,6 +19,7 @@ struct TinyLeafObj1f8e50
 };
 
 extern void FunctionTiny1FC460(TinyLeafObj1f8e50* self, bool value);
+// noexcept: the callee at 0x1fd730 is the matched noexcept KillTable helper.
 extern void FunctionTiny1FD730(void* value) noexcept;
 
 void Function1f8e50(TinyLeafObj1f8e50* self) noexcept;

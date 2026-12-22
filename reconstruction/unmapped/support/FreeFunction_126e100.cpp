@@ -7,7 +7,7 @@
 
 // Calls the helper when the flag is set through an inlined noexcept helper.
 // noexcept: the target's exception data has a terminate state covering this call.
-static __forceinline void CallHelper126e100(TinyLeafObj126e100* self) noexcept
+static inline void CallHelper126e100(TinyLeafObj126e100* self) noexcept
 {
     FunctionTiny1272550(self);
 }

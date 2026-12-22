@@ -5,7 +5,7 @@
 // 0x44da30 Function44da30
 #include "FreeFunction_44da30.h"
 
-// Passes the stored float as a variadic argument with the format data and argument.
+// Passes the stored float as a variadic argument after the argument and guessed global.
 void Function44da30(TinyLeafObj44da30* self, void* arg)
 {
     double value = self->field_10;

@@ -5,7 +5,7 @@
 // 0x11eaad0 Function11eaad0
 #include "FreeFunction_11eaad0.h"
 
-// Releases the stored pointer when present and reports whether it existed.
+// Calls the helper with the stored pointer when it is non-null and reports whether it was non-null.
 bool Function11eaad0(TinyLeafObj11eaad0* self)
 {
     void* object = self->field_30;

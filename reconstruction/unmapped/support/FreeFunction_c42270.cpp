@@ -5,7 +5,7 @@
 // 0xc42270 Functionc42270
 #include "FreeFunction_c42270.h"
 
-// Stores the table address, updates the inner record when present and forwards it to the helper.
+// Stores the guessed global address, updates one field on the pointer when present, and passes both to the helper.
 void Functionc42270(TinyLeafObjc42270* self)
 {
     TinyLeafInnerc42270* inner = self->field_30;

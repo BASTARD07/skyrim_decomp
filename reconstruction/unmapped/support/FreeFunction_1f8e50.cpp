@@ -5,7 +5,7 @@
 // 0x1f8e50 Function1f8e50
 #include "FreeFunction_1f8e50.h"
 
-// Calls the first helper and forwards the object to the second inside a noexcept boundary.
+// Calls the first helper with a flag and passes an embedded field's address to the second helper.
 // noexcept: the target's exception data marks the call boundary with a terminate state.
 void Function1f8e50(TinyLeafObj1f8e50* self) noexcept
 {

@@ -5,7 +5,7 @@
 // 0x57c4e0 Function57c4e0
 #include "FreeFunction_57c4e0.h"
 
-// Creates two objects, links the table address into the first and registers the second.
+// Calls the helper twice, stores the guessed global in a field of the first result and passes the second result to another helper.
 void Function57c4e0()
 {
     TinyLeafObj57c4e0* first = reinterpret_cast<TinyLeafObj57c4e0*>(FunctionTiny1598EF0());

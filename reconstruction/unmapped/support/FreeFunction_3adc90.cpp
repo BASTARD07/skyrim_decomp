@@ -5,7 +5,7 @@
 // 0x3adc90 Function3adc90
 #include "FreeFunction_3adc90.h"
 
-// Calls the helper for the object and its embedded subobject.
+// Calls the helper with the object pointer and with the address of its embedded field.
 void Function3adc90(TinyLeafObj3adc90* self)
 {
     FunctionTiny4a6d90(self);

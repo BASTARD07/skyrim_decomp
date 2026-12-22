@@ -5,7 +5,7 @@
 // 0x224170 Function224170
 #include "FreeFunction_224170.h"
 
-// Returns zero for the invalid identifier, otherwise forwards the identifier address to the helper.
+// Returns zero when the value equals -1, otherwise passes a local copy's address to the helper.
 std::int32_t Function224170(void* self, std::int32_t value)
 {
     if (value == -1)

@@ -19,6 +19,8 @@ struct TinyLeafObj10df80
 };
 
 extern void FunctionTiny10E050(TinyLeafObj10df80* self, bool value);
+// noexcept: 0xce0ca0 is a leaf with no exception data.
+// noexcept: 0xce0ca0 is a leaf with no exception data.
 extern void FunctionTinyCE0CA0(void* value) noexcept;
 
 void Function10df80(TinyLeafObj10df80* self) noexcept;

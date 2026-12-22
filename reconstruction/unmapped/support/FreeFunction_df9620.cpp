@@ -5,7 +5,7 @@
 // 0xdf9620 Functiondf9620
 #include "FreeFunction_df9620.h"
 
-// Returns the inner node when the flag is not negative and its marker is clear.
+// Returns the pointed object when the flag is non-negative and its byte is zero.
 void* Functiondf9620(TinyLeafObjdf9620* self, std::int8_t flag)
 {
     void* result = nullptr;

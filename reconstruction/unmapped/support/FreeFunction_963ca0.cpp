@@ -5,7 +5,7 @@
 // 0x963ca0 Function963ca0
 #include "FreeFunction_963ca0.h"
 
-// Compares the two identifiers and returns their order.
+// Compares the two word fields and returns their order.
 int Function963ca0(const TinyLeafObj963ca0* self, const TinyLeafOther963ca0* other)
 {
     int result = 0;

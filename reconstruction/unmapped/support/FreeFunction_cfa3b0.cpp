@@ -5,7 +5,7 @@
 // 0xcfa3b0 Functioncfa3b0
 #include "FreeFunction_cfa3b0.h"
 
-// Tears down the two embedded fields and stores the table address.
+// Calls the helper on two embedded fields and stores the guessed global address.
 void Functioncfa3b0(TinyLeafObjcfa3b0* self)
 {
     FunctionTinyEB1100(&self->field_28);
