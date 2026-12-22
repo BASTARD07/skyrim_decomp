@@ -33,7 +33,7 @@ public:
 	virtual ~NiRefObject() { _InterlockedDecrement(&ms_totalObjects); }  // 00
 	virtual void DeleteThis();  // 01
 
-	static volatile long ms_totalObjects;
+	static volatile long ms_totalObjects;  // volatile: the interlocked intrinsics take a volatile long pointer
 
 	std::uint32_t _refCount;  // 08
 	std::uint32_t unk0C;     // 0C

@@ -754,9 +754,6 @@ class bhkRigidBody : public bhkEntity
 public:
     bhkRigidBody();  // callee at 0x105c530
 
-    // Storage of a failed construction goes back through the global sized delete.
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17, compared: 0x1056e80
     void LoadBinary(NiStream& a_stream) override;                 // 18, compared: 0x10568d0
     void LinkObject(NiStream& a_stream) override;                 // 19, compared: 0x1056a60
