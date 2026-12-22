@@ -9,21 +9,21 @@
 
 #include <cstdint>
 
-// guess: the object a node points at; only the 32-bit value read from it is declared.
+// guess: the object a node points at; only the 32-bit value read from it is named.
 struct Innerf22180
 {
     std::uint64_t unk00[6];  // 00: not touched by the code
     std::uint32_t value;     // 30
 };
 
-// guess: an object that points at an Innerf22180; only that pointer is declared.
+// guess: an object that points at an Innerf22180; only that pointer is named.
 struct Nodef22180
 {
-    std::uint64_t unk00[8];
-    Innerf22180* inner;
+    std::uint64_t unk00[8];  // 00: not touched by the code
+    Innerf22180* inner;      // 40
 };
 
-// guess: the output record whose fields are passed on by address; only those fields are declared.
+// guess: the output record whose fields are passed on by address; only those fields are named.
 struct Resultf22180
 {
     std::uint32_t unk00[8];     // 00: not touched by the code

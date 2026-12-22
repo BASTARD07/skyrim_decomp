@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Adapted bodies: none.
 // hkpMultiSphereTriangleAgent: EXE_RTTI; class name as the image's type descriptor gives it
-// hkpMultiSphereTriangleAgent::~hkpMultiSphereTriangleAgent, hkpMultiSphereTriangleAgent::Unk_01, hkpMultiSphereTriangleAgent::Unk_02, hkpMultiSphereTriangleAgent::Unk_03, hkpMultiSphereTriangleAgent::Unk_04, hkpMultiSphereTriangleAgent::Unk_05, hkpMultiSphereTriangleAgent::Unk_06, hkpMultiSphereTriangleAgent::ReleaseContactPointsAndDelete, ContactMgrc880d0, ContactMgrc880d0::Unk_00, ContactMgrc880d0::Unk_01, ContactMgrc880d0::Unk_02, ContactMgrc880d0::Unk_03, ContactMgrc880d0::Unk_04, ContactMgrc880d0::ReleaseContactPoint, contactManager, contactPointIds, kContactPointCount: GUESS(low) STANDIN; only what the code uses is declared
+// hkpMultiSphereTriangleAgent::~hkpMultiSphereTriangleAgent, hkpMultiSphereTriangleAgent::Unk_01, hkpMultiSphereTriangleAgent::Unk_02, hkpMultiSphereTriangleAgent::Unk_03, hkpMultiSphereTriangleAgent::Unk_04, hkpMultiSphereTriangleAgent::Unk_05, hkpMultiSphereTriangleAgent::Unk_06, hkpMultiSphereTriangleAgent::ReleaseContactPointsAndDelete, ContactMgrc880d0, ContactMgrc880d0::Unk_00, ContactMgrc880d0::Unk_01, ContactMgrc880d0::Unk_02, ContactMgrc880d0::Unk_03, ContactMgrc880d0::Unk_04, ContactMgrc880d0::ReleaseContactPoint, contactManager, contactPointIds, kContactPointCount, kNoContactPoint: GUESS(low) STANDIN; only what the code uses is declared
 // a_arg, a_id, i: GUESS(low) STANDIN; placeholder names
 // unk08, unk18: GUESS(low); named for their offsets, the code does not touch them
 #pragma once
@@ -26,6 +26,8 @@ class hkpMultiSphereTriangleAgent
 {
 public:
     static constexpr std::uint32_t kContactPointCount = 8;
+    // guess: the id a slot holds when it has no contact point.
+    static constexpr std::uint16_t kNoContactPoint = 0xFFFF;
 
     virtual ~hkpMultiSphereTriangleAgent();  // 00
     virtual void Unk_01();              // 01

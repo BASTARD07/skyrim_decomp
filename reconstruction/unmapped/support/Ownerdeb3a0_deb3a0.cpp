@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the included header thirdparty/scaleform/Array118f6a0_118f6a0.h, which draws on community source, the image's type information and the listing).
+// Source exposure: mixed (the pinned image listing; repository unit thirdparty/scaleform/Array118f6a0_118f6a0.cpp, whose Reserve body is adapted here; its header thirdparty/scaleform/Array118f6a0_118f6a0.h, which draws on community source, the image's type information and the listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted; the Reserve body follows repository unit 0x118f6a0, the types are written from the pinned image listing.
+// Code origin: adapted; the Reserve body follows repository unit 0x118f6a0 (thirdparty/scaleform/Array118f6a0_118f6a0.cpp), the types are written from the pinned image listing.
 // 0xdeb3a0 Ownerdeb3a0::Reserve
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Adapted bodies: Ownerdeb3a0::Reserve, from repository unit 0x118f6a0 (Array118f6a0::Reserve; MIT).
+// Adapted bodies: Ownerdeb3a0::Reserve, from repository unit 0x118f6a0 (thirdparty/scaleform/Array118f6a0_118f6a0.cpp, Array118f6a0::Reserve; MIT).
 // CI hash: 0xdeb3a0 ?Reserve@Ownerdeb3a0@@QEAAXPEBX_K@Z
 // GMemory, AllocInfo, GMemory::AllocAutoHeap, GMemory::Realloc, GMemory::Free: from thirdparty/scaleform/Array118f6a0_118f6a0.h, labelled there
 #include "Ownerdeb3a0_deb3a0.h"

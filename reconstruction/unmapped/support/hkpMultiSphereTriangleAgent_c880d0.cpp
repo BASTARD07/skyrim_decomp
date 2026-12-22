@@ -10,7 +10,7 @@
 void hkpMultiSphereTriangleAgent::ReleaseContactPointsAndDelete(void* a_arg)
 {
     for (std::uint32_t i = 0; i < kContactPointCount; ++i) {
-        if (contactPointIds[i] != 0xFFFF) {
+        if (contactPointIds[i] != kNoContactPoint) {
             contactManager->ReleaseContactPoint(contactPointIds[i], a_arg);
         }
     }
