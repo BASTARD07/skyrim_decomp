@@ -99,6 +99,7 @@ import mapping_check  # noqa: E402
 import pr_claims  # noqa: E402
 import pr_autofix  # noqa: E402
 import pr_bot_deploy  # noqa: E402
+import progress_io  # noqa: E402
 import rva_headers  # noqa: E402
 import source_digest  # noqa: E402
 import static_helper_task  # noqa: E402
@@ -2885,14 +2886,14 @@ class Bot:
         path = tree / 'data/progress.json'
         st = path.stat()
         if not (tree / '.git').exists():
-            inventory = json.loads(path.read_text())
+            inventory = progress_io.load(path)
             return inventory, _progress_report_rows(inventory)
 
         cache_lock = getattr(self, 'progress_cache_lock', None)
         cache = getattr(self, 'progress_cache', None)
         tree_cache = getattr(self, 'progress_tree_cache', None)
         if cache_lock is None or cache is None or tree_cache is None:
-            inventory = json.loads(path.read_text())
+            inventory = progress_io.load(path)
             return inventory, _progress_report_rows(inventory)
 
         path_key = str(path)
@@ -2924,7 +2925,7 @@ class Bot:
             blob_key = None
 
         if blob_key is None:
-            inventory = json.loads(path.read_text())
+            inventory = progress_io.load(path)
             return inventory, _progress_report_rows(inventory)
 
         with cache_lock:
@@ -2933,7 +2934,7 @@ class Bot:
                 cache.move_to_end(blob_key)
                 tree_cache[path_key] = (fast_key, blob_key)
                 return entry
-            inventory = json.loads(path.read_text())
+            inventory = progress_io.load(path)
             entry = (inventory, _progress_report_rows(inventory))
             cache[blob_key] = entry
             cache.move_to_end(blob_key)
@@ -6488,8 +6489,8 @@ class Bot:
         def load(rev, name):
             blob = show(rev, name)
             try:
-                return json.loads(blob) if blob is not None else None
-            except ValueError:
+                return progress_io.loads(blob) if blob is not None else None
+            except (AttributeError, KeyError, TypeError, ValueError):  # the head's file is the contributor's
                 return None
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         found = {}
