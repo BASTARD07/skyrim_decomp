@@ -57,6 +57,7 @@ import collections
 from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import copy
+import datetime
 import hashlib
 import json
 import os
@@ -224,7 +225,9 @@ ROWS_RERUN_LIMIT = 3  # runs asked for one head because main published rows its 
 PROBE_TITLE = re.compile(r'pr-check run for the head of #(\d+)')
 PROBE_SWEEP_EVERY = 120  # seconds between closings of finished probe PRs
 CLAIM_SWEEP_EVERY = 3600  # seconds between closings of claim issues that are fully matched or lapsed
-RECORD_RETRY_WINDOW = 3 * 86400  # a merged PR whose records are still missing is retried for this long
+RECORD_RETRY_WINDOW = 14 * 86400  # a merged PR whose records are still missing is retried for this long (#3580)
+COMMENT_RETRY_WINDOW = 3 * 86400  # a merged PR whose final comment is still missing is retried for this long
+LOST_MERGE_AGE = 3600  # seconds after a merge before a bot that did not see it takes it to be its own lost one
 DRAIN_MARGIN = 900  # seconds a restart drain allows beyond the longest single stage (see drain_cap)
 MERGE_TIMEOUT = 600  # seconds for `gh pr merge`; a squash of a large PR outlasts the usual gh limit
 # Git commands that write a whole tree. Killing one midway can leave `index.lock` behind, so they get far longer.
@@ -3809,6 +3812,13 @@ class Bot:
               file=sys.stderr, flush=True)
         return subprocess.CompletedProcess(argv, 0, b'', b'')
 
+    def may_have_merged(self, number, head):
+        """`merged_at`, but True when GitHub does not answer: the caller then keeps what a merge would need."""
+        try:
+            return self.merged_at(number, head)
+        except (GhFailure, OSError, ValueError):
+            return True
+
     def merged_at(self, number, head):
         """Whether GitHub shows the PR as merged with exactly this head."""
         live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
@@ -6931,36 +6941,107 @@ class Bot:
                 return
         raise Stop('push of the regenerated files kept losing the race; retry next tick')
 
+    def without_claim(self):
+        """This bot for writes about a merged PR: claims cover open PRs only, and none can be taken any more."""
+        other = copy.copy(self)
+        other.pr_claims = other.active_claim = None
+        return other
+
+    def adopt_lost_merges(self, directory):
+        """Mark as merged the approved heads that GitHub merged without this bot noticing (#3580).
+
+        A merge call can fail or time out, or the process can stop, although GitHub completes the merge. The poll
+        lists open PRs only, so nothing would record such a PR. One that any host recorded, even in part, is left
+        alone (the task id in the records is the same on every host); so is a recent merge, which its own host may
+        still be recording. A function another PR recorded says nothing: a unit's older functions are listed too.
+        """
+        for number, head, rvas in approved_unmerged(directory, time.time()):
+            try:
+                with self.pr_lock(number) as mine:
+                    state = State(directory, number, head)
+                    if not mine or state.get('merged'):
+                        continue
+                    live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
+                                        'headRefOid,state,mergedAt')
+                    if live.get('state') == 'OPEN':
+                        continue
+                    if live.get('state') != 'MERGED':
+                        continue  # closed; it can be opened again
+                    if live.get('headRefOid') == head:
+                        if time.time() - merged_seconds(live) < LOST_MERGE_AGE:
+                            continue
+                        with self.root_lock:
+                            self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
+                            self.run(['git', 'checkout', '--quiet', '--force', '-B', 'record', 'origin/main'],
+                                     cwd=self.tree)
+                        build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
+                        if not any(self.recorded_by(build, r, f'pr-bot-{number}-{head[:8]}') for r in rvas):
+                            print(f'{stamp()} pr {number}: merged on GitHub without this bot noticing; recording it',
+                                  file=sys.stderr, flush=True)
+                            state.set('merged', True)
+                            continue
+                    print(f'{stamp()} pr {number}: merged and already recorded, or merged at another head than '
+                          f'{head[:8]}', flush=True)
+                    state.set('merge_checked', True)
+            except Exception as exc:  # one PR must not stop the others
+                print(f'{stamp()} pr {number}: lost merge check: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+
     def retry_records(self, directory):
         """Run the record step again for PRs that merged but were not recorded. Returns the PR numbers recorded."""
+        self.adopt_lost_merges(directory)
         recorded = []
         for number, head, rvas in merged_unrecorded(directory, time.time()):
-            pr = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'number,headRefOid,author')
-            pr['headRefOid'] = head
-            slot = self.task_slot(number, head)
-            lock = slot.tree_lock()
-            # The PR's tasks live in a slot's tree. While a worker runs a PR there the retry waits for its next
-            # round instead of having its records cleaned away, and it never waits while holding the push turn.
-            if not lock.acquire(blocking=False):
-                print(f'{stamp()} pr {number}: record retry waits, {slot.tree.name} is busy with a PR', flush=True)
-                continue
             try:
-                try:
-                    self.republish_rows(rvas)
-                except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
-                    print(f'{stamp()} pr {number}: row republish: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
-                    continue
-                with self.land_lock:
-                    try:
-                        slot.rebind_unit_maps(number, head, rvas)
-                        slot.record(pr, State(directory, number, head), rvas)
-                    except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
-                        print(f'{stamp()} pr {number}: record retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
-                        continue
-            finally:
-                lock.release()
-            recorded.append(number)
+                if self.retry_record(directory, number, head, rvas):
+                    recorded.append(number)
+            except Exception as exc:  # one PR must not stop the others
+                print(f'{stamp()} pr {number}: record retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+                self.say_unrecorded(State(directory, number, head), number, head, len(rvas), exc)
         return recorded
+
+    def retry_record(self, directory, number, head, rvas):
+        """One PR's record step again; False when its tree is busy. Raises what made the step fail."""
+        pr = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'number,headRefOid,author')
+        pr['headRefOid'] = head
+        slot = self.task_slot(number, head)
+        lock = slot.tree_lock()
+        # The PR's tasks live in a slot's tree. While a worker runs a PR there the retry waits for its next
+        # round instead of having its records cleaned away, and it never waits while holding the push turn.
+        if not lock.acquire(blocking=False):
+            print(f'{stamp()} pr {number}: record retry waits, {slot.tree.name} is busy with a PR', flush=True)
+            return False
+        try:
+            self.republish_rows(rvas)
+            with self.land_lock:
+                slot.rebind_unit_maps(number, head, rvas)
+                slot.record(pr, State(directory, number, head), rvas)
+        finally:
+            lock.release()
+        return True
+
+    def say_unrecorded(self, state, number, head, count, exc):
+        """Say on a merged PR why its functions are still not recorded, once per different error.
+
+        The error used to reach only this host's log, so nobody else could see that anything was wrong (#3580).
+        The final status replaces this one once the records land. Never raises: the retry matters more.
+        """
+        try:
+            if isinstance(exc, GhFailure):
+                return  # GitHub did not answer: it says nothing about the records, and a comment would fail too
+            error = self.publishable_error(f'{type(exc).__name__}: {exc}')
+            said = state.get('record_errors') or []
+            if error in said:
+                return
+            since = state.get('unrecorded_since') or state.path.stat().st_mtime
+            self.without_claim().say(number, sticky_body(head, '\n'.join([
+                f'This PR is merged, but some or all of its {count} accepted function(s) are not recorded as `matched` '
+                'yet: the step that writes the records fails. This is a fault of the bot, not a finding about the PR. '
+                f'The bot keeps retrying for {RECORD_RETRY_WINDOW // 86400} days.', '', f'- Error: `{error}`'])))
+            state.set('unrecorded_since', since)  # saving the state must not start the retry window again
+            state.set('record_errors', [*said, error])
+        except Exception as failure:
+            print(f'{stamp()} pr {number}: record error not posted: {type(failure).__name__}: {failure}',
+                  file=sys.stderr, flush=True)
 
     def post_final_comment(self, state, number, body, create):
         """Write the final sticky comment, saving its payload first when merged so a failure can retry."""
@@ -6976,8 +7057,8 @@ class Bot:
         for number, head, body, create in merged_uncommented(directory, time.time()):
             state = State(directory, number, head)
             try:
-                self.say(number, body, create=create)
-            except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
+                self.without_claim().say(number, body, create=create)
+            except Exception as exc:  # one PR must not stop the others
                 print(f'{stamp()} pr {number}: comment retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
                 continue
             state.set('commented', True)
@@ -7761,13 +7842,15 @@ class Bot:
 
         The poll lists open PRs only, so state kept for a closed one would never be read again and a failure
         ledger in it would only keep the merge step looking pending. A state that records a merge by the bot is
-        kept, because the record retry reads it.
+        kept, because the record retry reads it; so is that of an approved head GitHub merged although the merge
+        call failed (`adopt_lost_merges` settles that).
         """
         number = pr['number']
+        keep = approved_rvas(state.data) and self.may_have_merged(number, pr['headRefOid'])
         state.data.clear()
         for path in (self.work / 'state').glob(f'pr{number}-*.json'):
             try:
-                if not json.loads(path.read_text()).get('merged'):
+                if not json.loads(path.read_text()).get('merged') and not (keep and path == state.path):
                     path.unlink()
             except (OSError, ValueError):
                 pass
@@ -7990,6 +8073,34 @@ def refused_by_record(stdout):
     return {}
 
 
+def merged_seconds(live):
+    return datetime.datetime.fromisoformat(live['mergedAt'].replace('Z', '+00:00')).timestamp()
+
+
+def approved_rvas(data):
+    """The functions a saved state holds records for and wants on main, or [] when its head was not approved."""
+    summary = data.get('summary') or {}
+    if not summary.get('merge') or not data.get('records') or not summary.get('head') or not summary.get('pr'):
+        return []
+    return sorted(int(r, 16) for r, v in (summary.get('verdicts') or {}).items() if v == 'matched')
+
+
+def approved_unmerged(directory, now, max_age=RECORD_RETRY_WINDOW):
+    """(number, head, rvas) of approved heads whose merge this bot never saw complete, unless already settled."""
+    found = []
+    for path in sorted(Path(directory).glob('pr*-*.json')):
+        data = read_json(path)
+        try:
+            if data is None or now - path.stat().st_mtime > max_age:
+                continue
+        except OSError:
+            continue
+        rvas = approved_rvas(data)
+        if rvas and not data.get('merged') and not data.get('merge_checked'):
+            found.append((data['summary']['pr'], data['summary']['head'], rvas))
+    return found
+
+
 def merged_unrecorded(directory, now, max_age=RECORD_RETRY_WINDOW):
     """State files of PRs that merged but whose record step has not completed, newest first.
 
@@ -7999,17 +8110,15 @@ def merged_unrecorded(directory, now, max_age=RECORD_RETRY_WINDOW):
     found = []
     for path in Path(directory).glob('pr*-*.json'):
         try:
-            if now - path.stat().st_mtime > max_age:
-                continue
+            saved = path.stat().st_mtime
             data = json.loads(path.read_text())
         except (OSError, ValueError):
             continue
-        summary = data.get('summary') or {}
-        if not data.get('merged') or data.get('recorded') or not summary.get('merge') or not data.get('records'):
+        if not data.get('merged') or data.get('recorded') or now - (data.get('unrecorded_since') or saved) > max_age:
             continue
-        rvas = sorted(int(r, 16) for r, v in (summary.get('verdicts') or {}).items() if v == 'matched')
-        if rvas and summary.get('head') and summary.get('pr'):
-            found.append((path.stat().st_mtime, summary['pr'], summary['head'], rvas))
+        rvas = approved_rvas(data)
+        if rvas:
+            found.append((saved, data['summary']['pr'], data['summary']['head'], rvas))
     return [row[1:] for row in sorted(found, reverse=True)]
 
 
@@ -8026,7 +8135,7 @@ def merged_comment_payload(data):
     return None
 
 
-def merged_uncommented(directory, now, max_age=RECORD_RETRY_WINDOW):
+def merged_uncommented(directory, now, max_age=COMMENT_RETRY_WINDOW):
     """State files of PRs that merged (and finished recording, if needed) without posting their final sticky.
 
     Each is (number, head, body, create), newest first. A transient GitHub failure after the merge would
