@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Actor: EXE_RTTI
 // Actor::Func217_1405EA350, Actor::currentProcess, ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::Function6e49e0, Actor::handleRefFlags, Actor::unk00, Actor::unk2C, ActorProcess::Function722110, CharacterController68f1f0, CharacterController68f1f0::Function1064670, TaskQueueInterface, TaskQueueInterface::Function668c40, Function17e4b0, g_taskQueue, kNullHandle68f1f0: GUESS(low)
+// Actor::Function6e49e0, Actor::handleRefFlags, Actor::unk00, Actor::unk2C, ActorProcess::Function722110, CharacterController68f1f0, CharacterController68f1f0::Function1064670, TaskQueueInterface, TaskQueueInterface::Function668c40, Function17e4b0, g_taskQueue, kNullHandle68f1f0, CreateRefHandle68f1f0: GUESS(low)
 #pragma once
 
 #include <cstddef>

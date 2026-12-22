@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR::GetWeightInContainer, TESObjectREFR::Func120_1402A38D0, ActorProcess, ActorProcess::GetCurrentlyEquippedWeapon_14067A3E0, ActorProcess::SetEquippedHandItem, ActorProcess::GetCharacterController_14067BDF0, Actor::SetIntimidatedbyPlayer, Actor::CanFly, Actor::Func180_1405DA450, Actor::Func120_140609B20, Actor::GetActorMover: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESObjectREFR, TESObjectREFR::Get3D1, MagicTarget, ActorValueOwner, ActorValueOwner::GetActorValue, ActorValue, ActorValue::kHealth, ActorState, ActorState::actorState1, ActorState::actorState2, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl3, BSTEventSink, BSTEventSink::ProcessEvent, BSTEventSource, BSEventNotifyControl, BSEventNotifyControl::kContinue, BSFixedString, BSAnimationGraphEvent, TESRace, NiAVObject, NiObjectNET, ActorMover, bhkCharacterController, Actor, Actor::BOOL_FLAGS, Actor::BOOL_FLAGS::kBribedByPlayer, Actor::BOOL_FLAGS::kAttackOnSight, Actor::CalcArmorRating, Actor::IsInMidair, Actor::GetMount, Actor::currentProcess, Actor::intimidateBribeDayStamp, Actor::race, Actor::boolFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::Function6860b0, Actor::Function6d93d0, Actor::Function6c9f20, Actor::Function67f340, Actor::Function6a0260, Actor::Function6750b0, Actor::Function6a5040, Actor::Function6b2330, ActorProcess::Function6fff70, BSFixedString::dataPtr, Slot01 to Slot6E, Slot70 to SlotE5, HolderSlot01 to HolderSlot11, TESForm::gap08, TESObjectREFR::gap40, MagicTarget::gap08, Actor::gapD0, Actor::gap100, Actor::gap188, Actor::gap200, event, eventSrc, variableName, outValue, firstPerson, node, value, firstArg, secondArg, leftHand, weapon, payload, flag, owner, subject, enabled, intimidated, bribed, firstFlag, secondFlag, outMount: GUESS(low)
+// ActorProcess, Actor::GetActorMover: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm, TESObjectREFR, TESObjectREFR::Get3D1, MagicTarget, ActorValueOwner, ActorValueOwner::GetActorValue, ActorValue, ActorValue::kHealth, ActorState, ActorState::actorState1, ActorState::actorState2, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl3, BSTEventSink, BSTEventSink::ProcessEvent, BSTEventSource, BSEventNotifyControl, BSEventNotifyControl::kContinue, BSFixedString, BSAnimationGraphEvent, TESRace, NiAVObject, ActorMover, Actor, Actor::BOOL_FLAGS, Actor::BOOL_FLAGS::kBribedByPlayer, Actor::BOOL_FLAGS::kAttackOnSight, Actor::CalcArmorRating, Actor::currentProcess, Actor::intimidateBribeDayStamp, Actor::race, Actor::boolFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::Function6a5040, BSFixedString::dataPtr, Slot01 to Slot6E, Slot70 to SlotE5, HolderSlot01 to HolderSlot11, TESForm::gap08, TESObjectREFR::gap40, MagicTarget::gap08, Actor::gapD0, Actor::gap100, Actor::gap188, Actor::gap200, event, eventSrc, variableName, outValue, firstPerson, value: GUESS(low)
 // PathingRequestFlyLand: EXE_RTTI
 // BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PathingRequest, PathingRequest::GetTypeId, PathingRequest::refCount, PathingRequest::gap0C, PathingRequestFlyLand::Function4f6ed0, PathingRequestFlyLand::unk138, ActorMover::Function792040, outRequest, ptr: GUESS(low)
@@ -17,9 +17,7 @@
 class TESForm;
 class TESRace;
 class NiAVObject;
-class NiObjectNET;
 class ActorMover;
-class bhkCharacterController;
 class Actor;
 
 enum class BSEventNotifyControl : std::uint32_t
@@ -206,8 +204,6 @@ public:
     virtual void Slot6E();
     virtual NiAVObject* Get3D1(bool firstPerson) const;  // 6F
 
-    float GetWeightInContainer();                 // compared callee: 0x2e8690
-    bool  Func120_1402A38D0(NiObjectNET* node);   // compared callee: 0x2fd3f0
 
     std::uint8_t gap40[0x60];  // 40
 };
@@ -243,10 +239,6 @@ static_assert(sizeof(ActorState) == 0x10, "ActorState size");
 class ActorProcess
 {
 public:
-    void                    Function6fff70(std::int32_t firstArg, std::int32_t secondArg);          // compared callee: 0x6fff70
-    TESForm*                GetCurrentlyEquippedWeapon_14067A3E0(bool leftHand);                    // compared callee: 0x720660
-    void                    SetEquippedHandItem(TESForm* weapon, bool leftHand, bool flag);           // compared callee: 0x720740
-    bhkCharacterController* GetCharacterController_14067BDF0() const;                               // compared callee: 0x722110
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState
@@ -378,22 +370,9 @@ public:
     virtual void SlotE5();
     virtual float CalcArmorRating();  // E6
 
-    static float                Function6860b0(ActorValueOwner* owner);
-    static void                 Function6d93d0(Actor* subject);
-    static float                Function6c9f20(ActorValueOwner* owner);
-    static BSEventNotifyControl Function67f340(const BSAnimationGraphEvent* event, BSTEventSource<BSAnimationGraphEvent>* eventSrc);
-    void                        Function6a0260(bool enabled);
-    void                        SetIntimidatedbyPlayer(bool intimidated);
-    void                        Function6750b0(bool bribed);
     std::uint32_t               Function6a5040();
-    bool                        CanFly();
-    void                        Func180_1405DA450(void* payload, bool firstFlag, bool secondFlag);
-    bool                        Func120_140609B20(NiObjectNET* node);
-    bool                        IsInMidair();
 
     ActorMover* GetActorMover();                                                       // compared callee: 0x6a5540
-    void        Function6b2330(void* payload, bool firstFlag, NiAVObject* node, bool secondFlag);  // compared callee: 0x6b2330
-    bool        GetMount(NiPointer<Actor>& outMount);                                  // compared callee: 0x6d3890
 
     std::uint8_t  gapD0[0x28];              // 0D0
     ActorProcess* currentProcess;           // 0F8

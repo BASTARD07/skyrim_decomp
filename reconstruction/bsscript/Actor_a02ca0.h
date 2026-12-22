@@ -1,11 +1,10 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, AIProcess, ActorValueOwner, BGSOutfit, BSFixedString, BSReadWriteLock, Decapitate, ExtraDataList, GetMountedBy, GetWeaponDamage, Kill_Papyrus_impl, Kill_impl2, LockForRead, MagicTarget, NiPoint3, RestoreActorValue, TESAmmo, TESNPC, TESObjectARMO, TESForm, TESObjectREFR, TESObjectWEAP, TESRace, UnlockForRead: CRASHLOGGER_PDB(59818@2026.10.24)
-// Func139, GetEquippedWeapon: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// BaseExtraList, BSReadLockGuard, ExtraDataType, GetActorValue, GetBaseActorValue, GetPermanentActorValue, InventoryEntryData, IsAMount, IsDisabled, IsInvulnerable, IsLimbGone, IsOnMount, ModActorValue, OBJ_REFR, SetBaseActorValue, _extraData, _lock, actorState1, boolFlags, currentProcess, data, extraList, formFlags, formID, kInteraction, movementController, objectReference, presence, race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorBase, Function1573e0, Function22b060, Function2e6710, Function2e7ea0, Function2e8070, Function2ef690, Function6756b0, Function687b10, Function693200, Function6a4470, Function6a5540, Function6a61f0, Function6a9c90, Function6d3660, Functiona00410, Functiona010d0, Functiona01d60, Functiona02770, Functiona02ca0, IVirtualMachine, MovementController6a4470, MovementTarget6a4470, RefrInteractionPtr, Slot00 to SlotE5, gap08, gap10, gap18, gap20, gap48, gap90, gap98, gapA8, gapC0, gapCC, gap100, gap158, gap200, lock, lockCount, magicTarget, writerThread: GUESS(low)
-// Function6ff400, Function6f5500, Function721330, Function721400, Function721640, Function721350, g_float17e2820: GUESS(low)
+// Actor, AIProcess, ActorValueOwner, BSReadWriteLock, ExtraDataList, LockForRead, MagicTarget, RestoreActorValue, TESNPC, TESObjectARMO, TESForm, TESObjectREFR, TESRace, UnlockForRead: CRASHLOGGER_PDB(59818@2026.10.24)
+// BaseExtraList, BSReadLockGuard, ExtraDataType, GetActorValue, GetBaseActorValue, GetPermanentActorValue, IsAMount, IsDisabled, IsInvulnerable, ModActorValue, OBJ_REFR, SetBaseActorValue, _extraData, _lock, actorState1, boolFlags, currentProcess, data, extraList, formFlags, formID, kInteraction, movementController, objectReference, presence, race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorBase, Function1573e0, Function687b10, Function6a61f0, Functiona010d0, Functiona02ca0, IVirtualMachine, MovementController6a4470, Slot00 to SlotE5, gap08, gap10, gap18, gap20, gap48, gap90, gap98, gapA8, gapC0, gapCC, gap100, gap158, gap200, lock, lockCount, magicTarget, writerThread: GUESS(low)
+// Function6ff400, Function6f5500, g_float17e2820: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,19 +15,11 @@ namespace BSScript
     class IVirtualMachine;
 }
 
-class BGSOutfit;
-class InventoryEntryData;
 class MovementController6a4470;
-class MovementTarget6a4470;
-class TESAmmo;
 class TESObjectARMO;
-class TESObjectWEAP;
 class TESRace;
 class TESNPC;
 class AIProcess;
-class RefrInteractionPtr;
-struct BSFixedString;
-struct NiPoint3;
 
 class BSReadWriteLock
 {
@@ -400,37 +391,14 @@ public:
         return ((boolFlags >> 1) & 1) != 0;
     }
 
-    bool IsOnMount() const;
-    bool IsLimbGone(std::uint32_t a_limb);
-    TESObjectWEAP* GetEquippedWeapon(bool a_leftHand);
-    TESAmmo* Func139();
-    float GetWeaponDamage(InventoryEntryData* a_entry, void* a_arg3, void* a_arg4);
-    void Decapitate();
-    bool GetMountedBy(void* a_out);
     void RestoreActorValue(std::int32_t a_av, float a_delta);
-    void Kill_impl2(Actor* a_killer, float a_damage, bool a_killEssential, bool a_fromCombat);
-    void Kill_Papyrus_impl(Actor* a_killer, bool a_killEssential, BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId);
-    bool Function6756b0();
     void Function687b10(bool a_flag);
-    void Function693200(bool a_flag);
-    MovementTarget6a4470* Function6a5540();
     void Function6a61f0();
-    void Function6a9c90(const std::uint32_t& a_targetHandle, const NiPoint3& a_offset, const NiPoint3& a_angleOffset, float a_catchUpRadius, float a_followRadius);
-    bool Function6a4470();
-    bool Function6d3660(std::uint32_t a_arg);
-    bool Function2e6710(RefrInteractionPtr* a_out);
-    void Function2e7ea0(BGSOutfit* a_outfit);
-    void Function22b060(bool a_flag);
-    void Function2e8070(BGSOutfit* a_outfit, bool a_flag);
-    void Function2ef690(std::int32_t a_limb, Actor* a_actor, std::uint32_t a_arg3, std::uint32_t a_arg4, bool a_arg5);
 
-    static void Functiona00410(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self, const BSFixedString& a_name, float a_value);
     static void Functiona010d0(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self, Actor* a_target,
         float a_offsetX, float a_offsetY, float a_offsetZ,
         float a_angleX, float a_angleY, float a_angleZ,
         float a_catchUpRadius, float a_followRadius);
-    static void Functiona01d60(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self, const BSFixedString& a_name, float a_amount);
-    static void Functiona02770(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self, BGSOutfit* a_outfit, bool a_sleepOutfit);
     static void Functiona02ca0(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self, bool a_unconscious);
 
     std::uint64_t gapC0;
@@ -458,8 +426,4 @@ class AIProcess
 public:
     void Function6ff400(bool a_flag);
     void Function6f5500(float a_value);
-    TESAmmo* Function721330();
-    TESAmmo* Function721400(void* a_inv);
-    TESAmmo* Function721640(void* a_inv);
-    void Function721350(TESAmmo* a_ammo);
 };
