@@ -9,7 +9,7 @@
 
 #include "skyrim/ai/combat/CombatMagicCaster_833510.h"
 
-// Placeholder owner of the free function.
+// Placeholder owner class; the compared function is a static member of it, since it uses no object of its own.
 class Owner833960
 {
 public:
