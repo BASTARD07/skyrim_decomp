@@ -15,7 +15,7 @@ struct First13e3a50
 {
     // Assignment at 0x1383fd0, declared only.
     First13e3a50& operator=(const First13e3a50& a_source);
-    std::uint64_t unk00[0x89];  // 00 (nothing here is touched by this function)
+    std::uint64_t unk00[0x89];  // 00 (copied with the element; the function reads nothing here on its own)
 };
 static_assert(sizeof(First13e3a50) == 0x448, "First13e3a50 size");
 
@@ -24,7 +24,7 @@ struct Second13e3a50
 {
     // Assignment at 0x13d2c80, declared only.
     Second13e3a50& operator=(const Second13e3a50& a_source);
-    std::uint64_t unk00[0x47];  // 00 (nothing here is touched by this function)
+    std::uint64_t unk00[0x47];  // 00 (copied with the element; the function reads nothing here on its own)
 };
 static_assert(sizeof(Second13e3a50) == 0x238, "Second13e3a50 size");
 

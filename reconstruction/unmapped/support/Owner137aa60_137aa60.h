@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner137aa60, Handle137aa60, PartScope137aa60, Provider137aa60, Callback1309e30, Make, Get, unk00, unk170, unk1a8, provider, ptr, deleter: GUESS(low) STANDIN; guess: an owner that asks a provider for a handle while a scope over one of its words is alive and returns the handle re-labelled with a fixed release callback
-// a_arg, a_mode, a_part, a_pointer, scope, received, result, taken: GUESS(low) STANDIN; placeholder names
+// a_arg, a_mode, a_part, a_pointer, scope, received, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
