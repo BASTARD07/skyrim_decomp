@@ -6,7 +6,7 @@
 // CI hash: 0x11811c0 ?Function11811c0@Owner11811c0@@QEAAPEAVObject11811c0@@PEAX0PEA_K@Z
 #include "Owner11811c0_11811c0.h"
 
-// Allocates an object and sets it up for the owner when memory was given (otherwise the pointer stays null). Calls slot 12 with the second argument, uses the third argument or, when it is null, the holder's item as the item, hands the object's result to the second callee, calls slot 07 with the first argument and no limit, and returns the object.
+// Asks the allocator for memory and, when it got some, builds the object there for the owner (otherwise the pointer stays null). Then, whether or not the pointer is null, calls slot 12 with the second argument, uses the third argument or, when it is null, the holder's item as the item, hands the object's result to the second callee, calls slot 07 with the first argument and no limit, and returns the object.
 Object11811c0* Owner11811c0::Function11811c0(void* a_first, void* a_second, std::uint64_t* a_item)
 {
     void* memory = allocator->Allocate(kObjectSize11811c0, 0);
