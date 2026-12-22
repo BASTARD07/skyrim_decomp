@@ -93,6 +93,8 @@ def diagnostic(problem):
         fix = ('add a truthful Code origin: declaration to the leading comment of the .cpp, one line of the form '
                '"// Code origin: <original reconstruction from the pinned listing, or the sibling/community body adapted>"; '
                'disclose any adaptation')
+    elif '"Deletion-only PRs"' in problem:
+        fix = 'restore the file here and follow that section'
     elif 'include' in problem.lower():
         fix = 'use the own-header name or a reconstruction-root header path; never a host/private path'
     elif 'decompiler identifier' in problem:
@@ -259,7 +261,8 @@ def intake_problems(ctx, rows, head=None, details=None):
         elif not UNIT.fullmatch(name):
             problems.append(diagnostic(f'{name}: outside contributor scope'))
         elif status == 'D':
-            problems.append(diagnostic(f'{name}: deleting a unit file is for maintainers'))
+            problems.append(diagnostic(f'{name}: delete a unit file in a pull request of its own, opened with '
+                                       '`gh pr create` (docs/contributing-agent.md, "Deletion-only PRs")'))
         elif status == 'A' and not unit_paths.area_accepted(UNIT.fullmatch(name).group(1)):
             problems.append(diagnostic(f'{name}: area is not one of the unit areas in tools/unit_paths.py'))
         else:

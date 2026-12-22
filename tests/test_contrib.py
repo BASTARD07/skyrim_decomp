@@ -670,6 +670,19 @@ class IntakeTests(Base):
         self.assertIn('tools/x.py:1: outside contributor scope', text)
         self.assertIn('file-size-cap', text)
 
+    def test_deleting_a_unit_names_the_route_that_allows_it(self):
+        self.commit()
+        self.git('rm', '-q', 'reconstruction/forms/TESActorBaseData.h', 'reconstruction/forms/TESActorBaseData.cpp')
+        self.commit()
+        problems = contrib.intake_problems(self.ctx(repo=self.repo), 'HEAD~1', 'HEAD')
+        self.assertEqual(len(problems), 2)
+        for problem in problems:
+            self.assertRegex(problem, r'^reconstruction/forms/TESActorBaseData\.(h|cpp):1: delete a unit file in a pull '
+                                      r'request of its own')
+            self.assertIn('"Deletion-only PRs"', problem)
+            self.assertTrue(problem.endswith('; fix: restore the file here and follow that section'), problem)
+        self.assertIn('\n## Deletion-only PRs\n', (ROOT / 'docs/contributing-agent.md').read_text(encoding='utf-8'))
+
     def test_sibling_material_is_allowed_on_the_drafters_terms(self):
         cpp = self.repo / 'reconstruction/forms/TESActorBaseData.cpp'
         cpp.write_text(cpp.read_text().replace(
