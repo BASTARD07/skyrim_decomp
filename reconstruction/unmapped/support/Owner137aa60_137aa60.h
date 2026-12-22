@@ -48,7 +48,7 @@ public:
 class Owner137aa60
 {
 public:
-    // guess: starts a scope on the word at 1A8, asks the provider for a handle, and returns a handle that took over the pointer and carries the fixed release callback; the provider's handle is left empty.
+    // guess: starts a scope on the word at 1A8, asks the provider for a handle, and returns a handle that took over the pointer and carries the fixed release callback; the provider's handle keeps its callback but gives up its pointer, so destroying it calls that callback with a null pointer.
     Handle137aa60 Make(void* a_arg);  // compared: 0x137aa60
 
     // Not reconstructed here; guess: the release callback stored in the returned handle.

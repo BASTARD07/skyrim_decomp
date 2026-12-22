@@ -6,7 +6,7 @@
 // CI hash: 0x137aa60 ?Make@Owner137aa60@@QEAA?AUHandle137aa60@@PEAX@Z
 #include "Owner137aa60_137aa60.h"
 
-// guess: starts a scope on the word at 1A8, asks the provider for a handle, and returns a handle that took over the pointer and carries the fixed release callback; the provider's handle is left empty.
+// guess: starts a scope on the word at 1A8, asks the provider for a handle, and returns a handle that took over the pointer and carries the fixed release callback; the provider's handle keeps its callback but gives up its pointer, so destroying it calls that callback with a null pointer.
 Handle137aa60 Owner137aa60::Make(void* a_arg)
 {
     PartScope137aa60 scope(&unk1a8, 2);

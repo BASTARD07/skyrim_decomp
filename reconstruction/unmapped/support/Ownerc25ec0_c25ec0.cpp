@@ -12,7 +12,7 @@ namespace
 {
     // Small amount added to the first word of a schema before its type is set.
     constexpr float kEpsilon = 1.192092896e-07F;
-    // The type tag of an angular motor schema.
+    // guess: the type tag of the schema written here.
     constexpr std::uint8_t kSchemaType = 0xA;
 }
 
