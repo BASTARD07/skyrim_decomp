@@ -7,8 +7,8 @@
 // CI hash: 0xd76d10 ??0Ownerd76d10@@QEAA@AEBUHandled76d10@@AEBQEAUContextd76d10@@@Z
 #include "Ownerd76d10_d76d10.h"
 
-// Copies the handle, adds a reference to its object (the new count is masked with 0x8FFFFFFF, which keeps bit 31 and the low 28 bits and
-// clears bits 28 to 30), attaches its
+// Copies the handle, adds a reference to its object (the new count is masked with
+// 0x8FFFFFFF, which keeps bit 31 and the low 28 bits and clears bits 28 to 30), attaches its
 // second pointer when there is one, takes a counted reference to the context's shared block, clears the other fields and sets the byte at 68 to 1.
 Ownerd76d10::Ownerd76d10(const Handled76d10& a_handle, Contextd76d10* const& a_context)
 {

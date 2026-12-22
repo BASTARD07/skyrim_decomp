@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // 0x1194650 Owner1194650::Function1194650
 // Adapted bodies: none.
-// CI hash: 0x1194650 ?Function1194650@Owner1194650@@QEAAXPEAVVisitor1194650@@@Z
+// CI hash: 0x1194650 ?Function1194650@Owner1194650@@QEAAXPEAVPageVisitor1194650@@@Z
 #include "Owner1194650_1194650.h"
 
 // Gives every node of the list at unk658 to a_visitor, then passes the region at unk38 on to the callee.

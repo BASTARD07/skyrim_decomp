@@ -1,7 +1,7 @@
 // Source exposure: mixed (bscore/AutoMemContext.h; compared function from the pinned image).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner5055f0, Manager3203540, g_manager3203540, ReleaseHandle, unk00, handle08, unk10, flag11, Unk_00 to Unk_37: GUESS(low); g_manager3203540 is not yet defined in this repository
+// Owner5055f0, Manager3203540, g_manager3203540, ReleaseHandle, unk00, handle08, unk10, flag11, Unk_00 to Unk_37: GUESS(low) STANDIN; g_manager3203540 is not yet defined in this repository
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there (included by the .cpp)
 // a_handle, context: GUESS(low) STANDIN; placeholder names
 // Release: GUESS(low) STANDIN; placeholder names

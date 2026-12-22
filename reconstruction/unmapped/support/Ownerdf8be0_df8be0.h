@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Ownerdf8be0, Nodedf8be0, Arenadf8be0, Holderdf8be0, TakeNode, Grow, Take, holder, arena, cursor, remaining, count350, count354, count358, ptr368, ptr370, ptr380, unk00, unk08, unk0c, unk10, unk14, unk18, unk20, unk28, unk30, unk35c, unk360, unk378, unk40: GUESS(low)
+// Ownerdf8be0, Nodedf8be0, Arenadf8be0, Holderdf8be0, TakeNode, Grow, Take, holder, arena, cursor, remaining, count350, count354, count358, ptr368, ptr370, ptr380, unk00, unk08, unk0c, unk10, unk14, unk18, unk20, unk28, unk30, unk35c, unk360, unk378, unk40: GUESS(low) STANDIN; only what the code uses is declared
 // a_size, node, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 

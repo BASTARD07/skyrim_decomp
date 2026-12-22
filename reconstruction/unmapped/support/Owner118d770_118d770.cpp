@@ -3,10 +3,10 @@
 // Code origin: original, from the pinned image listing.
 // 0x118d770 Owner118d770::Func04
 // Adapted bodies: none.
-// CI hash: 0x118d770 ?Func04@Owner118d770@@UEAAHHPEAXPEAUInfo118d770@@I@Z
+// CI hash: 0x118d770 ?Func04@Owner118d770@@UEAAHHPEAXPEAUDimensions118d770@@I@Z
 #include "Owner118d770_118d770.h"
 
-// Halves the width and height a_level times, never below 1, asks the backend about that level of the handle (the bit 0 of a_flags picks the mode) and fills a_info with the halved sizes and the backend's answer; always returns 1. The third argument is not used.
+// Halves the width and height a_level times, never below 1, asks the backend about that level of the handle (the bit 0 of a_flags picks the mode) and fills a_info with the halved sizes and the backend's answer; always returns 1. The second argument is not used.
 std::int32_t Owner118d770::Func04(std::int32_t a_level, void* a_unused, Dimensions118d770* a_info, std::uint32_t a_flags)
 {
     (void)a_unused;

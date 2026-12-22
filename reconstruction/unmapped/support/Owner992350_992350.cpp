@@ -27,8 +27,8 @@ int Owner992350::FilterValue992350(int a_value)
     case 0x5e:
     case 0x60:
     case 0x61:
-    case 99:
-    case 100:
+    case 0x63:
+    case 0x64:
     case 0x69:
     case 0x91:
         break;

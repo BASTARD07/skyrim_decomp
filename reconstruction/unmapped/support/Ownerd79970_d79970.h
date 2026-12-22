@@ -12,7 +12,7 @@ class Ownerd79970
 {
 public:
     // Reads one bit, most significant first, from a byte-wise buffer. When no bits are left in the current
-    // byte, it takes the next byte (asking for more input first when none is available).
+    // byte, it takes the next byte (calling the function at 0xd78540 first when none is available).
     std::uint32_t ReadBitd79970();
 
     std::uint64_t unk00[5];   // 00

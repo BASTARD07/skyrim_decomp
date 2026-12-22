@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing; the type GRefCountBaseGC is used as declared in the included header.
 // GRefCountBaseGC, GRefCountBaseGC::refCount: from thirdparty/scaleform/GASObject.h, labelled there
-// Ownerd76d10, Handled76d10, Contextd76d10, Sharedd76d10, Attach17890, object, second, flag, shared, refCount, unk00, unk18, unk20, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk69: GUESS(low)
+// Ownerd76d10, Handled76d10, Contextd76d10, Sharedd76d10, Attach17890, object, second, flag, shared, refCount, unk00, unk18, unk20, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk69: GUESS(low) STANDIN; only what the code uses is declared
 // a_context, a_flag, a_handle, a_second: GUESS(low) STANDIN; placeholder names
 #pragma once
 

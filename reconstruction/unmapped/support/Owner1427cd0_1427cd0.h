@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner1427cd0, Payload1427cd0, Entry1427cd0, g_allocate1427cd0, Cleanup14261c0, Clone, word00, word08, payload, cleanup: GUESS(low); g_allocate1427cd0 and Cleanup14261c0 are not yet defined in this repository
+// Owner1427cd0, Payload1427cd0, Entry1427cd0, g_allocate1427cd0, Cleanup14261c0, Clone, word00, word08, payload, cleanup: GUESS(low) STANDIN; g_allocate1427cd0 and Cleanup14261c0 are not yet defined in this repository
 // a_other, a_payload, a_size, a_source, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -34,7 +34,7 @@ void Cleanup14261c0(Payload1427cd0* a_payload);
 // guess: a pointer to an owned payload with the routine that releases it.
 struct Entry1427cd0
 {
-    // Takes a copy of the other entry's payload and the release routine.
+    // Takes a copy of the other entry's payload and sets the release routine to the one at 0x14261c0.
     Entry1427cd0(const Entry1427cd0& a_other) : payload(Payload1427cd0::Clone(a_other.payload)), cleanup(Cleanup14261c0) {}
 
     // Releases the payload through the entry's own release routine.

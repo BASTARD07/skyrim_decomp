@@ -61,7 +61,7 @@ public:
     virtual void Unk_01();  // 01
     virtual void Unk_02();  // 02
     virtual void Unk_03();  // 03
-    // Halves the width and height a_level times, never below 1, asks the backend about that level of the handle (the bit 0 of a_flags picks the mode) and fills a_info with the halved sizes and the backend's answer; always returns 1. The third argument is not used.
+    // Halves the width and height a_level times, never below 1, asks the backend about that level of the handle (the bit 0 of a_flags picks the mode) and fills a_info with the halved sizes and the backend's answer; always returns 1. The second argument is not used.
     virtual std::int32_t Func04(std::int32_t a_level, void* a_unused, Dimensions118d770* a_info, std::uint32_t a_flags);  // 04
 
     std::uint64_t unk08[6];    // 08

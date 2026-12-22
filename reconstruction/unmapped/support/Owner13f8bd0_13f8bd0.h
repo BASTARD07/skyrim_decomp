@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner13f8bd0, Words13f8bd0, Record13f8bd0, word00, word08, word10, first, second, tail: GUESS(low)
+// Owner13f8bd0, Words13f8bd0, Record13f8bd0, word00, word08, word10, first, second, tail: GUESS(low) STANDIN; only what the code uses is declared
 // a_other: GUESS(low) STANDIN; placeholder names
 #pragma once
 

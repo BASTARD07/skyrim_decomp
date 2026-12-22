@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkpConvexListShape: EXE_RTTI STANDIN; the class name comes from the image's type information, only what the code uses is declared
-// ShapeBaseb453c0, Recordb453c0, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Func0F, unk00, packed, unk08, childShapes, kPackedHighBits: GUESS(low) STANDIN; slots before 0F and everything the code does not use are not declared
+// ShapeBaseb453c0, Recordb453c0, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Func0F, unk00, packed, unk08, childShapes, kPackedHighBits: GUESS(low) STANDIN; the slots before 0F are declared as placeholders, and what else the code does not use is left out
 // a_count, a_keys, a_out, childIndex, childKey, i: GUESS(low) STANDIN; placeholder names
 #pragma once
 
