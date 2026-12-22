@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (pinned image).
+// Source exposure: binary-analysis (pinned image); Fallout 3 (F3) was checked for resemblance after drafting.
 // Adapted bodies: none. The origin check found a short helper resemblance.
-// Automated resemblance check: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles EntryCheckData::TestBit (not opened while drafting, nothing was adapted from it, CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles EntryCheckData::TestBit (not opened while drafting, nothing was adapted from it, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction by struggle387, carried forward from PR #3078.
 // EntryChecks, EntryCheckData: GUESS(low); names and partial layouts inferred from field access and control flow.
