@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "TESRegionDataMap_251cb0.h"
 
+// Sets a new object to its starting values.
 TESRegionDataMap::TESRegionDataMap() :
     unk10(g_value31a5388)
 {

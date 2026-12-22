@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "UI_DialogYesNo_15e85a0.h"
 
+// Sets a new object to its starting values.
 UI_DialogYesNo::UI_DialogYesNo() :
     unkA8(nullptr),
     unk100(nullptr),

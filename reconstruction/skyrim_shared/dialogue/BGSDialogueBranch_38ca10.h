@@ -9,11 +9,11 @@
 #include <cstddef>
 #include <cstdint>
 
-// The base; its own layout is not spelled out.
+// The base; only what this constructor needs is declared.
 class TESForm
 {
 public:
-    TESForm(void* a_arg1, void* a_arg2, void* a_arg3);
+    TESForm();  // callee at 0x1e3020
     virtual ~TESForm();
 
     std::uint8_t unk08[0x12];  // 08
@@ -24,7 +24,7 @@ public:
 class BGSDialogueBranch : public TESForm
 {
 public:
-    BGSDialogueBranch(void* a_arg1, void* a_arg2, void* a_arg3);
+    BGSDialogueBranch();
     ~BGSDialogueBranch() override;
 
     std::uint32_t unk20;  // 20

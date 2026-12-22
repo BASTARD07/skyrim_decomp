@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BGSAddonNodeSoundHandleExtra_25be30.h"
 
+// Sets a new object to its starting values.
 BGSAddonNodeSoundHandleExtra::BGSAddonNodeSoundHandleExtra() :
     NiExtraData(g_value31a5420),
     unk1C(0)

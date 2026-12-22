@@ -21,7 +21,7 @@ struct Source
 class TESRegionData
 {
 public:
-    TESRegionData(const Source& a_arg1);  // callee at 0x24fe90
+    TESRegionData(const TESRegionData& a_rhs);  // callee at 0x24fe90
     virtual ~TESRegionData();
 
     std::uint8_t unk08[0x8];  // 08
@@ -30,7 +30,7 @@ public:
 class TESRegionDataGrass : public TESRegionData
 {
 public:
-    TESRegionDataGrass(const Source& a_arg1);
+    TESRegionDataGrass(const TESRegionDataGrass& a_rhs);
     ~TESRegionDataGrass() override;
 
     void* unk10;  // 10

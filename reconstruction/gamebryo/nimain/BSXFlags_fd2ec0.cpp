@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSXFlags_fd2ec0.h"
 
+// Sets a new object to its starting values.
 BSXFlags::BSXFlags()
 {
     Functionef9b50(&g_data3327878);

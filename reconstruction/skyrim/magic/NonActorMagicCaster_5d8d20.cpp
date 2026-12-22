@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "NonActorMagicCaster_5d8d20.h"
 
+// Sets a new object to its starting values.
 NonActorMagicCaster::NonActorMagicCaster()
 {
     blameActor = 0;

@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BGSFootstepSet_31cc70.h"
 
+// Sets a new object to its starting values.
 BGSFootstepSet::BGSFootstepSet()
 {
     formType = 0x6F;

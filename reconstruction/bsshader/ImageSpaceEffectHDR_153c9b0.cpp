@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "ImageSpaceEffectHDR_153c9b0.h"
 
+// Sets a new object to its starting values.
 ImageSpaceEffectHDR::ImageSpaceEffectHDR()
 {
     unk40.Function150b8f0(3);

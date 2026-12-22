@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GRefCountImplCore: EXE_RTTI
-// g_data1a29ef0, Source, unk00, Memberd6dcf0, Memberd03aa0, refCount, ScaleformObject1a29d68, unk10, unk18, unk20, unk24, unk28, unk30, unk38, unk58, unk70, unk78, unk80, unk88, unk8C, unk94: GUESS(low); offsets and sizes are from the listing
+// _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// g_data1a29ef0, Source, unk00, Memberd6dcf0, Memberd03aa0, ScaleformObject1a29d68, unk10, unk18, unk20, unk24, unk28, unk30, unk38, unk58, unk70, unk78, unk80, unk88, unk8C, unk94: GUESS(low); offsets and sizes are from the listing
 // ScaleformObject1a29d68 stands for a class whose table has no type information; the name is made up
 #pragma once
 
@@ -39,12 +40,12 @@ class GRefCountImplCore
 {
 public:
     GRefCountImplCore() :
-        refCount(1)
+        _refCount(1)
     {}
     virtual ~GRefCountImplCore();
 
     // volatile: the community declaration of this count has it.
-    volatile std::int32_t refCount;  // 08
+    volatile std::uint32_t _refCount;  // 08
 };
 
 class ScaleformObject1a29d68 : public GRefCountImplCore

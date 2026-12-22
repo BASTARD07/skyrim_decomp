@@ -12,7 +12,7 @@
 class CombatAimController
 {
 public:
-    CombatAimController(void* a_arg1, void* a_arg2, float a_arg3);  // callee at 0x809ee0
+    CombatAimController(void* a_arg1, std::uint32_t a_arg2);  // callee at 0x809ee0
     virtual ~CombatAimController();
 
     std::uint8_t unk08[0x40];  // 08
@@ -21,7 +21,7 @@ public:
 class CombatTrackTargetAimController : public CombatAimController
 {
 public:
-    CombatTrackTargetAimController(void* a_arg1, void* a_arg2, float a_arg3, std::uint8_t a_arg4);
+    CombatTrackTargetAimController(void* a_arg1, std::uint32_t a_arg2, float a_arg3, std::uint8_t a_arg4);
     ~CombatTrackTargetAimController() override;
 
     float        unk48;  // 48

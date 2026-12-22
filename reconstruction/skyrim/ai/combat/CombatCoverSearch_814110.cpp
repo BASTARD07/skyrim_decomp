@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "CombatCoverSearch_814110.h"
 
+// Builds the object from its arguments.
 CombatCoverSearch::CombatCoverSearch(void* a_arg1) :
     unk10(a_arg1),
     unk68(nullptr),

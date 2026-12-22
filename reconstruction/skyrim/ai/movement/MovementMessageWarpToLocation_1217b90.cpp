@@ -7,6 +7,7 @@
 // Adapted bodies: NiPoint3::NiPoint3 is similar to CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h (MIT).
 #include "MovementMessageWarpToLocation_1217b90.h"
 
+// Sets a new object to its starting values.
 MovementMessageWarpToLocation::MovementMessageWarpToLocation() :
     unk40(g_point331c458)
 {

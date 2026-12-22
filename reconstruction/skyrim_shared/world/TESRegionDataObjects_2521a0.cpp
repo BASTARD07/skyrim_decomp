@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "TESRegionDataObjects_2521a0.h"
 
+// Copies another object; members that are not copied get their starting values.
 TESRegionDataObjects::TESRegionDataObjects(const TESRegionDataObjects& a_rhs) :
     TESRegionData(a_rhs),
     unk10(Function258d90(a_rhs.unk10, nullptr)),

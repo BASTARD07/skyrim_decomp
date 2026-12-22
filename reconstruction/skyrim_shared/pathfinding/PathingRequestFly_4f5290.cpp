@@ -3,12 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x4f5290 PathingRequestFly::PathingRequestFly
-// CI hash: 0x4f5290 ??0PathingRequestFly@@QEAA@AEBV0@PEAX1@Z
+// CI hash: 0x4f5290 ??0PathingRequestFly@@QEAA@AEBV0@@Z
 // Adapted bodies: none.
 #include "PathingRequestFly_4f5290.h"
 
-PathingRequestFly::PathingRequestFly(const PathingRequestFly& a_rhs, void* a_arg2, void* a_arg3) :
-    PathingRequest(a_rhs, a_arg2, a_arg3),
+// Copies another object; members that are not copied get their starting values.
+PathingRequestFly::PathingRequestFly(const PathingRequestFly& a_rhs) :
+    PathingRequest(a_rhs),
     unk100(a_rhs.unk100),
     unk108(a_rhs.unk108),
     unk110(a_rhs.unk110),

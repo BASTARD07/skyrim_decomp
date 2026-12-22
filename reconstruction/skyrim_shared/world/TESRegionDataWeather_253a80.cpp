@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "TESRegionDataWeather_253a80.h"
 
+// Sets a new object to its starting values.
 TESRegionDataWeather::TESRegionDataWeather()
 {
 }

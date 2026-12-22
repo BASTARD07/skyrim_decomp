@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "bhkNiCollisionObject_106add0.h"
 
+// Sets a new object to its starting values.
 bhkNiCollisionObject::bhkNiCollisionObject()
 {
     ++g_count3337730;

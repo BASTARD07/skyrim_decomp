@@ -7,9 +7,9 @@
 // Adapted bodies: NiPoint3::NiPoint3 is similar to CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h (MIT).
 #include "SummonPlacementEffect_5e5120.h"
 
+// Sets a new object to its starting values.
 SummonPlacementEffect::SummonPlacementEffect() :
     artObject(nullptr),
-
     artObject3D(nullptr),
     loadedDataSubBuffer(nullptr),
     cloneTask(nullptr),

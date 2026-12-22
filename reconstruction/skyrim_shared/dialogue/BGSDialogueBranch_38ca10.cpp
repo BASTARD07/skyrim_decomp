@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x38ca10 BGSDialogueBranch::BGSDialogueBranch
-// CI hash: 0x38ca10 ??0BGSDialogueBranch@@QEAA@PEAX00@Z
+// CI hash: 0x38ca10 ??0BGSDialogueBranch@@QEAA@XZ
 // Adapted bodies: none.
 #include "BGSDialogueBranch_38ca10.h"
 
-BGSDialogueBranch::BGSDialogueBranch(void* a_arg1, void* a_arg2, void* a_arg3) :
-    TESForm(a_arg1, a_arg2, a_arg3)
+// Sets a new object to its starting values.
+BGSDialogueBranch::BGSDialogueBranch()
 {
     formType = 0x73;
     unk38 = 0;

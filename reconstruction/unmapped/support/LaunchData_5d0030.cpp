@@ -7,6 +7,7 @@
 // Adapted bodies: NiPoint3::NiPoint3 is similar to CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h (MIT).
 #include "LaunchData_5d0030.h"
 
+// Sets a new object to its starting values.
 Projectile::LaunchData::LaunchData() :
     unk08(g_point331c458),
     unk14(g_point331c458),

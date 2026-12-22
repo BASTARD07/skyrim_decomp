@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x3a4580 BGSRelationship::BGSRelationship
-// CI hash: 0x3a4580 ??0BGSRelationship@@QEAA@PEAX00@Z
+// CI hash: 0x3a4580 ??0BGSRelationship@@QEAA@XZ
 // Adapted bodies: none.
 #include "BGSRelationship_3a4580.h"
 
-BGSRelationship::BGSRelationship(void* a_arg1, void* a_arg2, void* a_arg3) :
-    TESForm(a_arg1, a_arg2, a_arg3)
+// Sets a new object to its starting values.
+BGSRelationship::BGSRelationship()
 {
     formType = 0x79;
     npc1 = nullptr;

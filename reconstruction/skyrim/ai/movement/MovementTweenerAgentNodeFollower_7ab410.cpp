@@ -7,6 +7,7 @@
 // Adapted bodies: BSTSmartPointer::BSTSmartPointer is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT).
 #include "MovementTweenerAgentNodeFollower_7ab410.h"
 
+// Sets a new object to its starting values.
 MovementTweenerAgentNodeFollower::MovementTweenerAgentNodeFollower() :
     unk28(nullptr),
     unk30(0)

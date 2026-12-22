@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSLensFlareSpriteRenderData, BGSLensFlareSprite: EXE_RTTI
-// BSFixedStringPair, unk00, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk38, unk40, unk48: GUESS(low); offsets and sizes are from the listing
+// Member48_263330, unk00, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk38, unk40, unk48: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -10,11 +10,11 @@
 
 #include "gamebryo/nimain/NiRefObject_263330.h"
 
-class BSFixedStringPair
+class Member48_263330
 {
 public:
-    BSFixedStringPair();
-    ~BSFixedStringPair();
+    Member48_263330();
+    ~Member48_263330();
 
     std::uint8_t unk00[0x10];  // 00
 };
@@ -56,5 +56,5 @@ public:
     BGSLensFlareSprite();
     ~BGSLensFlareSprite() override;
 
-    BSFixedStringPair unk48;  // 48
+    Member48_263330 unk48;  // 48
 };

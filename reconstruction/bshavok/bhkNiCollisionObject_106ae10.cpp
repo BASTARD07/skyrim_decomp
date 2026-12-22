@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "bhkNiCollisionObject_106ae10.h"
 
+// Builds the object from its arguments.
 bhkNiCollisionObject::bhkNiCollisionObject(void* a_arg1) :
     NiCollisionObject(a_arg1)
 {

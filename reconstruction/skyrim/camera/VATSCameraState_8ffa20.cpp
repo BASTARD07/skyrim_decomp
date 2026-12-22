@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "VATSCameraState_8ffa20.h"
 
+// Builds the object from its arguments.
 VATSCameraState::VATSCameraState(void* a_arg1, std::uint32_t a_arg2) :
     TESCameraState(a_arg1, a_arg2),
     unk20(g_float20ccc28),

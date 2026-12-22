@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "PathingRequestRotate_4f9000.h"
 
+// Builds the object from its arguments.
 PathingRequestRotate::PathingRequestRotate(void* a_arg1)
 {
     unk48.Function11cb0e0(a_arg1);

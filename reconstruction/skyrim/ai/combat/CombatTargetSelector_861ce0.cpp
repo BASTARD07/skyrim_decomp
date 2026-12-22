@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "CombatTargetSelector_861ce0.h"
 
+// Builds the object from its arguments.
 CombatTargetSelector::CombatTargetSelector(void* a_arg1, std::uint32_t a_arg2) :
     unk10(a_arg1),
     unk1C(a_arg2),

@@ -24,7 +24,7 @@ public:
     BSIntrusiveRefCounted() : _refCount(0) {}
 
     // volatile: the community declaration of this count has it.
-    volatile std::int32_t _refCount;  // 00
+    volatile std::uint32_t _refCount;  // 00
 };
 
 class WeaponAnimationGraphManagerHolder : public IAnimationGraphManagerHolder, public BSIntrusiveRefCounted

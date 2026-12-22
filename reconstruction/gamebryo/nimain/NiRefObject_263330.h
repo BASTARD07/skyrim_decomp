@@ -20,16 +20,16 @@ public:
     NiRefObject() :
         _refCount(0)
     {
-        // The listing counts with a lock prefix.
+        // The total is shared between threads.
         _InterlockedIncrement(&g_refObjectCount331c620);
     }
     virtual ~NiRefObject();
 
-    // The listing counts with a lock prefix.
+    // The count is shared between threads.
     void IncRefCount() { _InterlockedIncrement(&_refCount); }
     void DecRefCount();
 
-    // volatile: the count is only changed with interlocked instructions.
+    // volatile: the community declaration of this count has it.
     volatile long _refCount;  // 08
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");

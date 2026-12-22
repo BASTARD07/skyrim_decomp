@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "NavMeshSearchHide_4ede20.h"
 
+// Builds the object from its arguments.
 NavMeshSearchHide::NavMeshSearchHide(void* a_arg1, void* a_arg2, void* a_arg3) :
     unk1B0(a_arg1),
     unk1C8(nullptr),

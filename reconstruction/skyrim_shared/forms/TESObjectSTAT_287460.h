@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through NiPointer.h, NiRefObject_263330.h, community declarations; a location in the FO3 sibling, reported by the origin check and not opened).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; a location in the FO3 sibling, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESBoundObject, TESModelTextureSwap, TESObjectSTAT: EXE_RTTI
@@ -9,9 +9,6 @@
 
 #include <cstddef>
 #include <cstdint>
-
-#include "unmapped/support/NiPointer.h"
-#include "gamebryo/nimain/NiRefObject_263330.h"
 
 // Plain values that start as zero together.
 struct Data

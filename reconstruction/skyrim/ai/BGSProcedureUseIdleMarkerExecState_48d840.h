@@ -4,7 +4,7 @@
 // BGSProcedureUseIdleMarkerExecState: EXE_RTTI
 // soundID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandle, BSSoundHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
-// g_invalidHandle219e55c, _handle, g_float219e55c, unk08, unk0C, unk10, unk18, unk20, unk28: GUESS(low); offsets and sizes are from the listing
+// g_invalidHandle219e55c, _handle, unk08, unk0C, unk10, unk18, unk20, unk28: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -28,8 +28,6 @@ struct BSSoundHandle
 
     std::uint32_t soundID;  // 00
 };
-
-extern float g_float219e55c;
 
 class BGSProcedureUseIdleMarkerExecState
 {

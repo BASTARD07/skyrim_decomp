@@ -7,6 +7,7 @@
 // Adapted bodies: BSTHashMap::BSTHashMap is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT).
 #include "BGSAttackDataMap_44a060.h"
 
+// Sets a new object to its starting values.
 BGSAttackDataMap::BGSAttackDataMap() :
     attackDataMap(&g_mapEnd20b0f0c),
     defaultDataRace(nullptr)

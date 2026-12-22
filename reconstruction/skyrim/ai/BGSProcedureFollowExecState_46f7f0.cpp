@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BGSProcedureFollowExecState_46f7f0.h"
 
+// Sets a new object to its starting values.
 BGSProcedureFollowExecState::BGSProcedureFollowExecState() :
     unk10(nullptr),
     unk18(nullptr),

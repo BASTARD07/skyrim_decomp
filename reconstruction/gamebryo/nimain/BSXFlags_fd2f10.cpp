@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSXFlags_fd2f10.h"
 
+// Builds the object from its arguments.
 BSXFlags::BSXFlags(std::uint32_t a_arg1) :
     NiIntegerExtraData(a_arg1)
 {

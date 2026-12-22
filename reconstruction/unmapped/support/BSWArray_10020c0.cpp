@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSWArray_10020c0.h"
 
+// Sets a new object to its starting values.
 BSWArray::BSWArray()
 {
     Functionef9b50(&g_data332fee0);

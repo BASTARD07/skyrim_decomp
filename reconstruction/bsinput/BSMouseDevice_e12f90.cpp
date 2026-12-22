@@ -7,6 +7,7 @@
 // Adapted bodies: BSTHashMap::BSTHashMap is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT).
 #include "BSMouseDevice_e12f90.h"
 
+// Sets a new object to its starting values.
 BSMouseDevice::BSMouseDevice()
 {
     device_raw = 1;

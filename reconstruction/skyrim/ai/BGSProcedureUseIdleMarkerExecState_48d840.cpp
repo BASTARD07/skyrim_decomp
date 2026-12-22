@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BGSProcedureUseIdleMarkerExecState_48d840.h"
 
+// Sets a new object to its starting values.
 BGSProcedureUseIdleMarkerExecState::BGSProcedureUseIdleMarkerExecState() :
     unk08(1),
     unk10(nullptr),

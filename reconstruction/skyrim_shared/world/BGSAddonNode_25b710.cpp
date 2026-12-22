@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BGSAddonNode_25b710.h"
 
+// Sets a new object to its starting values.
 BGSAddonNode::BGSAddonNode()
 {
     index = -1;

@@ -32,7 +32,6 @@ struct BSTSmartPointer
     T* _ptr;  // 00
 };
 
-
 class BSReadWriteLock
 {
 public:

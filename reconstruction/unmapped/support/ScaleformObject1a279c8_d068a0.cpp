@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "ScaleformObject1a279c8_d068a0.h"
 
+// Sets a new object to its starting values.
 ScaleformObject1a279c8::ScaleformObject1a279c8()
 {
     unk10 = 1;

@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSPathingSearchRayCast_123fd30.h"
 
+// Sets a new object to its starting values.
 BSPathingSearchRayCast::BSPathingSearchRayCast() :
     unk68(nullptr),
     unk74(0),

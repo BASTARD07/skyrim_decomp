@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BGSLensFlareSprite_263330.h"
 
+// Sets a new object to its starting values.
 BGSLensFlareSprite::BGSLensFlareSprite()
 {
 }

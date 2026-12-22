@@ -7,6 +7,7 @@
 // Adapted bodies: BSSimpleList::BSSimpleList is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTList.h (MIT).
 #include "TESLandTexture_2b6780.h"
 
+// Sets a new object to its starting values.
 TESLandTexture::TESLandTexture()
 {
     formType = 0x14;

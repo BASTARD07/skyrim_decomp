@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BGSArtObject_25cd90.h"
 
+// Sets a new object to its starting values.
 BGSArtObject::BGSArtObject()
 {
     formType = 0x7D;

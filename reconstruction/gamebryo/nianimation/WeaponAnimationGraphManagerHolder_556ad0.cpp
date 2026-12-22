@@ -7,6 +7,7 @@
 // Adapted bodies: BSIntrusiveRefCounted::BSIntrusiveRefCounted is similar to CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h (MIT).
 #include "WeaponAnimationGraphManagerHolder_556ad0.h"
 
+// Sets a new object to its starting values.
 WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder() :
     animationGraphManager(nullptr)
 {

@@ -13,7 +13,7 @@
 class QueuedFile
 {
 public:
-    QueuedFile(std::uint32_t a_arg1, void* a_arg2, void* a_arg3);  // callee at 0xfc7900
+    QueuedFile(std::uint32_t a_arg1, void* a_arg2);  // callee at 0xfc7900
     virtual ~QueuedFile();
 
     std::uint8_t unk08[0x30];  // 08
@@ -31,7 +31,7 @@ public:
 class BSQueuedResourceCollectionBase : public QueuedFile, public PostFlushNotify
 {
 public:
-    BSQueuedResourceCollectionBase(void* a_arg1, void* a_arg2, void* a_arg3);
+    BSQueuedResourceCollectionBase();
     ~BSQueuedResourceCollectionBase() override;
 
     std::uint32_t pendingCount;  // 50

@@ -7,6 +7,7 @@
 // Adapted bodies: BSTSmartPointer::BSTSmartPointer is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT).
 #include "CacheDrive_ed7e60.h"
 
+// Builds the object from its arguments.
 BSResource::CacheDrive::CacheDrive(std::uint8_t a_arg1) :
     unk18(0x10000),
     unk20(nullptr),

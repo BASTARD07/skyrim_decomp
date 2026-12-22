@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "TESGrass_270300.h"
 
+// Sets a new object to its starting values.
 TESGrass::TESGrass()
 {
     formType = 0x25;
@@ -18,6 +19,6 @@ TESGrass::TESGrass()
     unk64 = 32.0f;
     unk68 = 0.2f;
     unk6C = 0.5f;
-    unk70 = 1e+01f;
+    unk70 = 10.0f;
     unk74 = 0;
 }

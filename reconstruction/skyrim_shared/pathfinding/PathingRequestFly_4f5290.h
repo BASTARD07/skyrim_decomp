@@ -8,11 +8,11 @@
 #include <cstddef>
 #include <cstdint>
 
-// The base; its own layout is not spelled out.
+// The base; only what this constructor needs is declared.
 class PathingRequest
 {
 public:
-    PathingRequest(const PathingRequest& a_rhs, void* a_arg2, void* a_arg3);
+    PathingRequest(const PathingRequest& a_rhs);  // callee at 0x4e32b0
     virtual ~PathingRequest();
 
     std::uint8_t unk08[0xF8];  // 08
@@ -21,7 +21,7 @@ public:
 class PathingRequestFly : public PathingRequest
 {
 public:
-    PathingRequestFly(const PathingRequestFly& a_rhs, void* a_arg2, void* a_arg3);
+    PathingRequestFly(const PathingRequestFly& a_rhs);
     ~PathingRequestFly() override;
 
     std::uint32_t unk100;  // 100

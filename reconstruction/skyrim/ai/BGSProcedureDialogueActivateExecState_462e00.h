@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through NiPointer.h, NiRefObject_263330.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// IProcedureTreeExecState, BGSTypedItem_BGSProcedureDialogueActivateExecState, BGSProcedureDialogueActivateExecState: EXE_RTTI
+// IProcedureTreeExecState, BGSProcedureDialogueActivateExecState: EXE_RTTI
 // BSTimeStampedPointer, unk00, unk08, unk10, unk18, unk20, unk24, unk28, unk38, unk40, unk42: GUESS(low); offsets and sizes are from the listing
+// BGSTypedItem_BGSProcedureDialogueActivateExecState: GUESS(low); stands for the template instance that the run-time type information names
 #pragma once
 
 #include <cstddef>

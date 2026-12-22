@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BGSProcedureActivateExecState_45f240.h"
 
+// Sets a new object to its starting values.
 BGSProcedureActivateExecState::BGSProcedureActivateExecState() :
     unk28(-1),
     unk2C(0),

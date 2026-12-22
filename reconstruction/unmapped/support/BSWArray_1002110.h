@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiIntegersExtraData, BSWArray: EXE_RTTI
-// g_data332fee0, unk08, Functionef9b50: GUESS(low); offsets and sizes are from the listing
+// g_data332fee0, Functionef9b50, unk08: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -14,8 +14,10 @@ extern void* g_data332fee0;
 class NiIntegersExtraData
 {
 public:
-    NiIntegersExtraData();  // callee at 0xf12830
+    NiIntegersExtraData(std::uint32_t a_arg1, const std::uint32_t* a_arg2);  // callee at 0xf12830
     virtual ~NiIntegersExtraData();
+
+    void Functionef9b50(void* a_arg1);
 
     std::uint8_t unk08[0x20];  // 08
 };
@@ -23,8 +25,6 @@ public:
 class BSWArray : public NiIntegersExtraData
 {
 public:
-    BSWArray();
+    BSWArray(std::uint32_t a_arg1, const std::uint32_t* a_arg2);
     ~BSWArray() override;
-
-    void Functionef9b50(void* a_arg1);
 };

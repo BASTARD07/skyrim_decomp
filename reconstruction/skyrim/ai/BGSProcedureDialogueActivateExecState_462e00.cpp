@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BGSProcedureDialogueActivateExecState_462e00.h"
 
+// Sets a new object to its starting values.
 BGSProcedureDialogueActivateExecState::BGSProcedureDialogueActivateExecState() :
     unk08(nullptr),
     unk10(nullptr),

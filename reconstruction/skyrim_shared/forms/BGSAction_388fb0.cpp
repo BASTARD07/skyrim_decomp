@@ -7,10 +7,11 @@
 // Adapted bodies: none.
 #include "BGSAction_388fb0.h"
 
+// Sets a new object to its starting values.
 BGSAction::BGSAction()
 {
     formType = 6;
     Function1e60b0(true);
-    index = g_value31e0170;
+    index = g_count31e0170;
     ++g_count31e0170;
 }

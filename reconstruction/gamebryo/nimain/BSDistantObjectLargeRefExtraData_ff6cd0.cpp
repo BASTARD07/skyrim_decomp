@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSDistantObjectLargeRefExtraData_ff6cd0.h"
 
+// Sets a new object to its starting values.
 BSDistantObjectLargeRefExtraData::BSDistantObjectLargeRefExtraData()
 {
     Functionef9b50(&g_data332e468);

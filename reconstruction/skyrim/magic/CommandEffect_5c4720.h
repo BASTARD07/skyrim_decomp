@@ -21,7 +21,7 @@ struct ObjectRefHandle
 class ActiveEffect
 {
 public:
-    ActiveEffect(float a_arg1, float a_arg2, float a_arg3);  // callee at 0x5baa30
+    ActiveEffect(void* a_arg1, void* a_arg2, void* a_arg3);  // callee at 0x5baa30
     virtual ~ActiveEffect();
 
     std::uint8_t unk08[0x88];  // 08
@@ -30,7 +30,7 @@ public:
 class CommandEffect : public ActiveEffect
 {
 public:
-    CommandEffect(float a_arg1, float a_arg2, float a_arg3);
+    CommandEffect(void* a_arg1, void* a_arg2, void* a_arg3);
     ~CommandEffect() override;
 
     ObjectRefHandle unk90;  // 90

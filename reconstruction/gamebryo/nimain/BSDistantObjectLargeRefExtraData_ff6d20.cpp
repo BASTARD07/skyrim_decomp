@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSDistantObjectLargeRefExtraData_ff6d20.h"
 
+// Builds the object from its arguments.
 BSDistantObjectLargeRefExtraData::BSDistantObjectLargeRefExtraData(bool a_arg1) :
     NiBooleanExtraData(a_arg1)
 {

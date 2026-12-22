@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiExtraData, NiIntegersExtraData, BSWArray: EXE_RTTI
-// g_data332fee0, unk08, unk18, unk20, Functionef9b50: GUESS(low); offsets and sizes are from the listing
+// g_data332fee0, Functionef9b50, unk08, unk18, unk20: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -16,6 +16,8 @@ class NiExtraData
 public:
     NiExtraData();  // callee at 0xef9a70
     virtual ~NiExtraData();
+
+    void Functionef9b50(void* a_arg1);
 
     std::uint8_t unk08[0x10];  // 08
 };
@@ -39,6 +41,4 @@ class BSWArray : public NiIntegersExtraData
 public:
     BSWArray();
     ~BSWArray() override;
-
-    void Functionef9b50(void* a_arg1);
 };

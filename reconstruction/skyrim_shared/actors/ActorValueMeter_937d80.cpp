@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "ActorValueMeter_937d80.h"
 
+// Builds the object from its arguments.
 ActorValueMeter::ActorValueMeter(void* a_arg1, std::uint32_t a_arg2) :
     HUDMeter(a_arg1),
     unk48(a_arg2)

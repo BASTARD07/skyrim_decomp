@@ -5,7 +5,7 @@
 // TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
 // TESLandTexture::TextureSet, TESLandTexture::MaterialType, TESLandTexture::SpecularExponent, TESLandTexture::ShaderTextureIndex: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk08, unk1B, _item, _next, Function1e60b0, unk28, unk29, unk40: GUESS(low); offsets and sizes are from the listing
+// Function1e60b0, unk08, unk1B, _item, _next, unk28, unk29, unk40: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: BSSimpleList::BSSimpleList is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTList.h (MIT).
 #pragma once
 
@@ -18,6 +18,8 @@ class TESForm
 public:
     TESForm();  // callee at 0x1e3020
     virtual ~TESForm();
+
+    void Function1e60b0(bool a_arg1);
 
     std::uint8_t unk08[0x12];  // 08
     std::uint8_t formType;  // 1A
@@ -43,8 +45,6 @@ class TESLandTexture : public TESForm
 public:
     TESLandTexture();
     ~TESLandTexture() override;
-
-    void Function1e60b0(bool a_arg1);
 
     void*        TextureSet;  // 20
     std::uint8_t unk28;  // 28
