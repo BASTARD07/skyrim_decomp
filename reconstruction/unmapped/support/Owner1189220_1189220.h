@@ -55,7 +55,7 @@ public:
     virtual void Unk_08();
     virtual void Unk_09();
 
-    // Hands the handler this object's own data through its eighth slot, then an entry picked by row and column through its tenth slot.
+    // Hands the handler this object's own data through its slot 08, then an entry picked by row and column through its slot 0A.
     virtual void Unk_0A(std::uint32_t a_id, std::int32_t a_row, std::int32_t a_column);
 
     std::uint64_t unk08[12];  // 08

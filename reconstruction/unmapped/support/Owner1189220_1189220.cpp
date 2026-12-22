@@ -6,7 +6,7 @@
 // CI hash: 0x1189220 ?Unk_0A@Owner1189220@@UEAAXIHH@Z
 #include "Owner1189220_1189220.h"
 
-// Hands the handler this object's own data through its eighth slot, then an entry picked by row and column through its tenth slot.
+// Hands the handler this object's own data through its slot 08, then an entry picked by row and column through its slot 0A.
 void Owner1189220::Unk_0A(std::uint32_t a_id, std::int32_t a_row, std::int32_t a_column)
 {
     context->handler->Unk_08(a_id, 1, &unk78);
