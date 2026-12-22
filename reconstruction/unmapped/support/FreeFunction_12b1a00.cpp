@@ -7,7 +7,7 @@
 #include "FreeFunction_12b1a00.h"
 #include <new>
 
-// Placement-copies a 32-byte polymorphic callable wrapper into a_dst and returns the constructed object pointer.
+// Placement-copies a 32-byte polymorphic object into a_dst and returns the constructed object pointer.
 CopyTarget12b1a00* Function12b1a00(const CopyTarget12b1a00* a_src, void* a_dst)
 {
     return ::new (a_dst) CopyTarget12b1a00(*a_src);
