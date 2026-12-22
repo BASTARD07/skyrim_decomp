@@ -8,6 +8,5 @@
 // Forwards a pointer adjusted by a signed byte offset.
 void* Function1124f70(void* arg, char* obj)
 {
-    const TinyLeafObject1124f70* object = reinterpret_cast<const TinyLeafObject1124f70*>(obj);
-    return FunctionTiny1125010(arg, obj + object->offset_05);
+    return FunctionTiny1125010(arg, obj + static_cast<std::int8_t>(obj[5]));
 }

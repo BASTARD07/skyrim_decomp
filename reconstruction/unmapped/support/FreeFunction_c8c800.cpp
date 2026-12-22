@@ -6,12 +6,12 @@
 #include "FreeFunction_c8c800.h"
 
 // Selects between the alternate handler and the embedded object.
-void Functionc8c800(TinyLeafObjc8c800* self)
+void Functionc8c800(TinyLeafObjc8c800* self, float f0, float f1, void* arg)
 {
     if (self->field_98 != 0)
     {
-        FunctionTinycc3300(self);
+        FunctionTinycc3300(self, f0, f1, arg);
         return;
     }
-    FunctionTinyc9cf10(reinterpret_cast<char*>(self) + 0x40);
+    FunctionTinyc9cf10(&self->sub_40, f0, f1, arg);
 }
