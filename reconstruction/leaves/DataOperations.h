@@ -17,90 +17,6 @@ struct KindState
     int kind;  // 0x08
 };
 
-struct WordRecord
-{
-    unsigned char unk00[24];  // 0x00
-    unsigned short value;  // 0x18
-};
-
-struct FlagKey
-{
-    unsigned key;  // 0x00
-    unsigned char flags;  // 0x04
-};
-
-struct PackedKey
-{
-    unsigned key;  // 0x00
-    unsigned flags;  // 0x04
-};
-
-struct Property
-{
-    unsigned key;  // 0x00
-    unsigned char type;  // 0x04
-    unsigned char unk05[3];  // 0x05
-    unsigned value;  // 0x08
-};
-
-struct PropertyList
-{
-    unsigned char unk00[764];  // 0x00
-    Property entries[];  // 0x2FC
-};
-
-struct PropertyOwner
-{
-    unsigned char unk00[16];  // 0x00
-    PropertyList* list;  // 0x10
-};
-
-struct SmallEntry
-{
-    unsigned key;  // 0x00
-    unsigned char unk04[4];  // 0x04
-    unsigned long long value;  // 0x08
-};
-
-struct SmallStorage
-{
-    int flags;  // 0x00
-    unsigned char unk04[4];  // 0x04
-    union
-    {
-        SmallEntry* data;  // 0x08
-        SmallEntry local[1];  // 0x08, first inline entry
-    };
-};
-
-struct IdList
-{
-    unsigned char unk00[416];  // 0x00
-    const unsigned* ids;  // 0x1A0
-    unsigned char unk1A8[8];  // 0x1A8
-    unsigned count;  // 0x1B0
-};
-
-struct Sample
-{
-    unsigned char unk00[24];  // 0x00
-    float value;  // 0x18
-};
-
-struct SampleSlot
-{
-    const Sample** sample;  // 0x00
-    unsigned char unk08[8];  // 0x08
-    unsigned active;  // 0x10
-    unsigned char unk14[4];  // 0x14
-};
-
-struct SampleTable
-{
-    unsigned char unk00[8];  // 0x00
-    SampleSlot slots[];  // 0x08
-};
-
 struct KindEntry
 {
     unsigned char unk00[26];  // 0x00
@@ -139,18 +55,6 @@ struct WideRows
     WideRow* rows;  // 0x00
 };
 
-struct IndexLink
-{
-    unsigned char unk00[8];  // 0x00
-    int next;  // 0x08
-    unsigned char unk0C[12];  // 0x0C
-};
-
-struct IndexChain
-{
-    const IndexLink* entries;  // 0x00
-};
-
 struct TimedRange
 {
     unsigned char unk00[96];  // 0x00
@@ -159,15 +63,6 @@ struct TimedRange
     unsigned char unk70[16];  // 0x70
     float start;  // 0x80
     float end;  // 0x84
-};
-
-struct TimeWindow
-{
-    unsigned char unk00[120];  // 0x00
-    float start;  // 0x78
-    float end;  // 0x7C
-    unsigned char unk80[8];  // 0x80
-    unsigned char mode;  // 0x88
 };
 
 struct PathNode
@@ -190,23 +85,6 @@ struct PathPair
     unsigned secondKey;  // 0x28
 };
 
-struct Resource;
-
-struct ResourceSlot
-{
-    Resource* item;  // 0x00
-    unsigned char unk08[56];  // 0x08
-};
-
-struct ResourceList
-{
-    unsigned char unk00[256];  // 0x00
-    ResourceSlot* slots;  // 0x100
-    unsigned short count;  // 0x108
-    unsigned char unk10A[6];  // 0x10A
-    Resource** extra;  // 0x110
-};
-
 struct Reference
 {
     unsigned char unk00[8];  // 0x00
@@ -219,13 +97,6 @@ struct ReferenceQueue
     Reference* slots[128];  // 0x10
     unsigned count;  // 0x410
     unsigned write;  // 0x414
-};
-
-struct PhaseState
-{
-    unsigned char unk00[360];  // 0x00
-    // volatile: a memory fence separates the phase read and write.
-    volatile unsigned phase;  // 0x168
 };
 
 struct TripleBucket
@@ -253,33 +124,6 @@ struct TaggedTable
     unsigned char unk00[16];  // 0x00
     TaggedEntry* entries;  // 0x10
     int count;  // 0x18
-};
-
-struct FreeNode
-{
-    unsigned char unk00[8];  // 0x00
-    FreeNode* previous;  // 0x08
-    FreeNode* next;  // 0x10
-};
-
-struct FreeLists
-{
-    unsigned char unk00[56];  // 0x00
-    FreeNode* heads[67];  // 0x38
-    unsigned char unk250[64];  // 0x250
-    unsigned count;  // 0x290
-};
-
-struct OrderedItem
-{
-    unsigned char unk00[36];  // 0x00
-    int key;  // 0x24
-};
-
-struct OrderedItems
-{
-    OrderedItem** items;  // 0x00
-    long long count;  // 0x08
 };
 
 struct PendingNode
@@ -315,24 +159,6 @@ struct EventQueue
     unsigned count;  // 0x648
 };
 
-struct OptionalItem
-{
-    unsigned char unk00[24];  // 0x00
-    unsigned char status;  // 0x18
-};
-
-struct ItemLink
-{
-    unsigned char unk00[32];  // 0x00
-    OptionalItem* item;  // 0x20
-};
-
-struct ItemRoot
-{
-    unsigned char unk00[16];  // 0x00
-    ItemLink* link;  // 0x10
-};
-
 struct GridState
 {
     unsigned width;  // 0x00
@@ -341,89 +167,11 @@ struct GridState
     unsigned long long entries[20];  // 0x18
 };
 
-struct RankedItem
-{
-    unsigned char unk00[24];  // 0x00
-    unsigned char rank;  // 0x18
-};
-
-struct SortedKey
-{
-    unsigned long long value;  // 0x00
-    unsigned char unk08[16];  // 0x08
-};
-
-struct SortedKeys
-{
-    unsigned char unk00[56];  // 0x00
-    SortedKey keys[32];  // 0x38
-    long long count;  // 0x338
-};
-
-struct UpdateContext;
-
-struct UpdateRecord
-{
-    unsigned char unk00[8];  // 0x00
-    unsigned flags;  // 0x08
-    unsigned char unk0C[104];  // 0x0C
-    unsigned first;  // 0x74
-    unsigned second;  // 0x78
-    unsigned char mode;  // 0x7C
-};
-
-struct MinimumState
-{
-    unsigned count;  // 0x00
-    unsigned char unk04[8];  // 0x04
-    float minimum;  // 0x0C
-    unsigned long long values[2];  // 0x10
-    unsigned index;  // 0x20
-    unsigned char unk24[4];  // 0x24
-    unsigned long long key;  // 0x28
-};
-
-struct WordReader
-{
-    unsigned char unk00[8];  // 0x00
-    unsigned char* base;  // 0x08
-    unsigned short* cursor;  // 0x10
-    unsigned capacity;  // 0x18
-};
-
-struct FloatWriter
-{
-    unsigned char unk00[8];  // 0x00
-    unsigned char* base;  // 0x08
-    float* cursor;  // 0x10
-    unsigned capacity;  // 0x18
-};
-
-struct IndexedKey
-{
-    unsigned key;  // 0x00
-    unsigned short index;  // 0x04
-};
-
 struct SizedText
 {
     unsigned char unk00[48];  // 0x00
     const char* text;  // 0x30
     unsigned short length;  // 0x38
-};
-
-struct MeasuredEntry
-{
-    unsigned char unk00[192];  // 0x00
-    unsigned long long size;  // 0xC0
-};
-
-struct LargeBuffer
-{
-    unsigned char unk00[0x40008];  // 0x00
-    unsigned long long position;  // 0x40008
-    unsigned char unk40010[28];  // 0x40010
-    unsigned mode;  // 0x4002C
 };
 
 struct Region

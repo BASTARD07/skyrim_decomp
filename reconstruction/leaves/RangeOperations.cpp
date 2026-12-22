@@ -51,8 +51,6 @@
 
 using namespace RangeOperationsData;
 
-// Reset the starting offset and count.
-
 // Remember the index of the first matching identifier.
 bool RangeOperations::SelectById_4f1090(RangeSelection* list, const RangeIdentity* item)
 {
@@ -66,8 +64,6 @@ bool RangeOperations::SelectById_4f1090(RangeSelection* list, const RangeIdentit
     }
     return found;
 }
-
-// Add the lane to the group base and scaled index.
 
 // Reset the six counts and both endpoints if present.
 void RangeOperations::ClearCounters_728750(RangeCounterRef* ref)
@@ -84,8 +80,6 @@ void RangeOperations::ClearCounters_728750(RangeCounterRef* ref)
         ref->counters->last = 0;
     }
 }
-
-// Read a word after the map header or return the missing-value sentinel.
 
 // Reset both endpoints and metadata in the selected tokens.
 void RangeOperations::ClearTokens_822ce0(RangeTokens* tokens, UInt start, UInt count)
@@ -142,8 +136,6 @@ UInt RangeOperations::CountPairs_ac4de0(const RangeHash* table, Size key, Size v
     return count;
 }
 
-// Replace a five-bit group. The caller must supply a five-bit value and a valid group index.
-
 // Update the state and its inverse flag and detach the optional chain.
 void RangeOperations::SetToggle_b64c60(RangeToggle* state, RangeContext* context, Byte enabled)
 {
@@ -184,14 +176,6 @@ void RangeOperations::InitEmptyBuckets_b71370(RangeBuckets* map, RangeBucket* st
     }
 }
 
-// Translate the index before selecting a block after the header.
-
-// Include the header, three arrays of 32-bit values and the trailing data.
-
-// Pair the table with the selected key.
-
-// Advance over a terminated string and its four-byte alignment gap.
-
 // Mark the supplied bucket storage as external and invalidate every key.
 void RangeOperations::InitBucketMap_cbf350(RangeBuckets* map, RangeBucket* storage, UInt bytes)
 {
@@ -204,10 +188,6 @@ void RangeOperations::InitBucketMap_cbf350(RangeBuckets* map, RangeBucket* stora
         map->data[i].key = -1;
     }
 }
-
-// Strip trailing spaces, tabs and line breaks in place.
-
-// Find a link by its numeric identifier.
 
 // Start an empty scan at the embedded root.
 RangeScan* RangeOperations::StartScan_e405b0(RangeOrigin* owner, RangeScan* scan)
@@ -265,8 +245,6 @@ void RangeOperations::TransformPoints_e63630(RangePagedPoints* points, float sx,
     }
 }
 
-// Test whether either interval starts within the other.
-
 // Compare the most significant word before the lower pair.
 bool RangeOperations::KeyLess_ed4040(const RangeKey* left, const RangeKey* right)
 {
@@ -281,18 +259,12 @@ bool RangeOperations::KeyLess_ed4040(const RangeKey* left, const RangeKey* right
     return true;
 }
 
-// Copy all seven sample components.
-
-// Resolve a signed byte displacement from a relative entry.
-
 // Copy the frame origin followed by the basis vectors.
 void RangeOperations::CopyFrame_1098a30(const RangeScene* scene, RangeFrame* output)
 {
     output->origin = scene->ref->transform->frame.origin;
     output->basis = scene->ref->transform->frame.basis;
 }
-
-// Write the four bytes in most-significant-first order.
 
 // Measure the string when no length is cached.
 Size RangeOperations::GetLength_117f480(const RangeString* string)
@@ -302,8 +274,6 @@ Size RangeOperations::GetLength_117f480(const RangeString* string)
     }
     return string->length;
 }
-
-// Mark and fill the destination when the gate permits it.
 
 // Return the first matching index or the missing-index sentinel.
 UInt RangeOperations::FindIndex_11d2f10(const RangeList* list, Size value)
@@ -318,11 +288,6 @@ UInt RangeOperations::FindIndex_11d2f10(const RangeList* list, Size value)
     }
     return result;
 }
-
-// Advance only when the cursor is at or before the last full 64-bit slot.
-// Inferred precondition: the buffer holds at least one word and the cursor is word-aligned.
-
-// Convert ticks to whole units of ten thousand.
 
 // Assign a hundred-wide band, reserving five for values outside the range.
 void RangeOperations::SetBand_13e2300(RangeBand* range, int value)
@@ -341,10 +306,6 @@ void RangeOperations::SetBand_13e2300(RangeBand* range, int value)
         range->band = 5;
     }
 }
-
-// Attach the buffer and describe its elements.
-
-// Populate all eight entries and activate the set.
 
 // Zero a contiguous run of coordinates.
 void RangeOperations::ClearPoints_15a6640(RangePoints* points, UInt start, UInt count)

@@ -52,18 +52,6 @@ bool DataOperations::SupportsMode_32f600(const KindState* state, int mode)
     return result;
 }
 
-// Return the low byte of the stored word.
-
-// Compare the key and its flag in two different encodings.
-
-// Update the selected property when storage is available.
-
-// Reset the selected range of inline or external entries.
-
-// Check whether any stored identifier matches the supplied one.
-
-// Return zero for an inactive sample slot.
-
 // Find the first entry of kind 42.
 KindEntry* DataOperations::FindKind42_825150(const KindTable* table)
 {
@@ -101,15 +89,11 @@ void DataOperations::ClearWideRows_8e78d0(WideRows* table, unsigned start, unsig
     }
 }
 
-// Count links until a nonpositive index ends the chain.
-
 // Reject nonpositive ends and check the start when the keys differ.
 bool DataOperations::IsRangeActive_b1ba40(const TimedRange* range)
 {
     return !(range->end <= 0.0f) && (range->first == range->last || range->start <= 0.0f);
 }
-
-// Check for mode three with a positive start and no positive duration.
 
 // Store the two roots alongside the keys of the starting nodes.
 void DataOperations::SetRoots_b3b180(PathPair* pair, const PathNode* first, const PathNode* second)
@@ -129,8 +113,6 @@ void DataOperations::SetRoots_b3b180(PathPair* pair, const PathNode* first, cons
     pair->active = true;
 }
 
-// Continue into the extra array after the primary slots.
-
 // Retain a nonnull reference when adding it to the circular queue.
 bool DataOperations::PushReference_bc3ea0(ReferenceQueue* queue, Reference* const* item)
 {
@@ -147,8 +129,6 @@ bool DataOperations::PushReference_bc3ea0(ReferenceQueue* queue, Reference* cons
     }
     return false;
 }
-
-// Fence memory accesses before advancing from phase three.
 
 // Derive the bucket count from the storage size and invalidate every key.
 void DataOperations::InitializeTripleMap_c71290(TripleMap* map, TripleBucket* buckets, unsigned bytes)
@@ -176,10 +156,6 @@ int DataOperations::LookupTaggedValue_cc93c0(const TaggedTable* table, unsigned 
     return 1;
 }
 
-// Insert at the front of the circular list for the rounded allocation size.
-
-// Compare unsigned keys with the missing key ranked as zero.
-
 // Compare normalized keys, allowing equality only for identical keys.
 bool DataOperations::IsGreaterOrEqualKey_ce82f0(const unsigned* left, const unsigned* right)
 {
@@ -188,8 +164,6 @@ bool DataOperations::IsGreaterOrEqualKey_ce82f0(const unsigned* left, const unsi
     unsigned b = *right;
     return (a == kMissing ? 0 : a) > (b == kMissing ? 0 : b) || a == b;
 }
-
-// Find the first equal key in a sorted pointer array.
 
 // Assign the next serial and link the node at the end.
 void DataOperations::AppendPending_d41fc0(PendingList* list, PendingNode* node)
@@ -224,8 +198,6 @@ void DataOperations::PushEvent_ded4e0(EventQueue* queue, unsigned short kind, un
     }
 }
 
-// Return an available item for a nonnegative index.
-
 // Set both dimensions to 1024 and clear the entries.
 GridState* DataOperations::InitializeGrid_e84800(GridState* grid)
 {
@@ -254,24 +226,6 @@ GridState* DataOperations::InitializeGrid_e84800(GridState* grid)
     return grid;
 }
 
-// Accept kinds one through three and kind six.
-
-// Order two item pointers by rank.
-
-// Find the first position with a key at least as large as the search key.
-
-// Store both values and mark the update when both inputs exist.
-
-// Start with the largest finite float as the upper bound.
-
-// Read and advance when a complete word remains.
-// Inferred precondition: aligned storage with capacity for at least one word.
-
-// Advance the cursor only if there is room for a float.
-// Inferred precondition: aligned storage with capacity for at least one float.
-
-// Require a nonzero key and a valid index.
-
 // Number five recognized kinds consecutively and use nine for other kinds.
 int DataOperations::MapKind_12b4330(int kind)
 {
@@ -296,10 +250,6 @@ bool DataOperations::HasText_12ec2d0(const SizedText* value)
 {
     return (value->length == 0xFFFF ? static_cast<unsigned>(strlen(value->text)) : value->length) != 0;
 }
-
-// Find the larger size in a pair of entries.
-
-// Restart at the beginning with the supplied mode.
 
 // Record an active, visible region when the point lies within its bounds.
 bool DataOperations::TestRegion_1608fd0(const Region* region, const float* point, RegionHit* hit)

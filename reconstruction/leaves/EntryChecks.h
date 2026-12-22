@@ -10,50 +10,11 @@
 
 namespace EntryCheckData
 {
-struct EntryCode
-{
-    unsigned code;  // 0x00
-};
-
-struct KindEntry
-{
-    unsigned char unk00[4];  // 0x00
-    unsigned kind;  // 0x04
-};
-
-struct FlagPair
-{
-    unsigned char unk00[454];  // 0x00
-    unsigned char flags;  // 0x1C6
-    unsigned char unk1C7[1];  // 0x1C7
-    unsigned char changes;  // 0x1C8
-};
-
-struct RankEntry
-{
-    unsigned char unk00[72];  // 0x00
-    int rank;  // 0x48
-};
-
-struct SlotList
-{
-    unsigned char unk00[40];  // 0x00
-    EntryCode** slots;  // 0x28
-    unsigned char unk30[8];  // 0x30
-    signed char count;  // 0x38
-};
-
 struct Triple
 {
     float x;  // 0x00
     float y;  // 0x04
     float z;  // 0x08
-};
-
-struct WeightedPoint
-{
-    Triple point;  // 0x00
-    float weight;  // 0x0C
 };
 
 struct SizePair
@@ -66,24 +27,6 @@ struct GroupInfo
 {
     unsigned char unk00[56];  // 0x00
     unsigned groups;  // 0x38
-};
-
-struct LinkedEntry
-{
-    unsigned char unk00[32];  // 0x00
-    unsigned short flags;  // 0x20
-};
-
-struct EntryLink
-{
-    unsigned char unk00[24];  // 0x00
-    LinkedEntry* entry;  // 0x18
-};
-
-struct FlagFilter
-{
-    unsigned char unk00[8];  // 0x00
-    unsigned mask;  // 0x08
 };
 
 struct ScoredEntry
@@ -103,11 +46,6 @@ struct BestEntry
     ScoredEntry best;  // 0x20
 };
 
-struct MaskEntry
-{
-    unsigned flags;  // 0x00
-};
-
 struct IndexedSlot
 {
     int index;  // 0x00
@@ -119,15 +57,6 @@ struct SlotTable
     IndexedSlot* slots;  // 0x00
     unsigned countFlags;  // 0x08
     int last;  // 0x0C
-};
-
-struct SearchRange
-{
-    unsigned char unk00[400];  // 0x00
-    unsigned* values;  // 0x190
-    unsigned char unk198[16];  // 0x198
-    unsigned first;  // 0x1A8
-    unsigned last;  // 0x1AC
 };
 
 struct Triples
@@ -170,13 +99,6 @@ struct BudgetEntry
     unsigned char unk18[16];  // 0x18
     float limit;  // 0x28
     float used;  // 0x2C
-};
-
-struct KindFlags
-{
-    unsigned char unk00[43];  // 0x00
-    unsigned char kind;  // 0x2B
-    unsigned flags;  // 0x2C
 };
 
 struct SharedFlags
@@ -265,23 +187,6 @@ union FloatBits
     unsigned bits;  // 0x00
 };
 
-struct CopyRow
-{
-    unsigned char unk00[17];  // 0x00
-    unsigned char dirty;  // 0x11
-    unsigned char unk12[14];  // 0x12
-    unsigned long long value;  // 0x20
-    unsigned long long copy;  // 0x28
-    unsigned char unk30[16];  // 0x30
-};
-
-struct CopyTable
-{
-    unsigned char unk00[32];  // 0x00
-    CopyRow rows[12];  // 0x20
-    int count;  // 0x320
-};
-
 struct ValueSlot
 {
     unsigned char unk00[16];  // 0x00
@@ -293,13 +198,6 @@ struct ValueSlot
 struct ValueList
 {
     ValueSlot* slots;  // 0x00
-};
-
-struct WordList
-{
-    unsigned* words;  // 0x00
-    unsigned char unk08[8];  // 0x08
-    unsigned count;  // 0x10
 };
 
 struct ChainEntry
@@ -367,21 +265,6 @@ struct MediumBuffer
     MediumRecord local[1];  // 0x20
 };
 
-struct LargeRecord
-{
-    unsigned element;  // 0x00
-    unsigned char unk04[2044];  // 0x04
-};
-
-struct LargeBuffer
-{
-    LargeRecord* data;  // 0x00
-    LargeRecord* end;  // 0x08
-    unsigned char unk10[8];  // 0x10
-    unsigned long long count;  // 0x18
-    LargeRecord local[1];  // 0x20
-};
-
 struct LookupSlot
 {
     unsigned long long key;  // 0x00
@@ -397,15 +280,10 @@ struct LookupSlots
 };
 
 
+// Tests whether the specified flag bit is set.
 inline bool TestBit(unsigned flags, unsigned bit)
 {
     return ((flags >> bit) & 1) != 0;
-}
-
-inline unsigned NormalizeCode(unsigned code)
-{
-    constexpr unsigned kMissing = 0xFFFFFFFF;
-    return code == kMissing ? 0 : code;
 }
 
 }

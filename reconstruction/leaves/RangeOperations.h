@@ -13,12 +13,6 @@ using Word = unsigned short;
 using Byte = unsigned char;
 using Size = unsigned long long;
 
-struct RangeInterval
-{
-    UInt start;  // 0x00
-    UInt count;  // 0x04
-};
-
 struct RangeXY
 {
     float x;  // 0x00
@@ -30,47 +24,10 @@ struct RangeLink
     RangeLink* next;  // 0x00
 };
 
-struct RangeSample
-{
-    float values[7];  // 0x00
-};
-
-struct RangeMapping
-{
-    unsigned char unk00[8];  // 0x00
-    const Word* data;  // 0x08
-};
-
-struct RangeDirectory
-{
-    unsigned char unk00[64];  // 0x00
-    Byte* indices;  // 0x40
-    unsigned char unk48[32];  // 0x48
-    UInt* storage;  // 0x68
-};
-
 struct RangePair
 {
     Size key;  // 0x00
     Size value;  // 0x08
-};
-
-struct RangeTable
-{
-    unsigned char unk00[24];  // 0x00
-    RangePair* pairs;  // 0x18
-};
-
-struct RangePosition
-{
-    RangeTable* table;  // 0x00
-    Size key;  // 0x08
-};
-
-struct RangeEncoding
-{
-    unsigned char unk00[1];  // 0x00
-    Byte bytes[4];  // 0x01
 };
 
 struct RangePoint
@@ -78,63 +35,6 @@ struct RangePoint
     float x;  // 0x00
     float y;  // 0x04
     float z;  // 0x08
-};
-
-struct RangeJump
-{
-    unsigned char unk00[32];  // 0x00
-    signed char displacement;  // 0x20
-    unsigned char unk21[7];  // 0x21
-    Byte kind;  // 0x28
-};
-
-struct RangeJumpRef
-{
-    unsigned char unk00[128];  // 0x00
-    RangeJump* jump;  // 0x80
-};
-
-struct RangeCounts
-{
-    unsigned char unk00[96];  // 0x00
-    UInt first;  // 0x60
-    unsigned char unk64[28];  // 0x64
-    UInt second;  // 0x80
-    unsigned char unk84[12];  // 0x84
-    UInt third;  // 0x90
-    unsigned char unk94[12];  // 0x94
-    UInt extraBytes;  // 0xA0
-};
-
-struct RangeDescriptor
-{
-    UInt count;  // 0x00
-    Word stride;  // 0x04
-    Byte kind;  // 0x06
-    Byte flags;  // 0x07
-    Byte* data;  // 0x08
-};
-
-struct RangeGate
-{
-    unsigned char unk00[332];  // 0x00
-    UInt flags;  // 0x14C
-};
-
-struct RangeTarget
-{
-    unsigned char unk00[8];  // 0x00
-    UInt flags;  // 0x08
-    unsigned char unk0C[60];  // 0x0C
-    Size value;  // 0x48
-};
-
-struct RangeReader
-{
-    unsigned char unk00[8];  // 0x00
-    Byte* start;  // 0x08
-    Size* cursor;  // 0x10
-    UInt length;  // 0x18
 };
 
 struct RangeBucket
@@ -236,19 +136,6 @@ struct RangeItem
     UInt id;  // 0x00
     unsigned char unk04[4];  // 0x04
     RangeLink* link;  // 0x08
-};
-
-struct RangeItems
-{
-    unsigned char unk00[64];  // 0x00
-    RangeItem* data;  // 0x40
-    Size count;  // 0x48
-};
-
-struct RangeOctet
-{
-    Size values[8];  // 0x00
-    bool active;  // 0x40
 };
 
 struct RangeIndex
@@ -382,19 +269,6 @@ struct RangePagedPoints
     Size count;  // 0x08
     unsigned char unk10[16];  // 0x10
     RangeXY** pages;  // 0x20
-};
-
-struct RangeBounds
-{
-    Size start;  // 0x00
-    Size length;  // 0x08
-    Byte unk10[48];  // 0x10
-};
-
-struct RangeBoundList
-{
-    RangeBounds* data;  // 0x00
-    Size count;  // 0x08
 };
 
 struct RangeList

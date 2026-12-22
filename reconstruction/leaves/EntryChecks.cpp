@@ -50,22 +50,6 @@
 
 using namespace EntryCheckData;
 
-// Clear the code and return its owner.
-
-// Accept either of the two adjacent kinds.
-
-// Record the transition only when the flag was clear.
-
-// Treat missing codes as zero for ordering.
-
-// Expand the stored high half of a float with zero low bits.
-
-// Order entries by signed rank.
-
-// Detach a slot only if its index is in range.
-
-// Pair a position with its weight.
-
 // Select the last record in external or inline storage.
 SmallRecord* EntryChecks::GetLast_14565e0(SmallBuffer* buffer)
 {
@@ -95,12 +79,6 @@ SmallRecord* EntryChecks::GetEnd_1350c70(SmallBuffer* buffer)
     return (buffer->data != buffer->end ? buffer->data + buffer->count : buffer->local + buffer->count);
 }
 
-// Select the last record in external or inline storage.
-
-// Return the linked entry if any requested flag is present.
-
-// Copy each current value and mark its row dirty.
-
 // Replace the stored entry on the first visit or a lower score.
 void EntryChecks::KeepLowest_cc3a50(BestEntry* result, const ScoredEntry* candidate)
 {
@@ -110,8 +88,6 @@ void EntryChecks::KeepLowest_cc3a50(BestEntry* result, const ScoredEntry* candid
         result->score = candidate->score;
     }
 }
-
-// Apply the exclusion mask and the optional kind-specific restriction.
 
 // Invalidate each slot and preserve the high flag on the count.
 void EntryChecks::ResetIndices_c77d40(SlotTable* table)
@@ -123,8 +99,6 @@ void EntryChecks::ResetIndices_c77d40(SlotTable* table)
     }
     table->countFlags &= kHighFlag;
 }
-
-// Search backward through a one-based range for an occupied position.
 
 // Clear the value and state of each selected slot.
 void EntryChecks::ClearValues_8e7910(ValueList* list, unsigned start, unsigned count)
@@ -198,8 +172,6 @@ void EntryChecks::InitBuckets_c67200(Bucket32Table* table, Bucket32* buckets, un
     }
 }
 
-// Update the flag only for kind six.
-
 // Require two owners with the same marker set.
 bool EntryChecks::BothMarked_153790(const FlagOwner* first, const FlagOwner* second)
 {
@@ -272,8 +244,6 @@ int EntryChecks::FindKey_1498890(const LookupSlots* list, const unsigned long lo
     return result;
 }
 
-// Count levels while halving dimensions larger than one.
-
 // Select the kind associated with the highest priority flag.
 unsigned EntryChecks::SelectKind_1023de0(unsigned flags)
 {
@@ -294,8 +264,6 @@ unsigned EntryChecks::SelectKind_1023de0(unsigned flags)
     return kind;
 }
 
-// Apply the Gregorian leap-year rule.
-
 // Count matching pairs in the probe sequence.
 int EntryChecks::CountPairs_ac4d20(const PairTable* table, unsigned long long key, unsigned long long value)
 {
@@ -313,6 +281,7 @@ int EntryChecks::CountPairs_ac4d20(const PairTable* table, unsigned long long ke
 }
 
 // Write the endpoints of enabled edges along an open chain.
+// Requires a nonzero count for the unsigned upper bound.
 unsigned EntryChecks::EmitEdges_1019620(unsigned count, const bool* enabled, unsigned short* output)
 {
     unsigned written = 0;
@@ -326,8 +295,6 @@ unsigned EntryChecks::EmitEdges_1019620(unsigned count, const bool* enabled, uns
     }
     return written;
 }
-
-// Return the first matching index or the missing marker.
 
 // Compare the extra detail only when the corresponding flag is set.
 ChainEntry* EntryChecks::FindEquivalent_d47cb0(const ChainHead* chains, int index, const ChainEntry* key)

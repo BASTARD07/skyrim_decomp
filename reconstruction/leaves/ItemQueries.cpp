@@ -49,12 +49,6 @@
 
 using namespace ItemQueryData;
 
-// Move back one character, checking the existing character for read-only input.
-
-// Compare the lengths and then the corresponding integers.
-
-// Stop at the first matching entry and report whether one was found.
-
 // Clear results and counts while preserving the source items.
 void ItemQueries::ClearResults_4e7590(ResultTable* table, unsigned first, unsigned count)
 {
@@ -66,11 +60,10 @@ void ItemQueries::ClearResults_4e7590(ResultTable* table, unsigned first, unsign
     }
 }
 
-// Update the low bit on each linked item that exists.
-
 // Require each populated slot to have kind three or four.
 bool ItemQueries::HasAllowedKinds_51a930(const FlagGroup* group)
 {
+    // Empty slots are allowed; occupied slots need one of the two accepted kinds.
     auto allowed = [](const FlagWord* word) {
         constexpr unsigned kKindMask = 0x70000000;
         if (!word) {
@@ -82,8 +75,6 @@ bool ItemQueries::HasAllowedKinds_51a930(const FlagGroup* group)
     return allowed(group->items[0]) && allowed(group->items[1]) &&
            allowed(group->items[2]) && allowed(group->items[3]);
 }
-
-// Test both halves of the key and its suffix for zero.
 
 // Choose the neighbor closest to the Paeth prediction.
 // The inferred inputs are byte samples promoted to int.
@@ -110,16 +101,6 @@ void ItemQueries::SetOption_6c2c10(OptionBits* options, bool enabled)
     }
 }
 
-// Write a value when the table is attached.
-
-// Read the first stored value, defaulting to zero for an empty buffer.
-
-// Search the nested integer list for the requested value.
-
-// Look for the item in the first position of each pair.
-
-// Search backward for the last occurrence of the requested pointer.
-
 // Flush whole bytes from a sixteen-bit accumulator.
 void ItemQueries::FlushBytes_a9c580(BitWriter* writer)
 {
@@ -137,12 +118,6 @@ void ItemQueries::FlushBytes_a9c580(BitWriter* writer)
         writer->pending >>= 8;
     }
 }
-
-// Replace one or all matching characters before the terminator.
-
-// Read from the record array followed by the additional pointers.
-
-// Exchange both components of the pairs.
 
 // Find the first position whose key is at least the search key.
 long long ItemQueries::LowerBound_d3aa50(const OrderedItems* list, int key)
@@ -183,10 +158,6 @@ void ItemQueries::WriteShort_e7f370(PagedWriter* writer, int value)
     writer->table->pages[pos / kPageSize][pos % kPageSize] = static_cast<unsigned char>(value >> 8);
 }
 
-// Check whether an address falls in a range of sixteen-byte elements.
-
-// Initialize the six components and the enable switch.
-
 // Invalidate each index and clear its associated pair.
 void ItemQueries::ResetIndices_1006fa0(IndexTable* table, unsigned first, unsigned count)
 {
@@ -198,8 +169,6 @@ void ItemQueries::ResetIndices_1006fa0(IndexTable* table, unsigned first, unsign
         ++row;
     }
 }
-
-// Count significant bits, allowing an optional sign bit for positive values.
 
 // Use three unit axes and zero translation when no transform is available.
 Transform* ItemQueries::GetTransform_1058b40(const TransformSource* source, Transform* out)
@@ -277,9 +246,6 @@ void ItemQueries::ClearPairs_11c6990(ResultPairs* table, unsigned first, unsigne
     }
 }
 
-// Write one word and advance when enough space remains.
-// Inferred precondition: storage holds at least one word and the cursor is word-aligned.
-
 // Reset a range of triples in the active buffer.
 void ItemQueries::ClearTriples_124ac80(TripleBuffer* buffer, unsigned first, unsigned count)
 {
@@ -291,10 +257,6 @@ void ItemQueries::ClearTriples_124ac80(TripleBuffer* buffer, unsigned first, uns
         ++row;
     }
 }
-
-// Index the inline storage when the external range is empty.
-
-// Append a quad if it fits in the fixed buffer.
 
 // Return the last occupied slot in the active storage.
 Item** ItemQueries::LastSlot_143b510(PointerBuffer* buffer)
@@ -326,8 +288,6 @@ void ItemQueries::InitLinkRows_148d390(LinkTable* table, unsigned first, unsigne
         ++row;
     }
 }
-
-// Start with no item, zero coordinates and unit weight.
 
 // Activate the query and its owner with default thresholds.
 ActiveQuery* ItemQueries::BeginQuery_1544640(ActiveQuery* query, QueryOwner* owner, Item* item)

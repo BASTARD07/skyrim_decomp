@@ -9,43 +9,9 @@ namespace ItemQueryData
 {
 struct Item;
 
-struct WeightedPoint
-{
-    Item* item;  // 00
-    unsigned char unk08[4];  // 08-0B
-    float coordinates[4];  // 0C
-    float weight;  // 1C
-};
-
-// A trailing array of one marks the first element where the extent is unknown.
-struct ValueTable
-{
-    unsigned char unk00[778];  // 00-309
-    unsigned short values[1];  // 30A
-};
-
-struct TableHandle
-{
-    unsigned char unk00[8];  // 00-07
-    ValueTable* table;  // 08
-};
-
-struct ValuePair
-{
-    unsigned long long first;  // 00
-    unsigned long long second;  // 08
-};
-
 struct Quad
 {
     float values[4];  // 00
-};
-
-struct QuadStack
-{
-    unsigned long long count;  // 00
-    static constexpr unsigned kCapacity = 238;
-    Quad values[kCapacity];  // 08
 };
 
 struct QueryOwner
@@ -63,16 +29,6 @@ struct ActiveQuery
     float values[4];  // 24
     float threshold;  // 34
     float scale;  // 38
-};
-
-struct QuadBuffer
-{
-    unsigned char unk00[32];  // 00-1F
-    Quad* begin;  // 20
-    Quad* end;  // 28
-    unsigned char unk30[8];  // 30-37
-    unsigned long long index;  // 38
-    Quad local[1];  // 40
 };
 
 struct QuadGroup
@@ -98,58 +54,16 @@ struct PointerBuffer
     Item* local[1];  // 20
 };
 
-struct WordWriter
-{
-    unsigned char unk00[8];  // 00-07
-    unsigned char* begin;  // 08
-    unsigned long long* current;  // 10
-    unsigned capacity;  // 18
-};
-
-struct FloatBuffer
-{
-    int storageFlags;  // 00
-    unsigned char unk04[4];  // 04-07
-    union
-    {
-        float* data;  // 08
-        float local[8];  // 08
-    };
-    unsigned count;  // 28
-};
-
 struct OptionBits
 {
     unsigned char unk00[24];  // 00-17
     unsigned short flags;  // 18
 };
 
-struct ExtendedKey
-{
-    unsigned low;  // 00
-    unsigned high;  // 04
-    unsigned suffix;  // 08
-};
-
 struct Point2D
 {
     float x;  // 00
     float y;  // 04
-};
-
-struct ItemRecord
-{
-    Item* item;  // 00
-    unsigned char unk08[56];  // 08-3F
-};
-
-struct SplitItems
-{
-    unsigned char unk00[256];  // 00-FF
-    ItemRecord* records;  // 100
-    unsigned short recordCount;  // 108
-    unsigned char unk10A[6];  // 10A-10F
-    Item** extra;  // 110
 };
 
 struct StateValues
@@ -237,17 +151,6 @@ struct ClassifiedList
     int count;  // 18
 };
 
-struct SixFloats
-{
-    float a;  // 00
-    float b;  // 04
-    float c;  // 08
-    float d;  // 0C
-    float e;  // 10
-    float f;  // 14
-    bool enabled;  // 18
-};
-
 struct Transform
 {
     Quad rows[4];  // 00
@@ -265,22 +168,6 @@ struct TransformSource
     TransformData* data;  // 10
 };
 
-struct MemoryRange
-{
-    unsigned char unk00[8];  // 00-07
-    unsigned count;  // 08
-    unsigned char unk0C[4];  // 0C-0F
-    unsigned long long base;  // 10
-};
-
-struct MemoryRanges
-{
-    unsigned char unk00[16];  // 00-0F
-    unsigned count;  // 10
-    unsigned char unk14[20];  // 14-27
-    MemoryRange* ranges;  // 28
-};
-
 struct OrderedItem
 {
     unsigned char unk00[36];  // 00-23
@@ -291,78 +178,6 @@ struct OrderedItems
 {
     OrderedItem** entries;  // 00
     long long count;  // 08
-};
-
-struct QueryFlagItem
-{
-    unsigned char unk00[244];  // 00-F3
-    unsigned flags;  // F4
-};
-
-struct QueryFlagLink
-{
-    QueryFlagItem* item;  // 00
-};
-
-struct QueryFlagList
-{
-    QueryFlagLink** entries;  // 00
-    unsigned char unk08[8];  // 08-0F
-    unsigned count;  // 10
-};
-
-struct TextBuffer
-{
-    char* text;  // 00
-    int size;  // 08
-};
-
-struct InputCursor
-{
-    unsigned char unk00[24];  // 00-17
-    char** begin;  // 18
-    unsigned char unk20[24];  // 20-37
-    char** current;  // 38
-    unsigned char unk40[16];  // 40-4F
-    int* remaining;  // 50
-    unsigned char unk58[24];  // 58-6F
-    unsigned char flags;  // 70
-};
-
-struct PointerList
-{
-    Item** items;  // 00
-    unsigned char unk08[8];  // 08-0F
-    unsigned count;  // 10
-};
-
-struct ItemPair
-{
-    Item* first;  // 00
-    Item* second;  // 08
-};
-
-struct PairList
-{
-    unsigned char unk00[376];  // 00-177
-    ItemPair* items;  // 178
-    unsigned char unk180[8];  // 180-187
-    unsigned count;  // 188
-};
-
-struct IntegerList
-{
-    unsigned* items;  // 00
-    unsigned char unk08[8];  // 08-0F
-    unsigned count;  // 10
-};
-
-struct NestedIntegerList
-{
-    unsigned char unk00[384];  // 00-17F
-    unsigned* items;  // 180
-    unsigned char unk188[8];  // 188-18F
-    unsigned count;  // 190
 };
 
 struct FlagWord
