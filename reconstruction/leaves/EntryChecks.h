@@ -101,18 +101,6 @@ struct BudgetEntry
     float used;  // 0x2C
 };
 
-struct SharedFlags
-{
-    unsigned char unk00[104];  // 0x00
-    unsigned flags;  // 0x68
-};
-
-struct FlagOwner
-{
-    unsigned char unk00[16];  // 0x00
-    SharedFlags* data;  // 0x10
-};
-
 struct SwitchState
 {
     unsigned char unk00[194];  // 0x00
@@ -303,7 +291,6 @@ public:
     static bool AcceptChoice_454500(const EntryCheckData::ChoiceEntry* entry);
     static bool GetRemaining_1228840(const EntryCheckData::BudgetEntry* entry, float* result);
     static void InitBuckets_c67200(EntryCheckData::Bucket32Table* table, EntryCheckData::Bucket32* buckets, unsigned bytes);
-    static bool BothMarked_153790(const EntryCheckData::FlagOwner* first, const EntryCheckData::FlagOwner* second);
     static void SwitchAndClear_b65880(EntryCheckData::SwitchState* state, EntryCheckData::PointOwner* owner, unsigned char enabled);
     static void InitBuckets_c78450(EntryCheckData::Bucket24Table* table, EntryCheckData::Bucket24* buckets, unsigned bytes);
     static bool CheckMode_d2bfb0(const EntryCheckData::ModeOwner* owner, unsigned mode);

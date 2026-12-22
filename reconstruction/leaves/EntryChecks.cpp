@@ -15,7 +15,6 @@
 // 0x454500 EntryChecks::AcceptChoice_454500
 // 0x1228840 EntryChecks::GetRemaining_1228840
 // 0xc67200 EntryChecks::InitBuckets_c67200
-// 0x153790 EntryChecks::BothMarked_153790
 // 0xb65880 EntryChecks::SwitchAndClear_b65880
 // 0xc78450 EntryChecks::InitBuckets_c78450
 // 0xd2bfb0 EntryChecks::CheckMode_d2bfb0
@@ -24,7 +23,6 @@
 // 0xac4d20 EntryChecks::CountPairs_ac4d20
 // 0x1019620 EntryChecks::EmitEdges_1019620
 // 0xd47cb0 EntryChecks::FindEquivalent_d47cb0
-// CI hash: 0x153790 ?BothMarked_153790@EntryChecks@@SA_NPEBUFlagOwner@EntryCheckData@@0@Z
 // CI hash: 0x39eb40 ?ResetPoints_39eb40@EntryChecks@@SAXPEAUPointList@EntryCheckData@@II@Z
 // CI hash: 0x454500 ?AcceptChoice_454500@EntryChecks@@SA_NPEBUChoiceEntry@EntryCheckData@@@Z
 // CI hash: 0x8e7910 ?ClearValues_8e7910@EntryChecks@@SAXPEAUValueList@EntryCheckData@@II@Z
@@ -170,13 +168,6 @@ void EntryChecks::InitBuckets_c67200(Bucket32Table* table, Bucket32* buckets, un
     for (int i = 0; i < count; ++i) {
         table->buckets[i].key = kEmpty;
     }
-}
-
-// Require two owners with the same marker set.
-bool EntryChecks::BothMarked_153790(const FlagOwner* first, const FlagOwner* second)
-{
-    constexpr unsigned kMarkerBit = 18;
-    return first && second && TestBit(first->data->flags, kMarkerBit) && TestBit(second->data->flags, kMarkerBit);
 }
 
 // Set complementary switches and clear any linked points.
