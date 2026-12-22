@@ -22,6 +22,8 @@ namespace
             Node6eb970* outer = head;
             for (std::int32_t remaining = count; remaining != 0 && swapped; --remaining) {
                 swapped = false;
+                // NOTE: original dereferences every node's payload in this pass, although the count above skips nodes
+                // without one.
                 for (Node6eb970* inner = outer; inner; inner = inner->next) {
                     if (outer->data->key > inner->data->key) {
                         Item6eb970* outerData = outer->data;
