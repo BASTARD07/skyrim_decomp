@@ -7,6 +7,7 @@ import functools
 import hashlib
 import json
 import multiprocessing
+import multiprocessing.connection
 import os
 from pathlib import Path, PurePosixPath
 import pickle
@@ -1088,21 +1089,31 @@ def _child(send, call, args):
         send.close()
 
 
+def _spawned_child(send, call, args):
+    """`_child` with the per-load read, staleness and digest scopes a forked child inherits (see `_spawn_init`)."""
+    with read_once(), staleness_scope(), source_digest_cache():
+        _child(send, call, args)
+
+
 @contextmanager
-def background(calls):
-    """Run independent read-only checks beside the body, in forked children.
+def background(calls, spawn=False):
+    """Run independent read-only checks beside the body, in child processes.
 
     A child that fails, or dies without reporting, fails the whole load: the first failure in
-    call order is raised once the body has finished. Without fork (or with SR_CHECK_JOBS=1) the
-    calls simply run in order after the body, so nothing is ever skipped.
+    call order is raised once the body has finished. With SR_CHECK_JOBS=1 the calls simply run in
+    order after the body, so nothing is ever skipped; so do they without fork (Windows), unless the
+    caller says with `spawn` that they are module-level functions with enough work to pay for a cold start
+    and the machine has no heavy-job cap.
     """
     jobs = int(os.environ.get('SR_CHECK_JOBS') or os.cpu_count() or 1)
-    if jobs < 2 or 'fork' not in multiprocessing.get_all_start_methods():
+    method = _start_method()
+    # On a capped machine the slots go to the validation pool, which without fork is the longer step by far.
+    if jobs < 2 or (method == 'spawn' and (not spawn or local_load.limit() is not None)):
         yield
         for call, args in calls:
             call(*args)
         return
-    # The body and each forked check are processes: all of them must fit the machine's heavy-job slots,
+    # The body and each side check are processes: all of them must fit the machine's heavy-job slots,
     # otherwise the checks run in order after the body, in this one process.
     with local_load.heavy('check', want=1 + len(calls), foreground=False) as granted:
         if granted < 1 + len(calls):
@@ -1110,13 +1121,13 @@ def background(calls):
             for call, args in calls:
                 call(*args)
             return
-        ctx = multiprocessing.get_context('fork')
+        ctx = multiprocessing.get_context(method)
         started = []
         try:
-            # Forked before the validation pool starts any thread, so no child inherits a held lock.
+            # Started before the validation pool starts any thread, so no child inherits a held lock.
             for call, args in calls:
                 receive, send = ctx.Pipe(duplex=False)
-                process = ctx.Process(target=_child, args=(send, call, args))
+                process = ctx.Process(target=_spawned_child if method == 'spawn' else _child, args=(send, call, args))
                 process.start()
                 send.close()
                 started.append((process, receive))
@@ -1124,10 +1135,15 @@ def background(calls):
                 yield
             failure = None
             for process, receive in started:
+                kind, value = 'err', ValueError('a parallel check ended without a result')
+                # Without fork this process holds a copy of the write end until the child has started, so a child
+                # that dies before that leaves no end of file to read. Its exit is waited for as well.
+                multiprocessing.connection.wait([receive, process.sentinel])
                 try:
-                    kind, value = receive.recv()
-                except EOFError:
-                    kind, value = 'err', ValueError('a parallel check ended without a result')
+                    if receive.poll():
+                        kind, value = receive.recv()
+                except (EOFError, OSError):
+                    pass
                 process.join()
                 if kind == 'err' and failure is None:
                     failure = value
@@ -1154,7 +1170,7 @@ def _load_uncached(staged=False):
                                              '--', 'reconstruction'], cwd=ROOT).decode('utf-8').split('\0')
         lint_args = (ROOT, sorted({n for n in names if n and (ROOT / n).is_file()}), set(untracked) - {''})
         # Lint and the picture check read only the tree, not the inventory result.
-        with background([(lint, lint_args), (check_progress_svg, (ROOT,))]):
+        with background([(lint, lint_args), (check_progress_svg, (ROOT,))], spawn=len(names) >= _SPAWN_MIN):
             data = validate(inventory_document(read_text(ROOT / 'data/progress.json')),
                             json.loads(read_text(ROOT / 'builds/target.json')))
             check_index(ROOT, data)
