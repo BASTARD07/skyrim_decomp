@@ -255,6 +255,20 @@ class BindTests(unittest.TestCase):
         self.assertEqual(bind.community_qualified('RE::BSPointerHandleManagerInterface<Actor>::GetHandle'),
                          'BSPointerHandleManagerInterface::GetHandle')
 
+    def test_many_long_names_do_not_go_on_the_command_line(self):
+        # Windows refuses a command line over 32,767 characters (WinError 206).
+        names = [f'?Synthetic{i}{"x" * 80}@Owner{i}@@YAXXZ' for i in range(500)]
+
+        def undname(command, input=None, **_options):
+            self.assertLess(len(' '.join(command)), 32767)
+            listed = command[1:] or input.split()
+            return SimpleNamespace(stdout='\n'.join(f'{n}\nvoid __cdecl Demangled::F{n[1:12]}(void)\n' for n in listed))
+
+        with mock.patch.object(bind.subprocess, 'run', side_effect=undname):
+            loaded = bind.Names('toy-undname')
+            loaded.load(names)
+        self.assertEqual(loaded(names[0]), 'Demangled::FSynthetic0x')
+
 
 # Listings in the pack format, written by hand for these tests (no tool or game output).
 SCALAR_LISTING = """Function FUN_1 at rva 0x1000
