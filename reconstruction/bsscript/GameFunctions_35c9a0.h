@@ -10,7 +10,8 @@
 // FormType, FormType::ActorCharacter, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A (RE/T/TESForm.h)
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged unit bsscript/Script_330e90.h uses the same name
-// InventoryChanges, InventoryChanges::Function239870, a_slotIndex: GUESS(low); named as in the merged unit skyrim_shared/inventory/InventoryChanges_239870.h; presumably unequips what the actor wears in the slot
+// InventoryChanges: STANDIN GUESS(low); named as in the merged unit skyrim_shared/inventory/InventoryChanges_239870.h; only the member function the compared code calls is declared
+// InventoryChanges::Function239870, a_slotIndex: GUESS(low); named as in the merged unit skyrim_shared/inventory/InventoryChanges_239870.h; presumably unequips what the actor wears in the slot
 // TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, a_actor, slot, actor, changes: GUESS(low)
 #pragma once
 

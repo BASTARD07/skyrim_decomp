@@ -21,10 +21,10 @@ bool GameFunctions::SetSceneIsComplex(const SCRIPT_PARAMETER* a_paramInfo, Scrip
         // The atomic helpers take a long; the counter is declared unsigned as in the merged unit.
         if (isComplex) {
             // atomic increment of the shared counter
-            _InterlockedIncrement(reinterpret_cast<volatile long*>(&GuardGlobal_323042c));
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&GuardGlobal_323042c));  // volatile: the interlocked intrinsics take a volatile long pointer
         } else {
             // atomic decrement of the shared counter
-            _InterlockedDecrement(reinterpret_cast<volatile long*>(&GuardGlobal_323042c));
+            _InterlockedDecrement(reinterpret_cast<volatile long*>(&GuardGlobal_323042c));  // volatile: the interlocked intrinsics take a volatile long pointer
         }
         g_31dfb70->Function90f1b0(g_format183e8c8, GuardGlobal_323042c);
     }

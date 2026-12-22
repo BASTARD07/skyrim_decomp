@@ -5,7 +5,8 @@
 // GameFunctions::GetForceRun: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); polymorphic so that the cast to Actor goes through the runtime type check; only the members the compared code uses are declared
-// ActorState2, ActorState2::talkingToPlayer, ActorState2::forceRun, ActorState2::forceSneak, Actor::actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit-fields of ActorState2 (RE/A/ActorState.h), here at 0xCC of the actor in this build
+// ActorState2: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bit-fields the compared code uses are declared
+// ActorState2::talkingToPlayer, ActorState2::forceRun, ActorState2::forceSneak, Actor::actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit-fields of ActorState2 (RE/A/ActorState.h), here at 0xCC of the actor in this build
 // g_format183e548: GUESS(low); the format the console line is printed with
 // TESForm::unk08, TESObjectREFR::unk20, Actor::unkA0, ActorState2::unk03, a_thisObj, a_result, actor: GUESS(low)
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)

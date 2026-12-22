@@ -7,7 +7,8 @@
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // TESForm, TESBoundObject, TESObjectREFR, Actor, PlayerCharacter, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// OBJ_REFR, OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40, extraList at 0x70 (RE/T/TESObjectREFR.h)
+// OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40, extraList at 0x70 (RE/T/TESObjectREFR.h)
 // TESForm::AddChange, a_changeFlags, TESObjectREFR::ChangeFlags, TESObjectREFR::ChangeFlags::ChangeFlag, TESObjectREFR::ChangeFlags::kOwnershipExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); AddChange in vtable slot 0x0A (RE/T/TESForm.h, RE/T/TESObjectREFR.h)
 // ExtraDataList::SetOwnerForm: CRASHLOGGER_PDB(59818@2026.10.24); declared as in the merged unit skyrim_shared/refs/TESObjectREFR_300740.h
 // g_player3230778: GUESS(low); the player reference, typed as in the merged units

@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConsoleFunctions: GUESS(low); a static container for console command handlers; the original owner is unverified
 // ConsoleFunctions::RenderTestHere: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
-// SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR, Script: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
-// PlayerCharacter, TESObjectCELL, NiAVObject, NiTransform, NiMatrix3, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
+// TESObjectREFR, PlayerCharacter, TESObjectCELL, NiAVObject, NiTransform, NiMatrix3, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESObjectREFR::Get3D2, TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x70 and parentCell at 0x60 (RE/T/TESObjectREFR.h)
 // NiAVObject::world, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiMatrix3::entry, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); world at 0x7C (RE/N/NiAVObject.h), rotate, translate at 0x24 and scale (RE/N/NiTransform.h), entry (RE/N/NiMatrix3.h), x, y and z in that order (RE/N/NiPoint3.h)
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, TESObjectREFR::unk08, NiAVObject::unk00, a_point, point: GUESS(low)

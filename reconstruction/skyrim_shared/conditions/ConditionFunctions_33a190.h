@@ -5,7 +5,8 @@
 // ConditionFunctions::WornHasKeyword: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the member the compared code calls is declared
 // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); declared as the merged unit bsscript/Script_330e90.h declares it
-// InventoryChanges, InventoryChanges::Function22b6d0: GUESS(low); declared as the merged unit skyrim_shared/inventory/InventoryChanges_22b6d0.h declares them; presumably tests whether a worn item has the keyword
+// InventoryChanges: STANDIN GUESS(low); named as in the merged unit skyrim_shared/inventory/InventoryChanges_22b6d0.h; only the member function the compared code calls is declared
+// InventoryChanges::Function22b6d0: GUESS(low); declared as the merged unit skyrim_shared/inventory/InventoryChanges_22b6d0.h declares them; presumably tests whether a worn item has the keyword
 // g_format18384c0, a_thisObj, a_param1, a_result, changes: GUESS(low)
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
