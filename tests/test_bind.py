@@ -804,6 +804,43 @@ class FuncletTests(unittest.TestCase):
         x = next(i for i, sec in enumerate(self.unit.sections, 1) if sec[0] == '.text$x')
         self.assertEqual(found, {x: (0, 0x21)})
 
+    def test_catch_handler_is_placed_by_the_try_block_map(self):
+        obj = bind.CoffObject(self.unit.coff())
+        section = bind.defined_functions(obj)[fx.CATCH_FUNCTION]
+        self.assertEqual([(key, sym.name) for key, sym in bind.catch_handlers(obj, section)],
+                         [(('catch', 0, c), '?catch$0@?0??SyntheticCatch@@4HA') for c in (0, 1)])
+        rva = fx.section_rva(self.unit, fx.CATCH_FUNCTION)
+        places = bind.image_unwind_places(bind.PeImage(self.image), rva, len(fx.CATCH_CODE))
+        self.assertEqual(places[('catch', 0, 0)], fx.section_rva(self.unit, '?catch$0@?0??SyntheticCatch@@4HA'))
+
+    def test_catch_handler_reference_binds_from_the_target_field(self):
+        self.setup_task([])
+        path = self.root / 'packs' / 'c' / 'pack.json'
+        pack = json.loads(path.read_text())
+        # The handler's global is a listed reference; the unwind funclet is not described, so only the
+        # try-block map can say where the handler sits in the target.
+        pack['references'].append({'target_rva': self.externals[fx.BASE], 'community_names': []})
+        pack['object_lifetimes']['states'] = []
+        path.write_text(json.dumps(pack))
+        with mock.patch.object(bind, 'unwind_actions', return_value=[]):
+            report, symbols = self.run_bind()
+        got = {r['symbol']: r for r in report['references']}
+        self.assertEqual((got[fx.BASE]['how'], got[fx.BASE]['from']), ('position', 'funclet'))
+        self.assertEqual(symbols[fx.BASE]['rva'], self.externals[fx.BASE])
+
+    def test_unlisted_callee_of_a_catch_handler_stays_unbound(self):
+        # A drafter writes the handler's calls, so a known function start at the position is no evidence for one.
+        self.setup_task([])
+        path = self.root / 'packs' / 'c' / 'pack.json'
+        pack = json.loads(path.read_text())
+        pack['object_lifetimes']['states'] = []
+        path.write_text(json.dumps(pack))
+        with mock.patch.object(bind, 'unwind_actions', return_value=[]), \
+                mock.patch.object(bind, 'function_starts', return_value={DTOR_RVA}):
+            report, symbols = self.run_bind()
+        self.assertIn(DTOR, report['unbound_references'])
+        self.assertNotIn(DTOR, symbols)
+
     def test_lifetime_callee_bound_by_funclet_position(self):
         self.setup_task([hex(DTOR_RVA)], hints={fx.BASE: hex(self.externals[fx.BASE])})
         report, symbols = self.run_bind()

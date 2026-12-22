@@ -28,6 +28,26 @@ class StdHeaderTests(unittest.TestCase):
             self.assertFalse(leakgrep.include_problem(line), name)
             self.assertEqual(contrib_screen.screen(line.encode(), 'reconstruction/test.cpp'), [])
 
+    def test_screens_allow_stream_and_random_headers(self):
+        for name in ('tuple', 'random', 'istream', 'ostream', 'sstream', 'fstream'):
+            line = f'#include <{name}>'
+            self.assertFalse(leakgrep.include_problem(line), name)
+            self.assertEqual(contrib_screen.screen(line.encode(), 'reconstruction/test.cpp'), [])
+
+    def test_both_screens_list_the_same_headers(self):
+        # A header only one of them accepts lets a unit merge that intake then refuses whenever its header changes.
+        self.assertEqual(contrib_screen.STANDARD_HEADERS, leakgrep.STANDARD_HEADERS)
+
+    def test_intake_closure_allows_typeinfo_and_atomic(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            unit = root / 'reconstruction/a/Owner.cpp'
+            unit.parent.mkdir(parents=True)
+            unit.write_text('#include "Shared.h"\n#include <typeinfo>\n')
+            unit.with_name('Shared.h').write_text('#pragma once\n#include <atomic>\n')
+
+            self.assertEqual(contrib_screen.screen_tree(root, 'reconstruction/a/Owner.cpp'), [])
+
     def test_screens_allow_directxmath_by_its_exact_name(self):
         allowed, refused = '#include <DirectXMath.h>', ('DirectXMathVector.inl', 'directxmath.h', 'DirectXPackedVector.h')
         with tempfile.TemporaryDirectory() as tmp:
