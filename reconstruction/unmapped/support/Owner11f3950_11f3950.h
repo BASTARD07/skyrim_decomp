@@ -19,8 +19,8 @@ struct Target11f59b0
 class Owner11f3950
 {
 public:
-    // Calls the held target's member with the given argument passed on, with the thread's allocation context set to a fixed value for the length of the call.
+    // guess: calls the held target's member with the given argument passed on, with the thread's allocation context set to a fixed value for the length of the call.
     void Function11f3950(std::uint64_t a_arg);  // compared: 0x11f3950
 
-    Target11f59b0* unk00;
+    Target11f59b0* unk00;  // 00
 };

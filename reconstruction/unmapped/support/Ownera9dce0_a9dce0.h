@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Ownera9dce0, unk00, unk60, unk68, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90: GUESS(low); only the fields the constructor sets are declared
+// Ownera9dce0, unk00, unk60, unk68, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90: GUESS(low); fields the constructor sets are named; the rest are unknown words named by offset
 #pragma once
 
 #include <cstddef>

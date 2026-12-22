@@ -8,7 +8,7 @@
 
 #include <cstdint>
 
-// Thread-local context value that is replaced while the call runs.
+// Thread-local context value that is replaced while the call runs; a value of the image that no unit defines yet.
 extern __declspec(thread) std::uint32_t g_threadContext1bdca0_tls;
 
 // Context value set while the sub-object call runs.

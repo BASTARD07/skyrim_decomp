@@ -38,7 +38,7 @@ struct ArrayHeadb810b0
 
     static const std::uint32_t kFlagBit = 0x80000000;  // guess: capacity flag meaning "storage is not owned"
 
-    std::uint64_t data;              // 00
+    void* data;                      // 00
     std::uint32_t size;              // 08
     std::uint32_t capacityAndFlags;  // 0C
 };

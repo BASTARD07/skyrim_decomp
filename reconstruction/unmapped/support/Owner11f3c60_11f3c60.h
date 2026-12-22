@@ -19,7 +19,7 @@ struct Target11f3c60
 class Owner11f3c60
 {
 public:
-    // Calls the held target's member with the allocation context switched to a fixed value for the length of the call.
+    // guess: calls the held target's member with the allocation context switched to a fixed value for the length of the call.
     void Function11f3c60();  // compared: 0x11f3c60
 
     Target11f3c60* target;  // 0x00
