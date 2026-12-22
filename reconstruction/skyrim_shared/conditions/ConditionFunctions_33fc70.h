@@ -9,7 +9,7 @@
 // BGSRelationship::RELATIONSHIP_LEVEL, BGSRelationship::RELATIONSHIP_LEVEL::kFriend: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BGSRelationship.h
 // BGSRelationship::GetRelationshipValue: CRASHLOGGER_PDB(59818@2026.10.24); declared as in the merged unit skyrim_shared/perks/BGSRelationship_3a4ef0.h
 // Actor::IsBribed_1405D1EB0, Actor::IsIntimidated_1405D1E00: CRASHLOGGER_PDB(59818@2026.10.24); declared as in the merged units skyrim_shared/actors/Actor_675040.h and Actor_674f90.h; the suffixed spellings are the ones those units bind
-// PlayerCharacter::Function758610, a_actor: GUESS(low); declared as in the merged unit skyrim_shared/actors/PlayerCharacter_758610.h; presumably the player relationship value towards the actor
+// PlayerCharacter::Function758610, a_subject: GUESS(low); declared as in the merged unit skyrim_shared/actors/PlayerCharacter_758610.h; presumably the player relationship value towards the actor
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // g_player3230778: GUESS(low); the player pointer as other merged units name it
 // TESForm::unk08, TESForm::unk1B, a_index, g_format1839b68, a_thisObj, a_result, actor: GUESS(low)
@@ -62,7 +62,7 @@ inline Actor* TESObjectREFR::AsActor()
 class PlayerCharacter : public Actor
 {
 public:
-    std::int32_t Function758610(Actor* a_actor);  // compared callee: 0x758610
+    std::int32_t Function758610(Actor* a_subject);  // compared callee: 0x758610
 };
 
 class BGSRelationship
