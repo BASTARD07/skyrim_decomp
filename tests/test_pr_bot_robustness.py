@@ -295,6 +295,41 @@ class PrereviewCliTests(unittest.TestCase):
             self.assertEqual(before, sorted(p.relative_to(repo).as_posix() for p in repo.rglob('*')
                                             if '.git' not in p.parts))
 
+    def test_a_unit_header_may_name_its_class_through_a_header_only_the_base_holds(self):
+        label = '// Source exposure: binary-analysis\n// Widget: GUESS(low)\n#pragma once\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+
+            def git(*args):
+                subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args], cwd=repo, check=True,
+                               capture_output=True)
+
+            def commit(files):
+                for name, text in files.items():
+                    path = repo / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(text, newline='\n')
+                git('add', '.')
+                git('commit', '-q', '-m', 'snapshot')
+            git('init', '-q')
+            commit({'builds/target.json': json.dumps({'build_id': 'b'}),
+                    'reconstruction/shared/Widget.h': label + 'class Widget {};\n',
+                    'reconstruction/shared/Forward.h': label + 'class Widget;\n',
+                    'reconstruction/near/shared/Widget.h': label + 'class Widget;\n'})
+            units = {'reconstruction/misc/Widget_10a0.h': 'shared/Widget.h',  # from the include root
+                     'reconstruction/shared/Widget_20a0.h': 'Widget.h',  # from the unit's own folder
+                     'reconstruction/misc/Widget_30a0.h': '../shared/Widget.h',
+                     # These still name no class: a forward declaration, a header that does not exist, and
+                     # a header in the unit's own folder that hides the one under the include root.
+                     'reconstruction/misc/Widget_40a0.h': 'shared/Forward.h',
+                     'reconstruction/misc/Widget_50a0.h': 'shared/Missing.h',
+                     'reconstruction/near/Widget_60a0.h': 'shared/Widget.h'}
+            commit({name: f'{label}#include "{target}"\n' for name, target in units.items()})
+            found = [p for p in prereview.check(repo, 'HEAD~1', 'HEAD') if 'header must declare' in p]
+        self.assertEqual(found, [f'{name}: header must declare class Widget' for name in (
+            'reconstruction/misc/Widget_40a0.h', 'reconstruction/misc/Widget_50a0.h',
+            'reconstruction/near/Widget_60a0.h')])
+
 
 class FailureLedgerTests(unittest.TestCase):
     def test_identical_failures_count_and_back_off_only_from_the_threshold(self):
