@@ -9,11 +9,11 @@
 
 #include <cstdint>
 
-// A callback record handed to the helper: two caller values, an empty pointer, a count and a flag that starts true.
+// A callback record handed to the helper: two caller values, an empty pointer, a value that starts at zero and a flag that starts true.
 class VisitCallback14d8700
 {
 public:
-    // Sets the two caller values; the pointer and count start empty and the flag starts true.
+    // Sets the two caller values; the pointer and the value at 20 start empty and the flag starts true.
     VisitCallback14d8700(void* a_first, void* a_second) :
         first(a_first),
         second(a_second),
