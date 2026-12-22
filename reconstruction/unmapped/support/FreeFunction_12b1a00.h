@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
-// Code origin: original stand-in stamped from matched exemplar 0x12b13b0 (reconstruction/unmapped/support/FreeFunction_12b13b0.cpp); no external declaration or body reused.
+// Code origin: adapted from matched repository exemplar 0x12b13b0 (reconstruction/unmapped/support/FreeFunction_12b13b0.cpp); names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: Function12b1a00 from matched repository exemplar 0x12b13b0 (reconstruction/unmapped/support/FreeFunction_12b13b0.cpp).
 // Function12b1a00, CopyTarget12b1a00, Payload12b1a00, payload, first, second, third, a_src, a_dst: GUESS(low)
 #pragma once
 #include <cstddef>

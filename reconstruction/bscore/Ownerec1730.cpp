@@ -1,12 +1,12 @@
 // Source exposure: mixed (the pinned image listing).
-// Code origin: original stand-in stamped from matched exemplar 0xec1870 (reconstruction/bscore/BSCounterStorage_ec1870.cpp); no external declaration or body reused.
+// Code origin: adapted from matched repository exemplar 0xec1870 (reconstruction/bscore/BSCounterStorage_ec1870.cpp); names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: none
+// Adapted bodies: Ownerec1730::Functionec1730 from matched repository exemplar 0xec1870 (reconstruction/bscore/BSCounterStorage_ec1870.cpp).
 // 0xec1730 Ownerec1730::Functionec1730
 // CI hash: 0xec1730 ?Functionec1730@Ownerec1730@@QEAAIHI@Z
 #include "Ownerec1730.h"
 
-// guess: same compiled code as matched 0xec1870 apart from relocated fields; its role here is not established.
+// guess: its role here is not established.
 std::uint32_t Ownerec1730::Functionec1730(std::int32_t offset, std::uint32_t origin)
 {
     std::uint32_t result = 0;

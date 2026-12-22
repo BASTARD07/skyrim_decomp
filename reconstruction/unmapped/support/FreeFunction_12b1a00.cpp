@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original stand-in stamped from matched exemplar 0x12b13b0 (reconstruction/unmapped/support/FreeFunction_12b13b0.cpp); no external declaration or body reused.
+// Code origin: adapted from matched repository exemplar 0x12b13b0 (reconstruction/unmapped/support/FreeFunction_12b13b0.cpp); names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: none
+// Adapted bodies: Function12b1a00 from matched repository exemplar 0x12b13b0 (reconstruction/unmapped/support/FreeFunction_12b13b0.cpp).
 // 0x12b1a00 Function12b1a00
 // CI hash: 0x12b1a00 ?Function12b1a00@@YAPEAVCopyTarget12b1a00@@PEBV1@PEAX@Z
 #include "FreeFunction_12b1a00.h"

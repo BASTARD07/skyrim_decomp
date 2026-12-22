@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing).
-// Code origin: original stand-in stamped from matched exemplar 0xec1870 (reconstruction/bscore/BSCounterStorage_ec1870.cpp); no external declaration or body reused.
+// Code origin: adapted from matched repository exemplar 0xec1870 (reconstruction/bscore/BSCounterStorage_ec1870.cpp); names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: Ownerec1730::Functionec1730 from matched repository exemplar 0xec1870 (reconstruction/bscore/BSCounterStorage_ec1870.cpp).
 // Functionec1730, Ownerec1730: GUESS(low) STANDIN
 // GetSize, GetPosition, offset, origin: GUESS(low) STANDIN
 // storageBase, size, position: GUESS(low) STANDIN
