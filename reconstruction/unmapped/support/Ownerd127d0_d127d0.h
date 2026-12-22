@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Ownerd127d0, Noded127d0, Keyd127d0, Entryd127d0, Blockd127d0, Find, Calleed10d30, Calleed10b50, Calleed0aa20, EntryAt, PayloadAt, unk00, unk08, unk10, prepared, node, block, entries, leading, payload: GUESS(low); guess: a table whose entries are found through a key, by a one-step lookup or by a lookup that first makes sure the key's node is prepared
+// Ownerd127d0, Noded127d0, Keyd127d0, Entryd127d0, Blockd127d0, Find, Calleed10d30, Calleed10b50, Calleed0aa20, EntryAt, PayloadAt, unk00, unk08, unk10, prepared, node, block, entries, leading, payload: GUESS(low) STANDIN; guess: a table whose entries are found through a key, by a one-step lookup or by a lookup that first makes sure the key's node is prepared
 // a_direct, a_index, a_key, a_node, entry, key: GUESS(low) STANDIN; placeholder names
 #pragma once
 

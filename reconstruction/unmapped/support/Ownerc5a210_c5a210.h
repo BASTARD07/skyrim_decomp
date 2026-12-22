@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the twin unit reconstruction/unmapped/support/Ownerc5a090_c5a090).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xc5a090 (unmapped/support/Ownerc5a090_c5a090): source copied, the class name replaced.
+// Code origin: Stamped as a twin of 0xc5a090 (unmapped/support/Ownerc5a090_c5a090): source copied, the class name replaced and the value type widened to 64 bits.
 // Adapted bodies: Ownerc5a210::Functionc5a210, copied from the twin unit reconstruction/unmapped/support/Ownerc5a090_c5a090 (this project, CC0-1.0).
 // Ownerc5a210, Ownerc5a210::Functionc5a210, Ownerc5a210::source, Ownerc5a210::unk08, Sourcec5a210, Sourcec5a210::Callee5a740: GUESS(low) STANDIN; only what the function uses is declared
 // a_negate, a_out, negate, value: GUESS(low) STANDIN; placeholder names

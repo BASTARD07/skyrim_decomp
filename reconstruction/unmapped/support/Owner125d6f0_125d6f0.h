@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner125d6f0, NameEntry125d6f0, NameArray125d6f0, Owner125d6f0::unk00, Owner125d6f0::names1e0, Owner125d6f0::AddNameIfMissing: GUESS(low)
+// Owner125d6f0, NameEntry125d6f0, NameArray125d6f0, Owner125d6f0::unk00, Owner125d6f0::names1e0, Owner125d6f0::AddNameIfMissing: GUESS(low) STANDIN; only what the code uses is declared
 // NameEntry125d6f0::text, NameEntry125d6f0::unk08, NameArray125d6f0::entries, NameArray125d6f0::capacity, NameArray125d6f0::unk0C, NameArray125d6f0::size, NameArray125d6f0::unk14: GUESS(low)
 // NameArray125d6f0::begin, NameArray125d6f0::end, NameArray125d6f0::Callee1447d0: GUESS(low)
 // a_name, it, name: GUESS(low) STANDIN; placeholder names

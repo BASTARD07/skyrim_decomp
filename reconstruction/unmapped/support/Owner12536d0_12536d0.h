@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner12536d0, Target12536d0, Owner12536d0::unk00, Owner12536d0::target40, Owner12536d0::RunCallback, Target12536d0::Callee127ba10, kNoTarget12536d0: GUESS(low)
+// Owner12536d0, Target12536d0, Owner12536d0::unk00, Owner12536d0::target40, Owner12536d0::RunCallback, Target12536d0::Callee127ba10, kNoTarget12536d0: GUESS(low) STANDIN; only what the code uses is declared
 // a_callback: GUESS(low) STANDIN; placeholder names
 #pragma once
 

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner5a9920, Object5a9920, Sub5a9920, Object5a9920::unk00, Object5a9920::field18, Object5a9920::unk1C, Object5a9920::sub38, Owner5a9920::ProcessObject: GUESS(low)
+// Owner5a9920, Object5a9920, Sub5a9920, Object5a9920::unk00, Object5a9920::field18, Object5a9920::unk1C, Object5a9920::sub38, Owner5a9920::ProcessObject: GUESS(low) STANDIN; only what the code uses is declared
 // Owner5a9920::Callee591b80, Sub5a9920::Callee5882b0: GUESS(low)
 // a_object, a_value: GUESS(low) STANDIN; placeholder names
 #pragma once

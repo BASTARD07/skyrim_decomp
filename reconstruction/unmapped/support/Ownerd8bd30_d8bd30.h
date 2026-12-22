@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
-// Ownerd8bd30, Ownerd8bd30::LowerBoundd8bd30, Itemsd8bd30, Itemsd8bd30::data, Lessd8bd30: GUESS(low); only what the code uses is declared
+// Ownerd8bd30, Ownerd8bd30::LowerBoundd8bd30, Itemsd8bd30, Itemsd8bd30::data, Lessd8bd30: GUESS(low) STANDIN; only what the code uses is declared
 // a_first, a_item, a_items, a_key, a_last, a_less, count, half, middle: GUESS(low) STANDIN; placeholder names
 #pragma once
 

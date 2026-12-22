@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// hkpConvexTranslateShape: EXE_RTTI; partial view, only what the code uses is declared
+// hkpConvexTranslateShape: EXE_RTTI STANDIN; partial view, only what the code uses is declared
 // ShapeBaseb42180: GUESS(low); placeholder for the shape interface; slots 00 to 0D are unnamed placeholders
 // hkpConvexTranslateShape::unk08, hkpConvexTranslateShape::innerShape, hkpConvexTranslateShape::unk38, hkpConvexTranslateShape::displacement, ShapeBaseb42180::Unk_00, ShapeBaseb42180::Vfunc0E: GUESS(low); placeholder names for the offsets and slots the code uses
 // Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, a_arg, a_out: GUESS(low) STANDIN; placeholder names
