@@ -2,6 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x3fefa0 Function3fefa0
+// CI hash: 0x3fefa0 ?Function3fefa0@@YAPEAEPEAUKeyHolder3fefa0@@PEAEH@Z
 // Adapted bodies: none.
 #include "FreeFunction_3fefa0.h"
 

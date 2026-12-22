@@ -3,6 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xacc590 Functionacc590
+// CI hash: 0xacc590 ?Functionacc590@@YAXPEAVOwneracc590@@PEAUCtxacc590@@PEAUNodeRecordacc590@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_acc590.h"
 

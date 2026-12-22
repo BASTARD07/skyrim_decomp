@@ -3,6 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x10e1c20 Function10e1c20
+// CI hash: 0x10e1c20 ?Function10e1c20@@YAXPEAUPoolSource10e1c20@@PEAXH@Z
 // Adapted bodies: none.
 #include "FreeFunction_10e1c20.h"
 
