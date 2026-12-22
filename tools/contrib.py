@@ -4175,7 +4175,17 @@ def intake_problems(ctx, base, head='HEAD', files=None, details=None, *, scope=F
     """Shared deterministic submission checks; acceptance remains the project's separate gate."""
     from contrib_validation import intake_problems as validate, publication_problems
     rows = files if files is not None else changed_files(ctx, base, head)
-    problems = validate(ctx, rows, head, details)
+
+    def base_text(name):
+        # Where the branch left `base`, as the bot reads it: a comment removed from main since is not the branch's.
+        # `head` may be an index tree, which has no merge base; its commit is HEAD.
+        for tip in (head, 'HEAD'):
+            fork = git(ctx, 'merge-base', base, tip, check=False) if tip else ''
+            if fork:
+                break
+        blob = git_blob(ctx, fork or base, name)
+        return None if blob is None else blob.decode('utf-8', 'replace')
+    problems = validate(ctx, rows, head, details, base_text)
     if not problems:
         problems += publication_problems(ctx, base, rows, head, scope=scope)
     return problems

@@ -4186,7 +4186,7 @@ class Bot:
         except subprocess.CalledProcessError:
             return []
 
-    def lint_problems(self, files):
+    def lint_problems(self, files, base=None):
         """The lint findings of the changed units, as the CI `hash` job's intake reads them.
 
         That job fails with no result when any finding exists, so the bot must say what it was instead of
@@ -4201,10 +4201,18 @@ class Bot:
         found = [line for name in names for line in lint_reconstruction.lint_file(self.tree, name, build)]
         # The hash job's contributor intake also refuses R38-R40 in the files the PR changes; saying it here
         # puts the rule in the comment instead of leaving a host that produced no result.
+        # A comment the file already had at the PR's base is not the PR's to fix (#3404).
         import check_code_rules
+        before = {f['filename']: f.get('previous_filename') or f['filename'] for f in files}
         for name in names:
             if name.startswith('reconstruction/') and (self.tree / name).is_file():
-                found += check_code_rules.refusals(name, (self.tree / name).read_text(encoding='utf-8', errors='replace'))
+                text = (self.tree / name).read_text(encoding='utf-8', errors='replace')
+                refused = check_code_rules.refusals(name, text)
+                if refused and base:
+                    shown = self.run(['git', 'show', f'{base}:{before[name]}'], check=False, cwd=self.root)
+                    if shown.returncode == 0:
+                        refused = check_code_rules.refusals(name, text, shown.stdout.decode('utf-8', 'replace'))
+                found += refused
         return found
 
     def base_rules(self, base):
@@ -5861,7 +5869,7 @@ class Bot:
         header_problems = state.once('header', lambda: self.header_problems(base, head))
         if header_problems:
             raise Rejected('header', header_rejection(header_problems))
-        lint_found = state.once('lint', lambda: self.lint_problems(files))
+        lint_found = state.once('lint', lambda: self.lint_problems(files, base))
         if lint_found:
             raise Rejected('lint', lint_rejection(lint_found, base_rules=self.base_rules(base)))
         state.once('batch', lambda: wants_batching(functions, self.header_sizes(units)))
