@@ -49742,6 +49742,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objd58be0` | `Functiond58be0` (GUESS) | `sse-steam-1-7-104` / `0xd58be0` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd58be0.json` | matched | full | - |
 | `thirdparty/scaleform/ASGCReleased59660` | `Functiond59660` (GUESS) | `sse-steam-1-7-104` / `0xd59660` / 265 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd59660.json` | matched | full | - |
 | `thirdparty/scaleform/ASGCScand59770` | `Functiond59770` (GUESS) | `sse-steam-1-7-104` / `0xd59770` / 241 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd59770.json` | matched | full | - |
+| `thirdparty/scaleform/GFxSpriteDef_d5a700` | `GFxSpriteDef::Functiond5a700` (GUESS) | `sse-steam-1-7-104` / `0xd5a700` / 77 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd5a700.json` | matched | full | - |
 | `unmapped/support/Objd5aa20` | `Functiond5aa20` (GUESS) | `sse-steam-1-7-104` / `0xd5aa20` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd5aa20.json` | matched | full | - |
 | `thirdparty/scaleform/GASEnvironment_d5ab70` | `GASEnvironment::Functiond5ab70` (GUESS) | `sse-steam-1-7-104` / `0xd5ab70` / 165 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd5ab70.json` | matched | full | - |
 | `unmapped/support/Objd5ac20` | `Functiond5ac20` (GUESS) | `sse-steam-1-7-104` / `0xd5ac20` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd5ac20.json` | matched | full | - |
