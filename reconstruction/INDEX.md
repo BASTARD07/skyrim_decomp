@@ -60003,6 +60003,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_1124950` | `Function1124950` (GUESS) | `sse-steam-1-7-104` / `0x1124950` / 39 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1124950.json` | matched | full | - |
 | `unmapped/support/Obj1124980` | `Function1124980` (GUESS) | `sse-steam-1-7-104` / `0x1124980` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1124980.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1124cc0` | `Function1124cc0` (GUESS) | `sse-steam-1-7-104` / `0x1124cc0` / 39 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1124cc0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_1124f70` | `Function1124f70` (GUESS) | `sse-steam-1-7-104` / `0x1124f70` / 16 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1124f70.json` | matched | full | - |
 | `unmapped/support/Obj1124f90` | `Function1124f90` (GUESS) | `sse-steam-1-7-104` / `0x1124f90` / 13 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1124f90.json` | matched | full | - |
 | `bshavok/hkKdTreeCastCollector_1124fb0` | `Function1124fb0` (GUESS) | `sse-steam-1-7-104` / `0x1124fb0` / 33 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0x1124fb0.json` | matched | full | - |
 | `unmapped/support/Obj1124fe0` | `Function1124fe0` (GUESS) | `sse-steam-1-7-104` / `0x1124fe0` / 17 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1124fe0.json` | matched | full | - |
@@ -60018,6 +60019,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bscore/AdditionalInterfacePrefixLayout` | `hkCpuWorldLinearCastCollectorAdditionalStoragePrefixLayout secondary destructor adjustor` (GUESS) | `sse-steam-1-7-104` / `0x1125e38` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1125e38.json` | matched | full | open |
 | `bscore/AdditionalInterfacePrefixLayout` | `hkCpuWorldLinearCastCollectorAdditionalStoragePrefixLayout secondary destructor adjustor` (GUESS) | `sse-steam-1-7-104` / `0x1125e44` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1125e44.json` | matched | full | open |
 | `unmapped/leaves/DeletingLeaf1125e50` | `DeletingLeaf1125e50::~DeletingLeaf1125e50` (GUESS) | `sse-steam-1-7-104` / `0x1125e50` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1125e50.json` | matched | family | open |
+| `unmapped/support/FreeFunction_1125f00` | `Function1125f00` (GUESS) | `sse-steam-1-7-104` / `0x1125f00` / 16 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1125f00.json` | matched | full | - |
 | `unmapped/support/Obj1125f10` | `Function1125f10` (GUESS) | `sse-steam-1-7-104` / `0x1125f10` / 13 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1125f10.json` | matched | full | - |
 | `unmapped/support/Obj1125f20` | `Function1125f20` (GUESS) | `sse-steam-1-7-104` / `0x1125f20` / 13 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1125f20.json` | matched | full | - |
 | `bshavok/hkKdTreeCastCollector_1125f30` | `Function1125f30` (GUESS) | `sse-steam-1-7-104` / `0x1125f30` / 33 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0x1125f30.json` | matched | full | - |
