@@ -35,7 +35,8 @@ struct FixedString260
     // Starts with no text.
     FixedString260() : data(nullptr), size(0), capacity(0) {}
 
-    // Forgets the text.
+    // Forgets the text; written as the merged bshavok/bhkRigidBody_10572a0.h writes it (an out-of-line copy
+    // of it is at 0x19aa10 there).
     ~FixedString260()
     {
         if (data) {
@@ -43,6 +44,8 @@ struct FixedString260
         }
     }
 
+    // noexcept: as the merged bshavok/bhkRigidBody_10572a0.h declares it, where the note gives the evidence (a
+    // formatter that cannot throw).
     void Format(const char* a_format, ...) noexcept;  // compared callee: 0x1c9390
 
     // Returns the text, or the empty text when there is none.

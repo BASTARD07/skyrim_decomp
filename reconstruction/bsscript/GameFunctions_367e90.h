@@ -10,7 +10,7 @@
 // FormType, FormType::ActorCharacter, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A (RE/T/TESForm.h)
 // TESFullName::GetFullNameLength, TESFullName::GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slots 0x04 and 0x05 (RE/T/TESFullName.h)
 // Actor::SetCrimeGoldValue, Actor::ModCrimeGoldValue, Actor::RemoveCrimeGoldValue, Actor::GetCrimeGoldValue, a_faction, a_violent, a_amount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slots 0xB5 to 0xB8 of Actor (RE/A/Actor.h)
-// Character::GetCrimeFaction_1405DA660: CRASHLOGGER_PDB(59818@2026.10.24); the name the merged unit skyrim_shared/actors/Actor_67ea40.h uses; declared here to return the faction, where that unit types the result as an integer
+// Character::GetCrimeFaction_1405DA660: CRASHLOGGER_PDB(59818@2026.10.24); the name the merged unit skyrim_shared/actors/Actor_67ea40.h uses, kept with its old-build address suffix for consistency with that unit; declared here to return the faction, where that unit types the result as an integer
 // TESObjectREFR::AsCharacter: GUESS(low); a form-type checked cast to Character
 // Actor::Slot01 to Actor::SlotB4, TESFullName::Slot01 to TESFullName::Slot03: GUESS(low); virtual slots whose names are unknown
 // g_player3230778: GUESS(low); the player pointer, typed as in the merged units

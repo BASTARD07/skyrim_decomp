@@ -7,8 +7,8 @@
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// TESObjectREFR::DoTrap1, TrapData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); DoTrap1 is virtual slot 0x58 of TESObjectREFR and takes the trap data, which CommonLibSSE-NG only declares (RE/T/TESObjectREFR.h)
-// TrapData: STANDIN GUESS(low); the layout is read from what the compared code stores: a handle, six numbers and a flag, and a cleared word at 0x40
+// TESObjectREFR::DoTrap1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x58 of TESObjectREFR, which takes the trap data (RE/T/TESObjectREFR.h)
+// TrapData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name is the one CommonLibSSE-NG forward-declares without a layout (RE/T/TESObjectREFR.h); the layout here is a guess from what the compared code stores: a handle, six numbers and a flag, and a cleared word at 0x40
 // ObjectRefHandle: STANDIN GUESS(low); a reference handle after the CommonLibSSE-NG alias of that name
 // ObjectRefHandle::ObjectRefHandle, ObjectRefHandle::native, TESObjectREFR::refCount, CreateRefHandle17e640, a_out, a_ref: GUESS(low); spelled as in the merged unit skyrim_shared/actors/Actor_68fb00.h, with the handle made from a reference, the null handle for a reference whose count is zero
 // g_invalidHandle219e55c: GUESS(low); the null handle value, typed as most merged units declare it
