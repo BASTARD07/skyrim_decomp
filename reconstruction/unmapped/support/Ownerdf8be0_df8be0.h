@@ -13,7 +13,7 @@ class Arenadf8be0
 {
 public:
     // Not reconstructed here; guess: allocates the block when the bump region is too small.
-    void* Grow(std::size_t a_size);
+    void* Grow(std::size_t a_size);  // 0xd818b0; not reconstructed here
 
     // Hands out the next block of the bump region, or the result of Grow when too little is left.
     void* Take(std::size_t a_size)

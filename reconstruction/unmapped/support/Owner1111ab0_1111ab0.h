@@ -36,7 +36,7 @@ struct List1111ab0
 class Owner1111ab0
 {
 public:
-    // Calls the function at 0x1111b50 once for every item of the list in order, passing the widened first three values, the item's index and its fourth value.
+    // Calls the function at 0x1111b50 once for every item of the list in order, passing the widened first three values, the item's index and its fourth value, with 0 as the last argument.
     void ProcessItems(const List1111ab0& a_list);  // compared: 0x1111ab0
 
     // Not reconstructed here; guess: handles one item.

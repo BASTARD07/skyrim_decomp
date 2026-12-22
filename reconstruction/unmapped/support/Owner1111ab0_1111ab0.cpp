@@ -6,7 +6,7 @@
 // CI hash: 0x1111ab0 ?ProcessItems@Owner1111ab0@@QEAAXAEBUList1111ab0@@@Z
 #include "Owner1111ab0_1111ab0.h"
 
-// Calls the function at 0x1111b50 once for every item of the list in order, passing the widened first three values, the item's index and its fourth value.
+// Calls the function at 0x1111b50 once for every item of the list in order, passing the widened first three values, the item's index and its fourth value, with 0 as the last argument.
 void Owner1111ab0::ProcessItems(const List1111ab0& a_list)
 {
     for (std::int32_t index = 0; index < a_list.count; ++index) {

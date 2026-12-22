@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owneredfae0, entry, LoadEntries, StreamReaderedfae0, unk00, bytesRead, pad0C, read, ReadFunc, LoadContextedfae0, reader: GUESS(low) STANDIN; a nine-float matrix, the load function and only what it uses of the reader and its context
+// Owneredfae0, entry, LoadEntries, StreamReaderedfae0, unk00, bytesRead, read, ReadFunc, LoadContextedfae0, reader: GUESS(low) STANDIN; a nine-float matrix, the load function and only what it uses of the reader and its context
 // a_buffer, a_context, a_elementCount, a_elementSizes, a_reader, a_totalSize, column, elementSize, row: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -15,7 +15,6 @@ struct StreamReaderedfae0
 
     std::uint64_t unk00;      // 00
     std::int32_t bytesRead;   // 08
-    std::uint32_t pad0C;      // 0C
     ReadFunc read;            // 10
 };
 

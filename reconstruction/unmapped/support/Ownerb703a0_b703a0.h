@@ -25,11 +25,11 @@ public:
     static constexpr std::uint8_t kFlagD = 0x08;
     static constexpr std::uint8_t kFlagE = 0x10;
 
-    // Amounts that two of the kinds add to the total.
+    // Amounts added to the total: kExtraSmall by kinds 0x1B and 0x1D, kExtraLarge by kind 0x1F.
     static constexpr std::int32_t kExtraSmall = 0x60;
     static constexpr std::int32_t kExtraLarge = 0xE0;
 
-    // For each of the kinds 0x1A to 0x1F: sets a flag bit, also adds to the total for three of them, and for kind 0x1E returns the result of the function at 0xb70950; returns 0 for the others.
+    // For the kinds 0x1A to 0x1F: each kind but 0x1E sets a flag bit, and 0x1B, 0x1D and 0x1F also add to the total; kind 0x1E returns the result of the function at 0xb70950 instead, and every other kind returns 0.
     static std::int32_t Update(const std::uint16_t* a_kind, Totalb703a0* a_total, std::uint8_t* a_flags);  // compared: 0xb703a0
 
     // Not reconstructed here; guess: handles the kind 0x1E with the same arguments.

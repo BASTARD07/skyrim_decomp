@@ -6,7 +6,7 @@
 // CI hash: 0xb703a0 ?Update@Ownerb703a0@@SAHPEBGPEAUTotalb703a0@@PEAE@Z
 #include "Ownerb703a0_b703a0.h"
 
-// For each of the kinds 0x1A to 0x1F: sets a flag bit, also adds to the total for three of them, and for kind 0x1E returns the result of the function at 0xb70950; returns 0 for the others.
+// For the kinds 0x1A to 0x1F: each kind but 0x1E sets a flag bit, and 0x1B, 0x1D and 0x1F also add to the total; kind 0x1E returns the result of the function at 0xb70950 instead, and every other kind returns 0.
 std::int32_t Ownerb703a0::Update(const std::uint16_t* a_kind, Totalb703a0* a_total, std::uint8_t* a_flags)
 {
     std::int32_t result = 0;
