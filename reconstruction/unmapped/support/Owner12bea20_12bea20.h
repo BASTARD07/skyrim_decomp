@@ -30,7 +30,7 @@ public:
 class Owner12bea20
 {
 public:
-    // guess: while the settings flag is set and a first listener exists, hands that listener a copy of the
+    // guess: while the settings flag is set, the count at offset 18 is above zero and a first listener exists, hands that listener a copy of the
     // callback and returns its answer; otherwise returns the all-ones value. The callback argument is
     // destroyed afterwards in either case.
     std::size_t Register(std::function<void()> a_callback);  // compared: 0x12bea20

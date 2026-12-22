@@ -1,6 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing and the executable's run-time type information).
+// Source exposure: mixed (the pinned image listing and the executable's run-time type information; the twin unit reconstruction/unmapped/support/hkpCapsuleCapsuleAgent_c849b0).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xc849b0 (unmapped/support/hkpCapsuleCapsuleAgent_c849b0): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them.
+// Adapted bodies: hkpMultiSphereTriangleAgent::ReleaseContactPointsAndDelete, copied from the twin unit reconstruction/unmapped/support/hkpCapsuleCapsuleAgent_c849b0 (this project, CC0-1.0).
 // hkpMultiSphereTriangleAgent: EXE_RTTI; class name as the image's type descriptor gives it
 // hkpMultiSphereTriangleAgent::Unk_00, hkpMultiSphereTriangleAgent::Unk_01, hkpMultiSphereTriangleAgent::Unk_02, hkpMultiSphereTriangleAgent::Unk_03, hkpMultiSphereTriangleAgent::Unk_04, hkpMultiSphereTriangleAgent::Unk_05, hkpMultiSphereTriangleAgent::Unk_06, hkpMultiSphereTriangleAgent::ReleaseContactPointsAndDelete, ContactMgrc880d0, ContactMgrc880d0::Unk_00, ContactMgrc880d0::Unk_01, ContactMgrc880d0::Unk_02, ContactMgrc880d0::Unk_03, ContactMgrc880d0::Unk_04, ContactMgrc880d0::ReleaseContactPoint, contactManager, contactPointIds, kContactPointCount: GUESS(low) STANDIN; only what the code uses is declared
 // a_arg, a_id, i: GUESS(low) STANDIN; placeholder names

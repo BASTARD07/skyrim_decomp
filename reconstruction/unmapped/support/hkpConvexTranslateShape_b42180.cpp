@@ -11,5 +11,5 @@
 void hkpConvexTranslateShape::Vfunc0E(void* a_arg, __m128* a_out)
 {
     innerShape->Vfunc0E(a_arg, a_out);
-    *a_out = _mm_add_ps(displacement, *a_out);  // intrinsic: packed four-float add of the displacement
+    *a_out = _mm_add_ps(displacement, *a_out);  // displacement is added to the shape's result
 }

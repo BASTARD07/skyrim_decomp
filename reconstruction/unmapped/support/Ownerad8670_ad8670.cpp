@@ -13,6 +13,7 @@ void Ownerad8670::Fillad8670(void* a_arg2, void* a_arg3)
 {
     Blockad8670* block = unk00;
     int index = block->entryCount > 2 ? block->recordIndex : 0;
+    // RULE-EXCEPTION: R4, the table lies at a byte offset that the block itself stores (tableOffset), so it is reached by byte arithmetic from the block
     Entryad8670* table = reinterpret_cast<Entryad8670*>(reinterpret_cast<std::uint8_t*>(block) + block->tableOffset);
     BitFieldad8670 bits;
     std::int32_t bitCount = index + 1;

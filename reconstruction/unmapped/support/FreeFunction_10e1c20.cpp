@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; bsscript/BSTScatterTableBase_9bb380.h, which draws on CommonLibSSE-NG declarations and the linker map).
+// Source exposure: mixed (the pinned image listing; bsscript/BSTScatterTableBase_9bb380.h, which draws on CommonLibSSE-NG declarations).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

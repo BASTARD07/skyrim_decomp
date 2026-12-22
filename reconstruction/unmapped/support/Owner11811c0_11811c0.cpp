@@ -16,6 +16,7 @@ Object11811c0* Owner11811c0::Function11811c0(void* a_first, void* a_second, std:
     } else {
         object = nullptr;
     }
+    // NOTE: original calls on the object even when no memory was given, so the calls below run on a null object in that case.
     object->Setup12(a_second);
     if (a_item == nullptr) {
         a_item = &holder->defaultItem;

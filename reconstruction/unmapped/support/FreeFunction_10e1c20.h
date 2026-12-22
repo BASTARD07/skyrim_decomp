@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; bsscript/BSTScatterTableBase_9bb380.h, which draws on CommonLibSSE-NG declarations and the linker map).
+// Source exposure: mixed (the pinned image listing; bsscript/BSTScatterTableBase_9bb380.h, which draws on CommonLibSSE-NG declarations).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Function10e1c20, PoolSource10e1c20, Callee10e3ab0, rangeBegin, rangeEnd, unk00, unk80: GUESS(low) STANDIN; placeholder for the object the function runs on, only what the code uses is declared
@@ -9,7 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// guess: a thread-local heap source that hands blocks back to its own pool when they lie inside its range and to the
+// guess: a heap source that hands blocks back to its own pool when they lie inside its range and to the
 // engine heap otherwise. The class that owns this function is declared on main without the members read here, so this
 // unit takes the object as a placeholder.
 struct PoolSource10e1c20

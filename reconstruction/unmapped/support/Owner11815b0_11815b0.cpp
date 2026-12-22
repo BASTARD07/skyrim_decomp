@@ -13,6 +13,7 @@ Object117f660* Owner11815b0::Create(const char* a_name, void* a_value, void* a_p
 {
     void* memory = heap->Allocate(0x80, 0);
     Object117f660* object = memory != nullptr ? new (memory) Object117f660(this) : nullptr;
+    // NOTE: original continues with the object even when the allocation failed (no null test after the placement).
     object->SetValue(a_value);
     object->SetName(a_name, -1);
     if (a_part == nullptr) {

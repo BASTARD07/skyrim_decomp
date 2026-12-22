@@ -70,7 +70,7 @@ public:
     std::uint64_t unk30[3];  // 30
 };
 
-// The object of six parts; nothing is stored in it but the six tables.
+// The object of six parts; building it sets the six tables and leaves the words unk08 and unk30 untouched.
 class Ownerb9b4f0 : public Midb9b4f0, public Partb9b4f0At48
 {
 public:

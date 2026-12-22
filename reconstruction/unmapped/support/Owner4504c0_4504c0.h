@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
-// Owner4504c0, Middle4504c0, Base4504c0, Tagged4504c0, bits, unk08: GUESS(low); placeholder names, the three-level chain is inferred from the order of the vtable stores
+// Owner4504c0, Middle4504c0, Base4504c0, Tagged4504c0, bits, unk08: GUESS(low); placeholder names; the owner derives from a middle class, which derives from a base: the middle class clears the tag bits of its tagged member and the other two do nothing more
 #pragma once
 
 #include <cstdint>

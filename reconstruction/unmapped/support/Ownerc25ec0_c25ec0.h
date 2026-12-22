@@ -1,8 +1,10 @@
 // Source exposure: mixed (the pinned image listing; the sibling decompilation named below).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xc22ca0 (unmapped/support/Ownerc22ca0_c22ca0): source copied, names replaced by placeholders, and the values that differ set to this function's.
-// Ownerc25ec0, Ownerc25ec0::CommitJacobian, MotorInfoc25ec0, QueryInc25ec0, Jacobianc25ec0, SchemaOutc25ec0, Schemac25ec0, kEpsilon, kSchemaType: GUESS(low) STANDIN; partial views, only what the code uses is declared
-// targetPosition, targetVelocity, maxForce, minForce, tau, damping, microStepDeltaTime, substepInvDeltaTime, angularRhs, first, type, maxImpulse, minImpulse, velocity, schemas, unk00, unk04, unk44: GUESS(low)
+// Code origin: Stamped as a twin of 0xc22ca0 (unmapped/support/Ownerc22ca0_c22ca0): source copied, names replaced by placeholders, and the values that differ set to this function's; the routine's and fields' names come from the sibling, the class and type names and the offset placeholders are this project's.
+// Ownerc25ec0, MotorInfoc25ec0, QueryInc25ec0, Jacobianc25ec0, SchemaOutc25ec0, Schemac25ec0, kEpsilon, kSchemaType: GUESS(low) STANDIN; partial views, only what the code uses is declared
+// Ownerc25ec0::CommitJacobian: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the sibling names the routine _hk1dAngularVelocityMotorCommitJacobian
+// targetPosition, targetVelocity, maxForce, minForce, tau, damping, microStepDeltaTime, substepInvDeltaTime, angularRhs, maxImpulse, minImpulse, velocity: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); field and value names of the sibling's body, which this unit adapts
+// first, type, schemas, unk00, unk04, unk44: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_009e0000_o2.cpp (_hk1dAngularVelocityMotorCommitJacobian, CC0-1.0)
 // a_in, a_info, a_jac, a_out, schema: GUESS(low) STANDIN; placeholder names
 #pragma once
