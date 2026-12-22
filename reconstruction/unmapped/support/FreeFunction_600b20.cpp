@@ -6,6 +6,7 @@
 #include "FreeFunction_600b20.h"
 
 // Forwards the pointed-to value to the stored callback through an inlined noexcept helper.
+// noexcept: the target's exception data has a terminate state covering this call.
 static __forceinline void CallHelper600b20(TinyLeafObj600b20* self, int value) noexcept
 {
     self->field_08(value);

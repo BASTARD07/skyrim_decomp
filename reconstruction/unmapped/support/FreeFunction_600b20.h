@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function600b20: GUESS(low)
 // TinyLeafObj600b20: STANDIN GUESS(low)
-// CallHelper600b20: STANDIN GUESS(low)
+// CallHelper600b20: GUESS(low)
 #pragma once
 
 #include <cstdint>
