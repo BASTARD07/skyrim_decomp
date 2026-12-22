@@ -221,6 +221,8 @@ WINDOW_SLICE = int(os.environ.get('SR_WINDOW_SLICE') or 2000)
 RESERVED_DIRS = ('.local/twins', '.local/stamp-sweep')
 REFILL_EVERY = 3600  # seconds between looks at that count
 RECORD_RETRY_EVERY = 600  # seconds between retries of a record step that failed after its merge
+RECORD_RETRY_MAX = 4 * 3600  # the longest pause for a PR whose retries keep failing; each failure doubles it
+RECORD_TREE_WAIT = 3600  # seconds one pass of retries waits for PRs that work in the trees it needs
 PROBE_COOLDOWN = 1800  # seconds before the same head's hash run is requested again
 ROWS_RERUN_LIMIT = 3  # runs asked for one head because main published rows its run's base lacked
 PROBE_TITLE = re.compile(r'pr-check run for the head of #(\d+)')
@@ -2854,6 +2856,7 @@ class Bot:
         self.claude_paused_until = [0.0]
         self.carry_targets = {}  # revision -> RVAs with a published target hash there, for the comment-only carry
         self.demand = [0]  # shared by every slot: PRs the poll has ready to run but no free slot for
+        self.record_waits = {}  # (PR, head) -> (time of the next record retry, delay); shared by the slots
         self.host2_why = {}  # tag -> {rva: category} for the standing host's failures, kept for the comment
         # The bot's own tools, which may live apart from the checkout that holds .local and the git history.
         self.tools = Path(__file__).resolve().parent
@@ -7046,32 +7049,57 @@ class Bot:
     def retry_records(self, directory):
         """Run the record step again for PRs that merged but were not recorded. Returns the PR numbers recorded."""
         self.adopt_lost_merges(directory)
-        recorded = []
-        for number, head, rvas in merged_unrecorded(directory, time.time()):
-            try:
-                if self.retry_record(directory, number, head, rvas):
-                    recorded.append(number)
-            except Exception as exc:  # one PR must not stop the others
-                print(f'{stamp()} pr {number}: record retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
-                self.say_unrecorded(State(directory, number, head), number, head, len(rvas), exc)
+        recorded, now = [], time.time()
+        due = [row for row in merged_unrecorded(directory, now) if self.record_waits.get(row[:2], (0, 0))[0] <= now]
+        # The free trees first. Then wait for the busy ones: with a queue of PRs a tree is free only for a moment
+        # between two of them, so a retry that just looks again later finds it busy every time.
+        for longest in (0, RECORD_TREE_WAIT):
+            busy, until = [], time.monotonic() + longest
+            for number, head, rvas in due:
+                try:
+                    done = self.retry_record(directory, number, head, rvas,
+                                             max(0, until - time.monotonic()) if longest else 0)
+                    if done:
+                        recorded.append(number)
+                        self.record_waits.pop((number, head), None)
+                    elif done is None:
+                        busy.append((number, head, rvas))
+                except Exception as exc:  # one PR must not stop the others
+                    print(f'{stamp()} pr {number}: record retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+                    if not isinstance(exc, GhFailure):
+                        # A retry holds a tree and the merge turn, so one that cannot work must not repeat beside
+                        # the running PRs. Kept in memory: a restart, which may bring the fix, tries at once.
+                        delay = min(2 * self.record_waits.get((number, head), (0, RECORD_RETRY_EVERY / 2))[1],
+                                    RECORD_RETRY_MAX)
+                        # Half a round early: the round that is due then must not miss it by a moment.
+                        self.record_waits[number, head] = (now + delay - RECORD_RETRY_EVERY / 2, delay)
+                    self.say_unrecorded(State(directory, number, head), number, head, len(rvas), exc)
+            due = busy
         return recorded
 
-    def retry_record(self, directory, number, head, rvas):
-        """One PR's record step again; False when its tree is busy. Raises what made the step fail."""
+    def retry_record(self, directory, number, head, rvas, wait=0):
+        """One PR's record step again: True when it ran, None when its tree stayed busy for `wait` seconds, False when
+        a worker still has the PR or has recorded it. Raises what made the step fail."""
         pr = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'number,headRefOid,author')
         pr['headRefOid'] = head
-        slot = self.task_slot(number, head)
+        # The PR's tasks live in a slot's tree. A worker that runs a PR there keeps it to the end, so that no records
+        # are cleaned away, and the retry never waits for it while holding the push turn.
+        slots = self.task_slots(number, head) or [self]
+        slot = next((s for s in slots if s.tree_lock().acquire(blocking=False)), None)
+        if slot is None:
+            slot = slots[0]
+            if not slot.tree_lock().acquire(timeout=wait):
+                print(f'{stamp()} pr {number}: record retry waits, {slot.tree.name} is busy with a PR', flush=True)
+                return None
         lock = slot.tree_lock()
-        # The PR's tasks live in a slot's tree. While a worker runs a PR there the retry waits for its next
-        # round instead of having its records cleaned away, and it never waits while holding the push turn.
-        if not lock.acquire(blocking=False):
-            print(f'{stamp()} pr {number}: record retry waits, {slot.tree.name} is busy with a PR', flush=True)
-            return False
         try:
-            self.republish_rows(rvas)
-            with self.land_lock:
-                slot.rebind_unit_maps(number, head, rvas)
-                slot.record(pr, State(directory, number, head), rvas)
+            with self.pr_lock(number) as mine:
+                if not mine or State(directory, number, head).get('recorded'):
+                    return False  # its worker is between the merge and the end of its own record step, or past it
+                self.republish_rows(rvas)
+                with self.land_lock:
+                    slot.rebind_unit_maps(number, head, rvas)
+                    slot.record(pr, State(directory, number, head), rvas)
         finally:
             lock.release()
         return True
@@ -7112,17 +7140,20 @@ class Bot:
         """Post the final sticky comment for PRs that merged before their comment write succeeded."""
         posted = []
         for number, head, body, create in merged_uncommented(directory, time.time()):
-            state = State(directory, number, head)
-            try:
-                self.without_claim().say(number, body, create=create)
-            except Exception as exc:  # one PR must not stop the others
-                print(f'{stamp()} pr {number}: comment retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
-                continue
-            state.set('commented', True)
-            state.drop('final_comment')
-            self.drop_probe(number)
-            self.mark_done(state)
-            posted.append(number)
+            with self.pr_lock(number) as mine:
+                state = State(directory, number, head)
+                if not mine or state.get('commented'):
+                    continue  # its worker is about to post it, or has
+                try:
+                    self.without_claim().say(number, body, create=create)
+                except Exception as exc:  # one PR must not stop the others
+                    print(f'{stamp()} pr {number}: comment retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+                    continue
+                state.set('commented', True)
+                state.drop('final_comment')
+                self.drop_probe(number)
+                self.mark_done(state)
+                posted.append(number)
         return posted
 
     def republish_rows(self, rvas):
@@ -7206,11 +7237,16 @@ class Bot:
 
     def task_slot(self, number, head):
         """The slot whose tree still holds the PR's confirm tasks, else this one."""
+        return next(iter(self.task_slots(number, head)), self)
+
+    def task_slots(self, number, head):
+        """Every slot whose tree holds the PR's confirm tasks: another tree may have copied them to land the PR. A copy
+        that broke off has fewer of them and is left out."""
+        found = {}
         for index in (*range(POOL_SIZE), 'merge'):
             slot = self.for_slot(index)
-            if next((slot.tree / '.local/tasks').glob(f'prbot-{number}-{head[:8]}-*'), None):
-                return slot
-        return self
+            found[slot] = len(list((slot.tree / '.local/tasks').glob(f'prbot-{number}-{head[:8]}-*')))
+        return [slot for slot, count in found.items() if count and count == max(found.values())]
 
     def rebind_unit_maps(self, number, head, rvas):
         """Recreate the unit symbol maps of a merged PR's tasks that a later PR's tree clean removed.
@@ -9085,20 +9121,22 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 continue
             if maint is not None and maint.done():
                 maint = None
-            if maint is None and not inflight:
+            if maint is None:
                 # Housekeeping runs beside the loop on its own tree, never inside it: a count that hung on a full
                 # disk held every PR that arrived meanwhile for the length of its timeout.
-                due = []
-                if refill_every and (refilled is None or time.time() - refilled >= refill_every):
+                # Records are retried while PRs run too: main stays red without them, and with a full queue this
+                # loop is hardly ever idle. The rest can wait for a quiet moment.
+                due, idle = [], not inflight
+                if idle and refill_every and (refilled is None or time.time() - refilled >= refill_every):
                     refilled = time.time()  # a failure waits for the next window, not the next tick
                     due.append('refill')
                 if not bot.dry_run and (retried is None or time.time() - retried >= RECORD_RETRY_EVERY):
                     retried = time.time()
                     due.append('records')
-                if not bot.dry_run and (swept is None or time.time() - swept >= CLAIM_SWEEP_EVERY):
+                if idle and not bot.dry_run and (swept is None or time.time() - swept >= CLAIM_SWEEP_EVERY):
                     swept = time.time()
                     due.append('claims')
-                if not bot.dry_run and (probes is None or time.time() - probes >= PROBE_SWEEP_EVERY):
+                if idle and not bot.dry_run and (probes is None or time.time() - probes >= PROBE_SWEEP_EVERY):
                     probes = time.time()
                     due.append('probes')
                 if due:
