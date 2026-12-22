@@ -158,12 +158,15 @@ An account with write access can comment `/update`, or `/update NAME` for one bo
 failed update, replays the newest `origin/main` as usual, waits at most an hour for running PRs (never cutting a merge
 or a push to main), restarts, and then writes the revision it runs in its comment. The command cannot name a revision
 or skip the replay. A bot held with `SR_BOT_WATCH_MAIN=0`, or one that neither watches `main` nor restarts by itself (a
-bare `--poll`), answers that it cannot, and keeps running.
+bare `--poll`), answers that it cannot, and keeps running. Write each command as a new comment: bots ignore edited
+ones, because an edit may be someone else's. In Git Bash use `gh issue comment --body-file`, since `--body /update`
+is turned into a Windows path there.
 
 The posts come from the poll loop, so a hung or stopped bot goes quiet and cannot read `/update`: restart it on its
 host with `pr_bot_service.py stop` and `start`. An hourly GitHub job (`.github/workflows/bot-status.yml`) names bots
 that have been quiet for 3 hours or have lacked a `tools/` change for 12. It drops a bot that has been quiet for 7
-days. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/bot_status.py check` prints the same report.
+days, and deletes `/update` comments that are more than a day old; a bot's own comment names the last command it took
+and what came of it. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/bot_status.py check` prints the same report.
 
 The service logs to `.local/pr-bot/service.log`. The `status` command reports
 whether the service is loaded and running, the most recently recorded sticky
