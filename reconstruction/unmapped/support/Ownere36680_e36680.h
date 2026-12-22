@@ -35,7 +35,7 @@ struct Argumentse36680
     std::uint64_t count;    // 0x08
 };
 
-// Object that receives the value; only the members the code writes are declared.
+// Object that receives the value; only the members the code writes are named, and the words between them are placeholders.
 struct Targete36680
 {
     std::uint8_t unk00[90];  // 0x00

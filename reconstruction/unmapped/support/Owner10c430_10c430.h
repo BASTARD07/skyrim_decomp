@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing.)
-// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing.
 // Owner10c430, Owner10c430::Function10c430: GUESS(low); this object is only passed on, it has no fields the function reads
 // Callee10d710: GUESS(low); placeholder for the function at 0x10d710, not reconstructed in this repository
 // g_text1b58020: GUESS(low); placeholder for a text constant at its address, not yet defined in this repository

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
-// Owner13cb90, Element13cb90, Base13cb90, Text13cb90, Member13cb90, Tail13cb90, Backout13cb90, Ucopy, Assign, unk08, unk58, unk78, unk98, unkd8, first, last, owner, size, capacity, buffer, value, a_other, a_first, a_last, a_dest: GUESS(low) STANDIN; placeholder names, only what the function uses is declared; the owner is the vector that copies a range of elements
+// Owner13cb90, Element13cb90, Base13cb90, Text13cb90, Member13cb90, Tail13cb90, Backout13cb90, Ucopy, Assign, unk08, unk58, unk78, unk98, unkd8, first, last, owner, size, capacity, buffer, value, a_other, a_first, a_last, a_dest: GUESS(low) STANDIN; placeholder names, only what the function uses is declared; guess: the owner copies a range of elements
 // backout, it: GUESS(low) STANDIN; placeholder names
 // unk00, unkE0: GUESS(low) STANDIN; placeholder names
 #pragma once
