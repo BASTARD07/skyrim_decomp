@@ -192,7 +192,7 @@ STICKY = pr_claims.STICKY
 STICKY_QUERY = """query($owner:String!, $repo:String!, $number:Int!, $endCursor:String) {
   repository(owner:$owner, name:$repo) { pullRequest(number:$number) {
     comments(first:100, after:$endCursor) {
-      nodes { id fullDatabaseId body isMinimized author { login } }
+      nodes { id fullDatabaseId body updatedAt isMinimized author { login } }
       pageInfo { hasNextPage endCursor }
     }
   } }
@@ -963,8 +963,8 @@ BOT_SIDE_VERDICTS = frozenset({'fail:record', 'fail:missing', 'fail:host1', 'fai
 # positive evidence of something the author must do counts (`decision_waits_on_author`, `waits_on_author`); a
 # status that says the bot is at fault, or that leaves nothing for the author to fix, never does.
 FIX_DEADLINE = 24 * 3600
-# A head the sweep has not seen waiting for this long (the bot was down, the PR was a draft or moved base) starts
-# its clock again, with the notice, instead of being closed on sight.
+# A head the sweep observed leaving the author-wait state starts again after a long pause.
+# A gap between sweeps by itself does not pause an active clock.
 FIX_DEADLINE_RESUME_GAP = 3600
 # Sticky kinds (peer metadata) that wait on the author. `settled` does when its meta carries author=1.
 AUTHOR_WAIT_KINDS = frozenset({'rejected', 'self-review', 'conflict'})
@@ -3829,7 +3829,7 @@ class Bot:
         owner, repo = REPOSITORY.split('/')
         out = self.run(['gh', 'api', 'graphql', '--paginate', '--jq',
                         '.data.repository.pullRequest.comments.nodes[] | select(.isMinimized | not) '
-                        '| {id: .fullDatabaseId, node_id: .id, login: .author.login, body}',
+                        '| {id: .fullDatabaseId, node_id: .id, login: .author.login, body, updated_at: .updatedAt}',
                         '-f', f'query={STICKY_QUERY}', '-f', f'owner={owner}', '-f', f'repo={repo}',
                         '-F', f'number={number}']).stdout
         rows = [json.loads(line) for line in out.decode().splitlines() if line.strip()]
@@ -8161,15 +8161,20 @@ def merged_uncommented(directory, now, max_age=COMMENT_RETRY_WINDOW):
     return [row[1:] for row in sorted(found, reverse=True)]
 
 
-def pollable(prs, maintainers):
+def pollable(prs, maintainers, *, include_inactive=False):
     """The open PRs the poll loop processes: outside PRs, owner PRs that opted in with the label, and owner PRs
     whose head the poll found to change only reconstruction/, or reconstruction/ plus the records it carries (the
-    same gate applies, or the carried-records checks)."""
-    def opted_in(pr):
-        return (any(label.get('name') == OPT_IN_LABEL for label in pr.get('labels') or [])
+    same gate applies, or the carried-records checks). The deadline sweep includes drafts and other bases
+    so it can record observed pauses. Other callers skip them.
+    """
+    def eligible(pr):
+        if pr['isDraft'] or pr['baseRefName'] != 'main':
+            return include_inactive
+        return (not is_maintainer(pr, maintainers)
+                or any(label.get('name') == OPT_IN_LABEL for label in pr.get('labels') or [])
                 or (bool(pr.get('reconstruction_head')) and pr['reconstruction_head'] == pr.get('headRefOid')))
-    return [pr for pr in prs if (not is_maintainer(pr, maintainers) or opted_in(pr))
-            and pr['baseRefName'] == 'main' and not pr['isDraft']]
+
+    return [pr for pr in prs if eligible(pr)]
 
 
 def idle_on_failure(bot, pr, state, now):
@@ -8250,17 +8255,21 @@ def waits_on_author(bot, pr, state, leak_policy, now):
 
 
 def told_status(bot, pr):
-    """(text, body, meta) of this bot's own sticky for the PR's current head, or None when the author was not told
-    this head's status by this bot (no sticky, one for another head, or a peer's, which that peer handles). The text
-    leaves out the deadline line (`sticky_text`)."""
+    """(text, body, meta, updated_at) of this bot's own sticky for the PR's current head, or None.
+
+    The text leaves out the deadline line (`sticky_text`).
+    """
     comments = bot.bot_comments(pr['number'])
     if not comments:
         return None
     current = comments[-1]
     body = current.get('body') or ''
-    if (current.get('login') or '').casefold() != bot.login or f'Bot status for head {pr["headRefOid"][:8]} ' not in body:
+    head = pr['headRefOid']
+    meta = parse_bot_state(body)
+    if ((current.get('login') or '').casefold() != bot.login
+            or f'Bot status for head {head[:8]} ' not in body or meta.get('head') not in (None, head)):
         return None
-    return sticky_text(body), body, parse_bot_state(body) or {}
+    return sticky_text(body), body, meta, current.get('updated_at')
 
 
 def deadline_write(bot, pr, body):
@@ -8275,20 +8284,43 @@ def deadline_write(bot, pr, body):
                 bot.pr_claims.release(pr['number'], missing_ok=True)
 
 
+def visible_deadline_start(updated_at, pr_updated_at, now):
+    """Use the latest visible activity when recovering a clock without a reliable local start."""
+    times = []
+    for value in (updated_at, pr_updated_at):
+        try:
+            stamp = datetime.datetime.fromisoformat(value.replace('Z', '+00:00'))
+            if stamp.tzinfo is None or not 0 <= stamp.timestamp() <= now:
+                return now
+            times.append(stamp.timestamp())
+        except (AttributeError, OSError, OverflowError, ValueError):
+            return now
+    return max(times)
+
+
 def start_deadline_clock(bot, pr, state, record, now):
-    """Start (or resume) the head's fix-deadline clock, once its author has been told: the bot's own sticky for the
-    head ends with FIX_DEADLINE_NOTICE, which is added now when it is missing. A clock paused while the head was
-    retried (a deploy) resumes with its old start only when the status text is the same and the head was seen
-    waiting within FIX_DEADLINE_RESUME_GAP; otherwise it starts now. Returns True when the clock runs."""
+    """Start, resume, or recover the clock from the current author notice after a restart.
+
+    A lost local clock can use the latest edit of the same-head notice as a conservative start.
+    An observed long pause or a changed notice still starts a new clock.
+    """
     told = told_status(bot, pr)
     if told is None or told[2].get('kind') == 'closed-overdue':
         return False
-    text, body, meta = told
+    text, body, meta, updated_at = told
+    since = now
     if FIX_DEADLINE_NOTICE not in body:
         deadline_write(bot, pr, sticky_body(pr['headRefOid'], text + '\n\n' + FIX_DEADLINE_NOTICE, meta=meta or None))
-    resume = (bool(record) and record.get('text') == text
-              and now - record.get('seen', record['since']) <= FIX_DEADLINE_RESUME_GAP)
-    state.set('waiting', dict(since=record['since'] if resume else now, text=text, meta=meta, seen=now))
+    else:
+        same = record and record.get('text') == text
+        if same and (not record.get('paused') or now - record.get('seen', record['since']) <= FIX_DEADLINE_RESUME_GAP):
+            since = record['since']
+        # Old active records may already have been reset by a missed sweep. Only migrate
+        # an unchanged hold. A known pause or a different status still gets its own clock.
+        recovering = not record or (same and not record.get('paused') and not record.get('notice_clock'))
+        if recovering and meta.get('head') == pr['headRefOid'] and waits_on_author_meta(meta):
+            since = min(since, visible_deadline_start(updated_at, pr.get('updatedAt'), now))
+    state.set('waiting', dict(since=since, text=text, meta=meta, seen=now, notice_clock=True))
     return True
 
 
@@ -8311,8 +8343,8 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
     """Close every PR whose current head has waited on its author for FIX_DEADLINE after being told (claims
     policy). The clock (`waiting` in the head's state) starts only once the bot's own status for that head carries
     the deadline notice (`start_deadline_clock`); a push is a new head, so it starts again. A head that stops
-    waiting pauses its clock; it resumes only with the same status text and within FIX_DEADLINE_RESUME_GAP of last
-    being seen waiting, so a head unseen that long (bot down, draft, other base, a long bot-side hold) starts again.
+    waiting pauses its clock; an observed pause resumes only for the same status within FIX_DEADLINE_RESUME_GAP.
+    A restart or a missed sweep preserves an active deadline while the current author notice stays the same.
     At the deadline the sticky is read again and must still be this bot's, for this head, with the notice and the
     text the clock started on (otherwise the clock pauses or starts again); the PR is read again and must still be
     open on the same head; and a self-review or claim-link hold must have been rechecked since its last update.
@@ -8329,6 +8361,10 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
         state = State(directory, number, head)
         record = state.get('waiting')
         try:
+            if pr['isDraft'] or pr['baseRefName'] != 'main':
+                if record and not record.get('paused'):
+                    state.set('waiting', dict(record, paused=True))
+                continue
             if state.get('closed_overdue') is not None:
                 if not reopened_overdue(bot, pr, state, record):
                     continue
@@ -8337,7 +8373,7 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
                 if record and not record.get('paused'):
                     state.set('waiting', dict(record, paused=True))
                 continue
-            if not record or record.get('paused') or now - record.get('seen', now) > FIX_DEADLINE_RESUME_GAP:
+            if not record or record.get('paused') or not record.get('notice_clock'):
                 start_deadline_clock(bot, pr, state, record, now)
                 continue
             if now - record.get('seen', now) >= 600:  # keep the gap check without a state write on every tick
@@ -8355,10 +8391,14 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
                 continue
             if FIX_DEADLINE_NOTICE not in told[1] or told[0] != record['text']:
                 state.set('waiting', dict(record, paused=True))
-                start_deadline_clock(bot, pr, state, None, now)  # a new status: the 24 hours start again
+                start_deadline_clock(bot, pr, state, record, now)  # a new status gets 24 hours
                 continue
-            live = bot.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'state,headRefOid')
-            if live.get('state') != 'OPEN' or live.get('headRefOid') != head:
+            live = bot.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
+                               'state,headRefOid,isDraft,baseRefName,updatedAt')
+            if (live.get('state') != 'OPEN' or live.get('headRefOid') != head
+                    or live.get('isDraft') or live.get('baseRefName') != 'main'):
+                continue
+            if summary.get('blocked') == 'self-review' and live.get('updatedAt') != pr.get('updatedAt'):
                 continue
             meta = dict(head=head, kind='closed-overdue', code=(bot.code_sha if bot.code_sha != 'unknown' else None))
             with bot.claim_pr(pr):
@@ -9023,8 +9063,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             except Exception as exc:
                 print(f'{stamp()} poll: releasing idle claims: {error_signature(exc)}', file=sys.stderr, flush=True)
             try:
-                for number in close_overdue_prs(bot, pollable(prs, bot.maintainers), directory, inflight,
-                                                leak_policy, gh):
+                deadline_prs = pollable(prs, bot.maintainers, include_inactive=True)
+                for number in close_overdue_prs(bot, deadline_prs, directory, inflight, leak_policy, gh):
                     candidates = [pr for pr in candidates if pr['number'] != number]
             except Exception as exc:
                 print(f'{stamp()} poll: closing overdue PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
