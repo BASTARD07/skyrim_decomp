@@ -4,7 +4,7 @@
 // BGSStoryEventMember: CRASHLOGGER_PDB(59818@2026.10.24)
 // StoryArrayHeap, StoryArrayCount, StoryEventMemberArray: GUESS(low); the CrashLogger name of the array is BSTArray
 // StoryEventMemberText, type, code, name, length, capacity, data, FreeText, a_text, DestroyItems, a_items, a_count: GUESS(low); the layout follows the destructor and 0x533d10
-// g_attackMembers, g_killActorMembers, g_playerAddItemMembers, g_arrestMembers, g_bribeMembers, g_castSpellMembers, g_changeLocationMembers, g_craftItemMembers, g_crimeGoldMembers, g_playerCuredMembers, g_actorDialogueMembers, g_deadBodyMembers, g_escapeJailMembers, g_playerActivateActorMembers, g_flatterMembers, g_actorHelloMembers: GUESS(medium); named after the event each array is registered with, or after its members
+// g_assaultActorMembers, g_killActorMembers, g_playerAddItemMembers, g_arrestMembers, g_bribeMembers, g_castMagicMembers, g_changeLocationMembers, g_craftItemMembers, g_crimeGoldMembers, g_playerCuredMembers, g_actorDialogueMembers, g_deadBodyMembers, g_escapeJailMembers, g_playerActivateActorMembers, g_flatterMembers, g_actorHelloMembers: GUESS(medium); named after the event each array is registered with
 #pragma once
 
 #include "../../bscore/BSTArray.h"
@@ -72,12 +72,12 @@ private:
 static_assert(sizeof(StoryEventMemberArray) == 0x18, "StoryEventMemberArray size");
 
 // The members of each story event.
-extern StoryEventMemberArray g_attackMembers;  // the victim, attacker, location and crime of an attack
+extern StoryEventMemberArray g_assaultActorMembers;
 extern StoryEventMemberArray g_killActorMembers;
 extern StoryEventMemberArray g_playerAddItemMembers;
-extern StoryEventMemberArray g_arrestMembers;  // the guard, criminal, location and crime type of an arrest
+extern StoryEventMemberArray g_arrestMembers;
 extern StoryEventMemberArray g_bribeMembers;
-extern StoryEventMemberArray g_castSpellMembers;  // the caster, target, location and spell of a cast
+extern StoryEventMemberArray g_castMagicMembers;
 extern StoryEventMemberArray g_changeLocationMembers;
 extern StoryEventMemberArray g_craftItemMembers;
 extern StoryEventMemberArray g_crimeGoldMembers;
