@@ -61,9 +61,19 @@ class StdHeaderTests(unittest.TestCase):
                                  ['include-outside-roots'], name)
         self.assertFalse(leakgrep.include_problem(allowed))
 
+    def test_screens_allow_the_crt_stdio_configuration_header(self):
+        allowed = '#include <corecrt_stdio_config.h>'
+        with tempfile.TemporaryDirectory() as tmp:
+            unit = Path(tmp) / 'reconstruction/area/W.cpp'
+            unit.parent.mkdir(parents=True)
+            unit.write_text(f'{allowed}\nint f() {{ return 0; }}\n')
+            self.assertEqual(contrib_screen.screen_tree(Path(tmp), 'reconstruction/area/W.cpp'), [])
+        self.assertFalse(leakgrep.include_problem(allowed))
+
     def test_the_allowed_sdk_and_stream_headers_are_in_the_pinned_toolchain(self):
         names = ' '.join(p.read_text(encoding='utf-8').lower() for p in (ROOT / 'tools/toolchain').glob('v141-files-*.json'))
-        for path in ('14.16.27023/include/sstream"', '10.0.19041.0/um/directxmath.h"'):
+        for path in ('14.16.27023/include/sstream"', '10.0.19041.0/um/directxmath.h"',
+                     '10.0.19041.0/ucrt/corecrt_stdio_config.h"'):
             self.assertIn(path, names)
 
     def test_other_angle_headers_stay_refused(self):

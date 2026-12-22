@@ -102,15 +102,8 @@ def diagnostic(problem):
     return problem + '; fix: ' + fix
 
 
-# Line-style findings: a header the change only includes may carry older lines that are not the
-# contributor's to fix, so they are reported for changed files only.
-STYLE_CODES = frozenset(('include-outside-roots', 'path-or-encoded-escape'))
-
-
 def screen_diagnostics(blob, name, *, headers=contrib_screen.STANDARD_HEADERS, changed=True):
-    codes = contrib_screen.screen(blob, name, headers=headers)
-    if not changed:
-        codes = [c for c in codes if c not in STYLE_CODES]
+    codes = contrib_screen.screen(blob, name, headers=headers, changed=changed)
     # Locate single-line offences; whole-file resource findings point to the file's first line.
     locations = {}
     if codes:
@@ -157,11 +150,10 @@ def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEAD
         try:
             closure = include_closure(root, cpp)
             all_names.update(closure)
-            # Retain the intake screen's closure/angle-header predicates unchanged.
-            codes = contrib_screen.screen_tree(root, cpp, headers=headers)
+            codes = contrib_screen.screen_tree(root, cpp, headers=headers, changed=all_names_changed)
             if codes and not any(
-                    [c for c in contrib_screen.screen((root / n).read_bytes(), n, headers=headers)
-                     if n in all_names_changed or c not in STYLE_CODES] for n in closure):
+                    contrib_screen.screen((root / n).read_bytes(), n, headers=headers, changed=n in all_names_changed)
+                    for n in closure):
                 problems += [diagnostic(f'{cpp}: deterministic screen: {code}') for code in codes]
         except (OSError, ValueError) as exc:
             problems.append(diagnostic(str(exc)))

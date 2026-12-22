@@ -5,10 +5,10 @@
 // 0x878920 Function878920
 #include "FreeFunction_878920.h"
 
-// Clears a trailing slot before forwarding to the base offset.
-void Function878920(char* self)
+// Clears a field in the embedded object before forwarding it.
+void Function878920(TinyLeafObj878920* self)
 {
-    self += 0x50;
-    *reinterpret_cast<std::uint64_t*>(self + 8) = 0;
-    FunctionTiny228110(self);
+    TinyLeafSub878920* sub = &self->sub_50;
+    sub->field_08 = nullptr;
+    FunctionTiny228110(sub);
 }

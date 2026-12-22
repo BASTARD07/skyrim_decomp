@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x26f100",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Drafted five unrolled flag-gated key-search blocks over the entry-point array with bool keep and shift accumulation"
+      ],
+      "still_differs": "Only 90 of 555 target bytes align; candidate is shorter and diverges from the first flag test onward under a different register allocation and bit-test encoding",
+      "suspected_cause": "MSVC assigns a different register allocation and bit-test spelling than the target codegen shape; no C++ formulation tried reproduces it",
+      "best_similarity": 16.22,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "qwen4-35b-a3b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
