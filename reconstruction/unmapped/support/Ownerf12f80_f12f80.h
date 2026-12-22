@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerf12f80, Listenerf12f80, Listenersf12f80, g_lockf12f80, g_listenersf12f80: GUESS(low); placeholder names, partial views (only what the code uses is declared); the lock and the list are globals not yet defined in this repository
-// Ownerf12f80::Notify, Listenerf12f80::Unk_00, Listenerf12f80::Unk_01, Listenerf12f80::Vfunc02, Listenersf12f80::items, Listenersf12f80::unk08, Listenersf12f80::capacity, Listenersf12f80::count: GUESS(low); offsets and slots read from the image
+// Ownerf12f80::Notify, Listenerf12f80::Unk_00, Listenerf12f80::Unk_01, Listenerf12f80::Vfunc02, Listenersf12f80::items, Listenersf12f80::capacity, Listenersf12f80::count: GUESS(low); offsets and slots read from the image
 // CRITICAL_SECTION, EnterCriticalSection, LeaveCriticalSection: the Windows imports the image calls
 // a_section, CRITICAL_SECTION, i, owner, value: GUESS(low) STANDIN; placeholder names
 #pragma once

@@ -39,7 +39,7 @@ static_assert(sizeof(SearchQueryf218b0) == 0x20, "layout");
 const std::uint32_t kQueryModef218b0 = 2;
 
 // Not reconstructed here; guess: tests one query; returns 1 when it hits.
-int Calleef21690(float t, void* extra, SearchQueryf218b0* query);
+int Calleef21690(float t, void* extra, SearchQueryf218b0* query);  // external: 0xf21690
 
 class Ownerf218b0
 {
