@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f3_decomp; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::VisualEffect::Play, WritePapyrusLog: CRASHLOGGER_PDB(59818@2026.10.24); the merged units bsscript/Actor_a01990.h and Actor_a02300.h declare WritePapyrusLog with an Actor first and a plain number last; here it receives a reference and an effect form, so its first parameter is a form, and the last is the severity
@@ -6,7 +6,7 @@
 // VM, VM::TraceStack: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use; TraceStack is slot 02
 // TES::Function1a2200, g_tes32303b8: GUESS(low); the names the merged unit bsscript/TESWorldSpace_30d780.h uses
 // VM::Slot00, VM::Slot01, TESForm::unk08, TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, TESObjectREFR::unk20, TestBit, kFaceTargetBit, kAttachToCameraBit, kInheritRotationBit, kText199c4d0, kText199c510, kText199c550, kText199c5a0, a_vm, a_stackId, a_self, a_target, a_facing, a_str, a_stackID, a_severity, a_form, a_text, a_loadedCell, a_flag, a_flags, a_bit, a_attachCamera, a_inheritRotation, facing, effectFlags, art, shader: GUESS(low); NG calls the two bool parameters of ApplyArtObject a_faceTarget and a_attachToCamera, but the compared code passes the attach-to-camera and inherit-rotation flags in them
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
