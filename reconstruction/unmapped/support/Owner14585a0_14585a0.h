@@ -24,7 +24,7 @@ public:
     // Not reconstructed here: the copy constructor at 0x1458310, declared only.
     MemberBase14585a0(const MemberBase14585a0& a_other);
 
-    // Not reconstructed here: the destructor (its address is not identified), declared only; it runs when the rest of the member's copy fails.
+    // Not reconstructed here: the destructor (its address is not identified), declared only.
     ~MemberBase14585a0();
 
     std::uint64_t unk00[3];  // 00

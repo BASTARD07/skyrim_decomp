@@ -11,6 +11,7 @@ std::uint64_t Ownerf22180::Functionf22180(void* a_unused, Nodef22180* a_first, N
 {
     Innerf22180* firstInner = a_first->inner;
     Innerf22180* secondInner = a_second->inner;
+    // NOTE: original passes the address of outValue30 twice, as the first and the seventh argument.
     if (Calleef248b0(&a_result->outValue30, a_first, a_second, &a_result->outValue20, &a_result->outValue24, a_flag, &a_result->outValue30, &a_result->outValue3c)) {
         *a_found = true;
         return Calleef23b90(firstInner, a_result, firstInner->value, secondInner->value);
