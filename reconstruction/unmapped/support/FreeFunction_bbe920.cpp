@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0x120e4f0 (unmapped/support/FreeFunction_120e4f0): source copied, names replaced by placeholders.
+// Code origin: original stand-in stamped from matched exemplar 0x120e4f0 (reconstruction/unmapped/support/FreeFunction_120e4f0.cpp); no external declaration or body reused.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Recipe reason: the angle range tests match only under the fast floating-point recipe.

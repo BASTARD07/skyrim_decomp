@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0x12b13b0 (unmapped/support/FreeFunction_12b13b0): source copied, names replaced by placeholders.
+// Code origin: original stand-in stamped from matched exemplar 0x12b13b0 (reconstruction/unmapped/support/FreeFunction_12b13b0.cpp); no external declaration or body reused.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x12b1a00 Function12b1a00

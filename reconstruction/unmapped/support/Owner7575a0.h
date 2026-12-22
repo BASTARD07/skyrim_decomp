@@ -1,9 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing. Stamped as a twin of matched 0x192360 (unmapped/support/INISettingCollection_192360): source copied, names replaced by placeholders.
+// Code origin: original stand-in stamped from matched exemplar 0x192360 (reconstruction/unmapped/support/INISettingCollection_192360.cpp); no external declaration or body reused.
 // SPDX-License-Identifier: CC0-1.0
 // INISettingNode: GUESS(low)
 // Function7575a0, Owner7575a0: GUESS(low) STANDIN
-// unk08, list118: GUESS(low) STANDIN
+// unk08, list118, a_setting: GUESS(low) STANDIN
 #pragma once
 #include "INISettingCollection_192360.h"
 

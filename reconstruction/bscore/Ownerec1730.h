@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below. Stamped as a twin of matched 0xec1870 (bscore/BSCounterStorage_ec1870): source copied, names replaced by placeholders.
+// Code origin: original stand-in stamped from matched exemplar 0xec1870 (reconstruction/bscore/BSCounterStorage_ec1870.cpp); no external declaration or body reused.
 // SPDX-License-Identifier: CC0-1.0
 // Functionec1730, Ownerec1730: GUESS(low) STANDIN
+// GetSize, GetPosition, offset, origin: GUESS(low) STANDIN
 // storageBase, size, position: GUESS(low) STANDIN
 #pragma once
 #include "BSCounterStorage_ec1870.h"

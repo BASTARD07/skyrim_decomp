@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0xec1870 (bscore/BSCounterStorage_ec1870): source copied, names replaced by placeholders.
+// Code origin: original stand-in stamped from matched exemplar 0xec1870 (reconstruction/bscore/BSCounterStorage_ec1870.cpp); no external declaration or body reused.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0xec1730 Ownerec1730::Functionec1730
