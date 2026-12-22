@@ -18,6 +18,7 @@ void Ownere92900::Function_e92900(Holder_e92900* a_holder, std::uint32_t a_index
             return;
         }
         if (entry->index != a_index && entry->unk00 != nullptr) {
+            // the callee hands back the record of the index; the holder's record is copied into it
             Entry_e92900* fresh = Callee_e92f80(a_index);
             *fresh = *a_holder->entry;
             entry = a_holder->entry;

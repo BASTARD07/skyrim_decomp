@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x131df90 (unmapped/support/Owner131df90_131df90): source copied, names replaced by placeholders, and the calls set to this function's own targets.
 // Owner131eb50, Item_131eb50, Obj_131eb50, Obj_131eb50::Init_13afaa0, field08, unk00: GUESS(low); partial views, only what the code uses is declared
-// a_p2, a_p3, a_p4, a_p5, a_size, a_sp, Function131eb50, item, obj: GUESS(low) STANDIN; placeholder names
+// a_p2, a_p3, a_p4, a_p5, a_sp, Function131eb50, item, obj: GUESS(low) STANDIN; placeholder names
 // Global3356368, unk: from unmapped/support/Global3356368.h, labelled there
 #pragma once
 
@@ -19,7 +19,6 @@ struct Item_131eb50
 };
 static_assert(offsetof(Item_131eb50, field08) == 0x8, "field08 offset");
 
-// Allocation hook of the image; not defined in this repository yet.
 
 // guess: object made and initialised by the function.
 struct Obj_131eb50

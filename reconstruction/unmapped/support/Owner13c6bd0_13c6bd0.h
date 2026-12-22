@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner13c6bd0, Obj_13c6bd0, Obj_13c6bd0::Init_1437410, Owner13c6bd0::Function13c6bd0: GUESS(low); partial views, only what the code uses is declared
-// a_first, a_p4, a_second, a_size, a_third, obj: GUESS(low) STANDIN; placeholder names
+// a_first, a_p4, a_second, a_third, obj: GUESS(low) STANDIN; placeholder names
 // Global3356368, unk: from unmapped/support/Global3356368.h, labelled there
 #pragma once
 
@@ -11,7 +11,6 @@
 #include <memory>
 #include "Global3356368.h"
 
-// Allocation hook of the image; not defined in this repository yet.
 
 // guess: object made and initialised by the function.
 struct Obj_13c6bd0

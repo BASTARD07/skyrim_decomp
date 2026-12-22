@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; unmapped/support/Global3356368.h for the allocation hook).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the repository unit 0x131deb0 (shape only); names are placeholders for this address.
+// Code origin: adapted from the repository unit 0x131deb0; names are placeholders for this address.
 // 0x131df90 Owner131df90::Function131df90
 // Adapted bodies: the body that gets the memory and initialises it, from repository unit 0x131deb0
 // CI hash: 0x131df90 ?Function131df90@Owner131df90@@SAPEAUObj_131df90@@AEBV?$shared_ptr@X@std@@PEAXPEAPEAUItem_131df90@@_K3@Z
