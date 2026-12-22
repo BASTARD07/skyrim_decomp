@@ -622,13 +622,13 @@ def constant_at(image, rva, want):
 
 
 def field_addend(obj, section, rel):
-    """The addend the candidate object stores in a relocation's field (a member offset into a global), or 0."""
+    """The signed addend the candidate object stores in a relocation's field (a member offset into a global, or a
+    negative index bias), or 0."""
     if rel.kind not in REL32_TAIL and rel.kind != ADDR32NB:
         return 0
     data = obj.section(section).data
-    fmt = '<I' if rel.kind == ADDR32NB else '<i'
     try:
-        return struct.unpack_from(fmt, data, rel.offset)[0]
+        return struct.unpack_from('<i', data, rel.offset)[0]
     except struct.error:
         return 0
 

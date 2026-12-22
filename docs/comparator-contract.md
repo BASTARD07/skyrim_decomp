@@ -629,6 +629,9 @@ a negative index bias into an image-relative table access.
 
 It is used only when it is needed. `compare_signed.select` picks it when the candidate function's
 own code has a negative `ADDR32NB` addend, and the engine refuses a function without one
-(`signed-addend-not-used`). Its reports count those fields in `coverage.signed_addr32nb_fields`,
-and the match gate refuses a report of this engine that counts none. The three older engines and
+(`signed-addend-not-used`). The signed reading applies to relocations in the function's code and its
+funclets' code. Exception-data fields keep the unsigned reading and refuse a negative addend. A
+function whose only negative addend is in a funclet, and an internal function with a negative addend,
+are still refused. The engine's reports count the negative fields in the function's own code, not in
+its funclets, in `coverage.signed_addr32nb_fields`, and the match gate refuses a report of this engine that counts none. The three older engines and
 their source hashes are unchanged, so existing records keep validating as they are.
