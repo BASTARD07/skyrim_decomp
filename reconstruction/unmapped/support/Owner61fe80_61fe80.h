@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner61fe80, Owner61fe80::Function61fe80, Owner61fe80::Callee61f980, ListedObject61fe80, PointerList61fe80, PointerList61fe80::items, PointerList61fe80::unk08, PointerList61fe80::count: GUESS(low) STANDIN; only what the code uses is declared
-// a_item, a_list, i: GUESS(low) STANDIN; placeholder names
+// a_item, a_list, count, i: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

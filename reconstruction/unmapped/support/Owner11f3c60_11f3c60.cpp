@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from bscore/AutoMemContext.h (included by the .cpp), labelled there).
+// Source exposure: mixed (the pinned image listing; the FO4 PDB symbol name AutoMemContext through bscore/AutoMemContext.h (included by the .cpp), labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // 0x11f3c60 Owner11f3c60::Function11f3c60

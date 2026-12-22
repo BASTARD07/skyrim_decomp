@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Ownera9c300, Ownera9c300::Functiona9c300, Ownera9c300::Calleea9d080, HuffCodea9c300, StaticTreeDesca9c300, TreeDesca9c300, g_staticLiterals20bcd80, g_staticDistances20bcda0, g_staticBitLengths20bcdc0: GUESS(low) STANDIN; only what the code uses is declared; the shapes follow a compression-library tree state and are a guess
+// Ownera9c300, Ownera9c300::Functiona9c300, Ownera9c300::Calleea9d080, HuffCodea9c300, StaticTreeDesca9c300, TreeDesca9c300, g_staticLiterals20bcd80, g_staticDistances20bcda0, g_staticBitLengths20bcdc0: GUESS(low) STANDIN; only what the code uses is declared; guess: the shapes follow a compression-library tree state
 // unk00, dynLiteralTree, dynDistanceTree, bitLengthTree, literalDesc, distanceDesc, bitLengthDesc, unkB88, bitBuffer, bitCount, dynTree, maxCode, staticDesc, freq, len: GUESS(low)
 // g_staticLiterals20bcd80, g_staticDistances20bcda0, g_staticBitLengths20bcdc0: not defined in this repository
 #pragma once
@@ -9,7 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// Placeholder code entry of a tree (frequency and code length), the shape used by compression-library trees.
+// guess: placeholder code entry of a tree (frequency and code length), the shape used by compression-library trees.
 struct HuffCodea9c300
 {
     std::uint16_t freq;

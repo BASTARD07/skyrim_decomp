@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Owner833960, Owner833960::Function833960: GUESS(low)
 // CombatController, TargetResult, MagicItem, MagicItem::vtable, MagicItem::VTable::GetDelivery: from skyrim/ai/combat/CombatMagicCaster_833510.h, labelled there
+// Actor, CombatController::handleCount, CombatController::cachedAttacker, CombatController::cachedTarget, CombatController::attackerHandle, CombatController::targetHandle: from skyrim/ai/combat/CombatMagicCaster_833510.h, labelled there
 // a_controller, a_magicItem, actor, delivery, handle: GUESS(low) STANDIN; placeholder names
 #pragma once
 

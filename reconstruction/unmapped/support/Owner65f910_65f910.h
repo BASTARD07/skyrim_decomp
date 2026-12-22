@@ -25,7 +25,7 @@ struct Element65f910
     NiRefObject* object;  // 00
 };
 
-// Placeholder owner: an array of counted references (data pointer, capacity word, element count).
+// Placeholder owner: an array of counted references (data pointer, guess: capacity word, element count).
 class Owner65f910
 {
 public:
@@ -33,6 +33,6 @@ public:
     void Function65f910();  // compared: 0x65f910
 
     Element65f910* data;     // 00
-    std::uint64_t unk08;     // 08
+    std::uint64_t unk08;     // 08 (guess: capacity)
     std::uint32_t size;      // 10
 };
