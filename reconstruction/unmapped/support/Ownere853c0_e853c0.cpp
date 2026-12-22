@@ -24,7 +24,8 @@ Ownere853c0::Ownere853c0()
     , unk60(0)
     , unk68(0)
 {
-    // The members after 68 are set in the order the compared code stores them.
+    // The members after 68 are set in the body in the order the image stores them: the compiler keeps the order of
+    // body assignments, so that order is read as the original's.
     unk90 = 0;
     unk98 = 0;
     unk7C = 0;

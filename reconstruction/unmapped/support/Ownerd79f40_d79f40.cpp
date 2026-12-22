@@ -12,6 +12,8 @@ std::uint64_t Ownerd79f40::Hash(Key_d79f40* a_key)
     const KeyWords_d79f40* words = a_key->unk18;
     std::uint64_t mixed = a_key->unk10 ^ words->word10 ^ words->word18 ^ words->word20 ^ words->word28 ^ words->word30 ^
                           words->word38 ^ words->word40 ^ words->word48 ^ words->word50;
+    // The image reads the key and the nine words a second time for the shifted term, so the chain is written again
+    // here; reusing mixed gives a shorter function.
     return (mixed >> 7) ^ a_key->unk10 ^ words->word10 ^ words->word18 ^ words->word20 ^ words->word28 ^ words->word30 ^
            words->word38 ^ words->word40 ^ words->word48 ^ words->word50;
 }

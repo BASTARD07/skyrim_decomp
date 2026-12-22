@@ -19,6 +19,6 @@ extern const char g_text1b10f90[];
 class Owner1413090
 {
 public:
-    // guess: names the service for a kind code as a path-like text: kind 1 gives the first text, kind 4 the second, kind 0x10 the third, kind 0x13 the fourth, kinds 2, 3, 5 to 0xf, 0x11 and 0x12 give the empty text, and every other kind gives the placeholder text.
+    // guess: names the text for a kind code: kind 1 gives the first text, kind 4 the second, kind 0x10 the third, kind 0x13 the fourth, kinds 2, 3, 5 to 0xf, 0x11 and 0x12 give the text at 1B58020, and every other kind gives the placeholder text.
     static const char* Function1413090(int kind);  // compared: 0x1413090
 };
