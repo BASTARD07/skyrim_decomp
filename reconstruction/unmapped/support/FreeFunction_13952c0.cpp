@@ -9,6 +9,6 @@
 void Function13952c0(TinyLeafObj13952c0* self)
 {
     FunctionTiny12ED610(&self->field_50);
-    // Interlocked exchange records the handoff completion atomically.
+    // Writes the byte through the interlocked exchange helper.
     _InterlockedExchange8(&self->field_78, 1);
 }
