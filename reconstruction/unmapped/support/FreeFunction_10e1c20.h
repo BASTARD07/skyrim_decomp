@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; bsscript/BSTScatterTableBase_9bb380.h, which draws on CommonLibSSE-NG declarations).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Function10e1c20, PoolSource10e1c20, Callee10e3ab0, rangeBegin, rangeEnd, unk00, unk80: GUESS(low) STANDIN; placeholder for the object the function runs on, only what the code uses is declared
 // MemoryManager, MemoryManager::EnsureInit, MemoryManager::Free, g_memoryManager, g_memoryManagerState, MemoryManagerReady: from bsscript/BSTScatterTableBase_9bb380.h, labelled there (included by the .cpp)

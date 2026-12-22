@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; bshavok/hkHeapArray_b96a60.h draws on CommonLibSSE-NG declarations).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0xad8670 Ownerad8670::Fillad8670
 // Adapted bodies: none.

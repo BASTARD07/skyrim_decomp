@@ -1,5 +1,5 @@
 // Source exposure: mixed (the first base comes from the included header, which draws on community source and the pinned image listing; the rest from the pinned image listing).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb3ce30 Filterb3ce30::~Filterb3ce30

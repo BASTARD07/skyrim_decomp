@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the included header gamebryo/nimain/NiPointer.h, which draws on community source, sibling sources and the listing).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0x158f150 Owner158f150::AttachNewData
 // Adapted bodies: none.

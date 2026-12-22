@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; skyrim_shared/magic/Effect_148340.h draws on CommonLibSSE-NG declarations; the twin unit reconstruction/unmapped/support/FreeFunction_5adb30).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x5adb30 (unmapped/support/FreeFunction_5adb30): source copied, the class names and the called function replaced.
 // Adapted bodies: Owner6410a0::Function6410a0, copied from the twin unit reconstruction/unmapped/support/FreeFunction_5adb30 (this project, CC0-1.0).
 // Owner6410a0, Owner6410a0::Function6410a0, Owner6410a0::items, a_count, a_index, element, i: GUESS(low) STANDIN; placeholder names, only what the code uses is declared

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the first base comes from the included header, which draws on community source and the pinned image listing; the rest from the pinned image listing).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Filterb3ce30, Filterb3ce30::Filterb3ce30, Filterb3ce30::unk30, FilterBase10b3ce30, FilterBase18b3ce30, FilterBase20b3ce30, FilterBase28b3ce30: GUESS(low); only what the code uses is declared; the main declaration of hkpCollisionFilter does not fit this function, so a placeholder is used
 // hkReferencedObjectInlineView: from bshavok/hkReferencedObjectInlineView.h, labelled there
