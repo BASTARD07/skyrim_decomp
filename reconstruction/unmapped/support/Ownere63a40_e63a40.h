@@ -34,7 +34,7 @@ struct Pair88e63a40
 class Ownere63a40
 {
 public:
-    // Starts the object with an unset mode, zeroed words and flags, a start value, and a member built from zeros.
+    // Starts the object with an unset mode, the words from 08 to 40 and the word at 48 cleared, a start value, and a member built from zeros; the other fields keep what they hold.
     Ownere63a40();
 
     std::int32_t  mode00;      // 00

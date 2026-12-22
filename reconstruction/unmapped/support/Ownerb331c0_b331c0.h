@@ -6,6 +6,7 @@
 // EntryArrayb331c0: GUESS(low); an empty pointer, count and capacity triple
 // unk08, unk0A, unk10, unk18, items20, items30, data, size, capacity, unk00: GUESS(low) STANDIN; unknown members at their offsets
 // kEmptyCapacity, kUnsizedHeader: GUESS(low); the values the members start with
+// unk0C: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

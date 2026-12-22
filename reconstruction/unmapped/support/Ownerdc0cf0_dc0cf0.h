@@ -46,7 +46,7 @@ class Ownerdc0cf0 : public Primarydc0cf0, public Targetdc0cf0
 {
 public:
     // Builds a request on the stack from the arguments and hands it, the context, this object's second
-    // part (its Targetdc0cf0 base, always passed as this, never null) and the table entry two past the index to the callee.
+    // part (its Targetdc0cf0 base, passed as this) and the table entry two past the index to the callee.
     void Functiondc0cf0(Contextdc0cf0* a_context, std::uint32_t a_value, std::int32_t a_index, std::uint64_t a_arg4, std::uint32_t a_arg5, std::uint32_t a_arg6, std::uint8_t a_arg7);
 };
 static_assert(sizeof(Primarydc0cf0) == 0x20, "Primarydc0cf0 size");

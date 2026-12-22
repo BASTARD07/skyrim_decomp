@@ -6,7 +6,7 @@
 // CI hash: 0xbf84e0 ??0Ownerbf84e0@@QEAA@XZ
 #include "Ownerbf84e0_bf84e0.h"
 
-// Sets the mode word to 1, the flag byte to 1, clears the second word, takes the value that the helper reports for the fourth word, and starts with an empty list.
+// Sets the first word to 1, stores the value that the helper reports in the word at 0C, clears the word at 08, sets the flag byte at 04 to 1, and starts with an empty list.
 Ownerbf84e0::Ownerbf84e0()
 {
     unk00 = 1;

@@ -7,6 +7,7 @@
 // unk38, unk3C, unk40, items48, unk58, unk60, data, size, capacity: GUESS(low) STANDIN; unknown members at their offsets
 // kEmptyCapacity, kDefaultCount, kDefaultRate: GUESS(low); the values the members start with
 // a_first, a_second: GUESS(low) STANDIN; placeholder names
+// unk44: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

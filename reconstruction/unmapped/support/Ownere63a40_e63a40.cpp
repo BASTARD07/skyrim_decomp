@@ -14,7 +14,7 @@ namespace
     constexpr float kStartValue = -4.0f;
 }
 
-// Starts the object with an unset mode, zeroed words and flags, a start value, and a member built from zeros.
+// Starts the object with an unset mode, the words from 08 to 40 and the word at 48 cleared, a start value, and a member built from zeros; the other fields keep what they hold.
 Ownere63a40::Ownere63a40() :
     unk08(0),
     unk10(0),

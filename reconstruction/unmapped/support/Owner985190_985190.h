@@ -4,7 +4,7 @@
 // Owner985190, Owner985190::Function985190, InterfaceState985190, InterfaceState985190::unk00, InterfaceState985190::unk1B0, g_interfaceState985190: GUESS(low) STANDIN; the interface object is only a partial view, only what the code uses is declared
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there (included by the .cpp)
 // MenuHelper_116eaa0: from skyrim/interface/MainMenu_95ab50.h, labelled there (included by the .cpp)
-// a_tag, context: GUESS(low) STANDIN; placeholder names
+// a_tag, context, kAllocationContext: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
