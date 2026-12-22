@@ -1,0 +1,29 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction written from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0xfad00 InstanceCounted<Counted3351410>::live (initializer)
+// CI hash: 0xfad00 ??__E?live@?$InstanceCounted@UCounted3351410@@@@2VInstanceCounter@@A@@YAXXZ
+// 0xfad10 InstanceCounted<Counted3351400>::live (initializer)
+// CI hash: 0xfad10 ??__E?live@?$InstanceCounted@UCounted3351400@@@@2VInstanceCounter@@A@@YAXXZ
+// 0xfad20 InstanceCounted<Counted33513f8>::live (initializer)
+// CI hash: 0xfad20 ??__E?live@?$InstanceCounted@UCounted33513f8@@@@2VInstanceCounter@@A@@YAXXZ
+// 0xfad30 InstanceCounted<Counted33513f0>::live (initializer)
+// CI hash: 0xfad30 ??__E?live@?$InstanceCounted@UCounted33513f0@@@@2VInstanceCounter@@A@@YAXXZ
+// 0xfad40 InstanceCounted<Counted33514b0>::live (initializer)
+// CI hash: 0xfad40 ??__E?live@?$InstanceCounted@UCounted33514b0@@@@2VInstanceCounter@@A@@YAXXZ
+// 0xfad50 InstanceCounted<Counted3351408>::live (initializer)
+// CI hash: 0xfad50 ??__E?live@?$InstanceCounted@UCounted3351408@@@@2VInstanceCounter@@A@@YAXXZ
+// 0xfad60 InstanceCounted<Counted3356648>::live (initializer)
+// CI hash: 0xfad60 ??__E?live@?$InstanceCounted@UCounted3356648@@@@2VInstanceCounter@@A@@YAXXZ
+// Adapted bodies: none.
+// Copies: GUESS(medium); each translation unit that uses a family has its own copy of the initializer, which stores to the same counter.
+#include "InstanceCounted_fad00.h"
+
+// The counters this translation unit uses.
+template InstanceCounter InstanceCounted<Counted3351410>::live;
+template InstanceCounter InstanceCounted<Counted3351400>::live;
+template InstanceCounter InstanceCounted<Counted33513f8>::live;
+template InstanceCounter InstanceCounted<Counted33513f0>::live;
+template InstanceCounter InstanceCounted<Counted33514b0>::live;
+template InstanceCounter InstanceCounted<Counted3351408>::live;
+template InstanceCounter InstanceCounted<Counted3356648>::live;
