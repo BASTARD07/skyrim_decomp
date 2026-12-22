@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x2227c0 Obj2227c0::Obj2227c0
 // CI hash: 0x2227c0 ??0Obj2227c0@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj2227c0.h"
 Obj2227c0::Obj2227c0() :
     unk00(nullptr),

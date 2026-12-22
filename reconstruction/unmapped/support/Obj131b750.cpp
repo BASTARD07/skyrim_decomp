@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x131b750 Obj131b750::Obj131b750
 // CI hash: 0x131b750 ??0Obj131b750@@QEAA@$$QEAV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj131b750.h"
 Obj131b750::Obj131b750(Obj131b750&& a_other) :
     unk00(a_other.unk00),

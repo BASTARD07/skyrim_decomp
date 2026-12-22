@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1f5000 Obj1f5000::Function1f5000
 // CI hash: 0x1f5000 ?Function1f5000@Obj1f5000@@SAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj1f5000.h"
 std::uint8_t* Obj1f5000::Function1f5000()
 {

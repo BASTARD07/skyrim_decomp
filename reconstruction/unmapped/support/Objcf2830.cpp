@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xcf2830 Objcf2830::Functioncf2830
 // CI hash: 0xcf2830 ?Functioncf2830@Objcf2830@@QEBAPEAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objcf2830.h"
 void* Objcf2830::Functioncf2830() const
 {

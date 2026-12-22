@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x114780 Obj114780::Function114780
 // CI hash: 0x114780 ?Function114780@Obj114780@@SAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj114780.h"
 std::uint8_t* Obj114780::Function114780()
 {

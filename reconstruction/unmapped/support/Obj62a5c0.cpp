@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x62a5c0 Obj62a5c0::Function62a5c0
 // CI hash: 0x62a5c0 ?Function62a5c0@Obj62a5c0@@QEBA_NXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj62a5c0.h"
 bool Obj62a5c0::Function62a5c0() const
 {

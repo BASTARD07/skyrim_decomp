@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x136e20 Obj136e20::Function136e20
 // CI hash: 0x136e20 ?Function136e20@Obj136e20@@QEAAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj136e20.h"
 void Obj136e20::Function136e20()
 {

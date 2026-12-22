@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x135c50 Obj135c50::Function135c50
 // CI hash: 0x135c50 ?Function135c50@Obj135c50@@QEAAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj135c50.h"
 std::uint8_t* Obj135c50::Function135c50()
 {

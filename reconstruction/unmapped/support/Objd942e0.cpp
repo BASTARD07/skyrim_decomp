@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xd942e0 Objd942e0::Functiond942e0
 // CI hash: 0xd942e0 ?Functiond942e0@Objd942e0@@SAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objd942e0.h"
 std::uint8_t* Objd942e0::Functiond942e0()
 {

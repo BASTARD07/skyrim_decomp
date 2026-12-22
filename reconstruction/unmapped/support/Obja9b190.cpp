@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xa9b190 Obja9b190::Functiona9b190
 // CI hash: 0xa9b190 ?Functiona9b190@Obja9b190@@SAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obja9b190.h"
 std::uint8_t* Obja9b190::Functiona9b190()
 {

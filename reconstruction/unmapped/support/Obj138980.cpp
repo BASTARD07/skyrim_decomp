@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x138980 Obj138980::Function138980
 // CI hash: 0x138980 ?Function138980@Obj138980@@QEBA_JXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj138980.h"
 std::ptrdiff_t Obj138980::Function138980() const
 {

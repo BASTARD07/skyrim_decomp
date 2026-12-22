@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x143f90 Obj143f90::Function143f90
 // CI hash: 0x143f90 ?Function143f90@Obj143f90@@QEAAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj143f90.h"
 void Obj143f90::Function143f90()
 {

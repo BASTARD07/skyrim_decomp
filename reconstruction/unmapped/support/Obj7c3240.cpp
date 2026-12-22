@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x7c3240 Obj7c3240::Function7c3240
 // CI hash: 0x7c3240 ?Function7c3240@Obj7c3240@@QEBAPEAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj7c3240.h"
 void* Obj7c3240::Function7c3240() const
 {

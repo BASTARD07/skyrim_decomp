@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x91c8d0 Obj91c8d0::Function91c8d0
 // CI hash: 0x91c8d0 ?Function91c8d0@Obj91c8d0@@QEBAPEAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj91c8d0.h"
 void* Obj91c8d0::Function91c8d0() const
 {

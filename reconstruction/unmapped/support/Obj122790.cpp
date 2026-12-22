@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x122790 Obj122790::Function122790
 // CI hash: 0x122790 ?Function122790@Obj122790@@QEAAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj122790.h"
 std::uint8_t* Obj122790::Function122790()
 {

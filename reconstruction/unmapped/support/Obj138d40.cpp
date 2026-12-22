@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x138d40 Obj138d40::Function138d40
 // CI hash: 0x138d40 ?Function138d40@Obj138d40@@QEBA_KXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj138d40.h"
 std::size_t Obj138d40::Function138d40() const
 {

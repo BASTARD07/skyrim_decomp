@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x809500 Obj809500::Function809500
 // CI hash: 0x809500 ?Function809500@Obj809500@@QEBAPEAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj809500.h"
 void* Obj809500::Function809500() const
 {

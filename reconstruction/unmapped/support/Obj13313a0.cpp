@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x13313a0 Obj13313a0::Obj13313a0
 // CI hash: 0x13313a0 ??0Obj13313a0@@QEAA@PEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj13313a0.h"
 Obj13313a0::Obj13313a0(void* a_value) :
     unk00(a_value),

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1410c0 Obj1410c0::Function1410c0
 // CI hash: 0x1410c0 ?Function1410c0@Obj1410c0@@QEBA_KXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj1410c0.h"
 std::size_t Obj1410c0::Function1410c0() const
 {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xebdc50 Objebdc50::Functionebdc50
 // CI hash: 0xebdc50 ?Functionebdc50@Objebdc50@@QEBAPEAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objebdc50.h"
 void* Objebdc50::Functionebdc50() const
 {

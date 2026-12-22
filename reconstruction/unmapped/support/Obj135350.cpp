@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x135350 Obj135350::Function135350
 // CI hash: 0x135350 ?Function135350@Obj135350@@QEBA_KXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj135350.h"
 std::size_t Obj135350::Function135350() const
 {

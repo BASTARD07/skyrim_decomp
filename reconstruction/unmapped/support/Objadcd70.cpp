@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xadcd70 Objadcd70::Functionadcd70
 // CI hash: 0xadcd70 ?Functionadcd70@Objadcd70@@SAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objadcd70.h"
 std::uint8_t* Objadcd70::Functionadcd70()
 {

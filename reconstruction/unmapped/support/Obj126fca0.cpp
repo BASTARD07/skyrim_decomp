@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x126fca0 Obj126fca0::Function126fca0
 // CI hash: 0x126fca0 ?Function126fca0@Obj126fca0@@QEBAPEAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj126fca0.h"
 void* Obj126fca0::Function126fca0() const
 {

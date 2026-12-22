@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xadde80 Objadde80::Functionadde80
 // CI hash: 0xadde80 ?Functionadde80@Objadde80@@SAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objadde80.h"
 std::uint8_t* Objadde80::Functionadde80()
 {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xade260 Objade260::Functionade260
 // CI hash: 0xade260 ?Functionade260@Objade260@@SAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objade260.h"
 std::uint8_t* Objade260::Functionade260()
 {

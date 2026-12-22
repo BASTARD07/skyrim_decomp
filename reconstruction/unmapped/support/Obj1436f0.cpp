@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1436f0 Obj1436f0::Function1436f0
 // CI hash: 0x1436f0 ?Function1436f0@Obj1436f0@@QEBA_NXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj1436f0.h"
 bool Obj1436f0::Function1436f0() const
 {

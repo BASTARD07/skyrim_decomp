@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x123280 Obj123280::Function123280
 // CI hash: 0x123280 ?Function123280@Obj123280@@QEAAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj123280.h"
 std::uint8_t* Obj123280::Function123280()
 {

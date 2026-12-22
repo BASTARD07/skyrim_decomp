@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x135750 Obj135750::Function135750
 // CI hash: 0x135750 ?Function135750@Obj135750@@QEAAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj135750.h"
 void Obj135750::Function135750()
 {

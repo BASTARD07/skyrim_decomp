@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xadf660 Objadf660::Functionadf660
 // CI hash: 0xadf660 ?Functionadf660@Objadf660@@SAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objadf660.h"
 std::uint8_t* Objadf660::Functionadf660()
 {

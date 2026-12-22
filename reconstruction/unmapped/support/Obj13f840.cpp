@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x13f840 Obj13f840::Function13f840
 // CI hash: 0x13f840 ?Function13f840@Obj13f840@@QEAAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj13f840.h"
 void Obj13f840::Function13f840()
 {

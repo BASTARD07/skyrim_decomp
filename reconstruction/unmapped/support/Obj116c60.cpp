@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x116c60 Obj116c60::Function116c60
 // CI hash: 0x116c60 ?Function116c60@Obj116c60@@QEAAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj116c60.h"
 std::uint8_t* Obj116c60::Function116c60()
 {

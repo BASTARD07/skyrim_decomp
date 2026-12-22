@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xed0880 Objed0880::Functioned0880
 // CI hash: 0xed0880 ?Functioned0880@Objed0880@@QEBAPEAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objed0880.h"
 void* Objed0880::Functioned0880() const
 {

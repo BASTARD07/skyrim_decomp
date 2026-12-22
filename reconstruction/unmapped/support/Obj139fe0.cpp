@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x139fe0 Obj139fe0::Function139fe0
 // CI hash: 0x139fe0 ?Function139fe0@Obj139fe0@@QEAAXAEBQEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj139fe0.h"
 // By reference: the value is read through the pointer the caller passes.
 void Obj139fe0::Function139fe0(void* const& a_value)

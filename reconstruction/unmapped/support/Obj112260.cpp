@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x112260 Obj112260::Function112260
 // CI hash: 0x112260 ?Function112260@Obj112260@@SAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj112260.h"
 std::uint8_t* Obj112260::Function112260()
 {

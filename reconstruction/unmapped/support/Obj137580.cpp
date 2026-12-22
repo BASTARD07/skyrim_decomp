@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x137580 Obj137580::Obj137580
 // CI hash: 0x137580 ??0Obj137580@@QEAA@PEAXAEBQEAX1@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj137580.h"
 // By reference: the value is read through the pointer the caller passes.
 Obj137580::Obj137580(void*, void* const& a_first, void* const& a_second) :

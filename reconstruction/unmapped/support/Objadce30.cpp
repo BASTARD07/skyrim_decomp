@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xadce30 Objadce30::Functionadce30
 // CI hash: 0xadce30 ?Functionadce30@Objadce30@@SAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objadce30.h"
 std::uint8_t* Objadce30::Functionadce30()
 {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x133f20 Obj133f20::Function133f20
 // CI hash: 0x133f20 ?Function133f20@Obj133f20@@QEAAPEAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj133f20.h"
 std::uint8_t* Obj133f20::Function133f20()
 {

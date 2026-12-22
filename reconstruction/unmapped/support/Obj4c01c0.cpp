@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x4c01c0 Obj4c01c0::operator!=
 // CI hash: 0x4c01c0 ??9Obj4c01c0@@QEBA_NAEBV0@@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj4c01c0.h"
 bool Obj4c01c0::operator!=(const Obj4c01c0& a_other) const
 {
