@@ -97,6 +97,7 @@ from contrib_publication import MAX_FUNCTIONS  # noqa: E402
 import leakgrep  # noqa: E402
 import lint_reconstruction  # noqa: E402
 import mapping_check  # noqa: E402
+import original_authors  # noqa: E402
 import pr_claims  # noqa: E402
 import pr_autofix  # noqa: E402
 import pr_bot_deploy  # noqa: E402
@@ -7897,6 +7898,28 @@ class Bot:
         claim = drafter_claim.from_body(body)
         return ['--drafter', claim] if claim else []
 
+    def credit_args(self, pr, state, rvas):
+        """`--credits FILE` for tools/record.py when a comment-only PR offers functions someone else wrote.
+
+        The record would otherwise name only the PR's author, who changed no code. Credit must never hold up the
+        record, so a failure here is logged and the record names the PR's author alone.
+        """
+        if not state.get('comment_only_pr'):
+            return []
+        try:
+            files = {int(r): name for name, rs in (state.get('units') or {}).items() for r in rs}
+            found = original_authors.find(lambda argv: self.run(argv, cwd=self.tree).stdout.decode('utf-8', 'replace'),
+                                          'origin/main', {rva: files.get(rva) for rva in rvas})
+            if not found:
+                return []
+            path = self.work / 'credits' / f'pr{pr["number"]}-{pr["headRefOid"][:12]}.json'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({hex(rva): names for rva, names in sorted(found.items())}), encoding='utf-8')
+            return ['--credits', path]
+        except (Stop, OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f'{stamp()} pr {pr["number"]}: original authors not credited: {exc}', file=sys.stderr, flush=True)
+            return []
+
     def land_with_records(self, pr, state, rvas, subject, body, checked_main=None):
         """Squash the PR and write its records in one commit on main; return False if this did not land.
 
@@ -7940,6 +7963,7 @@ class Bot:
             return False if prepared else fallback()
 
         task_id = f'pr-bot-{number}-{head[:8]}'
+        credits = None
         for _ in range(3):
             git('fetch', '--quiet', 'origin', 'main')
             main = git('rev-parse', 'origin/main').stdout.decode().strip()
@@ -7960,10 +7984,12 @@ class Bot:
             if todo:
                 # The clean above removed the untracked unit symbol maps the records need.
                 self.rebind_unit_maps(number, head, todo)
+                if credits is None:  # once: a lost race does not change who wrote them
+                    credits = self.credit_args(pr, state, rvas)
                 argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review,
                         '--model', reviewer_model_id(state.get('reviewer')), '--task-id', task_id,
                         '--author', pr['author']['login'], '--records', records, '--root', tree,
-                        *self.drafter_args(number)]
+                        *self.drafter_args(number), *credits]
                 for r in todo:
                     argv += ['--rva', hex(r)]
                 done = self.run(argv, cwd=tree, timeout=1800, check=False)
@@ -8035,7 +8061,8 @@ class Bot:
         argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review, '--push',
                 '--model', reviewer_model_id(state.get('reviewer')),
                 '--task-id', task_id, '--author', pr['author']['login'],
-                '--records', state.get('records'), *self.drafter_args(pr['number'])]
+                '--records', state.get('records'), *self.drafter_args(pr['number']),
+                *self.credit_args(pr, state, rvas)]
         for r in rvas:
             argv += ['--rva', hex(r)]
         done = self.run(argv, cwd=self.tree, timeout=1800, check=False)

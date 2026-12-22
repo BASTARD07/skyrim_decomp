@@ -183,7 +183,8 @@ look there first. If nothing happens, the author of the functions offers them ag
 2. It needs no self-review. The `hash` job still compiles the units, because their functions have no record, and the bot
    compares, reviews and records them as usual.
 
-The records credit the author of that PR, so do not do this for someone else's functions without asking them.
+The records credit the author of that PR and whoever wrote the functions (`tools/original_authors.py`). Ask the
+contributor before you offer their functions.
 
 The service logs to `.local/pr-bot/service.log`. The `status` command reports
 whether the service is loaded and running, the most recently recorded sticky
