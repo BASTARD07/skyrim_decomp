@@ -8,8 +8,10 @@
 // Clears two fields, stores the pointer and tag.
 void Functionb27b70(TinyLeafObjb27b70* self, void* value, std::uint16_t tag)
 {
-    self->field_58 = nullptr;
-    self->field_60 = nullptr;
+    void** field_58 = &self->field_58;
+    void** field_60 = &self->field_60;
+    *field_58 = nullptr;
+    *field_60 = nullptr;
     self->field_68 = value;
     self->field_70 = tag;
 }

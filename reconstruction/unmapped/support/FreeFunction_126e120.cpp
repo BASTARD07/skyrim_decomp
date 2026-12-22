@@ -5,7 +5,7 @@
 // 0x126e120 Function126e120
 #include "FreeFunction_126e120.h"
 
-// Calls the cleanup helper when the flag is set through an inlined noexcept helper.
+// Calls the guessed helper when the flag is set through an inlined noexcept helper.
 // noexcept: the target's exception data has a terminate state covering this call.
 static __forceinline void CallHelper126e120(TinyLeafObj126e120* self) noexcept
 {

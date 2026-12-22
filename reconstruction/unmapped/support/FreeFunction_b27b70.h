@@ -11,10 +11,10 @@
 struct TinyLeafObjb27b70
 {
     std::uint8_t unk_00[0x58];
-    void* volatile field_58;  // volatile: the pinned listing keeps the stores in this order.
-    void* volatile field_60;  // volatile: the pinned listing keeps the stores in this order.
-    void* volatile field_68;  // volatile: the pinned listing keeps the stores in this order.
-    volatile std::uint16_t field_70;  // volatile: the pinned listing keeps the stores in this order.
+    void* field_58;
+    void* field_60;
+    void* field_68;
+    std::uint16_t field_70;
     std::uint8_t unk_72[6];
 };
 static_assert(sizeof(TinyLeafObjb27b70) == 0x78, "TinyLeafObjb27b70 size");

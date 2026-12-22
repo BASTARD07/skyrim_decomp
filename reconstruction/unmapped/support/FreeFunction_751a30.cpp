@@ -5,7 +5,7 @@
 // 0x751a30 Function751a30
 #include "FreeFunction_751a30.h"
 
-// Forwards to the handler when the field is nonzero.
+// Forwards to the guessed helper when the field is nonzero.
 void Function751a30(TinyLeafObj751a30* self)
 {
     if (self->field_B04 != 0)

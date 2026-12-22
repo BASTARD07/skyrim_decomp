@@ -5,7 +5,7 @@
 // 0x12d1470 Function12d1470
 #include "FreeFunction_12d1470.h"
 
-// Allocates a block through the global allocator and stores a global address in it.
+// Calls the guessed function pointer for sixteen bytes and stores a guessed global address in the block.
 void* Function12d1470()
 {
     void** p = reinterpret_cast<void**>(g_TinyAlloc3356368(0x10));
