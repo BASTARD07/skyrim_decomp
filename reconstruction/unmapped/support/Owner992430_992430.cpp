@@ -26,8 +26,8 @@ bool Owner992430::Function992430(std::int32_t a_code)
     case 0x60:
     case 0x61:
     case 0x62:
-    case 99:
-    case 100:
+    case 0x63:
+    case 0x64:
     case 0x66:
     case 0x6d:
     case 0x74:

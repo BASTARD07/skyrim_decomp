@@ -10,7 +10,8 @@
 
 struct Region_11a5ce0;
 
-// guess: the header of a block of memory; only the members the function writes are declared.
+// guess: the header of a block of memory; the members the function writes are declared, with the untouched gaps that
+// place them at their offsets.
 struct UnitRun_11a5ce0
 {
     std::uint64_t    unk00[2];  // 00 (untouched gap)

@@ -7,11 +7,11 @@
 
 #include <cstdint>
 
-extern const char Text_20bc9f4;
-extern const char Text_20bc9f0;
-extern const char Text_20bc9e8;
-extern const char Text_20bc9e4;
-extern const char Text_20bc9e0;
+extern const char Text_20bc9f4[];
+extern const char Text_20bc9f0[];
+extern const char Text_20bc9e8[];
+extern const char Text_20bc9e4[];
+extern const char Text_20bc9e0[];
 
 // guess: two 32-bit counters.
 struct Pair_9b2a80

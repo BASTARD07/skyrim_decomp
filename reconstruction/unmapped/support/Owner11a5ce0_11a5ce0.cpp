@@ -18,8 +18,8 @@ void Owner11a5ce0::Insert(Region_11a5ce0* a_region)
     std::uint64_t last = units - 1;
     a_region->freeBits[last >> 5] &= ~(1u << (last & 31));
     UnitRun_11a5ce0* chunk = a_region->unk38;
-    // The count is also kept in tags at the end of the block, whose place depends on the block's size, so no struct
-    // declares them and they are reached through the block's bytes.
+    // RULE-EXCEPTION: R4, the count is also kept in tags at the end of the block, whose place depends on the block's
+    // size, so no struct declares them and they are reached through the block's bytes.
     std::uint8_t* bytes = reinterpret_cast<std::uint8_t*>(chunk);
     std::uint64_t end = units << shift;
     if (units < kSmallLimit) {

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner4a33a0, Owner4a33a0::Owner4a33a0, Owner4a33a0::~Owner4a33a0, Owner4a33a0::kind, Owner4a33a0::unk0C, Owner4a33a0::value: GUESS(low); placeholder owner class with a virtual destructor standing for its unknown table, and members at their offsets; only what the code uses is declared
-// Owner4a33a0::Value4a33a0, Owner4a33a0::Value4a33a0::byteValue, Owner4a33a0::Value4a33a0::wordValue, Owner4a33a0::Value4a33a0::qwordValue: GUESS(low); the member at 10 is read and written at three widths
+// Owner4a33a0::Value4a33a0, Owner4a33a0::Value4a33a0::byteValue, Owner4a33a0::Value4a33a0::wordValue, Owner4a33a0::Value4a33a0::qwordValue: GUESS(low); the member at 10 is written at three widths
 // Packed4a33a0, Packed4a33a0::kind, Packed4a33a0::value, Packed4a33a0::extra: GUESS(low) STANDIN; the source record the compared constructor copies from; only what the code uses is declared
 // source, sourceKind: GUESS(low) STANDIN; placeholder names
 #pragma once
