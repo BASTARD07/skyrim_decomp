@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbReferencePoseGenerator_b05250.h"
 
+// Builds the object from its arguments.
 hkbReferencePoseGenerator::hkbReferencePoseGenerator(void* a_arg1) :
     unk48(a_arg1)
 {

@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbMoveCharacterModifier_b146d0.h"
 
+// Sets a new object to its starting values.
 hkbMoveCharacterModifier::hkbMoveCharacterModifier() :
     unk50(0.0f, 0.0f, 0.0f, 0.0f),
     unk60(0)

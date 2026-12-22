@@ -24,7 +24,7 @@ public:
 class hkMoppBvTreeShapeBase
 {
 public:
-    hkMoppBvTreeShapeBase(std::uint32_t a_arg1, void* a_arg2, void* a_arg3);  // callee at 0xb41130
+    hkMoppBvTreeShapeBase(std::uint32_t a_arg1, void* a_arg2);  // callee at 0xb41130
     virtual ~hkMoppBvTreeShapeBase();
 
     std::uint8_t unk08[0x48];  // 08
@@ -33,7 +33,7 @@ public:
 class hkpMoppBvTreeShape : public hkMoppBvTreeShapeBase
 {
 public:
-    hkpMoppBvTreeShape(hkReferencedObject* a_arg1, void* a_arg2, void* a_arg3);
+    hkpMoppBvTreeShape(hkReferencedObject* a_arg1, void* a_arg2);
     ~hkpMoppBvTreeShape() override;
 
     hkpSingleShapeContainer childShape;  // 50

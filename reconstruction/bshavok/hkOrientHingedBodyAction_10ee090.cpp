@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkOrientHingedBodyAction_10ee090.h"
 
+// Builds the object from its arguments.
 hkOrientHingedBodyAction::hkOrientHingedBodyAction(void* a_arg1, const hkVector4& a_arg2, const hkVector4& a_arg3, float a_arg4, float a_arg5, void* a_arg6) :
     hkpUnaryAction(a_arg1, a_arg6)
 {

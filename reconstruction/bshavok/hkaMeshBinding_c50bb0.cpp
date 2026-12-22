@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkaMeshBinding_c50bb0.h"
 
+// Sets a new object to its starting values.
 hkaMeshBinding::hkaMeshBinding()
 {
 }

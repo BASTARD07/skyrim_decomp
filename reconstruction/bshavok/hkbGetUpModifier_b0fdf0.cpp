@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbGetUpModifier_b0fdf0.h"
 
+// Copies another object; members that are not copied get their starting values.
 hkbGetUpModifier::hkbGetUpModifier(const hkbGetUpModifier& a_rhs) :
     hkbModifier(a_rhs),
     unk70(0),

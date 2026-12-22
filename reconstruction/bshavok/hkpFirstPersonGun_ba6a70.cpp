@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpFirstPersonGun_ba6a70.h"
 
+// Sets a new object to its starting values.
 hkpFirstPersonGun::hkpFirstPersonGun() :
     unk10(false),
     unk18(""),

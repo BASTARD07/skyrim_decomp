@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkPooledAllocator_c76b00.h"
 
+// Sets a new object to its starting values.
 hkPooledAllocator::hkPooledAllocator() :
     unk14(0),
     unk18(0),

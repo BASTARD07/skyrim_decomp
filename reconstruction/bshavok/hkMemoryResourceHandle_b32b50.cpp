@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkMemoryResourceHandle_b32b50.h"
 
+// Sets a new object to its starting values.
 hkMemoryResourceHandle::hkMemoryResourceHandle()
 {
 }

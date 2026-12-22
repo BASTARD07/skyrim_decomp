@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbGetUpModifier_b0fd50.h"
 
+// Sets a new object to its starting values.
 hkbGetUpModifier::hkbGetUpModifier() :
     unk50(0.0f, 0.0f, 0.0f, 0.0f),
     unk60(1.0f),

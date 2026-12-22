@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSRagdollContactListenerModifier_bb1d00.h"
 
+// Sets a new object to its starting values.
 BSRagdollContactListenerModifier::BSRagdollContactListenerModifier() :
     unk58(-1),
     unk60(nullptr),

@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpAngularDashpotAction_ba2750.h"
 
+// Builds the object from its arguments.
 hkpAngularDashpotAction::hkpAngularDashpotAction(void* a_arg1, void* a_arg2, void* a_arg3) :
     hkpBinaryAction(a_arg1, a_arg2, a_arg3),
     unk50(0.1f),

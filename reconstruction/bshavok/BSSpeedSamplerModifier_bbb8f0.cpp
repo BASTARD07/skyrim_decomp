@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSSpeedSamplerModifier_bbb8f0.h"
 
+// Sets a new object to its starting values.
 BSSpeedSamplerModifier::BSSpeedSamplerModifier() :
     unk50(-1),
     unk54(0),

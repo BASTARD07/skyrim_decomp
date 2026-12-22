@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbCharacterSetup_affcf0.h"
 
+// Sets a new object to its starting values.
 hkbCharacterSetup::hkbCharacterSetup()
 {
 }

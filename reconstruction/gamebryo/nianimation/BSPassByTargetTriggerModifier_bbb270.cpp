@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSPassByTargetTriggerModifier_bbb270.h"
 
+// Sets a new object to its starting values.
 BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier() :
     unk50(0.0f, 0.0f, 0.0f, 0.0f),
     unk60(0),

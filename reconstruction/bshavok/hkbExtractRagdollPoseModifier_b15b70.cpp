@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbExtractRagdollPoseModifier_b15b70.h"
 
+// Sets a new object to its starting values.
 hkbExtractRagdollPoseModifier::hkbExtractRagdollPoseModifier() :
     unk50(-1),
     unk52(-1),

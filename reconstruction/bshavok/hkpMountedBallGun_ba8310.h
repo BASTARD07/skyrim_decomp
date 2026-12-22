@@ -16,7 +16,7 @@ extern const hkVector4 g_vector19fb3b0;
 class hkpBallGun
 {
 public:
-    hkpBallGun(void* a_arg1, void* a_arg2, float a_arg3);  // callee at 0xba6f80
+    hkpBallGun(std::uint32_t a_arg1);  // callee at 0xba6f80
     virtual ~hkpBallGun();
 
     std::uint8_t unk08[0x8];  // 08
@@ -25,7 +25,7 @@ public:
 class hkpMountedBallGun : public hkpBallGun
 {
 public:
-    hkpMountedBallGun(void* a_arg1, void* a_arg2, float a_arg3);
+    hkpMountedBallGun(std::uint32_t a_arg1);
     ~hkpMountedBallGun() override;
 
     std::uint8_t unk10;  // 10

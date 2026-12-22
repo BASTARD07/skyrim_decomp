@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSLimbIKModifier_bb9aa0.h"
 
+// Copies another object; members that are not copied get their starting values.
 BSLimbIKModifier::BSLimbIKModifier(const BSLimbIKModifier& a_rhs) :
     hkbModifier(a_rhs),
     unk50(a_rhs.unk50),

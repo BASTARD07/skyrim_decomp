@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbFootIkModifier_adfed0.h"
 
+// Runs on an object that was loaded in place; only what loading leaves open is set.
 hkbFootIkModifier::hkbFootIkModifier(hkFinishLoadedObjectFlag a_flag) :
     hkbNode(a_flag)
 {

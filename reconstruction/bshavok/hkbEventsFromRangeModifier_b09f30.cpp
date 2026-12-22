@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbEventsFromRangeModifier_b09f30.h"
 
+// Sets a new object to its starting values.
 hkbEventsFromRangeModifier::hkbEventsFromRangeModifier() :
     unk50(nullptr)
 {

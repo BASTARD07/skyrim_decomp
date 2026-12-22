@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbGetWorldFromModelModifier_b106b0.h"
 
+// Sets a new object to its starting values.
 hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier()
 {
     unk50 = g_vector19ba670;

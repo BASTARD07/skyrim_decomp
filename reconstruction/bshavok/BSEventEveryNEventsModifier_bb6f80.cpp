@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSEventEveryNEventsModifier_bb6f80.h"
 
+// Sets a new object to its starting values.
 BSEventEveryNEventsModifier::BSEventEveryNEventsModifier() :
     unk50(-1),
     unk58(nullptr),

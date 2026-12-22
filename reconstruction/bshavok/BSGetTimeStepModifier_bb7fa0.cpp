@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSGetTimeStepModifier_bb7fa0.h"
 
+// Sets a new object to its starting values.
 BSGetTimeStepModifier::BSGetTimeStepModifier() :
     unk50(0)
 {

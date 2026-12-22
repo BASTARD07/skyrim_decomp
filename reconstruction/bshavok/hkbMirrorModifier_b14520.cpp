@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbMirrorModifier_b14520.h"
 
+// Sets a new object to its starting values.
 hkbMirrorModifier::hkbMirrorModifier() :
     unk50(0)
 {

@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbFootIkDriver_ad21f0.h"
 
+// Sets a new object to its starting values.
 hkbFootIkDriver::hkbFootIkDriver() :
     unk20(g_vector19ba670),
     unk30(g_vector19ba810),

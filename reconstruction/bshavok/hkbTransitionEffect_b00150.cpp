@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbTransitionEffect_b00150.h"
 
+// Sets a new object to its starting values.
 hkbTransitionEffect::hkbTransitionEffect() :
     unk48(0),
     unk49(0),

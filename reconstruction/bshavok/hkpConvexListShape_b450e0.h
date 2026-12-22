@@ -13,11 +13,10 @@
 class hkpShape : public hkReferencedObject
 {
 public:
-    hkpShape()
-    {
-        unk10 = nullptr;
-        unk18 = 0x17;
-    }
+    hkpShape(std::uint32_t a_type) :
+        unk10(nullptr),
+        unk18(a_type)
+    {}
     ~hkpShape() override;
 
     void*         unk10;  // 10
@@ -27,7 +26,8 @@ public:
 class hkpSphereRepShape : public hkpShape
 {
 public:
-    hkpSphereRepShape()
+    hkpSphereRepShape(std::uint32_t a_type) :
+        hkpShape(a_type)
     {}
     ~hkpSphereRepShape() override;
 };
@@ -35,10 +35,10 @@ public:
 class hkpConvexShape : public hkpSphereRepShape
 {
 public:
-    hkpConvexShape()
-    {
-        unk20 = 0.0f;
-    }
+    hkpConvexShape(std::uint32_t a_type, float a_radius) :
+        hkpSphereRepShape(a_type),
+        unk20(a_radius)
+    {}
     ~hkpConvexShape() override;
 
     float unk20;  // 20
@@ -53,10 +53,10 @@ public:
 class hkpConvexListShape : public hkpConvexShape, public hkpShapeContainer
 {
 public:
-    hkpConvexListShape(void* a_arg1, void* a_arg2, float a_arg3);
+    hkpConvexListShape(void* a_arg1, std::int32_t a_arg2);
     ~hkpConvexListShape() override;
 
-    void Functionb45aa0(void* a_arg1, void* a_arg2, float a_arg3);
+    void Functionb45aa0(void* a_arg1, std::int32_t a_arg2);
 
     void Functionb45210(bool a_arg1);
 

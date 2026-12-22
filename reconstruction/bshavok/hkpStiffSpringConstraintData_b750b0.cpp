@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpStiffSpringConstraintData_b750b0.h"
 
+// Sets a new object to its starting values.
 hkpStiffSpringConstraintData::hkpStiffSpringConstraintData()
 {
     unk10 = nullptr;

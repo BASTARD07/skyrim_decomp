@@ -8,11 +8,11 @@
 #include <cstddef>
 #include <cstdint>
 
-// The base; its own layout is not spelled out.
+// The base; only what this constructor needs is declared.
 class hkbModifierWrapper
 {
 public:
-    hkbModifierWrapper(const hkbModifierWrapper& a_rhs, void* a_arg2, void* a_arg3);
+    hkbModifierWrapper(const hkbModifierWrapper& a_rhs);  // callee at 0xb07380
     virtual ~hkbModifierWrapper();
 
     std::uint8_t unk08[0x50];  // 08
@@ -21,7 +21,7 @@ public:
 class hkbDelayedModifier : public hkbModifierWrapper
 {
 public:
-    hkbDelayedModifier(const hkbDelayedModifier& a_rhs, void* a_arg2, void* a_arg3);
+    hkbDelayedModifier(const hkbDelayedModifier& a_rhs);
     ~hkbDelayedModifier() override;
 
     std::uint32_t unk58;  // 58

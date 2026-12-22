@@ -17,7 +17,7 @@
 struct hkVector4
 {
     hkVector4() {}
-    // _mm_setr_ps gives the compared code its single constant load.
+    // Fills the four lanes at once.
     hkVector4(float a_x, float a_y, float a_z, float a_w) : quad(_mm_setr_ps(a_x, a_y, a_z, a_w)) {}
     hkVector4(const hkVector4& a_rhs) : quad(a_rhs.quad) {}
     hkVector4& operator=(const hkVector4& a_rhs)

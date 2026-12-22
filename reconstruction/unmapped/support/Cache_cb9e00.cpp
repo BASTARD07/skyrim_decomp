@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "Cache_cb9e00.h"
 
+// Sets a new object to its starting values.
 hkPlatformObjectWriter::Cache::Cache() :
     unk18(0),
     unk1C(-1),

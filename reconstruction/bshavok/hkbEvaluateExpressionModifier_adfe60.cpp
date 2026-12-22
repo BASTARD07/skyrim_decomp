@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbEvaluateExpressionModifier_adfe60.h"
 
+// Runs on an object that was loaded in place; only what loading leaves open is set.
 hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier(hkFinishLoadedObjectFlag a_flag) :
     hkbNode(a_flag)
 {

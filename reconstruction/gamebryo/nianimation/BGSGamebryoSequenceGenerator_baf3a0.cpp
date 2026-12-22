@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BGSGamebryoSequenceGenerator_baf3a0.h"
 
+// Runs on an object that was loaded in place; only what loading leaves open is set.
 BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator(hkFinishLoadedObjectFlag a_flag) :
     hkbNode(a_flag),
     unk68(-FLT_MAX),

@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSDecomposeVectorModifier_bb6470.h"
 
+// Copies another object; members that are not copied get their starting values.
 BSDecomposeVectorModifier::BSDecomposeVectorModifier(const BSDecomposeVectorModifier& a_rhs) :
     hkbModifier(a_rhs)
 {

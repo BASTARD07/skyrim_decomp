@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkDefaultError_ab7f60.h"
 
+// Builds the object from its arguments.
 hkDefaultError::hkDefaultError(void* a_arg1, void* a_arg2) :
     unk10(nullptr),
     unk18(0),

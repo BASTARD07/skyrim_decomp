@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSComputeAddBoneAnimModifier_bb6200.h"
 
+// Copies another object; members that are not copied get their starting values.
 BSComputeAddBoneAnimModifier::BSComputeAddBoneAnimModifier(const BSComputeAddBoneAnimModifier& a_rhs) :
     hkbModifier(a_rhs),
     unk50(a_rhs.unk50),

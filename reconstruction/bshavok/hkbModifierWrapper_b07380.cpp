@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbModifierWrapper_b07380.h"
 
+// Copies another object; members that are not copied get their starting values.
 hkbModifierWrapper::hkbModifierWrapper(const hkbModifierWrapper& a_rhs) :
     hkbModifier(a_rhs),
     unk50(a_rhs.unk50)

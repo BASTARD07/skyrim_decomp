@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbReferencePoseGenerator_b051e0.h"
 
+// Sets a new object to its starting values.
 hkbReferencePoseGenerator::hkbReferencePoseGenerator() :
     unk48(nullptr)
 {

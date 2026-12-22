@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSTimerModifier_bbbbd0.h"
 
+// Sets a new object to its starting values.
 BSTimerModifier::BSTimerModifier() :
     unk50(0),
     unk58(-1),

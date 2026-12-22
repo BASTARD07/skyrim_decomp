@@ -7,8 +7,9 @@
 // Adapted bodies: none.
 #include "hkpConvexVerticesShape_c3a9a0.h"
 
+// Builds the object from its arguments.
 hkpConvexVerticesShape::hkpConvexVerticesShape(float a_arg1) :
-    hkpConvexShape(a_arg1),
+    hkpConvexShape(6, a_arg1),
     unk68(nullptr),
     unk70(nullptr),
     unk88(nullptr)

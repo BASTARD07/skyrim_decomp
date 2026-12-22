@@ -7,8 +7,9 @@
 // Adapted bodies: none.
 #include "BSLimbIKModifier_bb8750.h"
 
+// Sets a new object to its starting values.
 BSLimbIKModifier::BSLimbIKModifier() :
-    unk50(9e+01f),
+    unk50(90.0f),
     unk54(0),
     unk58(-1),
     unk5A(-1),

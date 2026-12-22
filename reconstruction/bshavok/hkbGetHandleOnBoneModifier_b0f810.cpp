@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbGetHandleOnBoneModifier_b0f810.h"
 
+// Sets a new object to its starting values.
 hkbGetHandleOnBoneModifier::hkbGetHandleOnBoneModifier() :
     unk50(nullptr),
     unk60(-1),

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbGetUpModifier: EXE_RTTI
-// unk50, unk60, unk68, unk6A, unk6C, unk70, unk74, unk78: GUESS(low); offsets and sizes are from the listing
+// unk50, unk60, unk64, unk68, unk6A, unk6C, unk70, unk74, unk78: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -17,7 +17,8 @@ public:
     ~hkbGetUpModifier() override;
 
     hkVector4     unk50;  // 50
-    std::uint64_t unk60;  // 60
+    float         unk60;  // 60
+    std::uint32_t unk64;  // 64
     std::int16_t  unk68;  // 68
     std::int16_t  unk6A;  // 6A
     std::int16_t  unk6C;  // 6C

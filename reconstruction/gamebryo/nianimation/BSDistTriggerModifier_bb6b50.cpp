@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSDistTriggerModifier_bb6b50.h"
 
+// Sets a new object to its starting values.
 BSDistTriggerModifier::BSDistTriggerModifier() :
     unk50(0.0f, 0.0f, 0.0f, 0.0f),
     unk68(-1)

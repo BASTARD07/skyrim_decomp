@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbBlendingTransitionEffect_b1b6b0.h"
 
+// Builds the object from its arguments.
 hkbBlendingTransitionEffect::hkbBlendingTransitionEffect(float a_arg1, std::uint16_t a_arg2, std::uint32_t a_arg3) :
     unk50(a_arg1),
     unk54(0),

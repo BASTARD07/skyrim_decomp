@@ -7,11 +7,12 @@
 // Adapted bodies: none.
 #include "hkpPositionConstraintMotor_b79eb0.h"
 
+// Sets a new object to its starting values.
 hkpPositionConstraintMotor::hkpPositionConstraintMotor()
 {
     m_type = hkEnum8(1);
-    minForce = -1e+06f;
-    maxForce = 1e+06f;
+    minForce = -1000000.0f;
+    maxForce = 1000000.0f;
     tau = 0.8f;
     damping = 1.0f;
     constantRecoveryVelocity = 1.0f;

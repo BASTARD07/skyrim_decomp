@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbBehaviorReferenceGenerator_ae7040.h"
 
+// Sets a new object to its starting values.
 hkbBehaviorReferenceGenerator::hkbBehaviorReferenceGenerator()
 {
 }

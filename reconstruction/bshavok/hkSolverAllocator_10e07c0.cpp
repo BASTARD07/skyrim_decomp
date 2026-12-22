@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkSolverAllocator_10e07c0.h"
 
+// Sets a new object to its starting values.
 hkSolverAllocator::hkSolverAllocator() :
     unk08(nullptr),
     unk10(nullptr),

@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpDisableEntityCollisionFilter_ba5aa0.h"
 
+// Sets a new object to its starting values.
 hkpDisableEntityCollisionFilter::hkpDisableEntityCollisionFilter()
 {
 }

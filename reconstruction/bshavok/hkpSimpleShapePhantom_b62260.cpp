@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpSimpleShapePhantom_b62260.h"
 
+// Builds the object from its arguments.
 hkpSimpleShapePhantom::hkpSimpleShapePhantom(void* a_arg1, void* a_arg2, std::uint32_t a_arg3) :
     hkpShapePhantom(a_arg1, a_arg2),
     orderDirty(false)

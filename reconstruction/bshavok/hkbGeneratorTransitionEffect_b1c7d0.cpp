@@ -3,12 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb1c7d0 hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect
-// CI hash: 0xb1c7d0 ??0hkbGeneratorTransitionEffect@@QEAA@AEBV0@PEAX1@Z
+// CI hash: 0xb1c7d0 ??0hkbGeneratorTransitionEffect@@QEAA@AEBV0@@Z
 // Adapted bodies: none.
 #include "hkbGeneratorTransitionEffect_b1c7d0.h"
 
-hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect(const hkbGeneratorTransitionEffect& a_rhs, void* a_arg2, void* a_arg3) :
-    hkbTransitionEffect(a_rhs, a_arg2, a_arg3),
+// Copies another object; members that are not copied get their starting values.
+hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect(const hkbGeneratorTransitionEffect& a_rhs) :
+    hkbTransitionEffect(a_rhs),
     unk50(a_rhs.unk50),
     unk58(a_rhs.unk58),
     unk5C(a_rhs.unk5C),

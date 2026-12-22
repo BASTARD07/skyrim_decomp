@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbDampingModifier_b07090.h"
 
+// Copies another object; members that are not copied get their starting values.
 hkbDampingModifier::hkbDampingModifier(const hkbDampingModifier& a_rhs) :
     hkbModifier(a_rhs)
 {

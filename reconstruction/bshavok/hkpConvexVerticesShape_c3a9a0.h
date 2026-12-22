@@ -13,9 +13,9 @@
 class hkpShape : public hkReferencedObject
 {
 public:
-    hkpShape() :
+    hkpShape(std::uint32_t a_type) :
         unk10(nullptr),
-        unk18(6)
+        unk18(a_type)
     {}
     ~hkpShape() override;
 
@@ -26,7 +26,8 @@ public:
 class hkpSphereRepShape : public hkpShape
 {
 public:
-    hkpSphereRepShape()
+    hkpSphereRepShape(std::uint32_t a_type) :
+        hkpShape(a_type)
     {}
     ~hkpSphereRepShape() override;
 };
@@ -34,8 +35,9 @@ public:
 class hkpConvexShape : public hkpSphereRepShape
 {
 public:
-    hkpConvexShape(float a_arg1) :
-        unk20(a_arg1)
+    hkpConvexShape(std::uint32_t a_type, float a_radius) :
+        hkpSphereRepShape(a_type),
+        unk20(a_radius)
     {}
     ~hkpConvexShape() override;
 

@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbManualSelectorGenerator_b03240.h"
 
+// Sets a new object to its starting values.
 hkbManualSelectorGenerator::hkbManualSelectorGenerator() :
     unk58(0)
 {

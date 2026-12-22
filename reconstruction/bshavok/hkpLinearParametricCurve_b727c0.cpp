@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpLinearParametricCurve_b727c0.h"
 
+// Sets a new object to its starting values.
 hkpLinearParametricCurve::hkpLinearParametricCurve() :
     unk10(0.01f),
     unk14(0)

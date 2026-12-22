@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpTransformShape_b46670.h"
 
+// Builds the object from its arguments.
 hkpTransformShape::hkpTransformShape(hkReferencedObject* a_arg1, void* a_arg2) :
     unk10(nullptr),
     unk18(0xF),

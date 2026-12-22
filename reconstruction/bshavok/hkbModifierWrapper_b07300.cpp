@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbModifierWrapper_b07300.h"
 
+// Sets a new object to its starting values.
 hkbModifierWrapper::hkbModifierWrapper()
 {
 }

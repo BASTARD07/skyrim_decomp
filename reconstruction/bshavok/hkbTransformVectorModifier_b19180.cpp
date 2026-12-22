@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbTransformVectorModifier_b19180.h"
 
+// Sets a new object to its starting values.
 hkbTransformVectorModifier::hkbTransformVectorModifier()
 {
     unk50 = g_vector19ba810;

@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbComputeRotationFromAxisAngleModifier_b06ba0.h"
 
+// Sets a new object to its starting values.
 hkbComputeRotationFromAxisAngleModifier::hkbComputeRotationFromAxisAngleModifier() :
     unk50(g_vector19ba810),
     unk60(1.0f, 0.0f, 0.0f, 0.0f)

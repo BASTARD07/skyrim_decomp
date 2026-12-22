@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSDecomposeVectorModifier_bb6310.h"
 
+// Sets a new object to its starting values.
 BSDecomposeVectorModifier::BSDecomposeVectorModifier() :
     unk50(0.0f, 0.0f, 0.0f, 0.0f),
     unk60(0),

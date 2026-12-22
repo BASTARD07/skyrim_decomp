@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "bhkGroupConstraint_10b7090.h"
 
+// Sets a new object to its starting values.
 bhkGroupConstraint::bhkGroupConstraint() :
     unk20(0)
 {

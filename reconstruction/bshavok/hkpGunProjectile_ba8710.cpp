@@ -8,6 +8,7 @@
 // Adapted bodies: none.
 #include "hkpGunProjectile_ba8710.h"
 
+// Builds the object from its arguments.
 hkpGunProjectile::hkpGunProjectile(void* a_arg1, hkReferencedObject* a_arg2) :
     unk18(false),
     unk20(a_arg2),

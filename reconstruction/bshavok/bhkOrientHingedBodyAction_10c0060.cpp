@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "bhkOrientHingedBodyAction_10c0060.h"
 
+// Sets a new object to its starting values.
 bhkOrientHingedBodyAction::bhkOrientHingedBodyAction()
 {
 }

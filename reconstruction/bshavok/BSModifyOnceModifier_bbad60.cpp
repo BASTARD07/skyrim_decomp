@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSModifyOnceModifier_bbad60.h"
 
+// Sets a new object to its starting values.
 BSModifyOnceModifier::BSModifyOnceModifier() :
     unk50(nullptr),
     unk60(nullptr)

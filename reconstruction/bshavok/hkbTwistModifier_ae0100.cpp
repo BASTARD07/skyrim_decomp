@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbTwistModifier_ae0100.h"
 
+// Runs on an object that was loaded in place; only what loading leaves open is set.
 hkbTwistModifier::hkbTwistModifier(hkFinishLoadedObjectFlag a_flag) :
     hkbNode(a_flag)
 {

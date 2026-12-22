@@ -12,11 +12,11 @@
 
 extern const hkVector4 g_vector19ba510;
 
-// The base; its own layout is not spelled out.
+// The base; only what this constructor needs is declared.
 class hkpBinaryAction
 {
 public:
-    hkpBinaryAction(void* a_arg1, void* a_arg2, void* a_arg3);
+    hkpBinaryAction(void* a_arg1, void* a_arg2, void* a_arg3);  // callee at 0xc2e2e0
     virtual ~hkpBinaryAction();
 
     std::uint8_t unk08[0x38];  // 08

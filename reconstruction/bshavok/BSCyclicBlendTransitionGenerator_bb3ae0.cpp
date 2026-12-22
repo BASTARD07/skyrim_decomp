@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSCyclicBlendTransitionGenerator_bb3ae0.h"
 
+// Runs on an object that was loaded in place; only what loading leaves open is set.
 BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator(hkFinishLoadedObjectFlag a_flag) :
     hkbNode(a_flag),
     unk90(nullptr),

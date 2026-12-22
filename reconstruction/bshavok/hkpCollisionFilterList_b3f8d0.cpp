@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpCollisionFilterList_b3f8d0.h"
 
+// Sets a new object to its starting values.
 hkpCollisionFilterList::hkpCollisionFilterList()
 {
 }

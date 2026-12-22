@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbDetectCloseToGroundModifier_b07820.h"
 
+// Sets a new object to its starting values.
 hkbDetectCloseToGroundModifier::hkbDetectCloseToGroundModifier() :
     unk50(-1),
     unk58(nullptr),

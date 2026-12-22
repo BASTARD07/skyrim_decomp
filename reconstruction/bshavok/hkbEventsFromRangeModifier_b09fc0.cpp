@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbEventsFromRangeModifier_b09fc0.h"
 
+// Copies another object; members that are not copied get their starting values.
 hkbEventsFromRangeModifier::hkbEventsFromRangeModifier(const hkbEventsFromRangeModifier& a_rhs) :
     hkbModifier(a_rhs),
     unk58(a_rhs.unk58)

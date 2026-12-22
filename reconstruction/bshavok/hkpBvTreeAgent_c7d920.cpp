@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpBvTreeAgent_c7d920.h"
 
+// Builds the object from its arguments.
 hkpBvTreeAgent::hkpBvTreeAgent(void* a_arg1) :
     unk10(a_arg1)
 {

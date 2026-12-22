@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSiStateTaggingGenerator_bb5550.h"
 
+// Sets a new object to its starting values.
 BSiStateTaggingGenerator::BSiStateTaggingGenerator() :
     unk50(nullptr),
     unk58(nullptr)

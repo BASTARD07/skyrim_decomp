@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSEventOnFalseToTrueModifier_bb78f0.h"
 
+// Runs on an object that was loaded in place; only what loading leaves open is set.
 BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier(hkFinishLoadedObjectFlag a_flag) :
     hkbNode(a_flag),
     unk98(0),

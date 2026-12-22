@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSInterpValueModifier_bb81c0.h"
 
+// Sets a new object to its starting values.
 BSInterpValueModifier::BSInterpValueModifier() :
     unk50(nullptr),
     unk58(nullptr),

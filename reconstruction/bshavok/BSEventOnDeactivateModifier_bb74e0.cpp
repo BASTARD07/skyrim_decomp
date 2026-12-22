@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSEventOnDeactivateModifier_bb74e0.h"
 
+// Sets a new object to its starting values.
 BSEventOnDeactivateModifier::BSEventOnDeactivateModifier() :
     unk50(-1)
 {

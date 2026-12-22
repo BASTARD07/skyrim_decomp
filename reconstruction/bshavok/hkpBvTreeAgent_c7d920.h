@@ -2,15 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpBvTreeAgent: EXE_RTTI
-// g_vector1867480, unk10, unk18, unk30, unk40: GUESS(low); offsets and sizes are from the listing
+// unk10, unk18, unk30, unk40: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkbNode_b06940.h"
-
-extern const hkVector4 g_vector1867480;
 
 // hkpCollisionAgent, between the two in the image's type information, is left out.
 class hkpBvTreeAgent : public hkReferencedObject

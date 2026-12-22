@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbGetWorldFromModelModifier_b10730.h"
 
+// Copies another object; members that are not copied get their starting values.
 hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier(const hkbGetWorldFromModelModifier& a_rhs) :
     hkbModifier(a_rhs)
 {

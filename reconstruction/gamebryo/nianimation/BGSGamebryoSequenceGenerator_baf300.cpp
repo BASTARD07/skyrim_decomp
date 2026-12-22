@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BGSGamebryoSequenceGenerator_baf300.h"
 
+// Sets a new object to its starting values.
 BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator() :
     unk48(nullptr),
     unk50(0),

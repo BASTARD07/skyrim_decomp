@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpGskfAgent_cc3720.h"
 
+// Builds the object from its arguments.
 hkpGskfAgent::hkpGskfAgent(void* a_arg1, void* a_arg2, void* a_arg3) :
     hkpGskBaseAgent(a_arg1, a_arg2, a_arg3),
     unk40(0)

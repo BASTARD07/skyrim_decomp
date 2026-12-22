@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BSBoneSwitchGenerator_bb2fd0.h"
 
+// Sets a new object to its starting values.
 BSBoneSwitchGenerator::BSBoneSwitchGenerator() :
     unk50(nullptr)
 {

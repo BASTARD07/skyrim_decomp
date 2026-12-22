@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbComputeDirectionModifier_b06940.h"
 
+// Sets a new object to its starting values.
 hkbComputeDirectionModifier::hkbComputeDirectionModifier()
 {
     unk50 = g_vector19ba670;

@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkpReorientAction_ba2f80.h"
 
+// Sets a new object to its starting values.
 hkpReorientAction::hkpReorientAction() :
     hkpUnaryAction(nullptr, nullptr),
     unk60(0.0f),

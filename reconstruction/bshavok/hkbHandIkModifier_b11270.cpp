@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbHandIkModifier_b11270.h"
 
+// Sets a new object to its starting values.
 hkbHandIkModifier::hkbHandIkModifier() :
     unk60(0)
 {

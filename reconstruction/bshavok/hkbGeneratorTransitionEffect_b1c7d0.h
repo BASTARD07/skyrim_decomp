@@ -14,7 +14,7 @@
 class hkbTransitionEffect
 {
 public:
-    hkbTransitionEffect(const hkbTransitionEffect& a_rhs, void* a_arg2, void* a_arg3);  // callee at 0xb001c0
+    hkbTransitionEffect(const hkbTransitionEffect& a_rhs);  // callee at 0xb001c0
     virtual ~hkbTransitionEffect();
 
     std::uint8_t unk08[0x48];  // 08
@@ -23,7 +23,7 @@ public:
 class hkbGeneratorTransitionEffect : public hkbTransitionEffect
 {
 public:
-    hkbGeneratorTransitionEffect(const hkbGeneratorTransitionEffect& a_rhs, void* a_arg2, void* a_arg3);
+    hkbGeneratorTransitionEffect(const hkbGeneratorTransitionEffect& a_rhs);
     ~hkbGeneratorTransitionEffect() override;
 
     hkRefPtr<hkReferencedObject> unk50;  // 50

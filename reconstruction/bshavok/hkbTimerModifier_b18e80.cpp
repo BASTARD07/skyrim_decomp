@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbTimerModifier_b18e80.h"
 
+// Sets a new object to its starting values.
 hkbTimerModifier::hkbTimerModifier() :
     unk50(0),
     unk58(-1),

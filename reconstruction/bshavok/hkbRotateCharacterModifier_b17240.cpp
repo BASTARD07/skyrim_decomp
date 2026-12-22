@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbRotateCharacterModifier_b17240.h"
 
+// Copies another object; members that are not copied get their starting values.
 hkbRotateCharacterModifier::hkbRotateCharacterModifier(const hkbRotateCharacterModifier& a_rhs) :
     hkbModifier(a_rhs)
 {

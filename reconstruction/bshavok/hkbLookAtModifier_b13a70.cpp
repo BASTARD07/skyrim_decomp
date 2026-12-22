@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbLookAtModifier_b13a70.h"
 
+// Copies another object; members that are not copied get their starting values.
 hkbLookAtModifier::hkbLookAtModifier(const hkbLookAtModifier& a_rhs) :
     hkbModifier(a_rhs)
 {

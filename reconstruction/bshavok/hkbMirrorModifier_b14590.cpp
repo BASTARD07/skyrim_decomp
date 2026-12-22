@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbMirrorModifier_b14590.h"
 
+// Copies another object; members that are not copied get their starting values.
 hkbMirrorModifier::hkbMirrorModifier(const hkbMirrorModifier& a_rhs) :
     hkbModifier(a_rhs),
     unk50(a_rhs.unk50)

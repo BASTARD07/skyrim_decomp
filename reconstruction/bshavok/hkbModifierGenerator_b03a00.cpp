@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "hkbModifierGenerator_b03a00.h"
 
+// Sets a new object to its starting values.
 hkbModifierGenerator::hkbModifierGenerator()
 {
     userData |= 0x1;

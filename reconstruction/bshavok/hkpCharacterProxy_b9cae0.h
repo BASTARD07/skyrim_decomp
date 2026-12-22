@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkbNode_b06940.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkbNode_b06940.h, CommonLibSSE-NG declarations and CrashLogger PDB names; a location in the FO3 sibling, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpEntityListener, hkpPhantomListener, hkpCharacterProxy: EXE_RTTI
@@ -26,10 +26,10 @@ public:
 class hkpCharacterProxy : public hkReferencedObject, public hkpEntityListener, public hkpPhantomListener
 {
 public:
-    hkpCharacterProxy();
+    hkpCharacterProxy(void* a_arg1);
     ~hkpCharacterProxy() override;
 
-    void Functionb9cef0();
+    void Functionb9cef0(void* a_arg1);
 
     hkArray<void*> manifold;  // 20
     hkArray<void*> bodies;  // 30
