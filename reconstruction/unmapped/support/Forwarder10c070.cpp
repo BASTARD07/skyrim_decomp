@@ -12,36 +12,36 @@
 // CI hash: 0x12a7c0 ?Forward12a7c0@Forwarder12a7c0@@QEAAXXZ
 // 0x24a0d0 Forwarder24a0d0::Get200
 // CI hash: 0x24a0d0 ?Get200@Forwarder24a0d0@@QEAAPEAUTarget24a0d0@@XZ
-// 0x261430 Forwarder261430::Forward261430
-// CI hash: 0x261430 ?Forward261430@Forwarder261430@@QEAAHXZ
-// 0x2624d0 Forwarder2624d0::Forward2624d0
-// CI hash: 0x2624d0 ?Forward2624d0@Forwarder2624d0@@QEAAHXZ
 // 0x2c86d0 Forwarder2c86d0::Forward2c86d0
 // CI hash: 0x2c86d0 ?Forward2c86d0@Forwarder2c86d0@@QEAAXXZ
 // 0x2ff020 Forwarder2ff020::Forward2ff020
-// CI hash: 0x2ff020 ?Forward2ff020@Forwarder2ff020@@QEAAXXZ
-// 0x302040 Forwarder302040::Forward302040
-// CI hash: 0x302040 ?Forward302040@Forwarder302040@@QEAAXXZ
-// 0x303000 Forwarder303000::Forward303000
-// CI hash: 0x303000 ?Forward303000@Forwarder303000@@QEAAXXZ
+// CI hash: 0x2ff020 ?Forward2ff020@Forwarder2ff020@@QEAAXPEAX@Z
 // 0x38ea70 Forwarder38ea70::Forward38ea70
-// CI hash: 0x38ea70 ?Forward38ea70@Forwarder38ea70@@QEAAXXZ
+// CI hash: 0x38ea70 ?Forward38ea70@Forwarder38ea70@@QEAAXPEAX@Z
 // 0x390ac0 Forwarder390ac0::Forward390ac0
-// CI hash: 0x390ac0 ?Forward390ac0@Forwarder390ac0@@QEAAXXZ
-// 0x47bf10 Forwarder47bf10::Forward47bf10
-// CI hash: 0x47bf10 ?Forward47bf10@Forwarder47bf10@@QEAAXXZ
-// 0x4a1340 Forwarder4a1340::Forward4a1340
-// CI hash: 0x4a1340 ?Forward4a1340@Forwarder4a1340@@QEAAXXZ
+// CI hash: 0x390ac0 ?Forward390ac0@Forwarder390ac0@@QEAAXPEAX@Z
 // 0x4bc1b0 Forwarder4bc1b0::Forward4bc1b0
-// CI hash: 0x4bc1b0 ?Forward4bc1b0@Forwarder4bc1b0@@QEAAXXZ
+// CI hash: 0x4bc1b0 ?Forward4bc1b0@Forwarder4bc1b0@@QEAAXPEAX00@Z
 // 0x516720 Forwarder516720::Forward516720
-// CI hash: 0x516720 ?Forward516720@Forwarder516720@@QEAAHXZ
+// CI hash: 0x516720 ?Forward516720@Forwarder516720@@QEAAHPEAX@Z
 // 0x609670 Forwarder609670::Forward609670
 // CI hash: 0x609670 ?Forward609670@Forwarder609670@@QEAAXXZ
 // 0x681d90 Forwarder681d90::Forward681d90
 // CI hash: 0x681d90 ?Forward681d90@Forwarder681d90@@QEAAXXZ
-// 0x694830 Forwarder694830::Forward694830
-// CI hash: 0x694830 ?Forward694830@Forwarder694830@@QEAAXXZ
+// 0x7ec8a0 Forwarder7ec8a0::Forward7ec8a0
+// CI hash: 0x7ec8a0 ?Forward7ec8a0@Forwarder7ec8a0@@QEAAXXZ
+// 0xa6a7e0 Forwardera6a7e0::Forwarda6a7e0
+// CI hash: 0xa6a7e0 ?Forwarda6a7e0@Forwardera6a7e0@@QEAAXPEAX@Z
+// 0xab7720 Forwarderab7720::Forwardab7720
+// CI hash: 0xab7720 ?Forwardab7720@Forwarderab7720@@QEAAHPEAX@Z
+// 0xb4b790 Forwarderb4b790::Get100
+// CI hash: 0xb4b790 ?Get100@Forwarderb4b790@@QEAAPEAUTargetb4b790@@XZ
+// 0xb4b7a0 Forwarderb4b7a0::Get100
+// CI hash: 0xb4b7a0 ?Get100@Forwarderb4b7a0@@QEAAPEAUTargetb4b7a0@@XZ
+// 0xb4b7b0 Forwarderb4b7b0::Get110
+// CI hash: 0xb4b7b0 ?Get110@Forwarderb4b7b0@@QEAAPEAUTargetb4b7b0@@XZ
+// 0xb5c2f0 Forwarderb5c2f0::Forwardb5c2f0
+// CI hash: 0xb5c2f0 ?Forwardb5c2f0@Forwarderb5c2f0@@QEAAXPEAX00@Z
 // Adapted bodies: none.
 #include "Forwarder10c070.h"
 
@@ -53,7 +53,7 @@ void Forwarder10c070::Forward10c070()
     }
 }
 
-// The part at offset 128.
+// The part at offset 0x128.
 Target118bd0* Forwarder118bd0::Get128()
 {
     return &unk128;
@@ -75,22 +75,10 @@ void Forwarder12a7c0::Forward12a7c0()
     }
 }
 
-// The part at offset 200.
+// The part at offset 0x200.
 Target24a0d0* Forwarder24a0d0::Get200()
 {
     return &unk200;
-}
-
-// Asks unkB0, or returns 0 when it is missing.
-std::int32_t Forwarder261430::Forward261430()
-{
-    return unkB0 ? unkB0->Function31e710() : 0;
-}
-
-// Asks unkA8, or returns 0 when it is missing.
-std::int32_t Forwarder2624d0::Forward2624d0()
-{
-    return unkA8 ? unkA8->Function31e710() : 0;
 }
 
 // Passes the call to unk48.
@@ -100,57 +88,33 @@ void Forwarder2c86d0::Forward2c86d0()
 }
 
 // Passes the call to unk70.
-void Forwarder2ff020::Forward2ff020()
+void Forwarder2ff020::Forward2ff020(void* a_first)
 {
-    unk70.Function159ec0();
-}
-
-// Passes the call to unk70.
-void Forwarder302040::Forward302040()
-{
-    unk70.Function166e70();
-}
-
-// Passes the call to unk70.
-void Forwarder303000::Forward303000()
-{
-    unk70.Function1657c0();
+    unk70.Function159ec0(a_first);
 }
 
 // Passes the call to unk08.
-void Forwarder38ea70::Forward38ea70()
+void Forwarder38ea70::Forward38ea70(void* a_first)
 {
-    unk08.Function20d150();
+    unk08.Function20d150(a_first);
 }
 
 // Passes the call to unk70.
-void Forwarder390ac0::Forward390ac0()
+void Forwarder390ac0::Forward390ac0(void* a_first)
 {
-    unk70.Function390ad0();
-}
-
-// Passes the call to unk10.
-void Forwarder47bf10::Forward47bf10()
-{
-    unk10->Function7bc510();
-}
-
-// Passes the call to unk08.
-void Forwarder4a1340::Forward4a1340()
-{
-    unk08.Function4a23c0();
+    unk70.Function390ad0(a_first);
 }
 
 // Passes the call to unk28.
-void Forwarder4bc1b0::Forward4bc1b0()
+void Forwarder4bc1b0::Forward4bc1b0(void* a_first, void* a_second, void* a_third)
 {
-    unk28.Function11dfdd0();
+    unk28.Function11dfdd0(a_first, a_second, a_third);
 }
 
 // Asks unk10, or returns 0 when it is missing.
-std::int32_t Forwarder516720::Forward516720()
+std::int32_t Forwarder516720::Forward516720(void* a_first)
 {
-    return unk10 ? unk10->Function518bb0() : 0;
+    return unk10 ? unk10->Function518bb0(a_first) : 0;
 }
 
 // Passes the call to unk20.
@@ -167,10 +131,48 @@ void Forwarder681d90::Forward681d90()
     }
 }
 
-// Passes the call to unkF8 when it is present.
-void Forwarder694830::Forward694830()
+// Passes the call to unk1E0 when it is present.
+void Forwarder7ec8a0::Forward7ec8a0()
 {
-    if (unkF8) {
-        unkF8->Function6f71b0();
+    if (unk1E0) {
+        unk1E0->Function2015f0();
     }
+}
+
+// Passes the call to unk08 when it is present.
+void Forwardera6a7e0::Forwarda6a7e0(void* a_first)
+{
+    if (unk08) {
+        unk08->Functiona6cf60(a_first);
+    }
+}
+
+// Asks unk18, or returns 0 when it is missing.
+std::int32_t Forwarderab7720::Forwardab7720(void* a_first)
+{
+    return unk18 ? unk18->Functionab1590(a_first) : 0;
+}
+
+// The part at offset 0x100.
+Targetb4b790* Forwarderb4b790::Get100()
+{
+    return &unk100;
+}
+
+// The part at offset 0x100.
+Targetb4b7a0* Forwarderb4b7a0::Get100()
+{
+    return &unk100;
+}
+
+// The part at offset 0x110.
+Targetb4b7b0* Forwarderb4b7b0::Get110()
+{
+    return &unk110;
+}
+
+// Passes the call to unkE8.
+void Forwarderb5c2f0::Forwardb5c2f0(void* a_first, void* a_second, void* a_third)
+{
+    unkE8->Functionb80270(a_first, a_second, a_third);
 }

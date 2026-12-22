@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations through Keyword_a16010.h, CommonLibSSE-NG).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// Code origin: BGSStoryEventManager::AddEvent is adapted from CommonLibSSE-NG through Keyword_a16010.h; the rest is an original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x36cbd0 BGSStoryEventManager::AddEvent<ChangeRelationshipRankStoryEvent>
 // CI hash: 0x36cbd0 ??$AddEvent@VChangeRelationshipRankStoryEvent@@@BGSStoryEventManager@@QEAAIAEBVChangeRelationshipRankStoryEvent@@@Z
@@ -52,7 +52,9 @@
 // CI hash: 0x7b8540 ??$AddEvent@VCrimeGoldStoryEvent@@@BGSStoryEventManager@@QEAAIAEBVCrimeGoldStoryEvent@@@Z
 // 0x916c10 BGSStoryEventManager::AddEvent<CraftItemStoryEvent>
 // CI hash: 0x916c10 ??$AddEvent@VCraftItemStoryEvent@@@BGSStoryEventManager@@QEAAIAEBVCraftItemStoryEvent@@@Z
-// Adapted bodies: none.
+// BGSStoryEventManager::AddEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Community source: BGSStoryEventManager::AddEvent adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26 (the template wrapper over AddEvent_Impl; MIT, licence notice as in the SPDX line above)
+// Adapted bodies: all; each instantiates BGSStoryEventManager::AddEvent (CommonLibSSE-NG, MIT).
 #include "BGSStoryEventManager_36cbd0.h"
 
 // Each queues an event of one kind with the story manager.
