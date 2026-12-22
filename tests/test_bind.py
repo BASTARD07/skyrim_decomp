@@ -318,6 +318,45 @@ class EarlierDraftBindTests(unittest.TestCase):
         self.assertEqual(result['result'], 'pass', result.get('reason'))
         self.assertEqual(symbols[fx.COUNTER]['rva'], fx.LAYOUT[fx.COUNTER])
 
+    def test_an_address_bound_by_position_for_an_earlier_draft_does_not_bind_a_later_one(self):
+        import contrib
+        pack = self.root / 'packs' / 'p' / 'pack.json'
+        refs = json.loads(pack.read_text())['references']
+        pack.write_text(json.dumps({'references': refs + [{'target_rva': fx.LAYOUT[fx.COUNTER], 'community_names': []}]}))
+        public = self.root / 'public-map.json'
+        public.write_text(json.dumps({'schema': 1, 'symbols': {}}))
+        # The first draft uses the two data references the other way round, so each binds at the other's address.
+        swap = {fx.COUNTER: fx.BASE, fx.BASE: fx.COUNTER}
+        swapped = fx.coff_object(relocs=[(at, swap.get(name, name), kind) for at, name, kind in fx.RELOCS])
+        for number, (blob, objdump) in enumerate([(swapped, 'unused'), (fx.coff_object(), None),
+                                                  (fx.coff_object(), 'unused')], 1):
+            out = self.root / f'run{number}'
+            (out / hex(fx.LAYOUT[fx.FUNCTION])).mkdir(parents=True)
+            (out / 'candidate.obj').write_bytes(blob)
+            with mock.patch.object(contrib, 'symbol_map_path', return_value=public), \
+                    mock.patch.object(contrib, 'find_objdump', return_value=objdump):
+                contrib.refresh_symbols(SimpleNamespace(repo=self.root), self.task_dir, 'synthetic-fixture')
+            contrib.bind_attempt(self.root, self.task_dir, out, self.root / 'image', objdump)
+            symbols = json.loads((self.task_dir / 'symbols.json').read_text())['symbols']
+            right = {name: symbols.get(name, {}).get('rva') == fx.LAYOUT[name] for name in swap}
+            if number == 3:
+                self.assertEqual(right, {fx.COUNTER: True, fx.BASE: True})
+                self.assertFalse((self.task_dir / bind.HINTS).is_file() and bind.load_hints(self.task_dir))
+            else:  # without objdump nothing is dropped, and the note must survive for a run that has it
+                self.assertNotEqual(right, {fx.COUNTER: True, fx.BASE: True})
+
+    def test_what_bind_bound_is_noted_before_the_hints_are_derived(self):
+        import auto_hints
+        import contrib
+        out = self.root / 'run'
+        out.mkdir()
+        (out / 'candidate.obj').write_bytes(fx.coff_object())
+        with mock.patch.object(auto_hints, 'write', side_effect=KeyboardInterrupt), \
+                mock.patch.object(auto_hints, 'derive', side_effect=KeyboardInterrupt), \
+                self.assertRaises(KeyboardInterrupt):
+            contrib.bind_attempt(self.root, self.task_dir, out, self.root / 'image', 'unused')
+        self.assertTrue(json.loads((self.task_dir / 'symbols.json').read_text()).get(auto_hints.BOUND_NOTE))
+
     def test_a_hint_a_person_wrote_over_a_derived_one_is_kept(self):
         # Wrong on purpose: a person's statement is applied and shown, never replaced.
         for rebind in (False, True):
