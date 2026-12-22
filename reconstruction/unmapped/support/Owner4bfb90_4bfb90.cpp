@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // 0x4bfb90 Owner4bfb90::Visit
 // Adapted bodies: none.
-// CI hash: 0x4bfb90 ?Visit@Owner4bfb90@@QEAAXG PEAX@Z
+// CI hash: 0x4bfb90 ?Visit@Owner4bfb90@@QEAAXGPEAX@Z
 #include "Owner4bfb90_4bfb90.h"
 
 // guess: for an index inside the range whose node is not yet visited, reports the index to the callee (when a context is given), marks the node visited, then visits each linked node whose link is set and whose link-blocked bit is clear.

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner1124cf0, Owner1124cf0::Function1124cf0, Owner1124cf0::TimerQuery1124cf0, Owner1124cf0::Callee1124db0, Owner1124cf0::Calleebf9980, TimerQuery1124cf0::unk00, TimerQuery1124cf0::unk20, TimerQuery1124cf0::unk28, TimerQuery1124cf0::unk38, TimerQuery1124cf0::unk40, g_timerName1124cf0: GUESS(low) STANDIN; the owner is not identified, only the query fields the code reads are declared
-// g_hkMonitorStreamTlsIndex, hkTimerSplitList, hkTimerEndList: from bshavok/hkpWorld_b5a190.h, labelled there
+// hkTimerSplitList, hkTimerEndList: from bshavok/hkpWorld_b5a190.h, labelled there
 // a_again, a_arg1, a_arg2, a_arg3, a_first, a_flag, a_query: GUESS(low) STANDIN; placeholder names
 #pragma once
 

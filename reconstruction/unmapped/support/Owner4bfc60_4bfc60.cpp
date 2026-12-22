@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of 0x4bfb90 (unmapped/support/Owner4bfb90_4bfb90): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // 0x4bfc60 Owner4bfc60::Visit
 // Adapted bodies: none.
-// CI hash: 0x4bfc60 ?Visit@Owner4bfc60@@QEAAXG PEAX@Z
+// CI hash: 0x4bfc60 ?Visit@Owner4bfc60@@QEAAXGPEAX@Z
 #include "Owner4bfc60_4bfc60.h"
 
 // guess: for an index inside the range whose node is not yet visited, reports the index to the callee (when a context is given), marks the node visited, then visits each linked node whose link is set and whose link-blocked bit is clear.

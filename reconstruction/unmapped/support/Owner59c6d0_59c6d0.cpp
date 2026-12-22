@@ -24,6 +24,7 @@ std::uint8_t* Owner59c6d0::Upsample2x(std::uint8_t* a_out, const std::uint8_t* a
         a_out[2 * i] = static_cast<std::uint8_t>((near3 + a_in[i - 1]) >> 2);
         a_out[2 * i + 1] = static_cast<std::uint8_t>((near3 + a_in[i + 1]) >> 2);
     }
+    // NOTE: original weights the second-to-last input by 3 in this last pair, unlike every other output.
     a_out[2 * i] = static_cast<std::uint8_t>((a_in[last] + 2 + a_in[a_count - 2] * 3) >> 2);
     a_out[2 * i + 1] = a_in[last];
     return a_out;
