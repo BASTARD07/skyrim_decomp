@@ -17,7 +17,7 @@ bool ResizeArray<Element>::Resize(std::uint32_t a_newSize)
     bool ok = true;
     if (a_newSize != 0) {
         if (a_newSize == size) {
-            // Nothing to construct. The flag is set again as in the merged unit for 0x15a6ad0.
+            // NOTE: original sets the flag again here, though it is already set; there is nothing to construct.
             ok = true;
         } else if (a_newSize > capacity) {
             if (capacity == 0) {

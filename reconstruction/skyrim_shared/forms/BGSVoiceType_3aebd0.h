@@ -5,7 +5,7 @@
 // TESFile and AutoScrapBuffer: from TESDescription_1e1590.h, labelled there
 // BGSVoiceType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSVoiceType::Load, BGSVoiceType::data, a_mod, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x6 of the voice type table holds the compared function, and CrashLogger calls it ReadFromFileStream
-// context, buffer, text, chunkId, kVoiceTypeForm: GUESS(low)
+// context, buffer, text, chunkId, kVoiceTypeForm, kMaxEditorIDSize: GUESS(low)
 // BGSVoiceType::Function1e6900, BGSVoiceType::Function1e6640, BGSVoiceType::SetFormFlag: GUESS(low); three TESForm helpers that the shared TESForm header lacks, so they are declared here
 // BGSVoiceType::unk21, BGSVoiceType::unk28: GUESS(low); the second is the community header's formEditorID, which this function does not touch
 #pragma once
@@ -19,6 +19,9 @@
 
 // The form type number of voice types.
 constexpr std::uint32_t kVoiceTypeForm = 0x62;
+
+// The most bytes read for an editor ID.
+constexpr std::uint32_t kMaxEditorIDSize = 0x200;
 
 class BGSVoiceType : public TESForm
 {

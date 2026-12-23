@@ -49,4 +49,4 @@ public:
     // Constructs the bases and the member at 0xE0; adds no member of its own.
     Composite13a4710();  // compared: 0x13a4710
 };
-static_assert(sizeof(Composite13a4710) == 0x120, "the derived class at 0x13a47ea has its next base at 0x120");
+static_assert(sizeof(Composite13a4710) == 0x120, "Composite13a4710 size");

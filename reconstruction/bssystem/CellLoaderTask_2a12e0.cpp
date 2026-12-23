@@ -1,11 +1,11 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names, symbol tables and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: from the pinned image listing; LoadCellData is the body of the merged skyrim_shared/world/ExteriorCellLoader_2a1790.cpp; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2a12e0 CellLoaderTask::Run
 // CI hash: 0x2a12e0 ?Run@CellLoaderTask@@UEAAXXZ
-// Adapted bodies: none
+// Adapted bodies: ExteriorCellLoader::LoadCellData, from skyrim_shared/world/ExteriorCellLoader_2a1790.cpp
 #include "CellLoaderTask_2a12e0.h"
 
 // Finds or creates the cell of a load request, then loads its land and water data. The image also has a separate copy of

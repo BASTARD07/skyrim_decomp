@@ -11,7 +11,8 @@
 
 #include "NarrowText_13341e0.h"
 
-// Selects the constructor of OptionalValue that makes the value at once.
+// Selects the constructor of OptionalValue that makes the value at once. The other constructor goes through it:
+// a guess, but the compared constructor matches only in that form.
 struct InPlace132f420
 {
 };

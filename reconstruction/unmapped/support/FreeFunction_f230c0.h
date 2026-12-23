@@ -1,4 +1,5 @@
-// Source exposure: mixed (the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (sibling source fnv_decomp; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: the helpers SetSize and SetAt and the compared grow-and-store function are adapted from the
 // sibling array template listed below; stand-in types and other names are ours. The shape follows the merged unit unmapped/support/FreeFunction_f6a790.
 // Labels: v2

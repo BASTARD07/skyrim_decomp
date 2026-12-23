@@ -9,6 +9,7 @@
 // TESFile::Function1ce650, TESFile::unk000: GUESS(low); the function is named as in the merged unit for that address
 // BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString::Set, a_text, a_length: GUESS(low); the name most merged units give the call
+// kTextContext1e1590, kTextBufferSize1e1590, kScratchAlignment1e1590, kDuplicateCacheSize1e1590: GUESS(low)
 // AutoScrapBuffer: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoScrapBuffer::QPtr: SYMBOLS(fo4-pdb)
 // AutoScrapBuffer::ptr_, a_alignment, a_file, a_buffer, a_bufferSize, BGSLocalizedStringDL::Function20d760, context, file, duplicate, buffer, text: GUESS(low)
@@ -41,6 +42,16 @@ public:
     std::uint32_t actualChunkSize;  // 2A0
 };
 static_assert(offsetof(TESFile, actualChunkSize) == 0x2A0, "TESFile::actualChunkSize offset");
+
+// The allocation context set while form text is read; its meaning is unknown.
+constexpr std::uint32_t kTextContext1e1590 = 0x65;
+
+// Bytes of scratch space for one text, and the alignment of scratch blocks.
+constexpr std::uint32_t kTextBufferSize1e1590 = 0x400;
+constexpr std::uint32_t kScratchAlignment1e1590 = 8;
+
+// The cache size asked for when a file is opened a second time.
+constexpr std::uint32_t kDuplicateCacheSize1e1590 = 0x4000;
 
 // A scratch block that is given back at the end of the scope.
 class AutoScrapBuffer

@@ -20,6 +20,7 @@ NameMap110dc0::iterator NodeAllocator_110dc0::EraseRange(NameMap110dc0::const_it
     while (a_first != a_last) {
         g_names369ad10.erase(a_first++);
     }
+    // The standard map returns this from its own range erase: a plain iterator to the same node.
     return NameMap110dc0::iterator(a_first._Ptr, nullptr);
 }
 
@@ -33,6 +34,7 @@ KeyMap114820::iterator NodeAllocator_114820::EraseRange(KeyMap114820::const_iter
     while (a_first != a_last) {
         g_names369ad38.erase(a_first++);
     }
+    // The standard map returns this from its own range erase: a plain iterator to the same node.
     return KeyMap114820::iterator(a_first._Ptr, nullptr);
 }
 
@@ -46,5 +48,6 @@ NameMap1246f0::iterator NodeAllocator_1246f0::EraseRange(NameMap1246f0::const_it
     while (a_first != a_last) {
         g_names369ae40.erase(a_first++);
     }
+    // The standard map returns this from its own range erase: a plain iterator to the same node.
     return NameMap1246f0::iterator(a_first._Ptr, nullptr);
 }

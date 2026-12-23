@@ -1,13 +1,15 @@
-// Source exposure: mixed (the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (sibling source fnv_decomp; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: the helpers SetSize and SetAt and the compared grow-and-store function are adapted from the
 // sibling array template listed below; stand-in types and other names are ours. The shape follows the merged unit unmapped/support/FreeFunction_f6a790.
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 include/NiTArray.h:93
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 include/NiTArray.h:114
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/staging/blk_00bc0000_o2.cpp:7575
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:93
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:114
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00bc0000_o2.cpp:7759
 // Labels: v2
 // i, oldBase, a_newSize: GUESS(low)
-// SetSize, SetAt: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence)
+// SetSize, SetAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // 0xf230c0 Functionf230c0
+// Adapted bodies: SetSize, SetAt and Functionf230c0, from the SetSize, SetAt and SetAtGrow of the sibling template above
 // CI hash: 0xf230c0 ?Functionf230c0@@YAIPEAUArrayf230c0@@IAEBQEAX@Z
 #include "FreeFunction_f230c0.h"
 

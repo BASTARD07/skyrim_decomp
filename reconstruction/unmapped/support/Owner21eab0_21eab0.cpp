@@ -25,7 +25,7 @@ Owner21eab0::~Owner21eab0()
                 } else {
                     cursor = next->elements;
                 }
-                // Objce3eb0.h on main declares void Functionce3eb0(std::uint64_t a_arg1), so the page goes in as an integer.
+                // The merged Objce3eb0.h declares void Functionce3eb0(std::uint64_t a_arg1), so the page goes in as an integer.
                 Functionce3eb0(reinterpret_cast<std::uint64_t>(page));
                 head = next;
             }

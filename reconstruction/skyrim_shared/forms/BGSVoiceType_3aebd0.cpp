@@ -21,10 +21,10 @@ bool BGSVoiceType::Load(TESFile* a_mod)
             Function1e6640(a_mod);
             break;
         case 'DIDE': {
-            AutoMemContext context(0x65);
-            AutoScrapBuffer buffer(a_mod->actualChunkSize, 8);
+            AutoMemContext context(kTextContext1e1590);
+            AutoScrapBuffer buffer(a_mod->actualChunkSize, kScratchAlignment1e1590);
             char* text = static_cast<char*>(buffer.QPtr());
-            a_mod->ReadData(text, 0x200);
+            a_mod->ReadData(text, kMaxEditorIDSize);
             SetFormEditorID(text);
             break;
         }

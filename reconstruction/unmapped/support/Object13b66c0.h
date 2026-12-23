@@ -2,7 +2,7 @@
 // Code origin: adapted from the merged twin 0x130a390 (unmapped/support/Object130a390); tables, slots, members and size are from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Object13b66c0::~Object13b66c0 from reconstruction/unmapped/support/Object130a390.cpp
-// Object13b66c0, unk148, unk158, unk168, unk170, progress: GUESS(low) STANDIN
+// Object13b66c0, unk148, unk158, unk168, progress, unk174: GUESS(low) STANDIN
 // BufferedComposite130a390, Node130a390, Detach: GUESS(low) STANDIN; declared in the included header Object130a390.h
 // bnet::UniquePtr: declared and labelled in the included headers; that the members are of this type is a guess
 #pragma once
