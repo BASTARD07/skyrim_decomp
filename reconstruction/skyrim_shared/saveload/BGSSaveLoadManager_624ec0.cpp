@@ -15,11 +15,12 @@ namespace
 // guess: finishes the pending load, asking for the reader's file and then dropping the reader; false when none was pending.
 bool BGSSaveLoadManager::sub_140589070()
 {
+    // NOTE: original compares the flag with true instead of testing it.
     if (unk261 == true) {
         unk261 = false;
         // NOTE: original has no check that the reader exists.
         const char* name = unk258->GetText();
-        eventSource.SendEvent(BGSSaveLoadManagerEvent{ kEventType2, false });
+        SendEvent(BGSSaveLoadManagerEvent{ kEventType2, false });
 
         char path[kPathSize];
         GetSaveDataSystemUtility()->PrepareFileSavePath(name, path, false, false);

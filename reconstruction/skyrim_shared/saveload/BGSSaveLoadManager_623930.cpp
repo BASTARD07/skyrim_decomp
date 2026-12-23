@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; solved units of this project; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except BSTArray::Clear, BSTArray::begin, BSTArray::end and BSTArray::empty, which follow the sources below; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // entry: GUESS(low)
@@ -9,6 +9,7 @@
 // Deletes every save entry in the list, frees the list and resets the list state.
 void BGSSaveLoadManager::Function623930(BSTArray<BGSSaveLoadFileEntry*>* a_list)
 {
+    // NOTE: original tests for an empty list and for empty slots itself.
     if (!a_list->empty()) {
         for (BGSSaveLoadFileEntry*& entry : *a_list) {
             if (entry) {

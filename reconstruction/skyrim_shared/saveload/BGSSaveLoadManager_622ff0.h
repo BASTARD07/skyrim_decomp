@@ -10,7 +10,7 @@
 #include <cstdint>
 #include <memory>
 
-// Reads one save file; only its destructor is used here.
+// Partial view of the object that reads one save file; only its destructor is used here.
 class SaveFileReader6149f0
 {
 public:

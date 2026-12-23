@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing, except the inline iterator and erase bodies, which follow CommonLibSSE-NG; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x624650 BGSSaveLoadManager::Function624650
-// Adapted bodies: BSTScatterTable::erase, BSTScatterTable::iterator::remove, BSTScatterTable::iterator::operator++, BSTScatterTable::iterator::operator-> (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h, MIT; reshaped to the listing)
+// Adapted bodies: BSTScatterTable::erase, BSTScatterTable::iterator::remove, BSTScatterTable::iterator::operator++, BSTScatterTable::iterator::operator-> (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h, MIT). Change: one walk remembers the previous entry, so the entry is found and removed in a single pass, and the following entry is moved in as raw memory.
 #include "BGSSaveLoadManager_624650.h"
 
 #include <cstring>

@@ -7,7 +7,8 @@
 // Functioncdd6d0, a_manager, a_ptr: GUESS(low); named as in bsmain/TES.cpp
 // BGSSaveLoadManagerEvent, BSTEventSource, BSTEventSource::SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the event is passed by reference here and by pointer in that header
 // BGSSaveLoadManagerEvent::eventType, BGSSaveLoadManagerEvent::isFinished: GUESS(low); named as in bscore/BSTEventSink_BGSSaveLoadManagerEvent__5b9100.h
-// BGSSaveLoadManager::eventSource, BSTEventSource::unk00: GUESS(low); the event source is a base class in the community header
+// BGSSaveLoadManager::~BGSSaveLoadManager, BGSSaveLoadManager::ProcessEvent, BSTEventSink, BSTEventSink::~BSTEventSink, BSTEventSink::ProcessEvent, BSEventNotifyControl, BSEventNotifyControl::kContinue, RaceSexMenuEvent, RaceSexMenuEvent::NameChangedEvent, BSSaveDataEvent, BSSystemEvent, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSource::unk00: GUESS(low)
 // BSWin32SaveDataSystemUtility, BSWin32SaveDataSystemUtility::~BSWin32SaveDataSystemUtility, BSWin32SaveDataSystemUtility::CreateSaveDirectory, a_pathName, a_ignoreINI, BSWin32SaveDataSystemUtility::PrepareFileSavePath, a_fileName, a_dst, a_tmpSave, BSWin32SaveDataSystemUtility::Unk_03, BSWin32SaveDataSystemUtility::Unk_04, BSWin32SaveDataSystemUtility::Unk_05, BSWin32SaveDataSystemUtility::Unk_06, BSWin32SaveDataSystemUtility::Unk_07, BSWin32SaveDataSystemUtility::Unk_08, BSWin32SaveDataSystemUtility::Unk_09, BSWin32SaveDataSystemUtility::Unk_0A, BSWin32SaveDataSystemUtility::Unk_0B, BSWin32SaveDataSystemUtility::Unk_0C, BSWin32SaveDataSystemUtility::Unk_0D, BSWin32SaveDataSystemUtility::Unk_0E, BSWin32SaveDataSystemUtility::Unk_0F, BSWin32SaveDataSystemUtility::Unk_10, BSWin32SaveDataSystemUtility::Unk_11: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the object is this class is inferred from the call shapes
 // a_pattern, a_first, a_second: GUESS(low); with the result type, as in the solved unit BGSSaveLoadManager_623870.h
 // BSWin32SaveDataSystemUtility::Unk_12, BSWin32SaveDataSystemUtility::Unk_13, BSWin32SaveDataSystemUtility::Unk_14, BSWin32SaveDataSystemUtility::Unk_15, BSWin32SaveDataSystemUtility::Unk_16, BSWin32SaveDataSystemUtility::Unk_17: GUESS(low); named as in bsinput/BSWin32SaveDataSystemUtility_159ab20.h
@@ -16,7 +17,7 @@
 // Obj159b3b0, Obj159b3b0::Function159b3b0, a_arg1, a_arg2, a_arg3, Obj159b3b0::unk00, Obj159b3b0::unk08, Obj159b3b0::unk0C, Obj159b3b0::unk0E, Obj159b3b0::unk10: GUESS(low) STANDIN; copied from unmapped/support/Obj159b3b0.h with two more calls declared
 // Obj159b3b0::Function159b420, Obj159b3b0::Function159b440, a_value: GUESS(low)
 // SaveFileReader6149f0::GetText, g_emptyText1b58020: GUESS(low); named as in BSSaveDataSystemUtility_159afa0.h
-// SaveFileReader6149f0::unk08, SaveFileReader6149f0::textBB0, BGSSaveLoadManager::unk000, BGSSaveLoadManager::unk070, BGSSaveLoadManager::unk261: GUESS(low)
+// SaveFileReader6149f0::unk08, SaveFileReader6149f0::textBB0, BGSSaveLoadManager::unk070, BGSSaveLoadManager::unk261: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -43,6 +44,27 @@ public:
     void SendEvent(const Event& a_event);  // callee at 0x62f290, declared only; the community header takes a pointer
 
     std::uint8_t unk00[0x58];  // 00
+};
+
+class BSSaveDataEvent;
+class BSSystemEvent;
+
+enum class BSEventNotifyControl
+{
+    kContinue = 0
+};
+
+struct RaceSexMenuEvent
+{
+    struct NameChangedEvent;
+};
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();                                                                                    // 00
+    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
 };
 
 // Partial view: a small parameter block that three small functions fill in.
@@ -111,18 +133,25 @@ public:
 static_assert(offsetof(SaveFileReader6149f0, textBB0) == 0xBB0, "textBB0 offset");
 
 // Partial view.
-class BGSSaveLoadManager
+class BGSSaveLoadManager :
+    public BSTEventSink<BSSaveDataEvent>,                     // 000
+    public BSTEventSink<RaceSexMenuEvent::NameChangedEvent>,  // 008
+    public BSTEventSink<BSSystemEvent>,                       // 010
+    public BSTEventSource<BGSSaveLoadManagerEvent>            // 018
 {
 public:
+    ~BGSSaveLoadManager() override;
+
+    BSEventNotifyControl ProcessEvent(const BSSaveDataEvent* a_event, BSTEventSource<BSSaveDataEvent>* a_eventSource) override;
+    BSEventNotifyControl ProcessEvent(const RaceSexMenuEvent::NameChangedEvent* a_event, BSTEventSource<RaceSexMenuEvent::NameChangedEvent>* a_eventSource) override;
+    BSEventNotifyControl ProcessEvent(const BSSystemEvent* a_event, BSTEventSource<BSSystemEvent>* a_eventSource) override;
+
     bool sub_140589070();  // compared: 0x624ec0
 
-    std::uint8_t                            unk000[0x18];   // 000
-    BSTEventSource<BGSSaveLoadManagerEvent> eventSource;    // 018
     std::uint8_t                            unk070[0x1E8];  // 070
     SaveFileReader6149f0*                   unk258;         // 258
     std::uint8_t                            unk260;         // 260
     bool                                    unk261;         // 261
 };
-static_assert(offsetof(BGSSaveLoadManager, eventSource) == 0x18, "eventSource offset");
 static_assert(offsetof(BGSSaveLoadManager, unk258) == 0x258, "unk258 offset");
 static_assert(offsetof(BGSSaveLoadManager, unk261) == 0x261, "unk261 offset");

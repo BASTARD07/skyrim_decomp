@@ -7,7 +7,7 @@
 // BGSSaveLoadFileEntry::populateState: GUESS(low); named as in the solved unit BGSSaveLoadFileEntry_6149f0.h
 // BGSSaveLoadManager::Function6259e0: GUESS(low); named as in the solved unit BGSSaveLoadManager_6259e0.h
 // LoadEntryRequest, LoadEntryRequest::~LoadEntryRequest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); which request type this is stays a guess, made because it holds a save entry
-// BGSSaveLoadFileEntry::BGSSaveLoadFileEntry, BGSSaveLoadFileEntry::~BGSSaveLoadFileEntry, BGSSaveLoadFileEntry::unk08, a_name, a_arg2, a_flags, a_request, a_entry, a_size, held, Request::operator new, Request::kRequestArg2, BGSSaveLoadManager::unk000, BGSSaveLoadManager::Thread::unk00, BGSSaveLoadFileEntry::operator new, BGSSaveLoadManager::unk2B3, LoadEntryRequest::LoadEntryRequest, LoadEntryRequest::entry, LoadEntryRequest::kLoadEntryFlags, BGSSaveLoadManager::Function625a10: GUESS(low)
+// BGSSaveLoadFileEntry::BGSSaveLoadFileEntry, BGSSaveLoadFileEntry::~BGSSaveLoadFileEntry, BGSSaveLoadFileEntry::unk08, a_name, a_arg2, a_flags, a_request, a_entry, a_size, held, Request::operator new, Request::kRequestArg2, BGSSaveLoadManager::unk000, BGSSaveLoadManager::Thread::unk00, BGSSaveLoadFileEntry::operator new, BGSSaveLoadFileEntry::operator delete, a_ptr, BGSSaveLoadManager::unk2B3, LoadEntryRequest::LoadEntryRequest, LoadEntryRequest::entry, LoadEntryRequest::kLoadEntryFlags, BGSSaveLoadManager::Function625a10: GUESS(low)
 // BGSSaveLoadFileEntry::unk65: CRASHLOGGER_PDB(59818@2026.10.24); raw bytes here
 #pragma once
 
@@ -33,6 +33,7 @@ public:
 
     BGSSaveLoadFileEntry(const char* a_name, std::int32_t a_arg2);  // callee at 0x614490, declared only
     ~BGSSaveLoadFileEntry();  // callee at 0x614570, declared only
+    static void operator delete(void* a_ptr, std::size_t a_size);  // callee at 0x15a743c, declared only
 
     BSFixedString fileName;       // 00
     std::uint8_t  unk08[0x58];    // 08
@@ -166,7 +167,7 @@ public:
     BGSSaveLoadFileEntry*                     pendingSaveEntry;  // 2B8
     std::uint8_t                              unk2C0[0x38];      // 2C0
     Thread                                    thread;            // 2F8
-    BSTMessageQueue<BSTSmartPointer<Request>> unk370;            // 3B8
+    BSTMessageQueue<BSTSmartPointer<Request>> unk370;            // 3B8; the name keeps the offset that CommonLibSSE-NG writes beside it
 };
 static_assert(offsetof(BGSSaveLoadManager, pendingSaveEntry) == 0x2B8, "pendingSaveEntry offset");
 static_assert(offsetof(BGSSaveLoadManager, thread) == 0x2F8, "thread offset");

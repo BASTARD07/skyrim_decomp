@@ -21,7 +21,7 @@ public:
     const char* _data;  // 00
 };
 
-// A chained table; the key type gives its own value for hashing.
+// Partial view of a chained table; the key type gives its own value for hashing.
 template <class Key, class T>
 class BSTScatterTable
 {
@@ -70,7 +70,7 @@ public:
     // guess: tells one character's saves from another's.
     struct CharacterKey
     {
-        // Reads both words as the one 64-bit value that is hashed.
+        // Reads both words as one 64-bit value; the cast is there because the hash callee takes the key in that form.
         std::uint64_t AsOneValue() const { return *reinterpret_cast<const std::uint64_t*>(this); }
 
         // guess: true when the two keys are equal
@@ -84,7 +84,7 @@ public:
     void Function624650(const CharacterKey& a_key);  // compared: 0x624650
 
     std::uint8_t                                 unk000[0x70];     // 000
-    BSTScatterTable<CharacterKey, BSFixedString> playerIDNameMap;  // 070; the listing puts it here, CommonLibSSE-NG writes 078
+    BSTScatterTable<CharacterKey, BSFixedString> playerIDNameMap;  // 070; the offset comment in CommonLibSSE-NG says 078
 };
 static_assert(sizeof(BSTScatterTable<BGSSaveLoadManager::CharacterKey, BSFixedString>::entry_type) == 0x18, "entry_type size");
 static_assert(sizeof(BSTScatterTable<BGSSaveLoadManager::CharacterKey, BSFixedString>) == 0x30, "BSTScatterTable size");

@@ -188,7 +188,7 @@ public:
     SaveFileReader6149f0*                     unk258;         // 258
     std::uint8_t                              unk260[0x98];   // 260
     Thread                                    thread;         // 2F8
-    BSTMessageQueue<BSTSmartPointer<Request>> unk370;         // 3B8
+    BSTMessageQueue<BSTSmartPointer<Request>> unk370;         // 3B8; the name keeps the offset that CommonLibSSE-NG writes beside it
 };
 static_assert(offsetof(BGSSaveLoadManager, unk258) == 0x258, "unk258 offset");
 static_assert(offsetof(BGSSaveLoadManager, thread) == 0x2F8, "thread offset");

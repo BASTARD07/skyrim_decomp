@@ -29,7 +29,7 @@ public:
     BSFixedString fileName;  // 00
 };
 
-// An engine array: heap block, then the element count.
+// Partial view of an engine array: heap block, then the element count.
 template <class T>
 class BSTArray
 {

@@ -17,7 +17,7 @@ bool BGSSaveLoadManager::Function624de0()
 {
     const bool hasName = lastFileNameLength != 0;
     if (hasName) {
-        eventSource.SendEvent(BGSSaveLoadManagerEvent{ kEventType2, false });
+        SendEvent(BGSSaveLoadManagerEvent{ kEventType2, false });
 
         char path[kPathSize];
         GetSaveDataSystemUtility()->PrepareFileSavePath(GetText(), path, false, false);

@@ -24,7 +24,7 @@ class BSWin32SaveDataSystemUtility
 {
 public:
     std::uint8_t   unk000[0x64];  // 000
-    SaveProfileKey profileHash;   // 064; the community header has one word here, the listing stores two
+    SaveProfileKey profileHash;   // 064; the community header has one 32-bit word here, this view an id and a flag
 };
 static_assert(offsetof(BSWin32SaveDataSystemUtility, profileHash) == 0x64, "profileHash offset");
 
@@ -47,7 +47,7 @@ public:
         CharacterKey& operator=(const CharacterKey& a_other);  // callee at 0x632cb0, declared only
 
         std::uint32_t characterID;  // 00
-        std::uint32_t isModded;     // 04
+        std::uint32_t isModded;     // 04; a word of flag bits here
     };
     static_assert(sizeof(CharacterKey) == 0x8, "CharacterKey size");
 

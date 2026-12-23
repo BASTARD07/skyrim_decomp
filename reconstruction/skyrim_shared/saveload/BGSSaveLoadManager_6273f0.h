@@ -5,10 +5,10 @@
 // FixedStringArray::data, FixedStringArray::size, FixedStringArray::operator[], a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of BSTArray there
 // FixedStringArray::_data, FixedStringArray::_capacity, FixedStringArray::_size: CRASHLOGGER_PDB(59818@2026.10.24); members of BSTArray there
 // TESFile::SetChecked, TESDataHandler, TESDataHandler::FindModByFileName_14016D1B0, a_fileName: CRASHLOGGER_PDB(59818@2026.10.24)
-// FixedStringArray, FixedStringArray::Clear, FixedStringArray::Free, item, count, remaining, FixedStringArray::unk0C, FixedStringArray::unk14: GUESS(low); named as in the solved unit BGSSaveLoadManager_627370.h
+// FixedStringArray, FixedStringArray::Clear, FixedStringArray::Free, item, count, FixedStringArray::unk0C, FixedStringArray::unk14: GUESS(low); named as in the solved unit BGSSaveLoadManager_627370.h
 // FixedString260, FixedString260::FixedString260, FixedString260::~FixedString260, FixedString260::data, FixedString260::size, FixedString260::capacity, FixedString260::buffer, FixedString260::Format, FixedString260::c_str, a_format: GUESS(low); named as in bshavok/bhkRigidBody_10572a0.h
 // g_dataHandler219ded8: GUESS(low); named as in bsmain/TES_1a2520.h
-// TESFile::TESFile, a_directory, a_unk4, a_unk5, a_size, a_checked, TESFile::operator new, TESFile::Function1cc730, TESFile::unk000, TESFile::unk040, Owner15999d0, Owner15999d0::unk000, Owner15999d0::text454, Function15999d0, g_pathFormat17f6430, BGSSaveLoadManager::Function6273f0, BGSSaveLoadManager::unk000: GUESS(low)
+// index, TESFile::TESFile, a_directory, a_unk4, a_unk5, a_size, a_checked, TESFile::operator new, TESFile::Function1cc730, TESFile::unk000, TESFile::unk040, Owner15999d0, Owner15999d0::unk000, Owner15999d0::text454, Function15999d0, g_pathFormat17f6430, BGSSaveLoadManager::Function6273f0, BGSSaveLoadManager::unk000: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -37,13 +37,8 @@ public:
         BSFixedString* item = data();
         if (item) {
             const std::uint32_t count = _size;
-            if (count != 0) {
-                std::size_t remaining = count;
-                do {
-                    item->~BSFixedString();
-                    ++item;
-                    --remaining;
-                } while (remaining != 0);
+            for (std::uint32_t index = 0; index < count; ++index) {
+                item[index].~BSFixedString();
             }
             Free();
             _size = 0;
@@ -76,9 +71,7 @@ struct FixedString260
     // Forgets the text; the buffer goes with the object.
     ~FixedString260()
     {
-        if (data) {
-            data = nullptr;
-        }
+        data = nullptr;
     }
 
     void Format(const char* a_format, ...);  // callee at 0x1c9390

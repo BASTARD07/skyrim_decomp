@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except BSFixedString::empty and operator!=, which follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h; names as labelled below
+// Code origin: original reconstruction from the pinned image listing, except the BSFixedString default constructor, BSFixedString::empty and operator!=, which follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSaveLoadManager, BGSSaveLoadManager::~BGSSaveLoadManager, BGSSaveLoadManager::ProcessEvent, BGSSaveLoadManager::playerIDNameMap, BGSSaveLoadManager::unk0A0, BGSSaveLoadManager::currentPlayerID, BSTEventSink, BSTEventSink::~BSTEventSink, BSTEventSink::ProcessEvent, BSTEventSource, BSTEventSource::SendEvent, BSEventNotifyControl, BSEventNotifyControl::kContinue, RaceSexMenuEvent, RaceSexMenuEvent::NameChangedEvent, BSSaveDataEvent, BSSystemEvent, BGSSaveLoadManagerEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data, BSFixedString::size, BSFixedString::empty, a_string, a_lhs, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString, BSFixedString::BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data, BSFixedString::size, BSFixedString::empty, a_string, a_lhs, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadManager::CharacterKey::characterID, BGSSaveLoadManager::CharacterKey::isModded: CRASHLOGGER_PDB(59818@2026.10.24); that type has them as the first two words of SaveEntry
 // BGSSaveLoadManager::CharacterKey, BGSSaveLoadManager::CharacterNameMap, BGSSaveLoadManager::CharacterNameMap::Function62ea10, BGSSaveLoadManager::CharacterNameMap::unk00, a_character, a_name, BGSSaveLoadManager::Function624840, RaceSexMenuEvent::NameChangedEvent::newName, BSTEventSource::unk00, BGSSaveLoadManager::unk0D8, g_defaultName20ae4b0: GUESS(low)
 #pragma once
@@ -21,11 +21,13 @@ enum class BSEventNotifyControl
 
 struct RaceSexMenuEvent
 {
-    // Sent with the name the player has just chosen.
-    struct NameChangedEvent
-    {
-        const char* newName;  // 00
-    };
+    struct NameChangedEvent;
+};
+
+// guess: sent with the name the player has just chosen.
+struct RaceSexMenuEvent::NameChangedEvent
+{
+    const char* newName;  // 00
 };
 
 // Partial view of an event source; its own members are not declared.
@@ -46,12 +48,12 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
 };
 
-// Pooled string handle: equal strings share one pointer.
+// Partial view of a pooled string handle: equal strings share one pointer.
 class BSFixedString
 {
 public:
     // Starts without a string.
-    BSFixedString() noexcept : _data(nullptr) {}
+    BSFixedString() : _data(nullptr) {}
     BSFixedString(const char* a_string);  // callee at 0xeb0f90
     ~BSFixedString();                     // callee at 0xeb1100
 

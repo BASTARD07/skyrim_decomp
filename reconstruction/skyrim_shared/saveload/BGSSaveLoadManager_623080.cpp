@@ -15,7 +15,7 @@ bool BGSSaveLoadManager::Function623080()
         return false;
     }
 
-    eventSource.SendEvent(BGSSaveLoadManagerEvent{ kEventType2, false });
+    SendEvent(BGSSaveLoadManagerEvent{ kEventType2, false });
 
     char path[kPathSize];
     GetSaveDataSystemUtility()->PrepareFileSavePath(fileName, path, false, false);

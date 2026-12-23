@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing, except HasValidHandle, which follows the solved unit Actor_6bdda0.cpp, and the two NiPointer operators, which follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x623310 BGSSaveLoadManager::Function623310
-// HasValidHandle, a_handle, index, table, entry, kIndexMask, kAgeMask, kInUseBit, kIndexShift, allowed: GUESS(low); the first two, table and entry are named as in skyrim_shared/actors/Actor_6bdda0.cpp, the masks as in skyrim_shared/refs/BSPointerHandleLookup.h
+// HasValidHandle, a_handle, index, entry, kIndexMask, kAgeMask, kInUseBit, kIndexShift, allowed: GUESS(low); the first two and entry are named as in skyrim_shared/actors/Actor_6bdda0.cpp, the masks as in skyrim_shared/refs/BSPointerHandleLookup.h
 // Adapted bodies: HasValidHandle follows the function of that name in skyrim_shared/actors/Actor_6bdda0.cpp (this project, MIT); NiPointer::operator bool and NiPointer::operator-> follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h (MIT), the second without its assertion.
 #include "BGSSaveLoadManager_623310.h"
 
@@ -17,8 +17,7 @@ namespace
     inline bool HasValidHandle(std::uint32_t a_handle)
     {
         std::uint32_t       index = a_handle & kIndexMask;
-        HandleEntry_6bdda0* table = g_handleTable;
-        HandleEntry_6bdda0& entry = table[index];
+        HandleEntry_6bdda0& entry = g_handleTable[index];
         if ((entry.handleBits & kInUseBit) == 0) {
             return false;
         }
@@ -29,7 +28,7 @@ namespace
     }
 }
 
-// guess: true when neither the player's handle nor the two counters stand in the way of saving.
+// guess: true when neither the player's handle, nor one counter, nor one further check of the same owner stands in the way of saving.
 bool BGSSaveLoadManager::Function623310()
 {
     bool allowed = true;
@@ -39,6 +38,7 @@ bool BGSSaveLoadManager::Function623310()
     if (g_owner219e5c0->unk170 > 0) {
         return false;
     }
+    // Only this last check goes through the result variable.
     if (g_owner219e5c0->Function11696e0()) {
         allowed = false;
     }

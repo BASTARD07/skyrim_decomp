@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling AutoMemContext via bscore/AutoMemContext.h; solved units of this project; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling AutoMemContext bodies and the class name from the Fallout 4 symbol file, both through bscore/AutoMemContext.h, no symbol file was opened; solved units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except the AutoMemContext constructor and destructor, which follow bscore/AutoMemContext.h; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // memoryContext, context, pattern, flag, id, flagBit2, words: GUESS(low)
 // 0x6236e0 BGSSaveLoadManager::Function6236e0
 // Adapted bodies: AutoMemContext::AutoMemContext and AutoMemContext::~AutoMemContext, used through bscore/AutoMemContext.h, follow the sibling source below (CC0-1.0); BGSSaveLoadManager::Function623590 is the body of BGSSaveLoadManager_623590.cpp (this project, MIT).
@@ -37,7 +38,7 @@ inline void BGSSaveLoadManager::Function623590(const CharacterKey* a_key, BSTArr
 // guess: rebuilds the manager's own save list for the given character, with an event before and after.
 void BGSSaveLoadManager::Function6236e0(const CharacterKey* a_key)
 {
-    eventSource.SendEvent(BGSSaveLoadManagerEvent{ kEventType0, false });
+    SendEvent(BGSSaveLoadManagerEvent{ kEventType0, false });
     Function623590(a_key, &saveGameList);
-    eventSource.SendEvent(BGSSaveLoadManagerEvent{ kEventType0, true });
+    SendEvent(BGSSaveLoadManagerEvent{ kEventType0, true });
 }

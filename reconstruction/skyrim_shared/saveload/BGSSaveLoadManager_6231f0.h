@@ -138,6 +138,7 @@ static_assert(offsetof(PlayerCamera, currentState) == 0x28, "PlayerCamera::curre
 static_assert(offsetof(PlayerCamera, cameraStates) == 0xB8, "PlayerCamera::cameraStates offset");
 extern PlayerCamera* g_playerCamera31a5478;  // data at 0x31a5478
 
+// Partial view: only the one call made here is declared.
 class Owner1169700
 {
 public:

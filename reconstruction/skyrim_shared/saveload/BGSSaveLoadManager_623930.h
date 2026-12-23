@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; solved units of this project; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except BSTArray::Clear, which follows bscore/BSTArray.h, and BSTArray::begin, BSTArray::end and BSTArray::empty, which follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSaveLoadManager, BGSSaveLoadManager::unk118, BGSSaveLoadManager::unk119, BGSSaveLoadManager::unk11C, BGSSaveLoadFileEntry, BSTArray, BSTArray::begin, BSTArray::end, BSTArray::empty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -20,7 +20,7 @@ public:
 };
 static_assert(sizeof(BGSSaveLoadFileEntry) == 0x78, "BGSSaveLoadFileEntry size");
 
-// An engine array: heap block, then the element count.
+// Partial view of an engine array: heap block, then the element count.
 template <class T>
 class BSTArray
 {
