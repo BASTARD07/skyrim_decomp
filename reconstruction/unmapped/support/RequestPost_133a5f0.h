@@ -29,6 +29,7 @@ struct HeldObject_133a5f0
 class PostedRequest_133a5f0
 {
 public:
+    // Taking over the members cannot fail, so the move promises not to throw.
     PostedRequest_133a5f0(PostedRequest_133a5f0&& a_other) noexcept;
 
     void*              context;  // 000
