@@ -7007,8 +7007,8 @@ class Bot:
                       '--low-water', str(WINDOW_LOW_WATER), '--slice', str(WINDOW_SLICE)]
             for directory in RESERVED_DIRS:
                 offers += ['--reserved-dir', str(self.root / directory)]
-            for rva in extra:
-                offers += ['--extra-rva', hex(rva)]
+            if extra:  # one argument: a flag per function of a full-size PR is over the Windows command-line limit
+                offers += ['--extra-rva', ','.join(map(hex, extra))]
             summary = self.run(offers, cwd=self.tree, timeout=1800).stdout
             note = offer_summary(summary)
             if note:
