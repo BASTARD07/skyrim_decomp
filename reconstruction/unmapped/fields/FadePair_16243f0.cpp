@@ -37,7 +37,8 @@ void FadePair_16243f0<Use>::SetActive(bool a_active)
         StartFade(base, wanted, 1, 0.15f, 0.0f);
     }
     if (a_active) {
-        StartFade(extra, 1.0f, 2, 0.22f, 0.015f);
+        // Turning on waits a tenth of 0.15 seconds before the second fade moves.
+        StartFade(extra, 1.0f, 2, 0.22f, 0.15f * 0.1f);
     } else {
         StartFade(extra, 0.0f, 2, 0.15f, 0.0f);
     }
