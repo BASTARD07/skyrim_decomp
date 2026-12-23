@@ -6,6 +6,6 @@
 
 #include <cstdint>
 
-// Upsamples one row of an image plane by two in both directions and returns out.
-std::uint8_t* stbi__resample_row_hv_2(std::uint8_t* out, const std::uint8_t* in_near, const std::uint8_t* in_far, std::int32_t w,
+// Makes one output row of twice the width from two neighbouring rows of an image plane, the near one weighted more, and returns out.
+std::uint8_t* stbi__resample_row_hv_2(std::uint8_t* out, std::uint8_t* in_near, std::uint8_t* in_far, std::int32_t w,
     std::int32_t hs);  // compared: 0x59c7b0

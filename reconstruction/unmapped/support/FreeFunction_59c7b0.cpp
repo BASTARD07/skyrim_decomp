@@ -2,7 +2,7 @@
 // Code origin: adapted from stbi__resample_row_hv_2 of nothings/stb stb_image.h at 21866938dc8288aec83f31bb02e655a0d3847cd7.
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // 0x59c7b0 stbi__resample_row_hv_2
-// CI hash: 0x59c7b0 ?stbi__resample_row_hv_2@@YAPEAEPEAEPEBE1HH@Z
+// CI hash: 0x59c7b0 ?stbi__resample_row_hv_2@@YAPEAEPEAE00HH@Z
 // Adapted bodies: stbi__resample_row_hv_2, stbi__div4 and stbi__div16 (macros there), from nothings/stb stb_image.h.
 #include "FreeFunction_59c7b0.h"
 
@@ -18,9 +18,10 @@ inline std::uint8_t stbi__div16(std::int32_t x)
     return static_cast<std::uint8_t>(x >> 4);
 }
 
-// Weights the near row three to one against the far row, then does the same between neighbouring sums while writing twice the width.
-// hs, the horizontal expansion, is not used.
-std::uint8_t* stbi__resample_row_hv_2(std::uint8_t* out, const std::uint8_t* in_near, const std::uint8_t* in_far, std::int32_t w, std::int32_t)
+// Each input column gives a sum of three times the near sample plus the far one. Between two columns, two outputs are written, each
+// three parts of the closer sum and one part of the other, rounded and divided by sixteen. The first and last outputs, or both when
+// w is one, are the edge column's own sum, rounded and divided by four. hs, the horizontal expansion, is not used.
+std::uint8_t* stbi__resample_row_hv_2(std::uint8_t* out, std::uint8_t* in_near, std::uint8_t* in_far, std::int32_t w, std::int32_t)
 {
     if (w == 1) {
         out[0] = out[1] = stbi__div4(3 * in_near[0] + in_far[0] + 2);
