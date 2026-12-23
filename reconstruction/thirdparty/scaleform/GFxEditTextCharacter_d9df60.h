@@ -1,9 +1,9 @@
 // Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and community declarations; names as labelled below
+// Code origin: original reconstruction from the pinned image listing and community declarations; names as labelled below; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxEditTextCharacter, GMatrix2D, Scaleform::Render::Text::DocView, Scaleform::Render::Text::DocView::GetViewRect: CRASHLOGGER_PDB(59818@2026.10.24)
 // DisplayInfo, DisplayInfo::Flag, DisplayInfo::kX, DisplayInfo::kY, DisplayInfo::GetX, DisplayInfo::GetY, DisplayInfo::IsFlagSet, GMatrix2D::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PointF, RectF, TopLeft, left, top, right, bottom, GeomData, GetTextOrigin, TransformPoint, TransformPointByInverse, varsSet, matrix, geomData, document, x, y, unk10, unk000, unk070, unk0E0: GUESS(low)
+// PointF, RectF, TopLeft, left, top, right, bottom, GeomData, newX, newY, other, result, point, info, flag, kTwipsPerPixel, kTwipsPerPixelF, textMatrix, position, transformed, GetTextOrigin, TransformPoint, TransformPointByInverse, varsSet, matrix, geomData, document, x, y, unk10, unk000, unk070, unk0E0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -11,11 +11,12 @@
 
 struct PointF
 {
+    // Leaves the coordinates unset.
     PointF() {}
+    // A point at the given coordinates.
     PointF(float newX, float newY) : x(newX), y(newY) {}
 
-    PointF(const PointF& other) : x(other.x), y(other.y) {}
-
+    // Copies both coordinates.
     PointF& operator=(const PointF& other)
     {
         x = other.x;
@@ -23,6 +24,7 @@ struct PointF
         return *this;
     }
 
+    // Moves the point back by the other one.
     PointF& operator-=(const PointF& other)
     {
         x -= other.x;
@@ -38,6 +40,7 @@ struct PointF
 
 struct RectF
 {
+    // The top left corner.
     PointF TopLeft() const { return PointF(left, top); }
 
     // 00
@@ -69,7 +72,9 @@ public:
         kY = 1 << 1
     };
 
+    // True when the value the flag stands for was set.
     bool IsFlagSet(Flag flag) const { return (varsSet & flag) != 0; }
+    // The set position, in pixels.
     double GetX() const { return x; }
     double GetY() const { return y; }
 

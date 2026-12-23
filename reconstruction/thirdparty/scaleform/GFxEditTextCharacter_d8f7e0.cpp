@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; class views follow the matched units beside this one.
+// Code origin: original, from the pinned image listing; class views follow the matched units beside this one; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: CC0-1.0
 // 0xd8f7e0 GFxEditTextCharacter::CheckAdvanceStatus
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
@@ -15,8 +15,8 @@ int GFxEditTextCharacter::CheckAdvanceStatus(bool playingNow)
         bool needsAdvance = IsAdvanceForced() || binding->pendingCount != 0;
         if (!needsAdvance) {
             GFxMovieRoot* const root = OwningRoot();
-            if (stateFlags & kFocusable) {
-                TextEditorKit* const kit = document->editorKit;
+            if (characterFlags & kFocusable) {
+                Scaleform::GFx::Text::EditorKit* const kit = document->editorKit;
                 if (kit) {
                     needsAdvance = (kit->IsEditable() && root->IsFocused(this)) || kit->IsAlwaysActive();
                 }

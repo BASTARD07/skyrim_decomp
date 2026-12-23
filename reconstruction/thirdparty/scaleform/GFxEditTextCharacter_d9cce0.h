@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Code origin: original, from the pinned image listing; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: CC0-1.0
-// GFxMovieRoot, DocView: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter, GFxEditTextCharacter::SetSelection, GFxEditTextCharacter::CreateEditorKit, GFxEditTextCharacter::MarkTextDirty, GFxEditTextCharacter::OwningRoot, EditorKit, EditorKit::SetSelection, StyledText, StyledText::GetLength, GMin, first, second, kRootTextDirty, rootFlags, editorKit, text, document, begin, end, length, root, unk*, Slot*: GUESS(low)
+// GFxMovieRoot, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxEditTextCharacter, GFxEditTextCharacter::SetSelection, GFxEditTextCharacter::CreateEditorKit, GFxEditTextCharacter::MarkTextDirty, GFxEditTextCharacter::OwningRoot, EditorKit::SetSelection, StyledText, StyledText::GetLength, GMin, first, second, kRootTextDirty, rootFlags, editorKit, text, document, begin, end, length, root, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,11 +24,20 @@ inline T GMin(T first, T second)
     return first < second ? first : second;
 }
 
-class EditorKit
+namespace Scaleform
 {
-public:
-    void SetSelection(std::ptrdiff_t begin, std::ptrdiff_t end);
-};
+    namespace GFx
+    {
+        namespace Text
+        {
+            class EditorKit
+            {
+            public:
+                void SetSelection(std::ptrdiff_t begin, std::ptrdiff_t end);
+            };
+        }
+    }
+}
 
 class StyledText
 {
@@ -36,18 +45,27 @@ public:
     std::size_t GetLength() const;
 };
 
-class DocView
+namespace Scaleform
 {
-public:
-    std::uint8_t unk000[0x10];
-    // 10
-    StyledText* text;
-    std::uint8_t unk018[0x168];
-    // 180
-    EditorKit* editorKit;
-};
-static_assert(0x10 == offsetof(DocView, text), "styled text pointer");
-static_assert(0x180 == offsetof(DocView, editorKit), "editor pointer");
+    namespace Render
+    {
+        namespace Text
+        {
+            class DocView
+            {
+            public:
+                std::uint8_t unk000[0x10];
+                // 10
+                StyledText* text;
+                std::uint8_t unk018[0x168];
+                // 180
+                GFx::Text::EditorKit* editorKit;
+            };
+            static_assert(0x10 == offsetof(DocView, text), "styled text pointer");
+            static_assert(0x180 == offsetof(DocView, editorKit), "editor pointer");
+        }
+    }
+}
 
 class GFxEditTextCharacter
 {
@@ -82,8 +100,10 @@ public:
     // Selects the characters from begin to end.
     void SetSelection(std::ptrdiff_t begin, std::ptrdiff_t end);
 
-    void CreateEditorKit();
+    // Returns the editor kit, made on first use.
+    Scaleform::GFx::Text::EditorKit* CreateEditorKit();  // external
 
+    // Asks the movie root to lay the text out again.
     void MarkTextDirty()
     {
         if (GFxMovieRoot* const root = OwningRoot()) {
@@ -93,6 +113,6 @@ public:
 
     std::uint8_t unk008[0x110];
     // 118
-    DocView* document;
+    Scaleform::Render::Text::DocView* document;
 };
 static_assert(0x118 == offsetof(GFxEditTextCharacter, document), "text view pointer");

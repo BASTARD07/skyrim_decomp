@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled below; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GRefCountImplCore: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount, GFxEditTextCharacter, GFxEditTextCharacter::OnEditorChanged, EditTextBase, EditTextListener, TextEditor, StoreTextVariable, NotifyChanged, editor, editorBody, baseBody: GUESS(low)
+// refCount, GFxEditTextCharacter, GFxEditTextCharacter::OnEditorChanged, EditTextBase, EditTextListener, TextEditor, StoreTextVariable, NotifyChanged, editor, unk10, baseBody: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,11 +19,12 @@ public:
 };
 static_assert(sizeof(GRefCountImplCore) == 0x10, "GRefCountImplCore size");
 
-// guess: the reference-counted editor that reports a change of the text.
+// guess: the reference-counted editor that reports a change of the text. The function discards the
+// parameter as a whole object, which is all that supports the size; the contents are not known.
 class TextEditor : public GRefCountImplCore
 {
 public:
-    std::uint64_t editorBody[0x10];
+    std::uint64_t unk10[0x10];
 };
 static_assert(sizeof(TextEditor) == 0x90, "TextEditor size");
 

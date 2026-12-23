@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; class views follow the matched units beside this one.
+// Code origin: original, from the pinned image listing; class views follow the matched units beside this one; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GRefCountImpl, GRefCountImpl::AddRef, GRefCountImpl::Release, GFxMovieRoot, GFxState, Scaleform::Render::Text::DocView: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxStateBag, GFxStateBag::GetStateAddRef, GFxStateBag::GetStateBagImpl, GFxStateBag::SetState, GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxEditTextCharacter, GFxEditTextCharacter::CreateEditorKit, OwningRoot, TextEditorKit, SetReadOnly, SetSelectable, SetClipboard, SetKeyMap, SetWideCursor, EditTextDef, IsReadOnly, IsSelectable, HasWideCursor, TakeState, k*, refCount, document, definition, editorKit, clipboard, keyMap, kitFlags, defFlags, textFlags, states, held, object, stateType, state, kit, enable, unk*, Slot*: GUESS(low)
+// GRefCountImpl, GRefCountImpl::AddRef, GRefCountImpl::Release, GFxMovieRoot, GFxState, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxStateBag, GFxStateBag::GetStateAddRef, GFxStateBag::GetStateBagImpl, GFxStateBag::SetState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxEditTextCharacter, GFxEditTextCharacter::CreateEditorKit, OwningRoot, AdoptingPtr, SetReadOnly, SetSelectable, SetClipboard, SetKeyMap, EditorKit::SetUnk0004, TextFieldDef, IsReadOnly, IsSelectable, HasUnk0100, TakeState, k*, refCount, document, textDef, editorKit, clipboard, keyMap, flags, defFlags, textFlags, states, held, object, stateType, state, kit, enable, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,20 +21,22 @@ public:
     std::int32_t refCount;
 };
 
-// Holds one reference to a counted object.
+// Holds one reference to a counted object. Unlike the community GPtr, construction adds no reference.
 template <class T>
-class GPtr
+class AdoptingPtr
 {
 public:
     // Takes over a reference the caller already holds.
-    explicit GPtr(T* object) : held(object) {}
-    ~GPtr()
+    explicit AdoptingPtr(T* object) : held(object) {}
+    // Gives the reference up.
+    ~AdoptingPtr()
     {
         if (held) {
             held->Release();
         }
     }
-    GPtr& operator=(T* object)
+    // Shares another object, with a reference of its own.
+    AdoptingPtr& operator=(T* object)
     {
         if (object) {
             object->AddRef();
@@ -73,37 +75,52 @@ public:
     GFxStateBag states;
 };
 
-// The object that handles input for an interactive text field.
-class TextEditorKit
+namespace Scaleform
 {
-public:
-    static constexpr std::uint16_t kReadOnly = 0x1;
-    static constexpr std::uint16_t kSelectable = 0x2;
-    static constexpr std::uint16_t kWideCursor = 0x4;
-
-    void SetReadOnly() { kitFlags |= kReadOnly; }
-    void SetSelectable() { kitFlags |= kSelectable; }
-    void SetWideCursor(bool enable)
+    namespace GFx
     {
-        if (enable) {
-            kitFlags |= kWideCursor;
-        } else {
-            kitFlags &= ~kWideCursor;
+        namespace Text
+        {
+            // The object that handles input for an interactive text field.
+            class EditorKit
+            {
+            public:
+                static constexpr std::uint16_t kReadOnly = 0x1;
+                static constexpr std::uint16_t kSelectable = 0x2;
+                // Not identified; copied from the field's flag 0x100.
+                static constexpr std::uint16_t kUnk0004 = 0x4;
+
+                // Marks the text as not editable.
+                void SetReadOnly() { flags |= kReadOnly; }
+                // Marks the text as selectable.
+                void SetSelectable() { flags |= kSelectable; }
+                // Sets or clears the unidentified flag.
+                void SetUnk0004(bool enable)
+                {
+                    if (enable) {
+                        flags |= kUnk0004;
+                    } else {
+                        flags &= ~kUnk0004;
+                    }
+                }
+                // Shares the clipboard state.
+                void SetClipboard(GFxState* state) { clipboard = state; }
+                // Shares the key map state.
+                void SetKeyMap(GFxState* state) { keyMap = state; }
+
+                std::uint8_t unk00[0x18];
+                // 18
+                AdoptingPtr<GFxState> clipboard;
+                // 20
+                AdoptingPtr<GFxState> keyMap;
+                std::uint8_t unk28[0x60];
+                // 88
+                std::uint16_t flags;
+            };
+            static_assert(offsetof(EditorKit, flags) == 0x88, "EditorKit::flags offset");
         }
     }
-    void SetClipboard(GFxState* state) { clipboard = state; }
-    void SetKeyMap(GFxState* state) { keyMap = state; }
-
-    std::uint8_t unk00[0x18];
-    // 18
-    GPtr<GFxState> clipboard;
-    // 20
-    GPtr<GFxState> keyMap;
-    std::uint8_t unk28[0x60];
-    // 88
-    std::uint16_t kitFlags;
-};
-static_assert(offsetof(TextEditorKit, kitFlags) == 0x88, "TextEditorKit::kitFlags offset");
+}
 
 namespace Scaleform
 {
@@ -114,23 +131,26 @@ namespace Scaleform
             class DocView
             {
             public:
-                TextEditorKit* CreateEditorKit();
+                GFx::Text::EditorKit* CreateEditorKit();
 
                 std::uint8_t unk000[0x180];
                 // 180
-                TextEditorKit* editorKit;
+                GFx::Text::EditorKit* editorKit;
             };
         }
     }
 }
 
-class EditTextDef
+// The definition the field was made from.
+class TextFieldDef
 {
 public:
     static constexpr std::uint16_t kReadOnly = 0x8;
     static constexpr std::uint16_t kSelectable = 0x20;
 
+    // True when the user may not edit the text.
     bool IsReadOnly() const { return (defFlags & kReadOnly) != 0; }
+    // True when the user may select text.
     bool IsSelectable() const { return (defFlags & kSelectable) != 0; }
 
     std::uint8_t unk00[0x70];
@@ -141,7 +161,8 @@ public:
 class GFxEditTextCharacter
 {
 public:
-    static constexpr std::uint16_t kWideCursor = 0x100;
+    // Not identified; handed on to the editor kit.
+    static constexpr std::uint16_t kUnk0100 = 0x100;
     static constexpr std::uint32_t kClipboardState = 0x18;
     static constexpr std::uint32_t kKeyMapState = 0x19;
 
@@ -169,15 +190,17 @@ public:
     // slot 0x15
     virtual GFxMovieRoot* OwningRoot();
 
-    TextEditorKit* CreateEditorKit();  // compared: 0xd90620
+    Scaleform::GFx::Text::EditorKit* CreateEditorKit();  // compared: 0xd90620
 
-    bool IsReadOnly() const { return definition->IsReadOnly(); }
-    bool IsSelectable() const { return definition->IsSelectable(); }
-    bool HasWideCursor() const { return (textFlags & kWideCursor) != 0; }
+    // What the definition says about editing and selecting.
+    bool IsReadOnly() const { return textDef->IsReadOnly(); }
+    bool IsSelectable() const { return textDef->IsSelectable(); }
+    // Tests the unidentified field flag.
+    bool HasUnk0100() const { return (textFlags & kUnk0100) != 0; }
 
     std::uint8_t unk08[0x108];
     // 110
-    EditTextDef* definition;
+    TextFieldDef* textDef;
     // 118
     Scaleform::Render::Text::DocView* document;
     std::uint8_t unk120[0x40];

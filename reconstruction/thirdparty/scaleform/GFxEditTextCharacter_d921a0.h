@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled below; no SDK source was opened, though the log access (GetLog, LogError, LogRef), the font handle's type and bind-index split and the reading of the font resource type follow general familiarity with the library
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxEditTextCharacter, GFxResource, GFxResource::Release, GRefCountImpl, GRefCountImpl::AddRef, GRefCountImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxResource::GetResourceTypeCode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxLog: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_missingFontFormat1a301a0, g_wrongFontTypeFormat1a30200, GetFontResource, GetId, GetLog, Slot01 to Slot29, kTypeMask, kTypeFont, LogSink, LogSink::LogError, GFxLog::unk10, GFxLog::sink, LogRef, LogRef::log, source, ResourceHandle, ResourceHandle::resource, ResourceHandle::binding, FontHandle, FontHandle::type, FontHandle::bindIndex, FontHandle::unk08, ResourceBinding, ResourceBinding::GetResource, TaggedText, TaggedText::Node, TaggedText::Node::text, TaggedText::Pointer, TaggedText::pointer, TaggedText::ToCStr, TextFieldDef, TextFieldDef::fontHandle, TextFieldDef::fontId, TextFieldDef::GetFontId, TextFieldDef::defaultText, characterId, def, binding, format, handle, log, font, untagged, unk00, unk008, unk08, unk022, unk04, unk32, unk34, unk118: GUESS(low)
+// g_missingFontFormat1a301a0, g_wrongFontTypeFormat1a30200, GetFontResource, GetId, GetLog, Slot01 to Slot29, kTypeMask, kTypeFont, LogSink, LogSink::LogError, GFxLog::unk10, GFxLog::sink, LogRef, LogRef::log, source, ResourceHandle, ResourceHandle::resource, ResourceHandle::binding, ResourceReference, ResourceReference::ReferenceType, ResourceReference::kPointer, ResourceReference::kIndex, ResourceReference::type, ResourceReference::resource, ResourceReference::bindIndex, ResourceBinding, ResourceBinding::GetResource, TaggedText, TaggedText::Node, TaggedText::Node::text, TaggedText::Pointer, TaggedText::Pointer::node, TaggedText::Pointer::bits, TaggedText::pointer, TaggedText::ToCStr, TextFieldDef, TextFieldDef::fontHandle, TextFieldDef::fontId, TextFieldDef::GetFontId, TextFieldDef::defaultText, characterId, textDef, binding, format, reference, log, font, untagged, unk00, unk008, refCount, unk022, unk32, unk34, unk118: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -31,11 +31,11 @@ class GRefCountImpl
 {
 public:
     virtual ~GRefCountImpl();
-    int AddRef();
+    void AddRef();
     void Release();
 
     // 08
-    std::uint64_t unk08;
+    std::int32_t refCount;
 };
 
 // The part of the log that takes formatted messages.
@@ -61,18 +61,21 @@ static_assert(offsetof(GFxLog, sink) == 0x18, "message part of the log");
 class LogRef
 {
 public:
+    // Takes a reference of its own.
     LogRef(GFxLog* source) : log(source)
     {
         if (log) {
             log->AddRef();
         }
     }
+    // Gives the reference up.
     ~LogRef()
     {
         if (log) {
             log->Release();
         }
     }
+    // The held log.
     GFxLog* operator->() const { return log; }
 
 private:
@@ -84,6 +87,7 @@ class ResourceBinding;
 // A resource with the binding it came from; owns one reference.
 struct ResourceHandle
 {
+    // Gives the reference up.
     ~ResourceHandle()
     {
         if (resource) {
@@ -97,20 +101,31 @@ struct ResourceHandle
     ResourceBinding* binding;
 };
 
-// Names a font either directly or by its place in a resource binding.
-struct FontHandle
+// Names a resource either directly or by its place in a resource binding.
+struct ResourceReference
 {
+    enum ReferenceType : std::int32_t
+    {
+        kPointer = 0,
+        kIndex = 1
+    };
+
     // 00
-    std::uint32_t type;
-    std::uint32_t unk04;
+    ReferenceType type;
     // 08
-    std::uint64_t bindIndex;
+    union
+    {
+        GFxResource* resource;
+        std::uint32_t bindIndex;
+    };
 };
+static_assert(sizeof(ResourceReference) == 0x10, "ResourceReference size");
 
 class ResourceBinding
 {
 public:
-    ResourceHandle GetResource(const FontHandle& handle) const;
+    // Resolves a reference, as in the 0xd93e90 unit.
+    ResourceHandle GetResource(const ResourceReference& reference);  // external
 };
 
 // A string whose pointer keeps flags in its two low bits.
@@ -130,6 +145,7 @@ struct TaggedText
         std::uintptr_t bits;
     };
 
+    // The characters, with the flag bits cleared from the pointer.
     const char* ToCStr() const
     {
         Pointer untagged = pointer;
@@ -141,15 +157,18 @@ struct TaggedText
     Pointer pointer;
 };
 
-struct TextFieldDef
+// The definition the field was made from.
+class TextFieldDef
 {
+public:
+    // The id of the font the definition names.
     std::uint32_t GetFontId() const { return fontId; }
 
     // 00
     std::uint8_t unk00[0x20];
     // 20
-    FontHandle fontHandle;
-    // 30
+    ResourceReference fontHandle;
+    // 30: the id takes the low half of this word
     std::uint32_t fontId : 16;
     std::uint32_t unk32 : 16;
     std::uint8_t unk34[0x2C];
@@ -206,9 +225,11 @@ public:
     virtual void Slot29();
     virtual GFxLog* GetLog() const;  // 2A
 
+    // The character id.
     std::uint32_t GetId() const { return characterId; }
 
     // The font resource this field's definition names, or null with an error in the log.
+    // The caller gets a borrowed pointer: the reference taken here is given up on return.
     GFxResource* GetFontResource();
 
     // 008
@@ -217,12 +238,12 @@ public:
     std::uint16_t characterId;
     std::uint8_t unk022[0xEE];
     // 110
-    TextFieldDef* def;
+    TextFieldDef* textDef;
     // 118
     std::uint64_t unk118;
     // 120
     ResourceBinding* binding;
 };
 static_assert(offsetof(GFxEditTextCharacter, characterId) == 0x20, "character id");
-static_assert(offsetof(GFxEditTextCharacter, def) == 0x110, "text field definition pointer");
+static_assert(offsetof(GFxEditTextCharacter, textDef) == 0x110, "text field definition pointer");
 static_assert(offsetof(GFxEditTextCharacter, binding) == 0x120, "resource binding pointer");

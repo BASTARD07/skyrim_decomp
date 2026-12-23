@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; class views follow the matched units beside this one.
+// Code origin: original, from the pinned image listing; class views follow the matched units beside this one; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: CC0-1.0
-// GFxEditTextCharacter, GFxMovieRoot, Scaleform::Render::Text::DocView: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter::CheckAdvanceStatus, CanAdvance, NeedsAdvance, IsUnloading, OwningRoot, GFxMovieRoot::IsFocused, TextEditorKit, IsEditable, IsAlwaysActive, VariableBinding, k*, characterFlags, stateFlags, textFlags, kitFlags, document, editorKit, binding, pendingCount, playingNow, status, kit, root, character, unk*, Slot*: GUESS(low)
+// GFxEditTextCharacter, GFxMovieRoot, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxEditTextCharacter::CheckAdvanceStatus, CanAdvance, IsLoaded, IsAdvanceForced, OwningRoot, GFxMovieRoot::IsFocused, IsEditable, IsAlwaysActive, VariableBinding, k*, stateFlags, characterFlags, textFlags, EditorKit::flags, document, editorKit, binding, pendingCount, playingNow, needsAdvance, status, kit, root, character, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,21 +16,32 @@ public:
     bool IsFocused(GFxEditTextCharacter* character);
 };
 
-// The object that handles input for an interactive text field.
-class TextEditorKit
+namespace Scaleform
 {
-public:
-    static constexpr std::uint16_t kReadOnly = 0x1;
-    static constexpr std::uint16_t kAlwaysActive = 0x20;
+    namespace GFx
+    {
+        namespace Text
+        {
+            // The object that handles input for an interactive text field.
+            class EditorKit
+            {
+            public:
+                static constexpr std::uint16_t kReadOnly = 0x1;
+                static constexpr std::uint16_t kAlwaysActive = 0x20;
 
-    bool IsEditable() const { return (kitFlags & kReadOnly) == 0; }
-    bool IsAlwaysActive() const { return (kitFlags & kAlwaysActive) != 0; }
+                // True when the user may change the text.
+                bool IsEditable() const { return (flags & kReadOnly) == 0; }
+                // guess: true when the kit needs a call each frame even without focus.
+                bool IsAlwaysActive() const { return (flags & kAlwaysActive) != 0; }
 
-    std::uint8_t unk00[0x88];
-    // 88
-    std::uint16_t kitFlags;
-};
-static_assert(offsetof(TextEditorKit, kitFlags) == 0x88, "TextEditorKit::kitFlags offset");
+                std::uint8_t unk00[0x88];
+                // 88
+                std::uint16_t flags;
+            };
+            static_assert(offsetof(EditorKit, flags) == 0x88, "EditorKit::flags offset");
+        }
+    }
+}
 
 namespace Scaleform
 {
@@ -43,7 +54,7 @@ namespace Scaleform
             public:
                 std::uint8_t unk000[0x180];
                 // 180
-                TextEditorKit* editorKit;
+                GFx::Text::EditorKit* editorKit;
             };
         }
     }
@@ -60,8 +71,8 @@ class GFxEditTextCharacter
 {
 public:
     static constexpr std::uint16_t kUnloading = 0x40;
-    static constexpr std::uint8_t kFocusable = 0x1;
-    static constexpr std::uint8_t kInactiveMask = 0xC;
+    static constexpr std::uint32_t kFocusable = 0x1;
+    static constexpr std::uint32_t kInactiveMask = 0xC;
     static constexpr std::uint16_t kForceAdvance = 0x4000;
 
     virtual void Slot00();
@@ -90,17 +101,20 @@ public:
 
     int CheckAdvanceStatus(bool playingNow);  // compared: 0xd8f7e0
 
-    bool IsLoaded() const { return (characterFlags & kUnloading) == 0; }
-    bool CanAdvance() const { return (stateFlags & kInactiveMask) == 0 && IsLoaded(); }
+    // guess: true until the field is being unloaded.
+    bool IsLoaded() const { return (stateFlags & kUnloading) == 0; }
+    // True when neither the inactive bits nor unloading rule the field out.
+    bool CanAdvance() const { return (characterFlags & kInactiveMask) == 0 && IsLoaded(); }
+    // guess: true when the field asks to be advanced whatever its other state.
     bool IsAdvanceForced() const { return (textFlags & kForceAdvance) != 0; }
 
     std::uint8_t unk08[0x8E];
     // 96
-    std::uint16_t characterFlags;
+    std::uint16_t stateFlags;
     std::uint8_t unk98[0x50];
     // E8
-    std::uint8_t stateFlags;
-    std::uint8_t unkE9[0x2F];
+    std::uint32_t characterFlags;
+    std::uint8_t unkEC[0x2C];
     // 118
     Scaleform::Render::Text::DocView* document;
     std::uint8_t unk120[0x18];
@@ -110,6 +124,6 @@ public:
     // 160
     std::uint16_t textFlags;
 };
-static_assert(offsetof(GFxEditTextCharacter, characterFlags) == 0x96, "characterFlags offset");
-static_assert(offsetof(GFxEditTextCharacter, stateFlags) == 0xE8, "stateFlags offset");
+static_assert(offsetof(GFxEditTextCharacter, stateFlags) == 0x96, "stateFlags offset");
+static_assert(offsetof(GFxEditTextCharacter, characterFlags) == 0xE8, "characterFlags offset");
 static_assert(offsetof(GFxEditTextCharacter, textFlags) == 0x160, "textFlags offset");

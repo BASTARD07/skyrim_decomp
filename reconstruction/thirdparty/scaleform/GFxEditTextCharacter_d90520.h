@@ -1,25 +1,30 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; class views follow the matched units beside this one.
+// Code origin: original, from the pinned image listing; class views follow the matched units beside this one; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GRefCountNTSImpl, GRefCountNTSImpl::Release, GFxMovieRoot, Scaleform::Render::Text::DocView: CRASHLOGGER_PDB(59818@2026.10.24)
-// GRefCountNTSImpl::AddRef, GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxEditTextCharacter, GFxEditTextCharacter::ResetComposition, OwningRoot, CompositionText, AssignText, AssignFontSource, SetHighlight, TextEditorKit, CreateCompositionText, GetHighlight, DocView::GetEditorKit, ObjectInterface, GetObjectType, OwnerNode, FindOwnedObject, g_emptyText1a273a8, kRootTextDirty, kOwnerType, refCount, document, editorKit, ownerNode, objectInterface, parent, above, ownedObject, rootFlags, held, object, text, source, chars, length, root, unk*, Slot*: GUESS(low)
+// GRefCountNTSImpl, GRefCountNTSImpl::Release, GFxMovieRoot, GASObject, GASObjectInterface, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
+// GRefCountImplCore, _refCount, GRefCountNTSImpl::AddRef, GPtr, GASObjectInterface::__proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxEditTextCharacter, GFxEditTextCharacter::ResetComposition, OwningRoot, CompositionText, AssignText, AssignOwnedObject, SetHighlight, CreateCompositionText, GetHighlight, DocView::GetEditorKit, GetObjectType, TextFieldObject, FindOwnedObject, GetOwnedObject, kEmptyWideText1a273a8, kRootTextDirty, kTextFieldType, document, editorKit, scriptObject, objectInterface, prototype, ownedObject, rootFlags, held, object, text, source, chars, length, root, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// The count is not atomic.
-class GRefCountNTSImpl
+class GRefCountImplCore
 {
 public:
-    void AddRef() { ++refCount; }
-    void Release();
+    virtual ~GRefCountImplCore();
 
-    std::uint8_t unk00[0x8];
     // 08
-    // volatile: CommonLibSSE-NG (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT, labelled above) declares this count volatile in GRefCountImplCore, the base of GRefCountNTSImpl
-    volatile std::int32_t refCount;
+    // volatile: CommonLibSSE-NG (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT, labelled above) declares this count volatile in GRefCountImplCore
+    volatile std::uint32_t _refCount;
+};
+
+class GRefCountNTSImpl : public GRefCountImplCore
+{
+public:
+    // Not thread-safe: a plain increment.
+    void AddRef() { ++_refCount; }
+    void Release();
 };
 
 // Shares ownership of a counted object.
@@ -27,6 +32,7 @@ template <class T>
 class GPtr
 {
 public:
+    // Takes a reference of its own.
     explicit GPtr(T* object)
     {
         if (object) {
@@ -34,31 +40,44 @@ public:
         }
         held = object;
     }
+    // Gives the reference up.
     ~GPtr()
     {
         if (held) {
             held->Release();
         }
     }
+    // The held object.
     T* operator->() const { return held; }
 
     T* held;
 };
 
+// guess: the text being composed by an input method.
 class CompositionText : public GRefCountNTSImpl
 {
 public:
-    void AssignFontSource(void* source);
+    // guess: takes what the script object owns.
+    void AssignOwnedObject(void* source);
     void AssignText(const wchar_t* chars, std::size_t length);
     void SetHighlight(const void* source);
 };
 
-class TextEditorKit
+namespace Scaleform
 {
-public:
-    CompositionText* CreateCompositionText();
-    const void* GetHighlight();
-};
+    namespace GFx
+    {
+        namespace Text
+        {
+            class EditorKit
+            {
+            public:
+                CompositionText* CreateCompositionText();
+                const void* GetHighlight();
+            };
+        }
+    }
+}
 
 namespace Scaleform
 {
@@ -71,55 +90,74 @@ namespace Scaleform
             public:
                 std::uint8_t unk000[0x180];
                 // 180
-                TextEditorKit* editorKit;
+                GFx::Text::EditorKit* editorKit;
 
-                TextEditorKit* GetEditorKit() const { return editorKit; }
+                // The editor kit, or null when the text is not interactive.
+                GFx::Text::EditorKit* GetEditorKit() const { return editorKit; }
             };
         }
     }
 }
 
-class ObjectInterface
+class GASObject;
+
+class GASObjectInterface
 {
 public:
-    virtual ~ObjectInterface();
+    virtual ~GASObjectInterface();
     virtual void Slot01();
     // slot 2
     virtual std::int32_t GetObjectType() const;
-};
 
-// A node that owns an object or takes the one of its nearest parent of the owner type.
-class OwnerNode
+    // 08
+    std::uint64_t unk08;
+    // 10
+    GASObject* __proto__;
+};
+static_assert(sizeof(GASObjectInterface) == 0x18, "GASObjectInterface size");
+
+class GASObject
 {
 public:
-    static constexpr std::int32_t kOwnerType = 13;
+    // 00
+    std::uint8_t unk00[0x20];
+    // 20
+    GASObjectInterface objectInterface;
+    // 38
+    std::uint8_t unk38[0x30];
+};
+static_assert(sizeof(GASObject) == 0x68, "GASObject size");
 
-    void* FindOwnedObject();
+// guess: the script object of a text field, as in the 0xd907d0 and 0xd94160 units; what it owns at
+// 0x70 is not identified.
+class TextFieldObject : public GASObject
+{
+public:
+    // guess: the type number of this class.
+    static constexpr std::int32_t kTextFieldType = 13;
 
-    // The owned object of this node, or the one found from its parent.
+    // Walks up the prototypes for the first owned object.
+    void* FindOwnedObject();  // external
+
+    // The owned object of this script object, or the one found from its prototype.
     void* GetOwnedObject() const
     {
         if (ownedObject) {
             return ownedObject;
         }
-        OwnerNode* const above = parent;
-        if (above && above->objectInterface.GetObjectType() == kOwnerType) {
-            return above->FindOwnedObject();
+        GASObject* const prototype = objectInterface.__proto__;
+        if (prototype && prototype->objectInterface.GetObjectType() == kTextFieldType) {
+            return static_cast<TextFieldObject*>(prototype)->FindOwnedObject();
         }
         return nullptr;
     }
 
-    std::uint8_t unk00[0x20];
-    // 20
-    ObjectInterface objectInterface;
-    std::uint8_t unk28[0x8];
-    // 30
-    OwnerNode* parent;
-    std::uint8_t unk38[0x38];
+    // 68
+    std::uint64_t unk68;
     // 70
     void* ownedObject;
 };
-static_assert(offsetof(OwnerNode, ownedObject) == 0x70, "OwnerNode::ownedObject offset");
+static_assert(offsetof(TextFieldObject, ownedObject) == 0x70, "TextFieldObject::ownedObject offset");
 
 class GFxMovieRoot
 {
@@ -131,7 +169,7 @@ public:
 
 // An empty text, shared read-only data.
 // The same global appears in other units with their own stand-in types; this unit models only what it uses.
-extern const wchar_t g_emptyText1a273a8[];
+extern const wchar_t kEmptyWideText1a273a8[];
 
 class GFxEditTextCharacter
 {
@@ -170,6 +208,6 @@ public:
     Scaleform::Render::Text::DocView* document;
     std::uint8_t unk120[0x88];
     // 1A8
-    OwnerNode* ownerNode;
+    TextFieldObject* scriptObject;
 };
-static_assert(offsetof(GFxEditTextCharacter, ownerNode) == 0x1A8, "GFxEditTextCharacter::ownerNode offset");
+static_assert(offsetof(GFxEditTextCharacter, scriptObject) == 0x1A8, "GFxEditTextCharacter::scriptObject offset");

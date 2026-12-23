@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and declarations; no SDK source was opened, though some guessed names and shapes follow general familiarity with the library; names as labelled below
+// Code origin: original reconstruction from the pinned image listing and declarations; no SDK source was opened, but the starting structure was partly guided by recollection of how the library's own version is built, then checked and corrected against the listing: the overall flow, the three-state tab flag, the member lookup on the prototype, the read-only choice, and the names IsTabEnabled, GetMemberRaw, CreateConstStringNode, IsUndefined, kUnset and GetEnvironment; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASGlobalContext, GASStringContext, GASStringContext::globalContext, GASGlobalContext::stringManager, GASObject, GASObjectInterface, GASEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GASStringNode, GASStringNode::ReleaseNode, GASStringNode::Release, GASStringManager, GASValue, GASValue::~GASValue, GASValue::ToBool: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_tabEnabledName1a297b8, GFxEditTextCharacter, IsTabEnabled, IsVisible, IsReadOnly, IsTabEnabledUndefined, IsTabEnabledTrue, GetEnvironment, GetMemberRaw, IsUndefined, CreateConstStringNode, CreateConstString, GASString, GASString::node, refCount, stringContext, EditorKitd94da0, TextDocViewd94da0, TextFieldDefd94da0, document, textDef, editorKit, readOnly, proto, objectInterface, characterFlags, kTabEnabledMask, kUndefined, kUnset, type, payload, environment, context, value, name, text, length, flags, source, Slot*, unk*: GUESS(low)
+// GASStringNode, GASStringNode::ReleaseNode, GASStringNode::Release, GASStringManager, GASValue, GASValue::~GASValue, GASValue::ToBool, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_tabEnabledName1a297b8, GFxEditTextCharacter, IsTabEnabled, IsVisible, IsReadOnly, IsTabEnabledUndefined, IsTabEnabledTrue, GetConstEnvironment, GetMemberRaw, IsUndefined, CreateConstStringNode, CreateConstString, GASString, GASString::node, refCount, stringContext, TextFieldDef, defFlags, kReadOnly, document, textDef, editorKit, proto, prototype, objectInterface, characterFlags, kTabEnabledMask, ValueType, kUndefined, kUnset, type, payload, environment, context, value, name, text, length, flags, source, Slot*, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,6 +15,7 @@ extern const char g_tabEnabledName1a297b8[];  // rva: 0x1a297b8
 struct GASStringNode
 {
     void ReleaseNode();  // external
+    // Gives a reference up; the last one releases the node.
     void Release()
     {
         if (--refCount == 0) {
@@ -27,10 +28,11 @@ struct GASStringNode
 };
 
 // Owning reference to an interned string.
-class GASString
+struct GASString
 {
-public:
+    // Takes a reference of its own.
     explicit GASString(GASStringNode* source) : node(source) { ++node->refCount; }
+    // Gives the reference up.
     ~GASString() { node->Release(); }
 
     GASStringNode* node;  // 00
@@ -42,15 +44,18 @@ public:
     GASStringNode* CreateConstStringNode(const char* text, std::size_t length, std::uint32_t flags);  // external
 };
 
-struct GASGlobalContext
+class GASGlobalContext
 {
+public:
     std::uint8_t unk000[0x4F8];       // 000
     GASStringManager* stringManager;  // 4F8
 };
 static_assert(offsetof(GASGlobalContext, stringManager) == 0x4F8, "GASGlobalContext::stringManager offset");
 
-struct GASStringContext
+class GASStringContext
 {
+public:
+    // Interns a constant string.
     GASString CreateConstString(const char* text, std::size_t length) const
     {
         return GASString(globalContext->stringManager->CreateConstStringNode(text, length, 0));
@@ -76,10 +81,12 @@ public:
         kUnset = 10
     };
 
+    // Starts undefined.
     GASValue() : type(kUndefined) {}
     ~GASValue();  // external
 
     bool ToBool(const GASEnvironment* environment) const;  // external
+    // True for both types that hold no value.
     bool IsUndefined() const { return type == kUndefined || type == kUnset; }
 
     std::uint8_t type;         // 00
@@ -106,27 +113,55 @@ public:
 };
 static_assert(offsetof(GASObject, objectInterface) == 0x20, "GASObject::objectInterface offset");
 
-struct EditorKitd94da0
+namespace Scaleform
 {
-    std::uint8_t unk00[0x88];   // 00
-    std::uint8_t flags;        // 88
+    namespace GFx
+    {
+        namespace Text
+        {
+            class EditorKit
+            {
+            public:
+                static constexpr std::uint16_t kReadOnly = 0x1;
 
-    bool IsReadOnly() const { return (flags & 1) != 0; }
-};
+                // True when the user may not edit the text.
+                bool IsReadOnly() const { return (flags & kReadOnly) != 0; }
 
-struct TextDocViewd94da0
+                std::uint8_t unk00[0x88];  // 00
+                std::uint16_t flags;       // 88
+            };
+        }
+    }
+}
+
+namespace Scaleform
 {
-    std::uint8_t unk000[0x180];  // 000
-    EditorKitd94da0* editorKit;  // 180
-};
-static_assert(offsetof(TextDocViewd94da0, editorKit) == 0x180, "document editor kit offset");
+    namespace Render
+    {
+        namespace Text
+        {
+            class DocView
+            {
+            public:
+                std::uint8_t unk000[0x180];       // 000
+                GFx::Text::EditorKit* editorKit;  // 180
+            };
+            static_assert(offsetof(DocView, editorKit) == 0x180, "document editor kit offset");
+        }
+    }
+}
 
-struct TextFieldDefd94da0
+// The definition the field was made from.
+class TextFieldDef
 {
-    std::uint8_t unk00[0x70];    // 00
-    std::uint16_t flags;         // 70
+public:
+    static constexpr std::uint16_t kReadOnly = 0x8;
 
-    bool IsReadOnly() const { return (flags & 8) != 0; }
+    // True when the user may not edit the text.
+    bool IsReadOnly() const { return (defFlags & kReadOnly) != 0; }
+
+    std::uint8_t unk00[0x70];  // 00
+    std::uint16_t defFlags;    // 70
 };
 
 class GFxEditTextCharacter
@@ -144,8 +179,8 @@ public:
     virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14();
     virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();
     virtual void Slot19(); virtual void Slot1A();
-    // slot 0x1B
-    virtual const GASEnvironment* GetEnvironment() const;
+    // slot 0x1B; guess: the read-only counterpart of GetEnvironment, which other units call at slot 0x1C
+    virtual const GASEnvironment* GetConstEnvironment() const;
 
     bool IsTabEnabled() const;  // compared: 0xd94da0
 
@@ -154,7 +189,9 @@ public:
     {
         return document->editorKit ? document->editorKit->IsReadOnly() : textDef->IsReadOnly();
     }
+    // True when the script never assigned the flag.
     bool IsTabEnabledUndefined() const { return (characterFlags & kTabEnabledMask) == 0; }
+    // True when the script switched it on.
     bool IsTabEnabledTrue() const { return (characterFlags & kTabEnabledMask) == kTabEnabledMask; }
 
     std::uint8_t unk008[0xA0];     // 008
@@ -162,8 +199,8 @@ public:
     std::uint8_t unk0B0[0x38];     // 0B0
     std::uint32_t characterFlags;  // 0E8
     std::uint8_t unk0EC[0x24];     // 0EC
-    TextFieldDefd94da0* textDef;   // 110
-    TextDocViewd94da0* document;   // 118
+    TextFieldDef* textDef;         // 110
+    Scaleform::Render::Text::DocView* document;  // 118
 };
 static_assert(offsetof(GFxEditTextCharacter, proto) == 0xA8, "GFxEditTextCharacter::proto offset");
 static_assert(offsetof(GFxEditTextCharacter, characterFlags) == 0xE8, "GFxEditTextCharacter::characterFlags offset");

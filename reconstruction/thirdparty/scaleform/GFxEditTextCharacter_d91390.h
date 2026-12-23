@@ -1,6 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled below; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: CC0-1.0
+// Owner, unproven: the function uses `this` only for the key table at 0x18; other units here place the character id at 0x20, inside that table, so the object is probably not the edit text character.
 // GFxEditTextCharacter, Functiond91390, KeyedEntry, KeyedTable, entryHead, key, modifiers, state, entries, entryCount, characterHead, table, LowerBound, CompareKey, FindFirst, FindNext, wanted, pressed, wantedState, entry, first, span, half, middle, found, next: GUESS(low)
 #pragma once
 
@@ -31,6 +32,7 @@ struct KeyedTable
     std::size_t entryCount;
 };
 
+// Holder named after the unit's file only; its real class is not known.
 class GFxEditTextCharacter
 {
 public:

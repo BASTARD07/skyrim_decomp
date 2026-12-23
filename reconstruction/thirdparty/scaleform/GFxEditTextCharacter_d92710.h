@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; no SDK source was opened, though the range array's shape and some guessed names follow general familiarity with the library; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; no SDK source was opened, but the sorted range array was recognised from general familiarity with the library (its GRange and GRangeDataArray): the start-plus-length model and the range helpers (Contains, CompareTo, the last-position helper) were first sketched from memory and then checked against the listing, as was the iterator design (owner and index, clamping constructor, empty iterator), and the names TextRange, RangeArray, FindIndex and FindRange were influenced by it; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// GFxEditTextCharacter, TextRange, TextRange::GetLast, TextRange::Contains, TextRange::CompareTo, TextRange::start, TextRange::length, TextRange::data, RangeArray, RangeArray::ranges, RangeArray::count, kNotFound, position, low, high, middle, order, RangeArray::FindIndex, RangeArray::FindRange, Iterator, Iterator::owner, Iterator::index, found, wanted: GUESS(low)
+// GFxEditTextCharacter, TextRange, TextRange::GetLast, TextRange::Contains, TextRange::CompareTo, TextRange::start, TextRange::length, TextRange::data, RangeArray, RangeArray::ranges, RangeArray::count, kNotFound, position, low, high, middle, order, RangeArray::FindIndex, RangeArray::FindRange, Iterator, Iterator::owner, Iterator::index, array, found, wanted: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,7 +14,9 @@ public:
     // One stretch of text positions with its attached data.
     struct TextRange
     {
-        std::int64_t GetLast() const { return start - 1 + length; }
+        // The last position inside the range.
+        std::int64_t GetLast() const { return start + length - 1; }
+        // True when the position is inside the range.
         bool Contains(std::int64_t position) const { return position >= start && position <= GetLast(); }
 
         // Zero when the position is inside, positive when the range lies after it, negative when before it.
@@ -26,7 +28,7 @@ public:
             if (position < start) {
                 return static_cast<int>(start - position);
             }
-            return static_cast<int>(start - 1 + (length - position));
+            return static_cast<int>(start + length - 1 - position);
         }
 
         // 00
@@ -43,6 +45,7 @@ public:
     // A place in a range array; one with no owner points nowhere.
     struct Iterator
     {
+        // Points nowhere.
         Iterator() : owner(nullptr), index(-1) {}
         // Keeps the index within the array.
         Iterator(RangeArray* array, std::int64_t wanted);

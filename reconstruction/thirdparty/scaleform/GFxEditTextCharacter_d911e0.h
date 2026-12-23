@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; no SDK source was opened, though the range array's shape and some guessed names follow general familiarity with the library; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; no SDK source was opened, but the sorted range array was recognised from general familiarity with the library (its GRange and GRangeDataArray): the start-plus-length model and the range helpers (Contains, CompareTo, the last-position helper) were first sketched from memory and then checked against the listing, and the cursor and the names RangeArray, FindNearestIndex and ExpandRangeAt were influenced by it; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// GFxEditTextCharacter, TextRange, TextRange::GetLast, TextRange::Contains, TextRange::CompareTo, TextRange::start, TextRange::length, TextRange::data, RangeArray, RangeArray::ranges, RangeArray::count, kNotFound, position, low, high, middle, order, TextRange::unk18, RangeArray::FindNearestIndex, nearest, TextRange::GetEnd, RangeArray::ExpandRangeAt, amount, range, RangeCursor, RangeCursor::IsFinished, RangeCursor::GetCurrent, RangeCursor::Advance, RangeCursor::owner, RangeCursor::index, wantedIndex, cursor: GUESS(low)
+// GFxEditTextCharacter, WideTextRange, WideTextRange::GetLast, WideTextRange::Contains, WideTextRange::CompareTo, WideTextRange::start, WideTextRange::length, WideTextRange::data, RangeArray, RangeArray::ranges, RangeArray::count, kNotFound, position, low, high, middle, order, WideTextRange::unk18, RangeArray::FindNearestIndex, nearest, WideTextRange::GetEnd, RangeArray::ExpandRangeAt, amount, range, RangeCursor, RangeCursor::IsFinished, RangeCursor::GetCurrent, RangeCursor::Advance, RangeCursor::owner, RangeCursor::index, wantedIndex, cursor: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -11,11 +11,15 @@
 class GFxEditTextCharacter
 {
 public:
-    // One stretch of text positions with its attached data.
-    struct TextRange
+    // One stretch of text positions with its attached data; 0x20 bytes, where the TextRange of the
+    // 0xd914f0, 0xd917d0 and 0xd92710 units has 0x18.
+    struct WideTextRange
     {
+        // The position just after the range.
         std::int64_t GetEnd() const { return start + length; }
-        std::int64_t GetLast() const { return start - 1 + length; }
+        // The last position inside the range.
+        std::int64_t GetLast() const { return start + length - 1; }
+        // True when the position is inside the range.
         bool Contains(std::int64_t position) const { return position >= start && position <= GetLast(); }
 
         // Zero when the position is inside, positive when the range lies after it, negative when before it.
@@ -27,7 +31,7 @@ public:
             if (position < start) {
                 return static_cast<int>(start - position);
             }
-            return static_cast<int>(start - 1 + (length - position));
+            return static_cast<int>(start + length - 1 - position);
         }
 
         // 00
@@ -38,7 +42,7 @@ public:
         void* data;
         std::uint64_t unk18;
     };
-    static_assert(sizeof(TextRange) == 0x20, "range stride in the listing");
+    static_assert(sizeof(WideTextRange) == 0x20, "range stride in the listing");
 
     struct RangeArray
     {
@@ -51,7 +55,7 @@ public:
         void ExpandRangeAt(std::int64_t position, std::int64_t amount);
 
         // 00
-        TextRange* ranges;
+        WideTextRange* ranges;
         // 08
         std::size_t count;
     };
@@ -76,7 +80,7 @@ public:
         bool IsFinished() const { return index < 0 || static_cast<std::size_t>(index) >= owner->count; }
 
         // The range under the cursor, or null past the end.
-        TextRange* GetCurrent() const
+        WideTextRange* GetCurrent() const
         {
             return index < static_cast<std::int64_t>(owner->count) ? &owner->ranges[index] : nullptr;
         }

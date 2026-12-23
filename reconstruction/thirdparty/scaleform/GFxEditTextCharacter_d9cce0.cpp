@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Code origin: original, from the pinned image listing; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: CC0-1.0
 // 0xd9cce0 GFxEditTextCharacter::SetSelection
 // Adapted bodies: none

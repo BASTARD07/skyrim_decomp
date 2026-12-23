@@ -1,14 +1,25 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and declarations; no SDK source was opened, though some guessed names and shapes follow general familiarity with the library; names as labelled below
+// Code origin: original reconstruction from the pinned image listing and declarations; no SDK source was opened, but the starting structure was partly guided by recollection of how the library's own version is built, then checked and corrected against the listing: the create-on-first-use flow, the owner-aware allocation, the weak owner and prototype steps, the collector argument, the unset value and attribute flags, and the names SetMemberRaw, protoName and kActionScriptStat; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASObjectInterface, GASObjectInterface::__proto__, GASStringContext, GASStringContext::globalContext, GASGlobalContext, GASEnvironment, GMemoryHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObject: EXE_RTTI
+// GRefCountImplCore, GRefCountImplCore::_refCount, GMemoryHeap::AllocAutoHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountBaseGC, GRefCountBaseGC::refCount, GRefCountNTSImpl, GRefCountNTSImpl::GetWeakProxy, GASValue, GASValue::~GASValue, GASRefCountCollector: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter, GetScriptObject, GetMovieRoot, GetEnvironment, GFxMovieRoot, GFxMovieRoot::GetCollector, TextFieldObjectd94160, SetProto, SetMemberRaw, GMemoryHeap::AllocAutoHeap, ReleaseInternal, AddRef, Release, GASString, GASString::node, protoName, stringContext, gGlobalHeap, kActionScriptStat, kUnset, kDontEnumDontDelete, type, payload, weakOwner, unk70, scriptObject, proto, GWeakPtrProxy, owner, collector, environment, context, name, value, attributes, newProto, ObjectRefd94160, ObjectRefd94160::object, newObject, size, stat, address, Slot*, unk*: GUESS(low)
+// GFxEditTextCharacter::GetEnvironment: GUESS(low); CharmedBaryon/CommonLibSSE-NG@b93280e declares the name on GFxCharacter at the same slot
+// GFxEditTextCharacter, GetScriptObject, GetMovieRoot, GFxMovieRoot, GFxMovieRoot::GetCollector, TextFieldObject, SetProto, SetMemberRaw, AllocInfo, statId, info, kCountMask, kAddRefKeepMask, kDontEnumDontDelete, ReleaseInternal, AddRef, Release, GASString, GASString::node, protoName, stringContext, g_globalHeap3275ae0, kActionScriptStat, ValueType, kUnset, type, payload, weakOwner, ownedObject, scriptObject, proto, GWeakPtrProxy, owner, collector, context, name, value, attributes, newProto, ObjectRefd94160, ObjectRefd94160::object, newObject, source, object, size, address, Slot*, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// Holds the statistics id of an allocation.
+struct AllocInfo
+{
+    // Stores the id.
+    explicit AllocInfo(std::uint32_t statId) : statId(statId) {}
+
+    std::uint32_t statId;
+};
 
 class GMemoryHeap
 {
@@ -18,10 +29,10 @@ public:
     virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B();
     virtual void Slot0C(); virtual void Slot0D();
     // slot 0xE
-    virtual void* AllocAutoHeap(const void* address, std::size_t size, const std::uint32_t& stat);
+    virtual void* AllocAutoHeap(const void* address, std::size_t size, const AllocInfo* info);
 };
 
-extern GMemoryHeap* gGlobalHeap;
+extern GMemoryHeap* g_globalHeap3275ae0;
 
 class GASRefCountCollector;
 class GASObject;
@@ -32,15 +43,17 @@ struct GASString
     void* node;  // 00
 };
 
-struct GASGlobalContext
+class GASGlobalContext
 {
+public:
     std::uint8_t unk000[0x280];  // 000
     GASString protoName;         // 280
 };
 static_assert(offsetof(GASGlobalContext, protoName) == 0x280, "GASGlobalContext::protoName offset");
 
-struct GASStringContext
+class GASStringContext
 {
+public:
     GASGlobalContext* globalContext;  // 00
 };
 
@@ -60,6 +73,7 @@ public:
         kUnset = 10
     };
 
+    // An empty value of the given type.
     explicit GASValue(ValueType source) : type(source) {}
     ~GASValue();  // external
 
@@ -75,10 +89,17 @@ class GRefCountBaseGC
 public:
     virtual void Slot00();
 
-    void AddRef() { refCount = (refCount + 1) & 0x8FFFFFFF; }
+    // The count itself.
+    static constexpr std::uint32_t kCountMask = 0x3FFFFFF;
+    // guess: what stays when a reference is added; the cleared bits are collector state.
+    static constexpr std::uint32_t kAddRefKeepMask = 0x8FFFFFFF;
+
+    // Adds a reference.
+    void AddRef() { refCount = (refCount + 1) & kAddRefKeepMask; }
+    // Gives a reference up, if there is one.
     void Release()
     {
-        if (refCount & 0x3FFFFFF) {
+        if (refCount & kCountMask) {
             --refCount;
             ReleaseInternal();
         }
@@ -96,6 +117,7 @@ static_assert(sizeof(GRefCountBaseGC) == 0x20, "GRefCountBaseGC size");
 class ObjectRefd94160
 {
 public:
+    // Shares another object.
     ObjectRefd94160& operator=(GASObject* newObject);
 
     GASObject* object;  // 00
@@ -141,9 +163,11 @@ public:
 
     explicit GASObject(GASRefCountCollector* collector);  // external
 
+    // Takes the storage from the heap that holds the address.
     static void* operator new(std::size_t size, const void* address)
     {
-        return gGlobalHeap->AllocAutoHeap(address, size, kActionScriptStat);
+        const AllocInfo info(kActionScriptStat);
+        return g_globalHeap3275ae0->AllocAutoHeap(address, size, &info);
     }
     static void operator delete(void* object, const void* address);
 
@@ -151,6 +175,7 @@ public:
 };
 static_assert(sizeof(GASObject) == 0x68, "GASObject size");
 
+// Shares the new object, then gives the old one up.
 inline ObjectRefd94160& ObjectRefd94160::operator=(GASObject* newObject)
 {
     if (newObject) {
@@ -163,7 +188,17 @@ inline ObjectRefd94160& ObjectRefd94160::operator=(GASObject* newObject)
     return *this;
 }
 
-class GRefCountNTSImpl
+class GRefCountImplCore
+{
+public:
+    virtual ~GRefCountImplCore();
+
+    // 08
+    // volatile: CommonLibSSE-NG (labelled above) declares this count volatile in GRefCountImplCore
+    volatile std::uint32_t _refCount;
+};
+
+class GRefCountNTSImpl : public GRefCountImplCore
 {
 public:
     GWeakPtrProxy* GetWeakProxy();  // external
@@ -175,12 +210,12 @@ public:
     GASRefCountCollector* GetCollector();  // external
 };
 
-class TextFieldObjectd94160;
+class TextFieldObject;
 
-class GFxEditTextCharacter
+class GFxEditTextCharacter : public GRefCountNTSImpl
 {
 public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
+    virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
     virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
     virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B();
     virtual void Slot0C(); virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F();
@@ -201,31 +236,31 @@ public:
     // Returns the field's script object, making it on first use.
     GASObject* GetScriptObject();  // compared: 0xd94160
 
-    GWeakPtrProxy* GetWeakProxy() { return reinterpret_cast<GRefCountNTSImpl*>(this)->GetWeakProxy(); }
-
-    std::uint8_t unk008[0xA0];            // 008
+    std::uint8_t unk010[0x98];            // 010
     GASObject* proto;                     // 0A8
     std::uint8_t unk0B0[0xF8];            // 0B0
-    TextFieldObjectd94160* scriptObject;  // 1A8
+    TextFieldObject* scriptObject;  // 1A8
 };
 static_assert(offsetof(GFxEditTextCharacter, proto) == 0xA8, "GFxEditTextCharacter::proto offset");
 static_assert(offsetof(GFxEditTextCharacter, scriptObject) == 0x1A8, "GFxEditTextCharacter::scriptObject offset");
 
-// The script side of a text field; it watches the field without keeping it alive.
-class TextFieldObjectd94160 : public GASObject
+// guess: the script object of a text field, as in the 0xd90520 and 0xd907d0 units; it watches the
+// field without keeping it alive. What it owns at 0x70 is not identified.
+class TextFieldObject : public GASObject
 {
 public:
-    TextFieldObjectd94160(GASRefCountCollector* collector, GFxEditTextCharacter* owner)
+    // Starts with the field's prototype and nothing owned.
+    TextFieldObject(GASRefCountCollector* collector, GFxEditTextCharacter* owner)
         : GASObject(collector), weakOwner(owner->GetWeakProxy())
     {
         GASStringContext* const context = &owner->GetEnvironment()->stringContext;
         SetProto(context, owner->proto);
-        unk70 = 0;
+        ownedObject = nullptr;
     }
 
     void Slot00() override;
 
     GWeakPtrProxy* weakOwner;  // 68
-    std::uint64_t unk70;         // 70
+    void* ownedObject;         // 70
 };
-static_assert(sizeof(TextFieldObjectd94160) == 0x78, "text field object size");
+static_assert(sizeof(TextFieldObject) == 0x78, "text field object size");

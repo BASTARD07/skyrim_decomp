@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: CC0-1.0
 // 0xd91390 GFxEditTextCharacter::Functiond91390
 // Adapted bodies: none

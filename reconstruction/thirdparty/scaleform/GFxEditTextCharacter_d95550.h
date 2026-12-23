@@ -1,9 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and declarations; no SDK source was opened, though some guessed names and shapes follow general familiarity with the library; names as labelled below
+// Code origin: original reconstruction from the pinned image listing and declarations; no SDK source was opened, but the starting structure was partly guided by recollection of how the library's own version is built, then checked and corrected against the listing: the overall flow with its optional controller argument, the paged value stack and its helpers, and the names NotifyChanged, GetEnvironment, extensionsState, focusedController and CreateConstStringNode; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASGlobalContext, GASStringContext, GASStringContext::globalContext, GASGlobalContext::stringManager, GASObjectInterface, GASEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASStringNode, GASStringNode::ReleaseNode, GASStringNode::Release, GASStringManager, GASValue, GASValue::~GASValue, GASAsBroadcaster, GASAsBroadcaster::BroadcastMessage: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_onChangedName1a302f8, GFxEditTextCharacter, NotifyChanged, GetEnvironment, GetStringManager, CreateConstStringNode, CreateConstString, GASString, GASString::node, refCount, stringContext, extensionsState, kExtensionsOn, ValueStackd95550, ReserveNextPage, ReturnToPreviousPage, Push, Pop, Drop, TopIndex, current, pageStart, pageEnd, pageCount, pages, kPageSize, stack, objectInterface, focusedController, kNoController, kInteger, type, integer, character, number, payload, environment, argCount, broadcaster, message, topIndex, other, value, text, length, flags, source, Slot*, unk*: GUESS(low)
+// GFxEditTextCharacter::GetEnvironment: GUESS(low); CharmedBaryon/CommonLibSSE-NG@b93280e declares the name on GFxCharacter at the same slot
+// g_onChangedName1a302f8, GFxEditTextCharacter, NotifyChanged, GetStringManager, CreateConstStringNode, CreateConstString, GASString, GASString::node, refCount, stringContext, extensionsState, kExtensionsOn, ValueStackd95550, ReserveNextPage, ReturnToPreviousPage, Push, Pop, Drop, TopIndex, current, pageStart, pageEnd, pageCount, pages, kPageSize, stack, objectInterface, focusedController, kNoController, kInteger, type, integer, character, number, payload, environment, argCount, broadcaster, eventName, firstArgIndex, count, ValueType, other, value, text, length, flags, source, Slot*, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,6 +17,7 @@ extern const char g_onChangedName1a302f8[];  // rva: 0x1a302f8
 struct GASStringNode
 {
     void ReleaseNode();  // external
+    // Gives a reference up; the last one releases the node.
     void Release()
     {
         if (--refCount == 0) {
@@ -28,10 +30,11 @@ struct GASStringNode
 };
 
 // Owning reference to an interned string.
-class GASString
+struct GASString
 {
-public:
+    // Takes a reference of its own.
     explicit GASString(GASStringNode* source) : node(source) { ++node->refCount; }
+    // Gives the reference up.
     ~GASString() { node->Release(); }
 
     GASStringNode* node;  // 00
@@ -40,6 +43,7 @@ public:
 class GASStringManager
 {
 public:
+    // Interns a constant string.
     GASString CreateConstString(const char* text, std::size_t length)
     {
         return GASString(CreateConstStringNode(text, length, 0));
@@ -47,8 +51,9 @@ public:
     GASStringNode* CreateConstStringNode(const char* text, std::size_t length, std::uint32_t flags);  // external
 };
 
-struct GASGlobalContext
+class GASGlobalContext
 {
+public:
     std::uint8_t unk000[0x4F8];       // 000
     GASStringManager* stringManager;  // 4F8
     std::uint8_t unk500[0x58];        // 500
@@ -56,8 +61,9 @@ struct GASGlobalContext
 };
 static_assert(offsetof(GASGlobalContext, stringManager) == 0x4F8, "GASGlobalContext::stringManager offset");
 
-struct GASStringContext
+class GASStringContext
 {
+public:
     GASGlobalContext* globalContext;  // 00
 };
 
@@ -71,6 +77,7 @@ public:
         kInteger = 4
     };
 
+    // An integer value.
     explicit GASValue(std::int32_t number) : type(kInteger), integer(number) {}
     explicit GASValue(GFxEditTextCharacter* character);  // external
     GASValue(const GASValue& other);                     // external
@@ -90,6 +97,7 @@ class ValueStackd95550
 public:
     static constexpr std::uint32_t kPageSize = 32;
 
+    // Adds an integer on top.
     void Push(std::int32_t number)
     {
         ++current;
@@ -98,6 +106,7 @@ public:
         }
         ::new (current) GASValue(number);
     }
+    // Adds a copy of the value on top.
     void Push(const GASValue& value)
     {
         ++current;
@@ -106,6 +115,7 @@ public:
         }
         ::new (current) GASValue(value);
     }
+    // Removes the top value.
     void Pop()
     {
         current->~GASValue();
@@ -114,12 +124,14 @@ public:
             ReturnToPreviousPage();
         }
     }
+    // Removes the given number of values.
     void Drop(std::uint32_t count)
     {
         for (; count > 0; --count) {
             Pop();
         }
     }
+    // The index of the top value over all pages.
     std::uint32_t TopIndex() const
     {
         return static_cast<std::uint32_t>(current - pageStart) + (pageCount - 1) * kPageSize;
@@ -139,6 +151,7 @@ public:
 class GASEnvironment
 {
 public:
+    // The manager that interns strings for this environment.
     GASStringManager* GetStringManager() const { return stringContext.globalContext->stringManager; }
 
     std::uint8_t unk000[0x10];       // 000
@@ -157,8 +170,8 @@ public:
 class GASAsBroadcaster
 {
 public:
-    static bool BroadcastMessage(GASEnvironment* environment, GASObjectInterface* broadcaster, const GASString& message,
-        std::uint32_t argCount, std::uint32_t topIndex);  // external
+    static bool BroadcastMessage(GASEnvironment* environment, GASObjectInterface* broadcaster, const GASString& eventName,
+        std::uint32_t argCount, std::uint32_t firstArgIndex);  // external
 };
 
 class GFxEditTextCharacter

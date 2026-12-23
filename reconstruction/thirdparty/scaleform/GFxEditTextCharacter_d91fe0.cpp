@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header; no SDK source was opened, though reading this as a cursor-rectangle query and the name CalcCursorRect follow general familiarity with the library
 // SPDX-License-Identifier: CC0-1.0
 // 0xd91fe0 GFxEditTextCharacter::GetCursorRect
 // Adapted bodies: none

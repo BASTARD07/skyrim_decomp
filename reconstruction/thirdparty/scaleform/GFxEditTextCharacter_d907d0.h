@@ -1,10 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled below; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASObject, GASObject::GASObject, GASObjectInterface, GASEnvironment, GASGlobalContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // GMemoryHeap::Alloc, GASGlobalContext::heap, GASStringContext, GASStringContext::globalContext, GASStringContext::version, GASObject::Set__proto__, GASObjectInterface::__proto__, GRefCountBaseGC, GRefCountBaseGC::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GWeakPtrProxy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HeldRef, target, HeldTarget70, characterProxy, GFxEditTextCharacter, GFxEditTextCharacter::Functiond907d0, ScriptObjectd907d0, unk*, Slot*, stringContext, GetPrototype, kPrototype0A, bytes, info, ownerHeap, env, index, context, object: GUESS(low)
+// HeldRef, target, OwnedObject, ownedObject, characterProxy, GFxEditTextCharacter, GFxEditTextCharacter::Functiond907d0, TextFieldObject, unk*, Slot*, stringContext, GetPrototype, kPrototype0A, bytes, align, ownerHeap, env, index, context, object: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,7 +24,7 @@ public:
     virtual void Slot08();
     virtual void Slot09();
     // slot 0x0A
-    virtual void* Alloc(std::size_t bytes, const void* info);
+    virtual void* Alloc(std::size_t bytes, std::size_t align);
 };
 
 class GASObject;
@@ -43,8 +43,9 @@ public:
 };
 static_assert(offsetof(GASGlobalContext, heap) == 0x520, "GASGlobalContext::heap offset");
 
-struct GASStringContext
+class GASStringContext
 {
+public:
     GASGlobalContext* globalContext;
     // 08
     std::uint8_t version;
@@ -119,35 +120,38 @@ template <class T>
 class HeldRef
 {
 public:
+    // Starts empty.
     HeldRef() : target(nullptr) {}
     ~HeldRef();
 
     T* target;
 };
 
-class GWeakPtrProxy;
-class HeldTarget70;
+struct GWeakPtrProxy;
+class OwnedObject;
 
-// guess: the script object of one built-in class, created empty; the class is not identified.
-class ScriptObjectd907d0 : public GASObject
+// guess: the script object of a text field, as in the 0xd90520 and 0xd94160 units, here created empty.
+class TextFieldObject : public GASObject
 {
 public:
-    static void* operator new(std::size_t bytes, GMemoryHeap* ownerHeap) noexcept { return ownerHeap->Alloc(bytes, nullptr); }
+    // Takes the storage from the given heap; noexcept because the heap can come back empty.
+    static void* operator new(std::size_t bytes, GMemoryHeap* ownerHeap) noexcept { return ownerHeap->Alloc(bytes, 0); }
+    // The matching form for a failed construction; does nothing.
     static void operator delete(void*, GMemoryHeap*) noexcept {}
 
     // Starts empty and takes the prototype of its built-in class.
-    explicit ScriptObjectd907d0(GASEnvironment* env) : GASObject(env)
+    explicit TextFieldObject(GASEnvironment* env) : GASObject(env)
     {
         GASObject::Set__proto__(&env->stringContext, env->stringContext.globalContext->GetPrototype(GASGlobalContext::kPrototype0A));
     }
-    ~ScriptObjectd907d0() override;
+    ~TextFieldObject() override;
 
     // 68
     HeldRef<GWeakPtrProxy> characterProxy;
     // 70
-    HeldRef<HeldTarget70> unk70;
+    HeldRef<OwnedObject> ownedObject;
 };
-static_assert(sizeof(ScriptObjectd907d0) == 0x78, "ScriptObjectd907d0 size");
+static_assert(sizeof(TextFieldObject) == 0x78, "TextFieldObject size");
 
 class GFxEditTextCharacter
 {

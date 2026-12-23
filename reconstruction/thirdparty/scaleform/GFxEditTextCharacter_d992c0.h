@@ -1,25 +1,17 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: Resize and the construct and destroy loops are adapted from CommonLibSSE-NG array templates; the rest is original, from the pinned image listing.
+// Code origin: Resize and the construct and destroy loops are adapted from CommonLibSSE-NG array templates; the rest is original, from the pinned image listing; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owner, guessed: the function uses `this` only as a growable array, so the file's class name is not evidence of the owner.
 // GRefCountNTSImpl, GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 // RunArray::ConstructArray, RunArray::DestructArray: GUESS(low); the names and loops follow GConstructorMov in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
-// GFxEditTextCharacter, RunArray, RunArray::Resize, RunArray::Reserve, Run, RunData, RunData::~RunData, RunStyle, position, length, data, held, low, high, items, count, capacity, owner, wanted, before, at, remaining, index, unk00, refCount: GUESS(low)
+// GFxEditTextCharacter, RunArray, RunArray::Resize, RunArray::Reserve, Run, RunData, RunData::~RunData, RunStyle, position, length, data, held, low, high, items, count, capacity, owner, wanted, before, at, remaining, index: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <new>
 
-class GRefCountNTSImpl
-{
-public:
-    void Release();
-
-    std::uint8_t unk00[0x8];
-    // 08
-    std::int32_t refCount;
-};
+#include "GRefCountNTSImpl.h"
 
 class RunStyle : public GRefCountNTSImpl
 {
@@ -33,7 +25,9 @@ public:
     // What a run carries: a held style and two plain words.
     struct RunData
     {
+        // Starts with no style.
         RunData() : held(nullptr), low(0), high(0) {}
+        // Gives the style up.
         ~RunData()
         {
             if (held) {
@@ -49,9 +43,10 @@ public:
         std::uint32_t high;
     };
 
-    // One run of text and its data.
+    // One run of text and its data; guess: the same record as WideTextRange in the 0xd911e0 unit.
     struct Run
     {
+        // Starts empty.
         Run() : position(0), length(0), data() {}
 
         // 00
@@ -71,6 +66,7 @@ public:
 
         void Reserve(const void* owner, std::size_t wanted);
 
+        // Constructs the runs from the first to the last.
         static void ConstructArray(Run* at, std::size_t remaining)
         {
             for (std::size_t index = 0; index < remaining; ++index, ++at) {

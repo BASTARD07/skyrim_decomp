@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and CommonLibSSE-NG src/RE/G/GMemory.cpp; CrashLogger PDB names; the pinned image listing).
-// Code origin: adapted (the array, element and heap helpers, from the cited CommonLibSSE-NG templates) and checked against the pinned image listing.
+// Code origin: adapted (the array, element and heap helpers, from the cited CommonLibSSE-NG templates) and checked against the pinned image listing; no SDK source was opened, though recollection of the library's own array code agreed with those templates and may have influenced following them this closely.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GMemoryHeap: CRASHLOGGER_PDB(59818@2026.10.24)
 // GMemory: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial copy holding only the three static helpers the array uses

@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and declarations; no SDK source was opened, though some guessed names and shapes follow general familiarity with the library; names as labelled below
+// Source exposure: mixed (community declarations and CommonLibSSE-NG src/RE/G/GString.cpp; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing and declarations; no SDK source was opened, but the starting structure was partly guided by recollection of how the library's own version is built, then checked and corrected against the listing: the branch order, the names GetText, asHtml, GetHtml, HasStyleSheet, IsHtml, originalText, styleData and styleSheet, and the string calls CreateString and CreateStringNode; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASGlobalContext, GASStringContext, GASStringContext::globalContext, GASGlobalContext::stringManager, GASEnvironment, GString, GString::DataDesc, GString::DataDesc::refCount, GString::DataDesc::data, GString::DataDesc::capacity, GString::~GString, GString::DataDesc::Release, GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GASStringNode, GASStringManager: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter, GetText, HasStyleSheet, IsHtml, CreateStringNode, CreateString, GetStringManager, GASString, GASString::node, GASStringNode::refCount, stringContext, gGlobalHeap, kHeapTypeBits, kSizeMask, DescriptorWord, desc, bits, descriptor, GetDesc, ToCStr, GetSize, TextDocViewd93fc0, TextDocViewd93fc0::GetHtml, TextDocViewd93fc0::GetText, document, StyleDatad93fc0, styleData, styleSheet, originalText, html, CreateMarkupString, asHtml, environment, text, length, source, block, word, Slot*, unk*: GUESS(low)
+// GASStringNode, GASStringManager, Scaleform::Render::Text::DocView: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxEditTextCharacter, GetText, HasStyleSheet, IsHtml, CreateStringNode, CreateString, GetStringManager, GASString, GASString::node, GASStringNode::refCount, stringContext, g_globalHeap3275ae0, kHeapTypeBits, kSizeMask, DescriptorWord, desc, bits, descriptor, GetDesc, ToCStr, GetSize, DocView::GetHtml, DocView::GetText, document, StyleDatad93fc0, styleData, styleSheet, originalText, html, CreateMarkupString, asHtml, environment, text, length, source, block, word, Slot*, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,7 +20,7 @@ public:
     virtual void Free(void* block);
 };
 
-extern GMemoryHeap* gGlobalHeap;
+extern GMemoryHeap* g_globalHeap3275ae0;
 
 class GString
 {
@@ -32,11 +32,12 @@ public:
 
     struct DataDesc
     {
+        // Frees the descriptor when the last string lets go of it.
         void Release()
         {
             // Descriptors are shared between threads, so the count drops atomically.
             if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
-                gGlobalHeap->Free(this);
+                g_globalHeap3275ae0->Free(this);
             }
         }
 
@@ -53,15 +54,19 @@ public:
     };
 
     GString(const GString& source);  // external
+    // Gives the shared descriptor up.
     ~GString() { GetDesc()->Release(); }
 
+    // The descriptor, with the heap kind cleared from the pointer.
     DataDesc* GetDesc() const
     {
         DescriptorWord word = descriptor;
         word.bits &= ~kHeapTypeBits;
         return word.desc;
     }
+    // The characters.
     const char* ToCStr() const { return GetDesc()->data; }
+    // The length without the flag bit.
     std::size_t GetSize() const { return GetDesc()->capacity & kSizeMask; }
 
     DescriptorWord descriptor;  // 00
@@ -74,9 +79,9 @@ struct GASStringNode
 };
 
 // Owning reference to an interned string.
-class GASString
+struct GASString
 {
-public:
+    // Takes a reference of its own.
     explicit GASString(GASStringNode* source) : node(source) { ++node->refCount; }
     ~GASString();  // external
 
@@ -86,6 +91,7 @@ public:
 class GASStringManager
 {
 public:
+    // Interns the text.
     GASString CreateString(const GString& text)
     {
         return GASString(CreateStringNode(text.ToCStr(), text.GetSize()));
@@ -93,22 +99,26 @@ public:
     GASStringNode* CreateStringNode(const char* text, std::size_t length);  // external
 };
 
-struct GASGlobalContext
+class GASGlobalContext
 {
+public:
     std::uint8_t unk000[0x4F8];       // 000
     GASStringManager* stringManager;  // 4F8
 };
 static_assert(offsetof(GASGlobalContext, stringManager) == 0x4F8, "GASGlobalContext::stringManager offset");
 
-struct GASStringContext
+class GASStringContext
 {
+public:
     GASGlobalContext* globalContext;  // 00
 };
 
 class GASEnvironment
 {
 public:
+    // The manager that interns strings for this environment.
     GASStringManager* GetStringManager() const { return stringContext.globalContext->stringManager; }
+    // Interns the text for this environment.
     GASString CreateString(const GString& text) const { return GetStringManager()->CreateString(text); }
 
     std::uint8_t unk000[0xF0];       // 000
@@ -116,12 +126,21 @@ public:
 };
 static_assert(offsetof(GASEnvironment, stringContext) == 0xF0, "GASEnvironment::stringContext offset");
 
-class TextDocViewd93fc0
+namespace Scaleform
 {
-public:
-    GString GetHtml() const;  // external
-    GString GetText() const;  // external
-};
+    namespace Render
+    {
+        namespace Text
+        {
+            class DocView
+            {
+            public:
+                GString GetHtml() const;  // external
+                GString GetText() const;  // external
+            };
+        }
+    }
+}
 
 struct StyleDatad93fc0
 {
@@ -146,11 +165,13 @@ public:
         return environment->CreateString(document->GetText());
     }
 
+    // guess: true when a style sheet is set.
     bool HasStyleSheet() const { return styleData && styleData->styleSheet; }
+    // guess: true when the field holds marked-up text.
     bool IsHtml() const { return html; }
 
     std::uint8_t unk000[0x118];   // 000
-    TextDocViewd93fc0* document;  // 118
+    Scaleform::Render::Text::DocView* document;  // 118
     std::uint8_t unk120[0x40];    // 120
     std::uint16_t unk160 : 1;     // 160
     std::uint16_t html : 1;       // 160, bit 1

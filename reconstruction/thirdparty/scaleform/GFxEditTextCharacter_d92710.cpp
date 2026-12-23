@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; no SDK source was opened, though the range array's shape and some guessed names follow general familiarity with the library; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing; no SDK source was opened, but the sorted range array was recognised from general familiarity with the library (its GRange and GRangeDataArray): the start-plus-length model and the range helpers (Contains, CompareTo, the last-position helper) were first sketched from memory and then checked against the listing, as was the iterator design (owner and index, clamping constructor, empty iterator), and the names TextRange, RangeArray, FindIndex and FindRange were influenced by it; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0xd92710 GFxEditTextCharacter::RangeArray::FindRange
 // Adapted bodies: none

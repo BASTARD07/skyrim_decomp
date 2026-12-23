@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; continues the project's earlier draft of 0xd8f260 (drafts/sse-steam-1-7-104).
+// Code origin: original, from the pinned image listing; continues the project's earlier draft of 0xd8f260 (drafts/sse-steam-1-7-104); no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: CC0-1.0
 // GASFnCall, GASFnCall::Arg, GASValue, GASValue::ToString, GASAsBroadcaster, GASAsBroadcaster::BroadcastMessage, GASStringNode, GASStringNode::ReleaseNode, GASEnvironment, GASObjectInterface, GASString: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter, GASAsBroadcaster::BroadcastFromScript, GASValue::ToText, GASEnvironment::TopIndex, frameTop, pageStart, pageCount, refCount, node, held, thisObject, environment, argCount, call, index, precision, plain, eventName, firstArg, unk*: GUESS(low)
+// GFxEditTextCharacter, GASAsBroadcaster::BroadcastFromScript, GASValue::ToText, GASEnvironment::TopIndex, GASStackEntry, frameTop, pageStart, pageCount, refCount, node, held, thisObject, broadcaster, environment, argCount, call, index, precision, plain, eventName, firstArgIndex, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -13,9 +13,8 @@ class GFxEditTextCharacter
 {
 };
 
-class GASStringNode
+struct GASStringNode
 {
-public:
     void ReleaseNode();
 
     std::uint8_t unk00[0x10];
@@ -23,9 +22,10 @@ public:
     std::uint32_t refCount;
 };
 
-class GASString
+// Shares ownership of an interned string.
+struct GASString
 {
-public:
+    // Gives the reference up; the last one releases the string.
     ~GASString()
     {
         GASStringNode* const held = node;
@@ -47,7 +47,7 @@ class GASEnvironment
 {
 public:
     // The index of the top entry on the paged script stack (32 entries a page).
-    int TopIndex() const { return static_cast<int>((pageCount - 1) * 32 + (frameTop - pageStart)); }
+    std::uint32_t TopIndex() const { return static_cast<std::uint32_t>((pageCount - 1) * 32 + (frameTop - pageStart)); }
 
     std::uint8_t unk00[0x10];
     // 10
@@ -90,7 +90,8 @@ static_assert(offsetof(GASFnCall, argCount) == 0x38, "GASFnCall::argCount offset
 class GASAsBroadcaster
 {
 public:
-    static void BroadcastMessage(GASEnvironment* environment, GASObjectInterface* thisObject, const GASString& eventName, int argCount, int firstArg);
+    static bool BroadcastMessage(GASEnvironment* environment, GASObjectInterface* broadcaster, const GASString& eventName,
+        std::uint32_t argCount, std::uint32_t firstArgIndex);  // external
 
     static void BroadcastFromScript(const GASFnCall& call);  // compared: 0xd8f260
 };

@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled below; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
 // SPDX-License-Identifier: CC0-1.0
-// GFxEditTextCharacter, Functiond914f0, TextRange, start, length, payload, Contains, CompareTo, ranges, size, position, low, high, middle, nearest, order: GUESS(low)
+// Owner, unproven: the function uses `this` only as a sorted array of text runs.
+// GFxEditTextCharacter, Functiond914f0, TextRange, start, length, data, Contains, CompareTo, ranges, size, position, low, high, middle, nearest, order: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -10,6 +11,7 @@
 // A run of text positions with the data attached to it.
 struct TextRange
 {
+    // True when the position is inside the run.
     bool Contains(std::int64_t position) const { return position >= start && position <= start + length - 1; }
 
     // Zero when the run holds the position, positive when the run lies after it, negative when before.
@@ -28,7 +30,7 @@ struct TextRange
     // 08
     std::int64_t length;
     // 10
-    std::uint64_t payload;
+    void* data;
 };
 static_assert(sizeof(TextRange) == 0x18, "TextRange size");
 
