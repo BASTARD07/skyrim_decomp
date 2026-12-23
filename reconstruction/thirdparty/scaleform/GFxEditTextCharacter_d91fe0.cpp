@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; GRect and its constructor follow the solved 0xd91e00 (its use here is a guess), its fields the CrashLogger layout, and the field offsets the solved 0xd91f90.
 // SPDX-License-Identifier: CC0-1.0
 // 0xd91fe0 GFxEditTextCharacter::Functiond91fe0
-// Adapted bodies: none
+// Adapted bodies: the GRect constructor, from reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d91e00.h
 #include "GFxEditTextCharacter_d91fe0.h"
 
 // Has the object at 0x180 fill a 16-byte result (guess: a rectangle) and stores two document values in the

@@ -81,7 +81,7 @@ class GFxEditTextCharacter
 {
 public:
     static constexpr std::uint16_t kUnk0080 = 0x80;
-    // The root flag that asks for the text to be laid out again.
+    // guess: the root flag that asks for the text to be laid out again.
     static constexpr std::uint32_t kRootTextDirty = 0x400;
 
     virtual void Slot00();
@@ -120,7 +120,7 @@ public:
         return document->editorKit ? document->editorKit->HasUnk0002() : unk110->HasUnk0020();
     }
 
-    // Asks the movie root to lay the text out again.
+    // Sets kRootTextDirty when there is a movie root. guess: this asks it to lay the text out again.
     void MarkTextDirty()
     {
         if (GFxMovieRoot* const root = OwningRoot()) {

@@ -31,5 +31,6 @@ GFxResource* GFxEditTextCharacter::Functiond921a0()
         }
         return nullptr;
     }
+    // NOTE: original returns the pointer after the handle has released its reference; the caller gets no reference of its own.
     return font.resource;
 }

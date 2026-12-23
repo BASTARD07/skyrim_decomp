@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the sorted table follows the merged unit of 0xd91470; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Owner, unproven: the function uses `this` only for the key table at 0x18.
-// GFxEditTextCharacter, Functiond91390, KeyedEntry, KeyedTable, entryHead, key, requiredBits, unk0C, entries, entryCount, characterHead, table, LowerBound, CompareKey, FindFirst, FindNext, wanted, givenBits, wanted0C, entry, first, span, half, middle, found, next: GUESS(low)
+// GFxEditTextCharacter, Functiond91390, KeyedEntry, KeyedTable, unk00, key, requiredBits, unk0C, entries, entryCount, table, LowerBound, CompareKey, FindFirst, FindNext, wanted, givenBits, wanted0C, entry, first, span, half, middle, found, next: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -11,7 +11,7 @@
 // One record of a table kept sorted by key.
 struct KeyedEntry
 {
-    std::int32_t entryHead;
+    std::int32_t unk00;
     // 04
     std::int32_t key;
     // 08
@@ -44,7 +44,7 @@ public:
     // The record after entry when it has the same key, or null.
     KeyedEntry* FindNext(const KeyedEntry* entry);
 
-    std::uint8_t characterHead[0x18];
+    std::uint8_t unk00[0x18];
     // 18
     KeyedTable table;
 };

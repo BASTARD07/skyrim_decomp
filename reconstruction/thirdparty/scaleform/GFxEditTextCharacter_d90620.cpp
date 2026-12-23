@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing, CrashLogger PDB names, CommonLibSSE-NG declarations and the merged units of 0xd91f30, 0xd94d60, 0xd95d30, 0xd9c100 and 0xd9df00
+// Code origin: original, from the pinned image listing, CrashLogger PDB names, CommonLibSSE-NG declarations and the merged unit GRefCountImpl and those of 0xd91f30, 0xd94d60, 0xd95d30, 0xd9c100 and 0xd9df00
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd90620 GFxEditTextCharacter::CreateEditorKit
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

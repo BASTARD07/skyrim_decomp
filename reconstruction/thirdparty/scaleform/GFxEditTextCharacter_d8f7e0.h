@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; class views follow GFxEditTextCharacter_d8fac0.h, GFxEditTextCharacter_d96cf0.h, GFxEditTextCharacter_d9df00.h and GFxCharacter_d36420.h; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // GFxEditTextCharacter, GFxMovieRoot, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)

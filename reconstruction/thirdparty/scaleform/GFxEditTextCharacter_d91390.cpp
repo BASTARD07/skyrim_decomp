@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the sorted table follows the merged unit of 0xd91470; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0xd91390 GFxEditTextCharacter::Functiond91390
-// Adapted bodies: none
+// Adapted bodies: CompareKey and KeyedTable::LowerBound, and FindFirst from FindEntry, all in reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d91470.cpp
 #include "GFxEditTextCharacter_d91390.h"
 
 // Three-way key order used by the table's binary search.

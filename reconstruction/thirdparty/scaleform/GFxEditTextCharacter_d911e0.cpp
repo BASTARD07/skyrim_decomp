@@ -4,7 +4,7 @@
 // 0xd911e0 GFxEditTextCharacter::EntryArrayd911e0::Functiond911e0
 // 0xd91640 GFxEditTextCharacter::EntryArrayd911e0::Functiond91640
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
-// Adapted bodies: none
+// Adapted bodies: EntryArrayd911e0::FindClamped, from IndexedBufferd928b0::FindClamped in reconstruction/thirdparty/scaleform/IndexedBufferd928b0_d928b0.cpp
 #include "GFxEditTextCharacter_d911e0.h"
 
 // Returns the slot of the entry holding the key, or of the last entry before it; 0 when there is neither.

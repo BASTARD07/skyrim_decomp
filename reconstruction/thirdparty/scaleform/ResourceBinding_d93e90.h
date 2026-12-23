@@ -102,13 +102,13 @@ public:
     void ReportBadIndex(ResourceHandle* out, std::uint32_t index);  // callee at 0xe153d0
 
     std::uint8_t unk00[0x8];   // 00
-    // volatile: read as in the merged unit ResourceBinding_d80f00, which declares this field volatile (shared with loading threads)
+    // volatile: as in the merged unit ResourceBinding_d80f00; that loading threads share the field is that unit's claim, not checked here
     volatile std::uint32_t count;       // 08
     std::uint8_t unk0C[0x4];   // 0C
-    // volatile: read as in the merged unit ResourceBinding_d80f00, which declares this field volatile (shared with loading threads)
+    // volatile: as in the merged unit ResourceBinding_d80f00; that loading threads share the field is that unit's claim, not checked here
     ResourceHandle* volatile entries;   // 10
     std::uint8_t unk18[0x28];  // 18
-    // volatile: read as in the merged unit ResourceBinding_d80f00, which declares this field volatile (shared with loading threads)
+    // volatile: as in the merged unit ResourceBinding_d80f00; that loading threads share the field is that unit's claim, not checked here
     volatile bool valid;                // 40
 };
 static_assert(offsetof(ResourceBinding, count) == 0x8, "count sits at 0x8");

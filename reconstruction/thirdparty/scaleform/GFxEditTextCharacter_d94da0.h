@@ -1,21 +1,16 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; layout and flag names follow the merged unit GFxEditTextCharacter_d94d30, script types the merged units GASObject and GFxMovieRoot_d4b510, kUndefined GFxSprite_d62970, the string node CallText_dd5790, the value type GASEnvironment_d5ab70 and GASValue_d0be30; other names from CommonLibSSE-NG and the CrashLogger PDB
+// Code origin: original, from the pinned image listing; the pointers at 0x110, 0x118 and 0x180 follow the merged unit GFxEditTextCharacter_d94d30, the 16-bit flag words GFxEditTextCharacter_d94d60, the slot 0x1B GFxSprite.h, script types the merged units GASObject and GFxMovieRoot_d4b510, kUndefined GFxSprite_d62970, the string node CallText_dd5790, the value type GASEnvironment_d5ab70 and GASValue_d0be30; other names from CommonLibSSE-NG and the CrashLogger PDB
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GASObjectInterface, GASObjectInterface::GASObjectInterface_0B, GASObject, GASRefCountBase, GASStringContext, GASEnvironment, GASStringContext::globalContext, GASGlobalContext, GASStringBuiltinManager::stringManager, GASStringManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASObjectInterface, GASObjectInterface::GASObjectInterface_0B, GASObjectInterface::__proto__, GASObject, GASRefCountBase, GASStringContext, GASEnvironment, GASStringContext::globalContext, GASGlobalContext, GASStringBuiltinManager::stringManager, GASStringManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASStringNode, GASStringNode::ReleaseNode, GASValue, GASValue::~GASValue, GASValue::ToBool: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxEditTextCharacter, Unk180d94da0, Unk110d94da0, Unk118d94da0, GASString: STANDIN GUESS(low)
 // GFxEditTextCharacter::Functiond94da0, GFxEditTextCharacter::Slot04, GFxEditTextCharacter::Slot1B, GASStringManager::Functiond09b20, GASStringNode::AddRef, GASStringNode::Release: GUESS(low)
-// environment, a_context, a_name, a_value, a_environment, a_text, a_arg2, a_arg3, stringContext, refCount, node, type, kUndefined, kUnk0A, flags, kFlagMask, kStateFlagShift, kUnk60, unkA8, unk110, unk118, unk180, flagsE8: GUESS(low)
+// environment, a_node, a_context, a_name, a_value, a_environment, a_text, a_arg2, a_arg3, stringContext, refCount, node, type, kUndefined, kUnk0A, flags, kUnk0001, HasUnk0001, kUnk0008, HasUnk0008, IsUnk0001Set, kUnk60, unk110, unk118, unk180, flagsE8: GUESS(low)
 // g_named94da0_1a297b8, Slot00 to Slot1A, InterfaceSlot01 to InterfaceSlot0A, unk00, unk01, unk08, unk14, unkB0, unkEC: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-// The bit of the collected flag bits that turns the answer off.
-constexpr std::uint16_t kFlagMask = 0x01;
-// How far the flag word of the object at 0x110 is shifted to line its bit up with the mask.
-constexpr unsigned kStateFlagShift = 3;
 
 // One interned string.
 struct GASStringNode
@@ -125,13 +120,23 @@ class GASObject : public GASRefCountBase, public GASObjectInterface
 class Unk180d94da0
 {
 public:
+    static constexpr std::uint16_t kUnk0001 = 0x1;
+
+    // Tests flag 0x1.
+    bool HasUnk0001() const { return (flags & kUnk0001) != 0; }
+
     std::uint8_t unk00[0x88];  // 00
-    std::uint8_t flags;        // 88
+    std::uint16_t flags;       // 88
 };
 
 class Unk110d94da0
 {
 public:
+    static constexpr std::uint16_t kUnk0008 = 0x8;
+
+    // Tests flag 0x8.
+    bool HasUnk0008() const { return (flags & kUnk0008) != 0; }
+
     std::uint8_t unk00[0x70];  // 00
     std::uint16_t flags;       // 70
 };
@@ -175,20 +180,26 @@ public:
     virtual void Slot18();
     virtual void Slot19();
     virtual void Slot1A();
+    // Not the GetEnvironment of GFxEditTextCharacter_d93fc0.h, which is slot 0x1C: 0xd94da0 calls slot 0x1B and 0xd94160
+    // calls slot 0x1C, and both use the string context at 0xF0 of the result.
     virtual GASEnvironment* Slot1B();  // 1B
 
     // Combines a virtual check, flag bits and a script value into one yes or no.
     bool Functiond94da0();  // compared: 0xd94da0
 
+    // Tests flag 0x1 of the object at 0x180 of unk118 when there is one, flag 0x8 of the object at 0x110 otherwise.
+    bool IsUnk0001Set() const { return unk118->unk180 ? unk118->unk180->HasUnk0001() : unk110->HasUnk0008(); }
+
     std::uint8_t unk08[0xA0];  // 008
-    GASObject* unkA8;          // 0A8
+    // GASObjectInterface::__proto__: 0x10 into the interface base at 0x98, as laid out in GFxEditTextCharacter_d93fc0.h
+    GASObject* __proto__;      // 0A8
     std::uint8_t unkB0[0x38];  // 0B0
     std::uint32_t flagsE8;     // 0E8
     std::uint8_t unkEC[0x24];  // 0EC
-    Unk110d94da0* unk110;  // 110
+    Unk110d94da0* unk110;      // 110
     Unk118d94da0* unk118;      // 118
 };
-static_assert(offsetof(GFxEditTextCharacter, unkA8) == 0xA8, "the script object sits at 0xA8");
+static_assert(offsetof(GFxEditTextCharacter, __proto__) == 0xA8, "the prototype sits at 0xA8");
 static_assert(offsetof(GFxEditTextCharacter, flagsE8) == 0xE8, "the flag word sits at 0xE8");
 static_assert(offsetof(GFxEditTextCharacter, unk110) == 0x110, "unk110 sits at 0x110");
 static_assert(offsetof(GFxEditTextCharacter, unk118) == 0x118, "unk118 sits at 0x118");

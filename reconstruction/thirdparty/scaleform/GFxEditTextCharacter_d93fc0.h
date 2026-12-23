@@ -299,6 +299,7 @@ public:
     virtual void Slot19();
     virtual void Slot1A();
     virtual void Slot1B();
+    // The slot 0xd94160 calls; 0xd94da0 calls slot 0x1B, a different one that also returns an environment.
     virtual GASEnvironment* GetEnvironment();  // 1C
     virtual void Slot1D();
     virtual void Slot1E();
@@ -362,6 +363,7 @@ public:
     }
     ~TextScriptObjectd94160() override;
 
+    // noexcept because the heap can come back empty: the caller tests the block before building the object in it.
     static void* operator new(std::size_t a_size, const void* a_owner) noexcept
     {
         GAllocInfo info;

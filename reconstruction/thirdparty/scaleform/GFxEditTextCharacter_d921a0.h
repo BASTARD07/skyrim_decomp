@@ -22,7 +22,7 @@ class GRefCountImpl
 {
 public:
     virtual ~GRefCountImpl();
-    int AddRef();    // callee at 0xcf31e0
+    int AddRef();    // callee at 0xcf31e0; the solved unit GRefCountImpl returns int, CommonLibSSE-NG declares void
     void Release();  // callee at 0xcf3250
 
     std::int32_t refCount;  // 08
