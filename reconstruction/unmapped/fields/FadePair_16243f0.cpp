@@ -11,22 +11,6 @@
 // Adapted bodies: none.
 #include "FadePair_16243f0.h"
 
-// Starts a fade from the current value to the target. A fade to the value it already has takes no time.
-inline void StartFade(Fade_16243f0& a_fade, float a_target, std::int32_t a_kind, float a_duration, float a_delay)
-{
-    const float value = a_fade.value;
-    if (value == a_target) {
-        a_duration = 0.0f;
-    }
-    a_fade.value = value == a_target ? a_target : value;
-    a_fade.start = value;
-    a_fade.target = a_target;
-    a_fade.kind = a_kind;
-    a_fade.delay = a_delay;
-    a_fade.duration = a_duration;
-    a_fade.elapsed = 0.0f;
-}
-
 // Turns the pair on or off. The first fade is restarted only if its target changes, the second one every time.
 template <int Use>
 void FadePair_16243f0<Use>::SetActive(bool a_active)
