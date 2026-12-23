@@ -6,5 +6,5 @@
 // Adapted bodies: none.
 #include "BSTimer_17ac770.h"
 
-// The timer that the main loop pauses, resumes and advances.
+// Probably the timer that the main loop pauses, resumes and advances: a guess from its use there.
 BSTimer_17ac770 appTimer(0);
