@@ -85198,7 +85198,10 @@
 {"id":"sse-steam-1-7-104-0x9a3650","build_id":"sse-steam-1-7-104","rva":10106448,"size":128,"status":"matched","name":"Function9a3650","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9a3650.json","report":"reports/sse-steam-1-7-104/0x9a3650.json"},
 {"id":"sse-steam-1-7-104-0x9a3870","build_id":"sse-steam-1-7-104","rva":10106992,"size":128,"status":"matched","name":"Function9a3870","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9a3870.json","report":"reports/sse-steam-1-7-104/0x9a3870.json"},
 {"id":"sse-steam-1-7-104-0x1217170","build_id":"sse-steam-1-7-104","rva":18968944,"size":66,"status":"matched","name":"Function1217170","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1217170.json","report":"reports/sse-steam-1-7-104/0x1217170.json"},
-{"id":"sse-steam-1-7-104-0x1217370","build_id":"sse-steam-1-7-104","rva":18969456,"size":66,"status":"matched","name":"Function1217370","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1217370.json","report":"reports/sse-steam-1-7-104/0x1217370.json"}
+{"id":"sse-steam-1-7-104-0x1217370","build_id":"sse-steam-1-7-104","rva":18969456,"size":66,"status":"matched","name":"Function1217370","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1217370.json","report":"reports/sse-steam-1-7-104/0x1217370.json"},
+{"id":"sse-steam-1-7-104-0xd5f910","build_id":"sse-steam-1-7-104","rva":14022928,"size":156,"status":"matched","name":"GFxSprite::Functiond5f910","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd5f910.json","report":"reports/sse-steam-1-7-104/0xd5f910.json"},
+{"id":"sse-steam-1-7-104-0xd62c30","build_id":"sse-steam-1-7-104","rva":14036016,"size":159,"status":"matched","name":"GFxSprite::Functiond62c30","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd62c30.json","report":"reports/sse-steam-1-7-104/0xd62c30.json"},
+{"id":"sse-steam-1-7-104-0xd66700","build_id":"sse-steam-1-7-104","rva":14051072,"size":195,"status":"matched","name":"GFxSprite::Functiond66700","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd66700.json","report":"reports/sse-steam-1-7-104/0xd66700.json"}
   ],
   "milestones": [
     {
@@ -85240,7 +85243,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-22T22:58:30Z",
+  "updated_at": "2026-12-23T00:17:01Z",
   "work_items": [
     {
       "id": "pin-target",
