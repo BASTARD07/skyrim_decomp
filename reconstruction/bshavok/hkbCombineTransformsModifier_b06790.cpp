@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbCombineTransformsModifier_b06790.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 hkbCombineTransformsModifier::hkbCombineTransformsModifier(const hkbCombineTransformsModifier& a_rhs) :
     hkbModifier(a_rhs),
     unk50(a_rhs.unk50),

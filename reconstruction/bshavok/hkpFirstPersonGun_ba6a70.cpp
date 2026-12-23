@@ -9,7 +9,7 @@
 
 // Sets a new object to its starting values.
 hkpFirstPersonGun::hkpFirstPersonGun() :
-    unk10(false),
+    unk10(0),
     unk18(""),
     unk20(0x71)
 {

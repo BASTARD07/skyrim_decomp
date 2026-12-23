@@ -16,7 +16,7 @@ public:
     hkpFirstPersonGun();
     ~hkpFirstPersonGun() override;
 
-    hkBool         unk10;  // 10
+    hkEnum8        unk10;  // 10
     hkStringPtr    unk18;  // 18
     std::uint8_t   unk20;  // 20
     hkArray<void*> unk28;  // 28

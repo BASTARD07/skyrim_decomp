@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbMoveCharacterModifier_b14750.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 hkbMoveCharacterModifier::hkbMoveCharacterModifier(const hkbMoveCharacterModifier& a_rhs) :
     hkbModifier(a_rhs)
 {

@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbTransformVectorModifier_b19220.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 hkbTransformVectorModifier::hkbTransformVectorModifier(const hkbTransformVectorModifier& a_rhs) :
     hkbModifier(a_rhs)
 {

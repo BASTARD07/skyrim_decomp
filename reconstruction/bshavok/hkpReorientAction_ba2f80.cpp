@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkVector4_b06940.h, CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xba2f80 hkpReorientAction::hkpReorientAction
 // CI hash: 0xba2f80 ??0hkpReorientAction@@QEAA@XZ
 // Adapted bodies: none.

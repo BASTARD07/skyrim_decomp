@@ -47,6 +47,8 @@ public:
     hkStringPtr(const char* a_string) noexcept;
     hkStringPtr(const hkStringPtr& a_rhs) noexcept;
 
+    hkStringPtr& operator=(const char* a_string);  // callee at 0xaa77f0
+
     const char* _data;  // 00
 };
 

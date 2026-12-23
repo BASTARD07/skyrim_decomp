@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbComputeRotationFromAxisAngleModifier_b06c30.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 hkbComputeRotationFromAxisAngleModifier::hkbComputeRotationFromAxisAngleModifier(const hkbComputeRotationFromAxisAngleModifier& a_rhs) :
     hkbModifier(a_rhs),
     unk50(a_rhs.unk50),

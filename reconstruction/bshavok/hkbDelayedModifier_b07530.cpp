@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbDelayedModifier_b07530.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 hkbDelayedModifier::hkbDelayedModifier(const hkbDelayedModifier& a_rhs) :
     hkbModifierWrapper(a_rhs),
     unk58(a_rhs.unk58),

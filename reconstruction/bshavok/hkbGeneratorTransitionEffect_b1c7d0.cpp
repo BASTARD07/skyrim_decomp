@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbGeneratorTransitionEffect_b1c7d0.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect(const hkbGeneratorTransitionEffect& a_rhs) :
     hkbTransitionEffect(a_rhs),
     unk50(a_rhs.unk50),

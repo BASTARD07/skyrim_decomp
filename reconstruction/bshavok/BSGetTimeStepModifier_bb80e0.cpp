@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "BSGetTimeStepModifier_bb80e0.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 BSGetTimeStepModifier::BSGetTimeStepModifier(const BSGetTimeStepModifier& a_rhs) :
     hkbModifier(a_rhs),
     unk50(a_rhs.unk50)

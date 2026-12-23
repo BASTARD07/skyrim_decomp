@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbComputeRotationToTargetModifier_b06e40.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier(const hkbComputeRotationToTargetModifier& a_rhs) :
     hkbModifier(a_rhs),
     unk50(a_rhs.unk50),

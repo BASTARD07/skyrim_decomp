@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbTwistModifier_b19440.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 hkbTwistModifier::hkbTwistModifier(const hkbTwistModifier& a_rhs) :
     hkbModifier(a_rhs)
 {

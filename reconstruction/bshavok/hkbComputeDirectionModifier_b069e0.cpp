@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbComputeDirectionModifier_b069e0.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 hkbComputeDirectionModifier::hkbComputeDirectionModifier(const hkbComputeDirectionModifier& a_rhs) :
     hkbModifier(a_rhs),
     unk50(a_rhs.unk50),
