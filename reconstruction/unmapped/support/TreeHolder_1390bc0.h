@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TreeHolder_1390bc0, NodeList_1390bc0, ClearAll, ClearRange, Free, Release, a_first, a_last, first, last, end, count: GUESS(low); a list that is emptied and freed on destruction
+// TreeHolder_1390bc0, NodeList_1390bc0, ClearAll, ClearRange, Free, Destroy, Release, a_first, a_last, first, last, end, count: GUESS(low); a list that is emptied and freed on destruction
 // Allocator3356368, g_allocator3356368: from the included header, labelled there
 // Use: GUESS(low); the image holds this code twice, and the number tells the copies apart
 #pragma once
@@ -15,18 +15,24 @@ struct NodeList_1390bc0
 {
     void Release(void* a_first, void* a_last);  // callee at 0x13093e0
 
-    // Gives the memory of the list back. Freeing is not allowed to fail.
-    void Free() noexcept
+    // Gives the memory of the list back, if it has any.
+    void Free()
     {
         if (first) {
-            Release(first, last);
-            if (g_allocator3356368.acquire && g_allocator3356368.release) {
-                g_allocator3356368.release(first);
-            }
-            first = nullptr;
-            last = nullptr;
-            end = nullptr;
+            Destroy();
         }
+    }
+
+    // Releases the nodes and the memory. Freeing is not allowed to fail.
+    void Destroy() noexcept
+    {
+        Release(first, last);
+        if (g_allocator3356368.acquire && g_allocator3356368.release) {
+            g_allocator3356368.release(first);
+        }
+        first = nullptr;
+        last = nullptr;
+        end = nullptr;
     }
 
     void* first;  // 00
