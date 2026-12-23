@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// HeldList_12f9cd0, DestroyElement, GiveBack, first, last, end, a_item, a_block: GUESS(low); a list of held objects that are released with the list
+// HeldList_12f9cd0, DestroyElement, DestroyRange, GiveBack, first, last, end, a_item, a_first, a_last, a_block: GUESS(low); a list of held objects that are released with the list
 // HeldObject_133a5f0, Allocator3356368, g_allocator3356368: from the included headers, labelled there
 // Use: GUESS(low); the image holds this code twice, and the number tells the copies apart
 #pragma once
@@ -15,6 +15,16 @@ inline void DestroyElement(T* a_item)
 {
     if (a_item) {
         a_item->~T();
+    }
+}
+
+// Ends the life of every element from the first up to the end.
+template <class T>
+inline void DestroyRange(T* a_first, T* a_last)
+{
+    while (a_first != a_last) {
+        DestroyElement(a_first);
+        ++a_first;
     }
 }
 
