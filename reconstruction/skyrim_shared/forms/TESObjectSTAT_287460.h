@@ -1,17 +1,16 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; a location in the FO3 sibling, reported by the origin check and not opened).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; a location in the FO3 sibling, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESBoundObject, TESModelTextureSwap, TESObjectSTAT: EXE_RTTI
 // TESBoundObject::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectSTAT::data: CRASHLOGGER_PDB(59818@2026.10.24)
-// Data, unk00, unk01, unk02, unk08, unk1B, unk68, unk70, unk78: GUESS(low); offsets and sizes are from the listing
+// ThreeBytes, unk00, unk01, unk02, unk08, unk1B, unk68, unk70, unk78, unk79: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 // Plain values that start as zero together.
-struct Data
+struct ThreeBytes
 {
     std::uint8_t unk00;  // 00
     std::uint8_t unk01;  // 01
@@ -48,5 +47,5 @@ public:
     float                  unk68;  // 68
     void*                  unk70;  // 70
     std::uint8_t           unk78;  // 78
-    Data                   data;  // 79
+    ThreeBytes             unk79;  // 79
 };

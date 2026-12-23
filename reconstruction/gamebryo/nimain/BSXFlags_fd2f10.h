@@ -26,7 +26,7 @@ public:
 class NiIntegerExtraData : public NiExtraData
 {
 public:
-    NiIntegerExtraData(std::uint32_t a_arg1) :
+    NiIntegerExtraData(std::int32_t a_arg1) :
         value(a_arg1)
     {}
     ~NiIntegerExtraData() override;
@@ -37,6 +37,6 @@ public:
 class BSXFlags : public NiIntegerExtraData
 {
 public:
-    BSXFlags(std::uint32_t a_arg1);
+    BSXFlags(std::int32_t a_arg1);
     ~BSXFlags() override;
 };

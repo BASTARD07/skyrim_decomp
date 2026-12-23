@@ -1,9 +1,11 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the small helper named under "Adapted bodies" is adapted from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESCameraState, VATSCameraState: EXE_RTTI
+// BSIntrusiveRefCounted, TESCameraState, VATSCameraState: EXE_RTTI
+// _refCount, TESCameraState::camera, TESCameraState::id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
-// _handle, g_float20ccc28, g_float20ccc2c, g_float20ccc30, unk08, unk10, unk18, unk20, unk24, unk28, unk2C, unk30, unk34: GUESS(low); offsets and sizes are from the listing
+// _handle, g_float20ccc28, g_float20ccc2c, g_float20ccc30, unk20, unk24, unk28, unk2C, unk30, unk34: GUESS(low); offsets and sizes are from the listing
+// Adapted bodies: BSIntrusiveRefCounted::BSIntrusiveRefCounted is similar to CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h (MIT).
 #pragma once
 
 #include <cstddef>
@@ -21,24 +23,32 @@ extern float g_float20ccc28;
 extern float g_float20ccc2c;
 extern float g_float20ccc30;
 
-class TESCameraState
+// Counts references; a new object starts at zero.
+struct BSIntrusiveRefCounted
+{
+    BSIntrusiveRefCounted() : _refCount(0) {}
+
+    // volatile: the community declaration of this count has it.
+    volatile std::uint32_t _refCount;  // 00
+};
+
+class TESCameraState : public BSIntrusiveRefCounted
 {
 public:
-    TESCameraState(void* a_arg1, std::uint32_t a_arg2) :
-        unk10(a_arg1),
-        unk18(a_arg2)
+    TESCameraState(void* a_camera, std::uint32_t a_id) :
+        camera(a_camera),
+        id(a_id)
     {}
     virtual ~TESCameraState();
 
-    ObjectRefHandle unk08;  // 08
-    void*           unk10;  // 10
-    std::uint32_t   unk18;  // 18
+    void*         camera;  // 10
+    std::uint32_t id;      // 18
 };
 
 class VATSCameraState : public TESCameraState
 {
 public:
-    VATSCameraState(void* a_arg1, std::uint32_t a_arg2);
+    VATSCameraState(void* a_camera, std::uint32_t a_id);
     ~VATSCameraState() override;
 
     float           unk20;  // 20

@@ -5,7 +5,7 @@
 // _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Source, unk00, CountedBase, Base1a29ef0, Memberd6dcf0, Memberd03aa0, ScaleformObject1a29d68, unk10, unk18, unk20, unk24, unk28, unk30, unk38, unk58, unk70, unk78, unk80, unk88, unk8C, unk94: GUESS(low); offsets and sizes are from the listing
 // ScaleformObject1a29d68 stands for a class whose table has no type information; the name is made up
-// CountedBase, Base1a29ef0: the split into two bases is a guess from the order of the writes
+// CountedBase, Base1a29ef0: the split into two bases is a guess
 #pragma once
 
 #include <cstddef>

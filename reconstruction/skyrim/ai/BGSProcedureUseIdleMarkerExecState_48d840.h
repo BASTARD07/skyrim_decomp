@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
+// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // IProcedureTreeExecState, BGSProcedureUseIdleMarkerExecState: EXE_RTTI
 // g_invalidHandle219e55c, NumberOrNone, value, unk08, unk0C, unk10, unk18, unk20, unk28: GUESS(low); offsets and sizes are from the listing
 // BGSTypedItem_BGSProcedureUseIdleMarkerExecState: GUESS(low); stands for the template instance that the run-time type information names

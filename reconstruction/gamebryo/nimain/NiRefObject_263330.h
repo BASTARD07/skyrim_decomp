@@ -5,6 +5,7 @@
 // g_refObjectCount331c620: GUESS(low); the global at RVA 0x331c620, as in bscore/BSReference_fd2a10.h
 // The inline constructors at the root of the counted classes: the count starts at zero and the object joins the
 // program-wide total.
+// Adapted bodies: NiRefObject::NiRefObject, NiRefObject::IncRefCount are similar to CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp (MIT).
 #pragma once
 
 #include <cstddef>
