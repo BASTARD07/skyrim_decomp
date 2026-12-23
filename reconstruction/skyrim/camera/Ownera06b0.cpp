@@ -4,7 +4,7 @@
 // Origin: target shape decoded from the pinned listing; the body follows the matched repository exemplar, which cites the anonymous sibling hint below.
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Camera/AutoVanityState.cpp:61
 // Adapted bodies: Functiona06b0 from matched repository exemplar 0x6057c0 (reconstruction/skyrim/camera/Owner6057c0.cpp), whose body follows fo4-private@1b765c70 src/Game/AI/Camera/AutoVanityState.cpp:61 (author-permission).
-// AutoVanityState::End: SIBLING(fo4-private@1b765c70, author-permission); adapted body follows the cited sibling source.
+// Functiona06b0: SIBLING(fo4-private@1b765c70, author-permission); adapted body from AutoVanityState::End through matched repository exemplar 0x6057c0.
 // 0xa06b0 Ownera06b0::Functiona06b0
 // CI hash: 0xa06b0 ?Functiona06b0@Ownera06b0@@QEAAXXZ
 #include "Ownera06b0.h"
