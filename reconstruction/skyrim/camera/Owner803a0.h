@@ -1,0 +1,11 @@
+// Source exposure: mixed (the pinned image listing; sibling source).
+// Code origin: adapted from matched repository exemplar 0x6057c0 (reconstruction/skyrim/camera/Owner6057c0.cpp), itself stamped from matched 0x8f3980 (reconstruction/skyrim/camera/AutoVanityState.cpp); names replaced by placeholders.
+// Origin: independently decoded target and anonymous sibling hint.
+// Sibling source: fo4-private@1b765c70 src/Game/AI/Camera/AutoVanityState.cpp:61
+// Adapted bodies: Function803a0 from matched repository exemplar 0x6057c0 (reconstruction/skyrim/camera/Owner6057c0.cpp), whose body follows fo4-private@1b765c70 src/Game/AI/Camera/AutoVanityState.cpp:61 (author-permission).
+// AutoVanityState::End: SIBLING(fo4-private@1b765c70, author-permission); adapted body follows the cited sibling source.
+// Function803a0, Owner803a0: GUESS(low) STANDIN
+#pragma once
+#include "AutoVanityState.h"
+
+class Owner803a0 { public: void Function803a0(); };
