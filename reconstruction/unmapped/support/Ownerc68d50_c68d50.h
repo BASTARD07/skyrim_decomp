@@ -1,25 +1,16 @@
-// Source exposure: mixed (the pinned image listing; names from the included bshavok/hkArray.h, labelled there; names from bshavok/hkArrayUtil.h (included by the .cpp), labelled there; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; names from the included unmapped/support/Ownerb5ce10_b5ce10.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xb5ce10 (unmapped/support/Ownerb5ce10_b5ce10): source copied, names replaced by placeholders.
-// Ownerc68d50, Ownerc68d50::AppendPointers, Ownerc68d50::kPointerSize, a_allocator, a_source, a_count: GUESS(low); placeholder names
-// hkArray, hkArray::_data, hkArray::_size, hkArray::_capacityAndFlags: from bshavok/hkArray.h, labelled there
-// hkMemoryAllocator, hkArrayUtil::kCapacityMask: from bshavok/hkArrayUtil.h (included by the .cpp), labelled there
-// hkArrayUtil, hkArrayUtil::_reserve: SYMBOLS(tesv-2013-map); from bshavok/hkArrayUtil.h (included by the .cpp), labelled there
+// Code origin: twin of 0xb5ce10 (unmapped/support/Ownerb5ce10_b5ce10): it refers to the class template declared there; the element type and with it the parameter list are changed.
+// Ownerc68d50: GUESS(low) STANDIN; the class the array's pointers refer to
+// Ownerb5ce10, Append: from unmapped/support/Ownerb5ce10_b5ce10.h, labelled there
 #pragma once
 
-#include <cstdint>
+#include "Ownerb5ce10_b5ce10.h"
 
-#include "../../bshavok/hkArray.h"
-
-class hkMemoryAllocator;
-
-// Placeholder array of pointers that appends a run of pointers to its end.
-class Ownerc68d50 : public hkArray<void*>
+// Stands in for the unknown class the array's pointers refer to. The function only copies the pointers.
+struct Ownerc68d50
 {
-public:
-    static constexpr int kPointerSize = 8;
-
-    // Grows the array when needed, then copies count pointers from the source behind the existing ones.
-    void AppendPointers(hkMemoryAllocator& a_allocator, void* const* a_source, int a_count);
 };
-static_assert(sizeof(Ownerc68d50) == 0x10, "Ownerc68d50 size");
+
+// Adds pointers behind the existing ones and has the buffer grow first when they do not fit.
+extern template void Ownerb5ce10<Ownerc68d50*>::Append(hkMemoryAllocator&, Ownerc68d50* const*, int);  // compared: 0xc68d50

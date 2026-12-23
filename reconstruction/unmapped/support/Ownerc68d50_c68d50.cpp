@@ -1,28 +1,11 @@
-// Source exposure: mixed (the pinned image listing; names from the included bshavok/hkArray.h, labelled there; names from the included bshavok/hkArrayUtil.h, labelled there; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; names from the included unmapped/support/Ownerb5ce10_b5ce10.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0xb5ce10 (unmapped/support/Ownerb5ce10_b5ce10): source copied, names replaced by placeholders.
+// Code origin: twin of 0xb5ce10 (unmapped/support/Ownerb5ce10_b5ce10): it refers to the class template declared there; the element type and with it the parameter list are changed.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
-// 0xc68d50 Ownerc68d50::AppendPointers
-// Adapted bodies: none.
-// CI hash: 0xc68d50 ?AppendPointers@Ownerc68d50@@QEAAXAEAVhkMemoryAllocator@@PEBQEAXH@Z
+// 0xc68d50 Ownerb5ce10<Ownerc68d50*>::Append
+// CI hash: 0xc68d50 ?Append@?$Ownerb5ce10@PEAUOwnerc68d50@@@@QEAAXAEAVhkMemoryAllocator@@PEBQEAUOwnerc68d50@@H@Z
+// Adapted bodies: Ownerb5ce10::Append, as it stands in unmapped/support/Ownerb5ce10_b5ce10.h
 #include "Ownerc68d50_c68d50.h"
 
-#include "../../bshavok/hkArrayUtil.h"
-
-// Reserves room for count more pointers when the capacity is short, then copies them in and grows the size.
-void Ownerc68d50::AppendPointers(hkMemoryAllocator& a_allocator, void* const* a_source, int a_count)
-{
-    int newSize = _size + a_count;
-    if (newSize > (_capacityAndFlags & hkArrayUtil::kCapacityMask)) {
-        int capacity = _capacityAndFlags & hkArrayUtil::kCapacityMask;
-        if (capacity < newSize) {
-            int doubled = capacity * 2;
-            hkArrayUtil::_reserve(a_allocator, this, newSize < doubled ? doubled : newSize, kPointerSize);
-        }
-    }
-    void** destination = _data + _size;
-    for (int i = 0; i < a_count; ++i) {
-        destination[i] = a_source[i];
-    }
-    _size = newSize;
-}
+// Adds pointers behind the existing ones and has the buffer grow first when they do not fit.
+template void Ownerb5ce10<Ownerc68d50*>::Append(hkMemoryAllocator&, Ownerc68d50* const*, int);
