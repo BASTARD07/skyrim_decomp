@@ -202,7 +202,7 @@ def segment_of(bucket, scope):
     if area in KIND_SEGMENT:
         return KIND_SEGMENT[area]
     treatment = {b['id']: b['treatment'] for b in scope['areas']['blocks']}.get(area)
-    return {'in_scope': 'game', 'out_of_scope': 'middleware'}.get(treatment, 'rest')
+    return {'game': 'game', 'library': 'middleware'}.get(treatment, 'rest')
 
 
 def segments(scope, st=None):
@@ -215,9 +215,9 @@ def segments(scope, st=None):
 
     def total(items):
         return sum(i['functions'] for i in items), sum(i['bytes'] for i in items)
-    sizes = {'game': total([b for b in blocks if b['treatment'] == 'in_scope' and b['id'] != 'unattributed']),
+    sizes = {'game': total([b for b in blocks if b['treatment'] == 'game' and b['id'] != 'unattributed']),
              'unknown': total([b for b in blocks if b['id'] == 'unattributed']),
-             'middleware': total([b for b in blocks if b['treatment'] == 'out_of_scope']),
+             'middleware': total([b for b in blocks if b['treatment'] == 'library']),
              'generated': total([cats[k] for k in ('init', 'teardown') if k in cats])}
     sizes['rest'] = (den['functions'] - sum(f for f, _ in sizes.values()), den['bytes'] - sum(b for _, b in sizes.values()))
     st = st or {}
@@ -275,7 +275,7 @@ def work_rows(scope, st):
     for counter, out in ((st.get('by_bucket') or {}, by_area), (st.get('mapped_by_bucket') or {}, mapped_area)):
         for bucket, n in counter.items():
             out[area_of(bucket)] += n
-    named = sorted((b for b in scope['areas']['blocks'] if b['treatment'] == 'in_scope' and b['id'] != 'unattributed'),
+    named = sorted((b for b in scope['areas']['blocks'] if b['treatment'] == 'game' and b['id'] != 'unattributed'),
                    key=lambda b: (-b['functions'], b['id']))
     for g in segments(scope, st):
         if not g['functions']:
@@ -369,7 +369,7 @@ def map_areas(scope, st):
     by = st.get('by_bucket') or {}
     out = []
     for b in scope['areas']['blocks']:
-        if b['treatment'] != 'in_scope' or not b['classes']:
+        if b['treatment'] != 'game' or not b['classes']:
             continue
         def done(c):
             n = by.get(f'{b["id"]}/{c["name"]}', 0) if st.get('mapped_scope') else st['classes'].get(c['name'], 0)
@@ -427,9 +427,9 @@ def render_map(root=ROOT):
         y += 34
 
     not_classed = next((b['functions'] for b in scope['areas']['blocks'] if b['id'] == 'unattributed'), 0)
-    out_of_scope = sum(b['functions'] for b in scope['areas']['blocks'] if b['treatment'] == 'out_of_scope')
+    library = sum(b['functions'] for b in scope['areas']['blocks'] if b['treatment'] == 'library')
     body.append(f'<text x="{PAD}" y="{y}" class="fn">Not drawn: {thousands(not_classed)} functions with no known class and '
-                f'{thousands(out_of_scope)} in out-of-scope middleware · generated from tracked data · no game data</text>')
+                f'{thousands(library)} in library code · generated from tracked data · no game data</text>')
     H = y + PAD
 
     head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
@@ -458,12 +458,12 @@ def area_rows(scope, st):
     """
     by = st.get('by_area') or {}
     blocks = scope['areas']['blocks']
-    named = sorted((b for b in blocks if b['treatment'] == 'in_scope' and b['id'] != 'unattributed'),
+    named = sorted((b for b in blocks if b['treatment'] == 'game' and b['id'] != 'unattributed'),
                    key=lambda b: (-b['functions'], b['id']))
     rows = [(b['label'], min(by.get(b['id'], 0), b['functions']), b['functions']) for b in named]
     rows += [(b['label'], min(by.get(b['id'], 0), b['functions']), b['functions'])
              for b in blocks if b['id'] == 'unattributed']
-    middleware = [b for b in blocks if b['treatment'] == 'out_of_scope']
+    middleware = [b for b in blocks if b['treatment'] == 'library']
     if middleware:
         rows.append((dict(SEGMENTS)['middleware'], sum(min(by.get(b['id'], 0), b['functions']) for b in middleware),
                      sum(b['functions'] for b in middleware)))

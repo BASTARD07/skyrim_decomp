@@ -78,10 +78,10 @@ class ProgressSvgTests(unittest.TestCase):
 
     @staticmethod
     def small_scope():
-        blocks = [dict(id='forms', label='Forms', treatment='in_scope', functions=100, bytes=1000),
-                  dict(id='other', label='Other', treatment='in_scope', functions=50, bytes=500),
-                  dict(id='unattributed', label='No class known', treatment='in_scope', functions=300, bytes=3000),
-                  dict(id='havok', label='Havok', treatment='out_of_scope', functions=40, bytes=400)]
+        blocks = [dict(id='forms', label='Forms', treatment='game', functions=100, bytes=1000),
+                  dict(id='other', label='Other', treatment='game', functions=50, bytes=500),
+                  dict(id='unattributed', label='No class known', treatment='game', functions=300, bytes=3000),
+                  dict(id='havok', label='Havok', treatment='library', functions=40, bytes=400)]
         return dict(areas=dict(blocks=blocks),
                     denominators=dict(functions_excluding_funclets_and_thunks=dict(functions=520, bytes=5205)),
                     categories=[dict(id='init', label='Static initializers', functions=20, bytes=200, basis='measured'),
@@ -195,7 +195,7 @@ class ProgressSvgTests(unittest.TestCase):
         self.assertEqual(dict(gen.SEGMENTS)['rest'], 'Import thunks')
 
     def test_without_a_map_the_class_map_falls_back_to_unit_names(self):
-        scope = dict(areas=dict(blocks=[dict(id='forms', label='Forms', treatment='in_scope', functions=10,
+        scope = dict(areas=dict(blocks=[dict(id='forms', label='Forms', treatment='game', functions=10,
                                              classes=[dict(name='TESNPC', functions=4)],
                                              other_classes=dict(classes=2, functions=6))]))
         st = dict(classes=Counter({'TESNPC': 9}), by_bucket={'forms': 5}, mapped_scope=False)
@@ -206,11 +206,11 @@ class ProgressSvgTests(unittest.TestCase):
         self.assertEqual((area['classes'][0]['done'], area['other']['done']), (3, 6))
 
     def test_area_rows_are_the_whole_measured_area(self):
-        blocks = [dict(id='forms', label='Forms', treatment='in_scope', functions=100),
-                  dict(id='magic', label='Magic', treatment='in_scope', functions=300),
-                  dict(id='unattributed', label='No class known', treatment='in_scope', functions=1000),
-                  dict(id='havok', label='Havok', treatment='out_of_scope', functions=50),
-                  dict(id='std', label='CRT', treatment='out_of_scope', functions=50)]
+        blocks = [dict(id='forms', label='Forms', treatment='game', functions=100),
+                  dict(id='magic', label='Magic', treatment='game', functions=300),
+                  dict(id='unattributed', label='No class known', treatment='game', functions=1000),
+                  dict(id='havok', label='Havok', treatment='library', functions=50),
+                  dict(id='std', label='CRT', treatment='library', functions=50)]
         st = dict(by_area=dict(forms=40, magic=999, unattributed=10, havok=5, std=1))
         self.assertEqual(gen.area_rows(dict(areas=dict(blocks=blocks)), st),
                          [('Magic', 300, 300), ('Forms', 40, 100), ('No class known', 10, 1000),

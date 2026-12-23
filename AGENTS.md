@@ -3,7 +3,9 @@
 This repository reconstructs functions of The Elder Scrolls V: Skyrim Special Edition 1.7.104
 (the build pinned in `builds/target.json`) as readable C++ that compiles to the same bytes. A
 function is done when it is `matched` under the rule in "Flow for everyone" below; everything
-else here protects that claim or keeps private inputs private.
+else here protects that claim or keeps private inputs private. The goal is a byte match of the
+whole executable, so no function is out of scope: library code (Havok, Scaleform, Bethesda.net,
+C runtime) is drafted and counted too. Where source may come from is a separate question, below.
 
 **Told only "go"** (or "start", "contribute", "help out"), with no internal role brief? You are an
 external contributor: follow [docs/go.md](docs/go.md) now.

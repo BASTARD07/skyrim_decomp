@@ -1757,6 +1757,8 @@ def regression_symbols(shared, build_id, root=None):
 
 
 AREA_PREFIXES = (('Ni', 'netimmerse'), ('BS', 'bsengine'), ('TES', 'forms'), ('BGS', 'forms'))
+# hk, hkp, hkb, hkai, hknp and so on; the unit's folder comes from unit_paths.unit_dir.
+LIBRARY_PREFIXES = ((re.compile(r'hk[a-z]{0,3}[A-Z]'), 'havok'), (re.compile(r'(?:GFx|GAS)[A-Z]'), 'scaleform'))
 ACTOR_CLASSES = {'Actor', 'Character', 'PlayerCharacter'}
 
 
@@ -1766,6 +1768,9 @@ def area_for(cls, classes=None):
         return 'actors'
     for prefix, area in AREA_PREFIXES:
         if cls.startswith(prefix) and cls[len(prefix):len(prefix) + 1].isupper():
+            return area
+    for pattern, area in LIBRARY_PREFIXES:
+        if pattern.match(cls):
             return area
     if cls.endswith('Process'):
         return 'actors'
@@ -2431,7 +2436,8 @@ def render_group_brief(group, gdir):
 # ---------------------------------------------------------------------------------------------
 # plan: propose class-grouped units from the community-named survey.
 
-MIDDLEWARE = re.compile(r'^(GFx\w*|GAS\w*|Scaleform|hk[A-Z]\w*|Bink\w*|SKSE|REL|stl|std|WinAPI)$')
+# Names of a separate DLL or of the community headers' own helpers: no function of the executable.
+NOT_IN_IMAGE = re.compile(r'^(Bink\w*|SKSE|REL|stl|WinAPI)$')
 KIND_ORDER = ('form', 'extra-data', 'netimmerse', 'bs-utility', 'menu-ui', 'magic-effect', 'actor',
               'manager-singleton')
 BENIGN_CAUTION = 'no-pdata: leaf'
@@ -2497,8 +2503,8 @@ def plan_candidates(rows, accepted, existing_units, area_overrides, extend, opts
         if not cls:
             reject('free function (no owning class)')
             continue
-        if any(MIDDLEWARE.match(p) for p in parts[:-1]):
-            reject('middleware or non-engine namespace')
+        if any(NOT_IN_IMAGE.match(p) for p in parts[:-1]):
+            reject('namespace that is not in the executable')
             continue
         if r['verdict'] == 'unsupported':
             reject('unsupported by comparator v2')
@@ -2721,7 +2727,6 @@ def cmd_plan(args):
 # ---------------------------------------------------------------------------------------------
 # plan --order fanin: whole-image ordering from build_function_table.py.
 
-OUT_OF_SCOPE_AREAS = {'havok', 'scaleform', 'std', 'bnet'}
 SIZE_BUCKETS = ((32, '<=32'), (64, '33-64'), (128, '65-128'), (256, '129-256'), (512, '257-512'), (None, '>512'))
 NAME_ORDER = {'ng-slot': 0, 'ng-id': 1, 'po3-slot': 2, 'po3-id': 3, 'meh321': 4}
 
@@ -2771,8 +2776,6 @@ def table_eligibility(row, classes, claimed, max_bytes=None):
         return 'class has no primary vftable to check'
     if not c.get('passes'):
         return 'class fails the per-class checks'
-    if c['area'] in OUT_OF_SCOPE_AREAS:
-        return 'middleware or std area'
     if '<' in cls or '::' in cls:
         return 'template or nested class (no unit name rule)'
     area = area_for(cls, classes)

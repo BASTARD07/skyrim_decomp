@@ -438,7 +438,7 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(sum(b['bytes'] for b in blocks.values()), 51)
         self.assertEqual(blocks['forms']['classes'][0], {'name': 'TESAlpha', 'functions': 2, 'bytes': 30,
                                                          'basis': 'measured'})
-        self.assertEqual(blocks['havok']['treatment'], 'out_of_scope')
+        self.assertEqual((blocks['havok']['treatment'], blocks['forms']['treatment']), ('library', 'game'))
         self.assertEqual(blocks['unattributed']['adjacent_estimate']['functions'], 1)
 
     def test_scope_map_places_every_row_and_reads_back_from_the_table(self):

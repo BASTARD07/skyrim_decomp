@@ -1884,7 +1884,8 @@ def scope_areas(rows, classes, top=30):
         fns, byt = sum(v[0] for v in cl.values()), sum(v[1] for v in cl.values())
         named = sorted(((k, v) for k, v in cl.items() if k), key=lambda kv: (-kv[1][1], kv[0]))
         b = {'id': area, 'label': AREA_LABELS[area], 'functions': fns, 'bytes': byt, 'basis': 'measured',
-             'treatment': 'out_of_scope' if area in ('havok', 'scaleform', 'bnet', 'std') else 'in_scope',
+             # A label for the pictures only: library code is matched and counted like the game's own.
+             'treatment': 'library' if area in ('havok', 'scaleform', 'bnet', 'std') else 'game',
              'classes': [{'name': k, 'functions': v[0], 'bytes': v[1], 'basis': 'measured'} for k, v in named[:top]]}
         rest = named[top:]
         if rest:
