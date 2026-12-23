@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xa40280 BSScript::NativeFunction0<TESObjectCELL, void>::MarshallAndDispatch
 // CI hash: 0xa40280 ?MarshallAndDispatch@?$NativeFunction0@VTESObjectCELL@@X@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z
+// CrashLogger names a member of an unrelated class at 0xa40280;
+// it is in the function table that this build's type information gives to the dispatcher named here.
 // Adapted bodies: none.
 #include "NativeFunction0_a40280.h"
 

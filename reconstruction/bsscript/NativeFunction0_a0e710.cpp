@@ -26,6 +26,8 @@
 // CI hash: 0xa61880 ?MarshallAndDispatch@?$NativeFunction0@VTESQuest@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z
 // 0xa64b20 BSScript::NativeFunction0<TESWeather, std::int32_t>::MarshallAndDispatch
 // CI hash: 0xa64b20 ?MarshallAndDispatch@?$NativeFunction0@VTESWeather@@H@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z
+// CrashLogger names members of unrelated classes at 0xa57610 and 0xa64b20;
+// each is in the function table that this build's type information gives to the dispatcher named here.
 // Adapted bodies: none.
 #include "NativeFunction0_a0e710.h"
 
