@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SwapWords_269a60, SwapBytes, SwapByteOrder, a_value, word0, word1, word2, word3, word4, word5, word6, word7: GUESS(low); a record of eight words that changes its byte order
+// SwapWords_269a60, SwapBytes, SwapByteOrder, word0, word1, word2, word3, word4, word5, word6, word7: GUESS(low); a record of eight words that changes its byte order
 // Use: GUESS(low); the image holds this code twice, and the number tells the copies apart
 #pragma once
 

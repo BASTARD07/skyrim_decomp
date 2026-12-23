@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xb3c400 CollisionFilterForward_b3c400<1>::Test
-// CI hash: 0xb3c400 ?Test@?$CollisionFilterForward_b3c400@$00@@UEAA?AUFilterResult_b3c400@@AEBUFilterInput_b3c400@@PEAXPEAVChildSo
+// CI hash: 0xb3c400 ?Test@?$CollisionFilterForward_b3c400@$00@@UEAA?AUFilterResult_b3c400@@AEBUFilterInput_b3c400@@PEAXPEAVChildSource_b3c400@@I@Z
 // 0xba6480 CollisionFilterForward_b3c400<2>::Test
-// CI hash: 0xba6480 ?Test@?$CollisionFilterForward_b3c400@$01@@UEAA?AUFilterResult_b3c400@@AEBUFilterInput_b3c400@@PEAXPEAVChildSo
+// CI hash: 0xba6480 ?Test@?$CollisionFilterForward_b3c400@$01@@UEAA?AUFilterResult_b3c400@@AEBUFilterInput_b3c400@@PEAXPEAVChildSource_b3c400@@I@Z
 // Adapted bodies: none.
 #include "CollisionFilterForward_b3c400.h"
 

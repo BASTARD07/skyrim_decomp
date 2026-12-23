@@ -11,24 +11,18 @@
 
 #include <intrin.h>
 
-// Reverses the order of the four bytes of a word.
-inline void SwapBytes(std::uint32_t& a_value)
-{
-    a_value = _byteswap_ulong(a_value);
-}
-
 // Converts every word from one byte order to the other.
 template <int Use>
 void SwapWords_269a60<Use>::SwapByteOrder()
 {
-    SwapBytes(word0);
-    SwapBytes(word1);
-    SwapBytes(word2);
-    SwapBytes(word3);
-    SwapBytes(word4);
-    SwapBytes(word5);
-    SwapBytes(word6);
-    SwapBytes(word7);
+    word0 = _byteswap_ulong(word0);  // the other byte order
+    word1 = _byteswap_ulong(word1);  // the other byte order
+    word2 = _byteswap_ulong(word2);  // the other byte order
+    word3 = _byteswap_ulong(word3);  // the other byte order
+    word4 = _byteswap_ulong(word4);  // the other byte order
+    word5 = _byteswap_ulong(word5);  // the other byte order
+    word6 = _byteswap_ulong(word6);  // the other byte order
+    word7 = _byteswap_ulong(word7);  // the other byte order
 }
 
 template class SwapWords_269a60<1>;
