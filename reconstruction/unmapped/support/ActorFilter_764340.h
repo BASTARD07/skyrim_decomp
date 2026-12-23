@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // IsCandidate764340, ActorFilter_764340, IsDeadOrDying, IsChild, HasWeaponState, ActorCell764340, isUnavailable, cell, ActorProcess764340, isBusy, process: GUESS(low) STANDIN
 // g_player764340: GUESS(low); the global at 0x3230778

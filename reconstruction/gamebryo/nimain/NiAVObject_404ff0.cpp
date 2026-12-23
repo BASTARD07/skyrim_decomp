@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x404ff0 DetachCollision404ff0
@@ -27,6 +27,7 @@ void DetachCollision404ff0(NiAVObject* a_object)
     }
 }
 
+// CrashLogger names 0xee0680 NiAVObject::LinkObject; the class here is a partial view of it under an address suffix.
 // Takes the collision object the stream linked and tells it the stream's version.
 void NiAVObject::LinkObject(LoadStream404ff0& a_stream)
 {

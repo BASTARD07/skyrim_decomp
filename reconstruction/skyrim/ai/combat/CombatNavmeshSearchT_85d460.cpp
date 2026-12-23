@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x85d460 CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::AddStart
@@ -14,6 +14,8 @@
 // Adapted bodies: none.
 #include "CombatNavmeshSearchT_85d460.h"
 
+// CrashLogger names 0x8beba0 hkbTimerModifierInternalState::Func4. That name is not used: the body is one of the
+// five instantiations of this template, like the other four here.
 // The five searches whose AddStart the image keeps out of line; the body is in the template.
 template void CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::AddStart(const PathLocation85d460*, float);
 template void CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>::AddStart(const PathLocation85d460*, float);

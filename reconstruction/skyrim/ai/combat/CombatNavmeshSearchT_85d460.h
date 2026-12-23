@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // CombatNavmeshSearchT, CombatPathingSearchPolicyStandard, CombatPathingGoalPolicyFindTargetLocation, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicySearchWander, CombatPathingGoalPolicyLocation: EXE_RTTI
 // AddStart, AddNode, SearchNode85d460, NavmeshInfo85d460, GetMeshId, PathLocation85d460, info, triangle, position, GetKey, Point85d460, x, y, z, Length, firstNode, goal: GUESS(low)

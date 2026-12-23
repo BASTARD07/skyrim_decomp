@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x764340 IsCandidate764340
@@ -6,6 +6,8 @@
 // Adapted bodies: none.
 #include "ActorFilter_764340.h"
 
+// CrashLogger names 0x764340 PlayerCharacter::sub_1406BBA50, a placeholder; the actor passed in is compared
+// against the player, so the body is not written as a member of the player class.
 // Whether the actor is neither the excluded one nor the player, passes the three state checks and is available.
 bool IsCandidate764340(ActorFilter_764340* a_actor, ActorFilter_764340* const* a_excluded)
 {

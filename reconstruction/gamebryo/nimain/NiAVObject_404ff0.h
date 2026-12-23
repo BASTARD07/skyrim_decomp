@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // DetachCollision404ff0, RefCounted404ff0, DeleteThis, Release, refCount, CollisionObject404ff0, SetTarget, target, NiAVObject, AsNode, SetCollisionObject, collisionObject, children, childCount: GUESS(low)
 // Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09: GUESS(low); named by slot or offset, purposes unknown
@@ -6,8 +6,9 @@
 // Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19: GUESS(low); named by slot or offset, purposes unknown
 // Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21: GUESS(low); named by slot or offset, purposes unknown
 // Unk22, Unk23, Unk24, unk0C, unk10, unk48, unk120: GUESS(low); named by slot or offset, purposes unknown
-// LinkObject, LinkBase, LoadStream404ff0, GetLinkedCollision, version, OnLinked: GUESS(low)
+// LinkBase, LoadStream404ff0, GetLinkedCollision, version, OnLinked: GUESS(low)
 // Unk26, Unk27, Unk28, unk00, unk08, unkD0: GUESS(low); named by slot or offset, purposes unknown
+// LinkObject: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
