@@ -1,41 +1,31 @@
-// Source exposure: mixed (the pinned image listing; through MemoryContextImpl_d7d810.h, CommonLibSSE-NG declarations, CrashLogger PDB names).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// NodeMapClear_d1cae0, NodeTable_d1cae0, NodeSlot_d1cae0, CountedNode_d1cae0, Clear, Release, Collect, unk00, unk08, refCount, next, key, value, mask, slots, table: GUESS(low); a hash map of counted nodes that is emptied and freed
-// GMemoryHeap, g_globalHeap3275ae0: from the included header, labelled there
+// NodeMapClear_d1cae0, NodeTable_d1cae0, NodeSlot_d1cae0, DropReference, a_node, Clear, unk00, next, key, value, mask, slots, table: GUESS(low); a hash map of counted nodes that is emptied and freed
+// GMemoryHeap, g_globalHeap3275ae0, GCNode, ReleaseNode, refCount: from the included headers, labelled there
 // Use: GUESS(low); the image holds this code twice, and the number tells the copies apart
 #pragma once
 
 #include <cstdint>
 
 #include "../../bscore/MemoryContextImpl_d7d810.h"
+#include "../../thirdparty/scaleform/GASObject_d10ff0.h"
 
-// Partial view of CountedNode_d1cae0: an object with a count in the low 26 bits.
-class CountedNode_d1cae0
+// Gives up one reference and hands the node to the collector, unless none is counted in the low 26 bits.
+inline void DropReference(GCNode* a_node)
 {
-public:
-    void Collect();  // callee at 0xcf6c80
-
-    // Gives up one reference and hands the node to the collector, unless none is counted.
-    void Release()
-    {
-        if (refCount & 0x3FFFFFF) {
-            --refCount;
-            Collect();
-        }
+    if (a_node->refCount & 0x3FFFFFF) {
+        --a_node->refCount;
+        ReleaseNode(a_node);
     }
-
-    std::uint64_t unk00;     // 00
-    std::uint64_t unk08;     // 08
-    std::uint32_t refCount;  // 10
-};
+}
 
 // One slot of the table.
 struct NodeSlot_d1cae0
 {
     std::int64_t        next;   // 00, -2 in a free slot
     std::uint64_t       key;    // 08
-    CountedNode_d1cae0* value;  // 10
+    GCNode*             value;  // 10
 };
 static_assert(sizeof(NodeSlot_d1cae0) == 0x18, "NodeSlot_d1cae0 size");
 
