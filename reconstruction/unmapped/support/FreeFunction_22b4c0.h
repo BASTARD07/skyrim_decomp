@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the list type comes from skyrim_shared/inventory/InventoryChanges.h; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function22b4c0: GUESS(low); free function, the owning type of the list pointer is not known
-// InventoryUtils, IsWornVisitor: EXE_RTTI
+// InventoryUtils, IsWornVisitor: EXE_RTTI; the type name also shows the unnamed namespace
 // Visit: CRASHLOGGER_PDB(59818@2026.10.24)
 // ForEachExtraList, TakeExtraList, GetSlotMask, slotMask, worn, kLastSlot: GUESS(low)
 #pragma once
@@ -17,8 +17,9 @@ class ExtraDataList;
 
 namespace InventoryUtils
 {
-    // The image keeps these in an unnamed namespace. They stand in the named one because the compiler
-    // derives an unnamed namespace's symbol names from the path of the source file.
+    // The type information in the image puts IsWornVisitor in an unnamed namespace inside this one.
+    // It stands in the named one here because the compiler derives an unnamed namespace's symbol names
+    // from the path of the source file. The constant and the helpers are kept beside it.
 
     // Highest biped slot that fits the slot mask.
     constexpr std::uint32_t kLastSlot = 31;

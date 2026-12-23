@@ -28,7 +28,7 @@ static_assert(sizeof(BSNavmeshTriangle) == 0x10, "BSNavmeshTriangle size");
 // The part of a navmesh the filter reads: its triangle data.
 struct NavmeshTriangles
 {
-    // Looks up a triangle by its position.
+    // Returns the triangle at an index of the triangle array.
     const BSNavmeshTriangle* GetTriangle(std::uint16_t a_index) const { return triangles + a_index; }
 
     std::uint8_t unk00[0x28];      // 00
