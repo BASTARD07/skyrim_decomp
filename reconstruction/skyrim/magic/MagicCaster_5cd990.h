@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except BSTArray::operator[], which follows CommonLibSSE-NG (Adapted bodies line); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicCaster: CRASHLOGGER_PDB(59818@2026.10.24)
