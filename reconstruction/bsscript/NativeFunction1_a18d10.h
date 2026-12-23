@@ -5,8 +5,10 @@
 // BGSLocation, BGSKeyword: EXE_RTTI; the template arguments of the owning class, as its RTTI records them
 // NativeFunctionBase::MarshallAndDispatch, NativeFunctionBase::a_baseValue, NativeFunctionBase::a_vm, NativeFunctionBase::a_stackID, NativeFunctionBase::a_resultValue, NativeFunctionBase::a_frame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Stub, stub, a_base, a_arg0: GUESS(low); the community class names the member _stub
-// FloatBits, PackObject, a_number, a_src, type, page, success, arg0, callback, base, value, result: GUESS(low)
+// FloatBits, PackObject, a_value, bits, a_src, type, page, success, arg0, callback, base, value, result: GUESS(low)
 #pragma once
+
+#include <cstring>
 
 #include "NativeFunctionBase.h"
 
@@ -16,9 +18,11 @@ class BGSLocation;
 namespace BSScript
 {
     // The bits of a float, as a script value stores them.
-    inline std::uint32_t FloatBits(float a_number)
+    inline std::uint32_t FloatBits(float a_value)
     {
-        return reinterpret_cast<const std::uint32_t&>(a_number);
+        std::uint32_t bits;
+        std::memcpy(&bits, &a_value, sizeof(bits));
+        return bits;
     }
 
     // Packs a native float into a script float value.
