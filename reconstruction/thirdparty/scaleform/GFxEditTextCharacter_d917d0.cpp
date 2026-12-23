@@ -1,0 +1,29 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; no SDK source was opened, though the range array's shape and some guessed names follow general familiarity with the library; names as labelled in the header
+// SPDX-License-Identifier: CC0-1.0
+// 0xd917d0 GFxEditTextCharacter::RangeArray::FindIndex
+// Adapted bodies: none
+#include "GFxEditTextCharacter_d917d0.h"
+
+// Finds the range that holds the position.
+std::size_t GFxEditTextCharacter::RangeArray::FindIndex(std::int64_t position) const
+{
+    std::size_t low = 0;
+    std::size_t high = count - 1;
+    while (low < high && high != kNotFound) {
+        const std::size_t middle = (high + low) >> 1;
+        const int order = ranges[middle].CompareTo(position);
+        if (order == 0) {
+            return middle;
+        }
+        if (order < 0) {
+            low = middle + 1;
+        } else {
+            high = middle - 1;
+        }
+    }
+    if (low == high && ranges[low].CompareTo(position) == 0) {
+        return low;
+    }
+    return kNotFound;
+}
