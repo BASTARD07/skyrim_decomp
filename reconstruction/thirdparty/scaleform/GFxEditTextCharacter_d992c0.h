@@ -1,10 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: Resize and the construct and destroy loops are adapted from CommonLibSSE-NG array templates; the rest is original, from the pinned image listing; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: Resize and the construct and destroy loops are adapted from CommonLibSSE-NG array templates; the rest is original, from the pinned image listing, with names from the solved unit reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d98e30
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owner, guessed: the function uses `this` only as a growable array, so the file's class name is not evidence of the owner.
 // GRefCountNTSImpl, GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 // RunArray::ConstructArray, RunArray::DestructArray: GUESS(low); the names and loops follow GConstructorMov in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
-// GFxEditTextCharacter, RunArray, RunArray::Resize, RunArray::Reserve, Run, RunData, RunData::~RunData, RunStyle, position, length, data, held, low, high, items, count, capacity, owner, wanted, before, at, remaining, index: GUESS(low)
+// GFxEditTextCharacter, RunArray, RunArray::Resize, RunArray::Reserve, Run, Part10, Part10::~Part10, RunStyle, unk00, unk08, unk0C, held, part10, items, count, capacity, owner, wanted, before, at, remaining, index: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,13 +22,13 @@ class RunStyle : public GRefCountNTSImpl
 class GFxEditTextCharacter
 {
 public:
-    // What a run carries: a held style and two plain words.
-    struct RunData
+    // The part of a run from 0x10 on: a held style and two plain words.
+    struct Part10
     {
-        // Starts with no style.
-        RunData() : held(nullptr), low(0), high(0) {}
-        // Gives the style up.
-        ~RunData()
+        // Clears every member.
+        Part10() : held(nullptr), unk08(0), unk0C(0) {}
+        // Releases the held style, if there is one.
+        ~Part10()
         {
             if (held) {
                 held->Release();
@@ -38,23 +38,23 @@ public:
         // 00
         RunStyle* held;
         // 08
-        std::uint32_t low;
+        std::uint32_t unk08;
         // 0C
-        std::uint32_t high;
+        std::uint32_t unk0C;
     };
 
-    // One run of text and its data; guess: the same record as WideTextRange in the 0xd911e0 unit.
+    // One run: two plain words and the part with the held style.
     struct Run
     {
-        // Starts empty.
-        Run() : position(0), length(0), data() {}
+        // Clears every member.
+        Run() : unk00(0), unk08(0), part10() {}
 
         // 00
-        std::uint64_t position;
+        std::uint64_t unk00;
         // 08
-        std::uint64_t length;
+        std::uint64_t unk08;
         // 10
-        RunData data;
+        Part10 part10;
     };
     static_assert(0x20 == sizeof(Run), "entry stride in the listing");
 

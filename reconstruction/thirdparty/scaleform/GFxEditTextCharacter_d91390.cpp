@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original reconstruction from the pinned image listing; the sorted table follows the merged unit of 0xd91470; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0xd91390 GFxEditTextCharacter::Functiond91390
 // Adapted bodies: none
@@ -49,11 +49,11 @@ inline KeyedEntry* GFxEditTextCharacter::FindNext(const KeyedEntry* entry)
     return nullptr;
 }
 
-// Walks the bindings of one key and returns the one that fits the state and the pressed modifiers.
-KeyedEntry* GFxEditTextCharacter::Functiond91390(std::int32_t wanted, const std::uint8_t& pressed, std::uint32_t wantedState)
+// Walks the records of one key and returns the first whose unk0C equals wanted0C and whose required bits are all given.
+KeyedEntry* GFxEditTextCharacter::Functiond91390(std::int32_t wanted, const std::uint8_t& givenBits, std::uint32_t wanted0C)
 {
     for (KeyedEntry* entry = FindFirst(wanted); entry; entry = FindNext(entry)) {
-        if (entry->state == wantedState && (pressed & entry->modifiers) == entry->modifiers) {
+        if (entry->unk0C == wanted0C && (givenBits & entry->requiredBits) == entry->requiredBits) {
             return entry;
         }
     }

@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original, from the pinned image listing; the heap view follows CommonLibSSE-NG; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original reconstruction from the pinned image listing; the heap view follows CommonLibSSE-NG and GFxEditTextCharacter_d990a0.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Owner, unproven: the function uses `this` only for the pointer at 0x70. The text field script object in the 0xd90520 and 0xd94160 units also owns something at 0x70, so it may be the real owner.
+// Owner, unproven: the function uses `this` only for the pointer at 0x70.
 // GMemoryHeap, GMemoryHeap::~GMemoryHeap, GMemoryHeap::AllocAutoHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxEditTextCharacter, GFxEditTextCharacter::SetCompositionStyles, AllocInfo, kStyleStatId, HighlightStyle, CompositionStyles, background, text, underline, underlineStyle, styles, presentMask, compositionStyles, g_globalHeap3275ae0, StyleColor, raw, statId, owner, size, info, block, other, source, unk*, Slot*: GUESS(low)
+// GFxEditTextCharacter, GFxEditTextCharacter::Functiond996a0, AllocInfo, kStatId146, Record10, Block54, records, g_globalHeap3275ae0, CopiedWord, raw, statId, owner, size, info, block, other, source, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -42,14 +42,14 @@ public:
 
 extern GMemoryHeap* g_globalHeap3275ae0;
 
-// A color kept as one word; its four channels are not needed here.
-class StyleColor
+// One word with its own copy operations; the listing copies each word separately.
+class CopiedWord
 {
 public:
     // Copies the word.
-    StyleColor(const StyleColor& other) : raw(other.raw) {}
+    CopiedWord(const CopiedWord& other) : raw(other.raw) {}
     // Copies the word.
-    StyleColor& operator=(const StyleColor& other)
+    CopiedWord& operator=(const CopiedWord& other)
     {
         raw = other.raw;
         return *this;
@@ -58,46 +58,46 @@ public:
     std::uint32_t raw;
 };
 
-// How one part of the text being composed is drawn.
-struct HighlightStyle
+// Three words and a byte; their meaning is not known.
+struct Record10
 {
-    StyleColor background;
-    StyleColor text;
-    StyleColor underline;
+    CopiedWord unk00;
+    CopiedWord unk04;
+    CopiedWord unk08;
     // 0C
-    std::uint8_t underlineStyle;
+    std::uint8_t unk0C;
 };
-static_assert(0x10 == sizeof(HighlightStyle), "style stride in the listing");
+static_assert(0x10 == sizeof(Record10), "record stride in the listing");
 
-// One style for each kind of composition segment, and which of them are set.
-struct CompositionStyles
+// Five records and one more byte, 0x54 bytes in all.
+struct Block54
 {
     // The allocation's statistics id.
-    static constexpr std::uint32_t kStyleStatId = 0x146;
+    static constexpr std::uint32_t kStatId146 = 0x146;
 
-    // Takes the storage from the heap that holds the owner.
+    // Takes the storage from the global heap, passing it the owner and the statistics id.
     static void* operator new(std::size_t size, const void* owner)
     {
-        const AllocInfo info(kStyleStatId);
+        const AllocInfo info(kStatId146);
         return g_globalHeap3275ae0->AllocAutoHeap(owner, size, &info);
     }
     static void operator delete(void* block, const void* owner);
 
-    HighlightStyle styles[5];
+    Record10 records[5];
     // 50
-    std::uint8_t presentMask;
+    std::uint8_t unk50;
 };
-static_assert(0x54 == sizeof(CompositionStyles), "allocation size in the listing");
+static_assert(0x54 == sizeof(Block54), "allocation size in the listing");
 
 // Holder named after the unit's file only; its real class is not known.
 class GFxEditTextCharacter
 {
 public:
-    // Stores a copy of the composition styles, allocating it on first use.
-    void SetCompositionStyles(const CompositionStyles& source);
+    // Copies source into the block at 0x70, allocating the block when there is none.
+    void Functiond996a0(const Block54& source);
 
     std::uint8_t unk00[0x70];
     // 70
-    CompositionStyles* compositionStyles;
+    Block54* unk70;
 };
-static_assert(0x70 == offsetof(GFxEditTextCharacter, compositionStyles), "composition styles pointer");
+static_assert(0x70 == offsetof(GFxEditTextCharacter, unk70), "block pointer offset");

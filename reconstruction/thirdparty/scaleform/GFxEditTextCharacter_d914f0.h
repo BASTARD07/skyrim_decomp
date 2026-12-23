@@ -1,20 +1,20 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Owner, unproven: the function uses `this` only as a sorted array of text runs.
-// GFxEditTextCharacter, Functiond914f0, TextRange, start, length, data, Contains, CompareTo, ranges, size, position, low, high, middle, nearest, order: GUESS(low)
+// Owner, unproven: the function uses `this` only as an array of ranges and its size.
+// GFxEditTextCharacter, Functiond914f0, Range, start, length, unk10, Contains, CompareTo, ranges, size, position, low, high, middle, nearest, order: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// A run of text positions with the data attached to it.
-struct TextRange
+// A start position and a length; the last member is not read here.
+struct Range
 {
-    // True when the position is inside the run.
+    // True when the position is inside the range.
     bool Contains(std::int64_t position) const { return position >= start && position <= start + length - 1; }
 
-    // Zero when the run holds the position, positive when the run lies after it, negative when before.
+    // Zero when the range holds the position, positive when the range lies after it, negative when before.
     std::int32_t CompareTo(std::int64_t position) const
     {
         if (Contains(position)) {
@@ -30,18 +30,18 @@ struct TextRange
     // 08
     std::int64_t length;
     // 10
-    void* data;
+    std::uint64_t unk10;
 };
-static_assert(sizeof(TextRange) == 0x18, "TextRange size");
+static_assert(sizeof(Range) == 0x18, "Range size");
 
-// guess: a sorted array of runs of a text; the file's class name is kept for it.
+// Holder named after the unit's file only; its real class is not known.
 class GFxEditTextCharacter
 {
 public:
-    // The index of the run that holds the position, or of a run near it.
+    // The index of the range that holds the position, or the index where the search ends without one.
     std::int64_t Functiond914f0(std::int64_t position);
 
-    TextRange* ranges;
+    Range* ranges;
     // 08
     std::size_t size;
 };

@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original, from the pinned image listing, CrashLogger PDB names and the merged units of 0xd8fac0, 0xd91f30, 0xd94d60, 0xd9c100, 0xd9df00, 0xe4dee0 and 0xe50060
 // SPDX-License-Identifier: CC0-1.0
 // GFxMovieRoot, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit, DocView::SetVScrollOffset: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter, GFxEditTextCharacter::OnMouseWheel, GFxEditTextCharacter::IsMouseWheelEnabled, GFxEditTextCharacter::IsSelectable, GFxEditTextCharacter::MarkTextDirty, GFxEditTextCharacter::OwningRoot, DocView::GetVScrollOffset, DocView::GetMaxVScroll, EditorKit::IsSelectable, TextFieldDef, TextFieldDef::IsSelectable, kMouseWheelEnabled, kRootTextDirty, kSelectable, rootFlags, EditorKit::flags, defFlags, fieldFlags, editorKit, textDef, document, offset, delta, scroll, root, unk*, Slot*: GUESS(low)
+// GFxEditTextCharacter, GFxEditTextCharacter::ScrollBy, GFxEditTextCharacter::HasUnk0080, GFxEditTextCharacter::IsUnk0002Set, GFxEditTextCharacter::MarkTextDirty, GFxEditTextCharacter::OwningRoot, DocView::GetVScrollOffset, DocView::GetMaxVScrollOffsete4db20, EditorKit::HasUnk0002, Object110d96270, Object110d96270::HasUnk0020, kUnk*, kRootTextDirty, rootFlags, flags, flags160, editorKit, document, offset, delta, scroll, root, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -26,10 +26,10 @@ namespace Scaleform
             class EditorKit
             {
             public:
-                static constexpr std::uint16_t kSelectable = 0x2;
+                static constexpr std::uint16_t kUnk0002 = 0x2;
 
-                // True when the user may select text.
-                bool IsSelectable() const { return (flags & kSelectable) != 0; }
+                // Tests flag 0x2.
+                bool HasUnk0002() const { return (flags & kUnk0002) != 0; }
 
                 std::uint8_t unk00[0x88];
                 // 88
@@ -40,19 +40,20 @@ namespace Scaleform
     }
 }
 
-class TextFieldDef
+// The object at 0x110; only its flag word is read here.
+class Object110d96270
 {
 public:
-    static constexpr std::uint16_t kSelectable = 0x20;
+    static constexpr std::uint16_t kUnk0020 = 0x20;
 
-    // True when the user may select text.
-    bool IsSelectable() const { return (defFlags & kSelectable) != 0; }
+    // Tests flag 0x20.
+    bool HasUnk0020() const { return (flags & kUnk0020) != 0; }
 
     std::uint8_t unk00[0x70];
     // 70
-    std::uint16_t defFlags;
+    std::uint16_t flags;
 };
-static_assert(0x70 == offsetof(TextFieldDef, defFlags), "text definition flag word");
+static_assert(0x70 == offsetof(Object110d96270, flags), "flag word of the object at 0x110");
 
 namespace Scaleform
 {
@@ -64,7 +65,7 @@ namespace Scaleform
             {
             public:
                 std::uint32_t GetVScrollOffset();
-                std::uint32_t GetMaxVScroll();
+                std::uint32_t GetMaxVScrollOffsete4db20();
                 bool SetVScrollOffset(std::uint32_t offset);
 
                 std::uint8_t unk000[0x180];
@@ -79,11 +80,11 @@ namespace Scaleform
 class GFxEditTextCharacter
 {
 public:
-    static constexpr std::uint16_t kMouseWheelEnabled = 0x80;
+    static constexpr std::uint16_t kUnk0080 = 0x80;
     // The root flag that asks for the text to be laid out again.
     static constexpr std::uint32_t kRootTextDirty = 0x400;
 
-    virtual ~GFxEditTextCharacter();
+    virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -107,16 +108,16 @@ public:
     // slot 0x15
     virtual GFxMovieRoot* OwningRoot();
 
-    // Scrolls the text by delta lines; false when the field does not take the wheel.
-    bool OnMouseWheel(std::int32_t delta);
+    // Lowers the vertical scroll offset by delta; false when the flags do not allow it.
+    bool ScrollBy(std::int32_t delta);
 
-    // True when the field takes the mouse wheel.
-    bool IsMouseWheelEnabled() const { return (fieldFlags & kMouseWheelEnabled) != 0; }
+    // Tests flag 0x80 of the word at 0x160.
+    bool HasUnk0080() const { return (flags160 & kUnk0080) != 0; }
 
-    // The editor decides when there is one, the definition otherwise.
-    bool IsSelectable() const
+    // Tests flag 0x2 of the editor kit when there is one, flag 0x20 of the object at 0x110 otherwise.
+    bool IsUnk0002Set() const
     {
-        return document->editorKit ? document->editorKit->IsSelectable() : textDef->IsSelectable();
+        return document->editorKit ? document->editorKit->HasUnk0002() : unk110->HasUnk0020();
     }
 
     // Asks the movie root to lay the text out again.
@@ -129,13 +130,13 @@ public:
 
     std::uint8_t unk008[0x108];
     // 110
-    TextFieldDef* textDef;
+    Object110d96270* unk110;
     // 118
     Scaleform::Render::Text::DocView* document;
     std::uint8_t unk120[0x40];
     // 160
-    std::uint16_t fieldFlags;
+    std::uint16_t flags160;
 };
-static_assert(0x110 == offsetof(GFxEditTextCharacter, textDef), "text definition pointer");
+static_assert(0x110 == offsetof(GFxEditTextCharacter, unk110), "pointer at 0x110");
 static_assert(0x118 == offsetof(GFxEditTextCharacter, document), "text view pointer");
-static_assert(0x160 == offsetof(GFxEditTextCharacter, fieldFlags), "field flag word");
+static_assert(0x160 == offsetof(GFxEditTextCharacter, flags160), "field flag word");

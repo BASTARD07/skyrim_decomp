@@ -1,28 +1,30 @@
 // Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and community declarations; names as labelled in the header; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original, from the pinned image listing; declarations from CommonLibSSE-NG, names from the CrashLogger PDB and from solved units of this repository, as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0xd9d5b0 GFxEditTextCharacter::SetTextAndStyle
+// 0xd9d5b0 GFxEditTextCharacter::Functiond9d5b0
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d9d5b0.h"
 
-// Stores and reports the new plain text, then keeps a fresh copy of the styled source.
-void GFxEditTextCharacter::SetTextAndStyle(const wchar_t* newText, std::size_t newLength, const StyledText& source)
+// Releases and clears the styled text, stores the new text and passes it to virtual slot 1. Then releases the
+// styled text again if one was set, builds a new one on the global heap and passes it, with
+// the positions 0 and -1, to 0xe3dc20 on the given styled text.
+void GFxEditTextCharacter::Functiond9d5b0(const wchar_t* newText, std::size_t newLength, const StyledText& other)
 {
     if (styledText) {
         styledText->Release();
         styledText = nullptr;
     }
     text.SetString(newText, newLength);
-    OnTextChanged(text.ToWStr(), text.GetLength());
+    OnTextChanged(text.GetText(), text.GetLength());
 
     if (styledText) {
         styledText->Release();
     }
     GMemoryHeap* heap = g_globalHeap3275ae0;
-    TextAllocator* allocator = new (heap) TextAllocator(heap, true);
-    styledText = new (heap) StyledText(allocator);
-    source.CopyTo(styledText, 0, static_cast<std::size_t>(-1));
-    if (allocator) {
-        allocator->Release();
+    SharedPartd8dbe0* part = new (heap) SharedPartd8dbe0(heap, true);
+    styledText = new (heap) StyledText(part);
+    other.Functione3dc20(styledText, 0, static_cast<std::size_t>(-1));
+    if (part) {
+        part->Release();
     }
 }

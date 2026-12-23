@@ -1,9 +1,9 @@
 // Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and community declarations; names as labelled below; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original, from the pinned image listing; declarations from CommonLibSSE-NG, names from the CrashLogger PDB and from solved units of this repository, as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxEditTextCharacter, GMatrix2D, Scaleform::Render::Text::DocView, Scaleform::Render::Text::DocView::GetViewRect: CRASHLOGGER_PDB(59818@2026.10.24)
+// GMatrix2D, Scaleform::Render::Text::DocView, Scaleform::Render::Text::DocView::GetViewRect: CRASHLOGGER_PDB(59818@2026.10.24)
 // DisplayInfo, DisplayInfo::Flag, DisplayInfo::kX, DisplayInfo::kY, DisplayInfo::GetX, DisplayInfo::GetY, DisplayInfo::IsFlagSet, GMatrix2D::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PointF, RectF, TopLeft, left, top, right, bottom, GeomData, newX, newY, other, result, point, info, flag, kTwipsPerPixel, kTwipsPerPixelF, textMatrix, position, transformed, GetTextOrigin, TransformPoint, TransformPointByInverse, varsSet, matrix, geomData, document, x, y, unk10, unk000, unk070, unk0E0: GUESS(low)
+// GFxEditTextCharacter, Functiond9df60, PointF, RectF, left, top, right, bottom, GeometryRecord, newX, newY, result, point, info, flag, kTwipsPerPixel, kTwipsPerPixelF, position, returned, corner, viewRect, Functiond03ee0, Functiond03e90, varsSet, matrix, geometry, document, x, y, unk10, unk000, unk070, unk0E0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,22 +16,6 @@ struct PointF
     // A point at the given coordinates.
     PointF(float newX, float newY) : x(newX), y(newY) {}
 
-    // Copies both coordinates.
-    PointF& operator=(const PointF& other)
-    {
-        x = other.x;
-        y = other.y;
-        return *this;
-    }
-
-    // Moves the point back by the other one.
-    PointF& operator-=(const PointF& other)
-    {
-        x -= other.x;
-        y -= other.y;
-        return *this;
-    }
-
     // 00
     float x;
     // 04
@@ -40,9 +24,6 @@ struct PointF
 
 struct RectF
 {
-    // The top left corner.
-    PointF TopLeft() const { return PointF(left, top); }
-
     // 00
     float left;
     // 04
@@ -56,8 +37,8 @@ struct RectF
 class GMatrix2D
 {
 public:
-    void TransformPoint(PointF* result, const PointF& point) const;           // callee at 0xd03ee0
-    void TransformPointByInverse(PointF* result, const PointF& point) const;  // callee at 0xd03e90
+    void Functiond03ee0(PointF* result, const PointF& point) const;  // callee at 0xd03ee0
+    void Functiond03e90(PointF* result, const PointF& point) const;  // callee at 0xd03e90
 
     // 00
     float data[2][3];
@@ -74,7 +55,7 @@ public:
 
     // True when the value the flag stands for was set.
     bool IsFlagSet(Flag flag) const { return (varsSet & flag) != 0; }
-    // The set position, in pixels.
+    // The position the flags kX and kY stand for.
     double GetX() const { return x; }
     double GetY() const { return y; }
 
@@ -98,8 +79,8 @@ namespace Scaleform { namespace Render { namespace Text
     };
 }}}
 
-// Position kept in twips.
-struct GeomData
+// Only the first two words are used; that they are twips is a guess.
+struct GeometryRecord
 {
     // 00
     std::int32_t x;
@@ -110,7 +91,7 @@ struct GeomData
 class GFxEditTextCharacter
 {
 public:
-    PointF GetTextOrigin(const DisplayInfo& info);  // compared: 0xd9df60
+    PointF Functiond9df60(const DisplayInfo& info);  // compared: 0xd9df60
 
     // 000
     std::uint64_t unk000[0xb];
@@ -119,11 +100,11 @@ public:
     // 070
     std::uint64_t unk070[0xd];
     // 0D8
-    GeomData* geomData;
+    GeometryRecord* geometry;
     // 0E0
     std::uint64_t unk0E0[0x7];
     // 118
     Scaleform::Render::Text::DocView* document;
 };
-static_assert(offsetof(GFxEditTextCharacter, geomData) == 0xD8, "geometry pointer sits at 0xD8");
+static_assert(offsetof(GFxEditTextCharacter, geometry) == 0xD8, "geometry pointer sits at 0xD8");
 static_assert(offsetof(GFxEditTextCharacter, document) == 0x118, "document sits at 0x118");

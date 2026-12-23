@@ -1,34 +1,34 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; class views follow the matched units beside this one; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
-// 0xd8f7e0 GFxEditTextCharacter::CheckAdvanceStatus
+// 0xd8f7e0 GFxEditTextCharacter::Functiond8f7e0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d8f7e0.h"
 
-// guess: tells the caller whether this field should join (1) or leave (-1) the list of characters
-// advanced each frame, or stay as it is (0).
-int GFxEditTextCharacter::CheckAdvanceStatus(bool playingNow)
+// Returns 1, 0 or -1 from the flags and the argument: 1 when the checks pass and flag is false,
+// -1 when they fail and flag is true, 0 otherwise.
+int GFxEditTextCharacter::Functiond8f7e0(bool flag)
 {
-    int status = 0;
-    if (CanAdvance()) {
-        bool needsAdvance = IsAdvanceForced() || binding->pendingCount != 0;
-        if (!needsAdvance) {
+    int result = 0;
+    if (FlagsAllow()) {
+        bool wanted = HasUnk4000() || unk138->unk18 != 0;
+        if (!wanted) {
             GFxMovieRoot* const root = OwningRoot();
-            if (characterFlags & kFocusable) {
+            if (characterFlags & kUnk00000001) {
                 Scaleform::GFx::Text::EditorKit* const kit = document->editorKit;
                 if (kit) {
-                    needsAdvance = (kit->IsEditable() && root->IsFocused(this)) || kit->IsAlwaysActive();
+                    wanted = (kit->IsUnk0001Clear() && root->Functiond4b5c0(this)) || kit->HasUnk0020();
                 }
             }
         }
-        if (needsAdvance && !playingNow) {
-            status = 1;
-        } else if (!needsAdvance && playingNow) {
-            status = -1;
+        if (wanted && !flag) {
+            result = 1;
+        } else if (!wanted && flag) {
+            result = -1;
         }
-    } else if (playingNow) {
-        status = -1;
+    } else if (flag) {
+        result = -1;
     }
-    return status;
+    return result;
 }

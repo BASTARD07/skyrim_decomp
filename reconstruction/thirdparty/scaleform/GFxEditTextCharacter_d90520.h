@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; class views follow the matched units beside this one; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original reconstruction from the pinned image listing; class views follow CommonLibSSE-NG and GFxEditTextCharacter_d8fac0.h, GFxEditTextCharacter_d91f30.h, GFxEditTextCharacter_d922c0.h, GFxEditTextCharacter_d993a0.h, GFxEditTextCharacter_d9d530.h and FreeFunction_e51500.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GRefCountNTSImpl, GRefCountNTSImpl::Release, GFxMovieRoot, GASObject, GASObjectInterface, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxEditTextCharacter, GRefCountNTSImpl, GRefCountNTSImpl::Release, GFxMovieRoot, GASObject, GASObjectInterface, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImplCore, _refCount, GRefCountNTSImpl::AddRef, GPtr, GASObjectInterface::__proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxEditTextCharacter, GFxEditTextCharacter::ResetComposition, OwningRoot, CompositionText, AssignText, AssignOwnedObject, SetHighlight, CreateCompositionText, GetHighlight, DocView::GetEditorKit, GetObjectType, TextFieldObject, FindOwnedObject, GetOwnedObject, kEmptyWideText1a273a8, kRootTextDirty, kTextFieldType, document, editorKit, scriptObject, objectInterface, prototype, ownedObject, rootFlags, held, object, text, source, chars, length, root, unk*, Slot*: GUESS(low)
+// GFxEditTextCharacter::Functiond90520, OwningRoot, SharedText, AssignText, SharedText::Functione53ae0, SharedText::Functione538a0, EditorKit::ReplaceSharedText, EditorKit::Functione51d30, DocView::GetEditorKit, GetObjectType, ScriptOwnerd90520, FindOwnedObject, GetOwnedObject, kEmptyWideText1a273a8, kRootTextDirty, kOwnerType, document, editorKit, objectInterface, prototype, ownedObject, rootFlags, held, object, source, chars, length, value, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -53,14 +53,15 @@ public:
     T* held;
 };
 
-// guess: the text being composed by an input method.
-class CompositionText : public GRefCountNTSImpl
+// The counted object that ReplaceSharedText returns.
+class SharedText : public GRefCountNTSImpl
 {
 public:
-    // guess: takes what the script object owns.
-    void AssignOwnedObject(void* source);
+    // Callee at 0xe53ae0, declared only.
+    void Functione53ae0(void* source);
     void AssignText(const wchar_t* chars, std::size_t length);
-    void SetHighlight(const void* source);
+    // Callee at 0xe538a0, declared only.
+    void Functione538a0(std::uint64_t value);
 };
 
 namespace Scaleform
@@ -72,8 +73,10 @@ namespace Scaleform
             class EditorKit
             {
             public:
-                CompositionText* CreateCompositionText();
-                const void* GetHighlight();
+                // Replaces the counted object the kit keeps and returns the new one.
+                SharedText* ReplaceSharedText();
+                // Callee at 0xe51d30, declared only.
+                std::uint64_t Functione51d30();
             };
         }
     }
@@ -92,7 +95,7 @@ namespace Scaleform
                 // 180
                 GFx::Text::EditorKit* editorKit;
 
-                // The editor kit, or null when the text is not interactive.
+                // Returns the pointer at 0x180, which can be null.
                 GFx::Text::EditorKit* GetEditorKit() const { return editorKit; }
             };
         }
@@ -128,13 +131,13 @@ public:
 };
 static_assert(sizeof(GASObject) == 0x68, "GASObject size");
 
-// guess: the script object of a text field, as in the 0xd907d0 and 0xd94160 units; what it owns at
-// 0x70 is not identified.
-class TextFieldObject : public GASObject
+// guess: a script object with a pointer at 0x70 that its prototypes can supply instead; what it
+// points to is not identified.
+class ScriptOwnerd90520 : public GASObject
 {
 public:
-    // guess: the type number of this class.
-    static constexpr std::int32_t kTextFieldType = 13;
+    // The type number the prototype must report before it is searched.
+    static constexpr std::int32_t kOwnerType = 13;
 
     // Walks up the prototypes for the first owned object.
     void* FindOwnedObject();  // external
@@ -146,8 +149,8 @@ public:
             return ownedObject;
         }
         GASObject* const prototype = objectInterface.__proto__;
-        if (prototype && prototype->objectInterface.GetObjectType() == kTextFieldType) {
-            return static_cast<TextFieldObject*>(prototype)->FindOwnedObject();
+        if (prototype && prototype->objectInterface.GetObjectType() == kOwnerType) {
+            return static_cast<ScriptOwnerd90520*>(prototype)->FindOwnedObject();
         }
         return nullptr;
     }
@@ -157,7 +160,7 @@ public:
     // 70
     void* ownedObject;
 };
-static_assert(offsetof(TextFieldObject, ownedObject) == 0x70, "TextFieldObject::ownedObject offset");
+static_assert(offsetof(ScriptOwnerd90520, ownedObject) == 0x70, "ScriptOwnerd90520::ownedObject offset");
 
 class GFxMovieRoot
 {
@@ -174,7 +177,7 @@ extern const wchar_t kEmptyWideText1a273a8[];
 class GFxEditTextCharacter
 {
 public:
-    // The root flag that asks for the text to be laid out again.
+    // The bit this function sets in the root flags.
     static constexpr std::uint32_t kRootTextDirty = 0x400;
 
     virtual void Slot00();
@@ -201,13 +204,13 @@ public:
     // slot 0x15
     virtual GFxMovieRoot* OwningRoot();
 
-    void ResetComposition();  // compared: 0xd90520
+    void Functiond90520();  // compared: 0xd90520
 
     std::uint8_t unk08[0x110];
     // 118
     Scaleform::Render::Text::DocView* document;
     std::uint8_t unk120[0x88];
     // 1A8
-    TextFieldObject* scriptObject;
+    ScriptOwnerd90520* unk1A8;
 };
-static_assert(offsetof(GFxEditTextCharacter, scriptObject) == 0x1A8, "GFxEditTextCharacter::scriptObject offset");
+static_assert(offsetof(GFxEditTextCharacter, unk1A8) == 0x1A8, "GFxEditTextCharacter::unk1A8 offset");

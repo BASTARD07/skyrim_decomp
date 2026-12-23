@@ -1,10 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original reconstruction from the pinned image listing; class views follow CommonLibSSE-NG, GASObject.h and GFxEditTextCharacter_d922c0.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GASObject, GASObject::GASObject, GASObjectInterface, GASEnvironment, GASGlobalContext: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxEditTextCharacter, GASObject, GASObject::GASObject, GASObjectInterface, GASEnvironment, GASGlobalContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // GMemoryHeap::Alloc, GASGlobalContext::heap, GASStringContext, GASStringContext::globalContext, GASStringContext::version, GASObject::Set__proto__, GASObjectInterface::__proto__, GRefCountBaseGC, GRefCountBaseGC::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GWeakPtrProxy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HeldRef, target, OwnedObject, ownedObject, characterProxy, GFxEditTextCharacter, GFxEditTextCharacter::Functiond907d0, TextFieldObject, unk*, Slot*, stringContext, GetPrototype, kPrototype0A, bytes, align, ownerHeap, env, index, context, object: GUESS(low)
+// ownedObject, GFxEditTextCharacter::Functiond907d0, ScriptObjectd907d0, NullPointerd907d0, value, unk*, Slot*, stringContext, GASGlobalContext::Functiond27de0, kUnk0A, bytes, align, ownerHeap, env, index, context, object: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -32,10 +31,10 @@ class GASObject;
 class GASGlobalContext
 {
 public:
-    static constexpr std::int32_t kPrototype0A = 0x0A;
+    static constexpr std::int32_t kUnk0A = 0x0A;
 
-    // The prototype object of a built-in class.
-    GASObject* GetPrototype(std::int32_t index);
+    // Callee at 0xd27de0, declared only; its result is passed on as the prototype.
+    GASObject* Functiond27de0(std::int32_t index);
 
     std::uint8_t unk000[0x520];
     // 520
@@ -115,23 +114,18 @@ public:
 };
 static_assert(sizeof(GASObject) == 0x68, "GASObject size");
 
-// A reference that starts empty and gives its target up when it ends.
-template <class T>
-class HeldRef
+// guess: a pointer whose constructor clears it. The listing shows only the two cleared words; that they
+// are cleared by a member's own constructor is inferred from the order of the stores.
+struct NullPointerd907d0
 {
-public:
-    // Starts empty.
-    HeldRef() : target(nullptr) {}
-    ~HeldRef();
+    // Starts null.
+    NullPointerd907d0() : value(nullptr) {}
 
-    T* target;
+    void* value;
 };
 
-struct GWeakPtrProxy;
-class OwnedObject;
-
-// guess: the script object of a text field, as in the 0xd90520 and 0xd94160 units, here created empty.
-class TextFieldObject : public GASObject
+// The 0x78-byte object this function creates: a GASObject with two more pointers.
+class ScriptObjectd907d0 : public GASObject
 {
 public:
     // Takes the storage from the given heap; noexcept because the heap can come back empty.
@@ -139,23 +133,23 @@ public:
     // The matching form for a failed construction; does nothing.
     static void operator delete(void*, GMemoryHeap*) noexcept {}
 
-    // Starts empty and takes the prototype of its built-in class.
-    explicit TextFieldObject(GASEnvironment* env) : GASObject(env)
+    // The two pointers start null; sets the prototype to the object looked up under kUnk0A.
+    explicit ScriptObjectd907d0(GASEnvironment* env) : GASObject(env)
     {
-        GASObject::Set__proto__(&env->stringContext, env->stringContext.globalContext->GetPrototype(GASGlobalContext::kPrototype0A));
+        GASObject::Set__proto__(&env->stringContext, env->stringContext.globalContext->Functiond27de0(GASGlobalContext::kUnk0A));
     }
-    ~TextFieldObject() override;
+    ~ScriptObjectd907d0() override;
 
     // 68
-    HeldRef<GWeakPtrProxy> characterProxy;
+    NullPointerd907d0 unk68;
     // 70
-    HeldRef<OwnedObject> ownedObject;
+    NullPointerd907d0 ownedObject;
 };
-static_assert(sizeof(TextFieldObject) == 0x78, "TextFieldObject size");
+static_assert(sizeof(ScriptObjectd907d0) == 0x78, "ScriptObjectd907d0 size");
 
 class GFxEditTextCharacter
 {
 public:
-    // Creates an empty script object for the environment.
+    // Creates a ScriptObjectd907d0 on the heap of the environment's global context.
     GASObject* Functiond907d0(GASEnvironment* env);
 };

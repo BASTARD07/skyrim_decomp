@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; continues the project's earlier draft of 0xd8f260 (drafts/sse-steam-1-7-104); no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Code origin: original, from the pinned image listing, CrashLogger PDB names, the project's earlier draft of 0xd8f260 (drafts/sse-steam-1-7-104) and the merged units of 0xd0c7f0 and 0xdb8f50
 // SPDX-License-Identifier: CC0-1.0
 // GASFnCall, GASFnCall::Arg, GASValue, GASValue::ToString, GASAsBroadcaster, GASAsBroadcaster::BroadcastMessage, GASStringNode, GASStringNode::ReleaseNode, GASEnvironment, GASObjectInterface, GASString: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter, GASAsBroadcaster::BroadcastFromScript, GASValue::ToText, GASEnvironment::TopIndex, GASStackEntry, frameTop, pageStart, pageCount, refCount, node, held, thisObject, broadcaster, environment, argCount, call, index, precision, plain, eventName, firstArgIndex, unk*: GUESS(low)
+// GFxEditTextCharacter, GASAsBroadcaster::BroadcastFromScript, GASValue::ToStringDefault, GASEnvironment::TopIndex, GASStackEntry, frameTop, pageStart, pageCount, refCount, node, held, thisObject, broadcaster, environment, argCount, call, index, precision, plain, eventName, firstArgIndex, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,10 +22,10 @@ struct GASStringNode
     std::uint32_t refCount;
 };
 
-// Shares ownership of an interned string.
+// Holds one counted reference to a string node.
 struct GASString
 {
-    // Gives the reference up; the last one releases the string.
+    // Gives the reference up; the last one releases the node.
     ~GASString()
     {
         GASStringNode* const held = node;
@@ -67,8 +67,8 @@ class GASValue
 public:
     GASString ToString(GASEnvironment* environment, int precision, bool plain) const;
 
-    // The value as plain script text, with the default number precision.
-    GASString ToText(GASEnvironment* environment, int precision = -1) const { return ToString(environment, precision, false); }
+    // Calls ToString with precision -1 and plain false.
+    GASString ToStringDefault(GASEnvironment* environment) const { return ToString(environment, -1, false); }
 };
 
 class GASFnCall

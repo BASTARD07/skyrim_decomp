@@ -1,27 +1,33 @@
 // Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and community declarations; names as labelled in the header; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original, from the pinned image listing; declarations from CommonLibSSE-NG, names from the CrashLogger PDB and from solved units of this repository, as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0xd9df60 GFxEditTextCharacter::GetTextOrigin
+// 0xd9df60 GFxEditTextCharacter::Functiond9df60
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d9df60.h"
 
-// guess: gives the position, in pixels, that puts the visible text at the place the display info asks for.
-PointF GFxEditTextCharacter::GetTextOrigin(const DisplayInfo& info)
+// Takes each coordinate from the display info when its flag is set, else from the geometry record, and passes the
+// point to 0xd03ee0 on the matrix. Subtracts the view rectangle's left and top, passes the point to 0xd03e90 on
+// the same matrix, and returns the result divided by the scale.
+PointF GFxEditTextCharacter::Functiond9df60(const DisplayInfo& info)
 {
+    // guess: both scales are the 20 twips per pixel that other solved movie units use.
     constexpr double kTwipsPerPixel = 20.0;
     constexpr float kTwipsPerPixelF = 20.0f;
 
-    // The field's own matrix places its text.
-    const GMatrix2D& textMatrix = matrix;
+    const GMatrix2D& ownMatrix = matrix;
     PointF position(
-        info.IsFlagSet(DisplayInfo::kX) ? static_cast<float>(info.GetX() * kTwipsPerPixel) : static_cast<float>(geomData->x),
-        info.IsFlagSet(DisplayInfo::kY) ? static_cast<float>(info.GetY() * kTwipsPerPixel) : static_cast<float>(geomData->y));
-    PointF transformed;
-    textMatrix.TransformPoint(&transformed, position);
-    position = transformed;
-    position -= document->GetViewRect()->TopLeft();
-    textMatrix.TransformPointByInverse(&transformed, position);
-    position.x = transformed.x / kTwipsPerPixelF;
-    position.y = transformed.y / kTwipsPerPixelF;
+        info.IsFlagSet(DisplayInfo::kX) ? static_cast<float>(info.GetX() * kTwipsPerPixel) : static_cast<float>(geometry->x),
+        info.IsFlagSet(DisplayInfo::kY) ? static_cast<float>(info.GetY() * kTwipsPerPixel) : static_cast<float>(geometry->y));
+    PointF returned;
+    ownMatrix.Functiond03ee0(&returned, position);
+    position.x = returned.x;
+    position.y = returned.y;
+    const RectF* const viewRect = document->GetViewRect();
+    const PointF corner(viewRect->left, viewRect->top);
+    position.x -= corner.x;
+    position.y -= corner.y;
+    ownMatrix.Functiond03e90(&returned, position);
+    position.x = returned.x / kTwipsPerPixelF;
+    position.y = returned.y / kTwipsPerPixelF;
     return position;
 }

@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original, from the pinned image listing; names from the CrashLogger PDB and from solved units of this repository, as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // GFxMovieRoot, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter, GFxEditTextCharacter::SetSelection, GFxEditTextCharacter::CreateEditorKit, GFxEditTextCharacter::MarkTextDirty, GFxEditTextCharacter::OwningRoot, EditorKit::SetSelection, StyledText, StyledText::GetLength, GMin, first, second, kRootTextDirty, rootFlags, editorKit, text, document, begin, end, length, root, unk*, Slot*: GUESS(low)
+// GFxEditTextCharacter, GFxEditTextCharacter::Functiond9cce0, GFxEditTextCharacter::CreateEditorKit, GFxEditTextCharacter::OwningRoot, EditorKit::Functione538b0, StyledText, StyledText::Functione40800, kRootTextDirty, rootFlags, editorKit, styledText, document, arg1, arg2, limit, root, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,13 +17,6 @@ public:
 };
 static_assert(0x25E0 == offsetof(GFxMovieRoot, rootFlags), "movie root flag word");
 
-// The smaller of two values.
-template <class T>
-inline T GMin(T first, T second)
-{
-    return first < second ? first : second;
-}
-
 namespace Scaleform
 {
     namespace GFx
@@ -33,7 +26,7 @@ namespace Scaleform
             class EditorKit
             {
             public:
-                void SetSelection(std::ptrdiff_t begin, std::ptrdiff_t end);
+                void Functione538b0(std::ptrdiff_t arg1, std::ptrdiff_t arg2);  // callee at 0xe538b0
             };
         }
     }
@@ -42,7 +35,7 @@ namespace Scaleform
 class StyledText
 {
 public:
-    std::size_t GetLength() const;
+    std::size_t Functione40800() const;  // callee at 0xe40800
 };
 
 namespace Scaleform
@@ -56,13 +49,13 @@ namespace Scaleform
             public:
                 std::uint8_t unk000[0x10];
                 // 10
-                StyledText* text;
+                StyledText* styledText;
                 std::uint8_t unk018[0x168];
                 // 180
                 GFx::Text::EditorKit* editorKit;
             };
-            static_assert(0x10 == offsetof(DocView, text), "styled text pointer");
-            static_assert(0x180 == offsetof(DocView, editorKit), "editor pointer");
+            static_assert(0x10 == offsetof(DocView, styledText), "styled text pointer");
+            static_assert(0x180 == offsetof(DocView, editorKit), "editor kit pointer");
         }
     }
 }
@@ -70,7 +63,7 @@ namespace Scaleform
 class GFxEditTextCharacter
 {
 public:
-    // The root flag that asks for the text to be laid out again.
+    // The bit set in the root's flag word; its name follows the solved 0xd8fac0 unit, and its meaning is a guess.
     static constexpr std::uint32_t kRootTextDirty = 0x400;
 
     virtual ~GFxEditTextCharacter();
@@ -97,19 +90,9 @@ public:
     // slot 0x15
     virtual GFxMovieRoot* OwningRoot();
 
-    // Selects the characters from begin to end.
-    void SetSelection(std::ptrdiff_t begin, std::ptrdiff_t end);
+    void Functiond9cce0(std::ptrdiff_t arg1, std::ptrdiff_t arg2);  // compared: 0xd9cce0
 
-    // Returns the editor kit, made on first use.
-    Scaleform::GFx::Text::EditorKit* CreateEditorKit();  // external
-
-    // Asks the movie root to lay the text out again.
-    void MarkTextDirty()
-    {
-        if (GFxMovieRoot* const root = OwningRoot()) {
-            root->rootFlags |= kRootTextDirty;
-        }
-    }
+    Scaleform::GFx::Text::EditorKit* CreateEditorKit();  // callee at 0xd90620
 
     std::uint8_t unk008[0x110];
     // 118

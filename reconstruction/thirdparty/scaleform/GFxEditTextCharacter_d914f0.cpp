@@ -1,11 +1,12 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header; no SDK source was opened, but whether recollection of the library's own version influenced the structure or names was not established
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0xd914f0 GFxEditTextCharacter::Functiond914f0
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d914f0.h"
 
-// Searches the sorted runs by halves; without a hit it walks on from the last run known to lie before the position.
+// Searches the ranges by halves for the one that holds the position. Without a hit it goes back to an earlier
+// lower bound of the search and steps on while the next range lies before the position.
 std::int64_t GFxEditTextCharacter::Functiond914f0(std::int64_t position)
 {
     if (size == 0) {
