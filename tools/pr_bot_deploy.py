@@ -145,6 +145,8 @@ NON_BOT_EXACT = frozenset((
     'docs/progress-map.svg',
     'docs/progress-trend.svg',
     'docs/model-trend.svg',
+    'docs/leaderboard.svg',
+    'docs/summary.svg',
     'docs/cookbook-hits.json',
 ))
 

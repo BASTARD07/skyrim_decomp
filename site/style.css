@@ -284,6 +284,31 @@ tbody tr:hover{background:rgba(255,255,255,.1);color:var(--white)}
 
 /* Ledger */
 .ledger{display:block;grid-template-columns:none;overflow:auto;padding:4px 22px 20px;width:min(900px,100%)}
+.ranking .num{text-align:right}
+.ranking th{position:sticky;top:-4px;z-index:1;background:#0b0c0d}
+.ranking th button{display:inline-flex;align-items:center;min-height:36px;text-transform:uppercase}
+.ranking th button:hover,.ranking [aria-sort$=ending] button{color:var(--white)}
+.ranking th button::after{content:"";width:0;margin-left:7px;border:5px solid transparent;opacity:0}
+.ranking [aria-sort=descending] button::after{border-top-color:currentColor;border-bottom-width:0;opacity:1}
+.ranking [aria-sort=ascending] button::after{border-bottom-color:currentColor;border-top-width:0;opacity:1}
+.ranking .num button{flex-direction:row-reverse}.ranking .num button::after{margin:0 7px 0 0}
+.ranking th,.ranking td{vertical-align:middle}
+.ranking td:nth-child(2){overflow-wrap:anywhere}
+.ranking td a{color:var(--white);text-decoration:none}
+.ranking td a:hover,.ranking td a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.ranking small{margin-left:6px;font-size:13px;color:var(--gold);white-space:nowrap}
+.more{width:32px;height:32px;margin:-4px 2px -4px -8px;vertical-align:middle}
+.more::before{content:"";display:block;width:0;margin:auto;border:5px solid transparent;border-left:7px solid var(--dim);border-right-width:0}
+.more:hover::before{border-left-color:var(--white)}
+.more[aria-expanded=true]::before{transform:rotate(90deg)}
+.ranking .sizes:hover{background:none}
+.sizes .meters{max-width:440px;margin:0 auto;padding:0 0 8px}
+.sizes .meters li{padding:2px 0;line-height:1.3}
+.sizes .meters .what{font-size:14px}.sizes .meters .much{font-size:13px}
+.sizes .meters .bar{height:12px;border-width:0 13px;border-image-width:0 13px}
+.sizes .meters .bar>i{top:3.5px;bottom:3.5px;left:-5px;width:calc((100% + 10px)*var(--v))}
+html:not(.js) .more,html:not(.js) .ranking th button::after{display:none}
+html:not(.js) .ranking th button{pointer-events:none}
 
 /* Message box and notices */
 .msgbox{width:min(720px,calc(100% - 20px));color:var(--text);text-align:center;background:none;padding:16px 22px;
@@ -370,10 +395,10 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
 .pick:hover{text-decoration-color:var(--white)}
 .full{display:block;margin:-4px 0 14px;text-align:center}
 .full a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
-.ledger td:first-child{overflow-wrap:anywhere}
 .notice.ask{pointer-events:auto;background:rgba(0,0,0,.9);border:1px solid var(--line);padding:10px 14px}
 .notice button{min-height:44px;margin-left:10px;padding:0 14px;text-transform:uppercase;color:var(--white);border:1px solid var(--line)}
-@media(forced-colors:active){.menu a.lit{text-decoration:underline}.bar{border:1px solid CanvasText}.star .core{fill:CanvasText}.plot .area,.legend i{forced-color-adjust:none}}
+@media(forced-colors:active){.menu a.lit{text-decoration:underline}.bar{border:1px solid CanvasText}.star .core{fill:CanvasText}.plot .area,.legend i{forced-color-adjust:none}
+.sizes .meters .bar{border-width:1px}.ranking th button::after,.more::before{forced-color-adjust:none}.more::before{border-left-color:currentColor}}
 
 @media(max-width:820px){
 .compass>div{padding:0 8px;gap:2px}
@@ -395,6 +420,8 @@ summary{min-height:44px;padding-top:10px}
 .skill-view svg{width:100%;margin-left:0}
 .star text{font-size:36px}
 .ledger table{font-size:15px}.ledger th,.ledger td{padding:5px 4px;letter-spacing:0}
+.ranking th button{min-height:44px}.more{width:44px;height:44px;margin:-6px 0 -6px -8px}
+.ranking td:nth-child(2){position:relative;padding-left:36px}.ranking td .more{position:absolute;left:0;top:50%;margin:-22px 0 0 -4px}
 html.js .home .menu a,html.js .home .menu a.lit,html.js .home .menu a:focus-visible{display:flex;align-items:center;justify-content:center;min-width:96px;min-height:max(36px,min(44px,5.2svh));line-height:1.1}
 html.js .home .mark img{height:13svh}
 html.js .home .motion{position:static;flex:none;order:5}
