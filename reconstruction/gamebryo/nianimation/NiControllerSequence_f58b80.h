@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the pinned image listing; the FNV sibling's NiControllerSequence::ProcessClone in momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp was read after the first draft compiled, to compare structure; no name or declaration was taken from it, and the later control-flow edits may follow its shape).
-// Code origin: original reconstruction from the pinned image listing; the bucket walk follows the merged unit NiObject_edc970.
+// Code origin: adapted in part: written from the pinned image listing, and the control flow of the later edits may follow the FNV sibling's NiControllerSequence::ProcessClone cited below; the bucket walk follows the merged unit NiObject_edc970.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiControllerSequence::ProcessClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, NiObject, NiInterpolator, NiInterpController, NiBlendInterpolator, NiControllerManager, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,7 +7,7 @@
 // CRC32Calculator, CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // arraySize, arrayGrowBy, interpArray, state: CRASHLOGGER_PDB(59818@2026.10.24)
 // CloneMapEntry, CloneMap, CloneMap::GetAt, key, value, next, capacity, sentinel, entries, ProcessInterpItemClone, Slot02 through Slot1C, unknown00, unknown10, unknown18, unknown20, unknown28, unknown30, unknown6C, unknown88, unknown98: GUESS(low)
-// Adapted bodies: none known. NiPointer::operator= (reference take and release) follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h:78 (NiPointer::operator=), src/RE/N/NiRefObject.cpp:28 (NiRefObject::DecRefCount), src/RE/N/NiRefObject.cpp:22 (NiRefObject::IncRefCount) (MIT); those bodies were not opened. The origin check reports NiPointer::operator= as similar to momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 (CC0-1.0); NiPointer::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
+// Adapted bodies: NiControllerSequence::ProcessClone, control-flow shape possibly adapted from momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp (CC0-1.0), read after the first draft; no name or declaration taken from it. NiPointer::operator= (reference take and release) follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h:78 (NiPointer::operator=), src/RE/N/NiRefObject.cpp:28 (NiRefObject::DecRefCount), src/RE/N/NiRefObject.cpp:22 (NiRefObject::IncRefCount) (MIT); those bodies were not opened. The origin check reports NiPointer::operator= as similar to momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 (CC0-1.0); NiPointer::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp (NiControllerSequence::ProcessClone; read after the first draft for structure, which the later control flow may follow; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -30,6 +30,7 @@ public:
 };
 
 // Only the slot this unit calls is named; the others keep their places.
+// body shape (ProcessClone control flow; possibly adapted, name not taken from it): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 class NiObject : public NiRefObject
 {
 public:

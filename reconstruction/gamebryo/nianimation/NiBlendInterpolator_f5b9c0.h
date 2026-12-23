@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the NiPointer assignment follows the merged unit NiControllerSequence_f58b80.h; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing; the NiPointer assignment follows NiControllerSequence_f58b80.h, added in the same pull request; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendInterpolator, NiBlendInterpolator::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, NiObject, NiInterpolator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
