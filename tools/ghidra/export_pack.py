@@ -716,18 +716,46 @@ FUNCLET_SCAN_LIMIT = 0x100
 
 
 def starts_function(img, target):
-    """True for a .pdata function start, or an aligned code address after int3 padding or a .pdata range's end
-    (a leaf function has no .pdata entry, and the shared destructors a funclet jumps to are often leaves)."""
+    """True for a .pdata function start, or an aligned code address after int3 padding, a .pdata range's end or
+    another leaf (a leaf function has no .pdata entry, and the shared destructors a funclet jumps to are often leaves)."""
     if target in img.pdata_at:
         return True
     try:
         sec = img.section(target)
         if not (sec and sec.flags & 0x20000000 and target % 16 == 0):
             return False
-        # Aligned and either padded with int3 before it or starting right where a .pdata range ends.
-        return img.read(target - 1, 1) == b'\xcc' or any(e == target for _b, e, _u in img.pdata_intersecting(target - 0x400, target))
+        return _after_padding(img, target) or _after_leaf(img, target)
     except Exception:
         return False
+
+
+def _after_padding(img, target):
+    """Whether aligned `target` has int3 before it or starts right where a .pdata range ends."""
+    return img.read(target - 1, 1) == b'\xcc' or any(e == target for _b, e, _u in img.pdata_intersecting(target - 0x400, target))
+
+
+def _after_leaf(img, target):
+    """Whether aligned `target` directly follows leaf code that fills its last 16 bytes, so no int3 separates the two.
+
+    The code from the nearest padded start before it must decode up to `target`, end there in a return or a jump,
+    and hold no branch that could continue at or past `target`: an aligned label inside one leaf is not a start.
+    """
+    start = next((a for a in range(target - 16, target - FUNCLET_SCAN_LIMIT - 1, -16) if _after_padding(img, a)), None)
+    if start is None or img.pdata_intersecting(start, target + 1):
+        return False
+    blob = img.read(start, target - start)
+    i, flow = 0, None
+    while i < len(blob):
+        ins = x64.decode(blob, i, start + i)
+        flow = ins.flow
+        if flow == x64.IJMP:
+            return False  # a switch: its cases are reached through a table
+        if flow in (x64.JCC, x64.JMP) and not start <= ins.target < target:
+            # Only a long jump to somewhere else leaves the function: a tail jump.
+            if flow == x64.JCC or ins.rel[1] != 4 or target <= ins.target < target + FUNCLET_SCAN_LIMIT:
+                return False
+        i += ins.length
+    return i == len(blob) and flow in (x64.RET, x64.JMP)
 
 
 def funclet_branch_refs(img, rva, funclets):
