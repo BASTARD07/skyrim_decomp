@@ -118,7 +118,7 @@ blocks; list what you find as `naming_findings` and still approve.
      real one: a type, constructor and destructor the code uses, not a stand-in made only to produce the helper. A static
      inside a function (`??__F<static>@?...@YAXXZ`, teardown only) must sit in its real function, not in one made up for it.
 2. **Provenance.** No code from unlicensed projects other than the FNV decompilation
-   `momusdigital/fnv_decomp@2b07cb3e` or `momusdigital/f3_decomp@f5bac1b5` (allowed by maintainer decision), no leaked or proprietary
+   `momusdigital/fnv_decomp@2b07cb3e`, `momusdigital/f3_decomp@f5bac1b5` or `momusdigital/f4_decomp@ac7151ed` (allowed by maintainer decision), no leaked or proprietary
    material. The source header states provenance and source exposure, and what it says about
    origin and licence is true. Start from the packet's `body origin` list and its per-function
    `community/sibling body similarity` line: every `similar` body must be named in the unit

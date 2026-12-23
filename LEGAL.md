@@ -61,6 +61,13 @@ Fallout 3 decompilation `momusdigital/f3_decomp` at `f5bac1b5` on the same terms
 LICENSE is CC0 1.0, so no permission exception is involved; labels read `SIBLING(...CC0-1.0)`
 (`docs/authorizations.md`, Notes). It is another game, so it is never evidence about the Skyrim binary.
 
+**Sibling decompilation (Fallout 4, public): maintainer decision.** Maintainer Staff-Member allowed the
+public Fallout 4 decompilation `momusdigital/f4_decomp` at `ac7151ed` on 2026-12-23 on the same terms as
+the Fallout 3 one above; labels read `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)`. Its CC0 covers its
+contributors' own work only: the game, the libraries linked into it, and any part its comments say was taken
+from an SDK are not covered and stay excluded (`docs/authorizations.md`, Notes). It is never evidence about
+the Skyrim binary.
+
 **Sibling decompilation (FNV): maintainer decision.** The maintainer (awarebayes) has decided
 that the Fallout: New Vegas decompilation `momusdigital/fnv_decomp` at revision `2b07cb3e` (earlier pin `91e1b6e8` stays valid for merged units) may be
 read by Engineers and Drafters and that its names, declarations and code may be reused in

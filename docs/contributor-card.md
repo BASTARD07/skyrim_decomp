@@ -93,7 +93,13 @@ including adaptations and sources. Community headers are
 hypotheses, not binary proof. Never write `asm`, `##`, `#pragma` (except `once`), byte arrays or
 `\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass.
 
-Both siblings also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
+FNV and Fallout 3 also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
+
+For Fallout 4 (`momusdigital/f4_decomp`, CC0-1.0) use `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)` and
+`Sibling source: momusdigital/f4_decomp@ac7151ed <path>:<line>`. It is a 64-bit VC++ 2012 build, so bodies are often
+close to ours, but layouts and offsets still need proof on the Skyrim target. Each function there has its own copy of the
+types it uses (`f4m_<address>` namespaces): never copy those namespaces or address names, and take nothing its
+comments attribute to an SDK.
 
 For Fallout 3 (`momusdigital/f3_decomp`, CC0-1.0) the same with `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`
 and `Sibling source: momusdigital/f3_decomp@f5bac1b5 <path>:<line>`. Read FO3 and FNV first for

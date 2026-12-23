@@ -54,9 +54,11 @@ independent of Mudcrab; never apply another checkout's build/cache instructions 
   stays valid for merged units and is not rewritten. Upstream's Xbox 360 PDB-derived names and
   original Havok/Gamebryo SDK material are not covered by CC0 and stay excluded (`docs/authorizations.md`, Notes;
   `LEGAL.md`). The siblings' own reconstructions in their Havok and Gamebryo folders are their contributors'
-  work and may be transplanted like any other sibling code, with the same `SIBLING(...)` label. The x64 ports of both siblings are described in `docs/sibling-x64.md`. The Fallout 3 decompilation
+  work and may be transplanted like any other sibling code, with the same `SIBLING(...)` label. The x64 ports of the FNV and Fallout 3 siblings are described in `docs/sibling-x64.md`. The Fallout 3 decompilation
   `momusdigital/f3_decomp@f5bac1b5` (CC0-1.0) is handled the same way, labelled
-  `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`. The anonymous private Fallout 4 sibling
+  `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`. So is the public Fallout 4 decompilation
+  `momusdigital/f4_decomp@ac7151ed` (CC0-1.0), labelled `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)`;
+  parts its comments say were taken from an SDK stay excluded. The anonymous private Fallout 4 sibling
   `fo4-private@1b765c70` is also permitted for game-code folders only, with author permission conditional on anonymity, labelled
   `SIBLING(fo4-private@1b765c70, author-permission)` (same policy references). Its middleware
   folders and mixed generated aggregates are excluded. None of the siblings is

@@ -28,6 +28,11 @@ reconstruction body close to a same-named body in the pinned community or FNV ch
   maintainer decision (`docs/authorizations.md`, Notes) used like the FNV one, labelled
   `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`, a reused body cited by a `Sibling source:`
   line; not vendored.
+- [momusdigital/f4_decomp](https://github.com/momusdigital/f4_decomp), at
+  `ac7151ed0bb37ac342190af869627c2e9fe00e5a`: Fallout 4 (1.10.163) reconstruction. LICENSE is CC0 1.0 for the
+  contributors' own work; bundled libraries keep their own licences. By maintainer decision
+  (`docs/authorizations.md`, Notes) used like the Fallout 3 one, labelled
+  `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)`; not vendored.
 - [momusdigital/fnv_decomp_exe](https://github.com/momusdigital/fnv_decomp_exe), reviewed at
   `d11951cb936c38252cefbc99eb69d777bf5decd2`: separate local executable-building project.
   Its LICENSE grants no license. Linked as a reference only; Skyrim building is not implemented.

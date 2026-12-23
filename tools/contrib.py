@@ -107,10 +107,11 @@ COMMUNITY_SOURCES = {
 # for a reused body, never evidence about the Skyrim binary. Optional: setup skips it with
 # --no-sibling, and nothing else depends on it.
 SIBLING_SOURCE = ('momusdigital/fnv_decomp', '.local/sources/fnv_decomp', '2b07cb3ec4b7aa11be96c7567914e11731aebeaf')
-# The Fallout 3 decompilation (CC0-1.0), fetched with the FNV one on the same terms; the origin
-# check reads it, but no name index is built from it.
+# The Fallout 3 and Fallout 4 decompilations (CC0-1.0), fetched with the FNV one on the same terms; the
+# label and origin checks read them, but no name index is built from them.
 SIBLING_EXTRA_SOURCES = {
     'momusdigital/f3_decomp': ('.local/sources/f3_decomp', 'f5bac1b54fc8fde16294c1d6779f27407d0a117b', 'CC0-1.0'),
+    'momusdigital/f4_decomp': ('.local/sources/f4_decomp', 'ac7151ed0bb37ac342190af869627c2e9fe00e5a', 'CC0-1.0'),
 }
 # Steam ids. The app and build ids come from findings/target-pin.md; the depot and manifest of the
 # executable are recorded from the maintainer's own install (its appmanifest lists them, and its
@@ -5495,7 +5496,8 @@ def parser():
                    help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain havok)')
     s.add_argument('--no-install', action='store_true', help='print package commands instead of running them')
     s.add_argument('--no-sources', action='store_true')
-    s.add_argument('--no-sibling', action='store_true', help='skip the optional FNV decompilation clone (about 175 MB)')
+    s.add_argument('--no-sibling', action='store_true', help='skip the optional FNV, Fallout 3 and Fallout 4 decompilation clones '
+                   '(Fallout 4 alone is about 100 MB to download and 700 MB on disk)')
     s.add_argument('--no-self-test', action='store_true')
     s.add_argument('--steamcmd', action='store_true', help="also install Valve's SteamCMD")
     s.add_argument('--accept-winget-source-agreements', action='store_true',
