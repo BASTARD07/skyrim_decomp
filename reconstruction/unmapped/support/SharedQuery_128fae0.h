@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through FreeFunction_1308e90.h, declarations from outside the image).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SharedQuery_128fae0, ReadCreated, ReadUpdated, Find, source: GUESS(low); a time of the signed-in account, read through a shared pointer
