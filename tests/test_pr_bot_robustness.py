@@ -502,6 +502,8 @@ class AttemptTests(WorkDir):
         self.assertIn(f'Same failure {pr_bot.HOST_BREAKER_THRESHOLD} times in a row', body)
         self.assertNotIn('Next try', body)
         self.assertIn('kind=host-failure', body)  # a peer bot does not adopt it, so its host may try the head
+        # The same text, with its kind, is what the author gets back after a push and a return to this head.
+        self.assertEqual(bot.saved_status(PR, pr_bot.State(self.work / 'state', 7, HEAD)), body)
         self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], now)  # the block holds it
         self.assertIsNone(bot.attempt(PR, now=now + 10 ** 6))
         self.assertEqual(bot.runs, pr_bot.HOST_BREAKER_THRESHOLD)

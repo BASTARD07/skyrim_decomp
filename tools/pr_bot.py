@@ -1004,7 +1004,7 @@ def decision_waits_on_author(decision):
                for v in (decision.get('verdicts') or {}).values())
 # A retry preserves the review and the hash-run result. The scan has its own cache key.
 RETRY_DROPS = ('done', 'commented', 'final_comment', 'summary', 'decision', 'host2', 'host2_why', 'host2_base',
-               'precheck', 'records', 'failure', 'bot_error', 'blocked', 'probe_blocked')
+               'precheck', 'records', 'failure', 'bot_error', 'blocked', 'probe_blocked', 'told', 'blocked_told')
 # Re-run the rejected check after a deploy, leaving successful comparisons and reviews cached.
 REJECTED_STAGE = {'functions': 'units', 'rva-headers': 'units', 'header': 'header', 'lint': 'lint', 'notes': 'notes'}
 
@@ -2839,6 +2839,7 @@ class Bot:
         self.maintainers = repo_slug.fallback_maintainers(REPOSITORY)
         self.pr_claims = None
         self.notice_audited = set()  # (PR, head) whose live sticky was compared with its saved state this run
+        self.notice_retry = {}  # (PR, head) -> when a sticky that could not be read or put back is tried again
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
         self.config = {**dict(model_timeout=3000, review_effort='high', review_chunk=REVIEW_CHUNK_FUNCTIONS,
                             review_backend=review_backend_name(os.environ.get('SR_REVIEW_BACKEND')),
@@ -3964,6 +3965,8 @@ class Bot:
             return False
         kind = meta.get('kind')
         peer_code = meta.get('code') or ''
+        for key in ('told', 'blocked_told'):  # the peer's status is the newer one
+            state.drop(key)
         if kind == 'self-review':
             status = meta.get('status') or 'missing'
             text = sticky_text(last.get('body'))
@@ -5739,7 +5742,9 @@ class Bot:
         try:
             meta = dict(head=pr['headRefOid'], kind='bot-error',
                         code=(self.code_sha if self.code_sha != 'unknown' else None))
-            self.say(pr['number'], sticky_body(pr['headRefOid'], BOT_ERROR_COMMENT, meta=meta))
+            body = sticky_body(pr['headRefOid'], BOT_ERROR_COMMENT, meta=meta)
+            state.set('blocked_told', body)
+            self.say(pr['number'], body)
         except (Stop, subprocess.SubprocessError, OSError):
             pass  # the block stands; the comment is only a courtesy
         return True
@@ -5803,8 +5808,9 @@ class Bot:
                               f'identical failures, no more retries until a new head or a deploy: {exc}',
                               file=sys.stderr, flush=True)
                         try:
-                            self.say(number, sticky_body(head, host_failure_text(HOST_BREAKER_COMMENT, exc, record),
-                                                         meta=meta))
+                            body = sticky_body(head, host_failure_text(HOST_BREAKER_COMMENT, exc, record), meta=meta)
+                            state.set('blocked_told', body)
+                            self.say(number, body)
                         except (Stop, subprocess.SubprocessError, OSError):
                             pass  # the block stands; the comment is only a courtesy
                         if self.pr_claims is not None:
@@ -7148,6 +7154,8 @@ class Bot:
         """Write the final sticky comment, saving its payload first when merged so a failure can retry."""
         if state.get('merged'):
             state.set('final_comment', {'body': body, 'create': bool(create)})
+        else:
+            state.set('told', body)  # `notice_repair` puts it back when the author returns to this head
         self.say(number, body, create=create)
         state.set('commented', True)
         state.drop('final_comment')
@@ -7491,20 +7499,86 @@ class Bot:
         ask = family_lines(dict(family_note=family_note_present(files), generator=generator_changed(files)))
         return self.finish(pr, state, decision, started, comment='\n\n'.join([TOOLING_COMMENT, *ask]))
 
+    def saved_status(self, pr, state):
+        """The comment that told the author the bot is done with this head, from its saved state; None when the bot
+        still works on the head or will run it again, merged it, or saved no text for it. A head the bot pushed a
+        commit on top of has none: that text would be untrue once the author has gone back."""
+        head = pr['headRefOid']
+        if state.get('merged') or stale_bot_failure(state, self.code_sha, self.leak_policy,
+                                                    is_newer=self.code_is_newer):
+            return None
+        if self.bot_error_blocked(pr):
+            return state.get('blocked_told')
+        if self.already_rejected(pr):
+            rejected, text = rejection_info(state), state.get('rejection')
+            code = rejected.get('code')
+            return sticky_body(head, text, meta=dict(head=head, kind='rejected', reason=rejected['reason'],
+                                                     code=(code if code != 'unknown' else None))) if text else None
+        return state.get('told') if state.get('done') and state.get('commented') else None
+
+    def forget_other_heads(self, prs):
+        """Drop what `notice_repair` read about any head that is not a listed PR's current one: the comment can be
+        about another head by the time the author goes back, whichever bot wrote it."""
+        live = {pr['number']: pr['headRefOid'] for pr in prs}
+        for key in tuple(self.notice_audited):
+            if live.get(key[0], key[1]) != key[1]:
+                self.notice_audited.discard(key)
+        for key in tuple(self.notice_retry):
+            if live.get(key[0]) != key[1]:
+                self.notice_retry.pop(key, None)
+
+    def restore_status(self, pr, state, body):
+        """Post a head's saved status again. False when it was not written; it is then tried again after
+        NOTICE_RETRY, so that one PR that cannot be written never holds up the others. A GitHub failure that
+        passes by itself is raised, for the poll's backoff."""
+        number, head = pr['number'], pr['headRefOid']
+        self.notice_retry[(number, head)] = time.time() + NOTICE_RETRY
+        try:
+            live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid')
+            if live.get('headRefOid') != head:
+                return False  # the listing was old: the comment may already be about the new head
+            # The author could not see the status, so the old clock must not close the PR as soon as it is back.
+            state.drop('waiting')
+            deadline_write(self, pr, body)
+        except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError, pr_claims.ClaimError) as exc:
+            if is_transient_gh_failure(exc):
+                raise
+            print(f'{stamp()} pr {number}: status for head {head[:8]} not restored, next try in '
+                  f'{NOTICE_RETRY // 60} min: {exc}', file=sys.stderr, flush=True)
+            return False
+        self.notice_retry.pop((number, head), None)
+        print(f'{stamp()} pr {number}: restored the status for head {head[:8]}', flush=True)
+        return True
+
     def notice_repair(self, pr, state):
-        """None when nothing was read, else whether the head was sent back through its hold.
+        """None when nothing was read, else whether the head was sent back through its hold or told again.
 
         The saved state says the author was told; the bot's own comment for the head must agree. It can be gone
         (hidden by another operator's bot, deleted) or never have been written because the write failed after the
-        state was saved. The head then goes through its hold again, once per run. A conflict also goes again when
-        `conflicting` has since learned to resolve or say more.
+        state was saved. Or the author pushed another head, whose status or claim note replaced it, and then went
+        back to this one. A held head then goes through its hold again; any other gets its saved status back, with
+        nothing run again. A head is read once per run, and again after another head was live (`forget_other_heads`).
+        A conflict also goes again when `conflicting` has since learned to resolve or say more.
         """
         number, head = pr['number'], pr['headRefOid']
-        blocked = (state.get('summary') or {}).get('blocked')
-        if self.dry_run or blocked not in ('conflict', 'self-review') or (number, head) in self.notice_audited:
+        if (self.dry_run or (number, head) in self.notice_audited
+                or self.notice_retry.get((number, head), 0) > time.time()):
             return None
+        blocked = (state.get('summary') or {}).get('blocked')
+        held = blocked in ('conflict', 'self-review')
+        saved = None if held else self.saved_status(pr, state)
+        if not held and saved is None:
+            return None
+        self.notice_retry[(number, head)] = time.time() + NOTICE_RETRY  # stays when the read fails
         named = [c['body'] for c in self.bot_comments(number) if f'Bot status for head {head[:8]} ' in c['body']]
+        self.notice_retry.pop((number, head), None)
+        if saved is not None and not named and not self.restore_status(pr, state, saved):
+            return False
         self.notice_audited.add((number, head))
+        if saved is not None:
+            return not named
+        if not named:
+            state.drop('waiting')  # as in `restore_status`
         if blocked == 'conflict':
             repair = not named or (state.get('conflict_logic') or 0) < CONFLICT_LOGIC
             for key in ('done', 'commented', 'summary', 'conflict_logic') if repair else ():
@@ -8578,6 +8652,7 @@ LISTING_FRESH = 20
 # label), or after this long in case a change does not move the PR's update time (a deleted comment).
 RECHECK_MAX_AGE = 600
 METER_EVERY = 600  # seconds between the GitHub call report lines
+NOTICE_RETRY = 600  # seconds before a sticky that could not be read or put back is tried again
 NOTICE_AUDITS_PER_TICK = 6  # sticky comments read per poll to confirm a held head's author was told
 # Parallel verifier attempts inside one PR's compare; the pool already runs PRs side by side, so this stays small.
 COMPARE_WORKERS = 4
@@ -9209,10 +9284,12 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             except Exception as exc:
                 print(f'{stamp()} poll: closing overdue PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
             audits = 0
+            bot.forget_other_heads(prs)
             for pr in candidates:
                 try:
                     state = State(directory, pr['number'], pr['headRefOid'])
-                    if audits < NOTICE_AUDITS_PER_TICK:
+                    # Not while a worker has the PR, perhaps on an earlier head: it would write over the repair.
+                    if audits < NOTICE_AUDITS_PER_TICK and pr['number'] not in inflight:
                         try:
                             audits += bot.notice_repair(pr, state) is not None
                         except GhFailure as exc:
