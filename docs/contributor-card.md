@@ -35,7 +35,7 @@ not count against the header budget, and it feeds the rule ranking at the top of
 **Check the sibling x64 hint first.** `./sr start` prints the closest compiled Fallout siblings (needs `./sr setup`
 once) and writes them to `sibling_x64.json` in the task folder. An `EXACT SHAPE` line means the body can be
 transplanted with `tools/sibling_transplant.py`, which writes the `SIBLING(...)` labels; only `compare` decides.
-Stuck or unsure? Ask in [Discussions (Q&A)](https://github.com/Mudcrab-Team/skyrim_decomp/discussions/categories/q-a).
+Stuck or unsure? Open an issue ([Getting help](contributing-agent.md#getting-help)).
 
 Aim for 50 to 200 functions per PR (2000 is the per-PR cap); more is fine, and one PR per family or
 class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Fewer,
