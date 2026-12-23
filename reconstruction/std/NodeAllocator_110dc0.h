@@ -4,8 +4,8 @@
 // NodeAllocator_110dc0, NodeAllocator_114820, NodeAllocator_1246f0, EraseRange: GUESS(low) STANDIN; the classes stand for the owner of each tree
 // NameMap110dc0, KeyMap114820, NameMap1246f0: GUESS(low); maps whose nodes hold a string and 8 more bytes, after the string in the first and third and before it in the second
 // Part110dc0, Part114820, Part1246f0: GUESS(low); placeholders for the types behind those 8 bytes, which nothing here reads
-// Function124040: GUESS(low); by its place in the code it empties the third tree, as the merged Function110680 and Function113b70 empty theirs
-// g_names369ad10, g_names369ad38, g_names369ae40: GUESS(low); the first two are the g_tree_369ad10 and g_tree_369ad38 of the merged headers, which show only the head and the size. They have their own names here because the type differs
+// Function124040: GUESS(low); the merged unmapped/support/FreeFunction_124040, which empties the third tree. Declared again here because its owner class has another name there
+// g_names369ad10, g_names369ad38, g_names369ae40: GUESS(low); they are the g_tree_369ad10, g_tree_369ad38 and g_tree_369ae40 of the merged headers, which show only the head and the size. They have their own names here because the type differs
 // a_first, a_last: GUESS(low)
 #pragma once
 
