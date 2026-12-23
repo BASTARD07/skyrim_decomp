@@ -1,0 +1,15 @@
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the pinned image listing).
+// Code origin: original, from the pinned image listing; class shapes from the community declarations and the CrashLogger layouts
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xd810f0 GFxMovieDataDef::GetResourceName
+// CI hash: 0xd810f0 ?GetResourceName@GFxMovieDataDef@@UEAA?AVStringcfc860@@XZ
+// Adapted bodies: none
+#include "GFxMovieDataDef_d810f0.h"
+
+#include "../../unmapped/support/FreeFunction_e15b70.h"
+
+// Names the movie by the file part of the path it was loaded from.
+Stringcfc860 GFxMovieDataDef::GetResourceName()
+{
+    return Stringcfc860(GetFileNameFromPath(GetStringData(loadTaskData->fileURL)->text));
+}
