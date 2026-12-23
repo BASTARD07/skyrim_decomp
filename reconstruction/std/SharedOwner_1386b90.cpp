@@ -8,6 +8,7 @@
 // Adapted bodies: none.
 #include "SharedOwner_1386b90.h"
 
-// Not compared: the standard deleters make the compiler emit the compared deleting destructors.
+// Not compared: makes the compiler emit the compared deleting destructor.
 template struct std::default_delete<SharedOwner_1386b90<SharedItem1386b90>>;
+// Not compared: makes the compiler emit the compared deleting destructor.
 template struct std::default_delete<SharedOwner_1386b90<SharedItem1386c10>>;

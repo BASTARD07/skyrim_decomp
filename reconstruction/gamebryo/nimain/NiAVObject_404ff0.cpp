@@ -13,11 +13,7 @@ void DetachCollision404ff0(NiAVObject_404ff0* a_object)
 {
     if (a_object) {
         if (a_object->collisionObject) {
-            a_object->SetCollisionObject(nullptr);
-            CollisionObject404ff0* const remaining = a_object->collisionObject;
-            if (remaining && remaining->target != a_object) {
-                remaining->SetTarget(a_object);
-            }
+            a_object->AttachCollision(nullptr);
         }
         if (a_object->AsNode()) {
             for (std::uint32_t i = 0; i < a_object->childCount; ++i) {

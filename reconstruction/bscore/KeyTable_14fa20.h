@@ -5,7 +5,7 @@
 // KeyEntry, key, next, ReleaseEntries, ClearEachImpl, a_visit, a_release, KillTable, capacity, freeCount, lastFree, sentinel, entries: GUESS(low); named as in the merged table of 0x9bb380
 // Key14fa20, DestroyKey14fa20, Key29c8f0, DestroyKey29c8f0, Key535020, DestroyKey535020, Key640f70, DestroyKey640f70, Key82b620, DestroyKey82b620, raw: GUESS(low) STANDIN; the key types of these instances are not known
 // MemoryManager, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the included header
-// Instance: GUESS(low); from the included header
+// Instance: SYMBOLS(fo4-pdb); from the included header
 // unk00, unk18: GUESS(low); named by offset, purposes unknown
 #pragma once
 

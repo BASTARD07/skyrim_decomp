@@ -29,12 +29,14 @@
 #include <cstddef>
 #include <cstdint>
 
+// Partial view of ActorCell764340: only the member used.
 struct ActorCell764340
 {
     std::uint8_t unk00[0x46];    // 00
     bool         isUnavailable;  // 46
 };
 
+// Partial view of ActorProcess764340: only the member used.
 struct ActorProcess764340
 {
     void*        unk00;         // 000

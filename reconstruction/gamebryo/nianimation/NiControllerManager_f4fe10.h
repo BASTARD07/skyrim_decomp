@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // NiControllerManager: CRASHLOGGER_PDB(59818@2026.10.24); partial view
-// Update, NiControllerSequence_f4fe10, state, IsActive, RemoveActiveSequence, a_time, activeSequences, activeCount, flags: GUESS(low)
+// NiControllerSequence_f4fe10::Update, NiControllerSequence_f4fe10, state, IsActive, RemoveActiveSequence, a_time, activeSequences, activeCount, flags: GUESS(low)
 // unk00, unk12, unk68: GUESS(low); named by offset, purposes unknown
 // BlendTo, Morph, CrossFade, GetBlendSequence, StartBlend, StartMorph, Activate, Deactivate, BlendTarget_f4fe10, sequence: GUESS(low)
 // Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07: GUESS(low); named by slot or offset, purposes unknown
@@ -10,6 +10,7 @@
 // Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F: GUESS(low); named by slot or offset, purposes unknown
 // Unk20, Unk21, Unk22, Unk23, Unk24, unk08: GUESS(low); named by slot or offset, purposes unknown
 // ActivatePair: GUESS(low)
+// NiControllerManager::Update: GUESS(low); the CrashLogger map has Update_140CC03C0, with another build's address
 #pragma once
 
 #include <cstddef>
@@ -17,6 +18,7 @@
 
 struct BlendTarget_f4fe10;
 
+// Partial view of NiControllerSequence_f4fe10: only the functions called and the state word.
 struct NiControllerSequence_f4fe10
 {
     virtual void Unk00();

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Template from the compiler's standard headers; the source is our own instantiation.
-// HookAllocator_12740b0, SharedItem12740b0, SharedItem1307350: GUESS(low) STANDIN
+// HookAllocator_12740b0, SharedItem1307350: GUESS(low) STANDIN
 // g_allocateHook12740b0, g_freeHook12740b0: GUESS(low); the globals at 0x3356368 and 0x3356370
 #pragma once
 
@@ -39,6 +39,5 @@ struct HookAllocator_12740b0
     bool operator!=(const HookAllocator_12740b0&) const { return false; }
 };
 
-// The items two of the vectors share ownership of; only their addresses are used.
-struct SharedItem12740b0;
+// The items the vector shares ownership of; only their addresses are used.
 struct SharedItem1307350;

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // BSOffsetAnimationGenerator_bb4940: CRASHLOGGER_PDB(59818@2026.10.24); partial view
-// Deactivate, ChildGenerator_bb4940, GetClassType, nodeId, GetTrackedType_bb4940, NodeTracker_bb4940, Remove, userData, child, elapsed, blend, isActive: GUESS(low)
+// Deactivate, ChildGenerator_bb4940, GetClassType, nodeId, GetTrackedType_bb4940, GetTrackedChild, NodeTracker_bb4940, Remove, userData, child, elapsed, blend, isActive: GUESS(low)
 // g_nodeTracker_bb4940: GUESS(low); the global at 0x325BB90
 // Unk00, Unk01, Unk02, Unk03, Unk04, unk00, unk08, unk38: GUESS(low); named by slot or offset, purposes unknown
 // unk68, unk84, unk94: GUESS(low); named by slot or offset, purposes unknown
@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
+// Partial view of ChildGenerator_bb4940: only the class type function and the node id are known.
 class ChildGenerator_bb4940
 {
 public:
@@ -42,6 +43,15 @@ class BSOffsetAnimationGenerator_bb4940
 {
 public:
     void Deactivate(void* a_context);
+
+    // The child when its class type is the tracked one, null otherwise.
+    ChildGenerator_bb4940* GetTrackedChild() const
+    {
+        if (child && child->GetClassType() == GetTrackedType_bb4940()) {
+            return child;
+        }
+        return nullptr;
+    }
 
     std::uint8_t           unk00[0x30];  // 00
     std::uint64_t          userData;     // 30

@@ -5,8 +5,8 @@
 // CI hash: 0x671b40 ?GetMappedObject671b40@Actor_671b40@@QEAAPEAXI@Z
 // 0x6cba30 Actor_671b40::HasBlockingState6cba30
 // CI hash: 0x6cba30 ?HasBlockingState6cba30@Actor_671b40@@QEAA_NXZ
-// 0x6a4150 Actor_671b40::GetScaledValue6a4150
-// CI hash: 0x6a4150 ?GetScaledValue6a4150@Actor_671b40@@QEAAMXZ
+// 0x6a4150 Actor_671b40::GetScaled6a4150
+// CI hash: 0x6a4150 ?GetScaled6a4150@Actor_671b40@@QEAAMXZ
 // 0x6b0010 Actor_671b40::AttachObject6b0010
 // CI hash: 0x6b0010 ?AttachObject6b0010@Actor_671b40@@QEAA_NPEAX@Z
 // Adapted bodies: none.
@@ -38,27 +38,27 @@ void* Actor_671b40::GetMappedObject671b40(std::uint32_t a_index)
     return nullptr;
 }
 
-// Whether one of the state checks holds, or else what the stored flag value says.
+// Whether one of the state checks holds, or else the flag read through the interface.
 bool Actor_671b40::HasBlockingState6cba30()
 {
     bool value = false;
     if (stateFlags1 >= 0x10000000 || CheckState6cba30(false) || IsFlagged6cba30() || GetStateCount6cba30()) {
         return true;
     }
-    ValueKeys671b40* const keys = GetValueKeys671b40();
-    ActorValueOwner671b40* const owner = &valueOwner;
-    owner->GetFlagValue(&keys->flagKey, value);
+    KeyBlock671b40* const keys = GetKeyBlock671b40();
+    Interface38_671b40* const owner = &interface38;
+    owner->GetFlag12(&keys->key4B8, value);
     return value;
 }
 
-// Twice the actor's value, or zero when the owner does not use it.
-float Actor_671b40::GetScaledValue6a4150()
+// Twice the number read through the interface, or zero when the owner's flag is clear.
+float Actor_671b40::GetScaled6a4150()
 {
     float value = 0.0f;
-    if (mapOwner->UsesFloatValue()) {
-        ValueKeys671b40* const keys = GetValueKeys671b40();
-        ActorValueOwner671b40* const owner = &valueOwner;
-        owner->GetFloatValue(&keys->floatKey, value);
+    if (mapOwner->UsesKey410()) {
+        KeyBlock671b40* const keys = GetKeyBlock671b40();
+        Interface38_671b40* const owner = &interface38;
+        owner->GetFloat10(&keys->key410, value);
     }
     return value * 2.0f;
 }

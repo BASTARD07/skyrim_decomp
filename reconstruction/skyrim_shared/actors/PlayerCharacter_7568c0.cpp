@@ -24,6 +24,7 @@ void PlayerCharacter_7568c0::YieldRequest(bool a_flag)
     }
 }
 
+// The method name is a CrashLogger placeholder, not a recovered name.
 // Links the two objects to each other and marks the target as changed. Nothing happens without a source, when the
 // source is the player, or when the target is persistent or refuses.
 void PlayerCharacter_7568c0::sub_1402A9A10(PlayerCharacter_7568c0* a_source, LinkTarget303a80* a_target)

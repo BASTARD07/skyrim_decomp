@@ -8,6 +8,7 @@
 // ClearQueue798fa0, Start7964d0, MovementMessage798770, GetMessageType, GetHandledType798fa0, SpinLockHolder798770, lock, MovementController798770, SendMessage, MovementStart798770, MovementNotifier798770, Notify, MovementOwner798770, data, HasControl, queueLock, queueSize, owner, started, pending: GUESS(low)
 // g_controlledMessage7964d0, g_freeMessage7964d0: GUESS(low); the globals at 0x32423A8 and 0x32423B0
 // unk000, unk010, unk048, unk050, unk0F0, unk0F8, unk138, unk1B0, unk1C4: GUESS(low); named by offset, purposes unknown
+// IMovementMotionDrivenControl::Func2_1406EDFA0: CRASHLOGGER_PDB(59818@2026.10.24); the mapped name, not used
 #pragma once
 
 #include "../../../bscore/BSSpinLock.h"

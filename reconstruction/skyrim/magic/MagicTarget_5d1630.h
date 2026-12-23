@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // MagicTarget_5d1630: CRASHLOGGER_PDB(59818@2026.10.24); partial view
-// HasMagicEffect, HasEffectFrom, MagicSource5d1630, FindItem, ActiveEffect5d1630, GetBaseEffect, EffectSetting5d1630, item, source, EffectNode5d1630, effect, next, GetActiveEffectList: GUESS(low)
+// HasEffectFrom, MagicSource5d1630, FindItem, ActiveEffect5d1630, GetBaseEffect, EffectSetting5d1630, item, source, EffectNode5d1630, effect, next, GetActiveEffectList: GUESS(low)
 // Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, unk00: GUESS(low); named by slot or offset, purposes unknown
 // unk48: GUESS(low); named by slot or offset, purposes unknown
+// MagicTarget_5d1630::HasMagicEffect: GUESS(low); the CrashLogger map has HasMagicEffect_1405530D0, with another build's address
 #pragma once
 
 #include <cstddef>
@@ -17,6 +18,7 @@ struct MagicSource5d1630
     void* FindItem(void* a_key);  // callee at 0x1E1FD0
 };
 
+// Partial view of ActiveEffect5d1630: only the members used.
 struct ActiveEffect5d1630
 {
     EffectSetting5d1630* GetBaseEffect();  // callee at 0x5BB090

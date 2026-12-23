@@ -4,11 +4,12 @@
 // SaveLink, ReadString, GetLinkIndex, StreamLink_ee4a50, IsNullLink_ee4a50, StreamedObject_ee4a50, BinaryStream_ee4a50, position, reader, writer, Read, Write, objects, objectCapacity, objectCount, input, output, object: GUESS(low)
 // g_nullLink_ee4a50: GUESS(low); the constant at 0x1A46738
 // unk00, unk0C, unk000, unk290: GUESS(low); named by slot or offset, purposes unknown
-// FreeLoadData, BackgroundLoadProcedure, stream, ThreadProcedure, LoadFile, LoadInput, OnLoaded, LoadState_ee4a50, Clear, loadState, fileName, loadResult, loadedBytes, pendingBytes, CountedSemaphore_ee4a50, Signal, count, handle, RTL_CRITICAL_SECTION: GUESS(low)
+// BackgroundLoadProcedure, stream, ThreadProcedure, LoadFile, LoadInput, OnLoaded, LoadState_ee4a50, Clear, loadState, fileName, loadResult, loadedBytes, pendingBytes, CountedSemaphore_ee4a50, Signal, count, handle, RTL_CRITICAL_SECTION: GUESS(low)
 // g_loadLock_ee4a50, g_loadSemaphore_ee4a50: GUESS(low); the globals at 0x331C580 and 0x20CEDD0
 // Unk00, Unk01, Unk02, Unk04, Unk05, Unk06, Unk08, Unk09: GUESS(low); named by slot or offset, purposes unknown
 // Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, unk008, unk20C, unk2B0: GUESS(low); named by slot or offset, purposes unknown
 // unk08: GUESS(low); named by slot or offset, purposes unknown
+// NiStream_ee4a50::FreeLoadData: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -75,7 +76,7 @@ struct CountedSemaphore_ee4a50
         return count;
     }
 
-    // volatile: Signal reads the count again after the release although nothing uses the result.
+    // volatile: the interlocked intrinsics take a pointer to a volatile long.
     volatile long count;   // 00
     void*         handle;  // 08
 };

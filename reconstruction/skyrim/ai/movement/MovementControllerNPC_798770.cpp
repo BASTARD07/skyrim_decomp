@@ -74,6 +74,7 @@ void MovementControllerNPC_798770::ClearQueue798fa0(const MovementMessage798770*
     }
 }
 
+// CrashLogger names 0x7964d0 IMovementMotionDrivenControl::Func2_1406EDFA0, a placeholder; it is not used.
 // Sends the start message that fits the owner, unless the start is already done, and notifies the listener.
 void MovementControllerNPC_798770::Start7964d0()
 {

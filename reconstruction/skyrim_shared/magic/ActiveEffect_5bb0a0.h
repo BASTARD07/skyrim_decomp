@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
+// Partial view of EffectSetting5bb0a0: only the members used.
 struct EffectSetting5bb0a0
 {
     std::uint8_t  unk00[0x68];    // 00
@@ -20,6 +21,7 @@ struct EffectSetting5bb0a0
 };
 static_assert(offsetof(EffectSetting5bb0a0, taperWeight) == 0xB4, "taperWeight offset");
 
+// Partial view of EffectItem5bb0a0: only the base effect member.
 struct EffectItem5bb0a0
 {
     std::uint8_t         unk00[0x10];  // 00

@@ -18,9 +18,9 @@ void SwapRecord28da90(FileRecord28da90* a_record);  // callee at 0x28E6A0
 // Swaps the bytes of both numbers.
 inline void SwapShortPair(std::uint16_t* a_pair)
 {
-    // The compared code swaps both bytes of this number with one rotate.
+    // The file's numbers may be in the other byte order.
     a_pair[0] = _byteswap_ushort(a_pair[0]);
-    // The compared code swaps both bytes of this number with one rotate.
+    // The file's numbers may be in the other byte order.
     a_pair[1] = _byteswap_ushort(a_pair[1]);
 }
 

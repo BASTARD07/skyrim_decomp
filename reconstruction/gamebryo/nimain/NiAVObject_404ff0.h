@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// DetachCollision404ff0, RefCounted404ff0, DeleteThis, Release, refCount, CollisionObject404ff0, SetTarget, target, NiAVObject_404ff0, AsNode, SetCollisionObject, collisionObject, children, childCount: GUESS(low)
+// DetachCollision404ff0, RefCounted404ff0, DeleteThis, Release, refCount, CollisionObject404ff0, SetTarget, target, NiAVObject_404ff0, AsNode, SetCollisionObject, AttachCollision, collisionObject, children, childCount: GUESS(low)
 // Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09: GUESS(low); named by slot or offset, purposes unknown
 // Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11: GUESS(low); named by slot or offset, purposes unknown
 // Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19: GUESS(low); named by slot or offset, purposes unknown
@@ -98,7 +98,7 @@ public:
     NiAVObject_404ff0* target;  // 10
 };
 
-// Partial view of NiAVObject_404ff0 and, when AsNode succeeds, of its children.
+// Partial view of NiAVObject_404ff0 as a node view: the children are members of the node class, used when AsNode succeeds.
 class NiAVObject_404ff0 : public RefCounted404ff0
 {
 public:
@@ -121,6 +121,15 @@ public:
             if (old) {
                 old->Release();
             }
+        }
+    }
+
+    // Replaces the collision object and points the one now held back at this object.
+    void AttachCollision(CollisionObject404ff0* a_collision)
+    {
+        SetCollisionObject(a_collision);
+        if (collisionObject && collisionObject->target != this) {
+            collisionObject->SetTarget(this);
         }
     }
 

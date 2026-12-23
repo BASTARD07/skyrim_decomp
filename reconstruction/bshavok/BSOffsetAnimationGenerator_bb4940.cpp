@@ -10,9 +10,10 @@
 void BSOffsetAnimationGenerator_bb4940::Deactivate(void* a_context)
 {
     if (userData == 12) {
+        ChildGenerator_bb4940* const tracked = GetTrackedChild();
         std::uint16_t nodeId;
-        if (child && child->GetClassType() == GetTrackedType_bb4940() && child) {
-            nodeId = child->nodeId;
+        if (tracked) {
+            nodeId = tracked->nodeId;
         } else {
             nodeId = 0xFFFF;
         }
