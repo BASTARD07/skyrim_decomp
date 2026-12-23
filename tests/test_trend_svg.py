@@ -1,5 +1,7 @@
 """The README's daily progress picture: UTC days, net new bytes, round axes. All data here is synthetic."""
+from datetime import date, timedelta
 from pathlib import Path
+import re
 import sys
 import unittest
 from unittest.mock import patch
@@ -32,8 +34,17 @@ class TrendPicture(unittest.TestCase):
                          [(1, 1), (1, 5), (20_000, 100_000), (2_000_000, 6_000_000), (200_000, 800_000)])
         found = words(gen.render({'2026-01-01': dict(bytes=1000, functions=1, new=1000),
                                   '2026-01-15': dict(bytes=3000, functions=2, new=2000)}))
-        self.assertEqual([found.count(day) for day in ('Jan 1', 'Jan 8', 'Jan 15')], [3, 1, 3])
+        self.assertEqual([found.count(day) for day in ('Jan 1', 'Jan 8', 'Jan 15')], [3, 3, 3])
         self.assertEqual(words(gen.render({}))[-1], 'No accepted functions recorded.')
+
+    def test_dates_keep_apart_as_the_history_grows(self):
+        for count in (1, 43, 95, 200, 800):
+            days = [date(2026, 1, 1) + timedelta(n) for n in range(count)]
+            for width in (312, 688):
+                axes = gen.Axes(0, 0, width, 100, days, 10, str)
+                at = sorted(float(x) for x in re.findall(r'class="h m" x="([\d.]+)"', ''.join(axes.out)))
+                self.assertAlmostEqual(at[-1], axes.across(count - 1), delta=.1)
+                self.assertTrue(all(b - a >= gen.DATE_ROOM - .2 for a, b in zip(at, at[1:])), (count, width))
 
     def test_a_day_taller_than_the_chart_is_cut_and_says_its_size(self):
         svg = gen.render({f'2026-01-0{i}': dict(bytes=n, functions=1, new=n) for i, n in ((1, 100_000), (2, 120_000), (3, 5_000_000))})

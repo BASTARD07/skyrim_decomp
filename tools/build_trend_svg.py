@@ -9,6 +9,7 @@ Which models and tools wrote the code is on the report site (tools/build_model_t
 """
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
+from math import ceil
 from pathlib import Path
 import subprocess
 
@@ -20,6 +21,7 @@ import progress_io
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = 'docs/progress-trend.svg'
+DATE_ROOM = 60  # a date label is about 45 wide
 
 
 def last_commits(root=ROOT):
@@ -65,7 +67,7 @@ def thousands(n):
 
 class Axes:
     """One chart's plot area: a labelled scale from zero, and days placed by the calendar."""
-    def __init__(self, x, y, w, h, days, top, label, every):
+    def __init__(self, x, y, w, h, days, top, label):
         self.x, self.y, self.w, self.h, self.days = x, y, w, h, days
         self.slot = w / len(days)
         step, self.end = scale(top)
@@ -74,7 +76,8 @@ class Axes:
             at = self.up(value)
             self.out.append(f'<path d="M{x} {at:.1f}H{x + w}" stroke="{look.FAINT}" opacity=".6"/>'
                             f'<text class="h e" x="{x - 8}" y="{at + 5:.1f}">{label(value)}</text>')
-        # Counted back from the last day, so today always has its date.
+        # Whole weeks apart with room for each date, counted back so the last day drawn always has its own.
+        every = 7 * ceil(DATE_ROOM / (7 * self.slot))
         for i in range(len(days) - 1, -1, -every):
             self.out.append(f'<text class="h m" x="{self.across(i):.1f}" y="{y + h + 22}">{days[i]:%b} {days[i].day}</text>')
 
@@ -87,7 +90,7 @@ class Axes:
 
 def line_chart(x, title, days, values, label, last):
     """A running total: one line from zero with its latest value written at the end."""
-    axes = Axes(x + 52, 122, 312, 150, days, max(values), label, 14)
+    axes = Axes(x + 52, 122, 312, 150, days, max(values), label)
     points = [(axes.across(i), axes.up(v)) for i, v in enumerate(values)]
     path = 'L'.join(f'{px:.1f} {py:.1f}' for px, py in points)
     ex, ey = points[-1]
@@ -115,7 +118,7 @@ def render(rows):
     body = line_chart(44, 'BYTES MATCHED', days, code, amount, f'{code[-1] / 1e6:.2f} MB')
     body += line_chart(428, 'FUNCTIONS MATCHED', days, functions, thousands, f'{functions[-1]:,}')
     limit = trend.chart_limit(new)
-    axes = Axes(104, 356, 688, 170, days, int(limit), amount, 7)
+    axes = Axes(104, 356, 688, 170, days, int(limit), amount)
     body += ['<text class="n" x="44" y="336">NEW BYTES PER DAY</text>', *axes.out]
     wide = axes.slot * .68
     for i, value in enumerate(new):

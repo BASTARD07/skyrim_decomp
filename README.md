@@ -35,8 +35,8 @@ Tiny jump stubs and exception-handling pieces are not counted.
 
 ![Daily progress: bytes and functions matched so far, and new bytes per day](docs/progress-trend.svg)
 
-Days are UTC. The [report site](https://mudcrab-team.github.io/skyrim_decomp/index.html#daily) has every day's
-numbers and which models and tools wrote the code.
+Days are UTC. The [report site](https://mudcrab-team.github.io/skyrim_decomp/index.html#daily) has a day by day
+table of everything accepted, and which models and tools wrote it.
 
 ## Contribute in 3 commands
 
