@@ -2472,6 +2472,7 @@ class MappingLaneTests(unittest.TestCase):
         self.assertEqual(offers[offers.index('--slice') + 1], str(pr_bot.WINDOW_SLICE))
         self.assertEqual([offers[i + 1] for i, a in enumerate(offers) if a == '--reserved-dir'],
                          [str(ROOT / d) for d in pr_bot.RESERVED_DIRS])
+        self.assertNotIn('--extra-rva', offers)
         self.assertLess(calls.index([c for c in calls if c[1:2] == ['tools/target_hashes.py']][0]),
                         calls.index(add))
         calls.clear()
@@ -2481,6 +2482,12 @@ class MappingLaneTests(unittest.TestCase):
         # A shard the manifest newly names is untracked; the status must report it or main loses the file.
         self.assertIn('--untracked-files=all', [c for c in calls if c[:2] == ['git', 'status']][0])
         self.assertTrue(any(c[:2] == ['git', 'push'] for c in calls))
+        calls.clear()
+        rvas = [0x1000000 + 0x10 * i for i in range(pr_bot.MAX_FUNCTIONS)]
+        bot.regenerate(None, extra=rvas)
+        offers = [c for c in calls if c[1:2] == ['tools/target_hash_offers.py']][0]
+        self.assertEqual(offers[offers.index('--extra-rva') + 1], ','.join(map(hex, rvas)))
+        self.assertLess(len(subprocess.list2cmdline(offers)), 32000)  # Windows refuses a longer command line
         calls.clear()
         status[:] = ['data/target-hashes/sub/x.json']
         with self.assertRaises(pr_bot.Stop):

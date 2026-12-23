@@ -867,8 +867,10 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         ensure_wine_prefix(ctx, env)
         wrapper = unit_build.wrapper_settings(msvc, env)
         if not same_file(wrapper['BINDIR'], tool['bin']):
+            second = SECOND_TOOLCHAINS.get(recipe_toolset(root, recipe_rel))
             raise Stop(MISSING, 'the compiler wrapper selects a different toolset from the recipe pin',
-                       f'{ctx.cli} doctor')
+                       f'{ctx.cli} setup --toolchain {second["alias"]} --accept-vs2015-license   '
+                       '(reinstalls it; a person accepts the licence first)' if second else f'{ctx.cli} doctor')
         problem = unit_build.include_problem(wrapper['INCLUDE'], wrapper['BASE'])
         if problem:
             raise Stop(UNIT, problem)
@@ -4003,6 +4005,26 @@ def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=N
         timer.record(compare_log(ctx), ctx.repo, outcome)
 
 
+def refused_headers(root, names):
+    """A line per angle include in `names` that `submit` refuses (contrib_screen.screen_tree), so that a
+    contributor sees it at the first compare and not after the whole batch passed."""
+    from contrib_screen import STANDARD_HEADERS, quoted_includes
+    out = []
+    for name in names:
+        path = Path(root) / name
+        if not path.is_file():
+            continue
+        try:
+            includes = quoted_includes(path.read_bytes(), name)
+        except ValueError:
+            continue  # the compile and the submit screen report the spelling
+        for kind, target in includes:
+            if kind == '<' and target not in STANDARD_HEADERS and not (Path(root) / 'reconstruction' / target).is_file():
+                fix = 'include <intrin.h> instead' if target.endswith('mmintrin.h') else 'use an allowed header'
+                out.append(f'{name}: <{target}> is not an allowed header, so submit refuses it; fix: {fix}')
+    return out
+
+
 def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     import verify_function
     say = (lambda _line: None) if quiet else ctx.say
@@ -4035,6 +4057,9 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     warnings = pdb_warnings(ctx, task, root)
     for w in warnings:
         say(f'PDB warning (advisory; a byte match decides): {w}')
+    refused = refused_headers(root, sorted({task['compiled'], *task.get('contrib', {}).get('unit', ())}))
+    for line in refused:
+        say('warning: ' + line)
     recipe = unit_recipe(root, task['compiled'], task['recipe'])
     if recipe != task['recipe']:
         say(f'recipe: {recipe} (named by the unit; the task had {task["recipe"]})')
@@ -4102,6 +4127,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                'compiler': 'pinned' if built['compiler'] in ('wine', 'native') else 'override',
                'image_sha256_pinned': True, 'comparator': first.get('comparator'),
                'contract_version': first.get('contract_version'), 'functions': results,
+               'refused_headers': refused,
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
     passed = sum(r['result'] == 'pass' for r in results)

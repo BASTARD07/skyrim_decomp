@@ -10,6 +10,10 @@ from html import escape
 WIDTH = 840
 WHITE, TEXT, DIM, GOLD = '#f4f3ee', '#dddcd6', '#bcbbb3', '#ffe9b0'
 LINE, FAINT = '#b4b5af', '#6d6e6a'
+TRACK = '#1a1922'
+# The level bar's colours along its track, and the light on its upper half; site/style.css has the same.
+LEVEL = ((0, '#91bdd3'), (.14, '#69b4cf'), (.28, '#6797bf'), (.46, '#667eb1'), (.64, '#566aa8'), (.82, '#4d5496'), (1, '#4c4e84'))
+SHINE = ((0, .08), (.5, .42), (.5, 0))
 MIN_FILL = 2.0  # a nonzero share is never drawn thinner than this
 
 SCROLL = (f'<g fill="none" stroke="{WHITE}" stroke-width="1.4"><path d="M3 8H14V17H3V14H9M14 12H126"/>'
@@ -18,13 +22,17 @@ SCROLL = (f'<g fill="none" stroke="{WHITE}" stroke-width="1.4"><path d="M3 8H14V
 
 
 def style():
+    level = ''.join(f'<stop offset="{at:g}" stop-color="{colour}"/>' for at, colour in LEVEL)
+    shine = ''.join(f'<stop offset="{at:g}" stop-color="#fff" stop-opacity="{light:g}"/>' for at, light in SHINE)
     return ('<style>@font-face{font-family:"Hearth Condensed";src:url(data:font/woff2;base64,' + FACE + ')}'
             f'text{{font-family:"Hearth Condensed","Futura","Century Gothic","Arial Narrow",sans-serif;font-size:19px;fill:{TEXT};'
             'font-variant-numeric:tabular-nums}'
             f'.t{{font-size:32px;fill:{WHITE}}}.v{{font-size:40px;fill:{WHITE}}}.h{{font-size:17px;fill:{DIM}}}.n{{fill:{WHITE}}}'
             f'.a{{font-size:15px;fill:{GOLD}}}.e{{text-anchor:end}}.m{{text-anchor:middle}}</style>'
             '<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4fbff"/>'
-            '<stop offset=".45" stop-color="#7fb6dc"/><stop offset="1" stop-color="#35508f"/></linearGradient></defs>')
+            '<stop offset=".45" stop-color="#7fb6dc"/><stop offset="1" stop-color="#35508f"/></linearGradient>'
+            f'<linearGradient id="level">{level}</linearGradient>'
+            f'<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">{shine}</linearGradient></defs>')
 
 
 def framed(height, name, title, body):
@@ -40,20 +48,24 @@ def framed(height, name, title, body):
 
 
 def bar(x, y, w, h, part, whole):
-    """The site's framed bar with pointed ends (site/ui/bar.svg), filled to part/whole and never past its track."""
+    """The game's level bar (site/ui/level.svg), filled to part/whole and never past its track.
+
+    The colours belong to the track, not to the fill: a longer fill uncovers more of the violet end.
+    """
     s = h / 24
-    left = (f'<path d="M26 3H15L2 12L15 21H26" fill="none" stroke="{LINE}" stroke-width="1.5"/>'
-            f'<path d="M14 7L8 12L14 17" fill="none" stroke="{LINE}" stroke-width="1.2"/><path d="M19 5V19" stroke="{FAINT}"/>')
-    out = [f'<path d="M{x + 25 * s:g} {y + 3 * s:g}H{x + w - 25 * s:g}M{x + 25 * s:g} {y + 21 * s:g}H{x + w - 25 * s:g}" '
-           f'stroke="{LINE}" stroke-width="{1.5 * s:g}"/>',
-           f'<g transform="translate({x:g} {y:g}) scale({s:g})">{left}</g>',
-           f'<g transform="translate({x + w:g} {y:g}) scale({-s:g} {s:g})">{left}</g>']
+    end = (f'<g fill="none" stroke="{LINE}" stroke-width="1.1"><path d="M16 5.2L13.4 3L1 12L13.4 21L16 18.8"/>'
+           '<path d="M19 3L6.9 12L19 21M17 6.5Q19.6 12 17 17.5"/></g>')
+    start, top, room, tall = x + 20.5 * s, y + 5 * s, w - 41 * s, 14 * s
+    out = [f'<path d="M{x + 19 * s:g} {y + 3 * s:g}H{x + w - 19 * s:g}M{x + 19 * s:g} {y + 21 * s:g}H{x + w - 19 * s:g}" '
+           f'stroke="{LINE}" stroke-width="{1.4 * s:g}"/>',
+           f'<g transform="translate({x:g} {y:g}) scale({s:g})">{end}</g>',
+           f'<g transform="translate({x + w:g} {y:g}) scale({-s:g} {s:g})">{end}</g>',
+           f'<rect x="{start:.1f}" y="{top:.1f}" width="{room:.1f}" height="{tall:.1f}" fill="{TRACK}"/>']
     if part and whole:
-        start, room = x + 17 * s, w - 34 * s
         length = min(max(MIN_FILL, room * part / whole), room)
-        tip, top, end = min(5 * s, length / 2), y + 7 * s, start + length
-        out.append(f'<path class="fill" d="M{start:.1f} {y + h / 2:.1f}L{start + tip:.1f} {top:.1f}H{end - tip:.1f}L{end:.1f} {y + h / 2:.1f}'
-                   f'L{end - tip:.1f} {y + h - 7 * s:.1f}H{start + tip:.1f}Z" fill="url(#fill)"/>')
+        size = f'width="{room:.1f}" height="{tall:.1f}"'
+        out.append(f'<svg class="fill" x="{start:.1f}" y="{top:.1f}" width="{length:.1f}" height="{tall:.1f}">'
+                   f'<rect {size} fill="url(#level)"/><rect {size} fill="url(#shine)"/></svg>')
     return ''.join(out)
 
 

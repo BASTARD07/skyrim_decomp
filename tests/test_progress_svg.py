@@ -103,10 +103,19 @@ class ProgressSvgTests(unittest.TestCase):
     def test_a_fill_never_passes_its_track_even_at_the_minimum_width(self):
         import picture_style as look
         for part, whole in ((1, 100000), (9, 10), (10, 10), (12, 10)):
-            d = re.search(r'class="fill" d="M([\d.]+) [\d.]+L[^"]*?L([\d.]+) ', look.bar(10, 0, 200, 24, part, whole))
-            self.assertGreaterEqual(float(d[2]) - float(d[1]), look.MIN_FILL)
-            self.assertLessEqual(float(d[2]), 210 - 17)
+            fill = re.search(r'class="fill" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"', look.bar(10, 0, 200, 24, part, whole))
+            self.assertGreaterEqual(float(fill[2]), look.MIN_FILL)
+            self.assertLessEqual(float(fill[1]) + float(fill[2]), 210 - 20.5)
         self.assertNotIn('class="fill"', look.bar(10, 0, 200, 24, 0, 10))
+
+    def test_the_level_bar_is_the_sites(self):
+        import picture_style as look
+        from site_checkout import require_site
+        require_site(ROOT)
+        css = (ROOT / 'site/style.css').read_text(encoding='utf-8')
+        self.assertIn(','.join(f'{colour} {at * 100:g}%' for at, colour in look.LEVEL), css)
+        # High contrast: the level bar's own frame picture must go too, or the plain outline is not drawn.
+        self.assertRegex(css, r'@media\(forced-colors:active\)\{[^@]*\.bar\{border:1px solid CanvasText\}\.bar\.level\{border-image:none\}')
 
     def test_the_picture_letters_are_the_sites(self):
         from site_checkout import require_site
