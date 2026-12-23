@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Adapted bodies: png_handle_as_unknown, from pnggroup/libpng@413ed282 png.c:754 (Libpng).
 // png_handle_as_unknown, num_chunk_list, chunk_list, png_ptr, chunk_name, i, p: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// png_struct_11971c0, unk000, unk3FC: GUESS(low) STANDIN
+// png_struct_11971c0, unk000: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -14,7 +14,6 @@ struct png_struct_11971c0
 {
     std::uint8_t unk000[0x3F8];   // 000
     int          num_chunk_list;  // 3F8
-    int          unk3FC;          // 3FC
     // Five bytes for each chunk: the name and how to treat the chunk.
     std::uint8_t* chunk_list;  // 400
 };

@@ -12,7 +12,7 @@
 // Returns how the application wants a chunk to be treated, or 0 when its name is not listed.
 int png_handle_as_unknown(png_struct_11971c0* png_ptr, const std::uint8_t* chunk_name)
 {
-    // NOTE: original quirk: the function only returns early when both pointers are null.
+    // NOTE: original quirk: a single null pointer is not caught here and is used below.
     if ((png_ptr == nullptr && chunk_name == nullptr) || png_ptr->num_chunk_list <= 0) {
         return 0;
     }
