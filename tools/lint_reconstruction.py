@@ -19,7 +19,11 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
   literals of `\\x` escapes, and braced lists of eight or more byte-sized integer or character
   literals; `#pragma` other than `once`, `pack` and `warning` (the rest steer code generation
   only), and any `#pragma` line whose first word is not plainly one of those; universal
-  character names (`\\u`, `\\U`) anywhere;
+  character names (`\\u`, `\\U`) anywhere. One use of `allocate` is accepted, because the C++
+  standard fixes the name: an allocator's member `T* allocate(std::size_t ...)`, and whole-line `//`
+  comments that name it, such as labels (`mask_allocator_members`). In return no `#define` may name
+  `size_t`, `size_type`, `std` or `const`, or have a `/*` after it on its line (`reserved_define`);
+  control characters other than tab and line ends are refused, a CR without its LF included;
 - justified constructs: `__forceinline`, `noinline`, `[[msvc::...]]` attributes and codegen
   intrinsics (`INTRINSICS`) only with a `//` comment of three or more words on the same or
   previous line;
@@ -105,6 +109,21 @@ FREE_FUNCTION_TOKENS = re.compile(
 # A second unit of a split class is named `<Class>_<lowest rva>`; the class it declares is the base.
 SPLIT_TAG = re.compile(r'_[0-9a-f]{3,8}$')
 CODEGEN_DECLSPEC = r'naked|code_seg|allocate|safebuffers'
+# The member every standard allocator must have, `T* allocate(std::size_t a_count)`, declared, defined or
+# explicitly instantiated. In a `__declspec` list MSVC skips tokens it does not know, so a `*` before the word
+# proves nothing there; what does is that only the segment name may follow `allocate(`. A type is a syntax
+# error (C2059, checked with 19.00, 19.16 and 19.29), whatever comes after it, as long as the type is no macro:
+# RESERVED_IN_DEFINE sees to that in every file.
+ALLOCATOR_MEMBER = re.compile(r'(?:\*[ \t]*|::)(?P<word>allocate)[ \t]*\([ \t]*(?:const[ \t]+)?'
+                              r'(?:(?:std::)?size_t|size_type)(?![A-Za-z0-9_])')
+RESERVED_IN_DEFINE = re.compile(r'(?<![A-Za-z0-9_])(?:size_t|size_type|std|const|allocate)(?![A-Za-z0-9_])')
+# Characters on which the compiler and `logical_lines` disagree about lines: MSVC reads a CR without a LF as a
+# blank and splices after a backslash and a NUL, so either could hide a directive from a line-based rule.
+STRAY_CONTROL = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]|\r(?!\n)')
+DEFINE_WORD = re.compile(r'(?<![A-Za-z0-9_])define(?![A-Za-z0-9_])')
+# A whole-line `//` comment (a name label, a `CI hash:` line) without anything that could end a block
+# comment or a string around it: nothing on such a line is code.
+COMMENT_LINE = re.compile(r'^[ \t]*//(?!.*(?:\*/|"|__declspec|__pragma|_Pragma)).*$', re.M)
 ASM = r'__asm__|__asm|_asm|asm'
 # Applied to the whole spliced text with no comment or literal state, so nothing can be hidden
 # from them by a lexing disagreement; prose that uses these words is refused as well.
@@ -167,7 +186,20 @@ LABEL = (r'(?:COMMUNITY\([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{7,40}, [A-Za-z
 # citing anything else is refused, so a new sibling needs a recorded decision and an entry here.
 SIBLING_SOURCES = {'momusdigital/fnv_decomp': ('2b07cb3e', 'CC0-1.0'),
                    'momusdigital/f3_decomp': ('f5bac1b5', 'CC0-1.0'),
+                   'momusdigital/f4_decomp': ('ac7151ed', 'CC0-1.0'),
                    'fo4-private': ('1b765c70', 'author-permission')}
+# Folders of a sibling that hold third-party library code, which its CC0 licence does not cover: zlib,
+# nvapi (vs2008), and libpng, PCRE and expat (vs2010). A `Sibling source:` line there would claim CC0 for it.
+SIBLING_NOT_CC0 = {'momusdigital/f4_decomp': {('src', 'third_party'), ('src', 'vs2008'), ('src', 'vs2010')}}
+
+
+def outside_cc0(repo, path):
+    """Whether `path` is in such a folder, however it is spelled: `//`, `./`, another case, or the trailing
+    dots Windows ignores all open the same file in a clone."""
+    parts = tuple(p.rstrip('. ').lower() for p in PurePosixPath(path).parts)
+    return parts[:2] in SIBLING_NOT_CC0.get(repo, ())
+
+
 # Earlier pins whose labels stay valid: merged units are never rewritten when a pin moves, and each
 # pin carries the licence word it was recorded with.
 SIBLING_LEGACY_PINS = {'momusdigital/fnv_decomp': (('91e1b6e8', 'no-licence'),)}
@@ -235,13 +267,56 @@ def literal_value(item):
     return None
 
 
+def mask_allocator_members(text):
+    """`text` with the word `allocate` blanked, same length, where it only names an allocator's member.
+    Every other use is left for the caller to refuse: a call, prose after code, a string. The caller must
+    also refuse what `reserved_define` finds, which is what makes this safe."""
+    masked = ALLOCATOR_MEMBER.sub(lambda m: m.group().replace('allocate', '_' * 8, 1), text)
+    return COMMENT_LINE.sub(lambda m: re.sub(r'\ballocate\b', '_' * 8, m.group()), masked)
+
+
+def reserved_define(text):
+    """Position of the first line where `define` is followed by a RESERVED_IN_DEFINE word or a `/*`, or None.
+    The keyword of a real `#define` stands on one logical line, and without a `/*` after it so does the whole
+    directive. No comment or string state is kept, since any such state can be led astray; only whole-line
+    `//` comments (COMMENT_LINE) are passed over, so other prose with these words is refused as well."""
+    start = 0
+    for line in text.split('\n'):
+        word = DEFINE_WORD.search(line)
+        if word and not COMMENT_LINE.fullmatch(line):
+            rest = line[word.end():]
+            if '/*' in rest or RESERVED_IN_DEFINE.search(rest):
+                return start + word.start()
+        start += len(line) + 1
+    return None
+
+
+def recipe_macro_problems(name, blob):
+    """A recipe may not define or undefine macros (`/D`, `/U`, `/u`): the source rules read only the files, so a
+    macro from the command line could give an accepted spelling another meaning."""
+    try:
+        recipe = json.loads(blob)
+    except ValueError:
+        return [f'{name}: recipe is not valid JSON']
+    flags = recipe.get('flags', []) if isinstance(recipe, dict) else None
+    if not isinstance(flags, list) or not all(isinstance(f, str) for f in flags):
+        return [f'{name}: recipe flags must be a list of strings']
+    return [f'{name}: recipe flags may not define or undefine macros (/D, /U, /u)'
+            for _ in [0] if any(re.match(r'\s*[/-](?:[DU]|u\s*\Z)', f) for f in flags)]
+
+
 def construct_problems(name, text):
     """Banned-construct findings for one file's spliced text."""
     problems = []
+    masked = mask_allocator_members(text)  # same length, so positions hold; every rule below reads `text`
     for pattern, what in BANNED:
-        hit = pattern.search(text)
+        hit = pattern.search(masked)
         if hit:
             problems.append(f'{name}:{line_of(text, hit.start())}: {what} is not allowed')
+    pos = reserved_define(text)
+    if pos is not None:
+        problems.append(f'{name}:{line_of(text, pos)}: the word define followed by size_t, size_type, std, '
+                        'const, a codegen-only __declspec argument or a /* on the same line is not allowed')
     for pos, args in declspec_arguments(text):
         if re.search(rf'(?<![A-Za-z0-9_])(?:{CODEGEN_DECLSPEC})(?![A-Za-z0-9_])', args):
             problems.append(f'{name}:{line_of(text, pos)}: codegen-only __declspec is not allowed')
@@ -305,12 +380,12 @@ def sibling_problems(where, repo, rev, licence=None, strict_pins=False):
 SYMBOLS_LABEL = re.compile(r'SYMBOLS\((?:tesv-2013-map|fo4-pdb|fnv-x360-pdb)\)')
 # Words that name a sibling or a symbol file in a `Source exposure:` statement. Letters and digits
 # bound them, not `\b`, so `fnv_decomp`, `siblings` and `PDBs` count while `0xf3` and `bitmap` do not.
-EXPOSURE_SIBLING_WORD = re.compile(r'(?<![a-z0-9])(?:siblings?|fnv|f3|fo4)(?![a-z0-9])')
+EXPOSURE_SIBLING_WORD = re.compile(r'(?<![a-z0-9])(?:siblings?|fnv|f3|fo4|f4)(?![a-z0-9])')
 EXPOSURE_SYMBOL_WORD = re.compile(r'(?<![a-z0-9])(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
 # The CrashLogger PDB has its own label (CRASHLOGGER_PDB) and is not a SYMBOLS file, and a sibling
 # build's symbol file is not the sibling's source: neither phrase names the other kind of source.
 EXPOSURE_CRASHLOGGER = re.compile(r"(?<![a-z0-9])crash[ -]?logger(?:'s)?[ -]+(?:symbols?|maps?|pdbs?)(?![a-z0-9])")
-EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|x360)[ -]+)+(?:builds?[ -]+)?(?:linker[ -]+)?'
+EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|f4|x360)[ -]+)+(?:builds?[ -]+)?(?:linker[ -]+)?'
                                   r'(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
 
 
@@ -406,6 +481,9 @@ def sibling_header_problems(name, header, strict_pins=False):
             from fo4_private import allowed_path
             if not allowed_path(m.group(3)):
                 problems.append(f'{name}: fo4-private citation is outside the allowed game-code folders')
+        if outside_cc0(m.group(1), m.group(3)):
+            problems.append(f'{name}: {m.group(3)} is third-party library code that {m.group(1)} does not license as '
+                            'CC0; use the library\'s own source and licence (docs/authorizations.md, Notes)')
         problems += sibling_problems(name, m.group(1), m.group(2), strict_pins=strict_pins)
     return problems
 
@@ -449,6 +527,7 @@ COMMUNITY_LICENCES = {
     'meh321/AddressLibraryDatabase': 'permission',
     'microsoft/DirectXMath': 'MIT',
     'microsoft/DirectXTex': 'MIT',
+    'nothings/stb': 'MIT',
     'pnggroup/libpng': 'Libpng',
 }
 COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
@@ -534,6 +613,7 @@ MIT_LIBRARIES = {
     for repo, library, path, copyright_line in (
         ('microsoft/DirectXMath', 'DirectXMath', 'licenses/DirectXMath.txt', MICROSOFT_COPYRIGHT),
         ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
+        ('nothings/stb', 'stb', 'licenses/stb.txt', 'Copyright (c) 2017 Sean Barrett'),
     )
 }
 # The same for libraries under a licence other than MIT, in the form PROVENANCE.md gives.
@@ -575,7 +655,7 @@ def lacks_ng_notice(header):
 def expected_mit_line(line):
     """The exact notice line a misspelt `line` most likely means: the library it names, else NG."""
     for repo, (exact, _path, _copyright) in LIBRARY_NOTICES.items():
-        if repo.split('/')[1].casefold() in line.casefold():
+        if re.search(rf"(?<![a-z0-9]){re.escape(repo.split('/')[1])}", line, re.IGNORECASE):
             return exact
     return SPDX_MIT
 
@@ -828,7 +908,8 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     if len(path.parts) == 3 and path.parts[1] == 'recipes':
         if path.suffix != '.json':
             problems.append(f'{name}: recipes are reconstruction/recipes/<name>.json')
-        return problems
+            return problems
+        return problems + recipe_macro_problems(name, (root / name).read_bytes())
     m = SOURCE.fullmatch(name)
     if not m:
         return [f'{name}: sources are reconstruction/<area>/<Class>.h or .cpp (lowercase area, one class per pair)']
@@ -840,6 +921,10 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
         text = blob.decode('utf-8')
     except UnicodeDecodeError:
         return [f'{name}: not UTF-8']
+    stray = STRAY_CONTROL.search(text)
+    if stray:
+        problems.append(f'{name}:{line_of(text, stray.start())}: control character U+{ord(stray.group()):04X} is not '
+                        'allowed (a carriage return only right before a line feed)')
     try:
         targets = quoted_includes(blob, name)
     except ValueError as exc:

@@ -50,6 +50,7 @@ class FifoQueueTests(unittest.TestCase):
                 pr_claims=SimpleNamespace(take=lambda _n: None),
                 gh_json=lambda *_a, **_kw: list(rows),
                 notice_repair=lambda _pr, _state: None,
+                forget_other_heads=lambda _prs: None,
                 already_rejected=lambda _pr: False,
                 bot_error_blocked=lambda _pr: False,
                 adopt_peer_sticky=lambda _pr, _state: False,

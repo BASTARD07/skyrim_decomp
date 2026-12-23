@@ -1,7 +1,7 @@
 """Report reconstruction bodies that resemble a same-named body in a community or sibling source.
 
 Advisory and local only, like tools/check_labels.py: it reads the private pinned clones under
-`.local/sources` (CommonLibSSE-NG, the powerof3 fork, the FNV and Fallout 3 decompilations), which CI does not
+`.local/sources` (CommonLibSSE-NG, the powerof3 fork, the FNV, Fallout 3 and Fallout 4 decompilations), which CI does not
 have. It never edits anything and never decides provenance; a Reviewer starts the provenance
 check from its list (`.claude/agents/reviewer.md`, item 2).
 
@@ -63,10 +63,12 @@ DEFAULT_SOURCES = {
     'powerof3/CommonLibSSE': ('.local/sources/CommonLibSSE-po3', 'GPL-3.0', ('include', 'src')),
     'momusdigital/fnv_decomp': ('.local/sources/fnv_decomp', 'CC0-1.0', ('include', 'src')),
     'momusdigital/f3_decomp': ('.local/sources/f3_decomp', 'CC0-1.0', ('include', 'src')),
+    'momusdigital/f4_decomp': ('.local/sources/f4_decomp', 'CC0-1.0', ('include', 'src')),
     'fo4-private': ('.local/sources/fo4-private', 'author-permission', GAME_DIRS),
 }
-SIBLINGS = {'momusdigital/fnv_decomp', 'momusdigital/f3_decomp', 'fo4-private'}
+SIBLINGS = {'momusdigital/fnv_decomp', 'momusdigital/f3_decomp', 'momusdigital/f4_decomp', 'fo4-private'}
 FORKS = {'powerof3/CommonLibSSE': 'CharmedBaryon/CommonLibSSE-NG'}
+SLOW_INDEX_FILES = 10000  # a first index of more files than this says so (f4_decomp has about 26,700)
 SUFFIXES = ('.h', '.hpp', '.inl', '.cpp', '.cxx', '.cc', '.c')
 
 COMMENT_OR_LITERAL = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'', re.S)
@@ -367,8 +369,12 @@ class Clone:
             except (OSError, ValueError):
                 pass
         index = {}
-        for path in sorted(p for d in self.dirs for p in (self.path / d).rglob('*')
-                           if p.suffix.lower() in SUFFIXES and p.is_file()):
+        paths = sorted(p for d in self.dirs for p in (self.path / d).rglob('*')
+                       if p.suffix.lower() in SUFFIXES and p.is_file())
+        if cache is not None and len(paths) > SLOW_INDEX_FILES:
+            print(f'check_origin: indexing {len(paths)} files of a source checkout, once per revision; '
+                  'this can take a minute or more', file=sys.stderr, flush=True)
+        for path in paths:
             rel = path.relative_to(self.path).as_posix()
             if self.repo == 'fo4-private' and path.resolve() != self.path.resolve() / rel:
                 continue

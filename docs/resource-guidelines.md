@@ -16,6 +16,9 @@ CharmedBaryon/CommonLibSSE-NG `b93280e8` (MIT, "NG").
 
 ## 1. Decision table
 
+Every function of the executable is in scope: the goal is a byte match of the whole file. "Library" and "middleware"
+in the data and pictures only say that code is not the game's own; they never mean "do not draft".
+
 Use the first source that passes its check (section 2). Labels are the `Labels: v2` forms of
 `docs/drafter-card.md`. "Skeleton" and "stamp" are the procedures of section 3.
 
@@ -32,7 +35,8 @@ Use the first source that passes its check (section 2). Labels are the `Labels: 
 | record load/save, plugin or save format code | enum and flag meaning from xEdit or UESP as facts | never memory layout from a file format | Drafter; cite as reference | `GUESS` with the citation in the note |
 | `std::` template instance that the game's own code instantiated (containers, smart pointers, `std::function`, algorithms, their deleting destructors) over game types or the scalar and pointer types the game uses | the standard name, as the compiler's header spells it | the compiler's standard header; the unit includes it and instantiates, no library text is copied | ordinary Drafter or stamp task; counted as game code. The unit's header says the template comes from the compiler's standard headers and the source is our own explicit instantiation | `OBSERVED` for the instantiation names |
 | Havok game-side code built into the executable | our own names, `SIBLING(...)` from the siblings' own Havok-folder reconstructions | our own source; never Havok SDK source | in scope (`docs/authorizations.md`: "havok is fine"); built with the `msvc-19.00.23918-*` recipes | n/a |
-| Scaleform, Bethesda.net client, plain C runtime functions (`memcpy`, CRT startup and so on), import thunks | n/a | n/a | out of scope: do not draft, do not count | n/a |
+| Scaleform, Bethesda.net client, plain C runtime functions (`memcpy`, CRT startup and so on) | class: image RTTI; else our own names | observed displacements; never SDK or leaked source, and no copied library text | ordinary Drafter task, claimed and counted like any other function | as the row for its kind above |
+| import thunks | the import's own name | n/a | the linker writes them, so they come with the link step, not from a drafted unit | n/a |
 | zlib 1.2.7, libpng 1.2.18 | upstream names | upstream source | in scope since decision 4.6 (`docs/authorizations.md`); licence recorded in `PROVENANCE.md` before a unit lands | upstream licence notice |
 | LibTomCrypt, jsoncpp | upstream names once the version is recorded, else neutral names | the pinned image listing; upstream source only once version and licence are recorded | in scope since the #3876 decision (`docs/authorizations.md`), which lets listing-only units land before the licence record | neutral names: `GUESS`; upstream names or source: the `COMMUNITY(...)` label and notice line from the record |
 
@@ -188,9 +192,9 @@ no model effort; none of them shortens the large functions, where only technique
 
 ## 4. Excluded
 
-- **meh321's rename file** (no licence), **skse64** (no grant), **Fallout 3 decompilation**
-  (no source published): nothing from them in tracked files or briefs; study of method only. The
-  **FNV decompilation** is no longer excluded: the maintainer allowed its names, declarations and
+- **meh321's rename file** (no licence), **skse64** (no grant): nothing from them in tracked files
+  or briefs; study of method only. The **FNV, Fallout 3 and public Fallout 4 decompilations** are
+  no longer excluded: the maintainer allowed their names, declarations and
   code in reconstructions, labelled `SIBLING(...)` (`docs/authorizations.md`, Notes).
 - **alandtse/CommonLibSSE-NG, the VR address library's names, nif.xml**: not approved (the
   approval names powerof3 only); not a naming source until section 6 is answered.
@@ -213,8 +217,8 @@ no model effort; none of them shortens the large functions, where only technique
    members are accepted under the existing rule, with the Reviewer pass taken per batch on the
    pattern plus a random sample, as `docs/verification.md` already permits.
 4. **Scope accounting:** progress in bytes; one unit is a function with its funclets; separate
-   denominators for ordinary game code, generated initializer and teardown code, and excluded
-   middleware; import the 1,446 initializers missing from the inventory source; no percentage
+   denominators for ordinary game code, generated initializer and teardown code, and library
+   code; import the 1,446 initializers missing from the inventory source; no percentage
    until middleware is classified better than by neighbourhood.
 5. **Cost accounting:** report tokens per accepted byte and per stage; charge a pattern's cost to
    all members of its cluster; record stamped members as a separate profile so projections do not
