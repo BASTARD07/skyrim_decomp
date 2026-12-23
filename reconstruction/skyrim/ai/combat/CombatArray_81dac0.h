@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; repo declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// CombatArray, CombatArrayStorage, CombatArraySize, Free, RemoveElements, data, capacity, unk0C, size, unk04, begin, end, elements, clear, erase, g_currentTime324430c, a_data, a_first, a_last, a_count, a_stride, a_index: STANDIN GUESS(low)
+// CombatArray, CombatArrayStorage, CombatArraySize, Free, RemoveElements, data, capacity, unk0C, size, unk04, elements, clear, erase, g_currentTime324430c, a_data, a_first, a_last, a_count, a_stride, a_index: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,12 +33,6 @@ struct CombatArraySize
 template <class T>
 struct CombatArray : public CombatArrayStorage, public CombatArraySize
 {
-    // The first element, or null when the array is empty.
-    T* begin() const { return size ? static_cast<T*>(data) : nullptr; }
-
-    // The position after the last element, or null when the array is empty.
-    T* end() const { return size ? static_cast<T*>(data) + size : nullptr; }
-
     // The element block.
     T* elements() const { return static_cast<T*>(data); }
 
