@@ -19,7 +19,11 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
   literals of `\\x` escapes, and braced lists of eight or more byte-sized integer or character
   literals; `#pragma` other than `once`, `pack` and `warning` (the rest steer code generation
   only), and any `#pragma` line whose first word is not plainly one of those; universal
-  character names (`\\u`, `\\U`) anywhere;
+  character names (`\\u`, `\\U`) anywhere. One use of `allocate` is accepted, because the C++
+  standard fixes the name: an allocator's member `T* allocate(std::size_t ...)`, and whole-line `//`
+  comments that name it, such as labels (`mask_allocator_members`). In return no `#define` may name
+  `size_t`, `size_type`, `std` or `const`, or have a `/*` after it on its line (`reserved_define`);
+  control characters other than tab and line ends are refused, a CR without its LF included;
 - justified constructs: `__forceinline`, `noinline`, `[[msvc::...]]` attributes and codegen
   intrinsics (`INTRINSICS`) only with a `//` comment of three or more words on the same or
   previous line;
@@ -105,6 +109,21 @@ FREE_FUNCTION_TOKENS = re.compile(
 # A second unit of a split class is named `<Class>_<lowest rva>`; the class it declares is the base.
 SPLIT_TAG = re.compile(r'_[0-9a-f]{3,8}$')
 CODEGEN_DECLSPEC = r'naked|code_seg|allocate|safebuffers'
+# The member every standard allocator must have, `T* allocate(std::size_t a_count)`, declared, defined or
+# explicitly instantiated. In a `__declspec` list MSVC skips tokens it does not know, so a `*` before the word
+# proves nothing there; what does is that only the segment name may follow `allocate(`. A type is a syntax
+# error (C2059, checked with 19.00, 19.16 and 19.29), whatever comes after it, as long as the type is no macro:
+# RESERVED_IN_DEFINE sees to that in every file.
+ALLOCATOR_MEMBER = re.compile(r'(?:\*[ \t]*|::)(?P<word>allocate)[ \t]*\([ \t]*(?:const[ \t]+)?'
+                              r'(?:(?:std::)?size_t|size_type)(?![A-Za-z0-9_])')
+RESERVED_IN_DEFINE = re.compile(r'(?<![A-Za-z0-9_])(?:size_t|size_type|std|const|allocate)(?![A-Za-z0-9_])')
+# Characters on which the compiler and `logical_lines` disagree about lines: MSVC reads a CR without a LF as a
+# blank and splices after a backslash and a NUL, so either could hide a directive from a line-based rule.
+STRAY_CONTROL = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]|\r(?!\n)')
+DEFINE_WORD = re.compile(r'(?<![A-Za-z0-9_])define(?![A-Za-z0-9_])')
+# A whole-line `//` comment (a name label, a `CI hash:` line) without anything that could end a block
+# comment or a string around it: nothing on such a line is code.
+COMMENT_LINE = re.compile(r'^[ \t]*//(?!.*(?:\*/|"|__declspec|__pragma|_Pragma)).*$', re.M)
 ASM = r'__asm__|__asm|_asm|asm'
 # Applied to the whole spliced text with no comment or literal state, so nothing can be hidden
 # from them by a lexing disagreement; prose that uses these words is refused as well.
@@ -235,13 +254,42 @@ def literal_value(item):
     return None
 
 
+def mask_allocator_members(text):
+    """`text` with the word `allocate` blanked, same length, where it only names an allocator's member.
+    Every other use is left for the caller to refuse: a call, prose after code, a string. The caller must
+    also refuse what `reserved_define` finds, which is what makes this safe."""
+    masked = ALLOCATOR_MEMBER.sub(lambda m: m.group().replace('allocate', '_' * 8, 1), text)
+    return COMMENT_LINE.sub(lambda m: re.sub(r'\ballocate\b', '_' * 8, m.group()), masked)
+
+
+def reserved_define(text):
+    """Position of the first line where `define` is followed by a RESERVED_IN_DEFINE word or a `/*`, or None.
+    The keyword of a real `#define` stands on one logical line, and without a `/*` after it so does the whole
+    directive. No comment or string state is kept, since any such state can be led astray; only whole-line
+    `//` comments (COMMENT_LINE) are passed over, so other prose with these words is refused as well."""
+    start = 0
+    for line in text.split('\n'):
+        word = DEFINE_WORD.search(line)
+        if word and not COMMENT_LINE.fullmatch(line):
+            rest = line[word.end():]
+            if '/*' in rest or RESERVED_IN_DEFINE.search(rest):
+                return start + word.start()
+        start += len(line) + 1
+    return None
+
+
 def construct_problems(name, text):
     """Banned-construct findings for one file's spliced text."""
     problems = []
+    masked = mask_allocator_members(text)  # same length, so positions hold; every rule below reads `text`
     for pattern, what in BANNED:
-        hit = pattern.search(text)
+        hit = pattern.search(masked)
         if hit:
             problems.append(f'{name}:{line_of(text, hit.start())}: {what} is not allowed')
+    pos = reserved_define(text)
+    if pos is not None:
+        problems.append(f'{name}:{line_of(text, pos)}: the word define followed by size_t, size_type, std, '
+                        'const, a codegen-only __declspec argument or a /* on the same line is not allowed')
     for pos, args in declspec_arguments(text):
         if re.search(rf'(?<![A-Za-z0-9_])(?:{CODEGEN_DECLSPEC})(?![A-Za-z0-9_])', args):
             problems.append(f'{name}:{line_of(text, pos)}: codegen-only __declspec is not allowed')
@@ -840,6 +888,10 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
         text = blob.decode('utf-8')
     except UnicodeDecodeError:
         return [f'{name}: not UTF-8']
+    stray = STRAY_CONTROL.search(text)
+    if stray:
+        problems.append(f'{name}:{line_of(text, stray.start())}: control character U+{ord(stray.group()):04X} is not '
+                        'allowed (a carriage return only right before a line feed)')
     try:
         targets = quoted_includes(blob, name)
     except ValueError as exc:
