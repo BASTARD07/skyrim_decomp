@@ -110,6 +110,14 @@ whose `gh` call hit a rate limit, 5xx, network error or timeout. Any other error
 fails it, as does a replay that skipped every PR. A failed update keeps the previous
 approved revision.
 
+Each time the bot starts polling (after a deploy, and at its hourly restart), it also spends up to five
+minutes fetching any public source clone under `.local/sources` that is missing or not at the revision the running code pins (the community headers and the public decompilations). A new source or a
+moved pin therefore needs no one at the host. A failed download is logged as `sources: NOT refreshed`, does not stop
+the bot, and is tried again at a later restart. On a connection too slow for that limit, run
+`python3 tools/contrib.py setup --yes` once by hand; it has no limit. A source that `.local/verifier/config.json` reads from another folder
+is left alone, and so is the anonymous sibling, which stays a manual step. Set `SR_BOT_FETCH_SOURCES=0` in
+`[extra_env]` to turn this off.
+
 One replay may take 3600 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
 to a positive number of seconds in `[extra_env]`. It applies to the replay at startup
 and to the replays the running bot makes. The heads with a saved bot error run first.

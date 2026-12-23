@@ -79,6 +79,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import claims as batch_claims  # noqa: E402
+import bot_sources  # noqa: E402
 import bot_status  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
@@ -2696,7 +2697,7 @@ def pack_export_timeout(functions):
 
 
 LIVE_GROUPS = set()  # process groups of exports in flight, so a service stop can end them with the bot
-LIVE_GROUPS_LOCK = threading.Lock()
+LIVE_GROUPS_LOCK = threading.RLock()  # the SIGTERM handler may interrupt the main thread while it holds this
 TERMINATING = threading.Event()
 
 
@@ -2726,7 +2727,14 @@ def stop_on_sigterm(signum=None, frame=None):
     os._exit(128 + signal.SIGTERM)
 
 
-def run_in_group(argv, cwd, input, timeout):
+def run_git_in_group(argv, cwd, timeout, env=None, **_):
+    """The runner of bot_sources: git's own children (git-remote-https) end with it, so its time limit holds."""
+    done = run_in_group(argv, cwd, None, timeout, env)
+    return subprocess.CompletedProcess(argv, done.returncode, done.stdout.decode(errors='replace'),
+                                       done.stderr.decode(errors='replace'))
+
+
+def run_in_group(argv, cwd, input, timeout, env=None):
     """subprocess.run that kills the whole process group on timeout.
 
     The exporter starts headless Ghidra as a child; killing only the exporter would leave Ghidra
@@ -2735,7 +2743,7 @@ def run_in_group(argv, cwd, input, timeout):
     group = ({'creationflags': subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == 'nt'
              else {'start_new_session': True})
     proc = subprocess.Popen(argv, cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, **group)
+                            stderr=subprocess.PIPE, env=env, **group)
     with LIVE_GROUPS_LOCK:
         LIVE_GROUPS.add(proc.pid)
     try:
@@ -9707,6 +9715,8 @@ def main(argv=None):
                                          name=os.environ.get('SR_BOT_NAME', '').strip() or None)
             except Exception as exc:  # the board is an extra; the bot must start without it
                 print(f'{stamp()} board: off for this run: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+        if not a.dry_run:
+            bot_sources.refresh(bot.root, runner=run_git_in_group)
         return poll(bot, a.interval, a.restart_after, refill_every=REFILL_EVERY, board=board,
                     restart_on=a.restart_on, watcher=watcher, watch_every=a.watch_main or WATCH_MAIN_EVERY,
                     drain_timeout=a.drain_timeout, force_exit=force_restart_exit)

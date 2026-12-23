@@ -89,10 +89,14 @@ class WatcherTests(unittest.TestCase):
         env = {'SR_BOT_SRC': str(self.source), 'SR_BOT_DRY_RUN_TIMEOUT': '7200'}
         with patch.dict(os.environ, env), patch.object(pr_bot, 'Bot') as bot, \
                 patch.object(pr_bot, 'poll', return_value=0), patch.object(pr_bot.signal, 'signal'), \
+                patch.object(pr_bot.bot_sources, 'refresh') as refresh, \
                 patch.object(pr_bot_deploy, 'MainWatcher') as watcher:
             bot.return_value.work = self.dir / 'work'
             bot.return_value.root = self.dir
+            self.assertEqual(pr_bot.main(['--poll', '--dry-run']), 0)
+            refresh.assert_not_called()  # a dry run writes nothing, clones included
             self.assertEqual(pr_bot.main(['--poll', '--restart-on', str(self.pin)]), 0)
+            refresh.assert_called_once_with(self.dir, runner=pr_bot.run_git_in_group)
         self.assertEqual(watcher.call_args.kwargs['dry_run_timeout'], 7200)
 
     def test_a_failed_replay_retries_after_backoff_or_when_origin_moves(self):

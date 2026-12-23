@@ -351,7 +351,7 @@ class WiringTests(unittest.TestCase):
     def board(self, *argv, **env):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, env), patch.object(pr_bot, 'Bot') as bot, \
                 patch.object(pr_bot, 'poll', return_value=0) as poll, patch.object(pr_bot.signal, 'signal'), \
-                patch.object(pr_bot_deploy, 'MainWatcher'):
+                patch.object(pr_bot.bot_sources, 'refresh'), patch.object(pr_bot_deploy, 'MainWatcher'):
             for name in ('SR_BOT_SRC', 'SR_BOT_WATCH_MAIN', 'SR_BOT_BOARD', 'SR_BOT_NAME'):
                 if name not in env:
                     os.environ.pop(name, None)

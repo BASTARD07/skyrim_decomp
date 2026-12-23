@@ -143,7 +143,9 @@ class LocalDirectoryTests(Base):
                           subprocess.CompletedProcess(cmd, 0, '', ''))
         contrib.fetch_sources(ctx, {'Example/Headers': ('.local/sources/headers', 'abc1234', 'MIT')})
         self.assertTrue(calls)
-        self.assertTrue(all(kw['cwd'] == ctx.local / 'sources/headers' for _, kw in calls))
+        # A first clone is made beside its place in the shared store, then moved there.
+        self.assertEqual({kw['cwd'].parent for _, kw in calls}, {ctx.local / 'sources'})
+        self.assertEqual([p.name for p in (ctx.local / 'sources').iterdir()], ['headers'])
         self.assertTrue(all(kw['env']['SR_LOCAL_DIR'] == str(self.tmp) for _, kw in calls))
 
     def test_sibling_pointers_are_generic_when_requested(self):
