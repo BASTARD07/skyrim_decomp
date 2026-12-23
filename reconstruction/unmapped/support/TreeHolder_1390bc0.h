@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TreeHolder_1390bc0, ClearAll, ClearRange, Free, Release, a_first, a_last, first, last, end, count: GUESS(low); a list that is emptied and freed on destruction
+// TreeHolder_1390bc0, Shutdown, ClearAll, ClearRange, Free, Release, a_first, a_last, first, last, end, count: GUESS(low); a list that is emptied and freed at shutdown
 // Allocator3356368, g_allocator3356368: from the included header, labelled there
 // Use: GUESS(low); the image holds this code twice, and the number tells the copies apart
 #pragma once
@@ -15,7 +15,7 @@ template <int Use>
 class TreeHolder_1390bc0
 {
 public:
-    ~TreeHolder_1390bc0();
+    void Shutdown();
 
     void ClearAll();                                 // callee at 0x1393d70 or 0x1393de0
     void ClearRange();                               // callee at 0x1309440
@@ -27,8 +27,8 @@ public:
     std::uint64_t count;  // 18
 
 private:
-    // Gives the memory of the list back.
-    void Free()
+    // Gives the memory of the list back. Freeing is not allowed to fail.
+    void Free() noexcept
     {
         if (first) {
             Release(first, last);

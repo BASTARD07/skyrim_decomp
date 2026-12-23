@@ -1,37 +1,21 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through FreeFunction_1308e90.h, declarations from outside the image).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SharedQuery_128fae0, QueryResult_128fae0, QuerySource_128fae0, Run, Find, Read, value: GUESS(low); a value read from an object that is found through a shared pointer
-// Use: GUESS(low); the image holds this code twice, and the number tells the copies apart
+// SharedQuery_128fae0, Run, Find, Read, source: GUESS(low); a time of the signed-in account, read through a shared pointer
+// AccountOwner1308620, Time1308620, GetCreated, GetUpdated: from the included header, labelled there
 #pragma once
 
 #include <memory>
 
-// The value that is read; it is null when nothing was found.
-struct QueryResult_128fae0
-{
-    QueryResult_128fae0() :
-        value(nullptr)
-    {}
-    QueryResult_128fae0(const QueryResult_128fae0&);
-    ~QueryResult_128fae0();
-
-    void* value;  // 00
-};
-
-// No data members: partial view of QuerySource_128fae0.
-template <int Use>
-class QuerySource_128fae0
-{
-public:
-    QueryResult_128fae0 Read();  // callee at 0x1308620 or 0x13086b0
-};
+#include "AccountOwner1308620.h"
 
 // No data members: partial view of SharedQuery_128fae0.
-template <int Use>
 class SharedQuery_128fae0
 {
 public:
-    static std::shared_ptr<QuerySource_128fae0<Use>> Find();  // callee at 0x1306f00
-    static QueryResult_128fae0                       Run();
+    static std::shared_ptr<AccountOwner1308620> Find();  // callee at 0x1306f00
+
+    // The time that the getter reads, or zero when there is no account.
+    template <Time1308620 (AccountOwner1308620::*Read)()>
+    static Time1308620 Run();
 };
