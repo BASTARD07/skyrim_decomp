@@ -49,7 +49,7 @@ static_assert(sizeof(EntryRequest_1470da0) == 0x240, "EntryRequest_1470da0 size"
 class EntryTarget_1470da0
 {
 public:
-    void Deliver(EntryRequest_1470da0&& a_request);  // callee at 0x1470f60
+    void Deliver(const EntryRequest_1470da0& a_request);  // callee at 0x1470f60
 };
 
 // Partial view of EntryRequestRelay_1470da0: the stored target.
@@ -63,6 +63,5 @@ public:
     EntryTarget_1470da0* target;  // 08
 
 private:
-    // The request is owned here, and nothing that handles it may throw.
-    void Send(EntryRequest_1470da0 a_request) noexcept;
+    void Send(EntryRequest_1470da0 a_request);
 };
