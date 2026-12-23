@@ -178,8 +178,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 177,
-      "matched_bytes": 14397
+      "verified_matches": 176,
+      "matched_bytes": 14356
     },
     "profunctorial": {
       "handle": "profunctorial",
@@ -304,8 +304,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 813,
-      "matched_bytes": 152161
+      "verified_matches": 832,
+      "matched_bytes": 153626
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -367,8 +367,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3773,
-      "matched_bytes": 543918
+      "verified_matches": 3767,
+      "matched_bytes": 543675
     }
   }
 }
