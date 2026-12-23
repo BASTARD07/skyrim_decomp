@@ -6,7 +6,7 @@
 // unk00, unk08, unk30, unkF8, unk108: GUESS(low); named by slot or offset, purposes unknown
 // ReturnToSavedState8f9910, GetRotation, Rotation8f8ed0, w, x, y, z, rotation, resetsView, SwitchTo, InputState8f9910, isActive: GUESS(low)
 // g_inputState8f9910: GUESS(low); the global at 0x31A5478
-// Unk00 to Unk03, unk1C, unk30: GUESS(low); named by slot or offset, purposes unknown
+// Unk00, Unk01, Unk02, Unk03, unk1C, unk30: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include <cstddef>

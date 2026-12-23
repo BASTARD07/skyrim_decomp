@@ -3,7 +3,8 @@
 // hkbEvaluateExpressionModifierInternalState, hkbEventsFromRangeModifierInternalState, hkbBlendingTransitionEffectInternalState, hkbClipGeneratorInternalState: CRASHLOGGER_PDB(59818@2026.10.24)
 // CreatehkbEvaluateExpressionModifierInternalState, CreatehkbEventsFromRangeModifierInternalState, CreatehkbBlendingTransitionEffectInternalState, CreatehkbClipGeneratorInternalState, hkbInternalState, Unk00, hkArrayb09220, data, size, capacityAndFlags, hkHeapb09220, BlockAlloc, hkMemoryRouterb09220, heap, AllocateState, memorySizeAndRefCount, expressions, events, poses, echos: GUESS(low)
 // g_memoryRouterSlotb09220: GUESS(low); the global at 0x325A844
-// unk00, unk10 to unk38, unk20, unk28, unk50 to unk68: GUESS(low); named by slot or offset, purposes unknown
+// unk00, unk10, unk18, unk20, unk28, unk30, unk38, unk50: GUESS(low); named by slot or offset, purposes unknown
+// unk58, unk60, unk68: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include <cstdint>

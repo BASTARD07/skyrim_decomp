@@ -3,7 +3,8 @@
 // BSOffsetAnimationGenerator: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // Deactivate, ChildGenerator_bb4940, GetClassType, nodeId, GetTrackedType_bb4940, NodeTracker_bb4940, Remove, userData, child, elapsed, blend, isActive: GUESS(low)
 // g_nodeTracker_bb4940: GUESS(low); the global at 0x325BB90
-// Unk00 to Unk04, unk00, unk08, unk38, unk68, unk84, unk94: GUESS(low); named by slot or offset, purposes unknown
+// Unk00, Unk01, Unk02, Unk03, Unk04, unk00, unk08, unk38: GUESS(low); named by slot or offset, purposes unknown
+// unk68, unk84, unk94: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include <cstddef>

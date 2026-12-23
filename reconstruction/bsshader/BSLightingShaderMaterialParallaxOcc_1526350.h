@@ -2,7 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BSLightingShaderMaterialParallaxOcc: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // ComputeCRC32, ComputeBaseCRC32, HashedFields1526350, textureHash, baseHash, HeightTexture1526350, GetName, HashName1526350, HashBytes1526350, texture, first, second: GUESS(low)
-// Unk00 to Unk24, unk00, unk80: GUESS(low); named by slot or offset, purposes unknown
+// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07: GUESS(low); named by slot or offset, purposes unknown
+// Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F: GUESS(low); named by slot or offset, purposes unknown
+// Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17: GUESS(low); named by slot or offset, purposes unknown
+// Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F: GUESS(low); named by slot or offset, purposes unknown
+// Unk20, Unk21, Unk22, Unk23, Unk24, unk00, unk80: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include <cstddef>

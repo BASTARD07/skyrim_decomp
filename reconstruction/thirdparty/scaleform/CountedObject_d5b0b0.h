@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CountedObject_d5b0b0, CountedObject_d5b260, CountedObject_da0140, CountedObject_da02c0, CountedObject_dd6b00, CountedObject_dd6c80, ObjectFront_d5b0b0, ObjectSecond_d5b0b0, ObjectBase_d5b0b0, PartBase_d5b0b0, PartObject_d5b0b0, Kind, SharedCount_d5b0b0, count, refCount, shared, part: GUESS(low) STANDIN
-// Unk20, unk08 to unk38, unk40, unk70: GUESS(low); named by slot or offset, purposes unknown
+// Unk20, unk08, unk10, unk18, unk20, unk28, unk30, unk38: GUESS(low); named by slot or offset, purposes unknown
+// unk40, unk70: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include "../../unmapped/support/FreeFunction_cff340.h"

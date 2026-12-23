@@ -6,7 +6,9 @@
 // unk00, unk0C, unk000, unk290: GUESS(low); named by slot or offset, purposes unknown
 // FreeLoadData, BackgroundLoadProcedure, stream, ThreadProcedure, LoadFile, LoadInput, OnLoaded, LoadState_ee4a50, Clear, loadState, fileName, loadResult, loadedBytes, pendingBytes, CountedSemaphore_ee4a50, Signal, count, handle, RTL_CRITICAL_SECTION: GUESS(low)
 // g_loadLock_ee4a50, g_loadSemaphore_ee4a50: GUESS(low); the globals at 0x331C580 and 0x20CEDD0
-// Unk00 to Unk0E, unk008, unk20C, unk2B0, unk08: GUESS(low); named by slot or offset, purposes unknown
+// Unk00, Unk01, Unk02, Unk04, Unk05, Unk06, Unk08, Unk09: GUESS(low); named by slot or offset, purposes unknown
+// Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, unk008, unk20C, unk2B0: GUESS(low); named by slot or offset, purposes unknown
+// unk08: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include <cstddef>

@@ -3,7 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxValue, ObjectInterface, ObjectRelease: CRASHLOGGER_PDB(59818@2026.10.24)
 // PopBack, StringNodecf6890, FunctionValuecf6890, CharacterHandlecf6890, ObjectValuecf6890, ObjectPartcf6890, ObjectBasecf6890, ArrayBasecf6890, GetHandle, WideStringcf6890, ASValuecf6890, DropRefs, IsManaged, SetUndefined, ArrayObjectcf6890, elements, count, RemoveLast, Levelcf6890, GetEnvironment, Environmentcf6890, MovieRootcf6890, ConvertToValue, level, movieRoot, refCount, type, value: GUESS(low)
-// Unk00 to Unk1B, unk00, unk08, unk10, unk18, unk28: GUESS(low); named by slot or offset, purposes unknown
+// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07: GUESS(low); named by slot or offset, purposes unknown
+// Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F: GUESS(low); named by slot or offset, purposes unknown
+// Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17: GUESS(low); named by slot or offset, purposes unknown
+// Unk18, Unk19, Unk1A, Unk1B, unk00, unk08, unk10, unk18: GUESS(low); named by slot or offset, purposes unknown
+// unk28: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include "../../unmapped/support/FreeFunction_cff340.h"

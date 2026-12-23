@@ -4,7 +4,11 @@
 // Update, NiControllerSequence_f4fe10, state, IsActive, RemoveActiveSequence, a_time, activeSequences, activeCount, flags: GUESS(low)
 // unk00, unk12, unk68: GUESS(low); named by offset, purposes unknown
 // BlendTo, Morph, CrossFade, GetBlendSequence, StartBlend, StartMorph, Activate, Deactivate, BlendTarget_f4fe10, sequence: GUESS(low)
-// Unk00 to Unk24, unk08: GUESS(low); named by slot or offset, purposes unknown
+// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07: GUESS(low); named by slot or offset, purposes unknown
+// Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F: GUESS(low); named by slot or offset, purposes unknown
+// Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17: GUESS(low); named by slot or offset, purposes unknown
+// Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F: GUESS(low); named by slot or offset, purposes unknown
+// Unk20, Unk21, Unk22, Unk23, Unk24, unk08: GUESS(low); named by slot or offset, purposes unknown
 // ActivatePair: GUESS(low)
 #pragma once
 

@@ -3,7 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiObject::IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // ObjectPair_f59ab0, ObjectPair_f59ab0::IsEqual, AreEqual_f59ab0, first, second, flag: GUESS(low) STANDIN
-// Unk00 to Unk1B, unk10, unk18: GUESS(low); named by slot or offset, purposes unknown
+// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07: GUESS(low); named by slot or offset, purposes unknown
+// Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F: GUESS(low); named by slot or offset, purposes unknown
+// Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17: GUESS(low); named by slot or offset, purposes unknown
+// Unk18, Unk19, Unk1A, Unk1B, unk10, unk18: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include <cstdint>

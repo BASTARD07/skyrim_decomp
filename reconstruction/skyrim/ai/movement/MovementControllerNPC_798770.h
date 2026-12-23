@@ -4,7 +4,7 @@
 // MovementControllerNPC: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // Handle798770, Handle798880, Handle798900, IsActive, state, MovementAgent798770, IsBlocked, MovementHandler798770, SetEnabled, FindHandler, GetAgent: GUESS(low)
 // g_message798770, g_message798880, g_message798900, g_handlerKey798770: GUESS(low); the globals at 0x3242370, 0x3242330, 0x3242328 and 0x3350F88
-// Unk00 to Unk04, unk008: GUESS(low); named by slot or offset, purposes unknown
+// Unk00, Unk01, Unk02, Unk03, Unk04, unk008: GUESS(low); named by slot or offset, purposes unknown
 // ClearQueue798fa0, Start7964d0, MovementMessage798770, GetMessageType, GetHandledType798fa0, SpinLockHolder798770, lock, MovementController798770, SendMessage, MovementStart798770, MovementNotifier798770, Notify, MovementOwner798770, data, HasControl, queueLock, queueSize, owner, started, pending: GUESS(low)
 // g_controlledMessage7964d0, g_freeMessage7964d0: GUESS(low); the globals at 0x32423A8 and 0x32423B0
 // unk000, unk010, unk138, unk1B0, unk1C4: GUESS(low); named by offset, purposes unknown

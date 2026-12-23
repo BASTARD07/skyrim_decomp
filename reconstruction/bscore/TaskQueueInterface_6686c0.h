@@ -2,7 +2,21 @@
 // Code origin: original reconstruction from the pinned image listing.
 // TaskQueueInterface: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueueObjectTask6686c0, QueueTask, QueuedObject6686c0, Get3D, QueuedModel6686c0, refCount, AddReference, ObjectTask6686c0, type, object, model, kObjectTaskType6686c0: GUESS(low)
-// Unk00 to Unk6F, unk00, unk04, unk08, unk2C, unk0C, unk18: GUESS(low); named by slot or offset, purposes unknown
+// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07: GUESS(low); named by slot or offset, purposes unknown
+// Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F: GUESS(low); named by slot or offset, purposes unknown
+// Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17: GUESS(low); named by slot or offset, purposes unknown
+// Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F: GUESS(low); named by slot or offset, purposes unknown
+// Unk20, Unk21, Unk22, Unk23, Unk24, Unk25, Unk26, Unk27: GUESS(low); named by slot or offset, purposes unknown
+// Unk28, Unk29, Unk2A, Unk2B, Unk2C, Unk2D, Unk2E, Unk2F: GUESS(low); named by slot or offset, purposes unknown
+// Unk30, Unk31, Unk32, Unk33, Unk34, Unk35, Unk36, Unk37: GUESS(low); named by slot or offset, purposes unknown
+// Unk38, Unk39, Unk3A, Unk3B, Unk3C, Unk3D, Unk3E, Unk3F: GUESS(low); named by slot or offset, purposes unknown
+// Unk40, Unk41, Unk42, Unk43, Unk44, Unk45, Unk46, Unk47: GUESS(low); named by slot or offset, purposes unknown
+// Unk48, Unk49, Unk4A, Unk4B, Unk4C, Unk4D, Unk4E, Unk4F: GUESS(low); named by slot or offset, purposes unknown
+// Unk50, Unk51, Unk52, Unk53, Unk54, Unk55, Unk56, Unk57: GUESS(low); named by slot or offset, purposes unknown
+// Unk58, Unk59, Unk5A, Unk5B, Unk5C, Unk5D, Unk5E, Unk5F: GUESS(low); named by slot or offset, purposes unknown
+// Unk60, Unk61, Unk62, Unk63, Unk64, Unk65, Unk66, Unk67: GUESS(low); named by slot or offset, purposes unknown
+// Unk68, Unk69, Unk6A, Unk6B, Unk6C, Unk6D, Unk6E, Unk6F: GUESS(low); named by slot or offset, purposes unknown
+// unk00, unk04, unk08, unk2C, unk0C, unk18: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include <cstddef>

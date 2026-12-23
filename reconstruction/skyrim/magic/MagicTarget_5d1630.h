@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // MagicTarget: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // HasMagicEffect, HasEffectFrom, MagicSource5d1630, FindItem, ActiveEffect5d1630, GetBaseEffect, EffectSetting5d1630, item, source, EffectNode5d1630, effect, next, GetActiveEffectList: GUESS(low)
-// Unk00 to Unk06, unk00, unk48: GUESS(low); named by slot or offset, purposes unknown
+// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, unk00: GUESS(low); named by slot or offset, purposes unknown
+// unk48: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include <cstddef>
