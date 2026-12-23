@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; one body treated as adapted from the sibling momusdigital/f3_decomp, see the header).
+// Code origin: original reconstruction from the pinned image listing, except the NiPoint3 constructor and operator+, which follow CommonLibSSE-NG, and NiPoint3::operator= (see its sibling citation); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Pathing: STANDIN EXE_RTTI
@@ -10,8 +10,9 @@
 // BSTSmartPointer::_ptr, BSPathingCell::unk0C, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Request4d7d70, Request4d7d70::start: STANDIN GUESS(low); partial view, the start location sits where BSPathingRequest has it
 // Function4d7d70, Function4d7ec0, Function11b7070, Function2bec10, RandomGenerator, Next, GetRandomGenerator, kRandomRange, kRandomScale, kFullTurn, RandomFloatInRange, a_min, a_max, minRadius, maxRadius, a_request, a_point, a_height, a_range: GUESS(low)
-// NiPoint3::operator=, refCount, unk00, BSPathingLocation::unk0C, unk2C, unk40: GUESS(low)
-// Adapted bodies: as the .cpp says. Pathing_4d79f0.h, the source of NiPoint3::operator=, notes that its assignment resembles momusdigital/f3_decomp@f5bac1b5 (CC0-1.0); nothing was taken from that repository here
+// refCount, unk00, BSPathingLocation::unk0C, unk2C, unk40: GUESS(low)
+// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); treated as adapted in the units 11bc210, 11b9af0, 11b9c10, 4d7d70, 4d98d0 and 11be520, which share this body. It reached 11bc210 through the solved unit BSNavmesh_11e22c0.h, which adapted it from there; 11b9af0 and 11b9c10 followed BSPathingLocation_11b66b0.h, 4d7d70 and 4d98d0 followed Pathing_4d79f0.h, which both only note the resemblance; 11be520 followed bshavok/bhkLiquidAction_10bf080.h, which has no note
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator=, treated as adapted; the file itself was not used)
 #pragma once
 
 #include <cmath>
@@ -21,7 +22,7 @@
 class RandomGenerator
 {
 public:
-    // Gives a random number for the range.
+    // guess: gives a random number for the range.
     std::uint32_t Next(std::uint32_t a_range);
 };
 
@@ -82,7 +83,7 @@ class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
-    // Gives the pathing cell of the location.
+    // guess: gives the pathing cell of the location.
     const BSTSmartPointer<BSPathingCell>& Function11b7070() const;
 
     NiPoint3 location;                           // 00

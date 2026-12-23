@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11bb0d0 Pathing::Function11bb0d0
-// Adapted bodies: BSTSmartPointer release follows the solved unit Pathing_4d7280 and the unit Pathing_4d71a0 of the previous batch by the same contributor
+// Adapted bodies: BSTSmartPointer release follows the solved unit skyrim_shared/pathfinding/Pathing_4d7280 and the unit skyrim_shared/pathfinding/Pathing_4d71a0 (pull request 3944, not yet on main)
 #include "Pathing_11bb0d0.h"
 
 namespace

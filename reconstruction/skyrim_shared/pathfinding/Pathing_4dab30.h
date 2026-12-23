@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, array storage calls as in solved BSFurnitureMarkerArray29bc20_29bc20 and array release as in solved bscore/BSTArray.h; names as labelled below
+// Code origin: original reconstruction from the pinned image listing, scratch array constructor and destructor as in solved units (see the .cpp); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Pathing: STANDIN EXE_RTTI
 // BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -106,9 +106,8 @@ static_assert(sizeof(BSScrapArrayAllocator) == 0x18, "BSScrapArrayAllocator size
 
 // Hands the calls of the array base on to the storage of the array.
 template <class Allocator>
-class BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
+struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
 {
-public:
     // Remembers the storage to work on.
     explicit BSTArrayAllocatorFunctor(Allocator* a_allocator) : allocator(a_allocator) {}
 

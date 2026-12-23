@@ -7,7 +7,7 @@
 #include "Pathing_11becf0.h"
 
 // guess: smooths a triangle path with the ray cast that keeps to the triangles the request prefers.
-bool Pathing::Function11becf0(const BSPathingRequest* a_request, void* a_arg2, void* a_arg5, void* a_arg6, void* a_arg8,
+bool Pathing::Function11becf0(const PathingRequest* a_request, void* a_arg2, void* a_arg5, void* a_arg6, void* a_arg8,
     void* a_arg9)
 {
     PathRequestSettings settings;

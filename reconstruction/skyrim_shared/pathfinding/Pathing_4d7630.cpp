@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling symbol map, for one name; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, shape and pointer release as in the unit Pathing_4d74c0 of the previous batch by the same contributor; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing, shape and pointer release as in the unit skyrim_shared/pathfinding/Pathing_4d74c0 (pull request 3944, not yet on main); names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

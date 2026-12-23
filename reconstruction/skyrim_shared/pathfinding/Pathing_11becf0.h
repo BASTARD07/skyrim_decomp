@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Pathing: STANDIN EXE_RTTI
 // BSPathingRequest: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// PathingRequest: STANDIN EXE_RTTI; partial view, its base as in the solved unit skyrim/ai/combat/CombatPathingRequest_8e4ff0.h; that the argument is one follows from the owner of ReadSettings in PathingRequest_11cbea0.h
 // BSPathingRequest::radius: CRASHLOGGER_PDB(59818@2026.10.24); the radius member of BSPathingActorAttributes, folded in here
 // IPathSmootherRayCast, ITrianglePathSplitter, TrianglePathWaterAndLedgeSplitter, PathSmootherRayCastUsePreferredTris: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSScrapArrayAllocator, BSTArrayBase, ScrapHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -63,16 +64,21 @@ public:
 
 struct PathRequestSettings;
 
-// Partial view: only the radius is read here. ReadSettings is on PathingRequest in PathingRequest_11cbea0.h.
+// Partial view: only the radius is read here.
 class BSPathingRequest
 {
 public:
-    void ReadSettings(PathRequestSettings& a_output) const;  // callee at 0x11cbfd0
-
     std::uint8_t unk00[0xC0];  // 00
     float        radius;       // C0
 };
 static_assert(offsetof(BSPathingRequest, radius) == 0xC0, "BSPathingRequest::radius offset");
+
+// Partial view of the class in PathingRequest_11cbea0.h, which owns ReadSettings.
+class PathingRequest : public BSPathingRequest
+{
+public:
+    void ReadSettings(PathRequestSettings& a_output) const;  // callee at 0x11cbfd0
+};
 
 struct PathRequestSettings
 {
@@ -147,6 +153,6 @@ public:
     bool Function11bf0c0(const BSPathingRequest* a_request, void* a_arg2, IPathSmootherRayCast* a_rayCast,
         TrianglePathWaterAndLedgeSplitter* a_splitter, void* a_arg5, void* a_arg6,
         BSScrapArray<Element11bf0c0>* a_array, void* a_arg8, void* a_arg9);
-    bool Function11becf0(const BSPathingRequest* a_request, void* a_arg2, void* a_arg5, void* a_arg6, void* a_arg8,
+    bool Function11becf0(const PathingRequest* a_request, void* a_arg2, void* a_arg5, void* a_arg6, void* a_arg8,
         void* a_arg9);  // compared: 0x11becf0
 };

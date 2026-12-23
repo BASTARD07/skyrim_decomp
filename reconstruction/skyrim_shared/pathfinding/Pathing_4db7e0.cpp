@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing, except the short form and reference accessors, which follow CommonLibSSE-NG; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4db7e0 Pathing::Function4db7e0
@@ -7,7 +7,7 @@
 #include "Pathing_4db7e0.h"
 
 // Tells whether a reference has a base object and that object is a door.
-static bool IsDoorReference(const TESObjectREFR* a_ref)
+static inline bool IsDoorReference(const TESObjectREFR* a_ref)
 {
     const TESBoundObject* base = a_ref ? a_ref->GetBaseObject() : nullptr;
     return base && base->Is(FormType::Door);

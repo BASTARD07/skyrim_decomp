@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; names and one body from the sibling fo4-private, through a solved unit).
-// Code origin: original reconstruction from the pinned image listing; the array append and two point operations are adapted (see below); names as labelled below
+// Code origin: original reconstruction from the pinned image listing; the array append, one point constructor and two point operations are adapted (see below); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add, by way of the solved unit bscore/BSTArray_3aa130.h; the file itself was not used)
-// Adapted bodies: BSTArray::Add and the allocator functor follow the solved unit bscore/BSTArray_3aa130.h, which adapted Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission); NiPoint3::operator- and NiPoint3::SqrLength from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 and :134 (MIT)
+// Adapted bodies: BSTArray::Add and the allocator functor follow the solved unit bscore/BSTArray_3aa130.h, which adapted Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission); the NiPoint3 component constructor, NiPoint3::operator- and NiPoint3::SqrLength from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h:13 and src/RE/N/NiPoint3.cpp:33 and :134 (MIT); the default and copy constructors of NiPoint3 have the bodies of those in the solved units bshavok/bhkLiquidAction_10bf080.h and skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
 // Pathing: STANDIN EXE_RTTI
 // ActorCollector4db970, Function4db970, a_handle, center, ActorCollector4db970::unk0C, nodes, skippedActor, extraRadius, extraReach: GUESS(low); a small object whose layout the listing shows
 // BSPathingAvoidNode: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -17,7 +17,8 @@
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // Add, AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// pBuffer, iAllocSize, iSize, pAllocator, a_allocator, a_allocSize, a_itemSize, a_itemCount, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low)
+// pBuffer, iAllocSize, iSize, pAllocator: GUESS(low); the names are those of bscore/BSTArray_3aa130.h, which labels them the same way and names bsshader/ShadowSceneNode.h as their source
+// a_allocator, a_allocSize, a_itemSize, a_itemCount, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -99,7 +100,7 @@ public:
     using value_type = T;
 
     // Looks an object up by its handle; false when there is none.
-    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager
+    // noinline: own body at 0x18ff80
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);

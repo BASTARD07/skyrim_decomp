@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, array storage calls as in solved BSFurnitureMarkerArray29bc20_29bc20 and array release as in solved bscore/BSTArray.h; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing, scratch array constructor and destructor as in solved units (see below); names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4dab30 Pathing::Function4dab30
-// Adapted bodies: BSScrapArray::~BSScrapArray in the header follows the solved unit bscore/BSTArray.h; its constructor hands a functor to the array base as the solved unit gamebryo/nimain/BSFurnitureMarkerArray29bc20_29bc20.cpp does
+// Adapted bodies: in the header the BSScrapArray destructor has the body of the one in the solved unit bscore/BSTArray.h, and its constructor the body of the array constructor in the solved unit skyrim_shared/actors/Character_3b9a20.h
 #include "Pathing_4dab30.h"
 
 namespace
