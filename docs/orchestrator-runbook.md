@@ -170,6 +170,9 @@ site. Only the totals between README's `model-trend-totals` markers are derived;
 merges normally. `data/progress.json` is source data: function rows merge atomically by ID,
 disjoint additions/edits survive, competing edits to one row or other source data refuse, and
 `updated_at` takes the latest input timestamp. No match record or symbol map is derived away.
+The README's own pictures, `docs/summary.svg` and `docs/leaderboard.svg`, are not the lane's: with
+`LEADERBOARD.md` and `data/contributors.json` they are redrawn on main by
+`.github/workflows/refresh-trend.yml`.
 
 A lane selection may carry its own new inventory rows, so mapped enrollment and acceptance
 need no separate pushes. The lane carries only selected new rows, initially `mapped` with no
