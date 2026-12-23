@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through ConcreteFormFactory.h).
-// Code origin: original; one static object of each factory type, with the class and form type the run-time type information records
+// Code origin: original; one static object of each factory type
+// ConcreteFormFactory: EXE_RTTI; the decorated type name of each instance holds both template arguments, the class and the form type number
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // g_AlchemyItemFactory, g_BGSDualCastDataFactory, g_EffectSettingFactory, g_EnchantmentItemFactory, g_IngredientItemFactory, g_ScrollItemFactory, g_SpellItemFactory, g_TESRegionFactory, g_BGSAddonNodeFactory, g_BGSApparatusFactory, g_BGSArtObjectFactory, g_BGSConstructibleObjectFactory, g_BGSDebrisFactory, g_BGSExplosionFactory, g_BGSHazardFactory, g_BGSLensFlareFactory, g_BGSVolumetricLightingFactory, g_BGSMovableStaticFactory, g_BGSOutfitFactory, g_BGSProjectileFactory, g_BGSStaticCollectionFactory, g_BGSTalkingActivatorFactory, g_TESAmmoFactory, g_TESCombatStyleFactory, g_TESEffectShaderFactory, g_TESFloraFactory, g_TESFurnitureFactory, g_TESGrassFactory, g_TESKeyFactory, g_TESLevCharacterFactory, g_TESLevItemFactory, g_TESLevSpellFactory, g_TESObjectLIGHFactory, g_TESObjectACTIFactory, g_TESObjectANIOFactory, g_TESObjectARMAFactory, g_TESObjectARMOFactory, g_TESObjectBOOKFactory, g_TESObjectCONTFactory: GUESS(low); named after the class each factory creates
@@ -83,7 +84,7 @@
 // CI hash: 0x1746c10 ??__Fg_TESObjectCONTFactory@@YAXXZ
 #include "ConcreteFormFactory_173c090.h"
 
-// One factory for each form class; the second argument is the form type number.
+// One factory for each form class. The class and the form type number are the two arguments in the factory's own type name.
 static ConcreteFormFactory<AlchemyItem, 46> g_AlchemyItemFactory;
 static ConcreteFormFactory<BGSDualCastData, 129> g_BGSDualCastDataFactory;
 static ConcreteFormFactory<EffectSetting, 18> g_EffectSettingFactory;

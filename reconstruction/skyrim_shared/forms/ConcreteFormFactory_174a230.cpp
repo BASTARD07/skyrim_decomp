@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through ConcreteFormFactory.h).
-// Code origin: original; one static object of each factory type, with the class and form type the run-time type information records
+// Code origin: original; one static object of each factory type
+// ConcreteFormFactory: EXE_RTTI; the decorated type name of each instance holds both template arguments, the class and the form type number
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // g_BGSSoundDescriptorFormFactory, g_BGSSoundOutputFactory, g_BGSTextureSetFactory, g_TESGlobalFactory, g_TESLoadScreenFactory, g_ScriptFactory, g_TESShoutFactory, g_TESSoundFactory, g_TESWordOfPowerFactory, g_BGSActionFactory, g_BGSAssociationTypeFactory, g_BGSBodyPartDataFactory, g_BGSDialogueBranchFactory, g_BGSEquipSlotFactory, g_BGSHeadPartFactory, g_BGSIdleMarkerFactory, g_BGSKeywordFactory, g_BGSMovementTypeFactory, g_BGSNoteFactory, g_BGSPerkFactory, g_BGSRagdollFactory, g_BGSRelationshipFactory, g_BGSSceneFactory, g_BGSVoiceTypeFactory, g_TESClassFactory, g_TESEyesFactory, g_TESFactionFactory, g_TESIdleFormFactory, g_TESNPCFactory, g_TESQuestFactory, g_TESRaceFactory, g_TESTopicFactory, g_TESTopicInfoFactory, g_NavMeshFactory, g_BGSStoryManagerBranchNodeFactory, g_BGSStoryManagerEventNodeFactory, g_BGSStoryManagerQuestNodeFactory: GUESS(low); named after the class each factory creates
@@ -79,7 +80,7 @@
 // CI hash: 0x178fc70 ??__Fg_BGSStoryManagerQuestNodeFactory@@YAXXZ
 #include "ConcreteFormFactory_174a230.h"
 
-// One factory for each form class; the second argument is the form type number.
+// One factory for each form class. The class and the form type number are the two arguments in the factory's own type name.
 static ConcreteFormFactory<BGSSoundDescriptorForm, 128> g_BGSSoundDescriptorFormFactory;
 static ConcreteFormFactory<BGSSoundOutput, 131> g_BGSSoundOutputFactory;
 static ConcreteFormFactory<BGSTextureSet, 7> g_BGSTextureSetFactory;

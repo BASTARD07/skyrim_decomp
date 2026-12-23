@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through ConcreteFormFactory.h).
-// Code origin: original; one static object of each factory type, with the class and form type the run-time type information records
+// Code origin: original; one static object of each factory type
+// ConcreteFormFactory: EXE_RTTI; the decorated type name of each instance holds both template arguments, the class and the form type number
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // g_TESObjectDOORFactory, g_TESObjectMISCFactory, g_TESObjectSTATFactory, g_TESObjectTREEFactory, g_TESObjectWEAPFactory, g_TESSoulGemFactory, g_BGSEncounterZoneFactory, g_BGSLightingTemplateFactory, g_BGSLocationFactory, g_BGSLocationRefTypeFactory, g_BGSReferenceEffectFactory, g_BGSShaderParticleGeometryDataFactory, g_TESClimateFactory, g_TESImageSpaceFactory, g_TESImageSpaceModifierFactory, g_TESObjectLANDFactory, g_TESLandTextureFactory, g_TESObjectCELLFactory, g_TESWaterFormFactory, g_TESWeatherFactory, g_TESWorldSpaceFactory, g_BGSAcousticSpaceFactory, g_BGSCameraPathFactory, g_BGSCameraShotFactory, g_BGSCollisionLayerFactory, g_BGSColorFormFactory, g_BGSFootstepFactory, g_BGSFootstepSetFactory, g_BGSImpactDataFactory, g_BGSImpactDataSetFactory, g_BGSListFormFactory, g_BGSMaterialObjectFactory, g_BGSMaterialTypeFactory, g_BGSMenuIconFactory, g_BGSMessageFactory, g_BGSMusicTrackFormWrapperFactory, g_BGSMusicTypeFactory, g_BGSReverbParametersFactory, g_BGSSoundCategoryFactory: GUESS(low); named after the class each factory creates
@@ -83,7 +84,7 @@
 // CI hash: 0x174a190 ??__Fg_BGSSoundCategoryFactory@@YAXXZ
 #include "ConcreteFormFactory_1747080.h"
 
-// One factory for each form class; the second argument is the form type number.
+// One factory for each form class. The class and the form type number are the two arguments in the factory's own type name.
 static ConcreteFormFactory<TESObjectDOOR, 29> g_TESObjectDOORFactory;
 static ConcreteFormFactory<TESObjectMISC, 32> g_TESObjectMISCFactory;
 static ConcreteFormFactory<TESObjectSTAT, 34> g_TESObjectSTATFactory;
