@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSAttackDataMap: EXE_RTTI
 // BGSAttackDataMap::attackDataMap, BGSAttackDataMap::defaultDataRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTScatterTable::_capacity, BSTScatterTable::_free, BSTScatterTable::_good, BSTScatterTable::_sentinel, BSTScatterTableHeapAllocator::_entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTHashMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
 // unk00, unk20, g_mapEnd20b0f0c: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: BSTHashMap::BSTHashMap is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT).

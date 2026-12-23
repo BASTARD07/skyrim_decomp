@@ -2,20 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TESRegionData, TESRegionDataGrass: EXE_RTTI
-// Function254ce0, Source, unk00, unk10, unk08: GUESS(low); offsets and sizes are from the listing
+// Function254ce0, unk10, unk08: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 void* Function254ce0(void* a_arg1, void* a_arg2);
-
-// What the object is built from; only the members read here are declared.
-struct Source
-{
-    std::uint8_t unk00[0x10];  // 00
-    void*        unk10;  // 10
-};
 
 // The base; only what this constructor needs is declared.
 class TESRegionData

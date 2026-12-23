@@ -7,5 +7,6 @@
 // Adapted bodies: none.
 #include "NativeFunction2_a54420.h"
 
+// The constructor of one signature, made from the template.
 template BSScript::NativeFunction2<TESObjectREFR, bool, std::uint32_t, bool>::NativeFunction2(
     const char*, const char*, void*, const BSScript::BSTSmartPointer<BSScript::IVirtualMachine>&);

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSIInputDevice, BSInputDevice, BSMouseDevice: EXE_RTTI
 // BSInputDevice::deviceButtons, BSInputDevice::buttonNameIDMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTScatterTable::_capacity, BSTScatterTable::_free, BSTScatterTable::_good, BSTScatterTable::_sentinel, BSTScatterTableHeapAllocator::_entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTHashMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
 // BSInputDevice::device_raw: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk00, unk20, g_mapEnd20ccdf8, g_mapEnd2079620, g_value20ce598, Functiond6efd0: GUESS(low); offsets and sizes are from the listing

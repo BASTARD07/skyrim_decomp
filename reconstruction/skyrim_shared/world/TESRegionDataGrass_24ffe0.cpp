@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "TESRegionDataGrass_24ffe0.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 TESRegionDataGrass::TESRegionDataGrass(const TESRegionDataGrass& a_rhs) :
     TESRegionData(a_rhs),
     unk10(Function254ce0(a_rhs.unk10, nullptr))

@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "PathingRequestFly_4f5290.h"
 
-// Copies another object; members that are not copied get their starting values.
+// Copies another object.
 PathingRequestFly::PathingRequestFly(const PathingRequestFly& a_rhs) :
     PathingRequest(a_rhs),
     unk100(a_rhs.unk100),

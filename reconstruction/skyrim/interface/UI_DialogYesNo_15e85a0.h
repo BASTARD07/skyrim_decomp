@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // UI_Dialog, UI_DialogYesNo: EXE_RTTI
 // unk08, unk50, unk54, unkA8, unkB0, unkB8, unkC0, unkC8, unk100, unk108, unk140, unk144: GUESS(low); offsets and sizes are from the listing
-// UI_Dialog, UI_DialogYesNo: GUESS(low); stands for the template instance that the run-time type information names
 #pragma once
 
 #include <cstddef>
