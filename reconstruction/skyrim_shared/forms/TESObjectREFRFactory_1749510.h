@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFRFactory, ActorValueFormFactory: EXE_RTTI
 // IFormFactory::CreateImpl, IFormFactory::GetFormName, IFormFactory::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kReferenceFormType, kActorValueFormType: GUESS(low); values from the image
+// kReferenceFormType, kActorValueFormType: GUESS(low); each compared teardown hands its value to UnregisterFormFactory
+// UnregisterFormFactory: GUESS(low)
 #pragma once
 
 #include "../../skyrim/ai/PackageCreator_496940.h"
@@ -20,6 +21,7 @@ namespace
 class TESObjectREFRFactory : public IFormFactory
 {
 public:
+    // Takes this factory out of the table of form factories.
     ~TESObjectREFRFactory() override { UnregisterFormFactory(kReferenceFormType); }
     TESForm* CreateImpl() override;
     const char* GetFormName() const override;
@@ -30,6 +32,7 @@ public:
 class ActorValueFormFactory : public IFormFactory
 {
 public:
+    // Takes this factory out of the table of form factories.
     ~ActorValueFormFactory() override { UnregisterFormFactory(kActorValueFormType); }
     TESForm* CreateImpl() override;
     const char* GetFormName() const override;

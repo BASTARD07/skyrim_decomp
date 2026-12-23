@@ -5,7 +5,7 @@
 // PackageCreator::CreateImpl: CRASHLOGGER_PDB(59818@2026.10.24); slot 1 of IFormFactory, which has the same name in the community header
 // TESPackage, TESForm, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // IFormFactory::GetFormName, IFormFactory::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08, unk1B, unk20, a_size, kPackageFormType: GUESS(low)
+// unk08, unk1B, unk20, a_size, kPackageFormType, UnregisterFormFactory: GUESS(low)
 #pragma once
 
 #include "../../bscore/MemoryManager.h"
@@ -47,6 +47,7 @@ class PackageCreator : public IFormFactory
 public:
     static constexpr unsigned char kPackageFormType = 79;
 
+    // Takes this factory out of the table of form factories.
     ~PackageCreator() override { UnregisterFormFactory(kPackageFormType); }  // 00
     TESForm* CreateImpl() override;                                          // 01
     // The next two are declared for the function table only.

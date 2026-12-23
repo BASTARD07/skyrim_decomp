@@ -51,7 +51,7 @@
 // CI hash: 0x17afa20 ??__Fg_tetherFunctorFactory@@YAXXZ
 #include "ConcreteDelayFunctorFactory_17ae3c0.h"
 
-// One factory for each delayed script action; the second argument is the number the action is saved under.
+// One factory for each delayed script action; the second argument is the number passed to UnregisterFactory.
 static SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::AttachAshPileFunctor, 14> g_attachAshPileFunctorFactory;
 static SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::MoveToPackLocFunctor, 10> g_moveToPackLocFunctorFactory;
 static SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::ResurrectFunctor, 21> g_resurrectFunctorFactory;
