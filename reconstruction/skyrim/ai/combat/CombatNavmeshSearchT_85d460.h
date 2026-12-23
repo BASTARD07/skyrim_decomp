@@ -3,6 +3,7 @@
 // CombatNavmeshSearchT, CombatPathingSearchPolicyStandard, CombatPathingGoalPolicyFindTargetLocation, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicySearchWander, CombatPathingGoalPolicyLocation: EXE_RTTI
 // AddStart, AddNode, SearchNode85d460, NavmeshInfo85d460, GetMeshId, PathLocation85d460, info, triangle, position, GetKey, Point85d460, x, y, z, Length, firstNode, goal: GUESS(low)
 // Unk00, unk000, unk130, unk0A, unk0C: GUESS(low); named by slot or offset, purposes unknown
+// hkbTimerModifierInternalState, Func4: CRASHLOGGER_PDB(59818@2026.10.24); the mapped name, not used
 #pragma once
 
 #include <cmath>

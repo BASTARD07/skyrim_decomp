@@ -23,6 +23,7 @@
 // Unk91, Unk92, Unk93, Unk94, Unk95, Unk96, Unk97, Unk98: GUESS(low); named by slot or offset, purposes unknown
 // unk00, unk008, unk068: GUESS(low); named by slot or offset, purposes unknown
 // unk08, unk10, unk18: GUESS(low); named by offset, purposes unknown
+// PlayerCharacter::sub_1406BBA50: CRASHLOGGER_PDB(59818@2026.10.24); the mapped name, not used
 #pragma once
 
 #include <cstddef>

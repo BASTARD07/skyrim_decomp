@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SceneNode_d13570, SceneNodeFront_d13570, SceneNodePart_d13570, IsWithin, Matches, parent: GUESS(low) STANDIN
 // Unk00, Unk01, Unk02, Unk03, Unk04, unk08, unk10, unk18: GUESS(low); named by slot or offset, purposes unknown
+// AsNiTriBasedGeom, NiTriBasedGeom: CRASHLOGGER_PDB(59818@2026.10.24); the mapped name, not used
 #pragma once
 
 #include <cstdint>

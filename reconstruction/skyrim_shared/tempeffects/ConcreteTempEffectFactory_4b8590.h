@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // ConcreteTempEffectFactory, BSTerrainEffect, ITempEffectFactory: EXE_RTTI
 // UnregisterFactory4b8590, EffectType: GUESS(low)
+// ConcreteTempEffectFactory_BSTerrainEffect_0_::ctor: CRASHLOGGER_PDB(59818@2026.10.24); the mapped name, not used
 #pragma once
 
 #include <cstdint>
