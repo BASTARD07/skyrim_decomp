@@ -24,6 +24,7 @@ public:
     KeyRecord671b40* GetRecord(std::uint32_t a_index);  // callee at 0x38B720
 };
 
+// guess: the race of the actor. Its form part ends at 0x20, and the flags sit in its data block.
 class KeyMapOwner671b40
 {
 public:

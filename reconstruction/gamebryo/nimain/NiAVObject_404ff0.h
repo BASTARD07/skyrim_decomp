@@ -22,7 +22,7 @@ struct LoadStream404ff0
 {
     CollisionObject404ff0* GetLinkedCollision();  // callee at 0xEE5390
 
-    // The stream's vftable and header come first.
+    // guess: the vtable pointer, the file header and the object groups come before the version.
     std::uint8_t  unk00[0x08];   // 000
     std::uint8_t  unk08[0xC8];   // 008
     std::uint8_t  unkD0[0x30];   // 0D0
