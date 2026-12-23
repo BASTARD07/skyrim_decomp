@@ -22,11 +22,11 @@ struct NameEntryab1610
 static_assert(sizeof(NameEntryab1610) == 0x18, "NameEntryab1610 size");
 
 extern const NameEntryab1610 g_nameEntries20bdd50[];
-extern const char g_indexedFormat19bf424[];  // the text used when a number follows the name in brackets
+extern const char g_indexedFormat19bf424[];  // guess: the name, then the number in brackets
 
 class Ownerab1610
 {
 public:
-    // Puts the name of the entry into the text buffer; when the second argument is not zero the name is followed by that number in brackets.
+    // Sets the text buffer to the name of the entry; when the second argument is not zero, prints the name and that number into it with the indexed format.
     static void Functionab1610(std::int32_t a_entry, std::int32_t a_index, hkStringBuf* a_out);  // compared: 0xab1610
 };

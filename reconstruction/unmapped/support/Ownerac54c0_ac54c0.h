@@ -30,7 +30,7 @@ public:
     void Calleeac5be0(std::int32_t a_size);
 
     // Grows the table when its entries (twice the count) exceed the mask, then stores the key and value in the first empty slot found by probing from the hash.
-    void Insertac54c0(std::uint64_t a_key, void* a_value);
+    void Insertac54c0(std::uint64_t a_key, void* a_value);  // compared: 0xac54c0
 
     Entryac54c0*  entries;  // 00
     std::int32_t  count;    // 08

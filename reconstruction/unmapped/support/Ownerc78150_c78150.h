@@ -19,7 +19,7 @@ class Ownerc78150
 public:
     // Asks the helper for the slot that holds a_key; returns 1 when that slot is past the last one
     // (hashMask), otherwise copies the value of the slot to a_out and returns 0.
-    std::int32_t Functionc78150(std::uint64_t a_key, std::uint32_t* a_out);
+    std::int32_t Functionc78150(std::uint64_t a_key, std::uint32_t* a_out);  // compared: 0xc78150
 
     // Not reconstructed here; guess: returns the slot of a_key, or a number above hashMask when no slot holds it.
     std::int32_t Calleec77fa0(std::uint64_t a_key);

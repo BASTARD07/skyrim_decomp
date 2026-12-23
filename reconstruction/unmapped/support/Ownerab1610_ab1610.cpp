@@ -8,7 +8,7 @@
 #include "../../bshavok/hkFloatParseUtil_cc1ba0.h"
 #include "Ownerab1610_ab1610.h"
 
-// Puts the name of the entry into the text buffer; when the second argument is not zero the name is followed by that number in brackets.
+// Sets the text buffer to the name of the entry; when the second argument is not zero, prints the name and that number into it with the indexed format.
 void Ownerab1610::Functionab1610(std::int32_t a_entry, std::int32_t a_index, hkStringBuf* a_out)
 {
     if (a_index == 0)
