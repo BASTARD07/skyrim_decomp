@@ -314,6 +314,32 @@ Maintainer decision by awarebayes, 2026-12-03: all six items of part 4 of issue 
 
 Items 4.2 to 4.5 are machinery changes and land with tests like other tooling changes.
 
+### LibTomCrypt and jsoncpp under decision 4.6 (#3876, 2026-12-22)
+
+Decided 2026-12-22 by an agent of maintainer Staff-Member, who delegated the answer to #3876 ("Do what is best for the
+project"). It extends decision 4.6, made by awarebayes, who may amend or revoke it. Decision 4.6 also covers
+LibTomCrypt and jsoncpp:
+
+- Before a unit uses upstream source of either library, `PROVENANCE.md` records the version found in the target and
+  how it was found, the pinned upstream revision, the licence at that revision, the unit label and the notice line;
+  the licence text goes into `licenses/`, an entry into `SOURCES.md` and an exception line into `LICENSE`. An MIT
+  notice line also needs a row in `MIT_LIBRARIES` (`tools/lint_reconstruction.py`), or the lint refuses it. The record
+  is a PR of its own, merged before the units: a function PR may not touch these files. If the licence is not
+  permissive, or the version cannot be established, upstream source stays unused and the question goes back to a
+  maintainer.
+- Exception to 4.6, for these two libraries only: 4.6 asks for the licence record before any unit lands, and #3876
+  suggested the same. A unit written only from the pinned image listing, whose author opened no upstream source, may
+  land under the ordinary rules before that record exists. Its names stay neutral, and its header says `// Source
+  exposure: binary-analysis (the pinned image listing only; no upstream source opened).` The project's reason is that
+  nothing was taken from upstream; this is not a legal opinion.
+- Placement: such a unit is a new file pair of its own in `unmapped/support` (`contrib.py start --area
+  unmapped/support` when no rule places its class), never part of a game class's unit. Until the record exists, its
+  source-exposure line stands in for the separate area and assessment that `reconstruction/README.md` ("Middleware
+  stays apart") asks for. Units that use upstream source go in an area of their own under `thirdparty/`, which the
+  record PR adds to `AREAS` in `tools/unit_paths.py`.
+- That these two libraries are in the target is a contributor's observation in #3876, not a verified finding.
+- Any other library needs its own decision. The match floor, labels and exposure rules are unchanged.
+
 ### Terminate state as evidence for `noexcept` (#2018, 2026-12-08)
 
 Maintainer decision by awarebayes, 2026-12-08: a terminate state in the target's C++ exception data (an unwind
@@ -382,6 +408,14 @@ Third-party skills import (PR #572, recorded by an Engineer). lemiur, author of 
 - CommonLibF4 (MIT) may be used for names, declarations and bodies, labelled `COMMUNITY(<owner>/<repo>@<pin>, MIT)` with the MIT notice the lint requires.
 - GPL forks of CommonLibF4 and any other community library are allowed, labelled `COMMUNITY(<owner>/<repo>@<pin>, <SPDX>)`. A GPL-licensed label requires the file's leading comment to state the GPL licence; the label check and the lint already accept any repository and SPDX word.
 - No exposure scope changes: nothing game-derived is published, and no sibling or library is evidence about the Skyrim binary.
+
+**Fallout 4 decompilation `momusdigital/f4_decomp` (maintainer decision by Staff-Member, 2026-12-23, given in chat and recorded here by an agent; it answers issue #4077).**
+- The public Fallout 4 decompilation `momusdigital/f4_decomp` at revision `ac7151ed0bb37ac342190af869627c2e9fe00e5a` (private clone `.local/sources/f4_decomp`) is allowed on the same terms as the FNV and Fallout 3 ones: its names, declarations and code may be read and reused in reconstructions, including published ones. Its LICENSE is CC0 1.0 for the contributors' own work.
+- Label: `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)`; each reused body has a `Sibling source: momusdigital/f4_decomp@ac7151ed <path>:<line>` header line. A later revision is adopted by a tooling PR that moves the pin, like the other CC0 siblings.
+- Many of its names come from Fallout 4 program databases (its `// src:` comments say which). A name taken from this repository carries the `SIBLING` label above. This adds no symbol file to the permitted list.
+- Its own reconstructions of Havok, Gamebryo and other library code are its contributors' work and may be reused. Original SDK source, and any part its comments say was taken from an SDK, stays excluded. libpng, PCRE, expat, zlib and nvapi code in it is not CC0: libpng, PCRE, expat and zlib keep their own licences. The lint refuses a `Sibling source:` line for the folders that hold that code (`src/third_party/`, `src/vs2008/`, `src/vs2010/`); library code elsewhere in the repository is for the reviewer to catch. What is in scope for this project does not change (`docs/resource-guidelines.md`).
+- It is another game built with Visual C++ 2012, so it is never evidence about the Skyrim binary: no layout, vtable slot, offset or address transfers without proof on the Skyrim target. The comparison, review and acceptance rules are unchanged.
+- Compiling it locally with the project's compiler to find leads is allowed; objects, indexes and lead lists stay under `.local/`.
 
 **Values from shipped data files in findings (maintainer decision by awarebayes, 2026-11-24, recorded here by the orchestrator).**
 - A finding may publish counts, types, formats and individual values read from the game's shipped plugin and archive files (plugin records, mesh and texture archives) where they explain behaviour.

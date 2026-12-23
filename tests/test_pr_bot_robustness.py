@@ -261,6 +261,11 @@ class PrereviewUnitTests(unittest.TestCase):
             good = {'recipe_sha256': prereview.hashlib.sha256(b'{}').hexdigest()}
             self.assertIsNone(prereview.recipe_problem(root, '// none\n', good))
             self.assertIn('changed since the last compare', prereview.recipe_problem(root, '// none\n', {'recipe_sha256': 'x'}))
+            missing = prereview.recipe_problem(root, '// none\n', {
+                'recipe_sha256': 'x', 'recipe': 'reconstruction/recipes/other.json'})
+            self.assertIn('has no "// Recipe:" line', missing)
+            self.assertIn('add "// Recipe: reconstruction/recipes/other.json"', missing)
+            self.assertNotIn('changed since', missing)
             self.assertIn('does not exist', prereview.recipe_problem(
                 root, '// Recipe: reconstruction/recipes/nope.json\n', good))
 
@@ -295,6 +300,25 @@ class PrereviewCliTests(unittest.TestCase):
             self.assertIn('prereview: FAIL', out.stdout)
             self.assertEqual(before, sorted(p.relative_to(repo).as_posix() for p in repo.rglob('*')
                                             if '.git' not in p.parts))
+
+    def test_prereview_refuses_macros_in_a_pr_that_changes_only_a_recipe(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            recipe = repo / 'reconstruction/recipes/r.json'
+            recipe.parent.mkdir(parents=True)
+
+            def commit(flags):
+                recipe.write_text(json.dumps({'flags': flags}), newline='\n')
+                for args in (('add', '.'), ('commit', '-q', '-m', 'snapshot')):
+                    subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args], cwd=repo, check=True,
+                                   capture_output=True)
+            subprocess.run(['git', 'init', '-q'], cwd=repo, check=True, capture_output=True)
+            commit(['/c'])
+            commit(['/c', '/O2'])
+            self.assertEqual(prereview.check(repo, 'HEAD~1', 'HEAD'), [])
+            commit(['/c', '/DW=allocate'])
+            self.assertEqual(prereview.check(repo, 'HEAD~1', 'HEAD'), [
+                'reconstruction/recipes/r.json: recipe flags may not define or undefine macros (/D, /U, /u)'])
 
     def test_a_unit_header_may_name_its_class_through_a_header_only_the_base_holds(self):
         label = '// Source exposure: binary-analysis\n// Widget: GUESS(low)\n#pragma once\n'
@@ -502,6 +526,8 @@ class AttemptTests(WorkDir):
         self.assertIn(f'Same failure {pr_bot.HOST_BREAKER_THRESHOLD} times in a row', body)
         self.assertNotIn('Next try', body)
         self.assertIn('kind=host-failure', body)  # a peer bot does not adopt it, so its host may try the head
+        # The same text, with its kind, is what the author gets back after a push and a return to this head.
+        self.assertEqual(bot.saved_status(PR, pr_bot.State(self.work / 'state', 7, HEAD)), body)
         self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], now)  # the block holds it
         self.assertIsNone(bot.attempt(PR, now=now + 10 ** 6))
         self.assertEqual(bot.runs, pr_bot.HOST_BREAKER_THRESHOLD)

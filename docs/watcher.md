@@ -231,6 +231,7 @@ Full terms and limits are in [authorizations.md](authorizations.md); this is onl
 | Sibling-build symbol files (name evidence only) | `SYMBOLS(<source>)` | names and object-file facts in units; the files are never committed |
 | FNV decompilation (pinned revision) | `SIBLING(...)` | reconstructions, with `Sibling source:` line |
 | F3 decompilation (CC0) | `SIBLING(...)` | same rules as FNV |
+| Fallout 4 public decompilation (CC0) | `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)` | same rules as FNV; not its bundled libraries or parts it attributes to an SDK |
 | Fallout 4 private sibling, anonymous | `SIBLING(fo4-private@1b765c70, author-permission)` | game-code folders only; never name the upstream |
 
 No sibling is evidence about the Skyrim binary. Leaked or Bethesda debug symbols beyond the listed

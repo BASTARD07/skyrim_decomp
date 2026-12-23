@@ -88,9 +88,11 @@ different, `setup` says so.
   provider's terms; your agent asks you once. The project grants no rights in the game and uploads
   nothing.
 - Community headers (CommonLibSSE-NG, powerof3's CommonLibSSE, meh321's Address Library names) and
-  the FNV and Fallout 3 decompilations (`momusdigital/fnv_decomp@2b07cb3e`, `momusdigital/f3_decomp@f5bac1b5`, which `setup` clones) may be used, with
+  the FNV, Fallout 3 and Fallout 4 decompilations (`momusdigital/fnv_decomp@2b07cb3e`, `momusdigital/f3_decomp@f5bac1b5`,
+  `momusdigital/f4_decomp@ac7151ed`, which `setup` clones) may be used, with
   their labels: `SIBLING(...)` for what you take from them and a `Sibling source:` header line for a
-  reused body. Both are other, older 32-bit games (FNV, and Fallout 3 built with VC++ 2005 SP1): read
+  reused body. All are other games: FNV and Fallout 3 are older 32-bit builds, Fallout 4 is a 64-bit build with
+  VC++ 2012. Read
   them for shape and names, never as evidence about Skyrim's offsets or layouts. For engine-shared
   classes (Gamebryo/NetImmerse, TES forms, AI, scripting) read FO3 and FNV first for names, layouts,
   vtable order and body shape, whichever has the class.

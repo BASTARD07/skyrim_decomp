@@ -111,7 +111,7 @@ A function is accepted only when ALL of these hold:
    - code that cannot be what it claims, such as an unreachable branch or impossible type use
      that signals a wrong binding or a wrong class;
    - provenance: code from unlicensed projects other than the permitted sibling decompilations
-     `momusdigital/fnv_decomp@2b07cb3e`, `momusdigital/f3_decomp@f5bac1b5` (CC0-1.0) and game-only `fo4-private@1b765c70`, which the
+     `momusdigital/fnv_decomp@2b07cb3e`, `momusdigital/f3_decomp@f5bac1b5` (CC0-1.0), `momusdigital/f4_decomp@ac7151ed` (CC0-1.0) and game-only `fo4-private@1b765c70`, which the
      maintainer allowed (`docs/authorizations.md`, Notes); leaked or proprietary material; a
      source header that does not state provenance and source exposure, or whose origin or licence statement is false; and undeclared reuse of
      sibling code, meaning a unit that reuses a permitted sibling body or a substantial part of
@@ -671,7 +671,7 @@ codegen intrinsics; GPL (any case) named in the leading comment of a file with a
 spelling and licence word on any label for a known community repository, compared without case
 (`COMMUNITY_LICENCES`); every MIT licence notice in a comment complete (copyright line, then
 the permission and disclaimer text matching a stored hash, and the cited repository's whole
-LICENSE where its pinned clone is under `.local/sources/`); the name-origin label grammar in every unit file except eight legacy ones (`FREEFORM_LABEL_FILES`); the one-line `SPDX-License-Identifier: MIT (CommonLibSSE-NG ...)` notice, whose full text lives once in `licenses/CommonLibSSE-NG.txt`, or the exact line of a library in `MIT_LIBRARIES` (DirectXMath, DirectXTex), required by that library's `COMMUNITY` label, and, for units a PR adds or changes (`tools/header_check.py`, pr-check `scope`), the compact-header budget (no licence text, at most 6 header lines besides labels, sources and compared functions);
+LICENSE where its pinned clone is under `.local/sources/`); the name-origin label grammar in every unit file except eight legacy ones (`FREEFORM_LABEL_FILES`); the one-line `SPDX-License-Identifier: MIT (CommonLibSSE-NG ...)` notice, whose full text lives once in `licenses/CommonLibSSE-NG.txt`, or the exact line of a library in `MIT_LIBRARIES` (DirectXMath, DirectXTex, stb), required by that library's `COMMUNITY` label, and, for units a PR adds or changes (`tools/header_check.py`, pr-check `scope`), the compact-header budget (no licence text, at most 6 header lines besides labels, sources and compared functions);
 `SIBLING(...)` labels in every file and `Sibling source:` lines limited to an allowed sibling at
 its pin, the latter with no `..` path component; the header comment fields of
 `reconstruction/README.md`; the one-class-per-pair layout; and include style (quoted repository
