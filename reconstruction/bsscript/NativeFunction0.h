@@ -26,18 +26,13 @@ namespace BSScript
             stack->GetPageForFrame(&a_frame);
             Stub callback = stub;
             Base* base = UnpackObject<Base>(a_baseValue, a_vm);
-            bool success = true;
-            R value;
-            if (base) {
-                value = callback(&a_vm, a_stackID, base);
-            } else {
-                success = false;
+            if (!base) {
+                return false;
             }
-            if (success) {
-                Variable result = PackObject(value, a_vm);
-                a_resultValue = result;
-            }
-            return success;
+            R value = callback(&a_vm, a_stackID, base);
+            Variable result = PackObject(value, a_vm);
+            a_resultValue = result;
+            return true;
         }
 
         Stub stub;  // 50

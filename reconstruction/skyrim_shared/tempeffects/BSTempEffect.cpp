@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; sibling decompilation code; through MemoryManager.h, sibling symbol-file names).
-// Names from CommonLibSSE-NG b93280e (MIT).
+// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// pinned image, with names from CommonLibSSE-NG b93280e (MIT).
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tempeffects/bstempeffect.cpp:70
 // (Initialize: the single statement setting the initialized flag, which coincides with the FNV body).
 // BSTempEffect::Initialize: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence)
