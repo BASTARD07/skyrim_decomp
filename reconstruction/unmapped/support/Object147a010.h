@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing; the merged headers Owner1386b48.h and FreeFunction_13052c0.h, which state their own sources).
-// Code origin: adapted from the merged twin 0x130a390 (unmapped/support/Object130a390); tables, slots, members and size are from the pinned image listing.
+// Code origin: adapted from the merged twin 0x130a390 (unmapped/support/Object130a390); tables, slots, members and size are from the pinned image listing; the text was taken from Object1479b90 of the open pull request #4026 (same contributor, CC0-1.0), itself adapted from that twin.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: Object147a010::~Object147a010 from reconstruction/unmapped/support/Object130a390.cpp
+// Adapted bodies: Object147a010::~Object147a010 from reconstruction/unmapped/support/Object130a390.cpp; taken over through Object1479b90 of the open pull request #4026
 // Object147a010, LockedComposite147a010, lock, buffer, socketHandle, unk1A8, callback, unk1C8, closedFlag, flag1D1, flag1D2, event: GUESS(low) STANDIN
 // CompositeBase130a390, ChildBuffer130a390, Node130a390, Detach: GUESS(low) STANDIN; declared in the included header Object130a390.h
 // LockedDoubleBuffer1386b48, Lock13052c0: GUESS(low) STANDIN; declared in the included headers Owner1386b48.h and FreeFunction_13052c0.h

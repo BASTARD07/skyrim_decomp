@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing).
-// Code origin: adapted from the merged twin 0x130a390 (unmapped/support/Object130a390); tables, slots, members and size are from the pinned image listing.
+// Code origin: adapted from the merged twin 0x130a390 (unmapped/support/Object130a390); tables, slots, members and size are from the pinned image listing; the text was taken from Object13a4d60 of the open pull request #4026 (same contributor, CC0-1.0), itself adapted from that twin.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: Object13b66c0::~Object13b66c0 from reconstruction/unmapped/support/Object130a390.cpp
+// Adapted bodies: Object13b66c0::~Object13b66c0 from reconstruction/unmapped/support/Object130a390.cpp; taken over through Object13a4d60 of the open pull request #4026
 // Object13b66c0, unk148, unk158, unk168, progress, unk174: GUESS(low) STANDIN
 // BufferedComposite130a390, Node130a390, Detach: GUESS(low) STANDIN; declared in the included header Object130a390.h
 // bnet::UniquePtr: declared and labelled in the included headers; that the members are of this type is a guess

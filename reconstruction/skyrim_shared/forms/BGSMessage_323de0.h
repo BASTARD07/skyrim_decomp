@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling-build symbol names and sibling sources through the included shared headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: from the pinned image listing; the source is copied from the twin BGSMessage_323d00 of the open pull request #3859 (same contributor) and changed where the listing differs; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm and BaseFormComponent: from the declarations headers, labelled there; TESDescription: from TESDescription_1e1590.h, labelled there; Obj3246a0: from unmapped/support/Obj3246a0.h, labelled there, with the layout of a list node; BSFixedString: from bscore/BSFixedString.h, labelled there
 // BGSMessage, TESFullName: STANDIN EXE_RTTI; class names, bases and offsets as the image's type descriptors give them. The function has no name and no direct caller; the class is taken from its list of buttons at 0x50

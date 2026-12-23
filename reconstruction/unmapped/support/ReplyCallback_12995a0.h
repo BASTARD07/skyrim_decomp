@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: from the pinned image listing; the copy follows the merged 0x13a9530 (unmapped/support/Obj13a9530) and the move the merged 0x141cac0 (unmapped/support/Obj141cac0).
+// Code origin: from the pinned image listing; the text is copied from ReplyCallback_12a7e20 of the open pull request #4026 (same contributor, CC0-1.0) and extended for these classes; the copy follows the merged 0x13a9530 (unmapped/support/Obj13a9530) and the move the merged 0x141cac0 (unmapped/support/Obj141cac0).
 // SPDX-License-Identifier: CC0-1.0
 // bnet::ReplyCallback, bnet::ReplyCallbackBase: STANDIN EXE_RTTI; the image names them bnet::Callback and bnet::detail::CallbackImpl. The merged Callback.h has those names already, without the copy and the move that the compared functions make
 // bnet::Legal::DocumentResult, bnet::Legal::AcceptDocumentsStatus, bnet::Account::AuthenticationStatus, bnet::impl::FixedVector: STANDIN EXE_RTTI; the first two and the last are template arguments of the compared Clone, and the image has the third as an argument of another callback. Their members are guesses

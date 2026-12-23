@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling-build symbol names and sibling sources through the included shared headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: from the pinned image listing; the source is copied from the twin BGSMessage_323d00 of the open pull request #3859 (same contributor) and changed where the listing differs; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x323de0 BGSMessage::Function323de0
 // CI hash: 0x323de0 ?Function323de0@BGSMessage@@QEAAXXZ
-// Adapted bodies: none
+// Adapted bodies: the compared body, from BGSMessage_323d00.cpp of the open pull request #3859
 #include "BGSMessage_323de0.h"
 
 // Tells whether a list head holds neither an item nor a next node.

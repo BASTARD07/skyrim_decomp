@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: from the pinned image listing; the callback class is the one of ReplyCallback_12995a0.h, whose copy and move follow the merged Obj13a9530 and Obj141cac0.
+// Code origin: from the pinned image listing; the text is copied from InlineReplyText_145df90 of the open pull request #4026 (same contributor, CC0-1.0) and extended for these replies; the callback class is the one of ReplyCallback_12995a0.h, whose copy and move follow the merged Obj13a9530 and Obj141cac0.
 // SPDX-License-Identifier: CC0-1.0
 // TextReplyCallback, NumberReplyCallback, NamedReplyCallback, ShortTextReplyCallback: GUESS(low) STANDIN; the image has no type information for these callbacks. That they are of the same class as the ones in ReplyCallback_12995a0.h is a guess from their equal code
 // InlineReplyText, NumberReply138af90, NamedReply141c920: GUESS(low) STANDIN; what the replies carry
