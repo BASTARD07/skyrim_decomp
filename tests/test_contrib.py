@@ -806,6 +806,14 @@ class CompareTests(Base):
         self.assertEqual(data['run'], 2)
 
 
+    def test_a_model_without_a_give_up_record_is_refused(self):
+        rva = hex(sp.LAYOUT[sp.FUNCTION])
+        for command, needle in ((['release', rva], '--category'), (['note', '--rva', rva], '--draft-from')):
+            args = contrib.parser().parse_args([*command, '--model', 'other-model-1'])
+            with self.assertRaises(contrib.Stop) as stop:
+                contrib.COMMANDS[command[0]](self.ctx_, args)
+            self.assertIn(needle, stop.exception.message)
+
     def test_note_bundles_declarations_and_compare_scores_the_public_draft(self):
         rva = hex(sp.LAYOUT[sp.FUNCTION])
         snapshot = self.tmp / 'snapshot'
@@ -824,8 +832,11 @@ class CompareTests(Base):
             self.assertEqual(contrib.main(['note', '--rva', rva, '--draft-from', str(source),
                                           '--category', 'other', '--tried', 'changed a return value',
                                           '--still-differs', 'return value differs',
-                                          '--suspected-cause', 'a constant differs',
+                                          '--suspected-cause', 'a constant differs', '--model', 'other-model-1',
                                           '--best-distance', '1'], ctx=self.ctx_), contrib.OK)
+        self.assertTrue(any('recorded model: other-model-1 (from --model)' in line for line in self.ctx_.log))
+        record = next((self.repo / 'data/giveups').glob(f'*/{rva[2:]}.json')).read_text()
+        self.assertIn('other-model-1', record)
         shutil.rmtree(snapshot)
         shutil.rmtree(self.repo / 'reconstruction/forms')
         shutil.rmtree(self.private / 'tasks')

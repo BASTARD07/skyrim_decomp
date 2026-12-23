@@ -228,6 +228,18 @@ class LintTests(unittest.TestCase):
         self.assert_problem('the word define followed by', header=HEADER + '#define size_t "seg"\n',
                             source=SOURCE + '_declspec(* allocate(size_t)) int a;\n')
 
+    def test_recipes_may_not_define_macros(self):
+        path = self.root / 'reconstruction/recipes/r.json'
+        for flag in ('/Dsize_t="seg"', '-DW=allocate', '/D', '/Usize_t', '/u', '-u', ' /DW'):
+            with self.subTest(flag):
+                path.write_text(json.dumps({'flags': ['/c', flag]}))
+                self.assertTrue(any('may not define or undefine macros' in p for p in self.problems()))
+        path.write_text(json.dumps({'flags': ['/nologo', '/c', '/O2', '/utf-8', '/I', 'reconstruction', '/EHsc']}))
+        self.assertEqual(self.problems(), [])
+        for text, needle in (('{', 'not valid JSON'), ('[]', 'list of strings'), ('{"flags": [1]}', 'list of strings')):
+            path.write_text(text)
+            self.assertTrue(any(needle in p for p in self.problems()), text)
+
     def test_ordinary_defines_and_declspecs_stay_accepted(self):
         for text in ('#define WIDGET_COUNT 4\n', '#define MY_size_t 4\n', '#pragma once\nstd::size_t n;\n',
                      '// item #3 holds a const std::size_t\n#include <map>\n', '#define WIDGET_COUNT 4  // four\n',

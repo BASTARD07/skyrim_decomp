@@ -2825,6 +2825,8 @@ def cmd_release(ctx, args):
     rva = parse_rva(args.rva)
     if getattr(args, 'draft_from', None) and not args.category:
         raise Stop(USAGE, '--draft-from needs --category and the give-up details')
+    if getattr(args, 'model', None) and not args.category:
+        raise Stop(USAGE, '--model names the model of a give-up record; add --category and the give-up details')
     filed = file_giveup(ctx, rva, args) if args.category else None
     gh = ctx.github()
     reason = args.reason or 'giving the function back'
@@ -2934,7 +2936,11 @@ def file_giveup(ctx, rva, args):
                 receipts += aligned_receipts(measured)
                 model = last.get('model')
     config = load_config(ctx)
-    model = model or config.get('model') or config.get('drafted_by') or 'unknown'
+    given_model = getattr(args, 'model', None)
+    origin = '--model' if given_model else 'the last compare' if model else 'your stored setting'
+    model = given_model or model or config.get('model') or config.get('drafted_by')
+    if not model:
+        model, origin = 'unknown', 'nothing: no model is stored'
     rec = dict(category=args.category, tried=args.tried or [], still_differs=args.still_differs or '',
                suspected_cause=args.suspected_cause or '', model=giveup_model(model), harness=harness_label(ctx.cli),
                lane='contributor', best_code=dict(kind='note', ref=args.note) if args.note else dict(kind='none'))
@@ -2954,6 +2960,10 @@ def file_giveup(ctx, rva, args):
     except (ValueError, OSError) as exc:
         raise Stop(USAGE, f'give-up record not written: {exc}') from None
     ctx.say(('give-up record written: ' if added else 'give-up record already there: ') + path.relative_to(ctx.repo).as_posix())
+    if added:
+        # Ten records once carried the stored default instead of the model that drafted (#4005).
+        ctx.say(f'recorded model: {rec["model"]} (from {origin})'
+                + ('' if given_model else '; if another model drafted this, remove the new record and rerun with --model <id>'))
     return path.relative_to(ctx.repo).as_posix()
 
 
@@ -4096,6 +4106,8 @@ def cmd_note(ctx, args):
             raise Stop(USAGE, '--draft-from needs --rva, --category and the give-up details')
         record = file_giveup(ctx, parse_rva(args.rva), args)
         return OK, {'giveup': record}, f'{ctx.cli} submit --notes-only --dry-run'
+    if getattr(args, 'model', None):
+        raise Stop(USAGE, '--model names the model of a give-up record; without --draft-from no record is written')
     tdir, task = load_task(ctx, args.task, pick_current=True)
     results = last_results(tdir)
     if args.rva:
