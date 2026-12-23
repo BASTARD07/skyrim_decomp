@@ -6,17 +6,18 @@
 
 #include "PairArray_58eb10.h"
 
-// The counts of a shared object. The callee is the release behind std::shared_ptr: it tests for the
-// table of a std::_Ref_count_obj. With the library type itself the release is inlined, which doesn't match.
+// guess: the counts behind a std::shared_ptr. The release is declared here and not reconstructed.
 struct CountBlock10bd30
 {
-    // noexcept: the library's release only calls _Destroy and _Delete_this, which are declared noexcept.
+    // noexcept: std::shared_ptr's release in <memory> only calls _Destroy and _Delete_this, which are noexcept, so it cannot throw.
+    // The target's exception data for 0x173b9d0 agrees: it opens no entry at this call, only at the later one that frees the array.
     void Release() noexcept;  // callee at 0x10bd30
 };
 
 // An object with the counts that keep it alive.
 struct CountedElement
 {
+    // Gives back this element's share of the object.
     ~CountedElement()
     {
         if (count) {

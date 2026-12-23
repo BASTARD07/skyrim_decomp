@@ -1,6 +1,9 @@
 // Source exposure: mixed (the pinned image listing; community and sibling declarations through NiPointer.h).
 // Code origin: original; the array type comes from PairArray_58eb10.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiRefObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from NiPointer.h
+// NiPointer::~NiPointer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); from NiPointer.h
+// NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); from NiPointer.h
 // ObjectArray, KeyedObject, KeyedObjectArray, ObjectRecord, ObjectRecordArray, object, unk00: GUESS(low); only the position of the pointer is known
 #pragma once
 

@@ -2,6 +2,9 @@
 // Code origin: original; one static object for each function
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
+// NiRefObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from NiPointer.h
+// NiPointer::~NiPointer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); from NiPointer.h
+// NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); from NiPointer.h
 // g_array31df138, g_array31e76b8, g_array31f4e10, g_array3242668, g_array3250810, g_array33d3e80, g_array3435c50: GUESS(low); named after the address; the owner of each is unknown
 // 0x1748b10 g_array31df138 (teardown)
 // CI hash: 0x1748b10 ??__Fg_array31df138@@YAXXZ
