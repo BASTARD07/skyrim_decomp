@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: from the pinned image listing; the walk follows the merged linear-velocity twin at 0x404d20; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x404ea0 NiAVObject::SetAngularVelocityRecursive
-// Adapted bodies: none known; hkVector4::operator+ has the same form as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp:12 (MIT), which was not opened
+// Adapted bodies: NiAVObject::SetAngularVelocityRecursive, after gamebryo/nimain/NiAVObject_404d20.cpp. hkVector4::operator+ has the same form as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp:12 (MIT), which was not opened
 #include "NiAVObject_404ea0.h"
 
 // Gives every rigid body in a subtree an angular velocity, or adds to the one it has unless replacing.

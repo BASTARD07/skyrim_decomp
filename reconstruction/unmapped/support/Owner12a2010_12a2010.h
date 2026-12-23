@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; names from the included merged headers, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Owner12a2010, Owner12a2010::~Owner12a2010, Owner12a2010::unk00, Owner12a2010::primary, Owner12a2010::unk20, Owner12a2010::secondary, Owner12a2010::unk80: GUESS(low) STANDIN; the class is not identified. The merged Owner12a1fb0_12a1fb0.h declares this destructor on Base12a1fb0, which has no members
+// Owner12a2010, Owner12a2010::~Owner12a2010, Owner12a2010::unk00, Owner12a2010::primary, Owner12a2010::unk20, Owner12a2010::secondary, Owner12a2010::unk80: GUESS(low) STANDIN; the class is not identified. The merged Owner12a1fb0_12a1fb0.h declares this destructor on Base12a1fb0, whose members are one block of unknown words
 // BufferSlot14619c0, gHeapContext12dc260, gHeapFree12dc260: from the included headers, labelled there
 #pragma once
 

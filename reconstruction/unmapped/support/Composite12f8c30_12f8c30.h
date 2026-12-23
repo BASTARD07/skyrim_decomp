@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; names from the included merged headers, labelled there).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: from the pinned image listing; the empty constructor of Composite1460280 is repeated from its merged unit.
 // SPDX-License-Identifier: CC0-1.0
 // Composite12f8c30, Composite12f8c30::Composite12f8c30: GUESS(low) STANDIN; a partial view, only the constructor and the tables it sets are known
 // Composite1460280, Composite1460280::Composite1460280, CompositeMid1460280, CompositeBase1460280, MemberE01460280, MemberE81460280, ElemE81460280: from the included header, labelled there

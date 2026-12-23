@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: from the pinned image listing; the lookup follows the merged Obj43aea0.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // 0x43af20 Obj43af20::FindNameIndex
-// Adapted bodies: none.
+// Adapted bodies: FindNameIndex, after unmapped/support/Obj43aea0.cpp
 #include "Obj43af20_43af20.h"
 
 // Looks a_name up in the one-entry name table, but with the comparison inverted: returns 0 when the name differs from

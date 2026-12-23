@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling-build symbol names through the included shared header; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: from the pinned image listing; the TESFaction constructor follows the merged TESFaction_3b3890.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The two forms, their bases and the generic body of slot 1 that these two form factories use.
 // ConcreteFormFactory: from ConcreteFormFactory.h, labelled there; MemoryManager and BSFixedString: from their bscore headers, labelled there
@@ -395,6 +395,7 @@ public:
         crimeData.crimevalues.attackOnSight = true;
         std::memset(&vendorData, 0, sizeof(vendorData));
         crimeGoldMap = nullptr;
+        // Set again with the other times, although its own constructor did so already.
         resistArrestTimeStamp.timeStamp = -FLT_MAX;
         pcEnemyFlagTimeStamp = FLT_MAX;
         vendorData.lastDayReset = 0xFFFFFFFF;

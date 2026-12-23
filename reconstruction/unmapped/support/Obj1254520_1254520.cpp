@@ -1,11 +1,11 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: from the pinned image listing; the four functions follow the merged Obj1257860.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1254520 Obj1254520::Function1254520
 // 0x1254ab0 Obj1254520::Function1254ab0
 // 0x1254ce0 Obj1254520::Function1254ce0
 // 0x1256730 Obj1254520::Function1256730
-// Adapted bodies: none.
+// Adapted bodies: the four functions, after Obj1257860::Add of unmapped/support/Obj1257860.cpp
 #include "Obj1254520_1254520.h"
 
 // Hands copies of the key and callback to the object at 0xE0 when both flags are set and that object exists. Returns

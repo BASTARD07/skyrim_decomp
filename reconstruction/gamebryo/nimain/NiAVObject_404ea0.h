@@ -1,12 +1,12 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: from the pinned image listing; the walk follows the merged linear-velocity twin at 0x404d20; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiAVObject, NiNode, bhkCollisionObject, bhkRigidBody, hkpRigidBody: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the run-time type data of the image has these class names
 // NiAVObject::SetAngularVelocityRecursive, bhkCollisionObject::GetRigidBody, bhkRigidBody::SetAngularVelocity: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPointer, NiTArray, NiPoint3, hkVector4, hkpMotion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AsNode, GetCollisionObject, x, y, z, _ptr, children, _data, _capacity, _freeIdx, referencedObject, motion, angularVelocity, operator+: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetAngularVelocity, zeroVector19ba670, xyzw, arrayVtable, Slot01, Slot02, unk00, unk08, unk10, unk14, a_top, a_velocity, a_replace, collision, rigidBody, angular, node, a_source, a_value, a_other, body: GUESS(low)
-// Adapted bodies: none known; hkVector4::operator+ has the same form as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp:12 (MIT), which was not opened
+// Adapted bodies: NiAVObject::SetAngularVelocityRecursive, after gamebryo/nimain/NiAVObject_404d20.cpp. hkVector4::operator+ has the same form as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp:12 (MIT), which was not opened
 #pragma once
 
 #include <cstddef>

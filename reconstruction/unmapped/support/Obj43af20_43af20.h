@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: from the pinned image listing; the lookup follows the merged Obj43aea0.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Obj43af20, g_names43af20, FindNameIndex, a_name, i, result: GUESS(low) STANDIN; the table at 0x20b0828 has one entry
 #pragma once

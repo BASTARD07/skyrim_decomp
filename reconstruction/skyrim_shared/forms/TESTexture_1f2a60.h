@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; community declarations; sibling-build symbol names; permitted sibling game code; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the image's run-time type information; community declarations; sibling-build symbol names; permitted sibling game code; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BaseFormComponent, BSFixedString, AutoMemContext: from the included merged headers, labelled there

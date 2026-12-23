@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and sibling source f3_decomp, through the included merged header; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: from the pinned image listing; the cast and the visitor follow the merged NiAVObject_766a90.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 
 // NiAVObject, NiNode, NiCollisionObject, NiRTTI, IsKindOf, BSVisitControl, TraverseScenegraphObjects: from NiAVObject_766a90.h, labelled there

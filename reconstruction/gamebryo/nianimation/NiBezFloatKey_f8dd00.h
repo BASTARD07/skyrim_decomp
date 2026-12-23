@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling source f3_decomp and fnv_decomp, through a matched unit; sibling-build symbol names; community declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: from the pinned image listing; SaveBinary and SaveToStream follow the merged key units NiTCBFloatKey_f94180 and NiBezRotKey_f8f900; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 
 // NiStream, NiBinaryStream, NiFloatKey, SaveBinary, WriteValue: from NiTCBFloatKey_f94180.h, labelled there

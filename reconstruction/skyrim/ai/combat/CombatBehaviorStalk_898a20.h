@@ -1,5 +1,5 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorSavedData.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; community declarations).
-// Code origin: original; the body is written from the pinned image listing, the save buffer, the timer and the object pointer are the ones CombatBehaviorSavedData.h declares
+// Code origin: from the pinned image listing; the body has the form of the inline LoadGame functions in the merged CombatBehaviorSavedData.h, the save buffer, the timer and the object pointer are the ones CombatBehaviorSavedData.h declares
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBehaviorStalk_898a20: STANDIN GUESS(low); presumably CombatBehaviorStalk, whose node reader at 0x89e0f0 holds the same body inlined. CombatBehaviorSavedData.h defines that body inside its class, so the separate copy at 0x898a20 needs a class of its own
 // LoadGame, object00, timer08, object10: GUESS(low); the names CombatBehaviorSavedData.h gives the same members

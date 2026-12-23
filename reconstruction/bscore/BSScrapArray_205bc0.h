@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: from the pinned image listing; the release of a reference has the form of the merged Owner792570_792570.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The scratch array of shared objects whose destructor this unit compares.
 // BSScrapArray: from bscore/BSScrapArray_9c5200.h, labelled there

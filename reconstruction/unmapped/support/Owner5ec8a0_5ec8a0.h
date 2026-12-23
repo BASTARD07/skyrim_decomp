@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: from the pinned image listing; the lookup follows the merged ProcessLists_7828c0.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Owner5ec8a0, Owner5ec8a0::Function5ec8a0, Item5ec8a0, ListNode5ec8a0, ListNode5ec8a0::Empty, unk00, item, next, first, a_index, current, node: GUESS(low) STANDIN; the owner is unknown, its second member has the shape of the engine's simple list
 #pragma once

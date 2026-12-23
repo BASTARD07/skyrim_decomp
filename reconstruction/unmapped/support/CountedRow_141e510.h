@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: from the pinned image listing; DestroyItems follows the merged ItemRow_137e1f0.h.
 // SPDX-License-Identifier: CC0-1.0
 // HookedBuffer: declared and labelled in the included merged ItemRow_137e1f0.h
 // CountedRow_141e510, CountedRow_141e510::DestroyItems, Item141e510, unk00, unk28, buffer, count, items, i: GUESS(low) STANDIN; only the size of an item and the place of its buffer are known

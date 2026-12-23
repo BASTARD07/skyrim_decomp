@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; names from included merged headers, labelled there).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: from the pinned image listing; the release of the buffer follows Array1264e70 of the merged Element1264e70.h.
 // SPDX-License-Identifier: CC0-1.0
 // Array1264e70: from unmapped/support/Element1264e70.h, labelled there; g_allocator3356368: from unmapped/support/Allocator3356368.h, labelled there
 // Owner12ac9b0, Owner12ac9b0::buffer, Owner12ac9b0::unk018, Owner12ac9b0::optional, Owner12ac9b0::unk140, Owner12ac9b0::text: GUESS(low) STANDIN; the class is not identified, only the members its destructor uses are declared

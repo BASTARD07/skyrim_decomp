@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: from the pinned image listing; the four functions follow the merged Obj1257860.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Obj1254520, Function1254520, Function1254ab0, Function1254ce0, Function1256730, enabled, ready, list, unk00, unk08, unk0B, unkD0, unkE0: GUESS(low) STANDIN; the owner is unknown
 // List1254520, Function12bfa00, Function12bfe40, List12c5ac0, Function12c5ac0, a_key, a_callback, a_option, id: GUESS(low) STANDIN; the two objects that take the callbacks, named after their functions
