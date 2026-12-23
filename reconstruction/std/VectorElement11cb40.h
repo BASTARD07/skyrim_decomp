@@ -5,6 +5,7 @@
 // unk00, unk20, unk40, unk60, unk80, unk90, unk98, unkA8, unkC0, unkD4, unkF0, unk110, unk128, unk140, unk158: GUESS(low); typed by how those three functions copy and destroy them
 // BSStringT, DynamicMemoryManagementPol: from bscore/BSStringT_10d660.h, labelled there
 // BSTArray: from bscore/BSTArray.h, labelled there
+// std::string, std::vector: the standard library's own names
 #pragma once
 
 #include <cstdint>
@@ -18,6 +19,7 @@
 struct VectorElement11cb40
 {
     VectorElement11cb40();
+    // The copy constructor, the assignment and the destructor are not reconstructed here.
     VectorElement11cb40(const VectorElement11cb40&);
     ~VectorElement11cb40();
     VectorElement11cb40& operator=(const VectorElement11cb40&);

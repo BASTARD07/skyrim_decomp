@@ -4,6 +4,7 @@
 // 0x1319600 Owner1319600::Function1319600
 // CI hash: 0x1319600 ?Function1319600@Owner1319600@@SAPEAVOwner1319590@@AEBI0AEBUArgument13a4ac0@@AEA_N$$QEAPEAX$$QEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@@Z
 // Adapted bodies: none.
+// std::move: the standard library's own name
 #include "Owner1319600_1319600.h"
 
 #include <utility>

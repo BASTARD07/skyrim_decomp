@@ -4,6 +4,7 @@
 // 0x142a40 Owner142a40::Function142a40
 // CI hash: 0x142a40 ?Function142a40@Owner142a40@@SAXAEAUVectorElement11cb40@@0@Z
 // Adapted bodies: Function142a40, from Function1429b0 in unmapped/support/Owner1429b0_1429b0.cpp
+// std::swap: the standard library's own name
 #include "Owner142a40_142a40.h"
 
 #include <utility>

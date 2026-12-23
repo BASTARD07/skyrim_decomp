@@ -3,7 +3,6 @@
 // Code origin: twin of 0x1429b0 (unmapped/support/Owner1429b0_1429b0): source copied, names replaced by placeholders.
 // Owner142a40, Function142a40: GUESS(low) STANDIN; the function's own class and name are not known
 // a_first, a_second: GUESS(low)
-// std::swap: OBSERVED; from the standard header <utility>
 // VectorElement11cb40: from std/VectorElement11cb40.h, labelled there
 #pragma once
 
