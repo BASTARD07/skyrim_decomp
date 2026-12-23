@@ -6,7 +6,8 @@
 // Adapted bodies: BitsPerPixel from microsoft/DirectXTex@95231b6e DirectXTex/DirectXTexUtil.cpp (MIT).
 #include "FreeFunction_101f150.h"
 
-// Return the storage size of one pixel of the format in bits, or zero for an unknown format.
+// Return the bits per pixel of a format, or zero for a format that is not listed here.
+// For the two packed formats R8G8_B8G8 and G8R8_G8B8 the number is the size of a pair of pixels.
 std::size_t BitsPerPixel(DxgiFormat a_format)
 {
     switch (a_format) {

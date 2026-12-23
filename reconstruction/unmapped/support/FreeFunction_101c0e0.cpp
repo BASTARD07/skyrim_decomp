@@ -6,7 +6,7 @@
 // Adapted bodies: ConvertHalfToFloatStream, ConvertHalfToFloat from microsoft/DirectXMath@d9639569 Inc/DirectXPackedVector.inl (MIT).
 #include "FreeFunction_101c0e0.h"
 
-// Widen one 16-bit float to the bit pattern of a 32-bit float.
+// Widen one 16-bit float to a 32-bit float.
 inline float ConvertHalfToFloat(std::uint16_t a_value)
 {
     std::uint32_t mantissa = a_value & 0x03FFu;

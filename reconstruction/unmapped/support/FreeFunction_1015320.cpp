@@ -26,6 +26,7 @@ std::uint16_t ConvertFloatToHalf(float a_value)
     } else {
         if (bits < 0x38800000u) {
             // Too small for a normalized 16-bit float: make it a denormalized one.
+            // BUG: The shift has no upper limit. From 32 on it is undefined, so tiny inputs can give a wrong result.
             const std::uint32_t shift = 113u - (bits >> 23);
             bits = (0x800000u | (bits & 0x7FFFFFu)) >> shift;
         } else {
