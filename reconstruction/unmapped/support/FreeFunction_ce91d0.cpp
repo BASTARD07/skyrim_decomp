@@ -7,6 +7,7 @@
 #include "FreeFunction_ce91d0.h"
 
 // Gives the start of the memory that the page record manages.
+// offsetof: the record is a member of the page, and the language has no conversion from a member to the object around it.
 char* Functionce91d0(BSSmallBlockAllocatorUtil::BlockPage* a_page)
 {
     return reinterpret_cast<char*>(a_page) - offsetof(WholePage_ce91d0, record);

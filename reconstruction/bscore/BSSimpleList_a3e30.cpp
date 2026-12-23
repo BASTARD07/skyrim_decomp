@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling game-code declarations through the included BSSimpleList_17b860.h; the pinned image listing).
+// Source exposure: mixed (sibling game-code declarations through the included BSSimpleList_17b860.h; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xa3e30 g_references3244288 (startup)

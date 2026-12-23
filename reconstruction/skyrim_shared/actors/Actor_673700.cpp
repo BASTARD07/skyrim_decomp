@@ -6,7 +6,7 @@
 // Adapted bodies: the compared body, from its twin 0xd17930 (unmapped/wrappers/FreeFunction_d17930)
 #include "Actor_673700.h"
 
-// Asks the base form of the actor through the seventh virtual function of its base data.
+// Asks the base form of the actor through the eighth virtual function (slot 07) of its base data.
 bool Actor::Function673700()
 {
     return static_cast<TESActorBase*>(objectReference)->Unk_07();

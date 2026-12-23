@@ -6,6 +6,6 @@
 // Adapted bodies: none.
 #include "LanguageText_17b7d90.h"
 
-// 0x1260db0 takes the entry of the current language, or the first one. The start-up code also fills
+// The function at 0x1260db0 takes the entry of the current language, or the first one. The start-up code also fills
 // the entries, which is not written here.
 LanguageText_17b7d90 g_languageTexts20d4e40[6];

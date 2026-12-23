@@ -6,5 +6,5 @@
 // Adapted bodies: none.
 #include "ImageSpaceBaseData_1003b0.h"
 
-// 0x14ed620 clears it and sets its sunlight scale; 0x2a6af0 makes it the current one.
+// The function at 0x14ed620 clears it and sets its sunlight scale; the one at 0x2a6af0 makes it the current one.
 ImageSpaceBaseData g_imageSpaceData33d40b0;

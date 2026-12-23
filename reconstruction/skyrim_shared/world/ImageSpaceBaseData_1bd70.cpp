@@ -6,5 +6,5 @@
 // Adapted bodies: none.
 #include "ImageSpaceBaseData_1bd70.h"
 
-// 0x411ec0 blends two image spaces into it and makes it the current one; 0x415660 fills it from a form.
+// The function at 0x411ec0 blends two image spaces into it and makes it the current one; the one at 0x415660 fills it from a form.
 ImageSpaceBaseData g_imageSpaceData31df470;
