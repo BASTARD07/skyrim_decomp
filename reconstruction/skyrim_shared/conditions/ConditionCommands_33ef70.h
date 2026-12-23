@@ -4,7 +4,7 @@
 // ConditionCommands_33ef70, ConditionSubject_33ef70, PlayerValue_33ef70, PlayerCommand, StateCommand, LevelCommand, RankCommand, ConsoleCommand, AsActor_33ef70, kActorType_33ef70, First, Second, State, GetIsDualCasting, IsInState, GetLevel, GetRank, GetRankIndex, Test: GUESS(low); console commands that write one value each
 // unk00, unk08, unk10, formType, unk1B, baseObject, kValueText, kStateText, kLevelText, kRankText, kResultText, a_ref, a_actor, a_baseObject, a_rank, a_param1, a_param2, a_result, a_thisRef, a_player, g_player3230778, g_table209a548: GUESS(low)
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70, TESObjectREFR: from the included header, labelled there
-// g_yes1839840, g_no1839848: STANDIN; text referents, their text is not recovered
+// g_yes1839840, g_no1839848: GUESS(low) STANDIN; text referents, their text is not recovered
 // Use: GUESS(low); the image holds each of these commands twice, and the number tells the copies apart
 #pragma once
 
