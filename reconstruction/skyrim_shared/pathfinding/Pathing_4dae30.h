@@ -1,11 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Pathing: EXE_RTTI
-// Pathing::Function4dae30, Pathing::Function4db240, a_ref, a_result: GUESS(low)
-// TESObjectREFR, TESObjectREFR::parentCell, TESObjectCELL, NiPoint3, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Pathing: STANDIN EXE_RTTI
+// Pathing::Function4dae30, Pathing::Function4db240, a_ref, a_result, a_info, kPathingMemContext: GUESS(low)
+// TESObjectREFR, TESObjectREFR::parentCell, TESObjectCELL, TESWorldSpace, NiPoint3, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESWorldSpace, GetKeyForWorldCoord: SYMBOLS(tesv-2013-map)
+// GetKeyForWorldCoord: SYMBOLS(tesv-2013-map)
 // TESObjectREFR::position, unk20: GUESS(low)
 #pragma once
 

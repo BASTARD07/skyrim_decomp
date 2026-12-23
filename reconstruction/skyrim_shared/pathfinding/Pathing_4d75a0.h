@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing, shape and pointer release as in solved Pathing_4d7280; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Pathing: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// GetPathingCell: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Pathing: STANDIN EXE_RTTI
+// GetPathingCell, a_location, a_cell, a_worldSpace, a_cellOut: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSNavmeshInfo, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTSmartPointer, _ptr, BSPathingCell::unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer::_ptr, BSPathingCell::unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function4d75a0, refCount, BSPathingLocation::unk0C, unk2C: GUESS(low)
 #pragma once
 
@@ -36,8 +37,10 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    // Starts out empty.
     BSTSmartPointer() : _ptr(nullptr) {}
 
+    // Gives its reference back.
     ~BSTSmartPointer()
     {
         T* const held = _ptr;

@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Pathing: EXE_RTTI
-// Pathing::Function4daf00, Pathing::Function4db240, a_gameCell, a_result, unk20, unk44: GUESS(low)
-// TESWorldSpace, TESObjectCELL, TESObjectCELL::GetCoordinates, TESObjectCELL::IsInteriorCell, cellFlags, cellGameFlags, worldSpace, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Pathing: STANDIN EXE_RTTI
+// Pathing::Function4daf00, Pathing::Function4db240, a_gameCell, a_result, a_info, a_x, a_y, unk20, unk44, kPathingMemContext: GUESS(low)
+// TESWorldSpace, TESObjectCELL, TESObjectCELL::GetCoordinates, TESObjectCELL::IsInteriorCell, kIsInteriorCell, cellFlags, cellGameFlags, worldSpace, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -19,9 +19,12 @@ class TESWorldSpace : public TESForm
 class TESObjectCELL : public TESForm
 {
 public:
+    static constexpr std::uint16_t kIsInteriorCell = 1 << 0;
+
     void GetCoordinates(std::int32_t& a_x, std::int32_t& a_y);
 
-    bool IsInteriorCell() const { return (cellFlags & 1) != 0; }
+    // Tells whether the cell is an interior.
+    bool IsInteriorCell() const { return (cellFlags & kIsInteriorCell) != 0; }
 
     std::uint8_t   unk20[0x20];    // 20
     std::uint16_t  cellFlags;      // 40

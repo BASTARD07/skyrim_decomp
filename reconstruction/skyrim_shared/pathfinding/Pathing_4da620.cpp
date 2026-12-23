@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -11,8 +11,8 @@
 bool Pathing::IsCloseTo(const NiPoint3& a_loc1, const BSTSmartPointer<PathingCell>& a_cell1, const NiPoint3& a_loc2,
     const BSTSmartPointer<PathingCell>& a_cell2, float a_tolerance)
 {
-    const PathingCell* firstCell = a_cell1.ptr;
-    const PathingCell* secondCell = a_cell2.ptr;
+    const PathingCell* firstCell = a_cell1._ptr;
+    const PathingCell* secondCell = a_cell2._ptr;
     bool isNear;
     if (!firstCell || !secondCell) {
         isNear = false;

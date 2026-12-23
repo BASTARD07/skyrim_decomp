@@ -1,15 +1,21 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4daf00 Pathing::Function4daf00
-// Adapted bodies: none
+// Adapted bodies: none; IsInteriorCell in the header makes the same flag test as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TESObjectCELL.cpp:140
 #include "Pathing_4daf00.h"
+
+namespace
+{
+    // guess: the allocation context used for pathing
+    constexpr std::uint32_t kPathingMemContext = 0x4B;
+}
 
 // Gets the pathing cell for a game cell: by world space and packed coordinates outdoors, by the cell's form id indoors.
 bool Pathing::Function4daf00(TESObjectCELL* a_gameCell, BSTSmartPointer<BSPathingCell>& a_result)
 {
-    AutoMemContext context(0x4B);
+    AutoMemContext context(kPathingMemContext);
     bool found = false;
     if (a_gameCell) {
         const TESWorldSpace* world = a_gameCell->IsInteriorCell() ? nullptr : a_gameCell->worldSpace;

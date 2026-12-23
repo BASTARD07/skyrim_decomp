@@ -1,11 +1,12 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Pathing: EXE_RTTI
-// Pathing::Function4db5d0, a_formID, a_spaceOut, LookupFormByID, Unk_00, Unk_01, Unk_02, refCount, unk0C, space, spaceType: GUESS(low)
+// Pathing: STANDIN EXE_RTTI
+// Pathing::Function4db5d0, a_formID, a_spaceOut, a_size, a_worldSpace, a_cell, LookupFormByID, Unk_00, Unk_01, Unk_02, refCount, unk0C, space, spaceType: GUESS(low)
 // PathingSpace, PathingSpace::PathingSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace, TESObjectCELL, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSmartPointer::ptr, BSTSmartPointer::operator=: GUESS(low); the assignment has the same form as NiPointer::operator= in bscore/BSPointerHandleManagerInterface.h
+// BSTSmartPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer::operator=: GUESS(low); the assignment has the same form as NiPointer::operator= in bscore/BSPointerHandleManagerInterface.h
 #pragma once
 
 #include <cstddef>
@@ -23,12 +24,14 @@ class TESObjectCELL : public TESForm
 {
 };
 
-TESForm* LookupFormByID(std::uint32_t a_formID);  // compared callee: 0x1e5860
+TESForm* LookupFormByID(std::uint32_t a_formID);  // external: 0x1e5860
 
-// PathingSpace_4e3890.h puts the destructor in the first virtual slot; the release here calls the fourth.
+// Observed: the release in this unit deletes through the fourth virtual slot, so the destructor is declared there;
+// PathingSpace_4e3890.h declares it in the first. Which layout is right is not settled.
 class PathingSpace
 {
 public:
+    // Allocates from the game heap.
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
@@ -55,15 +58,14 @@ public:
     // Takes a reference on the new object before giving the old one back; the last holder deletes.
     BSTSmartPointer& operator=(T* a_rhs)
     {
-        T* const old = ptr;
+        T* const old = _ptr;
         if (a_rhs != old) {
-            // atomic: the count is shared between threads
             if (a_rhs) {
-                // the count is shared between threads, so it rises atomically
+                // atomic: the count is shared between threads
                 _InterlockedIncrement(&a_rhs->refCount);
             }
-            ptr = a_rhs;
-            // the count is shared between threads, so it drops atomically
+            _ptr = a_rhs;
+            // the last holder deletes the object
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
                 delete old;
             }
@@ -71,7 +73,7 @@ public:
         return *this;
     }
 
-    T* ptr;  // 00
+    T* _ptr;  // 00
 };
 
 class Pathing

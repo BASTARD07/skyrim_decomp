@@ -1,9 +1,11 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// Pathing, NavMeshSearchFitSphere: EXE_RTTI
+// SPDX-License-Identifier: CC0-1.0
+// Pathing: STANDIN EXE_RTTI
+// NavMeshSearchFitSphere, AStarSearch, BSFastNavmeshTriLocation: EXE_RTTI
 // NavMeshSearchFitSphere::~NavMeshSearchFitSphere: CRASHLOGGER_PDB(59818@2026.10.24)
-// Pathing::Function4db8d0, NavMeshSearchFitSphere::Function4eaa20, a_arg1..a_arg8: GUESS(low)
-// NavmeshHoldArray4ebed0, unk00, unk08, unk10, unk168, heldMeshes, unk190, unk198: GUESS(low)
+// Pathing::Function4db8d0, NavMeshSearchFitSphere::Function4eaa20, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_arg7: GUESS(low)
+// NavmeshHoldArray4ebed0, Location, Context, Mode, unk00, unk08, unk10, unk168, heldMeshes, unk190, unk198: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -21,7 +23,6 @@ public:
     std::uint64_t unk10;
 };
 
-// AStarSearch: EXE_RTTI
 template <class Location, class Context, int Mode>
 class AStarSearch
 {
