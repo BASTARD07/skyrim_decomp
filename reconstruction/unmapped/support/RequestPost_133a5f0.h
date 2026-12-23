@@ -29,7 +29,7 @@ struct HeldObject_133a5f0
 class PostedRequest_133a5f0
 {
 public:
-    PostedRequest_133a5f0(PostedRequest_133a5f0&& a_other);
+    PostedRequest_133a5f0(PostedRequest_133a5f0&& a_other) noexcept;
 
     void*              context;  // 000
     HeldObject_133a5f0 held;     // 008
