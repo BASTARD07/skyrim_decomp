@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSPathBuilder: EXE_RTTI
-// PathSmootherRayCastUsePreferredTris, request, solution: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPathBuilder_1209dd0, RayCast_1209dd0, PathSolver_1209dd0, Pointer_1209dd0, get, object, Solve, g_pathSolver_31ec8d8, Function1209dd0, unk00, settings, BSPathingSolution: GUESS(low)
+// RayCast_1209dd0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); PathSmootherRayCastUsePreferredTris there
+// request, solution: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathBuilder_1209dd0, PathSolver_1209dd0, Pointer_1209dd0, get, object, Solve, g_pathSolver_31ec8d8, Function1209dd0, unk00, settings, BSPathingSolution: GUESS(low)
 // a_settings, a_request, a_solution, a_rayCast, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5: GUESS(low)
 // Adapted bodies: none
 #pragma once

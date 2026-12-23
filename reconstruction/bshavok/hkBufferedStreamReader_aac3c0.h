@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkBufferedStreamReader, hkStreamReader: EXE_RTTI
 // hkBufferedStreamReader::read, hkBufferedStreamReader::skip: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// FillBuffer, CopyBytes, unk10, unk03 to unk0b, m_buffer, m_current, m_end, m_stream, a_buffer, a_numBytes, a_wanted, a_destination, a_source, destination, remaining, available: GUESS(low)
+// FillBuffer, CopyBytes, unk03 to unk0b, m_buffer, m_current, m_end, m_stream, a_buffer, a_numBytes, a_wanted, a_destination, a_source, destination, remaining, available: GUESS(low)
 // Adapted bodies: hkBufferedStreamReader::read, from the sibling body cited below (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/base/system/io/reader/buffered/hkbufferedstreamreader.cpp:156 (hkBufferedStreamReader_read)
 #pragma once

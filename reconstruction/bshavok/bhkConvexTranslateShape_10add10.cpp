@@ -23,7 +23,7 @@ void bhkConvexTranslateShape::CopyMembers(NiObject* a_clone, NiCloningProcess& a
     if (scale != 1.0f) {
         ScaleBy(info->translation, scale);
         info->shape = static_cast<hkpShape*>(static_cast<bhkShape*>(child->CreateClone(a_cloning))->referencedObject);
-    } else if (child && !child->ScalesAs(a_cloning)) {
+    } else if (child && !child->Func53(a_cloning)) {
         info->shape = static_cast<hkpShape*>(static_cast<bhkShape*>(child->CreateClone(a_cloning))->referencedObject);
     }
     bhkShape::CopyMembers(a_clone, a_cloning);

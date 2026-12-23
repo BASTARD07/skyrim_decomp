@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations through the included shared headers).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
-// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-root-includes.json
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // kUserDataBits: GUESS(low); the meaning of the bits is not known
 // Adapted bodies: none.
 // 0xbb8470 BSIsActiveModifier::BSIsActiveModifier

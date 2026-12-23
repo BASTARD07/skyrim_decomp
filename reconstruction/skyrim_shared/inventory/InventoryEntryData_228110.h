@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// InventoryEntryData, BSSimpleList, object, extraLists, countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryEntryData, object, extraLists, countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraLists_228110: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSSimpleList there
 // InventoryEntryData::Free: CRASHLOGGER_PDB(59818@2026.10.24)
-// InventoryEntryData_228110, ExtraLists_228110, ExtraDataList, TESBoundObject, RemoveAll, Clear, item, next, a_delete, a_data, unk14, node, following: GUESS(low)
+// InventoryEntryData_228110, ExtraDataList, TESBoundObject, RemoveAll, item, next, a_delete, a_data, unk14, node, following: GUESS(low)
 // Adapted bodies: none
 #pragma once
 

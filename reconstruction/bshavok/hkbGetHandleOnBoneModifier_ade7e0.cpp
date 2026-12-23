@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xade7e0 hkbGetHandleOnBoneModifier_ade7e0::FinishLoadedObject
 // CI hash: 0xade7e0 ?FinishLoadedObject@hkbGetHandleOnBoneModifier_ade7e0@@SAXPEAXH@Z
-// Adapted bodies: none.
+// Adapted bodies: the compared body, from the project's unit at 0xadda00 (reconstruction/bshavok/hkbModifierGenerator_adda00.cpp)
 #include "hkbGetHandleOnBoneModifier_ade7e0.h"
 
 // Rebuilds a node loaded from a packfile in place, keeping its loaded data.

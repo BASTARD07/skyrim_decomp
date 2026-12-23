@@ -5,7 +5,7 @@
 // MenuTopicManager_92ab70: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the merged class in DialogueMenu_92ab30.h does not declare these two functions
 // MenuTopicManager_92ab70::SelectResponseAt, MenuTopicManager_92ab70::SetRootTopicInfo: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxValue_92ab70, FxDelegateArgs_92ab70, handler, movie, args, numArgs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TopicClickedCallback, type, number, kTypeMask, kTypeNumber, GetManager, a_args, a_index, a_info, a_flag, unk00, unk10: GUESS(low)
+// TopicClickedCallback, type, number, kTypeMask, kTypeNumber, GetManager, a_args, a_index, a_info, a_flag, unk00: GUESS(low)
 #pragma once
 
 #include "skyrim/interface/DialogueMenu_92ab30.h"

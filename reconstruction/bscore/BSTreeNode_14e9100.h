@@ -6,7 +6,7 @@
 // BSTArrayAllocatorFunctor_14e9100, IAllocatorFunctor_14e9100: STANDIN EXE_RTTI; BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor there
 // BSTArrayBase_14e9100::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayHeapAllocator_14e9100, BSTArrayBase_14e9100, BSTArray_14e9100: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged ones have no constructors
-// ReserveFirst, allocator, a_allocator, a_functor, a_size, a_reserve, a_stride, entries, capacity, size, kInitialCapacity: GUESS(low)
+// ReserveFirst, allocator, a_allocator, a_functor, a_size, a_reserve, entries, capacity, size, kInitialCapacity: GUESS(low)
 // unk008, unk109, unk10A, unk170, unk174, unk178, unk17C, unk180, unk188, unk1A0, unk0C, unk04: GUESS(low)
 #pragma once
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkFreeList_abc4c0::_checkFreeBlocks, _calcNumFreeElements, _calcTotalNumElements: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkFreeListElement::m_next: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// hkFreeListElement, hkFreeList_abc4c0, FindBlock, Contains, a_address, address, element, block: GUESS(low)
+// hkFreeListElement, hkFreeList_abc4c0, address, element, block: GUESS(low)
 // Adapted bodies: hkFreeList_abc4c0::_checkFreeBlocks, from the sibling body cited below (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/base/memory/allocator/freelist/hkfreelist.cpp:234 (hkFreeList::ValidateFreeList)
 #pragma once

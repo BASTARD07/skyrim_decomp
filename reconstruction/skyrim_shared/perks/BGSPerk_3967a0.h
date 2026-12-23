@@ -6,7 +6,7 @@
 // TESDescription_3967a0, TESIcon_3967a0: STANDIN EXE_RTTI; the merged classes derive from a BaseFormComponent of their own unit
 // TESCondition_3967a0, BSTArray_3967a0, BSTArrayHeapAllocator_3967a0, BSTArrayBase_3967a0, PerkData_3967a0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged ones have no constructors
 // PerkData_3967a0::trait, PerkData_3967a0::level, PerkData_3967a0::numRanks, PerkData_3967a0::playable, PerkData_3967a0::hidden, BGSPerk_3967a0::data, BGSPerk_3967a0::perkConditions, BGSPerk_3967a0::perkEntries, BGSPerk_3967a0::nextPerk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kFormTypePerk, unk08, unk0C, unk00, unk04, head, entries, capacity, size: GUESS(low)
+// kFormTypePerk, unk08, unk0C, unk04, head, entries, capacity, size: GUESS(low)
 #pragma once
 
 #include "skyrim_shared/audio/BGSSoundCategory_329260.h"

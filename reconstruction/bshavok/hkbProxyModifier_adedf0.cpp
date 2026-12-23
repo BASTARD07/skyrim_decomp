@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xadedf0 hkbProxyModifier_adedf0::FinishLoadedObject
 // CI hash: 0xadedf0 ?FinishLoadedObject@hkbProxyModifier_adedf0@@SAXPEAXH@Z
-// Adapted bodies: none.
+// Adapted bodies: the compared body, from the project's unit at 0xadda00 (reconstruction/bshavok/hkbModifierGenerator_adda00.cpp)
 #include "hkbProxyModifier_adedf0.h"
 
 // Rebuilds a node loaded from a packfile in place, keeping its loaded data.

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbStateMachine_af3740: EXE_RTTI STANDIN; a view of hkbStateMachine
 // UpdateSync, hkbContext_af3740, hkbCharacter_af3740, hkbBehaviorGraph_af3740, character, behaviorGraph, activeNodes, activeNodesChildrenIndices: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// hkbNodeInfo_af3740, unk00, unk58, unk68, unk6C, unk74, unk78, unk89, unk8A, unkA0, a_context, a_info: GUESS(low)
+// hkbNodeInfo_af3740, unk00, unk68, unk6C, unk74, unk78, unk89, unk8A, unkA0, a_context, a_info: GUESS(low)
 #pragma once
 
 #include <cstddef>

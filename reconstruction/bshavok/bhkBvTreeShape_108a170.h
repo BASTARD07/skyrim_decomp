@@ -16,6 +16,7 @@ public:
     virtual void Unk_32();                                     // 32
     virtual void Unk_33();                                     // 33
     virtual void Unk_34();                                     // 34
+    // guess: the parameter is the NiCloningProcess that bhkConvexTranslateShape_10add10.cpp passes to this slot
     virtual bool Func53(const ShapeParameters& a_parameters);  // 35, callee at 0x1082ee0
 
     const hkpShape* GetHavokShape() const { return static_cast<const hkpShape*>(referencedObject); }

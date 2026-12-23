@@ -12,8 +12,7 @@
 class hkStringPtr
 {
 public:
-    // noexcept: Havok is built without exceptions.
-    hkStringPtr() noexcept;
+    hkStringPtr();
 
     char* _data;  // 00
 };

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the group table comes from the merged header of 0x81a870.
 // SPDX-License-Identifier: CC0-1.0
 // NiTPrimitiveArray_CombatGroup__: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiTPrimitiveArray_CombatGroup___852450, Function852450, LowestValue, unk00, groups, unk10, end, a_source: GUESS(low)
+// NiTPrimitiveArray_CombatGroup___852450, Function852450, unk00, groups, unk10, end, a_source: GUESS(low)
 // Adapted bodies: none
 #pragma once
 

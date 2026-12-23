@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkConvexTranslateShape: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkShape: EXE_RTTI
+// bhkShape::Func53: CRASHLOGGER_PDB(59818@2026.10.24); Func53_140DDCA20 there
 // LinkObject, a_cloning, bhkShape::Unk_33, bhkShape::Unk_34: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// bhkConvexTranslateShapeCinfo, bhkShape::CopyMembers, bhkShape::ScalesAs, unk00, shape, translation, a_clone, GetInfo, created, info, child: GUESS(low)
+// bhkConvexTranslateShapeCinfo, bhkShape::CopyMembers, unk00, shape, translation, a_clone, GetInfo, created, info, child: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -21,7 +22,7 @@ public:
     virtual void CopyMembers(NiObject* a_clone, NiCloningProcess& a_cloning);  // 32, callee at 0x1082e70
     virtual void Unk_33();                                                     // 33
     virtual void Unk_34();                                                     // 34
-    virtual bool ScalesAs(const NiCloningProcess& a_cloning);                  // 35, true when the clone's scale leaves the shape as it is
+    virtual bool Func53(const NiCloningProcess& a_cloning);                    // 35, the merged 0x1082ee0; guess: true when the clone's scale leaves the shape as it is
 };
 
 // What a translated shape is built from.

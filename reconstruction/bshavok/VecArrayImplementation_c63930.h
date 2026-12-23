@@ -29,7 +29,7 @@ public:
     }
 
     // Makes room for a_size floats, at least doubling the storage when it grows, and fills the new ones.
-    static __forceinline void ResizeAndFill(hkMemoryAllocator& a_allocator, hkArray<float>& a_array, std::int32_t a_size, float a_fill)
+    static void ResizeAndFill(hkMemoryAllocator& a_allocator, hkArray<float>& a_array, std::int32_t a_size, float a_fill)
     {
         const std::int32_t capacity = a_array._capacityAndFlags & hkArrayUtil::kCapacityMask;
         if (capacity < a_size) {
