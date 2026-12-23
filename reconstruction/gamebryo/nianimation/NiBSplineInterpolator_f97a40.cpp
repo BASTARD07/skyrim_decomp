@@ -9,7 +9,8 @@
 
 #include <cfloat>
 
-// Gives the time range of the spline, or an empty range at zero when the caller passes an inverted one.
+// Gives the time range of the spline, or an empty range at zero when the caller passes the unset one
+// (the largest float as the begin and its negative as the end).
 void NiBSplineInterpolator::GetActiveTimeRange(float& a_beginKeyTime, float& a_endKeyTime) const
 {
     if (a_beginKeyTime == FLT_MAX && a_endKeyTime == -FLT_MAX) {

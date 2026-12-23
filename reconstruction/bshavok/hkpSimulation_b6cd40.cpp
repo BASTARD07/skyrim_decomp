@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/world/simulation/hkpsimulation.cpp:67 (hkpSimulation_stepDeltaTime)
 #include "hkpSimulation_b6cd40.h"
 
-// Runs the three parts of a step, or only the part the last call stopped in, and returns how far it came.
+// Runs the three parts of a step, starting with the part the last call stopped in, and returns how far it came.
 std::uint32_t hkpSimulation_b6cd40::stepDeltaTime(float a_deltaTime)
 {
     if (previousStepResult == kStepDone || previousStepResult == kStepStoppedInIntegrate) {

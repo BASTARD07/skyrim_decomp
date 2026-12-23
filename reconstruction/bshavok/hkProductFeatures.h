@@ -11,7 +11,7 @@
 
 #include "hkReferencedObjectInlineView.h"
 
-// Each installs the functions of one part of Havok the game links in.
+// Guess from the class name: each registers one part of Havok. The functions themselves were not read for this unit.
 void Function10d2600();  // callee at 0x10d2600
 void Functionb6cc70();   // callee at 0xb6cc70
 void Function10d4120();  // callee at 0x10d4120
