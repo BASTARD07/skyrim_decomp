@@ -7,7 +7,7 @@
 // Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21: GUESS(low); named by slot or offset, purposes unknown
 // Unk22, Unk23, Unk24, unk0C, unk10, unk48, unk120: GUESS(low); named by slot or offset, purposes unknown
 // LinkObject, LinkBase, LoadStream404ff0, GetLinkedCollision, version, OnLinked: GUESS(low)
-// Unk26, Unk27, Unk28, unk00: GUESS(low); named by slot or offset, purposes unknown
+// Unk26, Unk27, Unk28, unk00, unk08, unkD0: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -21,7 +21,10 @@ struct LoadStream404ff0
 {
     CollisionObject404ff0* GetLinkedCollision();  // callee at 0xEE5390
 
-    std::uint8_t  unk00[0x100];  // 000
+    // The stream's vftable and header come first.
+    std::uint8_t  unk00[0x08];   // 000
+    std::uint8_t  unk08[0xC8];   // 008
+    std::uint8_t  unkD0[0x30];   // 0D0
     std::uint32_t version;       // 100
 };
 

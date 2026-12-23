@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // RegisterIfUsed198570, RegisteredObject198570, GetRTTI, useCount, ObjectRegistry_198570, Add, TypeInfo198570: GUESS(low) STANDIN
 // g_registeredType198570, g_objectRegistry198570: GUESS(low); the globals at 0x33D3CD8 and 0x219E5D8
-// Unk00, Unk01, unk008: GUESS(low); named by slot or offset, purposes unknown
+// Unk00, Unk01, unk008, unk110: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -18,7 +18,8 @@ public:
     virtual void                  Unk01();
     virtual const TypeInfo198570* GetRTTI();  // 02
 
-    std::uint8_t  unk008[0x11C];  // 008
+    std::uint8_t  unk008[0x108];  // 008
+    std::uint8_t  unk110[0x14];   // 110
     std::uint16_t useCount;       // 124
 };
 static_assert(offsetof(RegisteredObject198570, useCount) == 0x124, "useCount offset");

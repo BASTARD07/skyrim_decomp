@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SharedOwner_1386b90, Delete1386b90, SharedItem1386b90, SharedItem1386c10, shared: GUESS(low) STANDIN
+// SharedOwner_1386b90, SharedItem1386b90, SharedItem1386c10, shared: GUESS(low) STANDIN
 // unk00, unk08: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
@@ -19,10 +19,3 @@ struct SharedOwner_1386b90
     std::shared_ptr<Item> shared;  // 10
 };
 static_assert(sizeof(SharedOwner_1386b90<SharedItem1386b90>) == 0x20, "SharedOwner_1386b90 size");
-
-// Deletes an owner.
-template <class Item>
-void Delete1386b90(SharedOwner_1386b90<Item>* a_owner)
-{
-    delete a_owner;
-}

@@ -9,8 +9,6 @@
 // CI hash: 0x6a4150 ?GetScaledValue6a4150@Actor@@QEAAMXZ
 // 0x6b0010 Actor::AttachObject6b0010
 // CI hash: 0x6b0010 ?AttachObject6b0010@Actor@@QEAA_NPEAX@Z
-// 0x6d3c80 Actor::SetAlpha6d3c80
-// CI hash: 0x6d3c80 ?SetAlpha6d3c80@Actor@@QEAAX_NM@Z
 // Adapted bodies: none.
 #include "Actor_671b40.h"
 
@@ -79,23 +77,4 @@ bool Actor::AttachObject6b0010(void* a_object)
         }
     }
     return attached;
-}
-
-// Passes the fade on to the model and to the fade target; with no amount given the stored one is used.
-void Actor::SetAlpha6d3c80(bool a_fading, float a_amount)
-{
-    float amount = a_amount;
-    if (a_fading && !(a_amount > 0.0f) && process) {
-        amount = process->GetStoredFade();
-    }
-    bool fading = a_fading;
-    if (a_fading && !(amount > 0.0f)) {
-        fading = false;
-    }
-    Model671b40* const model = Get3D671b40();
-    SetModelFade6d3c80(model, fading, amount, nullptr);
-    FadeTarget671b40* const fadeTarget = this;
-    if (fadeTarget) {
-        fadeTarget->SetFade(fading, a_amount);
-    }
 }

@@ -22,6 +22,7 @@
 // Unk89, Unk8A, Unk8B, Unk8C, Unk8D, Unk8E, Unk8F, Unk90: GUESS(low); named by slot or offset, purposes unknown
 // Unk91, Unk92, Unk93, Unk94, Unk95, Unk96, Unk97, Unk98: GUESS(low); named by slot or offset, purposes unknown
 // unk00, unk008, unk068: GUESS(low); named by slot or offset, purposes unknown
+// unk08, unk10, unk18: GUESS(low); named by offset, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -35,7 +36,10 @@ struct ActorCell764340
 
 struct ActorProcess764340
 {
-    std::uint8_t unk00[0x137];  // 000
+    void*        unk00;         // 000
+    void*        unk08;         // 008
+    void*        unk10;         // 010
+    std::uint8_t unk18[0x11F];  // 018
     bool         isBusy;        // 137
 };
 

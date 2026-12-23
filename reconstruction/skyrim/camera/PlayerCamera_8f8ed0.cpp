@@ -5,8 +5,6 @@
 // CI hash: 0x8f8ed0 ?ShowTarget8f8ed0@PlayerCamera@@QEAAXXZ
 // 0x8fa1e0 PlayerCamera::HideTarget8fa1e0
 // CI hash: 0x8fa1e0 ?HideTarget8fa1e0@PlayerCamera@@QEAAXXZ
-// 0x8f9910 PlayerCamera::ReturnToSavedState8f9910
-// CI hash: 0x8f9910 ?ReturnToSavedState8f9910@PlayerCamera@@QEAAXXZ
 // Adapted bodies: none.
 #include "PlayerCamera_8f8ed0.h"
 
@@ -33,21 +31,5 @@ void PlayerCamera::HideTarget8fa1e0()
             ApplyTarget(hidden);
         }
         targetHidden = true;
-    }
-}
-
-// Goes back to the saved state and hands it the rotation of the state that is left.
-void PlayerCamera::ReturnToSavedState8f9910()
-{
-    if (currentState != savedState) {
-        g_inputState8f9910->isActive = false;
-        if (IsLateState()) {
-            currentState->resetsView = true;
-        }
-        Rotation8f8ed0 rotation;
-        currentState->GetRotation(rotation);
-        CameraState8f8ed0* const saved = savedState;
-        SwitchTo(saved);
-        saved->rotation = rotation;
     }
 }

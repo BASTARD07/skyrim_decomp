@@ -7,7 +7,7 @@
 // Unk00, Unk01, Unk02, Unk03, Unk04, unk008: GUESS(low); named by slot or offset, purposes unknown
 // ClearQueue798fa0, Start7964d0, MovementMessage798770, GetMessageType, GetHandledType798fa0, SpinLockHolder798770, lock, MovementController798770, SendMessage, MovementStart798770, MovementNotifier798770, Notify, MovementOwner798770, data, HasControl, queueLock, queueSize, owner, started, pending: GUESS(low)
 // g_controlledMessage7964d0, g_freeMessage7964d0: GUESS(low); the globals at 0x32423A8 and 0x32423B0
-// unk000, unk010, unk138, unk1B0, unk1C4: GUESS(low); named by offset, purposes unknown
+// unk000, unk010, unk048, unk050, unk0F0, unk0F8, unk138, unk1B0, unk1C4: GUESS(low); named by offset, purposes unknown
 #pragma once
 
 #include "../../../bscore/BSSpinLock.h"
@@ -70,7 +70,9 @@ struct MovementOwner798770
 {
     bool HasControl();  // callee at 0x673B40
 
-    std::uint8_t unk000[0x1F8];  // 000
+    std::uint8_t unk000[0xF0];   // 000
+    void*        unk0F0;         // 0F0
+    std::uint8_t unk0F8[0x100];  // 0F8
     void*        data;           // 1F8
 };
 
@@ -88,8 +90,10 @@ public:
     bool IsActive(void* a_message);     // callee at 0x1214580
     bool SendMessage(void* a_message);  // callee at 0x1213890
 
-    std::uint64_t unk008;         // 008
-    std::uint8_t  unk010[0x118];  // 010
+    std::uint64_t unk008;        // 008
+    std::uint8_t  unk010[0x38];  // 010
+    std::uint64_t unk048;        // 048
+    std::uint8_t  unk050[0xD8];  // 050
 };
 
 // The interface at 0x128. No data members: partial view of MovementStart798770.
