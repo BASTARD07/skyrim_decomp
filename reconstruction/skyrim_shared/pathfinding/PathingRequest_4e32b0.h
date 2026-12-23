@@ -3,19 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSIntrusiveRefCounted, BSPathingRequest, PathingRequest: EXE_RTTI
 // _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function11cbb10, unk10: GUESS(low); offsets and sizes are from the listing
+// Function11cbb10, unk0C: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class BSIntrusiveRefCounted
+// Counts references.
+struct BSIntrusiveRefCounted
 {
-public:
-    virtual ~BSIntrusiveRefCounted();
-
     // volatile: the community declaration of this count has it.
-    volatile std::uint32_t _refCount;  // 08
+    volatile std::uint32_t _refCount;  // 00
 };
 
 // The base; only what this constructor needs is declared.
@@ -27,7 +25,7 @@ public:
 
     void Function11cbb10(BSPathingRequest* a_to) const;
 
-    std::uint8_t unk10[0xF0];  // 10
+    std::uint8_t unk0C[0xF4];  // 0C
 };
 
 class PathingRequest : public BSPathingRequest

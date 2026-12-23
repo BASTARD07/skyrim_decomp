@@ -1,10 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSProcedureUseIdleMarkerExecState: EXE_RTTI
-// soundID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectRefHandle, BSSoundHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
-// g_invalidHandle219e55c, _handle, unk08, unk0C, unk10, unk18, unk20, unk28: GUESS(low); offsets and sizes are from the listing
+// IProcedureTreeExecState, BGSProcedureUseIdleMarkerExecState: EXE_RTTI
+// g_invalidHandle219e55c, NumberOrNone, value, unk08, unk0C, unk10, unk18, unk20, unk28: GUESS(low); offsets and sizes are from the listing
+// BGSTypedItem_BGSProcedureUseIdleMarkerExecState: GUESS(low); stands for the template instance that the run-time type information names
 #pragma once
 
 #include <cstddef>
@@ -13,32 +12,40 @@
 // The shared empty handle.
 extern const std::uint32_t g_invalidHandle219e55c;
 
-// A reference handle that starts empty.
-struct ObjectRefHandle
+// A number that starts at -1 for none.
+struct NumberOrNone
 {
-    ObjectRefHandle() : _handle(g_invalidHandle219e55c) {}
+    NumberOrNone() : value(-1) {}
 
-    std::uint32_t _handle;  // 00
+    std::int32_t value;  // 00
 };
 
-// The number of a playing sound, -1 for none; only the number is declared.
-struct BSSoundHandle
+class IProcedureTreeExecState
 {
-    BSSoundHandle() : soundID(static_cast<std::uint32_t>(-1)) {}
-
-    std::uint32_t soundID;  // 00
+public:
+    IProcedureTreeExecState()
+    {}
+    virtual ~IProcedureTreeExecState();
 };
 
-class BGSProcedureUseIdleMarkerExecState
+class BGSTypedItem_BGSProcedureUseIdleMarkerExecState : public IProcedureTreeExecState
+{
+public:
+    BGSTypedItem_BGSProcedureUseIdleMarkerExecState()
+    {}
+    ~BGSTypedItem_BGSProcedureUseIdleMarkerExecState() override;
+};
+
+class BGSProcedureUseIdleMarkerExecState : public BGSTypedItem_BGSProcedureUseIdleMarkerExecState
 {
 public:
     BGSProcedureUseIdleMarkerExecState();
-    virtual ~BGSProcedureUseIdleMarkerExecState();
+    ~BGSProcedureUseIdleMarkerExecState() override;
 
-    std::uint8_t    unk08;  // 08
-    ObjectRefHandle unk0C;  // 0C
-    void*           unk10;  // 10
-    BSSoundHandle   unk18;  // 18
-    void*           unk20;  // 20
-    std::uint8_t    unk28;  // 28
+    std::uint8_t  unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    void*         unk10;  // 10
+    NumberOrNone  unk18;  // 18
+    void*         unk20;  // 20
+    std::uint8_t  unk28;  // 28
 };

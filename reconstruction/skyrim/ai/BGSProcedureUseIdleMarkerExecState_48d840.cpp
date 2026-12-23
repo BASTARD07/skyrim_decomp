@@ -10,6 +10,7 @@
 // Sets a new object to its starting values.
 BGSProcedureUseIdleMarkerExecState::BGSProcedureUseIdleMarkerExecState() :
     unk08(1),
+    unk0C(g_invalidHandle219e55c),
     unk10(nullptr),
     unk20(nullptr),
     unk28(0)

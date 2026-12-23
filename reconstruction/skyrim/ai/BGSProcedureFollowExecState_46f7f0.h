@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSProcedureFollowExecState: EXE_RTTI
+// IProcedureTreeExecState, BGSProcedureFollowExecState: EXE_RTTI
 // ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
 // _handle, unk08, unk10, unk18, unk20, unk28, unk30, unk34, unk38, unk3C, unk40: GUESS(low); offsets and sizes are from the listing
+// BGSTypedItem_BGSProcedureFollowExecState: GUESS(low); stands for the template instance that the run-time type information names
 #pragma once
 
 #include <cstddef>
@@ -17,11 +18,27 @@ struct ObjectRefHandle
     std::uint32_t _handle;  // 00
 };
 
-class BGSProcedureFollowExecState
+class IProcedureTreeExecState
+{
+public:
+    IProcedureTreeExecState()
+    {}
+    virtual ~IProcedureTreeExecState();
+};
+
+class BGSTypedItem_BGSProcedureFollowExecState : public IProcedureTreeExecState
+{
+public:
+    BGSTypedItem_BGSProcedureFollowExecState()
+    {}
+    ~BGSTypedItem_BGSProcedureFollowExecState() override;
+};
+
+class BGSProcedureFollowExecState : public BGSTypedItem_BGSProcedureFollowExecState
 {
 public:
     BGSProcedureFollowExecState();
-    virtual ~BGSProcedureFollowExecState();
+    ~BGSProcedureFollowExecState() override;
 
     ObjectRefHandle unk08;  // 08
     void*           unk10;  // 10

@@ -9,8 +9,6 @@
 
 // Builds the object from its arguments.
 ScaleformObject1a29d68::ScaleformObject1a29d68(void* a_arg1, const Source& a_arg2) :
-    unk10(nullptr),
-    unk18(&g_data1a29ef0),
     unk20(a_arg2.unk00),
     unk24(-1),
     unk28(nullptr),

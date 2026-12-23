@@ -10,6 +10,7 @@
 // Sets a new object to its starting values.
 MovementTweenerAgentNodeFollower::MovementTweenerAgentNodeFollower() :
     unk28(nullptr),
-    unk30(0)
+    unk30(0),
+    unk34(g_invalidHandle219e55c)
 {
 }

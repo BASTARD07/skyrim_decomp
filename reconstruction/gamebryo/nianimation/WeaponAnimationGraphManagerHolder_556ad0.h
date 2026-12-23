@@ -18,9 +18,8 @@ public:
 };
 
 // Counts references; a new object starts at zero.
-class BSIntrusiveRefCounted
+struct BSIntrusiveRefCounted
 {
-public:
     BSIntrusiveRefCounted() : _refCount(0) {}
 
     // volatile: the community declaration of this count has it.

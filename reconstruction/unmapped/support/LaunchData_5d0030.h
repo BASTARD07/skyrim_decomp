@@ -26,8 +26,10 @@ struct NiPoint3
 
 extern const NiPoint3 g_point331c458;
 
-namespace Projectile
+// Only the nested class is declared.
+class Projectile
 {
+public:
     class LaunchData
     {
     public:
@@ -57,4 +59,4 @@ namespace Projectile
         std::uint16_t unkA0;  // A0
         std::uint8_t  unkA2;  // A2
     };
-}
+};

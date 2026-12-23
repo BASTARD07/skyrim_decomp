@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IMovementTweenerAgent, MovementAgent, MovementTweenerAgent, ITweenerNodeFollowerSetup, MovementTweenerAgentNodeFollower: EXE_RTTI
 // _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectRefHandle, BSTSmartPointer, BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
-// g_invalidHandle219e55c, _handle, unk00, unk08, unk28, unk30, unk34, unk38, unk40: GUESS(low); offsets and sizes are from the listing
+// BSTSmartPointer, BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
+// g_invalidHandle219e55c, unk00, unk08, unk28, unk30, unk34, unk38, unk40: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: BSTSmartPointer::BSTSmartPointer is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT).
 #pragma once
 
@@ -13,14 +13,6 @@
 
 // The shared empty handle.
 extern const std::uint32_t g_invalidHandle219e55c;
-
-// A reference handle that starts empty.
-struct ObjectRefHandle
-{
-    ObjectRefHandle() : _handle(g_invalidHandle219e55c) {}
-
-    std::uint32_t _handle;  // 00
-};
 
 // A counted pointer that starts empty.
 template <class T>
@@ -77,7 +69,7 @@ public:
 
     void*                 unk28;  // 28
     std::uint32_t         unk30;  // 30
-    ObjectRefHandle       unk34;  // 34
+    std::uint32_t         unk34;  // 34
     BSTSmartPointer<void> unk38;  // 38
     BSReadWriteLock       unk40;  // 40
 };

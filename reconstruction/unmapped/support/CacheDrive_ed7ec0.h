@@ -23,19 +23,19 @@ struct BSTSmartPointer
 
 std::uint8_t Functionedbcc0(std::uint8_t a_arg1);
 
-class Location
-{
-public:
-    Location() :
-        unk08(0)
-    {}
-    virtual ~Location();
-
-    std::uint8_t unk08;  // 08
-};
-
 namespace BSResource
 {
+    class Location
+    {
+    public:
+        Location() :
+            unk08(0)
+        {}
+        virtual ~Location();
+
+        std::uint8_t unk08;  // 08
+    };
+
     class CacheDrive : public Location
     {
     public:

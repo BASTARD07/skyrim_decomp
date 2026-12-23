@@ -1,29 +1,28 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the small helper named under "Adapted bodies" is adapted from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiExtraData, BGSAddonNodeSoundHandleExtra: EXE_RTTI
-// soundID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectRefHandle, BSSoundHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
-// _handle, g_value31a5420, unk08, unk18, unk1C, unk20: GUESS(low); offsets and sizes are from the listing
+// BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSoundHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this constructor needs is declared
+// g_value31a5420, unk08, unk18: GUESS(low); offsets and sizes are from the listing
+// Adapted bodies: BSSoundHandle::BSSoundHandle is similar to CommonLibSSE-NG@b93280e src/RE/B/BSSoundHandle.cpp (MIT).
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// A reference handle that starts empty.
-struct ObjectRefHandle
-{
-    ObjectRefHandle() : _handle(0) {}
-
-    std::uint32_t _handle;  // 00
-};
-
-// The number of a playing sound, -1 for none; only the number is declared.
+// A playing sound: its number, -1 for none, and what to assume when it cannot be asked.
 struct BSSoundHandle
 {
-    BSSoundHandle() : soundID(static_cast<std::uint32_t>(-1)) {}
+    BSSoundHandle() :
+        soundID(static_cast<std::uint32_t>(-1)),
+        assumeSuccess(false),
+        state(0)
+    {}
 
-    std::uint32_t soundID;  // 00
+    std::uint32_t soundID;        // 00
+    bool          assumeSuccess;  // 04
+    std::uint32_t state;          // 08
 };
 
 extern void* g_value31a5420;
@@ -44,7 +43,5 @@ public:
     BGSAddonNodeSoundHandleExtra();
     ~BGSAddonNodeSoundHandleExtra() override;
 
-    BSSoundHandle   unk18;  // 18
-    std::uint8_t    unk1C;  // 1C
-    ObjectRefHandle unk20;  // 20
+    BSSoundHandle unk18;  // 18
 };
