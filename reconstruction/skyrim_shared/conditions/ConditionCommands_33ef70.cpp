@@ -7,9 +7,9 @@
 // 0x33eff0 ConditionCommands_33ef70<2>::PlayerCommand
 // CI hash: 0x33eff0 ?PlayerCommand@?$ConditionCommands_33ef70@$01@@SA_NPEAVConditionSubject_33ef70@@PEAX1AEAN@Z
 // 0x33da00 ConditionCommands_33ef70<1>::StateCommand
-// CI hash: 0x33da00 ?StateCommand@?$ConditionCommands_33ef70@$00@@SA_NPEAVConditionSubject_33ef70@@PEAX1AEAN@Z
+// CI hash: 0x33da00 ??$StateCommand@$1?GetIsDualCasting@?$ConditionCommands_33ef70@$00@@SA_NPEAVConditionSubject_33ef70@@@Z@?$ConditionCommands_33ef70@$00@@SA_NPEAVConditionSubject_33ef70@@PEAX1AEAN@Z
 // 0x33de10 ConditionCommands_33ef70<2>::StateCommand
-// CI hash: 0x33de10 ?StateCommand@?$ConditionCommands_33ef70@$01@@SA_NPEAVConditionSubject_33ef70@@PEAX1AEAN@Z
+// CI hash: 0x33de10 ??$StateCommand@$1?IsInState@?$ConditionCommands_33ef70@$01@@SA_NPEAVConditionSubject_33ef70@@@Z@?$ConditionCommands_33ef70@$01@@SA_NPEAVConditionSubject_33ef70@@PEAX1AEAN@Z
 // 0x338af0 ConditionCommands_33ef70<1>::LevelCommand
 // CI hash: 0x338af0 ?LevelCommand@?$ConditionCommands_33ef70@$00@@SA_NPEAVConditionSubject_33ef70@@PEAX1AEAN@Z
 // 0x338bd0 ConditionCommands_33ef70<2>::LevelCommand
@@ -33,7 +33,7 @@ bool ConditionCommands_33ef70<1>::PlayerCommand(ConditionSubject_33ef70*, void* 
 {
     a_result = 0.0;
     if (a_param1) {
-        a_result = g_player3230778->First();
+        a_result = PlayerValue_33ef70::First(g_player3230778);
     }
     if (Script_tls_0x600) {
         ConsoleLog::GetSingleton()->Function90f1b0(kValueText, a_result);
@@ -41,12 +41,13 @@ bool ConditionCommands_33ef70<1>::PlayerCommand(ConditionSubject_33ef70*, void* 
     return true;
 }
 
+// Writes the other of the player's two values, or zero without a parameter.
 template <>
 bool ConditionCommands_33ef70<2>::PlayerCommand(ConditionSubject_33ef70*, void* a_param1, void*, double& a_result)
 {
     a_result = 0.0;
     if (a_param1) {
-        a_result = g_player3230778->Second();
+        a_result = PlayerValue_33ef70::Second(g_player3230778);
     }
     if (Script_tls_0x600) {
         ConsoleLog::GetSingleton()->Function90f1b0(kValueText, a_result);
@@ -56,11 +57,12 @@ bool ConditionCommands_33ef70<2>::PlayerCommand(ConditionSubject_33ef70*, void* 
 
 // Writes 1 when the reference is an actor in the state, otherwise 0.
 template <int Use>
+template <bool (*State)(ConditionSubject_33ef70*)>
 bool ConditionCommands_33ef70<Use>::StateCommand(ConditionSubject_33ef70* a_ref, void*, void*, double& a_result)
 {
     a_result = 0.0;
     double value;
-    if (a_ref && AsActor_33ef70(a_ref) && HasState(AsActor_33ef70(a_ref))) {
+    if (a_ref && AsActor_33ef70(a_ref) && State(AsActor_33ef70(a_ref))) {
         value = 1.0;
     } else {
         value = 0.0;
@@ -120,3 +122,5 @@ bool ConditionCommands_33ef70<Use>::ConsoleCommand(void*, void*, TESObjectREFR* 
 
 template class ConditionCommands_33ef70<1>;
 template class ConditionCommands_33ef70<2>;
+template bool ConditionCommands_33ef70<1>::StateCommand<&ConditionCommands_33ef70<1>::GetIsDualCasting>(ConditionSubject_33ef70*, void*, void*, double&);
+template bool ConditionCommands_33ef70<2>::StateCommand<&ConditionCommands_33ef70<2>::IsInState>(ConditionSubject_33ef70*, void*, void*, double&);
