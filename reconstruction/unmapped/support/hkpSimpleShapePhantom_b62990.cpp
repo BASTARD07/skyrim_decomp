@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; bshavok/hkBool.h, which draws on CrashLogger PDB layout and sibling decompilations; bshavok/hkArray.h, CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; bshavok/hkBool.h, which draws on CrashLogger PDB layout and sibling decompilations; bshavok/hkArray.h, CommonLibSSE-NG declarations; the twin unit reconstruction/unmapped/support/hkpAabbPhantom_b4ec20).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xb4ec20 (unmapped/support/hkpAabbPhantom_b4ec20): source copied, names replaced by placeholders, the list member and its offset changed.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

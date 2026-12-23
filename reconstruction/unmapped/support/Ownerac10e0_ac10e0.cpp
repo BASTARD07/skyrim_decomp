@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; the twin unit reconstruction/unmapped/support/Ownerac1050_ac1050, from the same listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xac1050 (unmapped/support/Ownerac1050_ac1050): source copied, names replaced by placeholders, the offset of the size member changed.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

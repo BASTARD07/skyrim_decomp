@@ -22,7 +22,7 @@ struct NameEntryab1610
 static_assert(sizeof(NameEntryab1610) == 0x18, "NameEntryab1610 size");
 
 extern const NameEntryab1610 g_nameEntries20bdd50[];
-extern const char g_indexedFormat19bf424[];  // text of the form "name[index]"
+extern const char g_indexedFormat19bf424[];  // the text used when a number follows the name in brackets
 
 class Ownerab1610
 {
