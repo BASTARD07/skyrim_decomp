@@ -14,8 +14,8 @@ float NiTPrimitiveArray_CombatGroup___852450::Function852450(void* a_source) con
         const Table_81a870* const group = groups[i];
         if (group) {
             const float value = Function81a870(group, a_source);
-            const bool isLower = value <= lowest;
-            if (isLower) {
+            const bool isLowestSoFar = value <= lowest;
+            if (isLowestSoFar) {
                 lowest = value;
             }
         }

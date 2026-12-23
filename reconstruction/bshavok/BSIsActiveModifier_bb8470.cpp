@@ -14,7 +14,7 @@ namespace
     constexpr std::uint64_t kUserDataBits = 0x2;
 }
 
-// Starts with every flag clear and sets the class's bits of userData.
+// Starts with the class's own flags clear and sets its bits of userData.
 BSIsActiveModifier::BSIsActiveModifier()
 {
     userData |= kUserDataBits;

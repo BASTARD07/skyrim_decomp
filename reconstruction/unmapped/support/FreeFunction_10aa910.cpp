@@ -16,7 +16,8 @@
 template <class T>
 std::int32_t LoadArray_10aa910(BSStream& a_stream, hkArray<T>& a_array)
 {
-    AutoMemContext context(0x2F);
+    constexpr std::uint32_t kLoadContext = 0x2F;  // guess: the memory context of loaded physics data
+    AutoMemContext context(kLoadContext);
 
     a_array._size = 0;
     if (a_array._capacityAndFlags >= 0) {

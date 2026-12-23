@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/o2-fpfast.json (the scale test is a fast-math compare with no parity check)
+// Recipe: reconstruction/recipes/o2-fpfast.json (the fast floating-point recipe)
 // 0x10add10 bhkConvexTranslateShape::CopyMembers
 // CI hash: 0x10add10 ?CopyMembers@bhkConvexTranslateShape@@UEAAXPEAVNiObject@@AEAVNiCloningProcess@@@Z
 // Adapted bodies: none

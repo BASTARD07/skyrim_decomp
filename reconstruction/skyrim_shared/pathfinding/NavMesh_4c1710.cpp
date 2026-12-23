@@ -17,7 +17,6 @@ bool NavMesh_4c1710::BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool
         switch (a_form->formID) {
         case kCellChildren:
             if (!a_allowParentGroups) {
-                result = false;
                 break;
             }
             // fall through: the label is the cell's form id here too

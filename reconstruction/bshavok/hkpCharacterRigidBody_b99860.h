@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCharacterRigidBody, hkpWorldPostSimulationListener: EXE_RTTI
 // hkpEntityListener, EntityAddedCallback, EntityRemovedCallback, EntityShapeSetCallback, EntitySetMotionTypeCallback, EntityDeletedCallback, PostSimulationCallback, InactiveEntityMovedCallback, a_world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view with only what this unit uses
 // AddReference, RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddPostSimulationListener, RemovePostSimulationListener, m_character, m_listener, a_entity, a_listener: GUESS(low)
 // Adapted bodies: none

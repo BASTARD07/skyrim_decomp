@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; sibling body; community declarations through the included headers).
 // Code origin: adapted from the sibling decompilation's body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// hkpWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view with only what this unit uses
 // activateAsCriticalOperation, activate: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpWorld_queueOperation, m_criticalOperationsLockCount, m_type, m_pEntity: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // hkpEntity_b4b1a0, EntityOperation, WorldOperationType and its enumerators, unk000, a_type, a_entity, a_operation, operation: GUESS(low)

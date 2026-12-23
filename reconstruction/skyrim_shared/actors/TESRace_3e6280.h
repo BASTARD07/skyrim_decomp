@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESRace, BGSMovementType: EXE_RTTI
 // SpeedData, speeds, rotateWhileMovingRun, MovementTypeData, typeName, defaultData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRace_3e6280, BGSMovementType_3e6280, MovementTypeName_3e6280, SpeedData_3e6280, Thresholds_3e6280, RaceSpeed_3e6280, RaceSpeeds_3e6280, Function3e6280: GUESS(low)
+// TESRace_3e6280, BGSMovementType_3e6280, MovementTypeData_3e6280, MovementTypeName_3e6280, SpeedData_3e6280, Thresholds_3e6280, RaceSpeed_3e6280, RaceSpeeds_3e6280, Function3e6280: GUESS(low)
 // thresholds, x, y, z, unk00, unk0C, movementType, data, entries, capacity, size, raceSpeeds, movementData, a_source, a_movementType, a_data: GUESS(low)
+// unk448: CRASHLOGGER_PDB(59818@2026.10.24); the member of TESRace at the offset of raceSpeeds, in reconstruction/generated/crashlogger_pdb/types/TESRace.h
 // Adapted bodies: none
 #pragma once
 
