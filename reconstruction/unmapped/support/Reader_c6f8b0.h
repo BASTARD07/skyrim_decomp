@@ -13,7 +13,7 @@
 
 #include "../../bshavok/hkXmlStreamParser_cc0c70.h"
 
-// The merged hkXmlStreamParser declares advance (0xcc0c70) without a result, but this caller uses the lexeme that it leaves in eax.
+// The merged hkXmlStreamParser declares advance (0xcc0c70) without a result; this caller needs one, the lexeme that was read.
 class hkXmlStreamParser_c6f8b0 : public hkXmlStreamParser
 {
 public:

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkxMaterialShader: EXE_RTTI STANDIN; the class of the table that is returned, partial view
-// GetVtable_c496f0, unk10, unk18, unk20, unk28, unk30, unk38, unk48, storage, object, flag: GUESS(low); unk names are by offset
+// GetVtable_c496f0, unk10, unk18, unk20, unk28, unk30, unk38, storage, object, flag: GUESS(low); unk names are by offset
 // hkReferencedObject, hkStringPtr, hkFinishLoadedObjectFlag: declared and labelled in the included merged header
 // Adapted bodies: none
 

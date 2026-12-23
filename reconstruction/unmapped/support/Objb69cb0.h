@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
-// Objb69cb0, Datab69cb0, Rowsb69cb0, CopyFrom, CopyTo, row0, row1, row2, rows, vector, value, unk00, unk08, a_source, a_target: GUESS(low) STANDIN; the owner classes are not identified
+// Objb69cb0, Datab69cb0, Rowsb69cb0, CopyFrom, CopyTo, row0, row1, row2, rows, vector, value, unk00, a_source, a_target: GUESS(low) STANDIN; the owner classes are not identified
 #pragma once
 
 #include <cstddef>

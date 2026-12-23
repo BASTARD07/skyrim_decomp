@@ -4,7 +4,7 @@
 // hkpGenericConstraintData_b796d0: EXE_RTTI STANDIN; hkpGenericConstraintData, whose merged declarations have no loading constructor
 // hkFinishLoadedObjectFlag, finishing: from hkbNode.h, labelled there
 // hkpBridgeConstraintAtom, init: from hkpPointToPathConstraintData_b50830.h, labelled there
-// GenericConstraintScheme, bridgeAtom, scheme, unk00, unk08, unk10, unk20, a_flag: GUESS(low)
+// GenericConstraintScheme, bridgeAtom, scheme, unk00, unk08, unk10, a_flag: GUESS(low)
 #pragma once
 
 #include <cstddef>

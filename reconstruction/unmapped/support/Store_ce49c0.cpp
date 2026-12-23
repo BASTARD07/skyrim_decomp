@@ -11,7 +11,7 @@
 // Stores a_new if the value is still a_expected; otherwise puts the value found there in a_expected.
 inline bool TryReplace_ce49c0(std::uint32_t* a_value, std::uint32_t& a_expected, std::uint32_t a_new)
 {
-    // atomic: the listing has a locked compare and exchange on the reader count
+    // atomic: several readers and writers change the count at the same time
     const std::uint32_t observed = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(a_value), a_new, a_expected);
     if (observed == a_expected) {
         return true;
