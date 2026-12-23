@@ -49,7 +49,8 @@ static_assert(sizeof(EntryRequest_1470da0) == 0x240, "EntryRequest_1470da0 size"
 class EntryTarget_1470da0
 {
 public:
-    void Deliver(const EntryRequest_1470da0& a_request);  // callee at 0x1470f60
+    // The target only reads the request and reports nothing by exception.
+    void Deliver(const EntryRequest_1470da0& a_request) noexcept;  // callee at 0x1470f60
 };
 
 // Partial view of EntryRequestRelay_1470da0: the stored target.
