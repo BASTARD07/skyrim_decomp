@@ -261,6 +261,11 @@ class PrereviewUnitTests(unittest.TestCase):
             good = {'recipe_sha256': prereview.hashlib.sha256(b'{}').hexdigest()}
             self.assertIsNone(prereview.recipe_problem(root, '// none\n', good))
             self.assertIn('changed since the last compare', prereview.recipe_problem(root, '// none\n', {'recipe_sha256': 'x'}))
+            missing = prereview.recipe_problem(root, '// none\n', {
+                'recipe_sha256': 'x', 'recipe': 'reconstruction/recipes/other.json'})
+            self.assertIn('has no "// Recipe:" line', missing)
+            self.assertIn('add "// Recipe: reconstruction/recipes/other.json"', missing)
+            self.assertNotIn('changed since', missing)
             self.assertIn('does not exist', prereview.recipe_problem(
                 root, '// Recipe: reconstruction/recipes/nope.json\n', good))
 
