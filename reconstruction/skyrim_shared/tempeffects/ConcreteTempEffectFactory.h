@@ -28,7 +28,8 @@ inline void InitializeTempEffectFactories()
     }
 }
 
-// Empty base that holds the factory's table slot while the factory exists.
+// Empty base that holds the factory's table slot while the factory exists. It is a modelling device: the type
+// information names no such base.
 template <TEMP_EFFECT_TYPE TYPE>
 struct TempEffectFactoryRegistration
 {

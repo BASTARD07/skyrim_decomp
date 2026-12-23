@@ -5,6 +5,7 @@
 // hkLimitedHingeConstraintCinfo, hkMalleableConstraintCinfo, hkPrismaticConstraintCinfo, hkHingeConstraintCinfo, hkBallAndSocketConstraintCinfo, hkHingeLimitsConstraintCinfo, hkRagdollConstraintCinfo, hkRagdollLimitsConstraintCinfo, hkStiffSpringConstraintCinfo, hkWheelConstraintCinfo, hkBreakableConstraintCinfo, hkGenericConstraintCinfo, hkPointToPathConstraintCinfo, hkConstraintCinfo, hkSerializableCinfo: EXE_RTTI
 // Unk_2F, CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The CrashLogger PDB names most of the settings functions <settings type>::Create; the vtables hold them in the wrapper's slot 2F.
+// It names a member of an unrelated class at 0x1092e30, which is in the same slot of its own wrapper's vtable.
 // CreateCinfo, CloneConstraint, objectCount, hkSerializableCinfo::createdData, hkConstraintCinfo::unk10, hkConstraintCinfo::unk18, hkConstraintCinfo::unk20: GUESS(low)
 #pragma once
 

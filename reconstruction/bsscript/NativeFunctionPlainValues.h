@@ -10,7 +10,6 @@
 namespace BSScript
 {
     // The one "no value" object of the image; it is built on first use.
-    // guess: each script class registered its functions in its own source file, so the dispatchers that hold this body have a file each here.
     inline const Variable& NoneVariable()
     {
         static Variable none;
