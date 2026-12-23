@@ -4,6 +4,7 @@
 // 0x10ae8c0 bhkConvexVerticesShape::LoadBinary
 // CI hash: 0x10ae8c0 ?LoadBinary@bhkConvexVerticesShape@@UEAAXAEAVNiStream@@@Z
 // Adapted bodies: none.
+// created, info: GUESS(low)
 #include "bhkConvexVerticesShape_10ae8c0.h"
 
 // Reads the settings and the vertex and plane arrays of a convex hull and brings older files to the current unit.

@@ -4,6 +4,7 @@
 // 0x108bbd0 bhkPackedNiTriStripsShape::LoadBinary
 // CI hash: 0x108bbd0 ?LoadBinary@bhkPackedNiTriStripsShape@@UEAAXAEAVNiStream@@@Z
 // Adapted bodies: none.
+// created, info, radiusSize, laneSize: GUESS(low)
 #include "bhkPackedNiTriStripsShape_108bbd0.h"
 
 // Files before this version get this radius instead of the one they store.

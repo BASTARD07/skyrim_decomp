@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The form bases, components, containers and the CreateImpl body: from TESForm_264530.h and ConcreteFormFactory.h, labelled there
 // Sibling source: fo4-private@1b765c70 src/Shared/Magic/EnchantmentItem.cpp:25
-// EnchantmentItem, data, InitializeData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EnchantmentItem::InitializeData: SIBLING(fo4-private@1b765c70, author-permission); the body is adapted from the sibling, the name is also in CommonLibSSE-NG
+// EnchantmentItem, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnchantmentItem::EnchantmentItem, EnchantmentItem::Data::Data: GUESS(low); inlined constructors; the cost override is written twice, so the data has a constructor of its own
 // EnchantmentItem::Data, costOverride, flags, castingType, chargeOverride, delivery, spellType, chargeTime, baseEnchantment, wornRestrictions: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicSystem, CastingType, Delivery, SpellType, kScroll, kTotal, kEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the enumerators used here

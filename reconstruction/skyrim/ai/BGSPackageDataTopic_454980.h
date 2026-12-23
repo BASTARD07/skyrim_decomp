@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template and one class name from the sibling declarations; community declarations).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template and one class name from the sibling declarations; community declarations; sibling-build symbol names through the included shared header).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPackageDataTopic, BGSNamedPackageData, IPackageData: EXE_RTTI STANDIN; the base chain and names from the type descriptors of the creator and of the class's virtual table

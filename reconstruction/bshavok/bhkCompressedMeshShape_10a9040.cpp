@@ -4,6 +4,7 @@
 // 0x10a9040 bhkCompressedMeshShape::LoadBinary
 // CI hash: 0x10a9040 ?LoadBinary@bhkCompressedMeshShape@@UEAAXAEAVNiStream@@@Z
 // Adapted bodies: none.
+// created, info: GUESS(low)
 #include "bhkCompressedMeshShape_10a9040.h"
 
 // Reads the settings of a compressed mesh and the link to its data.

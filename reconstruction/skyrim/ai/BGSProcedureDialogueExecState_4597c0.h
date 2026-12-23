@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template and one class name from the sibling declarations; community declarations).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template and one class name from the sibling declarations; community declarations; sibling-build symbol names through the included shared header).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureDialogueExecState, BGSProcedureTreeSimultaneousExecState, BGSProcedureTreeRandomExecState, BGSProcedureTreeOneChildExecState, IProcedureTreeExecState, BGSTypedItem: EXE_RTTI STANDIN; named by the type descriptors of the creators and of the classes' virtual tables
@@ -108,7 +108,7 @@ public:
     ~BSTArrayBase();  // callee at 0xce0ca0
 
     // Presumably reserves room for the elements through the functor.
-    bool InitialReserve(IAllocatorFunctor* a_functor, std::uint32_t a_count, std::uint32_t a_elemSize);  // callee at 0xce09f0
+    bool InitialReserve(IAllocatorFunctor& a_functor, std::uint32_t a_count, std::uint32_t a_elemSize);  // callee at 0xce09f0
 
     std::uint32_t _size;  // 00
 };
@@ -142,7 +142,7 @@ public:
     explicit BSTArray(std::uint32_t a_capacity)
     {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        InitialReserve(&functor, a_capacity, sizeof(T));
+        InitialReserve(functor, a_capacity, sizeof(T));
     }
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");

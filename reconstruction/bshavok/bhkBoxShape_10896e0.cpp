@@ -4,6 +4,7 @@
 // 0x10896e0 bhkBoxShape::LoadBinary
 // CI hash: 0x10896e0 ?LoadBinary@bhkBoxShape@@UEAAXAEAVNiStream@@@Z
 // Adapted bodies: none.
+// info: GUESS(low)
 #include "bhkBoxShape_10896e0.h"
 
 // Reads the settings of a box and brings the half extents of older files to the current unit.

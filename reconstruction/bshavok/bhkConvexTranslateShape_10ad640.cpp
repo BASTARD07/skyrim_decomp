@@ -4,6 +4,7 @@
 // 0x10ad640 bhkConvexTranslateShape::LoadBinary
 // CI hash: 0x10ad640 ?LoadBinary@bhkConvexTranslateShape@@UEAAXAEAVNiStream@@@Z
 // Adapted bodies: none.
+// info: GUESS(low)
 #include "bhkConvexTranslateShape_10ad640.h"
 
 // Reads the link to the child shape and the settings, and brings the translation of older files to the current unit.

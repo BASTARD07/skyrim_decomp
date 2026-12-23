@@ -4,6 +4,7 @@
 // 0x10881a0 bhkSimpleShapePhantom::LoadBinary
 // CI hash: 0x10881a0 ?LoadBinary@bhkSimpleShapePhantom@@UEAAXAEAVNiStream@@@Z
 // Adapted bodies: none.
+// created: GUESS(low)
 #include "bhkSimpleShapePhantom_10881a0.h"
 
 // Reads the settings and resets the transform in them, so the phantom starts at the origin.

@@ -4,6 +4,7 @@
 // 0x10888c0 bhkCapsuleShape::LoadBinary
 // CI hash: 0x10888c0 ?LoadBinary@bhkCapsuleShape@@UEAAXAEAVNiStream@@@Z
 // Adapted bodies: none.
+// info: GUESS(low)
 #include "bhkCapsuleShape_10888c0.h"
 
 // Reads the settings of a capsule and brings the axis ends of older files to the current unit.

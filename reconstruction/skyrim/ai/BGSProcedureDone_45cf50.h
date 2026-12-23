@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names through the included header; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers).
+// Source exposure: mixed (CrashLogger PDB names through the included header; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers; sibling-build symbol names through the included shared header).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureDone, IProcedure: EXE_RTTI; named by the type descriptors of the creator and of the class's virtual table. The table also names a BGSProcedureTyped layer between the class and BGSProcedureBase, which adds nothing here and is left out

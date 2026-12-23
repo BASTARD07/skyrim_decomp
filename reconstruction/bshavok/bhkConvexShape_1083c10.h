@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBinaryStream, NiStream, bhkRefObject, bhkSerializable, bhkShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the shape units need are declared
 // bhkSphereRepShape, bhkConvexShape: STANDIN EXE_RTTI; class names from the virtual tables
-// NiBinaryStream::ReadFn, iStr, oStr, bhkRefObject::SetReferencedObject, bhkRefObject::AdjustRefCount, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream::ReadFn, NiBinaryStream::WriteFn, a_this, a_buffer, a_bytes, a_componentSizes, a_numComponents, iStr, oStr, bhkRefObject::SetReferencedObject, bhkRefObject::AdjustRefCount, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkSerializable::GetWorld1, bhkSerializable::GetWorld2, bhkSerializable::MoveToWorld, bhkSerializable::RemoveFromCurrentWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_30, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the signatures are read from the image
 // bhkSerializable::LoadBinary, bhkShape::LoadBinary, bhkShape::materialID, bhkShape::filterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkConvexShape::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix

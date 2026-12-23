@@ -6,7 +6,7 @@
 // bhkConvexVerticesShape::Unk_2F: GUESS(low); overrides the bhkSerializable slot of that name
 // VectorArray, VectorArray::data, VectorArray::size, VectorArray::capacityAndFlags: STANDIN GUESS(low); laid out as an array of the Havok library
 // bhkConvexVerticesShapeCinfo, bhkConvexVerticesShapeCinfo::vertices, bhkConvexVerticesShapeCinfo::planes: STANDIN GUESS(low); the settings record of this shape
-// bhkConvexVerticesShapeCinfo::Function10ae1d0, Function1095180, Function1094580, recordSize: GUESS(low)
+// bhkConvexVerticesShapeCinfo::Function10ae1d0, Function1095180, Function1094580, recordSize, a_array, a_size: GUESS(low)
 #pragma once
 
 #include "bhkConvexShape_1083c10.h"

@@ -4,8 +4,8 @@
 // bhkRefObject, bhkSerializable, bhkAction, bhkBinaryAction, bhkAngularDashpotAction, bhkDashpotAction, bhkSpringAction: EXE_RTTI
 // bhkRefObject::SetReferencedObject, bhkRefObject::AdjustRefCount, bhkRefObject::referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkSerializable::GetWorld1, bhkSerializable::GetWorld2, bhkSerializable::MoveToWorld, bhkSerializable::RemoveFromCurrentWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_30, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// bhkSerializable::CloneCritLock, bhkSerializable::CloneCritUnlock, bhkWorld: SYMBOLS(tesv-2013-map)
-// hkReferencedObject, hkpWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkSerializable::CloneCritLock, bhkSerializable::CloneCritUnlock: SYMBOLS(tesv-2013-map)
+// hkReferencedObject, hkpWorld, bhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ahkpWorld: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkAngularDashpotAction::CreateClone, bhkDashpotAction::CreateClone, bhkSpringAction::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_stream, a_world, a_object, a_increment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

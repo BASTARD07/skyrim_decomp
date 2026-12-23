@@ -4,6 +4,7 @@
 // 0x10afcc0 bhkCylinderShape::LoadBinary
 // CI hash: 0x10afcc0 ?LoadBinary@bhkCylinderShape@@UEAAXAEAVNiStream@@@Z
 // Adapted bodies: none.
+// info: GUESS(low)
 #include "bhkCylinderShape_10afcc0.h"
 
 // Reads the settings of a cylinder and brings the lengths of older files to the current unit.
