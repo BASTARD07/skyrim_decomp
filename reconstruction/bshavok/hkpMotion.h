@@ -65,6 +65,7 @@ public:
     virtual void Slot20(const __m128* a_impulse, void* a_point);
     virtual void Slot21(const __m128* a_impulse);
 
+    // The CrashLogger prototype says void; the compared code hands back the mass it computed as a float.
     float GetMass();
 
     std::uint64_t     unk10[2];                       // 010

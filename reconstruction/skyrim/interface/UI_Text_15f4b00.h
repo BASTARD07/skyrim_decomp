@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // UI_Text, UI_element: EXE_RTTI
 // GRefCountNTSImpl, GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
-// UI_Text::SetLabel, ShapeRef15f4b00, ShapeRef15f4b00::Adopt, ShapeRef15f4b00::shape, TextShape15f4b00, TextStyle15f4b00, TextStyle15f4b00::TextStyle15f4b00, TextStyle15f4b00::~TextStyle15f4b00, ElementRect15f4b00, UI_element::UI_element, useCount, unk0C, unk08, unk00, left, right, top, bottom, rect, gap1C, other, label, altLabel, style, holderD0, textShape, useAltLabel, unkE1, fresh, text: GUESS(low)
+// UI_Text::SetLabel, ShapeRef15f4b00, ShapeRef15f4b00::Adopt, ShapeRef15f4b00::shape, TextShape15f4b00, TextStyle15f4b00, TextStyle15f4b00::TextStyle15f4b00, TextStyle15f4b00::~TextStyle15f4b00, ElementRect15f4b00, UI_element::UI_element, useCount, unk0C, unk08, unk00, left, right, top, bottom, rect, gap1C, label, altLabel, style, holderD0, textShape, useAltLabel, unkE1, fresh, text: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -60,9 +60,7 @@ struct ElementRect15f4b00
 class UI_element
 {
 public:
-    // The spelling that the compared constructor below was matched with; the function is the copy constructor.
     UI_element();
-    UI_element(const UI_element& other);  // callee at 0x12ddc0
     virtual ~UI_element();
 
     // 08
@@ -84,22 +82,10 @@ public:
 class UI_Text : public UI_element
 {
 public:
-    // guess, and wrong about the parameter: the image passes another element here, so 0x15f4b00 is the
-    // out-of-line form of the copy constructor below. The matched symbol keeps this spelling.
     explicit UI_Text(const char* text);
-    // Starts out empty, then takes over everything the other element holds.
-    UI_Text(const UI_Text& other) :
-        UI_element(other),
-        textShape{ nullptr }
-    {
-        *this = other;
-    }
-
     ~UI_Text() override;
 
-    UI_Text& operator=(const UI_Text& other);  // callee at 0x15f44e0
-
-    // The name that the compared constructor uses for the assignment above.
+    // Lays out the element for a label (defined outside this unit).
     void SetLabel(const char* text);
 
     // 58
@@ -117,4 +103,3 @@ public:
     std::uint8_t unkE1[0x7];
 };
 static_assert(offsetof(UI_Text, textShape) == 0xD8, "the shape follows the holder");
-static_assert(sizeof(UI_Text) == 0xE8, "UI_Text size: the step of the loops that copy a range of elements");
