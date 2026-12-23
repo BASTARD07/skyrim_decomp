@@ -59,7 +59,7 @@ public:
     virtual ~ITweenerNodeFollowerSetup();  // 00; callee at 0x7ab9a0
 };
 
-// A counted pointer.
+// Presumably an owning pointer.
 struct FollowerPtr38
 {
     // Starts empty.

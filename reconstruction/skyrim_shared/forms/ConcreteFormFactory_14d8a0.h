@@ -4,7 +4,7 @@
 // The form bases, components, containers and the CreateImpl body: from TESForm_264530.h and ConcreteFormFactory.h, labelled there
 // Sibling source: fo4-private@1b765c70 src/Shared/Magic/EnchantmentItem.cpp:25
 // EnchantmentItem, data, InitializeData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EnchantmentItem::EnchantmentItem, EnchantmentItem::Data::Data: GUESS(low); inlined constructors, split as the two writes of the cost override suggest
+// EnchantmentItem::EnchantmentItem, EnchantmentItem::Data::Data: GUESS(low); inlined constructors; the cost override is written twice, so the data has a constructor of its own
 // EnchantmentItem::Data, costOverride, flags, castingType, chargeOverride, delivery, spellType, chargeTime, baseEnchantment, wornRestrictions: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicSystem, CastingType, Delivery, SpellType, kScroll, kTotal, kEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the enumerators used here
 // MagicItem, effects, hostileCount, avEffectSetting, preloadCount, preloadedItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); preloadedItem is kept as a bare pointer, and the slots MagicItem adds are left out

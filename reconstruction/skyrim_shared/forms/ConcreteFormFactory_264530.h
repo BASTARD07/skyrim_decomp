@@ -7,8 +7,6 @@
 // BGSOutfit::BGSOutfit: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls the separate copy at 0x2646f0 BGSOutfit::ctor
 // InitializeData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sourceFiles is kept as a bare pointer
-// Outfit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the form types of the factories that include this header
-// size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because the shared BSTArray.h has no constructors
 #pragma once
 
 #include "ConcreteFormFactory.h"

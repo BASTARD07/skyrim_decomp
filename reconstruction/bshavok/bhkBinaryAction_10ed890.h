@@ -194,7 +194,7 @@ class bhkBinaryAction : public bhkAction
 public:
     void LinkObject(NiStream& a_stream) override;            // 19, compared: 0x10ed890
     bool RegisterStreamables(NiStream& a_stream) override;   // 1A, compared: 0x10ed920
-    void SaveBinary(NiStream& a_stream) override;            // 1B, compared: 0x10ed970 in bhkBinaryAction_10ed970.cpp
+    void SaveBinary(NiStream& a_stream) override;            // 1B, not compared: 0x10ed970
     bool IsEqual(NiObject* a_object) override;               // 1C, compared: 0x10eda00
     bhkBinaryActionCinfo* Unk_2F(bool& a_created) override;  // 2F
 

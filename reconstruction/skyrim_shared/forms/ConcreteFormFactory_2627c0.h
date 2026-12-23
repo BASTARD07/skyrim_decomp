@@ -6,7 +6,6 @@
 // BGSLensFlare::BGSLensFlare: GUESS(low); CrashLogger names no constructor that fits, because its BGSLensFlare::ctor is the destructor
 // BSLensFlareRenderData, fadeDistRadiusScale, colorInfluence, sprites: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the sprite pointers are kept as bare pointers
 // BSLensFlareSpriteRenderData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as a pointer type
-// size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because the shared BSTArray.h has no constructors
 // kInitialSpriteCapacity: GUESS(low)
 #pragma once
 

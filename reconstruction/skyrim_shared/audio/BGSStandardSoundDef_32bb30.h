@@ -80,8 +80,8 @@ public:
     {
     }
 
-    // The engine heap. The specification is throw() because the target tests the result before it constructs.
-    static void* operator new(std::size_t a_size) throw()
+    // The engine heap.
+    static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }

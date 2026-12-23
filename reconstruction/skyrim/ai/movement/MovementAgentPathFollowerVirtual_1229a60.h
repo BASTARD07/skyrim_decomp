@@ -7,7 +7,7 @@
 // ArrayPair15741d0, ArrayPair15741d0::unk00, ArrayPair15741d0::unk18: STANDIN GUESS(low); two arrays in a row
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase: from bscore/BSTArray.h, labelled there
 // MovementAgent, movementState, IMovementState, refCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; a partial view, only the constructor and the destructor slot are declared
-// IMovementPathManagerAgent, BSIntrusiveRefCounted: EXE_RTTI STANDIN; as in MovementPathManagerAgentLoadedAreaMonitor_12273f0.h, which is not included because its MovementAgent has no out-of-line constructor
+// IMovementPathManagerAgent, BSIntrusiveRefCounted: EXE_RTTI STANDIN; MovementPathManagerAgentLoadedAreaMonitor_12273f0.h also declares them, with a placeholder first slot and without the out-of-line MovementAgent constructor
 // refCounted, a_size: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // BSReadWriteLock: from bscore/BSReadWriteLock.h, labelled there
@@ -32,8 +32,8 @@ struct BSIntrusiveRefCounted
 class MovementAgent
 {
 public:
-    // The engine heap. The specification is throw() because the target tests the result before it constructs.
-    static void* operator new(std::size_t a_size) throw()
+    // The engine heap.
+    static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
@@ -104,7 +104,7 @@ public:
     virtual ~IMovementQueryFlight();  // 00; callee at 0x1229660
 };
 
-// A counted pointer.
+// Presumably an owning pointer.
 struct FlightPtr40
 {
     // Starts empty.
@@ -115,7 +115,7 @@ struct FlightPtr40
 };
 static_assert(sizeof(FlightPtr40) == 0x8, "FlightPtr40 size");
 
-// A counted pointer to another type.
+// Presumably an owning pointer to another type.
 struct FlightPtr48
 {
     // Starts empty.

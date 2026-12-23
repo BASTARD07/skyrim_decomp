@@ -6,7 +6,7 @@
 // BSTSmartPointer, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the empty start
 // BSString: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; an alias of a string template in CommonLibSSE-NG
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one 16-bit field there, declared here as two bytes because the image clears it apart from the other zeros
+// unk08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one 16-bit field there, declared here as two separate bytes
 // unk09: GUESS(low); the second of those bytes
 // BSString::text, BSString::length, BSString::maxLength, a_size: GUESS(low)
 // g_invalidHandle219e55c: STANDIN GUESS(low); the merged unit bsscript/GlobalRefs3d8900_3d8900.h uses the same name
@@ -38,8 +38,8 @@ public:
     }
     virtual ~IUIMessageData();  // 00
 
-    // The engine heap. The specification is throw() because the target tests the result before it constructs.
-    static void* operator new(std::size_t a_size) throw()
+    // The engine heap.
+    static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }

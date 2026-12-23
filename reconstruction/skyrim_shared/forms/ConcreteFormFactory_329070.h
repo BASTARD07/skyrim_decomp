@@ -2,14 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing; the BGSSoundCategory constructor body follows the merged unit for 0x329260; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The form bases, components, containers and the CreateImpl body: from TESForm_264530.h and ConcreteFormFactory.h, labelled there
-// ConcreteFormFactory: EXE_RTTI; the template arguments follow the type descriptor of the factory whose table holds the function in slot 1
-// CreateImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot 1 name of IFormFactory. The body here is the generic one of the template
 // BGSSoundCategory, flags, unk3C, parentCategory, unk48, attenuation, staticMult, defaultMenuValue, volumeMult, frequencyMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSoundCategory::BGSSoundCategory: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls it BGSSoundCategory::ctor
 // BSISoundCategory: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Matches, GetCategoryVolume, SetCategoryVolume, GetCategoryFrequency, SetCategoryFrequency, GetCategoryAttenuation, SetCategoryAttenuation, a_category, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sourceFiles and textures are kept as bare pointers
-// SoundCategory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the form types of the factories that include this header
 #pragma once
 
 #include "ConcreteFormFactory.h"

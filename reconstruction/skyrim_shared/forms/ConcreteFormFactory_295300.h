@@ -61,7 +61,6 @@ struct INTERIOR_DATA
         lightFadeStart = 0.0f;
         lightingTemplateInheritanceFlags = kDefaultInheritance;
         unk5C = 0;
-        // Cleared after the flags, as the image does.
         lightFadeEnd = 0.0f;
     }
 
