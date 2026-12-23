@@ -2,7 +2,7 @@
 // Code origin: adapted from pngrtran.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngrtran.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced.
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngrtran.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced, indentation and parameter lists reformatted, comments about the build configuration left out.
 // 0x119f460 png_init_read_transformations
 // 0x11a01a0 png_read_transform_info
 // 0x11a0e70 png_set_gamma

@@ -2,7 +2,7 @@
 // Code origin: adapted from pngrtran.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngrtran.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced.
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngrtran.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced, indentation and parameter lists reformatted, a sentence added above functions that have no comment upstream.
 // 0x119bcd0 png_build_grayscale_palette
 // 0x119bd50 png_do_background
 // 0x119cf20 png_do_chop

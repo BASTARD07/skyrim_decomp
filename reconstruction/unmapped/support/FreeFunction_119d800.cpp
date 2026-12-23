@@ -2,7 +2,7 @@
 // Code origin: adapted from pngrtran.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngrtran.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced.
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngrtran.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced, indentation and parameter lists reformatted, comments on the bytes that stay as they are reworded, a sentence added above functions that have no comment upstream.
 // 0x119d800 png_do_gamma
 // 0x119dca0 png_do_gray_to_rgb
 // 0x119de60 png_do_read_filler
@@ -652,8 +652,9 @@ void png_do_read_swap_alpha(png_row_infop row_info, png_bytep row)
 }
 
 /* reduce RGB files to grayscale, with or without alpha
- * using the equation given in Poynton's ColorFAQ
- * Copyright (c) 1998-01-04 Charles Poynton
+ * using the equation given in Poynton's ColorFAQ at
+ * <http://www.inforamp.net/~poynton/>
+ * Copyright (c) 1998-01-04 Charles Poynton poynton at inforamp.net
  *
  *     Y = 0.212671 * R + 0.715160 * G + 0.072169 * B
  *

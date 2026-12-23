@@ -2,7 +2,7 @@
 // Code origin: adapted from pngset.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngset.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced.
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngset.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced, indentation and parameter lists reformatted, a sentence added above functions that have no comment upstream.
 // 0x11a2460 png_permit_empty_plte
 // png_permit_empty_plte: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // empty_plte_permitted: COMMUNITY(pnggroup/libpng@413ed282, Libpng)

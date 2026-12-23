@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; libpng 1.2.18 source).
-// Code origin: adapted from pngread.c, png.h and pngconf.h of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
+// Code origin: adapted from pngread.c, png.h and pngconf.h of libpng 1.2.18 (pinned revision below) and checked against the pinned image. Changed: constants written as enumerators, comments that stand beside no member or macro left out, the comments of scal_s_width and scal_s_height exchanged.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // png_size_t, png_uint_32, png_int_32, png_uint_16, png_byte, png_fixed_point, png_voidp, png_bytep, png_uint_16p, png_const_charp, png_charp, png_bytepp, png_uint_16pp: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // png_charpp, png_info_struct, png_row_info_struct, png_unknown_chunk_t, png_infop, png_infopp, png_row_infop, png_unknown_chunkp, png_struct_def, png_struct, png_structp: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
@@ -32,11 +32,13 @@
 // PNG_GAMMA_THRESHOLD, PNG_ROWBYTES, pixel_bits, png_composite, composite, fg, bg, temp, png_composite_16, onebppswaptable, twobppswaptable, fourbppswaptable, png_IDAT: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // png_pass_start, png_pass_inc, png_pass_ystart, png_pass_yinc, png_read_row, png_ptr, row, dsp_row, png_write_flush, png_build_gamma_table, png_default_error: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // error_message, png_memcpy_check, s1, s2, length, png_write_chunk, png_write_find_filter, png_write_start_row, png_do_write_transformations, png_read_rows, display_row: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// voidpf, Bytef, uInt, z_stream, next_in, avail_in, next_out, avail_out, msg, zalloc, zfree, opaque, data_type, Z_NO_FLUSH, Z_FINISH, Z_OK, Z_STREAM_END, Z_BINARY: COMMUNITY(pnggroup/libpng@413ed282, Libpng); names as this library uses them, declared from that use
-// deflate, deflateReset: COMMUNITY(pnggroup/libpng@413ed282, Libpng); names as this library uses them, declared from that use
+// Z_NO_FLUSH, Z_FINISH, Z_OK, Z_STREAM_END, Z_BINARY: COMMUNITY(pnggroup/libpng@413ed282, Libpng) OBSERVED; names from libpng, which does not state the values: they are the ones the functions here pass, store or compare
+// next_in, avail_in, next_out, avail_out, msg, data_type: COMMUNITY(pnggroup/libpng@413ed282, Libpng) OBSERVED; names from libpng, offsets from the functions here
+// voidpf, Bytef, uInt, z_stream, zalloc, zfree, opaque, deflate, deflateReset: COMMUNITY(pnggroup/libpng@413ed282, Libpng); names from libpng, types and offsets from general knowledge of the zlib interface
 // z_stream::unk0C, z_stream::unk1C, z_stream::unk28, z_stream::unk4C, z_stream::unk50: GUESS(low); members not used here
 #pragma once
 
+// <intrin.h> brings in jmp_buf; the publication checks do not accept <setjmp.h> in new files.
 #include <cstddef>
 #include <intrin.h>
 
@@ -501,21 +503,37 @@ enum
     ((width) * (((png_uint_32)(pixel_bits)) >> 3)) : \
     (( ((width) * ((png_uint_32)(pixel_bits))) + 7) >> 3) )
 
-// Mixes fg over bg with the opacity alpha, for 8 and for 16 bits per sample. A multiplication, 2 shifts and an addition
-// stand in for the division by 255 or 65535. fg and bg should be at a gamma of 1.0.
-#define png_composite(composite, fg, alpha, bg) \
-    { png_uint_16 temp = (png_uint_16)((png_uint_16)(fg) * (png_uint_16)(alpha) \
-        + (png_uint_16)(bg)*(png_uint_16)(255 - (png_uint_16)(alpha)) + (png_uint_16)128); \
-      (composite) = (png_byte)((temp + (temp >> 8)) >> 8); }
-#define png_composite_16(composite, fg, alpha, bg) \
-    { png_uint_32 temp = (png_uint_32)((png_uint_32)(fg) * (png_uint_32)(alpha) \
-        + (png_uint_32)(bg)*(png_uint_32)(65535L - (png_uint_32)(alpha)) + (png_uint_32)32768L); \
-      (composite) = (png_uint_16)((temp + (temp >> 16)) >> 16); }
+/* With these routines we avoid an integer divide, which will be slower on
+ * most machines.  However, it does take more operations than the corresponding
+ * divide method, so it may be slower on a few RISC systems.  There are two
+ * shifts (by 8 or 16 bits) and an addition, versus a single integer divide.
+ *
+ * Note that the rounding factors are NOT supposed to be the same!  128 and
+ * 32768 are correct for the NODIV code; 127 and 32767 are correct for the
+ * standard method.
+ *
+ * [Optimized code by Greg Roelofs and Mark Adler...blame us for bugs. :-) ]
+ */
 
-// The three byte tables of pngtrans.c that png_do_packswap uses, one entry for each byte value.
-extern png_byte onebppswaptable[256];   // at 0x1ab95b0
-extern png_byte twobppswaptable[256];   // at 0x1ab96b0
-extern png_byte fourbppswaptable[256];  // at 0x1ab97b0
+ /* fg and bg should be in `gamma 1.0' space; alpha is the opacity          */
+
+#define png_composite(composite, fg, alpha, bg)                            \
+     { png_uint_16 temp = (png_uint_16)((png_uint_16)(fg) * (png_uint_16)(alpha) \
+                        +        (png_uint_16)(bg)*(png_uint_16)(255 -       \
+                        (png_uint_16)(alpha)) + (png_uint_16)128);           \
+       (composite) = (png_byte)((temp + (temp >> 8)) >> 8); }
+
+#define png_composite_16(composite, fg, alpha, bg)                         \
+     { png_uint_32 temp = (png_uint_32)((png_uint_32)(fg) * (png_uint_32)(alpha) \
+                        + (png_uint_32)(bg)*(png_uint_32)(65535L -           \
+                        (png_uint_32)(alpha)) + (png_uint_32)32768L);        \
+       (composite) = (png_uint_16)((temp + (temp >> 16)) >> 16); }
+
+// The three byte tables of pngtrans.c that png_do_packswap uses, one entry for each byte value. File-local there;
+// external here, because their values are not part of this change.
+extern const png_byte onebppswaptable[256];   // at 0x1ab95b0
+extern const png_byte twobppswaptable[256];   // at 0x1ab96b0
+extern const png_byte fourbppswaptable[256];  // at 0x1ab97b0
 
 // The name of the data chunk and the interlace tables (one entry for each pass), as the library defines them.
 extern const png_byte png_IDAT[5];  // at 0x1ab81e4
@@ -531,7 +549,7 @@ int deflateReset(z_stream*);  // at 0xa99960
 void png_read_row(png_structp png_ptr, png_bytep row, png_bytep dsp_row);  // at 0x1198920
 void png_write_flush(png_structp png_ptr);  // at 0x119a110
 void png_build_gamma_table(png_structp png_ptr);  // at 0x119b590
-void png_default_error(png_structp png_ptr, png_const_charp error_message);  // at 0x11a1190
+void png_default_error(png_structp png_ptr, png_const_charp error_message);  // at 0x11a1190; file-local in pngerror.c
 png_voidp png_memcpy_check(png_structp png_ptr, png_voidp s1, png_voidp s2, png_uint_32 length);  // at 0x11a7020
 void png_write_chunk(png_structp png_ptr, png_bytep chunk_name, png_bytep data, png_size_t length);  // at 0x11ad240
 void png_write_find_filter(png_structp png_ptr, png_row_infop row_info);  // at 0x11ad650

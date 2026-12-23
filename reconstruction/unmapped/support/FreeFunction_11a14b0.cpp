@@ -2,7 +2,7 @@
 // Code origin: adapted from pngerror.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngerror.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced.
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngerror.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced, indentation and parameter lists reformatted, terminating characters written as 0, the file-local png_default_error declared external.
 // 0x11a14b0 png_error
 // png_error: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // offset, i: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
