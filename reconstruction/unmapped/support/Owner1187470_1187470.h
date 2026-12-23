@@ -33,7 +33,7 @@ public:
 // NOTE: original steps back once more after the first element, and starts in front of it when there are none; it does not use
 // the pointer there.
 template <class T>
-void DestructArray(T* a_ptr, std::uint64_t a_count)
+inline void DestructArray(T* a_ptr, std::uint64_t a_count)
 {
     a_ptr += a_count - 1;
     for (std::uint64_t i = 0; i < a_count; ++i) {
