@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Obj20c320, Node20c320, Queue20c320, Obj20c320::Push, a_node: GUESS(low)
 // Node20c320::unk00, Node20c320::next, Queue20c320::lock, Queue20c320::head, Queue20c320::tail, Queue20c320::Lock, Queue20c320::Unlock, Queue20c320::Append: GUESS(low)
+// Sleep, a_milliseconds: GUESS(low); the Windows import, declared as the platform documents it
 // Obj20c320::unk00, Obj20c320::queuePair, DoubleQueue20c320, DoubleQueue20c320::queues, DoubleQueue20c320::current, DoubleQueue20c320::Pending, kQueueCount: GUESS(low)
 #pragma once
 
@@ -69,8 +70,9 @@ struct DoubleQueue20c320
     }
 
     Queue20c320   queues[kQueueCount];  // 00
-    // volatile: GUESS(low); another thread is taken to change which queue is filled while entries are pushed without a common lock
-    volatile std::uint32_t current;     // 30
+    // volatile: 0x19ca40 swaps this value of an object laid out like this one with an interlocked exchange, without taking a queue's lock;
+    // 0xfcb0f0 calls both 0x19ca40 and 0x20c050, the function that calls Push
+    volatile std::uint32_t current;  // 30
 };
 static_assert(offsetof(DoubleQueue20c320, current) == 0x30, "current offset");
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations through the included shared header).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; CrashLogger PDB names; community declarations through the included shared header).
 // Code origin: the slot mask helpers adapt InventoryEntryData::GetSlotMask and GetWeaponSlotMask of the repository inventory units; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryUtils, GetWornMaskVisitor: EXE_RTTI STANDIN
@@ -21,8 +21,9 @@ constexpr std::int32_t  kWeaponTypes = 10;
 
 namespace InventoryUtils
 {
-    // Collects the slot masks of the visited entries. The image places the class in an unnamed namespace; a class
-    // with virtual functions is declared in the enclosing one here.
+    // Collects the slot masks of the visited entries, leaving out entries with no object, lights, weapons and ammunition.
+    // The image places the class in an unnamed namespace. It is declared in the enclosing one here, because symbols of an
+    // unnamed namespace contain a value made from the source path and would differ between checkouts.
     class GetWornMaskVisitor : public InventoryChanges::IItemChangeVisitor
     {
     public:

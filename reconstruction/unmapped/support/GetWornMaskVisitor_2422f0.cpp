@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations through the included shared header).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; CrashLogger PDB names; community declarations through the included shared header).
 // Code origin: the slot mask helpers adapt InventoryEntryData::GetSlotMask and GetWeaponSlotMask of the repository inventory units; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2422f0 InventoryUtils::GetWornMaskVisitor::Visit
@@ -17,7 +17,7 @@ inline std::int32_t GetWeaponSlotMask(const TESObjectWEAP* a_weapon)
     return mask;
 }
 
-// The mask of the entry's biped component when it has one, otherwise a value chosen by form type. Visit has already left out lights,
+// The mask of the entry's biped component when it has one, otherwise a value chosen by form type; 0 when there is no object. Visit has already left out lights,
 // weapons and ammunition, so for it only the default case is reached.
 inline std::uint32_t GetEntrySlotMask(const InventoryEntryData* a_entry)
 {

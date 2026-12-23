@@ -6,7 +6,7 @@
 // ScriptVariable::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at another offset here
 // ScriptVariable::id, ScriptVariable::value, ScriptVariable::isInteger: GUESS(low); spelled as the members of NG's SCRIPT_LOCAL, whose value is a float
 // BSStringT, DynamicMemoryManagementPol, QString: SIBLING(fo4-private@1b765c70, author-permission) STANDIN
-// ScriptVariable::DiffersFrom, ScriptName, _stricmp, a_other, theirs, ours: GUESS(low)
+// ScriptVariable::DiffersFrom, ScriptName, _stricmp, a_lhs, a_rhs, a_other, theirs, ours: GUESS(low)
 #pragma once
 
 #include <cstddef>

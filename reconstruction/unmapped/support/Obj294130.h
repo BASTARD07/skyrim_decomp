@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included shared header).
 // Code origin: original reconstruction from the pinned image listing; the inlined lock bodies are the adapted ones of the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Obj294130, Obj294130::GetUnk28, Obj294130::unk00, Obj294130::unk28: GUESS(low)
+// Obj294130, Obj294130::GetUnk28, Obj294130::unk00, Obj294130::unk28, guard: GUESS(low)
 #pragma once
 
 #include <cstddef>

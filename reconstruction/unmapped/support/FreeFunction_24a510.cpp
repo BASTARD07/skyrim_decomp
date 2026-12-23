@@ -10,13 +10,13 @@
 void FunctionTiny24a510(TinyLeafLocal665460* a_visitor)
 {
     // The declared parameter type only holds the vtable pointer of the visitor.
-    MiscStatVisitor24a510* visitor = reinterpret_cast<MiscStatVisitor24a510*>(a_visitor);
-    if (g_miscStats24a510.size == 0) {
+    RowVisitor24a510* visitor = reinterpret_cast<RowVisitor24a510*>(a_visitor);
+    if (g_table31a4f98.size == 0) {
         return;
     }
 
-    Entry24a510* begin = static_cast<Entry24a510*>(g_miscStats24a510.data);
-    Entry24a510* end = begin + g_miscStats24a510.size;
+    Entry24a510* begin = static_cast<Entry24a510*>(g_table31a4f98.data);
+    Entry24a510* end = begin + g_table31a4f98.size;
     for (Entry24a510* entry = begin; entry != end; ++entry) {
         if (visitor->Visit(entry->unk00, entry->unk08, entry->unk14, entry->unk10, entry->unk18) != VisitResult24a510::kContinue) {
             return;
