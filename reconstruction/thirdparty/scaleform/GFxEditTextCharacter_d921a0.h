@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original, from the pinned image listing; the binding types come from the unit GFxEditTextCharacter_d93e90, the GetLog slot from SpriteLogd36170_d36170, the log call from FreeFunction_d4c270, GRefCountImpl from its solved unit, other GFx declarations from CommonLibSSE-NG
+// Code origin: original, from the pinned image listing; the binding types come from the unit ResourceBinding_d93e90, the GetLog slot from SpriteLogd36170_d36170, the log call from FreeFunction_d4c270, GRefCountImpl from its solved unit, other GFx declarations from CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GRefCountImpl, GRefCountImpl::AddRef, GRefCountImpl::Release, GFxState, GFxLog, GString, GString::c_str, GString::DataDesc, DataDesc::capacity, DataDesc::refCount, DataDesc::data, kTypeCode_Mask, kTypeCode_Shift, kFont, GFxResourceID, GFxResourceID::GetIDIndex, kIndexMask, id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxEditTextCharacter, Unk110d921a0, LogTarget: STANDIN GUESS(low)
@@ -11,7 +11,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "GFxEditTextCharacter_d93e90.h"
+#include "ResourceBinding_d93e90.h"
 
 // A resource type code holds the resource type in its second byte.
 constexpr std::uint32_t kTypeCode_Mask = 0xFF00;

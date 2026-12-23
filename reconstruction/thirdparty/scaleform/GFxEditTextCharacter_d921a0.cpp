@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original, from the pinned image listing; the binding types come from the unit GFxEditTextCharacter_d93e90, the GetLog slot from SpriteLogd36170_d36170, the log call from FreeFunction_d4c270, GRefCountImpl from its solved unit, other GFx declarations from CommonLibSSE-NG
+// Code origin: original, from the pinned image listing; the binding types come from the unit ResourceBinding_d93e90, the GetLog slot from SpriteLogd36170_d36170, the log call from FreeFunction_d4c270, GRefCountImpl from its solved unit, other GFx declarations from CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd921a0 GFxEditTextCharacter::Functiond921a0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

@@ -72,6 +72,7 @@ public:
     ~GString()
     {
         DataDesc* desc = GetDescriptor();
+        // Locked decrement, as in StringHandle_d07300.h; the last owner frees the block.
         if (_InterlockedExchangeAdd(&desc->refCount, -1) == 1) {
             g_globalHeap3275ae0->Free(desc);
         }

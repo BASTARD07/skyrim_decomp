@@ -4,7 +4,7 @@
 // 0xd93e90 ResourceBinding::Functiond93e90
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // Adapted bodies: none
-#include "GFxEditTextCharacter_d93e90.h"
+#include "ResourceBinding_d93e90.h"
 
 // Resolves a reference to a counted handle: through this binding's table when it holds an index, else directly.
 ResourceHandle ResourceBinding::Functiond93e90(const ResourceReference& reference)
