@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// Actor: CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// Actor_671b40: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // GetMappedObject671b40, KeyRecord671b40, key, KeyMap671b40, GetRecord, KeyMapOwner671b40, GetKeyMap, FoundObject671b40, GetTarget, ObjectSource671b40, FindObject, GetObjectSource, mapOwner: GUESS(low)
 // g_playerKeyMap671b40, g_defaultKeyMap671b40, g_player671b40: GUESS(low); the globals at 0x31E0180, 0x31E0178 and 0x31DF300
 // HasBlockingState6cba30, GetScaledValue6a4150, AttachObject6b0010, AttachObjectBase, IsFlagged6cba30, CheckState6cba30, GetStateCount6cba30, ActorValueOwner671b40, GetFlagValue, GetFloatValue, ValueKeys671b40, GetValueKeys671b40, flagKey, floatKey, ActorProcess671b40, GetSlot, SetSlot, process, flags, stateFlags1, stateFlags2, valueOwner, ExtraRecord671b40, FindExtraRecord671b40, UsesFloatValue: GUESS(low)
@@ -65,7 +65,7 @@ static_assert(offsetof(ValueKeys671b40, flagKey) == 0x4B8, "flagKey offset");
 
 ValueKeys671b40* GetValueKeys671b40();  // callee at 0x1544F0
 
-// The value interface inside Actor; only two of its functions are known. No data members: partial view of ActorValueOwner671b40.
+// The value interface inside Actor_671b40; only two of its functions are known. No data members: partial view of ActorValueOwner671b40.
 class ActorValueOwner671b40
 {
 public:
@@ -108,8 +108,8 @@ extern std::uint8_t g_extraKey671b40;  // 0x331DDB8
 
 ExtraRecord671b40* FindExtraRecord671b40(void* a_object, void* a_key);  // callee at 0xEEB7A0
 
-// Partial view of Actor: only the members these functions use.
-class Actor
+// Partial view of Actor_671b40: only the members these functions use.
+class Actor_671b40
 {
 public:
     ObjectSource671b40* GetObjectSource();  // callee at 0x2EBCE0
@@ -136,10 +136,10 @@ public:
     std::uint8_t          unk100[0xF8];   // 100
     KeyMapOwner671b40*    mapOwner;       // 1F8
 };
-static_assert(offsetof(Actor, stateFlags1) == 0xC8, "stateFlags1 offset");
-static_assert(offsetof(Actor, process) == 0xF8, "process offset");
-static_assert(offsetof(Actor, mapOwner) == 0x1F8, "mapOwner offset");
+static_assert(offsetof(Actor_671b40, stateFlags1) == 0xC8, "stateFlags1 offset");
+static_assert(offsetof(Actor_671b40, process) == 0xF8, "process offset");
+static_assert(offsetof(Actor_671b40, mapOwner) == 0x1F8, "mapOwner offset");
 
 extern KeyMap671b40* g_playerKeyMap671b40;   // 0x31E0180
 extern KeyMap671b40* g_defaultKeyMap671b40;  // 0x31E0178
-extern Actor*        g_player671b40;         // 0x31DF300
+extern Actor_671b40*        g_player671b40;         // 0x31DF300

@@ -1,13 +1,13 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x5bb0a0 ActiveEffect::GetMagnitude
-// CI hash: 0x5bb0a0 ?GetMagnitude@ActiveEffect@@QEAAMXZ
+// 0x5bb0a0 ActiveEffect_5bb0a0::GetMagnitude
+// CI hash: 0x5bb0a0 ?GetMagnitude@ActiveEffect_5bb0a0@@QEAAMXZ
 // Adapted bodies: none.
 #include "ActiveEffect_5bb0a0.h"
 
 // The magnitude, tapered over the effect's last seconds unless it is fixed. Two of the base effect's flags turn the taper off.
-float ActiveEffect::GetMagnitude()
+float ActiveEffect_5bb0a0::GetMagnitude()
 {
     if (HasFixedMagnitude()) {
         return magnitude;

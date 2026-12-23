@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// MagicTarget: CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// MagicTarget_5d1630: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // HasMagicEffect, HasEffectFrom, MagicSource5d1630, FindItem, ActiveEffect5d1630, GetBaseEffect, EffectSetting5d1630, item, source, EffectNode5d1630, effect, next, GetActiveEffectList: GUESS(low)
 // Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, unk00: GUESS(low); named by slot or offset, purposes unknown
 // unk48: GUESS(low); named by slot or offset, purposes unknown
@@ -35,8 +35,8 @@ struct EffectNode5d1630
     EffectNode5d1630*   next;    // 08
 };
 
-// Partial view of MagicTarget: only the virtual function these functions call; no data members are used.
-class MagicTarget
+// Partial view of MagicTarget_5d1630: only the virtual function these functions call; no data members are used.
+class MagicTarget_5d1630
 {
 public:
     virtual void Unk00();

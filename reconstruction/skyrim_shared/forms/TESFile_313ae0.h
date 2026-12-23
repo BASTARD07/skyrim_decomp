@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// TESFile, ReadShortPair, ReadRecord28da90, ReadBytes, SwapShortPair, FileRecord28da90, SwapRecord28da90, chunkSize, swapsBytes, kFileRecordSize28da90: GUESS(low)
+// TESFile_313ae0, ReadShortPair, ReadRecord28da90, ReadBytes, SwapShortPair, FileRecord28da90, SwapRecord28da90, chunkSize, swapsBytes, kFileRecordSize28da90: GUESS(low)
 // unk000, unk2A4: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
 
@@ -24,8 +24,8 @@ inline void SwapShortPair(std::uint16_t* a_pair)
     a_pair[1] = _byteswap_ushort(a_pair[1]);
 }
 
-// Partial view of TESFile: only the members these functions use.
-class TESFile
+// Partial view of TESFile_313ae0: only the members these functions use.
+class TESFile_313ae0
 {
 public:
     bool ReadBytes(void* a_data, std::uint32_t a_size);  // callee at 0x1CDD10
@@ -37,4 +37,4 @@ public:
     std::uint8_t  unk2A4[0x45];   // 2A4
     bool          swapsBytes;     // 2E9
 };
-static_assert(offsetof(TESFile, swapsBytes) == 0x2E9, "swapsBytes offset");
+static_assert(offsetof(TESFile_313ae0, swapsBytes) == 0x2E9, "swapsBytes offset");

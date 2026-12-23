@@ -1,13 +1,13 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0xbb4940 BSOffsetAnimationGenerator::Deactivate
-// CI hash: 0xbb4940 ?Deactivate@BSOffsetAnimationGenerator@@QEAAXPEAX@Z
+// 0xbb4940 BSOffsetAnimationGenerator_bb4940::Deactivate
+// CI hash: 0xbb4940 ?Deactivate@BSOffsetAnimationGenerator_bb4940@@QEAAXPEAX@Z
 // Adapted bodies: none.
 #include "BSOffsetAnimationGenerator_bb4940.h"
 
 // Takes a tracked generator's node off the tracker, then clears the running state.
-void BSOffsetAnimationGenerator::Deactivate(void* a_context)
+void BSOffsetAnimationGenerator_bb4940::Deactivate(void* a_context)
 {
     if (userData == 12) {
         std::uint16_t nodeId;

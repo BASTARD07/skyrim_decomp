@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject, NiObject::IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// NiObject_f59ab0, NiObject_f59ab0::IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // ObjectPair_f59ab0, ObjectPair_f59ab0::IsEqual, AreEqual_f59ab0, first, second, flag: GUESS(low) STANDIN
 // Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07: GUESS(low); named by slot or offset, purposes unknown
 // Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F: GUESS(low); named by slot or offset, purposes unknown
@@ -11,8 +11,8 @@
 
 #include <cstdint>
 
-// Only this virtual function is known. No data members: partial view of NiObject.
-class NiObject
+// Only this virtual function is known. No data members: partial view of NiObject_f59ab0.
+class NiObject_f59ab0
 {
 public:
     virtual void Unk00();
@@ -43,11 +43,11 @@ public:
     virtual void Unk19();
     virtual void Unk1A();
     virtual void Unk1B();
-    virtual bool IsEqual(NiObject* a_other);  // 1C
+    virtual bool IsEqual(NiObject_f59ab0* a_other);  // 1C
 };
 
 // Two pointers are equal if both are null or the objects say so.
-inline bool AreEqual_f59ab0(NiObject* a_first, NiObject* a_second)
+inline bool AreEqual_f59ab0(NiObject_f59ab0* a_first, NiObject_f59ab0* a_second)
 {
     if (a_first) {
         return a_second && a_first->IsEqual(a_second);
@@ -59,8 +59,8 @@ struct ObjectPair_f59ab0
 {
     bool IsEqual(const ObjectPair_f59ab0* a_other) const;
 
-    NiObject* first;   // 00
-    NiObject* second;  // 08
+    NiObject_f59ab0* first;   // 00
+    NiObject_f59ab0* second;  // 08
     std::uint64_t          unk10;   // 10
     std::uint8_t           unk18;   // 18
     bool                   flag;    // 19

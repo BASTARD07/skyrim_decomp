@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// NiStream: CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// NiStream_ee4a50: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // SaveLink, ReadString, GetLinkIndex, StreamLink_ee4a50, IsNullLink_ee4a50, StreamedObject_ee4a50, BinaryStream_ee4a50, position, reader, writer, Read, Write, objects, objectCapacity, objectCount, input, output, object: GUESS(low)
 // g_nullLink_ee4a50: GUESS(low); the constant at 0x1A46738
 // unk00, unk0C, unk000, unk290: GUESS(low); named by slot or offset, purposes unknown
@@ -92,8 +92,8 @@ public:
     std::uint8_t unk08[0x60];  // 08
 };
 
-// Partial view of NiStream: only the members these functions use.
-class NiStream
+// Partial view of NiStream_ee4a50: only the members these functions use.
+class NiStream_ee4a50
 {
 public:
     class BackgroundLoadProcedure
@@ -102,7 +102,7 @@ public:
         virtual void Unk00();
         virtual std::uint32_t ThreadProcedure();  // 01
 
-        NiStream* stream;  // 08
+        NiStream_ee4a50* stream;  // 08
     };
 
     virtual void Unk00();
@@ -154,7 +154,7 @@ public:
     std::uint8_t            unk2B0[0x2C];    // 2B0
     bool                    loadResult;      // 2DC
 };
-static_assert(offsetof(NiStream, objectCount) == 0x28C, "objectCount offset");
-static_assert(offsetof(NiStream, output) == 0x2A0, "output offset");
-static_assert(offsetof(NiStream, loadState) == 0x218, "loadState offset");
-static_assert(offsetof(NiStream, loadResult) == 0x2DC, "loadResult offset");
+static_assert(offsetof(NiStream_ee4a50, objectCount) == 0x28C, "objectCount offset");
+static_assert(offsetof(NiStream_ee4a50, output) == 0x2A0, "output offset");
+static_assert(offsetof(NiStream_ee4a50, loadState) == 0x218, "loadState offset");
+static_assert(offsetof(NiStream_ee4a50, loadResult) == 0x2DC, "loadResult offset");

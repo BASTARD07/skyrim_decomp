@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included shared header; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MovementControllerNPC: CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// MovementControllerNPC_798770: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // Handle798770, Handle798880, Handle798900, IsActive, state, MovementAgent798770, IsBlocked, MovementHandler798770, SetEnabled, FindHandler, GetAgent: GUESS(low)
 // g_message798770, g_message798880, g_message798900, g_handlerKey798770: GUESS(low); the globals at 0x3242370, 0x3242330, 0x3242328 and 0x3350F88
 // Unk00, Unk01, Unk02, Unk03, Unk04, unk008: GUESS(low); named by slot or offset, purposes unknown
@@ -76,7 +76,7 @@ struct MovementOwner798770
     void*        data;           // 1F8
 };
 
-// The first 0x128 bytes of MovementControllerNPC.
+// The first 0x128 bytes of MovementControllerNPC_798770.
 class MovementController798770
 {
 public:
@@ -114,8 +114,8 @@ public:
     virtual void Notify();  // 04
 };
 
-// Partial view of MovementControllerNPC: only the members these functions use.
-class MovementControllerNPC : public MovementController798770, public MovementStart798770, public MovementNotifier798770
+// Partial view of MovementControllerNPC_798770: only the members these functions use.
+class MovementControllerNPC_798770 : public MovementController798770, public MovementStart798770, public MovementNotifier798770
 {
 public:
     void Start7964d0() override;
@@ -134,5 +134,5 @@ public:
     bool                 started;       // 1C8
     bool                 pending;       // 1C9
 };
-static_assert(offsetof(MovementControllerNPC, state) == 0x1C0, "state offset");
-static_assert(offsetof(MovementControllerNPC, queueLock) == 0x1A0, "queueLock offset");
+static_assert(offsetof(MovementControllerNPC_798770, state) == 0x1C0, "state offset");
+static_assert(offsetof(MovementControllerNPC_798770, queueLock) == 0x1A0, "queueLock offset");

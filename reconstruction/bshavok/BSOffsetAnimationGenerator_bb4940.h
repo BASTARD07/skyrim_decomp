@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// BSOffsetAnimationGenerator: CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// BSOffsetAnimationGenerator_bb4940: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // Deactivate, ChildGenerator_bb4940, GetClassType, nodeId, GetTrackedType_bb4940, NodeTracker_bb4940, Remove, userData, child, elapsed, blend, isActive: GUESS(low)
 // g_nodeTracker_bb4940: GUESS(low); the global at 0x325BB90
 // Unk00, Unk01, Unk02, Unk03, Unk04, unk00, unk08, unk38: GUESS(low); named by slot or offset, purposes unknown
@@ -37,8 +37,8 @@ public:
 
 extern NodeTracker_bb4940* g_nodeTracker_bb4940;  // 0x325BB90
 
-// Partial view of BSOffsetAnimationGenerator: only the members this function uses.
-class BSOffsetAnimationGenerator
+// Partial view of BSOffsetAnimationGenerator_bb4940: only the members this function uses.
+class BSOffsetAnimationGenerator_bb4940
 {
 public:
     void Deactivate(void* a_context);
@@ -54,5 +54,5 @@ public:
     std::uint8_t           unk94[0xD];   // 94
     bool                   isActive;     // A1
 };
-static_assert(offsetof(BSOffsetAnimationGenerator, child) == 0x60, "child offset");
-static_assert(offsetof(BSOffsetAnimationGenerator, isActive) == 0xA1, "isActive offset");
+static_assert(offsetof(BSOffsetAnimationGenerator_bb4940, child) == 0x60, "child offset");
+static_assert(offsetof(BSOffsetAnimationGenerator_bb4940, isActive) == 0xA1, "isActive offset");

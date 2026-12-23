@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names labelled below).
 // Code origin: original reconstruction from the pinned image listing.
-// TaskQueueInterface: CRASHLOGGER_PDB(59818@2026.10.24)
+// TaskQueueInterface_6686c0: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueueObjectTask6686c0, QueueTask, QueuedObject6686c0, Get3D, QueuedModel6686c0, refCount, AddReference, ObjectTask6686c0, type, object, model, kObjectTaskType6686c0: GUESS(low)
 // Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07: GUESS(low); named by slot or offset, purposes unknown
 // Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F: GUESS(low); named by slot or offset, purposes unknown
@@ -171,8 +171,8 @@ struct ObjectTask6686c0
     std::uint8_t        unk18[0x60];  // 18
 };
 
-// Only these functions are known. No data members: partial view of TaskQueueInterface.
-class TaskQueueInterface
+// Only these functions are known. No data members: partial view of TaskQueueInterface_6686c0.
+class TaskQueueInterface_6686c0
 {
 public:
     void QueueObjectTask6686c0(QueuedObject6686c0* a_object);

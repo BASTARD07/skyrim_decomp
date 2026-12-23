@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included shared header; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxValue, ObjectInterface, ObjectRelease: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxValue_cf6890, ObjectInterface, ObjectRelease: CRASHLOGGER_PDB(59818@2026.10.24)
 // PopBack, StringNodecf6890, FunctionValuecf6890, CharacterHandlecf6890, ObjectValuecf6890, ObjectPartcf6890, ObjectBasecf6890, ArrayBasecf6890, GetHandle, WideStringcf6890, ASValuecf6890, DropRefs, IsManaged, SetUndefined, ArrayObjectcf6890, elements, count, RemoveLast, Levelcf6890, GetEnvironment, Environmentcf6890, MovieRootcf6890, ConvertToValue, level, movieRoot, refCount, type, value: GUESS(low)
 // Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07: GUESS(low); named by slot or offset, purposes unknown
 // Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F: GUESS(low); named by slot or offset, purposes unknown
@@ -121,7 +121,7 @@ struct ArrayObjectcf6890 : ArrayBasecf6890, ObjectPartcf6890
 };
 static_assert(offsetof(ArrayObjectcf6890, elements) == 0x70, "elements offset");
 
-class GFxValue
+class GFxValue_cf6890
 {
 public:
     class ObjectInterface;
@@ -146,17 +146,17 @@ public:
 
 struct MovieRootcf6890
 {
-    void ConvertToValue(Environmentcf6890* a_environment, const ASValuecf6890* a_source, GFxValue* a_value);  // callee at 0xCF3700
+    void ConvertToValue(Environmentcf6890* a_environment, const ASValuecf6890* a_source, GFxValue_cf6890* a_value);  // callee at 0xCF3700
 
     std::uint8_t unk00[0x58];  // 00
     Levelcf6890* level;        // 58
 };
 
-class GFxValue::ObjectInterface
+class GFxValue_cf6890::ObjectInterface
 {
 public:
-    void ObjectRelease(const GFxValue* a_value, void* a_data);
-    bool PopBack(void* a_data, GFxValue* a_value);
+    void ObjectRelease(const GFxValue_cf6890* a_value, void* a_data);
+    bool PopBack(void* a_data, GFxValue_cf6890* a_value);
 
     MovieRootcf6890* movieRoot;  // 00
 };

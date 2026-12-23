@@ -1,8 +1,8 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations; community declarations).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter::YieldRequest: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerCharacter, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C: GUESS(low)
+// PlayerCharacter_7568c0::YieldRequest: CRASHLOGGER_PDB(59818@2026.10.24)
+// PlayerCharacter_7568c0, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C: GUESS(low)
 // Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B: GUESS(low)
 // Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, Unk25, Unk26, Unk27, Unk28, Unk29, Unk2A: GUESS(low)
 // Unk2B, Unk2C, Unk2D, Unk2E, Unk2F, Unk30, Unk31, Unk32, Unk33, Unk34, Unk35, Unk36, Unk37, Unk38, Unk39: GUESS(low)
@@ -19,7 +19,7 @@
 // UnkD0, UnkD1, UnkD2, UnkD3, UnkD4, UnkD5, UnkD6, UnkD7, UnkD8, UnkD9, UnkDA, UnkDB, UnkDC, UnkDD, UnkDE: GUESS(low)
 // UnkDF, UnkE0, UnkE1, UnkE2, UnkE3, Unk227, Function754cb0, unk08, unkB18, unkB20, unkBEB, FactionHolder: GUESS(low)
 // unk00, faction, TESFaction, Function3b5520: GUESS(low)
-// PlayerCharacter::sub_1402A9A10: CRASHLOGGER_PDB(59818@2026.10.24)
+// PlayerCharacter_7568c0::sub_1402A9A10: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsPersistent: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // LinkTarget303a80, LinkSlot303a80, LinkTo, LinkFrom, RefusesLink, link, unk78, Unk00, g_playerRef303a80: GUESS(low)
@@ -28,14 +28,14 @@
 #include <cstddef>
 #include <cstdint>
 
-class PlayerCharacter;
+class PlayerCharacter_7568c0;
 class LinkTarget303a80;
 
 // The member at 0x70 of both linked objects.
 struct LinkSlot303a80
 {
     void LinkTo(LinkTarget303a80* a_target);    // callee at 0x166310
-    void LinkFrom(PlayerCharacter* a_source);   // callee at 0x166140
+    void LinkFrom(PlayerCharacter_7568c0* a_source);   // callee at 0x166140
 
     std::uint64_t unk00;  // 00
 };
@@ -67,10 +67,10 @@ struct FactionHolder {
 };
 static_assert(offsetof(FactionHolder, faction) == 0x60, "faction offset");
 
-// Partial view of PlayerCharacter: only the members this function uses.
-class PlayerCharacter {
+// Partial view of PlayerCharacter_7568c0: only the members this function uses.
+class PlayerCharacter_7568c0 {
 public:
-    virtual ~PlayerCharacter();
+    virtual ~PlayerCharacter_7568c0();
     virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
     virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09(); virtual void Unk0A();
     virtual void Unk0B(); virtual void Unk0C(); virtual void Unk0D(); virtual void Unk0E(); virtual void Unk0F();
@@ -121,7 +121,7 @@ public:
 
     void Function754cb0(std::uint32_t a_arg);
     void YieldRequest(bool a_flag);
-    static void sub_1402A9A10(PlayerCharacter* a_source, LinkTarget303a80* a_target);
+    static void sub_1402A9A10(PlayerCharacter_7568c0* a_source, LinkTarget303a80* a_target);
 
     std::uint8_t   unk08[0x68];   // 008
     LinkSlot303a80 link;          // 070
@@ -130,8 +130,8 @@ public:
     std::uint8_t   unkB20[0xCB];  // B20
     std::uint8_t   unkBEB;        // BEB
 };
-static_assert(offsetof(PlayerCharacter, link) == 0x70, "link offset");
-static_assert(offsetof(PlayerCharacter, unkB18) == 0xB18, "unkB18 offset");
-static_assert(offsetof(PlayerCharacter, unkBEB) == 0xBEB, "unkBEB offset");
+static_assert(offsetof(PlayerCharacter_7568c0, link) == 0x70, "link offset");
+static_assert(offsetof(PlayerCharacter_7568c0, unkB18) == 0xB18, "unkB18 offset");
+static_assert(offsetof(PlayerCharacter_7568c0, unkBEB) == 0xBEB, "unkBEB offset");
 
-extern PlayerCharacter* g_playerRef303a80;
+extern PlayerCharacter_7568c0* g_playerRef303a80;

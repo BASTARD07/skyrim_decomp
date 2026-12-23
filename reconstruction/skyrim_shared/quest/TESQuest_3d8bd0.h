@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// TESQuest: CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// TESQuest_3d8bd0: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // ForwardToCurrent3d8bd0, QuestEntry3d8bd0, id, Forward, entries, entryCapacity, entryCount, currentId: GUESS(low)
 // unk00, unk4C: GUESS(low); named by slot or offset, purposes unknown
 // GetKeyOf3d0aa0, QuestItem3d0aa0, key, GetObject, QuestObject3d0aa0, kind, QuestItemNode3d0aa0, item, next, items: GUESS(low)
@@ -36,8 +36,8 @@ struct QuestItemNode3d0aa0
     QuestItemNode3d0aa0* next;  // 08
 };
 
-// Partial view of TESQuest: only the members these functions use.
-class TESQuest
+// Partial view of TESQuest_3d8bd0: only the members these functions use.
+class TESQuest_3d8bd0
 {
 public:
     void ForwardToCurrent3d8bd0(std::uint16_t a_value, bool a_flag);
@@ -52,5 +52,5 @@ public:
     std::uint8_t       unk54[0x94];    // 54
     QuestItemNode3d0aa0 items;         // E8
 };
-static_assert(offsetof(TESQuest, currentId) == 0x50, "currentId offset");
-static_assert(offsetof(TESQuest, items) == 0xE8, "items offset");
+static_assert(offsetof(TESQuest_3d8bd0, currentId) == 0x50, "currentId offset");
+static_assert(offsetof(TESQuest_3d8bd0, items) == 0xE8, "items offset");

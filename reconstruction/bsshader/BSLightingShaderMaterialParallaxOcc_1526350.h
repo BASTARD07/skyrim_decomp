@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// BSLightingShaderMaterialParallaxOcc: CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// BSLightingShaderMaterialParallaxOcc_1526350: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // ComputeCRC32, ComputeBaseCRC32, HashedFields1526350, textureHash, baseHash, HeightTexture1526350, GetName, HashName1526350, HashBytes1526350, texture, first, second: GUESS(low)
 // Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07: GUESS(low); named by slot or offset, purposes unknown
 // Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F: GUESS(low); named by slot or offset, purposes unknown
@@ -67,8 +67,8 @@ struct HashedFields1526350
 void HashName1526350(std::uint32_t* a_hash, const char* a_name, std::uint32_t a_seed);       // callee at 0xCE2240
 void HashBytes1526350(std::uint32_t* a_hash, const void* a_data, std::uint32_t a_byteCount);  // callee at 0xCE2510
 
-// Partial view of BSLightingShaderMaterialParallaxOcc: only the members this function uses.
-class BSLightingShaderMaterialParallaxOcc
+// Partial view of BSLightingShaderMaterialParallaxOcc_1526350: only the members this function uses.
+class BSLightingShaderMaterialParallaxOcc_1526350
 {
 public:
     std::uint32_t ComputeBaseCRC32(std::uint32_t a_seed);  // callee at 0x1523A30
@@ -80,5 +80,5 @@ public:
     float                 first;        // A8
     float                 second;       // AC
 };
-static_assert(offsetof(BSLightingShaderMaterialParallaxOcc, texture) == 0x78, "texture offset");
-static_assert(offsetof(BSLightingShaderMaterialParallaxOcc, first) == 0xA8, "first offset");
+static_assert(offsetof(BSLightingShaderMaterialParallaxOcc_1526350, texture) == 0x78, "texture offset");
+static_assert(offsetof(BSLightingShaderMaterialParallaxOcc_1526350, first) == 0xA8, "first offset");

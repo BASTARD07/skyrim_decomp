@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// ActiveEffect: CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// ActiveEffect_5bb0a0: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // GetMagnitude, GetTaperedMagnitude5bb0a0, HasFixedMagnitude, EffectSetting5bb0a0, flags, taperCurve, taperWeight, taperDuration, EffectItem5bb0a0, baseEffect, effect, elapsedSeconds, duration, magnitude: GUESS(low)
 // unk00, unk6C, unk94, unk50: GUESS(low); named by slot or offset, purposes unknown
 #pragma once
@@ -29,8 +29,8 @@ struct EffectItem5bb0a0
 // callee at 0x4220E0
 float GetTaperedMagnitude5bb0a0(float a_magnitude, float a_secondsLeft, float a_taperDuration, float a_taperCurve, float a_taperWeight);
 
-// Partial view of ActiveEffect: only the members this function uses.
-class ActiveEffect
+// Partial view of ActiveEffect_5bb0a0: only the members this function uses.
+class ActiveEffect_5bb0a0
 {
 public:
     // Whether the magnitude is used as it is.
@@ -46,5 +46,5 @@ public:
     float             magnitude;       // 78
     std::uint32_t     flags;           // 7C
 };
-static_assert(offsetof(ActiveEffect, effect) == 0x48, "effect offset");
-static_assert(offsetof(ActiveEffect, elapsedSeconds) == 0x70, "elapsedSeconds offset");
+static_assert(offsetof(ActiveEffect_5bb0a0, effect) == 0x48, "effect offset");
+static_assert(offsetof(ActiveEffect_5bb0a0, elapsedSeconds) == 0x70, "elapsedSeconds offset");

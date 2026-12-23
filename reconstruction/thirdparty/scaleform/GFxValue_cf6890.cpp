@@ -2,15 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0xcf6890 GFxValue::ObjectInterface::ObjectRelease
-// CI hash: 0xcf6890 ?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEBV2@PEAX@Z
-// 0xcf6930 GFxValue::ObjectInterface::PopBack
-// CI hash: 0xcf6930 ?PopBack@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@@Z
+// 0xcf6890 GFxValue_cf6890::ObjectInterface::ObjectRelease
+// CI hash: 0xcf6890 ?ObjectRelease@ObjectInterface@GFxValue_cf6890@@QEAAXPEBV2@PEAX@Z
+// 0xcf6930 GFxValue_cf6890::ObjectInterface::PopBack
+// CI hash: 0xcf6930 ?PopBack@ObjectInterface@GFxValue_cf6890@@QEAA_NPEAXPEAV2@@Z
 // Adapted bodies: none.
 #include "GFxValue_cf6890.h"
 
 // Drops one reference to what the value's data points at, by the type of the value.
-void GFxValue::ObjectInterface::ObjectRelease(const GFxValue* a_value, void* a_data)
+void GFxValue_cf6890::ObjectInterface::ObjectRelease(const GFxValue_cf6890* a_value, void* a_data)
 {
     switch (a_value->type & 0x8F) {
     case 4: {
@@ -47,7 +47,7 @@ void GFxValue::ObjectInterface::ObjectRelease(const GFxValue* a_value, void* a_d
 }
 
 // Takes the last element off an array and hands it out if the caller wants it. An empty array gives an undefined value.
-bool GFxValue::ObjectInterface::PopBack(void* a_data, GFxValue* a_value)
+bool GFxValue_cf6890::ObjectInterface::PopBack(void* a_data, GFxValue_cf6890* a_value)
 {
     ArrayObjectcf6890* const array = static_cast<ArrayObjectcf6890*>(static_cast<ObjectPartcf6890*>(a_data));
     Levelcf6890* const level = movieRoot->level;

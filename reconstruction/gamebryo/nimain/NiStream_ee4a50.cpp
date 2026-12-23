@@ -1,19 +1,19 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0xee4a50 NiStream::SaveLink
-// CI hash: 0xee4a50 ?SaveLink@NiStream@@QEAAXPEBUStreamLink_ee4a50@@@Z
-// 0xee7140 NiStream::ReadString
-// CI hash: 0xee7140 ?ReadString@NiStream@@QEAAXPEAD@Z
-// 0xee7040 NiStream::FreeLoadData
-// CI hash: 0xee7040 ?FreeLoadData@NiStream@@QEAAXXZ
-// 0xee4720 NiStream::BackgroundLoadProcedure::ThreadProcedure
-// CI hash: 0xee4720 ?ThreadProcedure@BackgroundLoadProcedure@NiStream@@UEAAIXZ
+// 0xee4a50 NiStream_ee4a50::SaveLink
+// CI hash: 0xee4a50 ?SaveLink@NiStream_ee4a50@@QEAAXPEBUStreamLink_ee4a50@@@Z
+// 0xee7140 NiStream_ee4a50::ReadString
+// CI hash: 0xee7140 ?ReadString@NiStream_ee4a50@@QEAAXPEAD@Z
+// 0xee7040 NiStream_ee4a50::FreeLoadData
+// CI hash: 0xee7040 ?FreeLoadData@NiStream_ee4a50@@QEAAXXZ
+// 0xee4720 NiStream_ee4a50::BackgroundLoadProcedure::ThreadProcedure
+// CI hash: 0xee4720 ?ThreadProcedure@BackgroundLoadProcedure@NiStream_ee4a50@@UEAAIXZ
 // Adapted bodies: none.
 #include "NiStream_ee4a50.h"
 
 // Writes the index of the linked object, or the constant for a null link.
-void NiStream::SaveLink(const StreamLink_ee4a50* a_link)
+void NiStream_ee4a50::SaveLink(const StreamLink_ee4a50* a_link)
 {
     if (IsNullLink_ee4a50(a_link)) {
         output->Write(&g_nullLink_ee4a50);
@@ -24,7 +24,7 @@ void NiStream::SaveLink(const StreamLink_ee4a50* a_link)
 }
 
 // Reads a length and that many characters, and ends the text with a zero.
-void NiStream::ReadString(char* a_text)
+void NiStream_ee4a50::ReadString(char* a_text)
 {
     std::uint32_t length;
     input->Read(&length, 1);
@@ -33,7 +33,7 @@ void NiStream::ReadString(char* a_text)
 }
 
 // Clears the load state under the lock.
-void NiStream::FreeLoadData()
+void NiStream_ee4a50::FreeLoadData()
 {
     EnterCriticalSection(&g_loadLock_ee4a50);
     loadState.Clear();
@@ -43,9 +43,9 @@ void NiStream::FreeLoadData()
 }
 
 // Loads the stream on its own thread, from the file or from the open input, and reports that it is done.
-std::uint32_t NiStream::BackgroundLoadProcedure::ThreadProcedure()
+std::uint32_t NiStream_ee4a50::BackgroundLoadProcedure::ThreadProcedure()
 {
-    NiStream* const loading = stream;
+    NiStream_ee4a50* const loading = stream;
     if (!loading->input) {
         loading->loadResult = loading->LoadFile(loading->fileName);
     } else {

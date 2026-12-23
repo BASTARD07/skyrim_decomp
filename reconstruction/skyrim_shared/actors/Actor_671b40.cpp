@@ -1,19 +1,19 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x671b40 Actor::GetMappedObject671b40
-// CI hash: 0x671b40 ?GetMappedObject671b40@Actor@@QEAAPEAXI@Z
-// 0x6cba30 Actor::HasBlockingState6cba30
-// CI hash: 0x6cba30 ?HasBlockingState6cba30@Actor@@QEAA_NXZ
-// 0x6a4150 Actor::GetScaledValue6a4150
-// CI hash: 0x6a4150 ?GetScaledValue6a4150@Actor@@QEAAMXZ
-// 0x6b0010 Actor::AttachObject6b0010
-// CI hash: 0x6b0010 ?AttachObject6b0010@Actor@@QEAA_NPEAX@Z
+// 0x671b40 Actor_671b40::GetMappedObject671b40
+// CI hash: 0x671b40 ?GetMappedObject671b40@Actor_671b40@@QEAAPEAXI@Z
+// 0x6cba30 Actor_671b40::HasBlockingState6cba30
+// CI hash: 0x6cba30 ?HasBlockingState6cba30@Actor_671b40@@QEAA_NXZ
+// 0x6a4150 Actor_671b40::GetScaledValue6a4150
+// CI hash: 0x6a4150 ?GetScaledValue6a4150@Actor_671b40@@QEAAMXZ
+// 0x6b0010 Actor_671b40::AttachObject6b0010
+// CI hash: 0x6b0010 ?AttachObject6b0010@Actor_671b40@@QEAA_NPEAX@Z
 // Adapted bodies: none.
 #include "Actor_671b40.h"
 
 // Picks the key map (the player's own, the actor's, or the default) and returns the object its record names.
-void* Actor::GetMappedObject671b40(std::uint32_t a_index)
+void* Actor_671b40::GetMappedObject671b40(std::uint32_t a_index)
 {
     KeyMap671b40* map = nullptr;
     if (g_playerKeyMap671b40 && this == g_player671b40) {
@@ -39,7 +39,7 @@ void* Actor::GetMappedObject671b40(std::uint32_t a_index)
 }
 
 // Whether one of the state checks holds, or else what the stored flag value says.
-bool Actor::HasBlockingState6cba30()
+bool Actor_671b40::HasBlockingState6cba30()
 {
     bool value = false;
     if (stateFlags1 >= 0x10000000 || CheckState6cba30(false) || IsFlagged6cba30() || GetStateCount6cba30()) {
@@ -52,7 +52,7 @@ bool Actor::HasBlockingState6cba30()
 }
 
 // Twice the actor's value, or zero when the owner does not use it.
-float Actor::GetScaledValue6a4150()
+float Actor_671b40::GetScaledValue6a4150()
 {
     float value = 0.0f;
     if (mapOwner->UsesFloatValue()) {
@@ -64,7 +64,7 @@ float Actor::GetScaledValue6a4150()
 }
 
 // After the base class attached the object, sets both slots again and marks the object's extra record.
-bool Actor::AttachObject6b0010(void* a_object)
+bool Actor_671b40::AttachObject6b0010(void* a_object)
 {
     const bool attached = AttachObjectBase(a_object);
     if (attached) {

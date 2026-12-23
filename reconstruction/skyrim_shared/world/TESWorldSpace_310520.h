@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// TESWorldSpace: CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// TESWorldSpace_310520: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // FindNearest310520, SearchNearest, Point310520, x, y, z, NearestSearch310520, position, firstDistance, first, secondDistance, second, stopped: GUESS(low)
 #pragma once
 
@@ -24,8 +24,8 @@ struct NearestSearch310520
     bool        stopped;         // 28
 };
 
-// The functions pass this pointer on only. No data members: partial view of TESWorldSpace.
-class TESWorldSpace
+// The functions pass this pointer on only. No data members: partial view of TESWorldSpace_310520.
+class TESWorldSpace_310520
 {
 public:
     void SearchNearest(NearestSearch310520* a_search);  // callee at 0x313520

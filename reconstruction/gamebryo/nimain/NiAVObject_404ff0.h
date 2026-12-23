@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// DetachCollision404ff0, RefCounted404ff0, DeleteThis, Release, refCount, CollisionObject404ff0, SetTarget, target, NiAVObject, AsNode, SetCollisionObject, collisionObject, children, childCount: GUESS(low)
+// DetachCollision404ff0, RefCounted404ff0, DeleteThis, Release, refCount, CollisionObject404ff0, SetTarget, target, NiAVObject_404ff0, AsNode, SetCollisionObject, collisionObject, children, childCount: GUESS(low)
 // Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09: GUESS(low); named by slot or offset, purposes unknown
 // Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11: GUESS(low); named by slot or offset, purposes unknown
 // Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19: GUESS(low); named by slot or offset, purposes unknown
@@ -15,7 +15,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-class NiAVObject;
+class NiAVObject_404ff0;
 class CollisionObject404ff0;
 
 struct LoadStream404ff0
@@ -89,21 +89,21 @@ public:
     virtual void Unk22();
     virtual void Unk23();
     virtual void Unk24();
-    virtual void SetTarget(NiAVObject* a_target);  // 25
+    virtual void SetTarget(NiAVObject_404ff0* a_target);  // 25
     virtual void Unk26();
     virtual void Unk27();
     virtual void Unk28();
     virtual void OnLinked(std::uint32_t a_version, void* a_unused);  // 29
 
-    NiAVObject* target;  // 10
+    NiAVObject_404ff0* target;  // 10
 };
 
-// Partial view of NiAVObject and, when AsNode succeeds, of its children.
-class NiAVObject : public RefCounted404ff0
+// Partial view of NiAVObject_404ff0 and, when AsNode succeeds, of its children.
+class NiAVObject_404ff0 : public RefCounted404ff0
 {
 public:
     virtual void Unk02();
-    virtual NiAVObject* AsNode();  // 03
+    virtual NiAVObject_404ff0* AsNode();  // 03
 
     void LinkBase(LoadStream404ff0& a_stream);  // callee at 0xEEA710
     void LinkObject(LoadStream404ff0& a_stream);
@@ -127,11 +127,11 @@ public:
     std::uint8_t           unk10[0x30];      // 010
     CollisionObject404ff0* collisionObject;  // 040
     std::uint8_t           unk48[0xD0];      // 048
-    NiAVObject**     children;         // 118
+    NiAVObject_404ff0**     children;         // 118
     std::uint16_t          unk120;           // 120
     std::uint16_t          childCount;       // 122
 };
-static_assert(offsetof(NiAVObject, collisionObject) == 0x40, "collisionObject offset");
-static_assert(offsetof(NiAVObject, childCount) == 0x122, "childCount offset");
+static_assert(offsetof(NiAVObject_404ff0, collisionObject) == 0x40, "collisionObject offset");
+static_assert(offsetof(NiAVObject_404ff0, childCount) == 0x122, "childCount offset");
 
-void DetachCollision404ff0(NiAVObject* a_object);
+void DetachCollision404ff0(NiAVObject_404ff0* a_object);

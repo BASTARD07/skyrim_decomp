@@ -1,13 +1,13 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x1526350 BSLightingShaderMaterialParallaxOcc::ComputeCRC32
-// CI hash: 0x1526350 ?ComputeCRC32@BSLightingShaderMaterialParallaxOcc@@QEAAII@Z
+// 0x1526350 BSLightingShaderMaterialParallaxOcc_1526350::ComputeCRC32
+// CI hash: 0x1526350 ?ComputeCRC32@BSLightingShaderMaterialParallaxOcc_1526350@@QEAAII@Z
 // Adapted bodies: none.
 #include "BSLightingShaderMaterialParallaxOcc_1526350.h"
 
 // Hashes the texture's name, the two values and the base class's hash together.
-std::uint32_t BSLightingShaderMaterialParallaxOcc::ComputeCRC32(std::uint32_t a_seed)
+std::uint32_t BSLightingShaderMaterialParallaxOcc_1526350::ComputeCRC32(std::uint32_t a_seed)
 {
     HashedFields1526350 fields;
     if (texture) {
