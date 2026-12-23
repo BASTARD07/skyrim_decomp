@@ -4,7 +4,7 @@
 // BGSSaveLoadManager, playerIDNameMap, BSTScatterTable, BSTScatterTable::_capacity, BSTScatterTable::_free, BSTScatterTable::_good, BSTScatterTable::_sentinel, BSTScatterTable::entry_type, BSTScatterTable::iterator, iterator::operator++, iterator::operator->, BSTScatterTable::erase, a_key, a_first, entry_type::next, entry_type::value, BSFixedString, BSFixedString::_data, Key, T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadManager::CharacterKey::characterID, BGSSaveLoadManager::CharacterKey::isModded: CRASHLOGGER_PDB(59818@2026.10.24); that type has them as the first two words of SaveEntry
 // BGSSaveLoadManager::Function624650, ComputeHash64, a_outHash, BGSSaveLoadManager::CharacterKey, BGSSaveLoadManager::CharacterKey::Function632c40, BGSSaveLoadManager::CharacterKey::AsOneValue, a_other, entry_type::key, BSFixedString::~BSFixedString, unk00, unk08, unk20, unk000, iterator::table, iterator::current, iterator::previous, iterator::at_end, iterator::remove, a_table, hash, entry, it, removed, sentinel, following: GUESS(low)
-// BSTScatterTable::_entries: GUESS(low); CommonLibSSE-NG keeps this pointer in the table's allocator, under the same name
+// BSTScatterTable::_entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CommonLibSSE-NG keeps this pointer in the table's allocator, under the same name
 #pragma once
 
 #include <cstddef>

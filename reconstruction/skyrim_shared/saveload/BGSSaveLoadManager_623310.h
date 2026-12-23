@@ -4,7 +4,7 @@
 // BGSSaveLoadManager, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandleEntry_6bdda0, RefObj_6bdda0: GUESS(low) STANDIN; named as in the solved unit skyrim_shared/actors/Actor_6bdda0.h
 // PlayerCharacter::handle1F0, HandleEntry_6bdda0::handleBits, HandleEntry_6bdda0::unk04, HandleEntry_6bdda0::ptr, RefObj_6bdda0::unk00, RefObj_6bdda0::handleInfo, g_handleTable: GUESS(low); named as in the solved unit skyrim_shared/actors/Actor_6bdda0.h
-// NiPointer, T, NiPointer::operator bool, NiPointer::operator->, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view
+// NiPointer, T, NiPointer::operator->, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view
 // g_player3230778: GUESS(low); named as in the solved unit BGSSaveLoadManager_624c40.h; the NiPointer type is the one CommonLibSSE-NG gives the player singleton
 // Owner1169700: GUESS(low) STANDIN; named as in unmapped/support/Owner1169700_1169700.h
 // Owner1169700::Function11696e0: GUESS(low); named as in unmapped/leaves/Unk11696e0_11696e0.h
@@ -35,8 +35,6 @@ template <class T>
 class NiPointer
 {
 public:
-    // True when the pointer is set.
-    explicit operator bool() const { return static_cast<bool>(_ptr); }
     // Gives access to the object.
     T* operator->() const { return _ptr; }
 

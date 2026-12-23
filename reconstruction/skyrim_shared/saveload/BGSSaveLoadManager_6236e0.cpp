@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling AutoMemContext bodies and the class name from the Fallout 4 symbol file, both through bscore/AutoMemContext.h, no symbol file was opened; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the AutoMemContext constructor and destructor, which follow bscore/AutoMemContext.h; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing, except the AutoMemContext constructor and destructor, which follow bscore/AutoMemContext.h, and the inline Function623590, which repeats BGSSaveLoadManager_623590.cpp; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)

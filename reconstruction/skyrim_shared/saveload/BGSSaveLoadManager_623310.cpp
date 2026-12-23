@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x623310 BGSSaveLoadManager::Function623310
 // HasValidHandle, a_handle, index, entry, kIndexMask, kAgeMask, kInUseBit, kIndexShift, allowed: GUESS(low); the first two and entry are named as in skyrim_shared/actors/Actor_6bdda0.cpp, the masks as in skyrim_shared/refs/BSPointerHandleLookup.h
-// Adapted bodies: HasValidHandle follows the function of that name in skyrim_shared/actors/Actor_6bdda0.cpp (this project, MIT); NiPointer::operator bool and NiPointer::operator-> follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h (MIT), the second without its assertion.
+// Adapted bodies: HasValidHandle follows the function of that name in skyrim_shared/actors/Actor_6bdda0.cpp (this project, MIT); NiPointer::operator-> follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h (MIT), without its assertion.
 #include "BGSSaveLoadManager_623310.h"
 
 namespace

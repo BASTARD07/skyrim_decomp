@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling AutoMemContext bodies and the class name from the Fallout 4 symbol file, both through bscore/AutoMemContext.h, no symbol file was opened; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the AutoMemContext constructor and destructor, which follow bscore/AutoMemContext.h; names as labelled below
+// Code origin: original reconstruction from the pinned image listing, except the AutoMemContext constructor and destructor, which follow bscore/AutoMemContext.h, and the inline Function623590, which repeats BGSSaveLoadManager_623590.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSaveLoadManager, BGSSaveLoadManager::unk0E0, BGSSaveLoadManager::saveGameList, BGSSaveLoadManager::unk118, BGSSaveLoadFileEntry, BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadManagerEvent, BSTEventSource, BSTEventSource::SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the event is passed by reference here and by pointer in that header
@@ -36,6 +36,7 @@ class BSWin32SaveDataSystemUtility
 {
 public:
     virtual ~BSWin32SaveDataSystemUtility();  // 00
+    // guess: the call seems to fill the buffer it is given, although the community declaration takes a const path.
     virtual bool CreateSaveDirectory(const char* a_pathName, bool a_ignoreINI);  // 01
 };
 

@@ -32,6 +32,7 @@ class BSWin32SaveDataSystemUtility
 {
 public:
     virtual ~BSWin32SaveDataSystemUtility();  // 00
+    // guess: the call seems to fill the buffer it is given, although the community declaration takes a const path.
     virtual bool CreateSaveDirectory(const char* a_pathName, bool a_ignoreINI);  // 01
 };
 

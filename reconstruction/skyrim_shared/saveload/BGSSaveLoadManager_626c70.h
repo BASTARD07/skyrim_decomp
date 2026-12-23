@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling game-code names and body, through the included bscore/BSTArray_3aa130.h; names from the 2013 linker map, through solved units, no symbol file was opened; the image's run-time type information, through a solved unit; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except BSTScatterTableBase::BSTScatterTableBase and RoundUpCount, which follow the table constructor in reconstruction/skyrim_shared/world/ExteriorCellLoader_2a1aa0.h, and the BSFixedString default constructor, which follows CommonLibSSE-NG
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the included bscore/BSTArray_3aa130.h carries sibling game-code names and a body, none of them used here; names from the 2013 linker map, through solved units, no symbol file was opened; the image's run-time type information, through a solved unit; solved units of this project; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing, except BSTScatterTableBase::BSTScatterTableBase and RoundUpCount, which follow the table constructor in reconstruction/skyrim_shared/world/ExteriorCellLoader_2a1aa0.h (original to this project, as that unit states), and the BSFixedString default constructor, which follows CommonLibSSE-NG
 // SPDX-License-Identifier: GPL-3.0-or-later (the table constructor follows a unit under that licence; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTScatterTableBase::BSTScatterTableBase and BSTScatterTableBase::RoundUpCount from ExteriorCellScatterTable::ExteriorCellScatterTable in reconstruction/skyrim_shared/world/ExteriorCellLoader_2a1aa0.h (this project, GPL-3.0-or-later; that file names no upstream project or revision for the constructor); BSFixedString default constructor from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h (MIT)
+// Adapted bodies: BSTScatterTableBase::BSTScatterTableBase and BSTScatterTableBase::RoundUpCount from ExteriorCellScatterTable::ExteriorCellScatterTable in reconstruction/skyrim_shared/world/ExteriorCellLoader_2a1aa0.h (this project, GPL-3.0-or-later; that unit states its code is original to this project and lists no adapted bodies); BSFixedString default constructor from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h (MIT)
 // BGSSaveLoadManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadManager::SaveEntry, manualSaveCount, autoSaveCount, autoSaves, lastQuicksave, BGSSaveLoadManager::loadedEntries: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadManager::CharacterKey::characterID, BGSSaveLoadManager::CharacterKey::isModded: CRASHLOGGER_PDB(59818@2026.10.24); that type has them as the first two words of SaveEntry
@@ -151,7 +151,7 @@ public:
         BSFixedString                            lastQuicksave;    // 40
     };
 
-    SaveEntry* Function629e70(const CharacterKey& a_character);  // compared: 0x629e70
+    SaveEntry* Function629e70(const CharacterKey& a_character);  // declared here, compared in BGSSaveLoadManager_629e70.cpp
 
     std::uint8_t                              unk000[0xE8];   // 000
     BSTArray<SaveEntry, BSTArrayHeapAllocator> loadedEntries;  // 0E8
