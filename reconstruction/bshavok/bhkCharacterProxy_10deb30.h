@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCharacterProxy, bhkCharacterProxy::GetWorld1, bhkSerializable::GetWorld1, bhkSerializable::GetWorld2, bhkCharacterProxy::SaveBinary, bhkSerializable::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRefObject, bhkSerializable, hkReferencedObject, hkpWorldObject, hkpShapePhantom, hkpCharacterProxy: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// bhkRefObject::SetReferencedObject, bhkRefObject::AdjustRefCount, a_object, a_increment, referencedObject, serializable, memSizeAndFlags, referenceCount, world, userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkRefObject::SetReferencedObject, bhkRefObject::AdjustRefCount, a_object, a_increment, a_stream, referencedObject, serializable, memSizeAndFlags, referenceCount, world, userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld, ahkpWorld, hkReferencedObject::~hkReferencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // getShapePhantom: SYMBOLS(tesv-2013-map)
 // unk020: GUESS(low)
@@ -31,7 +31,7 @@ class hkpWorldObject : public hkReferencedObject
 {
 public:
     hkpWorld*     world;     // 10
-    std::uint64_t userData;  // 18, holds the engine object that wraps this one
+    std::uint64_t userData;  // 18, guess: the engine object paired with this one
 };
 static_assert(offsetof(hkpWorldObject, world) == 0x10, "world offset");
 static_assert(offsetof(hkpWorldObject, userData) == 0x18, "userData offset");

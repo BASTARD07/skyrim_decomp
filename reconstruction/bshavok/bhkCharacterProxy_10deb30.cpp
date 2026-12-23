@@ -12,7 +12,8 @@
 
 #include "gamebryo/nianimation/NiStream.h"
 
-// Saves a link to the engine object that owns the proxy's shape phantom (null when there is none), then the base data.
+// Saves a link to the object in the shape phantom's user data (null when there is no proxy or phantom), then the base data.
+// guess: the user data holds the engine object paired with the phantom, since it is saved as an object link.
 void bhkCharacterProxy::SaveBinary(NiStream& a_stream)
 {
     hkpCharacterProxy* proxy = static_cast<hkpCharacterProxy*>(referencedObject);
