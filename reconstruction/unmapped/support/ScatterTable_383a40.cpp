@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; a twin of 0x14ed1c0 (unmapped/support/ScatterTable_14ed1c0.cpp) whose entries hold a key only.
+// Code origin: from the pinned image listing; a twin of 0x14ed1c0 (unmapped/support/ScatterTable_14ed1c0.cpp) whose entries hold a key only.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x383a40 ScatterTable_383a40::~ScatterTable_383a40
 // CI hash: 0x383a40 ??1ScatterTable_383a40@@QEAA@XZ

@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing; run-time type information through the included merged header).
-// Code origin: original reconstruction from the pinned image listing; the merge follows merged bssystem/EntryDB_246130.
+// Code origin: from the pinned image listing; the merge follows merged bssystem/EntryDB_246130.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xecd7c0 QueueOwner::FunctionECD7C0

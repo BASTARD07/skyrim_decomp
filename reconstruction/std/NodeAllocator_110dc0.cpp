@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, over the compiler's own standard map.
+// Code origin: from the pinned image listing, over the compiler's own standard map; EraseRange has the form of that map's range erase.
 // SPDX-License-Identifier: CC0-1.0
 // 0x110dc0 NodeAllocator_110dc0::EraseRange
 // CI hash: 0x110dc0 ?EraseRange@NodeAllocator_110dc0@@QEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAVPart110dc0@@@std@@@std@@@std@@@std@@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAVPart110dc0@@@std@@@std@@@std@@@3@0@Z
@@ -7,7 +7,7 @@
 // CI hash: 0x114820 ?EraseRange@NodeAllocator_114820@@QEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEAVPart114820@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@@std@@@std@@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEAVPart114820@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@@std@@@3@0@Z
 // 0x1246f0 NodeAllocator_1246f0::EraseRange
 // CI hash: 0x1246f0 ?EraseRange@NodeAllocator_1246f0@@QEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAVPart1246f0@@@std@@@std@@@std@@@std@@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAVPart1246f0@@@std@@@std@@@std@@@3@0@Z
-// Adapted bodies: none
+// Adapted bodies: EraseRange, which has the form of the range erase of the compiler's own standard map
 #include "NodeAllocator_110dc0.h"
 
 // Removes a range of entries from the global map; the whole range empties the map in one step.

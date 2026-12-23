@@ -11,7 +11,7 @@
 
 #include "../wrappers/BSTArrayResizeConstruct.h"
 
-// Two words that start at zero and a pair of 16-bit values that start at their largest value.
+// Two words that start at zero and a word that starts at 0x7FFF7FFF. guess: that one is a pair of 16-bit values, each at its largest.
 struct Element29e120
 {
     // Sets the start values.

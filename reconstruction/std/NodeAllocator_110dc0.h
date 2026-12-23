@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, over the compiler's own standard map.
+// Code origin: from the pinned image listing, over the compiler's own standard map; EraseRange has the form of that map's range erase.
 // SPDX-License-Identifier: CC0-1.0
 // NodeAllocator_110dc0, NodeAllocator_114820, NodeAllocator_1246f0, EraseRange: GUESS(low) STANDIN; the classes stand for the owner of each tree
 // NameMap110dc0, KeyMap114820, NameMap1246f0: GUESS(low); maps whose nodes hold a string and 8 more bytes, after the string in the first and third and before it in the second

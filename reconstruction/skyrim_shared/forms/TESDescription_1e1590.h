@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; sibling sources through the included shared header; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: from the pinned image listing; the body follows the merged GetDescription at 0x1e1380; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm and BaseFormComponent: from the declarations headers, labelled there; AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // TESDescription, TESDescription::fileOffset, TESDescription::descriptionText, BGSLocalizedStringDL, BGSLocalizedStringDL::id: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing; run-time type information through the included merged header).
-// Code origin: original reconstruction from the pinned image listing; the merge follows merged bssystem/EntryDB_246130.
+// Code origin: from the pinned image listing; the merge follows merged bssystem/EntryDB_246130.
 // SPDX-License-Identifier: CC0-1.0
 // BSResource, EntryLink, EntryQueueBucket: from the merged header EntryDB_246130.h, labelled there
 // QueueOwner, QueueOwner::EntryQueue, Slot00, Slot01, Slot02, Slot03, Slot04, FunctionECD7C0, Merge: GUESS(low) STANDIN; no vtable with type information holds the function. Slot04 is the virtual slot 0x20, whose name is unknown

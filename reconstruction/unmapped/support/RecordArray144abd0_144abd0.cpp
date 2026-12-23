@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the merged header Obj134ddb0_134ddb0.h, which states its own sources).
-// Code origin: original reconstruction from the pinned image listing; the append follows the merged unmapped/support/FreeFunction_139f1c0 (0x139f1c0).
+// Code origin: from the pinned image listing; the append follows the merged unmapped/support/FreeFunction_139f1c0 (0x139f1c0).
 // SPDX-License-Identifier: CC0-1.0
 // 0x144abd0 RecordArray144abd0::Append
 // Adapted bodies: RecordArray144abd0::Append from reconstruction/unmapped/support/FreeFunction_139f1c0.cpp

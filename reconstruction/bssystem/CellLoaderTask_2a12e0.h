@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names, symbol tables and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: from the pinned image listing; the .cpp repeats LoadCellData from the merged skyrim_shared/world/ExteriorCellLoader_2a1790.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // A view of the cell loader task that holds its load request as one block, as the compared code reads it.

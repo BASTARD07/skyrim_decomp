@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; names from the included merged header, labelled there).
-// Code origin: original reconstruction from the pinned image listing; the lock guard and the release helper come from the included header.
+// Code origin: from the pinned image listing; the body follows the merged unmapped/support/FreeFunction_130a840; the lock guard and the release helper come from the included header.
 // SPDX-License-Identifier: CC0-1.0
 // RefMutex130a840, ScopedMutex130a840, ReleaseRefMutex130a840: from unmapped/support/FreeFunction_130a840.h, labelled there
 // Function1465ce0, Node1465ce0, Node1465ce0::unk00, Node1465ce0::peer, Node1465ce0::mutex, Peer1465ce0, Peer1465ce0::node, Peer1465ce0::mutex, a_self: GUESS(low) STANDIN; original names are unknown
