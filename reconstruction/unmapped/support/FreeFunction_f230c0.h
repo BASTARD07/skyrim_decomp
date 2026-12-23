@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling source fnv_decomp; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the helpers SetSize and SetAt and the compared grow-and-store function are adapted from the
-// sibling array template listed below; stand-in types and other names are ours. The shape follows the merged unit unmapped/support/FreeFunction_f6a790.
+// sibling array template listed in the .cpp; stand-in types and other names are ours. The shape follows the merged unit unmapped/support/FreeFunction_f6a790.
 // Labels: v2
 // Function156aca0: GUESS(low); the allocator reads a 32-bit byte count
 // Function156ad00: GUESS(low); the merged unit of 0x156ad00 keeps it as a static of a stand-in class

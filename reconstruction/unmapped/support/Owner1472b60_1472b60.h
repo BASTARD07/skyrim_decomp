@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; names from unmapped/support/Element1264e70.h, which the unit includes).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction written from the pinned image listing; the buffers and the function template are those of Element1264e70.h.
+// Code origin: from the pinned image listing; the buffers and the function template are those of Element1264e70.h.
 // Owner1472b60, Owner1472b60::unk00, Owner1472b60::first, Owner1472b60::unk20, Owner1472b60::second, Owner1472b60::unk80, Owner1472b60::third: GUESS(low) STANDIN; the owner holds three buffers and its class is not identified. Only the buffers are known, and its size may be larger than declared
 // Array1264e70, Array1264e70::first, DestroyObject1264e70, Element1264e70: from unmapped/support/Element1264e70.h, labelled there
 #pragma once

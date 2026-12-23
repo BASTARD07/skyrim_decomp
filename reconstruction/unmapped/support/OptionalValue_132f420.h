@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the included NullCheckedLogForwarders.h took function boundaries from CrashLogger's PDB).
-// Code origin: original reconstruction written from the pinned image listing; the text is that of NarrowText_13341e0.h.
+// Code origin: from the pinned image listing; the text is that of NarrowText_13341e0.h.
 // SPDX-License-Identifier: CC0-1.0
 // OptionalValue, InPlace132f420, T, U, value, engaged, a_value: GUESS(low) STANDIN; an unknown optional type of the image
 // NarrowText: from NarrowText_13341e0.h, labelled there
-// Adapted bodies: none.
+// Adapted bodies: the constructor of NarrowText, included from NarrowText_13341e0.h, which follows unmapped/support/InlineText_13d8820.cpp.
 #pragma once
 
 #include <cstddef>

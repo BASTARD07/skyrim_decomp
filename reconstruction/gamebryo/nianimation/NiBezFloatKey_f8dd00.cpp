@@ -5,6 +5,7 @@
 // 0xf8dd00 NiBezFloatKey::SaveToStream
 // CI hash: 0xf8dd00 ?SaveToStream@NiBezFloatKey@@SAXAEAVNiStream@@PEAV1@I@Z
 // Adapted bodies: SaveBinary and SaveToStream, after gamebryo/nianimation/NiTCBFloatKey_f94180.cpp and NiBezRotKey_f8f900.cpp
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a20000_o2.cpp:198 (SaveToStream, CC0-1.0; through the merged NiBezRotKey_f8f900)
 #include "NiBezFloatKey_f8dd00.h"
 
 // Saves an array of keys, one after another.
