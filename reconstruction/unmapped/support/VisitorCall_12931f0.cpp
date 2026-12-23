@@ -9,7 +9,7 @@
 // Adapted bodies: none.
 #include "VisitorCall_12931f0.h"
 
-// Collects the range and runs a function that does nothing over it.
+// Collects the range and runs a function over it; what that function does is not known.
 template <int Use>
 void VisitorCall_12931f0<Use>::VisitEach()
 {

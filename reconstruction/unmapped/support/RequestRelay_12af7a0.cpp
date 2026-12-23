@@ -13,7 +13,7 @@
 
 // Hands the parts of a request that it owns to the target, and releases what the request holds when done.
 template <int Use>
-void RequestRelay_12af7a0<Use>::Send(RelayedRequest_12af7a0 a_request)
+inline void RequestRelay_12af7a0<Use>::Send(RelayedRequest_12af7a0 a_request)
 {
     target->Deliver(a_request.context, a_request.held.object, a_request.unk18, &a_request.unk20);
 }

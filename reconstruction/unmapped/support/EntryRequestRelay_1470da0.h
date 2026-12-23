@@ -49,7 +49,7 @@ static_assert(sizeof(EntryRequest_1470da0) == 0x240, "EntryRequest_1470da0 size"
 class EntryTarget_1470da0
 {
 public:
-    // The target only reads the request and reports nothing by exception.
+    // The target is taken to promise that it does not throw; that is a guess, because its body is not reconstructed.
     void Deliver(const EntryRequest_1470da0& a_request) noexcept;  // callee at 0x1470f60
 };
 

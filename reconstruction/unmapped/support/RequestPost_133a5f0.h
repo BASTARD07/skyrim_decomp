@@ -1,8 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// RequestPost_133a5f0, PostedRequest_133a5f0, HeldObject_133a5f0, Send_133a5f0, SendOwned, Post, Deliver, Send, a_request, a_text, a_context, a_object, a_unk18, a_unk20, kText, context, held, object, release, unk18, unk20, unk24, first, second, unk448: GUESS(low); a request that is moved into a call which releases what it held
+// RequestPost_133a5f0, PostedRequest_133a5f0, HeldObject_133a5f0, Send_133a5f0, SendOwned, Post, Deliver, Send, a_request, a_text, a_context, a_object, a_unk18, a_unk20, context, held, object, release, unk18, unk20, unk24, first, second, unk448: GUESS(low); a request that is moved into a call which releases what it held
 // Text1334ba0: from the included header, labelled there
+// kText: STANDIN GUESS(low); the text is not recovered
 // Use: GUESS(low); the image holds this code twice, and the number tells the copies apart
 #pragma once
 

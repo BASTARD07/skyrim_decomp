@@ -13,7 +13,7 @@
 
 // Hands a request that it owns to the target.
 template <int Use>
-void EntryRequestRelay_1470da0<Use>::Send(EntryRequest_1470da0 a_request)
+inline void EntryRequestRelay_1470da0<Use>::Send(EntryRequest_1470da0 a_request)
 {
     target->Deliver(a_request);
 }
