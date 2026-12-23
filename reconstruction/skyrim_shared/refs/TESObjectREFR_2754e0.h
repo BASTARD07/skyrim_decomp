@@ -6,16 +6,12 @@
 #pragma once
 #include <cstdint>
 
+#include "RefState2754e0.h"
+
 struct RefStateData2754e0
 {
     std::uint8_t unk00[0x134];
     float        tuning;  // 134
-};
-
-struct RefState2754e0
-{
-    RefStateData2754e0* data;   // 00
-    float               scale;  // 08
 };
 
 class TESObjectREFR

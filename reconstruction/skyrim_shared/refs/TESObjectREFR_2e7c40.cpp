@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (pinned image listing; community declarations through TESObjectREFR.h; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -13,10 +13,10 @@ void TESObjectREFR::Function2e7c40(void* a_item, void* a_extra, std::int32_t a_c
     TESContainer* container = nullptr;
     if (TESBoundObject* base = data.objectReference) {
         switch (base->formType) {
-        case kContainer:
+        case FormType::Container:
             container = static_cast<TESObjectCONT*>(base);
             break;
-        case kNPC:
+        case FormType::NPC:
             container = static_cast<TESNPC*>(base);
             break;
         }

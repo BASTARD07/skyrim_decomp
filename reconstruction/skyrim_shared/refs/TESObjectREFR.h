@@ -11,6 +11,7 @@
 #include <cstdint>
 
 class BGSLocation;
+struct RefState2754e0;
 class TESObjectREFR;
 // DoorTeleportData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque here, only a pointer to it is returned.
 struct DoorTeleportData;
@@ -187,6 +188,8 @@ public:
 class InventoryChanges {
 public:
     bool HasQuestItem();
+    // Function22c310: GUESS(low)
+    void Function22c310(void* a_item, void* a_extra, std::int32_t a_count, void* a_other);
 };
 
 // TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -200,6 +203,8 @@ public:
 class TESObjectCELL : public TESForm {
 public:
     BGSLocation* GetLocation() const;  // RVA 0x2bb180
+    // Function2bec10: GUESS(low)
+    bool Function2bec10(const NiPoint3& a_pos, float& a_groundZ);
 
     std::uint8_t   unk20[0x20];
     std::uint8_t   cellFlags;      // 40
@@ -347,7 +352,8 @@ public:
     virtual void Unk_61();
     virtual void Unk_62();
     virtual void Unk_63();
-    virtual void Unk_64();
+    // ClampToGround: GUESS(low); the ClampToGround_320 CrashLogger slot corroborates the operation.
+    virtual bool ClampToGround();
     virtual void Unk_65();
     virtual void Unk_66();
     virtual void Unk_67();
@@ -466,6 +472,26 @@ public:
     bool           Function2f5930() const;
     void           Function3002f0();
     bool           Function300310() const;
+
+    // Local names for the compared entries and their direct helper declarations.
+    // Function275530, Function2e7560, Function6845f0, Function677370, Function684740: GUESS(low)
+    bool Function275530(float a_delta, bool a_increase);
+    RefState2754e0* Function2e7560();
+    void Function6845f0(void* a_target, float a_x, float a_y, void* a_first, void* a_second,
+                        bool a_flagA, bool a_flagB, bool a_flagC);
+    void Function677370(void* a_target, float a_x, float a_y, void* a_first, void* a_second, bool a_flagC);
+    void Function684740(void* a_target, float a_x, float a_y, void* a_first, void* a_second,
+                        bool a_flagA, bool a_flagB);
+    // GetDistance: CRASHLOGGER_PDB(59818@2026.10.24)
+    float GetDistance(TESObjectREFR* a_other, bool a_disabledRefOK, bool a_ignoreWorldspace);
+    // SetPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+    void SetPosition(const NiPoint3& a_pos);
+
+    // Function449940, Function2ffa40, Function2e7c40, MakeInventoryChanges: GUESS(low)
+    bool Function449940(TESObjectREFR* a_other, float a_reach);
+    bool Function2ffa40() const;
+    InventoryChanges* MakeInventoryChanges();
+    void Function2e7c40(void* a_item, void* a_extra, std::int32_t a_count, void* a_other);
 
     OBJ_REFR       data;         // 40
     TESObjectCELL* parentCell;   // 60

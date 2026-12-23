@@ -16,7 +16,7 @@ bool TESObjectREFR::Function449940(TESObjectREFR* a_other, float a_reach)
     if (!SameWorldspace(a_other, true)) {
         return false;
     }
-    TESBoundObject* base = a_other->objectReference;
+    TESBoundObject* base = a_other->data.objectReference;
     const float     heightRange = g_minHeightRange20a0298 > a_reach ? g_minHeightRange20a0298 : a_reach;
     float           minReach;
     if (base == g_form31df270 || base == g_form31df268) {
@@ -27,10 +27,10 @@ bool TESObjectREFR::Function449940(TESObjectREFR* a_other, float a_reach)
         minReach = g_minReacha0280;
     }
     a_reach = a_reach > minReach ? a_reach : minReach;
-    if (std::fabs(placedAt.z - a_other->placedAt.z) > heightRange) {
+    if (std::fabs(data.location.z - a_other->data.location.z) > heightRange) {
         return false;
     }
-    const float dx = placedAt.x - a_other->placedAt.x;
-    const float dy = placedAt.y - a_other->placedAt.y;
+    const float dx = data.location.x - a_other->data.location.x;
+    const float dy = data.location.y - a_other->data.location.y;
     return dy * dy + dx * dx <= a_reach * a_reach;
 }
