@@ -17,61 +17,61 @@ class ExtraDataList;
 
 namespace InventoryUtils
 {
-    namespace
+    // The image keeps these in an unnamed namespace. They stand in the named one because the compiler
+    // derives an unnamed namespace's symbol names from the path of the source file.
+
+    // Highest biped slot that fits the slot mask.
+    constexpr std::uint32_t kLastSlot = 31;
+
+    // Visitor that records whether an extra data list marks the item as worn in the masked slots.
+    class IsWornVisitor
     {
-        // Highest biped slot that fits the slot mask.
-        constexpr std::uint32_t kLastSlot = 31;
-
-        // Visitor that records whether an extra data list marks the item as worn in the masked slots.
-        class IsWornVisitor
+    public:
+        // Starts with nothing found.
+        inline explicit IsWornVisitor(std::uint32_t a_slotMask) :
+            slotMask(a_slotMask),
+            worn(false)
         {
-        public:
-            // Starts with nothing found.
-            inline explicit IsWornVisitor(std::uint32_t a_slotMask) :
-                slotMask(a_slotMask),
-                worn(false)
-            {
-            }
-
-            // Has nothing to release.
-            inline virtual ~IsWornVisitor() {}  // 00
-
-            virtual BSContainer::ForEachResult Visit(ExtraDataList* a_extraList);  // 01
-
-            std::uint32_t slotMask;  // 08
-            bool          worn;      // 0C
-        };
-        static_assert(sizeof(IsWornVisitor) == 0x10, "IsWornVisitor size");
-
-        // Turns a biped slot number into its mask bit, or no bits when out of range.
-        inline std::uint32_t GetSlotMask(std::uint32_t a_slot)
-        {
-            std::uint32_t mask = 0;
-            if (a_slot <= kLastSlot) {
-                mask = 1 << a_slot;
-            }
-            return mask;
         }
 
-        // Returns the node's list and steps to the next node, or returns nothing at the end.
-        inline ExtraDataList* TakeExtraList(BSSimpleList<ExtraDataList*>*& a_node)
-        {
-            if (!a_node || !a_node->item) {
-                return nullptr;
-            }
-            ExtraDataList* extraList = a_node->item;
-            a_node = a_node->next;
-            return extraList;
-        }
+        // Has nothing to release.
+        inline virtual ~IsWornVisitor() {}  // 00
 
-        // Passes each extra data list to the visitor until it asks to stop.
-        inline void ForEachExtraList(BSSimpleList<ExtraDataList*>* const* a_extraLists, IsWornVisitor& a_visitor)
-        {
-            BSSimpleList<ExtraDataList*>* node = *a_extraLists;
-            while (ExtraDataList* extraList = TakeExtraList(node)) {
-                if (a_visitor.Visit(extraList) != BSContainer::ForEachResult::kContinue) {
-                    break;
-                }
+        virtual BSContainer::ForEachResult Visit(ExtraDataList* a_extraList);  // 01
+
+        std::uint32_t slotMask;  // 08
+        bool          worn;      // 0C
+    };
+    static_assert(sizeof(IsWornVisitor) == 0x10, "IsWornVisitor size");
+
+    // Turns a biped slot number into its mask bit, or no bits when out of range.
+    inline std::uint32_t GetSlotMask(std::uint32_t a_slot)
+    {
+        std::uint32_t mask = 0;
+        if (a_slot <= kLastSlot) {
+            mask = 1 << a_slot;
+        }
+        return mask;
+    }
+
+    // Returns the node's list and steps to the next node, or returns nothing at the end.
+    inline ExtraDataList* TakeExtraList(BSSimpleList<ExtraDataList*>*& a_node)
+    {
+        if (!a_node || !a_node->item) {
+            return nullptr;
+        }
+        ExtraDataList* extraList = a_node->item;
+        a_node = a_node->next;
+        return extraList;
+    }
+
+    // Passes each extra data list to the visitor until it asks to stop.
+    inline void ForEachExtraList(BSSimpleList<ExtraDataList*>* const* a_extraLists, IsWornVisitor& a_visitor)
+    {
+        BSSimpleList<ExtraDataList*>* node = *a_extraLists;
+        while (ExtraDataList* extraList = TakeExtraList(node)) {
+            if (a_visitor.Visit(extraList) != BSContainer::ForEachResult::kContinue) {
+                break;
             }
         }
     }

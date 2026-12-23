@@ -43,29 +43,29 @@ inline void ForEachEntry(InventoryChanges* a_changes, Visitor& a_visitor)
 
 namespace InventoryUtils
 {
-    namespace
+    // The image keeps these in an unnamed namespace. They stand in the named one because the compiler
+    // derives an unnamed namespace's symbol names from the path of the source file.
+
+    // Visitor that records whether the form's entry is a favourite.
+    class IsFavoriteVisitor
     {
-        // Visitor that records whether the form's entry is a favourite.
-        class IsFavoriteVisitor
+    public:
+        // Starts with nothing found.
+        inline explicit IsFavoriteVisitor(TESForm* a_form) :
+            targetForm(a_form),
+            isFavorite(false)
         {
-        public:
-            // Starts with nothing found.
-            inline explicit IsFavoriteVisitor(TESForm* a_form) :
-                targetForm(a_form),
-                isFavorite(false)
-            {
-            }
+        }
 
-            // Has nothing to release.
-            inline virtual ~IsFavoriteVisitor() {}  // 00
+        // Has nothing to release.
+        inline virtual ~IsFavoriteVisitor() {}  // 00
 
-            virtual std::uint32_t Visit(InventoryEntryData* a_entry);  // 01
+        virtual std::uint32_t Visit(InventoryEntryData* a_entry);  // 01
 
-            TESForm* targetForm;  // 08
-            bool     isFavorite;  // 10
-        };
-        static_assert(sizeof(IsFavoriteVisitor) == 0x18, "IsFavoriteVisitor size");
-    }
+        TESForm* targetForm;  // 08
+        bool     isFavorite;  // 10
+    };
+    static_assert(sizeof(IsFavoriteVisitor) == 0x18, "IsFavoriteVisitor size");
 }
 
 bool Function22b460(InventoryChanges* a_changes, TESForm* a_form);
