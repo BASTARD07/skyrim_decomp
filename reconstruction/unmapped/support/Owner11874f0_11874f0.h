@@ -14,8 +14,7 @@
 #include "../../bscore/MemoryContextImpl_d7d810.h"
 #include "Owner1187470_1187470.h"
 
-// Another growable array of counted pointers. guess: it holds the same elements as Owner1187470 and takes its memory from
-// another heap; its destructor shows neither.
+// Another growable array of counted pointers. What sets it apart from Owner1187470 is not visible in its destructor.
 class Owner11874f0
 {
 public:
