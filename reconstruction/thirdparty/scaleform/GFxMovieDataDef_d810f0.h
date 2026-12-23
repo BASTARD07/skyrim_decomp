@@ -5,6 +5,7 @@
 // GFxResourceReport, GFxResourceReport::~GFxResourceReport, GFxResourceReport::GetResourceName, GFxResourceReport::GetResourceHeap, GFxResourceReport::GetStats, GMemoryHeap, GStatBag, LoadTaskData::fileURL, DataDescUnion, DataDescUnion::data, DataDescUnion::heapType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxTimelineDef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view, only its size and destructor slot are used
 // LoadTaskData::unk00, GFxTimelineDef::unk08, GFxMovieDataDef::unk3C, GetStringData, kHeapTypeMask, string, desc, bag, reset: GUESS(low)
+// Adapted bodies: GetStringData is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:272 (GString::get_desc, MIT)
 #pragma once
 
 #include <cstddef>

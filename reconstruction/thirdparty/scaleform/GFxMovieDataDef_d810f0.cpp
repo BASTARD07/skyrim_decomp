@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd810f0 GFxMovieDataDef::GetResourceName
 // CI hash: 0xd810f0 ?GetResourceName@GFxMovieDataDef@@UEAA?AVStringcfc860@@XZ
-// Adapted bodies: GetStringData (in the header) is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:271 (GString::get_desc, MIT)
+// Adapted bodies: GetStringData (in the header) is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:272 (GString::get_desc, MIT)
 #include "GFxMovieDataDef_d810f0.h"
 
 #include "../../unmapped/support/FreeFunction_e15b70.h"
