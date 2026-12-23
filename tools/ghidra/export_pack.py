@@ -1757,8 +1757,10 @@ def regression_symbols(shared, build_id, root=None):
 
 
 AREA_PREFIXES = (('Ni', 'netimmerse'), ('BS', 'bsengine'), ('TES', 'forms'), ('BGS', 'forms'))
-# hk, hkp, hkb, hkai, hknp and so on; the unit's folder comes from unit_paths.unit_dir.
-LIBRARY_PREFIXES = ((re.compile(r'hk[a-z]{0,3}[A-Z]'), 'havok'), (re.compile(r'(?:GFx|GAS)[A-Z]'), 'scaleform'))
+# hk, hkp, hkb, hkai, hknp and so on. These are current folders, as in unit_paths.RULES: tools/stamp.py writes a
+# unit straight into the folder `area_for` names.
+LIBRARY_PREFIXES = ((re.compile(r'hk[a-z]{0,2}[A-Z]'), 'bshavok'),
+                    (re.compile(r'(?:GFx|GAS)[A-Z]'), 'thirdparty/scaleform'))
 ACTOR_CLASSES = {'Actor', 'Character', 'PlayerCharacter'}
 
 
