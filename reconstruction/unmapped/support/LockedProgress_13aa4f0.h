@@ -1,41 +1,14 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// LockedProgress_13aa4f0, ProgressOwner_13aa4f0, ProgressPart_13aa4f0, ProgressLock_13aa4f0, ProgressGuard_13aa4f0, GetProgress, IsDone, Lock, Unlock, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, unk008, unk010, unk08, progress, unk2C, lock, a_lock: GUESS(low); a progress value read under a lock and capped below one until the work is done
+// LockedProgress_13aa4f0, ProgressOwner_13aa4f0, ProgressPart_13aa4f0, GetProgress, IsDone, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, unk008, unk010, unk018, unk08, progress, unk2C, lock: GUESS(low); a progress value read under a lock and capped below one until the work is done
+// ExclusiveLockGuard13abc50, SRWLock1308e90: from the included header, labelled there
 // Use: GUESS(low); the image holds this code twice, and the number tells the copies apart
 #pragma once
 
 #include <cstdint>
 
-// No data members: partial view of ProgressLock_13aa4f0.
-class ProgressLock_13aa4f0
-{
-public:
-    void Lock();    // callee at 0x13821f0
-    void Unlock();  // callee at 0x1382250
-};
-
-// Holds a lock for the length of a scope.
-class ProgressGuard_13aa4f0
-{
-public:
-    explicit ProgressGuard_13aa4f0(ProgressLock_13aa4f0* a_lock) :
-        lock(a_lock)
-    {
-        if (lock) {
-            lock->Lock();
-        }
-    }
-
-    ~ProgressGuard_13aa4f0()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-
-    ProgressLock_13aa4f0* lock;  // 00
-};
+#include "FreeFunction_13abc50.h"
 
 // Partial view of ProgressOwner_13aa4f0: the first base, which knows whether the work is done.
 class ProgressOwner_13aa4f0
@@ -50,7 +23,8 @@ public:
     virtual bool IsDone();  // 06
 
     std::uint64_t unk008;         // 008
-    std::uint8_t  unk010[0x110];  // 010
+    std::uint64_t unk010;         // 010
+    std::uint8_t  unk018[0x108];  // 018
 };
 
 // Partial view of ProgressPart_13aa4f0: the second base, at 0x120.
@@ -62,7 +36,7 @@ public:
     std::uint8_t         unk08[0x20];  // 08
     float                progress;     // 28
     std::uint32_t        unk2C;        // 2C
-    ProgressLock_13aa4f0 lock;         // 30
+    SRWLock1308e90       lock;         // 30
 };
 
 // No data members: partial view of LockedProgress_13aa4f0.

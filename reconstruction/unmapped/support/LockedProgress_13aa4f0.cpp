@@ -13,7 +13,7 @@
 template <int Use>
 float LockedProgress_13aa4f0<Use>::GetProgress()
 {
-    ProgressGuard_13aa4f0 guard(&lock);
+    ExclusiveLockGuard13abc50 guard(&lock);
     if (IsDone()) {
         return 1.0f;
     }
