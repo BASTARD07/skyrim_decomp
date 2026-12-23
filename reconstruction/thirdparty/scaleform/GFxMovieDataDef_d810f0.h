@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the pinned image listing).
-// Code origin: original, from the pinned image listing; class shapes from the community declarations and the CrashLogger layouts
+// Code origin: reconstruction from the pinned image listing; class shapes from the community declarations and the CrashLogger layouts; GetStringData adapted from CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxMovieDataDef, GFxMovieDataDef::GetResourceName, GFxMovieDataDef::resourceKey, GFxMovieDataDef::fileFormat, GFxMovieDataDef::loadTaskData, GFxMovieDataDef::LoadTaskData: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxResourceReport, GFxResourceReport::~GFxResourceReport, GFxResourceReport::GetResourceName, GFxResourceReport::GetResourceHeap, GFxResourceReport::GetStats, GMemoryHeap, GStatBag, LoadTaskData::fileURL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxResourceReport, GFxResourceReport::~GFxResourceReport, GFxResourceReport::GetResourceName, GFxResourceReport::GetResourceHeap, GFxResourceReport::GetStats, GMemoryHeap, GStatBag, LoadTaskData::fileURL, DataDescUnion, DataDescUnion::data, DataDescUnion::heapType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxTimelineDef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view, only its size and destructor slot are used
-// LoadTaskData::unk00, GFxTimelineDef::unk08, GFxMovieDataDef::unk3C, GetStringData, string, word, bits, bag, reset: GUESS(low)
+// LoadTaskData::unk00, GFxTimelineDef::unk08, GFxMovieDataDef::unk3C, GetStringData, kHeapTypeMask, string, desc, bag, reset: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -35,17 +35,21 @@ public:
 };
 static_assert(sizeof(GFxResourceReport) == 0x8, "GFxResourceReport size");
 
-// The low two bits of a string's descriptor pointer carry the heap kind; this returns the pointer without them.
+// A string stores its descriptor pointer and its heap type in one word; the heap type is in the low two bits.
+union DataDescUnion
+{
+    StringData_cfc860* data;
+    std::uintptr_t heapType;
+};
+constexpr std::uintptr_t kHeapTypeMask = 0x3;
+
+// Returns the string's descriptor without the heap type.
 inline StringData_cfc860* GetStringData(const Stringcfc860& string)
 {
-    union
-    {
-        StringData_cfc860* word;
-        std::uintptr_t bits;
-    };
-    word = string.data;
-    bits &= ~static_cast<std::uintptr_t>(0x3);
-    return word;
+    DataDescUnion desc;
+    desc.data = string.data;
+    desc.heapType &= ~kHeapTypeMask;
+    return desc.data;
 }
 
 class GFxMovieDataDef : public GFxTimelineDef, public GFxResourceReport
