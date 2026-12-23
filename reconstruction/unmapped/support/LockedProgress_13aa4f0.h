@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through FreeFunction_1308e90.h, FreeFunction_13abc50.h, NullCheckedLogForwarders.h, ServiceRequest.h, CrashLogger PDB function boundaries, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // LockedProgress_13aa4f0, ProgressOwner_13aa4f0, ProgressPart_13aa4f0, GetProgress, IsDone, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, unk008, unk010, unk018, unk08, progress, unk2C, lock: GUESS(low); a progress value read under a lock and capped below one until the work is done

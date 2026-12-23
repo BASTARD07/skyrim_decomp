@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through GASObject_d10ff0.h, MemoryContextImpl_d7d810.h, CommonLibSSE-NG declarations, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NodeMapClear_d1cae0, NodeTable_d1cae0, NodeSlot_d1cae0, DropReference, a_node, Clear, unk00, next, key, value, mask, slots, table: GUESS(low); a hash map of counted nodes that is emptied and freed
