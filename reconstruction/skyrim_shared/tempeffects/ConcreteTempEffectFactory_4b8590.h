@@ -1,0 +1,27 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// ConcreteTempEffectFactory, BSTerrainEffect, ITempEffectFactory: EXE_RTTI
+// UnregisterFactory4b8590, EffectType: GUESS(low)
+#pragma once
+
+#include <cstdint>
+
+void UnregisterFactory4b8590(std::int32_t a_effectType);  // callee at 0x4A97C0
+
+// No data members: partial view of ITempEffectFactory.
+class ITempEffectFactory
+{
+public:
+    virtual ~ITempEffectFactory() {}
+};
+
+class BSTerrainEffect;
+
+// No data members: partial view of ConcreteTempEffectFactory.
+template <class Effect, std::int32_t EffectType>
+class ConcreteTempEffectFactory : public ITempEffectFactory
+{
+public:
+    // Takes the factory back from under the type of its effect.
+    ~ConcreteTempEffectFactory() override { UnregisterFactory4b8590(EffectType); }
+};

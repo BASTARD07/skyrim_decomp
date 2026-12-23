@@ -1,0 +1,80 @@
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing.
+// BSLightingShaderMaterialParallaxOcc: CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// ComputeCRC32, ComputeBaseCRC32, HashedFields1526350, textureHash, baseHash, HeightTexture1526350, GetName, HashName1526350, HashBytes1526350, texture, first, second: GUESS(low)
+// Unk00 to Unk24, unk00, unk80: GUESS(low); named by slot or offset, purposes unknown
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+// Only this virtual function is known. No data members: partial view of HeightTexture1526350.
+class HeightTexture1526350
+{
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual const char* GetName(std::uint32_t a_kind);  // 25
+};
+
+struct HashedFields1526350
+{
+    std::uint32_t textureHash;  // 00
+    float         first;        // 04
+    float         second;       // 08
+    std::uint32_t baseHash;     // 0C
+};
+
+void HashName1526350(std::uint32_t* a_hash, const char* a_name, std::uint32_t a_seed);       // callee at 0xCE2240
+void HashBytes1526350(std::uint32_t* a_hash, const void* a_data, std::uint32_t a_byteCount);  // callee at 0xCE2510
+
+// Partial view of BSLightingShaderMaterialParallaxOcc: only the members this function uses.
+class BSLightingShaderMaterialParallaxOcc
+{
+public:
+    std::uint32_t ComputeBaseCRC32(std::uint32_t a_seed);  // callee at 0x1523A30
+    std::uint32_t ComputeCRC32(std::uint32_t a_seed);
+
+    std::uint8_t          unk00[0x78];  // 00
+    HeightTexture1526350* texture;      // 78
+    std::uint8_t          unk80[0x28];  // 80
+    float                 first;        // A8
+    float                 second;       // AC
+};
+static_assert(offsetof(BSLightingShaderMaterialParallaxOcc, texture) == 0x78, "texture offset");
+static_assert(offsetof(BSLightingShaderMaterialParallaxOcc, first) == 0xA8, "first offset");
