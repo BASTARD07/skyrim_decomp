@@ -8,7 +8,7 @@
 
 #include <cmath>
 
-// Multiplies the base cost by an area factor and by a power of duration times magnitude.
+// Multiplies the base cost by an area factor, by a power of duration times magnitude, and by a delivery factor.
 float ComputeSpellCost421d10(float pointsCost, std::uint32_t areaUsed, std::uint32_t durationUsed, float magnitudeUsed, bool aimed, bool concentration)
 {
     const float magnitude = magnitudeUsed > kMinimumFactor ? magnitudeUsed : kMinimumFactor;

@@ -9,5 +9,5 @@
 
 class CombatGroup;
 
-// A setting: the distance within which a search location counts as covered.
+// The distance within which a search location counts as covered.
 extern float g_searchClearRadius20a3be0;

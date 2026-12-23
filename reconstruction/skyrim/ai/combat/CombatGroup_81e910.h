@@ -9,7 +9,7 @@
 
 class CombatGroup;
 
-// The shared zero point, filled at run time.
+// The shared zero point.
 extern const NiPoint3 g_zeroPoint331c458;
 
 // The time stamp that means "never set".

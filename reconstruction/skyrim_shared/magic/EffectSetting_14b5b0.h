@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers; sibling game-code names, through reconstruction/bscore/BSTArray_3aa130.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; partial declarations follow reconstruction/skyrim_shared/magic/EffectSetting_14b570.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// EffectSetting, EffectSetting::SoundPair, EffectSetting::effectSounds, MagicSystem::SoundID, id, sound, a_id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EffectSetting, EffectSetting::SoundPair, EffectSetting::effectSounds, MagicSystem::SoundID, kDrawSheatheLPM, kCharge, kReadyLoop, kRelease, kCastLoop, kHit, id, sound, a_id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectSetting::SetSound, EffectSetting::FindSound, a_position, unk000, a_sound, sounds: GUESS(low)
+// BSTArray::AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); declared in reconstruction/bscore/BSTArray_3aa130.h, no body used here is adapted
 #pragma once
 
 #include <cstddef>

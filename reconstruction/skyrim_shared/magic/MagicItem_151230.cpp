@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0x151230 MagicItem::Function151230
 // CI hash: 0x151230 ?Function151230@MagicItem@@QEAAXPEAVEffect@@@Z
 // 0x151370 MagicItem::Function151370
@@ -10,7 +11,7 @@
 // Adapted bodies: none
 #include "MagicItem_151230.h"
 
-// Removes one effect, keeping the hostile count and the cached setting up to date.
+// Removes one effect and lowers the hostile count when Function1489c0 is true for it; clears the cached setting either way.
 void MagicItem::Function151230(Effect* a_effect)
 {
     FindEqualsFunctor functor(a_effect);
@@ -23,7 +24,7 @@ void MagicItem::Function151230(Effect* a_effect)
     avEffectSetting = nullptr;
 }
 
-// Returns whether the item holds this effect, ignoring effects with the excluding flag.
+// Returns whether the item holds this effect; an effect with the excluding flag is always reported as not held.
 bool MagicItem::Function151370(Effect* a_effect)
 {
     if (a_effect->baseEffect->flagsHigh & kEffectFlagBit24) {

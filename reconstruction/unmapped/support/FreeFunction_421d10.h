@@ -11,7 +11,7 @@ extern float g_durationScale20aacb8;   // scales the duration of an effect
 extern float g_costExponent20ab7e0;    // exponent applied to the duration and magnitude product
 extern float g_aimedMultiplier20aacd0; // extra cost factor of aimed delivery
 
-// Smallest value a factor of the cost is allowed to have.
+// Lower limit of the magnitude and of the scaled area, and the value of a duration or delivery factor that does not apply.
 constexpr float kMinimumFactor = 1.0f;
 // Shortest duration that scales the cost.
 constexpr std::int32_t kMinimumDuration = 1;

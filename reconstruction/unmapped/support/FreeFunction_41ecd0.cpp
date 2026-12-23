@@ -7,6 +7,7 @@
 #include "FreeFunction_41ecd0.h"
 
 // A melee weapon counts its speed; an automatic one its fire rate times speed and multiplier; others come out as zero.
+// The result is multiplied by the number of projectiles.
 float Function41ecd0(ActorValueOwner* owner, const TESObjectWEAP* weapon)
 {
     float rate;

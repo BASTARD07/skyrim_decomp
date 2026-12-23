@@ -44,7 +44,9 @@ struct FunctorPosition
 class MagicItemTraversalFunctor
 {
 public:
+    // Starts at the first position with nothing visited.
     MagicItemTraversalFunctor() : position(), indexCount(0) {}
+    // Has nothing to release.
     virtual ~MagicItemTraversalFunctor() {}
     virtual BSContainer::ForEachResult operator()(Effect* a_effect) = 0;
 
@@ -56,6 +58,7 @@ public:
 class MagicItemFindFunctor : public MagicItemTraversalFunctor
 {
 public:
+    // Starts with no effect matched.
     MagicItemFindFunctor() { position.index = kNoIndex; }
     BSContainer::ForEachResult operator()(Effect* a_effect) override;
     virtual bool MatchCondition(Effect* a_effect) = 0;
@@ -68,6 +71,7 @@ public:
 class FindEqualsFunctor : public MagicItemFindFunctor
 {
 public:
+    // Looks for the given effect.
     explicit FindEqualsFunctor(Effect* a_effect) : lookFor(a_effect) {}
     bool MatchCondition(Effect* a_effect) override;
 
@@ -78,6 +82,7 @@ public:
 class FindNonExcludedDeliveryFunctor : public MagicItemFindFunctor
 {
 public:
+    // Looks for a delivery other than the given one.
     explicit FindNonExcludedDeliveryFunctor(std::int32_t a_excluded) : excluded(a_excluded) {}
     bool MatchCondition(Effect* a_effect) override;
 

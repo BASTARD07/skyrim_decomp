@@ -5,11 +5,11 @@
 // CI hash: 0x856970 ?Function856970@CombatState@@QEAA_NAEBVBGSWorldLocation@@M@Z
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Recipe reason: the default recipe adds a parity test to the equality test of the radius.
+// Recipe reason: the equality test of the radius matches only under the fast floating-point recipe.
 #include "CombatState_856970.h"
 
-// Drops the unreachable locations that are too old, and returns whether one of the rest lies within
-// the radius of the given location.
+// Walks the unreachable locations, dropping the ones that are too old, and returns true at the first
+// other one within the radius of the given location. Old locations after that one are not dropped.
 bool CombatState::Function856970(const BGSWorldLocation& a_location, float a_radius)
 {
     constexpr float kDefaultRadius = -1.0f;

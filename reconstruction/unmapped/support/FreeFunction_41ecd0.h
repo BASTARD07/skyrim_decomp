@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; declarations narrowed to the fields the body reads
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectWEAP, TESObjectWEAP::weaponData, TESObjectWEAP::Data, TESObjectWEAP::RangedData, rangedData, speed, animationAttackMult, animationType, flags, unk04, numProjectiles, IsMelee, kAutomatic, ActorValueOwner, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kTwoHandAxe: GUESS(low); the name and value the WEAPON_TYPE enumeration of the same community header gives this animation type
+// WEAPON_TYPE::kTwoHandAxe: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); held here as a constant of the class
 // Function41ecd0, kNoType, gap00, gap08, gap19, gap0C, gap1C, owner, weapon, rate, g_defaultShotRate207b160, g_shotMult207b170: GUESS(low)
 #pragma once
 

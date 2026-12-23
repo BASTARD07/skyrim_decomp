@@ -7,6 +7,7 @@
 #include "CombatGroup_81eb60.h"
 
 // Expires every search location near the given one, counting height for less than ground distance.
+// NOTE: original changes the timers while it holds the lock for reading only.
 void CombatGroup::Function81eb60(const BGSWorldLocation& a_location)
 {
     constexpr float kHeightWeight = 0.25f;

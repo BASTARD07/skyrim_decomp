@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // CombatGroup, searchState, gridMap, searchUpdateTimer, searchAreaUpdateTimer, searchStartedTimeStamp, searchTargetLoc, searchRadius, searchLocations, searchDoors, lock: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows reconstruction/generated/crashlogger_pdb/types/CombatGroup.h
 // BSPathingLOSGridMap, refCount: CRASHLOGGER_PDB(59818@2026.10.24); the count's offset is from the pinned image listing
-// Function81dac0, Function81e910, Function81eb60, CombatSearchLocation, location, timer, CombatSearchTimer, startTime, duration, GetTimeLeft, unk000, unk0DC, unk0E4, unk0FC, unknown11C, unknown150, unk08, a_index, a_location: STANDIN GUESS(low)
+// Function81dac0, Function81e910, Function81eb60, CombatSearchLocation, location, timer, CombatSearchTimer, startTime, duration, GetTimeLeft, unk000, unk0DC, unk0FC, unknown11C, unknown150, unk08, a_index, a_location: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>

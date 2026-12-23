@@ -19,7 +19,7 @@
         "early return kept, increase local declared last",
         "increase read before the base; main path nested under the level test"
       ],
-      "still_differs": "same length; the draft adds its two partial sums in the other order in one instruction",
+      "still_differs": "same length; the draft adds its two partial sums in the other order",
       "suspected_cause": "how the original accumulates the total",
       "best_similarity": 96.8,
       "similarity_basis": "best aligned matching bytes over the task compares",
