@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; community declarations through TESObjectREFR.h; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; community declarations through TESObjectREFR.h).
 // Code origin: original; pinned-image observations, inferred ownership
 // Adapted bodies: none
 // TESObjectREFR: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
