@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; a CrashLogger PDB name).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function4cb640, Owner4cb640, Table4cb640, Table4cb640::ForEach4d1850, Visitor4cb640, Function4d14c0, unk00, table10, a_owner, a_visitor, a_key, a_value: GUESS(low) STANDIN; the owner is not identified
+// CheckObstacles3DFunctor: CRASHLOGGER_PDB(59818@2026.10.24); the name of 0x4d14c0, cited in a comment only
 #pragma once
 
 #include <cstddef>
@@ -25,7 +26,7 @@ struct Owner4cb640
 };
 static_assert(offsetof(Owner4cb640, table10) == 0x10, "Owner4cb640::table10 offset");
 
-// CrashLogger names the function here CheckObstacles3DFunctor.
+// The CrashLogger PDB names the function here CheckObstacles3DFunctor.
 std::uint32_t Function4d14c0(std::uint32_t a_key, void* a_value);  // external: 0x4d14c0
 
 void Function4cb640(Owner4cb640* a_owner);  // compared: 0x4cb640
