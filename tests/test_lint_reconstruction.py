@@ -590,6 +590,29 @@ class CompactHeaderTests(LintTests):
             problems = self.compact(self.library_header(repo, names=self.NG))
             self.assertTrue(any('NG declarations need the line' in p for p in problems), repo)
 
+    def test_libpng_code_needs_its_own_line_and_never_cc0(self):
+        line, path, _copyright = lint.OTHER_LIBRARIES['pnggroup/libpng']
+        label = 'COMMUNITY(pnggroup/libpng@413ed282, Libpng)'
+
+        def header(notice, label=label):
+            return HEADER.replace('// Widget, Get, value: GUESS(low)', f'// {notice}\n// Widget, Get, value: {label}')
+
+        self.assertTrue(any(f'{path} is missing' in p for p in self.compact(header(line))))
+        self.copy_licence(path)
+        self.assertEqual(self.compact(header(line)), [])
+        for notice in (lint.SPDX_CC0, 'Libpng licence', lint.SPDX_MIT):
+            self.assertTrue(any(f'needs the line "// {line}"' in p for p in self.compact(header(notice))), notice)
+        self.assertTrue(any('keeps that licence' in p for p in self.compact(header(f'{line}\n// {lint.SPDX_CC0}'))))
+        self.assertTrue(any(f'write the library notice as "// {line}"' in p
+                            for p in self.compact(header(line.replace('1996, 1997 ', '')))))
+        self.assertTrue(any('is licensed "Libpng"' in p for p in self.compact(header(line, label.replace('Libpng)', 'MIT)')))))
+        (self.root / path).write_text((self.root / path).read_text().replace('Truta', 'X'))
+        self.assertTrue(any('is not the complete upstream licence text' in p for p in self.compact(header(line))))
+
+    def test_the_libpng_line_is_the_one_provenance_gives(self):
+        line, _path, _copyright = lint.OTHER_LIBRARIES['pnggroup/libpng']
+        self.assertIn(f'`// {line}`', (ROOT / 'PROVENANCE.md').read_text(encoding='utf-8'))
+
     def test_long_header_is_refused_but_labels_and_functions_do_not_count(self):
         padding = ''.join(f'// prose line {i}\n' for i in range(lint.HEADER_LIMIT + 1))
         self.assertTrue(any('keep at most' in p for p in self.compact(source=padding + SOURCE)))

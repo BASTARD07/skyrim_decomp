@@ -449,6 +449,7 @@ COMMUNITY_LICENCES = {
     'meh321/AddressLibraryDatabase': 'permission',
     'microsoft/DirectXMath': 'MIT',
     'microsoft/DirectXTex': 'MIT',
+    'pnggroup/libpng': 'Libpng',
 }
 COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
 # Any case: a `community(` written in another case is still read as a label by a person.
@@ -535,6 +536,17 @@ MIT_LIBRARIES = {
         ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
     )
 }
+# The same for libraries under a licence other than MIT, in the form PROVENANCE.md gives.
+LIBPNG_TEXT = 'licenses/libpng-1.2.18.txt'
+LIBPNG_COPYRIGHT = ('Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, '
+                    '(c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.')
+OTHER_LIBRARIES = {
+    'pnggroup/libpng': (f'SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; {LIBPNG_COPYRIGHT}; '
+                        f'full text: {LIBPNG_TEXT})', LIBPNG_TEXT, LIBPNG_COPYRIGHT),
+}
+# SHA-256 of each non-MIT licence text, whitespace collapsed (`normalised`).
+OTHER_TEXT_SHA256 = {LIBPNG_TEXT: 'cd6adf75027c2108ab601a0c07d3c2291642482ebc277f6b7b8087a802c3d8c6'}
+LIBRARY_NOTICES = {**MIT_LIBRARIES, **OTHER_LIBRARIES}
 GPL_LICENCE_LINE = re.compile(r'^//[ \t]*Licen[cs]e:.*GPL', re.M | re.I)
 SPDX_LINE = re.compile(r'^//[ \t]*SPDX-License-Identifier:.*$', re.M)
 # Header lines that carry per-unit information and do not count against the header budget.
@@ -545,8 +557,8 @@ FULL_LICENCE = re.compile(r'Permission is hereby granted|THE SOFTWARE IS PROVIDE
 
 
 def cited_licence_texts(header):
-    """{(licence text, copyright line)} that the exact one-line MIT notices in `header` point at."""
-    known = [(SPDX_MIT, LICENCE_TEXT, NG_COPYRIGHT), *MIT_LIBRARIES.values()]
+    """{(licence text, copyright line)} that the exact one-line notices in `header` point at."""
+    known = [(SPDX_MIT, LICENCE_TEXT, NG_COPYRIGHT), *LIBRARY_NOTICES.values()]
     return {(path, copyright_line) for line, path, copyright_line in known if line in header}
 
 
@@ -561,35 +573,39 @@ def lacks_ng_notice(header):
 
 
 def expected_mit_line(line):
-    """The exact MIT line a misspelt `line` most likely means: the library it names, else NG."""
-    for repo, (exact, _path, _copyright) in MIT_LIBRARIES.items():
+    """The exact notice line a misspelt `line` most likely means: the library it names, else NG."""
+    for repo, (exact, _path, _copyright) in LIBRARY_NOTICES.items():
         if repo.split('/')[1].casefold() in line.casefold():
             return exact
     return SPDX_MIT
 
 
-def mit_library_problems(name, text, header):
-    """A file that cites a library in MIT_LIBRARIES needs that library's line: a `COMMUNITY(<repo>@<rev>, MIT)`
+def library_notice_problems(name, text, header):
+    """A file that cites a library in LIBRARY_NOTICES needs that library's line: a `COMMUNITY(<repo>@<rev>, ...)`
     label anywhere, or `<repo>@<rev>` in the header, such as an `Adapted bodies:` line."""
     cited = {m.group(1).casefold() for m in COMMUNITY_LABEL.finditer(text)}
     lines = {line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)}
     return [f'{name}: code adapted from {repo} needs the line "// {exact}"'
-            for repo, (exact, _path, _copyright) in MIT_LIBRARIES.items()
+            for repo, (exact, _path, _copyright) in LIBRARY_NOTICES.items()
             if (repo.casefold() in cited or f'{repo}@'.casefold() in header.casefold()) and exact not in lines]
 
 
 def spdx_problems(name, header):
     """A `SPDX-License-Identifier: MIT` line is the exact one-line notice of NG or of a library in
-    MIT_LIBRARIES; a CC0 line is exact and does not share a unit with an MIT or GPL line (those units
-    keep their own licence)."""
+    MIT_LIBRARIES, and a `Libpng` line is the exact libpng notice; a CC0 line is exact and does not
+    share a unit with another licence's line (those units keep their own licence)."""
     lines = [line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)]
     accepted = {SPDX_MIT, *(line for line, _path, _copyright in MIT_LIBRARIES.values())}
     problems = [f'{name}: write the MIT notice as "// {expected_mit_line(line)}"' for line in lines
                 if line.startswith('SPDX-License-Identifier: MIT') and line not in accepted]
+    for exact, _path, _copyright in OTHER_LIBRARIES.values():
+        word = exact.split(' (')[0]  # "SPDX-License-Identifier: <licence>"
+        problems += [f'{name}: write the library notice as "// {exact}"' for line in lines
+                     if line.casefold().startswith(word.casefold()) and line != exact]
     if any('CC0' in line and line != SPDX_CC0 for line in lines):
         problems.append(f'{name}: write the dedication as "// {SPDX_CC0}"')
     if SPDX_CC0 in lines and any(line != SPDX_CC0 for line in lines):
-        problems.append(f'{name}: a unit with an MIT or GPL notice keeps that licence; drop "// {SPDX_CC0}"')
+        problems.append(f'{name}: a unit with an MIT, GPL or library notice keeps that licence; drop "// {SPDX_CC0}"')
     elif SPDX_CC0 in lines and GPL_LICENCE_LINE.search(header):
         # A GPL unit may state its licence in a prose line instead of an SPDX line; the dedication
         # would contradict it and the Reviewer rejects every function of the unit for it.
@@ -598,11 +614,15 @@ def spdx_problems(name, header):
 
 
 def licence_text_problems(root, licence_text=LICENCE_TEXT, copyright_line=NG_COPYRIGHT):
-    """The one full copy of the MIT licence that a one-line notice points at is present and complete."""
+    """The one full copy of the licence that a one-line notice points at is present and complete."""
     path = Path(root) / licence_text
     if not path.is_file():
         return [f'{licence_text} is missing; the one-line notice in unit headers points at it']
     joined = normalised(path.read_text(encoding='utf-8'))
+    if licence_text in OTHER_TEXT_SHA256:
+        if hashlib.sha256(joined.encode()).hexdigest() != OTHER_TEXT_SHA256[licence_text]:
+            return [f'{licence_text} is not the complete upstream licence text']
+        return []
     if joined.endswith(MIT_BODY_END.rstrip('.')):
         joined += '.'  # Microsoft's LICENSE files leave out the final full stop; the copies stay verbatim.
     start, end = joined.find(MIT_BODY_START), joined.find(MIT_BODY_END)
@@ -853,7 +873,7 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     problems += licence_problems(name, spliced, header)
     problems += notice_problems(name, text)
     problems += spdx_problems(name, header)
-    problems += mit_library_problems(name, spliced, header)
+    problems += library_notice_problems(name, spliced, header)
     if spdx_files is not None:
         spdx_files.update(cited_licence_texts(header))
     if compact:
