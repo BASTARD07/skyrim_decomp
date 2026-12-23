@@ -25,7 +25,7 @@ constexpr std::uint64_t kEmptyKeyab5c20 = 0xFFFFFFFFFFFFFFFFull;
 class Ownerab5c20
 {
 public:
-    // Walks every slot index up to the mask; for each used slot it probes from the position the key gives until a slot with the same key and an equal value string is found. Returns true.
+    // guess: the table's self-check. Looks every used slot up again: probes from the position the key gives until a slot with the same key and an equal value string is found. Returns true.
     hkBool Functionab5c20();  // compared: 0xab5c20
 
     Slotab5c20*  slots;     // 00

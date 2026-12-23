@@ -8,8 +8,8 @@
 #include "Ownerab5c20_ab5c20.h"
 #include "hkbCharacterSetup_afffe0.h"
 
-// Walks every slot index up to the mask; for each used slot it probes from the position the key gives until a slot with the same key and an equal value string is found. Returns true.
-// NOTE: original never returns false; a slot the probe cannot find again keeps it running.
+// guess: the table's self-check. Looks every used slot up again: probes from the position the key gives until a slot with the same key and an equal value string is found. Returns true.
+// NOTE: original never returns false and leaves the found slot unused; guess: the assertions that checked it are not part of this build. A slot that cannot be found again would keep it running.
 hkBool Ownerab5c20::Functionab5c20()
 {
     for (std::int32_t i = 0; i <= hashMask; ++i) {
