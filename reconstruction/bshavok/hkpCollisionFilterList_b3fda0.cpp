@@ -4,7 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xb3fda0 hkpCollisionFilterList::IsCollisionEnabled
 // CI hash: 0xb3fda0 ?IsCollisionEnabled@hkpCollisionFilterList@@UEBA?AUhkBool@@AEBUhkpCollisionInput@@AEBVhkpCdBody@@1AEBVhkpShapeContainer@@2II@Z
-// Adapted bodies: 0xb3fda0 (momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/filter/list/hkpcollisionfilterlist.cpp, CC0-1.0)
+// Adapted bodies: 0xb3fda0, from the sibling body cited below (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/filter/list/hkpcollisionfilterlist.cpp:65
 // i: GUESS(low)
 #include "hkpCollisionFilterList_b3fda0.h"
 

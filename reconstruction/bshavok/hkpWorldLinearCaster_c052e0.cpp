@@ -4,7 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xc052e0 hkpWorldLinearCaster::AddBroadPhaseHandle
 // CI hash: 0xc052e0 ?AddBroadPhaseHandle@hkpWorldLinearCaster@@UEAAMPEBVhkpBroadPhaseHandle@@H@Z
-// Adapted bodies: 0xc052e0 (momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/query/castutil/hkpworldlinearcaster.cpp, CC0-1.0)
+// Adapted bodies: 0xc052e0, from the sibling body cited below (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/query/castutil/hkpworldlinearcaster.cpp:65
 // collidableB, shape, dispatcher, agent: GUESS(low)
 #include "hkpWorldLinearCaster_c052e0.h"
 

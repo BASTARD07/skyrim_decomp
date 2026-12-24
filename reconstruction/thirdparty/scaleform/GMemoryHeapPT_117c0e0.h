@@ -7,7 +7,7 @@
 // AddRef, GetRootStats, DestroyItself: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: GLock::Lock, GLock::Unlock and the two GLock::Locker functions are those of CommonLibSSE-NG src/RE/G/GAtomic.cpp:8,14,29,34 (MIT)
 // HeapRoot: CRASHLOGGER_PDB(59818@2026.10.24); HeapGranulator, HeapStarter, granulator, starter, g_heapRoot333fdf0: as in the merged unit HeapRoot_117be40.h, which keeps them opaque
-// footprint, unitShift, freeUnits, unk members, rootLock, GMemory::pGlobalHeap (as in skyrim/interface/Console_909ad0.h), HeapStarter::Free, GetUsedSpace, GList::GetFirst, GList::IsNull, a_item, a_heap, a_section: GUESS(low); offsets from the listing
+// footprint, unitShift, freeUnits, unk members, rootLock, GMemory::pGlobalHeap (as in Array118f6a0_118f6a0.h), HeapStarter::Free, GetUsedSpace, GList::GetFirst, GList::IsNull, a_item, a_heap, a_section: GUESS(low); offsets from the listing
 #pragma once
 
 #include <cstddef>
@@ -250,7 +250,8 @@ static_assert(offsetof(HeapRoot, rootLock) == 0x888, "HeapRoot::rootLock offset"
 
 extern HeapRoot* g_heapRoot333fdf0;
 
-namespace GMemory
+class GMemory
 {
-    extern GMemoryHeap* pGlobalHeap;
-}
+public:
+    static GMemoryHeap* pGlobalHeap;
+};

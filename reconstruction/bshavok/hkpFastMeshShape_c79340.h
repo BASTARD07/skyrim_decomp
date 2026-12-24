@@ -1,7 +1,8 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; sibling sources; CrashLogger PDB names; the pinned image listing)
-// Code origin: original reconstruction from the pinned image listing; declarations as labelled below
+// Code origin: original reconstruction from the pinned image listing, except the inline constructor of hkpTriangleShape, adapted from the sibling body cited below; declarations as labelled below
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/deprecated/fastmesh/hkpfastmeshshape.cpp:52
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkRotation, hkTransform, hkAabb, HK_INVALID_SHAPE_KEY, hkpShape, hkpShapeType, hkpShapeContainer, hkpShapeCollection, hkpShapeKey, hkpShapeBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hkpShapeType is partial; with their virtual functions, parameters and members
+// hkRotation, hkTransform, hkAabb, HK_INVALID_SHAPE_KEY, hkpShape, hkpShapeType, hkpShapeContainer, hkpShapeCollection, hkpShapeKey, hkpShapeBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hkpShapeType is partial; with their virtual functions, parameters and members, some of the types only as plain pointers or integers
 // hkpMeshShape: EXE_RTTI
 // hkpMeshShapeSubpart, vertexBase, vertexStriding, indexBase, indexStriding, flipAlternateTriangles, triangleOffset: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the subpart class in src/havok/physics/collide/shape/deprecated/fastmesh/hkpfastmeshshape.cpp, without its member prefix; offsets from the listings
 // vertexScale, parts, unk members: GUESS(low); offsets from the listings; weldingInfo, weldingType and radius of hkpMeshShape are named after the triangle members they are copied to

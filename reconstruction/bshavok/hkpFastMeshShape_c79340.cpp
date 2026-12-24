@@ -4,7 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xc79340 hkpFastMeshShape::GetChildShape
 // CI hash: 0xc79340 ?GetChildShape@hkpFastMeshShape@@UEBAPEBVhkpShape@@IAEAUhkpShapeBuffer@@@Z
-// Adapted bodies: 0xc79340 (momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/deprecated/fastmesh/hkpfastmeshshape.cpp, CC0-1.0)
+// Adapted bodies: 0xc79340, from the sibling body cited below (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/deprecated/fastmesh/hkpfastmeshshape.cpp:97
 // part, key, indices, flip, cornerA, cornerB, cornerC, welding, triangle: GUESS(low)
 #include "hkpFastMeshShape_c79340.h"
 

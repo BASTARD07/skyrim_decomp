@@ -1,15 +1,14 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through bscore/AutoMemContext.h, sibling sources)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// FormType, TESFile, BaseFormComponent, TESForm, TESObject, TESBoundObject, TESFullName, TESModel, TESModelTextureSwap, TESGlobal, FORM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); FormType is partial; with their virtual functions, parameters and members, but formEditorID is a string object there and stays untyped here
+// FormType, TESFile, BaseFormComponent, TESForm, TESObject, TESBoundObject, TESFullName, TESModel, TESModelTextureSwap, TESGlobal, FORM, FORM_GROUP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); FormType is partial; with their virtual functions, parameters and members, except the two own functions of TESFullName and the two editor name overrides of TESGlobal; formEditorID is a string object there and stays untyped here
 // GetFormType, SeekNextSubrecord, ReadData, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCurrentSubRecordType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the signed return type is what the tag comparisons show
 // SetInitialized: SYMBOLS(tesv-2013-map); as in skyrim_shared/forms/FreeFunction_1e60b0.h
 // AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // QPtr: SYMBOLS(fo4-pdb); as in bssystem/NiStream_ee3980.h
-// FORM_GROUP: GUESS(low)
 // Function1e6900, Function1e6640, LoadStruct, LoadEditorID, LoadAlternateTextures, LoadTextureSwapChunk, ReadDataEndian, ReadStruct, SwapEndian16, SwapEndian32, buffer, a_size, a_alignment, a_struct, a_data, a_formVersion, read, size, editorID, context: GUESS(low)
-// ChunkID and their values, formVersion, unk members, kFormLoadContext, kMaxEditorIDSize: GUESS(low); the values are the ones the functions test or pass
+// ChunkID and their values, TESFile::formVersion, unk members, kFormLoadContext, kMaxEditorIDSize: GUESS(low); the values are the ones the functions test or pass
 // LoadFullNameChunk and LoadSubrecord: named as in the merged units skyrim_shared/forms/TESFullName_1e83d0.h and unmapped/support/TESModel_1eade0.h
 #pragma once
 

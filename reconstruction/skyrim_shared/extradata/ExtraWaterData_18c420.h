@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraWaterData, ExtraWaterData::IsNotEqual, unk10, unk18, currentArray, hkReferencedObject, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger calls the function IsEqual
-// BSCurrent::ActionArray, bufferSize, effectiveSize, count, pad14: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActionArray::buffer: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low); the guess is the element type, the function compares elements of 16 bytes
+// BSCurrent::ActionArray, buffer, bufferSize, effectiveSize, count, pad14: CRASHLOGGER_PDB(59818@2026.10.24)
+// The element type of ActionArray::buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

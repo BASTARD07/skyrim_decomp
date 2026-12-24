@@ -7,14 +7,17 @@
 // 0xb49270 hkpShapeCollection::GetAabbImpl
 // CI hash: 0xb49270 ?GetAabbImpl@hkpShapeCollection@@UEBAXAEBVhkTransform@@MAEAVhkAabb@@@Z
 // Adapted bodies: none
-// largest, key, buffer, projection, box, a_name, stream, command: GUESS(low)
+// kLargestFloat, largest, key, buffer, projection, box, a_name, stream, command: GUESS(low)
 #include "hkpShapeCollection_b497a0.h"
+
+// Close to the largest finite float: an empty range starts from it.
+constexpr float kLargestFloat = 3.40282e+38f;
 
 // Returns the largest projection of a child shape. A timer covers the walk.
 float hkpShapeCollection::GetMaximumProjection(const hkVector4& a_direction) const
 {
     WriteTimer(g_timer19eb3e0);
-    float largest = -3.40282e+38f;
+    float largest = -kLargestFloat;
     for (hkpShapeKey key = GetFirstKey(); key != HK_INVALID_SHAPE_KEY; key = GetNextKey(key)) {
         hkpShapeBuffer buffer;
         const float projection = GetChildShape(key, buffer)->GetMaximumProjection(a_direction);
@@ -29,9 +32,9 @@ void hkpShapeCollection::GetAabbImpl(const hkTransform& a_localToWorld, float a_
 {
     WriteTimer(g_timer19eb3c0);
     // An empty box: the least corner is at the far end.
-    a_out.min.quad = _mm_set1_ps(3.40282e+38f);
+    a_out.min.quad = _mm_set1_ps(kLargestFloat);
     // The greatest corner is at the near end.
-    a_out.max.quad = _mm_set1_ps(-3.40282e+38f);
+    a_out.max.quad = _mm_set1_ps(-kLargestFloat);
     for (hkpShapeKey key = GetFirstKey(); key != HK_INVALID_SHAPE_KEY; key = GetNextKey(key)) {
         hkpShapeBuffer buffer;
         hkAabb box;
