@@ -12,7 +12,7 @@
 namespace
 {
     // Tells whether the body's shape is one of the two bounding volume trees.
-    bool HasTree(const hkpCdBody& a_body)
+    inline bool HasTree(const hkpCdBody& a_body)
     {
         return a_body.shape->type == hkpShapeType::kBVTree || a_body.shape->type == hkpShapeType::kMOPP;
     }

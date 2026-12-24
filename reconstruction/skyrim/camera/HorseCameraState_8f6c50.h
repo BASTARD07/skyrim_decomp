@@ -1,7 +1,7 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing; through skyrim_shared/refs/BSPointerHandleLookup.h, sibling sources)
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through skyrim_shared/refs/BSPointerHandleLookup.h and bscore/AutoMemContext.h, sibling sources)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// HorseCameraState, ThirdPersonState, TESCameraState, PlayerInputHandler, NiPoint3, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiPoint3, TESRace and PlayerInputHandler are partial, the last with unnamed members, with their virtual functions, parameters and members
+// HorseCameraState, ThirdPersonState, TESCameraState, PlayerInputHandler, NiPoint3, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with the virtual functions, parameters and members of the first three; the others are partial, PlayerInputHandler with unnamed members
 // mountCameraOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of TESRace::data, declared here without the structures around it
 // the members TESRace::unk00, PlayerInputHandler::unk08 and ThirdPersonState::unk30 and the later ones named unk are gaps, unread here
 // NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
@@ -13,15 +13,13 @@
 
 // Partial declarations for the two units of this batch: the other units of these classes still keep their own.
 
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
 class ButtonEvent;
 class InputEvent;
-class NiPoint2;
 class NiQuaternion;
 class PlayerControlsData;
 class TESCamera;
 class TESCameraState;
+struct NiPoint2;
 template <class T>
 class BSTSmartPointer;
 

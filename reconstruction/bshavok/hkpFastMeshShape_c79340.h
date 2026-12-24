@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; sibling sources; CrashLogger PDB names; the pinned image listing)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkRotation, hkTransform, hkAabb, HK_INVALID_SHAPE_KEY, hkpShape, hkpShapeType, hkpShapeContainer, hkpShapeCollection, hkpShapeKey, hkpShapeBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hkpShapeType is partial, with their virtual functions, parameters and members
+// hkRotation, hkTransform, hkAabb, HK_INVALID_SHAPE_KEY, hkpShape, hkpShapeType, hkpShapeContainer, hkpShapeCollection, hkpShapeKey, hkpShapeBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hkpShapeType is partial; with their virtual functions, parameters and members
 // hkpMeshShape: EXE_RTTI
 // MeshShapeSubpart, its members, the members of hkpMeshShape: GUESS(low); offsets from the listings
 // hkVector4, hkArray: from hkVector4_b06940.h, hkReferencedObject: from hkReferencedObject_aa26b0.h, labelled there

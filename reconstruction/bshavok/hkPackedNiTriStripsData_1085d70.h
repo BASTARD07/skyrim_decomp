@@ -22,6 +22,7 @@ public:
     virtual ~NiRefObject() { _InterlockedDecrement(&ms_totalObjects); }  // 00
     virtual void DeleteThis();                                           // 01
 
+    // volatile: changed only through the interlocked operation above
     static volatile long ms_totalObjects;
 
     std::uint32_t _refCount;  // 08

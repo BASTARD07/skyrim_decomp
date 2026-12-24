@@ -1,8 +1,9 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; sibling sources; CrashLogger PDB names; the pinned image listing)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpBroadPhaseCastCollector, hkpWorldLinearCaster, hkpCdPointCollector, hkpCollisionInput, hkpLinearCastCollisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offsets of hkpWorldLinearCaster are the observed ones, eight bytes lower than the community comments, with the community size, with their virtual functions, parameters and members
-// hkpCollisionDispatcher, AgentFuncs, agent2Types, agent2Func, linearCastFunc, the other members of AgentFuncs, kNumShapeTypes: CRASHLOGGER_PDB(59818@2026.10.24); partial
+// hkpBroadPhaseCastCollector, hkpWorldLinearCaster, hkpCdPointCollector, hkpCollisionInput, hkpLinearCastCollisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offsets of hkpWorldLinearCaster are the observed ones, eight bytes lower than the community comments, with the community size; with their virtual functions, parameters and members
+// hkpCollisionDispatcher, AgentFuncs, agent2Types, agent2Func, linearCastFunc, the other members of AgentFuncs: CRASHLOGGER_PDB(59818@2026.10.24); partial
+// kNumShapeTypes: GUESS(low); the name is ours, its value is the size of agent2Types in the CrashLogger layout
 // LinearCastFunc: GUESS(low)
 #pragma once
 

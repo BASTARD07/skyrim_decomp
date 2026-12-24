@@ -17,14 +17,9 @@ bool BGSArtObject::Load(TESFile* a_mod)
         case kVMAD:
             Function1e6640(a_mod);
             break;
-        case kEDID: {
-            AutoMemContext context(kFormLoadContext);
-            AutoScrapBuffer buffer(a_mod->actualChunkSize, 8);
-            char* const editorID = static_cast<char*>(buffer.QPtr());
-            a_mod->ReadData(editorID, kMaxEditorIDSize);
-            SetFormEditorID(editorID);
+        case kEDID:
+            LoadEditorID(a_mod);
             break;
-        }
         case kOBND:
             LoadObjectBound(a_mod);
             break;

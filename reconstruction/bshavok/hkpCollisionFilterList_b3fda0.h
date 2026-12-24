@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; sibling sources; CrashLogger PDB names; the pinned image listing)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpCdBody, hkpBroadPhaseHandle, hkpTypedBroadPhaseHandle, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of hkpCollisionFilter are not named, with their virtual functions, parameters and members
+// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpCdBody, hkpBroadPhaseHandle, hkpTypedBroadPhaseHandle, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of hkpCollisionFilter are not named; with their virtual functions, parameters and members
 // The order of the two IsCollisionEnabled overloads of hkpShapeCollectionFilter: OBSERVED; the listings show the one with two keys in slot 00
 // hkpCollisionFilterList: EXE_RTTI
 // filters, GetOwnerCollidable, GetRootCollidable: GUESS(low)
@@ -109,6 +109,7 @@ public:
     virtual hkBool IsCollisionEnabled(const hkpWorldRayCastInput& a_input, const hkpCollidable& a_collidable) const = 0;  // 01
 };
 
+// The bases are in the order the run-time type information records.
 class hkpCollisionFilter : public hkReferencedObject,
                            public hkpCollidableCollidableFilter,
                            public hkpShapeCollectionFilter,

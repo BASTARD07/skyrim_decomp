@@ -1,31 +1,36 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing; through skyrim_shared/refs/BSPointerHandleLookup.h, sibling sources)
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through skyrim_shared/refs/BSPointerHandleLookup.h and bscore/AutoMemContext.h, sibling sources)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x5e71d0 ValueModifierEffect::ModifyOnStart
 // CI hash: 0x5e71d0 ?ModifyOnStart@ValueModifierEffect@@UEAAXXZ
 // Adapted bodies: none
-// HasConditions, IsSkillValue, IsDerivedValue, LimitToZero, a_flags, a_value, a_actor, a_change, result, change, changed, actor: GUESS(low)
+// HasConditions, IsSkillValue, IsDerivedValue, ClampToZero, a_flags, a_value, a_actor, a_change, result, change, changed, actor: GUESS(low)
 #include "ValueModifierEffect_5e71d0.h"
 
+// The last three do what the file-local helpers of the merged unit ValueModifierEffect_5e7ab0.cpp do and have their names.
 namespace
 {
-    bool HasConditions(std::uint32_t a_flags)
+    // Tests the flag that marks an effect with conditions.
+    inline bool HasConditions(std::uint32_t a_flags)
     {
         return (a_flags & static_cast<std::uint32_t>(ActiveEffect::Flag::kHasConditions)) != 0;
     }
 
-    bool IsSkillValue(ActorValue a_value)
+    // The eighteen skills.
+    inline bool IsSkillValue(ActorValue a_value)
     {
         return a_value >= ActorValue::kOneHanded && a_value <= ActorValue::kEnchanting;
     }
 
-    bool IsDerivedValue(ActorValue a_value)
+    // Health and the values after it, up to the voice rate.
+    inline bool IsDerivedValue(ActorValue a_value)
     {
         return a_value >= ActorValue::kHealth && a_value <= ActorValue::kVoiceRate;
     }
 
-    float LimitToZero(Actor* a_actor, ActorValue a_value, float a_change)
+    // Shortens a lowering change so that the value does not end below zero.
+    inline float ClampToZero(Actor* a_actor, ActorValue a_value, float a_change)
     {
         if (a_change > 0.0f) {
             return a_change;
@@ -47,7 +52,7 @@ void ValueModifierEffect::ModifyOnStart()
         if (Actor* const actor = target->GetOwnerActor()) {
             const ActorValue changed = actorValue;
             if ((IsDerivedValue(changed) || IsSkillValue(changed)) && changed != ActorValue::kHealth) {
-                change = LimitToZero(actor, changed, change);
+                change = ClampToZero(actor, changed, change);
             }
         }
     }

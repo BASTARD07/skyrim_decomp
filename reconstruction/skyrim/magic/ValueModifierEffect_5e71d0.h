@@ -1,7 +1,7 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing; through skyrim_shared/refs/BSPointerHandleLookup.h, sibling sources)
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through skyrim_shared/refs/BSPointerHandleLookup.h and bscore/AutoMemContext.h, sibling sources)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActiveEffect, ActiveEffect::Flag, ValueModifierEffect, MagicTarget, ActorValueOwner, ActorState, Actor, TESObjectREFR, TESForm, ActorValue, ACTOR_VALUE_MODIFIER, ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial, only the members these units use have their names
+// ActiveEffect, ActiveEffect::Flag, ValueModifierEffect, MagicTarget, ActorValueOwner, ActorState, Actor, TESObjectREFR, ActorValue, ACTOR_VALUE_MODIFIER, ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial, only the members these units use have their names
 // kHasConditions, IsDead, GetHeading, GetActorValue, RestoreActorValue, GetActorValueModifier, VisitEffects, ForEachActiveEffectVisitor, Accept, ForEachResult, kStop, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with the virtual functions, parameters and members of ActiveEffect and ValueModifierEffect
 // GetMagnitude: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged unit skyrim/magic/ValueModifierEffect_5e7570.h binds the same callee
 // GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h uses the same name
@@ -9,20 +9,18 @@
 // Function2ffba0, Function6d8530, Function5e7ab0, a_restoredBy, unk members, Slot members of TESObjectREFR and Actor: GUESS(low)
 // RefrPointer: STANDIN GUESS(low); a local name for the shared smart pointer
 // The other actor value names are not needed here. BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// TESForm: from unmapped/support/TESGlobal_3409a0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "unmapped/support/TESGlobal_3409a0.h"
 
 // Partial declarations for the units of this batch: other units of these classes still keep their own.
 
 class ActiveEffect;
-class Actor;
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
-class BSFixedString;
 class MagicTarget;
 class NiNode;
 class NiPoint3;
@@ -41,7 +39,7 @@ enum class ActorValue
     kGrabbed = 161,
 };
 
-enum class ACTOR_VALUE_MODIFIER : std::uint32_t
+enum class ACTOR_VALUE_MODIFIER : std::int32_t
 {
     kDamage = 2,
 };
@@ -55,76 +53,10 @@ namespace BSContainer
     };
 }
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
+// The slots before 3B are those of TESForm.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void Slot19();  // 19
-    virtual void Slot1A();  // 1A
-    virtual void Slot1B();  // 1B
-    virtual void Slot1C();  // 1C
-    virtual void Slot1D();  // 1D
-    virtual void Slot1E();  // 1E
-    virtual void Slot1F();  // 1F
-    virtual void Slot20();  // 20
-    virtual void Slot21();  // 21
-    virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual void Slot24();  // 24
-    virtual void Slot25();  // 25
-    virtual void Slot26();  // 26
-    virtual void Slot27();  // 27
-    virtual void Slot28();  // 28
-    virtual void Slot29();  // 29
-    virtual void Slot2A();  // 2A
-    virtual void Slot2B();  // 2B
-    virtual void Slot2C();  // 2C
-    virtual void Slot2D();  // 2D
-    virtual void Slot2E();  // 2E
-    virtual void Slot2F();  // 2F
-    virtual void Slot30();  // 30
-    virtual void Slot31();  // 31
-    virtual void Slot32();  // 32
-    virtual void Slot33();  // 33
-    virtual void Slot34();  // 34
-    virtual void Slot35();  // 35
-    virtual void Slot36();  // 36
-    virtual void Slot37();  // 37
-    virtual void Slot38();  // 38
-    virtual void Slot39();  // 39
-    virtual void Slot3A();  // 3A
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D

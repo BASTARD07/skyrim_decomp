@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through bscore/AutoMemContext.h, sibling sources)
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; sibling sources; the pinned image listing)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -11,7 +11,7 @@
 // Reads the subrecords of a word of power and marks the form as initialized.
 bool TESWordOfPower::Load(TESFile* a_mod)
 {
-    if (static_cast<std::uint8_t>(a_mod->GetFormType()) != kFormWordOfPower) {
+    if (static_cast<std::uint8_t>(a_mod->GetFormType()) != static_cast<std::uint8_t>(FormType::WordOfPower)) {
         return false;
     }
     Function1e6900(*a_mod);
