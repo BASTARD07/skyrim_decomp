@@ -1589,11 +1589,27 @@ class HashYieldAndReportsTests(Replay):
         donor = self.bot.for_slot(1)
         report = donor.tree / f'.local/tasks/prbot-{tag}-0/attempts/001/0x1000/report.json'
         report.parent.mkdir(parents=True)
-        report.write_text('{}')
+        report.write_text('{"result": "pass"}')
         self.assertFalse(self.bot.reports_present(tag, {'4096': 'pass'}))
         self.assertTrue(self.bot.adopt_reports(tag, {'4096': 'pass'}))
         self.assertTrue(self.bot.reports_present(tag, {'4096': 'pass'}))
         self.assertTrue(report.exists())  # the donor keeps its copy
+
+    def test_passing_static_helper_reports_of_another_slot_replace_the_failed_ones_here(self):
+        # #4500: this slot's compare stopped before the static helpers, another slot's finished.
+        tag, verdict = '7-cccccccc', {'4096': 'pass'}
+        stale, grouped, passing = (tree / f'.local/tasks/{task}/attempts/001/0x1000/{name}.json' for tree, task, name in (
+            (self.bot.tree, f'prbot-{tag}-0', 'report'),
+            (self.bot.for_slot(1).tree, f'prbot-{tag}-0', 'grouped-report'),
+            (self.bot.for_slot(1).tree, f'prbot-{tag}-0-static-1000', 'report')))
+        for path, result in ((stale, 'fail'), (grouped, 'fail'), (passing, 'pass')):
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({'result': result}))
+        self.assertFalse(self.bot.reports_present(tag, verdict))
+        self.assertTrue(self.bot.adopt_reports(tag, verdict))
+        self.assertFalse(stale.exists())
+        report = self.bot.review_evidence(tag, [0x1000], {}, {}, {})[0x1000]['report']
+        self.assertEqual(json.loads(report.read_text()), {'result': 'pass'})
 
     def test_no_slot_holding_the_reports_means_no_adoption(self):
         self.assertFalse(self.bot.adopt_reports('7-dddddddd', {'4096': 'pass'}))

@@ -748,9 +748,14 @@ class ProcessTests(unittest.TestCase):
         bot = pr_bot.Bot(self.work, work=self.work / 'w')
         report = bot.tree / '.local/tasks/prbot-7-aaaaaaaa-0/attempts/001/0x10/report.json'
         report.parent.mkdir(parents=True)
-        report.write_text('{}')
+        report.write_text('{"result": "pass"}')
         self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'pass'}))
         self.assertFalse(bot.reports_present('7-aaaaaaaa', {'16': 'pass', '32': 'pass'}))
+        for text in ('{"result": "fail"}', '{}', '[]', '{cut'):
+            with self.subTest(text=text):
+                report.write_text(text)
+                self.assertFalse(bot.reports_present('7-aaaaaaaa', {'16': 'pass'}))
+                self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'fail'}))
 
     def test_a_new_head_after_a_conflict_is_processed_normally(self):
         bot = FakeBot(self.work)

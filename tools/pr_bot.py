@@ -4745,9 +4745,20 @@ class Bot:
         raise Stop('push of the merge kept losing the race; retry next tick')
 
     def reports_present(self, tag, verdicts):
-        """True when this slot's tree holds a comparator report for every function the cached Mac verdict names."""
-        return all(next(self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{int(r):x}/report.json'), None)
-                   for r in verdicts)
+        """True when this slot's tree holds a comparator report for every function the cached Mac verdict names.
+
+        A cached `pass` needs a passing one. A compare that stopped before it isolated the static helpers leaves only
+        failed reports, and with those a full review was paid for before every record was refused (#4500).
+        """
+        def usable(rva, verdict):
+            for report in self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{int(rva):x}/report.json'):
+                try:
+                    if verdict != 'pass' or json.loads(report.read_text(encoding='utf-8')).get('result') == 'pass':
+                        return True
+                except (OSError, ValueError, AttributeError):
+                    pass  # an unreadable report proves nothing
+            return False
+        return all(usable(rva, verdict) for rva, verdict in verdicts.items())
 
     def adopt_reports(self, tag, verdicts):
         """Copy the PR head's comparator tasks from the slot tree that ran them; True when this tree then has them.
