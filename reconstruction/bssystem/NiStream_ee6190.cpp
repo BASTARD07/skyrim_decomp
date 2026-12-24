@@ -22,7 +22,7 @@ inline void NiStream::FreeLoadData()
 // Loads everything from the open file.
 bool NiStream::LoadStream()
 {
-    // quirk: both thread variables still point at these arrays after the function returns.
+    // NOTE: original leaves both thread variables pointing at these arrays after the function returns.
     BSScrapArray<std::uint32_t> linkIds(64);
     BSScrapArray<std::uint32_t> linkIdList(64);
     gLinkIds_tls_0x9c0 = &linkIds;
@@ -41,14 +41,14 @@ bool NiStream::LoadStream()
     if (!LoadObjectSizeTable()) {
         return false;
     }
-    if (!LoadFixedStrings()) {
+    if (!LoadFixedStringTable()) {
         return false;
     }
     LoadObjectGroups();
 
     const std::uint32_t objectCount = objects._capacity;
     for (; load < objectCount; ++load) {
-        if (unk2D8 == CANCELLING) {
+        if (unk2D8 == kCancelled) {
             FreeLoadData();
             return false;
         }
@@ -63,7 +63,7 @@ bool NiStream::LoadStream()
                     hasStrips |= skin->m_pkPartitions[i].GetStripIndexCount() != 0;
                 }
                 if (hasStrips) {
-                    lastError = FILE_NOT_LOADED;
+                    lastError = kNotLoaded;
                     strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_badPartition1a47498);
                     FreeLoadData();
                     return false;
@@ -71,7 +71,7 @@ bool NiStream::LoadStream()
             }
         }
         else {
-            iStr->tell();
+            iStr->tell();  // NOTE: original asks for the position and does not use it
             iStr->seek(objectSizes.GetAt(load));
         }
     }
@@ -93,7 +93,7 @@ bool NiStream::LoadStream()
         }
     }
 
-    if (unk2D8 == CANCELLING) {
+    if (unk2D8 == kCancelled) {
         FreeLoadData();
         return false;
     }
@@ -113,7 +113,7 @@ bool NiStream::LoadStream()
         }
     }
 
-    if (unk2D8 == CANCELLING) {
+    if (unk2D8 == kCancelled) {
         FreeLoadData();
         return false;
     }

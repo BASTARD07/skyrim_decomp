@@ -11,7 +11,7 @@
         "The first group stored through a helper"
       ],
       "still_differs": "Which register holds the stream, and the order of one step in the call that makes room",
-      "suspected_cause": "The original small array class is not known in full; the same difference shows in 0xee8110",
+      "suspected_cause": "The original small array class is not known in full",
       "best_similarity": 94.6,
       "similarity_basis": "aligned shape similarity",
       "model": "claude-opus-5-6",

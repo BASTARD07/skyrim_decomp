@@ -18,7 +18,7 @@
 // NiStream::GetVersionFromString, ::CreateObjectByRTTI, ::ResetLastErrorInfo, ::ResetSearchPath, AutoScrapBuffer::QPtr, BSTArrayBase::InitialReserve, BSTArrayAllocatorFunctor, NiTStringTemplateMap, NiTStringPointerMap, NiMalloc, NiFree: SYMBOLS(fo4-pdb)
 // AutoScrapBuffer, BSStreamHeader: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // NiBinaryStream::Read, ::Write, NiSearchPath, NiMemStream, NiMemObject, BSScrapArray: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiBinaryStream::ReadValue, ::WriteValue, ::WriteCString, NiStream::saveLittleEndian, ::sourceIsLittleEndian, ::searchPath, ::LoadFixedStrings, ::GetStringID, NiStreamBackgroundTask, NiStreamCreateObjectFn, NiStreamPostProcessFn, NormalizePath, BSCriticalSectionStorage, g_pendingCount, g_semaphore, g_objectLoaders, g_postProcessFunctions, g_sdmInitialized, gLinkIdList_tls_0x9b8: GUESS(low)
+// NiBinaryStream::ReadValue, ::WriteValue, ::WriteCString, NiStream::saveLittleEndian, ::sourceIsLittleEndian, ::searchPath, ::GetStringID, NiStreamBackgroundTask, NiStreamCreateObjectFn, NiStreamPostProcessFn, NormalizePath, BSCriticalSectionStorage, g_pendingCount, g_semaphore, g_objectLoaders, g_postProcessFunctions, g_sdmInitialized, gLinkIdList_tls_0x9b8: GUESS(low)
 // NiRefObject::IncRefCount, NiPointer::~NiPointer, NiTNewInterface::Allocate, NiTNewInterface::Deallocate, NiTLargeArray::SetAtGrow, NiTLargeArray::Add, NiTMapBase::~NiTMapBase, NiTMapBase::GetFirstPos, NiTPointerMap::~NiTPointerMap: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiRefObject::IncRefCount, NiPointer::~NiPointer, NiTMapBase::~NiTMapBase, NiTPointerMap::~NiTPointerMap: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiPointer::operator*, NiTMallocInterface::Allocate, NiTMallocInterface::Deallocate, NiTLargeArray::~NiTLargeArray, NiTArray::~NiTArray, BSTSmallArrayHeapAllocator::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
@@ -26,16 +26,13 @@
 // _base, _buffer, _children, _flags, _logicalSize, _name, _raw, _vtable, debugInfo, lockCount, lockSemaphore, owningThread, recursionCount, spinCount, unk2D6, unk2DD, unk2EC, unk61C, unkC4, _unk04, _unk08, _unk0C, _unk10, _unk14, _unk1C, _unk20, _unk21, _unk2C, _unk30, _unkF8, _allocator: GUESS(low)
 // NiThreadProcedure, NiStream::BackgroundLoadProcedure: EXE_RTTI
 // NiThreadProcedure::ThreadProcedure: GUESS(low); the name that the accepted unit gamebryo/nimain/NiStream_ee4a50 gives the function
-// ProcessorAffinity: GUESS(low); the New Vegas sibling has it inside NiStream (include/NiStream.h:60)
-// m_eIdealProcessor, m_uiAffinityMask, ThreadStatus, IDLE, LOADING, CANCELLING, PAUSING, PAUSED: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); include/NiStream.h:60
-// FILE_NOT_LOADED, NOT_NIF_FILE, OLDER_VERSION, LATER_VERSION, ENDIAN_MISMATCH: GUESS(low); the names of the Fallout 4 sibling, momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_b_f4.cpp:514 (CC0-1.0)
-// kPlatformIsLittleEndian, GetVersion, a_major, a_minor, a_patch, a_internal: GUESS(low)
-// GetIdealProcessor, SetIdealProcessor, GetAffinityMask, SetAffinityMask, PauseIfAsked: GUESS(low)
+// kPlatformIsLittleEndian, GetVersion, a_major, a_minor, a_patch, a_internal, PauseIfAsked: GUESS(low)
+// ThreadProcessors, preferred, mask, GetPreferred, SetPreferred, GetMask, SetMask: GUESS(low)
+// LoadError, kNotLoaded, kNotOurFile, kTooOld, kTooNew, kWrongByteOrder, BackgroundState, kIdle, kLoading, kCancelled, kPauseAsked, kPaused: GUESS(low); named after the messages and the uses
+// NiObject::IsKindOf, NiStream::LoadFixedStringTable: SYMBOLS(tesv-2013-map)
 // _threadId, _affinity, _unk14, g_shortThreadName1a47078: GUESS(low)
 // NiStreamBackgroundTask::Create, ::SetPriority, ::Resume, ::ApplyAffinity, ::SetAffinity, ::SetName: GUESS(low); callees at 0xeafeb0, 0xeaffa0, 0xeaffc0 and 0xeaeea0, the last two are inline
 // NiBinaryStream::GetLine: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name only, the callee is at 0xeae1b0
-// NiObject::IsKindOf: GUESS(low); the name that the siblings use in the bodies at the Sibling source lines for it
-// NiStream::BackgroundLoadBegin: GUESS(low); a comment in a header of the New Vegas sibling lists the name
 // NiTPointerAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Method names written as Function<rva> are address placeholders: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 (adapted: NiRefObject::IncRefCount; CC0-1.0)
@@ -151,21 +148,21 @@ extern long g_pendingCount;
 extern void* g_semaphore;
 
 // Which processors a thread may run on.
-class ProcessorAffinity
+class ThreadProcessors
 {
 public:
-    ProcessorAffinity(std::uint32_t a_idealProcessor, std::uint32_t a_affinityMask) :
-        m_eIdealProcessor(a_idealProcessor), m_uiAffinityMask(a_affinityMask)
+    ThreadProcessors(std::uint32_t a_preferred, std::uint32_t a_mask) :
+        preferred(a_preferred), mask(a_mask)
     {
     }
 
-    std::uint32_t GetIdealProcessor() const { return m_eIdealProcessor; }
-    void SetIdealProcessor(std::uint32_t a_idealProcessor) { m_eIdealProcessor = a_idealProcessor; }
-    std::uint32_t GetAffinityMask() const { return m_uiAffinityMask; }
-    void SetAffinityMask(std::uint32_t a_affinityMask) { m_uiAffinityMask = a_affinityMask; }
+    std::uint32_t GetPreferred() const { return preferred; }
+    void SetPreferred(std::uint32_t a_preferred) { preferred = a_preferred; }
+    std::uint32_t GetMask() const { return mask; }
+    void SetMask(std::uint32_t a_mask) { mask = a_mask; }
 
-    std::uint32_t m_eIdealProcessor;  // 00
-    std::uint32_t m_uiAffinityMask;   // 04
+    std::uint32_t preferred;  // 00
+    std::uint32_t mask;       // 04
 };
 
 // The work a thread does.
@@ -196,18 +193,19 @@ public:
     void* Forward();
     bool SetPriority(std::int32_t a_priority);
     std::int32_t Resume();
-    bool ApplyAffinity(const ProcessorAffinity& a_affinity);
+    bool ApplyAffinity(const ThreadProcessors& a_affinity);
 
     // Moves the thread to other processors.
-    void SetAffinity(const ProcessorAffinity& a_affinity)
+    void SetAffinity(const ThreadProcessors& a_affinity)
     {
         if (ApplyAffinity(a_affinity)) {
-            _affinity.SetAffinityMask(a_affinity.GetAffinityMask());
-            _affinity.SetIdealProcessor(a_affinity.GetIdealProcessor());
+            _affinity.SetMask(a_affinity.GetMask());
+            _affinity.SetPreferred(a_affinity.GetPreferred());
         }
     }
 
     // Keeps a copy of a name and shows it to debuggers.
+    // NOTE: original keeps the old pointer after freeing it when the new name is empty.
     void SetName(const char* a_name)
     {
         NiFree(_name);
@@ -226,7 +224,7 @@ public:
     }
 
     std::uint32_t _threadId;        // 08
-    ProcessorAffinity _affinity;  // 0C
+    ThreadProcessors _affinity;  // 0C
     std::uint8_t _unk14[0x24];      // 14
     char* _name;                    // 38
 };
@@ -1177,23 +1175,23 @@ public:
     class BackgroundLoadProcedure;
 
     // Why the last file could not be loaded, for lastError.
-    enum
+    enum LoadError
     {
-        FILE_NOT_LOADED = 1,
-        NOT_NIF_FILE = 2,
-        OLDER_VERSION = 3,
-        LATER_VERSION = 4,
-        ENDIAN_MISMATCH = 6
+        kNotLoaded = 1,
+        kNotOurFile = 2,
+        kTooOld = 3,
+        kTooNew = 4,
+        kWrongByteOrder = 6
     };
 
     // What the background thread does, for unk2D8.
-    enum ThreadStatus
+    enum BackgroundState
     {
-        IDLE,
-        LOADING,
-        CANCELLING,
-        PAUSING,
-        PAUSED
+        kIdle,
+        kLoading,
+        kCancelled,
+        kPauseAsked,
+        kPaused
     };
 
     // The byte order of the platform, for sourceIsLittleEndian.
@@ -1243,10 +1241,10 @@ public:
     static NiObject* CreateObjectByRTTI(const char* a_className);
     void FreeLoadData();
     void LoadRTTIString(char* a_out);
-    void BackgroundLoadBegin();
+    void Functionee8320();
     bool LoadRTTI();
     void SaveRTTI();
-    bool LoadFixedStrings();
+    bool LoadFixedStringTable();
     void LoadObjectGroups();
     void UpdateObjectGroups();
     std::uint32_t GetStringID(const BSFixedString& a_string) const noexcept
@@ -1273,8 +1271,8 @@ public:
     // Stops the background thread when another one asked for a pause.
     void PauseIfAsked()
     {
-        if (unk2D8 == PAUSING) {
-            unk2D8 = PAUSED;
+        if (unk2D8 == kPauseAsked) {
+            unk2D8 = kPaused;
             unk2F0->Suspend();
         }
     }

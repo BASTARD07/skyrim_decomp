@@ -40,11 +40,14 @@ public:
         void* buffData;                // 48
     };
 
+    static_assert(sizeof(Partition) == 0x50, "NiSkinPartition::Partition size");
+
     static const NiRTTI ms_RTTI;  // at 0x331d9b0
 
     std::uint32_t m_uiPartitions;  // 10
     std::uint32_t unk14;           // 14
     Partition* m_pkPartitions;     // 18
 };
+static_assert(sizeof(NiSkinPartition) == 0x20, "NiSkinPartition size");
 
 extern __declspec(thread) BSScrapArray<std::uint32_t>* gLinkIds_tls_0x9c0;

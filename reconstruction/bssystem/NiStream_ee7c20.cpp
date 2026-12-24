@@ -2,8 +2,8 @@
 // Source exposure: mixed (the pinned image listing; through NiStream_ee3980.h, CommonLibSSE-NG declarations, sibling source, symbol tables and CrashLogger PDB names; the sibling decompilation).
 // Code origin: adapted from the sibling bodies cited below; the scratch buffer and the calls are read from the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// 0xee7c20 NiStream::LoadFixedStrings
-// CI hash: 0xee7c20 ?LoadFixedStrings@NiStream@@QEAA_NXZ
+// 0xee7c20 NiStream::LoadFixedStringTable
+// CI hash: 0xee7c20 ?LoadFixedStringTable@NiStream@@QEAA_NXZ
 // Adapted bodies: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:3325 CC0-1.0 (LoadFixedStrings); momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:1232 CC0-1.0 (NiTLargeArray::SetAt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:3325 (adapted: NiStream::LoadFixedStrings; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:1232 (adapted: NiTLargeArray::SetAt for strings; CC0-1.0)
@@ -35,7 +35,7 @@ inline std::uint32_t NiTLargeArray<BSFixedString, NiTNewInterface<BSFixedString>
 }
 
 // Reads the table of strings.
-bool NiStream::LoadFixedStrings()
+bool NiStream::LoadFixedStringTable()
 {
     std::uint32_t count;
     iStr->ReadValue(count);
@@ -45,7 +45,7 @@ bool NiStream::LoadFixedStrings()
     iStr->ReadValue(longest);
     AutoScrapBuffer buffer(longest + 1, 8);
     char* const text = static_cast<char*>(buffer.QPtr());
-    // quirk: the counter has 16 bits and the count 32, so the loop would never end for more than 65535 strings.
+    // NOTE: original counts with 16 bits up to a count of 32 bits, so the loop would never end for more than 65535 strings.
     for (std::uint16_t i = 0; i < count; ++i) {
         std::uint32_t length = 0;
         iStr->ReadValue(length);

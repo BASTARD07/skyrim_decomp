@@ -14,7 +14,7 @@ bool NiStream::LoadHeader()
     char line[0x80];
     iStr->GetLine(line, sizeof(line));
     if (!strstr(line, g_headerMark1a47368)) {
-        lastError = NOT_NIF_FILE;
+        lastError = kNotOurFile;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_notOurFile1a47378);
         return false;
     }
@@ -22,12 +22,12 @@ bool NiStream::LoadHeader()
     iStr->SetEndianSwap(false);
     iStr->ReadValue(nifMaxVersion);
     if (nifMaxVersion < ms_uiNifMinVersion) {
-        lastError = OLDER_VERSION;
+        lastError = kTooOld;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_tooOld1a47388);
         return false;
     }
     if (nifMaxVersion > ms_uiNifMaxVersion) {
-        lastError = LATER_VERSION;
+        lastError = kTooNew;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_tooNew1a473a0);
         return false;
     }
@@ -37,7 +37,7 @@ bool NiStream::LoadHeader()
         iStr->ReadValue(sourceIsLittleEndian);
     }
     if (sourceIsLittleEndian != kPlatformIsLittleEndian && Functioneae2c0()) {
-        lastError = ENDIAN_MISMATCH;
+        lastError = kWrongByteOrder;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_wrongByteOrder1a473b8);
         return false;
     }
@@ -49,12 +49,12 @@ bool NiStream::LoadHeader()
         }
     }
     if (nifMaxUserDefinedVersion < ms_uiNifMinUserDefinedVersion) {
-        lastError = OLDER_VERSION;
+        lastError = kTooOld;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_userTooOld1a473d0);
         return false;
     }
     if (nifMaxUserDefinedVersion > ms_uiNifMaxUserDefinedVersion) {
-        lastError = LATER_VERSION;
+        lastError = kTooNew;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_userTooNew1a473f8);
         return false;
     }
@@ -79,12 +79,12 @@ bool NiStream::LoadHeader()
         iStr->ReadValue(length);
         NiStreamLoadBinary(*this, header.exportScript, length);
         if (header.version < kMinHeaderVersion) {
-            lastError = OLDER_VERSION;
+            lastError = kTooOld;
             strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_headerTooOld1a47420);
             return false;
         }
         if (header.version > kMaxHeaderVersion) {
-            lastError = LATER_VERSION;
+            lastError = kTooNew;
             strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_headerTooNew1a47440);
             return false;
         }

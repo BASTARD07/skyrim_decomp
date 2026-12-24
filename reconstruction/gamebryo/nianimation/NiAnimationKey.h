@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (the pinned image listing; the Fallout New Vegas and Fallout 4 sibling sources; CommonLibSSE-NG source; Fallout 4 symbol-file class layouts and names; CrashLogger PDB names; through MemoryManager.h, community headers and sibling symbol-file names).
-// Code origin: original reconstruction. Class names, members, sizes and member functions follow the Fallout 4 symbol file. Which key class an array function builds is decided by the element size and by which members each element constructor clears (for example NiTCBPosKey's constructor clears its point members but not its three TCB floats).
+// Code origin: original reconstruction, with NiMemcpy adapted from the New Vegas sibling as cited below. Class names, members, sizes and member functions follow the Fallout 4 symbol file. Which key class an array function builds is decided by the element size and by which members each element constructor clears (for example NiTCBPosKey's constructor clears its point members but not its three TCB floats).
 // NiAnimationKey, NiFloatKey, NiLinFloatKey, NiBezFloatKey, NiTCBFloatKey, NiStepFloatKey, NiColorKey, NiLinColorKey, NiStepColorKey: SYMBOLS(fo4-pdb)
 // NiPosKey, NiLinPosKey, NiBezPosKey, NiTCBPosKey, NiStepPosKey, NiRotKey, NiLinRotKey, NiBezRotKey, NiTCBRotKey, NiEulerRotKey, NiStepRotKey, NiBoolKey, NiStepBoolKey: SYMBOLS(fo4-pdb)
 // KeyType, CreateArray, SaveToStream, SaveBinary, NiStream: SYMBOLS(fo4-pdb)
@@ -9,7 +9,7 @@
 // NiColorA: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiFloatKey::GenInterpDefault, NiPosKey::GenInterpDefault: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRotKey::GenInterpDefault: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name only
-// NiBoolKey::GenInterpDefault: GUESS(low); the name in a body of the same sibling, src/f4staging/f4blk_141c50000_0_f4.cpp:158
+// NiBoolKey::GenInterpDefault: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name only, src/f4staging/f4blk_141c50000_0_f4.cpp:158
 // NiMemcpy: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/console/nid3dshaderprogramcreatorasm_console.cpp:27 (same body as NiMemcpy; CC0-1.0)
 // NiAnimationKey::SetTime, NiFloatKey::SetValue, NiFloatKey::GetValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); src/RE/N/NiAnimationKey.cpp:22 and src/RE/N/NiFloatKey.cpp:23 have the same bodies
@@ -172,6 +172,7 @@ class NiPosKey : public NiAnimationKey
 public:
     ~NiPosKey();
 
+    // guess: the original point class copies its coordinates one by one; here this function does it.
     void SetValue(const NiPoint3& value)
     {
         m_Pos.x = value.x;
