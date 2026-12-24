@@ -6,6 +6,7 @@
 // buffer, next, end, lastAllocation, lock, owningThread, lockCount, previous, size, threadId, acquired: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // BSSpinLock_edb8e0: STANDIN GUESS(low); partial view of BSSpinLock (bscore/BSSpinLock.h): what the code uses
 // g_pointer1_edb8e0, unk00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
+// IsOwnedByCurrentThread, TryLock: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -8,6 +8,7 @@
 // BGSProcessContext_465660: STANDIN GUESS(low); partial view of BGSProcessContext (skyrim/ai/BGSProcedureAcquire.h): what the code uses
 // Function45c380, Function6acc10, Function6abc90, unk08, unk00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // a_bit: GUESS(low) STANDIN; placeholder names
+// Flag: GUESS(low)
 #pragma once
 
 #include <cstdint>

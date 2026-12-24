@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; skyrim_shared/world/BGSTerrainManager_516eb0.h, labelled there; unmapped/support/BGSTerrainNode_519350.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; skyrim_shared/world/BGSTerrainManager_516eb0.h, labelled there; unmapped/support/BGSTerrainNode_519350.h, labelled there; unmapped/support/FreeFunction_51a3f0.h, labelled there; unmapped/support/FreeFunction_51a180.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BGSTerrainNode::Function5196a0.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

@@ -45,8 +45,7 @@ struct Parte2f610
 };
 static_assert(sizeof(Parte2f610) == 0x40, "Parte2f610 size");
 
-// guess: the lines of a text with what is needed to draw them. The destructor at 0xe2f6f0 frees the array at the start,
-// and the function at 0xe2fcd0 reads the edges of the rectangle.
+// guess: the lines of a text with what is needed to draw them.
 class Ownere2f610
 {
 public:

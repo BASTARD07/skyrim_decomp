@@ -44,23 +44,12 @@ class BSScrapArrayAllocator_1591d30
 class NiPoint3_1591d30
 {
   public:
-    // Leaves the point unset.
-    NiPoint3_1591d30() {}
-
     // Takes the three coordinates.
     NiPoint3_1591d30(float fX, float fY, float fZ)
     {
         x = fX;
         y = fY;
         z = fZ;
-    }
-
-    // Copies the coordinates.
-    NiPoint3_1591d30(const NiPoint3_1591d30& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
     }
 
     // Assigns the coordinates.
