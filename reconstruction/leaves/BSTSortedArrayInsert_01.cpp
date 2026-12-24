@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis
 // Code origin: original reconstruction from the pinned image listing
-// BSTSortedArrayInsert_01: GUESS(low); standin BSTSortedArray::Insert EH shard
+// Adapted bodies: none
 // 0x3afb30 BSTSortedArrayInsert_01_ns::Sorted_3afb30::Insert
 // CI hash: 0x3afb30 ?Insert@Sorted_3afb30@BSTSortedArrayInsert_01_ns@@QEAAXAEB_K@Z
 // 0x3afc10 BSTSortedArrayInsert_01_ns::Sorted_3afc10::Insert
@@ -46,6 +46,7 @@
 
 namespace BSTSortedArrayInsert_01_ns {
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_3afb30::Insert(const std::uint64_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -71,6 +72,7 @@ void Sorted_3afb30::Insert(const std::uint64_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_3afc10::Insert(const std::uint64_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -96,6 +98,7 @@ void Sorted_3afc10::Insert(const std::uint64_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_903c10::Insert(const std::uint64_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -121,6 +124,7 @@ void Sorted_903c10::Insert(const std::uint64_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_903cf0::Insert(const std::uint64_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -146,6 +150,7 @@ void Sorted_903cf0::Insert(const std::uint64_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_951b40::Insert(const std::uint64_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -171,6 +176,7 @@ void Sorted_951b40::Insert(const std::uint64_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_951c20::Insert(const std::uint64_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -196,6 +202,7 @@ void Sorted_951c20::Insert(const std::uint64_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_4de4f0::Insert(const std::uint64_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -221,6 +228,7 @@ void Sorted_4de4f0::Insert(const std::uint64_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_4de5d0::Insert(const std::uint64_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -246,6 +254,7 @@ void Sorted_4de5d0::Insert(const std::uint64_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_85ff80::Insert(const std::uint32_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -271,6 +280,7 @@ void Sorted_85ff80::Insert(const std::uint32_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_860060::Insert(const std::uint32_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -296,6 +306,7 @@ void Sorted_860060::Insert(const std::uint32_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_90c590::Insert(const std::uint32_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -321,6 +332,7 @@ void Sorted_90c590::Insert(const std::uint32_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_90c670::Insert(const std::uint32_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -346,6 +358,7 @@ void Sorted_90c670::Insert(const std::uint32_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_987660::Insert(const std::int32_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -371,6 +384,7 @@ void Sorted_987660::Insert(const std::int32_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_987740::Insert(const std::int32_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -396,6 +410,7 @@ void Sorted_987740::Insert(const std::int32_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_918490::Insert(const std::uint32_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -421,6 +436,7 @@ void Sorted_918490::Insert(const std::uint32_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_918570::Insert(const std::uint32_t& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -446,6 +462,7 @@ void Sorted_918570::Insert(const std::uint32_t& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_48cce0::Insert(const Pair16& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -471,6 +488,7 @@ void Sorted_48cce0::Insert(const Pair16& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_48cdb0::Insert(const Pair16& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -496,6 +514,7 @@ void Sorted_48cdb0::Insert(const Pair16& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_8726a0::Insert(const Pair16Fields& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -523,6 +542,7 @@ void Sorted_8726a0::Insert(const Pair16Fields& val) {
     }
 }
 
+// Finds the sorted place of a value by halving the range and inserts it there.
 void Sorted_71b440::Insert(const Pair16SP& val) {
     unsigned pos = ~0u;
     unsigned n = size;
@@ -543,12 +563,7 @@ void Sorted_71b440::Insert(const Pair16SP& val) {
     }
     if (pos != ~0u) {
         if (ReserveAt(HeapFunctor(this), data, capacity, pos, sizeof(Pair16SP))) {
-            Pair16SP* slot = &data[pos];
-            slot->key = val.key;
-            slot->ptr = val.ptr;
-            Ref8* p = val.ptr;
-            if (p) _InterlockedIncrement(&p->refCount); // atomic refcount increment
-            slot->ptr = p;
+            ::new (static_cast<void*>(data + pos)) Pair16SP(val);
         }
     }
 }

@@ -1,24 +1,27 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names).
 // Code origin: original implementation based on the pinned game build.
-// SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_9_o2.cpp:730 resembles TESForm::IsInitialized (found by the origin check after drafting; nothing was adapted from it; CC0-1.0).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0x269df0 TESCombatStyle::InitializeDataFromTemplate
-// CI hash: 0x269df0 ?InitializeDataFromTemplate@TESCombatStyle@@QEAAXXZ
+// 0x269df0 TESCombatStyle::InitializeData_1402152F0
+// CI hash: 0x269df0 ?InitializeData_1402152F0@TESCombatStyle@@QEAAXXZ
 // Adapted bodies: none
 #include "TESCombatStyle_269df0.h"
 
-// Copies the style data from the template style held by the game state, when enabled.
-void TESCombatStyle::InitializeDataFromTemplate()
+#include <cstring>
+
+// Copies the style data from the default combat style, when the manager is initialised and has one.
+void TESCombatStyle::InitializeData_1402152F0()
 {
-    if (GetGameState()->IsTemplateEnabled()) {
-        GameStateStub* state = GetGameState();
-        if (state->enabled && state->templateStyle) {
-            const TESCombatStyle* source = state->templateStyle;
-            general = source->general;
-            melee = source->melee;
-            closeRange = source->closeRange;
-            longRange = source->longRange;
-            flight = source->flight;
+    if (BGSDefaultObjectManager::GetSingleton()->IsInitialized()) {
+        const TESCombatStyle* source = static_cast<const TESCombatStyle*>(
+            BGSDefaultObjectManager::GetSingleton()->GetObject(BGSDefaultObjectManager::kCombatStyle));
+        if (source) {
+            std::memcpy(&generalData, &source->generalData, sizeof(generalData));
+            std::memcpy(&meleeData, &source->meleeData, sizeof(meleeData));
+            std::memcpy(&closeRangeData, &source->closeRangeData, sizeof(closeRangeData));
+            std::memcpy(&longRangeData, &source->longRangeData, sizeof(longRangeData));
+            std::memcpy(&flightData, &source->flightData, sizeof(flightData));
             flags = source->flags;
         }
     }

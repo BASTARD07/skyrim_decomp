@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below. Twin of the local-pass exemplar 0x450b70 (unmapped/support/FreeFunction_450b70): source copied, names replaced by placeholders.
+// Source exposure: mixed (community headers; FO4 PDB names; the pinned image listing; the source of 0x450b70 on main).
+// Code origin: copied from 0x450b70 (unmapped/support/FreeFunction_450b70), which was written from the pinned image listing; names replaced by placeholders, except those that come from the sources labelled in the header; the sizes are the same.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CRC32Calculator, SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Key, Value, pNext: SYMBOLS(fo4-pdb) STANDIN
-// Function45d310, ScatterTable45d310, BSTScatterTableEntry45d310, unk00, uiSize, uiFree, uiLastFree, pSentinel, buffer, pTable, GetNewEntry: GUESS(low)
+// Function45d310, ScatterTable45d310, BSTScatterTableEntry45d310, unk00, uiSize, uiFree, uiLastFree, pSentinel, buffer, pTable, GetNewEntry, ScatterTableAllocator45d310, Allocate, allocator: GUESS(low)
+// a_crc, a_data, a_table, i, pCandidate, pDest, pEntry, pHome, pInit, pNew, pNewTable, pOldTable, pPrev, uiDestHash, uiFreeCount, uiHash, uiMask, uiNewSize, uiOldSize: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -21,6 +22,15 @@ struct BSTScatterTableEntry45d310
     BSTScatterTableEntry45d310* pNext;
 };
 
+// The table's allocator owns one built-in array and has no heap.
+class ScatterTableAllocator45d310
+{
+public:
+    BSTScatterTableEntry45d310* Allocate() { return buffer; }
+
+    BSTScatterTableEntry45d310 buffer[256];
+};
+
 struct ScatterTable45d310
 {
     BSTScatterTableEntry45d310* GetNewEntry(BSTScatterTableEntry45d310* a_table);
@@ -30,10 +40,11 @@ struct ScatterTable45d310
     std::uint32_t uiFree;
     std::uint32_t uiLastFree;
     BSTScatterTableEntry45d310* pSentinel;
-    BSTScatterTableEntry45d310 buffer[256];
+    ScatterTableAllocator45d310 allocator;
     BSTScatterTableEntry45d310* pTable;
 };
 
+// Takes the next unused entry, going down from the last one taken; null when none is free.
 inline BSTScatterTableEntry45d310* ScatterTable45d310::GetNewEntry(BSTScatterTableEntry45d310* a_table)
 {
     BSTScatterTableEntry45d310* pEntry = nullptr;

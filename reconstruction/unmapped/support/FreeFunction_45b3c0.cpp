@@ -1,18 +1,21 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below. Twin of the local-pass exemplar 0x450b70 (unmapped/support/FreeFunction_450b70): source copied, names replaced by placeholders.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers; FO4 PDB names; the pinned image listing; the source of 0x450b70 on main).
+// Code origin: copied from 0x450b70 (unmapped/support/FreeFunction_450b70), which was written from the pinned image listing; names replaced by placeholders, except those that come from the sources labelled in the header; the sizes are the same.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x45b3c0 Function45b3c0
 // CI hash: 0x45b3c0 ?Function45b3c0@@YAXPEAUScatterTable45b3c0@@@Z
+// Adapted bodies: the compared body and ScatterTable45b3c0::GetNewEntry, from 0x450b70 (unmapped/support/FreeFunction_450b70)
 #include "FreeFunction_45b3c0.h"
 
-// guess: same code shape as exemplar 0x450b70 with other references, constants or member offsets; its role here is not established.
+// Doubles the hash table and puts every used entry into its new place. guess: the owner is not established.
 void Function45b3c0(ScatterTable45b3c0* a_table)
 {
     std::uint32_t uiOldSize = a_table->uiSize;
     BSTScatterTableEntry45b3c0* pOldTable = a_table->pTable;
     std::uint32_t uiNewSize = uiOldSize ? (uiOldSize * 2) : 256;
 
-    BSTScatterTableEntry45b3c0* pNewTable = a_table->buffer;
+    // NOTE: original asks for uiNewSize entries but the allocator always returns its 256 built-in ones. Growing a table
+    // that already uses them clears every chain link before the old entries are read, and runs past the array.
+    BSTScatterTableEntry45b3c0* pNewTable = a_table->allocator.Allocate();
     a_table->pTable = pNewTable;
     a_table->uiSize = uiNewSize;
     a_table->uiFree = uiNewSize;

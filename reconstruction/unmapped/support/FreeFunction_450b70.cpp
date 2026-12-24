@@ -1,18 +1,21 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; FO4 PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x450b70 Function450b70
 // CI hash: 0x450b70 ?Function450b70@@YAXPEAUScatterTable450b70@@@Z
+// Adapted bodies: none
 #include "FreeFunction_450b70.h"
 
-// guess: grows the hash table and reinserts every used entry; its owner is not established.
+// Doubles the hash table and puts every used entry into its new place. guess: the owner is not established.
 void Function450b70(ScatterTable450b70* a_table)
 {
     std::uint32_t uiOldSize = a_table->uiSize;
     BSTScatterTableEntry450b70* pOldTable = a_table->pTable;
     std::uint32_t uiNewSize = uiOldSize ? (uiOldSize * 2) : 256;
 
-    BSTScatterTableEntry450b70* pNewTable = a_table->buffer;
+    // NOTE: original asks for uiNewSize entries but the allocator always returns its 256 built-in ones. Growing a table
+    // that already uses them clears every chain link before the old entries are read, and runs past the array.
+    BSTScatterTableEntry450b70* pNewTable = a_table->allocator.Allocate();
     a_table->pTable = pNewTable;
     a_table->uiSize = uiNewSize;
     a_table->uiFree = uiNewSize;

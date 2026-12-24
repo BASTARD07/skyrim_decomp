@@ -1,8 +1,10 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names, FO4 PDB hints, 2013 map symbols, sibling sources).
-// Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: NiPointer::~NiPointer in the unit header is similar to the sibling files cited below (CC0-1.0).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; FO4 PDB names; names from the linker map of the 2013 Skyrim build; sibling sources; bscore/AutoMemContext.h, labelled there).
+// Code origin: NiPointer::~NiPointer in the header adapted from the sibling files cited below (CC0-1.0); everything else reconstructed from the pinned image listing.
+// Adapted bodies: NiPointer::~NiPointer in the header, from the sibling files cited below (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp:753 resembles NiRefObject::DecRefCount (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2a6bc0 TESImageSpaceModifier::TESImageSpaceModifier
 // CI hash: 0x2a6bc0 ??0TESImageSpaceModifier@@QEAA@XZ

@@ -1,18 +1,21 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below. Twin of the local-pass exemplar 0x450b70 (unmapped/support/FreeFunction_450b70): source copied, names replaced by placeholders. Loose twin: member offsets differ from the exemplar and follow this function's code.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers; FO4 PDB names; the pinned image listing; the source of 0x450b70 on main).
+// Code origin: copied from 0x450b70 (unmapped/support/FreeFunction_450b70), which was written from the pinned image listing; names replaced by placeholders, except those that come from the sources labelled in the header; the size of the built-in array differs: 32 entries here, 256 there.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x11d5d60 Function11d5d60
 // CI hash: 0x11d5d60 ?Function11d5d60@@YAXPEAUScatterTable11d5d60@@@Z
+// Adapted bodies: the compared body and ScatterTable11d5d60::GetNewEntry, from 0x450b70 (unmapped/support/FreeFunction_450b70)
 #include "FreeFunction_11d5d60.h"
 
-// guess: same code shape as exemplar 0x450b70 with other references, constants or member offsets; its role here is not established.
+// Doubles the hash table and puts every used entry into its new place. guess: the owner is not established.
 void Function11d5d60(ScatterTable11d5d60* a_table)
 {
     std::uint32_t uiOldSize = a_table->uiSize;
     BSTScatterTableEntry11d5d60* pOldTable = a_table->pTable;
     std::uint32_t uiNewSize = uiOldSize ? (uiOldSize * 2) : 32;
 
-    BSTScatterTableEntry11d5d60* pNewTable = a_table->buffer;
+    // NOTE: original asks for uiNewSize entries but the allocator always returns its 32 built-in ones. Growing a table
+    // that already uses them clears every chain link before the old entries are read, and runs past the array.
+    BSTScatterTableEntry11d5d60* pNewTable = a_table->allocator.Allocate();
     a_table->pTable = pNewTable;
     a_table->uiSize = uiNewSize;
     a_table->uiFree = uiNewSize;
