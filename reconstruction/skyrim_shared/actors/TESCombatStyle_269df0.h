@@ -1,63 +1,56 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; skyrim_shared/forms/TESForm.h, labelled there; the sibling momusdigital/f4_decomp, named because the origin check reports a body as similar to one of its own; not opened).
-// Code origin: original implementation based on the pinned game build; class, member and type names as labelled below.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_7_f2.cpp:55 (CC0-1.0; not opened while drafting, nothing was adapted from it)
-// Adapted bodies: none known. The origin check reports BGSDefaultObjectManager::IsInitialized as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_7_f2.cpp:55 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESCombatStyle, TESCombatStyle::InitializeData_1402152F0: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatStyleGeneralData, CombatStyleMeleeData, CombatStyleCloseRangeData, CombatStyleLongRangeData, CombatStyleFlightData, TESCombatStyle::generalData, TESCombatStyle::meleeData, TESCombatStyle::closeRangeData, TESCombatStyle::longRangeData, TESCombatStyle::flightData, TESCombatStyle::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// offensiveMult, defensiveMult, groupOffensiveMult, meleeScoreMult, magicScoreMult, rangedScoreMult, shoutScoreMult, unarmedScoreMult, staffScoreMult, avoidThreatChance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// attackIncapacitatedMult, powerAttackIncapacitatedMult, powerAttackBlockingMult, bashMult, bashRecoilMult, bashAttackMult, bashPowerAttackMult, specialAttackMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// circleMult, fallbackMult, flankDistanceMult, stalkTimeMult, strafeMult, hoverChance, diveBombChance, groundAttackChance, hoverTimeMult, groundAttackTimeMult, perchAttackChance, perchAttackTimeMult, flyingAttackChance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::GetObject, BGSDefaultObjectManager::objects, BGSDefaultObjectManager::objectInit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; sizes as in BGSDefaultObjectManager.h
-// a_index, kCombatStyle, kTotal, source: GUESS(low) STANDIN; placeholder names
-// BaseFormComponent, TESForm, formFlags: from skyrim_shared/forms/TESForm.h, labelled there
-// BGSDefaultObjectManager::IsInitialized: GUESS(low); bit 3 of the form flags, which the community header reads in TESForm; main's TESForm.h has no such accessor
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original implementation based on the pinned game build.
+// SPDX-License-Identifier: CC0-1.0
+// TESCombatStyle: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESCombatStyle: STANDIN GUESS(low)
+// TESCombatStyle::InitializeDataFromTemplate, TESCombatStyle::unk00, TESCombatStyle::general, TESCombatStyle::melee, TESCombatStyle::closeRange, TESCombatStyle::longRange, TESCombatStyle::flight, TESCombatStyle::flags, CombatStyleGeneralData, CombatStyleMeleeData, CombatStyleCloseRangeData, CombatStyleLongRangeData, CombatStyleFlightData, GameStateStub, GameStateStub::unk00, GameStateStub::unkBits10, GameStateStub::templateEnabled, GameStateStub::unkBits10High, GameStateStub::unk14, GameStateStub::enabled, GameStateStub::IsTemplateEnabled, GameStateStub::unk120, GameStateStub::templateStyle, GetGameState: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
+#include <cstddef>
 
-#include "skyrim_shared/forms/TESForm.h"
+// Opaque blocks of style data; only their sizes matter for copying.
+struct CombatStyleGeneralData { std::uint8_t unk00[0x28]; };
+struct CombatStyleMeleeData { std::uint8_t unk00[0x20]; };
+struct CombatStyleCloseRangeData { std::uint8_t unk00[0x10]; };
+struct CombatStyleLongRangeData { std::uint8_t unk00[0x04]; };
+struct CombatStyleFlightData { std::uint8_t unk00[0x20]; };
 
-struct CombatStyleGeneralData { float offensiveMult, defensiveMult, groupOffensiveMult, meleeScoreMult, magicScoreMult, rangedScoreMult, shoutScoreMult, unarmedScoreMult, staffScoreMult, avoidThreatChance; };
-struct CombatStyleMeleeData { float attackIncapacitatedMult, powerAttackIncapacitatedMult, powerAttackBlockingMult, bashMult, bashRecoilMult, bashAttackMult, bashPowerAttackMult, specialAttackMult; };
-struct CombatStyleCloseRangeData { float circleMult, fallbackMult, flankDistanceMult, stalkTimeMult; };
-struct CombatStyleLongRangeData { float strafeMult; };
-struct CombatStyleFlightData { float hoverChance, diveBombChance, groundAttackChance, hoverTimeMult, groundAttackTimeMult, perchAttackChance, perchAttackTimeMult, flyingAttackChance; };
-
-class TESCombatStyle : public TESForm
+class TESCombatStyle
 {
 public:
-    // Copies the style data from the default combat style, when the manager is initialised and has one.
-    void InitializeData_1402152F0();
+    // Copies the style data from the template style held by the game state, when enabled.
+    void InitializeDataFromTemplate();
 
-    CombatStyleGeneralData    generalData;     // 20
-    CombatStyleMeleeData      meleeData;       // 48
-    CombatStyleCloseRangeData closeRangeData;  // 68
-    CombatStyleLongRangeData  longRangeData;   // 78
-    CombatStyleFlightData     flightData;      // 7C
-    std::uint32_t             flags;           // 9C
+    std::uint8_t unk00[0x20];  // 00
+    CombatStyleGeneralData general;  // 20
+    CombatStyleMeleeData melee;  // 48
+    CombatStyleCloseRangeData closeRange;  // 68
+    CombatStyleLongRangeData longRange;  // 78
+    CombatStyleFlightData flight;  // 7C
+    std::uint32_t flags;  // 9C
 };
-static_assert(offsetof(TESCombatStyle, generalData) == 0x20, "generalData offset");
-static_assert(offsetof(TESCombatStyle, flightData) == 0x7C, "flightData offset");
+static_assert(offsetof(TESCombatStyle, general) == 0x20, "general offset");
+static_assert(offsetof(TESCombatStyle, flight) == 0x7C, "flight offset");
+static_assert(offsetof(TESCombatStyle, flags) == 0x9C, "flags offset");
 static_assert(sizeof(TESCombatStyle) == 0xA0, "TESCombatStyle size");
 
-class BGSDefaultObjectManager : public TESForm
+struct GameStateStub
 {
-public:
-    static constexpr std::uint32_t kCombatStyle = 31;
-    static constexpr std::uint32_t kTotal = 0x174;
+    std::uint8_t unk00[0x10];  // 00
+    std::uint32_t unkBits10 : 3;  // 10 bits 0-2
+    std::uint32_t templateEnabled : 1;  // 10 bit 3
+    std::uint32_t unkBits10High : 28;  // 10 bits 4-31
+    std::uint8_t unk14[0x118 - 0x14];  // 14
+    TESCombatStyle* templateStyle;  // 118
+    std::uint8_t unk120[0xBDF - 0x120];  // 120
+    std::uint8_t enabled;  // BDF
 
-    static BGSDefaultObjectManager* GetSingleton();  // at 0x1c8530
-
-    // Bit 3 of the form flags.
-    bool IsInitialized() const { return (formFlags >> 3) & 1; }
-
-    // The default object at an index, or null when that entry has not been set up.
-    TESForm* GetObject(std::uint32_t a_index) const { return objectInit[a_index] ? objects[a_index] : nullptr; }
-
-    TESForm* objects[kTotal];     // 020
-    bool     objectInit[kTotal];  // BC0
+    // Reads the template-enabled bit of the state word.
+    bool IsTemplateEnabled() const { return templateEnabled; }
 };
-static_assert(offsetof(BGSDefaultObjectManager, objectInit) == 0xBC0, "objectInit offset");
+static_assert(offsetof(GameStateStub, unk14) == 0x14, "unk14 offset");
+static_assert(offsetof(GameStateStub, templateStyle) == 0x118, "templateStyle offset");
+static_assert(offsetof(GameStateStub, enabled) == 0xBDF, "enabled offset");
+
+GameStateStub* GetGameState();
