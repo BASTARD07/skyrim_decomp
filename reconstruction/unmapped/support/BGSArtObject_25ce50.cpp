@@ -1,58 +1,49 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through bscore/AutoMemContext.h, sibling sources)
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x25ce50 BGSArtObject::Load
-// Adapted bodies: none.
+// CI hash: 0x25ce50 ?Load@BGSArtObject@@UEAA_NPEAVTESFile@@@Z
+// Adapted bodies: none
+// chunk, context, buffer, editorID: GUESS(low)
 #include "BGSArtObject_25ce50.h"
 
-// Load the art object's name, model, texture swaps and effect type.
-bool BGSArtObject::Load(BGSArtFile* file)
+// Reads the subrecords of an art object: scripts, editor name, bounds, model and art type.
+bool BGSArtObject::Load(TESFile* a_mod)
 {
-    BeginLoad(file);
-    while (int type = file->RecordType()) {
-        switch (type) {
-        case 'DNBO':
-            table->readBounds(this, file);
+    Function1e6900(*a_mod);
+    while (const std::int32_t chunk = a_mod->GetCurrentSubRecordType()) {
+        switch (chunk) {
+        case kVMAD:
+            Function1e6640(a_mod);
             break;
-        case 'DIDE': {
-            BGSArtScope scope(101);
-            BGSArtBuffer name(file->size);
-            char* text = name.data;
-            file->Read(text, 512);
-            table->setName(this, text);
-            break;
-        }
-        case 'DAMV':
-            ReadScripts(file);
-            break;
-        case 'DSOM':
-        case 'DDOM':
-        case 'LDOM':
-        case 'TDOM':
-            static_cast<BGSArtModel*>(this)->LoadModel(file);
-            break;
-        case 'SDOM': {
-            unsigned size = file->size;
-            BGSArtBuffer swaps(size);
-            char* data = swaps.data;
-            file->Read(data, size);
-            unsigned version = file->version;
-            static_cast<BGSArtModel*>(this)->LoadSwaps(data, size, version);
+        case kEDID: {
+            AutoMemContext context(kFormLoadContext);
+            AutoScrapBuffer buffer(a_mod->actualChunkSize, 8);
+            char* const editorID = static_cast<char*>(buffer.QPtr());
+            a_mod->ReadData(editorID, kMaxEditorIDSize);
+            SetFormEditorID(editorID);
             break;
         }
-        case 'MAND':
-            if (file->swap && file->size < sizeof(kind))
-// Keep untouched bytes in file order during a partial read.
-                kind = _byteswap_ulong(kind);
-            file->Read(&kind, sizeof(kind));
-            if (file->swap)
-// Convert the completed type to host byte order.
-                kind = _byteswap_ulong(kind);
+        case kOBND:
+            LoadObjectBound(a_mod);
+            break;
+        case kMODD:
+        case kMODL:
+        case kMODT:
+        case kMOSD:
+            TESModel::LoadSubrecord(this, a_mod);
+            break;
+        case kMODS:
+            TESModelTextureSwap::LoadTextureSwapChunk(this, a_mod);
+            break;
+        case kDNAM:
+            a_mod->ReadStruct(&data);
             break;
         }
-        if (!file->Next())
+        if (!a_mod->SeekNextSubrecord()) {
             break;
+        }
     }
     return true;
 }
