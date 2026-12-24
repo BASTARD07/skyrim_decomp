@@ -32,8 +32,8 @@ A bot on a machine with fewer than 8 logical cores leaves a PR that changes more
 later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
 limit, and anything that is not a number is ignored.
 
-A large PR is reviewed in batches, one model call each: up to 120 functions with Claude, and 40 with `codex` or `agy`,
-where larger batches have not been measured. A Claude review that stands in for `codex` keeps the batches of 40.
+A large PR is reviewed in batches, one model call each: 40 functions with `codex` or `agy`, where larger
+batches have not been measured, and up to 120 in a desktop session.
 Every call pays again for the fixed instructions, so larger batches cost less per function, but one reviewer then
 judges more functions. To choose the number yourself, for any reviewer, set `SR_REVIEW_CHUNK = "40"` in `[extra_env]`; anything that is not a number from 1 up is ignored.
 
@@ -116,9 +116,12 @@ GitHub reports Maintain as `permission: write` with `role_name: maintain`, so
 Set `SR_BOT_SERVICE_CONFIG` or use `--config FILE` on every command to choose a
 different config file. The generated service captures the installation PATH. Set
 `extra_env.PATH` in the config to override it. Put any other environment settings
-in `[extra_env]`, such as `SR_REVIEW_BACKEND` (`codex`, `claude`, or `agy`) and
+in `[extra_env]`, such as `SR_REVIEW_BACKEND` (`codex` or `agy`) and
 `SR_REVIEW_MODEL` (for example `gemini-4-neon-high` with `agy`; any model used
 for live acceptance must still be admitted in [verification.md](verification.md)).
+The bot refuses `SR_REVIEW_BACKEND = "claude"` and never falls back to the Claude CLI: a few such reviews used up a
+large part of a plan's usage limit. To review with Claude, take
+[one PR from a desktop session](#one-pr-from-a-desktop-session).
 An optional `low_disk_hook` runs before startup as a command and argument list.
 
 To enable automatic deployment, use a clean separate source checkout and set
@@ -190,10 +193,30 @@ cause. A failed call is classified from its own message (rate limit, secondary l
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
-When Claude reports a used-up usage limit with a reset time, Claude reviews stop until a minute after that time (at most
-6 hours, then Claude is asked again). A PR that waits for a review is not tried before then, or for 2 hours if that is
-sooner; with Codex as the first reviewer it waits for whichever is back first. Any other account failure pauses that
-reviewer, Claude or Codex, for 30 minutes. The `agy` backend has no pause.
+When Codex reports an account or capacity failure (out of credits, rate limit, expired login), or its binary is missing,
+its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. A timeout makes only
+that PR wait. The `agy` backend has no pause.
+
+### One PR from a desktop session
+
+`python3 tools/pr_bot_service.py --config FILE session NUMBER` takes one function PR through the same steps as the
+bot: both hosts, the review, the records and the merge. It needs the config and an operator with Maintain access, but no
+installed service, and it calls no model program. The code is that of the checkout you start it from, so use
+a clean, current `origin/main`; the state stays in the checkout the config names.
+
+When a review is due it prints `REVIEW NEEDED` with a prompt file, an answer file, a working directory and a
+model ID, and waits up to 50 minutes, so run it in the background. Give these to one fresh-context reviewer subagent of that model, which must not
+have drafted or reviewed the PR before:
+
+> Read the whole prompt file and follow it, with the working directory it needs being the one given. Write the JSON
+> object it asks for to the answer file, with one more top-level key `"model"` holding your own exact model ID. Write
+> nothing else.
+
+The session that runs the command never writes or edits an answer. An answer counts only for the PR head and the exact
+prompt it is named after, must name the expected model and give a verdict for every function; otherwise the run says why and goes on
+waiting. The acceptance rule is unchanged. After an interruption, run the same command again: finished steps and usable
+answers are kept. It refuses to start while the service or another session uses the scratch tree. `session` is not a
+backend for the polling bot.
 
 ### Your own PRs
 
@@ -209,7 +232,10 @@ It posts when something changes and at least every 15 minutes. Give each bot a n
 `.local/pr-bot/bot-status.json`. Do not copy that file to another host: two bots would share one comment.
 
 Once an hour the comment also says where the last hour went: how often each step ran and for how long, the PRs in work
-and their step, the number and length of the AI review calls, and the machine's load and free memory. The comment's edit
+and their step, the number and length of the AI review calls, and the machine's load and free memory. "Writing the
+result" is split into its parts: the wait for the PR's turn to merge, building the commit for main, adding the records,
+pushing, and the comment. "Building the commit again" counts the pushes that lost a race to another one, and "keeping
+merges waiting" is the time other work of the bot had the turn, whether or not a merge was waiting. The comment's edit
 history keeps the earlier hours, so a slow bot can be looked into without its log. A restart takes a last summary, which
 stays up until the next one is due an hour later. On a PR, the bot's status comment
 says which step it is on and for how long. The line appears after a minute of work, is renewed about every 10 minutes and

@@ -75,7 +75,6 @@ import tempfile
 import threading
 import time
 import traceback
-import zoneinfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bounded_run  # noqa: E402
@@ -134,13 +133,16 @@ MAPPING_CHECKS = ('mapping', 'pr-check / mapping')
 SCOPE_CHECKS = ('scope', 'pr-check / scope')
 CHECK_JOBS = ('check', 'Infrastructure checks / check')
 REVIEW_MODEL = 'gpt-6.1-terra'
-# Fallback reviewer when codex fails for an account or capacity reason; read-only tools only.
-CLAUDE_BIN = shutil.which('claude') or str(Path.home() / '.local/bin/claude')
-CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-6'
+CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-6'  # the default of the `session` backend
 AGY_BIN = shutil.which('agy') or 'agy'
 AGY_REVIEW_MODEL = 'gemini-4-neon-high'
 AGY_EFFORT_SUFFIX = re.compile(r'-(?:low|medium|high|xhigh|max)$')
-REVIEW_BACKENDS = ('codex', 'claude', 'agy')
+# `session` starts no program: the prompt goes to a file and a reviewer subagent of a desktop session answers it.
+REVIEW_BACKENDS = ('codex', 'agy', 'session')
+CLAUDE_CLI_REFUSED = ('the bot does not review through the Claude CLI: a few reviews can use up a large part of a plan\'s '
+                      'usage limit. Set SR_REVIEW_BACKEND to codex or agy, or review one PR at a time from a desktop '
+                      'session with `python3 tools/pr_bot_service.py session NUMBER` (docs/pr-bot-service.md)')
+SESSION_POLL = 2  # seconds between looks for a session reviewer's answer
 # Session-only read-only permissions for headless `agy`: allow workspace + `.local/` reads, deny writes/shell/net/MCP.
 AGY_SETTINGS = json.dumps({
     'toolPermission': 'request-review',
@@ -151,16 +153,13 @@ AGY_SETTINGS = json.dumps({
 }, separators=(',', ':'))
 # One review call is bounded by the model's context and the call timeout, so a big PR is reviewed in
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
-REVIEW_CHUNK_FUNCTIONS = {'codex': 40, 'claude': 120, 'agy': 40}  # 120 was measured with Claude only
+REVIEW_CHUNK_FUNCTIONS = {'codex': 40, 'agy': 40, 'session': 120}  # 120 was measured with Claude only
 REVIEW_CHUNK_WORKERS = 6
 FNV_INDEX = '.local/analysis/fnv_index.jsonl'
-CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failure that names no reset time
-CLAUDE_RETRY_WAIT = 20  # seconds before the one retry of a Claude call that failed on a busy server
+CODEX_PAUSE = 1800  # seconds codex is skipped after an account failure
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
                              r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
                              r'\bauth\b|authentication|token expired|not authenticated|hit your (?:(?!token|context)[\w.-]+ ){0,4}limit', re.I)
-# The account failures that pass within seconds; a used-up limit or a missing sign-in does not.
-SERVER_BUSY = re.compile(r'overloaded|too many requests|\b(?:429|503|529)\b', re.I)
 CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure when codex printed no ERROR line
 
 
@@ -169,53 +168,6 @@ def review_chunk_size(value):
     from 1 up."""
     text = str(value or '').strip()
     return int(text) if text.isascii() and text.isdigit() and int(text) else None
-
-
-def claude_failure(result, failure):
-    """Why a Claude call failed, in the CLI's own words: its reported error, else its last output line."""
-    if failure:
-        return failure
-    tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
-    return tail[-1][:200] if tail else result.returncode
-
-
-# "You've hit your 5-hour limit · resets 3:40am (America/New_York)"; a weekly limit also names the date.
-LIMIT_RESET = re.compile(r'hit your [^\n]{0,40}?limit\b[^\n]{0,20}?\bresets (?:at )?'
-                         r'(?:(?P<month>[a-z]{3}) (?P<day>\d{1,2})(?:,| at) )?'
-                         r'(?P<hour>\d{1,2})(?::(?P<minute>\d\d))?(?P<half>am|pm)(?: \((?P<zone>[\w/+-]+)\))?', re.I)
-MONTHS = ('jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec')
-LIMIT_SLACK = 60  # seconds after the stated reset before Claude is asked again
-LIMIT_JUST_PASSED = 600  # a stated time this recently gone is the reset just passed, not tomorrow's
-LIMIT_PAUSE_CAP = 6 * 3600  # a weekly limit is probed this often: the operator may have changed the account
-
-
-def claude_pause(said, now):
-    """Seconds to skip Claude after it said `said` at `now`: until the reset time it gives, else CODEX_PAUSE."""
-    match = LIMIT_RESET.search(said)
-    if not match:
-        return CODEX_PAUSE
-    try:
-        zone = zoneinfo.ZoneInfo(match['zone']) if match['zone'] else None
-    except (zoneinfo.ZoneInfoNotFoundError, ValueError, OSError):
-        zone = None  # Windows Python has no zone data; the CLI names this machine's own zone, so local time is right
-    try:
-        hour = int(match['hour'])
-        if not 1 <= hour <= 12:
-            return CODEX_PAUSE
-        # Naive local time without a zone: timestamp() then applies the machine's own rules, daylight saving included.
-        today = datetime.datetime.fromtimestamp(now, zone)
-        reset = today.replace(hour=hour % 12 + (12 if match['half'].lower() == 'pm' else 0),
-                              minute=int(match['minute'] or 0), second=0, microsecond=0)
-        if match['month']:
-            reset = reset.replace(month=MONTHS.index(match['month'].lower()) + 1, day=int(match['day']))
-            near = [reset.replace(year=reset.year + n) for n in (-1, 0, 1)]
-        else:
-            near = [reset + datetime.timedelta(days=n) for n in (-1, 0, 1)]
-        # The first of them that is not long gone: read just after midnight, 11:59pm is yesterday's.
-        wait = next(w for w in (at.timestamp() - now for at in near) if w >= -LIMIT_JUST_PASSED)
-    except (ValueError, OverflowError, OSError):
-        return CODEX_PAUSE  # not a date or time
-    return min(wait + LIMIT_SLACK, LIMIT_PAUSE_CAP) if wait > -LIMIT_SLACK else CODEX_PAUSE
 
 
 def codex_diagnostic(stderr, prompt):
@@ -382,6 +334,8 @@ EXPOSURE = ("Exposure authorization: docs/authorizations.md, Notes, profile `cla
 
 def review_backend_name(value=None):
     name = (value or 'codex').strip().lower()
+    if name == 'claude':
+        raise ValueError(CLAUDE_CLI_REFUSED)
     if name not in REVIEW_BACKENDS:
         raise ValueError(f'unknown review backend {value!r}; expected one of {", ".join(REVIEW_BACKENDS)}')
     return name
@@ -391,6 +345,25 @@ def reviewer_model_id(reviewer):
     if not reviewer or reviewer == 'codex':
         return REVIEW_MODEL
     return reviewer
+
+
+def session_answer_problem(text, prompt, model):
+    """Why a session reviewer's answer cannot be used, or None. The verdicts themselves are never judged here."""
+    try:
+        value, _ = json.JSONDecoder().raw_decode(text[text.index('{'):])
+    except ValueError:
+        return 'it holds no complete JSON object'
+    if value.get('model') != model:
+        return f'"model" is {value.get("model")!r}, expected {model!r}'
+    asked = re.search(r'^Functions under review: (.+)$', prompt, re.M)
+    if asked:
+        rows = value.get('functions')
+        rows = rows if isinstance(rows, dict) else {}
+        missing = [r for r in asked[1].split(', ') if not isinstance(rows.get(r), dict)
+                   or rows[r].get('verdict') not in ('approve', 'reject')]
+        if missing:
+            return f'{len(missing)} function(s) have no verdict: {", ".join(missing[:5])}'
+    return None
 
 
 def exposure_notice(backend='codex'):
@@ -720,6 +693,40 @@ def add_image_references(tree, task_json, rvas, image_bytes):
         pack['size'] = size
         path.write_text(json.dumps(pack, indent=2, default=hex) + '\n')
         written.append(rva)
+    return written
+
+
+def add_funclet_targets(tree, task_json, rvas, image):
+    """Add the call/jump targets of each function's EH funclets to its pack, for `rvas`; the RVAs written.
+
+    The export's references cover the parent body only. An unwind funclet that jumps to a leaf destructor the
+    unit only declares then has no listed target (a leaf is in no function table either), so bind leaves that
+    name unbound. The contributor's local pack lists these targets (`contrib.add_funclet_references`).
+    `image` is `export_pack.ImageFacts` of the binding image. The comparator still checks each binding.
+    """
+    import contrib
+    task = json.loads(Path(task_json).read_text())
+    written = []
+    for fn in task.get('functions', []):
+        rva = int(str(fn['rva']), 0)
+        if rva not in rvas or not fn.get('pack'):
+            continue
+        path = Path(tree) / fn['pack'] / 'pack.json'
+        if not path.is_file():
+            continue
+        pack = json.loads(path.read_text())
+        if pack.get('source') == 'local-exe':  # built with them
+            continue
+        found = {}
+        note = contrib.add_funclet_references(image.blob, rva, found, {}, image)
+        if note:
+            print(f'{stamp()} 0x{rva:x}: {note}', file=sys.stderr, flush=True)
+        listed = {r['target_rva'] for r in pack.get('references', [])}
+        new = [r for target, r in found.items() if target not in listed]
+        if new:
+            pack['references'] = pack.get('references', []) + new
+            path.write_text(json.dumps(pack, indent=2, default=hex) + '\n')
+            written.append(rva)
     return written
 
 
@@ -2649,7 +2656,8 @@ STEP_POST_AFTER = 60  # an attempt that ends sooner (a cached retry, a wait) pos
 STEP_POST_TICK = 15  # seconds between two looks at whether a post is due
 STEP_POST_FOR = 86400  # no steps for a head first tried this long ago: each post renews the claim's 24 hours
 # Steps with nothing to count: how old their entry is says nothing about a hang.
-UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'ci-wait', 'checks', 'finish'})
+UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'ci-wait', 'checks', 'finish', 'land-wait',
+                             'land-merge', 'land-build', 'land-again', 'land-records', 'land-push', 'comment'})
 STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs no compare',
               'accepted': 'looking for accepted functions this PR affects',
               'pack-export': 'exporting the functions to compare', 'compare-batch': 'comparing functions',
@@ -2657,7 +2665,18 @@ STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs n
               'compare-static-helpers': 'comparing functions', 'ci-wait': 'waiting for the CI hash result',
               'checks': 'checking the compared functions', 'review': 'AI review', 'finish': 'writing the result',
               'record-confirm': 'writing the result: re-checking functions',
-              'record-build': 'writing the result: building records'}
+              'record-build': 'writing the result: building records',
+              'land-wait': 'writing the result: waiting for its turn to merge',
+              'land-merge': 'writing the result: merging',
+              'land-build': 'writing the result: building the commit for main',
+              'land-again': 'writing the result: building the commit again because main moved',
+              'land-records': 'writing the result: adding the records',
+              'land-push': 'writing the result: pushing to main',
+              'comment': 'writing the result: posting the comment',
+              # Work that no merge can run beside.
+              'hold-rows': 'keeping merges waiting: publishing target rows',
+              'hold-retry': 'keeping merges waiting: writing a late record',
+              'hold-rendering': 'keeping merges waiting: updating the rendering page'}
 WORK = bot_status.WorkMeter(STEP_NAMES)
 
 
@@ -3064,7 +3083,7 @@ class Bot:
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
         self.config = {**dict(model_timeout=3000, review_effort='high',
                             review_chunk=review_chunk_size(os.environ.get('SR_REVIEW_CHUNK')),
-                            review_backend=review_backend_name(os.environ.get('SR_REVIEW_BACKEND')),
+                            review_backend=self.configured_backend(dry_run),
                             review_model=os.environ.get('SR_REVIEW_MODEL', '').strip(),
                             require_self_review=os.environ.get('SR_REQUIRE_SELF_REVIEW', '1') != '0',
                             allow_self_review_v1=os.environ.get('SR_ALLOW_SELF_REVIEW_V1', '1') != '0',
@@ -3079,7 +3098,6 @@ class Bot:
         self.step_posts = {}  # PR -> time of its last posted step, shared by every slot
         self.used = threading.local()  # the reviewer of this thread's latest review
         self.codex_paused_until = [0.0]  # shared by every slot: one dead account is skipped by all of them
-        self.claude_paused_until = [0.0]
         self.carry_targets = {}  # revision -> RVAs with a published target hash there, for the comment-only carry
         self.demand = [0]  # shared by every slot: PRs the poll has ready to run but no free slot for
         self.record_waits = {}  # (PR, head) -> (time of the next record retry, delay); shared by the slots
@@ -3223,6 +3241,32 @@ class Bot:
 
     def progress_of(self, tag):
         return getattr(self, 'progress_by_tag', {}).get(tag)
+
+    def step(self, number, head, stage):
+        """Show and time `stage`, a step without a count, as what this PR is doing now. A PR that showed no step so far
+        (a notes PR, for one) still shows none: it would get a status comment for it."""
+        if (progress := self.progress_of(f'{number}-{head[:8]}')) is not None and progress.entry is not None:
+            progress.begin(stage, 1)
+
+    @contextlib.contextmanager
+    def landing(self, number, head):
+        """This PR's turn at main, with the wait for it timed apart: merges, the history merge and the record push to
+        main take turns."""
+        self.step(number, head, 'land-wait')
+        with self.land_lock:
+            self.step(number, head, 'land-merge')
+            yield
+        self.step(number, head, 'finish')
+
+    @contextlib.contextmanager
+    def holding(self, step):
+        """A turn at main for work that is no PR's landing. All of it is counted as `step`, whether or not a merge waits."""
+        with self.land_lock:
+            began = time.monotonic()
+            try:
+                yield
+            finally:
+                WORK.add(step, time.monotonic() - began)
 
     def mark_done(self, state):
         """Finish a head, stamped with the code revision that did, so a later deploy can tell a stale failure."""
@@ -3397,69 +3441,12 @@ class Bot:
                 retry = None
         return GhFailure(f'{kind}: {line}' if line else f'gh failed ({kind})', kind, retry)
 
-    def claude_call(self, model, prompt, out, argv):
-        """One Claude call, made once more after a short wait when the server was only busy.
-
-        A failed call stops this PR's review, and most such failures pause the reviewer for every slot too, so one
-        that passes within seconds is worth a second try.
-        The log line carries Claude's own words, which the pause message does not.
-        """
-        for last in (False, True):
-            result = self.model_call('claude', model, None, prompt, out, argv)
-            reply, failure = pr_bot_usage.claude_reply(result.stdout)
-            if result.returncode == 0 and not failure:
-                return result
-            said = '\n'.join(filter(None, (failure or '', (result.stderr + b'\n' + result.stdout).decode(errors='replace'))))
-            why = str(claude_failure(result, failure))
-            busy = SERVER_BUSY.search(why)
-            if not busy and not ACCOUNT_FAILURE.search(said):
-                return result
-            retry = busy and not last
-            print(f'{stamp()} claude account or capacity error: {why}'
-                  + (f'; one retry in {CLAUDE_RETRY_WAIT} s' if retry else ''), file=sys.stderr, flush=True)
-            if not retry:
-                return result
-            time.sleep(CLAUDE_RETRY_WAIT)
-            if self.clock() < self.claude_paused_until[0]:
-                return result  # another call paused the reviewer meanwhile
-        return result
-
-    def run_claude(self, prompt, out, model=CLAUDE_REVIEW_MODEL):
-        if self.clock() < self.claude_paused_until[0]:
-            raise ReviewerPaused('claude reviewer paused after a provider failure', self.claude_paused_until[0])
-        text, pause = None, CODEX_PAUSE
-        try:
-            # Without the operator's connected MCP tools and skills: the reviewer may not use them, and their
-            # descriptions alone can be over 100,000 tokens in every request.
-            result = self.claude_call(model, prompt, out, [
-                CLAUDE_BIN, '-p', '--model', model, '--tools', 'Read,Grep,Glob',
-                '--strict-mcp-config', '--disable-slash-commands',
-                '--permission-mode', 'dontAsk', '--no-session-persistence', '--output-format', 'json'])
-        except FileNotFoundError:
-            why = 'claude binary missing'
-        except subprocess.TimeoutExpired:
-            # No pause. Waiting keeps the error breaker out; the head's failure ledger still backs it off.
-            print(f'{stamp()} claude timed out; this call only', file=sys.stderr, flush=True)
-            raise Waiting('claude reviewer timed out') from None
-        else:
-            reply, failure = pr_bot_usage.claude_reply(result.stdout)
-            if result.returncode == 0 and not failure:
-                text = reply
-                Path(out).write_text(text)
-            else:
-                combined = '\n'.join(filter(None, (failure or '', (result.stderr + b'\n' + result.stdout).decode(errors='replace'))))
-                if ACCOUNT_FAILURE.search(combined):
-                    why = 'account or capacity error'
-                    pause = claude_pause(str(claude_failure(result, failure)), self.clock())
-                else:
-                    raise Stop(f'claude failed ({claude_failure(result, failure)})')
-        if text is None:
-            # Calls of one PR fail together; a busy server's short pause never cuts a known reset time short.
-            until = self.claude_paused_until[0] = max(self.claude_paused_until[0], self.clock() + pause)
-            print(f'{stamp()} claude unavailable ({why}); claude skipped for {round((until - self.clock()) / 60)} min',
-                  file=sys.stderr, flush=True)
-            raise ReviewerPaused(f'claude reviewer paused after a provider failure ({why})', until)
-        return text, model
+    @staticmethod
+    def configured_backend(dry_run):
+        """The backend `SR_REVIEW_BACKEND` names. A dry run calls no reviewer, so it accepts the refused `claude`:
+        otherwise automatic deployment would turn this revision down and leave an older one reviewing with Claude."""
+        name = os.environ.get('SR_REVIEW_BACKEND', '')
+        return 'codex' if dry_run and name.strip().lower() == 'claude' else review_backend_name(name)
 
     def run_agy(self, prompt, out, effort=None):
         model = self.config.get('review_model') or AGY_REVIEW_MODEL
@@ -3487,60 +3474,92 @@ class Bot:
         Path(out).write_text(text)
         return text, model
 
+    def run_session(self, prompt, out, effort=None):
+        """Hand the prompt to the desktop session as a file and wait for the answer file its reviewer writes.
+
+        The file name holds the name of `out` (PR, head and part) and the prompt's SHA-256, so an answer is only ever
+        used for the head and the exact prompt it was written for, and one that is already there is used at once.
+        The prompt alone is not enough: those of the notes and findings lanes name files without their text. The run keeps its scratch tree meanwhile: the reports and
+        packs the prompt names stay in place. No program is started and no other backend is tried.
+        """
+        model = self.config.get('review_model') or CLAUDE_REVIEW_MODEL
+        sha = hashlib.sha256(prompt.encode()).hexdigest()
+        folder = self.work / 'session'
+        folder.mkdir(parents=True, exist_ok=True)
+        # A repeat of the same prompt (review_incomplete) needs an answer of its own.
+        name = f'{Path(out).stem}-{sha}' + (f'-{effort}' if effort else '')
+        question, answer = folder / f'{name}.prompt.txt', folder / f'{name}.answer.json'
+        question.write_bytes(prompt.encode())
+        print(f'{stamp()} REVIEW NEEDED\n  prompt: {question.resolve().as_posix()}\n'
+              f'  answer: {answer.resolve().as_posix()}\n  working directory: {Path(self.tree).resolve().as_posix()}\n'
+              f'  model: {model}', flush=True)
+        deadline, told = time.monotonic() + self.config['model_timeout'], None
+        while True:
+            try:
+                text = answer.read_text(encoding='utf-8')
+                problem = session_answer_problem(text, prompt, model)
+            except FileNotFoundError:
+                problem = None
+            except (OSError, UnicodeDecodeError) as exc:
+                problem = f'it cannot be read ({type(exc).__name__})'
+            else:
+                if problem is None:
+                    return text, model
+            if problem and problem != told:
+                print(f'{stamp()} answer not usable yet: {problem}', flush=True)
+                told = problem
+            if time.monotonic() >= deadline:
+                raise Waiting(f'no usable session review for prompt {sha[:12]}' + (f' ({problem})' if problem else ''))
+            time.sleep(SESSION_POLL)
+
+    def run_codex(self, prompt, out, effort=None):
+        if self.clock() < self.codex_paused_until[0]:
+            raise ReviewerPaused('codex reviewer paused after an account or capacity failure', self.codex_paused_until[0])
+        model = self.config.get('review_model') or REVIEW_MODEL
+        chosen_effort = effort or self.config['review_effort']
+        try:
+            # --json puts the token counts on stdout, and the errors there too instead of on stderr.
+            result = self.model_call('codex', model, chosen_effort, prompt, out, [
+                'codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
+                model, '-c', f'model_reasoning_effort="{chosen_effort}"', '--sandbox', 'read-only',
+                '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
+                '--json', '-'])
+        except FileNotFoundError:
+            why = 'codex binary missing'
+        except subprocess.TimeoutExpired:
+            # No pause. Waiting keeps the error breaker out; the head's failure ledger still backs it off.
+            print(f'{stamp()} codex timed out; this call only', file=sys.stderr, flush=True)
+            raise Waiting('codex reviewer timed out') from None
+        else:
+            if result.returncode == 0:
+                return Path(out).read_text(), 'codex' if model == REVIEW_MODEL else model
+            stderr_errors, stderr_diag = codex_diagnostic(result.stderr.decode(errors='replace'), prompt)
+            json_errors = pr_bot_usage.codex_errors(result.stdout, b'')
+            errors = stderr_errors + json_errors
+            diagnostic = '\n'.join(filter(None, ('\n'.join(json_errors), stderr_diag)))
+            if not ACCOUNT_FAILURE.search(diagnostic):
+                raise Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed')
+            why = errors[-1][:200] if errors else 'account or capacity error'
+        until = self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
+        print(f'{stamp()} codex unavailable ({why}); codex skipped for {CODEX_PAUSE // 60} min', file=sys.stderr, flush=True)
+        raise ReviewerPaused(f'codex reviewer paused after a provider failure ({why})', until)
+
     def run_model(self, prompt, out, effort=None):
-        """One review via the configured backend (`codex` with Claude fallback, `claude`, or `agy`).
+        """One review via the configured backend (`codex`, `agy`, or `session`); no other one stands in for it.
 
         A review verdict or malformed output is never a failure here; only the invocation is judged. An account or
-        capacity failure (or a missing binary) pauses that reviewer for every slot; a timeout is a property of the
-        one request, so it only moves this call to the other reviewer."""
+        capacity failure of codex (or a missing binary) pauses it for every slot; a timeout is a property of the one
+        request, so only this PR waits."""
         if self.dry_run:
             raise WouldSpend('review')
         backend = review_backend_name(self.config.get('review_backend'))
-        if backend == 'agy':
+        if backend == 'session':
+            text, reviewer = self.run_session(prompt, out, effort=effort)
+            Path(out).write_text(text, encoding='utf-8')
+        elif backend == 'agy':
             text, reviewer = self.run_agy(prompt, out, effort=effort)
-        elif backend == 'claude':
-            text, reviewer = self.run_claude(prompt, out, model=self.config.get('review_model') or CLAUDE_REVIEW_MODEL)
         else:
-            codex_model = self.config.get('review_model') or REVIEW_MODEL
-            chosen_effort = effort or self.config['review_effort']
-            text, reviewer = None, ('codex' if codex_model == REVIEW_MODEL else codex_model)
-            if self.clock() >= self.codex_paused_until[0]:
-                pause = True
-                try:
-                    # --json puts the token counts on stdout, and the errors there too instead of on stderr.
-                    result = self.model_call('codex', codex_model, chosen_effort, prompt, out, [
-                        'codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
-                        codex_model, '-c', f'model_reasoning_effort="{chosen_effort}"', '--sandbox', 'read-only',
-                        '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
-                        '--json', '-'])
-                except FileNotFoundError:
-                    why = 'codex binary missing'
-                except subprocess.TimeoutExpired:
-                    why, pause = 'codex timed out', False
-                else:
-                    if result.returncode == 0:
-                        text = Path(out).read_text()
-                    else:
-                        stderr_errors, stderr_diag = codex_diagnostic(result.stderr.decode(errors='replace'), prompt)
-                        json_errors = pr_bot_usage.codex_errors(result.stdout, b'')
-                        errors = stderr_errors + json_errors
-                        diagnostic = '\n'.join(filter(None, ('\n'.join(json_errors), stderr_diag)))
-                        if not ACCOUNT_FAILURE.search(diagnostic):
-                            raise Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed')
-                        why = errors[-1][:200] if errors else 'account or capacity error'
-                if text is None:
-                    if pause:
-                        self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
-                    skipped = f'codex skipped for {CODEX_PAUSE // 60} min' if pause else 'this call only'
-                    print(f'{stamp()} codex unavailable ({why}); {skipped}', file=sys.stderr, flush=True)
-            if text is None:
-                try:
-                    text, reviewer = self.run_claude(prompt, out, model=CLAUDE_REVIEW_MODEL)
-                except ReviewerPaused as exc:
-                    # Codex is the first choice here, so the PR waits for whichever of the two is back first.
-                    if self.clock() >= self.codex_paused_until[0]:
-                        raise Waiting(str(exc)) from None
-                    raise ReviewerPaused(str(exc), min(exc.until, self.codex_paused_until[0])) from None
+            text, reviewer = self.run_codex(prompt, out, effort=effort)
         print(f'{stamp()} reviewer: {reviewer}', file=sys.stderr, flush=True)
         self.used.reviewer = reviewer
         return text
@@ -4726,9 +4745,20 @@ class Bot:
         raise Stop('push of the merge kept losing the race; retry next tick')
 
     def reports_present(self, tag, verdicts):
-        """True when this slot's tree holds a comparator report for every function the cached Mac verdict names."""
-        return all(next(self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{int(r):x}/report.json'), None)
-                   for r in verdicts)
+        """True when this slot's tree holds a comparator report for every function the cached Mac verdict names.
+
+        A cached `pass` needs a passing one. A compare that stopped before it isolated the static helpers leaves only
+        failed reports, and with those a full review was paid for before every record was refused (#4500).
+        """
+        def usable(rva, verdict):
+            for report in self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{int(rva):x}/report.json'):
+                try:
+                    if verdict != 'pass' or json.loads(report.read_text(encoding='utf-8')).get('result') == 'pass':
+                        return True
+                except (OSError, ValueError, AttributeError):
+                    pass  # an unreadable report proves nothing
+            return False
+        return all(usable(rva, verdict) for rva, verdict in verdicts.items())
 
     def adopt_reports(self, tag, verdicts):
         """Copy the PR head's comparator tasks from the slot tree that ran them; True when this tree then has them.
@@ -4879,17 +4909,14 @@ class Bot:
                          cwd=tree, check=False, timeout=300).stdout.decode(errors='replace').strip()
                 for batch in bounded_run.batches(files)]
         backend = review_backend_name(self.config.get('review_backend'))
-        index = self.fnv_index_readable(backend)
+        index = (tree / FNV_INDEX).is_file()
         gap = 'the note "FNV index not available on this host" on the first function only. '
-        # The prompt written for Codex also goes to Claude when Codex is unavailable.
-        refused = (f'If that read is refused, do not try again, and do not reject for it: record it once, as {gap}'
-                   if index and backend == 'codex' and not self.fnv_index_readable('claude') else '')
         out += ['', '## Mechanical readiness lint (tools/lint_review_readiness.py on the unit files)',
                 '\n'.join(filter(None, lint)) or 'clean',
                 '', '## Body origin (tools/check_origin.py)',
                 *self.body_origin([f for f in sorted(files) if changed is None or f in changed], old_flags),
                 '', '## Private reading', f'Function packs: {", ".join(packs) or "none found"}.',
-                (f'For the provenance comparison read {FNV_INDEX} and the pinned FNV source files it identifies. {refused}'
+                (f'For the provenance comparison read {FNV_INDEX} and the pinned FNV source files it identifies.'
                  if index else
                  f'The file {FNV_INDEX} cannot be read on this host: do not look for it. Everything else in checklist '
                  'item 2 applies unchanged: compare an FNV function that a pack lists where its source opens, and '
@@ -4905,12 +4932,6 @@ class Bot:
                    'no adaptation; "unverified" alone is not a ground to reject.' if index else
                    'the missing index or "unverified" alone is not a ground to reject.')]
         return '\n'.join(out)
-
-    def fnv_index_readable(self, backend):
-        """Whether `backend` can open the FNV index. The Claude CLI refuses a file outside its working directory,
-        also behind a link inside it, and each reviewer that was sent there anyway spent turns on the refusals."""
-        path = self.tree / FNV_INDEX
-        return path.is_file() and (backend != 'claude' or path.resolve().is_relative_to(self.tree.resolve()))
 
     def body_origin(self, files, old_flags=()):
         """Lines for the runbook's provenance item, which starts from the list of bodies like a community one.
@@ -5428,7 +5449,8 @@ class Bot:
         out, why = {}, {}
         def sizes(rvas):
             return published_sizes(self.tree, rvas)
-        image = []  # read once, and only when a function was sized from its published row
+        image = []  # read once, when first needed
+        facts = []  # export_pack.ImageFacts of it, for the funclet targets
         for task, (cpp, rvas) in zip(tasks, sorted(units.items())):
             hints = ci_hash_hints((self.tree / cpp).read_text(), rvas)
             # A task the export did not write has no records to hint from.
@@ -5451,6 +5473,21 @@ class Bot:
                     elif listed:
                         print(f'{stamp()} {tid_of(task)}: references from the image for '
                               f'{", ".join(hex(r) for r in listed)}', flush=True)
+                try:  # the attempt still runs without them; bind then names what it left unbound
+                    if not image:
+                        image.append(binding_image_bytes(self.tree))
+                    if image[0]:
+                        if not facts:
+                            import contrib  # noqa: F401  puts export_pack on the path
+                            import export_pack
+                            facts.append(export_pack.ImageFacts(blob=image[0]))
+                        listed = add_funclet_targets(self.tree, made, set(rvas), facts[0])
+                        if listed:
+                            print(f'{stamp()} {tid_of(task)}: EH funclet targets listed for '
+                                  f'{", ".join(hex(r) for r in listed)}', flush=True)
+                except Exception as exc:
+                    print(f'{stamp()} {tid_of(task)}: no funclet targets listed ({type(exc).__name__}: {exc})',
+                          file=sys.stderr, flush=True)
             hints = {**recorded_symbol_hints(json.loads(made.read_text()) if made.is_file() else {}, rvas), **hints}
             if hints:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
@@ -6944,7 +6981,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 if any(draft_bundle.owner(f['filename']) for f in files):
                     self.run(['git', 'fetch', '--quiet', 'origin', 'main'])
                     found = giveup.git_pair_problems(self.root, [f['filename'] for f in files], head, 'origin/main')
@@ -7050,7 +7087,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 plural = 's' if len(files) != 1 else ''
@@ -7165,7 +7202,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 merged = self.merge_pr(number, head, *deletion_squash_message(number, login, uid, len(names)),
@@ -7333,7 +7370,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 plural = 's' if len(files) != 1 else ''
@@ -7388,7 +7425,7 @@ class Bot:
             return summary
         if (decision['merge'] and not state.get('merged')) or (state.get('merged') and not state.get('compacted')):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 if decision['merge'] and not state.get('merged'):
                     login = pr['author']['login']
                     uid = self.gh_json('api', f'users/{login}')['id']
@@ -7468,7 +7505,7 @@ class Bot:
             return summary
         if (decision['merge'] and not state.get('merged')) or (state.get('merged') and not state.get('regenerated')):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 if decision['merge'] and not state.get('merged'):
                     login = pr['author']['login']
                     uid = self.gh_json('api', f'users/{login}')['id']
@@ -7538,7 +7575,7 @@ class Bot:
         # takes its turn with merges and records. Holding the lock for the count made a merge wait behind it.
         left = self.offered_open()
         if left < threshold:
-            with self.land_lock:
+            with self.holding('hold-rows'):
                 self.regenerate(None)
         return left
 
@@ -7704,7 +7741,7 @@ class Bot:
                 if not mine or State(directory, number, head).get('recorded'):
                     return False  # its worker is between the merge and the end of its own record step, or past it
                 self.republish_rows(rvas)
-                with self.land_lock:
+                with self.holding('hold-retry'):
                     slot.rebind_unit_maps(number, head, rvas)
                     slot.record(pr, State(directory, number, head), rvas)
         finally:
@@ -7788,7 +7825,7 @@ class Bot:
         wanted = sorted(set(wanted) & set(missing))
         if not wanted:
             return []
-        with self.land_lock:
+        with self.holding('hold-rows'):
             self.regenerate(None, extra=wanted)
         got = sorted(set(wanted) & self.target_rvas())
         print(f'{stamp()} published again the target rows for {", ".join(hex(r) for r in got)}', flush=True)
@@ -7834,7 +7871,7 @@ class Bot:
         doc = 'docs/milestones/rendering.md'
         changed = render_inventory.update_doc(self.tree / doc, inv)
         if changed:
-            with self.land_lock:
+            with self.holding('hold-rendering'):
                 self.run(['git', 'commit', '--quiet', '-m', 'Refresh rendering milestone [skip ci]', '--', doc],
                          cwd=self.tree)
                 self.run(['git', 'push', '--quiet', 'origin', 'HEAD:main'], cwd=self.tree)
@@ -7986,7 +8023,7 @@ class Bot:
             wanted, _refused = target_hash_offers.select_on_demand(table, known, missing)
             if not wanted:
                 return dict(published=[], asked=before)
-            with self.land_lock:
+            with self.holding('hold-rows'):
                 self.regenerate(None, extra=wanted)
                 got = sorted(set(missing) & self.target_rvas())
             if not got:
@@ -8027,7 +8064,7 @@ class Bot:
         )
         if needs_land:
             refused = False
-            with self.land_lock:  # merges, the history merge and the record push to main take turns
+            with self.landing(number, head):
                 if decision['merge'] and not state.get('merged') and not self.still_open(number):
                     return self.closed(pr, state)
                 if decision['merge'] and not state.get('merged'):
@@ -8045,6 +8082,7 @@ class Bot:
                         state.set('merged', True)
                         state.set('recorded', True)
                     else:
+                        self.step(number, head, 'land-merge')
                         merged = self.merge_pr(number, head, subject, body, judged=state.get('delta'), check=False)
                         if merged.returncode:
                             refused = True
@@ -8061,10 +8099,12 @@ class Bot:
                         comment = ('Everything in this PR is already on main, but its commit history cannot be merged as it '
                                    'is, so the PR stays open for the maintainer.')
                 if not refused and state.get('merged') and not state.get('recorded') and decision['merge']:
+                    self.step(number, head, 'land-records')
                     self.record(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'])
             if refused:
                 return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
+            self.step(number, head, 'comment')
             body, create = finish_sticky(head, state, decision, comment, leak_codes,
                                          code_sha=self.code_sha, leak_policy=self.leak_policy)
             self.post_final_comment(state, number, body, create)
@@ -8737,7 +8777,8 @@ class Bot:
 
         task_id = f'pr-bot-{number}-{head[:8]}'
         credits = None
-        for _ in range(3):
+        for attempt in range(3):
+            self.step(number, head, 'land-again' if attempt else 'land-build')
             git('fetch', '--quiet', 'origin', 'main')
             main = git('rev-parse', 'origin/main').stdout.decode().strip()
             if main != checked_main:
@@ -8756,6 +8797,7 @@ class Bot:
             todo = [r for r in rvas if r not in matched or not self.settled(build, r, task_id)]
             files = []
             if todo:
+                self.step(number, head, 'land-records')
                 # The clean above removed the untracked unit symbol maps the records need.
                 self.rebind_unit_maps(number, head, todo)
                 if credits is None:  # once: a lost race does not change who wrote them
@@ -8792,6 +8834,7 @@ class Bot:
                 f'Merge contributor PR #{number} from {pr["author"]["login"]}\n\n'
                 f'The squash above already holds this PR\'s changes and records; this merge marks the PR '
                 f'merged and leaves the tree as it is.', head)
+            self.step(number, head, 'land-push')
             if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
                 return True
             # Lost the race to another push: rebuild on the new main rather than rebasing a record.
@@ -9747,6 +9790,22 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
                      force_exit, clock, board)
 
 
+@contextlib.contextmanager
+def session_lock(work):
+    """True while this process alone may use the scratch trees: no polling bot and no other session run has them."""
+    with open(work / 'poll.lock', 'a+') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            yield False
+            return
+        try:
+            clear_git_locks(work)
+            yield True
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
 def clear_git_locks(work):
     """Remove the `index.lock` a killed git left in a scratch tree; every checkout in that tree fails until it is gone.
     Only for the holder of poll.lock, before its first git command. A manual `pr_bot.py pr NUMBER` shares the first tree
@@ -10404,8 +10463,8 @@ def main(argv=None):
     if not a.poll and not (a.dry_run and a.command is None) and (a.command != 'pr' or not a.number):
         p.error('give `pr NUMBER` or --poll')
     standalone_dry_run = a.dry_run and a.command is None
-    bot = Bot(root=a.root, work=a.work, dry_run=a.dry_run, host1=a.host1)
     try:
+        bot = Bot(root=a.root, work=a.work, dry_run=a.dry_run, host1=a.host1)
         bot.authenticate()
     except GhFailure as exc:
         print(f'pr-bot: {exc}', file=sys.stderr)
@@ -10414,7 +10473,10 @@ def main(argv=None):
         print(f'pr-bot: {exc}', file=sys.stderr)
         return 1
     bot.work.mkdir(parents=True, exist_ok=True)
+    session = bot.config['review_backend'] == 'session'
     if a.poll:
+        if session:
+            p.error('SR_REVIEW_BACKEND=session works on one PR at a time (`pr NUMBER`), never with --poll')
         signal.signal(signal.SIGTERM, stop_on_sigterm)
         if a.drain_timeout is not None and a.drain_timeout < 0:
             p.error('--drain-timeout must not be negative')
@@ -10469,7 +10531,11 @@ def main(argv=None):
     pr = bot.gh_json('pr', 'view', str(a.number), '-R', REPOSITORY, '--json', 'number,headRefOid,author')
     if a.head:
         pr['headRefOid'] = a.head
-    with bot.pr_lock(a.number) as mine:
+    with session_lock(bot.work) if session and not a.dry_run else contextlib.nullcontext(True) as alone, \
+            bot.pr_lock(a.number) as mine:
+        if not alone:
+            print('a running bot or another session uses the scratch tree; try again when it is done', file=sys.stderr)
+            return 1
         if not mine:
             print(f'pr {a.number} is being processed by another run', file=sys.stderr)
             return 1
@@ -10478,6 +10544,11 @@ def main(argv=None):
                 print(json.dumps(bot.process(pr, base=a.base), indent=1))
         except pr_claims.ClaimError as exc:
             print(f'pr-bot: {exc}', file=sys.stderr)
+            return 1
+        except (Stop, Rejected) as exc:
+            if not session:
+                raise
+            print(f'pr-bot: {type(exc).__name__}: {exc}', file=sys.stderr)
             return 1
     return 0
 
