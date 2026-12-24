@@ -1,10 +1,11 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; sibling sources; CrashLogger PDB names; the pinned image listing)
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
+// Code origin: adapted from the sibling reconstruction named below and corrected against the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xb36870 hkpShape::GetMaximumProjection
 // CI hash: 0xb36870 ?GetMaximumProjection@hkpShape@@UEBAMAEBUhkVector4@@@Z
-// Adapted bodies: none
+// Adapted bodies: 0xb36870, from the sibling body cited below (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/hkpshape.cpp:62
 // identity, box, center, half, sign, corner, product, sum, projection: GUESS(low)
 #include "hkpShape_b36870.h"
 
