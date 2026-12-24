@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ConvertSessionValidateResult_142feb0: OBSERVED; the messages that the function writes carry its name
-// ParseScope_14305f0, ParseLanguage_1301ba0, kUnknownLanguage_1301ba0, Text_1b150d8, Text_18eece4, Text_1b04038, Text_1b06fd8, Text_1b06fc0, Text_1b150f8, Text_1b15100, Text_1b03810, Text_1b14cf0, Text_1b14d00, Text_1a34198, Text_1b15108, Text_1b15140: GUESS(low) STANDIN; the members are named after the keys of their fields
+// ParseScope_14305f0, ParseLanguage_1301ba0, kUnknownLanguage_1301ba0, Text_1b150d8, Text_18eece4, Text_1b04038, Text_1b06fd8, Text_1b06fc0, Text_1b150f8, Text_1b15100, Text_1b03810, Text_1b14cf0, Text_1b14d00, Text_1a34198, Text_1b15108, Text_1b15140: GUESS(low) STANDIN; original names are unknown
 // Adapted bodies: none.
 #pragma once
 

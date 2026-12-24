@@ -8,7 +8,7 @@
 #include "FreeFunction_13fdcb0.h"
 
 // Reads the name with a reader of its own.
-// guess: a helper; the readers of the name and of the counts share their place on the stack.
+// guess: a helper of the original.
 inline bool ReadName(void* a_json, JsonErrorState* a_state, JsonErrorText* a_message, void* a_name)
 {
     JsonReader texts = { Text_1b0f670, a_json, a_state, a_message };

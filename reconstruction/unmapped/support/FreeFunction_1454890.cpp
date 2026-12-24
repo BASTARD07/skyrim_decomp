@@ -8,7 +8,7 @@
 #include "FreeFunction_1454890.h"
 
 // Reads the name, with a reader of its own. Returns false when that stops at an error.
-// guess: a helper; its reader and the texts that are read later share their place on the stack.
+// guess: a helper of the original.
 inline bool ReadName(void* a_json, Category_1454890* a_value, JsonErrorState* a_state, JsonErrorText* a_message)
 {
     JsonReader texts = { Text_1b0f660, a_json, a_state, a_message };

@@ -15,6 +15,7 @@ FinishedResponse ListCategoryPathChildrenRequest_143ef80::Read(ServiceReply& a_r
     if (a_reply.IsError()) {
         return Fail(result);
     }
+    // NOTE: only checks that the answer has the list; the reader looks it up again below.
     void* json;
     if (FindJson_13e6bd0(HttpResponse_GetData(a_reply.AsHttpResponse()), Text_1af2d60, &json) != 0) {
         SetResponseText(Text_1af2d78);

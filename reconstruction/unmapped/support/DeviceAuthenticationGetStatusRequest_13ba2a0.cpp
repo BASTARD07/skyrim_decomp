@@ -4,12 +4,12 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // 0x13ba2a0 DeviceAuthenticationGetStatusRequest_13ba2a0::Read
 // CI hash: 0x13ba2a0 ?Read@DeviceAuthenticationGetStatusRequest_13ba2a0@@UEAA?AV?$ObjectOwner@VBaseCallback@bnet@@@@AEAVServiceReply@@@Z
-// kHeaderError, ReadNumber: GUESS(low) STANDIN; original names are unknown
+// kMalformedError, ReadNumber: GUESS(low) STANDIN; original names are unknown
 // Adapted bodies: the start and the end of Read, from Request13528f0::Function13528f0 (reconstruction/unmapped/support/Request13528f0.cpp).
 #include "DeviceAuthenticationGetStatusRequest_13ba2a0.h"
 
 // The result for a reply that lacks a header. guess: that it is meant for any malformed reply.
-constexpr std::uint64_t kHeaderError = 0x1000000010000;
+constexpr std::uint64_t kMalformedError = 0x1000000010000;
 
 // Reads the number that a header has as its value.
 inline std::int64_t ReadNumber(const HeaderText_13e0d00& a_value)
@@ -40,7 +40,7 @@ FinishedResponse DeviceAuthenticationGetStatusRequest_13ba2a0::Read(ServiceReply
     const HeaderText_13e0d00* reset = FindHeader_13e0d00(&a_reply, Text_1b066b0);
     if (!reset) {
         LogError(Text_1b066d0);
-        return Fail(kHeaderError);
+        return Fail(kMalformedError);
     }
     value->rateLimitReset = ReadNumber(*reset);
     SetValue(std::move(value));

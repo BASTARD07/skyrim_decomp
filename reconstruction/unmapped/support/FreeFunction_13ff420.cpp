@@ -8,7 +8,7 @@
 #include "FreeFunction_13ff420.h"
 
 // Reads the fields that have to be there, with readers of its own. Returns false when that stops at an error.
-// guess: a helper; its readers and the texts that are read later share their place on the stack.
+// guess: a helper of the original.
 inline bool ReadRequired(void* a_json, ContentVersion_13ff420* a_value, JsonErrorState* a_state, JsonErrorText* a_message)
 {
     JsonReader texts = { Text_1b0f9e8, a_json, a_state, a_message };

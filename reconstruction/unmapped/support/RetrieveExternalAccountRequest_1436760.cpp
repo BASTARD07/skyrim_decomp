@@ -5,7 +5,7 @@
 // 0x1436760 RetrieveExternalAccountRequest_1436760::Read
 // CI hash: 0x1436760 ?Read@RetrieveExternalAccountRequest_1436760@@UEAA?AV?$ObjectOwner@VBaseCallback@bnet@@@@AEAVServiceReply@@@Z
 // kNeedsConsent: GUESS(low) STANDIN; original name is unknown
-// Adapted bodies: none.
+// Adapted bodies: the start and the end of Read, from Request13528f0::Function13528f0 (reconstruction/unmapped/support/Request13528f0.cpp).
 #include "RetrieveExternalAccountRequest_1436760.h"
 
 // The result that is read like a success. guess: the account needs a consent, since the converter reads a link then.
@@ -19,6 +19,7 @@ FinishedResponse RetrieveExternalAccountRequest_1436760::Read(ServiceReply& a_re
     if (result != kNeedsConsent && a_reply.IsError()) {
         return Fail(result);
     }
+    // NOTE: only checks that the answer has this field; the whole document is read below.
     void* json;
     if (FindJson_13e6bd0(HttpResponse_GetData(a_reply.AsHttpResponse()), Text_1b04098, &json) != 0) {
         SetResponseText(Text_1b16818);

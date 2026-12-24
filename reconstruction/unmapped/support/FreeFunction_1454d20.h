@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ConvertGetBundlePreview_1454d20: OBSERVED; the messages that the function writes carry its name
-// Text_1b1a300: GUESS(low) STANDIN; the members are named after the keys of their fields
+// Text_1b1a300: GUESS(low) STANDIN; original names are unknown
 // Adapted bodies: none.
 #pragma once
 

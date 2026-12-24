@@ -5,7 +5,7 @@
 // 0x136b210 StartUploadRequest_136b210::Read
 // CI hash: 0x136b210 ?Read@StartUploadRequest_136b210@@UEAA?AV?$ObjectOwner@VBaseCallback@bnet@@@@AEAVServiceReply@@@Z
 // kAlreadyStarted: GUESS(low) STANDIN; original name is unknown
-// Adapted bodies: none.
+// Adapted bodies: the start and the end of Read, from Request13528f0::Function13528f0 (reconstruction/unmapped/support/Request13528f0.cpp).
 #include "StartUploadRequest_136b210.h"
 
 // The result that is read like a success. guess: the upload was open already.

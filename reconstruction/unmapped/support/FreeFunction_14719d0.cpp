@@ -16,7 +16,7 @@ void ConvertLanguage_14719d0(void* a_json, std::int32_t* a_value, JsonErrorState
     if (FindText_13e71d0(a_json, g_emptyText1b58020, &text) == 0) {
         *a_value = ParseLanguage_1301ba0(ServiceText<6>(text.data, text.length).Get());
     } else {
-        a_state->code = kFormError_14719d0;
+        a_state->code = kMalformedError;
         SetText(*reinterpret_cast<FixedText<0x200>*>(a_message), Text_1b1e358);
         LogError(Text_1b1e390);
     }

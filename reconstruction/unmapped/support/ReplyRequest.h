@@ -45,7 +45,7 @@ __forceinline void LogNullText()
 
 // Text with room for Room characters in place, the terminator included; longer text lives in the vector.
 // The merged bnet::impl::FixedString has the same layout and the same move, but no default constructor.
-// Kind tells apart text classes of one size: for 0x40 and for 0x800 characters the image has two Append functions that
+// Kind tells apart text classes of one size: for 0x800 characters the image has two Append functions that
 // take the same steps. What else sets the two classes apart is not known; a text that is never added to here has kind 1.
 template <std::size_t Room, int Kind = 1>
 class ServiceText
@@ -156,7 +156,6 @@ public:
 template <> void ServiceText<0x6>::Append(const char* a_text, std::size_t a_count);  // callee at 0x1471740
 template <> void ServiceText<0x28>::Append(const char* a_text, std::size_t a_count);  // callee at 0x1270740
 template <> void ServiceText<0x40>::Append(const char* a_text, std::size_t a_count);  // callee at 0x1270a00
-template <> void ServiceText<0x40, 2>::Append(const char* a_text, std::size_t a_count);  // callee at 0x1270cc0
 template <> void ServiceText<0x80>::Append(const char* a_text, std::size_t a_count);  // callee at 0x12fb060
 template <> void ServiceText<0x1F4>::Append(const char* a_text, std::size_t a_count);  // callee at 0x12f5ae0
 template <> void ServiceText<0x7D0>::Append(const char* a_text, std::size_t a_count);  // callee at 0x13a91c0
@@ -418,7 +417,7 @@ public:
 };
 static_assert(sizeof(RequestNames) == 0x1E8, "RequestNames size");
 
-// The part that every request has. The functions here use none of its members, whose types are those that its
+// The part that every request has. Its table goes on after the last slot here; those slots are left out, since nothing here calls them. The functions here use none of its members, whose types are those that its
 // constructor and destructor show.
 class ReplyRequestBase
 {

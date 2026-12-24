@@ -9,7 +9,7 @@
 
 // Reads the platform with a reader of its own.
 // The cast is needed since the merged ParseField142c790 takes a function whose result holds an unsigned number.
-// guess: a helper; the reader and the texts that are read later share their place on the stack.
+// guess: a helper of the original.
 inline void ReadPlatform(void* a_json, JsonErrorState* a_state, JsonErrorText* a_message, unsigned* a_platform)
 {
     JsonReader platforms = { Text_1b14d20, a_json, a_state, a_message };

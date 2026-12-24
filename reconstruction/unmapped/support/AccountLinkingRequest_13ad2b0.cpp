@@ -5,7 +5,7 @@
 // 0x13ad2b0 AccountLinkingRequest_13ad2b0::Read
 // CI hash: 0x13ad2b0 ?Read@AccountLinkingRequest_13ad2b0@@UEAA?AV?$ObjectOwner@VBaseCallback@bnet@@@@AEAVServiceReply@@@Z
 // kNeedsConsent, kLinkRefused, kAccountLinkRefused: GUESS(low) STANDIN; original names are unknown
-// Adapted bodies: none.
+// Adapted bodies: the start and the end of Read, from Request13528f0::Function13528f0 (reconstruction/unmapped/support/Request13528f0.cpp).
 #include "AccountLinkingRequest_13ad2b0.h"
 
 // The result that is read like a success. guess: the account needs a consent, since the converter reads a link then.
@@ -25,6 +25,7 @@ FinishedResponse AccountLinkingRequest_13ad2b0::Read(ServiceReply& a_reply)
         }
         return Fail(result);
     }
+    // NOTE: only checks that the answer has this field; the whole document is read below.
     JsonText found;
     if (FindText_13e71d0(HttpResponse_GetData(a_reply.AsHttpResponse()), Text_1ad2750, &found) != 0) {
         SetResponseText(Text_1b03b70);
