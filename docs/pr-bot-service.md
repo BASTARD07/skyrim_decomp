@@ -27,6 +27,11 @@ runner's image defaults to the configured target image. Both files stay private.
 reads as the same number, so it needs no edit. Any other number is used as written; to really run 2 at once, add
 `"max_parallel_fixed": true` beside it.
 
+A bot on a machine with fewer than 8 logical cores leaves a PR that changes more than 150 files per core (300 on
+2 cores) to the other bots, conflicts included. It takes the PR itself when the same head is still open 24 hours
+later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
+limit, and anything that is not a number is ignored.
+
 ## Windows
 
 Run in PowerShell. The Python commands work with the standard Python launcher.

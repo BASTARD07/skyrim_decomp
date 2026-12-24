@@ -2956,7 +2956,8 @@ class Bot:
                             require_self_review=os.environ.get('SR_REQUIRE_SELF_REVIEW', '1') != '0',
                             allow_self_review_v1=os.environ.get('SR_ALLOW_SELF_REVIEW_V1', '1') != '0',
                             require_self_review_coverage=os.environ.get('SR_REQUIRE_SELF_REVIEW_COVERAGE', '1') != '0',
-                            review_workers=REVIEW_CHUNK_WORKERS, compare_workers=None, compare_timeout=5400, hash_wait=1800, max_functions=MAX_FUNCTIONS),
+                            review_workers=REVIEW_CHUNK_WORKERS, compare_workers=None, compare_timeout=5400,
+                            max_pr_files=os.environ.get('SR_MAX_PR_FILES', ''), hash_wait=1800, max_functions=MAX_FUNCTIONS),
                        **(config or {})}
         self.tree = self.work / 'tree'
         self.main_watch = MainWatch(self.fetch_main_red)
@@ -9010,6 +9011,10 @@ COMPARE_WORKERS = 4
 # is compared with this many times the core count.
 EXTRA_SLOT_LOAD_FACTOR = 2
 BASE_SLOTS = 2
+# A machine with few cores leaves a large PR to the other bots first: there it would hold a slot for hours or days.
+LARGE_PR_CORES = 8  # from this many logical cores on, a bot takes a PR of any size at once
+LARGE_PR_FILES_PER_CORE = 150  # changed files; a new function is usually two
+LARGE_PR_WAIT = 24 * 3600  # seconds after which it takes the PR anyway, so none waits for a bot that is not there
 HASH_YIELD_AFTER = 120  # seconds a PR may hold a slot on the hash check while another PR is ready
 # Self-review rechecks are GitHub and Git reads on their own lane, never a compile slot; this bounds the lane's
 # threads and how many held heads it queues at once, so a long list of holds cannot flood it.
@@ -9146,6 +9151,30 @@ def awaiting_self_review(state):
 def holds_claim(bot, pr):
     """True when the listing shows the PR assigned to this bot's login."""
     return any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or [])
+
+
+def pr_file_limit(config, cores=None):
+    """The changed files above which this bot leaves a PR to others first, or None: `SR_MAX_PR_FILES` (0 is no
+    limit), else by the logical cores of this machine."""
+    limit = str(config.get('max_pr_files') or '').strip()
+    if limit.isdecimal():
+        return int(limit) or None
+    cores = cores or os.cpu_count() or 1
+    return None if cores >= LARGE_PR_CORES else cores * LARGE_PR_FILES_PER_CORE
+
+
+def left_to_others(bot, pr, state, now):
+    """True while this bot leaves a PR too large for its machine to the other bots. One it already holds it finishes."""
+    limit, files = pr_file_limit(bot.config), pr.get('changedFiles') or 0
+    if limit is None or files <= limit or holds_claim(bot, pr):
+        return False
+    since = state.get('too_large_since')
+    if since is None:
+        since = now
+        state.set('too_large_since', since)
+        print(f'{stamp()} poll: PR #{pr["number"]} changes {files} files, over this machine\'s {limit}; left to the '
+              f'other bots for {LARGE_PR_WAIT // 3600} hours', flush=True)
+    return now - since < LARGE_PR_WAIT
 
 
 def say_claim_cap(refusal, waiting):
@@ -9608,7 +9637,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             try:
                 prs = bot.gh_json('pr', 'list', '-R', REPOSITORY, '--state', 'open', '--limit', OPEN_PR_LIMIT,
                                   '--json', 'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,'
-                                  'assignees,updatedAt')
+                                  'assignees,updatedAt,changedFiles')
                 gh.succeeded()
                 listed = time.time()
                 for pr in prs:
@@ -9685,6 +9714,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         continue
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
+                        continue
+                    # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
+                    if not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
                         continue
                     if pr.get('mergeable') == 'CONFLICTING':
                         executor, lane = conflict_pool, conflict_slots
