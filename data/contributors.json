@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 858,
-      "matched_bytes": 104849
+      "verified_matches": 881,
+      "matched_bytes": 107320
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -88,8 +88,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 750,
-      "matched_bytes": 135957
+      "verified_matches": 848,
+      "matched_bytes": 159806
     },
     "david581": {
       "handle": "david581",
@@ -394,8 +394,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5271,
-      "matched_bytes": 745605
+      "verified_matches": 5372,
+      "matched_bytes": 755480
     }
   }
 }
