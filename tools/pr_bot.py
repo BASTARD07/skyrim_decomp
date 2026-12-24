@@ -3481,16 +3481,18 @@ class Bot:
         units = self_review.changed_units(self.changed_files(number))
         if not units:
             return {}
-        texts = {}
         with self.root_lock:
             self.fetch_missing_head(number, head)
             base = self.run(['git', 'merge-base', 'origin/main', head]).stdout.decode().strip()
-            for unit in units:
-                texts[unit] = tuple([shown.stdout.decode('utf-8', 'replace') for suffix in self_review.UNIT_SUFFIXES
-                                     if (shown := self.run(['git', 'show', f'{ref}:{unit[:-4]}{suffix}'],
-                                                           check=False)).returncode == 0]
-                                    for ref in (head, base))
-        return texts
+            specs = {(unit, ref): [f'{ref}:{unit[:-4]}{suffix}' for suffix in self_review.UNIT_SUFFIXES]
+                     for unit in units for ref in (head, base)}
+            # One git process for all of them: one each took about 7 minutes on Windows for a PR of 1,896 units.
+            blobs = self._cat_file_batch(self.run, list(dict.fromkeys(s for group in specs.values() for s in group)))
+        if blobs is None:
+            raise Stop(f'could not read the changed units of PR #{number}')
+        return {unit: tuple([blobs[spec].decode('utf-8', 'replace') for spec in specs[unit, ref]
+                             if blobs[spec] is not None] for ref in (head, base))
+                for unit in units}
 
     def self_review_expected(self, pr):
         """{unit: {rva: claimed on base}} the PR's changed units claim at head, as `self-review` lists them."""
@@ -3721,6 +3723,8 @@ class Bot:
         """Read git blob objects in one `git cat-file --batch` call; None on error, missing entries mapped to None."""
         if not specs:
             return {}
+        if any('\n' in spec for spec in specs):
+            return None  # git would read one such name as several requests, and every later answer would shift
         payload = ('\n'.join(specs) + '\n').encode('utf-8')
         res = run(['git', 'cat-file', '--batch'], input=payload, check=False)
         if res.returncode != 0:
@@ -3749,7 +3753,7 @@ class Bot:
                 return None
             out[spec] = data[pos:end]
             pos = end + 1
-        return out
+        return out if pos == len(data) else None
 
     def is_comment_only_pr(self, pr, files=None):
         """True when a PR only edits comments in existing reconstruction/ .h/.cpp files with unchanged claims.
