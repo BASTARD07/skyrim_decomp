@@ -51,11 +51,13 @@ function mismatched or needed many attempts and no note is staged, and the bot's
 
 ## Big batches: use subagents
 
-Don't try to do it all in one go; spawn subagents (Claude Code's Agent tool, Codex subagents or any
-equivalent). Cheaper models are fine for drafting.
+Subagents (Claude Code's Agent tool, Codex subagents or any equivalent) keep a big batch out of one
+context. Cheaper models are fine for drafting. **The person says how many may run at once; without a
+number it is 2.** A batch with more parts than that runs them in turn. In Claude Code
+`tools/agent_launch_guard.py` refuses a launch above the number.
 
 1. The lead agent picks one family or class and runs `start` for 50 to 150 functions.
-2. It splits them into batches of 10 to 15 and gives each subagent one batch.
+2. It splits them into batches of 10 to 15 and gives each subagent one batch, the next one as an earlier one finishes.
 3. Each subagent works in its own worktree and its own new unit files, one unit per function. It
    never edits a shared header or an already matched unit, since parallel edits there conflict; it
    reports the declarations it needs, and the lead adds them (see "Extending a shared header").
@@ -179,9 +181,8 @@ recipe file and manifest entry.
 Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for units of the libraries recorded in `PROVENANCE.md`, and
 for no other code (`docs/authorizations.md`; that the target's Update 1 objects are library code is an inference).
 Its recipes are `msvc-19.00.23506-o2-gs*` and, compiled as C, `-o2-gs-c*`. Nothing tries them automatically. The steps
-below are the same with `vs2015u1` in place of `havok` and Update 1's own image, packages and pin file, except that the
-PR check and the CI confirm workflow do not install this compiler yet: until they do, a PR holding such a unit fails its
-hash job and cannot merge, so draft it and keep it out of your PRs.
+below are the same with `vs2015u1` in place of `havok` and Update 1's own image, packages and pin file. The PR check
+and the CI confirm workflow install it when a unit's recipe names it.
 
 1. Install the compiler once: `./sr --json --yes setup --toolchain havok --accept-vs2015-license`. A person must
    read and accept Microsoft's [Visual Studio Community 2015 licence terms](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/)

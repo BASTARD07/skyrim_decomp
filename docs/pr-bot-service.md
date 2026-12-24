@@ -22,6 +22,16 @@ After `init`, edit the generated `service.toml` to set `login`, `target_image` a
 root of the unpacked pinned toolchain and SDK if you installed them elsewhere. The
 runner's image defaults to the configured target image. Both files stay private.
 
+Some units name a second compiler on their `Recipe:` line: VS 2015 Update 2 (`19.00.23918`, `havok`) or Update 1
+(`19.00.23506`, `vs2015u1`). `init` lists neither. For each one, after a person has read and accepted Microsoft's
+[licence](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/):
+
+1. Install it, unless `.local/toolchains/msvc-<id>` is already there:
+   `python3.13 tools/contrib.py setup --toolchain vs2015u1 --accept-vs2015-license --exe "$TARGET_IMAGE"` (on
+   Windows `py -3.13` and `"$TargetImage"`; `havok` for Update 2). `--exe` names your local executable.
+2. Name that folder by its full path in the local host's entry of `service-runners.json`, beside `msvc`:
+   `"toolchains": {"19.00.23506": "<checkout>/.local/toolchains/msvc-19.00.23506"}`, with one key per compiler.
+
 `max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
 `init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2, which the bot
 reads as the same number, so it needs no edit. Any other number is used as written; to really run 2 at once, add
@@ -236,7 +246,8 @@ the files that may be edited and a folder at the PR's head. Then run the same co
   them. The leak scan reads the commit before it is pushed.
 - `--land`, to leave the rejected functions out and merge the rest. Real rework belongs to the author.
 
-A PR gets one fix. Whoever makes it never answers the review that follows. The approvals that carry over are limited by
+A PR gets one fix. A fix that would break a header rule is not pushed. One exception: a fix already pushed that broke a
+header rule is corrected once; `--fix` names the folder, and the next `--fix` pushes it. Whoever makes it never answers the review that follows. The approvals that carry over are limited by
 [verification.md](verification.md#small-fixes-from-a-session). Without maintainer edits on the branch nothing is offered.
 
 ### Reviews left by a polling bot while Codex is out

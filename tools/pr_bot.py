@@ -993,7 +993,7 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 # Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
 # merge starts a new run, and main can move again before it is read.
 OLD_BASE_MERGES = 3
-OLD_BASE_COMMENT = ('Main changed files your units use after the last CI run of this branch, so the bot merged main into '
+OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
                     'head. You only need to act if a later status here asks you to.')
 
@@ -2346,7 +2346,7 @@ def header_rejection(problems, shown=10):
 def lint_rejection(problems, shown=10, base_rules=None):
     """The sticky comment for a PR whose units fail the source lint: file, line and the lint's own message.
 
-    A finding that names R38-R40 (docs/code-rules.md) is a `refused_rules` verdict, and the comment says whether
+    A finding that names R38-R41 (docs/code-rules.md) is a `refused_rules` verdict, and the comment says whether
     it counts as a strike: only a rule that was already in force at the PR's base does.
     """
     lines = ['This PR was held before any compile because a unit it adds or changes fails the source lint, which '
@@ -4168,9 +4168,24 @@ class Bot:
         number, head = pr['number'], pr['headRefOid']
         state = State(self.work / 'state', number, head)
         offer, folder = state.get('fix_offer'), self.work / 'fix' / f'pr{number}-{head[:12]}'
+        # A head that is our own small fix and breaks a header rule is our error: it may be corrected once.
+        prior = next((f for f in self.small_fixes(number) if f['head'] == head and not f.get('corrects')), None)
+        broken = self.header_problems(prior['parent'], head) if prior else []
+        if broken and not offer:
+            offer = State(self.work / 'state', number, prior['parent']).get('fix_offer')
+            if offer:
+                if not folder.exists():
+                    folder.parent.mkdir(parents=True, exist_ok=True)
+                    with self.root_lock:
+                        self.run(['git', 'worktree', 'prune'], check=False)
+                        self.run(['git', 'worktree', 'add', '--quiet', '--detach', folder, head])
+                state.set('fix_offer', offer)
+                raise SessionRefusal(f'the small fix broke a header rule: {"; ".join(broken)}\n  edit only: '
+                                     f'{", ".join(offer["files"])}\n  in: {folder.resolve().as_posix()}\n'
+                                     '  then run the same command with --fix again')
         if not offer or not folder.is_dir():
             raise SessionRefusal('no small fix was offered for this head; run the command without --fix first')
-        if self.small_fixes(number, head):
+        if not broken and self.small_fixes(number, head):
             raise SessionRefusal('this PR already had its one small fix; use --land')
         if self.run(['git', 'rev-parse', 'HEAD'], cwd=folder).stdout.decode().strip() != head:
             raise SessionRefusal(f'{folder} is not at the PR head; edit the files there without committing')
@@ -4192,6 +4207,10 @@ class Bot:
             if hit:
                 raise Stop(f'the small fix was not pushed: the leak scan flags it ({", ".join(codes) or "no rule named"}); '
                            f'the edits are still in {folder}')
+            # The same rule the next run holds the head on; a push that breaks it would spend the one fix.
+            problems = self.header_problems(prior['parent'] if broken else head, sha)
+            if problems:
+                raise Stop(f'the small fix was not pushed: {"; ".join(problems)}; the edits are still in {folder}')
             # Before the push: a stop right after it must not leave a head that looks like the contributor's own.
             # Read back by the self-review rule, the review of the new head and the credit in the squash commit.
             written.append(State(self.work / 'state', number, sha))
@@ -4199,7 +4218,10 @@ class Bot:
                 head=sha, parent=head, by=self.login, files=sorted(edits), approved=offer['approved'],
                 functions=[int(r) for r, own in offer.get('editable', {}).items() if set(own) & set(edits)]
                 or offer['rejected'],
-                review=state.get('review_text') or state.get('review_text-c'), reviewer=state.get('reviewer')))
+                # A held head was never reviewed: a correction carries the review of the head before it.
+                review=prior['review'] if broken else state.get('review_text') or state.get('review_text-c'),
+                reviewer=prior['reviewer'] if broken else state.get('reviewer'),
+                **(dict(corrects=head, also=prior['files']) if broken else {})))
         try:
             sha, _ = self.push_to_branch(pr, edits, lambda kept: SMALL_FIX_MESSAGE.format(
                 lines='\n'.join(f'- {name}' for name in sorted(kept)), login=login, uid=uid),
@@ -4243,7 +4265,7 @@ class Bot:
         for cpp, rvas in units.items():
             mine = [r for r in rvas if r in functions and str(r) in fix['approved']
                     and (rows.get(f'0x{r:x}') or {}).get('verdict') == 'approve']
-            if mine and not {cpp, cpp[:-4] + '.h'} & set(fix['files']):
+            if mine and not {cpp, cpp[:-4] + '.h'} & {*fix['files'], *fix.get('also', ())}:
                 digest = self.unit_text_digest(cpp)
                 out.update({r: rows[f'0x{r:x}'] for r in mine if fix['approved'][str(r)] == digest})
         return out
@@ -5122,7 +5144,7 @@ class Bot:
         names = sorted(f['filename'] for f in files if f.get('status') != 'removed'
                        and f['filename'].endswith(('.h', '.cpp')) and not draft_bundle.owner(f['filename']))
         found = [line for name in names for line in lint_reconstruction.lint_file(self.tree, name, build)]
-        # The hash job's contributor intake also refuses R38-R40 and wrong vtable slots in the files the PR changes; saying it here
+        # The hash job's contributor intake also refuses R38-R41 and wrong vtable slots in the files the PR changes; saying it here
         # puts the rule in the comment instead of leaving a host that produced no result.
         # A comment the file already had at the PR's base is not the PR's to fix (#3404).
         import check_code_rules
@@ -6148,6 +6170,11 @@ class Bot:
                     # A cancelled run was superseded (the probe's own draft/ready toggle or a newer push cancels
                     # the run in flight through the workflow's concurrency group); it says nothing about the
                     # run that replaced it, so the wait goes on.
+                    # CI lints with the rules of the PR's recorded base, which a probe does not move: an older main
+                    # can refuse what today's allows. Merging main moves it (HeadMoved). Once is enough: a run that
+                    # fails on a current base has another cause.
+                    if state is not None and not state.get('old_base_merges'):
+                        self.merge_newer_main(dict(number=number, headRefOid=head), state)
                     raise Stop('hash check left no result')
                 elif probed_at is None:
                     probed_at = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
@@ -6247,7 +6274,7 @@ class Bot:
             return None
         State(self.work / 'state', number, sha).set('old_base_merges', [*merges, time.time()])
         self.say(number, sticky_body(sha, OLD_BASE_COMMENT), create=False)
-        raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the CI run compiled an older '
+        raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the branch was behind '
                         'main; the new head is checked next')
 
     def refresh_base(self, number, head):
