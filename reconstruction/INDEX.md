@@ -28943,6 +28943,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/TESPackage` | `TESPackage::IsPackageOwner` (COMMUNITY) | `sse-steam-1-7-104` / `0x49e8e0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x49e8e0.json` | matched | full | open |
 | `skyrim_shared/actors/Owner49e8f0` | `Function49e8f0` (GUESS) | `sse-steam-1-7-104` / `0x49e8f0` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x49e8f0.json` | matched | full | - |
 | `skyrim/ai/Owner49e910` | `Function49e910` (GUESS) | `sse-steam-1-7-104` / `0x49e910` / 54 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x49e910.json` | matched | full | - |
+| `skyrim/ai/TESAmbushPackageData_49e950` | `TESAmbushPackageData::Function49e950` (GUESS) | `sse-steam-1-7-104` / `0x49e950` / 203 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x49e950.json` | matched | full | - |
 | `skyrim/ai/TESAmbushPackageData` | `TESAmbushPackageData::Compare` (GUESS) | `sse-steam-1-7-104` / `0x49ea30` / 94 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x49ea30.json` | matched | full | open |
 | `unmapped/leaves/Leaf49eaa0` | `Leaf49eaa0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x49eaa0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x49eaa0.json` | matched | family | open |
 | `skyrim/ai/TESAmbushPackageData_49eab0` | `TESAmbushPackageData::Function49eab0` (GUESS) | `sse-steam-1-7-104` / `0x49eab0` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x49eab0.json` | matched | full | - |
@@ -29020,6 +29021,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/DeletingLeaf4a1350` | `DeletingLeaf4a1350::~DeletingLeaf4a1350` (GUESS) | `sse-steam-1-7-104` / `0x4a1350` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4a1350.json` | matched | full | - |
 | `skyrim_shared/actors/Owner4a1380` | `Function4a1380` (GUESS) | `sse-steam-1-7-104` / `0x4a1380` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4a1380.json` | matched | full | - |
 | `skyrim/ai/Owner4a13a0` | `Function4a13a0` (GUESS) | `sse-steam-1-7-104` / `0x4a13a0` / 54 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4a13a0.json` | matched | full | - |
+| `skyrim/ai/TESUseItemPackageData_4a13e0` | `TESUseItemPackageData::Function4a13e0` (GUESS) | `sse-steam-1-7-104` / `0x4a13e0` / 203 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x4a13e0.json` | matched | full | - |
 | `skyrim/ai/TESUseItemPackageData` | `TESUseItemPackageData::Compare` (GUESS) | `sse-steam-1-7-104` / `0x4a14c0` / 94 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4a14c0.json` | matched | full | open |
 | `unmapped/leaves/Leaf4a1530` | `Leaf4a1530::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x4a1530` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4a1530.json` | matched | full | checked |
 | `skyrim/ai/TESUseItemPackageData_4a1540` | `TESUseItemPackageData::Function4a1540` (GUESS) | `sse-steam-1-7-104` / `0x4a1540` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4a1540.json` | matched | full | - |
