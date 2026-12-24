@@ -7,11 +7,12 @@
 // Adapted bodies: none
 #include "Profiler_9c55a0.h"
 
-// The constructor makes the compiler emit the vftable and the deleting destructor in this unit.
-SkyrimScript::Profiler::Profiler() : trace(0) {}
+// Emission helper, not compared (docs/declaration-kit.md): without a constructor the compiler leaves out this
+// class's vftable and, with it, the compared deleting destructor.
+SkyrimScript::Profiler::Profiler() {}
 
 // Calls the unnamed method at 0x9c3260. Then the members are destroyed: the trace, the scripts table, the objects table
-// and the stacks table.
+// and the stacks table; the destructor of the base class runs last.
 SkyrimScript::Profiler::~Profiler()
 {
     Function9c3260();

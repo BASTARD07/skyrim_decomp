@@ -11,7 +11,7 @@
 // a_arg1, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_query, a_value, a_name1, a_name2, a_name3: GUESS(low)
 // ScatterTable_9c5340: GUESS(low) STANDIN; a partial view; the full type is in unmapped/support/ScatterTable_9c5340.h, whose memory manager clashes with the scatter-table header
-// SkyrimScript__Profiler__dtor: CRASHLOGGER_PDB(59818@2026.10.24)
+// SkyrimScript::Profiler::~Profiler: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function9c3260: GUESS(low); declared only; the destructor's first callee at 0x9c3260 carries no name in any source we have
 // unk40: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member at 0x40
 #pragma once
@@ -56,7 +56,7 @@ namespace BSScript
 
 namespace SkyrimScript
 {
-    // Records script stack frames while profiling is on.
+    // The profile policy of the game's script machine; only its destructor is reconstructed here.
     class Profiler : public BSScript::IProfilePolicy
     {
     public:
