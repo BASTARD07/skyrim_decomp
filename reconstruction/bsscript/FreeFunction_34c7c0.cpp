@@ -10,6 +10,7 @@
 bool Function34c7c0(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_number, std::uint32_t& a_opcodeOffsetPtr, const char* a_text, BSString& a_result)
 {
     // The compiled script starts here with the number of the arguments, a short word.
+    // RULE-EXCEPTION: R4, the compiled script is a byte stream read at a running offset.
     std::int16_t argumentCount = *reinterpret_cast<const std::int16_t*>(reinterpret_cast<const char*>(a_scriptData) + a_opcodeOffsetPtr);
     a_opcodeOffsetPtr += sizeof(std::int16_t);
     double arguments[kMaxArguments] = {};

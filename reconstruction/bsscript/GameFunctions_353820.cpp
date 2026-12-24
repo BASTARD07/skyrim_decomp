@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_7_o2.cpp:332
 // 0x353820 GameFunctions::SexChange
+// GameFunctions::SexChange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // Adapted bodies: the steps of the body follow the sibling body named above (CC0-1.0); the calls, offsets and types are read from the pinned image listing; through the headers, from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT): BSScrapArray clear from include/RE/B/BSTArray.h:518.
 #include "GameFunctions_353820.h"
 
@@ -28,7 +29,7 @@ bool GameFunctions::SexChange(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a
         SEX           newSex = SEX::kMale;
         if (NiAVObject* const root = actor->Get3D2()) {
             // NOTE: the original asks for the node and does nothing with it.
-            root->AsFadeNode();
+            root->AsNode();
         }
         if (sex == SEX::kNone) {
             if (static_cast<SEX>(actor->Function675bc0()) == SEX::kMale) {

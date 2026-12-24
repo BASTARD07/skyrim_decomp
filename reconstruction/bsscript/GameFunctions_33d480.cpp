@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Recipe reason: the single-precision square roots match only under the fast floating-point recipe, as in the merged unit skyrim_shared/conditions/ConditionFunctions_33d070.cpp.
+// Recipe reason: the single-precision square roots match only under the fast floating-point recipe.
 // 0x33d480 GameFunctions::GetPathingTargetSpeedAngle
 // Adapted bodies: none
 #include "GameFunctions_33d480.h"

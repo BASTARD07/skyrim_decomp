@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_e_f4.cpp:162
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesscriptfunctions.cpp:34109
 // 0x35a810 GameFunctions::StopWaiting
-// Adapted bodies: the steps of the body follow the sibling body named above (CC0-1.0); the calls, offsets and types are read from the pinned image listing; through the headers, from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT): Setting::GetSInt from src/RE/S/Setting.cpp:66.
+// GameFunctions::StopWaiting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the steps of the body
+// Adapted bodies: the steps of the body follow the sibling bodies named above (CC0-1.0); the calls, offsets and types are read from the pinned image listing; through the headers, from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT): Setting::GetSInt from src/RE/S/Setting.cpp:66.
 #include "GameFunctions_35a810.h"
 
 // Ends the waiting of the actor's package when the package is the one given. An escort goes on with its

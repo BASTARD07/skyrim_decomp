@@ -19,7 +19,7 @@ bool GameFunctions::IsAnimPlaying(const SCRIPT_PARAMETER* a_paramInfo, ScriptDat
     a_result = 0.0;
     if (a_thisObj) {
         if (NiAVObject* const root = a_thisObj->Get3D2()) {
-            NiObjectNET* const node = root->AsFadeNode();
+            NiObjectNET* const node = root->AsNode();
             if (node && node->controllers) {
                 if (NiControllerManager* const manager = node->controllers->AsNiControllerManager()) {
                     if (group == kAnyGroup) {
