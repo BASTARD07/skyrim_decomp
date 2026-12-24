@@ -179,9 +179,8 @@ recipe file and manifest entry.
 Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for units of the libraries recorded in `PROVENANCE.md`, and
 for no other code (`docs/authorizations.md`; that the target's Update 1 objects are library code is an inference).
 Its recipes are `msvc-19.00.23506-o2-gs*` and, compiled as C, `-o2-gs-c*`. Nothing tries them automatically. The steps
-below are the same with `vs2015u1` in place of `havok` and Update 1's own image, packages and pin file, except that the
-PR check and the CI confirm workflow do not install this compiler yet: until they do, a PR holding such a unit fails its
-hash job and cannot merge, so draft it and keep it out of your PRs.
+below are the same with `vs2015u1` in place of `havok` and Update 1's own image, packages and pin file. The PR check
+and the CI confirm workflow install it when a unit's recipe names it.
 
 1. Install the compiler once: `./sr --json --yes setup --toolchain havok --accept-vs2015-license`. A person must
    read and accept Microsoft's [Visual Studio Community 2015 licence terms](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/)
