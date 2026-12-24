@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; CrashLogger PDB names).
 // Code origin: adapted from the sibling decompilation; adapted bodies: NiPSysVolumeEmitter_fc0500::NiPSysVolumeEmitter_fc0500.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
