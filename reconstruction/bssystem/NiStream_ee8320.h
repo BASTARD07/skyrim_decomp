@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; through NiStream_ee3980.h, CommonLibSSE-NG declarations, sibling source, symbol tables and CrashLogger PDB names; names from the sibling).
+// Code origin: original reconstruction from the pinned image listing.
+// NiStream::BackgroundLoadBegin: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name only
+// NiStream::BackgroundLoadProcedure, NiThreadProcedure: EXE_RTTI
+// _stream: GUESS(low)
+#pragma once
+
+#include "NiStream_ee3980.h"
+
+// Loads the file of a stream.
+class NiStream::BackgroundLoadProcedure : public NiThreadProcedure, public NiMemObject
+{
+public:
+    explicit BackgroundLoadProcedure(NiStream* a_stream) : _stream(a_stream) {}
+    ~BackgroundLoadProcedure() override;
+
+    NiStream* _stream;  // 08
+};
+static_assert(sizeof(NiStream::BackgroundLoadProcedure) == 0x10, "NiStream::BackgroundLoadProcedure size");
