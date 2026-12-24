@@ -21,8 +21,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141110000_2_f2_mnipoint3ops-nipoint3.cpp:96 resembles BSNavmesh::GetCenter (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The origin check also reports NiPoint3::operator+= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:58 (MIT); that file was not opened while drafting.
 // BSNavmeshRaycast, Cast, matchEdge, canTraverse, result, BSFastNavmeshTriHandle, BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, navmesh, triangle, edge, FindMatchingEdgeFunctorUseHandles, NullEdgeTraversalFunctor, CombatNavmeshUtilities, CheckNavmeshLineOfSightFilter, CheckPathingLineOfSightFilter, GetCenter, FindExitEdge, ComputeTriangleZForLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiPoint3, x, y, z, BSNavmesh, BSNavmeshVertex, BSNavmeshTriangle, BSNavmeshEdgeExtraInfo, BSNavmeshTriangleEdgePortal, EDGE_EXTRA_INFO_TYPE, kLedgeUp, kLedgeDown, location, vertices, triangles, extraEdgeInfo, type, portal, otherMeshID, edgeIndex, pad7: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetEdgeExtraInfo, fEpsilonSC, MoveToward, NavmeshArray, data, capacity, pad0C, count, pad14, size, flags, unk00, unk08, start, end, SearchNodeFunctor8e3530, EdgeFilter: GUESS(low)
+// NiPoint3, x, y, z, BSNavmesh, BSNavmeshVertex, BSNavmeshTriangle, BSNavmeshEdgeExtraInfo, BSNavmeshTriangleEdgePortal, EDGE_EXTRA_INFO_TYPE, kLedgeUp, kLedgeDown, location, vertices, triangles, extraEdgeInfo, type, portal, otherMeshID, edgeIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetEdgeExtraInfo, fEpsilonSC, MoveToward, NavmeshArray, data, capacity, unk0C, count, unk14, unk07, size, flags, unk00, unk08, start, end, SearchNodeFunctor8e3530, EdgeFilter: GUESS(low)
 // Function11df7f0, Function11e0100, Function11fb290, Point_11fb290, NavmeshCursor, NavmeshEdgeOut: GUESS(low) STANDIN; the names of the units that define them
 #pragma once
 
@@ -85,8 +85,8 @@ struct NiPoint3
 };
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-// An engine array with access to its elements. Stands in for BSTArray: the shared header of that class keeps the elements
-// untyped, and the casts this needs change the order in which the corners of a triangle are added.
+// An engine array with typed elements, as BSTArray<T> of the community headers has them. A stand-in: the shared header
+// of that class in this repository keeps the elements untyped.
 template <class T>
 class NavmeshArray
 {
@@ -98,9 +98,9 @@ public:
 
     T* data;  // 00
     std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;  // 0C
+    std::uint32_t unk0C;  // 0C
     std::uint32_t count;  // 10
-    std::uint32_t pad14;  // 14
+    std::uint32_t unk14;  // 14
 };
 
 // A corner of the triangles of a navmesh.
@@ -131,7 +131,7 @@ struct BSNavmeshTriangleEdgePortal
     std::uint32_t otherMeshID;  // 0
     std::uint16_t triangle;  // 4
     std::int8_t edgeIndex;  // 6
-    std::uint8_t pad7;  // 7
+    std::uint8_t unk07;  // 7
 };
 
 // The extra information of an edge.
@@ -145,7 +145,8 @@ static_assert(sizeof(BSNavmeshEdgeExtraInfo) == 0xC, "BSNavmeshEdgeExtraInfo siz
 struct NavmeshCursor;
 struct NavmeshEdgeOut;
 
-// The walkable surface of a cell, reduced to the arrays the ray reads.
+// The walkable surface of a cell, reduced to what the ray uses. A stand-in (reconstruction/README.md, "Stand-ins"): the
+// shared BSNavmesh.h does not declare these arrays, so this unit does not include it.
 class BSNavmesh
 {
 public:
@@ -155,7 +156,7 @@ public:
     bool Function11df7f0(std::uint16_t a_triIndex, std::int32_t a_edgeIndex, NiPoint3& a_outV0, NiPoint3& a_outV1) const;
     // Gives the height of a triangle at a location.
     bool ComputeTriangleZForLocation(std::uint16_t triangle, const NiPoint3& location, float& z) const;
-    // Finds the same edge in the neighbouring triangle and tells whether there is one.
+    // Finds the same edge in the neighbouring triangle (accepted in BSNavmesh.cpp) and tells whether there is one.
     static bool Function11e0100(const NavmeshCursor* a_cursor, NavmeshEdgeOut* a_out);
 
     // The extra information of an edge, or null when it has none.
@@ -180,7 +181,7 @@ public:
         NiPoint3 centre = vertices[corners.vertices[0]].location;
         centre = centre + vertices[corners.vertices[1]].location;
         centre = centre + vertices[corners.vertices[2]].location;
-        return centre * 0.333333f;
+        return centre * 0.333333f;  // one third, as the sibling writes it
     }
 
     std::uint64_t unk00;  // 00
@@ -273,7 +274,7 @@ namespace CombatNavmeshUtilities
     };
 }
 
-// Hands every crossed edge to a path search, which adds a node for it; only its call operator at RVA 0x8e3530 is used here.
+// A traversal functor of a path search: the ray hands it each edge before crossing; only its call operator at RVA 0x8e3530 is used here.
 class SearchNodeFunctor8e3530
 {
 public:
