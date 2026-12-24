@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 240 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 241 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 485 | 456 | 94.0% | 8 | 0 | 21 | 0 | 9176 |
 | B: Shaders and materials | 520 | 425 | 81.7% | 34 | 3 | 58 | 0 | 54040 |
 | C: Batching, passes, camera, culling | 367 | 322 | 87.7% | 14 | 1 | 30 | 0 | 23290 |
-| D: Image space, sky, water system | 818 | 766 | 93.6% | 20 | 0 | 32 | 0 | 39697 |
+| D: Image space, sky, water system | 818 | 766 | 93.6% | 19 | 1 | 32 | 0 | 39747 |
 | E: Shadows | 133 | 108 | 81.2% | 3 | 0 | 22 | 0 | 40355 |
-| **Total A-E** | 2323 | 2077 | 89.4% | 79 | 4 | 163 | 0 | 166558 |
-| Adjacent, not assigned | 1254 | 1110 | 88.5% | 81 | 2 | 61 | 0 | 77232 |
+| **Total A-E** | 2323 | 2077 | 89.4% | 78 | 5 | 163 | 0 | 166608 |
+| Adjacent, not assigned | 1254 | 1111 | 88.6% | 81 | 2 | 60 | 0 | 76367 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -281,7 +281,7 @@ Scope: image space, sky, weather, fog, water.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| D2 Image space: manager, effects and image-space shaders | 681 | 654 | 12 | 0 | 15 | 0 | absent from the ready queue (15) | bsshader |
+| D2 Image space: manager, effects and image-space shaders | 681 | 654 | 11 | 1 | 15 | 0 | absent from the ready queue (15) | bsshader |
 | D3 Sky, sun, clouds, weather and fog | 93 | 75 | 6 | 0 | 12 | 0 | absent from the ready queue (11) | skyrim_shared |
 | D4 Water system, displacement and reflections | 44 | 37 | 2 | 0 | 5 | 0 | absent from the ready queue (5) | skyrim_shared |
 
@@ -301,7 +301,7 @@ Scope: image space, sky, weather, fog, water.
 | TESImagespaceManager | D2 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
 | ImageSpaceEffectDepthOfField | D2 | 5 | 4 | 0 | 0 | 1 | 0 | 0 |
 | ImageSpaceEffectRefraction | D2 | 5 | 4 | 0 | 0 | 1 | 0 | 0 |
-| BSImagespaceShaderISLightingCompositeMenu | D2 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |
+| BSImagespaceShaderISLightingCompositeMenu | D2 | 4 | 3 | 0 | 1 | 0 | 0 | 0 |
 | ImageSpaceEffectHDR | D2 | 3 | 1 | 1 | 0 | 1 | 0 | 0 |
 | ImageSpaceEffectMap | D2 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 | ImageSpaceEffectVolumetricLighting | D2 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
@@ -355,9 +355,9 @@ Scope: listed for context, owned by the general rounds.
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | X1 Particle systems and emitters | 771 | 719 | 46 | 0 | 6 | 0 | absent from the ready queue (5) | gamebryo |
-| X2 Scaleform UI renderer | 49 | 37 | 5 | 1 | 6 | 0 | absent from the ready queue (6) | thirdparty |
+| X2 Scaleform UI renderer | 49 | 38 | 4 | 1 | 6 | 0 | absent from the ready queue (6) | thirdparty |
 | X3 Game cameras and camera states | 165 | 127 | 8 | 1 | 29 | 0 | absent from the ready queue (29) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 269 | 227 | 22 | 0 | 20 | 0 | absent from the ready queue (18) | skyrim_shared |
+| X4 Render-related forms, decals, effects, grass and LOD | 269 | 227 | 23 | 0 | 19 | 0 | absent from the ready queue (17) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
@@ -394,7 +394,6 @@ Scope: listed for context, owned by the general rounds.
 | Scaleform::Render::Text::Paragraph | X2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
 | Scaleform::Render::GradientData | X2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Scaleform::Render::Text::LineBuffer | X2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| Scaleform::Render::Text::StyledText | X2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | PlayerCamera | X3 | 55 | 39 | 4 | 0 | 12 | 0 | 144 |
 | DragonCameraState | X3 | 14 | 12 | 0 | 0 | 2 | 0 | 0 |
 | HorseCameraState | X3 | 13 | 8 | 2 | 0 | 3 | 0 | 6 |
@@ -410,7 +409,7 @@ Scope: listed for context, owned by the general rounds.
 | BSTerrainEffect | X4 | 19 | 12 | 5 | 0 | 2 | 0 | 0 |
 | ShaderReferenceEffect | X4 | 17 | 14 | 1 | 0 | 2 | 0 | 0 |
 | TESLandTexture | X4 | 15 | 13 | 2 | 0 | 0 | 0 | 0 |
-| TESEffectShader | X4 | 14 | 13 | 0 | 0 | 1 | 0 | 83 |
+| TESEffectShader | X4 | 14 | 13 | 1 | 0 | 0 | 0 | 83 |
 | BSTempEffectGeometryDecal | X4 | 13 | 10 | 2 | 0 | 1 | 0 | 0 |
 | BGSTextureSet | X4 | 12 | 10 | 2 | 0 | 0 | 0 | 0 |
 | BSTempEffectSimpleDecal | X4 | 12 | 10 | 1 | 0 | 1 | 0 | 36 |
@@ -449,6 +448,7 @@ Scope: listed for context, owned by the general rounds.
 
 | RVA | Name | Size | State | Callers unlocked |
 |---|---|---:|---|---:|
+| `0x150a7e0` | BSImagespaceShaderISLightingCompositeMenu::Unk_0D | 50 | ready | 0 |
 
 **Workstream E entry points** (names are CrashLogger-derived, CRASHLOGGER_PDB(59818@2026.10.24))
 
