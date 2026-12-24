@@ -1,13 +1,14 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; bscore/MemoryManager.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
-// AIProcess, AIProcess::SetProcessLevelMiddleHigh: CRASHLOGGER_PDB(59818@2026.10.24)
+// AIProcess::SetProcessLevelMiddleHigh: CRASHLOGGER_PDB(59818@2026.10.24)
 // MiddleLowProcessData, MiddleLowProcessData::hourPackageEvaluated, HighProcessData, HighProcessData::unk278, HighProcessData::deathForceDirection, HighProcessData::deathForce, HighProcessData::muzzleFlash, HighProcessData::actorsGeneratedDetectionEvent, CachedValues, cachedRadius, cachedWidth, cachedLength, cachedForwardLength, cachedDPS, cachedEyeLevel, cachedWalkSpeed, cachedRunSpeed, cachedJogSpeed, cachedFastWalkSpeed, booleanValues, flags, actorValueCache, maxActorValueCache, NiPoint3, x, y, z, MuzzleFlash, DetectionEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // middleLow, middleHigh, high, cachedValues, processLevel: CRASHLOGGER_PDB(59818@2026.10.24)
 // MiddleHighProcessData, runOncePackage, lastSeenPosition, leftHand, rightHand, ActorPackage, package, TESPackage, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim/ai/AIProcess.h
 // GameHeapObject, CachedValueArray, data, capacity, size: GUESS(low)
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // unk00, unk000, unk018, unk058, unk088, unk0C, unk0EC, unk10, unk14, unk228, unk268, unk28C, unk326, unk327, unk3D0, unk3E0: GUESS(low) STANDIN; placeholder names
+// AIProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the leading members, up to processLevel, which is what the code here reaches
 #pragma once
 
 #include <cstddef>

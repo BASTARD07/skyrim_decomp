@@ -62,7 +62,7 @@ static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
 
 // The wrapper of a character's rigid body; each one made is counted.
 // NOTE: the CrashLogger PDB layout puts rigidBody and the collector inside this class. They are declared
-// on the controller here, because the image installs this class's vtable and counts the object before it builds them.
+// on the controller here: they belong to the initialisation of the controller, after this class has set itself up.
 class bhkCharacterRigidBody : public bhkSerializable
 {
 public:

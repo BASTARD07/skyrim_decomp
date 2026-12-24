@@ -1,38 +1,23 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; the sibling momusdigital/f4_decomp, named by the origin check only and not opened).
+// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; skyrim_shared/forms/TESForm.h, labelled there; the sibling momusdigital/f4_decomp, named because a body resembles one of its own; not opened).
 // Code origin: original implementation based on the pinned game build; class, member and type names as labelled below.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_9_o2.cpp:730 resembles TESForm::IsInitialized (found by the origin check after drafting; nothing was adapted from it; CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_7_f2.cpp:55 resembles BGSDefaultObjectManager::IsInitialized (not opened while drafting; nothing was adapted from it; CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESCombatStyle, TESCombatStyle::InitializeData_1402152F0: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESForm::pad1B, TESForm::pad1C, TESForm::IsInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatStyleGeneralData, CombatStyleMeleeData, CombatStyleCloseRangeData, CombatStyleLongRangeData, CombatStyleFlightData, TESCombatStyle::generalData, TESCombatStyle::meleeData, TESCombatStyle::closeRangeData, TESCombatStyle::longRangeData, TESCombatStyle::flightData, TESCombatStyle::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // offensiveMult, defensiveMult, groupOffensiveMult, meleeScoreMult, magicScoreMult, rangedScoreMult, shoutScoreMult, unarmedScoreMult, staffScoreMult, avoidThreatChance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // attackIncapacitatedMult, powerAttackIncapacitatedMult, powerAttackBlockingMult, bashMult, bashRecoilMult, bashAttackMult, bashPowerAttackMult, specialAttackMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // circleMult, fallbackMult, flankDistanceMult, stalkTimeMult, strafeMult, hoverChance, diveBombChance, groundAttackChance, hoverTimeMult, groundAttackTimeMult, perchAttackChance, perchAttackTimeMult, flyingAttackChance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::GetObject, BGSDefaultObjectManager::objects, BGSDefaultObjectManager::objectInit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; sizes as in BGSDefaultObjectManager.h
 // a_index, kCombatStyle, kTotal, source: GUESS(low) STANDIN; placeholder names
+// BaseFormComponent, TESForm, formFlags: from skyrim_shared/forms/TESForm.h, labelled there
+// BGSDefaultObjectManager::IsInitialized: GUESS(low); bit 3 of the form flags, which the community header reads in TESForm; main's TESForm.h has no such accessor
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    // Bit 3 of the form flags.
-    bool IsInitialized() const { return (formFlags >> 3) & 1; }
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  pad1B;            // 1B
-    std::uint32_t pad1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+#include "skyrim_shared/forms/TESForm.h"
 
 struct CombatStyleGeneralData { float offensiveMult, defensiveMult, groupOffensiveMult, meleeScoreMult, magicScoreMult, rangedScoreMult, shoutScoreMult, unarmedScoreMult, staffScoreMult, avoidThreatChance; };
 struct CombatStyleMeleeData { float attackIncapacitatedMult, powerAttackIncapacitatedMult, powerAttackBlockingMult, bashMult, bashRecoilMult, bashAttackMult, bashPowerAttackMult, specialAttackMult; };
@@ -64,6 +49,9 @@ public:
     static constexpr std::uint32_t kTotal = 0x174;
 
     static BGSDefaultObjectManager* GetSingleton();  // at 0x1c8530
+
+    // Bit 3 of the form flags.
+    bool IsInitialized() const { return (formFlags >> 3) & 1; }
 
     // The default object at an index, or null when that entry has not been set up.
     TESForm* GetObject(std::uint32_t a_index) const { return objectInit[a_index] ? objects[a_index] : nullptr; }

@@ -6,12 +6,14 @@
 // TESObject, NiAVObject, BGSVoiceType, BSString, Actor, TESWaterForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundObject::sub_14018EB20: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESModel, TESModelTextureSwap, TESBipedModelForm, TESNPC, TESObjectREFR, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESModel::GetModel, TESModel::SetModel, TESModel::GetAsModelTextureSwap, TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numAddons, TESModel::pad24, TESModelTextureSwap::alternateTextures, TESModelTextureSwap::numAlternateTextures, TESModelTextureSwap::pad34, TESBipedModelForm::worldModels, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModel::GetModel, TESModel::SetModel, TESModel::GetAsModelTextureSwap, TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numAddons, TESModelTextureSwap::alternateTextures, TESModelTextureSwap::numAlternateTextures, TESBipedModelForm::worldModels, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString::HasValue_140C28FE0, TESNPC::IsFemale, TESObjectREFR::GetOwner: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown20: GUESS(low)
-// a_activator, a_activatorRef, a_arg2, a_arg3, a_autoCalc, a_container, a_dst, a_mod, a_model, a_obj3D, a_object, a_ref, a_str, a_targetCount, a_targetRef, a_toActivate, a_voiceType, ClearDataComponent, InitializeDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_activator, a_activatorRef, a_autoCalc, a_container, a_dst, a_mod, a_model, a_obj3D, a_object, a_ref, a_str, a_targetCount, a_targetRef, a_toActivate, a_voiceType, ClearDataComponent, InitializeDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_arg2, a_arg3: GUESS(low); placeholder parameter names, written as the community header writes them
 // a_other, biped, owner, sex: GUESS(low)
 // BaseFormComponent, FormType, TESFile, TESForm, formType: from skyrim_shared/forms/TESForm.h, labelled there
+// unk24, unk34: GUESS(low); storage that the code here does not read
 #pragma once
 
 #include <cstdint>
@@ -47,7 +49,7 @@ public:
     std::uint32_t* addons;      // 18
     std::uint16_t numTextures;  // 20
     std::uint16_t numAddons;    // 22
-    std::uint32_t pad24;        // 24
+    std::uint32_t unk24;        // 24
 };
 static_assert(sizeof(TESModel) == 0x28, "TESModel size");
 
@@ -56,7 +58,7 @@ class TESModelTextureSwap : public TESModel
 public:
     void*         alternateTextures;     // 28
     std::uint32_t numAlternateTextures;  // 30
-    std::uint32_t pad34;                 // 34
+    std::uint32_t unk34;                 // 34
 };
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
