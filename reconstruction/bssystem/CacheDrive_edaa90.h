@@ -21,7 +21,8 @@ namespace BSResource
     class LooseFileLocation : public Location
     {
     public:
-        // Opens an asynchronous stream on the file a_prefix followed by a_name; callee at 0xed44c0, declared only.
+        // Callee at 0xed44c0, declared only; its name and signature are a guess, that it opens an asynchronous stream is read from
+        // the image.
         ErrorCode Functioned44c0(const char* a_prefix, const char* a_name, BSTSmartPointer<AsyncStream>& a_stream, Location*& a_location, bool a_writable);
 
         const char*   prefix;                  // 10

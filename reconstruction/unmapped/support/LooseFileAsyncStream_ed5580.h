@@ -7,6 +7,7 @@
 // LooseFileAsyncBase::unk08, LooseFileAsyncBase::unk44, LooseFileStreamBase::unk08, LooseFileStreamBase::unk20: GUESS(low)
 // LooseFileStreamBase::prefix, LooseFileStreamBase::fileName: GUESS(low); from the constructor at 0xed5460 and its caller at 0xed44c0
 // LooseFileAsyncBase::openCount, LooseFileStreamBase::Functioned6b20, a_writable, a_arg2: GUESS(low); from the use in DoOpen
+// LooseFileAsyncStream::DoOpen, LooseFileAsyncStream::DoClose: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); overrides of the stream slots of those names
 // BSResource::LooseFileAsyncStream::~LooseFileAsyncStream: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -47,7 +48,7 @@ namespace BSResource
 
         FunctorType   functor;     // 00
         std::uint64_t unk08[0x7];  // 08
-        volatile long openCount;   // 40; volatile: changed with interlocked operations only
+        volatile long openCount;   // 40; volatile: DoOpen increments it with an interlocked operation
         std::uint32_t unk44;       // 44
     };
     static_assert(sizeof(LooseFileAsyncBase) == 0x48, "LooseFileAsyncBase size");
