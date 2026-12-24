@@ -14,21 +14,20 @@
 
 #include "Arrayd36de0_d36de0.h"
 
-// One element, as the array's resize (at 0xe680f0) builds it and its destroy loop (at 0xe65440)
-// releases it.
+// One element of the array; its field types are our guess.
 struct Elemente67d70
 {
-    std::uint32_t unk00;  // 00: starts at 0
-    std::uint32_t unk04;  // 04: starts at all ones
-    std::uint32_t unk08;  // 08: starts at all ones
-    std::uint32_t unk0C;  // 0C: starts at all ones
-    std::uint32_t unk10;  // 10: starts at 0
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
     std::uint32_t unk14;  // 14
-    void*         unk18;  // 18: a heap block, freed with the element
-    std::uint64_t unk20;  // 20: starts at 0
-    std::uint64_t unk28;  // 28: starts at 0
-    void*         unk30;  // 30: an object told before the element is destroyed
-    std::uint64_t unk38;  // 38: starts at 0
+    void*         unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    void*         unk30;  // 30
+    std::uint64_t unk38;  // 38
 };
 
 // A growable Scaleform array whose element type is not known; only its reserve is compared.

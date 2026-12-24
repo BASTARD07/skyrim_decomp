@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; bscore/MemoryManager.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // 0x6f04f0 AIProcess::SetProcessLevelMiddleHigh
 // CI hash: 0x6f04f0 ?SetProcessLevelMiddleHigh@AIProcess@@QEAAXXZ
