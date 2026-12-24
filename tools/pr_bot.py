@@ -76,6 +76,7 @@ import time
 import traceback
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bounded_run  # noqa: E402
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import claims as batch_claims  # noqa: E402
@@ -3225,6 +3226,8 @@ class Bot:
         env = None
         if name == 'gh':
             METER.call(argv)
+            if input is None:
+                argv, input = bounded_run.body_on_stdin(argv)
         if timeout is None:
             if name == 'gh':
                 timeout = gh_timeout(argv)
@@ -3235,8 +3238,8 @@ class Bot:
                 result = run_in_group([str(a) for a in argv], cwd or self.root, input, timeout)
             else:
                 env = getattr(self, 'github_env', None) if name in ('gh', 'git') or writes else None
-                result = subprocess.run([str(a) for a in argv], cwd=cwd or self.root, input=input,
-                                        capture_output=True, timeout=timeout, env=env)
+                result = bounded_run.run([str(a) for a in argv], cwd=cwd or self.root, input=input,
+                                         capture_output=True, timeout=timeout, env=env)
         except subprocess.TimeoutExpired as exc:
             if name == 'gh':
                 raise GhFailure('gh timed out', 'timeout') from exc
@@ -4754,10 +4757,11 @@ class Bot:
                     out += pdb_facts.render(pdb_facts.collect(tree, rva)).split('\n')
                 except Exception as exc:  # optional facts must never stop a review
                     out.append(f'PDB facts for 0x{rva:x} unavailable: {exc}')
-        lint = self.run([sys.executable, 'tools/lint_review_readiness.py', '--root', tree, *sorted(files)],
-                        cwd=tree, check=False, timeout=300)
+        lint = [self.run([sys.executable, 'tools/lint_review_readiness.py', '--root', tree, *batch],
+                         cwd=tree, check=False, timeout=300).stdout.decode(errors='replace').strip()
+                for batch in bounded_run.batches(files)]
         out += ['', '## Mechanical readiness lint (tools/lint_review_readiness.py on the unit files)',
-                lint.stdout.decode(errors='replace').strip() or 'clean',
+                '\n'.join(filter(None, lint)) or 'clean',
                 '', '## Body origin (tools/check_origin.py)',
                 *self.body_origin([f for f in sorted(files) if changed is None or f in changed], old_flags),
                 '', '## Private reading', f'Function packs: {", ".join(packs) or "none found"}.',
@@ -4782,13 +4786,13 @@ class Bot:
         files = [f for f in files if f.startswith(SCOPE_PREFIX) and f.endswith(('.h', '.cpp'))]
         if not files:
             return ['no changed unit files to compare']
-        result = self.run([sys.executable, 'tools/check_origin.py', '--json', *files], cwd=self.tree,
-                          check=False, timeout=600)
-        if result.returncode:
+        results = [self.run([sys.executable, 'tools/check_origin.py', '--json', *batch], cwd=self.tree,
+                            check=False, timeout=600) for batch in bounded_run.batches(files)]
+        if any(result.returncode for result in results):
             return ['check_origin did not complete; the list is unavailable (not a finding)']
         import check_origin
         hits, pins = [], 'unknown'
-        for line in result.stdout.decode(errors='replace').splitlines():
+        for line in b'\n'.join(result.stdout for result in results).decode(errors='replace').splitlines():
             if line.startswith('{'):
                 hits.append(json.loads(line))
             elif line.startswith('check_origin: threshold') and ' compared with ' in line:
@@ -5410,7 +5414,7 @@ class Bot:
                     # The isolated task owns this function's evidence for review and record building.
                     info['functions'].remove(fn)
                     (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
-                    report_path.rename(report_path.with_name('grouped-report.json'))
+                    report_path.replace(report_path.with_name('grouped-report.json'))
                     out[rva] = 'pass'
                     del why[rva]
         if helpers:
@@ -5437,7 +5441,7 @@ class Bot:
                     # The isolated task owns this function's evidence for review and record building.
                     info['functions'].remove(fn)
                     (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
-                    report_path.rename(report_path.with_name('grouped-report.json'))
+                    report_path.replace(report_path.with_name('grouped-report.json'))
                     out[rva] = 'pass'
                     del why[rva]
         self.host2_why[tag] = why
@@ -7405,7 +7409,8 @@ class Bot:
                 raise Stop('regenerate changed files other than the generated ones')
             if not changed:
                 return
-            self.run(['git', 'add', '--', *sorted(changed)], cwd=self.tree)
+            for batch in bounded_run.batches(changed):
+                self.run(['git', 'add', '--', *batch], cwd=self.tree)
             why = (f'Regenerate the index and pictures after mapping PR #{number}' if number else
                    'Publish target rows for the claims of open PRs' if extra else 'Refill the offered target window')
             self.run(['git', 'commit', '--quiet', '-m', why], cwd=self.tree)
@@ -7604,7 +7609,7 @@ class Bot:
 
         def run(argv, **kwargs):
             try:
-                return subprocess.run(argv, env=self.github_env, **kwargs)
+                return bounded_run.run(argv, env=self.github_env, **kwargs)
             except subprocess.TimeoutExpired as exc:
                 raise GhFailure('gh timed out', 'timeout') from exc
 
@@ -8270,11 +8275,11 @@ class Bot:
                 continue
 
             def findings(source):
-                path.write_text(source, encoding='utf-8')
+                path.write_text(source, encoding='utf-8', newline='')
                 return {re.sub(r':\d+', '', line) for line in lint_reconstruction.lint_file(self.tree, name, build)}
             # A repair must not add a lint finding the file did not already have; line numbers move, so compare text.
             before, after = findings(text), findings(new)
-            path.write_text(text, encoding='utf-8')
+            path.write_text(text, encoding='utf-8', newline='')  # as it was: digests are over the bytes on disk
             if after <= before:
                 edits[name] = (new, kinds)
         return edits
@@ -8582,8 +8587,8 @@ class Bot:
                     files = json.loads((done.stdout or b'').decode(errors='replace').strip().splitlines()[-1])['files']
                 except (ValueError, KeyError, IndexError):
                     return abandon()
-            if files:
-                git('add', '--', *files)
+            for batch in bounded_run.batches(files):
+                git('add', '--', *batch)
             if squash_only:
                 # Discard the rehearsal. Never push the contributor's history on this path.
                 return abandon(prepared=True)
