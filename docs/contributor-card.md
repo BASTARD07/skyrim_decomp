@@ -118,8 +118,7 @@ before giving up.
 
 ## Big batches: use subagents
 
-Split drafting into batches of 10 to 15 functions per subagent, running no more at once than the person
-allowed (2 without a number), and ship one PR for the whole run. The steps are in
+Split drafting into batches of 10 to 15 functions per subagent and ship one PR for the whole run. The steps are in
 [the guide](contributing-agent.md#big-batches-use-subagents).
 
 Read `docs/contributor-lessons.md` before your first PR: common Reviewer rejections.

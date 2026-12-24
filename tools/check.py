@@ -44,6 +44,10 @@ import compare as legacy_comparator
 ROOT = Path(__file__).resolve().parents[1]
 BLOCKED = set('.exe .dll .pdb .obj .o .lib .a .so .dylib .dmp .mdmp .bin .bsa .ba2 .esm .esp .esl .nif .dds .pex .hkx .ess .skse .gdt .gpr .idb .i64 .zip .7z .iso .vhdx .qcow2 .png .jpg .jpeg .pdf'.split())
 
+# Settings and hooks run on every contributor's machine, and local instruction files hold one person's preferences.
+PERSONAL_AGENT_CONFIG = re.compile(r'(?:.*/)?(?:\.claude/(?:settings[^/]*\.json|(?:hooks|rules|projects)/.*|CLAUDE\.md)'
+                                   r'|CLAUDE\.local\.md|AGENTS\.override\.md|MEMORY\.md|\.codex/.*|\.agents/.*)', re.I)
+
 
 def require(condition, message):
     if not condition:
@@ -1266,6 +1270,8 @@ def inspect_payload(name, payload, mode='100644'):
     require(path.suffix.lower() not in BLOCKED, f'{name}: prohibited extension')
     require(path.name.lower() not in {'.env', '.ds_store'} and not path.name.lower().startswith('.env.'),
             f'{name}: private config')
+    require(not PERSONAL_AGENT_CONFIG.fullmatch(name),
+            f"{name}: one person's agent config; keep it in ~/.claude, ~/.codex or an untracked file")
     large = name in LARGE_INVENTORIES or LARGE_REPORT_INVENTORY.fullmatch(name) is not None
     limit_mib = LARGE_INVENTORY_MIB if large else 1
     require(len(payload) <= limit_mib * 1024 * 1024, f'{name}: exceeds {limit_mib} MiB limit')

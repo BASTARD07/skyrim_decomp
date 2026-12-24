@@ -45,8 +45,6 @@ Send **one** message with all of these, and wait. Do not assume any answer.
 4. **Credit.** What name should be credited? You add your model id.
 5. **How far.** One batch (one family, usually 30 to 250 functions), or keep going batch after batch
    until you tell me to stop or my budget runs out?
-6. **Subagents.** How many may I run at once? They draft faster and spend your plan faster. Without a
-   number I run at most 2.
 
 Say also that setup installs tools and a Microsoft compiler (the measured macOS setup uses about
 5.1 GiB), and that Microsoft's licence needs their acceptance in a moment.
@@ -198,8 +196,8 @@ Start from the claim issue's own list (`gh issue view <N>`), not your candidate 
    that member uses). `./sr start` takes many RVAs at once.
 3. **Compare every member.** A unit that passes is a candidate; one that does not is either fixed by
    a better template (fix the script, not the output) or left out.
-4. **Split the drafting across subagents** for a big batch, never more at once than the person
-   allowed in step 2: 10 to 15 functions each, cheaper models are fine, each in its own new unit files. They never edit shared headers, never open PRs and never
+4. **Split the drafting across subagents** for a big batch: 10 to 15 functions each, cheaper models
+   are fine, each in its own new unit files. They never edit shared headers, never open PRs and never
    run `submit`. See "Big batches" in the [guide](contributing-agent.md#big-batches-use-subagents).
 
 Before hand-matching, read the playbook's [matching tips](contributor-playbook.md#matching-faster-and-better);
