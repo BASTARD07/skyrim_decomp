@@ -3620,6 +3620,33 @@ def cmd_facts(ctx, args):
     return OK, {'rva': f'0x{rva:x}', 'pdb_facts': lines, 'giveups': earlier}, f'{ctx.cli} start 0x{rva:x}'
 
 
+def cmd_callers(ctx, args):
+    import callers
+    import claimable
+    from pecoff import PeImage
+    rva = parse_rva(args.rva)
+    data = inventory(ctx.repo)
+    exe = require_exe(ctx, target_manifest(ctx.repo))
+    sizes = {**claimable.published_sizes(ctx.repo), **{f['rva']: f['size'] for f in data['functions'] if f.get('size')}}
+    image = PeImage(Path(exe['path']).read_bytes())
+    rows, unconfirmed = callers.find(image, rva, sizes)
+    is_start = rva in sizes or any(begin == rva and callers.chain_start(image, begin, info) == rva
+                                   for begin, _end, info in image.runtime_functions())
+    names = public_names(ctx.repo, data)
+    for row in rows:
+        row.update(rva=f'0x{row["rva"]:x}', name=next(iter(names.get(row['rva'], [])), None))
+        counts = [f'{row[kind]} {kind[:-1] if row[kind] == 1 else kind}' for kind in ('calls', 'jumps') if row[kind]]
+        ctx.say(f'{row["rva"]} {row["name"] or "(no public name)"}: {", ".join(counts)}')
+    ctx.say(f'{len(rows)} direct callers of 0x{rva:x}. Calls through a pointer, such as a vtable, are not found.')
+    if not is_start:
+        ctx.say(f'0x{rva:x} is not the start of a known function; check the address.')
+    if unconfirmed:
+        ctx.say(f'{len(unconfirmed)} more places have the bytes of such a branch but were not reached as code: '
+                + ', '.join(f'0x{site:x}' for site in unconfirmed))
+    return OK, {'rva': f'0x{rva:x}', 'known_start': is_start, 'callers': rows,
+                'unconfirmed': [f'0x{site:x}' for site in unconfirmed]}, None
+
+
 def cmd_start(ctx, args):
     return start(ctx, args)
 
@@ -5595,6 +5622,8 @@ def parser():
     s.add_argument('--exe')
     s = sub.add_parser('facts')
     s.add_argument('rva')
+    s = sub.add_parser('callers', help='list the functions that call or jump to this one, from your own local image')
+    s.add_argument('rva')
     s = sub.add_parser('decomp')
     s.add_argument('rva')
     s = sub.add_parser('feedback')
@@ -5739,7 +5768,7 @@ def parser():
 
 
 COMMANDS = {'sheet': cmd_sheet, 'lessons': cmd_lessons, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'claim': cmd_claim, 'release': cmd_release,
-            'start': cmd_start, 'facts': cmd_facts, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
+            'start': cmd_start, 'facts': cmd_facts, 'callers': cmd_callers, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
             'note': cmd_note, 'lesson': cmd_lesson, 'submit': cmd_submit,
             'preflight': cmd_preflight, 'intake': cmd_intake, 'go': cmd_go, 'feedback': cmd_feedback,
             'self-review': cmd_self_review}
