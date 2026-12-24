@@ -56264,6 +56264,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bscore/BSMemStorage_ec16c0` | `BSMemStorage::Functionec16c0` (GUESS) | `sse-steam-1-7-104` / `0xec16c0` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xec16c0.json` | matched | full | - |
 | `bscore/BSMemStorage` | `BSMemStorage::GetFileSize` (COMMUNITY) | `sse-steam-1-7-104` / `0xec1710` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xec1710.json` | matched | delta | open |
 | `bscore/BSMemStorage` | `BSMemStorage::GetPosition` (COMMUNITY) | `sse-steam-1-7-104` / `0xec1720` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xec1720.json` | matched | full | open |
+| `bscore/Ownerec1730` | `BSMemStorage::Functionec1730` (GUESS) | `sse-steam-1-7-104` / `0xec1730` / 104 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xec1730.json` | matched | full | - |
 | `bscore/BSMemStorage_ec17a0` | `BSMemStorage::Functionec17a0` (GUESS) | `sse-steam-1-7-104` / `0xec17a0` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xec17a0.json` | matched | full | - |
 | `bscore/BSMemStorage_ec1800` | `BSMemStorage::Functionec1800` (GUESS) | `sse-steam-1-7-104` / `0xec1800` / 73 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xec1800.json` | matched | full | - |
 | `bscore/BSCounterStorage_ec1850` | `BSCounterStorage::Functionec1850` (GUESS) | `sse-steam-1-7-104` / `0xec1850` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xec1850.json` | matched | full | - |
@@ -68643,6 +68644,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `std/StdCallableCopyMove3` | `Function12b19a0` (GUESS) | `sse-steam-1-7-104` / `0x12b19a0` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12b19a0.json` | matched | full | - |
 | `std/StdCallableCopyMove3` | `Function12b19c0` (GUESS) | `sse-steam-1-7-104` / `0x12b19c0` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12b19c0.json` | matched | full | - |
 | `std/StdCallableCopyMove3` | `Function12b19e0` (GUESS) | `sse-steam-1-7-104` / `0x12b19e0` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12b19e0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_12b1a00` | `Function12b1a00` (GUESS) | `sse-steam-1-7-104` / `0x12b1a00` / 32 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12b1a00.json` | matched | full | - |
 | `std/StdCallableCopyMove3` | `Function12b1a20` (GUESS) | `sse-steam-1-7-104` / `0x12b1a20` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12b1a20.json` | matched | full | - |
 | `std/StdCallableCopyMove4` | `Function12b1a40` (GUESS) | `sse-steam-1-7-104` / `0x12b1a40` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12b1a40.json` | matched | full | - |
 | `std/StdCallableCopyMove4` | `Function12b1a60` (GUESS) | `sse-steam-1-7-104` / `0x12b1a60` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12b1a60.json` | matched | full | - |
