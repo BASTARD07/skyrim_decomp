@@ -5,7 +5,7 @@
 // 0x270520 TESGrass::Load
 // CI hash: 0x270520 ?Load@TESGrass@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: none
-// chunk, grass, context, buffer, editorID: GUESS(low)
+// chunk, grass: GUESS(low)
 #include "TESGrass_270520.h"
 
 // Clears the grass data, then reads the subrecords of a grass record.

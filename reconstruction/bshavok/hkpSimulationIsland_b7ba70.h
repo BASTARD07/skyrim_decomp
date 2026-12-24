@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpSimulationIsland, hkpConstraintOwner, hkpConstraintInfo, hkMultiThreadCheck, hkpAgentNnTrack, hkpAgentNnTrackType, hkInplaceArray, storage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their virtual functions, parameters and members
-// kInvalidIndex, kNoMark, kEmptySector, Clear, a_type, a_world: GUESS(low); values from the listing
+// kInvalidIndex, kNoMark, kSectorSize, Clear, a_type, a_world: GUESS(low); values from the listing
 // EmptyArray, hkArray, hkReferencedObject: from hkbAnimationBindingWithTriggers_af9940.h, labelled there
 #pragma once
 

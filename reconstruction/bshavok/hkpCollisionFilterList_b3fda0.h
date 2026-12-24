@@ -1,8 +1,8 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; sibling sources; CrashLogger PDB names; the pinned image listing)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpCdBody, hkpBroadPhaseHandle, hkpTypedBroadPhaseHandle, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of hkpCollisionFilter are not named; with their virtual functions, parameters and members
-// The order of the two IsCollisionEnabled overloads of hkpShapeCollectionFilter: OBSERVED; the listings show the one with two keys in slot 00
+// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpCdBody, hkpBroadPhaseHandle, hkpTypedBroadPhaseHandle, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their virtual functions, parameters and members, except: the members of hkpCollisionFilter are not named, its own function Init is not declared, and the functions declared bool there return hkBool here
+// The order of the two IsCollisionEnabled overloads of hkpShapeCollectionFilter: OBSERVED; the listings show the one with two keys in slot 00; the community declaration numbers them 1 and 2
 // hkpCollisionFilterList: EXE_RTTI
 // filters, GetOwnerCollidable, GetRootCollidable: GUESS(low)
 // hkBool: from hkBool.h, labelled there
@@ -42,6 +42,7 @@ public:
     // The handle is a member of its collidable, ownerOffset bytes behind the start.
     const hkpCollidable* GetOwnerCollidable() const
     {
+        // RULE-EXCEPTION: R4, the handle stores the distance to its owner, so the address is computed from it.
         return reinterpret_cast<const hkpCollidable*>(reinterpret_cast<const char*>(this) + ownerOffset);
     }
 

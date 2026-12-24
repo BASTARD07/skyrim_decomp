@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GLock, GLock::Locker, GListNode, GList, GSysAllocBase, GSysAllocPaged, GMemoryHeap, GMemoryHeapPT, GHeapAllocEngine, GHeapDebugStorage, GAllocDebugInfo, GStatBag, GHeapMemVisitor, GHeapSegVisitor, GMemory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap, GMemoryHeapPT, GSysAllocPaged: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their nested types, virtual functions, parameters and members
+// AllocAligned (slot 0A), AllocAutoHeapAligned (slot 0E), a_info of slots 09, 0A, 0D and 0E: GUESS(low); the community declaration has the two as second overloads of Alloc and AllocAutoHeap and no a_info; slot 0D has it in the merged unit Array118f6a0_118f6a0.h and the other three follow that one
 // AddRef, GetRootStats, DestroyItself: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: GLock::Lock, GLock::Unlock and the two GLock::Locker functions are those of CommonLibSSE-NG src/RE/G/GAtomic.cpp:8,14,29,34 (MIT)
 // HeapRoot: CRASHLOGGER_PDB(59818@2026.10.24); HeapGranulator, HeapStarter, granulator, starter, g_heapRoot333fdf0: as in the merged unit HeapRoot_117be40.h, which keeps them opaque

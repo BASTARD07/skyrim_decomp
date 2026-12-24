@@ -8,7 +8,7 @@
 // grabbed: GUESS(low)
 #include "GrabActorEffect_5c6ea0.h"
 
-// Changes the caster's value, and marks or unmarks the grabbed actor by its own actor value.
+// Changes the given actor's value, and marks or unmarks the grabbed actor by its own actor value.
 void GrabActorEffect::ModifyActorValue(Actor* a_actor, float a_value, ActorValue)
 {
     if (!a_actor) {

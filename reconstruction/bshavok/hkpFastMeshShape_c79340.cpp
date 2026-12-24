@@ -12,7 +12,7 @@
 // welding information. Every other triangle of a strip has its last two corners exchanged.
 const hkpShape* hkpFastMeshShape::GetChildShape(hkpShapeKey a_key, hkpShapeBuffer& a_buffer) const
 {
-    const MeshShapeSubpart& part = subparts._data[0];
+    const hkpMeshShapeSubpart& part = parts._data[0];
     const std::int32_t key = static_cast<std::int32_t>(a_key);
     const std::uint16_t* const indices = reinterpret_cast<const std::uint16_t*>(part.indexBase + part.indexStriding * a_key);
     const std::int32_t flip = part.flipAlternateTriangles & key;
@@ -22,8 +22,8 @@ const hkpShape* hkpFastMeshShape::GetChildShape(hkpShapeKey a_key, hkpShapeBuffe
     const std::uint16_t welding = weldingInfo._size == 0 ? 0 : weldingInfo._data[part.triangleOffset + key];
     hkpTriangleShape* const triangle = new (&a_buffer) hkpTriangleShape(radius, welding, weldingType);
     // Each corner is scaled along its three axes at once.
-    triangle->vertexA.quad = _mm_mul_ps(_mm_load_ps(cornerA->quad.m128_f32), scaling.quad);
-    triangle->vertexB.quad = _mm_mul_ps(_mm_load_ps(cornerB->quad.m128_f32), scaling.quad);  // scaled as the first
-    triangle->vertexC.quad = _mm_mul_ps(_mm_load_ps(cornerC->quad.m128_f32), scaling.quad);  // scaled as the first
+    triangle->vertexA.quad = _mm_mul_ps(_mm_load_ps(cornerA->quad.m128_f32), vertexScale.quad);
+    triangle->vertexB.quad = _mm_mul_ps(_mm_load_ps(cornerB->quad.m128_f32), vertexScale.quad);  // scaled as the first
+    triangle->vertexC.quad = _mm_mul_ps(_mm_load_ps(cornerC->quad.m128_f32), vertexScale.quad);  // scaled as the first
     return triangle;
 }

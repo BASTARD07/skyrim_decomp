@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkRotation, hkTransform, hkAabb, HK_INVALID_SHAPE_KEY, hkpShape, hkpShapeType, hkpShapeContainer, hkpShapeCollection, hkpShapeKey, hkpShapeBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hkpShapeType is partial; with their virtual functions, parameters and members
 // hkpMeshShape: EXE_RTTI
-// MeshShapeSubpart, its members, the members of hkpMeshShape: GUESS(low); offsets from the listings
+// hkpMeshShapeSubpart, vertexBase, vertexStriding, indexBase, indexStriding, flipAlternateTriangles, triangleOffset: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the subpart class in src/havok/physics/collide/shape/deprecated/fastmesh/hkpfastmeshshape.cpp, without its member prefix; offsets from the listings
+// vertexScale, parts, unk members: GUESS(low); offsets from the listings; weldingInfo, weldingType and radius of hkpMeshShape are named after the triangle members they are copied to
 // hkVector4, hkArray: from hkVector4_b06940.h, hkReferencedObject: from hkReferencedObject_aa26b0.h, labelled there
 // hkpFastMeshShape, hkpTriangleShape: EXE_RTTI
 // hkpSphereRepShape, hkpConvexShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; with their virtual functions, parameters and members
@@ -133,28 +134,24 @@ public:
 static_assert(sizeof(hkpShapeCollection) == 0x30, "hkpShapeCollection size");
 
 // One vertex buffer with its triangles and materials.
-struct MeshShapeSubpart
+struct hkpMeshShapeSubpart
 {
     const char* vertexBase;               // 00
     std::int32_t vertexStriding;          // 08
-    std::int32_t numVertices;             // 0C
+    std::uint32_t unk0C;                  // 0C
     const char* indexBase;                // 10
-    std::uint8_t indexStridingType;       // 18
-    std::uint8_t materialIndexType;       // 19
-    std::uint16_t pad1A;                  // 1A
+    std::uint32_t unk18;                  // 18
     std::int32_t indexStriding;           // 1C
     std::int32_t flipAlternateTriangles;  // 20
-    std::int32_t numTriangles;            // 24
-    const char* materialIndexBase;        // 28
-    std::int32_t materialIndexStriding;   // 30
-    std::uint32_t pad34;                  // 34
-    const char* materialBase;             // 38
-    std::int32_t materialStriding;        // 40
-    std::int32_t numMaterials;            // 44
+    std::uint32_t unk24;                  // 24
+    std::uint64_t unk28;                  // 28
+    std::uint64_t unk30;                  // 30
+    std::uint64_t unk38;                  // 38
+    std::uint64_t unk40;                  // 40
     std::int32_t triangleOffset;          // 48
-    std::uint32_t pad4C;                  // 4C
+    std::uint32_t unk4C;                  // 4C
 };
-static_assert(sizeof(MeshShapeSubpart) == 0x50, "MeshShapeSubpart size");
+static_assert(sizeof(hkpMeshShapeSubpart) == 0x50, "hkpMeshShapeSubpart size");
 
 class hkpMeshShape : public hkpShapeCollection
 {
@@ -162,16 +159,15 @@ public:
     std::uint32_t GetCollisionFilterInfo(hkpShapeKey a_key) const override;                    // 04
     const hkpShape* GetChildShape(hkpShapeKey a_key, hkpShapeBuffer& a_buffer) const override;  // 05
 
-    hkVector4 scaling;                    // 30
-    std::int32_t numBitsForSubpartIndex;  // 40
-    std::uint32_t pad44;                  // 44
-    hkArray<MeshShapeSubpart> subparts;   // 48
-    hkArray<std::uint16_t> weldingInfo;   // 58
-    std::uint8_t weldingType;             // 68
-    std::uint8_t pad69[3];                // 69
-    float radius;                         // 6C
+    hkVector4 vertexScale;               // 30
+    std::uint64_t unk40;                 // 40
+    hkArray<hkpMeshShapeSubpart> parts;  // 48
+    hkArray<std::uint16_t> weldingInfo;  // 58
+    std::uint8_t weldingType;            // 68
+    std::uint8_t unk69[3];               // 69
+    float radius;                        // 6C
 };
-static_assert(offsetof(hkpMeshShape, subparts) == 0x48, "hkpMeshShape::subparts offset");
+static_assert(offsetof(hkpMeshShape, parts) == 0x48, "hkpMeshShape::parts offset");
 static_assert(offsetof(hkpMeshShape, radius) == 0x6C, "hkpMeshShape::radius offset");
 
 class hkpSphereRepShape : public hkpShape

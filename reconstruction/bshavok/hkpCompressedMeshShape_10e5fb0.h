@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCompressedMeshShape, BigTriangle, Chunk, SetWeldingInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with the parameters of the function and the members of the three types
 // indexMask at 38 and wIndexMask at 3C: OBSERVED; the community declaration gives these offsets but lists the two the other way round
-// kNoReference, a_chunkIndex: GUESS(low)
+// kNoReference: GUESS(low)
 #pragma once
 
 #include "hkpFastMeshShape_c79340.h"

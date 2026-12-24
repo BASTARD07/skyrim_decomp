@@ -10,7 +10,7 @@
 
 namespace
 {
-// The range the two times and frequencies are kept in.
+// The limits of the decay time and of the reference frequency.
 constexpr std::uint16_t kMinDecayTime = 100;
 constexpr std::uint16_t kMinHFReference = 20;
 constexpr std::uint16_t kMaxValue = 20000;

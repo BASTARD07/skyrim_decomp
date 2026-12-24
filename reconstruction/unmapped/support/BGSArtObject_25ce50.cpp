@@ -5,7 +5,7 @@
 // 0x25ce50 BGSArtObject::Load
 // CI hash: 0x25ce50 ?Load@BGSArtObject@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: none
-// chunk, context, buffer, editorID: GUESS(low)
+// chunk: GUESS(low)
 #include "BGSArtObject_25ce50.h"
 
 // Reads the subrecords of an art object: scripts, editor name, bounds, model and art type.
