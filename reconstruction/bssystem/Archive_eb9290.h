@@ -1,5 +1,5 @@
 // Source exposure: mixed (through Archive_eb4ba0.h: community headers, symbol tables and sibling source; the pinned image listing).
-// Code origin: the body repeats the inline Archive::IsFileEntryValid of the merged bssystem/Archive_eb4ba0.h; the image also holds it as a function of its own.
+// Code origin: the body repeats the inline Archive::IsFileEntryValid of the merged bssystem/Archive_eb4ba0.h, which that header says was written from observed behaviour; the image also holds it as a function of its own.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IsFileEntryValideb9290, a_archive, a_file, a_ignore, compressed, kCompressedBit, kArchiveCompressedBit, kOffsetMask: GUESS(low); a free function that takes the archive first, because the merged class defines the member inline
 // Archive, BSFileEntry, TestBit: from bssystem/Archive_eb4ba0.h, labelled there

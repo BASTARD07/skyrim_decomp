@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The list of format runs of a paragraph; only the start is known.
+// The list of format runs of a paragraph; that nothing follows these two members is a guess.
 struct FormatRunse3aee0
 {
     void*         runs;   // 00
@@ -80,7 +80,7 @@ public:
         std::uint64_t  capacity10;  // 10
     };
 
-    // Removes the given number of characters from the end, or all of them when there are fewer.
+    // Hands the last a_length positions of the text to the callee, or all of them when there are fewer; presumably to remove them.
     void Functione46780(std::uint64_t a_length);  // compared: 0xe46780
 
     // Callee at 0xe444c0, declared only; presumably removes the characters and formats between two positions.

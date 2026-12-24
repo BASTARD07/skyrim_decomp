@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Recorde63ac0_e63ac0.h"
 
-// Starts with everything zero but the three fields that hold -1.
+// Sets three fields to -1 and the others to zero, except unk14, which it leaves as it is.
 Recorde63ac0::Recorde63ac0() :
     unk18(0),
     unk20(0),

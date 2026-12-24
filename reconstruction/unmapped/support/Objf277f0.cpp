@@ -4,7 +4,7 @@
 // 0xf277f0 Objf277f0::Functionf277f0
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Recipe reason: the ordered store of the smaller and the larger number becomes a minimum and a maximum only under the fast floating-point recipe.
+// Recipe reason: the comparison takes no care of numbers that cannot be ordered (NaN), which only the fast floating-point recipe allows for this source.
 #include "Objf277f0.h"
 
 // Hands back the smaller and the larger of two numbers.

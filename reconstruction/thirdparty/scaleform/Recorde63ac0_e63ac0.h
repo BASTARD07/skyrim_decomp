@@ -33,7 +33,7 @@ static_assert(sizeof(Headere63ac0) == 0x10, "Headere63ac0 size");
 // One 0x40-byte element of an array, by the caller that this function has.
 struct Recorde63ac0
 {
-    // Starts with everything zero but the three fields that hold -1.
+    // Sets three fields to -1 and the others to zero, except unk14, which it leaves as it is.
     Recorde63ac0();  // compared: 0xe63ac0
 
     Headere63ac0  header;   // 00

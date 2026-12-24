@@ -36,7 +36,7 @@ class hkpMoppAssembler : public hkReferencedObject
 class hkpMoppDefaultAssembler : public hkpMoppAssembler
 {
 public:
-    // Writes one property value with the shortest code that holds it.
+    // Writes one property value, presumably with the shortest code that holds it.
     void Function112e540(std::int32_t a_index, std::int32_t a_value);  // compared: 0x112e540
     // Writes the first property value of a node when it is due.
     void Function112df50(const DataA112d510* a_node, const MoppState112df50& a_outer, const MoppState112df50& a_current);  // compared: 0x112df50

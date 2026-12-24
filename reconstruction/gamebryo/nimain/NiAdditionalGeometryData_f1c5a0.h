@@ -21,7 +21,8 @@ constexpr std::uint8_t kKindMask = 0x6;
 constexpr std::uint8_t kKindMutable = 0x2;
 constexpr std::uint8_t kKindStatic = 0x3;
 
-// Turns a flag into the kind a stream record stores; every flag but kMutable counts as static.
+// Turns a flag into the kind a stream record stores; every flag but kMutable counts as static. The static case repeats the default:
+// with one of the two left out, the function compiles to other code.
 inline std::uint8_t KindFromFlag(std::uint32_t a_flag)
 {
     switch (a_flag) {
@@ -34,7 +35,8 @@ inline std::uint8_t KindFromFlag(std::uint32_t a_flag)
     }
 }
 
-// Turns a stored kind back into its flag; every kind but kKindMutable counts as static.
+// Turns a stored kind back into its flag; every kind but kKindMutable counts as static. The static case repeats the default for the same
+// reason as above. It mirrors KindFromFlag, but its caller masks the kind first, so that it never gets kKindStatic.
 inline std::uint32_t FlagFromKind(std::uint8_t a_kind)
 {
     switch (a_kind) {

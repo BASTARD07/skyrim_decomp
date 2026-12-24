@@ -10,7 +10,7 @@
 // Returns zero for every index: the value that a kind of array without half floats gives, a guess.
 hkHalf hkDataArrayImpl_c5f710::Slot0F(std::int32_t)
 {
-    hkHalf zero;
+    hkHalf zero;  // hkHalf takes a float only by assignment
     zero = 0.0f;
     return zero;
 }

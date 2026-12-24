@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; code and names from sibling sources; PDB facts).
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; through the included headers, code and names from sibling sources and PDB facts).
 // Code origin: original reconstruction from the pinned image listing; the handle members follow the merged NiBSplineTransformInterpolator_f7b320 unit.
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

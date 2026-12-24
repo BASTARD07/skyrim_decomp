@@ -27,7 +27,7 @@ RunIteratore3b000::RunIteratore3b000(FormatRunse3aee0* a_runs, Paragraph::TextBu
 {
 }
 
-// Removes the given number of characters from the end, or all of them when there are fewer.
+// Hands the last a_length positions of the text to the callee, or all of them when there are fewer; presumably to remove them.
 void Paragraph::Functione46780(std::uint64_t a_length)
 {
     std::uint64_t removed = a_length < text.size08 ? a_length : text.size08;

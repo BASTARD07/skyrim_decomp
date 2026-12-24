@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the member offsets agree with the community declarations.
+// Code origin: the compared body is an original reconstruction from the pinned image listing; NiPointer::operator-> follows CommonLibSSE-NG; the member offsets agree with the community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPointer, BSMultiBoundNode, BSMultiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members the function reads
 // _ptr, multiBound, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundNode::Functionff2f30, unk000, unk00, a_arg1, a_cullState, a_shape: GUESS(low); that the function belongs to this class is a guess from the two offsets and from its neighbours
 // BSMultiBoundAABB, BSMultiBoundAABB::TestOcclusionShape, AabbCullingProcess, AabbOcclusionShape: from unmapped/support/BSMultiBoundAABB_fe5010.h, labelled there
+// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPointer::operator-> (include/RE/N/NiSmartPointer.h:166, MIT)
 #pragma once
 
 #include <cstddef>

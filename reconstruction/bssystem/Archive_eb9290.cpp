@@ -1,5 +1,5 @@
 // Source exposure: mixed (through Archive_eb4ba0.h: community headers, symbol tables and sibling source; the pinned image listing).
-// Code origin: the body repeats the inline Archive::IsFileEntryValid of the merged bssystem/Archive_eb4ba0.h; the image also holds it as a function of its own.
+// Code origin: the body repeats the inline Archive::IsFileEntryValid of the merged bssystem/Archive_eb4ba0.h, which that header says was written from observed behaviour; the image also holds it as a function of its own.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xeb9290 IsFileEntryValideb9290

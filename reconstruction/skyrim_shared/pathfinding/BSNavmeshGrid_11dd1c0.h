@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the members follow the community declarations.
+// Code origin: original reconstruction from the pinned image listing; the members and the NiPoint3 constructor follow CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSNavmeshGrid, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // gridSize, columnSectionLen, rowSectionLen, gridBoundsMin, gridBoundsMax, gridData, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshGrid::BSNavmeshGrid: GUESS(low); the constructor, seen from the values it stores
 // BSNavmeshGridCell: GUESS(low); named after the merged BSNavmesh.h
+// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPoint3::NiPoint3 (include/RE/N/NiPoint3.h:13, MIT)
 #pragma once
 
 #include <cstddef>

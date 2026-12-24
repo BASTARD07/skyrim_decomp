@@ -7,7 +7,8 @@
 // Adapted bodies: none.
 #include "hkaMirroredSkeleton_bfc690.h"
 
-// Copies four floats into the element after the given index.
+// Copies four floats into the element after the given index. The merged getter beside it (0xbfc670 in leaves/IndexedAccess.cpp) skips
+// the first element in the same way; what that element holds is not known.
 void hkaMirroredSkeleton::Functionbfc690(std::int32_t a_index, const hkVector4& a_value)
 {
     unk30[a_index + 1] = a_value;

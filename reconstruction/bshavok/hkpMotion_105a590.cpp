@@ -11,8 +11,13 @@
 bool IsMovingMotion105a590(const hkpMotion::MotionType& type)
 {
     bool moving = false;
-    if (type == kDynamic || type == kSphereInertia || type == kBoxInertia || type == kThinBoxInertia) {
+    switch (type) {
+    case kDynamic:
+    case kSphereInertia:
+    case kBoxInertia:
+    case kThinBoxInertia:
         moving = true;
+        break;
     }
     return moving;
 }
