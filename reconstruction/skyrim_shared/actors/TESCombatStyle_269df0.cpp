@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names).
+// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; the sibling momusdigital/f4_decomp, named by the origin check only and not opened).
 // Code origin: original implementation based on the pinned game build.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_9_o2.cpp:730 resembles TESForm::IsInitialized (found by the origin check after drafting; nothing was adapted from it; CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
