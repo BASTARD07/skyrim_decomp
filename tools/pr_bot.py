@@ -88,6 +88,7 @@ import findings_check  # noqa: E402
 import record_store  # noqa: E402
 import symbol_map  # noqa: E402
 import target_hash_store  # noqa: E402
+import tool_closure  # noqa: E402
 import drafter_claim  # noqa: E402
 import pr_bot_usage  # noqa: E402
 import duplicate_rva  # noqa: E402
@@ -147,7 +148,10 @@ SESSION_POLL = 2  # seconds between looks for a session reviewer's answer
 # What the chart jobs push to main, mostly right after a landing. No record or check of a landing reads these.
 CHART_FILES = ('LEADERBOARD.md', 'data/contributors.json', 'docs/leaderboard.svg', 'docs/progress-trend.svg',
                'docs/summary.svg', 'docs/milestones/')
-CHART_RACES = 5  # times one finished landing is moved onto a main that only got new charts
+# Docs that writing a landing's records reads or rewrites; every other file under docs/ and tests/ is only read by people
+# and by CI.
+RECORD_DOCS = ('docs/progress', 'docs/cookbook', 'docs/matching-cookbook.md', 'docs/verification.md')
+CHART_RACES = 5  # times one finished landing is moved onto a main whose new files leave its records as they are
 # Session-only read-only permissions for headless `agy`: allow workspace + `.local/` reads, deny writes/shell/net/MCP.
 AGY_SETTINGS = json.dumps({
     'toolPermission': 'request-review',
@@ -9504,12 +9508,12 @@ class Bot:
                 self.step(number, head, 'land-push')
                 if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
                     return True
-                # Lost the race to another push. The finished commit only moves onto a main that got nothing but new
-                # charts; anything else can change what the records say, so they are built again on the new main.
+                # Lost the race to another push. The finished commit only moves onto a main whose new files the records
+                # do not depend on (`keeps_records`); after anything else they are built again on the new main.
                 git('fetch', '--quiet', 'origin', 'main')
                 newer = git('rev-parse', 'origin/main').stdout.decode().strip()
                 moved = git('diff', '--name-only', '--no-renames', '-z', main, newer).stdout.decode(errors='replace')
-                if newer == main or not all(name.startswith(CHART_FILES) for name in moved.split('\0') if name):
+                if newer == main or not keeps_records([name for name in moved.split('\0') if name], tree):
                     break
                 git('checkout', '--quiet', '--force', '-B', 'land', newer)
                 if git('cherry-pick', squash, check=False).returncode:
@@ -9582,6 +9586,27 @@ def record_failure(done):
     """Keep a sanitized error from record.py, including failures before it prints its JSON result."""
     detail = stderr_tail(done.stderr or b'', 300) or stderr_tail(done.stdout or b'', 300) or 'no output'
     return f'exit {done.returncode}: {detail}'
+
+
+def keeps_records(names, tree):
+    """True when none of the files `names` that main changed can alter the records of a finished landing.
+
+    `tree` is a checkout of the main they were written on. Anything not known to be harmless counts as a change:
+    sources, data, reports, build settings and every tool the record step or its symbol binder can load.
+    The binder's imports reach contrib.py, which holds every contributor command: that file counts, what it loads
+    for those commands does not.
+    """
+    rest = [name for name in names if not name.startswith((*CHART_FILES, 'tests/'))
+            and not (name.startswith('docs/') and not name.startswith(RECORD_DOCS))]
+    if not rest:
+        return True
+    if not all(name.startswith('tools/') and name.endswith('.py') for name in rest):
+        return False
+    tools = Path(tree) / 'tools'
+    cuts = tool_closure.CUT_EDGES | {(path.stem, 'contrib') for path in tool_closure.python_files(tools)}
+    used = (tool_closure.closure(tools, ('record', 'cookbook_rank')) | {'contrib.py'}
+            | tool_closure.closure(tools, ('bind',), cuts))
+    return {'record.py', 'verifier/bind.py'} <= used and used.isdisjoint(name.removeprefix('tools/') for name in rest)
 
 
 def refused_by_record(stdout):
