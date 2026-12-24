@@ -82,6 +82,7 @@ import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import claims as batch_claims  # noqa: E402
 import bot_sources  # noqa: E402
+import bot_stall  # noqa: E402
 import bot_status  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
@@ -10724,10 +10725,14 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     )
     pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool = executors
     forced_restart = False
+    dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None))
+    sleep = dog.resting('the poll loop', sleep)  # every wait of the loop goes through here
+    dog.start()
     try:
         turn = 0
         while rounds is None or turn < rounds:
             turn += 1
+            dog.beat('the poll loop')
             for number in [n for n, f in inflight.items() if f.done()]:
                 del inflight[number]
                 fast_lanes.pop(number, None)
@@ -10770,7 +10775,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 watched = time.time()
                 watch_job = watch_pool.submit(watch_main, watcher)
             if board is not None and (board_job is None or board_job.done()) and board.due():
+                dog.beat('the status update')
                 board_job = board_pool.submit(board.tick, draining or timer_draining)
+                board_job.add_done_callback(lambda _: dog.done('the status update'))
             if draining:
                 sleep(min(interval, DRAIN_TICK, max(0.0, drain_timeout - drained)))
                 continue
@@ -10980,12 +10987,15 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         print(f'{stamp()} poll: PR #{number}: no issue filed about the fault: {error_signature(exc)}',
                               file=sys.stderr, flush=True)
             sleep(interval)
+        dog.done('the poll loop')
         if not forced_restart:
             for future in list(inflight.values()):
                 future.result()
     finally:
+        dog.done('the poll loop')  # finishing the running work is not a loop that hangs
         for ex in executors:
             ex.shutdown(wait=not forced_restart, cancel_futures=forced_restart)
+        dog.stop()
         if board is not None:
             board.keep_work()
     if forced_restart and force_exit is not None:
@@ -11378,7 +11388,9 @@ def main(argv=None):
         if issue and not a.dry_run:
             try:
                 running = bot.code_sha if bot_status.SHA.fullmatch(bot.code_sha or '') else None
-                board = bot_status.Board(bot_status.gh_api(bot.run), issue, bot.login, bot.work, running, watcher,
+                # claim_control: a board write is no PR write, so a claim the loop holds must not gate it.
+                post = functools.partial(bot.run, claim_control=True)
+                board = bot_status.Board(bot_status.gh_api(post), issue, bot.login, bot.work, running, watcher,
                                          board_mode(a.restart_on, a.restart_after, held, watcher),
                                          name=os.environ.get('SR_BOT_NAME', '').strip() or None,
                                          summary=lambda: work_summary(bot))
