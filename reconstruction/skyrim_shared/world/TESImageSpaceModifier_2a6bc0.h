@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; FO4 PDB names; names from the linker map of the 2013 Skyrim build; sibling sources; bscore/AutoMemContext.h, labelled there).
 // Code origin: NiPointer::~NiPointer adapted from the sibling files cited below (CC0-1.0); everything else reconstructed from the pinned image listing.
-// Adapted bodies: NiPointer::~NiPointer, from the sibling files cited below (CC0-1.0)
+// Adapted bodies: NiPointer::~NiPointer, from the fnv_decomp and f3_decomp files cited below (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp:753 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp:753 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// The origin check also reports NiRefObject::DecRefCount as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp:753, NiPointer::~NiPointer as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // _ptr, data, x, y, _data, _size, _capacity, TESImageSpaceModifier, ImageSpaceModifierData, TESImageSpaceModifier::formEditorID, BSStringT, BSString, NiRefObject, NiRefObject::DeleteThis, NiPointer, NiFloatInterpolator, NiColorInterpolator, NiPoint2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DecRefCount, ppInterpolator: SYMBOLS(fo4-pdb)

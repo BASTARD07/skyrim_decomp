@@ -1,7 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// bhkCharRigidBodyController, bhkCharacterController, hkpCharacterRigidBodyListener, bhkCharacterRigidBody, bhkSerializable, bhkRefObject, bhkCharacterPointCollector, charRigidBody, serializable, rigidBody, ignoredCollisionStartCollector: CRASHLOGGER_PDB(59818@2026.10.24)
+// bhkCharRigidBodyController, bhkCharacterController, hkpCharacterRigidBodyListener, bhkCharacterRigidBody, bhkSerializable, bhkRefObject, bhkCharacterPointCollector, charRigidBody, serializable: CRASHLOGGER_PDB(59818@2026.10.24)
+// rigidBody, ignoredCollisionStartCollector: GUESS(low)
 // RefPtr1099a40, Init109a720, g_characterRigidBodyCount1099a40, ptr, unk00, unk08, unk0C, unk368: GUESS(low)
 // a_arg: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -61,9 +62,9 @@ public:
 static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
 
 // The wrapper of a character's rigid body; each one made is counted.
-// NOTE: the CrashLogger PDB layout puts rigidBody and the collector inside this class. They are declared
-// on the controller here: they belong to the initialisation of the controller, after this class has set itself up.
-// That placement is our own guess; the two member names are the PDB's.
+// NOTE: the CrashLogger PDB layout puts members named rigidBody and ignoredCollisionStartCollector inside this class. They are
+// declared on the controller here, because they belong to its initialisation after this class has set itself up.
+// That placement is our own guess, so the two are labelled as guesses; only their spelling follows the PDB.
 class bhkCharacterRigidBody : public bhkSerializable
 {
 public:

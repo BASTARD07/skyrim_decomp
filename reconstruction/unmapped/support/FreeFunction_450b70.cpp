@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; FO4 PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x450b70 Function450b70
 // CI hash: 0x450b70 ?Function450b70@@YAXPEAUScatterTable450b70@@@Z
 // Adapted bodies: none

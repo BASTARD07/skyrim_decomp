@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; FO4 PDB names; the pinned image listing; the source of 0x450b70 on main).
 // Code origin: copied from 0x450b70 (unmapped/support/FreeFunction_450b70), which was written from the pinned image listing; names replaced by placeholders, except those that come from the sources labelled in the header; the size of the built-in array differs: 8 entries here, 256 there.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0xcd6610 Functioncd6610
 // CI hash: 0xcd6610 ?Functioncd6610@@YAXPEAUScatterTablecd6610@@@Z
 // Adapted bodies: the compared body and ScatterTablecd6610::GetNewEntry, from 0x450b70 (unmapped/support/FreeFunction_450b70)

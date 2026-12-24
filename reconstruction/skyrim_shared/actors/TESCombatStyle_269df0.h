@@ -1,6 +1,7 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; skyrim_shared/forms/TESForm.h, labelled there; the sibling momusdigital/f4_decomp, named because a body resembles one of its own; not opened).
+// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names; skyrim_shared/forms/TESForm.h, labelled there; the sibling momusdigital/f4_decomp, named because the origin check reports a body as similar to one of its own; not opened).
 // Code origin: original implementation based on the pinned game build; class, member and type names as labelled below.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_7_f2.cpp:55 resembles BGSDefaultObjectManager::IsInitialized (not opened while drafting; nothing was adapted from it; CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_7_f2.cpp:55 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Adapted bodies: none known. The origin check reports BGSDefaultObjectManager::IsInitialized as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_7_f2.cpp:55 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESCombatStyle, TESCombatStyle::InitializeData_1402152F0: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
