@@ -53,13 +53,13 @@ public:
         }
     }
 
-    // Moves the items held in place to the vector.
+    // Moves the items held in place to the vector; items whose move may fail are copied if they can be, as when the vector itself grows.
     void moveToHeap(std::size_t capacity)
     {
         heap.reserve(capacity);
         for (std::size_t i = 0; i < count; ++i)
         {
-            heap.push_back(std::move(local()[i]));
+            heap.push_back(std::move_if_noexcept(local()[i]));
         }
         destroyLocal();
     }

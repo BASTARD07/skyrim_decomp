@@ -37,8 +37,4 @@ void std::vector<TextSpan13e78f0, GrowthAllocator<TextSpan13e78f0>>::_Reallocate
 
 template <>
 template <>
-TextSpan13e78f0* std::vector<TextSpan13e78f0, GrowthAllocator<TextSpan13e78f0>>::_Emplace_reallocate<TextSpan13e78f0>(TextSpan13e78f0* const, TextSpan13e78f0&&);  // callee at 0x13e61c0
-
-template <>
-template <>
 TextSpan13e78f0* std::vector<TextSpan13e78f0, GrowthAllocator<TextSpan13e78f0>>::_Emplace_reallocate<const TextSpan13e78f0&>(TextSpan13e78f0* const, const TextSpan13e78f0&);  // callee at 0x13e61c0

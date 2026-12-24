@@ -17,7 +17,9 @@
 // An item of a growing vector. Its contents are not known.
 struct Element1477010
 {
+    // The range copy at 0x1264070 makes copies of items and assigns to them.
     Element1477010(const Element1477010& a_other);  // callee at 0x126d8d0
+    Element1477010& operator=(const Element1477010& a_other);  // declared only
     // noexcept: guess; the functions that move items keep no cleanup for the case that it fails
     Element1477010(Element1477010&& a_other) noexcept;  // callee at 0x13fb6b0
     ~Element1477010();  // declared only

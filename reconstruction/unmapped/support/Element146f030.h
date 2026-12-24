@@ -15,7 +15,9 @@
 // An item of a growing vector. Its contents are not known.
 struct Element146f030
 {
-    Element146f030(const Element146f030& a_other);
+    // The range copy at 0x146f030 makes copies of items and assigns to them.
+    Element146f030(const Element146f030& a_other);             // declared only
+    Element146f030& operator=(const Element146f030& a_other);  // declared only
 
     std::uint8_t unk00[0x68];  // 00
 };
