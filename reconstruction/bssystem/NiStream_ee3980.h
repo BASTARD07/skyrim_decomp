@@ -27,8 +27,9 @@
 // NiThreadProcedure, NiStream::BackgroundLoadProcedure: EXE_RTTI
 // NiProcessorAffinity, NiProcessorAffinity::first, NiProcessorAffinity::second, _threadId, _affinity, _unk14, g_shortThreadName1a47078: GUESS(low)
 // NiStreamBackgroundTask::Create, ::SetPriority, ::Resume, ::ApplyAffinity, ::SetAffinity, ::SetName: GUESS(low); callees at 0xeafeb0, 0xeaffa0, 0xeaffc0 and 0xeaeea0, the last two are inline
-// NiBinaryStream::GetLine, NiObject::IsKindOf: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names only, GetLine is the callee at 0xeae1b0
-// NiStream::BackgroundLoadBegin: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name only
+// NiBinaryStream::GetLine: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name only, the callee is at 0xeae1b0
+// NiObject::IsKindOf: GUESS(low); the common name of this test in the siblings
+// NiStream::BackgroundLoadBegin: GUESS(low); a comment in a header of the New Vegas sibling lists the name
 // NiTPointerAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Method names written as Function<rva> are address placeholders: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 (adapted: NiRefObject::IncRefCount; CC0-1.0)

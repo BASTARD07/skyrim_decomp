@@ -11,9 +11,9 @@
 // NiMemcpy: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/console/nid3dshaderprogramcreatorasm_console.cpp:27 (same body as NiMemcpy; CC0-1.0)
 // SetTime, SetValue, GetValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); src/RE/N/NiAnimationKey.cpp:22 and src/RE/N/NiFloatKey.cpp:23 have the same bodies
-// a_x, a_y, a_z, a_w: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); include/NiAnimationKey.h
-// GetInTan, GetOutTan, SetInTan, SetOutTan, LoadBinary, tangent, value, destination, source, size: GUESS(low)
+// GetInTan, GetOutTan, SetInTan, SetOutTan, LoadBinary, tangent, value, a_w, destination, source, size: GUESS(low)
 // operator new[]: GUESS(low); the target inlines the game heap's allocation into every key array function, so a class-level array allocator is in scope; where it is declared is not known
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/console/nid3dshaderprogramcreatorasm_console.cpp:26; NiMemcpy resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c2c070.cpp:87; NiAnimationKey::SetTime resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)

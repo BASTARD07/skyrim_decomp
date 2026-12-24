@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (the pinned image listing; through NiStream_ee3980.h, CommonLibSSE-NG declarations, sibling source, symbol tables and CrashLogger PDB names; names from the sibling).
 // Code origin: original reconstruction from the pinned image listing.
-// NiStream::BackgroundLoadBegin: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name only
+// NiStream::BackgroundLoadBegin: GUESS(low); a comment in a header of the New Vegas sibling lists the name
 // NiStream::BackgroundLoadProcedure, NiThreadProcedure: EXE_RTTI
 // _stream: GUESS(low)
 #pragma once

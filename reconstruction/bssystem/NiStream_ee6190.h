@@ -3,7 +3,8 @@
 // Code origin: adapted from the sibling bodies cited in the .cpp; the background states and the check of the skin partitions are read from the pinned image.
 // NiStream::LoadStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in NiStream_ee3980.h
 // NiSkinPartition, NiSkinPartition::Partition: EXE_RTTI STANDIN
-// m_uiPartitions, m_pkPartitions, ms_RTTI, GetStripIndexCount, unk00, unk14, g_badPartition1a47498, gLinkIds_tls_0x9c0, linkIds, linkCounts, hasStrips: GUESS(low)
+// NiSkinPartition::Partition::GetStripIndexCount: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// m_uiPartitions, m_pkPartitions, ms_RTTI, unk00, unk14, g_badPartition1a47498, gLinkIds_tls_0x9c0, linkIds, linkCounts, hasStrips: GUESS(low)
 #pragma once
 
 #include "NiStream_ee3980.h"
