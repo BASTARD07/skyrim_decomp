@@ -6,8 +6,6 @@
 // Code origin: original creators and heap wrapper; declarations and constructor shapes adapted from existing reconstruction/bsshader material units. Adapted bodies: constructor initialization only.
 // CI hash: 0x1525cf0 ??0BSLightingShaderMaterialParallax@@QEAA@XZ
 // 0x1525cf0 BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax
-// CI hash: 0x15260f0 ?GetTextures@BSLightingShaderMaterialParallax@@UEAAIPEAPEAVNiRefObject@@@Z
-// 0x15260f0 BSLightingShaderMaterialParallax::GetTextures
 /*
 MIT License
 
@@ -34,11 +32,3 @@ SOFTWARE.
 #include "BSLightingShaderMaterialParallax_1525cf0.h"
 
 BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax() {}
-
-
-unsigned int BSLightingShaderMaterialParallax::GetTextures(NiRefObject** textures)
-{
-    unsigned int count = BSLightingShaderMaterialBase::GetTextures(textures);
-    if (heightTexture.texture) textures[count++] = heightTexture.texture;
-    return count;
-}
