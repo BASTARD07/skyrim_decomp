@@ -571,6 +571,48 @@ class LineNumberTests(unittest.TestCase):
         self.assertIsNone(lint.GPL_LABEL.search('// COMMUNITY(\n' * 100000))
         self.assertLess(time.monotonic() - started, 20)
 
+    def test_hostile_patterns_stay_fast(self):
+        started = time.monotonic()
+        for text in ('"' + '\\x41' * 10000, '\\"' * 30000 + '\\x41' * 4, '__forceinline//' * 4000, '__forceinline ' * 4000 + '/' * 9000,
+                     '// ' + '*' * 60000, '// Source exposure: ' + 'fnv ' * 15000, 'a\n' * 30000, 'a a()\n' * 10000):
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / 'reconstruction/a/FreeFunction_1000.h'
+                path.parent.mkdir(parents=True)
+                path.write_text('// SIBLING(a/b@0123456, MIT)\n' + text + '\n', newline='\n')
+                self.assertTrue(lint.lint_file(tmp, 'reconstruction/a/FreeFunction_1000.h', BUILD, compact=True))
+        self.assertLess(time.monotonic() - started, 60)
+
+    def test_a_header_included_in_many_spellings_is_read_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            header = Path(tmp) / 'reconstruction/a/Z.h'
+            header.parent.mkdir(parents=True)
+            header.write_text('class Z {};\n')
+            targets = [('"', f'q{n}/../Z.h') for n in range(50)]
+            with mock.patch.object(lint, 'strip_comments', wraps=lint.strip_comments) as strip:
+                self.assertFalse(lint.declared_by_include(Path(tmp), 'reconstruction/a/B.h', targets, {'B'}))
+                self.assertEqual(strip.call_count, 1)
+            self.assertTrue(lint.declared_by_include(Path(tmp), 'reconstruction/a/B.h', targets, {'Z'}))
+
+    def test_an_oversized_unit_is_refused_unread(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'reconstruction/a/B.h'
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b' ' * (lint.MAX_UNIT_BYTES + 1))
+            self.assertEqual(lint.lint_file(tmp, 'reconstruction/a/B.h', BUILD),
+                             ['reconstruction/a/B.h: larger than 256 KiB; split the unit'])
+
+    def test_byte_string_reads_escapes_like_the_compiler(self):
+        four = r'\x41\x42\x43\x44'
+        for text, position in ((f'"{four}"', 0), (f'a\n "{four}"', 3), (f'"{four}', None), (f'"{four}\n"', None),
+                               (r'"\x41\x42\x43"', None), (rf'"\\{four[1:]}"', None), (rf'"a\"b{four}c"', 0),
+                               (rf'"a" "{four}"', 4), (rf'"{four}\"', None)):
+            self.assertEqual(lint.byte_string(text), position, text)
+
+    def test_octal_and_very_long_numbers_do_not_stop_the_lint(self):
+        for item, value in (('010', 8), ('0', 0), ('0x1F', 31), ('255u', 255), ('09', 9), ('0' * 5000 + '7', 7), ('9' * 5000, 1 << 64),
+                            ('\u0660' * 30, 0)):
+            self.assertEqual(lint.literal_value(item), value, item[:9])
+
     def test_codegen_word_is_found_up_to_the_closing_parenthesis(self):
         for text, count in (('__declspec(noinline, naked) x', 1), ('__declspec(a(b) naked) x', 1), ('__declspec(a) naked', 0),
                             ('__declspec(a __declspec(naked)) x', 2), ('__declspec(a naked', 1), ('__declspec(nakedx)', 0),

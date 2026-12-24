@@ -103,11 +103,13 @@ ALLOWED_PRAGMAS = {'once', 'pack', 'warning'}
 # The area is one or more lower-case folders (tools/unit_paths.py); a folder of the earlier
 # single-level layout is accepted too while units written against it are still landing.
 SOURCE = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)')
+# Refused unread beyond this, which bounds the time any rule below can take; intake allows changed files 64 KiB.
+MAX_UNIT_BYTES = 256 * 1024
 FREE_FUNCTION_PREFIX = 'FreeFunction_'
 FREE_FUNCTION_UNIT = re.compile(rf'{FREE_FUNCTION_PREFIX}[0-9a-f]+')
 FREE_FUNCTION_TOKENS = re.compile(
-    r'^[ \t]*(?:extern[ \t]+"C"[ \t]+)?[A-Za-z_][\w:<>.,\s*&]*?[\s*&]'
-    r'(?P<name>[A-Za-z_]\w*)\s*\([^;{}]*\)[^;{}]*;'
+    r'^[ \t]*(?:extern[ \t]+"C"[ \t]+)?[A-Za-z_][\w:<>.,\s*&]{0,2000}?[\s*&]'
+    r'(?P<name>[A-Za-z_]\w*)\s*\([^;{})]*\)[^;{}]*;'
     r'|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\''
     r'|\bnamespace\s+(?P<namespace>[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*)\s*\{|[{}]', re.M)
 # A second unit of a split class is named `<Class>_<lowest rva>`; the class it declares is the base.
@@ -144,7 +146,6 @@ BANNED = (
     # A numeric literal with a separator; `u8'a'` and other prefixed character literals start
     # with a letter and are not matched.
     (re.compile(r"(?<![A-Za-z0-9_.])\.?\d[0-9A-Za-z_.]*'[0-9A-Za-z]"), "digit separator (')"),
-    (re.compile(r'"(?:[^"\\\n]|\\.)*(?:\\x[0-9A-Fa-f]{1,2}(?:[^"\\\n]|\\.)*){4,}"'), 'string of \\x byte escapes'),
     # A universal character name can spell any character of an identifier or literal in a way the
     # other rules do not read; nothing in a reconstruction needs one.
     (re.compile(r'\\[uU]'), 'universal character name (\\u or \\U escape)'),
@@ -162,7 +163,7 @@ JUSTIFIED = (
     (re.compile(r'\[\[\s*msvc\s*::'), '[[msvc::...]] attribute'),
     (re.compile(rf'(?<![A-Za-z0-9_])(?:{INTRINSICS})(?![A-Za-z0-9_])'), 'codegen intrinsic'),
 )
-JUSTIFICATION = re.compile(r'//\s*(\S+\s+){2,}\S')
+BYTE_ESCAPE = re.compile(r'\\x[0-9A-Fa-f]')
 DECLSPEC = re.compile(r'(?<![A-Za-z0-9_])__declspec\s*\(')
 # Name-origin label grammar (docs/drafter-card.md), enforced in every unit file except the
 # few that predate it and keep free-form labels: editing them would change their digests and
@@ -254,6 +255,30 @@ def line_of(text, pos):
     return bisect.bisect_left(newlines(text), pos) + 1
 
 
+def byte_string(text):
+    """Position of the first string literal with four or more `\\x` escapes on its line, or None.
+
+    Any `"` may be the opening one, as no comment or literal state is kept. Each line is read once, from its end:
+    `found[i]` is the number of escapes from i to the closing quote, None when there is none.
+    """
+    start = 0
+    for line in text.split('\n'):
+        if line.count('\\x') >= 4:
+            found = [None] * (len(line) + 2)
+            for i in range(len(line) - 1, -1, -1):
+                if line[i] == '"':
+                    found[i] = 0
+                elif line[i] != '\\':
+                    found[i] = found[i + 1]
+                elif found[i + 2] is not None:
+                    found[i] = found[i + 2] + bool(BYTE_ESCAPE.match(line, i))
+            for i, char in enumerate(line):
+                if char == '"' and (found[i + 1] or 0) >= 4:
+                    return start + i
+        start += len(line) + 1
+    return None
+
+
 def codegen_declspecs(text):
     """The position of every `__declspec(...)` with a codegen-only word before its balanced closing parenthesis, or
     before the end of the text when it has none. The text is read once, however many there are or how they nest."""
@@ -277,7 +302,12 @@ def codegen_declspecs(text):
 def literal_value(item):
     lit = INT_LITERAL.fullmatch(item)
     if lit:
-        return int(lit.group(1), 0)
+        number = lit.group(1)
+        if not number.isascii():  # digits of another script: no compiler reads them, count them as a byte
+            return 0
+        base = 16 if number[:2] in ('0x', '0X') else 8 if re.fullmatch('0[0-7]*', number) else 10
+        digits = number.lstrip('0xX')
+        return int(digits or '0', base) if len(digits) <= 20 else 1 << 64  # Python refuses very long ones
     ch = CHAR_LITERAL.fullmatch(item)
     if ch:
         body = ch.group(1)
@@ -386,6 +416,9 @@ def construct_problems(name, text):
         hit = pattern.search(masked)
         if hit:
             problems.append(f'{name}:{line_of(text, hit.start())}: {what} is not allowed')
+    pos = byte_string(text)
+    if pos is not None:
+        problems.append(f'{name}:{line_of(text, pos)}: string of \\x byte escapes is not allowed')
     pos = reserved_define(text)
     if pos is not None:
         problems.append(f'{name}:{line_of(text, pos)}: the word define followed by size_t, size_type, std, '
@@ -393,11 +426,18 @@ def construct_problems(name, text):
     for pos in codegen_declspecs(text):
         problems.append(f'{name}:{line_of(text, pos)}: codegen-only __declspec is not allowed')
     lines = text.split('\n')
+
+    @functools.cache
+    def justified(number):
+        """Whether line `number` has a comment of three or more words after `//`, or a line before it that is one."""
+        before = lines[number - 2].strip() if number > 1 else ''
+        return any(len(part.partition('//')[2].split()) >= 3
+                   for part in (lines[number - 1], before if before.startswith('//') else ''))
+
     for pattern, what in JUSTIFIED:
         for hit in pattern.finditer(text):
             number = line_of(text, hit.start())
-            here, before = lines[number - 1], lines[number - 2].strip() if number > 1 else ''
-            if not (JUSTIFICATION.search(here) or (before.startswith('//') and JUSTIFICATION.search(before))):
+            if not justified(number):
                 problems.append(f'{name}:{number}: {what} needs a justification comment (three or more words '
                                 'after //) on the same or the previous line')
     for m in DEFINE.finditer(text):
@@ -462,7 +502,7 @@ EXPOSURE_SYMBOL_WORD = re.compile(r'(?<![a-z0-9])(?:symbols?|maps?|pdbs?)(?![a-z
 # The CrashLogger PDB has its own label (CRASHLOGGER_PDB) and is not a SYMBOLS file, and a sibling
 # build's symbol file is not the sibling's source: neither phrase names the other kind of source.
 EXPOSURE_CRASHLOGGER = re.compile(r"(?<![a-z0-9])crash[ -]?logger(?:'s)?[ -]+(?:symbols?|maps?|pdbs?)(?![a-z0-9])")
-EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|f4|x360)[ -]+)+(?:builds?[ -]+)?(?:linker[ -]+)?'
+EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|f4|x360)[ -]+){1,20}(?:builds?[ -]+)?(?:linker[ -]+)?'
                                   r'(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
 
 
@@ -637,7 +677,10 @@ def comment_runs(text):
     for line in text.split('\n') + ['']:
         stripped = line.strip()
         if stripped.startswith(('//', '/*', '*')):
-            current.append(re.sub(r'^(?://+|/\*+|\*+(?!/))|\*+/$', '', stripped).strip())
+            inner = re.sub(r'^(?://+|/\*+|\*+(?!/))', '', stripped)
+            if inner.endswith('*/'):
+                inner = inner[:-1].rstrip('*')
+            current.append(inner.strip())
         elif current:
             runs.append(current)
             current = []
@@ -1018,6 +1061,8 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     if '/' in area and area not in unit_paths.AREAS:
         return [f'{name}: area {area} is not one of tools/unit_paths.py AREAS']
     blob = (root / name).read_bytes()
+    if len(blob) > MAX_UNIT_BYTES:
+        return [f'{name}: larger than {MAX_UNIT_BYTES // 1024} KiB; split the unit']
     try:
         text = blob.decode('utf-8')
     except UnicodeDecodeError:
@@ -1119,14 +1164,16 @@ def declared_by_include(root, name, targets, classes):
     then names its class by including that header instead of repeating the definition (which R1
     refuses). Comments are stripped first, so a class named only in a comment does not count.
     """
-    for kind, target in targets:
-        if kind != '"':
-            continue
+    read = set()
+    for target in dict.fromkeys(target for kind, target in targets if kind == '"'):
         candidates = [posixpath.normpath(posixpath.join(posixpath.dirname(name), target))]
         candidates += [posixpath.normpath(posixpath.join(base, target)) for base in INCLUDE_ROOTS]
         for found in candidates:
             if found == name or not found.startswith('reconstruction/') or not (root / found).is_file():
                 continue
+            if found in read:  # the same header in another spelling
+                break
+            read.add(found)
             try:
                 code = strip_comments((root / found).read_bytes(), found, keep_provenance=False)
             except (OSError, ValueError):
