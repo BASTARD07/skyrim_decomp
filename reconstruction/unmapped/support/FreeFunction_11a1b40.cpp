@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; libpng 1.2.18 source).
 // Code origin: adapted from pngget.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
+// Resemblance: The origin check reports png_get_pCAL (src/vs2010/f4c_1424665d0.c:304) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; that file was not opened while drafting and nothing was adapted from it. The origin check reports png_get_pixel_aspect_ratio (src/vs2010/f4c_142465880.c:305) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; that file was not opened while drafting and nothing was adapted from it.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
 // Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngget.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced, indentation and parameter lists reformatted, a sentence added above functions that have no comment upstream.
 // 0x11a1b40 png_get_cHRM

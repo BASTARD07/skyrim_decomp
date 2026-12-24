@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; libpng 1.2.18 source).
 // Code origin: adapted from pngtrans.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
+// Resemblance: The origin check reports png_do_bgr (src/vs2010/f4c_14247e8e0.c:40) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; that file was not opened while drafting and nothing was adapted from it. The origin check reports png_do_invert (src/vs2010/f4c_14247e5d0.c:39) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; that file was not opened while drafting and nothing was adapted from it. The origin check reports png_do_packswap (src/vs2010/f4c_14247e6c0.c:42) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; that file was not opened while drafting and nothing was adapted from it.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
 // Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngtrans.c (Libpng); changed: conditional blocks resolved, debug output and commented-out code left out, portability macros replaced, indentation and parameter lists reformatted, the file-local swap tables declared external.
 // 0x11a70e0 png_do_bgr
