@@ -3524,16 +3524,18 @@ class Bot:
 
         In a unit where the PR adds or changes functions only those count. A unit whose code it leaves as it was, as
         in a PR that offers merged functions again, is compared and recorded as a whole, so all of its functions
-        count. A PR that only edits one existing unit is never too large, since it cannot be split.
+        count. In a PR of one unit only functions new to that unit count, since the others cannot be split off.
         """
         if pr['number'] < PR_FUNCTIONS_FROM_PR:
             return
         from digest_v2 import same_code
         changed = set(self_review.changed_units(files))
         texts = {unit: sides for unit, sides in self.changed_unit_texts(pr).items() if unit in changed}
-        claimed = {unit: set(rvas) for unit, rvas in self_review.expected_functions(texts).items()}
-        if (sum(map(len, claimed.values())) <= PR_FUNCTIONS
-                or len(claimed) == 1 and all(texts[unit][1] for unit in claimed)):
+        expected = self_review.expected_functions(texts)  # {unit: {rva: whether the unit claims it on the base}}
+        if len(expected) == 1:
+            expected = {unit: {rva: old for rva, old in rvas.items() if not old} for unit, rvas in expected.items()}
+        claimed = {unit: set(rvas) for unit, rvas in expected.items()}
+        if sum(map(len, claimed.values())) <= PR_FUNCTIONS:
             return
         inherited, count = self.inherited_functions(pr), 0
         for unit, rvas in claimed.items():

@@ -1786,8 +1786,13 @@ class IncludeRespellLaneTests(Replay):
         self.assertTrue(self.w.main_log()[0].startswith('Respell includes in 1 reconstruction file'))
 
     def test_the_size_cap_spares_the_lane_and_holds_other_prs_before_a_compile(self):
+        def units(include):
+            """Two units, since a PR of one may edit all it already claims; the claim line leads, or none counts."""
+            return {self.UNIT: unit(0x1000, f'#include "{include}"\n'),
+                    'reconstruction/fx/Second.cpp': unit(0x1010, f'#include "{include}"\n')}
+        self.w.move_main(units('../core/Dep.h'))
         with mock.patch.multiple(pr_bot, PR_FUNCTIONS=0, PR_FUNCTIONS_FROM_PR=0):
-            self.w.make_pr(7, {self.UNIT: '#include "core/Dep.h"\n' + unit(0x1000)}, author=LEGACY_LOGIN)
+            self.w.make_pr(7, units('core/Dep.h'), author=LEGACY_LOGIN)
             self.add_check(7)
             log = self.w.poll(self.bot)
             self.assertTrue(self.merged(7), log)

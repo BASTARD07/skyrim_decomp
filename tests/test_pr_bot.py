@@ -2840,9 +2840,11 @@ class StickyCommentTests(unittest.TestCase):
         # Functions a big file already had are not charged to a PR that adds one to it.
         old = range(0x1000, 0x1000 + cap + 44)
         self.assertIsNone(size([(text([*old, 0x9000]), text(old)), (text([0x9001]), None)]))
-        # One existing unit cannot be split; a new one can.
+        # The functions of one existing unit cannot be split; a new unit, or new functions in an old one, can.
         self.assertIsNone(size([(text(old, 2), text(old))]))
         self.assertIn('300 functions', size([(text(old), None)]))
+        self.assertIsNone(size([(text([*old, *range(0x8000, 0x8000 + cap)], 2), text(old))]))
+        self.assertIn('257 functions', size([(text([*old, *range(0x8000, 0x8001 + cap)], 2), text(old))]))
 
     def test_a_pr_at_the_default_cap_is_not_rejected_and_one_over_is(self):
         bot = FakeBot(self.work)
