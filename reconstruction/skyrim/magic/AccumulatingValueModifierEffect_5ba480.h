@@ -7,7 +7,8 @@
 
 #include "skyrim/magic/AccumulatingValueModifierEffect_5ba3f0.h"
 
-// Looks for another effect that keeps the value of the effect that is ending.
+// Probably looks for another effect that keeps the value of the effect that is ending: a guess from the use of `found`,
+// the function that looks at each effect is not reconstructed yet.
 class FinishActiveEffectVisitor : public MagicTarget::ForEachActiveEffectVisitor
 {
 public:

@@ -7,7 +7,8 @@
 
 #include "skyrim/magic/ValueModifierEffect_5e71d0.h"
 
-// Finds the strongest effect of the kind it is given.
+// Finds the largest magnitude among the accumulating ward power effects. The effect it is given is left out; the merged
+// unit unmapped/support/FindMaxMagnitudeVisitor_5ba7b0.cpp has the function that looks at each effect.
 class FindMaxMagnitudeVisitor : public MagicTarget::ForEachActiveEffectVisitor
 {
 public:

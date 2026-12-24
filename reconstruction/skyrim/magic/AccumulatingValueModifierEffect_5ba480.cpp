@@ -9,7 +9,7 @@
 #include "AccumulatingValueModifierEffect_5ba480.h"
 
 // Ends the change. When the first visitor finds nothing, what is left of the damage modifier is taken away again;
-// for the ward power the actor gets the largest magnitude that remains.
+// for the ward power the actor gets the largest magnitude among the other accumulating ward effects.
 void AccumulatingValueModifierEffect::Finish()
 {
     ValueModifierEffect::Finish();

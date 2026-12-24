@@ -8,7 +8,8 @@
 // actor, visitor: GUESS(low)
 #include "AccumulatingValueModifierEffect_5ba3f0.h"
 
-// Starts the change; for the ward power it then hands the actor the largest magnitude among the target's effects.
+// Starts the change; for the ward power it then hands the actor the largest magnitude among the
+// target's accumulating ward effects.
 void AccumulatingValueModifierEffect::Start()
 {
     ValueModifierEffect::Start();
