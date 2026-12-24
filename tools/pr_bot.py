@@ -160,6 +160,10 @@ AGY_SETTINGS = json.dumps({
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
 REVIEW_CHUNK_FUNCTIONS = {'codex': 40, 'agy': 40, 'session': 120}  # 120 was measured with Claude only
 REVIEW_CHUNK_WORKERS = 6
+# Seconds one call of a reviewer program may take before it is ended. Real calls took about 5 minutes at most (Codex 2);
+# at 50 minutes a hung one held its PR, and could spend tokens, all that time.
+MODEL_TIMEOUT = 600
+SESSION_TIMEOUT = 3000  # seconds a desktop session gets to answer one review prompt; waiting for it spends nothing
 FNV_INDEX = '.local/analysis/fnv_index.jsonl'
 CODEX_PAUSE = 1800  # seconds codex is skipped after an account failure
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
@@ -3219,7 +3223,7 @@ class Bot:
         self.notice_audited = set()  # (PR, head) whose live sticky was compared with its saved state this run
         self.notice_retry = {}  # (PR, head) -> when a sticky that could not be read or put back is tried again
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
-        self.config = {**dict(model_timeout=3000, review_effort='high',
+        self.config = {**dict(model_timeout=MODEL_TIMEOUT, session_timeout=SESSION_TIMEOUT, review_effort='high',
                             review_chunk=review_chunk_size(os.environ.get('SR_REVIEW_CHUNK')),
                             review_backend=self.configured_backend(dry_run),
                             review_model=os.environ.get('SR_REVIEW_MODEL', '').strip(),
@@ -3602,6 +3606,8 @@ class Bot:
                                      input_bytes=agy_prompt_payload(prompt), timeout=timeout)
         except FileNotFoundError:
             raise Stop('agy failed (agy binary missing)') from None
+        except subprocess.TimeoutExpired:
+            raise ReviewTimeout('agy reviewer timed out') from None  # a wait, as for codex, not a bot error
         text, error, status = parse_agy_stream(result.stdout)
         if result.returncode or status != 'SUCCESS' or text is None:
             raw_why = error.splitlines()[0] if error else ''
@@ -3771,7 +3777,7 @@ class Bot:
         print(f'{stamp()} REVIEW NEEDED\n  prompt: {question.resolve().as_posix()}\n'
               f'  answer: {answer.resolve().as_posix()}\n  working directory: {Path(self.tree).resolve().as_posix()}\n'
               f'  model: {model}', flush=True)
-        deadline, told = time.monotonic() + self.config['model_timeout'], None
+        deadline, told = time.monotonic() + self.config['session_timeout'], None
         while True:
             try:
                 text = answer.read_text(encoding='utf-8')

@@ -33,7 +33,7 @@ class SessionBackendTests(unittest.TestCase):
         self.dir = Path(tmp.name)
         self.out = self.dir / 'review.txt'
         self.bot = pr_bot.Bot(root=ROOT, work=self.dir / 'w',
-                              config=dict(review_backend='session', review_model='', model_timeout=0))
+                              config=dict(review_backend='session', review_model='', session_timeout=0))
         self.bot.tree = self.dir
         self.bot.run = mock.Mock(side_effect=AssertionError('the session backend started a program'))
         patch = mock.patch.object(pr_bot, 'SESSION_POLL', 0.01)
@@ -128,8 +128,12 @@ class SessionBackendTests(unittest.TestCase):
             self.assertIn(Path(part).name, said)
         self.assertFalse(self.out.exists())
 
+    def test_a_session_gets_longer_than_a_reviewer_program(self):
+        config = pr_bot.Bot(root=ROOT, work=self.dir / 'd', config=dict(review_backend='session')).config
+        self.assertEqual((config['model_timeout'], config['session_timeout']), (600, 3000))
+
     def test_an_answer_that_arrives_while_waiting_is_used_and_names_the_reviewer(self):
-        self.bot.config['model_timeout'] = 30
+        self.bot.config['session_timeout'] = 30
         target = self.path()
 
         def reviewer():

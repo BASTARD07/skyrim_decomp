@@ -2873,7 +2873,7 @@ class StickyCommentTests(unittest.TestCase):
         bot = FakeBot(self.work)
         self.assertEqual(bot.config['max_functions'], 2000)
         self.assertEqual((bot.config['model_timeout'], bot.config['compare_timeout'], bot.config['hash_wait']),
-                         (3000, 5400, 1800))
+                         (600, 5400, 1800))
         self.assertIn('50 to 200 functions', pr_bot.BATCH_LINE)
 
     def test_the_256_cap_counts_the_functions_the_bot_has_to_work_through(self):
