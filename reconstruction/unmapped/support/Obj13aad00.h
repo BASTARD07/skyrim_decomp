@@ -129,7 +129,7 @@ struct Record13aad00
 };
 static_assert(sizeof(Record13aad00) == 0x428, "Record13aad00 size");
 
-// The payload. Its fields are those its move constructor (at 0x13a7e90) moves.
+// The payload.
 class Payload13aad00
 {
 public:

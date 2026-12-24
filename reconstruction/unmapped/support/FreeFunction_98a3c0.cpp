@@ -7,8 +7,8 @@
 // Adapted bodies: none in this file; BSSpinLock::Lock and BSSpinLock::Unlock in the header, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
 #include "FreeFunction_98a3c0.h"
 
-// Draws the shadow map of every shadow light of the scene for volumetric lighting. The argument is the scene
-// manager: its render function (0x9899c0), the only caller, passes its own object. Nothing here reads it.
+// Draws the shadow map of every shadow light of the scene for volumetric lighting. The argument is not read;
+// guess: it is the scene manager.
 void RenderVolumetricLightingShadowMaps(UI3DSceneManager*)
 {
     ClearBSShaders(0);

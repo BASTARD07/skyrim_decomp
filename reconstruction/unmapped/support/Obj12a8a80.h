@@ -107,7 +107,7 @@ struct Text12a8a80
 };
 static_assert(sizeof(Text12a8a80) == 0x210, "Text12a8a80 size");
 
-// The payload. Its fields are those its move constructor (at 0x12abaf0) moves.
+// The payload.
 class Payload12a8a80
 {
 public:

@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The fields are those the constructor (at 0x13e59d0) sets: a character buffer with room for 4000
+// guess: the fields are a character buffer with room for 4000
 // bytes held in place, a flag that stops appending and the separator.
 struct UrlBuilder143beb0 {
     UrlBuilder143beb0(const void* base, char separator);

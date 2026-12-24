@@ -72,8 +72,7 @@ struct DownloadProgressBarText : DownloadProgressBarTextStorage
     bool Set(const char* value, unsigned size);
 };
 
-// The heap allocator half of an engine array: a block and its capacity, both cleared by its
-// constructor (at 0xce0cb0). The element type is not known.
+// The heap allocator half of an engine array: a block and its capacity. The element type is not known.
 struct DownloadProgressBarBuffer
 {
     DownloadProgressBarBuffer();

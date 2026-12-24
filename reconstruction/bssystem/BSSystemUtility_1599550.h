@@ -86,8 +86,7 @@ public:
     BSSystemUtility();  // compared: 0x1599550
     ~BSSystemUtility() override;
 
-    // A string of at most 0x7F characters: cleared here, and filled by the function at 0x1599110 with a
-    // length-limited copy of its string argument.
+    // A string of at most 0x7F characters, cleared here.
     char          initString[0x80];  // 60
     std::uint64_t unkE0;        // E0
     std::uint64_t unkE8;        // E8

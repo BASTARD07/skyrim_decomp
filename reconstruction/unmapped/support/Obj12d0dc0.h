@@ -119,7 +119,7 @@ struct Buffer12d0dc0
     std::uint8_t  inlineStorage[N];  // 20
 };
 
-// The payload. Its fields are those its move constructor (at 0x12d15b0) moves.
+// The payload.
 class Payload12d0dc0
 {
 public:

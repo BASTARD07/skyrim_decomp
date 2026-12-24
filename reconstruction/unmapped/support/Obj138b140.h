@@ -110,7 +110,7 @@ struct Buffer138b140
     std::uint8_t  inlineStorage[N];  // 20
 };
 
-// The payload. Its fields are those its move constructor (at 0x1390170) moves.
+// The payload.
 class Payload138b140
 {
 public:
