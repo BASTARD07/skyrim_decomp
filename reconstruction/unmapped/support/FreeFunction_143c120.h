@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // GetStoreName_143c120, a_store, gStoreName_1a21a7c, gStoreName_1b173d0, gStoreName_1ae842c, gStoreName_1ae53e0, gStoreName_1ae8430, gStoreName_1ae5468, gStoreName_1ae5460, gStoreName_1ae5444: GUESS(low) STANDIN
 // EmptyText1b58020: GUESS(low) STANDIN; declared in the included header
-// Adapted bodies: none.
+// Adapted bodies: none from outside this project; the body follows this project's own unit of 0x128f4e0.
 #pragma once
 
 // Names of the stores and platforms an account can come from.

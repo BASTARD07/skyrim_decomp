@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing. Stamped as a twin of 0x128f4e0 (unmapped/support/FreeFunction_128f4e0).
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: none.
+// Adapted bodies: none from outside this project; the body follows this project's own unit of 0x128f4e0.
 // 0x128f570 GetNotificationUrl_128f570
 // CI hash: 0x128f570 ?GetNotificationUrl_128f570@@YAPEBDH@Z
 #include "FreeFunction_128f570.h"

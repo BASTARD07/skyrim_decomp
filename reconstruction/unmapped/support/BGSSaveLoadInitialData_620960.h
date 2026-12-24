@@ -4,7 +4,8 @@
 // Adapted bodies: BGSSaveLoadInitialData::LoadInitialDataStruct (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_a_o2.cpp, CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Game/SaveGame/BGSSaveLoadInitialData.cpp:180 (names only, through the merged header unmapped/leaves/BGSSaveLoadInitialData_6208f0.h; not opened while drafting)
-// BGSSaveLoadInitialData::LoadInitialDataStruct: SIBLING(fo4-private@1b765c70, author-permission)
+// BGSSaveLoadInitialData::LoadInitialDataStruct (body): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSSaveLoadInitialData::LoadInitialDataStruct (name only): SIBLING(fo4-private@1b765c70, author-permission)
 // BGSSaveLoadInitialData, BGSSaveLoadInitialData::iInitialDataTypeData_20b5420, INITIAL_DATA_TYPE, INITIAL_DATA_NONE, InitialDataTypeData, cSize, unknown01, unknown02: GUESS(low); declared as in that merged header, the table with its address added
 // BGSNumericIDIndex, BGSNumericIDIndex::GetNumericID, data1, data2, data3, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_saveLoadGame3223e18, sub30, Helper614dc0: from the merged header unmapped/support/FreeFunction_6201c0.h, labelled there

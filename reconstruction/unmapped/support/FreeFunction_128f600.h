@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // GetEnvironmentName_128f600, a_environment, gEnvironmentName_1ad2898, gEnvironmentName_1ad28a8, gEnvironmentName_1ad28b0, gEnvironmentName_1ad28bc, gEnvironmentName_1ad28c8, gEnvironmentName_1ad28d8, gEnvironmentName_1ad28e8, gEnvironmentName_1862708: GUESS(low) STANDIN
 // g_str1ad26f8: GUESS(low) STANDIN; declared in the included header
-// Adapted bodies: none.
+// Adapted bodies: none from outside this project; the body follows this project's own unit of 0x128f4e0.
 #pragma once
 
 // Names of the environments of the online service.
