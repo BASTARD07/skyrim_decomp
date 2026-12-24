@@ -1,5 +1,5 @@
 // Source exposure: mixed (the public Fallout 4 sibling; CommonLibSSE-NG declarations; other repository units; the pinned image listing).
-// Code origin: adapted from the Fallout 4 sibling; the second exit-edge search, the steps toward the centre of the triangle and the edge information follow the pinned image listing; the point type and its member-by-member operators are written for this unit.
+// Code origin: adapted from the Fallout 4 sibling; the second exit-edge search, the steps toward the centre of the triangle and the edge information follow the pinned image listing; the operators of NiPoint3 are plain member-by-member arithmetic written for this unit, independently of the point classes listed below as similar (only the names are the community ones).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:268
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_b_o2.cpp:669
@@ -233,6 +233,7 @@ static_assert(sizeof(BSFastNavmeshEdgeLocation) == 0x28, "BSFastNavmeshEdgeLocat
 class FindMatchingEdgeFunctorUseHandles
 {
 public:
+    // Gives the matching edge and tells whether there is one.
     bool operator()(const BSFastNavmeshEdgeHandle& edge, BSFastNavmeshEdgeHandle& matchingEdge) const
     {
         return BSNavmesh::Function11e0100(reinterpret_cast<const NavmeshCursor*>(&edge), reinterpret_cast<NavmeshEdgeOut*>(&matchingEdge));
@@ -243,6 +244,7 @@ public:
 class NullEdgeTraversalFunctor
 {
 public:
+    // Allows every crossing.
     bool operator()(const BSFastNavmeshEdgeLocation&, const BSFastNavmeshEdgeHandle&, const BSNavmeshEdgeExtraInfo*) const { return true; }
 };
 
@@ -252,6 +254,7 @@ namespace CombatNavmeshUtilities
     class CheckNavmeshLineOfSightFilter
     {
     public:
+        // Refuses a crossing over a ledge of either kind.
         bool operator()(const BSFastNavmeshEdgeLocation&, const BSFastNavmeshEdgeHandle&, const BSNavmeshEdgeExtraInfo* info) const
         {
             if (info) {
@@ -269,6 +272,7 @@ namespace CombatNavmeshUtilities
     class CheckPathingLineOfSightFilter
     {
     public:
+        // Refuses a crossing over a ledge that leads up.
         bool operator()(const BSFastNavmeshEdgeLocation&, const BSFastNavmeshEdgeHandle&, const BSNavmeshEdgeExtraInfo* info) const
         {
             bool canTraverse = true;
