@@ -246,7 +246,8 @@ the files that may be edited and a folder at the PR's head. Then run the same co
   them. The leak scan reads the commit before it is pushed.
 - `--land`, to leave the rejected functions out and merge the rest. Real rework belongs to the author.
 
-A PR gets one fix. Whoever makes it never answers the review that follows. The approvals that carry over are limited by
+A PR gets one fix. A fix that would break a header rule is not pushed. One exception: a fix already pushed that broke a
+header rule is corrected once; `--fix` names the folder, and the next `--fix` pushes it. Whoever makes it never answers the review that follows. The approvals that carry over are limited by
 [verification.md](verification.md#small-fixes-from-a-session). Without maintainer edits on the branch nothing is offered.
 
 ### Reviews left by a polling bot while Codex is out

@@ -1798,6 +1798,36 @@ class SmallFixTests(Replay):
         self.assertEqual(self.bot.small_fixes(7), [])
         self.assertIn('Fixed fixture code', (folder / unit_path(0x2000)).read_text())
 
+    def test_a_fix_that_breaks_a_header_rule_is_not_pushed(self):
+        folder = self.offered()
+        self.fix(folder)
+        with mock.patch.object(self.bot, 'header_problems', return_value=['U2000.h: bad header']), \
+                self.assertRaisesRegex(pr_bot.Stop, 'not pushed: U2000.h: bad header'):
+            self.bot.push_small_fix(self.pr())
+        self.assertEqual(git(self.w.origin, 'rev-parse', 'pr7'), self.old)
+        self.assertEqual(self.bot.small_fixes(7), [])
+        self.push()
+
+    def test_our_fix_that_broke_a_header_rule_is_corrected_once(self):
+        self.fix(self.offered())
+        sha = self.push()  # pushed before the fix step checked the header rules
+        broken = mock.patch.object(self.bot, 'header_problems',
+                                   side_effect=lambda base, head: ['bad header'] if head == sha else [])
+        with broken:
+            with self.assertRaisesRegex(pr_bot.Stop, 'broke a header rule: bad header'):
+                self.bot.push_small_fix(self.pr())
+            path = self.bot.work / 'fix' / f'pr7-{sha[:12]}' / unit_path(0x2000)
+            path.write_text(path.read_text().replace('Fixed fixture code', 'Corrected fixture code'))
+            corrected = self.push()
+        self.assertTrue(self.bot.is_small_fix(7, sha, corrected))
+        with mock.patch.object(self.bot, 'header_problems', return_value=['bad header']), \
+                self.assertRaisesRegex(pr_bot.Stop, 'no small fix was offered'):
+            self.bot.push_small_fix(self.pr())  # a correction is not corrected again
+        self.reject = set()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
+
     def test_a_push_that_timed_out_and_never_arrived_does_not_spend_the_fix(self):
         self.fix(self.offered())
         plain = self.bot.run

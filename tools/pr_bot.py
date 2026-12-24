@@ -4168,9 +4168,24 @@ class Bot:
         number, head = pr['number'], pr['headRefOid']
         state = State(self.work / 'state', number, head)
         offer, folder = state.get('fix_offer'), self.work / 'fix' / f'pr{number}-{head[:12]}'
+        # A head that is our own small fix and breaks a header rule is our error: it may be corrected once.
+        prior = next((f for f in self.small_fixes(number) if f['head'] == head and not f.get('corrects')), None)
+        broken = self.header_problems(prior['parent'], head) if prior else []
+        if broken and not offer:
+            offer = State(self.work / 'state', number, prior['parent']).get('fix_offer')
+            if offer:
+                if not folder.exists():
+                    folder.parent.mkdir(parents=True, exist_ok=True)
+                    with self.root_lock:
+                        self.run(['git', 'worktree', 'prune'], check=False)
+                        self.run(['git', 'worktree', 'add', '--quiet', '--detach', folder, head])
+                state.set('fix_offer', offer)
+                raise SessionRefusal(f'the small fix broke a header rule: {"; ".join(broken)}\n  edit only: '
+                                     f'{", ".join(offer["files"])}\n  in: {folder.resolve().as_posix()}\n'
+                                     '  then run the same command with --fix again')
         if not offer or not folder.is_dir():
             raise SessionRefusal('no small fix was offered for this head; run the command without --fix first')
-        if self.small_fixes(number, head):
+        if not broken and self.small_fixes(number, head):
             raise SessionRefusal('this PR already had its one small fix; use --land')
         if self.run(['git', 'rev-parse', 'HEAD'], cwd=folder).stdout.decode().strip() != head:
             raise SessionRefusal(f'{folder} is not at the PR head; edit the files there without committing')
@@ -4192,6 +4207,10 @@ class Bot:
             if hit:
                 raise Stop(f'the small fix was not pushed: the leak scan flags it ({", ".join(codes) or "no rule named"}); '
                            f'the edits are still in {folder}')
+            # The same rule the next run holds the head on; a push that breaks it would spend the one fix.
+            problems = self.header_problems(prior['parent'] if broken else head, sha)
+            if problems:
+                raise Stop(f'the small fix was not pushed: {"; ".join(problems)}; the edits are still in {folder}')
             # Before the push: a stop right after it must not leave a head that looks like the contributor's own.
             # Read back by the self-review rule, the review of the new head and the credit in the squash commit.
             written.append(State(self.work / 'state', number, sha))
@@ -4199,7 +4218,10 @@ class Bot:
                 head=sha, parent=head, by=self.login, files=sorted(edits), approved=offer['approved'],
                 functions=[int(r) for r, own in offer.get('editable', {}).items() if set(own) & set(edits)]
                 or offer['rejected'],
-                review=state.get('review_text') or state.get('review_text-c'), reviewer=state.get('reviewer')))
+                # A held head was never reviewed: a correction carries the review of the head before it.
+                review=prior['review'] if broken else state.get('review_text') or state.get('review_text-c'),
+                reviewer=prior['reviewer'] if broken else state.get('reviewer'),
+                **(dict(corrects=head, also=prior['files']) if broken else {})))
         try:
             sha, _ = self.push_to_branch(pr, edits, lambda kept: SMALL_FIX_MESSAGE.format(
                 lines='\n'.join(f'- {name}' for name in sorted(kept)), login=login, uid=uid),
@@ -4243,7 +4265,7 @@ class Bot:
         for cpp, rvas in units.items():
             mine = [r for r in rvas if r in functions and str(r) in fix['approved']
                     and (rows.get(f'0x{r:x}') or {}).get('verdict') == 'approve']
-            if mine and not {cpp, cpp[:-4] + '.h'} & set(fix['files']):
+            if mine and not {cpp, cpp[:-4] + '.h'} & {*fix['files'], *fix.get('also', ())}:
                 digest = self.unit_text_digest(cpp)
                 out.update({r: rows[f'0x{r:x}'] for r in mine if fix['approved'][str(r)] == digest})
         return out
