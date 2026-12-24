@@ -19,14 +19,14 @@
 // 0x8f330 g_trespassActorEventRegistration (startup)
 // CI hash: 0x8f330 ??__Eg_trespassActorEventRegistration@@YAXXZ
 // Adapted bodies: none.
-#include "AssaultActorEventRegistration_8d1b0.h"
+#include "StoryEventRegistration_8d1b0.h"
 
 // The kinds of story events that register themselves at startup.
-AssaultActorEventRegistration g_assaultActorEventRegistration(s_assaultActorName, s_assaultActorCode, false);
-ArrestEventRegistration g_arrestEventRegistration(s_arrestName, s_arrestCode, false);
-CastMagicEventRegistration g_castMagicEventRegistration(s_castMagicName, s_castMagicCode, false);
-JailEventRegistration g_jailEventRegistration(s_jailName, s_jailCode, false);
-PayFineEventRegistration g_payFineEventRegistration(s_payFineName, s_payFineCode, false);
-ChangeRelationshipRankEventRegistration g_changeRelationshipRankEventRegistration(s_changeRelationshipRankName, s_changeRelationshipRankCode, false);
-ServedTimeEventRegistration g_servedTimeEventRegistration(s_servedTimeName, s_servedTimeCode, false);
-TrespassActorEventRegistration g_trespassActorEventRegistration(s_trespassActorName, s_trespassActorCode, false);
+StoryEventRegistration<AssaultActorEvent> g_assaultActorEventRegistration(s_assaultActorName, s_assaultActorCode, false);
+StoryEventRegistration<ArrestEvent> g_arrestEventRegistration(s_arrestName, s_arrestCode, false);
+StoryEventRegistration<CastMagicEvent> g_castMagicEventRegistration(s_castMagicName, s_castMagicCode, false);
+StoryEventRegistration<JailEvent> g_jailEventRegistration(s_jailName, s_jailCode, false);
+StoryEventRegistration<PayFineEvent> g_payFineEventRegistration(s_payFineName, s_payFineCode, false);
+StoryEventRegistration<ChangeRelationshipRankEvent> g_changeRelationshipRankEventRegistration(s_changeRelationshipRankName, s_changeRelationshipRankCode, false);
+StoryEventRegistration<ServedTimeEvent> g_servedTimeEventRegistration(s_servedTimeName, s_servedTimeCode, false);
+StoryEventRegistration<TrespassActorEvent> g_trespassActorEventRegistration(s_trespassActorName, s_trespassActorCode, false);
