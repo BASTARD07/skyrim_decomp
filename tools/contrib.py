@@ -3968,6 +3968,40 @@ def bind_attempt(root, tdir, out, exe, objdump):
     return report, lines + bind.describe(report, tdir)
 
 
+def helper_name_advisories(ctx, root, tdir, task, candidate):
+    """A line for each name the candidate object uses that ends in `_<rva>` of another known function.
+
+    `bind` binds a stand-in name by position and never reads it, so a helper named for the wrong function
+    passes. The ending often means something else (the caller, another build's address), so this is only
+    advice: endings that are no known function, or are a function of this task, say nothing.
+    """
+    try:
+        import bind
+        import claimable
+
+        map_name = task.get('symbols', 'symbols.json')
+        bound = json.loads(((Path(root) if map_name.startswith('reports/') else tdir) / map_name).read_text())['symbols']
+        used = sorted(s.name for s in bind.CoffObject(Path(candidate).read_bytes()).symbols.values()
+                      if not s.name.startswith(('??', '__imp_')) and isinstance((bound.get(s.name) or {}).get('rva'), int))
+        demangled = bind.Names(bind.find_undname())
+        demangled.load(used)
+        own = {parse_rva(fn['rva']) for fn in task['functions']}
+        odd = []
+        for name in used:
+            m = re.search(r'_(?:0x)?([0-9a-fA-F]+)\Z', bind.member(demangled(name)) or '')
+            if m and (named := int(m.group(1), 16)) != bound[name]['rva'] and named not in own:
+                odd.append((name, named, bound[name]['rva']))
+        if not odd:
+            return []
+        known = {fn['rva'] for fn in inventory(root)['functions']}
+        if any(named not in known for _name, named, _at in odd):
+            known |= set(claimable.published_sizes(root))  # published functions the inventory does not hold
+        return [f'name advisory (no verdict change): {name} ends in {named:#x}, another function, '
+                f'but is bound to {at:#x}' for name, named, at in odd if named in known]
+    except Exception:  # an advisory check must never stop `compare` or `preflight`
+        return []
+
+
 def count_attempts(root, task, results, history, digest):
     from bind import fallback_qualified, header_declarations
     from pr_autofix import function_span
@@ -4093,6 +4127,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     _, bind_lines = bind_attempt(root, tdir, out, exe, objdump)
     timer.lap('bind')
     task = json.loads((tdir / 'task.json').read_text())
+    name_advisories = helper_name_advisories(ctx, root, tdir, task, out / 'candidate.obj')
     task['recipe'] = recipe
     results, current, eh_notes = [], {}, {}
     for fn in task['functions']:
@@ -4143,7 +4178,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                'compiler': 'pinned' if built['compiler'] in ('wine', 'native') else 'override',
                'image_sha256_pinned': True, 'comparator': first.get('comparator'),
                'contract_version': first.get('contract_version'), 'functions': results,
-               'refused_headers': refused,
+               'refused_headers': refused, 'name_advisories': name_advisories,
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
     passed = sum(r['result'] == 'pass' for r in results)
@@ -4168,6 +4203,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     for line in retry_notes:
         say('  ' + line)
     for line in bind_lines:
+        say(line)
+    for line in name_advisories:
         say(line)
     if objdump:
         for r in results:
@@ -4551,7 +4588,15 @@ def cmd_preflight(ctx, args):
                 f'{len(warnings)} warning(s)')
         if details_lines:
             ctx.say(details_lines[0] + (' (use --verbose for all findings)' if len(details_lines) > 1 else ''))
+    # From each task's last compiled candidate and its symbol map; no game image is needed.
+    name_advisories = list(dict.fromkeys(
+        line for tdir, task in picked
+        for candidate in sorted((tdir / 'runs').glob('[0-9][0-9][0-9]/candidate.obj'))[-1:]
+        for line in helper_name_advisories(ctx, ctx.repo, tdir, task, candidate)))
+    for line in name_advisories:
+        ctx.say(line)
     return (FAILED if problems else OK), dict(problems=problems, blockers=problems, label_findings=labels,
+                                            name_advisories=name_advisories,
                                             project_reconfirmation=reconfirmation, origin_findings=origin,
                                             warnings=warnings, dependent_recheck=dependents), \
         'fix the listed findings' if problems else f'{ctx.cli} compare'
