@@ -184,9 +184,9 @@ def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEAD
         path = root / name
         if name.startswith('reconstruction/') and path.suffix in ('.h', '.cpp') and path.is_file():
             text = path.read_text(encoding='utf-8', errors='replace')
-            refused = check_code_rules.refusals(name, text)
+            refused = check_code_rules.refusals(name, text, root=root)
             if refused and base_text:  # the base is read only when there is something to compare
-                refused = check_code_rules.refusals(name, text, base_text(name))
+                refused = check_code_rules.refusals(name, text, base_text(name), root=root)
             problems += refused
     return sorted(set(problems))
 

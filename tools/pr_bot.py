@@ -5073,7 +5073,7 @@ class Bot:
         names = sorted(f['filename'] for f in files if f.get('status') != 'removed'
                        and f['filename'].endswith(('.h', '.cpp')) and not draft_bundle.owner(f['filename']))
         found = [line for name in names for line in lint_reconstruction.lint_file(self.tree, name, build)]
-        # The hash job's contributor intake also refuses R38-R40 in the files the PR changes; saying it here
+        # The hash job's contributor intake also refuses R38-R40 and wrong vtable slots in the files the PR changes; saying it here
         # puts the rule in the comment instead of leaving a host that produced no result.
         # A comment the file already had at the PR's base is not the PR's to fix (#3404).
         import check_code_rules
@@ -5081,11 +5081,12 @@ class Bot:
         for name in names:
             if name.startswith('reconstruction/') and (self.tree / name).is_file():
                 text = (self.tree / name).read_text(encoding='utf-8', errors='replace')
-                refused = check_code_rules.refusals(name, text)
+                refused = check_code_rules.refusals(name, text, root=self.tree)
                 if refused and base:
                     shown = self.run(['git', 'show', f'{base}:{before[name]}'], check=False, cwd=self.root)
                     if shown.returncode == 0:
-                        refused = check_code_rules.refusals(name, text, shown.stdout.decode('utf-8', 'replace'))
+                        refused = check_code_rules.refusals(name, text, shown.stdout.decode('utf-8', 'replace'),
+                                                            root=self.tree)
                 found += refused
         return found
 
