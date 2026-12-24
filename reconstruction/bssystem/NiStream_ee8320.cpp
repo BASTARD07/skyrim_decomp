@@ -15,7 +15,7 @@ void NiStream::BackgroundLoadBegin()
         unk2F8 = new BackgroundLoadProcedure(this);
     }
     unk2F0 = NiStreamBackgroundTask::Create(unk2F8, 0xFFFFFFFFu);
-    unk2F0->SetAffinity(NiProcessorAffinity(4, 12));
+    unk2F0->SetAffinity(ProcessorAffinity(4, 12));
     if (inputFilePath[0]) {
         unk2F0->SetName(inputFilePath);
     }

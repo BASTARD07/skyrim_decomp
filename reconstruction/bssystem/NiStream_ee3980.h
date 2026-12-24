@@ -26,15 +26,15 @@
 // _base, _buffer, _children, _flags, _logicalSize, _name, _raw, _vtable, debugInfo, lockCount, lockSemaphore, owningThread, recursionCount, spinCount, unk2D6, unk2DD, unk2EC, unk61C, unkC4, _unk04, _unk08, _unk0C, _unk10, _unk14, _unk1C, _unk20, _unk21, _unk2C, _unk30, _unkF8, _allocator: GUESS(low)
 // NiThreadProcedure, NiStream::BackgroundLoadProcedure: EXE_RTTI
 // NiThreadProcedure::ThreadProcedure: GUESS(low); the name that the accepted unit gamebryo/nimain/NiStream_ee4a50 gives the function
-// NiProcessorAffinity: GUESS(low); a comment in include/NiStream.h of the New Vegas sibling gives the name, the class there is called ProcessorAffinity
+// ProcessorAffinity: GUESS(low); the New Vegas sibling has it inside NiStream (include/NiStream.h:60)
 // m_eIdealProcessor, m_uiAffinityMask, ThreadStatus, IDLE, LOADING, CANCELLING, PAUSING, PAUSED: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); include/NiStream.h:60
-// FILE_NOT_LOADED, NOT_NIF_FILE, OLDER_VERSION, LATER_VERSION, ENDIAN_MISMATCH: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); src/f4staging/f4blk_141bb0000_b_f4.cpp:514
+// FILE_NOT_LOADED, NOT_NIF_FILE, OLDER_VERSION, LATER_VERSION, ENDIAN_MISMATCH: GUESS(low); the names of the Fallout 4 sibling, momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_b_f4.cpp:514 (CC0-1.0)
 // kPlatformIsLittleEndian, GetVersion, a_major, a_minor, a_patch, a_internal: GUESS(low)
 // GetIdealProcessor, SetIdealProcessor, GetAffinityMask, SetAffinityMask, PauseIfAsked: GUESS(low)
 // _threadId, _affinity, _unk14, g_shortThreadName1a47078: GUESS(low)
 // NiStreamBackgroundTask::Create, ::SetPriority, ::Resume, ::ApplyAffinity, ::SetAffinity, ::SetName: GUESS(low); callees at 0xeafeb0, 0xeaffa0, 0xeaffc0 and 0xeaeea0, the last two are inline
 // NiBinaryStream::GetLine: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name only, the callee is at 0xeae1b0
-// NiObject::IsKindOf: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); name only
+// NiObject::IsKindOf: GUESS(low); the name that the siblings use in the bodies at the Sibling source lines for it
 // NiStream::BackgroundLoadBegin: GUESS(low); a comment in a header of the New Vegas sibling lists the name
 // NiTPointerAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Method names written as Function<rva> are address placeholders: GUESS(low)
@@ -151,10 +151,10 @@ extern long g_pendingCount;
 extern void* g_semaphore;
 
 // Which processors a thread may run on.
-class NiProcessorAffinity
+class ProcessorAffinity
 {
 public:
-    NiProcessorAffinity(std::uint32_t a_idealProcessor, std::uint32_t a_affinityMask) :
+    ProcessorAffinity(std::uint32_t a_idealProcessor, std::uint32_t a_affinityMask) :
         m_eIdealProcessor(a_idealProcessor), m_uiAffinityMask(a_affinityMask)
     {
     }
@@ -196,10 +196,10 @@ public:
     void* Forward();
     bool SetPriority(std::int32_t a_priority);
     std::int32_t Resume();
-    bool ApplyAffinity(const NiProcessorAffinity& a_affinity);
+    bool ApplyAffinity(const ProcessorAffinity& a_affinity);
 
     // Moves the thread to other processors.
-    void SetAffinity(const NiProcessorAffinity& a_affinity)
+    void SetAffinity(const ProcessorAffinity& a_affinity)
     {
         if (ApplyAffinity(a_affinity)) {
             _affinity.SetAffinityMask(a_affinity.GetAffinityMask());
@@ -226,7 +226,7 @@ public:
     }
 
     std::uint32_t _threadId;        // 08
-    NiProcessorAffinity _affinity;  // 0C
+    ProcessorAffinity _affinity;  // 0C
     std::uint8_t _unk14[0x24];      // 14
     char* _name;                    // 38
 };
