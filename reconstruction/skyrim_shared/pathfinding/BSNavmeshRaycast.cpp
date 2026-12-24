@@ -11,6 +11,7 @@
 // CI hash: 0x11c2850 ??$Cast@VFindMatchingEdgeFunctorUseHandles@@$$A6A_NAEBUBSFastNavmeshEdgeLocation@@AEBUBSFastNavmeshEdgeHandle@@PEBUBSNavmeshEdgeExtraInfo@@@Z@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@A6A_NAEBUBSFastNavmeshEdgeLocation@@AEBUBSFastNavmeshEdgeHandle@@PEBUBSNavmeshEdgeExtraInfo@@@ZAEAU2@@Z
 // 0x11c37b0 BSNavmeshRaycast::Cast
 // CI hash: 0x11c37b0 ??$Cast@VFindMatchingEdgeFunctorUseHandles@@VNullEdgeTraversalFunctor@@@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@AEAVNullEdgeTraversalFunctor@@AEAUBSFastNavmeshEdgeLocation@@@Z
+// Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: none here; those of the header are listed there.
 #include "BSNavmeshRaycast.h"
 
