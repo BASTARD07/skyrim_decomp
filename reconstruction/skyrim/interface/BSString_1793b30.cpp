@@ -2,6 +2,7 @@
 // Code origin: original; one static object for each function
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
+// BGSSaveLoadManager: EXE_RTTI; the function at 0x621be0 stores the function tables of this class in the object it sets up
 // g_messageInactiveContent, g_messageMissingCreationsContentDownload, g_messageMissingUnidentifiedContent, g_messageMissingUnavailableContent, g_messageMissingUnavailableSearch, g_messageMissingUnidentifiedSearch, g_messageContentNotMounted, g_messageContentNotPresentContinue, g_messageObjectsUnavailableContinue, g_messageMissingContentActivate, g_messageMissingContentDownload, g_messageDifferentLoadOrder, g_messageOrCurrentLoadOrder, g_messageCreationContentMissing, g_messageCreationContentAndModsMissing, g_messageLoadOrderSave, g_messageLoadOrderCurrent, g_messageSave: GUESS(low); named after the use described below
 // 0x1793b30 g_messageSave (teardown)
 // CI hash: 0x1793b30 ??__Fg_messageSave@@YAXXZ
@@ -41,9 +42,9 @@
 // CI hash: 0x1794240 ??__Fg_messageOrCurrentLoadOrder@@YAXXZ
 #include "BSString_1793b30.h"
 
-// Translated messages about the add-on content and the load order of a saved game. The constructor of the save manager
-// (0x621be0) looks up one message key for each string, in this order, and stores the translation in it. The dialog code
-// (0x627de0) reads several of them. They are released when the process ends.
+// Translated messages about the add-on content and the load order of a saved game. The function that sets up
+// BGSSaveLoadManager (0x621be0) looks up one message key for each string, in this order, and stores the translation in it. The function at
+// 0x627de0 reads several of them. They are released when the process ends.
 static BSString g_messageInactiveContent;  // 0x322fea0
 static BSString g_messageMissingCreationsContentDownload;  // 0x322feb0
 static BSString g_messageMissingUnidentifiedContent;  // 0x322fec0
