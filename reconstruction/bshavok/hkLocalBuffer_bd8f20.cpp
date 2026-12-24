@@ -2,14 +2,14 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkLocalBuffer_bd8f20::~hkLocalBuffer_bd8f20.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// @CI
+// 0xbd8f20 hkLocalBuffer_bd8f20::~hkLocalBuffer_bd8f20
+// CI hash: 0xbd8f20 ??1hkLocalBuffer_bd8f20@@QEAA@XZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141630000_8_o2.cpp:56
 // Adapted bodies: hkLocalBuffer_bd8f20::~hkLocalBuffer_bd8f20.
 #include "hkLocalBuffer_bd8f20.h"
 
-// Gives the block back to the allocator, rounded up to its granularity.
+// The buffer owns its block.
 hkLocalBuffer_bd8f20::~hkLocalBuffer_bd8f20()
 {
-    int numBytes = (m_size * static_cast<int>(sizeof(Element_bd8f20)) + 127) & ~127;
-    static_cast<hkLifoAllocator_bd8f20*>(TlsGetValue(g_routerSlot325a844))->blockFree(m_p, numBytes);
+    Deallocate(m_p, m_size);
 }

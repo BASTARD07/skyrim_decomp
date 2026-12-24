@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// hkLocalBuffer_107aab0::~hkLocalBuffer_107aab0, hkLifoAllocator_107aab0, BlockFreeSlow, blockFree, slabSize, current, slabEnd, firstNonLifoEnd, m_p, m_size, g_routerSlot325a844: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// hkLocalBuffer_107aab0::~hkLocalBuffer_107aab0, Deallocate, a_elements, a_count, hkLifoAllocator_107aab0, BlockFreeSlow, blockFree, slabSize, current, slabEnd, firstNonLifoEnd, m_p, m_size, g_routerSlot325a844: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // hkLocalBuffer_107aab0, unknown00, a_index, a_block, a_numBytes, alignedBytes, numBytes: GUESS(low); the allocator is reached through a thread slot
 #pragma once
 
@@ -31,6 +31,12 @@ public:
 
 // A temporary array taken from the thread's stack allocator.
 struct hkLocalBuffer_107aab0 {
+    // Returns the block to the thread's allocator, rounded up to its granularity.
+    static void Deallocate(int* a_elements, int a_count)
+    {
+        int numBytes = (a_count * static_cast<int>(sizeof(int)) + 127) & ~127;
+        static_cast<hkLifoAllocator_107aab0*>(TlsGetValue(g_routerSlot325a844))->blockFree(a_elements, numBytes);
+    }
     ~hkLocalBuffer_107aab0();  // compared: 0x107aab0
     int* m_p;   // 00
     int m_size;    // 08

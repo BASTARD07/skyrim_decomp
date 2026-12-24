@@ -8,7 +8,7 @@
 #include "hkParserBuffer_cc09e0.h"
 
 // Fills the buffer if it is short, then compares.
-bool hkParserBuffer_cc09e0::match(const char* a_text, int a_length)
+hkBool_cc09e0 hkParserBuffer_cc09e0::match(const char* a_text, int a_length)
 {
     if (requirePostSize(a_length) < a_length)
         return false;
