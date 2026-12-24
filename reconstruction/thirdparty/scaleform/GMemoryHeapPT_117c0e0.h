@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing)
+// Source exposure: mixed (community declarations; CrashLogger PDB names; a sibling body named below, found by the origin check after drafting; the pinned image listing)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14203be90.cpp:78 (similar body: Locker::~Locker, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // GLock, GLock::Locker, GListNode, GList, GSysAllocBase, GSysAllocPaged, GMemoryHeap, GMemoryHeapPT, GHeapAllocEngine, GHeapDebugStorage, GAllocDebugInfo, GStatBag, GHeapMemVisitor, GHeapSegVisitor, GMemory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap, GMemoryHeapPT, GSysAllocPaged: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their nested types, virtual functions, parameters and members
 // AllocAligned (slot 0A), AllocAutoHeapAligned (slot 0E), a_info of slots 09, 0A, 0D and 0E: GUESS(low); the community declaration has the two as second overloads of Alloc and AllocAutoHeap and no a_info; slot 0D has it in the merged unit Array118f6a0_118f6a0.h and the other three follow that one
