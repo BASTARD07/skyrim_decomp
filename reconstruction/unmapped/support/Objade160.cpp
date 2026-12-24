@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xade160 Objade160::Functionade160
 // CI hash: 0xade160 ?Functionade160@Objade160@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objade160.h"
 std::uint8_t* Objade160::Functionade160()
 {

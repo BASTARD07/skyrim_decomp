@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x768ba0 Obj768ba0::operator!=
 // CI hash: 0x768ba0 ??9Obj768ba0@@QEBA_NAEBV0@@Z
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj768ba0.h"
 bool Obj768ba0::operator!=(const Obj768ba0& a_other) const
 {

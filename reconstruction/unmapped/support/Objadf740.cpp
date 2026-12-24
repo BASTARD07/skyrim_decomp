@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xadf740 Objadf740::Functionadf740
 // CI hash: 0xadf740 ?Functionadf740@Objadf740@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objadf740.h"
 std::uint8_t* Objadf740::Functionadf740()
 {

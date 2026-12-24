@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x29cc60 Obj29cc60::operator!=
 // CI hash: 0x29cc60 ??9Obj29cc60@@QEBA_NAEBV0@@Z
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj29cc60.h"
 bool Obj29cc60::operator!=(const Obj29cc60& a_other) const
 {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xec7e60 Objec7e60::Functionec7e60
 // CI hash: 0xec7e60 ?Functionec7e60@Objec7e60@@QEBAPEAXXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objec7e60.h"
 void* Objec7e60::Functionec7e60() const
 {

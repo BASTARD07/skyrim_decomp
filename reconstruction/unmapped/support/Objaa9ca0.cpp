@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xaa9ca0 Objaa9ca0::Functionaa9ca0
 // CI hash: 0xaa9ca0 ?Functionaa9ca0@Objaa9ca0@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objaa9ca0.h"
 std::uint8_t* Objaa9ca0::Functionaa9ca0()
 {

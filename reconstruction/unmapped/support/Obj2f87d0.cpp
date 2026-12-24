@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x2f87d0 Obj2f87d0::operator!=
 // CI hash: 0x2f87d0 ??9Obj2f87d0@@QEBA_NAEBV0@@Z
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj2f87d0.h"
 bool Obj2f87d0::operator!=(const Obj2f87d0& a_other) const
 {

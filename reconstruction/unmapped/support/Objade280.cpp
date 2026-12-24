@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xade280 Objade280::Functionade280
 // CI hash: 0xade280 ?Functionade280@Objade280@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objade280.h"
 std::uint8_t* Objade280::Functionade280()
 {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xcdeb80 Objcdeb80::Functioncdeb80
 // CI hash: 0xcdeb80 ?Functioncdeb80@Objcdeb80@@QEBAPEAXXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objcdeb80.h"
 void* Objcdeb80::Functioncdeb80() const
 {

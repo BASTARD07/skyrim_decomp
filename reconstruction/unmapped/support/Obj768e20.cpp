@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x768e20 Obj768e20::Function768e20
 // CI hash: 0x768e20 ?Function768e20@Obj768e20@@QEBAPEAXXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj768e20.h"
 void* Obj768e20::Function768e20() const
 {

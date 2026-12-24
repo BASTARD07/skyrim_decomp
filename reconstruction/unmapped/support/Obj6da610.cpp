@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x6da610 Obj6da610::Function6da610
 // CI hash: 0x6da610 ?Function6da610@Obj6da610@@QEBAPEAXXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj6da610.h"
 void* Obj6da610::Function6da610() const
 {

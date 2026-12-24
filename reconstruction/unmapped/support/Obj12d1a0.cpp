@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x12d1a0 Obj12d1a0::Function12d1a0
 // CI hash: 0x12d1a0 ?Function12d1a0@Obj12d1a0@@QEAAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj12d1a0.h"
 std::uint8_t* Obj12d1a0::Function12d1a0()
 {

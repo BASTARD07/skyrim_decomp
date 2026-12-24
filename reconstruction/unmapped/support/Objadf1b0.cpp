@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xadf1b0 Objadf1b0::Functionadf1b0
 // CI hash: 0xadf1b0 ?Functionadf1b0@Objadf1b0@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objadf1b0.h"
 std::uint8_t* Objadf1b0::Functionadf1b0()
 {

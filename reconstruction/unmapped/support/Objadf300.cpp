@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xadf300 Objadf300::Functionadf300
 // CI hash: 0xadf300 ?Functionadf300@Objadf300@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objadf300.h"
 std::uint8_t* Objadf300::Functionadf300()
 {

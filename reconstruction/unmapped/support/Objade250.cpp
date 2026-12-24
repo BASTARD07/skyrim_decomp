@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xade250 Objade250::Functionade250
 // CI hash: 0xade250 ?Functionade250@Objade250@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objade250.h"
 std::uint8_t* Objade250::Functionade250()
 {

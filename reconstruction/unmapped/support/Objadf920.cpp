@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xadf920 Objadf920::Functionadf920
 // CI hash: 0xadf920 ?Functionadf920@Objadf920@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objadf920.h"
 std::uint8_t* Objadf920::Functionadf920()
 {

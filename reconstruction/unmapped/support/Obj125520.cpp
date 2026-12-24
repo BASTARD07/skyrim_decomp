@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x125520 Obj125520::Function125520
 // CI hash: 0x125520 ?Function125520@Obj125520@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj125520.h"
 std::uint8_t* Obj125520::Function125520()
 {

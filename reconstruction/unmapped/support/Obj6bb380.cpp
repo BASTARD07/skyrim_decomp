@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x6bb380 Obj6bb380::Function6bb380
 // CI hash: 0x6bb380 ?Function6bb380@Obj6bb380@@QEBAPEAXXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj6bb380.h"
 void* Obj6bb380::Function6bb380() const
 {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1514250 Obj1514250::Function1514250
 // CI hash: 0x1514250 ?Function1514250@Obj1514250@@QEBAPEAXXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj1514250.h"
 void* Obj1514250::Function1514250() const
 {

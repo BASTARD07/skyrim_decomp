@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x134320 Obj134320::Function134320
 // CI hash: 0x134320 ?Function134320@Obj134320@@QEAAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj134320.h"
 std::uint8_t* Obj134320::Function134320()
 {

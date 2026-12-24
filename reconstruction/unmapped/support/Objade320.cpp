@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xade320 Objade320::Functionade320
 // CI hash: 0xade320 ?Functionade320@Objade320@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objade320.h"
 std::uint8_t* Objade320::Functionade320()
 {

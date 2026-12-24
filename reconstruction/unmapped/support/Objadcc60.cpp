@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xadcc60 Objadcc60::Functionadcc60
 // CI hash: 0xadcc60 ?Functionadcc60@Objadcc60@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objadcc60.h"
 std::uint8_t* Objadcc60::Functionadcc60()
 {

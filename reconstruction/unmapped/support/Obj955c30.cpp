@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x955c30 Obj955c30::Function955c30
 // CI hash: 0x955c30 ?Function955c30@Obj955c30@@QEBAPEAXXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj955c30.h"
 void* Obj955c30::Function955c30() const
 {

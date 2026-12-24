@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xadcd90 Objadcd90::Functionadcd90
 // CI hash: 0xadcd90 ?Functionadcd90@Objadcd90@@SAPEAEXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Objadcd90.h"
 std::uint8_t* Objadcd90::Functionadcd90()
 {

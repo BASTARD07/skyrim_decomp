@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x986260 Obj986260::Function986260
 // CI hash: 0x986260 ?Function986260@Obj986260@@QEBAPEAXXZ
-// Adapted bodies: none
+// Adapted bodies: none.
 #include "Obj986260.h"
 void* Obj986260::Function986260() const
 {
