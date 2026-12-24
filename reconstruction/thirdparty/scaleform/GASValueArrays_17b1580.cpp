@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through GFxMovieRoot.h, CommonLibSSE-NG declarations, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
@@ -13,7 +13,7 @@
 // Adapted bodies: none.
 #include "GASValueArrays_17b1580.h"
 
-GASValueArrays_17b1580::Slot g_values20cdda0[GASValueArrays_17b1580::kFour];
-GASValueArrays_17b1580::Slot g_values3276610[GASValueArrays_17b1580::kFour];
-GASValueArrays_17b1580::Slot g_values20cde20[GASValueArrays_17b1580::kTwo];
-GASValueArrays_17b1580::Slot g_values3276690[GASValueArrays_17b1580::kTwo];
+GASValue g_values20cdda0[4];
+GASValue g_values3276610[4];
+GASValue g_values20cde20[2];
+GASValue g_values3276690[2];

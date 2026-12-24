@@ -6,7 +6,6 @@
 // CI hash: 0x1140160 ?isClosedManifold@hkgpMesh_1140160@@QEBA_NXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141940000_7_o2.cpp:395
 // Adapted bodies: hkgpMesh_1140160::isClosedManifold.
-// CrashLogger lists 0x1140160 as a member of another class; nothing in this body confirms that class, so the class name here is made from the address.
 #include "hkgpMesh_1140160.h"
 
 // True when every edge of every triangle has a neighbour.
