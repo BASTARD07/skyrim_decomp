@@ -1,0 +1,20 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0xf277f0 Objf277f0::Functionf277f0
+// Adapted bodies: none
+// Recipe: reconstruction/recipes/o2-fpfast.json
+// Recipe reason: the ordered store of the smaller and the larger number becomes a minimum and a maximum only under the fast floating-point recipe.
+#include "Objf277f0.h"
+
+// Hands back the smaller and the larger of two numbers.
+void Objf277f0::Functionf277f0(float a_first, float a_second, float& a_low, float& a_high) const
+{
+    if (a_first > a_second) {
+        a_low = a_second;
+        a_high = a_first;
+    } else {
+        a_low = a_first;
+        a_high = a_second;
+    }
+}
