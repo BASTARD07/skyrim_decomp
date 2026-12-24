@@ -6,8 +6,8 @@
 // CI hash: 0x1011c70 ?GetSize@Owner1011c70@@SAIH@Z
 #include "Owner1011c70_1011c70.h"
 
-// Maps a kind value to one of six sizes by ranges of the value; kinds 0x2e, 0x2f and everything outside 1 to 0x41
-// except 0x57 give 0.
+// Maps a kind value to one of six sizes by ranges of the value; kinds 0x2e, 0x2f and everything outside 1 to
+// 0x41 except 0x57 give 0. For example, kinds 1 to 4 give 0x80 and kinds 5 to 8 give 0x60.
 std::uint32_t Owner1011c70::GetSize(std::int32_t a_kind)
 {
     std::uint32_t size = 0;
