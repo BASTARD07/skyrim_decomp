@@ -10,5 +10,5 @@
 // guess: a script function; turns degrees into radians and passes them on.
 void Functiona25670(void* a_machine, std::uint32_t a_stack, void* a_unused, float a_degrees)
 {
-    g_object31a5478->Function8f8eb0(a_degrees * 0.017453292F);
+    g_object31a5478->Function8f8eb0(a_degrees * kRadiansPerDegreea25670);
 }

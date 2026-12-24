@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // IBSTCreator, VRefrInteraction: EXE_RTTI STANDIN; partial
-// g_object20b7158: GUESS(low)
+// g_object20b7158, T: GUESS(low)
 #pragma once
 
 struct VRefrInteraction;

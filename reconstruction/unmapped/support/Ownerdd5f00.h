@@ -12,7 +12,7 @@ class Partdd5f00
 public:
     void Functioncfd440();  // callee at 0xcfd440
 
-    std::uint64_t unk00;  // 00
+    std::uint64_t unk00;  // 00; its type is unknown
 };
 
 class Objectdd5f00

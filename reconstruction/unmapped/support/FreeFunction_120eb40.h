@@ -4,11 +4,13 @@
 // a_left, a_right, Function120eb40, a_value, Larger120eb40, Smaller120eb40: GUESS(low)
 #pragma once
 
+// Gives the larger number.
 inline float Larger120eb40(float a_left, float a_right)
 {
     return a_left > a_right ? a_left : a_right;
 }
 
+// Gives the smaller number.
 inline float Smaller120eb40(float a_left, float a_right)
 {
     return a_left < a_right ? a_left : a_right;

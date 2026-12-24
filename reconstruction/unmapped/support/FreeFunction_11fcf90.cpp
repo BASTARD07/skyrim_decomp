@@ -10,13 +10,14 @@
 #include <math.h>
 
 // guess: brings an angle into one full turn.
+// The first test is negated, so a value that is not a number is treated like a negative one.
 float Function11fcf90(float a_angle)
 {
     if (!(a_angle >= 0.0F)) {
-        return fmodf(a_angle + 6.2831855F, 6.2831855F);
+        return fmodf(a_angle + kFullTurn11fcf90, kFullTurn11fcf90);
     }
-    if (a_angle >= 6.2831855F) {
-        return fmodf(a_angle, 6.2831855F);
+    if (a_angle >= kFullTurn11fcf90) {
+        return fmodf(a_angle, kFullTurn11fcf90);
     }
     return a_angle;
 }

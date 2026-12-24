@@ -7,7 +7,7 @@
 // CI hash: 0x2020b0 ??0Owner2020b0@@QEAA@XZ
 #include "Owner2020b0.h"
 
-// Starts with a scale of one and no indices.
+// Starts with a factor of one, indices of -1 and no object.
 Owner2020b0::Owner2020b0() :
     unk10(1.0F),
     unk14(-1),

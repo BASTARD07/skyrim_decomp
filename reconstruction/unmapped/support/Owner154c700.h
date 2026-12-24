@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Layout154c700, Owner154c700: GUESS(low) STANDIN
-// unk00, unk40, g_layout20cff50, a_offset, unk08, Function154c700, a_index, a_first, a_second, Values: GUESS(low)
+// unk00, unk40, g_layout20cff50, a_offset, unk08, Function154c700, a_index, a_first, a_second, Values, values: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -19,6 +19,7 @@ extern const Layout154c700* g_layout20cff50;
 class Owner154c700
 {
 public:
+    // Gives the place for the values.
     float* Values(std::uint8_t a_offset)
     {
         return unk08 + a_offset;

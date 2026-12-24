@@ -11,6 +11,7 @@ public:
     virtual ~Base17b1330();  // callee at 0xd028f0
 };
 
+// The virtual table has no run-time type record, so the name of the class is unknown.
 class Object17b1330 : public Base17b1330
 {
 public:

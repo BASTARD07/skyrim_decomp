@@ -7,7 +7,7 @@
 // CI hash: 0x1147c90 ?Function1147c90@Owner1147c90@@QEAAXXZ
 #include "Owner1147c90.h"
 
-// Puts the second value of each node back into the first.
+// Puts the second value of each node back into the first, when the count is not zero.
 void Owner1147c90::Function1147c90()
 {
     if (unkE8) {

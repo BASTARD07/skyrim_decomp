@@ -8,4 +8,5 @@
 #include "IMapCameraCallbacks_17ac030.h"
 
 // Destroys the object when the program ends.
+// guess: the recorded name may be that of a base only; the class of the object itself is unknown.
 IMapCameraCallbacks g_object20bc368;

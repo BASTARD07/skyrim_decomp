@@ -5,10 +5,23 @@
 // Adapted bodies: none
 // 0x1181030 Owner1181030::Function1181030
 // CI hash: 0x1181030 ?Function1181030@Owner1181030@@QEAAXXZ
+// 0x1183630 Owner1181030::Function1183630
+// CI hash: 0x1183630 ?Function1183630@Owner1181030@@QEAAX_N@Z
 #include "Owner1181030.h"
 
-// Clears one flag of its part.
+// Clears the first flag of its part.
 void Owner1181030::Function1181030()
 {
-    unk18->unk370_0 = 0;
+    unk18->unk370 &= ~1;
+}
+
+// Sets the first flag of its part as the value says.
+void Owner1181030::Function1183630(bool a_value)
+{
+    if (a_value) {
+        unk18->unk370 |= 1;
+    }
+    else {
+        unk18->unk370 &= ~1;
+    }
 }

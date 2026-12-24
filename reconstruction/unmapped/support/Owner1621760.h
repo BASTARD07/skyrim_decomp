@@ -21,5 +21,5 @@ public:
     std::uint8_t unk00[0x78];  // 00
     Part1621760* unk78;  // 78
     std::uint8_t unk80[0x18];  // 80
-    std::uint64_t unk98;  // 98
+    std::uint64_t unk98;  // 98; only its address is used, its type is unknown
 };

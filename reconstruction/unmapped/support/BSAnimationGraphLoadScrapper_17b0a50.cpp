@@ -8,4 +8,5 @@
 #include "BSAnimationGraphLoadScrapper_17b0a50.h"
 
 // Destroys the object when the program ends.
+// guess: the recorded name may be that of a base only; the class of the object itself is unknown.
 BSAnimationGraphLoadScrapper g_object20c5c80;

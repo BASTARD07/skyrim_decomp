@@ -5,7 +5,10 @@
 // Adapted bodies: none
 // 0x17b82e0 g_entries3351620 (teardown)
 // CI hash: 0x17b82e0 ??__Fg_entries3351620@@YAXXZ
+// 0x17b8300 g_entries3351560 (teardown)
+// CI hash: 0x17b8300 ??__Fg_entries3351560@@YAXXZ
 #include "Entry17b82e0.h"
 
-// Destroys the entries when the program ends.
+// The entries of each table are destroyed when the program ends.
 Entry17b82e0 g_entries3351620[12];
+Entry17b82e0 g_entries3351560[12];

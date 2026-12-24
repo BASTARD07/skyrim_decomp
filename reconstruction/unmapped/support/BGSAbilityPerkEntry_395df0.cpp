@@ -7,7 +7,7 @@
 // CI hash: 0x395df0 ??0BGSAbilityPerkEntry@@QEAA@XZ
 #include "BGSAbilityPerkEntry_395df0.h"
 
-// Starts without a rank and without an ability.
+// Starts with its members at zero.
 BGSAbilityPerkEntry::BGSAbilityPerkEntry() :
     unk10(nullptr)
 {

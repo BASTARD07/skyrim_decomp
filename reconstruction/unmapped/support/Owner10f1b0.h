@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Owner10f1b0: GUESS(low) STANDIN
-// Function10f1b0, a_value, unk00, unk0A: GUESS(low)
+// Function10f1b0, a_value, unk00, unk0A, value: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -15,5 +15,5 @@ public:
     void Functionb73a60(void* a_first, void* a_second) const;
 
     std::uint8_t unk00[0x70];  // 00
-    std::uint64_t unk70;  // 70
+    std::uint64_t unk70;  // 70; only its address is used, its type is unknown
 };

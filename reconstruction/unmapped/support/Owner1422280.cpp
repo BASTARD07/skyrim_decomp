@@ -7,7 +7,7 @@
 // CI hash: 0x1422280 ?Function1422280@Owner1422280@@QEAAXXZ
 #include "Owner1422280.h"
 
-// Does the work once; the flag tells that it was done.
+// guess: does the work unless it was done; the called function is assumed to set the flag.
 void Owner1422280::Function1422280()
 {
     if (!unk11.load()) {

@@ -7,7 +7,7 @@
 // CI hash: 0x1559660 ?Function1559660@@YAII@Z
 #include "FreeFunction_1559660.h"
 
-// Gives the variant for a technique number, with one shared flag.
+// guess: gives the variant for a technique number, with one shared flag.
 std::uint32_t Function1559660(std::uint32_t a_technique)
 {
     std::uint32_t result = 0;

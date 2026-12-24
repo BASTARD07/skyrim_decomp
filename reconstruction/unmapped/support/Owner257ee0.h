@@ -7,11 +7,13 @@
 
 #include <cstdint>
 
+// Gives the larger number.
 inline float Larger257ee0(float a_left, float a_right)
 {
     return a_left > a_right ? a_left : a_right;
 }
 
+// Gives the smaller number.
 inline float Smaller257ee0(float a_left, float a_right)
 {
     return a_left < a_right ? a_left : a_right;

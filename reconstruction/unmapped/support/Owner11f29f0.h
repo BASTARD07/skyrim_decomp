@@ -13,6 +13,7 @@ struct Object11f29f0
     long unk00;  // 00
 };
 
+// partial: the destructor that gives the reference back is not declared
 struct Pointer11f29f0
 {
     Pointer11f29f0(const Pointer11f29f0& a_other) :
@@ -31,6 +32,7 @@ class Owner11f29f0
 {
 public:
     Owner11f29f0(std::uint32_t a_value, const Pointer11f29f0& a_object);
+    Owner11f29f0(const Owner11f29f0& a_other);
 
     std::uint32_t unk00;  // 00
     std::uint8_t unk04[0x4];  // 04

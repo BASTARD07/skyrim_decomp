@@ -7,8 +7,8 @@
 // CI hash: 0x15deb40 ?Function15deb40@@YAXXZ
 #include "FreeFunction_15deb40.h"
 
-// Copies one shared pointer to another.
+// Copies the pointer to a shared table to a second place.
 void Function15deb40()
 {
-    g_object369add0 = g_object369adc8;
+    g_entries369add0 = g_entries369adc8;
 }

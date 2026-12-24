@@ -12,7 +12,7 @@ class Object11b33e0
 public:
     void Function100e460(void* a_entry);  // callee at 0x100e460
 
-    std::uint64_t unk00;  // 00
+    std::uint64_t unk00;  // 00; its type is unknown
 };
 
 extern Object11b33e0 g_object3331f40;

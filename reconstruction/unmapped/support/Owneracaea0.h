@@ -17,7 +17,7 @@ class Secondacaea0
 {
 public:
     std::uint8_t unk00[0x10];  // 00
-    std::uint64_t unk10;  // 10
+    std::uint64_t unk10;  // 10; only its address is used, its type is unknown
 };
 
 struct Dataacaea0

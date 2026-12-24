@@ -10,6 +10,7 @@
 class Owner12c1a0
 {
 public:
+    // guess: sets both values; the source values are read before either is stored
     void Set(std::uint32_t a_first, float a_second)
     {
         unk00 = a_first;

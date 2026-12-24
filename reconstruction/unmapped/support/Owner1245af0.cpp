@@ -7,7 +7,7 @@
 // CI hash: 0x1245af0 ?Function1245af0@Owner1245af0@@QEBAIXZ
 #include "Owner1245af0.h"
 
-// Gives the result for its state: one when it is done, else zero.
+// Gives one in state two, else zero.
 std::uint32_t Owner1245af0::Function1245af0() const
 {
     switch (unk10) {

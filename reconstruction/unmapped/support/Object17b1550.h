@@ -5,6 +5,7 @@
 // g_object20cd890: GUESS(low)
 #pragma once
 
+// The virtual table has no run-time type record, so the name of the class is unknown.
 class Object17b1550
 {
 public:

@@ -15,7 +15,7 @@ public:
     void Functionb657c0(void* a_result) const;
 
     std::uint8_t unk00[0x70];  // 00
-    std::uint64_t unk70;  // 70
+    std::uint64_t unk70;  // 70; only its address is used, its type is unknown
     std::uint8_t unk78[0x58];  // 78
-    std::uint64_t unkD0;  // D0
+    std::uint64_t unkD0;  // D0; only its address is used, its type is unknown
 };

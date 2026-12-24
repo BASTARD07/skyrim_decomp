@@ -7,7 +7,7 @@
 // CI hash: 0xac52c0 ?Functionac52c0@@YAHH@Z
 #include "FreeFunction_ac52c0.h"
 
-// Gives the bytes for the count, rounded up to a power of two of 32-byte entries.
+// Gives the bytes for the count: 32 for each entry, for at least four and a doubling number of entries.
 std::int32_t Functionac52c0(std::int32_t a_count)
 {
     std::int32_t capacity = 4;

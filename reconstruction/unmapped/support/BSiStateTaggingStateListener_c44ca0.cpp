@@ -7,7 +7,8 @@
 // CI hash: 0xc44ca0 ??0BSiStateTaggingStateListener@@QEAA@II@Z
 #include "BSiStateTaggingStateListener_c44ca0.h"
 
-// Starts with one reference and keeps the two values.
+// Keeps the two values.
+// guess: the first constant holds a size of 0xFFFF and, above it, a reference count of one.
 BSiStateTaggingStateListener::BSiStateTaggingStateListener(std::uint32_t a_first, std::uint32_t a_second) :
     unk08(0x1FFFF),
     unk10(a_first),

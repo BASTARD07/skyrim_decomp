@@ -8,4 +8,5 @@
 #include "IMovementFormIDManager_179d870.h"
 
 // Destroys the object when the program ends, and forgets it as the shared instance.
+// guess: the recorded name may be that of a base only; the class of the object itself is unknown.
 IMovementFormIDManager g_object20b8040;

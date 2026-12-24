@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-extern std::uint8_t g_object20bce08;
+extern std::uint8_t g_object20bce08;  // only its address is used, its type is unknown
 
 void Functionaa6770(void* a_first, void* a_object, void* a_second, void* a_third);  // callee at 0xaa6770
 

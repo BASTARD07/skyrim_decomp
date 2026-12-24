@@ -7,7 +7,8 @@
 // CI hash: 0xab0920 ??0hkStatisticsCollector@@QEAA@PEAX@Z
 #include "hkStatisticsCollector_ab0920.h"
 
-// Starts with one reference and without results.
+// Keeps the value and clears the flag.
+// guess: the first constant holds a size of 0xFFFF and, above it, a reference count of one.
 hkStatisticsCollector::hkStatisticsCollector(void* a_value) :
     unk08(0x1FFFF),
     unk18(a_value),

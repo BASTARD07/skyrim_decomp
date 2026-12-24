@@ -7,7 +7,7 @@
 // CI hash: 0x10f0e50 ??0Owner10f0e50@@QEAA@XZ
 #include "Owner10f0e50.h"
 
-// Starts without an index and in use.
+// Starts with an index of -1 and the flag set.
 Owner10f0e50::Owner10f0e50() :
     unk00(-1),
     unk04(true),

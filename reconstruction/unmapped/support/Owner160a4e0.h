@@ -15,6 +15,7 @@ public:
     long unk08;  // 08
 };
 
+// partial: the destructor that gives the reference back is not declared
 struct Pointer160a4e0
 {
     Pointer160a4e0(const Pointer160a4e0& a_other)

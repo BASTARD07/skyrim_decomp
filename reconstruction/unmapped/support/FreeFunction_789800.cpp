@@ -10,8 +10,9 @@
 #include <intrin.h>
 
 // Switches the shared index between zero and one.
+// NOTE: only the store is atomic; the index is read before it, so two threads can lose a switch.
 void Function789800()
 {
-    // threads share the index, so it is switched atomically
+    // threads share the index, so the new value is stored atomically
     _InterlockedExchange(&g_index3245504, 1 - g_index3245504);
 }

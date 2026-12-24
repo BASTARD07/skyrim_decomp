@@ -5,6 +5,7 @@
 // g_object3261330: GUESS(low)
 #pragma once
 
+// Several classes share this virtual table, so its recorded name does not tell the class.
 class Object17b05f0
 {
 public:

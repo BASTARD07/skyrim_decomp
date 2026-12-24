@@ -12,7 +12,7 @@ class Partc31a70
 public:
     void Functionc9cf10(float a_first, float a_second, void* a_third);  // callee at 0xc9cf10
 
-    std::uint32_t unk00;  // 00
+    std::uint32_t unk00;  // 00; its type is unknown
 };
 
 class Sourcec31a70

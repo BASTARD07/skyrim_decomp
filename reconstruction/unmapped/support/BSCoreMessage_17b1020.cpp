@@ -8,4 +8,5 @@
 #include "BSCoreMessage_17b1020.h"
 
 // Destroys the object when the program ends.
+// guess: the recorded name may be that of a base only; the class of the object itself is unknown.
 BSCoreMessage g_object20ccac0;

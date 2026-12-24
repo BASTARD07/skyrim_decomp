@@ -7,7 +7,7 @@
 // CI hash: 0x4a35d0 ?Function4a35d0@Owner4a35d0@@QEAA?AUHandle4a35d0@@XZ
 #include "Owner4a35d0.h"
 
-// Gives the handle, or the shared empty one while the flag is set.
+// Gives the handle of the object, or the shared one while the flag is set.
 Handle4a35d0 Owner4a35d0::Function4a35d0()
 {
     Handle4a35d0 result = g_handle219e55c;

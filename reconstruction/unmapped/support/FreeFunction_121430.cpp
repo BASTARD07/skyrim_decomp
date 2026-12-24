@@ -7,8 +7,8 @@
 // CI hash: 0x121430 ?Function121430@@YAXXZ
 #include "FreeFunction_121430.h"
 
-// Copies one shared pointer to another.
+// Copies the pointer to a shared table to a second place.
 void Function121430()
 {
-    g_object369add0 = g_object369adc8;
+    g_entries369add0 = g_entries369adc8;
 }

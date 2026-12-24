@@ -7,7 +7,7 @@
 // CI hash: 0x1138220 ?Function1138220@Owner1138220@@QEAAXPEAX@Z
 #include "Owner1138220.h"
 
-// Sets the pointer and marks it as present.
+// guess: sets the pointer and marks it as present.
 void Owner1138220::Function1138220(void* a_value)
 {
     unk20 = a_value;
