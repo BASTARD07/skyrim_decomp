@@ -132,7 +132,7 @@ CHECK_JOBS = ('check', 'Infrastructure checks / check')
 REVIEW_MODEL = 'gpt-6.1-terra'
 # Fallback reviewer when codex fails for an account or capacity reason; read-only tools only.
 CLAUDE_BIN = shutil.which('claude') or str(Path.home() / '.local/bin/claude')
-CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-5'
+CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-6'
 AGY_BIN = shutil.which('agy') or 'agy'
 AGY_REVIEW_MODEL = 'gemini-4-neon-high'
 AGY_EFFORT_SUFFIX = re.compile(r'-(?:low|medium|high|xhigh|max)$')
