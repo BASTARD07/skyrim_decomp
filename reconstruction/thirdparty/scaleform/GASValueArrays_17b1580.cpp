@@ -13,7 +13,7 @@
 // Adapted bodies: none.
 #include "GASValueArrays_17b1580.h"
 
-GASValue g_values20cdda0[4];
-GASValue g_values3276610[4];
-GASValue g_values20cde20[2];
-GASValue g_values3276690[2];
+GASValue g_values20cdda0[GASValueArrays_17b1580::kLargeCount];
+GASValue g_values3276610[GASValueArrays_17b1580::kLargeCount];
+GASValue g_values20cde20[GASValueArrays_17b1580::kSmallCount];
+GASValue g_values3276690[GASValueArrays_17b1580::kSmallCount];
