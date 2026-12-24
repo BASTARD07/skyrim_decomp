@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functione7b3c0.
 // SPDX-License-Identifier: CC0-1.0
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xe7b3c0 Functione7b3c0
 // CI hash: 0xe7b3c0 ?Functione7b3c0@@YAHPEAUTimerHooks_e7b3c0@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b30000_2_o2.cpp:763
@@ -19,7 +19,7 @@ std::int32_t Functione7b3c0(TimerHooks_e7b3c0* a_hooks)
     Functionea9b00(a_hooks->allocFunction);
     Functionea9ae0(a_hooks->freeFunction);
     std::uint32_t period = 1;
-    TimerCaps_e7b3c0 caps;
+    TimerCaps_e7b320 caps;
     if (timeGetDevCaps(&caps, 8) == 0 && caps.periodMin > period)
         period = caps.periodMin;
     Functionea9d20(period);
