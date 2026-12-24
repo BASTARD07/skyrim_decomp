@@ -35,7 +35,7 @@ not count against the header budget, and it feeds the rule ranking at the top of
 **Check the sibling x64 hint first.** `./sr start` prints the closest compiled Fallout siblings (needs `./sr setup`
 once) and writes them to `sibling_x64.json` in the task folder. An `EXACT SHAPE` line means the body can be
 transplanted with `tools/sibling_transplant.py`, which writes the `SIBLING(...)` labels; only `compare` decides.
-Stuck or unsure? Ask in [Discussions (Q&A)](https://github.com/Mudcrab-Team/skyrim_decomp/discussions/categories/q-a).
+Stuck or unsure? Open an issue ([Getting help](contributing-agent.md#getting-help)).
 
 Aim for 50 to 200 functions per PR (2000 is the per-PR cap); more is fine, and one PR per family or
 class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Fewer,
@@ -91,9 +91,18 @@ Never post listings, pseudo-C, Ghidra projects, bytes, objects, raw diagnostics 
 skeleton's short header (below) and fill the `Code origin:` placeholder truthfully in each file,
 including adaptations and sources. Community headers are
 hypotheses, not binary proof. Never write `asm`, `##`, `#pragma` (except `once`), byte arrays or
-`\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass.
+`\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass. The one exception for
+byte arrays is a recorded lookup table of an MIT library (`PROVENANCE.md`, "Library lookup tables").
+Source of an open-source library in the game may be used under its label and notice line; `PROVENANCE.md` lists the
+recorded libraries and says how to add one with a permissive licence.
 
-Both siblings also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
+FNV and Fallout 3 also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
+
+For Fallout 4 (`momusdigital/f4_decomp`, CC0-1.0) use `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)` and
+`Sibling source: momusdigital/f4_decomp@ac7151ed <path>:<line>`. It is a 64-bit VC++ 2012 build, so bodies are often
+close to ours, but layouts and offsets still need proof on the Skyrim target. Each function there has its own copy of the
+types it uses (`f4m_<address>` namespaces): never copy those namespaces or address names, and take nothing its
+comments attribute to an SDK.
 
 For Fallout 3 (`momusdigital/f3_decomp`, CC0-1.0) the same with `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`
 and `Sibling source: momusdigital/f3_decomp@f5bac1b5 <path>:<line>`. Read FO3 and FNV first for
@@ -247,11 +256,11 @@ A stuck function at a best score of 90% or higher goes to one [permuter run](per
 Verify any winner with `compare` and submit it through the usual flow. For a lower score or
 a run that does not recover a match, park it in the near-miss pool with a give-up record:
 `./sr release 0x<rva> --reason "<one line>" --category <control-flow|register-schedule|inline-set|layout-unknown|eh-frame|callee-missing|signature-wrong|other> --tried "<one short try>" --tried "..." --still-differs "<in words>" --suspected-cause "<one sentence>"`
-releases the claim and writes `data/giveups/<build id>/<rva>.json` with those words, the best similarity of your last compare, your model and `./sr`. The file is committed by your next `submit`
+releases the claim and writes `data/giveups/<build id>/<rva>.json` with those words, the best similarity of your last compare, your model (`--model <id>` if another one drafted it) and `./sr`. The file is committed by your next `submit`
 (a PR may carry it with units or notes, or alone); it is words and numbers only, and the leak scan and `tools/giveup.py check` refuse instructions, bytes and paths.
 To share your original best source, add `--draft-from <file.cpp> --best-similarity <percent> --similarity-basis "<metric>"`
 (or `--best-distance <distance>`) to `release`. Use the score measured for that exact source. You can also use
-`./sr note --rva 0x<rva>` with the same give-up and draft flags. The source lands under `drafts/<build>/<rva>.cpp`,
+`./sr note --rva 0x<rva>` with the same give-up and draft flags (`--model` too). The source lands under `drafts/<build>/<rva>.cpp`,
 with its original declaration headers in `drafts/<build>/include/<rva>/`. Keep the declarations beside the source
 or pass `--draft-declarations <dir>` for a separate snapshot directory. Each copied header needs the same
 exposure, provenance and licence labels as a unit header.

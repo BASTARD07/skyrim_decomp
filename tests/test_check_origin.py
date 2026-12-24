@@ -189,6 +189,28 @@ void Thing::Different() { Compute(); }
         self.assertTrue(co.declared('// Same\n// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/Thing.cpp:3',
                                     'momusdigital/f3_decomp', 'src/Thing.cpp', 'Same'))
 
+    def test_f4_sibling_is_a_default_source_and_needs_its_line(self):
+        self.assertEqual(co.DEFAULT_SOURCES['momusdigital/f4_decomp'][:2], ('.local/sources/f4_decomp', 'CC0-1.0'))
+        self.assertIn('momusdigital/f4_decomp', co.SIBLINGS)
+        self.assertFalse(co.declared('// Same: see src/f4global/a.cpp', 'momusdigital/f4_decomp', 'src/f4global/a.cpp', 'Same'))
+        self.assertTrue(co.declared('// Same\n// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/a.cpp:3',
+                                    'momusdigital/f4_decomp', 'src/f4global/a.cpp', 'Same'))
+
+    def test_every_tool_knows_the_same_public_siblings_at_the_same_pins(self):
+        import check_labels
+        import contrib
+        import lint_reconstruction
+        public = {contrib.SIBLING_SOURCE[0]: (contrib.SIBLING_SOURCE[1], contrib.SIBLING_SOURCE[2], 'CC0-1.0'),
+                  **contrib.SIBLING_EXTRA_SOURCES}
+        self.assertEqual(set(public), co.SIBLINGS - {'fo4-private'})
+        self.assertEqual(set(public), set(lint_reconstruction.SIBLING_SOURCES) - {'fo4-private'})
+        for repo, (path, revision, licence) in public.items():
+            with self.subTest(repo=repo):
+                pin, word = lint_reconstruction.SIBLING_SOURCES[repo]
+                self.assertTrue(revision.startswith(pin))
+                self.assertEqual((word, licence), (licence, co.DEFAULT_SOURCES[repo][1]))
+                self.assertEqual((path, path), (co.DEFAULT_SOURCES[repo][0], check_labels.DEFAULT_SIBLINGS[repo]))
+
     def test_threshold(self):
         self.write('')
         self.assertTrue(any(h['function'] == 'Thing::Same' for h in co.check_unit([self.unit], self.clones,

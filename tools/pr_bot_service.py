@@ -15,6 +15,7 @@ import time
 import tomllib
 import xml.etree.ElementTree as ET
 
+import local_load
 import pr_bot_deploy
 import repo_slug
 
@@ -112,7 +113,7 @@ def runners_template(platform):
                 machine='operator-workstation', loader='native' if windows else 'wine',
                 msvc=('.local/toolchains/msvc-19.16.27054' if platform.startswith('linux') else '.local/contrib/msvc'),
                 work='.local/verifier/hosts/local/work',
-                max_parallel=2)
+                max_parallel=local_load.compile_jobs())
     if not windows:
         host['wineprefix'] = '.local/verifier/hosts/local/wineprefix'
     if platform == 'darwin':
