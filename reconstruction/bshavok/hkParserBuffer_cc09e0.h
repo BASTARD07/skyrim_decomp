@@ -18,7 +18,7 @@ struct hkBool_cc09e0 {
 // Partial view of hkParserBuffer: the read position and the end of the buffered text.
 class hkParserBuffer_cc09e0 {
 public:
-    int getPostSize() const { return static_cast<int>(&data[size] - position); }
+    int getPostSize() const { return size - static_cast<int>(position - data); }
     int read(int a_size);                        // callee at 0xcc0a80
     int requirePostSize(int a_size)
     {
