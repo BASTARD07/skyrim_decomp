@@ -664,22 +664,27 @@ def add_image_references(tree, task_json, rvas, image_bytes):
     return written
 
 
+MAX_FINDING_LINE = 600
+
+
 def publishable_finding(line):
     """The finding as a public comment may carry it, or None when nothing publishable is left.
 
     A lint or origin line quotes code now and then (a brace, a hex run, a path). Dropping the whole line left
     the contributor with "N more finding(s) not shown" and no way to tell what to fix, so the offending
-    fragments are cut out and the rest of the sentence, with its "fix:" half, stays.
+    fragments are cut out and the rest of the sentence, with its "fix:" half, stays. The length limit of a Reviewer
+    record does not apply: an origin finding names two files and is often longer, with nothing in it to hide.
     """
     import check
-    text = line[:600]
-    if check.naming_finding_problem(text) is None:
+    text = line[:MAX_FINDING_LINE]
+    if check.naming_finding_problem(text, MAX_FINDING_LINE) is None:
         return text
     for pattern, _what in check.NAMING_FINDING_BANNED:
         text = pattern.sub('...', text)
     text = check.BYTE_RUN.sub('...', text)
     text = re.sub(r'(?:\.\.\.[ ,;:-]*){2,}', '... ', text).strip()
-    return text if check.naming_finding_problem(text) is None and text.replace('.', '').strip() else None
+    fine = check.naming_finding_problem(text, MAX_FINDING_LINE) is None and text.replace('.', '').strip()
+    return text if fine else None
 
 
 def scope_problem(files):
