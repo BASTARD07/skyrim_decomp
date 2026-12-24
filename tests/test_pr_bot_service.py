@@ -121,6 +121,12 @@ class ServiceTests(unittest.TestCase):
         bad = service.check(service.load_config(self.path), 'linux', self.mock_git(), lambda exe, **kwargs: exe)
         self.assertTrue(any('SR_REVIEW_BACKEND' in item for item in bad))
 
+    def test_the_bot_reads_and_writes_utf_8_on_every_system(self):
+        env = self.config().env()
+        done = subprocess.run([sys.executable, '-c', 'import sys; print(sys.flags.utf8_mode)'], env=env,
+                              capture_output=True, text=True, check=True)
+        self.assertEqual(done.stdout.strip(), '1')
+
     def test_service_definitions_preserve_arguments_and_restart(self):
         args = ['python', 'path with a space/service.py', '--config', 'private config.toml', 'run']
         mac = plistlib.loads(service.service_definition('darwin', 'fake-service', args))

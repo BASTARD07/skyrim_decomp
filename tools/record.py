@@ -336,7 +336,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
             for name, render in (('docs/progress.svg', build_progress_svg.render),
                                  ('docs/progress-map.svg', build_progress_svg.render_map)):
                 if (root / 'data/scope.json').is_file():
-                    (root / name).write_text(render(root))
+                    (root / name).write_text(render(root), encoding='utf-8', newline='\n')
                     out['files'].append(name)
     # Records are committed as shards; the loose files written above were only the working copy.
     out['files'] = record_store.fold(root, out['files'])

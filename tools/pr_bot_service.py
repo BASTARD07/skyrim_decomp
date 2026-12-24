@@ -66,6 +66,7 @@ class Config:
                    SR_BOT_PIN=str(self.pin), SR_BOT_PYTHON=sys.executable, SR_BOT_DRY_RUN_LIMIT=str(self.sample_limit),
                    SR_RUNNERS_CONFIG=str(self.runners), SR_TARGET_IMAGE=str(self.image),
                    SR_FUNCTION_TABLE=str(self.table), PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8',
+                   PYTHONUTF8='1',  # Windows' default would write a tracked file as cp1252 when a tool names no encoding
                    GH_HOST='github.com')
         env.setdefault('SR_VERIFIER_STATE', str(self.root / '.local/verifier'))
         return env
