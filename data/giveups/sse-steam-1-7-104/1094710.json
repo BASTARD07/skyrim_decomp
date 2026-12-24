@@ -6,10 +6,10 @@
     {
       "category": "other",
       "tried": [
-        "The first component size as a variable of the function, which gives the right frame",
+        "The first component size as a variable of the function",
         "Twelve element types and four forms of the swap"
       ],
-      "still_differs": "The target reads the copied number back from memory before the swap, the candidate keeps it in a register",
+      "still_differs": "One value is read a second time; the candidate reuses it",
       "suspected_cause": "The same open question as for the byte order readers in pull request 1956 of this repository",
       "best_similarity": 83.2,
       "similarity_basis": "aligned shape similarity",

@@ -13,6 +13,7 @@ std::uint32_t SaveMoppCode10949f0(NiStream& a_stream, const hkpMoppCode* a_code)
     if (a_code) {
         const std::uint32_t size = a_code->data._size;
         a_stream.oStr->WriteValue(size);
+        // guess: the source copies the offset and the type before the stream takes their address.
         const hkVector4 offset = a_code->info.offset;
         a_stream.oStr->WriteValue(offset);
         const hkEnum8 buildType = a_code->buildType;

@@ -14,7 +14,7 @@ bool NiStream::LoadHeader()
     char line[0x80];
     iStr->GetLine(line, sizeof(line));
     if (!strstr(line, g_headerMark1a47368)) {
-        lastError = 2;
+        lastError = NOT_NIF_FILE;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_notOurFile1a47378);
         return false;
     }
@@ -22,39 +22,39 @@ bool NiStream::LoadHeader()
     iStr->SetEndianSwap(false);
     iStr->ReadValue(nifMaxVersion);
     if (nifMaxVersion < ms_uiNifMinVersion) {
-        lastError = 3;
+        lastError = OLDER_VERSION;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_tooOld1a47388);
         return false;
     }
     if (nifMaxVersion > ms_uiNifMaxVersion) {
-        lastError = 4;
+        lastError = LATER_VERSION;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_tooNew1a473a0);
         return false;
     }
 
-    sourceIsLittleEndian = true;
-    if (nifMaxVersion >= 0x14000003) {
+    sourceIsLittleEndian = kPlatformIsLittleEndian;
+    if (nifMaxVersion >= GetVersion(20, 0, 0, 3)) {
         iStr->ReadValue(sourceIsLittleEndian);
     }
-    if (sourceIsLittleEndian != true && Functioneae2c0()) {
-        lastError = 6;
+    if (sourceIsLittleEndian != kPlatformIsLittleEndian && Functioneae2c0()) {
+        lastError = ENDIAN_MISMATCH;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_wrongByteOrder1a473b8);
         return false;
     }
 
-    if (nifMaxVersion >= 0xA000108) {
+    if (nifMaxVersion >= GetVersion(10, 0, 1, 8)) {
         NiStreamLoadBinary(*this, nifMaxUserDefinedVersion);
-        if (nifMaxVersion == 0xA000165) {
+        if (nifMaxVersion == GetVersion(10, 0, 1, 101)) {
             nifMaxUserDefinedVersion = 1;
         }
     }
     if (nifMaxUserDefinedVersion < ms_uiNifMinUserDefinedVersion) {
-        lastError = 3;
+        lastError = OLDER_VERSION;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_userTooOld1a473d0);
         return false;
     }
     if (nifMaxUserDefinedVersion > ms_uiNifMaxUserDefinedVersion) {
-        lastError = 4;
+        lastError = LATER_VERSION;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_userTooNew1a473f8);
         return false;
     }
@@ -64,11 +64,11 @@ bool NiStream::LoadHeader()
     objects.SetSize(objectCount);
 
     header.version = 0;
-    if (nifMaxVersion > 0xA000100 && (nifMaxVersion <= 0xA000108 || nifMaxUserDefinedVersion != 0)) {
-        if (nifMaxVersion > 0xA000101) {
+    if (nifMaxVersion > GetVersion(10, 0, 1, 0) && (nifMaxVersion <= GetVersion(10, 0, 1, 8) || nifMaxUserDefinedVersion != 0)) {
+        if (nifMaxVersion > GetVersion(10, 0, 1, 1)) {
             NiStreamLoadBinary(*this, header.version);
-            if (nifMaxVersion == 0xA000102) {
-                nifMaxVersion = 0xA000101;
+            if (nifMaxVersion == GetVersion(10, 0, 1, 2)) {
+                nifMaxVersion = GetVersion(10, 0, 1, 1);
             }
         }
         std::uint8_t length;
@@ -78,18 +78,18 @@ bool NiStream::LoadHeader()
         NiStreamLoadBinary(*this, header.processScript, length);
         iStr->ReadValue(length);
         NiStreamLoadBinary(*this, header.exportScript, length);
-        if (header.version < 72) {
-            lastError = 3;
+        if (header.version < kMinHeaderVersion) {
+            lastError = OLDER_VERSION;
             strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_headerTooOld1a47420);
             return false;
         }
-        if (header.version > 100) {
-            lastError = 4;
+        if (header.version > kMaxHeaderVersion) {
+            lastError = LATER_VERSION;
             strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_headerTooNew1a47440);
             return false;
         }
     }
 
-    iStr->SetEndianSwap(sourceIsLittleEndian != true);
+    iStr->SetEndianSwap(sourceIsLittleEndian != kPlatformIsLittleEndian);
     return true;
 }

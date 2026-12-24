@@ -10,7 +10,7 @@
         "The strings through an accessor, a pointer and a reference",
         "The length as 32 and 64 bits"
       ],
-      "still_differs": "One pair of registers, for the string array and the index, is swapped in the first loop",
+      "still_differs": "Which of two values gets which register in the first loop",
       "suspected_cause": "Unknown; the second loop of the same function agrees",
       "best_similarity": 95.2,
       "similarity_basis": "aligned shape similarity",

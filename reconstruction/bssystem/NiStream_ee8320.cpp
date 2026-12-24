@@ -14,13 +14,12 @@ void NiStream::BackgroundLoadBegin()
     if (!unk2F8) {
         unk2F8 = new BackgroundLoadProcedure(this);
     }
-    NiStreamBackgroundTask* const thread = NiStreamBackgroundTask::Create(unk2F8, 0xFFFFFFFFu);
-    unk2F0 = thread;
-    thread->SetAffinity(NiProcessorAffinity(4, 12));
+    unk2F0 = NiStreamBackgroundTask::Create(unk2F8, 0xFFFFFFFFu);
+    unk2F0->SetAffinity(NiProcessorAffinity(4, 12));
     if (inputFilePath[0]) {
         unk2F0->SetName(inputFilePath);
     }
     unk2F0->SetPriority(unk300);
     unk2F0->Resume();
-    unk2D8 = 1;
+    unk2D8 = LOADING;
 }

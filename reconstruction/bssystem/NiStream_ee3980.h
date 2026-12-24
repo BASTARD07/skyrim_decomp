@@ -25,10 +25,16 @@
 // BSDynamicTriShape, BSFadeNode, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiAVObject, NiCloningProcess, NiControllerManager, NiGeometry, NiNode, NiParticles, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody, _absoluteCurrentPos, _capacity, _data, _freeIdx, _growthSize, _ptr, _refCount, _size, _readFn, _writeFn, author, exportScript, filePath, fixedStrings, groups, header, iStr, inputFilePath, lastError, lastErrorMessage, lastLoadedRTTI, linkBlockIndex, linkIndex, niAVObjectFlags, niPropertyFlags, niTimeControllerFlags, nifMaxUserDefinedVersion, nifMaxVersion, oStr, objectSizes, objects, postLink, processScript, registerMap, topObjects, version, _copy, first, item, next, second, link, load, read, local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // _base, _buffer, _children, _flags, _logicalSize, _name, _raw, _vtable, debugInfo, lockCount, lockSemaphore, owningThread, recursionCount, spinCount, unk2D6, unk2DD, unk2EC, unk61C, unkC4, _unk04, _unk08, _unk0C, _unk10, _unk14, _unk1C, _unk20, _unk21, _unk2C, _unk30, _unkF8, _allocator: GUESS(low)
 // NiThreadProcedure, NiStream::BackgroundLoadProcedure: EXE_RTTI
-// NiProcessorAffinity, NiProcessorAffinity::first, NiProcessorAffinity::second, _threadId, _affinity, _unk14, g_shortThreadName1a47078: GUESS(low)
+// NiThreadProcedure::ThreadProcedure: GUESS(low); the name that the accepted unit gamebryo/nimain/NiStream_ee4a50 gives the function
+// NiProcessorAffinity: GUESS(low); a comment in include/NiStream.h of the New Vegas sibling gives the name, the class there is called ProcessorAffinity
+// m_eIdealProcessor, m_uiAffinityMask, ThreadStatus, IDLE, LOADING, CANCELLING, PAUSING, PAUSED: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); include/NiStream.h:60
+// FILE_NOT_LOADED, NOT_NIF_FILE, OLDER_VERSION, LATER_VERSION, ENDIAN_MISMATCH: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); src/f4staging/f4blk_141bb0000_b_f4.cpp:514
+// kPlatformIsLittleEndian, GetVersion, a_major, a_minor, a_patch, a_internal: GUESS(low)
+// GetIdealProcessor, SetIdealProcessor, GetAffinityMask, SetAffinityMask, PauseIfAsked: GUESS(low)
+// _threadId, _affinity, _unk14, g_shortThreadName1a47078: GUESS(low)
 // NiStreamBackgroundTask::Create, ::SetPriority, ::Resume, ::ApplyAffinity, ::SetAffinity, ::SetName: GUESS(low); callees at 0xeafeb0, 0xeaffa0, 0xeaffc0 and 0xeaeea0, the last two are inline
 // NiBinaryStream::GetLine: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name only, the callee is at 0xeae1b0
-// NiObject::IsKindOf: GUESS(low); the common name of this test in the siblings
+// NiObject::IsKindOf: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); name only
 // NiStream::BackgroundLoadBegin: GUESS(low); a comment in a header of the New Vegas sibling lists the name
 // NiTPointerAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Method names written as Function<rva> are address placeholders: GUESS(low)
@@ -145,26 +151,36 @@ extern long g_pendingCount;
 extern void* g_semaphore;
 
 // Which processors a thread may run on.
-struct NiProcessorAffinity
+class NiProcessorAffinity
 {
-    NiProcessorAffinity(std::uint32_t a_first, std::uint32_t a_second) : first(a_first), second(a_second) {}
-    NiProcessorAffinity& operator=(const NiProcessorAffinity& a_other)
+public:
+    NiProcessorAffinity(std::uint32_t a_idealProcessor, std::uint32_t a_affinityMask) :
+        m_eIdealProcessor(a_idealProcessor), m_uiAffinityMask(a_affinityMask)
     {
-        second = a_other.second;
-        first = a_other.first;
-        return *this;
     }
 
-    std::uint32_t first;   // 00
-    std::uint32_t second;  // 04
+    std::uint32_t GetIdealProcessor() const { return m_eIdealProcessor; }
+    void SetIdealProcessor(std::uint32_t a_idealProcessor) { m_eIdealProcessor = a_idealProcessor; }
+    std::uint32_t GetAffinityMask() const { return m_uiAffinityMask; }
+    void SetAffinityMask(std::uint32_t a_affinityMask) { m_uiAffinityMask = a_affinityMask; }
+
+    std::uint32_t m_eIdealProcessor;  // 00
+    std::uint32_t m_uiAffinityMask;   // 04
 };
 
-// The work a thread does; its run function is not declared here.
+// The work a thread does.
 class NiThreadProcedure
 {
 public:
+    // guess: declared in this class; the work of NiStream is allocated on the game's heap.
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
     NiThreadProcedure();
-    virtual ~NiThreadProcedure();
+    virtual ~NiThreadProcedure();                             // 00
+    virtual std::uint32_t ThreadProcedure();                  // 01; what the thread runs
 };
 
 extern const char g_shortThreadName1a47078[];
@@ -186,7 +202,8 @@ public:
     void SetAffinity(const NiProcessorAffinity& a_affinity)
     {
         if (ApplyAffinity(a_affinity)) {
-            _affinity = a_affinity;
+            _affinity.SetAffinityMask(a_affinity.GetAffinityMask());
+            _affinity.SetIdealProcessor(a_affinity.GetIdealProcessor());
         }
     }
 
@@ -1159,6 +1176,29 @@ class NiStream
 public:
     class BackgroundLoadProcedure;
 
+    // Why the last file could not be loaded, for lastError.
+    enum
+    {
+        FILE_NOT_LOADED = 1,
+        NOT_NIF_FILE = 2,
+        OLDER_VERSION = 3,
+        LATER_VERSION = 4,
+        ENDIAN_MISMATCH = 6
+    };
+
+    // What the background thread does, for unk2D8.
+    enum ThreadStatus
+    {
+        IDLE,
+        LOADING,
+        CANCELLING,
+        PAUSING,
+        PAUSED
+    };
+
+    // The byte order of the platform, for sourceIsLittleEndian.
+    static constexpr bool kPlatformIsLittleEndian = true;
+
     NiStream();
     virtual ~NiStream();  // 00
 
@@ -1220,6 +1260,23 @@ public:
             }
         }
         return 0xFFFFFFFFu;
+    }
+    // The number of a file version from its four parts.
+    static constexpr std::uint32_t GetVersion(
+        std::uint32_t a_major,
+        std::uint32_t a_minor,
+        std::uint32_t a_patch,
+        std::uint32_t a_internal)
+    {
+        return (a_major << 24) | (a_minor << 16) | (a_patch << 8) | a_internal;
+    }
+    // Stops the background thread when another one asked for a pause.
+    void PauseIfAsked()
+    {
+        if (unk2D8 == PAUSING) {
+            unk2D8 = PAUSED;
+            unk2F0->Suspend();
+        }
     }
     void ResetLastErrorInfo() noexcept
     {

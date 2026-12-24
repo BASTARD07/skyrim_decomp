@@ -10,7 +10,7 @@
         "The vector scaled through the merged vector class",
         "The build type as a byte and as an enumerator"
       ],
-      "still_differs": "The offset of the thread-local word is kept in a register in the target, and the last two stores of the constructor are the other way round",
+      "still_differs": "The order of the last two members that the constructor sets, and one value kept longer",
       "suspected_cause": "Unknown",
       "best_similarity": 84.6,
       "similarity_basis": "aligned shape similarity",

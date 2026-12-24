@@ -7,11 +7,11 @@
       "category": "eh-frame",
       "tried": [
         "The sibling's body with a named counted pointer",
-        "Counted pointer whose constructor tests its argument: the code bytes agree when the array tests its slots directly",
+        "A counted pointer whose constructor tests its argument, with direct slot tests",
         "Comparisons with an empty pointer in every combination of the three tests",
         "A named empty pointer, a slot reference and a slot pointer"
       ],
-      "still_differs": "With direct slot tests all code bytes agree but the exception table has one state fewer; with a comparison against an empty pointer the state is there, but the array pointer is read again",
+      "still_differs": "The code agrees with one form of the slot tests, but not the exception data; with another form it is the other way round",
       "suspected_cause": "How the original array class compares a slot with an empty pointer is not known",
       "best_similarity": 96.0,
       "similarity_basis": "aligned shape similarity",

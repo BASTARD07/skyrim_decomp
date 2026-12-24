@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "NiStream_ee3be0.h"
 
-// Closes the files, forgets the objects and ends the background work.
+// Closes the files, forgets the objects and deletes the work of the background thread.
 NiStream::~NiStream()
 {
     delete iStr;

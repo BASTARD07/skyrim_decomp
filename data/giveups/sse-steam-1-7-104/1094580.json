@@ -10,7 +10,7 @@
         "Signed and unsigned counts",
         "The byte swap of a vector as four swaps of a number"
       ],
-      "still_differs": "The target loads the stream pointer before it computes the address of the element, and keeps a zero in a register over the loop",
+      "still_differs": "The order of two steps at the start of each element, and one value kept over the loop",
       "suspected_cause": "The original read helper is not known",
       "best_similarity": 66.4,
       "similarity_basis": "aligned shape similarity",

@@ -30,7 +30,7 @@
         "The loop with a 32-bit and a 64-bit index",
         "The test for equal sizes before and in the loop"
       ],
-      "still_differs": "The target reserves a small stack slot and keeps the result in another register",
+      "still_differs": "The size of the frame and the place of the result",
       "suspected_cause": "The original comparison type of the vectors is not known",
       "best_similarity": 47.1,
       "similarity_basis": "aligned shape similarity",

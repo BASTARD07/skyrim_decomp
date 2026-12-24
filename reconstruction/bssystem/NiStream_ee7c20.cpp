@@ -10,7 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_1_o2.cpp:1097; NiTLargeArray::SetAt resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
 #include "NiStream_ee7c20.h"
 
-// Stores a string and keeps the number of filled slots.
+// Stores a string and keeps the number of filled slots. An empty string counts as an empty slot.
 template <>
 inline std::uint32_t NiTLargeArray<BSFixedString, NiTNewInterface<BSFixedString>>::SetAt(
     std::uint32_t a_index,
@@ -45,6 +45,7 @@ bool NiStream::LoadFixedStrings()
     iStr->ReadValue(longest);
     AutoScrapBuffer buffer(longest + 1, 8);
     char* const text = static_cast<char*>(buffer.QPtr());
+    // quirk: the counter has 16 bits and the count 32, so the loop would never end for more than 65535 strings.
     for (std::uint16_t i = 0; i < count; ++i) {
         std::uint32_t length = 0;
         iStr->ReadValue(length);

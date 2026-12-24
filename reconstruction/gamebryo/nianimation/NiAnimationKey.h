@@ -6,14 +6,15 @@
 // KeyType, CreateArray, SaveToStream, SaveBinary, NiStream: SYMBOLS(fo4-pdb)
 // m_fTime, m_fValue, m_fInTan, m_fOutTan, m_fTension, m_fContinuity, m_fBias, m_fDS, m_fDD, m_Color, m_Pos, m_InTan, m_OutTan, m_A, m_B, m_DS, m_DD: SYMBOLS(fo4-pdb)
 // m_quat, m_IntQuat, m_uiNumKeys, m_eType, m_ucSizes, m_apkKeys, m_uiLastIdx, m_bBool: SYMBOLS(fo4-pdb)
-// NiPoint3, NiQuaternion, NiColorA: CRASHLOGGER_PDB(59818@2026.10.24)
-// GenInterpDefault: CRASHLOGGER_PDB(59818@2026.10.24); on NiFloatKey and NiPosKey, the same name on NiRotKey and NiBoolKey is a guess
+// NiColorA: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiFloatKey::GenInterpDefault, NiPosKey::GenInterpDefault: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiRotKey::GenInterpDefault, NiBoolKey::GenInterpDefault: GUESS(low); after the two above
 // NiMemcpy: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/console/nid3dshaderprogramcreatorasm_console.cpp:27 (same body as NiMemcpy; CC0-1.0)
-// SetTime, SetValue, GetValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); src/RE/N/NiAnimationKey.cpp:22 and src/RE/N/NiFloatKey.cpp:23 have the same bodies
-// a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAnimationKey::SetTime, NiFloatKey::SetValue, NiFloatKey::GetValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); src/RE/N/NiAnimationKey.cpp:22 and src/RE/N/NiFloatKey.cpp:23 have the same bodies
+// NiPosKey::SetValue, NiRotKey::SetValue, NiBoolKey::SetValue: GUESS(low); after the one of NiFloatKey
 // GetTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); include/NiAnimationKey.h
-// GetInTan, GetOutTan, SetInTan, SetOutTan, LoadBinary, tangent, value, a_w, destination, source, size: GUESS(low)
+// GetInTan, GetOutTan, SetInTan, SetOutTan, LoadBinary, tangent, value, destination, source, size: GUESS(low)
 // operator new[]: GUESS(low); the target inlines the game heap's allocation into every key array function, so a class-level array allocator is in scope; where it is declared is not known
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/console/nid3dshaderprogramcreatorasm_console.cpp:26; NiMemcpy resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c2c070.cpp:87; NiAnimationKey::SetTime resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
@@ -25,6 +26,7 @@
 #include <cstring>
 #include "../../bscore/MemoryManager.h"
 #include "../../generated/crashlogger_pdb/types/NiColorA.h"
+#include "../nimain/NiQuaternion.h"
 
 class NiStream;
 
@@ -33,33 +35,6 @@ inline void* NiMemcpy(void* destination, const void* source, std::size_t size)
 {
     return memcpy(destination, source, size);
 }
-
-// A point. The functions that return one build it in the caller's place, so the class has a constructor.
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-
-    float x;
-    float y;
-    float z;
-};
-static_assert(sizeof(NiPoint3) == 0xc, "NiPoint3 size");
-
-// A rotation; it has a constructor for the same reason.
-class NiQuaternion
-{
-public:
-    NiQuaternion() {}
-    NiQuaternion(float a_w, float a_x, float a_y, float a_z) : w(a_w), x(a_x), y(a_y), z(a_z) {}
-
-    float w;
-    float x;
-    float y;
-    float z;
-};
-static_assert(sizeof(NiQuaternion) == 0x10, "NiQuaternion size");
 
 // Base of every animation key: the key's time. Concrete keys add their value and interpolation data.
 class NiAnimationKey

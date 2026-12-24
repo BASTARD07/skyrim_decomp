@@ -22,10 +22,11 @@ inline void NiStream::FreeLoadData()
 // Loads everything from the open file.
 bool NiStream::LoadStream()
 {
+    // quirk: both thread variables still point at these arrays after the function returns.
     BSScrapArray<std::uint32_t> linkIds(64);
-    BSScrapArray<std::uint32_t> linkCounts(64);
+    BSScrapArray<std::uint32_t> linkIdList(64);
     gLinkIds_tls_0x9c0 = &linkIds;
-    gLinkIdList_tls_0x9b8 = &linkCounts;
+    gLinkIdList_tls_0x9b8 = &linkIdList;
 
     if (!LoadHeader()) {
         return false;
@@ -47,14 +48,11 @@ bool NiStream::LoadStream()
 
     const std::uint32_t objectCount = objects._capacity;
     for (; load < objectCount; ++load) {
-        if (unk2D8 == 2) {
+        if (unk2D8 == CANCELLING) {
             FreeLoadData();
             return false;
         }
-        if (unk2D8 == 3) {
-            unk2D8 = 4;
-            unk2F0->Suspend();
-        }
+        PauseIfAsked();
         NiObject* const object = objects._data[load];
         if (object) {
             object->LoadBinary(*this);
@@ -65,7 +63,7 @@ bool NiStream::LoadStream()
                     hasStrips |= skin->m_pkPartitions[i].GetStripIndexCount() != 0;
                 }
                 if (hasStrips) {
-                    lastError = 1;
+                    lastError = FILE_NOT_LOADED;
                     strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), g_badPartition1a47498);
                     FreeLoadData();
                     return false;
@@ -81,34 +79,25 @@ bool NiStream::LoadStream()
     LoadTopLevelObjects();
 
     for (; link < objectCount; ++link) {
-        if (unk2D8 == 3) {
-            unk2D8 = 4;
-            unk2F0->Suspend();
-        }
+        PauseIfAsked();
         NiObject* const object = objects._data[link];
         if (object) {
             object->LinkObject(*this);
         }
     }
     for (; postLink < objectCount; ++postLink) {
-        if (unk2D8 == 3) {
-            unk2D8 = 4;
-            unk2F0->Suspend();
-        }
+        PauseIfAsked();
         NiObject* const object = objects._data[postLink];
         if (object) {
             object->PostLinkObject(*this);
         }
     }
 
-    if (unk2D8 == 2) {
+    if (unk2D8 == CANCELLING) {
         FreeLoadData();
         return false;
     }
-    if (unk2D8 == 3) {
-        unk2D8 = 4;
-        unk2F0->Suspend();
-    }
+    PauseIfAsked();
 
     if (g_postProcessFunctions->_size > 0) {
         for (std::uint32_t i = 0; i < topObjects._freeIdx; ++i) {
@@ -124,7 +113,7 @@ bool NiStream::LoadStream()
         }
     }
 
-    if (unk2D8 == 2) {
+    if (unk2D8 == CANCELLING) {
         FreeLoadData();
         return false;
     }

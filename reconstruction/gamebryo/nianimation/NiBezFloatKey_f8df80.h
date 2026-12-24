@@ -2,7 +2,7 @@
 // Source exposure: mixed (the pinned image listing; the sibling decompilation; through the key headers, symbol-file names and community headers).
 // Code origin: adapted from the sibling's insertion of another kind of key, named in the .cpp; the key type, the sizes and the calls are read from the pinned image.
 // NiBezFloatKey_f8d9f0::Insert: SYMBOLS(tesv-2013-map); declared in NiBezFloatKey_f8d9f0.h
-// NiInterpScalar: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiInterpScalar: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only the function that is used
 // NiInterpScalar::AdjustBezier: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name only, the callee is at 0xf98b20
 // lastValue, lastTime, lastOut, nextValue, nextTime, nextIn, currentIn, currentOut: GUESS(low)
 #pragma once

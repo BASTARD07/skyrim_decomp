@@ -10,7 +10,7 @@
         "The storage accessor as a conditional and as a branch",
         "The size functions in the base class"
       ],
-      "still_differs": "The target reads the capacity word twice where the candidate reads it once, and reaches the size of the array from the stream object inside the loop",
+      "still_differs": "One member is read twice where the candidate reads it once, and one address is worked out in another place",
       "suspected_cause": "As for 0xee7e50, the original small array class",
       "best_similarity": 86.1,
       "similarity_basis": "aligned shape similarity",

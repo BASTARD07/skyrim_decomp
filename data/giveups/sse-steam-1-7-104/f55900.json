@@ -9,7 +9,7 @@
         "An array whose store function compares with a static empty pointer",
         "The caller as a loop over all top level objects"
       ],
-      "still_differs": "The target keeps the loaded pointer in one register over the store, the candidate reads it again; the rest of the store differs with it",
+      "still_differs": "One value is read again in the store, and the rest of the store differs with it",
       "suspected_cause": "The same open question as for 0xf55750",
       "best_similarity": 47.6,
       "similarity_basis": "aligned shape similarity",
