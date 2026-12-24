@@ -37,7 +37,14 @@ batches have not been measured, and up to 120 in a desktop session.
 Every call pays again for the fixed instructions, so larger batches cost less per function, but one reviewer then
 judges more functions. To choose the number yourself, for any reviewer, set `SR_REVIEW_CHUNK = "40"` in `[extra_env]`; anything that is not a number from 1 up is ignored.
 
-A bot works on up to three PRs at a time. The third starts only while the machine has room: at most twice as much load as
+A bot takes one PR at a time and finishes it before the next one starts. If a PR fails on a fault of the bot or its
+machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
+ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
+After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
+and if other PRs are waiting it opens one issue that names the PR and the reason.
+An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
+A PR that waits for its author holds nothing up. One that waits for an outside job, such as the hash run, or whose review
+timed out, holds the next one up for at most an hour. To take more at once, set `SR_PRS_AT_ONCE` to `"2"` or `"3"` in `[extra_env]`. The third starts only while the machine has room: at most twice as much load as
 it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
 
 The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
@@ -195,7 +202,7 @@ time for an exhausted quota. A held self-review is looked at again only when its
 
 When Codex reports an account or capacity failure (out of credits, rate limit, expired login), or its binary is missing,
 its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. A timeout makes only
-that PR wait. The `agy` backend has no pause.
+that PR wait, and holds the next one up for at most an hour. The `agy` backend has no pause.
 
 ### One PR from a desktop session
 
@@ -215,7 +222,8 @@ have drafted or reviewed the PR before:
 The session that runs the command never writes or edits an answer. An answer counts only for the PR head and the exact
 prompt it is named after, must name the expected model and give a verdict for every function; otherwise the run says why and goes on
 waiting. An answer without a "leak" value of "yes" or "no" is refused too. The acceptance rule is unchanged. After an interruption, run the same command again: finished steps and usable
-answers are kept. It refuses to start while the service or another session uses the scratch tree. `session` is not a
+answers are kept. It refuses to start while the service or another session uses the scratch tree. After a run
+that failed on a fault it also refuses any other PR until that one gets past it, closes or gets a new head. `session` is not a
 backend for the polling bot.
 
 When the review or the precheck rejects functions, the run stops before the merge and prints `FIX OR LAND` with each reason,
