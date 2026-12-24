@@ -1,9 +1,9 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through skyrim_shared/refs/BSPointerHandleLookup.h and bscore/AutoMemContext.h, sibling sources)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// HorseCameraState, ThirdPersonState, TESCameraState, PlayerInputHandler, NiPoint3, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with the virtual functions, parameters and members of the first three; the others are partial, PlayerInputHandler with unnamed members
+// HorseCameraState, ThirdPersonState, TESCameraState, PlayerInputHandler, NiPoint3, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with the virtual functions, parameters and members of the first three; the others are partial
 // mountCameraOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of TESRace::data, declared here without the structures around it
-// the members TESRace::unk00, PlayerInputHandler::unk08 and ThirdPersonState::unk30 and the later ones named unk are gaps, unread here
+// the members TESRace::unk000 and ThirdPersonState::unk30 and the later ones named unk are gaps, unread here
 // NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Adapted bodies: NiPoint3::operator= is the one of momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
@@ -15,10 +15,12 @@
 
 class ButtonEvent;
 class InputEvent;
+class MouseMoveEvent;
 class NiQuaternion;
 class PlayerControlsData;
 class TESCamera;
 class TESCameraState;
+class ThumbstickEvent;
 struct NiPoint2;
 template <class T>
 class BSTSmartPointer;
@@ -75,11 +77,12 @@ class PlayerInputHandler
 public:
     virtual ~PlayerInputHandler();                                                    // 00
     virtual bool CanProcess(InputEvent* a_event);                                     // 01
-    virtual void Slot02();                                                            // 02
-    virtual void Slot03();                                                            // 03
-    virtual void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_movementData);  // 04
+    virtual void ProcessThumbstick(ThumbstickEvent* a_event, PlayerControlsData* a_data);  // 02
+    virtual void ProcessMouseMove(MouseMoveEvent* a_event, PlayerControlsData* a_data);    // 03
+    virtual void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data);  // 04
 
-    std::uint64_t unk08;  // 08
+    bool inputEventHandlingEnabled;  // 08
+    std::uint8_t pad09[7];           // 09
 };
 static_assert(sizeof(PlayerInputHandler) == 0x10, "PlayerInputHandler size");
 
@@ -97,7 +100,7 @@ public:
     void Revert(BGSLoadFormBuffer* a_buf) override;                      // 08
 
     bool CanProcess(InputEvent* a_event) override;                                          // 01
-    void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_movementData) override;  // 04
+    void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data) override;  // 04
 
     virtual void SetCameraHandle(std::uint32_t& a_handle);    // 09
     virtual void Unk_0A();                                    // 0A

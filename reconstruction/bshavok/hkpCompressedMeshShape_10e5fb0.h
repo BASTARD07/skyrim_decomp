@@ -28,8 +28,9 @@ public:
     };
     static_assert(sizeof(Chunk) == 0x60, "Chunk size");
 
-    struct BigTriangle
+    class BigTriangle
     {
+    public:
         std::uint16_t a;               // 00
         std::uint16_t b;               // 02
         std::uint16_t c;               // 04

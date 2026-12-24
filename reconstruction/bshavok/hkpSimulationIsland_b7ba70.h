@@ -23,8 +23,9 @@ class hkpWorld;
 
 // An array that starts with its own storage; the top bit of the capacity says that the storage is not on the heap.
 template <class T, std::int32_t N>
-struct hkInplaceArray : public hkArray<T>
+class hkInplaceArray : public hkArray<T>
 {
+public:
     hkInplaceArray()
     {
         this->_data = storage;

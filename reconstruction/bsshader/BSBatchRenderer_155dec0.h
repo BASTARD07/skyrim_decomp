@@ -7,8 +7,9 @@
 #include "generated/crashlogger_pdb/types/GeometryGroup.h"
 
 // Partial declaration for this unit: other units of this class still keep their own.
-struct BSBatchRenderer
+class BSBatchRenderer
 {
+public:
     static void ClearGeometryGroupPasses(GeometryGroup* a_group);
     void ClearAllRenderPasses(bool a_clearGeometryGroups);
 };

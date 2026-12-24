@@ -3,17 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConvexTransformShape, hkpConvexTransformShapeBase: EXE_RTTI
 // hkpConvexTransformShapeBase::hkpConvexTransformShapeBase: CRASHLOGGER_PDB(59818@2026.10.24); at 0xb37830
-// hkpSingleShapeContainer, ReferencePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpSingleShapeContainer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // childShapeSize, transform, a_childShape, a_transform, a_policy: GUESS(low)
 #pragma once
 
 #include "hkpFastMeshShape_c79340.h"
-
-enum class ReferencePolicy : std::int32_t
-{
-    kIgnore,
-    kIncrement,
-};
 
 class hkpSingleShapeContainer : public hkpShapeContainer
 {
@@ -30,7 +24,8 @@ static_assert(sizeof(hkpSingleShapeContainer) == 0x10, "hkpSingleShapeContainer 
 class hkpConvexTransformShapeBase : public hkpConvexShape
 {
 public:
-    hkpConvexTransformShapeBase(hkpShapeType a_type, float a_radius, const hkpConvexShape* a_childShape, ReferencePolicy a_policy);
+    hkpConvexTransformShapeBase(hkpShapeType a_type, float a_radius, const hkpConvexShape* a_childShape,
+                                hkpShapeContainer::ReferencePolicy a_policy);
 
     hkpSingleShapeContainer childShape;  // 28
     std::int32_t childShapeSize;         // 38
@@ -42,7 +37,7 @@ static_assert(sizeof(hkpConvexTransformShapeBase) == 0x40, "hkpConvexTransformSh
 class hkpConvexTransformShape : public hkpConvexTransformShapeBase
 {
 public:
-    hkpConvexTransformShape(const hkpConvexShape* a_childShape, const hkTransform& a_transform, ReferencePolicy a_policy);
+    hkpConvexTransformShape(const hkpConvexShape* a_childShape, const hkTransform& a_transform, hkpShapeContainer::ReferencePolicy a_policy);
 
     void GetAabbImpl(const hkTransform& a_localToWorld, float a_tolerance, hkAabb& a_out) const override;    // 07
     bool CastRayImpl(const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output) const override;   // 08
