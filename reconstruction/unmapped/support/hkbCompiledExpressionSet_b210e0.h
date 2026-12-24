@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; bshavok/LocalPointerArray_1b2b10.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkbCompiledExpressionSet_b210e0::getVariables.
-// hkbCompiledExpressionSet_b210e0::getVariables, hkPointerMap_b210e0, Token, hkMapBase_b210e0, insert, m_rpn, m_rpnSize, m_map, m_data, m_type, variables, numTokens, i, key, val, alloc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// hkbCompiledExpressionSet_b210e0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of hkbCompiledExpressionSet (bshavok/hkbCompiledExpressionSet_adfcd0.h): what the code uses
+// m_data, m_type, numTokens, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// hkbCompiledExpressionSet_b210e0::getVariables, Token, insert, m_rpn, m_rpnSize, m_map, variables, key, val, alloc: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// hkPointerMap_b210e0, hkMapBase_b210e0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// hkbCompiledExpressionSet_b210e0: STANDIN GUESS(low); partial view of hkbCompiledExpressionSet (bshavok/hkbCompiledExpressionSet_adfcd0.h): what the code uses
 // ArrayHeap, g_arrayHeap: from bshavok/LocalPointerArray_1b2b10.h, labelled there
 // unk00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once

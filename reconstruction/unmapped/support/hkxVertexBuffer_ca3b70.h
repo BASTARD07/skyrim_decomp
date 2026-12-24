@@ -1,7 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/Owneraa5f70.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// hkxVertexBuffer_ca3b70, hkxVertexBuffer_ca3b70::copy, VertexData, setNumVertices, copyVertex, other, resize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// hkxVertexBuffer_ca3b70: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// hkxVertexBuffer_ca3b70::copy, VertexData, setNumVertices, copyVertex, other, resize: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // VertexDescription_ca3b70, Block_ca3b70, isEqual, unk00, unk08, pointer, sameDescription, data, description, numVerts, vectorData, floatData, uint32Data, uint16Data, uint8Data, vectorStride, floatStride, uint32Stride, uint16Stride, uint8Stride, count, i, a_other, a_numVerts, a_description, a_from, a_to: GUESS(low); names chosen here
 // Owneraa5f70, Functionaa5f70: from bshavok/Owneraa5f70.h, labelled there
 #pragma once

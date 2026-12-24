@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // BGSTerrainNode_519350: STANDIN GUESS(low); partial view of BGSTerrainNode (skyrim_shared/world/BGSTerrainNode.h), which lacks the handle types
-// IsLoaded, GetData, IsLandRequested, AreObjectsRequested, GetChild: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// manager, chunk, block, mapChunk, mapBlock, children, nodeState, baseCellX, baseCellY, minimumLevel, GetLevel, Attach, Detach, attached, node: GUESS(low)
+// IsLoaded, GetData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// manager, chunk, block, mapChunk, mapBlock, children, nodeState, baseCellX, baseCellY, minimumLevel, GetLevel, IsLandRequested, AreObjectsRequested, GetChild, Attach, Detach, attached, node: GUESS(low)
 // EntryHandle51a180, Database51a180: from unmapped/support/FreeFunction_51a180.h, labelled there
 // Database51a3f0: from unmapped/support/FreeFunction_51a3f0.h, labelled there
 // TerrainBlockNode, BGSTerrainBlock, ClearTerrainBlockHidden, SetTerrainBlockHidden, flags, kHidden: from skyrim_shared/world/BGSTerrainBlock.h, labelled there

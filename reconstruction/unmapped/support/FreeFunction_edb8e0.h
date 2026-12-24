@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: AllocateAlign_edb8e0.
-// AllocateAlign_edb8e0, BufferDesc_edb8e0, ReadBufferAllocation_edb8e0, buffer, next, end, lastAllocation, lock, owningThread, lockCount, previous, size, aSize, aAlignment, desc, allocation, threadId, acquired, alignment, header, data, misalignment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// BSSpinLock_edb8e0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSSpinLock (bscore/BSSpinLock.h): what the code uses
+// aSize, aAlignment, desc, allocation, alignment, header, data, misalignment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// AllocateAlign_edb8e0, BufferDesc_edb8e0, ReadBufferAllocation_edb8e0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// buffer, next, end, lastAllocation, lock, owningThread, lockCount, previous, size, threadId, acquired: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BSSpinLock_edb8e0: STANDIN GUESS(low); partial view of BSSpinLock (bscore/BSSpinLock.h): what the code uses
 // g_pointer1_edb8e0, unk00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

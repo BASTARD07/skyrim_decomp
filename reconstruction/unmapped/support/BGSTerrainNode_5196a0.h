@@ -3,8 +3,8 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: BGSTerrainNode::Function5196a0.
 // Function5108c0, Function504da0, a_handle, a_node, a_level, a_x, a_y: GUESS(low)
 // index, node: GUESS(low) STANDIN; placeholder names
-// IsLandRequested, AreObjectsRequested, GetChild, IsLoaded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp
-// BGSTerrainNode_519350, GetLevel, baseCellX, baseCellY, block, chunk, g_level3203584, g_level3203588, mapBlock, mapChunk, manager, minimumLevel, nodeState: from unmapped/support/BGSTerrainNode_519350.h, labelled there
+// IsLoaded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp
+// BGSTerrainNode_519350, AreObjectsRequested, GetChild, IsLandRequested, GetLevel, baseCellX, baseCellY, block, chunk, g_level3203584, g_level3203588, mapBlock, mapChunk, manager, minimumLevel, nodeState: from unmapped/support/BGSTerrainNode_519350.h, labelled there
 #pragma once
 
 #include "../../skyrim_shared/world/BGSTerrainManager_516eb0.h"

@@ -1,15 +1,18 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BSCapsuleConstructor_1591d30::CreateTriangleData.
-// BSCapsuleConstructor_1591d30::CreateTriangleData, BSShapeConstructor_1591d30, QBuffer, SetSize, CreateWireData, arVertexArray, arColorArray, arIndicesArray, vertexCount, halfHeight, bottomPole, bottomRing, bottomSide, topSide, topRing, topPole, angleStep, diagonal, angle, i, x, y, circle, slices, index, ring, lower, upper, start, last, size, heap, data, capacity, fHeight, uiSlices, uiIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// BSTArrayBase_1591d30: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTArrayBase (bscore/BSTArray.h): as the sibling has it
-// ScrapHeap_1591d30: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of ScrapHeap (leaves/ScopedScrapDtor.h): as the sibling has it
-// BSScrapArrayAllocator_1591d30: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSScrapArrayAllocator (bscore/BSScrapArrayAllocator.h): as the sibling has it
-// NiPoint3_1591d30: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h): as the sibling has it
-// NiColorA_1591d30: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiColorA (bsmain/TES_1a4170.h): as the sibling has it
-// BSTArray_1591d30: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTArray (bscore/BSTArray.h): as the sibling has it
-// BSScrapArray_1591d30: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSScrapArray (bscore/BSTArray.h): as the sibling has it
-// BSCapsuleConstructor_1591d30: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSCapsuleConstructor (gamebryo/nimain/BSCapsuleConstructor_1573e90.h): as the sibling has it
+// vertexCount, halfHeight, bottomPole, bottomRing, bottomSide, topSide, topRing, topPole, angleStep, diagonal, angle, i, circle, slices, index, ring, lower, upper, start, last: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// BSCapsuleConstructor_1591d30::CreateTriangleData, QBuffer, SetSize, CreateWireData, arVertexArray, arColorArray, arIndicesArray, x, y, fHeight, uiSlices, uiIndex: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BSShapeConstructor_1591d30: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// size, heap, data, capacity: GUESS(low); momusdigital/f4_decomp declares no such name in this class
+// BSTArrayBase_1591d30: STANDIN GUESS(low); partial view of BSTArrayBase (bscore/BSTArray.h): as the sibling has it
+// ScrapHeap_1591d30: STANDIN GUESS(low); partial view of ScrapHeap (leaves/ScopedScrapDtor.h): as the sibling has it
+// BSScrapArrayAllocator_1591d30: STANDIN GUESS(low); partial view of BSScrapArrayAllocator (bscore/BSScrapArrayAllocator.h): as the sibling has it
+// NiPoint3_1591d30: STANDIN GUESS(low); partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h): as the sibling has it
+// NiColorA_1591d30: STANDIN GUESS(low); partial view of NiColorA (bsmain/TES_1a4170.h): as the sibling has it
+// BSTArray_1591d30: STANDIN GUESS(low); partial view of BSTArray (bscore/BSTArray.h): as the sibling has it
+// BSScrapArray_1591d30: STANDIN GUESS(low); partial view of BSScrapArray (bscore/BSTArray.h): as the sibling has it
+// BSCapsuleConstructor_1591d30: STANDIN GUESS(low); partial view of BSCapsuleConstructor (gamebryo/nimain/BSCapsuleConstructor_1573e90.h): as the sibling has it
 // arBoolArray, auiSize, fRadius, fScalar, fX, fY, fZ, kTwoPi, pt: GUESS(low) STANDIN; placeholder names
 #pragma once
 

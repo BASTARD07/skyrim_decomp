@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; unmapped/support/Arraye1ef90.h and thirdparty/scaleform/GRefCountNTSImpl.h, labelled there; thirdparty/scaleform/Arraye1ee70_e1ee70.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Object_e18110, Base_e18110, Table_e18110, Entry_e18110, ElementArray_e18110, pointer20, pointer28, pointer30, pointer48, pointer50, pointer68: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Object_e18110, Base_e18110: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// Table_e18110, Entry_e18110, ElementArray_e18110: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
+// pointer20, pointer28, pointer30, pointer48, pointer50, pointer68: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // Buffer_e18110, table, entryCount, sizeMask, entries, nextInChain, unk08, unk10, unk58, kStride, kEmpty, object, Hash_e18110, Ref_e18110: GUESS(low)
 // Arraye1ef90, Slote1ef90, DestructArray, Arraye1ef90::Resize, Resize: from unmapped/support/Arraye1ef90.h, labelled there
 // GRefCountImplCore, GRefCountNTSImpl, GRefCountNTSImpl::Release: from thirdparty/scaleform/GRefCountNTSImpl.h, labelled there

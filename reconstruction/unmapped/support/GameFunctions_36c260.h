@@ -3,16 +3,17 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: GameFunctions::AddFormToLeveledList.
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
 // GameFunctions::AddFormToLeveledList: CRASHLOGGER_PDB(59818@2026.10.24)
-// SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR, Script, Script::ParseParameters, a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr, a_result: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit bsscript/GameFunctions_35ece0.h
+// SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR, Script, Script::ParseParameters, a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit bsscript/GameFunctions_35ece0.h
 // TESLeveledList, TESLeveledList::Function1e9fc0: from skyrim_shared/forms/TESLeveledList_1e9fc0.h, labelled there
 // FormTypeEntry, gFormTypeTable, name: from skyrim_shared/forms/TESForm_1e5c60.h, labelled there
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
-// TESForm_36c260, TESForm_36c260::GetFormEditorID, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of TESForm
+// TESForm_36c260, TESForm_36c260::GetFormEditorID, formType: STANDIN GUESS(low); partial view of TESForm, with the member names of CommonLibSSE-NG
 // TESLeveledList_36c260, Function1ea230: STANDIN GUESS(low); partial view of the leveled list part of a form
 // Script_tls_0x600, g_31dfb70: GUESS(low); the console flag of each thread and the console log, as named in merged units
 // g_format183f130, g_format183f188, g_format183f1b8: GUESS(low); the three console messages
-// Slot00 to Slot31, unk08, a_formType, a_listForm, a_level, a_count, a_form, listForm, form, level, count, list, typeName: GUESS(low)
-// CanHoldFormType, console: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp
+// Slot00 to Slot31, unk08, a_formType, a_result, a_listForm, a_level, a_count, a_form, listForm, form, level, count, list, typeName: GUESS(low)
+// console: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp
+// CanHoldFormType: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; as in the file named in the .cpp
 #pragma once
 
 #include <cstddef>
