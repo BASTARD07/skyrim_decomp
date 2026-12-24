@@ -1,12 +1,15 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: stream base declarations from the community headers, reduced; reference counting and members read from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource::AsyncArchiveStream: CRASHLOGGER_PDB(59818@2026.10.24); the class sits in an unnamed namespace in the image
 // BSResource::StreamBase, BSResource::Stream, BSResource::AsyncStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // StreamBase::DoOpen, StreamBase::DoClose, StreamBase::DoGetKey, StreamBase::DoGetInfo, StreamBase::totalSize, StreamBase::flags, StreamBase::kRefCountBeg, StreamBase::kRefCountMask, StreamBase::IncRef, StreamBase::DecRef, AsyncStream::minPacketSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Stream::DoClone, Stream::DoRead, Stream::DoWrite, Stream::DoSeek, Stream::DoSetEndOfStream, Stream::DoGetName, Stream::DoCreateAsync, SeekMode, BSFixedString, a_out, a_buffer, a_toRead, a_read, a_toWrite, a_written, a_toSeek, a_mode, a_sought, a_dst, a_streamOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StreamBase::unk0C: GUESS(low); not read here, it places the reference count at the offset the image uses
 // AsyncStream::Unk_05, AsyncStream::Unk_06, AsyncStream::Unk_07, AsyncStream::Unk_08, AsyncStream::Unk_09, AsyncStream::Unk_0A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AsyncArchiveStream::source, AsyncArchiveStream::unk28, AsyncArchiveStream::unk30: GUESS(low); offsets from the image
+// AsyncArchiveStream::source, AsyncArchiveStream::unk28, AsyncArchiveStream::unk30, a_info, previous, expected, desired: GUESS(low); offsets from the image
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af69c0.cpp:47 resembles StreamBase::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141350000_8_f4.cpp:241 resembles StreamBase::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -16,8 +19,13 @@
 #include "../bscore/BSTSmartPointer.h"
 #include "LocationTree_ed13b0.h"
 
+class BSFixedString;
+
 namespace BSResource
 {
+    class AsyncStream;
+    enum class SeekMode;
+
     // Root of the resource streams; the reference count lives in the upper bits of flags.
     class StreamBase
     {
@@ -64,9 +72,17 @@ namespace BSResource
     };
     static_assert(sizeof(StreamBase) == 0x18, "StreamBase size");
 
-    // Synchronous stream; its own slots are not needed here.
+    // Synchronous stream.
     class Stream : public StreamBase
     {
+    public:
+        virtual void DoClone(BSTSmartPointer<Stream>& a_out) const = 0;                                                // 05
+        virtual ErrorCode DoRead(void* a_buffer, std::uint64_t a_toRead, std::uint64_t& a_read) const = 0;             // 06
+        virtual ErrorCode DoWrite(const void* a_buffer, std::uint64_t a_toWrite, std::uint64_t& a_written) const = 0;  // 07
+        virtual ErrorCode DoSeek(std::uint64_t a_toSeek, SeekMode a_mode, std::uint64_t& a_sought) const = 0;          // 08
+        virtual ErrorCode DoSetEndOfStream();                                                                          // 09
+        virtual bool DoGetName(BSFixedString& a_dst) const;                                                            // 0A
+        virtual ErrorCode DoCreateAsync(BSTSmartPointer<AsyncStream>& a_streamOut) const;                              // 0B
     };
 
     // Asynchronous stream.

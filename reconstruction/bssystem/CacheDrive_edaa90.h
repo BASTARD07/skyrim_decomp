@@ -4,6 +4,7 @@
 // LooseFileLocation, prefix, minimumAsyncPacketSize, asyncSupported: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); prefix is a BSFixedString there
 // CacheDrive: CRASHLOGGER_PDB(59818@2026.10.24)
 // CacheDrive::Impl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LooseFileLocation::Functioned44c0, a_prefix, a_name, a_stream, a_location, a_writable, a_path, a_readOnly, a_traverser, a_info: GUESS(low)
 // impl, unk18, locations, locationCount, unk08, refCount, DecRef: GUESS(low)
 #pragma once
 
@@ -20,6 +21,9 @@ namespace BSResource
     class LooseFileLocation : public Location
     {
     public:
+        // Opens an asynchronous stream on the file a_prefix followed by a_name; callee at 0xed44c0, declared only.
+        ErrorCode Functioned44c0(const char* a_prefix, const char* a_name, BSTSmartPointer<AsyncStream>& a_stream, Location*& a_location, bool a_writable);
+
         const char*   prefix;                  // 10
         std::uint32_t minimumAsyncPacketSize;  // 18
         bool          asyncSupported;          // 1C
