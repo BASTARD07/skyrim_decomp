@@ -14,6 +14,7 @@ Recorde63ac0::Recorde63ac0() :
     unk30(0),
     unk38(0)
 {
+    // guess: the members above have initializers of their own, and these are set by a step that also resets a used record
     header.Set(0, kNoIndexe63ac0, kNoIndexe63ac0, kNoIndexe63ac0);
     value10 = 0;
 }

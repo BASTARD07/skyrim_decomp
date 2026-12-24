@@ -30,6 +30,7 @@ bool NiAdditionalGeometryData::Functionf1c5e0(std::uint32_t a_index, std::uint32
     if (a_index < numStreams && dataStreams) {
         NiAGDDataStream& stream = dataStreams[a_index];
         const std::uint8_t kind = KindFromFlag(a_flag);
+        // BUG: original leaves the lowest bit in place here, so a record that was static once keeps it
         stream.unknown00 &= ~kKindMask;
         stream.unknown00 |= kind;
         return true;

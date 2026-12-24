@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "FreeFunction_1051d10.h"
 
-// Returns the shape, or the child of a MOPP shape, when it is of one of the four kinds above; otherwise null.
+// Returns the shape, or the child of a MOPP shape, when it is of one of the four kinds that the header names; otherwise null.
 const hkpShape* Function1051d10(const hkpShape* a_shape)
 {
     if (a_shape) {

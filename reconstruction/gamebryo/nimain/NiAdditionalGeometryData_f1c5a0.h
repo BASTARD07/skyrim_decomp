@@ -16,13 +16,13 @@
 constexpr std::uint32_t kMutable = 0;
 constexpr std::uint32_t kStatic = 1 << 14;
 
-// Bits of the first byte of a stream record.
+// Bits of the first byte of a stream record. That they hold a kind is a guess; the mask does not cover the lowest bit of kKindStatic.
 constexpr std::uint8_t kKindMask = 0x6;
 constexpr std::uint8_t kKindMutable = 0x2;
 constexpr std::uint8_t kKindStatic = 0x3;
 
-// Turns a flag into the kind a stream record stores; every flag but kMutable counts as static. The static case repeats the default:
-// with one of the two left out, the function compiles to other code.
+// Turns a flag into the kind a stream record stores; every flag but kMutable counts as static. The default is
+// presumably a fallback for flags that are neither of the two, and gives the same kind.
 inline std::uint8_t KindFromFlag(std::uint32_t a_flag)
 {
     switch (a_flag) {
@@ -35,8 +35,8 @@ inline std::uint8_t KindFromFlag(std::uint32_t a_flag)
     }
 }
 
-// Turns a stored kind back into its flag; every kind but kKindMutable counts as static. The static case repeats the default for the same
-// reason as above. It mirrors KindFromFlag, but its caller masks the kind first, so that it never gets kKindStatic.
+// Turns a stored kind back into its flag; every kind but kKindMutable counts as static. The counterpart of
+// KindFromFlag, with the same fallback; its caller masks the kind first, so that it never gets kKindStatic.
 inline std::uint32_t FlagFromKind(std::uint8_t a_kind)
 {
     switch (a_kind) {

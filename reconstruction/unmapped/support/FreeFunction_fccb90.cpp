@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included list type names an earlier draft with the Windows SDK's DirectXMath header).
+// Source exposure: mixed (the pinned image listing; through the included Objfcc5a0_fcc8a0.h, which states that an earlier draft of it included the DirectXMath header of the Windows SDK; nothing here comes from that header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xfccb90 Functionfccb90

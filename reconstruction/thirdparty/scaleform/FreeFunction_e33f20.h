@@ -31,7 +31,8 @@ static_assert(offsetof(ScrollState, stateFlags) == 0x88, "stateFlags offset");
 // The flag set together with a new scroll offset.
 constexpr std::uint8_t kScrollChanged = 1;
 
-// Sets the flags of the given mask. That the original has such a helper is a guess; setting the flag in place compiles to other code.
+// Sets the flags of the given mask. That the original has such a helper is a guess; setting the flag in place
+// compiles to other code. The merged Character_6acd20.cpp has a helper of the same kind (SetBit).
 inline void SetFlage33f20(std::uint8_t& a_flags, std::uint8_t a_mask)
 {
     a_flags |= a_mask;
