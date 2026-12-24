@@ -7,7 +7,8 @@
 // CI hash: 0x28f9c0 ?Function28f9c0@Owner28f9c0@@QEAAXG@Z
 #include "Owner28f9c0.h"
 
-// Sets the value and reports the change.
+// Sets the value.
+// guess: the virtual call reports the change.
 void Owner28f9c0::Function28f9c0(std::uint16_t a_value)
 {
     unk44 = a_value;

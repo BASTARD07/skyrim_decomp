@@ -9,6 +9,7 @@
 
 struct Iterator12e660
 {
+    // Keeps the position.
     explicit Iterator12e660(char* a_position) :
         unk00(a_position)
     {

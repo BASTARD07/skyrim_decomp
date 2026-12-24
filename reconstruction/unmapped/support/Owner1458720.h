@@ -10,6 +10,7 @@
 class Base1458720
 {
 public:
+    // Starts at zero.
     Base1458720() :
         unk08(0)
     {

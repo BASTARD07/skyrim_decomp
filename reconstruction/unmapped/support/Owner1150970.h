@@ -2,17 +2,20 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Array1150970, Owner1150970: GUESS(low) STANDIN
-// unk00, unk10, unk08, unk0C, unk01: GUESS(low)
+// unk00, unk10, unk08, unk0C, unk01, kInside1150970: GUESS(low)
 #pragma once
 
 #include <cstdint>
+
+// guess: room for two entries, with the flag for memory that is not freed
+constexpr std::uint32_t kInside1150970 = 0x80000002;
 
 struct Array1150970
 {
     Array1150970() :
         unk00(unk10),
         unk08(0),
-        unk0C(0x80000002)
+        unk0C(kInside1150970)
     {
     }
 

@@ -16,6 +16,7 @@ struct Value147fdf0
 class Base147fdf0
 {
 public:
+    // Keeps the value.
     explicit Base147fdf0(const Value147fdf0& a_value) :
         unk08(a_value)
     {

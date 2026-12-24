@@ -16,6 +16,7 @@ class Object17b1330 : public Base17b1330
 {
 public:
     Object17b1330();
+    // Leaves the work to the base.
     virtual ~Object17b1330() {}  // 00
 };
 

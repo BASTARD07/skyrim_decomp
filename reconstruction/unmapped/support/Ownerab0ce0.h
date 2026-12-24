@@ -9,6 +9,7 @@
 
 struct Boolab0ce0
 {
+    // Keeps the value.
     explicit Boolab0ce0(bool a_value) :
         unk00(a_value)
     {

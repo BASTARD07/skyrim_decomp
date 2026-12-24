@@ -7,7 +7,7 @@
 
 #include <cstdint>
 
-// guess: a type of its own that sets its start value, as the owner leaves that to it
+// guess: a smart pointer, which starts empty
 struct Pointer2020b0
 {
     void* unk00{ nullptr };  // 00

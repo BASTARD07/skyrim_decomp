@@ -8,5 +8,4 @@
 #include "IBSTCreator_179ac30.h"
 
 // Destroys the object when the program ends.
-// guess: the recorded name may be that of a base only; the class of the object itself is unknown.
-IBSTCreator<VRefrInteraction> g_object20b7158;
+Object179ac30 g_object20b7158;

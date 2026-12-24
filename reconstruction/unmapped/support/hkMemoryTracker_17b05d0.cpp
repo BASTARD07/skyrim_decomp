@@ -8,5 +8,4 @@
 #include "hkMemoryTracker_17b05d0.h"
 
 // Destroys the object when the program ends.
-// guess: the recorded name may be that of a base only; the class of the object itself is unknown.
-hkMemoryTracker g_object20be158;
+Object17b05d0 g_object20be158;

@@ -19,7 +19,7 @@ public:
 class Owner8b7990
 {
 public:
-    // guess: sets both values; the source values are read before either is stored
+    // guess: sets both values
     void Set(float a_first, float a_second)
     {
         unk28 = a_first;

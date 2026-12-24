@@ -10,6 +10,7 @@
 class Base1409670
 {
 public:
+    // Copies the value.
     Base1409670(const Base1409670& a_other) :
         unk08(a_other.unk08)
     {

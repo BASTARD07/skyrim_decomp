@@ -19,6 +19,7 @@ class Lock174a460
 {
 public:
     Lock174a460();
+    // Destroys the lock.
     ~Lock174a460()
     {
         DeleteCriticalSection(&unk00);

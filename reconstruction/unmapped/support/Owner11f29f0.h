@@ -16,6 +16,7 @@ struct Object11f29f0
 // partial: the destructor that gives the reference back is not declared
 struct Pointer11f29f0
 {
+    // Shares the object.
     Pointer11f29f0(const Pointer11f29f0& a_other) :
         unk00(a_other.unk00)
     {

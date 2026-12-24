@@ -12,6 +12,7 @@ struct Node128440
 
 struct Iterator128440
 {
+    // Keeps the node.
     explicit Iterator128440(Node128440* a_node) :
         unk00(a_node)
     {

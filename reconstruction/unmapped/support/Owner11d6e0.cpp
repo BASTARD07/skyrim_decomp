@@ -8,6 +8,7 @@
 #include "Owner11d6e0.h"
 
 // Gives the address of one entry of the shared table.
+// guess: a member function, as its first argument is not used.
 void** Owner11d6e0::Function11d6e0(std::uint32_t a_index)
 {
     return &g_entries369adb0[a_index];

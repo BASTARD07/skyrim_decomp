@@ -8,6 +8,7 @@
 #include "Owner1241290.h"
 
 // Passes the object on to one of its parts, when there is one.
+// guess: a member function, as its first argument is not used.
 void Owner1241290::Function1241290(Object1241290* const& a_object)
 {
     if (a_object->unk30) {

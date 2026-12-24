@@ -8,6 +8,7 @@
 #include "Owner1297b0.h"
 
 // guess: starts a map entry with the key and no value.
+// guess: a member function, as its first argument is not used.
 void Owner1297b0::Function1297b0(Entry1297b0* a_entry, Tag1297b0 a_tag, Key1297b0* a_key)
 {
     a_entry->unk00 = *a_key->unk00;

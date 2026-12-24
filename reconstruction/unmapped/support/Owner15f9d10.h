@@ -2,10 +2,13 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Object15f9d10, Owner15f9d10: GUESS(low) STANDIN
-// Unk_00, Unk_01, Unk_02, Function15f9d10, unk00, unk08: GUESS(low)
+// Unk_00, Unk_01, Unk_02, Function15f9d10, unk00, unk08, kBlocked15f9d10: GUESS(low)
 #pragma once
 
 #include <cstdint>
+
+// guess: either of these two flags stops the call
+constexpr std::uint32_t kBlocked15f9d10 = 0xC00;
 
 class Object15f9d10
 {

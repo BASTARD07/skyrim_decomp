@@ -8,5 +8,4 @@
 #include "IPathBuilderFactoryBase_178ddb0.h"
 
 // Destroys the object when the program ends.
-// guess: the recorded name may be that of a base only; the class of the object itself is unknown.
-IPathBuilderFactoryBase g_object31ee918;
+Object178ddb0 g_object31ee918;

@@ -8,6 +8,7 @@
 #include "Ownerbe94b0.h"
 
 // Gives a member of a part of the object, when it has one.
+// guess: a member function, as its first argument is not used.
 void* Ownerbe94b0::Functionbe94b0(Objectbe94b0* const& a_object)
 {
     return a_object->unk58 ? a_object->unk58->unk30 : nullptr;

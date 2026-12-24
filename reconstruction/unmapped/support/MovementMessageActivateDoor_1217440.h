@@ -10,6 +10,7 @@
 class MovementMessageDoor
 {
 public:
+    // Starts with its members at zero.
     MovementMessageDoor() :
         unk08(0),
         unk10(nullptr)

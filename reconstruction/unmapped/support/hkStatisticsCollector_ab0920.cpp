@@ -8,9 +8,10 @@
 #include "hkStatisticsCollector_ab0920.h"
 
 // Keeps the value and clears the flag.
-// guess: the first constant holds a size of 0xFFFF and, above it, a reference count of one.
+// guess: the first two members are a size and a reference count.
 hkStatisticsCollector::hkStatisticsCollector(void* a_value) :
-    unk08(0x1FFFF),
+    unk08(0xFFFF),
+    unk0A(1),
     unk18(a_value),
     unk20(false)
 {

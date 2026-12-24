@@ -10,7 +10,7 @@
 // Passes the call on to a part of the source, unless the source is marked.
 void Ownerc31a70::Functionc31a70(Sourcec31a70* a_source, float a_first, float a_second, void* a_third)
 {
-    if ((a_source->unk0B & 0x20) == 0) {
+    if ((a_source->unk0B & kSkipc31a70) == 0) {
         a_source->unk14.Functionc9cf10(a_first, a_second, a_third);
     }
 }

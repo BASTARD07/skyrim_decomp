@@ -8,9 +8,10 @@
 #include "BSiStateTaggingStateListener_c44ca0.h"
 
 // Keeps the two values.
-// guess: the first constant holds a size of 0xFFFF and, above it, a reference count of one.
+// guess: the first two members are a size and a reference count.
 BSiStateTaggingStateListener::BSiStateTaggingStateListener(std::uint32_t a_first, std::uint32_t a_second) :
-    unk08(0x1FFFF),
+    unk08(0xFFFF),
+    unk0A(1),
     unk10(a_first),
     unk14(a_second)
 {

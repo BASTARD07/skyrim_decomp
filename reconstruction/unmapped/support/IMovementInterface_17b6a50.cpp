@@ -8,5 +8,4 @@
 #include "IMovementInterface_17b6a50.h"
 
 // Destroys the object when the program ends.
-// guess: the recorded name may be that of a base only; the class of the object itself is unknown.
-IMovementInterface g_object3350a58;
+Object17b6a50 g_object3350a58;

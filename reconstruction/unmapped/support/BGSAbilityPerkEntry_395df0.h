@@ -10,6 +10,7 @@
 class BGSPerkEntry
 {
 public:
+    // Starts with its members at zero.
     BGSPerkEntry() :
         unk08(0),
         unk09(0)

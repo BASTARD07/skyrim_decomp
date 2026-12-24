@@ -7,7 +7,8 @@
 // CI hash: 0xb4d560 ?Functionb4d560@Ownerb4d560@@QEAAXM@Z
 #include "Ownerb4d560.h"
 
-// Keeps the upper half of the number, which is enough for a rough value.
+// Keeps the upper 16 bits of the number.
+// guess: a rough form of the value that takes half the space.
 void Ownerb4d560::Functionb4d560(float a_value)
 {
     unkD2 = static_cast<std::int16_t>(reinterpret_cast<const std::int32_t&>(a_value) >> 16);

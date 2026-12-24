@@ -8,6 +8,7 @@
 #include "Ownerbe8f00.h"
 
 // Passes the call on to the target.
+// guess: a member function, as its first argument is not used.
 void Ownerbe8f00::Functionbe8f00(Targetbe8f00* a_target, std::uint16_t a_first, void* a_second, void* a_third)
 {
     a_target->Functionbca110(a_first, a_second, a_third);

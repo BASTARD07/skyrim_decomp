@@ -7,7 +7,7 @@
 // CI hash: 0x1217440 ??0MovementMessageActivateDoor@@QEAA@XZ
 #include "MovementMessageActivateDoor_1217440.h"
 
-// Starts without a door.
+// Starts with its members at zero.
 MovementMessageActivateDoor::MovementMessageActivateDoor()
 {
 }

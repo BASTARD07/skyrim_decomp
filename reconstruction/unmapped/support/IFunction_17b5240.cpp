@@ -8,5 +8,4 @@
 #include "IFunction_17b5240.h"
 
 // Destroys the object when the program ends.
-// guess: the recorded name may be that of a base only; the class of the object itself is unknown.
-hkGeometryProcessing::IFunction<hkVector4, float> g_object333ae18;
+Object17b5240 g_object333ae18;

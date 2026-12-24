@@ -12,6 +12,7 @@ class Handle1749200
 {
 public:
     Handle1749200();
+    // Closes the handle.
     ~Handle1749200()
     {
         CloseHandle(unk00);

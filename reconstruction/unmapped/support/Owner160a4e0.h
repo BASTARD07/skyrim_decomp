@@ -18,6 +18,7 @@ public:
 // partial: the destructor that gives the reference back is not declared
 struct Pointer160a4e0
 {
+    // Shares the object.
     Pointer160a4e0(const Pointer160a4e0& a_other)
     {
         if (a_other.unk00) {

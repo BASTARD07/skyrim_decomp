@@ -7,7 +7,8 @@
 // CI hash: 0xda2760 ?Functionda2760@Ownerda2760@@QEAAXXZ
 #include "Ownerda2760.h"
 
-// Gives up the reference and frees the object after the last one.
+// Lowers the count of the object and calls it when none is left.
+// guess: this frees the object.
 void Ownerda2760::Functionda2760()
 {
     Objectda2760* object = unk00;

@@ -10,7 +10,7 @@
 // Passes the call on, unless one of two flags is set.
 void Owner15f9d10::Function15f9d10()
 {
-    if (unk00 && (unk08 & 0xC00) == 0) {
+    if (unk00 && (unk08 & kBlocked15f9d10) == 0) {
         unk00->Unk_02();
     }
 }

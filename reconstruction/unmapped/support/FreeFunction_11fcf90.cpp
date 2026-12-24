@@ -10,6 +10,7 @@
 #include <math.h>
 
 // guess: brings an angle into one full turn.
+// NOTE: an angle below minus one turn stays negative, since fmodf keeps the sign.
 // The first test is negated, so a value that is not a number is treated like a negative one.
 float Function11fcf90(float a_angle)
 {

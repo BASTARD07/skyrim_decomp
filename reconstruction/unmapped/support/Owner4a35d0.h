@@ -10,11 +10,13 @@
 struct Handle4a35d0
 {
     Handle4a35d0() = default;
+    // Copies the value.
     Handle4a35d0(const Handle4a35d0& a_other) :
         unk00(a_other.unk00)
     {
     }
 
+    // Copies the value.
     Handle4a35d0& operator=(const Handle4a35d0& a_other)
     {
         unk00 = a_other.unk00;

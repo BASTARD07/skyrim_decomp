@@ -7,7 +7,7 @@
 // CI hash: 0x10dddb0 ?Function10dddb0@Owner10dddb0@@QEAA_NPEBVObject10dddb0@@PEBX@Z
 #include "Owner10dddb0.h"
 
-// Tells whether the part lies in the owner; it keeps the distance to it.
+// Tells whether the address of the part plus its stored distance is the given one.
 bool Owner10dddb0::Function10dddb0(const Object10dddb0* a_object, const void* a_owner)
 {
     const Part10dddb0* part = a_object->unk40;

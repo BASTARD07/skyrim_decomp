@@ -8,7 +8,7 @@
 #include "Ownerca3180.h"
 
 // Passes its value on to its part.
-// guess: the third argument is an empty object, such as an allocator; its one byte is passed without being set.
+// guess: the third argument is an empty object, such as an allocator.
 void Ownerca3180::Functionca3180()
 {
     unk28->Functionca3460(unk30, Emptyca3180());

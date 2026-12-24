@@ -7,7 +7,7 @@
 // CI hash: 0x44e1b0 ??0BGSPackageDataLocationWrapper@@QEAA@XZ
 #include "BGSPackageDataLocationWrapper_44e1b0.h"
 
-// Starts without a location.
+// Starts with its pointer at null.
 BGSPackageDataLocationWrapper::BGSPackageDataLocationWrapper() :
     unk10(nullptr)
 {

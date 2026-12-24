@@ -9,6 +9,7 @@ class Object17b8ca0
 {
 public:
     Object17b8ca0();
+    // Clears the pointer.
     ~Object17b8ca0()
     {
         unk00 = nullptr;

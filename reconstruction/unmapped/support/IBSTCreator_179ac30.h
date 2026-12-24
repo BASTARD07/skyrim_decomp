@@ -2,6 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // IBSTCreator, VRefrInteraction: EXE_RTTI STANDIN; partial
+// Object179ac30: GUESS(low) STANDIN
 // g_object20b7158, T: GUESS(low)
 #pragma once
 
@@ -11,8 +12,14 @@ template <class T>
 class IBSTCreator
 {
 public:
-    IBSTCreator();
     virtual ~IBSTCreator() {}  // 00
 };
 
-extern IBSTCreator<VRefrInteraction> g_object20b7158;
+// guess: the class of the object is unknown; its base is on record
+class Object179ac30 : public IBSTCreator<VRefrInteraction>
+{
+public:
+    Object179ac30();
+};
+
+extern Object179ac30 g_object20b7158;
