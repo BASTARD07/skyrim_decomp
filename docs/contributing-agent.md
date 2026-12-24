@@ -162,8 +162,9 @@ keeps the default 19.16 compiler.
 The recipes are `msvc-19.00.23918-o2` (no include root), `-o2-reconstruction` and `-o2-root-includes` (cross-area
 headers by reconstruction path, like their 19.16 twins), plus the same shapes as the existing variants: `-o2-noeh*`
 (no `/EHsc`, tried automatically after a failed compare when the target has no exception frame), `-o2-fpfast*`
-(`/fp:fast`) and `-o2-fpfast-noeh*`. Each is its 19.16 twin with only the compiler changed. A different flag set
-needs its own recipe file and manifest entry.
+(`/fp:fast`) and `-o2-fpfast-noeh*`. Each is its 19.16 twin with only the compiler changed. `-o2-gs-c*` compiles a
+unit as C, for library code only (`docs/code-rules.md`, "Compiler and dialect"). A different flag set needs its own
+recipe file and manifest entry.
 
 Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for units of the libraries recorded in `PROVENANCE.md`, and
 for no other code (`docs/authorizations.md`; that the target's Update 1 objects are library code is an inference).
