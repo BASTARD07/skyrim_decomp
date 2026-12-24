@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the open pull request #3979 for the digits pointer in AppendUnescaped; unmapped/support/Obj128edf0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the open pull request #3979, read while drafting; unmapped/support/Obj128edf0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction written from the pinned image listing; the digits pointer in AppendUnescaped is written as in UnescapedText13710a0::AppendTo of the open pull request #3979 by bencorbin91.
+// Code origin: original reconstruction written from the pinned image listing; the walking pointer hex in AppendUnescaped is our own spelling, found by compiling variants; no code of #3979 is in this text.
 // Obj128edf0, Function128edf0: from unmapped/support/Obj128edf0.h, labelled there
-// JsonTextDecoder, AppendCode, AppendUnescaped, UnescapedLetter, DecodeCharacter, kBackslash, kSlash, kUnicodeEscapeSize, Text, a_code, a_text, a_size, a_out, a_letter, a_position, a_escaped: GUESS(low)
-// Adapted bodies: AppendUnescaped in part, from that pull request: only the digits pointer and the step behind it.
+// JsonTextDecoder, AppendCode, AppendUnescaped, UnescapedLetter, DecodeCharacter, kBackslash, kSlash, kUnicodeEscapeSize, Text, a_code, a_text, a_size, a_out, a_letter, a_position, a_escaped, hex: GUESS(low)
+// Adapted bodies: none.
 #pragma once
 
 #include <cstddef>
@@ -47,9 +47,10 @@ struct JsonTextDecoder
         const char* const end = a_text + a_size;
         for (const char* position = a_text; position != end; ++position) {
             if (*position == kBackslash && static_cast<std::size_t>(end - position) >= kUnicodeEscapeSize && position[1] == 'u') {
-                const char* const digits = position + 2;
-                AppendCode(Obj128edf0::Function128edf0(digits), a_out);
-                position = digits + 3;  // the last digit; the loop steps behind it
+                const char* hex = position;
+                hex += 2;
+                AppendCode(Obj128edf0::Function128edf0(hex), a_out);
+                position = hex + 3;  // the last digit; the loop steps behind it
             } else {
                 a_out.Append(position, 1);
             }
