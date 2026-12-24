@@ -13,7 +13,8 @@
 #include "FixedVector_1404890.h"
 #include "GrowthAllocator.h"
 
-// An item of the vector: a value of 4 bytes. What it means is not known.
+// An item of the vector: a value of 4 bytes. What it means is not known. That it is an enumeration is a guess. It has a type of its own because
+// the image has a separate _Xlength with the same steps for each of the vectors at 0x1412a60, 0x13f7060 and 0x1318ca0, so they do not hold one type.
 enum class Value1412a60 : std::uint32_t
 {
 };

@@ -13,8 +13,7 @@ public:
     // The value itself is not set.
     MaybeValue() = default;
 
-    // noexcept: guess; the functions that move items keep no cleanup for the case that it fails
-    MaybeValue(MaybeValue&& a_other) noexcept :
+    MaybeValue(MaybeValue&& a_other) :
         hasValue(a_other.hasValue)
     {
         if (a_other.hasValue)

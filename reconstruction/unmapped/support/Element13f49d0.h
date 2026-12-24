@@ -43,6 +43,10 @@ class Element13f49d0 : public MovableText13f49d0
 {
 public:
     Element13f49d0() { Clear(); }
+    // The range copy at 0x12c1dc0 makes copies of items and assigns to them.
+    Element13f49d0(const Element13f49d0& a_other);             // declared only
+    Element13f49d0& operator=(const Element13f49d0& a_other);  // declared only
+    Element13f49d0(Element13f49d0&& a_other) = default;
 };
 static_assert(sizeof(Element13f49d0) == 0x60, "Element13f49d0 size");
 

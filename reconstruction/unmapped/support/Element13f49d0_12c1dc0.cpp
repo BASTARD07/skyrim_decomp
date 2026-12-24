@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; CrashLogger PDB function boundaries through the included text header).
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

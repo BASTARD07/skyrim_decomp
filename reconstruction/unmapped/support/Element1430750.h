@@ -14,6 +14,7 @@
 #include "GrowingText.h"
 
 // An item that is one text. Its move is a function of its own.
+// Possibly the same item type as Element1404af0: both vectors call the same library functions. This is not proven, so the two stay apart.
 struct Element1430750
 {
     // Nothing is set besides what the text's own constructor sets.

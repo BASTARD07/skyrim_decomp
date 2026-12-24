@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Element13deba0: GUESS(low) STANDIN; only what the listed functions show of an item is known

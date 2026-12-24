@@ -20,7 +20,6 @@ struct Record13f6410
     // noexcept: guess; the functions that move items keep no cleanup for the case that it fails
     Record13f6410(Record13f6410&& a_other) noexcept;  // callee at 0x13faa70
     ~Record13f6410();  // declared only
-    Record13f6410& operator=(Record13f6410&& a_other);
 
     std::uint8_t unk00[0xed0];  // 00
 };

@@ -22,6 +22,7 @@ struct Part140f700
 };
 
 // An item of a growing vector: one large part.
+// Possibly the same item type as Element137be50: both vectors call the same library functions. This is not proven, so the two stay apart.
 struct Element140f700
 {
     Element140f700() = default;

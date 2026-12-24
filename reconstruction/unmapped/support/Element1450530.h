@@ -25,8 +25,7 @@ struct Part1450530
 struct Element1450530
 {
     Element1450530() = default;
-    // noexcept: guess; the functions that move items keep no cleanup for the case that it fails
-    Element1450530(Element1450530&& a_other) noexcept;  // declared only
+    Element1450530(Element1450530&& a_other);  // declared only
     ~Element1450530();  // declared only
 
     Part1450530                                part00;       // 00

@@ -18,8 +18,6 @@
 struct Element12ea460
 {
     Element12ea460(const Element12ea460& a_other);  // callee at 0x12dbfa0
-    // noexcept: guess; the functions that move items keep no cleanup for the case that it fails
-    Element12ea460(Element12ea460&& a_other) noexcept;  // callee at 0x12dbfa0
     ~Element12ea460();  // callee at 0x12dc260
 
     std::uint8_t unk00[0x2040];  // 00

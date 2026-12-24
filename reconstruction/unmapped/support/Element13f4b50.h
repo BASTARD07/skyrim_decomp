@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Element13f4b50: GUESS(low) STANDIN; only what the listed functions show of an item is known
-// text00: GUESS(low)
+// text00, a_other: GUESS(low)
 // bnet::impl::FixedVector: CRASHLOGGER_PDB(59818@2026.10.24); declared in FixedVector_1404890.h
 // Adapted bodies: the steps of emplace_back and the warning, from FixedVector in unmapped/support/FixedVector_139e5c0.h through FixedVector_1404890.h; the emptying of a text, from FixedString in unmapped/support/FixedString_1349f30.h through GrowingText.h; deallocate and destroy, from bnet::impl::StdAllocator in unmapped/support/StdAllocator.h through GrowthAllocator.h.
 #pragma once
@@ -18,6 +18,10 @@ struct Element13f4b50
 {
     // Nothing is set besides what the text's own constructor sets.
     Element13f4b50() {}
+    // The range copy at 0x1263d20 makes copies of items and assigns to them.
+    Element13f4b50(const Element13f4b50& a_other);             // declared only
+    Element13f4b50& operator=(const Element13f4b50& a_other);  // declared only
+    Element13f4b50(Element13f4b50&& a_other) = default;
 
     GrowingText<128> text00;  // 00
 };

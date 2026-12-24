@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Element144a1d0: GUESS(low) STANDIN; only what the listed functions show of an item is known
-// unk00, text08, textF0: GUESS(low)
+// unk00, text08, textF0, a_other: GUESS(low)
 // Adapted bodies: the emptying of a text, from FixedString in unmapped/support/FixedString_1349f30.h through GrowingText.h; deallocate and destroy, from bnet::impl::StdAllocator in unmapped/support/StdAllocator.h through GrowthAllocator.h.
 #pragma once
 
@@ -17,6 +17,10 @@ struct Element144a1d0
 {
     // Only the value and the texts' own constructors set anything.
     Element144a1d0() {}
+    // The copy assignment at 0x126f630 makes copies of items and assigns to them.
+    Element144a1d0(const Element144a1d0& a_other);             // declared only
+    Element144a1d0& operator=(const Element144a1d0& a_other);  // declared only
+    Element144a1d0(Element144a1d0&& a_other) = default;
 
     std::uint64_t     unk00 = 0;  // 00
     GrowingText<200>  text08;     // 08

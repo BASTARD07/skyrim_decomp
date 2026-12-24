@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
-// Record13cbe70, Element13cbe70: GUESS(low) STANDIN; only what the listed functions show of an item is known
+// Element13cbe70: GUESS(low) STANDIN; only what the listed functions show of an item is known
 // unk00, a_other: GUESS(low)
 // Adapted bodies: deallocate and destroy, from bnet::impl::StdAllocator in unmapped/support/StdAllocator.h through GrowthAllocator.h.
 #pragma once
@@ -12,19 +12,14 @@
 
 #include "GrowthAllocator.h"
 
-// The contents of the item, which are not known.
-struct Record13cbe70
+// An item of a growing vector. Its contents are not known.
+struct Element13cbe70
 {
     // noexcept: guess; the functions that move items keep no cleanup for the case that it fails
-    Record13cbe70(Record13cbe70&& a_other) noexcept;  // callee at 0x13cc1f0
-    ~Record13cbe70();  // callee at 0x13cc9b0
+    Element13cbe70(Element13cbe70&& a_other) noexcept;  // callee at 0x13cc1f0
+    ~Element13cbe70();  // callee at 0x13cc9b0
 
     std::uint8_t unk00[0x530];  // 00
-};
-
-// An item of a growing vector: the record and nothing else.
-struct Element13cbe70 : Record13cbe70
-{
 };
 static_assert(sizeof(Element13cbe70) == 0x530, "Element13cbe70 size");
 

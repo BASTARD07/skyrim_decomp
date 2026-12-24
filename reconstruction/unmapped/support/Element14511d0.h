@@ -29,8 +29,7 @@ struct Block14511d0
 struct Element14511d0
 {
     Element14511d0() = default;
-    // noexcept: guess; the functions that move items keep no cleanup for the case that it fails
-    Element14511d0(Element14511d0&& a_other) noexcept;  // callee at 0x144fe00
+    Element14511d0(Element14511d0&& a_other);  // callee at 0x144fe00
     ~Element14511d0();  // declared only
 
     std::uint64_t             unk00;    // 00

@@ -18,6 +18,8 @@ struct Element144a620
 {
     // Nothing is set besides what the text's own constructor sets.
     Element144a620() {}
+    // Open: the range copy at 0x1263b90 makes copies of items, but no copy is declared here. With one, growth of the vector would copy
+    // the items, because this move may throw; with a noexcept move the code at 0x144a620 differs. The image moves them.
     Element144a620(Element144a620&& a_other);  // callee at 0x13f2320
     ~Element144a620();  // declared only
 
