@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the 2013 map's function name; the pinned image listing and its RTTI; this project's shared handle header; FNV sibling and F3 sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the 2013 map's function name and prototype; the pinned image listing and its RTTI; this project's shared handle header; FNV sibling and F3 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; the handle smart pointer copied from the shared header skyrim_shared/refs/BSPointerHandleLookup.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, AIProcess::SetupSpecialIdle, AIProcess::StopCurrentIdle, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high, AIProcess::unk18, AIProcess::unk100, AIProcess::unk108, AIProcess::target, AIProcess::unk118: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
