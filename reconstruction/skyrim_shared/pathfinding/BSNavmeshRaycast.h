@@ -22,7 +22,8 @@
 // The origin check also reports NiPoint3::operator+= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:58 (MIT); that file was not opened while drafting.
 // BSNavmeshRaycast, Cast, matchEdge, canTraverse, result, BSFastNavmeshTriHandle, BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, navmesh, triangle, edge, FindMatchingEdgeFunctorUseHandles, NullEdgeTraversalFunctor, CombatNavmeshUtilities, CheckNavmeshLineOfSightFilter, CheckPathingLineOfSightFilter, GetCenter, FindExitEdge, ComputeTriangleZForLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, x, y, z, BSNavmesh, BSNavmeshVertex, BSNavmeshTriangle, BSNavmeshEdgeExtraInfo, BSNavmeshTriangleEdgePortal, EDGE_EXTRA_INFO_TYPE, kLedgeUp, kLedgeDown, location, vertices, triangles, extraEdgeInfo, type, portal, otherMeshID, edgeIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetEdgeExtraInfo, fEpsilonSC, MoveToward, NavmeshArray, data, capacity, unk0C, count, unk14, unk07, size, flags, unk00, unk08, start, end, SearchNodeFunctor8e3530, EdgeFilter: GUESS(low)
+// GetEdgeExtraInfo, fEpsilonSC, MoveToward, data, capacity, unk0C, count, unk14, unk07, size, flags, unk00, unk08, start, end, SearchNodeFunctor8e3530, EdgeFilter: GUESS(low)
+// NavmeshArray: GUESS(low) STANDIN
 // Function11df7f0, Function11e0100, Function11fb290, Point_11fb290, NavmeshCursor, NavmeshEdgeOut: GUESS(low) STANDIN; the names of the units that define them
 #pragma once
 
