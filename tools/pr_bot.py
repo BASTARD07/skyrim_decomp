@@ -506,10 +506,38 @@ def tool_error_lines(stderr, stdout=b''):
     return lines[start:start + 4]
 
 
-def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT, private=()):
+def folder_spellings(folder):
+    """How an error may write `folder`: either slash, backslashes doubled by a repr, or Git Bash's /c/ form."""
+    native, posix = str(folder).rstrip('\\/'), Path(folder).as_posix().rstrip('/')
+    out = {native, posix, native.replace('\\', '\\\\')}
+    if re.match(r'[A-Za-z]:/', posix):
+        out.add(f'/{posix[0]}{posix[2:]}')
+    return sorted((name for name in out if len(name) > 2), key=len, reverse=True)
+
+
+def hide_folders(line, folders=()):
+    """`line` with each of `folders` and the home folder written as `~`."""
+    for folder in [*folders, Path.home()]:
+        for name in folder_spellings(folder):
+            line = re.sub(r'(?<![\w.~-])' + re.escape(name) + r'(?![\w.-])', '~', line, flags=re.IGNORECASE)
+    return line
+
+
+def hide_local(line, folders=()):
+    """`line` without absolute paths or account names. `folders` and the home folder go by name first: a path with a
+    space in it (`C:/Users/Ann Lee/x`) has no end that a pattern can find, unless it stands in quotes."""
+    line = hide_folders(line, folders)
+    start = r'(?:[A-Za-z]:[\\/]|~[\\/]|(?<![\w.~-])[\\/])'
+    line = re.sub(rf'([\'"]){start}[^\'"|]*\1', r'\1<path>\1', line)
+    line = re.sub(start + r'[^\s\'"|]+', '<path>', line)
+    # git names the account and the machine when it has no identity: ann@ANN-PC.(none)
+    return re.sub(r'[\w.+-]+@(?:[\w.-]*\(none\)|(?:[\w-]+\.)+[A-Za-z]{2,}\b)', '<account>', line)
+
+
+def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT, private=(), folders=()):
     """`tool_error_lines` as one leak-censored line for a PR status: paths under `tree` become repo-relative (they
-    name the unit or task at fault), any other absolute path and long hex runs are replaced, backticks are dropped
-    so the text stays one code span, and what leakgrep (with the `private` names) flags is censored.
+    name the unit or task at fault), any other absolute path, account names and long hex runs are replaced, backticks are
+    dropped so the text stays one code span, and what leakgrep (with the `private` names) flags is censored.
 
     Each line is censored on its own before the join, because leakgrep's rules are line-anchored: a disassembly
     line after ` | ` no longer scans as one. The joined text is cut only after that, since a cut through a private
@@ -520,7 +548,7 @@ def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT, priva
     for line in tool_error_lines(stderr, stdout):
         for root in roots:
             line = line.replace(root + '/', '').replace(root + '\\', '')
-        line = re.sub(r'(?:[A-Za-z]:[\\/]|~[\\/]|(?<![\w.~-])[\\/])[^\s\'"|]+', '<path>', line)
+        line = hide_local(line, folders)
         line = re.sub(r'[0-9a-fA-F]{16,}', '<hex>', line)
         out.append(leakgrep.censor_line(line.replace('`', "'"), private))
     return leakgrep.censor_line(' | '.join(out)[:limit], private)
@@ -550,6 +578,10 @@ class ReviewTimeout(Waiting):
 
 class SmallFixOffered(Waiting):
     """A session run stopped before the merge: rejected functions can be fixed first, or left out."""
+
+
+class SessionRefusal(Stop):
+    """The operator used the session command wrongly; nothing ran, so nothing about the PR changed."""
 
 
 class SelfReviewHold(Exception):
@@ -1069,7 +1101,7 @@ HOST_FAILURE_COMMENT = ('A verifier host did not complete the comparison of this
 # The same host failure this many times in a row on one head and bot revision stops its retries until a push or a
 # deploy, like the bot-error breaker: retrying forever with the same result only held the PR and its claim (#3048).
 HOST_BREAKER_THRESHOLD = FAILURE_THRESHOLD + 4
-HOST_BREAKER_COMMENT = ('A verifier host failed the comparison of this head the same way several times in a row, so '
+HOST_BREAKER_COMMENT = ('A verifier host failed the comparison of this head several times in a row, so '
                         'this bot has stopped retrying it and given the PR back; nothing was merged. The error below '
                         'is the failing tool\'s own (anything the leak scan flags is censored): it says whether the '
                         'bot\'s machine or the PR is at fault. Another bot host may take it, a deploy of the bot '
@@ -1238,19 +1270,35 @@ def settled(state, pr=None, code=None, leak_policy=None, *, is_newer=None):
     return state.get('merged') or (state.get('summary') or {}).get('blocked') != 'record'
 
 
-def failure_record(previous, signature, now, post=False):
+def failure_count(previous, same):
+    """(count, kinds) after one more failure: `count` of the same one in a row, `kinds` how often it was another one.
+
+    Errors that take turns would start `count` again each time and be retried for ever, so from
+    HOST_BREAKER_THRESHOLD changes on they count like the same one.
+    """
+    previous = previous or {}
+    if same:
+        return previous['count'] + 1, previous.get('kinds', 1)
+    kinds = previous.get('kinds', 1 if previous else 0) + 1
+    return (kinds if kinds >= HOST_BREAKER_THRESHOLD else 1), kinds
+
+
+def failure_record(previous, signature, now, waiting=False):
     """The failure ledger for one head after one more failure with `signature`.
 
-    Identical failures count; a different one starts again. Below FAILURE_THRESHOLD the next tick retries,
+    Identical failures count; a different one starts again (but see `failure_count`; a wait is no failure). Below FAILURE_THRESHOLD the next tick retries,
     after it the delay doubles from FAILURE_BACKOFF_FIRST up to FAILURE_BACKOFF_CAP. `posted` stays set once
     the failure has been said on the PR. It records that the sticky exists and limits nothing: a host failure's
     sticky is edited on every retry past FAILURE_THRESHOLD, so its count and next try stay current.
     """
     same = bool(previous) and previous.get('signature') == signature
-    count = previous['count'] + 1 if same else 1
+    if waiting or (previous or {}).get('waiting'):
+        count, kinds = (previous['count'] + 1 if same else 1), (0 if waiting else 1)
+    else:
+        count, kinds = failure_count(previous, same)
     wait = 0 if count < FAILURE_THRESHOLD else min(FAILURE_BACKOFF_FIRST * 2 ** (count - FAILURE_THRESHOLD),
                                                    FAILURE_BACKOFF_CAP)
-    return dict(signature=signature, count=count, next=now + wait, posted=bool(same and previous.get('posted')))
+    return dict(signature=signature, count=count, kinds=kinds, next=now + wait, posted=bool(same and previous.get('posted')))
 
 
 def error_signature(exc):
@@ -1259,7 +1307,8 @@ def error_signature(exc):
     An unexpected exception also names where it was raised, since `AttributeError: x` alone would equate faults
     in different places. The stack trace itself is never kept.
     """
-    text = re.sub(r'0x[0-9a-fA-F]+|\b[0-9a-fA-F]{7,40}\b|\d+', '#', str(exc)).strip().splitlines()
+    # The home folder goes first: with its digits replaced or its end cut off, `hide_local` would not know it.
+    text = re.sub(r'0x[0-9a-fA-F]+|\b[0-9a-fA-F]{7,40}\b|\d+', '#', hide_folders(str(exc))).strip().splitlines()
     label = f'{type(exc).__name__}: {text[0][:160] if text else ""}'
     if not isinstance(exc, Stop):
         frames = traceback.extract_tb(exc.__traceback__)
@@ -4120,18 +4169,18 @@ class Bot:
         state = State(self.work / 'state', number, head)
         offer, folder = state.get('fix_offer'), self.work / 'fix' / f'pr{number}-{head[:12]}'
         if not offer or not folder.is_dir():
-            raise Stop('no small fix was offered for this head; run the command without --fix first')
+            raise SessionRefusal('no small fix was offered for this head; run the command without --fix first')
         if self.small_fixes(number, head):
-            raise Stop('this PR already had its one small fix; use --land')
+            raise SessionRefusal('this PR already had its one small fix; use --land')
         if self.run(['git', 'rev-parse', 'HEAD'], cwd=folder).stdout.decode().strip() != head:
-            raise Stop(f'{folder} is not at the PR head; edit the files there without committing')
+            raise SessionRefusal(f'{folder} is not at the PR head; edit the files there without committing')
         rows = self.run(['git', 'status', '--porcelain', '-z', '--no-renames', '--untracked-files=all'],
                         cwd=folder).stdout.decode().split('\0')
         rows = [(row[:2].strip(), row[3:]) for row in rows if row]
         wrong = [name for code, name in rows if code != 'M' or name not in offer['files']]
         if wrong or not rows:
-            raise Stop(f'a small fix may only edit the offered files; also changed: {", ".join(wrong[:5])}' if wrong
-                       else f'nothing is edited in {folder}')
+            raise SessionRefusal(f'nothing is edited in {folder}' if not wrong else
+                                 f'a small fix may only edit the offered files; also changed: {", ".join(wrong[:5])}')
         edits = {name: ((folder / name).read_bytes().decode('utf-8'), ['fix']) for _, name in rows}
         login = pr['author']['login']
         uid = self.gh_json('api', f'users/{login}')['id']
@@ -5046,7 +5095,7 @@ class Bot:
         shown. Every span a leakgrep rule or the private name list flags becomes `<rule-code>` and the rest of
         the line stays, so a hit never hides the whole error.
         """
-        text = tool_error_text(stderr, stdout, self.tree,
+        text = tool_error_text(stderr, stdout, self.tree, folders=(self.work, self.root),
                                private=leakgrep.load_private(self.root / '.local/leakgrep-private.txt'))
         return text or 'the tool wrote no error text'
 
@@ -5073,7 +5122,7 @@ class Bot:
         names = sorted(f['filename'] for f in files if f.get('status') != 'removed'
                        and f['filename'].endswith(('.h', '.cpp')) and not draft_bundle.owner(f['filename']))
         found = [line for name in names for line in lint_reconstruction.lint_file(self.tree, name, build)]
-        # The hash job's contributor intake also refuses R38-R40 in the files the PR changes; saying it here
+        # The hash job's contributor intake also refuses R38-R40 and wrong vtable slots in the files the PR changes; saying it here
         # puts the rule in the comment instead of leaving a host that produced no result.
         # A comment the file already had at the PR's base is not the PR's to fix (#3404).
         import check_code_rules
@@ -5081,11 +5130,12 @@ class Bot:
         for name in names:
             if name.startswith('reconstruction/') and (self.tree / name).is_file():
                 text = (self.tree / name).read_text(encoding='utf-8', errors='replace')
-                refused = check_code_rules.refusals(name, text)
+                refused = check_code_rules.refusals(name, text, root=self.tree)
                 if refused and base:
                     shown = self.run(['git', 'show', f'{base}:{before[name]}'], check=False, cwd=self.root)
                     if shown.returncode == 0:
-                        refused = check_code_rules.refusals(name, text, shown.stdout.decode('utf-8', 'replace'))
+                        refused = check_code_rules.refusals(name, text, shown.stdout.decode('utf-8', 'replace'),
+                                                            root=self.tree)
                 found += refused
         return found
 
@@ -6728,6 +6778,37 @@ class Bot:
         except SelfReviewHold as exc:
             return self.hold_for_self_review(pr, str(exc), release=True, text=getattr(exc, 'text', None))
 
+    def session_fault_first(self, number):
+        """Refuse a session run of another PR while the last one failed on a fault and is still open at that head."""
+        path = self.work / 'session-fault.json'
+        fault = read_json(path)
+        if not fault or fault.get('number') == number:
+            return
+        live = self.gh_json('pr', 'view', str(fault['number']), '-R', REPOSITORY, '--json', 'state,headRefOid')
+        if live.get('state') == 'OPEN' and live.get('headRefOid') == fault['head']:
+            raise Stop(f'PR {fault["number"]} failed and comes first: {fault["error"]}. Fix the cause and run it again; '
+                       f'if it cannot be fixed here, delete {path}')
+        path.unlink(missing_ok=True)
+
+    @contextlib.contextmanager
+    def noting_session_fault(self, pr):
+        """Remember that this session run failed on a fault, for `session_fault_first`; any other end clears it.
+
+        A wait, a rejection of the PR, a GitHub failure and a wrongly used command are no fault of the bot on this PR."""
+        path = self.work / 'session-fault.json'
+        try:
+            yield
+        except (GhFailure, WouldSpend, pr_claims.ClaimError, SessionRefusal):
+            raise
+        except Exception as exc:
+            if isinstance(exc, (Rejected, Waiting)):
+                path.unlink(missing_ok=True)
+            else:
+                path.write_text(json.dumps(dict(number=pr['number'], head=pr['headRefOid'],
+                                                error=error_signature(exc))))
+            raise
+        path.unlink(missing_ok=True)
+
     def bot_error_blocked(self, pr):
         """True when this head hit the same bot error BREAKER_THRESHOLD times on this revision of the code.
 
@@ -6744,15 +6825,16 @@ class Bot:
         """Count one more occurrence of this error on the head; True when the breaker has just opened."""
         signature = error_signature(exc)
         previous = state.get('bot_error') or {}
-        same = previous.get('signature') == signature and previous.get('code') == self.code_sha
-        count = previous['count'] + 1 if same else 1
-        record = dict(signature=signature, count=count, code=self.code_sha)
+        if previous.get('code') != self.code_sha:
+            previous = {}
+        count, kinds = failure_count(previous, previous.get('signature') == signature)
+        record = dict(signature=signature, count=count, kinds=kinds, code=self.code_sha)
         if count < BREAKER_THRESHOLD or self.dry_run:
             state.set('bot_error', record)
             return False
         state.set('bot_error', record)
         state.set('blocked', 'bot-error')
-        print(f'{stamp()} pr {pr["number"]}: BLOCKED bot-error head {pr["headRefOid"][:8]} after {count} identical '
+        print(f'{stamp()} pr {pr["number"]}: BLOCKED bot-error head {pr["headRefOid"][:8]} after {count} '
               f'errors, no more retries until a new head or a deploy: {signature}', file=sys.stderr, flush=True)
         try:
             meta = dict(head=pr['headRefOid'], kind='bot-error',
@@ -6813,7 +6895,11 @@ class Bot:
                 state = State(directory, number, head)  # process may have rewritten it
                 previous = state.get('failure')
                 at = now if now is not None else time.time()
-                record = failure_record(previous, failure_signature(exc), at)
+                record = failure_record(previous, failure_signature(exc), at, waiting=isinstance(exc, Waiting))
+                # Read by `on_fault` and `in_hand`: a wait for an outside job is no fault, and holds intake only so long.
+                record['waiting'] = isinstance(exc, Waiting)
+                start = now if now is not None else began  # the time spent waiting inside this run counts too
+                record['since'] = previous.get('since', start) if (previous or {}).get('waiting') else start
                 if isinstance(exc, ReviewerPaused):
                     # The doubling delay would sleep past the reviewer's return; before it, a try only repeats the
                     # steps ahead of the review. The hold is saved, so the usual cap keeps a restart under another
@@ -6837,7 +6923,7 @@ class Bot:
                                                     code=self.code_sha))
                         state.set('blocked', 'bot-error')
                         print(f'{stamp()} pr {number}: BLOCKED host-failure head {head[:8]} after {record["count"]} '
-                              f'identical failures, no more retries until a new head or a deploy: {exc}',
+                              f'failures, no more retries until a new head or a deploy: {exc}',
                               file=sys.stderr, flush=True)
                         try:
                             body = sticky_body(head, host_failure_text(stopped, exc, record), meta=meta)
@@ -6870,7 +6956,10 @@ class Bot:
             except Rejected:
                 raise
             except Exception as exc:  # a bug in the bot: counted, so one bad head cannot loop forever
-                if self.count_error(pr, State(directory, number, head), exc):
+                state = State(directory, number, head)
+                if (state.get('failure') or {}).get('waiting'):
+                    state.drop('failure')  # an old wait must not hide this error, nor lend it its count
+                if self.count_error(pr, state, exc):
                     return None
                 raise
             state = State(directory, number, head)
@@ -7440,7 +7529,7 @@ class Bot:
         run = self.latest_check_run(head, SCOPE_CHECKS)
         if run is None:
             self.approve_pending(head)
-            raise Stop('scope check has no run on this head yet')
+            raise Waiting('scope check has no run on this head yet')
         if run['status'] != 'completed':
             raise Waiting('scope check has not finished')
         if run.get('conclusion') == 'cancelled':
@@ -7549,7 +7638,7 @@ class Bot:
         run = self.latest_check_run(head, CHECK_JOBS)
         if run is None:
             self.approve_pending(head)
-            raise Stop('check job has no run on this head yet')
+            raise Waiting('check job has no run on this head yet')
         if run['status'] != 'completed':
             raise Waiting('check job has not finished')
         if run.get('conclusion') != 'success':
@@ -7729,7 +7818,7 @@ class Bot:
             run = self.latest_hash_run(head) if names is HASH_CHECKS else self.latest_check_run(head, names)
             if run is None:
                 self.approve_pending(head)
-                raise Stop(f'{names[0]} check has no run on this head yet')
+                raise Waiting(f'{names[0]} check has no run on this head yet')
             if run['status'] != 'completed':
                 raise Waiting(f'{names[0]} check has not finished')
             if run.get('conclusion') != 'success':
@@ -7979,7 +8068,7 @@ class Bot:
         run = self.latest_check_run(head, MAPPING_CHECKS)
         if run is None:
             self.approve_pending(head)
-            raise Stop('mapping check has no run on this head yet')
+            raise Waiting('mapping check has no run on this head yet')
         if run['status'] != 'completed':
             raise Waiting('mapping check has not finished')
         return run.get('conclusion')
@@ -9057,29 +9146,57 @@ class Bot:
         state.set('commented', True)
         return True
 
+    def local_toolchain(self, ctx, recipe):
+        """The checked compiler for `recipe`: this machine's own hosts in the runners config, then contrib's usual places.
+
+        The service's checkout keeps no compiler of its own; the runners config is where its owner said it is."""
+        import contrib
+        from verifier import runners, toolsets
+        if not contrib.explicit_msvc(ctx) and not ctx.env.get('SR_CONTRIB_COMPILER'):
+            config = runners.load() or {}
+            for host in (config.get('hosts') or {}).values():
+                root = host.get('backend') == 'local' and toolsets.select_msvc(
+                    host.get('msvc'), host.get('toolchains'), contrib.recipe_toolset(self.tree, recipe))
+                if not root:
+                    continue
+                own = copy.copy(ctx)
+                own.env = dict(ctx.env, SR_MSVC=str(root))
+                tool = contrib.check_toolchain(own, self.tree, recipe)
+                if tool['status'] == 'ok':
+                    return own, tool
+        return ctx, contrib.check_toolchain(ctx, self.tree, recipe)
+
     def autofix_compile(self, scratch, cpp, files, out):
-        """Compile the proposed translation unit with the pinned recipe and no compare."""
+        """Compile the proposed translation unit with the pinned recipe and no compare; prints why when it does not."""
         import contrib
         import contrib_screen
         import unit_build
+        from verifier import runners
+
+        def refused(why):
+            print(f'{stamp()} compile gate: {cpp}: {why}', file=sys.stderr, flush=True)
+            return False
 
         try:
             text = (scratch / cpp).read_text(encoding='utf-8-sig')
             recipe = (contrib.UNIT_RECIPE.search(text) or [contrib.DEFAULT_RECIPE])[0]
             if (scratch / recipe).read_bytes() != (self.tree / recipe).read_bytes():
-                return False
+                return refused(f'{recipe} differs from the one on main')
             if contrib_screen.screen_tree(scratch, cpp):
-                return False
+                return refused('the source screen refused it')
             ctx = contrib.Ctx(repo=self.root, interactive=False)
             if not ctx.windows:
                 if (prefix := ctx.local / 'wineprefix').is_dir():
                     ctx.env.setdefault('WINEPREFIX', str(prefix))
                 contrib.apply_wine_env(ctx)
-            tool = contrib.check_toolchain(ctx, self.tree, recipe)
+            ctx, tool = self.local_toolchain(ctx, recipe)
             built = contrib.compile_unit(ctx, scratch, cpp, recipe, out, tool)
-            return set(files).issubset(built['closure'])
-        except (OSError, ValueError, KeyError, contrib.Stop, unit_build.UnitError, subprocess.TimeoutExpired):
-            return False
+            if unused := set(files) - set(built['closure']):
+                return refused(f'its compile does not read {", ".join(sorted(unused))}')
+            return True
+        except (OSError, ValueError, KeyError, contrib.Stop, unit_build.UnitError, runners.RunnerError,
+                subprocess.TimeoutExpired) as exc:
+            return refused(f'{type(exc).__name__}: {exc}')
 
     def compile_autofix_edits(self, scratch, edits, through=None):
         """Apply edits in the PR checkout, restoring both files of a unit when its compile fails.
@@ -9812,6 +9929,19 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
 
 
 POOL_SIZE = 3
+
+# How long a PR that waits for an outside job keeps the next one from starting (`in_hand`).
+AT_ONCE_WAIT = 3600
+# After a failed try to file the issue of `announce_fault`, the next one waits this long.
+FAULT_ISSUE_RETRY = 3600
+FAULT_ISSUE = """The PR bot run by {login} is stuck on PR #{number}, so it starts no other PR.
+
+- Reason: `{error}`
+- Failed {count} times in a row at head `{head}`, on bot revision `{code}`
+- Waiting behind it: {held} PR(s) ({named}{more})
+
+The hold ends when a retry works, new bot code gets past the fault, the author pushes to the PR, the PR closes or
+another maintainer takes it. Its operator finds the full error in the bot's log. Please close this issue once that is done."""
 # A PR handed to a worker straight from this tick's listing is not read again; one that waited longer for a free
 # slot is, so a head that moved meanwhile is not verified and reviewed for nothing.
 LISTING_FRESH = 20
@@ -10029,6 +10159,98 @@ def left_to_others(bot, pr, state, now):
         print(f'{stamp()} poll: PR #{pr["number"]} changes {files} files, over this machine\'s {limit}; left to the '
               f'other bots for {LARGE_PR_WAIT // 3600} hours', flush=True)
     return now - since < LARGE_PR_WAIT
+
+
+def on_fault(state):
+    """What this bot itself failed on with this head, or None: a failed step or a bot error it has not got past yet.
+
+    A wait for an outside job or a slow review is not one, and neither is a block taken over from another bot's
+    sticky or one that repeated review timeouts ended in."""
+    error, ledger = state.get('bot_error') or {}, state.get('failure') or {}
+    signature = error.get('signature') or ('bot error' if error else None)
+    own = signature if signature != 'peer' else None
+    if state.get('blocked') == 'bot-error':
+        return None if (own or '').startswith(f'{ReviewTimeout.__name__}:') else own
+    if ledger.get('waiting'):
+        return None  # the last try got past the earlier error
+    failed = ledger.get('signature') or 'failure' if ledger else None
+    # A host failure is only in the ledger, so an older bot error may stand beside it: name the one that repeats.
+    return failed if failed and ledger.get('count', 0) > error.get('count', 0) else own or failed
+
+
+def in_hand(state, now):
+    """True while a begun head waits for an outside job (the hash run, the reviewer). After AT_ONCE_WAIT the next PR
+    may start, so one CI run that never comes cannot stop the whole intake."""
+    ledger = state.get('failure') or {}
+    return (state.get('blocked') != 'bot-error' and bool(ledger.get('waiting'))
+            and now - ledger.get('since', now) < AT_ONCE_WAIT)
+
+
+def announce_fault(bot, pr, state, fault, held):
+    """File one issue for a fault that retries did not clear while `held` ([number]) wait behind it; True when filed.
+
+    An unattended bot otherwise says so only in its own log. One open issue per PR, whichever bot or run filed it."""
+    count = max((state.get(key) or {}).get('count', 0) for key in ('bot_error', 'failure'))
+    if (bot.dry_run or state.get('fault_issue') or not held
+            or count < FAILURE_THRESHOLD and state.get('blocked') != 'bot-error'):
+        return False
+    number = pr['number']
+    title = f'PR bot stuck on PR {number}: no other PR starts'
+    found = bot.gh_json('issue', 'list', '-R', REPOSITORY, '--state', 'open', '--search', f'"{title}" in:title',
+                        '--json', 'title,url')
+    known = next((row['url'] for row in found if row['title'] == title), None)
+    if known is None:
+        named = ', '.join(f'#{n}' for n in held[:CAP_LINE_NUMBERS])
+        body = FAULT_ISSUE.format(
+            login=bot.login, number=number, head=pr['headRefOid'], error=bot.publishable_error(fault), count=count,
+            code=(bot.code_sha or 'unknown')[:10], held=len(held), named=named,
+            more=' and more' if len(held) > CAP_LINE_NUMBERS else '')
+        known = bot.run(['gh', 'issue', 'create', '-R', REPOSITORY, '--title', title, '--label', 'tooling',
+                         '--body', body]).stdout.decode(errors='replace').strip()
+        print(f'{stamp()} poll: PR #{number}: filed {known or "an issue"} about the fault', flush=True)
+    state.set('fault_issue', known or 'filed')
+    return True
+
+
+def prs_at_once(env):
+    """How many PRs the poll takes at once: `SR_PRS_AT_ONCE`, default 1, at most POOL_SIZE."""
+    value = str(env.get('SR_PRS_AT_ONCE') or '').strip()
+    return min(max(int(value), 1), POOL_SIZE) if value.isdecimal() else 1
+
+
+def open_work(bot, candidates, directory, inflight, leak_policy, now, last_heads=None):
+    """({number: fault}, {numbers in hand}, {numbers whose hour is over}) of the PRs this bot has begun and not
+    finished, none of them in flight. `last_heads` ({number: head}) are the heads it ran last.
+
+    A head that is finished, rejected, waits for its author or is held by another maintainer is not this bot's work."""
+    faults, waiting, late = {}, set(), set()
+    is_newer = getattr(bot, 'code_is_newer', None)
+    for pr in candidates:
+        number = pr['number']
+        state = State(directory, number, pr['headRefOid'])
+        fault, held = on_fault(state), in_hand(state, now)
+        last = (last_heads or {}).get(number)
+        if last and last != pr['headRefOid'] and not state.get('failure'):
+            # The bot's own push (a repair, a conflict merge) makes a new head without a ledger; it is the same work.
+            before = State(directory, number, last)
+            held = held or in_hand(before, now)
+            summary = before.get('summary') or {}
+            pushed = bool(summary.get('main_merged') or summary.get('autofix'))
+        else:
+            pushed = False
+        # Next in line, but holding nothing: a new head that cannot start must not stop the others.
+        overdue = not held and state.get('blocked') != 'bot-error' and (
+            pushed or bool((state.get('failure') or {}).get('waiting')))
+        if (number in inflight or not (fault or held or overdue) or awaiting_self_review(state)
+                or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer) or bot.already_rejected(pr)
+                or any(pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
+                       for who in pr.get('assignees') or [])):
+            continue
+        if fault:
+            faults[number] = fault
+        else:
+            (waiting if held else late).add(number)
+    return faults, waiting, late
 
 
 def say_claim_cap(refusal, waiting):
@@ -10286,7 +10508,7 @@ WATCH_MAIN_EVERY = 60  # seconds between looks at origin/main for a revision to 
 
 def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=time.sleep, rounds=None,
          refill_every=None, await_housekeeping=None, restart_on=None, watcher=None, watch_every=WATCH_MAIN_EVERY,
-         drain_timeout=None, force_exit=None, clock=None, board=None):
+         drain_timeout=None, force_exit=None, clock=None, board=None, at_once=None):
     """List the open PRs every `interval` seconds and work on up to `workers` at once, each on its own tree.
 
     A PR is never queued twice, and a finished head or one that is backing off costs no worker. After a
@@ -10305,6 +10527,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     `board` (see bot_status.Board) posts this bot's state to the status issue and takes `/update` from it, beside the
     loop. Without a `drain_timeout`, or after an `/update`, a drain lasts at most bot_status.HURRIED_DRAIN but is not
     cut during a landing; `drain_cap` is then the limit for a stuck landing.
+    `at_once` bounds the PRs begun and not finished, on every lane but the read-only self-review recheck, and while
+    one of them has failed on a fault of the bot only that one runs (`open_work`). None sets no such bound.
     """
     with open(bot.work / 'poll.lock', 'a+') as lock:
         try:
@@ -10315,7 +10539,7 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
         clear_git_locks(bot.work)
         return _poll(bot, interval, restart_after, workers, gh, sleep, rounds,
                      refill_every, await_housekeeping, restart_on, watcher, watch_every, drain_timeout,
-                     force_exit, clock, board)
+                     force_exit, clock, board, at_once)
 
 
 @contextlib.contextmanager
@@ -10382,7 +10606,8 @@ def watch_main(watcher):
 
 
 def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every, await_housekeeping, restart_on,
-          watcher=None, watch_every=WATCH_MAIN_EVERY, drain_timeout=None, force_exit=None, clock=None, board=None):
+          watcher=None, watch_every=WATCH_MAIN_EVERY, drain_timeout=None, force_exit=None, clock=None, board=None,
+          at_once=None):
     if await_housekeeping is None:
         await_housekeeping = rounds is not None
     soon = drain_timeout is None  # the operator set no wait of their own
@@ -10424,6 +10649,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     swept = None
     probes = None
     maint = None  # the running housekeeping pass, if any
+    last_turn = {}  # (number, head) -> the turn it last started, with `at_once`
+    last_heads = {}  # number -> the head it last started, with `at_once`
+    said_faults = {}
+    issue_retry = {}  # number -> when a failed `announce_fault` may be tried again
     reconstruction_heads = {}  # (number, head) -> whether an owner PR changes only reconstruction/
     directory = bot.work / ('dry' if bot.dry_run else 'state')
     executors = (
@@ -10570,6 +10799,29 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 print(f'{stamp()} poll: closing overdue PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
             audits = 0
             bot.forget_other_heads(prs)
+            faults, waiting_prs, late, held_up = {}, set(), set(), []
+            if at_once is not None:
+                try:
+                    faults, waiting_prs, late = open_work(bot, candidates, directory, inflight, leak_policy, now,
+                                                          last_heads)
+                except Exception as exc:
+                    print(f'{stamp()} poll: begun PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
+                    sleep(interval)
+                    continue
+                # A retry in flight has not got past its fault yet, also when there is room for a second PR.
+                faults = {n: fault for n, fault in said_faults.items() if n in inflight} | faults
+                if faults != said_faults:
+                    for number, fault in faults.items():
+                        if said_faults.get(number) != fault:
+                            print(f'{stamp()} poll: PR #{number} failed: {fault}; no other PR starts until it gets '
+                                  'past this', file=sys.stderr, flush=True)
+                    said_faults = faults
+                # Begun work first, also when its hour is over, or new PRs would pass it for ever. After it the PR
+                # that ran longest ago, so one that ends unfinished without a failure cannot take the only place
+                # every tick.
+                candidates.sort(key=lambda pr: (pr['number'] not in faults, pr['number'] not in waiting_prs,
+                                                pr['number'] not in late,
+                                                last_turn.get((pr['number'], pr['headRefOid']), 0)))
             for pr in candidates:
                 try:
                     state = State(directory, pr['number'], pr['headRefOid'])
@@ -10596,6 +10848,14 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             fast_lanes[number] = recheck_pool
                             rechecks += 1
                         continue
+                    if at_once is not None:
+                        running = {n for n in inflight if fast_lanes.get(n) is not recheck_pool}
+                        if (faults and number not in faults or len(running) >= at_once
+                                or number not in waiting_prs | set(faults)
+                                and len(running | waiting_prs) >= at_once):
+                            if faults and number not in faults:
+                                held_up.append(number)
+                            continue
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
                         continue
@@ -10643,12 +10903,24 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     print(f'{stamp()} poll: PR #{number} dispatch: {error_signature(exc)}', file=sys.stderr,
                           flush=True)
                     continue
+                last_turn[number, pr['headRefOid']] = turn
+                last_heads[number] = pr['headRefOid']
                 if executor == pool:
                     on_pool.add(number)
                 else:
                     fast_lanes[number] = executor
             if at_claim_limit:
                 say_claim_cap(at_claim_limit, waiting_for_claim)
+            for pr in candidates:
+                number = pr['number']
+                # A PR in flight is being retried, and its worker writes the same state file.
+                if number in faults and number not in inflight and now >= issue_retry.get(number, 0):
+                    try:
+                        announce_fault(bot, pr, State(directory, number, pr['headRefOid']), faults[number], held_up)
+                    except Exception as exc:  # the issue is an extra; the poll goes on without it
+                        issue_retry[number] = now + FAULT_ISSUE_RETRY
+                        print(f'{stamp()} poll: PR #{number}: no issue filed about the fault: {error_signature(exc)}',
+                              file=sys.stderr, flush=True)
             sleep(interval)
         if not forced_restart:
             for future in list(inflight.values()):
@@ -11056,8 +11328,9 @@ def main(argv=None):
                 print(f'{stamp()} board: off for this run: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
         if not a.dry_run:
             bot_sources.refresh(bot.root, runner=run_git_in_group)
-        return poll(bot, a.interval, a.restart_after, refill_every=REFILL_EVERY, board=board,
-                    restart_on=a.restart_on, watcher=watcher, watch_every=a.watch_main or WATCH_MAIN_EVERY,
+        at_once = prs_at_once(os.environ)
+        return poll(bot, a.interval, a.restart_after, workers=at_once, at_once=at_once, refill_every=REFILL_EVERY,
+                    board=board, restart_on=a.restart_on, watcher=watcher, watch_every=a.watch_main or WATCH_MAIN_EVERY,
                     drain_timeout=a.drain_timeout, force_exit=force_restart_exit)
     if standalone_dry_run:
         try:
@@ -11079,11 +11352,13 @@ def main(argv=None):
             print(f'pr {a.number} is being processed by another run', file=sys.stderr)
             return 1
         try:
-            with bot.claim_pr(pr):
+            if session and not a.dry_run:
+                bot.session_fault_first(a.number)
+            with bot.claim_pr(pr), bot.noting_session_fault(pr) if session and not a.dry_run else contextlib.nullcontext():
                 if a.land:
                     State(bot.work / 'state', a.number, pr['headRefOid']).set('fix_declined', True)
                 if a.fix:
-                    pr = dict(pr, headRefOid=bot.push_small_fix(pr))
+                    pr['headRefOid'] = bot.push_small_fix(pr)  # in place: a fault is noted for the new head
                 print(json.dumps(bot.process(pr, base=a.base), indent=1))
         except pr_claims.ClaimError as exc:
             print(f'pr-bot: {exc}', file=sys.stderr)

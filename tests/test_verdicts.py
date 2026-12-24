@@ -170,6 +170,20 @@ class BotMethods(unittest.TestCase):
             found = pr_bot.Bot.lint_problems(bot, [dict(filename='reconstruction/area/W.cpp', status='added')])
         self.assertTrue(any('R38' in line and 'W.cpp' in line for line in found), found)
 
+    def test_the_hold_refuses_a_wrong_vtable_slot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp)
+            (tree / 'builds').mkdir()
+            (tree / 'builds/target.json').write_text(json.dumps(dict(build_id='sse-steam-1-7-104')))
+            types_dir = tree / 'reconstruction/generated/crashlogger_pdb/types'
+            types_dir.mkdir(parents=True)
+            (types_dir / 'Foo_vtbl.h').write_text('struct Foo_vtbl {\n  void (*A)(void);\n  void (*B)(void);\n};\n')
+            (tree / 'reconstruction/area').mkdir(parents=True)
+            (tree / 'reconstruction/area/W.h').write_text('#pragma once\nclass Foo\n{\n virtual void B();\n};\n')
+            bot = types.SimpleNamespace(tree=tree)
+            found = pr_bot.Bot.lint_problems(bot, [dict(filename='reconstruction/area/W.h', status='added')])
+        self.assertTrue(any('vtable-slot' in line for line in found), found)
+
     def test_the_hold_leaves_out_a_comment_the_base_already_has(self):
         with tempfile.TemporaryDirectory() as tmp:
             tree = Path(tmp)
