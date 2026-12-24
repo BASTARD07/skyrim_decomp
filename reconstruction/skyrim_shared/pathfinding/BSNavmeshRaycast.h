@@ -1,5 +1,5 @@
 // Source exposure: mixed (the public Fallout 4 sibling; CommonLibSSE-NG declarations; other repository units; the pinned image listing).
-// Code origin: adapted from the Fallout 4 sibling; the second exit-edge search, the steps toward the centre of the triangle and the edge information follow the pinned image listing.
+// Code origin: adapted from the Fallout 4 sibling; the second exit-edge search, the steps toward the centre of the triangle and the edge information follow the pinned image listing; the point type and its member-by-member operators are written for this unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:268
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_b_o2.cpp:669
@@ -34,8 +34,11 @@
 // A point or a direction in the world.
 struct NiPoint3
 {
+    // The origin.
     NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
+    // Copies the three components.
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+    // Assigns the three components.
     NiPoint3& operator=(const NiPoint3& other)
     {
         x = other.x;
@@ -109,7 +112,7 @@ struct BSNavmeshVertex
     NiPoint3 location;  // 0
 };
 
-// A triangle: its corners, its neighbours, and flags of which the lowest three say that an edge has extra information.
+// A triangle: its corners, its neighbours, and flags; the ray reads the lowest three as marks for edges with extra information.
 struct BSNavmeshTriangle
 {
     std::uint16_t vertices[3];  // 0
@@ -197,8 +200,11 @@ static_assert(offsetof(BSNavmesh, extraEdgeInfo) == 0x40, "extraEdgeInfo offset"
 // A triangle of a navmesh.
 struct BSFastNavmeshTriHandle
 {
+    // Leaves the handle unset.
     BSFastNavmeshTriHandle() {}
+    // Copies the navmesh and the triangle.
     BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& other) : navmesh(other.navmesh), triangle(other.triangle) {}
+    // Assigns the navmesh and the triangle.
     BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& other)
     {
         navmesh = other.navmesh;
