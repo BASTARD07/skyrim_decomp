@@ -1785,6 +1785,18 @@ class IncludeRespellLaneTests(Replay):
         self.assertEqual((self.w.reviewers.calls, self.w.compiled, self.w.recorded), ([], [], []))
         self.assertTrue(self.w.main_log()[0].startswith('Respell includes in 1 reconstruction file'))
 
+    def test_the_size_cap_spares_the_lane_and_holds_other_prs_before_a_compile(self):
+        with mock.patch.multiple(pr_bot, PR_FUNCTIONS=0, PR_FUNCTIONS_FROM_PR=0):
+            self.w.make_pr(7, {self.UNIT: '#include "core/Dep.h"\n' + unit(0x1000)}, author=LEGACY_LOGIN)
+            self.add_check(7)
+            log = self.w.poll(self.bot)
+            self.assertTrue(self.merged(7), log)
+            self.w.make_pr(8, {unit_path(0x2000): unit(0x2000)})
+            self.w.poll(self.bot)
+        self.assertFalse(self.merged(8))
+        self.assertIn('over the limit of 0 per PR', self.w.sticky(8)[0])
+        self.assertEqual(self.w.compiled, [])
+
     def test_an_include_that_reaches_another_file_is_not_in_the_lane(self):
         self.w.make_pr(7, {self.UNIT: '#include "../core/Other.h"\n' + unit(0x1000),
                            'reconstruction/core/Other.h': '// other\nstruct Other { int y; };\n'},

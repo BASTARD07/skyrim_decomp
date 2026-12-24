@@ -94,7 +94,7 @@ import header_check  # noqa: E402
 import verdicts  # noqa: E402
 import draft_bundle
 import giveup  # noqa: E402
-from contrib_publication import MAX_FUNCTIONS  # noqa: E402
+from contrib_publication import MAX_FUNCTIONS, PR_FUNCTIONS, PR_FUNCTIONS_FROM_PR  # noqa: E402
 import leakgrep  # noqa: E402
 import lint_reconstruction  # noqa: E402
 import mapping_check  # noqa: E402
@@ -219,7 +219,7 @@ BATCH_LINE = ('Small request: please batch 50 to 200 functions in one PR next ti
               'mixing classes is fine; each PR costs a full verification and merge cycle. This one is still processed.')
 # A merged PR this large gets a thank-you inside the one sticky comment.
 BIG_PR_FUNCTIONS = 50
-BIG_PR_THANKS = 'Thank you for a big batch. Send the next one whenever it is ready; more per PR is welcome.'
+BIG_PR_THANKS = f'Thank you for a big batch. Send the next one whenever it is ready; up to {PR_FUNCTIONS} functions per PR is welcome.'
 RUNBOOK = 'docs/reviewer-runbook.md'
 # Generated from data/progress.json; a mapping PR omits them and the bot regenerates them on main.
 GENERATED = frozenset(('reconstruction/INDEX.md', 'docs/progress.svg', 'docs/progress-map.svg'))
@@ -3519,6 +3519,33 @@ class Bot:
                 (kept if same else touched).add(rva)
         return kept - touched
 
+    def check_size(self, pr, files):
+        """Reject a PR that gives the bot more than PR_FUNCTIONS functions to work through.
+
+        In a unit where the PR adds or changes functions only those count. A unit whose code it leaves as it was, as
+        in a PR that offers merged functions again, is compared and recorded as a whole, so all of its functions
+        count. A PR that only edits one existing unit is never too large, since it cannot be split.
+        """
+        if pr['number'] < PR_FUNCTIONS_FROM_PR:
+            return
+        from digest_v2 import same_code
+        changed = set(self_review.changed_units(files))
+        texts = {unit: sides for unit, sides in self.changed_unit_texts(pr).items() if unit in changed}
+        claimed = {unit: set(rvas) for unit, rvas in self_review.expected_functions(texts).items()}
+        if (sum(map(len, claimed.values())) <= PR_FUNCTIONS
+                or len(claimed) == 1 and all(texts[unit][1] for unit in claimed)):
+            return
+        inherited, count = self.inherited_functions(pr), 0
+        for unit, rvas in claimed.items():
+            head, base = texts[unit]
+            untouched = len(head) == len(base) and all(
+                same_code(old.encode('utf-8'), new.encode('utf-8'), unit) for old, new in zip(base, head))
+            count += len(rvas if untouched else rvas - inherited or rvas)
+        if count > PR_FUNCTIONS:
+            raise Rejected('functions', f'This PR has {count} functions to verify, over the limit of {PR_FUNCTIONS} '
+                           'per PR. Functions that are offered again count too. Please split it into PRs of at most '
+                           f'{PR_FUNCTIONS} functions, so the bots can share them; the bot checks again on the next push.')
+
     REVIEWED_PATHS = ('reconstruction/', 'drafts/')
 
     def touched(self, before, after):
@@ -6282,6 +6309,7 @@ class Bot:
         if lane:
             progress.begin('lane', 1)
             return self.process_comment_only(pr, state, files, base, started, lane)
+        self.check_size(pr, files)  # after the lanes that compile and record nothing
         if state.once('autofix_tried', lambda: self.autofix(pr, state, files)):
             # The branch has a new head; this one is finished and the next tick starts the new one.
             summary = dict(pr=number, head=head, blocked=None, merge=False, verdicts={},
