@@ -9056,6 +9056,8 @@ COMPARE_WORKERS = 4
 # A third compile starts only while the machine is not already overloaded by the first two; the 1-minute load
 # is compared with this many times the core count.
 EXTRA_SLOT_LOAD_FACTOR = 2
+EXTRA_SLOT_CPU_SHARE = 0.9  # on Windows, which has no load average: the most of all cores that may have been in use
+CPU_SPAN = (5, 180)  # seconds a CPU measurement covers: a shorter one is noise, a longer one says little about now
 BASE_SLOTS = 2
 # A machine with few cores leaves a large PR to the other bots first: there it would hold a slot for hours or days.
 LARGE_PR_CORES = 8  # from this many logical cores on, a bot takes a PR of any size at once
@@ -9105,11 +9107,42 @@ def attempt_host_jobs(cores=None):
     return min(max((n for n in jobs if type(n) is int), default=0), (cores or os.cpu_count() or 1) // 2)
 
 
-def slot_free(running, workers, load=None, cores=None):
+def windows_cpu_times():
+    """(idle, total) processor time since the start of Windows, summed over all cores, in 100 ns units."""
+    import ctypes
+    idle, kernel, user = (ctypes.c_uint64() for _ in range(3))
+    if not ctypes.windll.kernel32.GetSystemTimes(*(ctypes.byref(n) for n in (idle, kernel, user))):
+        raise ctypes.WinError()
+    return idle.value, kernel.value + user.value  # the kernel's time includes the idle time
+
+
+class CpuShare:
+    """The share of all cores in use since an earlier look, or None while there is no look to compare with."""
+
+    def __init__(self, read=windows_cpu_times, clock=time.monotonic):
+        self.read, self.clock, self.last, self.share = read, clock, None, None
+
+    def __call__(self):
+        shortest, longest = CPU_SPAN
+        now = self.clock()
+        if self.last and now - self.last[0] < shortest:
+            return self.share
+        idle, total = self.read()
+        before, self.last, self.share = self.last, (now, idle, total), None
+        if before and now - before[0] <= longest and total > before[2]:
+            self.share = 1 - (idle - before[1]) / (total - before[2])
+        return self.share
+
+
+CPU_SHARE = CpuShare()
+
+
+def slot_free(running, workers, load=None, cores=None, cpu_share=None):
     """True when another PR may take a pool slot.
 
     The first BASE_SLOTS are always open; each further one only while the 1-minute load average is at most
     EXTRA_SLOT_LOAD_FACTOR times the core count, so a busy machine keeps running two compiles, not three.
+    Windows has no load average: there it is open while the cores are not all in use.
     """
     if running >= workers:
         return False
@@ -9119,7 +9152,11 @@ def slot_free(running, workers, load=None, cores=None):
         try:
             load = os.getloadavg()[0]
         except (AttributeError, OSError):
-            return False
+            try:
+                share = (cpu_share or CPU_SHARE)()
+            except (AttributeError, OSError):
+                return False
+            return share is not None and share <= EXTRA_SLOT_CPU_SHARE
     return load <= EXTRA_SLOT_LOAD_FACTOR * (cores or os.cpu_count() or 1)
 
 
@@ -9512,7 +9549,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
 
 def clear_git_locks(work):
     """Remove the `index.lock` a killed git left in a scratch tree; every checkout in that tree fails until it is gone.
-    Only for the holder of poll.lock: the trees are its own, and none of its git commands runs yet."""
+    Only for the holder of poll.lock, before its first git command. A manual `pr_bot.py pr NUMBER` shares the first tree
+    without that lock; Windows refuses to remove a lock that git still has open, other systems do not."""
     for lock in sorted(work.glob('tree*/.git/index.lock')):
         try:
             lock.unlink()
