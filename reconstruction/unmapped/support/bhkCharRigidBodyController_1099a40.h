@@ -1,16 +1,14 @@
 // Source exposure: mixed (CrashLogger PDB names and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// bhkCharRigidBodyController, bhkCharacterController, hkpCharacterRigidBodyListener, bhkCharacterRigidBody, bhkSerializable, bhkRefObject, bhkCharacterPointCollector, charRigidBody, serializable: CRASHLOGGER_PDB(59818@2026.10.24)
-// rigidBody, ignoredCollisionStartCollector: GUESS(low)
-// RefPtr1099a40, Init109a720, g_characterRigidBodyCount1099a40, ptr, unk00, unk08, unk0C, unk368: GUESS(low)
-// a_arg: GUESS(low) STANDIN; placeholder names
+// bhkCharRigidBodyController, bhkCharacterController, hkpCharacterRigidBodyListener: CRASHLOGGER_PDB(59818@2026.10.24)
+// TableBase1099a40, TableExtra1099a40, TableMember1099a40, RefPtr1099a40, Member370_1099a40, Init109a720, g_tableCount1099a40, value338, ptr, ptr18, ptr360, table340, member370, unk08, unk33C, unk368: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-extern std::uint32_t g_characterRigidBodyCount1099a40;
+extern std::uint32_t g_tableCount1099a40;
 
 class bhkCharacterController
 {
@@ -25,58 +23,52 @@ static_assert(sizeof(bhkCharacterController) == 0x330, "bhkCharacterController s
 class hkpCharacterRigidBodyListener
 {
 public:
-    // Sets the listener flags.
+    // Secondary base initializes listener flags.
     hkpCharacterRigidBodyListener() :
-        unk08(0x1FFFF)
+        value338(0x1FFFF)
     {}
-    // Nothing to release.
     virtual ~hkpCharacterRigidBodyListener() {}
 
-    std::uint32_t unk08;       // 08
-    std::uint8_t unk0C[0x04];  // 0C
+    std::uint32_t value338;    // 08 (0x338)
+    std::uint8_t unk33C[0x04]; // 0C (0x33C)
 };
 static_assert(sizeof(hkpCharacterRigidBodyListener) == 0x10, "hkpCharacterRigidBodyListener size");
 
-// The engine's wrapper of a Havok object.
-class bhkRefObject
+class TableBase1099a40
 {
 public:
-    bhkRefObject();           // external: 0x1082510
-    virtual ~bhkRefObject();  // external: 0x109c0e0
+    TableBase1099a40();           // external: 0x1082510
+    virtual ~TableBase1099a40();  // external: 0x109c0e0
 
     std::uint8_t unk08[0x10];  // 08
 };
-static_assert(sizeof(bhkRefObject) == 0x18, "bhkRefObject size");
+static_assert(sizeof(TableBase1099a40) == 0x18, "TableBase1099a40 size");
 
-// A wrapper that can be saved; it has no settings object until one is given to it.
-class bhkSerializable : public bhkRefObject
+struct TableExtra1099a40
 {
-public:
-    // Starts without settings.
-    bhkSerializable() :
-        serializable(nullptr)
+    // Initializes the trailing pointer field before the derived vtable is installed.
+    TableExtra1099a40() :
+        ptr18(nullptr)
     {}
 
-    void* serializable;  // 18
+    void* ptr18;  // 00 (0x18 in TableMember1099a40, 0x358 in controller)
 };
-static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
+static_assert(sizeof(TableExtra1099a40) == 0x08, "TableExtra1099a40 size");
 
-// The wrapper of a character's rigid body; each one made is counted.
-// NOTE: the CrashLogger PDB layout puts members named rigidBody and ignoredCollisionStartCollector inside this class. They are
-// declared on the controller here, because they belong to its initialisation after this class has set itself up.
-// That placement is our own guess, so the two are labelled as guesses; only their spelling follows the PDB.
-class bhkCharacterRigidBody : public bhkSerializable
+class TableMember1099a40 :
+    public TableBase1099a40,
+    public TableExtra1099a40
 {
 public:
-    // Counts the new object.
-    bhkCharacterRigidBody()
+    // Increments the instance counter after both bases are constructed.
+    TableMember1099a40()
     {
-        ++g_characterRigidBodyCount1099a40;
+        ++g_tableCount1099a40;
     }
 
-    ~bhkCharacterRigidBody() override;  // external: 0x10df090
+    ~TableMember1099a40() override;  // external: 0x10df090
 };
-static_assert(sizeof(bhkCharacterRigidBody) == 0x20, "bhkCharacterRigidBody base part size");
+static_assert(sizeof(TableMember1099a40) == 0x20, "TableMember1099a40 size");
 
 struct RefPtr1099a40
 {
@@ -89,10 +81,10 @@ struct RefPtr1099a40
     void* ptr;  // 00
 };
 
-struct bhkCharacterPointCollector
+struct Member370_1099a40
 {
-    explicit bhkCharacterPointCollector(std::uint32_t a_arg);  // external: 0x10dd3d0
-    ~bhkCharacterPointCollector();                             // external: 0x10dd460
+    explicit Member370_1099a40(std::uint32_t a_arg);  // external: 0x10dd3d0
+    ~Member370_1099a40();                             // external: 0x10dd460
 
     std::uint8_t unk00[0x10];  // 00
 };
@@ -107,11 +99,11 @@ public:
 
     void Init109a720(void* a_arg);  // external: 0x109a720
 
-    bhkCharacterRigidBody charRigidBody;                        // 340
-    RefPtr1099a40 rigidBody;                                    // 360
-    std::uint8_t unk368[0x08];                                  // 368
-    bhkCharacterPointCollector ignoredCollisionStartCollector;  // 370
+    TableMember1099a40 table340;  // 340
+    RefPtr1099a40 ptr360;         // 360
+    std::uint8_t unk368[0x08];    // 368
+    Member370_1099a40 member370;  // 370
 };
-static_assert(offsetof(bhkCharRigidBodyController, charRigidBody) == 0x340, "charRigidBody offset");
-static_assert(offsetof(bhkCharRigidBodyController, rigidBody) == 0x360, "rigidBody offset");
-static_assert(offsetof(bhkCharRigidBodyController, ignoredCollisionStartCollector) == 0x370, "collector offset");
+static_assert(offsetof(bhkCharRigidBodyController, table340) == 0x340, "table340 offset");
+static_assert(offsetof(bhkCharRigidBodyController, ptr360) == 0x360, "ptr360 offset");
+static_assert(offsetof(bhkCharRigidBodyController, member370) == 0x370, "member370 offset");
