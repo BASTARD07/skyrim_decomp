@@ -5,12 +5,8 @@
 // Function13ebe20, Records13ebe20, Items13ebe20, HookAllocator13ebe20, Convert13ebe20, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record13ebe20, Fields13ebe20, fields, unk00: GUESS(low) STANDIN; only the size is known
 // JsonReadArray_13f1f30, Reallocate_1403b40, Grow_13f6410, LengthError_1404320: GUESS(low)
-// HeapBlock: from unmapped/support/ServiceRequest.h, labelled there
-// gGlobalAllocFn, gGlobalFreeFn: from unmapped/support/FreeFunction_14261c0.h, labelled there
-// Size, capacityEnd, end, text: from unmapped/support/ServiceRequest.h, labelled there
-// JsonFieldExtractors1JsonErrorBuf, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonReader, JsonFormatErr_13a06d0, LogConsoleEn_128c380, LogConsole_12d7c70, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12d7cb0, LogVerbosity_128c340, Text_1b01720, Text_1b01740: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
+// HeapBlock, gGlobalAllocFn, gGlobalFreeFn, Size, capacityEnd, end, text, JsonFieldExtractors1JsonErrorBuf, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonReader, JsonFormatErr_13a06d0, LogConsoleEn_128c380, LogConsole_12d7c70, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12d7cb0, LogVerbosity_128c340, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780, code, doc, errBuf, errState, gLogChannel_20d5040, name: from the 5 headers that the exposure line names, labelled there
 // rebind, a_count, a_memory, a_records, a_where, a_doc, a_key, a_items, a_reader, a_convert, a_out, a_quietMissing, a_quietType, items, item: GUESS(low); names chosen here
-// Text_1b01760, Text_1b01780, code, doc, errBuf, errState, gLogChannel_20d5040, name: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
 // a_item, a_message, a_state, result: GUESS(low); names chosen here
 #pragma once
 #include <cstddef>

@@ -5,16 +5,7 @@
 // InlineText1446420, Free, Append, AppendText, LogNullText, kInlineCapacity, kWarning, heap, length, inlineText, a_text, a_count: GUESS(low) STANDIN
 // HookAllocator1268750: from the included header, labelled there
 // Adapted bodies: the constructor, from HookedText (unmapped/buffers/HookedText_1268750.h); Append and AppendText, from InlineText13fc280 (reconstruction/unmapped/buffers/InlineText13fc280.cpp).
-// CheckedCopy1446760, Copy: from unmapped/buffers/CheckedCopy1446760.h, labelled there
-// InlineTextShared, Reserve1268070, text1acd350: from unmapped/buffers/InlineTextShared.h, labelled there
-// Function128c340, Owner128c340: from bssystem/Owner128c340.h, labelled there
-// Function128c1a0: from unmapped/support/FreeFunction_128c1a0.h, labelled there
-// Function128c360: from unmapped/support/FreeFunction_128c360.h, labelled there
-// Function128c380: from unmapped/support/FreeFunction_128c380.h, labelled there
-// Function12586a0, Obj12586a0: from unmapped/support/Obj12586a0.h, labelled there
-// Function12586e0, Obj12586e0: from unmapped/support/Obj12586e0.h, labelled there
-// GuardedLogEmitters1, Text_1acd380, Wrap1271d50, gLogChannel_20d5024: from unmapped/wrappers/GuardedLogEmitters1.h, labelled there
-// Text_1acd328: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
+// CheckedCopy1446760, Copy, InlineTextShared, Reserve1268070, text1acd350, Function128c340, Owner128c340, Function128c1a0, Function128c360, Function128c380, Function12586a0, Obj12586a0, Function12586e0, Obj12586e0, GuardedLogEmitters1, Text_1acd380, Wrap1271d50, gLogChannel_20d5024, Text_1acd328: from the 10 headers that the exposure line names, labelled there
 // blockSize, copied, heapSize, left, newLength, oldLength: GUESS(low); names chosen here
 #pragma once
 #include <cstddef>
