@@ -35,10 +35,10 @@ struct BSSpinLock_edb8e0
         const unsigned long threadId = GetCurrentThreadId();
         _mm_lfence();  // load fence before the shared owner is read
         if (owningThread == threadId) {
-            _InterlockedIncrement(reinterpret_cast<volatile long*>(&lockCount));  // the count is shared between threads
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&lockCount));  // volatile: the pointer type that the intrinsic takes
             return true;
         }
-        const bool acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 1, 0) == 0;  // changes the shared value only when nobody else did
+        const bool acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 1, 0) == 0;  // volatile: as above; takes the lock only when free
         if (acquired) {
             owningThread = threadId;
             _mm_sfence();  // store fence after the owner is written

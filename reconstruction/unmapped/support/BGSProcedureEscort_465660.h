@@ -27,11 +27,11 @@ struct BGSProcessContext_465660
     BGSProcessParams1406cd5a0_465660& rParams;  // 00
 };
 
-// What the code uses of EscortParamEntry: bCanMount; the unknown members only keep the places.
+// What the code uses of EscortParamEntry: its flags; the unknown members only keep the places.
 struct EscortParamEntry_465660
 {
     std::uint64_t         unk00;          // 00
-    std::uint16_t unk08;          // 08
+    std::uint16_t unk08;  // 08, the flags
 
     // Returns whether the given bit of the flags is set.
     bool Flag(std::uint32_t a_bit) const { return (unk08 >> a_bit) & 1; }

@@ -28,6 +28,7 @@ bool GameFunctions::AddFormToLeveledList(const SCRIPT_PARAMETER* a_paramInfo, Sc
             TESLeveledList::Function1e9fc0(reinterpret_cast<TESLeveledList*>(listForm)));
         if (list) {
             if (list->CanHoldFormType(form->formType)) {
+                // NOTE: original passes only the low 16 bits of the count, zero extended.
                 list->Function1ea230(listForm, static_cast<std::uint16_t>(level), static_cast<std::uint16_t>(count), form);
                 if (Script_tls_0x600) {
                     g_31dfb70->Function90f1b0(g_format183f130);
