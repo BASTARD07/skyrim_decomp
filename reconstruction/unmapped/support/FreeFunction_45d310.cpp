@@ -13,8 +13,9 @@ void Function45d310(ScatterTable45d310* a_table)
     BSTScatterTableEntry45d310* pOldTable = a_table->pTable;
     std::uint32_t uiNewSize = uiOldSize ? (uiOldSize * 2) : 256;
 
-    // NOTE: original asks for uiNewSize entries but gets the 256 built-in ones, whatever it asks for (ScatterTableAllocator is our name for what hands them out). Growing a table
-    // that already uses them clears every chain link before the old entries are read, and runs past the array.
+    // NOTE: original: the new table is the built-in array of 256 entries even when uiNewSize is larger (ScatterTableAllocator is our
+    // name for its holder). A table that already uses that array clears the chain links of uiNewSize entries before it reads
+    // the old ones, and writes past the end.
     BSTScatterTableEntry45d310* pNewTable = a_table->allocator.Allocate();
     a_table->pTable = pNewTable;
     a_table->uiSize = uiNewSize;

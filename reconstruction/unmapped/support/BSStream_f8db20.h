@@ -1,18 +1,19 @@
-// Source exposure: mixed (CrashLogger PDB names; FO4 PDB names; the pinned image listing; bscore/MemoryManager.h and gamebryo/nianimation/NiFloatKey_f6eb80.h, labelled there).
+// Source exposure: mixed (CrashLogger PDB names; FO4 PDB names; the pinned image listing; bscore/MemoryManager.h, gamebryo/nianimation/NiFloatKey_f6eb80.h and bssystem/NiStream_19e930.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // BSStream, BSStream::sub_140CF7DB0: CRASHLOGGER_PDB(59818@2026.10.24)
-// count, size, ptr: GUESS(low)
+// count, size, ptr, i, items: GUESS(low)
 // NiBezFloatKey, m_fInTan, m_fOutTan: SYMBOLS(fo4-pdb); as in gamebryo/nianimation/NiAnimationKey.h, chosen for the 0x10 stride and the constructor that clears only the value
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
-// NiFloatKey, LoadBinary: from gamebryo/nianimation/NiFloatKey_f6eb80.h, labelled there; it brings NiStream, NiStreamValue and its Read
-// i, items: GUESS(low)
+// NiFloatKey, LoadBinary: from gamebryo/nianimation/NiFloatKey_f6eb80.h, labelled there; it brings NiStreamValue and its Read
+// iStr, NiStream: from bssystem/NiStream_19e930.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
+#include "bssystem/NiStream_19e930.h"
 #include "gamebryo/nianimation/NiFloatKey_f6eb80.h"
 
 // A float key with tangents, the element of the array read here.
