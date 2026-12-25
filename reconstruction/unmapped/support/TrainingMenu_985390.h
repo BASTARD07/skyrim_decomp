@@ -2,8 +2,8 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TrainingMenu: EXE_RTTI STANDIN
-// GFxMovieView985390, IMenu116ed40, MenuEventSink985390, BSScaleformManager116fda0, BSInputDeviceManagercf97b0, MenuEventSource3ccde0, MenuEvents985390, TrainerPtr985390: GUESS(low) STANDIN
-// Flag, unk08, view, unk19, unk20, Function116fda0, a_menu, a_view, a_name, a_scaleMode, a_alpha, Functioncf97b0, Function3ccde0, a_sink, unk00, source, Function935090, a_mode, g_scaleform369b060, g_input3204b30, g_menuEvents219e5c0, unk40, background: GUESS(low)
+// GFxMovieView985390, MenuOpenCloseEvent985390, IMenu116ed40, MenuEventSink985390, BSScaleformManager116fda0, BSInputDeviceManagercf97b0, MenuEventSource3ccde0, MenuEvents985390, TrainerPtr985390: GUESS(low) STANDIN
+// ProcessEvent, a_event, a_source, Flag, unk08, view, unk19, unk20, Function116fda0, a_menu, a_view, a_name, a_scaleMode, a_alpha, Functioncf97b0, Function3ccde0, a_sink, unk00, source, Function935090, a_mode, g_scaleform369b060, g_input3204b30, g_menuEvents219e5c0, unk40, background: GUESS(low)
 // trainer, skillName, skillMeter, trainerSkill, timesTrained, trainCost, currentGold: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kPausesGame, kUsesCursor, kModal, kDisablePauseMenu, depthPriority, menuFlags: GUESS(low); named after the members of IMenu in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 #pragma once
@@ -36,10 +36,13 @@ public:
     std::uint64_t unk20[2];      // 20
 };
 
+struct MenuOpenCloseEvent985390;
+
 class MenuEventSink985390
 {
 public:
-    virtual ~MenuEventSink985390();  // 00
+    virtual ~MenuEventSink985390();                                                     // 00
+    virtual int ProcessEvent(const MenuOpenCloseEvent985390* a_event, void* a_source);  // 01
 };
 
 class BSScaleformManager116fda0
@@ -89,6 +92,8 @@ class TrainingMenu : public IMenu116ed40, public MenuEventSink985390
 public:
     TrainingMenu();
     ~TrainingMenu() override;
+
+    int ProcessEvent(const MenuOpenCloseEvent985390* a_event, void* a_source) override;
 
     TrainerPtr985390 trainer;  // 38
     std::uint64_t unk40;       // 40

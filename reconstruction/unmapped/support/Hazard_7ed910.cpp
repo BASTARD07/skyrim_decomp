@@ -18,7 +18,7 @@ Hazard::Hazard(BGSHazard7ed910* a_object, TESObjectCELL2d6f80* a_cell, const NiP
     hazard(a_object),
     flags(0)
 {
-    formType = 0x46;
+    formType = kPlacedHazard;
     Function2f0c00(a_object);
     Function2f0ef0(a_position);
     ownerHandle = a_ownerHandle ? *a_ownerHandle : g_null219e55c;

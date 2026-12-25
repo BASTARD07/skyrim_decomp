@@ -1,9 +1,10 @@
-// Source exposure: mixed (community names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ClearHeadtrackTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm71dcf0, TESObjectREFR71dcf0, HighProcessData_71dcf0: GUESS(low) STANDIN
-// unk08, g_null219e55c, a_type, a_setDefault, Function71fa50, a_target, Function71ea00, unk000, headTrackTargets, headTracked, target, handle: GUESS(low)
+// unk08, g_null219e55c, a_type, a_setDefault, Function71fa50, a_target, Function71ea00, unk000, headTrackTargets, headTracked, target, handle, sourceFiles, unk1B, unk1C: GUESS(low)
+// formFlags, formID, gameFlags, formType: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
@@ -37,7 +38,7 @@ public:
     void Function71fa50(int a_type, TESObjectREFR71dcf0* a_target);
     void Function71ea00();
 
-    std::uint8_t unk000[0x140];                          // 000
+    std::uint8_t unk000[0x140];                                // 000
     BSPointerHandle<TESObjectREFR71dcf0> headTrackTargets[6];  // 140
-    bool headTracked[6];                                 // 158
+    bool headTracked[6];                                       // 158
 };

@@ -7,15 +7,15 @@
 // CI hash: 0x4b60a0 ?Update@BSTempEffectWeaponBlood_4b60a0@@QEAA_NM@Z
 #include "BSTempEffectWeaponBlood_4b60a0.h"
 
-// guess: lets the blood on a weapon fade at the end of its time.
+// guess: once its lifetime is over, the blood on a weapon fades; after that the weapon is taken off the list.
 bool BSTempEffectWeaponBlood_4b60a0::Update(float a_time)
 {
-    const bool done = Function4a9910(a_time);
+    const bool alive = Function4a9910(a_time);
     Function1558820(g_unk20b2fc8, g_unk20b2fe0);
-    if (!done) {
-        const float left = lifetime - age;
-        if (left <= g_fadeTime20b2fb0) {
-            const float newAlpha = Clamp01((g_fadeTime20b2fb0 - left) / g_fadeTime20b2fb0);
+    if (!alive) {
+        const float overdue = age - lifetime;
+        if (overdue <= g_fadeTime20b2fb0) {
+            const float newAlpha = Clamp01((g_fadeTime20b2fb0 - overdue) / g_fadeTime20b2fb0);
             if (newAlpha < alpha) {
                 alpha = newAlpha;
                 weapon.get()->Function15153e0(newAlpha);
@@ -25,5 +25,5 @@ bool BSTempEffectWeaponBlood_4b60a0::Update(float a_time)
         }
         g_bloodyWeapons20b2f60.Function4b6800(weapon.get());
     }
-    return done;
+    return alive;
 }

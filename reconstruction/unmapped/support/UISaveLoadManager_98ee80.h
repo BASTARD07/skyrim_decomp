@@ -32,7 +32,7 @@ public:
 
     static T* g_instance31e0140;
 
-    std::uint8_t unk00;  // 00
+    std::uint8_t unk00;  // 00; the place that the base takes in the manager
 };
 
 // guess: BSScaleformExternalTexture; the code after this constructor is of that class.
@@ -90,6 +90,8 @@ class UISaveLoadManager_98ee80 : public SingletonBase98ee80<UISaveLoadManager_98
 public:
     UISaveLoadManager_98ee80();
     ~UISaveLoadManager_98ee80();
+
+    int ProcessEvent(SaveLoadEvent98ee80* a_event) override;
 
     ExternalTexture116f410 unk18;    // 18
     SaveEntries98ee80 unk30;  // 30

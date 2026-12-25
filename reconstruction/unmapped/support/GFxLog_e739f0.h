@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // GFxLog_e739f0: GUESS(low) STANDIN
 // a_type, a_format, a_arguments, a_text, kWhatFits, buffer: GUESS(low)
 // OutputDebugStringA: GUESS(high); the Windows functions that the image imports

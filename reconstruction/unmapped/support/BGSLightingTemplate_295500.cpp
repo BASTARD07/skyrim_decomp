@@ -12,7 +12,7 @@
 // guess: makes a light without colors; the constructor of the data is undone by the clear, except for the fog.
 BGSLightingTemplate::BGSLightingTemplate()
 {
-    formType = 0x6C;
+    formType = kLightingTemplate;
     std::memset(&data, 0, sizeof(data));
     data.fogClamp = 1.0F;
 }

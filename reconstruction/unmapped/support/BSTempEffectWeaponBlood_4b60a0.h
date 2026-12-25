@@ -2,8 +2,9 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiObject15153e0, BSTempEffect4a9910, BloodyWeapons20b2f60, BSTempEffectWeaponBlood_4b60a0: GUESS(low) STANDIN
-// Function15153e0, a_alpha, Function4a9910, a_time, unk08, age, unk14, unk18, lifetime, unk24, unk28, Function4b6800, a_weapon, unk00, capacity, free, lastFree, sentinel, unk20, entries, g_bloodyWeapons20b2f60, g_fadeTime20b2fb0, g_unk20b2fc8, g_unk20b2fe0, Function1558820, a_unk1, a_unk2, Clamp01, a_value, positive, weapon, alpha, done, left, newAlpha: GUESS(low)
+// Function15153e0, a_alpha, Function4a9910, a_time, unk08, unk14, unk2C, Function4b6800, a_weapon, unk00, capacity, free, lastFree, sentinel, unk20, entries, g_bloodyWeapons20b2f60, g_fadeTime20b2fb0, g_unk20b2fc8, g_unk20b2fe0, Function1558820, a_unk1, a_unk2, Clamp01, a_value, positive, weapon, alpha, alive, overdue, newAlpha: GUESS(low)
 // Update: CRASHLOGGER_PDB(59818@2026.10.24)
+// lifetime, cell, age, initialized, effectID: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "gamebryo/nimain/NiPointer.h"
@@ -21,15 +22,17 @@ class BSTempEffect4a9910
 public:
     virtual ~BSTempEffect4a9910();  // 00
 
+    // Adds the time to the age; tells whether the effect is still within its lifetime.
     bool Function4a9910(float a_time);
 
-    std::uint64_t unk08;  // 08
-    float age;            // 10
-    std::uint32_t unk14;  // 14
-    std::uint64_t unk18;  // 18
-    float lifetime;       // 20
-    std::uint32_t unk24;  // 24
-    std::uint64_t unk28;  // 28
+    std::uint64_t unk08;     // 08
+    float lifetime;          // 10
+    std::uint32_t unk14;     // 14
+    void* cell;              // 18
+    float age;               // 20
+    bool initialized;        // 24
+    std::uint32_t effectID;  // 28
+    std::uint32_t unk2C;     // 2C
 };
 
 // guess: the weapons with blood on them.

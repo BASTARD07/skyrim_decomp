@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // GrenadeProjectile: EXE_RTTI STANDIN
 // GrenadeContacts7eb550: GUESS(low) STANDIN
-// unk00, unk01, a_size, a_memory, unk08, unk20, contacts, unk1E8: GUESS(low)
+// unk00, unk01, a_size, a_memory, unk08, unk20, contacts, unk1E8, kGrenade: GUESS(low)
 #pragma once
 
 #include "bscore/BSTArray_ce0cb0.h"
@@ -34,6 +34,8 @@ struct GrenadeContacts7eb550
 class GrenadeProjectile : public Projectile_7fa360
 {
 public:
+    static const std::uint8_t kGrenade = 0x41;
+
     GrenadeProjectile();
     ~GrenadeProjectile() override;
 

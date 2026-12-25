@@ -4,10 +4,11 @@
 // BGSLightingTemplate: EXE_RTTI STANDIN
 // INTERIOR_DATA: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm1e3020, BGSDirectionalAmbientLightingColors203e90: GUESS(low) STANDIN
-// unk08, unk1B, colors, clipDistance, inheritFlags, directionalAmbientColors: GUESS(low)
+// unk08, unk1B, colors, clipDistance, inheritFlags, directionalAmbientColors, sourceFiles, unk1C, kLightingTemplate: GUESS(low)
 // ambient, directional, fogColorNear, fogNear, fogFar, directionalXY, directionalZ, directionalFade, fogPower, fogColorFar, fogClamp, lightFadeStart, unk5C, lightFadeEnd, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // formType: GUESS(low); named after the members of TESForm in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 // fresnelPower: GUESS(low); named after the members of BGSDirectionalAmbientLightingColors in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
+// formFlags, formID, gameFlags: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>
@@ -81,6 +82,8 @@ struct INTERIOR_DATA
 class BGSLightingTemplate : public TESForm1e3020
 {
 public:
+    static const std::uint8_t kLightingTemplate = 0x6C;
+
     BGSLightingTemplate();
     ~BGSLightingTemplate() override;
 

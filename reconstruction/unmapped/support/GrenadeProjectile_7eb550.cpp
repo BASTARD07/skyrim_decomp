@@ -11,6 +11,6 @@
 GrenadeProjectile::GrenadeProjectile() :
     unk1E8(false)
 {
-    formType = 0x41;
+    formType = kGrenade;
     contacts = new GrenadeContacts7eb550;
 }

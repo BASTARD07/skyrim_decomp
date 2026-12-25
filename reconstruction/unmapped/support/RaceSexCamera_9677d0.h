@@ -12,6 +12,7 @@
 
 #include <cstdint>
 
+// guess: the point class of the engine; its assignment copies the parts one by one, as in the merged copies of it.
 class Point9677d0
 {
 public:
