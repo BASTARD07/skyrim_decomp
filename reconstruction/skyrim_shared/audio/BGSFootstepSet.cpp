@@ -1,6 +1,5 @@
 // Source exposure: mixed (community headers and pinned-image analysis; one Fallout 3 and one Fallout 4 sibling helper named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; type and member declarations from CommonLibSSE-NG.
-// Drafted by gpt-6.1-sol, Engineer p105 box3.
 // Adapted bodies: none
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp resembles TestBit (found by the origin check on the merged unit; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp resembles TestBit (found by the origin check on the merged unit; not opened; nothing was adapted from it; CC0-1.0)
