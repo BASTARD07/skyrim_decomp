@@ -8,7 +8,8 @@
 // Load: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcedureBase, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile48a1f0, BSFixedString48a1f0: GUESS(low) STANDIN; partial views of the types of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
-// BSTArrayBase48a1f0, IAllocatorFunctor, BSScrapArrayAllocator48a1f0, BSTArrayAllocatorFunctor48a1f0: EXE_RTTI
+// IAllocatorFunctor: EXE_RTTI
+// BSTArrayBase48a1f0, BSScrapArrayAllocator48a1f0, BSTArrayAllocatorFunctor48a1f0: GUESS(low) STANDIN; partial views of the types that the run-time type information names without the address
 // Allocate, Reallocate, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

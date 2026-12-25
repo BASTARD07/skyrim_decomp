@@ -21,6 +21,7 @@ void Function1446cc0(Holder_1446cc0* a_holder, Entry_1446cc0* a_entry)
         Lock_1446cc0(first);
         LockObj_1446cc0* const second = &queue->slots[1].lock;
         Lock_1446cc0(second);
+        // NOTE: original quirk: both locks are held already, and the lock of the current list is taken once more.
         Slot_1446cc0& slot = queue->slots[queue->current];
         Lock_1446cc0(&slot.lock);
         slot.entries.push_back(std::move(*a_entry));

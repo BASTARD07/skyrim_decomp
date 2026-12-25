@@ -4,37 +4,20 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0xed9ff0 Functioned9ff0
-// CI hash: 0xed9ff0 ?Functioned9ff0@@YAXPEAUArrayed9ff0@@PEBXII@Z
+// CI hash: 0xed9ff0 ?Functioned9ff0@@YAXAEAV?$HeapSortArray@PEAUItemed9ff0@@@@AEBUOrdered9ff0@@II@Z
 #include "FreeFunction_ed9ff0.h"
 
 // guess: recursively sorts a_arr->data[a_lo..a_hi] by their rank using quicksort.
-void Functioned9ff0(Arrayed9ff0* a_arr, const void* a_cmp, std::uint32_t a_lo, std::uint32_t a_hi)
+// guess: sorts a range of items by their rank.
+void Functioned9ff0(HeapSortArray<Itemed9ff0*>& a_array, const Ordered9ff0& a_compare, std::uint32_t a_low, std::uint32_t a_high)
 {
-    if (a_lo >= a_hi) {
-        return;
-    }
-
-    std::uint32_t i = a_lo;
-    std::uint32_t j = a_hi;
-    Itemed9ff0* const& pivot = a_arr->data[a_lo];
-    while (i < j) {
-        while (i < j && Compareed9ff0(a_arr->data[j], pivot) > 0) {
-            --j;
+    if (a_low < a_high) {
+        const std::uint32_t middle = Partition<const Ordered9ff0&>(a_array, a_compare, a_low, a_high);
+        if (middle > 0) {
+            Functioned9ff0(a_array, a_compare, a_low, middle - 1);
         }
-        while (i < j && Compareed9ff0(a_arr->data[i], pivot) <= 0) {
-            ++i;
+        if (middle < a_array.size - 1) {
+            Functioned9ff0(a_array, a_compare, middle + 1, a_high);
         }
-        if (i < j) {
-            Swaped9ff0(a_arr->data[i], a_arr->data[j]);
-        }
-    }
-
-    Swaped9ff0(a_arr->data[a_lo], a_arr->data[j]);
-
-    if (j > 0) {
-        Functioned9ff0(a_arr, a_cmp, a_lo, j - 1);
-    }
-    if (j < a_arr->size - 1) {
-        Functioned9ff0(a_arr, a_cmp, j + 1, a_hi);
     }
 }

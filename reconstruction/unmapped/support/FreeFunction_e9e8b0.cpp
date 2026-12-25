@@ -7,8 +7,18 @@
 // CI hash: 0xe9e8b0 ?Functione9e8b0@@YAXPEAUSubMgr_e9e8b0@@PEAX@Z
 #include "FreeFunction_e9e8b0.h"
 
-// guess: traverses the intrusive list in a_subMgr, notifying and moving any node whose tree contains a_key to the front.
+// guess: moves each tree that has the value to the front of the ring, and tells the manager about it first.
 void Functione9e8b0(SubMgr_e9e8b0* a_subMgr, void* a_key)
 {
-    ProcessSubMgr_e9e8b0(a_subMgr, a_key);
+    ListNode_e9e8b0* const start = &a_subMgr->trees;
+    ListNode_e9e8b0*       tree = a_subMgr->trees.next;
+    while (tree != start) {
+        ListNode_e9e8b0* const next = tree->next;
+        if (TreeNode_e9e8b0::Find(tree->root, a_key)) {
+            OnMatch_e9e8b0(a_subMgr, tree);
+            tree->Unlink();
+            tree->InsertAfter(start);
+        }
+        tree = next;
+    }
 }

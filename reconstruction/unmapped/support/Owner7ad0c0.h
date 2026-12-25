@@ -62,7 +62,8 @@ private:
         }
     }
 
-    // guess: makes a_count entries of a_key and a_value, starting at a_start.
+    // guess: makes a_count entries of a_key and a_value, starting at a_start. This is the engine array's own step ConstructItems (a name of the
+    // 2013 linker map, see List6b7650.h), which works on a number of items; appending one entry uses it with the number 1.
     void ConstructEntries(std::uint32_t a_start, std::uint32_t a_count, void* a_key, Reference6b7650<Counted7ad0c0> a_value)
     {
         Entry7ad0c0* item = static_cast<Entry7ad0c0*>(this->QBuffer()) + a_start;

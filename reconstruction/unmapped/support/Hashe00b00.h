@@ -26,6 +26,7 @@ public:
     std::uint32_t refCount;  // 00
 };
 
+// guess: a counted pointer; the last use ends the object. Only the destructor shows in the compared code; copies are not worked out.
 class Pointere00b00
 {
 public:
