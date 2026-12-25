@@ -1,71 +1,11 @@
-// Source exposure: mixed (community headers; FO4 PDB names; the pinned image listing; the source of 0x450b70 on main).
-// Code origin: copied from 0x450b70 (unmapped/support/FreeFunction_450b70), which was written from the pinned image listing; names replaced by placeholders, except those that come from the sources labelled in the header; the size of the built-in array differs: 8 entries here, 256 there.
+// Source exposure: mixed (compared function from the pinned image; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Code origin: original reconstruction from the pinned image listing; the table code is the shared template in BSTScatterTable.h.
 // SPDX-License-Identifier: CC0-1.0
-// 0xbda6a0 Functionbda6a0
-// CI hash: 0xbda6a0 ?Functionbda6a0@@YAXPEAUScatterTablebda6a0@@@Z
-// Adapted bodies: the compared body and ScatterTablebda6a0::GetNewEntry, from 0x450b70 (unmapped/support/FreeFunction_450b70)
+// 0xbda6a0 BSTScatterTable<ScatterTableTraits_bda6a0>::Rehash
+// CI hash: 0xbda6a0 ?Rehash@?$BSTScatterTable@UScatterTableTraits_bda6a0@@@@QEAAXXZ
+// Labels: FreeFunction_bda6a0.h.
 #include "FreeFunction_bda6a0.h"
 
-// Doubles the hash table and puts every used entry into its new place. guess: the owner is not established.
-void Functionbda6a0(ScatterTablebda6a0* a_table)
-{
-    std::uint32_t uiOldSize = a_table->uiSize;
-    BSTScatterTableEntrybda6a0* pOldTable = a_table->pTable;
-    std::uint32_t uiNewSize = uiOldSize ? (uiOldSize * 2) : 8;
-
-    // NOTE: original: the new table is the built-in array of 8 entries even when uiNewSize is larger (ScatterTableAllocator is our
-    // name for its holder). A table that already uses that array clears the chain links of uiNewSize entries before it reads
-    // the old ones, and writes past the end.
-    BSTScatterTableEntrybda6a0* pNewTable = a_table->allocator.Allocate();
-    a_table->pTable = pNewTable;
-    a_table->uiSize = uiNewSize;
-    a_table->uiFree = uiNewSize;
-    a_table->uiLastFree = uiNewSize;
-
-    if (pNewTable) {
-        BSTScatterTableEntrybda6a0* pInit = pNewTable;
-        for (std::uint32_t i = uiNewSize; i != 0; --i) {
-            pInit->pNext = nullptr;
-            ++pInit;
-        }
-    }
-
-    if (pOldTable) {
-        BSTScatterTableEntrybda6a0* pEntry = pOldTable;
-        while (uiOldSize--) {
-            if (pEntry->pNext) {
-                std::uint32_t uiHash;
-                CRC32Calculator::SizeOf64(uiHash, pEntry->Key);
-                BSTScatterTableEntrybda6a0* pTable = a_table->pTable;
-                if (pTable) {
-                    BSTScatterTableEntrybda6a0* pDest = &pTable[uiHash & (a_table->uiSize - 1)];
-                    if (!pDest->pNext) {
-                        memcpy_s(pDest, sizeof(BSTScatterTableEntrybda6a0), pEntry, sizeof(BSTScatterTableEntrybda6a0));
-                        pDest->pNext = a_table->pSentinel;
-                        --a_table->uiFree;
-                    } else {
-                        BSTScatterTableEntrybda6a0* pNew = a_table->GetNewEntry(pTable);
-                        std::uint32_t uiDestHash;
-                        CRC32Calculator::SizeOf64(uiDestHash, pDest->Key);
-                        BSTScatterTableEntrybda6a0* pHome = &pTable[uiDestHash & (a_table->uiSize - 1)];
-                        if (pDest == pHome) {
-                            memcpy_s(pNew, sizeof(BSTScatterTableEntrybda6a0), pEntry, sizeof(BSTScatterTableEntrybda6a0));
-                            pNew->pNext = pDest->pNext;
-                            pDest->pNext = pNew;
-                        } else {
-                            BSTScatterTableEntrybda6a0* pPrev = pHome;
-                            while (pPrev->pNext != pDest) {
-                                pPrev = pPrev->pNext;
-                            }
-                            memcpy_s(pNew, sizeof(BSTScatterTableEntrybda6a0), pDest, sizeof(BSTScatterTableEntrybda6a0));
-                            pPrev->pNext = pNew;
-                            memcpy_s(pDest, sizeof(BSTScatterTableEntrybda6a0), pEntry, sizeof(BSTScatterTableEntrybda6a0));
-                            pDest->pNext = a_table->pSentinel;
-                        }
-                    }
-                }
-            }
-            ++pEntry;
-        }
-    }
-}
+// Gives the table the array inside it as its block, with all entries free. NOTE: on a table already in use it would free
+// every entry before it looks at the old ones, because the block is the same.
+template void BSTScatterTable<ScatterTableTraits_bda6a0>::Rehash();

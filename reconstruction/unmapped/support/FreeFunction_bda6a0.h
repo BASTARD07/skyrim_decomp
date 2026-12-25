@@ -1,66 +1,19 @@
-// Source exposure: mixed (community headers; FO4 PDB names; the pinned image listing; the source of 0x450b70 on main).
-// Code origin: copied from 0x450b70 (unmapped/support/FreeFunction_450b70), which was written from the pinned image listing; names replaced by placeholders, except those that come from the sources labelled in the header; the size of the built-in array differs: 8 entries here, 256 there.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CRC32Calculator, SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Key, Value, pNext: SYMBOLS(fo4-pdb) STANDIN
-// Functionbda6a0, ScatterTablebda6a0, BSTScatterTableEntrybda6a0, unk00, uiSize, uiFree, uiLastFree, pSentinel, buffer, pTable, GetNewEntry, ScatterTableAllocatorbda6a0, Allocate, allocator: GUESS(low)
-// a_crc, a_data, a_table, i, pCandidate, pDest, pEntry, pHome, pInit, pNew, pNewTable, pOldTable, pPrev, uiDestHash, uiFreeCount, uiHash, uiMask, uiNewSize, uiOldSize: GUESS(low) STANDIN; placeholder names
+// Source exposure: mixed (compared function from the pinned image; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Code origin: original reconstruction from the pinned image listing; the table code is the shared template in BSTScatterTable.h.
+// SPDX-License-Identifier: CC0-1.0
+// ScatterTableTraits_bda6a0: GUESS(low)
+// KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 #pragma once
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
 
-struct CRC32Calculator
+#include "../../bscore/BSTScatterTable.h"
+
+// The table of 0xbda6a0: from a pooled string to a pointer. Its 8 entries lie inside the table itself. The merged
+// ScatterTable_bd5ab0 compares the insert function of the same table, with a string type of its own.
+struct ScatterTableTraits_bda6a0
 {
-    static void SizeOf64(std::uint32_t& a_crc, std::uint64_t a_data);
+    typedef BSFixedString KeyType;
+    typedef void* ValueType;
+    typedef ScatterTableEntry<KeyType, ValueType> EntryType;
+    typedef ScatterTableCRCHash<KeyType> HashPolicy;
+    typedef ScatterTableFixedStorage<EntryType, 8> StorageType;
 };
-
-struct BSTScatterTableEntrybda6a0
-{
-    std::uint64_t Key;
-    std::uint64_t Value;
-    BSTScatterTableEntrybda6a0* pNext;
-};
-
-// The table's allocator owns one built-in array and has no heap.
-class ScatterTableAllocatorbda6a0
-{
-public:
-    BSTScatterTableEntrybda6a0* Allocate() { return buffer; }
-
-    BSTScatterTableEntrybda6a0 buffer[8];
-};
-
-struct ScatterTablebda6a0
-{
-    BSTScatterTableEntrybda6a0* GetNewEntry(BSTScatterTableEntrybda6a0* a_table);
-
-    std::uint32_t unk00;
-    std::uint32_t uiSize;
-    std::uint32_t uiFree;
-    std::uint32_t uiLastFree;
-    BSTScatterTableEntrybda6a0* pSentinel;
-    ScatterTableAllocatorbda6a0 allocator;
-    BSTScatterTableEntrybda6a0* pTable;
-};
-
-// Takes the next unused entry, going down from the last one taken; null when none is free.
-inline BSTScatterTableEntrybda6a0* ScatterTablebda6a0::GetNewEntry(BSTScatterTableEntrybda6a0* a_table)
-{
-    BSTScatterTableEntrybda6a0* pEntry = nullptr;
-    std::uint32_t uiFreeCount = uiFree;
-    if (uiFreeCount) {
-        std::uint32_t uiMask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uiMask;
-            BSTScatterTableEntrybda6a0* pCandidate = &a_table[uiLastFree];
-            if (!pCandidate->pNext) {
-                pEntry = pCandidate;
-            }
-        } while (!pEntry);
-        uiFree = uiFreeCount - 1;
-    }
-    return pEntry;
-}
-
-void Functionbda6a0(ScatterTablebda6a0* a_table);
