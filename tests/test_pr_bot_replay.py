@@ -630,6 +630,67 @@ class UpdateSelfTest(Replay):
         self.assertTrue(self.w.reviewers.calls, log)
 
 
+class PeerHoldReplay(Replay):
+    def held(self, number, status='stale'):
+        head = self.w.make_pr(number, {unit_path(number * 0x1000): unit(number * 0x1000)})
+        self.bot.maintainers |= {'peer'}
+        body = pr_bot.sticky_body(head, pr_bot.self_review_hold_text(number, status),
+                                  meta=dict(head=head, kind='self-review', status=status))
+        self.w.github.comments[number] = [dict(id=number, login='peer', body=body, updated_at=OLD)]
+        return head
+
+    def ticks(self, *times):
+        # End each poll between ticks so only persisted state survives a restart.
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            for now in times:
+                pr_bot.poll(self.bot, 60, workers=1, at_once=1, clock=lambda: now, sleep=lambda _: None, rounds=1)
+
+    def test_an_unchanged_peer_hold_cannot_requeue_a_ready_head_forever(self):
+        self.held(1)
+        # Observed spacing of a stale hold, a ready recheck and the next admission attempt.
+        self.ticks(0, 107)
+        self.assertFalse(self.w.compiled)
+        self.ticks(412)
+        self.assertTrue(self.merged(1))
+        self.assertEqual(len(self.w.compiled), 1)
+
+    def test_a_burst_of_peer_holds_shares_one_slot_with_an_ordinary_pr(self):
+        self.held(1, 'claim-first')
+        self.held(2, 'missing')
+        self.w.make_pr(3, {unit_path(0x3000): unit(0x3000)})
+        self.ticks(0, 90, 180, 270)
+        self.assertEqual([n for n in (1, 2, 3) if self.merged(n)], [1, 2, 3])
+
+    def test_an_edited_peer_hold_is_adopted_and_checked_again(self):
+        self.held(1)
+        self.ticks(0, 60)
+        self.w.github.comments[1][0]['updated_at'] = FUTURE
+        self.ticks(120)
+        self.assertTrue(pr_bot.awaiting_self_review(self.w.state(self.bot, 1)))
+        self.ticks(180, 240)
+        self.assertTrue(self.merged(1))
+
+    def test_a_push_while_waiting_cannot_use_the_cleared_heads_review(self):
+        head = self.held(1)
+        self.ticks(0, 60)
+        self.w.github.prs[1]['self_reviewed'] = head
+        self.w.push_to_pr(1, {unit_path(0x1000): unit(0x1000, 'int another;')})
+        self.ticks(120)
+        self.assertTrue(pr_bot.awaiting_self_review(self.w.state(self.bot, 1)))
+        self.assertFalse(self.w.compiled)
+        self.assertFalse(self.merged(1))
+
+    def test_a_review_removed_after_recheck_still_blocks_work(self):
+        self.held(1)
+        self.ticks(0, 60)
+        self.w.github.prs[1]['self_reviewed'] = 'a' * 40
+        self.ticks(120)
+        self.assertTrue(pr_bot.awaiting_self_review(self.w.state(self.bot, 1)))
+        self.assertFalse(self.w.compiled)
+        self.assertFalse(self.w.reviewers.calls)
+        self.assertFalse(self.merged(1))
+
+
 class SelfTestCommandTests(unittest.TestCase):
     """The real command, so outside Replay, whose world answers every subprocess."""
 
