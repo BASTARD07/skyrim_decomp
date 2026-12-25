@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14255b1a0.cpp:1
 // CRC32Calculator, CRC32Calculator::SizeOf32, CRC32Calculator::SizeOf64, BSTHashMap4b6800::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTHashMap4b6800, BSTHashMap4b6800::RemoveAt, BSTHashMap4b6800::HashToEntry, BSTHashMap4b6800::DestructEntry, BSTHashMap4b6800::Entry, BSTHashMap4b6800::Entry::key, BSTHashMap4b6800::Entry::held, Key, Value, unk00, unk08, unk14, unk20, capacity, freeCount, sentinel, entries, HashKey, a_key, a_hash, a_entry, a_entries, a_crc, a_data: GUESS(low) STANDIN
+// BSTHashMap4b6800::Lookup, Result, a_value, hash, table, found, entry, BSTHashMap4b6800, BSTHashMap4b6800::RemoveAt, BSTHashMap4b6800::HashToEntry, BSTHashMap4b6800::DestructEntry, BSTHashMap4b6800::Entry, BSTHashMap4b6800::Entry::key, BSTHashMap4b6800::Entry::held, Key, Value, unk00, unk08, unk14, unk20, capacity, freeCount, sentinel, entries, HashKey, a_key, a_hash, a_entry, a_entries, a_crc, a_data: GUESS(low) STANDIN
 // NiPointer, NiRefObject: declared in the included header
 // Adapted bodies: HashKey is treated as adapted; the sources below have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412f0000_3_f4.cpp:544
@@ -54,6 +54,29 @@ public:
     bool RemoveAt(const Key& a_key)
     {
         return RemoveAt(entries, HashKey(a_key), a_key);
+    }
+
+    // Copies the value of a key to a_value; tells whether the key is there.
+    template <class Result>
+    bool Lookup(const Key& a_key, Result& a_value) const
+    {
+        const std::uint32_t hash = HashKey(a_key);
+        Entry* const table = entries;
+        bool found = false;
+        if (table) {
+            const Entry* entry = HashToEntry(table, hash);
+            if (entry->next) {
+                do {
+                    if (entry->key == a_key) {
+                        a_value = entry->held;
+                        found = true;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry != sentinel);
+            }
+        }
+        return found;
     }
 
 private:
