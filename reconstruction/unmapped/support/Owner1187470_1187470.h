@@ -29,7 +29,7 @@ public:
     }
 };
 
-// The counted pointer both this array and PointerArray_1187370 hold.
+// The counted pointer that this array holds, and the one of 0x1187370 as well.
 typedef GPtr<Element1187470> ElementPtr1187470;
 
 // Destroys a_count elements from a_ptr on, the last one first.
