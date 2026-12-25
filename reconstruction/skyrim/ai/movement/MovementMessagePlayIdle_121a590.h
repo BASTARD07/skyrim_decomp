@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, community headers and sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; public Fallout 4 sibling, named by the origin check only; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MovementMessagePlayIdle, MovementMessage, BSIntrusiveRefCounted: STANDIN EXE_RTTI
-// IdleName, IdleData1218830, NoName, Create, a_unused, a_size, name, refCount, unk00, unk18, unkA0: GUESS(low); the merged Obj1218830.h has the constructor of the data
-// BSFixedString, MemoryManager: from the included headers, labelled there
+// IdleName, IdleData1218830, NoName, Create, a_unused, a_size, name, refCount, unk00, unk18, unkA0: GUESS(low)
+// BSFixedString, MemoryManager, Obj1218830: from the included headers, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_0_f4.cpp:524 resembles MovementMessage::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140154230.cpp:60 resembles BSIntrusiveRefCounted::BSIntrusiveRefCounted (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142530000_7_o2.cpp:329 resembles MovementMessagePlayIdle::MovementMessagePlayIdle (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -14,6 +14,7 @@
 
 #include "../../../bscore/BSFixedString.h"
 #include "../../../bscore/MemoryManager.h"
+#include "../../../unmapped/support/Obj1218830.h"
 
 struct BSIntrusiveRefCounted
 {
@@ -37,20 +38,20 @@ inline const BSFixedString& NoName()
     return name;
 }
 
-// A name that is never without a pool entry.
+// A name that starts as the empty name.
 class IdleName : public BSFixedString
 {
 public:
     IdleName() : BSFixedString(NoName()) {}
 };
 
-class IdleData1218830
+// The merged class with the function that sets its members to their first values.
+class IdleData1218830 : public Obj1218830
 {
 public:
-    IdleData1218830();  // callee at 0x1218830
-
-    std::uint8_t unk00[0x88];  // 00
+    IdleData1218830() { Function1218830(); }
 };
+static_assert(sizeof(IdleData1218830) == 0x88, "IdleData1218830 size");
 
 class MovementMessagePlayIdle : public MovementMessage
 {

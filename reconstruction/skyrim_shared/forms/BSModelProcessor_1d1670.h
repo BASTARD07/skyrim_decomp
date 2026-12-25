@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, community headers and sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; public Fallout 4 sibling, named by the origin check only; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TESModelDB, TESModelDB::TESProcessor, BSModelDB, BSModelDB::BSModelProcessor, BSTSingletonExplicit: STANDIN EXE_RTTI
@@ -42,8 +42,9 @@ extern const char kName17f7600[];  // data at 0x17f7600
 
 namespace TESModelDB
 {
-    // The allocation context for everything made at the start.
+    // The allocation context that Startup makes the processor and the name in.
     constexpr std::uint32_t kModelContext = 0xD;
 
+    // Makes the model processor and sets the name.
     void Startup();  // compared: 0x1d1670
 }

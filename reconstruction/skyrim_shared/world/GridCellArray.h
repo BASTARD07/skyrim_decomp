@@ -37,7 +37,14 @@ extern TESDataHandler* dataHandler;
 
 struct Point3
 {
-	Point3() : x(0.0f), y(0.0f), z(0.0f) {}
+	Point3() { Clear(); }
+
+	void Clear()
+	{
+		x = 0.0f;
+		y = 0.0f;
+		z = 0.0f;
+	}
 
 	float x;  // 00
 	float y;  // 04

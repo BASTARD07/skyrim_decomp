@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "OwnedList12bd890_12bd890.h"
 
+// Makes an item for the owner and adds it without a test for room.
 void OwnedList12bd890::AddItem()
 {
     items.Append(new Item132af60(owner));

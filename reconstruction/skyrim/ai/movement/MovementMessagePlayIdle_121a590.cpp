@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "MovementMessagePlayIdle_121a590.h"
 
+// Makes a message without a name. The parameter is not used.
 MovementMessagePlayIdle* MovementMessagePlayIdle::Create(void*)
 {
     return new MovementMessagePlayIdle;

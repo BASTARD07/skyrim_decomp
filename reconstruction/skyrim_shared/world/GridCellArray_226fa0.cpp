@@ -8,13 +8,13 @@
 
 #include <cstring>
 
+// Makes room for all cells of the loaded area, a square with the corrected setting as its side, and starts without any.
+// NOTE: the new Point3 is clear already. The original clears it a second time, after the cells.
 GridCellArray::GridCellArray()
 {
     length = ValidGridsToLoad();
     cells = new TESObjectCELL*[g_gridsToLoad2079eb0 * g_gridsToLoad2079eb0];
     memset(cells, 0, sizeof(TESObjectCELL*) * length * length);
-    position.x = 0.0f;
-    position.y = 0.0f;
-    position.z = 0.0f;
+    position.Clear();
     land3DAttached = false;
 }

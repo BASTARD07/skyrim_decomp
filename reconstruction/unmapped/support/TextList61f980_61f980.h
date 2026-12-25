@@ -17,7 +17,7 @@ extern bool g_enabled20b5410;  // data at 0x20b5410; nothing is added while it i
 class TextList61f980 : public BSTArray<char*, BSTArrayHeapAllocator>
 {
 public:
-    // Formats a text and adds it, unless it is empty.
+    // Formats a text and adds a copy, unless the list is off or the text is empty.
     void AddFormatted(const char* a_format, ...);                 // compared: 0x61f980
     void AddFormattedV(const char* a_format, va_list a_args);     // compared: 0x61fa90
 };

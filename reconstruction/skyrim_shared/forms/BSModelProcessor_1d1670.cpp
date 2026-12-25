@@ -20,7 +20,8 @@ namespace TESModelDB
         };
     }
 
-    // Makes the game's model processor, which its base class notes, and prepares the model database.
+    // Makes the game's model processor under the context kModelContext; the base class notes it as the one there is. Then sets the
+    // name in g_name331f590 and calls Functionfc8b40.
     void Startup()
     {
         MemoryContextScope scope(kModelContext);
