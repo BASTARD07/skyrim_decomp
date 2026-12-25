@@ -59,6 +59,7 @@ import urllib.parse
 import urllib.request
 
 import profiles
+import gh_reads
 import rest_fallback
 import rva_headers
 import agent_advice
@@ -836,7 +837,8 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
     (tools/verifier/unit_build.py): cleared environment, /showIncludes equal to the closure."""
     import unit_build
     from object_shape import object_problem
-    from source_digest import include_closure, recipe_flag_problem
+    from check_source_digest import fresh_closure as include_closure
+    from source_digest import recipe_flag_problem
     # The compiler reports opened files from the real working directory, so compare against that.
     from digest_v2 import tu_digest
     # The compiler reports opened files from the real working directory, so compare against that.
@@ -1185,6 +1187,7 @@ class GitHub:
         self._gh = None
         self._gh_lock = threading.Lock()
         self.rest = rest_fallback.Fallback(self.repo, self.run_gh)
+        self.reads = gh_reads.Store(ctx.shared / 'gh-reads')
 
     def run_gh(self, argv):
         try:
@@ -1209,7 +1212,8 @@ class GitHub:
         gh = self.gh()
         if gh:
             if not self.rest.spent:
-                proc = self.ctx.run([gh, 'api', path], capture_output=True, text=True)
+                proc = gh_reads.read([gh, 'api', path], lambda argv: self.ctx.run(
+                    argv, capture_output=True, text=True, encoding='utf-8'), self.reads)
                 if proc.returncode == 0:
                     return json.loads(proc.stdout)
                 if not rest_fallback.limited(proc.stderr):
@@ -1575,11 +1579,16 @@ def task_unit_claims(ctx, task, rva):
     return rva in rva_headers.claimed_rvas(texts)
 
 
-def load_task(ctx, ident=None, pick_current=False):
+def load_tasks(ctx):
+    """[(dir, task)] of every contributor task. The store is shared by all checkouts and can hold thousands."""
+    return [(p.parent, json.loads(p.read_text())) for p in task_files(ctx)]
+
+
+def load_task(ctx, ident=None, pick_current=False, loaded=None):
     """The contributor task named by id, RVA or unit; the only one when none is named (with
-    `pick_current`, the current one when several exist)."""
-    tasks = task_files(ctx)
-    loaded = [(p.parent, json.loads(p.read_text())) for p in tasks]
+    `pick_current`, the current one when several exist). A caller that looks up several names passes
+    `load_tasks(ctx)` as `loaded`, so the store is read once."""
+    loaded = load_tasks(ctx) if loaded is None else loaded
     if ident:
         try:
             rva = parse_rva(ident) if re.fullmatch(r'(0x)?[0-9a-fA-F]+', ident) else None
@@ -3449,7 +3458,7 @@ def start(ctx, args, quiet=False):
             owner = owner if PLAIN_NAME.fullmatch(f'{owner}::Function') else '<ClassName>'
             raise Stop(USAGE, f'{nested[0]["name"]} has a namespace or outer class in front of Class::Method; '
                        'start needs --class with the plain class name',
-                       f'{ctx.cli} start {" ".join(f"{fn["rva"]:#x}" for fn in fns)} --class {owner}')
+                       f'{ctx.cli} start {" ".join(format(fn["rva"], "#x") for fn in fns)} --class {owner}')
         if not free and not all(member_names):
             raise Stop(USAGE, 'start takes one plain free-function name or plain Class::Method names from one class',
                        f'{ctx.cli} next')
@@ -4498,7 +4507,7 @@ def prune_unused_headers(ctx, tdir, task):
     """Remove untouched starter lines for plain members with no source definition."""
     from bind import load_hints, unit_hints
     from permute import find_bodies, lex
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
 
     compiled = task['compiled']
     placeholders = {}
@@ -4845,9 +4854,9 @@ def select_tasks(ctx, args):
         return picked
     if not names:
         return [load_task(ctx, None)]
-    picked = []
+    picked, loaded = [], load_tasks(ctx)
     for name in names:
-        item = load_task(ctx, name)
+        item = load_task(ctx, name, loaded=loaded)
         if all(item[0] != d for d, _t in picked):
             picked.append(item)
     return picked
@@ -4860,7 +4869,7 @@ def submit_task_blockers(ctx, tdir, task):
         summary = json.loads((tdir / 'last-compare.json').read_text())
     except (OSError, ValueError):
         raise Stop(USAGE, 'no comparison yet', f'{ctx.cli} compare {tdir.name}')
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
     from digest_v2 import tu_digest
     try:
         digest = tu_digest(ctx.repo, include_closure(ctx.repo, task['compiled']))
@@ -4893,7 +4902,7 @@ def hand_vtable_blockers(ctx, picked, base, files):
     `picked` are the (folder, task) pairs of the submit and `files` its (status, name) rows. A check that cannot run
     blocks nothing: the bot runs it again."""
     import vtable_check
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
     names, closures = {}, {}
     try:
         info, _how = resolve_exe(ctx, target_manifest(ctx.repo))
