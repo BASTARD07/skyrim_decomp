@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: Bounds_11ec460::Function11ec460, NiPoint3::operator=, NiPoint3::operator-, NiPoint3::squared.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x11ec460 Bounds_11ec460::Function11ec460
