@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names and layouts; the pinned image listing).
-// Code origin: adapted from the cited sibling body, with every offset and the order taken from the pinned image listing.
+// Code origin: the region walk (the bodies named under Adapted bodies) is adapted from the cited sibling bodies; the compared function in the .cpp was written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_2_o2.cpp:302 (ForEach with the region test inlined, a function of its own there)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_1_f5_mbstarrayheap-bstarray.cpp:137 (types and member names)
