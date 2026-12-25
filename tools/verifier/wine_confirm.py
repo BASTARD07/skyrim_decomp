@@ -100,7 +100,8 @@ def main():
         parser.error('supply a task directory or --unit')
     try:
         return run_unit(json.load(sys.stdin)) if args.unit else run(args.task)
-    except Exception:
+    except Exception as exc:
+        print(f'{type(exc).__name__}: {exc}', file=sys.stderr)  # the caller's private log
         print('ERROR: first-host preparation infrastructure failed; see private runner diagnostics.')
         return 2
 
