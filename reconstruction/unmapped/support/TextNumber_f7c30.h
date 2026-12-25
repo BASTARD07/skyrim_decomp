@@ -1,11 +1,12 @@
-// Source exposure: mixed (the listing of the pinned image; unmapped/support/TextPair_f6fd0.h, labelled there).
+// Source exposure: mixed (the listing of the pinned image; bscore/BSString.h and unmapped/support/TextPair_f6fd0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TextNumber_f7c30, TextNumber_f7c30::text, TextNumber_f7c30::number, a_text, a_number, kText_18040a0, kText_1ae4090, kText_1ae4098, kText_1ae40a0, kText_1ae40a8, kText_1ae40b0, kText_18040b0, kText_1a9acc0, kText_1ae40c8, kText_1ae40d0, kText_1ae40e0, kText_18040a8, kText_1ae40f4, kText_1ae4100, kText_1ae4118, kText_1ae4130, kText_1ae4138, kText_1ae4140, kText_1ae4148: GUESS(low)
-// BSString, BSString::BSString: from unmapped/support/TextPair_f6fd0.h, labelled there
+// BSString: from bscore/BSString.h, labelled there
 // Adapted bodies: none.
 #pragma once
 
+#include "../../bscore/BSString.h"
 #include "TextPair_f6fd0.h"
 
 extern const char kText_18040a0[8];
