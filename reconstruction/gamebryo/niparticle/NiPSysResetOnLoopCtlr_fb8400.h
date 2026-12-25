@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysResetOnLoopCtlr, NiPSysResetOnLoopCtlr::Update: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiTimeController, NiTimeController::flags, ::lastTime, ::scaledTime, ::target, ::ComputeScaledTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiUpdateData, NiParticleSystem_fb8400, resetSystem, resetLoopTime, g_invalidTime17f4248, HasFlagBit, DontDoUpdate: GUESS(low)
+// NiUpdateData_fb8400, NiParticleSystem_fb8400, resetSystem, resetLoopTime, HasFlagBit, DontDoUpdate: GUESS(low)
 #pragma once
 
 #include <cstddef>

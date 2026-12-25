@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_15ec8c0.h"
 
-// Formats a byte count using the largest unit >= 1, appending the unit suffix.
+// Formats a byte count using the largest unit > 1, appending the unit suffix.
 void Function15ec8c0(std::string& a_text, float a_kb, float a_mb, float a_gb, float a_tb, std::uint32_t a_bytes)
 {
     const char* suffix = nullptr;

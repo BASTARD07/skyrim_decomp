@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Target15e7f10, Obj15e7f10, Input15e7f10, InvokeItem15e7f10, SetIndex15e7f10, Function15e7f10: GUESS(low)

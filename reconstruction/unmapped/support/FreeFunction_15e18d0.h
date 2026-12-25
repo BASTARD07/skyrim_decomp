@@ -8,6 +8,7 @@
 
 struct CountBlock15e18d0
 {
+    // noexcept: target 0x15e18d0 has no EH handler in unwind data around the destructor loop calling 0x10bd30.
     void Release() noexcept;  // external callee: 0x10bd30
 };
 
