@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h and CombatBehaviorAcquireItem.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorSavedData.h and CombatBehaviorAcquireItem.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeAcquireWeapon: EXE_RTTI
@@ -6,9 +6,11 @@
 // arg0, arg1, arg2, a_arg0, a_arg1, a_arg2, kAcquireFlagUnk4, kAimPriorityUnk4, kText_1837610, kText_1845aa8, kText_1957c58, kText_1957c70, kText_1957c88, kText_1957c98, kText_1957cb8, kText_1957cd0, kText_1957ce0, kText_1957cf8, kText_1957d08, kText_1957d20, kText_1957d38, kText_1957d48, kText_1957d60, kText_1957d70, kText_1b58020: GUESS(low)
 // CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ConditionalNode, MemberFunc, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // CombatAcquireItem, CombatBehaviorAcquireItem, CombatBehaviorContextAcquireWeapon, CombatBehaviorFindWeapon, Function879e60, Function879ed0, Function879ee0, Function879ef0: from skyrim/ai/combat/CombatBehaviorAcquireItem.h, labelled there
+// BSFixedString, CombatAimController, CombatBehaviorAcquireResource, CombatBehaviorDisableAim, CombatBehaviorFollowPath, CombatBehaviorIdle, CombatBehaviorParallel, CombatBehaviorRepeat, CombatBehaviorSequence: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
 #include "CombatBehaviorAcquireItem.h"
+#include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTree_8c4bd0.h"
 
 // The texts are defined in the image; the tree only needs their addresses.

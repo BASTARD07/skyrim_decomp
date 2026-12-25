@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h and CombatBehaviorExpression.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorSavedData.h and CombatBehaviorExpression.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeRangedMovement, CombatBehaviorContextRangedMovement, CombatBehaviorStrafe, ConditionalChildSelector, CombatBehaviorChildSelector: EXE_RTTI
@@ -6,9 +6,11 @@
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // kText_1964258, kText_1964270, kText_1964288, kText_195a908, kText_195a9b8, kText_19642a8, kText_19642b8, kText_195b6e8, kText_195c0b8, kText_19642c8, kText_19642e0, kText_19642f0, kText_195aa04, kText_19642f8: GUESS(low)
 // CombatBehaviorTree, CombatBehaviorAttacker, Actor, CombatBehaviorFunc1, Function11d69f0, IMovementState, CombatBehaviorExpression: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
+// CombatBehaviorCircle, CombatBehaviorFallbackSelector, CombatBehaviorIdle, CombatBehaviorMaintainOptimalRange, CombatBehaviorRepeat, NextChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
 #include "CombatBehaviorExpression.h"
+#include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTree_8c4bd0.h"
 
 class CombatBehaviorStrafe;

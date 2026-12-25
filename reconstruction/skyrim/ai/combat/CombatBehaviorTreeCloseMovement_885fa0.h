@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorExpression.h and FreeFunction_4270d0.h, labelled there, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorSavedData.h, CombatBehaviorExpression.h and FreeFunction_4270d0.h, labelled there, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeCloseMovement, CombatBehaviorChildSelector, CombatBehaviorCircleDistant, CombatBehaviorSurround, ConditionalChildSelector: EXE_RTTI
@@ -7,9 +7,11 @@
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ValueNode, ConditionalNode, MemberFunc, Func, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // Function4270d0: from unmapped/support/FreeFunction_4270d0.h, labelled there
 // CombatBehaviorTree, CombatBehaviorAttacker, Actor: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
+// CombatBehaviorAdvance, CombatBehaviorBackoff, CombatBehaviorCircle, CombatBehaviorContextCloseMovement, CombatBehaviorFallback, CombatBehaviorFallbackSelector, CombatBehaviorFallbackToRanged, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorReposition, NextChildSelector, RandomValueChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
 #include "CombatBehaviorExpression.h"
+#include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTree_8c4bd0.h"
 #include "../../../unmapped/support/FreeFunction_4270d0.h"
 

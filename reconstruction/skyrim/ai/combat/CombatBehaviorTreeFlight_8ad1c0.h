@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorExpression.h and SettingT.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorSavedData.h, CombatBehaviorExpression.h and SettingT.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeFlight, CombatBehaviorDiveBomb, CombatBehaviorFlyingAttack, CombatBehaviorOrbitDistant, CombatBehaviorTakeoff, ConditionalChildSelector: EXE_RTTI
@@ -7,9 +7,11 @@
 // CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, ConditionalNode, MemberFunc, Func, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // SettingT, data, f: from bsmain/SettingT.h, labelled there
 // CombatBehaviorTree, CombatBehaviorAttacker, CombatBehaviorTarget, Actor, ActorState, CombatBehaviorExpression, Function673bb0, Function8b0db0, Function8b0dc0, GameSettingCollection: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
+// CombatBehaviorDynamicSelector, CombatBehaviorFallbackSelector, CombatBehaviorGroundAttack, CombatBehaviorHover, CombatBehaviorLand, CombatBehaviorLandNearby, CombatBehaviorOrbit, CombatBehaviorPerchAttack, CombatBehaviorRepeat, CombatBehaviorSequence, NextChildSelector, WeightedRandomChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
 #include "CombatBehaviorExpression.h"
+#include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTree_8c4bd0.h"
 #include "../../../bsmain/SettingT.h"
 

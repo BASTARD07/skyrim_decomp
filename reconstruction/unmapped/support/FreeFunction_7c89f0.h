@@ -24,12 +24,14 @@ template <class Handler, class Parameter>
 class IHandlerFunctor;
 
 // The name a handler is registered under. It stands in for BSFixedStringCI, which the type information names as the key
-// of the manager and which no header defines; it derives from the string class of the scatter table, so that a name is a
-// key of that table.
+// of the manager. The merged BSFixedStringCI of FreeFunction_549640.h has another base; this one derives from the string
+// class of the scatter table, so that a name is a key of that table.
 class BSFixedStringCI_7c89f0 : public FixedString_7cfae0
 {
 public:
-    // Pools the text. A name is never null: for a missing text it is the shared empty string.
+    // Pools the text; no text gives the shared empty string. This is the constructor of the merged BSFixedStringCI, which
+    // takes any text. The names of this unit are all given, and the target's exception data keeps the state of the call to
+    // Copy.
     BSFixedStringCI_7c89f0(const char* a_text) :
         FixedString_7cfae0(a_text)
     {
