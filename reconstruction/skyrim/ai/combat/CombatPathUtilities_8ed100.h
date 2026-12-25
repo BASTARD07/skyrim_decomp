@@ -19,6 +19,7 @@
 // BSIntrusiveRefCounted, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount, BSTSmartPointer, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // held: GUESS(low)
 // CombatPath: EXE_RTTI
+// CombatObject, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, MemoryManager: declared and labelled in the included headers
 // CombatPath::actorhandle, CombatPath::state, CombatPath::last_state, CombatPath::speed, CombatPath::PathRetryTimer, CombatPath::timer, CombatPath::speedcontroller, STATE: CRASHLOGGER_PDB(59818@2026.10.24)
 // AITimer, AITimer::aiTimer, AITimer::timer, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatPath::CreateRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

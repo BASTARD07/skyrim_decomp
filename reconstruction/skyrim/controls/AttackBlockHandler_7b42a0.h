@@ -369,7 +369,7 @@ public:
     virtual void SlotA5();  // A5
     virtual void DrawWeaponMagicHands(bool a_draw);  // A6
 
-    bool HasCastableSpell(MagicSystem::CastingSource a_source);  // callee at 0x6d6d00
+    bool HasCastableSpell(MagicSystem::CastingSource a_source);  // callee at 0x6d6d00; HasSelectedSpell in the merged unit of that address
     // Whether the actor means to block.
     bool WantsBlocking() const { return actorState2.wantBlocking; }
 
@@ -395,7 +395,7 @@ public:
     void Function7514f0();               // callee at 0x7514f0
 };
 
-// Partial view: the player's control handler.
+// The player's control handler. Partial view: the bases, four event sinks and a singleton, and the members are left out.
 class PlayerControls
 {
 public:
@@ -411,7 +411,7 @@ extern Setting          g_powerAttackSubsequentDelay20b8368;   // data at 0x20b8
 extern Setting          g_powerBashInitialDelay20b8380;        // data at 0x20b8380
 extern Setting          g_powerBashSubsequentDelay20b8398;     // data at 0x20b8398
 
-// Partial view: turns the attack buttons into attacks, blocks and spells.
+// Turns the attack buttons into attacks, blocks and spells. Partial view: the base HeldStateHandler is left out; unk00 covers it.
 struct AttackBlockHandler
 {
     // Which hand's button may turn into a power attack when it is held.

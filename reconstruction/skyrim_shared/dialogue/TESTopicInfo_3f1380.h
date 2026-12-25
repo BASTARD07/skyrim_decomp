@@ -18,6 +18,7 @@
 // guess: what is known of each topic info beyond the form itself; four tables keyed by the form.
 extern Table174cf80 g_table_209deb0;  // 0x209deb0
 
+// Partial view: the base TESForm and the members are left out.
 class TESTopicInfo
 {
 public:

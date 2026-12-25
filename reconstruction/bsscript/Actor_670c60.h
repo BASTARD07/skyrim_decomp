@@ -427,8 +427,6 @@ public:
 };
 static_assert(sizeof(BSTSmallArray<SpellItem*>) == 0x18, "BSTSmallArray size");
 
-static_assert(sizeof(BSTSmallArray<SpellItem*>) == 0x18, "BSTSmallArray size");
-
 struct ActorValueStorage
 {
     ActorValueStorage();  // callee at 0x6e2b60

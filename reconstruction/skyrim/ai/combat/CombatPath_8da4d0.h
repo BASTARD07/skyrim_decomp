@@ -143,8 +143,6 @@ struct NiPoint3
     float z;  // 08
 };
 
-class BSPathingCell;
-
 // A place on the navigation meshes.
 class BSPathingLocation
 {
@@ -219,7 +217,7 @@ public:
 
 extern const MovementInterfaceKey g_movementInterfaceKey3350988;  // rva: 0x3350988
 
-// Partial view: the virtual functions after the last one here are left out.
+// Partial view: the bases, MovementControllerAI and the movement interfaces after it, the virtual functions after the last one here and the members are left out.
 class MovementControllerNPC
 {
 public:
@@ -408,10 +406,11 @@ public:
 
 typedef BSPointerHandleSmartPointer<HandleManager18ff80<Actor>> ActorPointer;
 
+// Partial view: the bases, a singleton, BSPathing, BSPathingCellManager, MovementManager and an event sink, and the members are left out.
 class Pathing
 {
 public:
-    BSPathingLocation MakePathingLocation(const Actor* apActor);  // callee at 0x4d71a0
+    BSPathingLocation MakePathingLocation(const Actor* apActor);  // callee at 0x4d71a0; BuildFollowPath in the CrashLogger table and in merged callers
 };
 
 extern Pathing* g_pathing31df208;  // rva: 0x31df208

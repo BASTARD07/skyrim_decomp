@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the sibling game-code array through a merged unit; the executable's run-time type information).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; f4g_140848730.cpp:408, f4g_140837c90.cpp:169 and BSTArray.h:332 were read before drafting and give names only.
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; f4g_140848730.cpp:408 and f4g_140837c90.cpp:169 were read before drafting and give names only.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140848730.cpp:408
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140837c90.cpp:169

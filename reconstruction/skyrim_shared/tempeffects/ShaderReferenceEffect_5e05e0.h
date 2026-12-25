@@ -23,7 +23,7 @@
 // Allocator, BSTArrayHeapAllocator::unk0C, BSTArrayBase::unk04: GUESS(low)
 // BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPointerHandle::handle, ObjectRefHandle: GUESS(low); as in the merged skyrim_shared/refs/BSPointerHandleLookup.h
-// NiObject, NiObjectNET, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
+// NiObject, NiObjectNET, NiAVObject, NiTexture, NiProperty, NiShadeProperty, BSShaderProperty, BSParticleShaderEmitter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // TESObjectREFR, BSTArray::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -89,18 +89,40 @@ class NiAVObject : public NiObjectNET
 {
 };
 
-class NiSourceTexture : public NiRefObject
+// Partial views: the functions and members of the textures, the properties and the emitters are left out.
+class NiTexture : public NiObject
 {
 };
 
-class BSParticleShaderProperty : public NiRefObject
+class NiSourceTexture : public NiTexture
 {
 };
 
-class BSParticleShaderObjectEmitter : public NiRefObject
+class NiProperty : public NiObjectNET
 {
 };
 
+class NiShadeProperty : public NiProperty
+{
+};
+
+class BSShaderProperty : public NiShadeProperty
+{
+};
+
+class BSParticleShaderProperty : public BSShaderProperty
+{
+};
+
+class BSParticleShaderEmitter : public NiRefObject
+{
+};
+
+class BSParticleShaderObjectEmitter : public BSParticleShaderEmitter
+{
+};
+
+// Partial view: the base TESForm and the members are left out.
 class TESEffectShader
 {
 public:
@@ -167,7 +189,6 @@ public:
     T* data() const { return static_cast<T*>(this->_data); }
     T& operator[](std::uint32_t a_index) { return data()[a_index]; }
 };
-static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 struct BSSoundHandle

@@ -196,10 +196,11 @@ public:
     static TESImageSpaceModifier* GetGetHit();
 };
 
+// Partial view: the base ImageSpaceModifierInstance and the members are left out.
 class ImageSpaceModifierInstanceForm
 {
 public:
-    static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* a_imod, float a_strength, NiAVObject* a_target);  // callee at 0x2a3940
+    static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* a_imod, float a_strength, NiAVObject* a_target);  // callee at 0x2a3940; TESImageSpaceModifier::Apply in the merged unit of that address, which records this name too
 };
 
 enum class PROCESS_TYPE : std::int32_t

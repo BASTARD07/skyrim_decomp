@@ -65,7 +65,7 @@ class TESObjectREFR :
     public IAnimationGraphManagerHolder           // 38
 {
 public:
-    bool GetWantSprinting();  // callee at 0x6aec50; guess: whether the animation graph says that it sprints
+    bool GetWantSprinting();  // callee at 0x6aec50; guess: whether the animation graph says that it sprints; HasSyncSprint in the merged unit of that address
 
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
@@ -313,7 +313,7 @@ struct PlayerControlsData
     NiPoint2 prevLookVec;   // 18
 };
 
-// Partial view: the event sinks before the control data are not named.
+// Partial view: the bases, four event sinks and a singleton, are left out; unk00 covers them.
 class PlayerControls
 {
 public:

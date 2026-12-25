@@ -9,12 +9,12 @@
 // TESForm, BSFixedString, BSHandleRefObject, BSPointerHandleSmartPointer and their helpers come from the included merged headers.
 // location, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BGSAction, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::GetObject, BGSDefaultObjectManager::IsObjectInitialized, a_idx, objects, objectInit, TESIdleForm, conditions, IDLE_DATA, loopMin, loopMax, flags, animationGroupSelection, replayDelay, childIdles, parentIdle, prevIdle, animFileName, animEventName, NiFormArray, TESCondition, TESConditionItem, head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActionInput, ActionInput::~ActionInput, ActionInput::GetSourceActorState, ActionInput::Unk_02, ActionInput::GetSourceSequencer, ActionInput::unk20, source, target, action, BGSAnimationSequencer, ActionOutput, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, BGSActionData, BGSActionData::~BGSActionData, TESActionData, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActionInput, ActionInput::~ActionInput, ActionInput::GetSourceActorState, ActionInput::Unk_02, ActionInput::GetSourceSequencer, ActionInput::unk20, source, target, action, BGSAnimationSequencer, ActionOutput, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, BGSActionData, BGSActionData::~BGSActionData, BGSActionData::Clone, BGSActionData::Process, BSTSingletonImplicit, TESActionData, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionInput::ActionInput, Actor::GetActorMover, TESCondition::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24)
-// PathingRequestFlyAction: EXE_RTTI
+// PathingRequestFlyAction, PathingRequestFly: EXE_RTTI
 // ActorMediator, ActorMediator::DoAction, eActionType, hTarget, TargetLocation, pFormEntry, pFormAction, pFormActionFailed, bDisableCollisionChecks, uiTargetCollisionGroup: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor::Function6a4840, ActorMover, ActorMover::Function792040, outRequest, PathingRequest, PathingRequest::GetTypeId, PathingRequestFlyActionType_4f5b00, hSubject, g_3230a38, kDefaultObjectCount, kActionPriority, a_actionData, a_unk20, a_source, a_action, a_target, a_subject, ObjectRefHandle, ObjectRefPointer, request, flyAction, subject, object: GUESS(low)
-// ActionInput::unk24, ActionOutput::unk14, ActionOutput::unk2C, BGSActionData::unk5C, BGSDefaultObjectManager::unkD34, PathingRequestFlyAction::unk104, PathingRequestFlyAction::unk13C, TESIdleForm::unk2E: GUESS(low)
+// Actor::Function6a4840, ActorMover, ActorMover::Function792040, outRequest, PathingRequest, PathingRequest::GetTypeId, PathingRequestFlyActionType_4f5b00, hActor, g_3230a38, kDefaultObjectCount, kActionPriority, a_actionData, a_unk20, a_source, a_action, a_target, a_subject, ObjectRefHandle, ObjectRefPointer, request, flyAction, subject, object: GUESS(low)
+// ActionInput::unk24, ActionOutput::unk14, ActionOutput::unk2C, BGSActionData::unk5C, BGSDefaultObjectManager::unkD34, PathingRequestFly::unk104, PathingRequestFlyAction::unk108, PathingRequestFlyAction::unk13C, TESIdleForm::unk2E: GUESS(low)
 // TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
 // BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of a reference as the run-time type information of the image has them
 // Actor, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, AIProcess, MagicTarget, MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, ActorState::ActorState1, ActorState::ActorState2, actorState1, actorState2, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of an actor as the run-time type information of the image has them
@@ -26,7 +26,7 @@
 // BSPathingLocation::unk0C, BSPathingLocation::unk2C, BSPathingStart::unk34: GUESS(low)
 // BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that it is a base rests on the offsets of the bases of CombatPathT in the image
 // BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in the included headers
-// BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer::_ptr, BSTSmartPointer::get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -133,7 +133,13 @@ public:
 };
 static_assert(offsetof(TESIdleForm, animEventName) == 0x50, "TESIdleForm::animEventName offset");
 
-class BGSDefaultObjectManager : public TESForm
+// The base of a class with one object; it has no data.
+template <class T>
+struct BSTSingletonImplicit
+{
+};
+
+class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager>
 {
 public:
     static constexpr std::uint32_t kDefaultObjectCount = 0x174;
@@ -194,7 +200,9 @@ public:
     {
     }
     // Nothing of its own to release; the bases clean up.
-    ~BGSActionData() override {}  // 00
+    ~BGSActionData() override {}            // 00
+    virtual BGSActionData* Clone() const;  // 04
+    virtual bool Process();                 // 05
 
     std::uint32_t flags;  // 58
     std::uint32_t unk5C;  // 5C
@@ -208,6 +216,7 @@ public:
 };
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData size");
 
+// Partial view: the bases, a singleton and the event sink for BSAnimationGraphEvent, and the members are left out.
 class ActorMediator
 {
 public:
@@ -303,12 +312,20 @@ public:
 };
 static_assert(sizeof(PathingRequest) == 0x100, "PathingRequest size");
 
-// A request to fly to a place and play an action there.
-class PathingRequestFlyAction : public PathingRequest
+// A request to fly.
+class PathingRequestFly : public PathingRequest
 {
 public:
-    ObjectRefHandle hSubject;                 // 100
-    std::uint32_t   unk104[9];                // 104
+    ObjectRefHandle hActor;  // 100; the actor that flies
+    std::uint32_t   unk104;  // 104
+};
+static_assert(sizeof(PathingRequestFly) == 0x108, "PathingRequestFly size");
+
+// A request to fly to a place and play an action there.
+class PathingRequestFlyAction : public PathingRequestFly
+{
+public:
+    std::uint64_t   unk108[4];                // 108
     std::int32_t    eActionType;              // 128
     ObjectRefHandle hTarget;                  // 12C
     NiPoint3        TargetLocation;           // 130

@@ -138,11 +138,9 @@ public:
 };
 static_assert(sizeof(TESModel) == 0x28, "TESModel size");
 
-// Partial view: the functions after the destructor are left out.
-class BGSPreloadable
+// Partial view: the functions are left out.
+class BGSPreloadable : public BaseFormComponent
 {
-public:
-    virtual ~BGSPreloadable();  // 00
 };
 
 // Partial view: the functions are left out.
@@ -307,7 +305,6 @@ public:
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
 
-    void Function7ffa80(const NiPoint3& a_offset);  // callee at 0x7ffa80
 
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
@@ -337,6 +334,7 @@ public:
     virtual void Process3D();  // A9
 
     void sub_140752ED0(bool a_unk1, bool a_unk2, bool a_unk3);  // callee at 0x801760
+    void Function7ffa80(const NiPoint3& a_offset);              // callee at 0x7ffa80; guess: moves the shot by an offset in its own axes
 
     // The base object, which is a projectile record.
     BGSProjectile* GetProjectileBase() const { return static_cast<BGSProjectile*>(data.objectReference); }

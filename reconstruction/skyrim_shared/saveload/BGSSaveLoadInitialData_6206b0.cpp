@@ -17,11 +17,11 @@ constexpr std::uint32_t kInlineCompressedSize = 0x1000;
 std::uint32_t BGSSaveLoadInitialData::LoadInitialDataStruct(
     Win32FileType* apFile, std::uint32_t auiCompressedSize, INITIAL_DATA_TYPE aeType, void* apInitialDataBuffer)
 {
-    char pbuffer[kMaxInitialDataSize];
     if (aeType == INITIAL_DATA_NONE) {
         return 0;
     }
 
+    char pbuffer[kMaxInitialDataSize];
     std::uint32_t uiResult = g_initialDataRecords[aeType].ucDataSize;
     if (auiCompressedSize != 0) {
         BGSSaveLoadUtilities::ScrapBuffer<kInlineCompressedSize> compressed(auiCompressedSize);

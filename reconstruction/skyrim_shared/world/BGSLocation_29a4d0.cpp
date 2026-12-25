@@ -28,10 +28,7 @@ bool BGSLocation::Function29a4d0(BGSLocationRefType* a_refType, std::uint32_t* a
     }
 
     const std::uint32_t size = specialRefs.size();
-    for (std::uint32_t i = 0; i < size; ++i) {
-        if (found && !a_count) {
-            break;
-        }
+    for (std::uint32_t i = 0; i < size && (!found || a_count); ++i) {
         if (specialRefs[i].type == a_refType) {
             const std::uint32_t refID = specialRefs[i].refData.refID;
             if (!TESQuest::IsFormReserved(refID) && !IsRefDisabled(refID) && !IsRefDead(refID)) {

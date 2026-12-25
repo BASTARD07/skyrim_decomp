@@ -13,7 +13,7 @@
 // BSTHashMap, BSTScatterTable::size, BSTScatterTable::empty, BSTScatterTable::_capacity, BSTScatterTable::_free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSTHashMap names BSTScatterTable there
 // ReleaseQueues, Function4d3f50, Function4d4510, g_obstacleLock31ecc80, kObstacleMemContext, g_frameTime3275608: GUESS(low); as in the merged units that have them
 // kWaitingForPause, kSwapInterval, Function4cbce0, Function4cd090, Function4cbc60, Key, Value, unk00, unk08, unk14, unk18, unk20, unk28, unk008, unk00A, unk00C, unk010, unk1D8: GUESS(low)
-// CellAttachDetachEvent: EXE_RTTI; the event sink is the base of the manager in the run-time type information of the image
+// CellAttachDetachEvent: EXE_RTTI; the event sink is the first base of the manager in the run-time type information of the image
 // AutoMemContext, BSReadWriteLock, BSWriteLockGuard: declared in the included headers
 // BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in the included headers
 // BSTEventSink::ProcessEvent, BSTEventSink::a_event, BSTEventSink::a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -68,7 +68,7 @@ extern BSReadWriteLock g_obstacleLock31ecc80;
 // The seconds that the current frame takes.
 extern float g_frameTime3275608;  // data at 0x3275608
 
-// Partial view up to the timer.
+// Partial view up to the timer. The empty singleton base at 8 is left out; unk008 stands in its place.
 class NavMeshObstacleManager : public BSTEventSink<CellAttachDetachEvent>
 {
 public:

@@ -19,6 +19,7 @@ bool ShaderReferenceEffect::CheckTextures()
                 for (std::uint32_t i = 0; i < particleShaders.size(); ++i) {
                     if (particleShaders[i].particleEmitter) {
                         effectData->Function26c030(particleShaders[i].particleEmitter);
+                        // the old emitter goes before the new one is made
                         particleShaders[i].particleEmitter = nullptr;
                         particleShaders[i].particleEmitter = Function5e1440(particleShaders[i].particleShaderProp);
                     }

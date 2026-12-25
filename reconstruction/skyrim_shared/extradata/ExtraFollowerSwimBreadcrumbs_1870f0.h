@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_e_o2.cpp:852
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_e_o2.cpp:827 (AddTail)
-// Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:210 (names, through the merged bscore/BSSimpleList_1c7780.h)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:210 (names, through the merged bscore/BSSimpleList_1c7780.h, not included here)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:43699 (the same function there)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.cpp:39 resembles BSSimpleList::AddTail (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)

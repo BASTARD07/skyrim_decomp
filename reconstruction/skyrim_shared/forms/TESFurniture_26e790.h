@@ -3,16 +3,16 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesfurniture.cpp:49
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140310000_4_o2.cpp:553 (InitItemImpl sets one of the flags from a keyword there)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Partial views: class table slots after the last one declared and the empty base TESMagicTargetForm are left out.
+// Partial views: class table slots after the last one declared are left out.
 // TESFurniture, EntryPointData, entryPoint, disabledEntryPoints, keyword, entryPointDataArray, workBenchData, furnFlags, associatedForm, ActiveMarker, kSit28, kCanLean, kCanSit, kCanSleep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectACTI, soundLoop, soundActivate, waterForm, flags, TESFullName, fullName, TESModel, model, textures, addons, numTextures, numAddons, TESModelTextureSwap, alternateTextures, numAlternateTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundAnimObject, TESMagicTargetForm, TESObjectACTI, soundLoop, soundActivate, waterForm, flags, TESFullName, fullName, TESModel, model, textures, addons, numTextures, numAddons, TESModelTextureSwap, alternateTextures, numAlternateTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDestructibleObjectForm, data, BGSOpenCloseForm, BGSOpenCloseForm::~BGSOpenCloseForm, BGSKeywordForm, HasKeyword, a_keyword, GetDefaultKeyword, keywords, numKeywords, BGSKeyword, formEditorID, SpellItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiExtraData, NiExtraData::~NiExtraData, name, NiAVObject, BSFixedString, _data, a_key, BSFurnitureMarker, offset, heading, entryProperties, BSFurnitureMarkerNode, markers, BGSDefaultObjectManager, kKeywordSpecialFurniture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged forms/TESFurniture_26e950.h
 // FindBSFurnitureMarkerNode, GetExtraDataByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsMarkerEnabled: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Functionff13a0, g_fixedString332e398: GUESS(low); the names merged units give them
-// Function26e790, GetFrom, SetFlag, kMaxMarkers, sit, sleep, lean, refCount, a_object, a_index, a_root, a_flag, a_on, canSit, canSleep, canLean, count, node, marker, GetMarker, GetMarkerCount, IsSitMarker, IsSleepMarker, IsLeanMarker, unk10: GUESS(low)
+// Function26e790, GetFrom, SetFlag, kMaxMarkers, sit, sleep, lean, a_object, a_index, a_root, a_flag, a_on, canSit, canSleep, canLean, count, node, marker, GetMarker, GetMarkerCount, IsSitMarker, IsSleepMarker, IsLeanMarker, unk10: GUESS(low)
 // TESObject, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // TESBoundObject::unk2C: GUESS(low)
 // BSTArray, size, NiRefObject, NiObject, NiObjectNET, TESForm, BaseFormComponent: declared and labelled in the included headers
@@ -36,13 +36,12 @@ public:
 };
 extern const BSFixedString g_fixedString332e398;
 
-class NiExtraData
+class NiExtraData : public NiObject
 {
 public:
-    virtual ~NiExtraData();  // 00
+    ~NiExtraData() override;  // 00
 
-    std::uint32_t refCount;  // 08
-    BSFixedString name;      // 10
+    BSFixedString name;  // 10
 };
 
 // Partial view: the other functions and the members are left out.
@@ -163,7 +162,7 @@ public:
     std::uint32_t numKeywords;  // 10
 };
 
-// Partial view: the members are left out.
+// Partial view: the empty singleton base and the members are left out.
 class BGSDefaultObjectManager : public TESForm
 {
 public:
@@ -171,7 +170,23 @@ public:
 };
 constexpr std::uint32_t kKeywordSpecialFurniture = 179;
 
-class TESObjectACTI : public TESBoundObject, public TESFullName, public TESModelTextureSwap, public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm
+class TESBoundAnimObject : public TESBoundObject
+{
+};
+
+// What an activator can be the target of; it has no data.
+class TESMagicTargetForm
+{
+};
+
+class TESObjectACTI :
+    public TESBoundAnimObject,         // 00
+    public TESFullName,                // 30
+    public TESModelTextureSwap,        // 40
+    public TESMagicTargetForm,         // A8
+    public BGSDestructibleObjectForm,  // 78
+    public BGSOpenCloseForm,           // 88
+    public BGSKeywordForm              // 90
 {
 public:
     void*         soundLoop;      // A8

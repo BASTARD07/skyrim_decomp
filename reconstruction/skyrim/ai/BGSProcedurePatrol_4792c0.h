@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_c_f5.cpp:485
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_2_o2.cpp:291 resembles BGSProcedureBase::GetParam (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:161 (the names pActor and pDataList)
-// BGSProcedurePatrol, BGSProcedureTyped, BGSProcedureBase, IProcedure, IPackageData, BGSNamedPackageData, BGSPackageDataBool, BGSPackageDataFloat, BGSPackageDataSaveableTemplate, BGSPackageDataBasicTemplate, IAITarget, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle: EXE_RTTI; bases, offsets and slot numbers from the classes' tables, some template arguments left out
+// BGSProcedurePatrol, BGSTypedItem, BGSProcedureTyped, BGSProcedureBase, IProcedure, IPackageData, BGSNamedPackageData, BGSPackageDataBool, BGSPackageDataFloat, BGSPackageDataSaveableTemplate, BGSPackageDataBasicTemplate, IAITarget, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle: EXE_RTTI; bases, offsets and slot numbers from the classes' tables, some template arguments left out
 // BGSProcedurePatrol::InitExecState, arContext, BGSProcedureBase::GetParam, ParameterArray, BGSProcedureBase::Parameters, auiIndex, aDefault, BGSProcessContext, BGSProcessContext::rParams, BGSProcessContext::rExecState, BGSProcessContext::SetNodeFailed, BGSProcessParams, BGSProcessParams::pActor, BGSProcessParams::pQuest, BGSProcessParams::pDataList, BGSPackageDataList, IProcedureTreeExecState, BGSProcedurePatrolExecState, fStandardPatrolPointRadius, pPatrolData, AITargetContext, AITargetContext::rUser, AITargetContext::pQuest, arUser, apQuest, IAITarget::GetRefOrContainer, NameAndFlags, Data, BGSPackageDataBool::QData, BGSPackageDataFloat::QData, PatrolActorPackageData::QHasPatrolPoints, PatrolActorPackageData::Init, apActor, ahInitialRef, abRepeatable, abStartAtNearestPoint, abWaitForOccupiedPoints: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PatrolActorPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::Slot*: GUESS(low); placeholders
@@ -272,12 +272,12 @@ public:
     float QData() const { return Data; }
 };
 
-// The patrol points an actor walks.
+// The patrol points an actor walks. Partial view: the base ActorPackageData and the members are left out.
 class PatrolActorPackageData
 {
 public:
     bool QHasPatrolPoints();                                                                                                                         // callee at 0x7bc510
-    bool Init(Actor* apActor, ObjectRefHandle ahInitialRef, bool abRepeatable, bool abStartAtNearestPoint, bool abWaitForOccupiedPoints);  // callee at 0x7bc200
+    bool Init(Actor* apActor, ObjectRefHandle ahInitialRef, bool abRepeatable, bool abStartAtNearestPoint, bool abWaitForOccupiedPoints);  // callee at 0x7bc200; InitializePatrol in the merged unit of that address
 };
 
 // Who runs a procedure, and with what data.
@@ -296,7 +296,14 @@ public:
     virtual ~IProcedureTreeExecState();  // 00
 };
 
-class BGSProcedurePatrolExecState : public IProcedureTreeExecState
+// An execution state that knows its type.
+template <class T, class Base>
+class BGSTypedItem : public Base
+{
+};
+
+// What a running patrol procedure remembers between steps.
+class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState>
 {
 public:
     float                   fStandardPatrolPointRadius;  // 08

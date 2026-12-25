@@ -290,7 +290,7 @@ public:
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
 
-    NiAVObject* GetNiNode_1402917B0() const;  // callee at 0x2ebce0; guess: the loaded 3D
+    NiAVObject* GetNiNode_1402917B0() const;  // callee at 0x2ebce0; guess: the loaded 3D; Get3D2 in the merged unit of that address
 
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
@@ -322,7 +322,7 @@ class AIProcess
 public:
     void Set3DUpdateFlag(RESET_3D_FLAGS a_flags);  // callee at 0x724600
     void Update3DModel_Impl(Actor* a_actor);      // callee at 0x6f6720
-    void SetHeight(float a_height);               // callee at 0x7023a0
+    void SetHeight(float a_height);               // callee at 0x7023a0; SetHighFloat in the merged unit of that address
 };
 
 class BSTransformDeltaEvent;

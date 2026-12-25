@@ -127,7 +127,7 @@ public:
 struct MovementInterfaceKey;
 extern const MovementInterfaceKey g_movementInterfaceKey3350950;  // rva: 0x3350950; guess: names the path following interface
 
-// Partial view: the virtual functions after the last one here are left out.
+// Partial view: the bases, MovementControllerAI and the movement interfaces after it, the virtual functions after the last one here and the members are left out.
 class MovementControllerNPC
 {
 public:

@@ -39,8 +39,6 @@ NiPoint3 Actor::CalculateLOSLocation(ACTOR_LOS_LOCATION aeLocation) const
     case kLowerBody:
         result.z += GetCurrentHeight() * kLowerBodyHeightFraction;
         break;
-    default:
-        break;
     }
     return result;
 }

@@ -175,7 +175,7 @@ public:
     virtual ~BGSLoadGameBuffer();       // 00
     virtual std::uint8_t GetVersion();  // 01
 
-    std::uint32_t LoadVariableSizedValue();              // 0x637e10
+    std::uint32_t LoadVariableSizedValue();              // 0x637e10; LoadPackedSize in one merged caller
     void Function4b4240(DECAL_CREATION_DATA& a_decalData);  // 0x4b4240
 
     void*         buffer;          // 08

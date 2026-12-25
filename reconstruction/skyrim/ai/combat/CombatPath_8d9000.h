@@ -135,7 +135,7 @@ public:
 
 extern const MovementInterfaceKey g_movementInterfaceKey3350980;  // rva: 0x3350980
 
-// Partial view: the virtual functions after the last one here are left out.
+// Partial view: the bases, MovementControllerAI and the movement interfaces after it, the virtual functions after the last one here and the members are left out.
 class MovementControllerNPC
 {
 public:

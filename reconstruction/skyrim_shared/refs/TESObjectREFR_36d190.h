@@ -14,7 +14,7 @@
 // ReferenceEffect::InitializeTransientHitEffect: CRASHLOGGER_PDB(59818@2026.10.24)
 // ObjectRefHandle, ObjectRefHandle::handle, a_handle, OwnedController::SetTarget, OwnedController::SetFacingTarget, TESObjectREFR::IsHeld, a_target, a_inheritRotation, a_controller, a_object, a_size, a_facingTarget, a_out, a_ref, unk14, unk25, unk26, unk2C, unk42, unk44, unkD4: GUESS(low)
 // g_invalidHandle219e55c: GUESS(low); the name of the merged unit skyrim/magic/CommandEffect_5c48a0.h
-// CreateRefHandle: GUESS(low) STANDIN; the names of the merged unit skyrim_shared/pathfinding/PathingDoor_4e0f60.h
+// CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a free function with the shape the merged unit skyrim_shared/pathfinding/PathingDoor_4e0f60.h gives it
 // Adapted bodies: the constructor of OwnedController follows the cited sibling's member order, checked against the pinned image listing; OwnedController::SetFacingTarget has the shape of the merged unit leaves/BSPointerHandleCtor_01 (0x5dc360)
 // MemoryManager: declared in the included header
 // ModelReferenceEffect::ProcessEvent, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -160,7 +160,7 @@ public:
     virtual void LoadGame(BGSLoadGameBuffer* a_buf);  // 22
 
     // Controllers come from the game heap.
-    static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 };
 static_assert(sizeof(ReferenceEffectController) == 0x08, "ReferenceEffectController size");
 
@@ -208,7 +208,7 @@ public:
     virtual ~BSTempEffect();
 
     // Effects come from the game heap.
-    static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     float          lifetime;     // 10
     std::uint32_t  unk14;        // 14
@@ -237,10 +237,17 @@ public:
 };
 static_assert(sizeof(ReferenceEffect) == 0x48, "ReferenceEffect size");
 
-class SimpleAnimationGraphManagerHolder
+// Partial view: the virtual functions after the last one here are left out.
+class IAnimationGraphManagerHolder
 {
 public:
-    virtual ~SimpleAnimationGraphManagerHolder();
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
+{
+public:
+    ~SimpleAnimationGraphManagerHolder() override;  // 00
 
     BSAnimationGraphManager* animationGraphManager;  // 08
     void*                    loadingTask;            // 10
@@ -295,13 +302,6 @@ struct OBJ_REFR
     NiPoint3        location;         // 14
 };
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
-
-// Partial view: the virtual functions after the last one here are left out.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
 
 // Partial view: the virtual functions after the last one here are left out.
 class TESObjectREFR :

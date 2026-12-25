@@ -113,7 +113,7 @@ class NiCamera : public NiAVObject
 {
 };
 
-const NiCamera* GetWorldCamera_1405B6060();  // callee at 0x65c480
+const NiCamera* GetWorldCamera_1405B6060();  // callee at 0x65c480; Main::WorldRootCamera in the merged unit of that address
 
 // Whether one bit of the form flags is set.
 inline bool GetFormFlag(const TESForm* a_form, std::uint32_t a_bit) { return ((a_form->formFlags >> a_bit) & 1) != 0; }
@@ -262,7 +262,7 @@ public:
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
 
-    std::int32_t GetInventoryObjectCount(const TESObjectARMO* a_object);  // callee at 0x2e8630
+    std::int32_t GetInventoryObjectCount(const TESBoundObject* a_object);  // callee at 0x2e8630; PlayerCharacter::GetItemCount in the merged unit of that address
 
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
@@ -305,7 +305,7 @@ public:
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
-// Partial view: only that armor is an object that can be placed.
+// Partial view: the bases after the first one and the members are left out.
 class TESObjectARMO : public TESBoundObject
 {
 };
@@ -511,7 +511,7 @@ struct HighProcessData;
 class AIProcess
 {
 public:
-    bool QFarGeometry() const;                    // callee at 0x701e40
+    bool QFarGeometry() const;                    // callee at 0x701e40; HasFarGeometry in the merged unit of that address
     void SetFarGeometry(bool a_far);              // callee at 0x701e20
     void Set3DUpdateFlag(RESET_3D_FLAGS a_flags);  // callee at 0x724600
 
@@ -536,6 +536,7 @@ class ModelLoader;
 extern TES*         g_tes32303b8;          // data at 0x32303b8
 extern ModelLoader* g_modelLoader219e5e8;  // data at 0x219e5e8
 
+// Partial view: the bases, the source of the cell events and two event sinks, and the members are left out.
 class TES
 {
 public:

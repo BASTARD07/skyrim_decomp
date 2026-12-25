@@ -18,7 +18,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // IsFormReserved, IsRefDisabled, IsRefDead, SpecialRefMetaData, uiFlags, uiLastSeenTime, TestFlag, ShouldReset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSLocation, specialRefs, SpecialRefData, type, refData, UnloadedRefData, refID, parentSpaceID, cellKey, BGSLocationRefType, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer, _ptr, NiPointer::get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // parentLoc, unreportedCrimeFaction, musicType, worldLocMarker, worldLocRadius, horseLocMarker, TESFaction, BGSMusicType, BGSKeywordForm, HasKeyword, a_keyword, GetDefaultKeyword, keywords, numKeywords, BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // isCellReset, Calendar, GetHoursPassed: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged units TESObjectCELL_2c4080.h and unmapped/support/Calendar646040.h
 // Function29a4d0, g_calendar21a05d0, GetRefMetaData, kDead, AsActor, unk6C: GUESS(low)

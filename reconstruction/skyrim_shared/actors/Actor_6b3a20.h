@@ -50,6 +50,7 @@ enum class FormType : std::uint8_t
     Armor = 0x1A
 };
 
+// Partial view: the base MagicItem and the members are left out.
 class EnchantmentItem
 {
 public:

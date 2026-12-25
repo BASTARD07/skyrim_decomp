@@ -24,7 +24,7 @@ UI_MESSAGE_RESULTS LoadWaitSpinner::ProcessMessage(UIMessage* a_message)
                     Function5b91b0();
                     break;
                 case kListen:
-                    g_saveLoadManager3223e60->Function5b9680(this);
+                    g_saveLoadManager3223e60->AddEventSink(this);
                     break;
                 }
                 result = UI_MESSAGE_RESULTS::kHandled;

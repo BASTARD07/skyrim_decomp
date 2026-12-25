@@ -32,7 +32,7 @@ void Actor::CastPermanentMagic(bool abReset, bool abActorBase, bool abRace, bool
                 std::uint32_t spellCount = actorBase->actorEffects->numSpells;
                 for (std::uint32_t i = 0; i < spellCount; ++i) {
                     if (castPermanentMagic.Function5cfde0(actorBase->actorEffects->spells[i]) != BSContainer::ForEachResult::kContinue) {
-                        i = spellCount;
+                        i = spellCount;  // ends the walk
                     }
                 }
             }
@@ -44,7 +44,7 @@ void Actor::CastPermanentMagic(bool abReset, bool abActorBase, bool abRace, bool
                 std::uint32_t raceSpellCount = actorRace->actorEffects->numSpells;
                 for (std::uint32_t i = 0; i < raceSpellCount; ++i) {
                     if (castPermanentMagic.Function5cfde0(actorRace->actorEffects->spells[i]) != BSContainer::ForEachResult::kContinue) {
-                        i = raceSpellCount;
+                        i = raceSpellCount;  // ends the walk
                     }
                 }
             }

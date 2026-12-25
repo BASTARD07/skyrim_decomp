@@ -76,7 +76,6 @@ public:
     void ForEach(F& a_functor);  // callee at 0x3dbb90 for the topics
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
-static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 using TopicArray = BSTArray<TESTopic*>;
 

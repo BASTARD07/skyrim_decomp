@@ -18,7 +18,7 @@ void Actor::Function6a4840()
     GetActorMover()->Function792040(request);
     if (request && request->GetTypeId() == PathingRequestFlyActionType_4f5b00()) {
         const PathingRequestFlyAction* flyAction = static_cast<const PathingRequestFlyAction*>(request.get());
-        ObjectRefPointer subject(flyAction->hSubject);
+        ObjectRefPointer subject(flyAction->hActor);
         ObjectRefPointer target(flyAction->hTarget);
 
         TESActionData actionData(kActionPriority, this, static_cast<BGSAction*>(BGSDefaultObjectManager::GetSingleton()->GetObject(flyAction->eActionType)), target.get());

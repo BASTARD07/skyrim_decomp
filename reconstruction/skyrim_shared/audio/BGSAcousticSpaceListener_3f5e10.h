@@ -57,7 +57,6 @@ class hkpEntity;
 class TESObjectCELL;
 class TESObjectREFR;
 
-class TESObjectREFR;
 
 // The number an object is known by.
 template <class T>
@@ -470,6 +469,8 @@ class hkpCollidable
 public:
     const void* shape;  // 00
 };
+
+// Partial view: the bases, hkpEntity and what it derives from, are left out; their first members are written out.
 class hkpRigidBody
 {
 public:
@@ -587,11 +588,10 @@ public:
     }
 
 private:
-    // Marks an entry as free and ends its life.
+    // Marks an entry as free.
     static void DestructEntry(entry_type* a_entry)
     {
         a_entry->next = nullptr;
-        a_entry->~entry_type();
     }
 
     // Frees an entry; the next one of its chain, if there is one, moves into its place.

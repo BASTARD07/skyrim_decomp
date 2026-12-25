@@ -236,7 +236,7 @@ public:
 };
 static_assert(sizeof(BSPathingSearchRayCast) == 0xC8, "BSPathingSearchRayCast size");
 
-// Knows the threads of the game; only its table is declared.
+// Knows the threads of the game. Partial view: the base BSTaskletManager, the slots after 03 and the members are left out.
 class BSWin32TaskletManager
 {
 public:
@@ -250,7 +250,8 @@ public:
 
 namespace BSPathManagerUtils
 {
-    // Whether the calling thread is the one that may not cast rays itself.
+    // Whether the calling thread is the one the manager asks about in slot 03. The sibling calls that a tasklet thread; the slot has its
+    // name, a guess, from a merged unit. Which of the two fits is not known.
     inline bool QIsTaskletThread()
     {
         BSWin32TaskletManager* const manager = BSWin32TaskletManager::GetSingleton();

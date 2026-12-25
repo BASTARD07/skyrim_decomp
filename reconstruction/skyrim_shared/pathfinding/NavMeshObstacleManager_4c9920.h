@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_8_f4.cpp:342 (the name bUpdateAllObstacles)
 // NavMeshObstacleManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // OnDoorOpen, AddObstacleForReference, QueuedClosedDoorA, QueuedOpenDoorA, QueuedRemovedDoorA, OpenDoorMap, ClosedDoorMap, BSTHashMap::HasKey, Find, AddUnique, RemoveFast, RemoveFirstEqualFast, GetObjectReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CellAttachDetachEvent: EXE_RTTI; the event sink is the base of the manager in the run-time type information of the image
+// CellAttachDetachEvent: EXE_RTTI; the event sink is the first base of the manager in the run-time type information of the image
 // TESObjectDOOR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DoorMap, key, held, unk08, capacity, freeCount, unk14, sentinel, unk20, entries: STANDIN GUESS(low); layout as in the merged bscore/BSTHashMap4b6800.h
 // tail, moved, a_index, a_count, hash, entry, unk00, unk008, ReferenceArray, FormIDArray, kNotFound, found, count, index, a_array, a_value, a_reference, T, A, kDoorFormType, IsSliding, kObstacleMemContext, g_obstacleLock31ecc80: GUESS(low); IsSliding, kObstacleMemContext and the lock as in the merged units that have them
@@ -248,7 +248,7 @@ static_assert(sizeof(DoorMap) == 0x30, "DoorMap size");
 // Guards the queues of the manager.
 extern BSReadWriteLock g_obstacleLock31ecc80;
 
-// Partial view up to the maps of the doors.
+// Partial view up to the maps of the doors. The empty singleton base at 8 is left out; unk008 stands in its place.
 class NavMeshObstacleManager : public BSTEventSink<CellAttachDetachEvent>
 {
 public:
@@ -262,7 +262,7 @@ public:
 
     void OnDoorOpen(TESObjectREFR* a_reference);  // compared: 0x4c9920
 
-    void AddObstacleForReference(TESObjectREFR* a_reference);  // callee at 0x4c96a0
+    void AddObstacleForReference(TESObjectREFR* a_reference);  // callee at 0x4c96a0; QueueObstacleUpdate, a guess, in the merged unit of that address
 
     std::uint8_t   unk008;               // 008
     bool           bUpdateAllObstacles;  // 009

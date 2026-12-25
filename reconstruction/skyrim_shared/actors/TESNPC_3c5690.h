@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tescontainer.cpp:1129 (FindBestArmor, a callee here)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Partial views: class table slots after the last one declared are left out.
-// TESObjectWEAP, TESObjectARMO: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectWEAP, TESObjectARMO, TESModelTextureSwap, alternateTextures, numAlternateTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FindBestArmor, GetBestWeapon: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // IsFemale: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged actors/TESNPC.h
 // g_emptyText1b58020: GUESS(low); the name merged units give it
@@ -73,11 +73,19 @@ public:
     BSFixedString fullName;  // 08
 };
 
-// Partial view: the bases up to the model.
-class TESObjectWEAP : public TESBoundObject, public TESFullName, public TESModel
+class TESModelTextureSwap : public TESModel
+{
+public:
+    void*         alternateTextures;     // 28
+    std::uint32_t numAlternateTextures;  // 30
+};
+
+// Partial view: the bases after the model are left out.
+class TESObjectWEAP : public TESBoundObject, public TESFullName, public TESModelTextureSwap
 {
 };
 
+// Partial view: the bases after the first one and the members are left out.
 class TESObjectARMO : public TESBoundObject
 {
 public:

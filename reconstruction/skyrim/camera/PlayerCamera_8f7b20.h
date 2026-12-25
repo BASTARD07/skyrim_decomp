@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; the executable's run-time type information).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; f4blk_141240000_8_f4.cpp:252 has more steps and was read before the draft.
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies in PlayerCamera_8f7b20.cpp; f4blk_141240000_8_f4.cpp:252 has more steps and was read before the draft.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_8_f4.cpp:252
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -202,8 +202,15 @@ extern PlayerCamera* g_playerCamera31a5478;  // rva: 0x31a5478
 template <class T>
 struct BSTSingletonSDM
 {
-    ~BSTSingletonSDM() { g_playerCamera31a5478 = nullptr; }
+    ~BSTSingletonSDM();
 };
+
+// Forgets the camera when it ends.
+template <>
+inline BSTSingletonSDM<PlayerCamera>::~BSTSingletonSDM()
+{
+    g_playerCamera31a5478 = nullptr;
+}
 
 // A body of the physics. Partial view: the bases between it and the counted base are left out.
 class bhkRigidBody : public NiRefObject

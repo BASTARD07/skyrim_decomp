@@ -4,14 +4,15 @@
 // LoadWaitSpinner, IMenu, BSSystemEvent, BSGamerProfileEvent, BGSSaveLoadManagerEvent, BGSSaveLoadManager, BSTEventSource, BSSaveDataEvent, RaceSexMenuEvent::NameChangedEvent: EXE_RTTI
 // sinks, pendingRegisters, pendingUnregisters, BSTEventSource::lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSSpinLock: from the included headers, labelled there
-// LoadWaitSpinner::~LoadWaitSpinner, LoadWaitSpinner::ProcessMessage, root, unk60, fadeIn, IMenu::~IMenu, Accept, PostCreate, Unk_03, IMenu::ProcessMessage, a_processor, a_message, CallbackProcessor, uiMovie, GFxMovieView, depthPriority, menuFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LoadWaitSpinner::~LoadWaitSpinner, LoadWaitSpinner::ProcessMessage, root, unk60, fadeIn, IMenu::~IMenu, Accept, PostCreate, Unk_03, IMenu::ProcessMessage, a_processor, a_message, CallbackProcessor, FxDelegateHandler, FxDelegateHandler::~FxDelegateHandler, FxDelegateHandler::Accept, uiMovie, GFxMovieView, depthPriority, menuFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UIMessage, menu, UI_MESSAGE_TYPE, kUpdate, kShow, kHide, UI_MESSAGE_RESULTS, kHandled, kIgnore, kPassOn, IUIMessageData, IUIMessageData::~IUIMessageData, BSUIMessageData, BSUIMessageData::~BSUIMessageData, str, fixedStr, BSUIMessageData::Data, b, u, f, p, BSFixedString, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InterfaceStrings, loadWaitSpinner, UIMessage::type, a_sink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InterfaceStrings, loadWaitSpinner, UIMessage::type, BSTEventSource::AddEventSink, a_sink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue, GFxValue::GetType, ObjectInterface, ValueType, kObject, kArray, kDisplayObject, kTypeMask, a_name, a_result, a_args, a_numArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectInterface::Invoke: CRASHLOGGER_PDB(59818@2026.10.24)
-// LoadWaitSpinner::Function5b9170, LoadWaitSpinner::Function5b91b0, Function5b9680, GFxValue::IsObjectType, a_type, kSaveStarted, kSaveEnded, kListen, SpinnerUpdate: GUESS(low)
+// LoadWaitSpinner::Function5b9170, LoadWaitSpinner::Function5b91b0, GFxValue::IsObjectType, a_type, kSaveStarted, kSaveEnded, kListen, SpinnerUpdate: GUESS(low)
 // objectInterface, GFxValue::type, GFxValue::object, a_object, a_isDisplayObject, g_interfaceStrings21a05c8, g_saveLoadManager3223e60, g_fadeInMethod18f51d0, g_fadeOutMethod18f51e0, unk*: GUESS(low)
 // Adapted bodies: GFxValue::IsObjectType, after CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:691 (GFxValue::IsObject) (MIT).
+// FxDelegateHandler::_refCount: GUESS(low); a member of its base GRefCountImplCore in CommonLibSSE-NG
 // BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink, BSEventNotifyControl: declared and labelled in the included headers
 #pragma once
@@ -135,17 +136,27 @@ public:
     IUIMessageData* data;   // 10
 };
 
-// The virtual functions up to the message handler; the menu's message arrives as a pointer that may be null.
-class IMenu
+// Takes calls from a movie. Partial view: the base, which counts the holders, is written out as its one member.
+class FxDelegateHandler
 {
 public:
-    virtual ~IMenu();                                                 // 00
-    virtual void               Accept(CallbackProcessor* a_processor);  // 01
+    virtual ~FxDelegateHandler();                         // 00
+    virtual void Accept(CallbackProcessor* a_processor);  // 01
+
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+
+// The virtual functions up to the message handler; the menu's message arrives as a pointer that may be null.
+class IMenu : public FxDelegateHandler
+{
+public:
+    ~IMenu() override;                                                // 00
+    void                       Accept(CallbackProcessor* a_processor) override;  // 01
     virtual void               PostCreate();                          // 02
     virtual void               Unk_03();                              // 03
     virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage* a_message);  // 04
 
-    std::uint64_t unk08;          // 08
     GFxMovieView* uiMovie;        // 10
     std::int8_t   depthPriority;  // 18
     std::uint32_t menuFlags;      // 1C
@@ -157,7 +168,7 @@ template <class Event>
 class BSTEventSource
 {
 public:
-    void Function5b9680(BSTEventSink<Event>* a_sink);  // callee at 0x5b9680; guess: adds the sink or takes it away
+    void AddEventSink(BSTEventSink<Event>* a_sink);  // callee at 0x5b9680
 
     BSTArray<BSTEventSink<Event>*> sinks;               // 00
     BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18

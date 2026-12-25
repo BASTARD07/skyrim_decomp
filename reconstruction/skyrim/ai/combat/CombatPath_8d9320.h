@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the sibling game-code array through a merged unit; the executable's run-time type information).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; f4g_140848730.cpp:408, f4g_140837c90.cpp:169 and BSTArray.h:332 were read before drafting and give names only.
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; f4g_140848730.cpp:408 and f4g_140837c90.cpp:169 were read before drafting and give names only.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140848730.cpp:408
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140837c90.cpp:169
@@ -10,10 +10,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f1d8a0.cpp:104 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427b0000_0_f4.cpp:101 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through the merged bscore/BSTArray_3aa130.h (not included here), with the functor beside it
 // CombatPath::AddAvoidNode, arNode, BSPathingAvoidNode, BSPathingAvoidNode::Point1, BSPathingAvoidNode::Point2, BSPathingAvoidNode::fRadius, BSPathingAvoidNode::fCost, BSPathingAvoidNode::eType, BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPathingRequest, PathingRequest, BSPathingRequest: EXE_RTTI; the bases of a request as the run-time type information of the image has them
 // BSPathingRequest::avoidNodeArray, BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount: CRASHLOGGER_PDB(59818@2026.10.24); the array pointer is a member of BSPathingRestrictions there, at the same place in the request
-// NiPoint3, BSTSmartPointer, BSTSmartPointer::_ptr, a_ptr, a_rhs, T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, BSTSmartPointer, BSTSmartPointer::_ptr, BSTSmartPointer::get, a_ptr, a_rhs, T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // index: SIBLING(fo4-private@1b765c70, author-permission)
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // BSTArrayBase::AddUninitialized, BSTArray::Add, BSTArrayHeapAllocator::QBuffer, BSTArrayHeapAllocator::QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); as in the merged header bscore/BSTArray_3aa130.h

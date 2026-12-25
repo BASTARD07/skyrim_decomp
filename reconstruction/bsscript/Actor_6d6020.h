@@ -118,7 +118,7 @@ public:
     virtual BSContainer::ForEachResult Visit(const BGSBaseAlias* a_alias) = 0;  // 01
 };
 
-// The aliases a reference fills. No data members: partial view.
+// The aliases a reference fills. Partial view: the base BSExtraData and the members are left out.
 class ExtraAliasInstanceArray
 {
 public:
@@ -446,7 +446,7 @@ enum DEFAULT_OBJECT : std::uint32_t
     kEveryActorAbility = 24
 };
 
-// Partial view: the members are left out.
+// Partial view: the empty singleton base and the members are left out.
 class BGSDefaultObjectManager : public TESForm
 {
 public:

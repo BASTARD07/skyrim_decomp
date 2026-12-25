@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_8_f4.cpp:342 (the name bUpdateAllObstacles)
 // NavMeshObstacleManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // OnDoorRemove, RemoveObstacleForReference, QueuedClosedDoorA, QueuedOpenDoorA, QueuedRemovedDoorA, Find, AddUnique, RemoveFast, RemoveFirstEqualFast, GetObjectReference, GetFormID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CellAttachDetachEvent: EXE_RTTI; the event sink is the base of the manager in the run-time type information of the image
+// CellAttachDetachEvent: EXE_RTTI; the event sink is the first base of the manager in the run-time type information of the image
 // TESObjectDOOR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // tail, moved, a_index, a_count, openIndex, openDoors, unk008, ReferenceArray, FormIDArray, kNotFound, found, count, index, a_array, a_value, a_reference, T, A, kDoorFormType, IsSliding, kObstacleMemContext, g_obstacleLock31ecc80: GUESS(low); IsSliding, kObstacleMemContext and the lock as in the merged units that have them
 // AutoMemContext, BSReadWriteLock, BSWriteLockGuard, BSTArray, BSTArrayHeapAllocator, ArrayMove_ce0980, TESForm, FormType, NiRefObject: declared in the included headers
@@ -204,7 +204,7 @@ __declspec(noinline) bool RemoveFirstEqualFast(BSTArray<T, A>& a_array, const T&
 // Guards the queues of the manager.
 extern BSReadWriteLock g_obstacleLock31ecc80;
 
-// Partial view up to the queues of the doors.
+// Partial view up to the queues of the doors. The empty singleton base at 8 is left out; unk008 stands in its place.
 class NavMeshObstacleManager : public BSTEventSink<CellAttachDetachEvent>
 {
 public:

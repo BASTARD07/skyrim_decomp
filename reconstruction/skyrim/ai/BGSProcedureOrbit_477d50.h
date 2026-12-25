@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141260000_d_f4.cpp:323 resembles BSTSmartPointer::reset (read after this function matched; nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_c_f5.cpp:434 (the names NameAndFlags, Data and QData)
 // Adapted bodies: BSTSmartPointer::reset after f4blk_1406e0000_a_o2.cpp:616, BGSProcedureBase::GetFloatParam after the merged unit skyrim/ai/BGSProcedureFollow_46ee20 and f4blk_1406d0000_a_f5.cpp:158
-// BGSProcedureOrbit, BGSProcedureTyped, BGSProcedureBase, IProcedure, BGSProcedureOrbitExecState, IProcedureTreeExecState, BGSVisitProceduresInitActorLocation, IVisitProcedures, IAIWorldLocation, IPackageData: EXE_RTTI; the bases as in the run-time type information of the image
+// BGSProcedureOrbit, BGSProcedureTyped, BGSProcedureBase, IProcedure, BGSProcedureOrbitExecState, BGSTypedItem, IProcedureTreeExecState, BGSVisitProceduresInitActorLocation, IVisitProcedures, IAIWorldLocation, IPackageData: EXE_RTTI; the bases as in the run-time type information of the image
 // BGSProcedureOrbit::InitActorLocation, BGSProcedureBase::InitExecState, arContext, arVisitor, bStop, bResult, pLocation, spPath, bLanded, IAIWorldLocation::GetLocation, IAIWorldLocation::GetCell, IAIWorldLocation::GetWorldSpace, IAIWorldLocation::IsValid, Actor::StartFlight, aeState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcessContext, BGSProcessParams, GetDataList, rParams, rExecState, pActor, pQuest, pDataList, BGSPackageDataList, ParameterArray, GetParam, BGSProcedureBase::Parameters, BGSProcedureBase::GetFloatParam: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit BGSProcedureFollow_46ee20 has them
 // BSIntrusiveRefCounted, _refCount, BSTSmartPointer, BSTSmartPointer::reset, _ptr, BSPathingRequest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the path is of this class is a guess, the sibling has a counted base there
@@ -45,7 +45,6 @@ class TESObjectCELL;
 class TESWorldSpace;
 struct LOADED_REF_DATA;
 class BSTransformDeltaEvent;
-class SpellDispelData;
 class bhkCharacterMoveFinishEvent;
 struct BSAnimationGraphEvent;
 class BGSPackageDataList;
@@ -456,6 +455,7 @@ public:
     BGSPackageDataList* pDataList;  // 10
 };
 
+// Partial view: the slots after the destructor are left out.
 class IProcedureTreeExecState
 {
 public:
@@ -470,8 +470,14 @@ public:
     IProcedureTreeExecState& rExecState;  // 08
 };
 
+// An execution state that knows its type.
+template <class T, class Base>
+class BGSTypedItem : public Base
+{
+};
+
 // What a running orbit procedure remembers between steps.
-class BGSProcedureOrbitExecState : public IProcedureTreeExecState
+class BGSProcedureOrbitExecState : public BGSTypedItem<BGSProcedureOrbitExecState, IProcedureTreeExecState>
 {
 public:
     // Tells whether there is a place to orbit that still exists.

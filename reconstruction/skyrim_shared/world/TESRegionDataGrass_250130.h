@@ -14,6 +14,7 @@
 // a_arg1, a_form, a_src, a_copy, DataHeader::flags, unk09, priority, unk0B, unk0C, dataHeader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile, GetCurrentSubRecordType, ReadData, a_buf, a_size, actualChunkSize, isBigEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // Function253f40, TESRegionGrassObject::Unk_01, TESRegionGrassObject::Unk_03, TESRegionGrassObject::Unk_04, TESRegionGrassObject::Unk_05, TESRegionGrassObject::Unk_06: GUESS(low)
+// MemoryManager, MemoryManager::Instance: declared and labelled in the included header
 // a_file, a_data, a_object, a_block, a_bytes, unk000, unk2A4, TESRegionGrassObject::unk08, TESRegionGrassObject::unk10: GUESS(low)
 // pObjects: SIBLING(fo4-private@1b765c70, author-permission); the name the merged unit TESRegionDataGrass_2505b0.h gives it
 #pragma once
@@ -85,6 +86,7 @@ public:
 };
 static_assert(sizeof(TESRegionGrassObject) == 0x18, "TESRegionGrassObject size");
 
+// Partial view: the base, a BSSimpleList of grass objects, is left out.
 class TESRegionGrassObjectList
 {
 public:
