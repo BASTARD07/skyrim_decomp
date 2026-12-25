@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the FNV sibling decompilation; bsscript/Script_344620.h and skyrim_shared/world/TESRegionDataLandscape.h labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the FNV sibling decompilation; bsscript/Script_344620.h and skyrim_shared/world/TESRegionDataLandscape.h labelled there).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x344620 (reconstruction/bsscript/Script_344620.cpp, .h).
 // Record3444c0, Record3444c0::name, ::value, ::type, Text3444c0, a_other, a_from, a_to, a_owner, entry, Function3444c0, Owner3444c0: GUESS(low) STANDIN
 // BSStringT, BSStringT::Set, ::_data, ::_size, ::_capacity: from skyrim_shared/world/TESRegionDataLandscape.h, labelled there

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; unmapped/support/FreeFunction_f28540.h, the accepted reconstruction followed here).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0xf28540 (reconstruction/unmapped/support/FreeFunction_f28540.h, .cpp).
 // Functionf285e0, Rangesf285e0, unk00, unk98, unk9C, unkA4, unkA8, unkB0, unkB4, unkBC, unkC0, unkC8, unkCC, unkD4, unkD8, unk12C, unk130, unk1C8, unk1CC, unk1D0, unk1D4, unk24C, a_ranges, limit, lower, upper, shifted, smallest, largest: GUESS(low) STANDIN; the owner is not identified
