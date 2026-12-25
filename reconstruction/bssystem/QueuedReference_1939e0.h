@@ -6,7 +6,7 @@
 // AutoMemContext, BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from the included headers, labelled there
 // Function1aa120, g_tls_0x5d4, a_object: GUESS(low); names of merged units of this project
 // GetLODMult, kMarkerLODMult, a_reference: GUESS(low)
-// Adapted bodies: GetLODMult of the .cpp follows f4blk_1400e0000_3_o2.cpp:447; QueuedReference::QueueModels follows f4g_1400e1ac0.cpp:394
+// Adapted bodies: GetLODMult of the .cpp follows f4blk_1400e0000_3_o2.cpp:447; QueuedReference::QueueModels follows f4g_1400e1ac0.cpp:394, its own copy of the handle included
 // From the included headers, labelled there: TESForm, TESBoundObject, OBJ_REFR, TESObjectREFR (skyrim_shared/refs/TESObjectREFR_6b2000.h); TESModel (skyrim_shared/forms/TESModel_1939e0.h); BGSDestructibleObjectForm (skyrim_shared/forms/BGSDestructibleObjectForm_1d5820.h); QueuedReference, BSModelDB, IO_TASK_PRIORITY (bssystem/QueuedReference_1d1790.h)
 #pragma once
 

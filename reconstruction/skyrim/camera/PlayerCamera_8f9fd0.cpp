@@ -11,7 +11,7 @@
 // offsets are wanted, inside the third person view that is already running.
 void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool abApplyOffsets)
 {
-    if (currentState._ptr == cameraStates[kPCTransition]._ptr || currentState._ptr == cameraStates[kFree]._ptr) {
+    if (currentState.get() == cameraStates[kPCTransition].get() || currentState.get() == cameraStates[kFree].get()) {
         return;
     }
 
@@ -20,18 +20,18 @@ void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool a
     NiAVObject* bone = root ? root->GetObjectByName(BSFixedString(arAnimatedBone)) : nullptr;
     if (bone) {
         if (!abApplyOffsets) {
-            PlayerCameraTransitionState* transition = static_cast<PlayerCameraTransitionState*>(cameraStates[kPCTransition]._ptr);
-            ThirdPersonState* animated = static_cast<ThirdPersonState*>(cameraStates[kAnimated]._ptr);
+            PlayerCameraTransitionState* transition = static_cast<PlayerCameraTransitionState*>(cameraStates[kPCTransition].get());
+            ThirdPersonState* animated = static_cast<ThirdPersonState*>(cameraStates[kAnimated].get());
             animated->SetAnimatedBone(bone, false);
             BSTSmartPointer<TESCameraState> target(animated);
-            transition->SetTargets(currentState, target, g_animatedTransitionTime20ba4c8, PlayerCameraTransitionState::InterpolationType::kLinear);
+            transition->SetTargets(currentState, target, g_animatedTransitionTime20ba4c0.data.u, PlayerCameraTransitionState::InterpolationType::kLinear);
             transition->bUpdateStartState = false;
             transition->bUpdateEndState = true;
             animated->Begin();
             SetCameraState(kPCTransition);
             allowAutoVanityMode = false;
-        } else if (IsInThirdPersonState()) {
-            static_cast<ThirdPersonState*>(currentState._ptr)->SetAnimatedBone(bone, true);
+        } else if (IsInThirdPerson()) {
+            static_cast<ThirdPersonState*>(currentState.get())->SetAnimatedBone(bone, true);
         }
     }
 }

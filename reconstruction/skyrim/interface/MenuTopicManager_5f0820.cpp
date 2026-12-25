@@ -26,6 +26,7 @@ void MenuTopicManager::SkipText()
         actor = static_cast<Character*>(ref);
     }
 
+    // NOTE: original reads the chosen dialogue anew here, after the speaker was looked up
     if ((topicInfo && topicInfo->EndsRunningScene()) || (lastSelectedDialogue && lastSelectedDialogue->currentResponse && lastSelectedDialogue->currentResponse->GetNext())) {
         if (ref && ((actor && actor->Function6754b0()) ||
                        (ref->extraList.Function1692e0() && !ref->extraList.Function1692e0()->voicePaused))) {

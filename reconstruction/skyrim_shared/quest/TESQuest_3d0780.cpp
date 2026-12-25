@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; sibling symbol map; sibling names of merged units; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (community declarations; sibling symbol map; sibling sources; sibling names of merged units; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_6_o2.cpp:827 (the same walk; read after the draft matched)
 // Adapted bodies: AsRefAlias of the header from the merged bsscript/SingleRefAliasFunctionArguments_9ef1f0.h
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3d0780 TESQuest::CheckForRepeatConditions

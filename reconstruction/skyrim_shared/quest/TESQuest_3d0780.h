@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; sibling symbol map; sibling names of merged units; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (community declarations; sibling symbol map; sibling sources; sibling names of merged units; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies in the .cpp; class views from community declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_6_o2.cpp:827 (the same walk, with its own count of what it collected and an append that takes the item by value; read after the draft matched)
 // TESQuest::CheckForRepeatConditions, TESQuest::SetRepeatsConditions: SYMBOLS(tesv-2013-map); the listing sets that very flag
 // TESQuest, TESQuest::aliases, TESQuest::data, QUEST_DATA, QUEST_DATA::questDelayTime, QUEST_DATA::flags, QUEST_DATA::priority, QUEST_DATA::questType, QuestFlag, QuestFlag::kRepeatsConditions, BGSBaseAlias, BGSBaseAlias::Load, BGSBaseAlias::InitItem, BGSBaseAlias::QType, BGSBaseAlias::aliasName, BGSBaseAlias::owningQuest, BGSBaseAlias::aliasID, BGSBaseAlias::flags, BGSBaseAlias::fillType, a_mod, a_form, FILL_TYPE, FILL_TYPE::kConditions, BGSRefAlias, BGSRefAlias::conditions, TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESQuest::a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of its other setters there

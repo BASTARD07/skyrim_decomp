@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources, named by the origin check only; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources, for resemblance only; the pinned image listing).
 // Code origin: declarations and bodies follow the community classes; the count is taken and given back as the pinned image listing of the including units shows
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011fa60.cpp:48 resembles BSTSmartPointerIntrusiveRefCount::Acquire (not opened while drafting; nothing was adapted from it; CC0-1.0)

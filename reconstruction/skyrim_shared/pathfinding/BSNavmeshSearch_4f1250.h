@@ -49,7 +49,7 @@ struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
 };
 static_assert(sizeof(BSFastNavmeshEdgeHandle) == 0x18, "BSFastNavmeshEdgeHandle size");
 
-// The storage of a scratch array, empty at the start.
+// The storage of a scratch array, empty at the start, as the community class makes it; the merged view of it has no constructor.
 class ScrapStorage4f1250 : public BSScrapArrayAllocator
 {
 public:
@@ -62,7 +62,7 @@ public:
     }
 };
 
-// A scratch array that starts with room for a number of elements. The merged AStarSearch_4e5920.h brings an array base of its own, so the
+// A scratch array that starts with room for a number of elements, as in the sister game. The merged AStarSearch_4e5920.h brings an array base of its own, so the
 // scratch array of bscore/BSTArray_3c39c0.h cannot stand beside it.
 template <class T>
 class BSScrapArray4f1250 : public ScrapStorage4f1250, public BSTArrayBase_930d0

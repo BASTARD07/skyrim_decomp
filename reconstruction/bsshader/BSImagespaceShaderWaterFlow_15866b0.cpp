@@ -24,7 +24,7 @@ enum FlowConstant
 };
 
 // Writes a single number to the open buffer of a shader.
-static inline void WriteConstant(BSGraphics::PixelShader* a_shader, FlowConstant a_constant, const float& a_value)
+static inline void WriteConstant(BSGraphics::PixelShader* a_shader, FlowConstant a_constant, float a_value)
 {
     a_shader->constantBuffers[kGeometryGroup].data[a_shader->constantTable[a_constant]] = a_value;
 }

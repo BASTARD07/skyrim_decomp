@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources, named by the origin check only; the image's run-time type information; the pinned image listing; the sources of the included shared header).
+// Source exposure: mixed (community declarations; sibling sources, for resemblance only; the image's run-time type information; the pinned image listing; the sources of the included shared header).
 // Code origin: adapted from the merged skyrim_shared/refs/BSPointerHandleLookup.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources, named by the origin check only; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included shared header).
+// Source exposure: mixed (community declarations; sibling sources, for resemblance only; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included shared header).
 // Code origin: declarations follow the community classes; the bodies named under Adapted bodies were checked against the pinned image listings of the including units
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:196 resembles GFxValue::GFxValue (not opened while drafting; nothing was adapted from it; CC0-1.0)

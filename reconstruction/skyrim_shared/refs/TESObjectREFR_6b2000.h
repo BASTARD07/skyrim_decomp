@@ -21,11 +21,11 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:33692
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006c0000_o2.cpp:16689 resembles TESForm::IsDisabled (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_o2.cpp:61 resembles TESForm::IsDisabled (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_d_f4.cpp:292 resembles AIProcess::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_d_f4.cpp:292 resembles AIProcess::operator new (operatornew) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operator new (operatornew) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_6_o2.cpp:374 resembles TESForm::IsPersistent (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403f9830.cpp:174 resembles ExtraDataList::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403f9830.cpp:174 resembles ExtraDataList::operator new (operatornew) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_e_f2.cpp:59 resembles TESObjectREFR::HasFormFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_d_f4.cpp:618 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140630000_2_f4.cpp:265 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -33,7 +33,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_d_f4.cpp:127 resembles ActorState::GetWeaponState (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_8_f4.cpp:295 resembles TESForm::IsDisabled (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent: from declarations/BaseFormComponent.h; BSTEventSink, BSTEventSource, BSEventNotifyControl: from bscore/BSTEventSink.h; BSSimpleList: from bscore/BSSimpleList_3033e0.h; BSHandleRefObject, BSPointerHandle, the handle managers: from skyrim_shared/refs/BSPointerHandle_7ec1f0.h; NiPoint3: from gamebryo/nimain/NiPoint3_7fe600.h; BSTSmartPointer: from bscore/BSTSmartPointer_73cb60.h; BSReadWriteLock, BSSpinLock, MemoryManager: from their headers in bscore; labelled there
-// FormType, FormType::None, FormType::Light, FormType::Static, FormType::Projectile, FormType::SoulGem, FormType::ActorCharacter, TESForm, TESForm::AddChange, TESForm::GetFormType, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, a_changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// FormType, FormType::Light, FormType::Static, FormType::Projectile, FormType::SoulGem, FormType::ActorCharacter, TESForm, TESForm::AddChange, TESForm::GetFormType, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, a_changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // TESObject, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, a_autoCalc, a_arg3, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z, TESBoundAnimObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSExtraData, BSExtraData::next, ExtraDataType, ExtraDataType::kUsedMarkers, ExtraDataType::kHeadingTarget, ExtraDataType::kReservedMarkers, BaseExtraList, BaseExtraList::PresenceBitfield, BaseExtraList::data, BaseExtraList::presence, ExtraDataList, ExtraDataList::ExtraDataList, ExtraDataList::GetByType, ExtraDataList::Add, ExtraDataList::Remove, ExtraDataList::GetSoulLevel, ExtraDataList::_extraData, ExtraDataList::_lock, SOUL_LEVEL, SOUL_LEVEL::kNone, a_type: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::PostCreateAnimationGraphManager, a_animGraphMgr, BSAnimationGraphManager, BSAnimationGraphEvent, TESObjectREFR, TESObjectREFR::ProcessEvent, TESObjectREFR::HasKeywordHelper, TESObjectREFR::PauseCurrentDialogue, TESObjectREFR::GetMagicCaster, TESObjectREFR::Get3D1, TESObjectREFR::Get3D2, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::GetCurrent3D: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
@@ -140,7 +140,6 @@ using ObjectRefHandlePtr17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0
 // The kinds of form that the units tell apart.
 enum class FormType : std::uint8_t
 {
-    None = 0x00,
     Light = 0x1F,
     Static = 0x22,
     Projectile = 0x32,

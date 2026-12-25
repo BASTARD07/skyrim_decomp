@@ -4,8 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_7_o2.cpp:1290
 // IMovementPathInterface, IMovementPathInterface::GetPathSolution, MovementControllerNPC::QueryInterface, apID, arspSolution: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementControllerNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// MovementInterfaceKey, g_movementInterfaceKey3350988, g_escortPathLimit209fed8, g_pathing31df208, SlotNN: GUESS(low)
-// From the included headers, labelled there: TESObjectREFR, Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h); BSPathingLocation, BSPathingSolution, Pathing (skyrim_shared/pathfinding/BSPathingSolution_8ded50.h)
+// MovementInterfaceKey, g_movementInterfaceKey3350988, g_escortPathLimit209fed0, g_pathing31df208, SlotNN: GUESS(low)
+// From the included headers, labelled there: TESObjectREFR, Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h); BSPathingLocation, BSPathingSolution, Pathing (skyrim_shared/pathfinding/BSPathingSolution_8ded50.h); Setting (skyrim_shared/forms/Setting_692eb0.h)
 #pragma once
 
 #include <cmath>
@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <intrin.h>
 
+#include "skyrim_shared/forms/Setting_692eb0.h"
 #include "skyrim_shared/pathfinding/BSPathingSolution_8ded50.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
@@ -38,6 +39,6 @@ public:
 };
 
 extern const MovementInterfaceKey g_movementInterfaceKey3350988;  // rva: 0x3350988
-extern float      g_escortPathLimit209fed8;          // rva: 0x209fed8
+extern Setting g_escortPathLimit209fed0;  // rva: 0x209fed0
 
 extern Pathing* g_pathing31df208;  // rva: 0x31df208

@@ -20,7 +20,7 @@ inline void CombatPathBuilder::FinishPath()
         spSolution->GetLastNode()->Function1204030(GetLastLoadedVirtualNode(spSolution)->action);
     }
     if (spRequest->GetFlag(CombatPathingRequest::kFaceGoalBit)) {
-        spRequest->goal.Function11cb430(spRequest->goal.location.location, g_goalAngle20a0e98 * kRadiansPerDegree, true);
+        spRequest->goal.Function11cb430(spRequest->goal.location.location, g_goalAngle20a0e90.data.f * kRadiansPerDegree, true);
     }
     g_instance31ec8d8->Function11be520(spRequest, spSolution);
     g_instance31ec8d8->Function11be5f0(spRequest, spSolution);

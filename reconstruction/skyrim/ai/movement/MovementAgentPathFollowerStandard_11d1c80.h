@@ -8,13 +8,14 @@
 // MovementAgentPathFollowerStandard: EXE_RTTI
 // PrepareActionAtNode, IsUsingDetailedPath, IPathFollowerAction, Init, Prepare, PathFollowerActionPrepareData, normalizedSpeed, PathFollowerStateUpdateData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // state, request, solution, actionSpeed, State, StartPath, WaitForFullStop, MoveTowardsGoal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetSpeedAtGoal, MovementAgentPathFollowerStandard::GetMovementState, movementState, a_update, a_parameter, a_actionParameter, a_data, a_nodeIndex, unk00, unk18, unk11C, unk130: GUESS(low)
-// From the included headers, labelled there: MovementMessage, BSPathingNode, BSPathingSolution, BSPathingRequest (skyrim_shared/pathfinding/BSPathingSolution_8ded50.h); ActorState (skyrim_shared/refs/TESObjectREFR_6b2000.h)
+// GetSpeedAtGoal, MovementAgentPathFollowerStandard::GetMovementState, a_update, a_parameter, a_actionParameter, a_data, a_nodeIndex, unk18, unk11C, unk130: GUESS(low)
+// From the included headers, labelled there: MovementMessage, BSPathingNode, BSPathingSolution, BSPathingRequest (skyrim_shared/pathfinding/BSPathingSolution_8ded50.h); ActorState (skyrim_shared/refs/TESObjectREFR_6b2000.h); MovementAgent (skyrim/ai/movement/MovementAgent.h)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "skyrim/ai/movement/MovementAgent.h"
 #include "skyrim_shared/pathfinding/BSPathingSolution_8ded50.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
@@ -33,8 +34,8 @@ struct IPathFollowerAction
     virtual bool Prepare(const PathFollowerStateUpdateData& a_update, PathFollowerActionPrepareData& a_data);              // 02
 };
 
-// Moves an actor along a path. Partial view: its bases stand in the unnamed bytes.
-class MovementAgentPathFollowerStandard
+// Moves an actor along a path. Partial view: the six bases after the movement agent stand among the unnamed bytes.
+class MovementAgentPathFollowerStandard : public MovementAgent
 {
 public:
     void PrepareActionAtNode(const PathFollowerStateUpdateData& a_update, std::uint32_t a_nodeIndex);  // compared: 0x11d1c80
@@ -47,7 +48,7 @@ public:
     };
 
     // The state of the mover: how it moves and how fast it can.
-    ActorState* GetMovementState() const { return movementState; }
+    ActorState* GetMovementState() const { return static_cast<ActorState*>(movementState); }
 
     // True while the follower walks a path that has nodes.
     bool IsUsingDetailedPath() const
@@ -71,8 +72,6 @@ public:
         return speed;
     }
 
-    std::uint8_t       unk00[0x10];    // 00
-    ActorState*        movementState;  // 10
     std::uint8_t       unk18[0x100];   // 18
     State              state;          // 118
     std::uint32_t      unk11C;         // 11C

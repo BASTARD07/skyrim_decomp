@@ -12,6 +12,7 @@
 #include "skyrim_shared/pathfinding/BSPathingSolution_8ded50.h"
 
 // The members of the array of path goals that other functions of the image hold.
+// noinline: own body at 0x4f6840; the image calls it out of line from 0x4f6550
 template <>
 std::uint32_t BSTArray<BSPathingGoal>::Add(const BSPathingGoal& a_item);  // callee at 0x4f6840
 template <>

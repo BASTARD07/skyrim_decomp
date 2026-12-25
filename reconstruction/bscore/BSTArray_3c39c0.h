@@ -287,8 +287,6 @@ static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
-public:
-    BSScrapArray() {}
 };
 static_assert(sizeof(BSScrapArray<void*>) == 0x20, "BSScrapArray size");
 

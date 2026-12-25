@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411f0000_8_f4.cpp:281
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140840000_9_f4_mnipoint3copy-nipoint3.cpp:670
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411f0000_8_o2.cpp:165
-// Adapted bodies: CombatPathUtilities::CreateLandingPath (from the merged Character_8ed500.cpp), CombatPathT::CombatPathT, CombatPathT::operator new (operatornew in the origin check); the shared headers name those of their helpers
+// Adapted bodies: CombatPathUtilities::CreateLandingPath (from the merged Character_8ed500.cpp), CombatPathT::CombatPathT, CombatPathT::operator new (operatornew); the shared headers name those of their helpers
 // CombatPathUtilities, CombatPathUtilities::CreateLandingPath, CombatPathRequestLanding::pRequest, CombatPathRequestLanding::hLandingRef, CombatPathRequestLanding::fHeading, CombatPathRequestLanding::eLandingType, CombatPathRequestLanding::fSearchRadius, apLandingRef, afHeading, aeLandingType, afSearchRadius, LANDING_TYPE, BGSWorldLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPathT, CombatPath, CombatObject, NiRefObject, CombatPathRequestLanding, CombatPathDestinationLocation, PathingRequestFly, PathingRequestFlyLand: EXE_RTTI
 // CombatPath::CombatPath, CombatPath::actorhandle, CombatPath::last_state, CombatPath::PathRetryTimer, CombatPath::speedcontroller, AITimer, AITimer::aiTimer, AITimer::timer, STATE: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -21,6 +21,7 @@ bool ModelReferenceEffect::AttachHitEffectArt()
     }
     if (attachRoot) {
         hitEffectArtData.actorRace = actor ? actor->race : nullptr;
+        // NOTE: original, as the cited sibling: goes through a counted pointer of its own
         hitEffectArtData.attachedArt = NiPointer<NiNode>(artObject3D->AsNode());
 
         NiNode* targetNode = attachRoot->AsNode();

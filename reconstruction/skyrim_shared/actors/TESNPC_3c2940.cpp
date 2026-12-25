@@ -11,6 +11,7 @@
 void TESNPC::Function3c2940(TESObjectREFR* a_ref, NiAVObject* a_root)
 {
     if (!a_root) {
+        // NOTE: original asks for the model as a plain reference, past what an actor would answer
         a_root = a_ref->TESObjectREFR::Get3D2();
         if (!a_root) {
             return;

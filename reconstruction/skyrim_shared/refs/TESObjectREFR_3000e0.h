@@ -6,13 +6,14 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:11336
 // IsNearZero, epsilon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a free function there too
 // TESObjectLIGH, TESObjectLIGH::data, OBJ_LIGH, OBJ_LIGH::time, OBJ_LIGH::radius, LOADED_REF_DATA, LOADED_REF_DATA::unk00, LOADED_REF_DATA::currentWaterType, LOADED_REF_DATA::relevantWaterHeight, LOADED_REF_DATA::cachedRadius: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// TESObjectLIGH::unk30, g_static31df280, g_defaultRadius20a8588, kRadiusEpsilon: GUESS(low)
-// From the included headers, labelled there: BSReadWriteLock (bscore/BSReadWriteLock.h); FormType, TESForm, TESObjectREFR, TESBoundObject, OBJ_REFR, ExtraDataList (skyrim_shared/refs/TESObjectREFR_6b2000.h); BGSProjectile (skyrim_shared/refs/BGSProjectile_7ec1f0.h)
+// TESObjectLIGH::unk30, g_static31df280, g_defaultRadius20a8580, kRadiusEpsilon: GUESS(low)
+// From the included headers, labelled there: BSReadWriteLock (bscore/BSReadWriteLock.h); FormType, TESForm, TESObjectREFR, TESBoundObject, OBJ_REFR, ExtraDataList (skyrim_shared/refs/TESObjectREFR_6b2000.h); BGSProjectile (skyrim_shared/refs/BGSProjectile_7ec1f0.h); Setting (skyrim_shared/forms/Setting_692eb0.h)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "skyrim_shared/forms/Setting_692eb0.h"
 #include "skyrim_shared/refs/BGSProjectile_7ec1f0.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
@@ -41,7 +42,7 @@ struct LOADED_REF_DATA
 static_assert(offsetof(LOADED_REF_DATA, cachedRadius) == 0x24, "LOADED_REF_DATA::cachedRadius offset");
 
 extern TESBoundObject* g_static31df280;  // data at 0x31df280, the static form whose references show a radius
-extern std::int32_t    g_defaultRadius20a8588;  // data at 0x20a8588
+extern Setting         g_defaultRadius20a8580;  // data at 0x20a8580
 
 // True when the value lies within the tolerance around zero.
 inline bool IsNearZero(float value, float epsilon)
@@ -76,7 +77,7 @@ inline float TESObjectREFR::GetRadius()
         if (base == g_static31df280) {
             radius = extraList.GetRadius();
             if (IsNearZero(radius, kRadiusEpsilon)) {
-                radius = static_cast<float>(g_defaultRadius20a8588);
+                radius = static_cast<float>(g_defaultRadius20a8580.data.i);
             }
         }
         break;

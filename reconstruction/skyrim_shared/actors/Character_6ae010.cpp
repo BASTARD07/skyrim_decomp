@@ -25,7 +25,7 @@ bool Actor::ShouldEscortPlayerToRef(TESObjectREFR& arMarker)
                 float                   markerPosition;
                 if (path->FindClosestPointOnVirtualPath(current, currentOnPath, currentPosition) &&
                     path->FindClosestPointOnVirtualPath(marker, markerOnPath, markerPosition)) {
-                    result = markerPosition > currentPosition && markerOnPath.location.CloseEnoughXY(marker.location, g_escortPathLimit209fed8);
+                    result = markerPosition > currentPosition && markerOnPath.location.CloseEnoughXY(marker.location, g_escortPathLimit209fed0.data.f);
                 }
             }
         }

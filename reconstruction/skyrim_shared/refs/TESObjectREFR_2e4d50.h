@@ -47,7 +47,8 @@ namespace TESObjectREFRDef
     class ILinkedReferenceFunctor
     {
     public:
-        virtual ~ILinkedReferenceFunctor() {}             // 00
+        // Owns nothing.
+        virtual ~ILinkedReferenceFunctor() {}          // 00
         virtual bool Func1(TESObjectREFR* a_ref) = 0;  // 01
     };
 }

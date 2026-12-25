@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; sibling symbol map; the pinned image listing; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -6,8 +6,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_1_f4.cpp:766 (BSXAudio2Audio::ReleaseMonitor makes the same tests under the same lock; read after the draft)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142731ec0.cpp:21 resembles BSSpinLock::Lock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // a_monitor: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// BSSpinLock::Lock, a_pauseAttempts, kFastSpinThreshold, Sleep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_milliseconds, g_monitorLock3273af8, g_silentReceiver20cc310, currentThread, sleeper, uiCounter, attempts, acquired: GUESS(low)
+// BSSpinLock::Lock, a_pauseAttempts, attempts, kFastSpinThreshold, Sleep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_milliseconds, g_monitorLock3273af8, g_silentReceiver20cc310, acquired: GUESS(low)
+// currentThread, sleeper, uiCounter: SYMBOLS(fo4-pdb); as in the merged bscore/BSSpinLockGuard_199fa0.cpp
 // From the included headers, labelled there: BSTSmallArray (bscore/BSTArray_3c39c0.h); BSXAudio2Audio, IXAudio2Voice, XAudio2Monitor, BSAudioMonitor (bsaudio/BSAudio_cd7470.h); BSAutoLock (bscore/BSAutoLock_4cb340.h); BSSpinLock (bscore/BSSpinLock.h)
 #pragma once
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14068cf70.cpp:139
 // Adapted bodies: none; f4g_14068cf70.cpp:139 gives only the declarations of the pick
-// NiPick, NiPick::pickType, NiPick::sortType, NiPick::intersectType, NiPick::coordinateType, NiPick::frontOnly, NiPick::observeAppCullFlag, NiPick::returnNormal, NiPick::returnSmoothNormal, NiPick::returnTexture, NiPick::returnColor, NiPick::root, NiPick::pickResults, NiPick::origin, PickType, PickType::FIND_ALL, PickType::FIND_FIRST, SortType, SortType::SORT, SortType::NO_SORT: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPick, NiPick::pickType, NiPick::sortType, NiPick::intersectType, NiPick::coordinateType, NiPick::frontOnly, NiPick::observeAppCullFlag, NiPick::returnNormal, NiPick::returnSmoothNormal, NiPick::returnTexture, NiPick::returnColor, NiPick::root, NiPick::pickResults, NiPick::origin, PickType, PickType::FIND_FIRST, SortType, SortType::SORT: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPick::PickObjects, NiPick::Record, NiPick::Record::m_spObject, NiPick::Record::m_intersect, NiPick::Record::m_normal, NiPick::Record::m_fDistance, NiPick::Results, NiPick::Results::m_pBase, NiPick::Results::m_usMaxSize, NiPick::Results::m_usSize, NiPick::Results::m_usESize, NiPick::Results::m_usGrowBy, NiPick::Results::m_uiValidResults, kOrigin, kDir, bAppend, TESWorldSpace::GetMaxHeightAtPoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged unit skyrim_shared/world/TESWorldSpace_30de30.h
 // TESWorldSpace, NiUpdateData, NiUpdateData::time, NiUpdateData::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -29,14 +29,12 @@ public:
 
 enum class PickType : std::int32_t
 {
-    FIND_ALL = 0,
     FIND_FIRST = 1
 };
 
 enum class SortType : std::int32_t
 {
-    SORT = 0,
-    NO_SORT = 1
+    SORT = 0
 };
 
 // Finds the objects of a scene that a ray hits.

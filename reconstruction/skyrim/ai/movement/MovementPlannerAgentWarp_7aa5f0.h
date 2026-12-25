@@ -4,12 +4,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f30000_d_f4_mbstarray.cpp:148
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f30000_c_f4.cpp:55
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_5_f4.cpp:14 resembles InitializedSpinLock::InitializedSpinLock (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406cf600.cpp:166 resembles BSActorPathingMessageQueue::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406cf600.cpp:166 resembles BSActorPathingMessageQueue::operator new (operatornew) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // MovementPlannerAgentWarp, MovementPlannerAgentWarp::ResetStateToIdle, MovementPlannerAgentWarp::spBackwardPathQueue, MovementPlannerAgentWarp::spForwardPathQueue, MovementPlannerAgentWarp::eState, MovementPlannerAgentWarp::uiPathFailureCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSActorPathingMessageQueue, MessagesA, MessagesALock, BSActorPathingMessage, msgType, spRequest, PATHING_MESSAGE_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); which of the sibling's message members Skyrim has is a guess, the image shows only that one message takes 10 bytes
 // InitializedSpinLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementPlannerAgentWarp::STATE, kIdle, kWarping, a_size, unk28, unkA8: GUESS(low)
-// Adapted bodies: BSActorPathingMessageQueue::operator new (operatornew in the origin check) and InitializedSpinLock's constructor follow f4blk_140f30000_d_f4_mbstarray.cpp:148 and f4blk_140f30000_c_f4.cpp:55
+// Adapted bodies: BSActorPathingMessageQueue::operator new (operatornew) and InitializedSpinLock's constructor follow f4blk_140f30000_d_f4_mbstarray.cpp:148 and f4blk_140f30000_c_f4.cpp:55
 // From the included headers, labelled there: BSTSmallArray (bscore/BSTArray_3c39c0.h); BSTSmartPointer, BSIntrusiveRefCounted (bscore/BSTSmartPointer_73cb60.h); MovementPlannerAgent (skyrim/ai/movement/MovementPlannerAgent_1226cb0.h); IMovementSetWarp (skyrim/ai/movement/IMovementSetWarp_7aa830.h)
 // BSPathingRequest: EXE_RTTI
 #pragma once

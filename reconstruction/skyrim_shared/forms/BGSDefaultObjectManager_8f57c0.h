@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // BGSDefaultObjectManager, BSTSingletonImplicit: EXE_RTTI
 // BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::objects, BGSDefaultObjectManager::objectInit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSDefaultObjectManager::GetKeyword: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSDefaultObjectManager::GetKeyword: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); static there too
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_9_o2.cpp:301
 // BGSDefaultObjectManager::ObjectIfReady, BGSDefaultObjectManager::kDefaultObjectSlots, a_slot, a_number: GUESS(low)
 // TESForm: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there

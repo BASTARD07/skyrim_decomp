@@ -1,8 +1,10 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing; the sources of the included shared header).
+// Source exposure: mixed (community declarations; sibling sources; the image's run-time type information; the pinned image listing; the sources of the included shared header).
 // Code origin: declarations follow the community classes; the offsets the units use were checked against their pinned image listings
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The projectile and its base form, declared once for the units that use them; partial views: slots and members that no unit uses are named by number.
-// Adapted bodies: none
+// Adapted bodies: Projectile::GetExplosionTimer (f4blk_140a30000_0_f2.cpp:254)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a30000_0_f2.cpp:254
+// Projectile::GetExplosionTimer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProjectile, BGSProjectile::data, BGSProjectileData, BGSProjectileData::gravity, BGSProjectileData::speed, BGSProjectileData::light, BGSProjectileData::explosionProximity: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // Projectile, Projectile::GetPowerSpeedMult, Projectile::GetWeaponSpeedMult, Projectile::AddImpact, Projectile::impacts, Projectile::velocity, Projectile::linearVelocity, Projectile::light, Projectile::actorCause, Projectile::shooter, Projectile::power, Projectile::speedMult, Projectile::range, Projectile::livingTime, Projectile::weaponDamage, Projectile::transparency, Projectile::explosionTimer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // a_ref, a_targetLoc, a_velocity, a_collidable, a_arg6, a_arg7, ActorCause, BSLight, ImpactData, TESObjectLIGH, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -60,6 +62,9 @@ public:
 
     // The reference that fired the projectile.
     ObjectRefHandle GetShooter() const { return shooter; }
+
+    // The time left before the projectile goes off.
+    float GetExplosionTimer() const { return explosionTimer; }
 
     BSSimpleList<ImpactData*> impacts;         // 0A0
     std::uint64_t             unk0B0[8];       // 0B0
