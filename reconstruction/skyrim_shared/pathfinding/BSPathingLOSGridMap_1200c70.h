@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
-// grid, navMesh, cells, result, cellCount, count, i: GUESS(low)
+// grid, navMesh, cells, cell, result, cellCount, count, i: GUESS(low)
 #pragma once
 
 #include "BSPathingLOSGridMap_12002f0.h"

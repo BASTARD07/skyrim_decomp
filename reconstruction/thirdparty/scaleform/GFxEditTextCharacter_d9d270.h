@@ -34,7 +34,7 @@ public:
 extern GMemoryHeap* g_globalHeap3275ae0;  // rva: 0x3275ae0
 
 // Placement form that takes the storage from a heap; it can come back empty.
-inline void* operator new(std::size_t size, GMemoryHeap* heap) throw()
+inline void* operator new(std::size_t size, GMemoryHeap* heap)
 {
     return heap->Alloc(size, 0);
 }

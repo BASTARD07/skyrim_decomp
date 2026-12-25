@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The save manager and the classes it holds, for the units that work on it. Offsets are those of the CrashLogger layout where the listings use them.
-// Adapted bodies: BGSSaveLoadManager::Function6259e0 follows BGSSaveLoadManager_6259e0.cpp (MIT); the operator new bodies have the body of DualCastForm::operator new in skyrim_shared/forms/ConcreteFormFactory_BGSDualCastData_129__146a80.h (CC0-1.0); the FixedString260 constructor, destructor and c_str follow bshavok/bhkRigidBody_10572a0.h (MIT), the destructor without its null test; BSTScatterTable::iterator::operator-> follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT)
+// Adapted bodies: BGSSaveLoadManager::Function6259e0 follows BGSSaveLoadManager_6259e0.cpp (MIT); the operator new bodies have the body of DualCastForm::operator new in skyrim_shared/forms/ConcreteFormFactory_BGSDualCastData_129__146a80.h (CC0-1.0); the FixedString260 constructor, destructor and c_str follow bshavok/bhkRigidBody_10572a0.h (MIT); BSTScatterTable::entry_type::destroy has the body of BSTHashMap4b6800::DestructEntry in bscore/BSTHashMap4b6800.h (MIT); BSTScatterTable::iterator::operator-> follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_2_f4.cpp:35 resembles BGSSaveLoadFileEntry::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
 // BGSSaveLoadManager, playerIDNameMap, saveGameList, thread, unk0A0, unk0A8, unk0AC, unk0B0, unk0B4, unk0B8, unk0C0, unk0C8, unk0E0, unk118, unk120, unk130, unk250, unk258, unk260, unk2B2, unk2C0, unk2D8, unk2F0, unk370: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk0E0 is the first of two words there, and unk370 keeps the offset that is written beside it there
 // BSSaveDataEvent, BSSystemEvent, BGSSaveLoadManagerEvent, RaceSexMenuEvent, RaceSexMenuEvent::NameChangedEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
@@ -18,7 +18,7 @@
 // Request::Request: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTMessageQueue, BSTCommonMessageQueue, BSTCommonStaticMessageQueue, Push, TryPush, Pop, TryPop, PushInternal, PopInternal, a_obj, BSTCommonMessageQueue::lock, queueBuffer, numEntries, pushIdx, popIdx: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSource, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTScatterTable, BSTScatterTable::_capacity, _free, _good, _sentinel, _entries, entry_type, iterator, erase, value, next, Key, a_key, a_first: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); _entries is in the table's allocator there
+// BSTScatterTable, BSTScatterTable::_capacity, _free, _good, _sentinel, _entries, entry_type, destroy, iterator, erase, value, next, Key, a_key, a_first: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); _entries is in the table's allocator there
 // FixedString260, buffer, text, length, capacity, Format, Set, c_str, a_format, a_text, a_maxLength: GUESS(low); a string in its own buffer, as in bshavok/bhkRigidBody_10572a0.h and gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h
 // CharacterKey, SaveFileReader6149f0, AsOneValue, Function632c40, key, table, current, previous, at_end, remove, a_table, a_other, kRequestArg2, SIZE, a_name, a_arg2, a_flags, a_value, a_request, a_entry, a_list, a_size, GetExperience, GetCharacterLevel, a_current, a_required: GUESS(low)
 // Function623930, Function624650, Function624b40, Function6236e0, Function625850, Function6259e0, Function625a10, Function6273f0, lastFile, BSTScatterTable::unk00, BSTScatterTable::unk08, BSTScatterTable::unk20, unk74: GUESS(low)
@@ -58,8 +58,13 @@ struct FixedString260
     // Starts without a text.
     FixedString260() : text(nullptr), length(0), capacity(0) {}
 
-    // Forgets the text; the buffer goes with the object.
-    ~FixedString260() { text = nullptr; }
+    // Forgets the text; the buffer goes with the object. The image also has this body on its own, at 0x19aa10.
+    ~FixedString260()
+    {
+        if (text) {
+            text = nullptr;
+        }
+    }
 
     int  Format(const char* a_format, ...);                    // callee at 0x1c9390
     bool Set(const char* a_text, std::uint32_t a_maxLength);  // callee at 0x19ebc0
@@ -95,6 +100,13 @@ public:
     struct entry_type
     {
         Key         key;    // 00
+        // Ends the value and marks the entry as free.
+        void destroy()
+        {
+            next = nullptr;
+            value.~T();
+        }
+
         T           value;  // 08
         entry_type* next;   // 10; null while the entry is free
     };

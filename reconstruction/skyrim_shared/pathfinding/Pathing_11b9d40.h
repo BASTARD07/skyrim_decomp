@@ -34,11 +34,12 @@ struct SortIntersectingEdgesFunctor : public BSPathing::EdgeFoundVisitor
         unk08(kReservedItems), results(a_results), location(a_location), radiusSquared(a_radius * a_radius), maxHeightBelow(a_maxHeightBelow),
         maxHeightAbove(a_maxHeightAbove)
     {
-        results.clear();
+        results.clear(false);
         results.ReserveMore(kReservedResults);
     }
 
-    // Only the members have something to release. It also has a body of its own at 0x11c4c80.
+    // Only the members have something to release. The image also has this body on its own, at 0x11c4c80, which
+    // SortIntersectingEdgesFunctor_11c4c80.cpp solves.
     ~SortIntersectingEdgesFunctor() override {}                                                     // 00
     bool operator()(BSNavmesh* a_navMesh, std::uint16_t a_triangle, std::int32_t a_edge) override;  // 01
 

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included header).
-// Code origin: original reconstruction from the pinned image listing, except the bodies that the headers name under Adapted bodies; names as labelled in the headers
+// Code origin: drafted from the pinned image listing, except the bodies that the headers name under Adapted bodies; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6273f0 BGSSaveLoadManager::Function6273f0
@@ -15,7 +15,7 @@ namespace
 void BGSSaveLoadManager::Function6273f0()
 {
     for (std::uint32_t index = 0; index < unk2D8.size(); ++index) {
-        const char* name = unk2D8.data()[index]._data;
+        const char* name = unk2D8[index]._data;
         TESFile* loaded = g_dataHandler219ded8->FindModByFileName_14016D1B0(name);
         if (!loaded) {
             FixedString260 directory;
@@ -30,5 +30,5 @@ void BGSSaveLoadManager::Function6273f0()
             loaded->SetChecked(true);
         }
     }
-    unk2D8.Clear();
+    unk2D8.clear(true);
 }

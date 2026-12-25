@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; the included header names its own
-// entry: GUESS(low)
+// a_entry: GUESS(low)
 #pragma once
 
 #include "BGSSaveLoadManager.h"

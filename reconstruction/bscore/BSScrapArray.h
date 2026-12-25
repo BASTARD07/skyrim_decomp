@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; names and one body from the sibling fo4-private, through a solved unit; other sibling decompilations, only as names and places the origin check reports).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; names and one body from the sibling fo4-private, through a solved unit; other sibling decompilations, one body read for comparison, else only as names and places the origin check reports).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The counted pointer and the arrays with their constructors and growth step. bscore/BSTArray.h and bscore/BSTSmartPointer.h
 // leave those out and have many users, so a file includes either them or this one.
-// Adapted bodies: BSIntrusiveRefCounted::IncRef and DecRef, with the atomic_ref they use (SKSE/Impl/PCH.h there), the BSTSmartPointer constructors, get, operator-> and operator bool, and BSTArrayBase::size and empty, BSTArray::data, begin, end, operator[] and back and BSTSmallArray::front follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h, BSTSmartPointer.h and BSTArray.h (MIT); the BSTSmartPointer destructor has the body of the one in bscore/BSTSmartPointer.h; the BSScrapArray destructor follows the one in bscore/BSTArray.h, but also destroys the elements; BSTSmartPointer::operator= follows NiPointer::operator= in bscore/BSPointerHandleManagerInterface.h; Add follows bscore/BSTArray_3aa130.h, which adapted it from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), here with constructor arguments taken by reference; BSScrapArray's sized constructor follows skyrim_shared/actors/Character_3b9a20.h; ReserveMore follows gamebryo/nimain/BSFurnitureMarkerArray29bc20_29bc20.cpp, and Reserve makes the same call without the test
+// Adapted bodies: BSIntrusiveRefCounted::IncRef and DecRef, with the atomic_ref they use (SKSE/Impl/PCH.h there), the BSTSmartPointer constructors, get, operator-> and operator bool, and BSTArrayBase::size and empty, BSTArray::data, begin, end, operator[] and back and BSTSmallArray::front follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h, BSTSmartPointer.h and BSTArray.h (MIT); the BSTSmartPointer destructor has the body of the one in bscore/BSTSmartPointer.h; clear has the body of BSTArray::clear in bscore/BSTArray_78be20.h, which is solved there at 0x78be20, and the BSScrapArray destructor calls it; ForEach follows OwnedPointerArray_2f7390::ForEach in bscore/OwnedPointerArray_2f7390.h; BSTSmartPointer::operator= follows NiPointer::operator= in bscore/BSPointerHandleManagerInterface.h; Add follows bscore/BSTArray_3aa130.h, which adapted it from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), here with constructor arguments taken by reference; BSScrapArray's sized constructor follows skyrim_shared/actors/Character_3b9a20.h; ReserveMore follows gamebryo/nimain/BSFurnitureMarkerArray29bc20_29bc20.cpp, and Reserve makes the same call without the test
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add, by way of the solved unit bscore/BSTArray_3aa130.h; the file itself was not used)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -13,21 +13,23 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14256bf20.cpp:19 resembles BSTArray::begin (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_4_o2.cpp:1105 resembles BSTArray::end (found by the origin check; not opened for this file; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14009bfa0.cpp:539 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412b0000_6_o2.cpp:303 resembles BSTArray::back (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140790000_b_f5_mbsscraparray-bstarray-nipoint3copy-nipoint3.cpp:208 resembles BSTArray::Reserve (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_7_f4_mbsscraparray-bstarray.cpp:85 resembles BSTArray::Add (found by the origin check; not opened for this file; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142810000_0_o2.cpp:351 resembles BSTArray::Clear (found by the origin check; not opened for this file; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_9_o2.cpp:1205 resembles BSTArray::ForEach (found by the origin check; not opened for this file; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140220000_1_f4.cpp:91 (BSTArray::ForEach; read when the shape was looked for, the body here is that of the solved unit; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33 resembles BSScrapArray::BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_5_f4_mbsscraparray-bstarray.cpp:94 resembles BSScrapArray::~BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:213 resembles BSScrapArray::~BSScrapArray (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_d_f4.cpp:248 resembles BSScrapArray::data (found by the origin check; not opened for this file; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:68 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14019a8e0.cpp:44 resembles BSScrapArray::operator[] (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1424ce600.cpp:33 resembles BSScrapArray::Add (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_c_f4.cpp:125 resembles BSTSmallArray::operator[] (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140956f10.cpp:65 resembles BSTSmallArray::back (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSIntrusiveRefCounted, _refCount, IncRef, DecRef, BSTSmartPointer, _ptr, get, operator->, operator[], a_rhs, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, ScrapHeap, _allocator, _data, _capacity, _size, size, empty, data, begin, end, back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::capacity, BSTArray::clear: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); here only BSScrapArray has them, which is an alias of BSTArray there
+// BSTArray::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); here only BSScrapArray has it, which is an alias of BSTArray there
+// BSTArray::clear, BSScrapArray::clear: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); without a parameter there
 // BSTSmallArray, BSTSmallArrayHeapAllocator, heap, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSTSmallArray is an alias of BSTArray there, and front, which it has here, is a member of BSTArray there
 // CRC32Calculator, SizeOf32, SizeOf64: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bscore/BSTScatterTable.h
 // BSScrapArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an alias of its BSTArray there, a class of its own here
@@ -37,7 +39,7 @@
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // Add, AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); by way of bscore/BSTArray_3aa130.h. The solved unit bscore/BSTArrayAppendBase.h has 0xce0a20 under the guessed name AppendIndex, with a functor that is not const; Add hands a temporary one in
-// a_crc, a_data, BSTSmartPointer::operator=, Functionce0c10, Free, Clear, Reserve, ReserveMore, Resize, GetData, kNoRoom, storage, a_storage, _target, a_target, functor, a_functor, a_capacity, a_wanted, a_room, a_items, a_item: GUESS(low)
+// a_crc, a_data, BSTSmartPointer::operator=, Functionce0c10, Free, ForEach, Visitor, a_visitor, a_deallocate, Reserve, ReserveMore, Resize, GetData, kNoRoom, storage, a_storage, _target, a_target, functor, a_functor, a_capacity, a_wanted, a_room, a_items, a_item: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -215,7 +217,7 @@ public:
         virtual bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount, std::uint32_t a_shiftCount,
             std::uint32_t a_backCopyCount, std::uint32_t a_elemSize) = 0;  // 01
         virtual void Deallocate() = 0;                                     // 02
-        // Nothing to release.
+        // Nothing to release. The image also has this body on its own, at 0x10fca0.
         virtual ~IAllocatorFunctor() {}  // 03
     };
 
@@ -272,7 +274,7 @@ public:
     T* end() const { return data() + size(); }
 
     // One element; the index is not checked.
-    T& operator[](std::uint32_t a_pos) { return static_cast<T*>(_data)[a_pos]; }
+    T& operator[](std::uint32_t a_pos) { return data()[a_pos]; }
 
     // The last element; there has to be one.
     T& back() { return data()[size() - 1]; }
@@ -295,8 +297,23 @@ public:
         return index;
     }
 
-    // Destroys the elements in order, then gives the storage back.
-    void Clear()
+    // Calls a_visitor for the elements in order until it returns false.
+    template <class Visitor>
+    void ForEach(Visitor a_visitor)
+    {
+        if (_size) {
+            T*       item = begin();
+            T* const last = end();
+            for (; item != last; ++item) {
+                if (!a_visitor(*item)) {
+                    break;
+                }
+            }
+        }
+    }
+
+    // Destroys the elements in order and empties the array; the storage goes back only when asked for.
+    void clear(bool a_deallocate)
     {
         if (_data) {
             const std::uint32_t count = _size;
@@ -305,7 +322,9 @@ public:
                 item->~T();
                 ++item;
             }
-            Free();
+            if (a_deallocate) {
+                Free();
+            }
             _size = 0;
         }
     }
@@ -329,26 +348,14 @@ public:
         InitialReserve(functor, a_room, sizeof(T));
     }
 
-    // Destroys the elements in order, then gives the storage back.
-    ~BSScrapArray()
-    {
-        if (_data) {
-            const std::uint32_t count = _size;
-            T* item = data();
-            for (std::uint32_t i = 0; i < count; ++i) {
-                item->~T();
-                ++item;
-            }
-            Deallocate();
-            _size = 0;
-        }
-    }
+    // Destroys the elements, then gives the storage back.
+    ~BSScrapArray() { clear(true); }
 
     // The first element.
     T* data() const { return static_cast<T*>(_data); }
 
     // One element; the index is not checked.
-    T& operator[](std::uint32_t a_pos) { return static_cast<T*>(_data)[a_pos]; }
+    T& operator[](std::uint32_t a_pos) { return data()[a_pos]; }
 
     // How many elements fit.
     std::uint32_t capacity() const { return _capacity; }
@@ -363,10 +370,19 @@ public:
         return index;
     }
 
-    // Drops the elements, which need no destructor of their own, and keeps the storage.
-    void clear()
+    // Destroys the elements in order and empties the array; the storage goes back only when asked for.
+    void clear(bool a_deallocate)
     {
         if (_data) {
+            const std::uint32_t count = _size;
+            T* item = data();
+            for (std::uint32_t i = 0; i < count; ++i) {
+                item->~T();
+                ++item;
+            }
+            if (a_deallocate) {
+                Deallocate();
+            }
             _size = 0;
         }
     }

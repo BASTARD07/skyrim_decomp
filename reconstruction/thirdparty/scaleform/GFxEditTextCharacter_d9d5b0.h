@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except that Functiond9d270 is repeated from its own unit; names as labelled in the included header
+// Code origin: drafted from the pinned image listing, except that Functiond9d270 is repeated from its own unit; names as labelled in the included header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Functiond9d270, repeated from GFxEditTextCharacter_d9d270.cpp
 // heap, part, other: GUESS(low)

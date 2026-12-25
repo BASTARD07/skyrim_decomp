@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
-// Function4df3e0, a_first, a_second, a_items, kReservedItems, first, second, linked, items: GUESS(low); called without an object, whose member it is, if anyone's, is not known
+// Function4df3e0, a_first, a_second, a_items, kReservedItems, linked, items: GUESS(low); called without an object, whose member it is, if anyone's, is not known
 #pragma once
 
 #include "Pathing.h"

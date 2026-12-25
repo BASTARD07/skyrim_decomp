@@ -16,12 +16,12 @@ namespace
 // guess: tells whether two navmesh infos are the same or are linked through their adjacent navmeshes.
 bool Pathing::Function4dac70(const BSNavmeshInfo* a_first, const BSNavmeshInfo* a_second)
 {
+    bool linked = false;
     if (a_first == a_second) {
-        return true;
-    }
-    if (a_first->adjacentMeshCount != 0 && a_second->adjacentMeshCount != 0) {
+        linked = true;
+    } else if (a_first->adjacentMeshCount && a_second->adjacentMeshCount) {
         BSScrapArray<const BSNavmeshInfo*> items(kReservedItems);
-        return Function4df3e0(a_first, a_second, items);
+        linked = Function4df3e0(a_first, a_second, items);
     }
-    return false;
+    return linked;
 }

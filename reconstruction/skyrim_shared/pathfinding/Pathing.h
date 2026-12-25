@@ -12,8 +12,6 @@
 // hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function4dae30, Function4daf00, Function4db240, Function4db5d0, Function4d71a0, Function4d7300, Function4d7410, Function4d74c0, Function4d75a0, Function4d7630, Function4d7d70, Function4d7ec0, Function4d98d0, Function4d9a50, Function4da580, Function4dab30, Function4dac70: GUESS(low); that these methods belong to Pathing is a guess too, as for the next group
 // Function11b94c0, Function11b9630, Function11b9af0, Function11b9c10, Function11b9d40, Function11bae60, Function11bb0d0, Function11bb220, Function11bb5b0, Function11bc210, Function11bc7f0, Function11bc8b0, Function11bcfb0, Function11bd0e0, Function11be3c0, Function11be520, Function11be7d0, Function11becf0, Function11bee50, Function11bef90, Function11bf0c0: GUESS(low)
-// BuildPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a method of BSPathing there
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_f4.cpp:216 (the name BSPathing::BuildPath)
 // EdgeFoundVisitor::operator(), BSNavmeshEdgeLocation, BSFastNavmeshEdgeLocation, Sphere, AngleSinCosArc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TELEPORT_DOOR_PATH_RESTRICTION, DOOR_LOCK_DISPOSITION: GUESS(low); the names are the sibling's, from the file of BuildTeleportDoorPath below (CC0-1.0); that they belong to BSPathing is a guess
 // Each function below has the parameters of the sibling function named beside it, as far as the listing agrees; that it is the same function is a guess, and only the declaration was taken
@@ -74,7 +72,7 @@ public:
     // guess: what a walk over navmesh triangles calls for each edge it finds.
     struct EdgeFoundVisitor
     {
-        // Nothing to release.
+        // Nothing to release. The image also has this body on its own, at 0x11be700.
         virtual ~EdgeFoundVisitor() {}                                                                      // 00
         virtual bool operator()(BSNavmesh* a_navMesh, std::uint16_t a_triangle, std::int32_t a_edge) = 0;  // 01
     };
@@ -118,7 +116,6 @@ public:
     bool Function4dab30(const BSPathingLocation& a_first, const BSPathingLocation& a_second);
     bool Function4dac70(const BSNavmeshInfo* a_first, const BSNavmeshInfo* a_second);
 
-    bool BuildPath(const BSTSmartPointer<BSPathingRequest>& a_request, const BSTSmartPointer<BSPathingSolution>& a_solution);  // 0x11b90f0
     std::uint32_t Function11b94c0(BSPathingLocation& a_location, std::uint32_t a_arg2, void* a_arg3);
     bool Function11b9630(BSPathingLocation& a_location, std::uint32_t a_arg2, BSScrapArray<BSTSmartPointer<BSNavmesh>>& a_navMeshes, float a_radius, void* a_arg3);
     bool Function11b9af0(const NiPoint3& a_location, float a_radius, BSNavmeshEdgeLocation& a_resultOut);

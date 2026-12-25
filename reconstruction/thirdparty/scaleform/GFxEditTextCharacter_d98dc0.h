@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations and CrashLogger PDB names through the included header; names and shape from solved units).
-// Code origin: original reconstruction from the pinned image listing, except that RemoveCurrent and RemoveAt follow the solved unit GFxEditTextCharacter_d98e30; the span names follow GFxEditTextCharacter_d99230
+// Code origin: drafted from the pinned image listing, except that RemoveCurrent and RemoveAt follow the solved unit GFxEditTextCharacter_d98e30; the span names follow GFxEditTextCharacter_d99230
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: SpanArray::RemoveAt, from RunArray::RemoveAt in GFxEditTextCharacter_d98e30.h
 // Owner, guessed: the function uses only a cursor over a growable array, so the file's class name is not evidence of the owner.

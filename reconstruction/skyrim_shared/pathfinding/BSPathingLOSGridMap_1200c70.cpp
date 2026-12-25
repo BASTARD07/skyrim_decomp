@@ -21,7 +21,8 @@ bool BSPathingLOSGridMap::Function1200c70(const BSPathingLocation& a_location, b
                 const std::uint32_t cellCount = grid->cells.size();
                 const std::uint32_t count = cells.size();
                 for (std::uint32_t i = 0; i < count; ++i) {
-                    if (cells[i] < cellCount && grid->cells[cells[i]]->Function1202030(a_location, a_arg2)) {
+                    const std::uint32_t cell = cells[i];
+                    if (cell < cellCount && grid->cells[cell]->Function1202030(a_location, a_arg2)) {
                         result = true;
                     }
                 }

@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names, here and through the included headers).
-// Code origin: original reconstruction from the pinned image listing, except the bodies named under Adapted bodies, which follow solved units of this project; names as labelled below and in the included headers
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies, which follow solved units of this project; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: LOSGridTable::Iterator, begin and end follow skyrim/ai/combat/CombatBehaviorTreeManager_874660.h; LOSGridTable::Find has the walk of the one in bsscript/BSTScatterTableBase_9bad10.h
+// Adapted bodies: LOSGridTable::Iterator with GetValue, begin and end follow the iterator of the same kind of table in skyrim/ai/combat/CombatBehaviorTreeManager_874660.h, and Get does for key and value what GetValue does for the value; LOSGridTable::Find has the walk of the one in bsscript/BSTScatterTableBase_9bad10.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_a_f4.cpp:79 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSPathingLOSGridMap, BSPathingLOSGrid: EXE_RTTI; the slots are those of the class tables
 // BSPathingLOSGridCell: EXE_RTTI; laid out as in the solved unit BSPathingLOSGridCell_1201e10.h
@@ -10,7 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:474 (those names, by way of that unit; the file itself was not used)
 // BSPathingLOSGrid::Func2_1410ED660: CRASHLOGGER_PDB(59818@2026.10.24)
 // CRC32Calculator::SizeOf32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSScrapArray.h
-// LOSGridTable, LOSGridTable::GridEntry: STANDIN GUESS(low); a hash table written out for this one use
+// LOSGridTable, LOSGridTable::GridEntry: STANDIN GUESS(low); one use of the engine's chained hash table, written out with its key and value
 // LOSGridTable::Iterator, LOSGridTable::GridEntry::key, LOSGridTable::GridEntry::value, LOSGridTable::GridEntry::next, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries, cur, endPtr, begin, end, Get, GetValue, Find, LOSGridTable::size, a_key, a_value, a_cur, a_end: GUESS(low)
 // BSPathingLOSGrid::Read, Function12014f0, Function12002f0, Function1200410, Function1200530, Function1200650, Function1200c70, Function1200e20, Function1200fc0, Function12010e0, Function1202030, Slot01, Slot02: GUESS(low)
 // grids, cells, BSPathingLOSGridMap::location, BSPathingLOSGridMap::radius, lock, refCount, navMeshInfo, unk08, unk38, unk3C, unk74, unk84, a_location, a_radius, a_stream, a_navMeshes, a_losMap, a_arg2: GUESS(low)
