@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; this project's unit for 0xd55680; the pinned image listing).
+// Source exposure: mixed (community headers; a sibling decompilation, for two resemblances only; this project's unit for 0xd55680; the pinned image listing).
 // Code origin: adapted (the entries, the node and the set) from the community headers cited below, in the form that this project's unit for 0xd55680 has; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420797a0.cpp:330 resembles NodeRef::GetHash (not opened while drafting; nothing was adapted from it; CC0-1.0)
