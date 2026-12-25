@@ -6,7 +6,7 @@
 // EffectSetting, EffectSettingData, associatedForm, EffectSettingData::light, EffectSetting::data, MagicItem, ActiveEffect, Finish, caster, spell, ActiveEffect::target, ActiveEffect::castingSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetLight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MagicItem::GetAVEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name the merged skyrim/magic/MagicCaster_5cd990.h gives this callee; the merged unit unmapped/support/MagicItem_150aa0 names it after the CrashLogger tables
-// ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit skyrim/magic/ActiveEffect_5bb090.h
+// ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); also declared in the merged unit skyrim/magic/ActiveEffect_5bb090.h
 // Unk00 to Unk12, Unk14, unk00, unk08, unk10, unk38, unk48, unk58, unk8C: GUESS(low)
 #pragma once
 
@@ -77,7 +77,7 @@ public:
     virtual void Unk14();  // 14
     virtual void Finish();  // 15
 
-    const EffectSetting* GetBaseObject() const noexcept;  // callee at 0x5bb090
+    const EffectSetting* GetBaseObject() const;  // callee at 0x5bb090
 
     std::uint8_t               unk08[0x2C];    // 08
     ActorHandle                caster;         // 34

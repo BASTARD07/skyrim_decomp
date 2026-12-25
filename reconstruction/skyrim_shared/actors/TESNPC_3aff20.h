@@ -5,7 +5,7 @@
 // TESObjectARMO, TESAmmo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
 // TESObjectARMO::armorRating is read as 16 bits, where CommonLibSSE-NG declares 32; so in the merged unit skyrim/ai/combat/CombatInventoryItemShield_82df60.h
 // TESNPC, its bases and TESObjectWEAP: from the included header, labelled there
-// kArmorKind, kLightKind, kWeaponKind, kAmmoKind, kLightRating, kWholeRating, kArmorRatingUnit, rating, armor, weapon, owner, unk30: GUESS(low)
+// kLightRating, kWholeRating, kArmorRatingUnit, rating, armor, weapon, owner, unk30: GUESS(low)
 #pragma once
 
 #include <cstddef>

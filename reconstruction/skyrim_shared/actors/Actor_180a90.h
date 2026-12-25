@@ -10,8 +10,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140dc0000_4_f4.cpp:1147
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_b_f4.cpp:300 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The base lists are those of the image's run-time type information; a view that leaves out bases or members says so.
-// MagicTarget, postUpdateDispelList, MagicTarget::flags, DispelEffect, a_spell, a_caster, a_effect, IMovementInterface, IMovementState, ActorState, actorState1, actorState2, GetFlyState, FLY_STATE, ATTACK_STATE_ENUM, kBowDraw, kBowAttached, kBowDrawn, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, IPostAnimationChannelUpdateFunctor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// MagicTarget, postUpdateDispelList, MagicTarget::flags, a_spell, a_caster, a_effect, IMovementInterface, IMovementState, ActorState, actorState1, actorState2, GetFlyState, FLY_STATE, ATTACK_STATE_ENUM, kBowDraw, kBowAttached, kBowDrawn, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, IPostAnimationChannelUpdateFunctor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ActorState1, movingBack, movingForward, movingRight, movingLeft, ActorState1::unk04, walking, running, sprinting, sneaking, swimming, ActorState1::unk11, sitSleepState, flyState, lifeState, knockState, meleeAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicTarget::Dispel: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit unmapped/support/MagicTarget_5d0ed0; CommonLibSSE-NG calls it DispelEffect
 // MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h
 // ActorHandle, ActorPackage, ActorPackage::package, ActorPackage::target, AIProcess, currentPackage, processLevel, PROCESS_TYPE, GetEquippedLeftHand, GetEquippedRightHand, GetHeadtrackTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Character::GetCombatStyle: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -73,7 +74,7 @@ class MagicTarget
 public:
     virtual ~MagicTarget();  // 00
 
-    bool   DispelEffect(MagicItem* a_spell, ActorHandle& a_caster, ActiveEffect* a_effect = nullptr);  // callee at 0x5d0ed0
+    bool   Dispel(MagicItem* a_spell, ActorHandle& a_caster, ActiveEffect* a_effect = nullptr);  // callee at 0x5d0ed0
     Actor* GetOwnerActor();                                                                           // callee at 0x5d26e0
 
     void*         postUpdateDispelList;  // 08

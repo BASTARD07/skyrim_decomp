@@ -15,7 +15,7 @@
 // BShkbAnimationGraph::SetGraphVariableBool: CRASHLOGGER_PDB(59818@2026.10.24); it names 0xbd3040 so, and the merged gamebryo/nianimation/BShkbAnimationGraph_bd6c20.cpp has the same body at another address
 // a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BShkbAnimationGraph: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
-// g_entryPointGraphVariableArgCount, kFunctionSetGraphVariable, empty, unk10: GUESS(low)
+// g_emptyText1b58020, g_entryPointGraphVariableArgCount, kFunctionSetGraphVariable, empty, unk10: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -25,6 +25,8 @@
 
 class TESObjectREFR;
 
+extern const char g_emptyText1b58020[];  // external: 0x1b58020
+
 // The case-insensitive string handle, with the constructor of the merged unmapped/support/FreeFunction_549640.h.
 class BSFixedStringCI : public BSFixedString
 {
@@ -32,7 +34,7 @@ public:
     // The shared empty string.
     static const BSFixedString& QEmptyString()
     {
-        static const BSFixedString empty("");
+        static const BSFixedString empty(g_emptyText1b58020);
         return empty;
     }
 
@@ -73,7 +75,7 @@ class BGSEntryPointFunctionDataBooleanGraphVariable : public BGSEntryPointFuncti
 {
 public:
     // The name, or an empty text when there is none.
-    const char* GetText() const { return variable ? variable : ""; }
+    const char* GetText() const { return variable ? variable : g_emptyText1b58020; }
 
     const char*   variable;  // 08
     std::uint64_t unk10;     // 10

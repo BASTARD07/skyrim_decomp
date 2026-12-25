@@ -2,12 +2,14 @@
 // Code origin: declarations; one declaration for the units that share this class.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_2_f4_mbsfixedstring-bsintrusiverefcounted.cpp:248
-// The base lists are those of the image's run-time type information; the empty singleton base of PlayerControls is left out.
+// The base lists are those of the image's run-time type information.
 // PlayerControls, PlayerControls::data, attackBlockHandler, notifyingHandlers, PlayerInputHandler, inputEventHandlingEnabled, HeldStateHandler, a_flag, AttackBlockHandler, InputEvent, MenuOpenCloseEvent, MenuModeChangeEvent, TESFurnitureEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // SetHeldStateActive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG and the merged unit skyrim/controls/AttackBlockHandler_7b4e20.h list it at slot 06; the class tables of the image hold that function at slot 08, where the call goes
 // PlayerControlsData, moveInputVec, lookInputVec, prevMoveVec, prevLookVec, autoMove, running, unk26, fovSlideMode, povScriptMode, povBeastMode, unk2A, unk2B, remapMode, unk2D, unk2E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DoAction, ActionInput, ACTIONPRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); guess: that the callee is this function
 // DEFAULT_OBJECT, kActionLeftRelease, kActionRightInterrupt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; with the parameters of the type information
+// T, Buffer: GUESS(low)
 // g_playerControls31a5698: GUESS(low); the name of several merged units
 // Function7aea30, Function7af580, Function7afb40, kPriority2, a_action, a_priority, a_handler, Unk01 to Unk07, unk20, unk54, unk1C0: GUESS(low)
 #pragma once
@@ -87,11 +89,20 @@ struct PlayerControlsData
 };
 static_assert(sizeof(PlayerControlsData) == 0x30, "PlayerControlsData size");
 
+// Where a class with a single object keeps that object; no members.
+struct BSTSingletonSDMOpStaticBuffer;
+
+template <class T, class Buffer>
+struct BSTSingletonSDM
+{
+};
+
 // Hands the player's input to its handlers.
 class PlayerControls :
     public BSTEventSink<InputEvent*>,          // 000
     public BSTEventSink<MenuOpenCloseEvent>,   // 008
     public BSTEventSink<MenuModeChangeEvent>,  // 010
+    public BSTSingletonSDM<PlayerControls, BSTSingletonSDMOpStaticBuffer>,  // 020
     public BSTEventSink<TESFurnitureEvent>     // 018
 {
 public:

@@ -4,40 +4,46 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_004e0000_od.cpp:3068
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAnimGroupSequence: EXE_RTTI
-// NiControllerSequence: STANDIN EXE_RTTI; partial view, bases are left out
-// NiControllerSequence::name, arraySize, arrayGrowBy, interpArray, idTagArray, seqWeight, textKeys, cycleType, frequency, beginKeyTime, endKeyTime, lastTime, weightedLastTime, lastScaledTime, owner, state, offset, startTime, endTime, destFrame, partnerSequence, accumRootName, accumRoot, deprecatedStringPalette, curAnimNIdx, animNotes, numNotes, removableObjects, InterpArrayItem, IDTag, a_cloning, unkA2, unkA4, unkB3, unkB4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in the merged gamebryo/nimain/NiObject_f55200.h
+// NiControllerSequence: EXE_RTTI
+// NiControllerSequence::name, arraySize, arrayGrowBy, interpArray, idTagArray, seqWeight, textKeys, cycleType, frequency, beginKeyTime, endKeyTime, lastTime, weightedLastTime, lastScaledTime, owner, state, offset, startTime, endTime, destFrame, partnerSequence, accumRootName, accumRoot, deprecatedStringPalette, curAnimNIdx, animNotes, numNotes, removableObjects, InterpArrayItem, IDTag, Deactivate, a_easeOutTime, a_transition, a_cloning, unkA2, unkA4, unkB3, unkB4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in the merged gamebryo/nimain/NiObject_f55200.h
 // BSFixedString, NiControllerManager, NiStringPalette, BSAnimNote: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTextKeyExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
+// NiExtraData, NiTextKeyExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the members are left out
 // BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiCloningProcess and its tables, NiAVObject: from the included gamebryo/nimain/NiAVObject_edc850.h, labelled there
+// NiObject, NiAVObject, NiCloningProcess and NiPointer: from the included shared headers, labelled there
 // Functionf59170, a_group, a_source, cloning, a_dest, a_name, a_slots, a_growBy, animGroup, unk34, unk5C, unk7C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../nimain/NiAVObject_edc850.h"
-#include "../nimain/NiPointer.h"
+#include "../nimain/NiAVObject_193770.h"
+#include "../nimain/NiCloningProcess_21ff50.h"
 #include "../../bscore/BSFixedString.h"
+#include "../../skyrim_shared/refs/BSPointerHandle_2e7400.h"
 
 class NiControllerManager;
 class NiStringPalette;
 class BSAnimNote;
 
-// Partial view: the classes between this one and its counted base are left out.
-class NiTextKeyExtraData : public NiRefObject
+// Partial view: the members are left out.
+class NiExtraData : public NiObject
 {
 };
 
-// The class NiObject between this one and its counted base is left out: the included header has a view of it without the base.
-class NiControllerSequence : public NiRefObject
+// Partial view: the members are left out.
+class NiTextKeyExtraData : public NiExtraData
+{
+};
+
+class NiControllerSequence : public NiObject
 {
 public:
     struct InterpArrayItem;
     struct IDTag;
 
     NiControllerSequence(const BSFixedString& a_name, std::uint32_t a_slots, std::uint32_t a_growBy);  // callee at 0xf55200
-    ~NiControllerSequence() override;
+    ~NiControllerSequence() override;  // 00
+    virtual bool Deactivate(float a_easeOutTime, bool a_transition);  // 25
 
     void Functionf59170(NiControllerSequence* a_dest, NiCloningProcess& a_cloning);  // callee at 0xf59170, declared only; guess: copies the members
 
@@ -86,7 +92,8 @@ class BSAnimGroupSequence : public NiControllerSequence
 {
 public:
     BSAnimGroupSequence(NiRefObject* a_group, NiControllerSequence* a_source);  // compared: 0x21ff50
-    ~BSAnimGroupSequence() override;
+    ~BSAnimGroupSequence() override;  // 00
+    bool Deactivate(float a_easeOutTime, bool a_transition) override;  // 25
 
     NiPointer<NiRefObject> animGroup;  // B8
 };

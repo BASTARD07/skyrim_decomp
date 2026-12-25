@@ -55,7 +55,7 @@ class BSStaticStringT;
 
 namespace MagicSystem
 {
-    enum class CastingSource : std::uint32_t
+    enum class CastingSource : std::int32_t
     {
         kLeftHand = 0,
         kRightHand = 1,

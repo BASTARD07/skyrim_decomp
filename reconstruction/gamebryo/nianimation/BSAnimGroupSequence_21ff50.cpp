@@ -12,7 +12,7 @@ BSAnimGroupSequence::BSAnimGroupSequence(NiRefObject* a_group, NiControllerSeque
     NiControllerSequence(a_source->name, 0, 1)
 {
     animGroup = a_group;
-    textKeys = a_source->textKeys;
+    textKeys = a_source->textKeys.get();
     accumRoot = a_source->accumRoot;
     accumRootName.Copy(a_source->accumRootName);
 

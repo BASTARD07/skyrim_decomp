@@ -18,7 +18,7 @@ void QueuedReference::DoRequestHandles()
         }
         QueueModels();
         if (uiModelHandleIndex != kNoModel) {
-            const QueuedHandle& model = HandleA[uiModelHandleIndex];
+            const ModelHandle& model = queue[uiModelHandleIndex].handle;
             if (model.entry && model.entry->IsReady()) {
                 const NiAVObject* object = model.entry->data;
                 PopulateProjectToLoadArray(*ref.get(), object);

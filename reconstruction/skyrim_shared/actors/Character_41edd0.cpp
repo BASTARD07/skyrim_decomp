@@ -8,7 +8,6 @@
 
 namespace
 {
-
     // guess: two kinds of weapon that a fighter hardly or never takes
     constexpr std::uint32_t kThirdKind = 3;
     constexpr std::uint32_t kFourthKind = 4;

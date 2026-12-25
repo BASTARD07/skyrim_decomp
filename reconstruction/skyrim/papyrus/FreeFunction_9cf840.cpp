@@ -17,7 +17,7 @@ void WritePapyrusLog2(BGSBaseAlias* a_alias, const char* a_message, BSScript::IV
     AutoMemContext memContext(kScriptMemoryContext);
     BSScript::IObjectHandlePolicy* policy = a_vm->GetObjectHandlePolicy1();
     BSFixedString name;
-    static BSFixedString noneName(g_noneText17e3be0);
+    static BSFixedString noneName(g_string17e3be0);
     if (a_alias) {
         const VMHandle handle = policy->GetHandleForObject(kAliasTypeID, a_alias);
         policy->ConvertHandleToString(handle, name);

@@ -24,6 +24,7 @@ ObjectRefHandle Actor::GetHeadingTarget()
                 const float limit = GetMaxHeadTrackDistance();
                 const float distance = targetRef->GetDistanceBetweenSquared(this, false, false);
                 if (distance > limit * limit) {
+                    // Too far away: the answer is the invalid handle, not the zero the process gave.
                     result = ObjectRefHandle{ g_invalidHandle219e55c };
                 } else {
                     result = GetPackageTarget();

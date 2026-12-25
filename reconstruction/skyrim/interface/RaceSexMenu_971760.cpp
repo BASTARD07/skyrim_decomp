@@ -7,7 +7,7 @@
 // current: GUESS(low)
 #include "RaceSexMenu_971760.h"
 
-// At rest until the menu starts the first move. This unit starts the moves, so the one definition is here; the header declares it for the others.
+// At rest until the menu starts the first move. guess: the one definition belongs here, because this unit starts the moves; the header declares it for the others.
 CameraMove g_cameraMove20bb890 = { 0, {}, {}, 0.0f, 0.0f, true };
 
 // Sends the menu's camera to one of its two places, from the other one or from where a running move has brought it.

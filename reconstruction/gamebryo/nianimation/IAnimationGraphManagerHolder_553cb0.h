@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_9_f4.cpp:13 resembles BSAnimationGraphManager::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// BSAnimationGraphManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSAnimationGraphManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the members are left out
 // arNodeToAnimate, BSAnimationGraphManager::SetTargets, arTargets, kTargets, spManager, bResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // context: GUESS(low); the array parts as in the merged IAnimationGraphManagerHolder_553620.h
 // BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
@@ -30,4 +30,3 @@ public:
 
     bool SetTargets(const BSScrapArray<NiAVObject*>& arTargets);  // callee at 0xbc0560
 };
-static_assert(sizeof(BSAnimationGraphManager) == 0x10, "the size of the bases declared here");

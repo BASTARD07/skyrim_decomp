@@ -9,7 +9,7 @@
 // BGSDefaultObjectManager::GetLeftHandEquip, BGSDefaultObjectManager::GetRightHandEquip: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged unit skyrim_shared/world/BGSDefaultObjectManager.h labels them
 // a_actor, a_slot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BoundItemEffect::Function5c3d60, BoundItemEffect::Function5c3eb0, ActorEquipManager::Function6dc610, BGSDefaultObjectManager::Function38fa50: GUESS(low); neutral names for callees; the merged skyrim/magic/ValueModifierEffect_5c3eb0.h has Function5c3eb0 in another class and notes that its members are those of this one
-// g_actorEquipManager31a42f8, a_weapon, a_spells, weapon, process, slot, handle: GUESS(low)
+// g_equipMgr31a42f8, a_weapon, a_spells, weapon, process, slot, handle: GUESS(low)
 // BSPointerHandle: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
 #pragma once
 
@@ -41,7 +41,7 @@ public:
     void Function6dc610(Actor* a_actor, TESObjectWEAP* a_weapon, BSTArray<SpellItem*>& a_spells, BGSEquipSlot* a_slot);  // callee at 0x6dc610
 };
 
-extern ActorEquipManager* g_actorEquipManager31a42f8;  // data at 0x31a42f8
+extern ActorEquipManager* g_equipMgr31a42f8;  // data at 0x31a42f8
 
 class BoundItemEffect : public ActiveEffect, public BSTEventSink<ActorInventoryEvent>
 {

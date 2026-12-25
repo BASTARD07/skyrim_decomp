@@ -13,15 +13,15 @@ void ExtraFollower::RemoveNonFollowers(Actor* a_leader)
 {
     AutoMemContext context(kFollowerContext);
 
-    auto it = actorFollowers.Begin();
-    auto last = actorFollowers.End();
+    auto it = actorFollowers.begin();
+    auto last = actorFollowers.end();
     while (it != last) {
         ActorPointer18ff80 follower(it->actor);
         if (follower && follower->IsFollowing(a_leader)) {
             ++it;
         } else {
             it = actorFollowers.Erase(it);
-            last = actorFollowers.End();
+            last = actorFollowers.end();
         }
     }
 }

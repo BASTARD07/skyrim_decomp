@@ -7,7 +7,7 @@
 // TESObjectREFR, FormType::Light, FormType::Static, FormType::Projectile, TESBoundObject, BGSProjectile, BGSProjectileData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // data, radius, flags, types, gravity, speed, range, light: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetRadius, IsNearZero, value, epsilon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// g_radiusMarker31df280, g_defaultRadius20a8588, kRadiusEpsilon, unk30: GUESS(low)
+// g_static31df280, g_defaultRadius20a8588, kRadiusEpsilon, unk30: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -36,7 +36,7 @@ public:
 };
 static_assert(offsetof(BGSProjectile, data) == 0x80, "BGSProjectile::data offset");
 
-extern TESBoundObject* g_radiusMarker31df280;   // data at 0x31df280
+extern TESBoundObject* g_static31df280;   // data at 0x31df280
 extern std::int32_t    g_defaultRadius20a8588;  // data at 0x20a8588
 
 // Whether a value lies within a small distance of zero.

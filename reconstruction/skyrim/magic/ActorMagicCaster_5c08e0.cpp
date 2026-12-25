@@ -16,7 +16,7 @@ void ActorMagicCaster::Function5c08e0()
         castingArtData.AttachNodes();
         AttachLight();
         if (castingArtData.physicsWorld) {
-            RunCollisionCommandE(castingArtData.attachedArt, true, true, false);
+            RunCollisionCommandE(castingArtData.attachedArt.get(), true, true, false);
         }
         Function5c0cd0();
         flags.Set(kCastingArtAttached);

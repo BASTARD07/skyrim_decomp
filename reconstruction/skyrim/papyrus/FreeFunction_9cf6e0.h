@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: WritePapyrusLog, whose naming step follows the cited f4_decomp file (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141350000_c_f4.cpp:144 (FormObjectNameCallback::operator(), the same naming step)
-// WritePapyrusLog, Papyrus::WriteLogLineFormatted: CRASHLOGGER_PDB(59818@2026.10.24)
+// WritePapyrusLog, Papyrus::WriteLogLineFormatted: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit bsscript/SkyrimVM_9d55a0.h has neutral types for the last three parameters, which go to slot 02 of the machine
 // BSScript, IObjectHandlePolicy, IVirtualMachine, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, HasParent, GetParentHandle, GetHandleScriptsMovedFrom, GetObjectForHandle, PersistHandle, ReleaseHandle, ConvertHandleToString, SetLinkedCallback, TraceStack, FormatAndPostMessage, Update, UpdateTasklets, SetOverstressed, IsCompletelyFrozen, RegisterObjectType, GetScriptObjectType1, GetScriptObjectType2, GetScriptObjectTypeNoLoad1, GetScriptObjectTypeNoLoad2, GetTypeIDForScriptObject, GetScriptObjectsWithATypeID, GetParentNativeType, TypeIsValid, ReloadType, TasksToJobs, CalculateFullReloadList, CreateObject1, CreateObject2, CreateArray1, CreateArray2, BindNativeMethod, SetCallableFromTasklets1, SetCallableFromTasklets2, ForEachBoundObject, FindBoundObject, MoveBoundObjects, ResetAllBoundObjects, CastObject, SetPropertyValue, GetPropertyValue, GetVariableValue1, GetVariableValue2, SendEvent, SendEventAll, DispatchStaticCall, DispatchMethodCall1, DispatchMethodCall2, DispatchUnboundMethodCall, IsWaitingOnLatent, ReturnFromLatent, GetErrorLogger, GetObjectHandlePolicy1, a_typeID, a_handle, a_srcData, a_strOut, VMHandle, VMTypeID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_form, a_message, a_vm, a_stackId, a_severity, a_source, g_noneText17e3be0, kScriptMemoryContext: GUESS(low)
+// a_form, a_message, a_vm, a_stackId, a_severity, a_source, g_string17e3be0, kScriptMemoryContext: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -98,6 +98,6 @@ namespace Papyrus
 // The allocation context of the script code; guess: named after its use here.
 constexpr std::uint32_t kScriptMemoryContext = 0x14;
 
-extern const char g_noneText17e3be0[];  // rva: 0x17e3be0; the name given to an object that is not there
+extern const char g_string17e3be0[];  // rva: 0x17e3be0; the name given to an object that is not there
 
 void WritePapyrusLog(TESForm* a_form, const char* a_message, BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, std::uint32_t a_severity);  // compared: 0x9cf6e0

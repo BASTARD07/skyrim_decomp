@@ -1,13 +1,14 @@
 // Source exposure: mixed (community headers; sibling sources; sibling symbol map; CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: declarations follow CommonLibSSE-NG; one declaration of the array classes for the units that share them. The merged bscore/BSTArray_ce0a20.h has the same classes without the inline release of a scratch array.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the capacity constructor, the destructor and operator[], from f4g_1400fc840.cpp:33 and f4g_140ea4240.cpp:119; PushBack, from f4blk_140810000_d_f4.cpp:260; Find, from f4blk_1405d0000_6_f4.cpp:102; ReserveMore, from f4blk_1407f0000_b_o2.cpp:412 (all CC0-1.0); Add, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) by way of the merged bscore/BSTArray_3aa130.h, with the same steps in the sibling file f4blk_140810000_d_f4.cpp:50
+// Adapted bodies: the capacity constructor, the destructor and operator[], from f4g_1400fc840.cpp:33 and f4g_140ea4240.cpp:119; PushBack, from f4blk_140810000_d_f4.cpp:260; Find, from f4blk_1405d0000_6_f4.cpp:102; ReserveMore, from f4blk_1407f0000_b_o2.cpp:412; iterator, begin, end, Clear, Remove and Erase, from f4blk_1400c0000_c_f4.cpp:616 (all CC0-1.0); Add, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) by way of the merged bscore/BSTArray_3aa130.h, with the same steps in the sibling file f4blk_140810000_d_f4.cpp:50
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea4240.cpp:119
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:260
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_6_f4.cpp:102
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_b_o2.cpp:412
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:50
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_c_f4.cpp:616
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_d_o2.cpp:955
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d80000_4_f4_mbsscraparray-bstarray-hkdisablemathconstructors.cpp:50 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -23,11 +24,20 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_a_f5_mnipoint3ops.cpp:124 resembles BSTArray::Find (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_3_f5_mbstarray.cpp:64 resembles BSTArray::Add (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14057b9d0.cpp:49 resembles BSTArray::PushBack (named by the origin check after the code was written; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140604520.cpp:43 resembles BSTArray::iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14279b4e0.cpp:124 resembles iterator::operator* (named by the origin check after the code was written; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14279b4e0.cpp:125 resembles iterator::operator++ (named by the origin check after the code was written; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_6_o2.cpp:1213 resembles BSTArray::begin (named by the origin check after the code was written; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_6_o2.cpp:1214 resembles BSTArray::end (named by the origin check after the code was written; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140080000_e_f4.cpp:60 resembles BSTArray::Remove (named by the origin check after the code was written; CC0-1.0)
 // a_elementSize: GUESS(low)
 // BSTArray, BSScrapArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTSmallArrayHeapAllocator, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSTSmallArrayHeapAllocator::Data, _allocator, _data, _capacity, _size, _local, heap, local, size, capacity, data, operator[], a_num, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // AddUninitialized, SetAllocSize: SYMBOLS(tesv-2013-map); as in the merged unit bsscript/TESNPC_3c5590.h
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bscore/BSTArray_ce0a20.h
+// BSTArrayBase::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_items, a_to, a_from: GUESS(low)
+// BSTArray::iterator, pPtr, apPtr, aRhs, begin, end, Clear, Remove, Erase, auiIndex, auiCount, aIter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray::PushBack, BSTArray::Add, BSTArray::Find, BSTArray::ForEach, arItem, arFunctor, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_capacity, a_count, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Functor, found, allocator, ReserveMore, a_allocator, a_allocSize, a_newSize, a_index, kNoIndex: GUESS(low)
@@ -68,6 +78,9 @@ public:
     std::uint32_t AddUninitialized(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_elementSize);  // callee at 0xce0a20
     // Makes room for a number of elements.
     bool SetAllocSize(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_newSize, std::uint32_t a_elementSize);  // callee at 0xce0c10
+
+    // Moves a_count elements from index a_from to index a_to and so closes the gap between them.
+    void RemoveElements(void* a_items, std::uint32_t a_to, std::uint32_t a_from, std::uint32_t a_count, std::uint32_t a_elementSize);  // callee at 0xce0980
 
     // How many elements the array holds.
     std::uint32_t size() const { return _size; }
@@ -155,6 +168,29 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     using Functor = BSTArrayAllocatorFunctor<Allocator>;
 
+    // A place in the array.
+    class iterator
+    {
+    public:
+        explicit iterator(T* apPtr) : pPtr(apPtr) {}
+        iterator(const iterator& aRhs) : pPtr(aRhs.pPtr) {}
+        ~iterator() {}
+
+        T& operator*() const { return *pPtr; }
+        T* operator->() const { return pPtr; }
+
+        // Steps to the next element.
+        iterator& operator++()
+        {
+            ++pPtr;
+            return *this;
+        }
+
+        bool operator!=(iterator aRhs) const { return pPtr != aRhs.pPtr; }
+
+        T* pPtr;  // 00
+    };
+
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
 
     // Starts empty; out of line in the image.
@@ -176,9 +212,45 @@ public:
     T&       operator[](std::uint32_t a_index) { return static_cast<T*>(this->data())[a_index]; }
     const T& operator[](std::uint32_t a_index) const { return static_cast<const T*>(this->data())[a_index]; }
 
+    // The place of the first element, or a null place in an empty array.
+    iterator begin() { return iterator(this->_size == 0 ? nullptr : static_cast<T*>(this->data())); }
+
+    // The place after the last element, or a null place in an empty array.
+    iterator end() { return iterator(this->_size == 0 ? nullptr : static_cast<T*>(this->data()) + this->_size); }
+
+    // Empties the array and keeps its storage.
+    void Clear()
+    {
+        if (this->data()) {
+            this->_size = 0;
+        }
+    }
+
+    // Takes a number of elements out, starting at an index.
+    void Remove(std::uint32_t auiIndex, std::uint32_t auiCount)
+    {
+        if (auiCount == this->_size) {
+            Clear();
+        } else {
+            RemoveElements(this->data(), auiIndex, auiIndex + auiCount, this->_size - auiIndex - auiCount, sizeof(T));
+            this->_size -= auiCount;
+        }
+    }
+
+    // Takes the element at a place out; returns the place of the element that followed it, or a null place once the array is empty.
+    iterator Erase(iterator aIter)
+    {
+        const std::uint32_t index = static_cast<std::uint32_t>(aIter.pPtr - static_cast<T*>(this->data()));
+        Remove(index, 1);
+        if (this->_size == 0) {
+            return iterator(nullptr);
+        }
+        return iterator(static_cast<T*>(this->data()) + index);
+    }
+
     // Hands each element to the functor until the functor is satisfied.
     template <class F>
-    void ForEach(F& arFunctor) const;
+    void ForEach(F& arFunctor) const;  // callee at 0x3dbb90 for the topics of a quest
 
     // The index of the first element equal to arItem, or -1.
     int Find(const T& arItem) const

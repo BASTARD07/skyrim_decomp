@@ -8,7 +8,8 @@
 // TESQuestStage, TESQuestStage::data, QUEST_STAGE_DATA, QUEST_STAGE_DATA::index, QUEST_STAGE_DATA::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::CalcKeepInstance, m_listStages: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSInstancedQuestObjective: CRASHLOGGER_PDB(59818@2026.10.24); its constructor is declared in skyrim_shared/forms/BGSInstancedQuestObjective_391b90.h, labelled there
-// kStageDone, kStageKeepInstance: GUESS(low)
+// operator==: CRASHLOGGER_PDB(59818@2026.10.24); a member of BGSInstancedQuestObjective there; the merged header of that class does not declare it, so it is a free function here
+// kStageDone, kStageKeepInstance, a_left, a_right: GUESS(low)
 #pragma once
 
 #include <cstddef>

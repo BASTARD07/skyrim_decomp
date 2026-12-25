@@ -2,7 +2,7 @@
 // Code origin: original declarations from the pinned image listing; names and layouts as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // quitGame, resetGame, fullReset, gameActive, onIdle, reloadContent, freezeTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Main: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
+// Main: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the members after freezeTime are left out
 // GetSingleton, registeredEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the object is local to GetSingleton is read from the pinned image listing
 // BGSStoryEventManager, registeredEventIDs, events, eventArrayLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPortalGraph::FlushAlwaysRenderChildAdds: CRASHLOGGER_PDB(59818@2026.10.24)

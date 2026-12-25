@@ -24,7 +24,7 @@ void BoundItemEffect::Function5c3d60(Actor* a_actor)
                 break;
             }
         }
-        g_actorEquipManager31a42f8->Function6dc610(a_actor, weapon, spells, slot);
+        g_equipMgr31a42f8->Function6dc610(a_actor, weapon, spells, slot);
         Function5c3eb0(a_actor);
         a_actor->DrawWeaponMagicHands(true);
         process->Function728520(this);
@@ -32,6 +32,6 @@ void BoundItemEffect::Function5c3d60(Actor* a_actor)
         unkB0 = true;
     } else if (target) {
         ActorHandle handle = caster;
-        target->DispelEffect(spell, handle);
+        target->Dispel(spell, handle);
     }
 }

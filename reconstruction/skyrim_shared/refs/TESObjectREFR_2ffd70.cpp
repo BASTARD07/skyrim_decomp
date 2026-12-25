@@ -31,7 +31,7 @@ float TESObjectREFR::GetRadius() const
         break;
     }
     case FormType::Static:
-        if (base == g_radiusMarker31df280) {
+        if (base == g_static31df280) {
             radius = extraList.GetRadius();
             if (IsNearZero(radius, kRadiusEpsilon)) {
                 radius = static_cast<float>(g_defaultRadius20a8588);

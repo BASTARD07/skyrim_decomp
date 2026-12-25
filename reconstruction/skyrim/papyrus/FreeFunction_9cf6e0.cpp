@@ -17,7 +17,7 @@ void WritePapyrusLog(TESForm* a_form, const char* a_message, BSScript::IVirtualM
     AutoMemContext memContext(kScriptMemoryContext);
     BSScript::IObjectHandlePolicy* policy = a_vm->GetObjectHandlePolicy1();
     BSFixedString name;
-    static BSFixedString noneName(g_noneText17e3be0);
+    static BSFixedString noneName(g_string17e3be0);
     if (a_form) {
         const VMTypeID typeID = static_cast<VMTypeID>(a_form->formType);
         const VMHandle handle = policy->GetHandleForObject(typeID, a_form);
