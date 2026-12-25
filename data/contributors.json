@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3560,
-      "matched_bytes": 775024
+      "verified_matches": 3960,
+      "matched_bytes": 793024
     },
     "brekembe": {
       "handle": "brekembe",
@@ -349,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4921,
-      "matched_bytes": 552127
+      "verified_matches": 5047,
+      "matched_bytes": 601764
     },
     "v-macrev": {
       "handle": "v-macrev",
