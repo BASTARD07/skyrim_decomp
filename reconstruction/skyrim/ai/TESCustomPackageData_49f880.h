@@ -38,6 +38,7 @@ public:
     virtual ~IPackageData();  // 00
 };
 
+// Partial view: the image has the class template BGSPackageDataSaveableTemplate between this class and its base; it is left out.
 class BGSPackageDataFloat : public IPackageData
 {
 public:
@@ -46,6 +47,7 @@ public:
 };
 static_assert(offsetof(BGSPackageDataFloat, Data) == 0x10, "BGSPackageDataFloat::Data offset");
 
+// Partial view: the image has the class template BGSNamedPackageData between this class and its base; it is left out.
 class BGSPackageDataBool : public IPackageData
 {
 public:
@@ -91,6 +93,7 @@ class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public 
 };
 static_assert(sizeof(IPackageDataAIWorldLocationHandle) == 0x10, "IPackageDataAIWorldLocationHandle size");
 
+// Partial view: the image has the class template BGSPackageDataPointerTemplate between this class and its base; it is left out.
 class BGSPackageDataLocation : public IPackageDataAIWorldLocationHandle
 {
 public:
