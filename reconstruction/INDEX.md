@@ -64253,6 +64253,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_d35730` | `Functiond35730` (GUESS) | `sse-steam-1-7-104` / `0xd35730` / 106 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd35730.json` | matched | full | - |
 | `unmapped/wrappers/FreeFunction_d357a0` | `Functiond357a0` (GUESS) | `sse-steam-1-7-104` / `0xd357a0` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd357a0.json` | matched | full | - |
 | `unmapped/support/Objd357b0` | `Functiond357b0` (GUESS) | `sse-steam-1-7-104` / `0xd357b0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd357b0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_d357c0` | `Functiond357c0` (GUESS) | `sse-steam-1-7-104` / `0xd357c0` / 80 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd357c0.json` | matched | full | - |
 | `thirdparty/scaleform/FreeFunction_d35810` | `Functiond35810` (GUESS) | `sse-steam-1-7-104` / `0xd35810` / 193 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0xd35810.json` | matched | full | - |
 | `thirdparty/scaleform/DisplayObjectd358e0` | `Functiond358e0` (GUESS) | `sse-steam-1-7-104` / `0xd358e0` / 116 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd358e0.json` | matched | full | - |
 | `thirdparty/scaleform/FreeFunction_d35960` | `Functiond35960` (GUESS) | `sse-steam-1-7-104` / `0xd35960` / 100 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd35960.json` | matched | full | - |
@@ -94705,7 +94706,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsshader/ShadowSceneNode` | `Function150f8b0` (GUESS) | `sse-steam-1-7-104` / `0x150f8b0` / 121 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x150f8b0.json` | matched | full | - |
 | `bsshader/ShadowSceneNode_R4Luma` | `ShadowSceneNode::Function150f930` (GUESS) | `sse-steam-1-7-104` / `0x150f930` / 423 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x150f930.json` | matched | full | - |
 | `bsshader/ShadowSceneNode` | `ShadowSceneNode::Function150fe20` (GUESS) | `sse-steam-1-7-104` / `0x150fe20` / 90 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x150fe20.json` | matched | full | - |
-| - | `Function150fe80` (GUESS) | `sse-steam-1-7-104` / `0x150fe80` / 85 | - | - | mapped | - | - |
+| `unmapped/support/FreeFunction_150fe80` | `Function150fe80` (GUESS) | `sse-steam-1-7-104` / `0x150fe80` / 85 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x150fe80.json` | matched | full | - |
 | `bsshader/ShadowSceneNode` | `ShadowSceneNode::Function150fee0` (GUESS) | `sse-steam-1-7-104` / `0x150fee0` / 14 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x150fee0.json` | matched | full | - |
 | `bsshader/ShadowSceneNode` | `Function150ff00` (GUESS) | `sse-steam-1-7-104` / `0x150ff00` / 84 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x150ff00.json` | matched | full | - |
 | `unmapped/support/FreeFunction_150ff60` | `Function150ff60` (GUESS) | `sse-steam-1-7-104` / `0x150ff60` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x150ff60.json` | matched | full | - |
