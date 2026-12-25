@@ -148,7 +148,7 @@ struct SummonLoadSlot
 bool VisitTarget(IAnimationGraphManagerHolder& holder, SummonLoadVisitor* visitor);
 void ApplyLoadBuffer(void* target, SummonLoadBuf* buf, float scale);
 
-// The bases are those main gives this class: the effect, its animation graph holder at 0x48 and its event sink at 0x60.
+// The bases are the effect, its animation graph holder at 0x48 and its event sink at 0x60.
 class SummonPlacementEffect :
     public ReferenceEffect,
     public SimpleAnimationGraphManagerHolder,

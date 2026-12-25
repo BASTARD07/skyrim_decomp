@@ -104,7 +104,7 @@ struct PtrBa1fa00
 };
 
 extern std::uint8_t g_unka1fa00_2;
-extern const char kText_199d9a8[];  // 0x199d9a8: the format of the severity complaint
+extern const char kText_199d9a8[];  // 0x199d9a8: taken to be the format of a severity complaint (a guess)
 extern PtrBa1fa00* g_unka1fa00_0;
 
 void Callee1499d90(Member0_a1fa00*, void*, std::uint32_t);  // callee at 0x1499d90, declared only

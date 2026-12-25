@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter, Actor: from skyrim/papyrus/Faction_a34b50.h, labelled there
 // Function74b6a0, BSSpinLockGuard, _lock, Lookup772010, unk3E8, unk5A8, a_key: GUESS(low); stand-in members and classes
-// Table74b6a0, Table74b6a0::Entry, unk00, capacity, freeCount, freeIndex, sentinel, unk20, entries, key, value, next: GUESS(low); the fields are the ones the callee at 0x772010 reads
+// Table74b6a0, Table74b6a0::Entry, unk00, capacity, freeCount, freeIndex, sentinel, unk20, entries, key, value, next: GUESS(low); the callee at 0x772010 reads capacity, sentinel and entries
 // BSSpinLock, Unlock, _owningThread, _lockCount, GetCurrentThreadId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none known. The origin check reports BSSpinLock::Unlock as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT) and powerof3/CommonLibSSE@654e55f src/RE/B/BSAtomic.cpp (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
 // a_lock, a_table: GUESS(low) STANDIN; placeholder names

@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; momusdigital/f4_decomp@ac7151ed and f3_decomp, cited below).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (named by the origin check; not opened for this change; CC0-1.0)
 // Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 (CC0-1.0)
 // papyrus::Faction::SendAssaultAlarm, Actor::SendAssaultAlarm: CRASHLOGGER_PDB(59818@2026.10.24); the merged units skyrim_shared/actors/Actor_682e70.h and Actor_a01e10.h use the same names
 // IVirtualMachine, IVirtualMachine::TraceStack, Severity, Severity::kWarning, Actor::boolBits, Actor::BOOL_BITS::kGuard, Actor::currentProcess, AIProcess, TESFaction, ProcessLists: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); boolBits and currentProcess are at 0xE0 and 0xF0 there (before the 1.6.629 layout change), at 0xE8 and 0xF8 in the compared code; TraceStack is slot 02

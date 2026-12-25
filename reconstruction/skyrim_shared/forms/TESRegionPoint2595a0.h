@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_004e0000_od.cpp:1011
 // SPDX-License-Identifier: CC0-1.0
 // TESRegionPoint2595a0, TESRegionPoint2595a0::GetDistanceSquared: CRASHLOGGER_PDB(59818@2026.10.24)
-// x, y: GUESS(low)
+// x, y: GUESS(low); declared in unmapped/support/Obj259560.h
 #pragma once
 
 #include "../../unmapped/support/Obj259560.h"

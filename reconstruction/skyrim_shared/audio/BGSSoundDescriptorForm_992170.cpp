@@ -16,7 +16,7 @@ void BGSSoundDescriptorForm::PlayMenuSound()
     }
     BSSoundHandle sound;
     BSAudioManager::GetSingleton()->BuildSoundDataFromDescriptor(sound, *this, 0x10);
-    // Default object 0x97 is the output model menu sounds are played through.
+    // Default object 0x97 is taken to be the output model menu sounds are played through (a guess).
     BGSSoundOutput* output = static_cast<BGSSoundOutput*>(BGSDefaultObjectManager::GetDefaultObject(0x97));
     sound.SetOutputModel(output);
     sound.Play();

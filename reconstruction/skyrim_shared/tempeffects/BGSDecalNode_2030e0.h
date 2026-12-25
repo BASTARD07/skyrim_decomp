@@ -5,7 +5,7 @@
 // NiNode, NiNode::NiNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayHeapAllocator, BSTArrayBase, BSTArray, BSTArray::~BSTArray, _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayBase::BSTArrayBase: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls the callee at 0xce0970 Zero4Bytes
+// BSTArrayBase::BSTArrayBase: GUESS(low)
 // BSTempEffect, NiPointer, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FixedStrings, GetSingleton, skinnedDecalNode, decalNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
