@@ -5,7 +5,7 @@
 // CombatBehaviorTree_8c4bd0, TreeBuilder, CreateTree, CreateLink, GetNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a view of CombatBehaviorTree
 // CombatBehaviorTreeHeapNode, CombatBehaviorCallExpression, CombatBehaviorOperand, Type, AddChild, ConditionalNode, expression, failOtherwise, a_call, CreateNode, CreateContextNode, ValueNode, Func, MemberFunc, BuildTree, TreeBuilder::operator<<, TreeBuilder::operator[], nodes, node, value, arg0: GUESS(low)
 // Function118990, kConditionalNodeFormat_19582a8, kValueNodeFormat_1959108, a_expression, a_failOtherwise, a_condition, a_left, a_right, a_operand, a_arg1, a_name, a_node, a_next, a_child, a_root, a_size, a_value, a_arg0, a_function, a_buffer, a_format: GUESS(low)
-// BSTArray, Free, data, size: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// BSTArray, Clear: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -156,10 +156,7 @@ public:
         // Gives back the storage of the list; the nodes themselves belong to the tree.
         ~TreeBuilder()
         {
-            if (nodes.data) {
-                nodes.Free();
-                nodes.size = 0;
-            }
+            nodes.Clear();
         }
 
         TreeBuilder& operator<<(const TreeBuilder& a_next);               // callee at 0x873e50
@@ -201,8 +198,7 @@ public:
     static TreeBuilder ValueNode(const char* a_name, const VALUE& a_value, CombatBehaviorTreeNode* a_node)
     {
         CombatBehaviorTreeNode* const valueNode = new CombatBehaviorTreeValueNodeT<T, typename CombatBehaviorOperand<VALUE>::Type>(a_node, a_value);
-        // The name is a pooled string; the merged node class declares it by the one pointer that such a string holds.
-        reinterpret_cast<BSFixedString&>(a_node->name) = BSFixedString(a_name);
+        a_node->name = BSFixedString(a_name);
         char text[0x104];
         Function118990(text, sizeof(text), kValueNodeFormat_1959108, a_name);
         return TreeBuilder(text, valueNode);
@@ -215,8 +211,7 @@ public:
         CombatBehaviorTreeHeapNode* const conditionalNode = new CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<E>>(a_condition, a_failOtherwise);
         char text[0x104];
         Function118990(text, sizeof(text), a_format, a_name);
-        // The name is a pooled string; the merged node class declares it by the one pointer that such a string holds.
-        reinterpret_cast<BSFixedString&>(conditionalNode->name) = BSFixedString(text);
+        conditionalNode->name = BSFixedString(text);
         conditionalNode->AddChild(a_node);
         // NOTE: original hands on the inner node here, not the conditional node that was just put above it.
         return TreeBuilder(a_name, a_node);
