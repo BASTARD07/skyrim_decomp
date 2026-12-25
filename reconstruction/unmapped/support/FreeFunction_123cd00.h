@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Item123cd00: GUESS(low) STANDIN
-// unk00, Compare123cd00, a_left, a_right, Function123cd00, middle: GUESS(low)
+// unk00, Compare123cd00, a_left, a_right, Function123cd00, middle, unk04, unk08, unk10: GUESS(low)
 #pragma once
 
 #include "unmapped/support/HeapSortArray_ce0f40.h"
@@ -11,7 +11,11 @@
 
 struct Item123cd00
 {
-    std::uint32_t unk00[5];  // 00
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
 };
 
 using Compare123cd00 = int (*)(const Item123cd00& a_left, const Item123cd00& a_right);

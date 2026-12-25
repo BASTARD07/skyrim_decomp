@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // ActorBase852840, Actor852840, GroupTarget852840, CombatGroup852840: GUESS(low) STANDIN
-// unk08, Function68c9d0, a_target, ActorRef852840, handle, unk04, CombatGroup, unk00, targets, unk10, count, Function852840, a_unk1, a_unk2, Character, a_unk3, group, GetCombatGroup, targetCount, i, target: GUESS(low)
+// unk08, Function68c9d0, a_target, ActorRef852840, handle, unk04, CombatGroup, unk00, targets, unk10, count, Function852840, a_unk1, a_unk2, Character, a_unk3, group, GetCombatGroup, targetCount, i, target, unk18: GUESS(low)
 // Character, GetCombatGroup, CombatGroup: from skyrim_shared/actors/Character_6a2670.h, labelled there
 #pragma once
 
@@ -16,7 +16,9 @@ class ActorBase852840
 public:
     virtual ~ActorBase852840();
 
-    std::uint64_t unk08[3];  // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
 };
 
 // guess: an actor with the base that counts the references to it.

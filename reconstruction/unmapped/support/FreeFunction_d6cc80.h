@@ -37,7 +37,6 @@ struct Array_d6cc80 {
 
 void Helper_d0a7e0(EntryTarget_d6cc80* entry);
 
-
 void Reserve_d00720(Array_d6cc80* self, const Array_d6cc80* owner, std::size_t newCapacity);
 
 void Functiond6cc80(Array_d6cc80* self, const Handle_d6cc80* value);

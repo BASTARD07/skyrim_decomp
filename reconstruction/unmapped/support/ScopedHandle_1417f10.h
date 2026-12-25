@@ -26,11 +26,11 @@ void ReleaseTyped_1417f10(
 struct ScopedHandle_1417f10 {
     ~ScopedHandle_1417f10();
 
-    std::shared_ptr<Owner_1417f10> owner;  // 00
-    void* payload;                         // 10
-    std::uint16_t kind;                    // 18
-    std::uint16_t first;                   // 1A
-    std::uint16_t second;                  // 1C
+    std::shared_ptr<Owner_1417f10> owner;    // 00
+    void*                          payload;  // 10
+    std::uint16_t                  kind;     // 18
+    std::uint16_t                  first;    // 1A
+    std::uint16_t                  second;   // 1C
 };
 
 void Delete_1417f10(ScopedHandle_1417f10* a_handle);

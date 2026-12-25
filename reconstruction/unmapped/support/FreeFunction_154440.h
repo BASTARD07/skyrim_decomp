@@ -16,9 +16,9 @@ public:
     FactoryTable154440();
     ~FactoryTable154440();
 
-    std::uint64_t unk000[4];        // 000
+    std::uint64_t  unk000[4];       // 000
     Factory154440* factories[372];  // 020
-    bool present[372];              // BC0
+    bool           present[372];    // BC0
 };
 
 Factory154440* Function154440(int a_index);

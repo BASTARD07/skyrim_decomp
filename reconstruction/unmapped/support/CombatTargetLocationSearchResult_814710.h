@@ -84,6 +84,6 @@ struct CombatTargetLocationSearchResult_814710
     bool TakeResult(CombatTargetLocationSearchResult_814710Pointer& out);
 
     std::uint8_t unk00[0x10];
-    CombatTargetLocationSearchResult_814710Owner* owner;    // 10
+    CombatTargetLocationSearchResult_814710Owner*  owner;   // 10
     CombatTargetLocationSearchResult_814710Pointer result;  // 18
 };

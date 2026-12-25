@@ -4,11 +4,11 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0x999120 JobRunner999120::JobRunner999120
-// CI hash: 0x999120 ??0JobRunner999120@@QEAA@AEBIPEAXI@Z
+// CI hash: 0x999120 ??0JobRunner999120@@QEAA@AEBIAEBVJobQueue995970@@I@Z
 #include "JobRunner999120.h"
 
-// guess: starts with a queue of its own.
-JobRunner999120::JobRunner999120(const std::uint32_t& a_id, void* a_unk2, std::uint32_t a_unk3) :
+// guess: starts with a copy of the queue.
+JobRunner999120::JobRunner999120(const std::uint32_t& a_id, const JobQueue995970& a_queue, std::uint32_t a_unk3) :
     id(a_id),
     unk18(a_unk3),
     unk1C(0),
@@ -17,5 +17,5 @@ JobRunner999120::JobRunner999120(const std::uint32_t& a_id, void* a_unk2, std::u
     unk30(true)
 {
     const AutoMemContext context(0x46);
-    queue = new JobQueue995970(a_unk2);
+    queue = new JobQueue995970(a_queue);
 }

@@ -41,16 +41,16 @@ class NamedNode11d25d0
 public:
     NamedNode11d25d0();
 
-    void* unk00;           // 00
-    void* unk08;           // 08
-    void* unk10;           // 10
-    void* unk18;           // 18
-    void* unk20;           // 20
-    void* unk28;           // 28
-    void* unk30;           // 30
-    void* unk38;           // 38
-    void* unk40;           // 40
-    std::uint64_t unk48;   // 48
-    std::uint64_t unk50;   // 50
-    NameText11d25d0 name;  // 58
+    void*           unk00;  // 00
+    void*           unk08;  // 08
+    void*           unk10;  // 10
+    void*           unk18;  // 18
+    void*           unk20;  // 20
+    void*           unk28;  // 28
+    void*           unk30;  // 30
+    void*           unk38;  // 38
+    void*           unk40;  // 40
+    std::uint64_t   unk48;  // 48
+    std::uint64_t   unk50;  // 50
+    NameText11d25d0 name;   // 58
 };

@@ -69,9 +69,9 @@ public:
 // guess: an entry of a hash map. A free one has no next one, the last one of a chain points to the sentinel.
 struct Entry9b22c0
 {
-    BSFixedString9b22c0 key;         // 00
-    ValuePointer9b22c0 value;  // 08
-    Entry9b22c0* next;         // 10
+    BSFixedString9b22c0 key;    // 00
+    ValuePointer9b22c0  value;  // 08
+    Entry9b22c0*        next;   // 10
 };
 
 // guess: walks over the entries of a map.
@@ -90,7 +90,7 @@ public:
     std::uint32_t capacity;  // 04
     std::uint32_t free;      // 08
     std::uint32_t lastFree;  // 0C
-    Entry9b22c0* sentinel;   // 10
+    Entry9b22c0*  sentinel;  // 10
     std::uint64_t unk18;     // 18
-    Entry9b22c0* entries;    // 20
+    Entry9b22c0*  entries;   // 20
 };

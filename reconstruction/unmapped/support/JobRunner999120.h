@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // JobQueue995970, Handle20d030, JobRunner999120: GUESS(low) STANDIN
-// a_unk1, a_size, MemoryManager, Instance, Allocate, unk00, a_id, a_unk2, a_unk3, queue, id, unk10, unk18, unk1C, unk20, unk28, unk30, AutoMemContext, context: GUESS(low)
+// a_size, MemoryManager, Instance, Allocate, unk00, a_id, a_unk3, queue, id, unk10, unk18, unk1C, unk20, unk28, unk30, AutoMemContext, context, a_other, unk08, unk11, unk12, a_queue: GUESS(low)
 #pragma once
 
 #include "bscore/AutoMemContext.h"
@@ -14,11 +14,15 @@
 class JobQueue995970
 {
 public:
-    explicit JobQueue995970(void* a_unk1);
+    JobQueue995970(const JobQueue995970& a_other);
+    virtual ~JobQueue995970();
 
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    std::uint64_t unk00[3];  // 00
+    const char*   unk08;  // 08
+    bool          unk10;  // 10
+    bool          unk11;  // 11
+    std::uint16_t unk12;  // 12
 };
 
 class Handle20d030
@@ -33,14 +37,14 @@ public:
 class JobRunner999120
 {
 public:
-    JobRunner999120(const std::uint32_t& a_id, void* a_unk2, std::uint32_t a_unk3);
+    JobRunner999120(const std::uint32_t& a_id, const JobQueue995970& a_queue, std::uint32_t a_unk3);
 
     JobQueue995970* queue;  // 00
-    std::uint32_t id;       // 08
-    Handle20d030 unk10;     // 10
-    std::uint32_t unk18;    // 18
-    std::uint32_t unk1C;    // 1C
-    std::int32_t unk20;     // 20
-    void* unk28;            // 28
-    bool unk30;             // 30
+    std::uint32_t   id;     // 08
+    Handle20d030    unk10;  // 10
+    std::uint32_t   unk18;  // 18
+    std::uint32_t   unk1C;  // 1C
+    std::int32_t    unk20;  // 20
+    void*           unk28;  // 28
+    bool            unk30;  // 30
 };

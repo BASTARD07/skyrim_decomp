@@ -10,6 +10,6 @@
 // guess: traverses the intrusive list in a_subMgr, notifying and moving any node whose tree contains a_key to the front.
 void Functione9e8b0(SubMgr_e9e8b0* a_subMgr, void* a_key)
 {
-    // NOTE: original dereferences a_mgr and intrusive list links without null checks.
+    // NOTE: original dereferences a_subMgr and intrusive list links without null checks.
     ProcessSubMgr_e9e8b0(a_subMgr, a_key);
 }

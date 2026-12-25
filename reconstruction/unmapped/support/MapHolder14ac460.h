@@ -40,8 +40,8 @@ public:
     }
     ~ScrapMapStorage();
 
-    ScrapHeapcdf660* heap;   // 00
-    ScrapMapEntry* entries;  // 08
+    ScrapHeapcdf660* heap;     // 00
+    ScrapMapEntry*   entries;  // 08
 };
 
 // guess: an empty hash map.
@@ -57,12 +57,12 @@ public:
     }
     ~ScrapMap14ac460();
 
-    std::uint32_t unk00;      // 00
-    std::uint32_t capacity;   // 04
-    std::uint32_t free;       // 08
-    std::uint32_t lastFree;   // 0C
-    ScrapMapEntry* sentinel;  // 10
-    ScrapMapStorage storage;  // 18
+    std::uint32_t   unk00;     // 00
+    std::uint32_t   capacity;  // 04
+    std::uint32_t   free;      // 08
+    std::uint32_t   lastFree;  // 0C
+    ScrapMapEntry*  sentinel;  // 10
+    ScrapMapStorage storage;   // 18
 };
 
 // guess: a map with the heap that it came from in front of it.
@@ -83,8 +83,8 @@ public:
     }
     static void operator delete(void* a_memory);
 
-    std::uint64_t unk00;  // 00
-    ScrapMap14ac460 map;         // 08
+    std::uint64_t   unk00;  // 00
+    ScrapMap14ac460 map;    // 08
 };
 
 MapHolder14ac460* Function14ac460(MapHolder14ac460*& a_holder);

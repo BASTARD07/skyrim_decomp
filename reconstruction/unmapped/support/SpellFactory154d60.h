@@ -61,15 +61,15 @@ struct SpellItemData
 {
     SpellItemData() : costOverride(-1) {}
 
-    std::int32_t costOverride;  // 00
-    std::uint32_t flags;        // 04
-    std::uint32_t spellType;    // 08
-    float chargeTime;           // 0C
-    std::uint32_t castingType;  // 10
-    std::uint32_t delivery;     // 14
-    float castDuration;         // 18
-    float range;                // 1C
-    BGSPerk* castingPerk;       // 20
+    std::int32_t  costOverride;  // 00
+    std::uint32_t flags;         // 04
+    std::uint32_t spellType;     // 08
+    float         chargeTime;    // 0C
+    std::uint32_t castingType;   // 10
+    std::uint32_t delivery;      // 14
+    float         castDuration;  // 18
+    float         range;         // 1C
+    BGSPerk*      castingPerk;   // 20
 };
 
 class SpellItem : public MagicItem, public BGSEquipType, public BGSMenuDisplayObject, public TESDescription154d60

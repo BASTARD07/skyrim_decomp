@@ -1,8 +1,8 @@
 // Source exposure: mixed (this project's unit for 0x1263d20; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// Item1263b90: GUESS(low) STANDIN
-// a_other, unk00, _Buy, _Destroy_range, _Ucopy, _Copy_unchecked, _Assign_range, forward_iterator_tag: GUESS(low)
+// Item1263b90, Text1263b90: GUESS(low) STANDIN
+// a_other, _Buy, _Destroy_range, _Ucopy, _Copy_unchecked, _Assign_range, forward_iterator_tag, Room, first, last, blockEnd, length, local, text: GUESS(low)
 #pragma once
 
 #include "unmapped/support/HookedVectorAllocator_1263b90.h"
@@ -12,6 +12,17 @@
 #include <vector>
 
 // guess: a text with room for 64 characters.
+// guess: a text with room for Room characters in place; a longer one is kept in a block of its own.
+template <std::size_t Room>
+struct Text1263b90
+{
+    char*       first;        // 00
+    char*       last;         // 08
+    char*       blockEnd;     // 10
+    std::size_t length;       // 18
+    char        local[Room];  // 20
+};
+
 class Item1263b90
 {
 public:
@@ -20,7 +31,7 @@ public:
 
     Item1263b90& operator=(const Item1263b90& a_other);
 
-    std::uint64_t unk00[12];  // 00
+    Text1263b90<0x40> text;  // 00
 };
 
 template <>

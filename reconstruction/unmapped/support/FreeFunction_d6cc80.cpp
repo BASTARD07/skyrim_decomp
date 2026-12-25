@@ -7,7 +7,7 @@
 // CI hash: 0xd6cc80 ?Functiond6cc80@@YAXPEAUArray_d6cc80@@PEBUHandle_d6cc80@@@Z
 #include "FreeFunction_d6cc80.h"
 
-// guess: appends a handle copy to the array, invoking Helper_d077d0 when the source pointer is non-null.
+// guess: appends a copy of the handle to the array and counts the new holder.
 void Functiond6cc80(Array_d6cc80* self, const Handle_d6cc80* value)
 {
     ResizeNoConstruct_d6cc80(self, self->size + 1);

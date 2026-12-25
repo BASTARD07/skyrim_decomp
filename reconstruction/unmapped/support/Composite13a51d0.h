@@ -115,8 +115,8 @@ class Composite13a51d0 : public SequentialComposite130a960<OtherBuffer130a960>
 public:
     void Slot03() override;
 
-    std::uint8_t unkE0[0x85];      // E0
-    std::atomic<bool> stopWanted;  // 165
+    std::uint8_t      unkE0[0x85];  // E0
+    std::atomic<bool> stopWanted;   // 165
 
 private:
     void Stop()

@@ -24,9 +24,9 @@ struct Node15e4800
     std::uint32_t id;                // 00
     std::uint32_t unk04;             // 04
     std::function<void()> callback;  // 08
-    void* unk48;                     // 48
+    void*               unk48;       // 48
     const Owner15e4800* owner;       // 50
-    Node15e4800* next;               // 58
+    Node15e4800*        next;        // 58
 };
 
 extern BSTArray<Node15e4800*, BSTArrayHeapAllocator> g_callbacks369ae78;

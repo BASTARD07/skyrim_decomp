@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // WideEntryeb2cd0, WideStringeb1a90: GUESS(low) STANDIN
-// unk00, text, g_crcTable1a41960, Functioneb2cd0, a_entry, a_text, a_hash, a_length, Functioneb2570, data, old, hash, length, next, character, entry: GUESS(low)
+// unk00, text, g_crcTable1a41960, Functioneb2cd0, a_entry, a_text, a_hash, a_length, Functioneb2570, data, old, hash, length, next, character, entry, FindText: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -11,7 +11,7 @@
 struct WideEntryeb2cd0
 {
     std::uint64_t unk00[3];  // 00
-    wchar_t text[1];         // 18
+    wchar_t       text[1];   // 18
 };
 
 extern const std::uint16_t g_crcTable1a41960[256];

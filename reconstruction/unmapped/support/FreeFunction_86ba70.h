@@ -35,8 +35,8 @@ public:
 
 struct BSNavmeshInfo86ba70
 {
-    std::uint8_t unk00[0x28];  // 00
-    BSNavmesh86ba70*   navMesh;      // 28
+    std::uint8_t     unk00[0x28];  // 00
+    BSNavmesh86ba70* navMesh;      // 28
 };
 
 class BSPathingLocation86ba70
@@ -51,21 +51,21 @@ public:
     bool Function11b7080() const;
 
     NiPoint386ba70       location;          // 00
-    std::uint32_t  unk0C;             // 0C
+    std::uint32_t        unk0C;             // 0C
     BSNavmeshInfo86ba70* navMeshInfo;       // 10
-    void*          navMeshInfoArray;  // 18
-    void*          pathingCell;       // 20
-    std::uint16_t  triangle;          // 28
-    std::uint8_t   flags;             // 2A
-    std::uint8_t   clientData;        // 2B
-    std::uint32_t  unk2C;             // 2C
+    void*                navMeshInfoArray;  // 18
+    void*                pathingCell;       // 20
+    std::uint16_t        triangle;          // 28
+    std::uint8_t         flags;             // 2A
+    std::uint8_t         clientData;        // 2B
+    std::uint32_t        unk2C;             // 2C
 };
 
 // guess: a triangle of a navmesh.
 struct NavmeshTriangle86ba70
 {
-    BSNavmesh86ba70*    navMesh;   // 00
-    std::uint16_t triangle;  // 08
+    BSNavmesh86ba70* navMesh;   // 00
+    std::uint16_t    triangle;  // 08
 };
 
 // guess: a point on a triangle of a navmesh, and the edge it lies on.
@@ -78,16 +78,16 @@ struct NavmeshPoint86ba70 : public NavmeshTriangle86ba70
         point(a_point)
     {}
 
-    std::int32_t  edge;   // 10
-    std::uint32_t unk14;  // 14
-    NiPoint386ba70      point;  // 18
+    std::int32_t   edge;   // 10
+    std::uint32_t  unk14;  // 14
+    NiPoint386ba70 point;  // 18
 };
 
 // guess: a straight line that starts on a navmesh.
 struct NavmeshLine86ba70
 {
     const NavmeshPoint86ba70* start;  // 00
-    const NiPoint386ba70*           end;    // 08
+    const NiPoint386ba70*     end;    // 08
 };
 
 // guess: an empty argument type; the callee reads neither of the two it is handed.

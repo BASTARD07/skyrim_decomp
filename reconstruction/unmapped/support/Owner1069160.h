@@ -32,7 +32,7 @@ public:
 
     static void FreeItems(T* a_items, int a_count) { GetArrayHeap().BlockFree(a_items, a_count * sizeof(T)); }
 
-    T* items;                       // 00
+    T*           items;             // 00
     std::int32_t count;             // 08
     std::int32_t capacityAndFlags;  // 0C
 };
@@ -42,7 +42,7 @@ class Owner1069160
 public:
     ~Owner1069160();
 
-    std::uint64_t unk00;              // 00
+    std::uint64_t            unk00;   // 00
     ItemArray<std::uint64_t> first;   // 08
     ItemArray<std::uint32_t> second;  // 18
 };

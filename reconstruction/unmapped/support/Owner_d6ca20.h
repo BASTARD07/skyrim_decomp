@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // MemoryPoold6ca20, Valued6ca20, Owner_d6ca20: GUESS(low) STANDIN
-// Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Alloc, a_size, a_unk2, a_other, unk00, Functiond6ca20, a_pool, values, count, size, i, copy, memory, original: GUESS(low)
+// Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Alloc, a_size, a_unk2, a_other, unk00, Functiond6ca20, a_pool, values, count, size, i, copy, memory, original, type, unk08, unk10, unk18: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -30,7 +30,10 @@ class Valued6ca20
 public:
     Valued6ca20(const Valued6ca20& a_other);
 
-    std::uint64_t unk00[4];  // 00
+    std::uint8_t  type;   // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
 };
 
 class Owner_d6ca20
@@ -38,7 +41,7 @@ class Owner_d6ca20
 public:
     void Functiond6ca20(MemoryPoold6ca20* a_pool);
 
-    std::uint8_t unk00[0x70];  // 00
-    Valued6ca20** values;      // 70
-    std::size_t count;         // 78
+    std::uint8_t  unk00[0x70];  // 00
+    Valued6ca20** values;       // 70
+    std::size_t   count;        // 78
 };

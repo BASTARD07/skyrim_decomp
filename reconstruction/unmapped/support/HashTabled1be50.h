@@ -10,7 +10,7 @@
 struct StringNoded1be50
 {
     std::uint64_t unk00;  // 00
-    const char* lower;    // 08
+    const char*   lower;  // 08
     std::uint32_t unk10;  // 10
     std::uint32_t hash;   // 14
 };
@@ -40,14 +40,14 @@ struct StringKeyd1be50
 struct HashEntryd1be50
 {
     std::int64_t next;        // 00; -1 at the end of a chain, -2 in a free place
-    Stringd1be50 key;        // 08
+    Stringd1be50  key;       // 08
     std::uint64_t unk10[3];  // 10
 };
 
 struct HashBlockd1be50
 {
-    std::uint64_t count;         // 00
-    std::uint64_t mask;          // 08
+    std::uint64_t   count;       // 00
+    std::uint64_t   mask;        // 08
     HashEntryd1be50 entries[1];  // 10
 };
 

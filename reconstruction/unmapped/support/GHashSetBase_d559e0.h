@@ -5,7 +5,7 @@
 // GlobalHashAllocator_d559e0, AutoHashAllocator_d559e0: STANDIN GUESS(low)
 // Add, CheckExpand, Clear, SetRawCapacity, TableType, entryCount, sizeMask, table, SPInt, IsEmpty, GetCachedHash, SetCachedHash, nextInChain, hashValue, value, NodeRef, NodeHashF, GetHash, first, second: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_key, a_next, a_entry, a_src, a_first, a_second, a_data, a_size, a_memAddr, a_hashValue, a_newSize, a_value, a_maskValue, blankIndex, blankEntry, naturalEntry, collidedIndex, bits, newHash, index, a_index, Entry, HashF, Allocator, C, U, T, K: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ValueType, a_ptr, GetEntry, kUnusedEntry, kEndOfChain, kMinSize, kNaturalLog2, lastIndex, Alloc, Free, Ref, StatID, info, i, entry: GUESS(low)
+// ValueType, a_ptr, GetEntry, kUnusedEntry, kEndOfChain, kMinSize, kNaturalLog2, lastIndex, Alloc, Free, Ref, StatID, info, i, entry, log: GUESS(low)
 // Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), under include/RE/G/: GHashSetBase.h:191 (destructor), :220 (Clear), :258 and :524 (Add), :375 (CheckExpand), :582 (SetRawCapacity); GHashsetEntry.h:14 to :45; GHashsetCachedEntry.h:15 to :51; GHashNode.h:12 to :85.
 #pragma once
 
@@ -187,7 +187,7 @@ struct GHashNode_d559e0
     // guess: hashes the key.
     UPInt GetHash() const { return HashF()(first); }
 
-    C first;   // 00
+    C first;  // 00
     U second;
 };
 

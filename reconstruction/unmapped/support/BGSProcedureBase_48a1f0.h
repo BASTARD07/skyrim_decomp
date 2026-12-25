@@ -102,9 +102,9 @@ public:
 class BGSProcedureBase
 {
 public:
-    virtual void Slot00();               // 00
-    virtual void Slot01();               // 01
-    virtual void Slot02();               // 02
+    virtual void Slot00();                     // 00
+    virtual void Slot01();                     // 01
+    virtual void Slot02();                     // 02
     virtual void Load(TESFile48a1f0* a_file);  // 03
 };
 

@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // TreeNode_e9e8b0, ListNode_e9e8b0, SubMgr_e9e8b0: GUESS(low) STANDIN
-// value00, unk08, left18, right20, prev00, next08, root10, unk00, sentinel48, FindInTree_e9e8b0, a_node, a_key, OnMatch_e9e8b0, a_subMgr, Functione9e8b0, FindNode_e9e8b0, a_root, found, ProcessSubMgr_e9e8b0, cur, sentinel, root, next: GUESS(low)
+// value00, unk08, left18, right20, prev00, next08, root10, unk00, sentinel48, FindInTree_e9e8b0, a_node, a_key, OnMatch_e9e8b0, a_subMgr, Functione9e8b0, FindNode_e9e8b0, a_root, found, ProcessSubMgr_e9e8b0, cur, sentinel, root, next, unk10: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -10,7 +10,8 @@
 
 struct TreeNode_e9e8b0 {
     void* value00;
-    std::uint8_t unk08[0x10];
+    std::uint64_t unk08;
+    std::uint64_t unk10;
     TreeNode_e9e8b0* left18;
     TreeNode_e9e8b0* right20;
 };
@@ -25,8 +26,6 @@ struct SubMgr_e9e8b0 {
     std::uint8_t unk00[0x48];
     ListNode_e9e8b0 sentinel48;
 };
-
-
 
 TreeNode_e9e8b0* FindInTree_e9e8b0(TreeNode_e9e8b0* a_node, void* a_key);
 

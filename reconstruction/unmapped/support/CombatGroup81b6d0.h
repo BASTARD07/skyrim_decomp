@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // ActorBase81b6d0, Actor81b6d0, GroupMember81b6d0, CombatGroup81b6d0: GUESS(low) STANDIN
-// unk08, Function6c9870, BGSWorldLocation, Function2f0b70, a_out, ActorRef81b6d0, handle, unk04, Function81b6d0, a_unk1, a_unk2, a_unk3, unk00, members, unk28, count, limit, memberCount, i, member, place, GetDistanceSquared: GUESS(low)
+// unk08, Function6c9870, BGSWorldLocation, Function2f0b70, a_out, ActorRef81b6d0, handle, unk04, Function81b6d0, a_unk1, a_unk2, a_unk3, unk00, members, unk28, count, limit, memberCount, i, member, place, GetDistanceSquared, unk10, unk18: GUESS(low)
 // BGSWorldLocation, GetDistanceSquared: from skyrim_shared/forms/BGSWorldLocation_2a0ef0.h, labelled there
 #pragma once
 
@@ -16,7 +16,9 @@ class ActorBase81b6d0
 public:
     virtual ~ActorBase81b6d0();
 
-    std::uint64_t unk08[3];  // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
 };
 
 // guess: an actor with the base that counts the references to it.

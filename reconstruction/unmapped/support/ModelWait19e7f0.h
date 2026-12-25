@@ -27,8 +27,8 @@ class ModelWait19e7f0
 public:
     void Function19e7f0();
 
-    std::uint8_t unk00[0x50];  // 00
-    std::uint32_t unk50;       // 50
-    std::uint32_t unk54;       // 54
-    ModelList19e7f0 models;    // 58
+    std::uint8_t    unk00[0x50];  // 00
+    std::uint32_t   unk50;        // 50
+    std::uint32_t   unk54;        // 54
+    ModelList19e7f0 models;       // 58
 };

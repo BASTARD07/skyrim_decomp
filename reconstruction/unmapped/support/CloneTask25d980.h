@@ -27,8 +27,8 @@ class CloneTask25d980
 public:
     void Function25d980();
 
-    std::uint8_t unk00[0x50];  // 00
-    std::uint32_t unk50;       // 50
-    std::uint32_t unk54;       // 54
-    ModelList25d980 models;    // 58
+    std::uint8_t    unk00[0x50];  // 00
+    std::uint32_t   unk50;        // 50
+    std::uint32_t   unk54;        // 54
+    ModelList25d980 models;       // 58
 };

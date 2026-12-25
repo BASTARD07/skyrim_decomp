@@ -40,8 +40,8 @@ public:
     }
     ~ScrapMapStorage();
 
-    ScrapHeapcdf660* heap;   // 00
-    ScrapMapEntry* entries;  // 08
+    ScrapHeapcdf660* heap;     // 00
+    ScrapMapEntry*   entries;  // 08
 };
 
 // guess: an empty hash map.
@@ -57,12 +57,12 @@ public:
     }
     ~ScrapMap14ab7b0();  // callee at 0x14ae2e0
 
-    std::uint32_t unk00;      // 00
-    std::uint32_t capacity;   // 04
-    std::uint32_t free;       // 08
-    std::uint32_t lastFree;   // 0C
-    ScrapMapEntry* sentinel;  // 10
-    ScrapMapStorage storage;  // 18
+    std::uint32_t   unk00;     // 00
+    std::uint32_t   capacity;  // 04
+    std::uint32_t   free;      // 08
+    std::uint32_t   lastFree;  // 0C
+    ScrapMapEntry*  sentinel;  // 10
+    ScrapMapStorage storage;   // 18
 };
 
 // guess: a map with the heap that it came from in front of it.
@@ -88,8 +88,8 @@ public:
         heap->Functioncdfc60(memory);
     }
 
-    std::uint64_t unk00;  // 00
-    ScrapMap14ab7b0 map;         // 08
+    std::uint64_t   unk00;  // 00
+    ScrapMap14ab7b0 map;    // 08
 };
 
 class MapOwner14ab7b0
@@ -97,6 +97,6 @@ class MapOwner14ab7b0
 public:
     MapHolder14ab7b0* Function14ab7b0();
 
-    std::uint64_t unk00;  // 00
-    MapHolder14ab7b0* holder;    // 08
+    std::uint64_t     unk00;   // 00
+    MapHolder14ab7b0* holder;  // 08
 };

@@ -22,7 +22,7 @@ class Value14cd090
 public:
     ~Value14cd090();  // callee at 0x149e350
 
-    long refCount;             // 00
+    long         refCount;     // 00
     std::uint8_t unk04[0x9C];  // 04
 };
 
@@ -61,9 +61,9 @@ public:
 // guess: an entry of a hash map. A free one has no next one, the last one of a chain points to the sentinel.
 struct Entry14cd090
 {
-    std::uint32_t key;          // 00
+    std::uint32_t       key;    // 00
     ValuePointer14cd090 value;  // 08
-    Entry14cd090* next;         // 10
+    Entry14cd090*       next;   // 10
 };
 
 // guess: walks over the entries of a map.

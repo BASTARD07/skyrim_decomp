@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142700040.cpp:1
 // BSFixedString: GUESS(low) STANDIN
-// BSScript, unk00, a_result, a_other, a_size, a_settingCount, MemoryManager, Instance, Allocate, a_memory, GetSettings, count, unk04, name, diffType, unk14, a_type, a_diffType, a_settings, kScriptContext, ScopedCtx_147420, context, settingCount: GUESS(low)
+// BSScript, unk00, a_result, a_other, a_size, a_settingCount, MemoryManager, Instance, Allocate, a_memory, GetSettings, count, unk04, name, diffType, unk14, a_type, a_diffType, a_settings, kScriptContext, ScopedCtx_147420, context, settingCount, unk08, unk10, unk18: GUESS(low)
 // BoundScript14981d0, Create, PropertySetting, DiffType, DIFF_NONE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
@@ -31,7 +31,10 @@ namespace BSScript
         // guess: a property's name and its value.
         struct PropertySetting
         {
-            std::uint8_t unk00[0x20];  // 00
+            const char*   unk00;  // 00
+            std::uint64_t unk08;  // 08
+            std::uint64_t unk10;  // 10
+            std::uint64_t unk18;  // 18
         };
 
         static void Create(ScriptPointer1497d20<BoundScript14981d0>& a_result, const BoundScript14981d0& a_other);

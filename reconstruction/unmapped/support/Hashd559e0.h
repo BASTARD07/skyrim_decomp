@@ -15,7 +15,7 @@ public:
     void Functioncf3250();
 
     std::uint64_t unk00[2];  // 00
-    std::int32_t unk10;      // 10
+    std::int32_t  unk10;     // 10
 };
 
 // guess: a counted pointer; the last use ends the object.

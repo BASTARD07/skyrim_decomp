@@ -33,7 +33,7 @@ class First13a8880
 public:
     virtual ~First13a8880();  // 00
 
-    void* unk08;          // 08
+    void*         unk08;  // 08
     std::uint64_t unk10;  // 10
 };
 
@@ -51,11 +51,11 @@ public:
     virtual void Slot_00();  // 00
     void Function130a840();
 
-    std::uint64_t unk08;       // 08
-    void* unk10;               // 10
-    void* unk18;               // 18
-    void* unk20;               // 20
-    std::uint8_t unk28[0x50];  // 28
+    std::uint64_t unk08;        // 08
+    void*         unk10;        // 10
+    void*         unk18;        // 18
+    void*         unk20;        // 20
+    std::uint8_t  unk28[0x50];  // 28
 };
 
 class Base13a86b0 : public First13a8880, public Second13a8880, public Third13a8880

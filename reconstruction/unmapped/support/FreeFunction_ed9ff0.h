@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Itemed9ff0, Arrayed9ff0: GUESS(low) STANDIN
-// unk00, rank, data, unk08, size, Swaped9ff0, a_lhs, a_rhs, tmp, Functioned9ff0, a_arr, a_cmp, a_lo, a_hi, i, j, pivot: GUESS(low)
+// unk00, rank, data, unk08, size, Swaped9ff0, a_lhs, a_rhs, tmp, Functioned9ff0, a_arr, a_cmp, a_lo, a_hi, i, j, pivot, Compareed9ff0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,9 +16,9 @@ struct Itemed9ff0
 
 struct Arrayed9ff0
 {
-    Itemed9ff0** data;          // 00
-    std::uint8_t   unk08[0x8];  // 08
-    std::uint32_t  size;        // 10
+    Itemed9ff0**  data;        // 00
+    std::uint8_t  unk08[0x8];  // 08
+    std::uint32_t size;        // 10
 };
 
 inline int Compareed9ff0(const Itemed9ff0* a_lhs, const Itemed9ff0* a_rhs)

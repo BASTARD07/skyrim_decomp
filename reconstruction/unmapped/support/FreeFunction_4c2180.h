@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // RWLock_4c2180, WriteLockGuard_4c2180, RefObj_4c2180, RefPtr_4c2180, RefArray_4c2180, Manager_4c2180: GUESS(low) STANDIN
-// LockForWrite, UnlockForWrite, unk00, a_lock, lock00, unk08, refCount30, ptr00, FreeArray_ce0ed0, a_array, Data, data00, a_index, Clear, cur, count, size10, i, obj, _InterlockedDecrement, Unregister_64e550, a_entry, g_rwLock_31ecc68, g_manager_219e5d0, Function4c2180, guard: GUESS(low)
+// LockForWrite, UnlockForWrite, a_lock, lock00, unk08, refCount30, ptr00, FreeArray_ce0ed0, a_array, Data, data00, a_index, Clear, cur, count, size10, i, obj, _InterlockedDecrement, Unregister_64e550, a_entry, g_rwLock_31ecc68, g_manager_219e5d0, Function4c2180, guard, writerThread, lock: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,7 +14,8 @@ struct RWLock_4c2180
     void LockForWrite();
     void UnlockForWrite();
 
-    std::uint8_t unk00[0x8];
+    std::uint32_t writerThread;  // 00
+    std::uint32_t lock;          // 04
 };
 
 struct WriteLockGuard_4c2180

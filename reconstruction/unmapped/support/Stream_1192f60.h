@@ -35,7 +35,6 @@ Handle_1192f60* OpenHandle_1192f60(
     std::uint32_t sizeB,
     std::uint64_t sizeC);
 
-
 class Stream_1192f60
 {
 public:

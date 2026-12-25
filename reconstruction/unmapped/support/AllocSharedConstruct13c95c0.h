@@ -1,8 +1,8 @@
 // Source exposure: mixed (this project's unit for 0x13c5d30; the pinned image listing and its run-time type information).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// AllocSharedConstruct13c95c0: GUESS(low) STANDIN
-// kSessionSize13c95c0, Construct_1437c80, a_memory, AllocSharedConstruct5WrappersSharedRef, a_first, a_second, a_key, Optional1301920, a_number, a_argument, bnet, SessionObject13c5ee0, Create13c95c0, memory, gAllocFn_3356368, number, Delete: GUESS(low)
+// AllocSharedConstruct13c95c0, OptionalNumber13c95c0: GUESS(low) STANDIN
+// kSessionSize13c95c0, Construct_1437c80, a_memory, AllocSharedConstruct5WrappersSharedRef, a_first, a_second, a_key, a_number, a_argument, bnet, SessionObject13c5ee0, Create13c95c0, memory, gAllocFn_3356368, Delete, a_value, hasValue, value: GUESS(low)
 // UniquePtr: EXE_RTTI
 #pragma once
 
