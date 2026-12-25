@@ -4,11 +4,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // SortIntersectingEdgesFunctor: EXE_RTTI; as in SortIntersectingEdgesFunctor_11c4c80.h
-// kPathingMemContext, kReservedItems, kReservedResults, a_results, a_arg5, a_arg6, unk08, results, location, radiusSquared, unk3C, unk40: GUESS(low); that the results are of this type is a guess from their size
+// kPathingMemContext, kReservedItems, kReservedResults, a_results, unk08, results, location, radiusSquared: GUESS(low)
+// BSFastNavmeshEdgeLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size agrees with the listing
+// BSFastNavmeshEdgeLocation::edge, BSFastNavmeshEdgeLocation::location, maxHeightBelow, maxHeightAbove, a_maxHeightBelow, a_maxHeightAbove: GUESS(low); after the parameters of the sibling function, in the spelling of this file
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_o2.cpp:595 (the type and those parameters)
 #pragma once
 
 #include "Pathing.h"
 #include "Pathing_11b9af0.h"
+
+// A point on an edge, as the searches hand it out.
+struct BSFastNavmeshEdgeLocation
+{
+    BSFastNavmeshEdgeHandle edge;      // 00
+    NiPoint3                location;  // 18
+};
+static_assert(sizeof(BSFastNavmeshEdgeLocation) == 0x28, "BSFastNavmeshEdgeLocation size");
 
 // guess: collects every edge within a radius of a point.
 struct SortIntersectingEdgesFunctor : public BSPathing::EdgeFoundVisitor
@@ -18,22 +29,24 @@ struct SortIntersectingEdgesFunctor : public BSPathing::EdgeFoundVisitor
     static constexpr std::uint32_t kReservedResults = 10;
 
     // Empties the result array and makes room in it.
-    SortIntersectingEdgesFunctor(const NiPoint3& a_location, float a_radius, float a_arg5, float a_arg6, BSScrapArray<Result1abca28>& a_results) :
-        unk08(kReservedItems), results(a_results), location(a_location), radiusSquared(a_radius * a_radius), unk3C(a_arg5), unk40(a_arg6)
+    SortIntersectingEdgesFunctor(const NiPoint3& a_location, float a_radius, float a_maxHeightBelow, float a_maxHeightAbove,
+        BSScrapArray<BSFastNavmeshEdgeLocation>& a_results) :
+        unk08(kReservedItems), results(a_results), location(a_location), radiusSquared(a_radius * a_radius), maxHeightBelow(a_maxHeightBelow),
+        maxHeightAbove(a_maxHeightAbove)
     {
         results.clear();
         results.ReserveMore(kReservedResults);
     }
 
     // Only the members have something to release. It also has a body of its own at 0x11c4c80.
-    ~SortIntersectingEdgesFunctor() override {}  // 00
-    void Slot01() override;                      // 01
+    ~SortIntersectingEdgesFunctor() override {}                                                     // 00
+    bool operator()(BSNavmesh* a_navMesh, std::uint16_t a_triangle, std::int32_t a_edge) override;  // 01
 
-    BSScrapArray<std::uint32_t>  unk08;          // 08
-    BSScrapArray<Result1abca28>& results;        // 28
-    const NiPoint3&              location;       // 30
-    float                        radiusSquared;  // 38
-    float                        unk3C;          // 3C
-    float                        unk40;          // 40
+    BSScrapArray<std::uint32_t>              unk08;           // 08
+    BSScrapArray<BSFastNavmeshEdgeLocation>& results;         // 28
+    const NiPoint3&                          location;        // 30
+    float                                    radiusSquared;   // 38
+    float                                    maxHeightBelow;  // 3C
+    float                                    maxHeightAbove;  // 40
 };
 static_assert(sizeof(SortIntersectingEdgesFunctor) == 0x48, "SortIntersectingEdgesFunctor size");

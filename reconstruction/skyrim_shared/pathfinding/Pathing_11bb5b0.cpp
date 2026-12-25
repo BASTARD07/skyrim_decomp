@@ -7,9 +7,10 @@
 // Adapted bodies: none from a community or sibling source; the shape follows the unit skyrim_shared/pathfinding/Pathing_4db8d0
 #include "Pathing_11bb5b0.h"
 
-// guess: runs the query for callers that do not need the location it fills in; only its result is returned.
-bool Pathing::Function11bb5b0(void* a_arg1, void* a_arg2, float a_arg3, void* a_arg4, void* a_arg5)
+// guess: checks the line of sight for a mover of some width, for callers that do not need the location where it ended.
+bool Pathing::Function11bb5b0(BSPathingLocation& a_from, BSPathingLocation& a_to, float a_radius, CheckLineOfSightFilter* a_centerFilter,
+    CheckLineOfSightFilter* a_sideFilter)
 {
     BSPathingLocation location;
-    return Function11bb220(a_arg1, a_arg2, a_arg3, location, a_arg4, a_arg5);
+    return Function11bb220(a_from, a_to, a_radius, location, a_centerFilter, a_sideFilter);
 }

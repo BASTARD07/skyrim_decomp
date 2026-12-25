@@ -14,14 +14,14 @@ namespace
 }
 
 // guess: walks what lies around a point on one navmesh and hands out the nearest open edge when it is nearer than the radius.
-bool Pathing::Function11b9c10(const BSTSmartPointer<BSNavmesh>& a_navMesh, const NiPoint3& a_location, float a_radius, Result1abca28& a_resultOut)
+bool Pathing::Function11b9c10(const BSTSmartPointer<BSNavmesh>& a_navMesh, const NiPoint3& a_location, float a_radius, BSNavmeshEdgeLocation& a_resultOut)
 {
     AutoMemContext context(kPathingMemContext);
     FindClosestOpenEdgeFunctor visitor(a_location, a_radius);
     Function11c4560(&Function11c6fd0, a_navMesh, a_location, a_radius, visitor);
     const bool found = visitor.radius * visitor.radius > visitor.bestDistanceSquared;
     if (found) {
-        a_resultOut = visitor.result;
+        a_resultOut = visitor.bestEdge;
     }
     return found;
 }

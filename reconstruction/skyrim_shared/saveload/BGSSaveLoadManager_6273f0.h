@@ -5,11 +5,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_5_f4.cpp:208 resembles TESFile::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
 // TESFile, TESFile::file, TESFile::fileName, a_cacheSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); what follows the path is not split up
 // lastError, threadSafeParent, threadSafeFileMap, unk018, unk020, unk028, unk029, lockedFile, formUserDataBitArray, formVersionBitArray, formIDBitArray, path, buffer, bufferAllocSize, BSFile, TESBitArrayFile: CRASHLOGGER_PDB(59818@2026.10.24)
-// Single_15999d0, StaticSingleton, StaticSingleton::Op15999d0, text454: STANDIN GUESS(low); as in the solved units leaves/StaticSingleton.h and bsscript/ConsoleFunctions_37fdb0.h
+// BSGameDataSystemUtility, BSWin32GameDataSystemUtility: EXE_RTTI; the slots are those of the class tables. The members are those that the constructor at 0x159a430 sets
+// StaticSingleton, StaticSingleton::Op15999d0: STANDIN GUESS(low); as in the solved unit leaves/StaticSingleton.h. That it hands out a BSWin32GameDataSystemUtility follows from the constructor it calls, 0x159f040
+// modFolder: GUESS(low); the solved unit bsscript/ConsoleFunctions_37fdb0.h, which calls it text454, takes it for a folder of the mod files too
 // callback: GUESS(low); as in the solved unit unmapped/support/InputListener_60fc00.h
+// Slot01, Slot02, Slot03, Slot04, Slot05, unk008, unk009, unk00A, unk00C, unk010, unk430, unk438, unk440, unk448, unk450, unk558, unk660, unk678, unk680, unk698, unk6B8, unk6D0: GUESS(low)
 // TESFile::SetChecked, TESDataHandler, TESDataHandler::FindModByFileName_14016D1B0, a_fileName: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_dataHandler219ded8: GUESS(low); named as in bsmain/TES_1a2520.h
-// TESFile::TESFile, TESFile::Function1cc730, a_directory, a_unk4, a_unk5, a_size, a_checked, unk000, unk26C, unk458, g_pathFormat17f6430, kDefaultCacheSize, index, name, loaded, directory, opened: GUESS(low)
+// TESFile::TESFile, TESFile::Function1cc730, a_directory, a_unk4, a_unk5, a_size, a_checked, unk26C, g_pathFormat17f6430, kDefaultCacheSize, index, name, loaded, directory, opened: GUESS(low)
 #pragma once
 
 #include "BGSSaveLoadManager.h"
@@ -59,22 +62,53 @@ public:
 };
 extern TESDataHandler* g_dataHandler219ded8;  // rva: 0x219ded8
 
-// The one object of a class that is not identified. Other solved units read the folder of the mod files from it, keep a
-// callback in it and register add-on content with it. What precedes the folder is not known. Partial view.
-struct Single_15999d0
+// Finds the game's data files and those of mods.
+class BSGameDataSystemUtility
 {
-    std::uint32_t unk000[0x115];  // 000
-    char          text454[4];     // 454; guess: the folder of the mod files. Only its start is declared, its length is not known
-    std::uint32_t unk458[0x96];   // 458
-    void (*callback)();           // 6B0
-};
-static_assert(offsetof(Single_15999d0, text454) == 0x454, "Single_15999d0::text454 offset");
-static_assert(offsetof(Single_15999d0, callback) == 0x6B0, "Single_15999d0::callback offset");
+public:
+    virtual ~BSGameDataSystemUtility();  // 00
+    virtual void Slot01();               // 01
+    virtual void Slot02();               // 02
+    virtual void Slot03();               // 03
+    virtual void Slot04();               // 04
+    virtual void Slot05();               // 05
 
-// The accessor of that object.
+    bool                    unk008;          // 008
+    bool                    unk009;          // 009
+    bool                    unk00A;          // 00A
+    std::uint32_t           unk00C;          // 00C
+    char                    unk010[0x420];   // 010; starts as an empty text
+    std::uint64_t           unk430;          // 430
+    std::uint32_t           unk438;          // 438
+    std::uint64_t           unk440;          // 440
+    std::uint64_t           unk448;          // 448
+    std::uint32_t           unk450;          // 450
+    char                    modFolder[260];  // 454; guess: the folder of the mod files
+    char                    unk558[260];     // 558; starts as an empty text
+    BSTArray<void*>         unk660;          // 660; the element type is not known
+    bool                    unk678;          // 678
+    BSTArray<void*>         unk680;          // 680; the element type is not known
+    BSTArray<BSFixedString> unk698;          // 698
+    void (*callback)();                      // 6B0
+    BSTArray<void*>         unk6B8;          // 6B8; the element type is not known
+    std::uint64_t           unk6D0;          // 6D0
+};
+static_assert(offsetof(BSGameDataSystemUtility, modFolder) == 0x454, "BSGameDataSystemUtility::modFolder offset");
+static_assert(offsetof(BSGameDataSystemUtility, callback) == 0x6B0, "BSGameDataSystemUtility::callback offset");
+static_assert(sizeof(BSGameDataSystemUtility) == 0x6D8, "BSGameDataSystemUtility size");
+
+// The one for this platform; it adds no members.
+class BSWin32GameDataSystemUtility : public BSGameDataSystemUtility
+{
+public:
+    ~BSWin32GameDataSystemUtility() override;  // 00
+    void Slot02() override;                    // 02
+};
+
+// The accessor of the one such object.
 struct StaticSingleton
 {
-    static Single_15999d0* Op15999d0();  // callee at 0x15999d0
+    static BSWin32GameDataSystemUtility* Op15999d0();  // callee at 0x15999d0
 };
 
 // guess: the pattern of a folder path with one text field.

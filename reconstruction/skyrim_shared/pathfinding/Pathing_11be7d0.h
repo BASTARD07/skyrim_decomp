@@ -1,35 +1,41 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included headers
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers; types from a sibling decompilation).
+// Code origin: original reconstruction from the pinned image listing, except the functor of the cited sibling; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: none in this file; the included headers name their own
-// Work11c7210, Element11be7d0: STANDIN GUESS(low); what the pass is and what the array refers to are not known
-// Work11c7210::Function11c7210, array, solution, nodeCount, lastNode, unk18, a_array: GUESS(low)
+// Adapted bodies: the constructor of FindMatchingEdgeFunctorKeepSmartPointers is that of the sibling source below; the included headers name their own
+// FindMatchingEdgeFunctorKeepSmartPointers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_1_f5_mbsscraparray-bstarray-nipoint3a-nipoint3copy-nipoint3.cpp:151 (the functor, which BSPathing::ComputePathTangents uses there with such an array)
+// PathTangentPass11c7210: STANDIN GUESS(low); a class for the callee at 0x11c7210, which works out the tangents of the nodes
+// Function11c7210, keptNavMeshes, edgeFunctor, solution, nodeCount, lastNode, radius, navMeshes, pass, a_navMeshes, a_edgeFunctor: GUESS(low)
 #pragma once
 
 #include "Pathing.h"
 
-// What the scratch array refers to; only its count and destructor are seen here.
-class Element11be7d0 : public BSIntrusiveRefCounted
+// guess: finds the triangle on the other side of an edge and keeps each navmesh it passes alive in an array.
+class FindMatchingEdgeFunctorKeepSmartPointers
 {
 public:
-    virtual ~Element11be7d0();  // 00
-};
+    // Remembers the array to keep the navmeshes in.
+    explicit FindMatchingEdgeFunctorKeepSmartPointers(BSScrapArray<BSTSmartPointer<BSNavmesh>>& a_navMeshes) : keptNavMeshes(a_navMeshes) {}
 
-// A pass over the nodes of a solution, with its arguments.
-class Work11c7210
+    BSScrapArray<BSTSmartPointer<BSNavmesh>>& keptNavMeshes;  // 00
+};
+static_assert(sizeof(FindMatchingEdgeFunctorKeepSmartPointers) == 0x8, "FindMatchingEdgeFunctorKeepSmartPointers size");
+
+// guess: the pass that works out the tangents of a path, with its arguments.
+class PathTangentPass11c7210
 {
 public:
     // Covers all nodes of the solution, or all but the last one when that is flagged.
-    Work11c7210(BSScrapArray<BSTSmartPointer<Element11be7d0>>* const& a_array, BSPathingSolution* a_solution, float a_arg2) :
-        array(a_array),
+    PathTangentPass11c7210(const FindMatchingEdgeFunctorKeepSmartPointers& a_edgeFunctor, BSPathingSolution& a_solution, float a_radius) :
+        edgeFunctor(a_edgeFunctor),
         solution(a_solution),
-        nodeCount(a_solution->currentPathingNodes.size()),
+        nodeCount(a_solution.currentPathingNodes.size()),
         lastNode(nodeCount - 1),
-        unk18(a_arg2)
+        radius(a_radius)
     {
         // NOTE: original: the last node is read without a check that there is one
-        if (a_solution->currentPathingNodes.back().location.HasClientDataFlag4()) {
+        if (a_solution.currentPathingNodes.back().location.HasClientDataFlag4()) {
             --nodeCount;
             --lastNode;
         }
@@ -37,10 +43,10 @@ public:
 
     void Function11c7210();  // callee at 0x11c7210
 
-    BSScrapArray<BSTSmartPointer<Element11be7d0>>* const& array;      // 00; holds the address of a pointer to the array
-    BSPathingSolution*                                    solution;   // 08
-    std::uint32_t                                         nodeCount;  // 10
-    std::uint32_t                                         lastNode;   // 14
-    float                                                 unk18;      // 18
+    const FindMatchingEdgeFunctorKeepSmartPointers& edgeFunctor;  // 00
+    BSPathingSolution&                              solution;     // 08
+    std::uint32_t                                   nodeCount;    // 10
+    std::uint32_t                                   lastNode;     // 14
+    float                                           radius;       // 18
 };
-static_assert(sizeof(Work11c7210) == 0x20, "Work11c7210 size");
+static_assert(sizeof(PathTangentPass11c7210) == 0x20, "PathTangentPass11c7210 size");

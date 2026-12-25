@@ -1,12 +1,15 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included headers
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers; types from a sibling decompilation).
+// Code origin: original reconstruction from the pinned image listing, except the types of the cited sibling; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: none in this file; the included headers name their own
+// Adapted bodies: BSFastNavmeshTriHandle::operator= is that of the sibling source below; the included headers name their own
 // FindClosestOpenEdgeFunctor, FindClosestOpenEdgeFunctor::FindClosestOpenEdgeFunctor: EXE_RTTI; in an unnamed namespace in the image
-// Location1abca28, Hit1abca28, Result1abca28: GUESS(low); named after the address of the class table of the functor that holds them; their nesting is a guess from what the copies leave out
+// BSFastNavmeshTriHandle, BSFastNavmeshTriHandle::operator=, BSFastNavmeshEdgeHandle, BSNavmeshEdgeLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// navMesh, triangle, edge, BSNavmeshEdgeLocation::location, bestEdge: GUESS(low); after the sibling's names, in the spelling of this file
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_f4_mnipoint3copy.cpp:35 (these types and the member names of the functor)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:213 resembles BSFastNavmeshTriHandle::operator= (found by the origin check; not opened for this file; CC0-1.0)
 // TriangleFilter11be740, a_filter: GUESS(low); as in the solved unit Pathing_11be740.h
-// Location1abca28::operator=, a_rhs, Function11c43f0, Function11c4560, kPathingMemContext, a_visitor, unk00, unk08, unk10, unk18, FindClosestOpenEdgeFunctor::location, FindClosestOpenEdgeFunctor::radius, result, bestDistanceSquared: GUESS(low)
+// a_rhs, Function11c43f0, Function11c4560, kPathingMemContext, a_visitor, FindClosestOpenEdgeFunctor::location, FindClosestOpenEdgeFunctor::radius, bestDistanceSquared: GUESS(low)
 #pragma once
 
 #include <cfloat>
@@ -15,37 +18,37 @@
 #include "bscore/AutoMemContext.h"
 #include "unmapped/wrappers/FreeFunction_11c6fd0.h"
 
-// guess: where the walk found something; the gap after unk08 is only padding.
-struct Location1abca28
+// A triangle of a navmesh; the gap after its number is only padding.
+struct BSFastNavmeshTriHandle
 {
-    // Copies field by field.
-    Location1abca28& operator=(const Location1abca28& a_rhs)
+    // Copies member by member.
+    BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& a_rhs)
     {
-        unk00 = a_rhs.unk00;
-        unk08 = a_rhs.unk08;
+        navMesh = a_rhs.navMesh;
+        triangle = a_rhs.triangle;
         return *this;
     }
 
-    void*         unk00;  // 00
-    std::uint16_t unk08;  // 08
+    BSNavmesh*    navMesh;   // 00
+    std::uint16_t triangle;  // 08
 };
-static_assert(sizeof(Location1abca28) == 0x10, "Location1abca28 size");
+static_assert(sizeof(BSFastNavmeshTriHandle) == 0x10, "BSFastNavmeshTriHandle size");
 
-// guess: that place and one more value found with it.
-struct Hit1abca28
+// An edge of a triangle.
+struct BSFastNavmeshEdgeHandle
 {
-    Location1abca28 unk00;  // 00
-    std::uint32_t   unk10;  // 10
+    BSFastNavmeshTriHandle triangle;  // 00
+    std::int32_t           edge;      // 10
 };
-static_assert(sizeof(Hit1abca28) == 0x18, "Hit1abca28 size");
+static_assert(sizeof(BSFastNavmeshEdgeHandle) == 0x18, "BSFastNavmeshEdgeHandle size");
 
-// guess: what the walk found.
-struct Result1abca28
+// A point on an edge.
+struct BSNavmeshEdgeLocation
 {
-    Hit1abca28 unk00;  // 00
-    NiPoint3   unk18;  // 18
+    BSFastNavmeshEdgeHandle edge;      // 00
+    NiPoint3                location;  // 18
 };
-static_assert(sizeof(Result1abca28) == 0x28, "Result1abca28 size");
+static_assert(sizeof(BSNavmeshEdgeLocation) == 0x28, "BSNavmeshEdgeLocation size");
 
 // guess: keeps the nearest open edge within a radius of a point.
 class FindClosestOpenEdgeFunctor : public BSPathing::EdgeFoundVisitor
@@ -56,12 +59,12 @@ public:
         location(a_location), radius(a_radius), bestDistanceSquared(FLT_MAX)
     {}
 
-    void Slot01() override;  // 01
+    bool operator()(BSNavmesh* a_navMesh, std::uint16_t a_triangle, std::int32_t a_edge) override;  // 01
 
-    NiPoint3      location;             // 08
-    float         radius;               // 14
-    Result1abca28 result;               // 18
-    float         bestDistanceSquared;  // 40
+    NiPoint3              location;             // 08
+    float                 radius;               // 14
+    BSNavmeshEdgeLocation bestEdge;             // 18
+    float                 bestDistanceSquared;  // 40
 };
 static_assert(sizeof(FindClosestOpenEdgeFunctor) == 0x48, "FindClosestOpenEdgeFunctor size");
 

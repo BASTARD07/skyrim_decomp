@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4db070 Pathing::GetPathingCell
-// Adapted bodies: none from a community or sibling source; the cell branch packs the coordinates as the unit Pathing_4daf00 does; the headers name their own
+// Adapted bodies: none in this file; the headers name their own
 #include "Pathing_4db070.h"
 
 namespace
@@ -19,10 +19,7 @@ namespace
             const TESWorldSpace* cellWorldSpace = a_cell->IsInteriorCell() ? nullptr : a_cell->worldSpace;
             if (cellWorldSpace) {
                 a_info.worldSpaceID = cellWorldSpace->GetFormID();
-                std::int32_t x;
-                std::int32_t y;
-                a_cell->GetCoordinates(x, y);
-                a_info.cellID = (static_cast<std::int16_t>(x) << 16) | static_cast<std::uint16_t>(y);
+                a_info.cellID = a_cell->GetKeyForCell();
             } else {
                 a_info.cellID = a_cell->GetFormID();
             }

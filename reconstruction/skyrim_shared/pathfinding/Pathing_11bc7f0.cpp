@@ -7,10 +7,11 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "Pathing_11bc7f0.h"
 
-// Keeps the counted object alive while the call that takes it as a plain pointer runs, and returns that call's result.
-bool Pathing::Function11bc7f0(const BSTSmartPointer<RefCounted11bc7f0>& a_shared, void* a_arg2, void* a_arg3, void* a_arg4,
-    void* a_arg5, void* a_arg6, void* a_arg7, void* a_arg8)
+// guess: checks an arc on a navmesh. Keeps the navmesh alive while the check, which takes it as a plain pointer, runs.
+bool Pathing::Function11bc7f0(const BSTSmartPointer<BSNavmesh>& a_navMesh, std::uint16_t a_triangle, std::int32_t a_edgeIndex, Sphere& a_sphere,
+    const AngleSinCosArc& a_arc, BSFastNavmeshEdgeLocation* a_intersectionOut, BSFastNavmeshTriLocation* a_locationOut,
+    CheckLineOfSightFilter* a_sightFilter)
 {
-    BSTSmartPointer<RefCounted11bc7f0> object(a_shared);
-    return Function11bc8b0(object.get(), a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_arg7, a_arg8);
+    BSTSmartPointer<BSNavmesh> navMesh(a_navMesh);
+    return Function11bc8b0(navMesh.get(), a_triangle, a_edgeIndex, a_sphere, a_arc, a_intersectionOut, a_locationOut, a_sightFilter);
 }

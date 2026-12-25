@@ -2,22 +2,28 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; the included header names its own
-// LoadEntryRequest: EXE_RTTI; the class table the target stores is this class's
+// bgs, saveload, LoadEntryRequest: EXE_RTTI; the class table the target stores is this class's
 // kLoadEntryFlags, LoadEntryRequest::entry, request, a_entry: GUESS(low)
 #pragma once
 
 #include "BGSSaveLoadManager.h"
 
-// The request that loads one save entry.
-class LoadEntryRequest : public Request
+namespace bgs
 {
-public:
-    static constexpr std::uint32_t kLoadEntryFlags = 0x50001000;
+    namespace saveload
+    {
+        // The request that loads one save entry.
+        class LoadEntryRequest : public Request
+        {
+        public:
+            static constexpr std::uint32_t kLoadEntryFlags = 0x50001000;
 
-    // Makes a request for one entry.
-    explicit LoadEntryRequest(BGSSaveLoadFileEntry* a_entry) : Request(kLoadEntryFlags, kRequestArg2), entry(a_entry) {}
-    ~LoadEntryRequest() override;  // 00
+            // Makes a request for one entry.
+            explicit LoadEntryRequest(BGSSaveLoadFileEntry* a_entry) : Request(kLoadEntryFlags, kRequestArg2), entry(a_entry) {}
+            ~LoadEntryRequest() override;  // 00
 
-    BGSSaveLoadFileEntry* entry;  // 18
-};
-static_assert(sizeof(LoadEntryRequest) == 0x20, "LoadEntryRequest size");
+            BGSSaveLoadFileEntry* entry;  // 18
+        };
+        static_assert(sizeof(LoadEntryRequest) == 0x20, "LoadEntryRequest size");
+    }
+}

@@ -6,6 +6,9 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "BGSSaveLoadManager_625a10.h"
 
+using bgs::saveload::LoadEntryRequest;
+using bgs::saveload::Request;
+
 // guess: keeps a copy of the entry as the pending one, then queues a request for the entry.
 void BGSSaveLoadManager::Function625a10(BGSSaveLoadFileEntry* a_entry)
 {

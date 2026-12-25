@@ -13,14 +13,14 @@ namespace
     constexpr std::uint32_t kPathingMemContext = 0x4B;
 }
 
-// guess: runs a query that fills in a location and tells whether it ended on the given navmesh triangle.
-bool Pathing::Function11bb0d0(void* a_arg1, void* a_arg2, BSNavmesh* a_navMesh, std::uint16_t a_triangle,
-    BSPathingLocation* a_locationOut, void* a_arg6)
+// guess: checks the line of sight from a location to a point and tells whether it ended on the given navmesh triangle.
+bool Pathing::Function11bb0d0(BSPathingLocation& a_from, const NiPoint3& a_to, BSNavmesh* a_navMesh, std::uint16_t a_triangle,
+    BSPathingLocation* a_locationOut, CheckLineOfSightFilter* a_sightFilter)
 {
     AutoMemContext context(kPathingMemContext);
     BSPathingLocation localLocation;
     BSPathingLocation* const location = a_locationOut ? a_locationOut : &localLocation;
-    bool result = Function11bae60(a_arg1, a_arg2, location, a_arg6);
+    bool result = Function11bae60(a_from, a_to, location, a_sightFilter);
     if (result) {
         BSTSmartPointer<BSNavmesh> navMesh;
         std::uint16_t triangle = BSPathingLocation::kNoTriangle;

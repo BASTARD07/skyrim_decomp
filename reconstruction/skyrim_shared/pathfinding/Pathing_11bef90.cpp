@@ -8,9 +8,11 @@
 #include "Pathing_11bef90.h"
 
 // Makes a triangle path splitter for the request and passes it on with the caller's own arguments.
-bool Pathing::Function11bef90(const BSPathingRequest* a_request, void* a_arg2, IPathSmootherRayCast* a_rayCast, void* a_arg5,
-    void* a_arg6, BSScrapArray<void*>* a_array, void* a_arg8, void* a_arg9)
+bool Pathing::Function11bef90(const BSPathingRequest& a_request, BSPathingSolution& a_solution, IPathSmootherRayCast& a_rayCast,
+    const NiPoint3& a_from, const NiPoint3& a_to, BSScrapArray<BSFastNavmeshEdgeHandle>& a_segmentEdges,
+    const BSScrapArray<BSFastNavmeshTriLocation>& a_triangles,
+    const BSScrapArray<BSFastNavmeshEdgeHandle>& a_edges)
 {
     TrianglePathWaterAndLedgeSplitter splitter(a_request);
-    return Function11bf0c0(a_request, a_arg2, a_rayCast, &splitter, a_arg5, a_arg6, a_array, a_arg8, a_arg9);
+    return Function11bf0c0(a_request, a_solution, a_rayCast, splitter, a_from, a_to, a_segmentEdges, a_triangles, a_edges);
 }

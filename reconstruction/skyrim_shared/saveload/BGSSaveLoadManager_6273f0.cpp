@@ -19,7 +19,7 @@ void BGSSaveLoadManager::Function6273f0()
         TESFile* loaded = g_dataHandler219ded8->FindModByFileName_14016D1B0(name);
         if (!loaded) {
             FixedString260 directory;
-            directory.Format(g_pathFormat17f6430, StaticSingleton::Op15999d0()->text454);
+            directory.Format(g_pathFormat17f6430, StaticSingleton::Op15999d0()->modFolder);
             // NOTE: original does not check the allocation, and neither stores nor frees the new file here.
             TESFile* opened = new TESFile(directory.c_str(), name, kDefaultCacheSize, 0, nullptr);
             if (opened->file) {

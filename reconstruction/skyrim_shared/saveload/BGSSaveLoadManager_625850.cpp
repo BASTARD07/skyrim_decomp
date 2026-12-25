@@ -6,6 +6,8 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "BGSSaveLoadManager_625850.h"
 
+using bgs::saveload::Request;
+
 namespace
 {
     constexpr std::uint32_t kReaderRequestFlags = 0xD0002000;

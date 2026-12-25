@@ -8,10 +8,11 @@
 #include "Pathing_11bee50.h"
 
 // Does the same as Function11bef90, but with a scratch array of its own that is dropped at the end.
-bool Pathing::Function11bee50(const BSPathingRequest* a_request, void* a_arg2, IPathSmootherRayCast* a_rayCast, void* a_arg5,
-    void* a_arg6, void* a_arg8, void* a_arg9)
+bool Pathing::Function11bee50(const BSPathingRequest& a_request, BSPathingSolution& a_solution, IPathSmootherRayCast& a_rayCast,
+    const NiPoint3& a_from, const NiPoint3& a_to, const BSScrapArray<BSFastNavmeshTriLocation>& a_triangles,
+    const BSScrapArray<BSFastNavmeshEdgeHandle>& a_edges)
 {
-    BSScrapArray<void*> array;
+    BSScrapArray<BSFastNavmeshEdgeHandle> segmentEdges;
     TrianglePathWaterAndLedgeSplitter splitter(a_request);
-    return Function11bf0c0(a_request, a_arg2, a_rayCast, &splitter, a_arg5, a_arg6, &array, a_arg8, a_arg9);
+    return Function11bf0c0(a_request, a_solution, a_rayCast, splitter, a_from, a_to, segmentEdges, a_triangles, a_edges);
 }

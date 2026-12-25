@@ -15,18 +15,18 @@ namespace
     constexpr std::uint32_t kReservedItems = 10;
 }
 
-// guess: searches a way through teleport doors between two points; on success the path also keeps both points.
-bool Pathing::Function4d98d0(const NiPoint3& a_from, const NiPoint3& a_to, TeleportPath& a_path, std::uint32_t a_arg4,
-    float a_arg5, void* a_arg6, std::uint32_t a_arg7)
+// Searches a way through teleport doors between two locations; on success the path also keeps both points.
+bool Pathing::Function4d98d0(const BSPathingLocation& a_from, const BSPathingLocation& a_to, TeleportPath& a_path,
+    TELEPORT_DOOR_PATH_RESTRICTION a_restriction, float a_maxDistance, BSPathingLockData* a_lockData, DOOR_LOCK_DISPOSITION a_lockDisposition)
 {
     AutoMemContext context(kMemContext4E);
     TeleportDoorSearch search;
     a_path.Clear();
     a_path.spaces.Reserve(kReservedItems);
     a_path.teleportRefs.Reserve(kReservedItems);
-    if (search.Function4e48b0(a_from, a_to, a_path, a_arg4, a_arg5, a_arg6, a_arg7)) {
-        a_path.start = a_from;
-        a_path.end = a_to;
+    if (search.BuildNodePath(a_from, a_to, a_path, a_restriction, a_maxDistance, a_lockData, a_lockDisposition)) {
+        a_path.start = a_from.location;
+        a_path.end = a_to.location;
         return true;
     }
     return false;

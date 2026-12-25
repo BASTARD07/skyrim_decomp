@@ -13,7 +13,7 @@
 // BGSSaveLoadFileEntry, fileName, characterName, characterTitle, currentLocation, playTime, characterRace, saveVersion, saveNumber, characterLevel, currentExperience, requiredExperience, screenshotWidth, screenshotHeight, unk4C, fileTime, saveTime, unk60, unk65, unk66, unk67, unk68, modded, saveType, BGSSaveLoadFileEntry::characterID, PopulateFileEntryData: CRASHLOGGER_PDB(59818@2026.10.24)
 // populateState: GUESS(low); named as in the solved unit BGSSaveLoadFileEntry_6149f0.h
 // BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Request: EXE_RTTI
+// bgs, saveload, Request: EXE_RTTI
 // Request::unk0C, Request::unk10: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Request::Request: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTMessageQueue, BSTCommonMessageQueue, BSTCommonStaticMessageQueue, Push, TryPush, Pop, TryPop, PushInternal, PopInternal, a_obj, BSTCommonMessageQueue::lock, queueBuffer, numEntries, pushIdx, popIdx: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -189,22 +189,28 @@ static_assert(offsetof(BGSSaveLoadFileEntry, characterLevel) == 0x38, "BGSSaveLo
 static_assert(offsetof(BGSSaveLoadFileEntry, populateState) == 0x64, "BGSSaveLoadFileEntry::populateState offset");
 static_assert(sizeof(BGSSaveLoadFileEntry) == 0x78, "BGSSaveLoadFileEntry size");
 
-// A queued save or load job.
-class Request : public BSIntrusiveRefCounted
+namespace bgs
 {
-public:
-    static constexpr std::uint32_t kRequestArg2 = 1;
+    namespace saveload
+    {
+        // A queued save or load job.
+        class Request : public BSIntrusiveRefCounted
+        {
+        public:
+            static constexpr std::uint32_t kRequestArg2 = 1;
 
-    // Requests are allocated from the game heap.
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+            // Requests are allocated from the game heap.
+            static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    Request(std::uint32_t a_flags, std::uint32_t a_arg2);  // callee at 0x632b30
-    virtual ~Request();                                    // 00
+            Request(std::uint32_t a_flags, std::uint32_t a_arg2);  // callee at 0x632b30
+            virtual ~Request();                                    // 00
 
-    std::int32_t  unk0C;  // 0C
-    std::uint32_t unk10;  // 10
-};
-static_assert(sizeof(Request) == 0x18, "Request size");
+            std::int32_t  unk0C;  // 0C
+            std::uint32_t unk10;  // 10
+        };
+        static_assert(sizeof(Request) == 0x18, "Request size");
+    }
+}
 
 // Hands messages from one thread to another.
 template <class T>
@@ -248,7 +254,7 @@ public:
     std::uint32_t pushIdx;                        // 54
     std::uint32_t popIdx;                         // 58
 };
-static_assert(sizeof(BSTCommonStaticMessageQueue<BSTSmartPointer<Request>, 8>) == 0x60, "BSTCommonStaticMessageQueue size");
+static_assert(sizeof(BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8>) == 0x60, "BSTCommonStaticMessageQueue size");
 
 // Keeps the list of saves and works through the requests to save and load.
 class BGSSaveLoadManager :
@@ -262,12 +268,12 @@ public:
     class Thread : public BSThread
     {
     public:
-        void sub_14058C2E0(BSTSmartPointer<Request>* a_request);  // callee at 0x62a160
+        void sub_14058C2E0(BSTSmartPointer<bgs::saveload::Request>* a_request);  // callee at 0x62a160
 
-        bool                                                     isRunnning;                   // 50
-        bool                                                     isBusy;                       // 51
-        void*                                                    haveTask;                     // 58; the handle of an event flag
-        BSTCommonStaticMessageQueue<BSTSmartPointer<Request>, 8> asyncSaveLoadOperationQueue;  // 60
+        bool                                                                    isRunnning;                   // 50
+        bool                                                                    isBusy;                       // 51
+        void*                                                                   haveTask;                     // 58; the handle of an event flag
+        BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> asyncSaveLoadOperationQueue;  // 60
     };
     static_assert(sizeof(Thread) == 0xC0, "BGSSaveLoadManager::Thread size");
 
@@ -297,7 +303,7 @@ public:
     void Function6273f0();
 
     // A request whose unk0C field is negative goes to the queue; any other goes to the thread.
-    void Function6259e0(BSTSmartPointer<Request>& a_request)
+    void Function6259e0(BSTSmartPointer<bgs::saveload::Request>& a_request)
     {
         // NOTE: original has no check for a failed allocation before this read.
         if (a_request->unk0C < 0) {
@@ -307,39 +313,39 @@ public:
         }
     }
 
-    BSTScatterTable<CharacterKey, BSFixedString>             playerIDNameMap;         // 070
-    std::uint64_t                                            unk0A0;                  // 0A0
-    std::uint32_t                                            unk0A8;                  // 0A8
-    std::uint32_t                                            unk0AC;                  // 0AC
-    std::uint32_t                                            unk0B0;                  // 0B0
-    std::uint32_t                                            unk0B4;                  // 0B4
-    std::uint64_t                                            unk0B8;                  // 0B8
-    std::uint64_t                                            unk0C0;                  // 0C0
-    std::uint64_t                                            unk0C8;                  // 0C8
-    std::uint32_t                                            currentCharacterID;      // 0D0
-    std::uint32_t                                            currentCharacterModded;  // 0D4
-    std::uint32_t                                            displayCharacterID;      // 0D8
-    std::uint32_t                                            displayCharacterModded;  // 0DC
-    CharacterKey                                             unk0E0;                  // 0E0; guess: whose saves the list holds
-    BSTArray<SaveEntry>                                      loadedEntries;           // 0E8
-    BSTArray<BGSSaveLoadFileEntry*>                          saveGameList;            // 100
-    std::uint8_t                                             unk118;                  // 118
-    std::uint32_t                                            saveCount;               // 11C
-    std::uint8_t                                             unk120;                  // 120; guess: set while saves only count bytes; skipPayload in the solved BGSSaveGameBuffer_639990.h
-    std::uint64_t                                            tickCount;               // 128
-    std::uint8_t                                             unk130;                  // 130
-    FixedString260                                           lastFile;                // 138; the name of the save used last
-    std::int32_t                                             unk250;                  // 250
-    SaveFileReader6149f0*                                    unk258;                  // 258; set while a save is open
-    std::uint64_t                                            unk260[0xA];             // 260
-    std::uint16_t                                            unk2B0;                  // 2B0
-    bool                                                     unk2B2;                  // 2B2
-    BGSSaveLoadFileEntry*                                    pendingSaveEntry;        // 2B8
-    BSTArray<BSFixedString>                                  unk2C0;                  // 2C0
-    BSTArray<BSFixedString>                                  unk2D8;                  // 2D8
-    std::uint8_t                                             unk2F0;                  // 2F0
-    Thread                                                   thread;                  // 2F8
-    BSTCommonStaticMessageQueue<BSTSmartPointer<Request>, 8> unk370;                  // 3B8
+    BSTScatterTable<CharacterKey, BSFixedString>                            playerIDNameMap;         // 070
+    std::uint64_t                                                           unk0A0;                  // 0A0
+    std::uint32_t                                                           unk0A8;                  // 0A8
+    std::uint32_t                                                           unk0AC;                  // 0AC
+    std::uint32_t                                                           unk0B0;                  // 0B0
+    std::uint32_t                                                           unk0B4;                  // 0B4
+    std::uint64_t                                                           unk0B8;                  // 0B8
+    std::uint64_t                                                           unk0C0;                  // 0C0
+    std::uint64_t                                                           unk0C8;                  // 0C8
+    std::uint32_t                                                           currentCharacterID;      // 0D0
+    std::uint32_t                                                           currentCharacterModded;  // 0D4
+    std::uint32_t                                                           displayCharacterID;      // 0D8
+    std::uint32_t                                                           displayCharacterModded;  // 0DC
+    CharacterKey                                                            unk0E0;                  // 0E0; guess: whose saves the list holds
+    BSTArray<SaveEntry>                                                     loadedEntries;           // 0E8
+    BSTArray<BGSSaveLoadFileEntry*>                                         saveGameList;            // 100
+    std::uint8_t                                                            unk118;                  // 118
+    std::uint32_t                                                           saveCount;               // 11C
+    std::uint8_t                                                            unk120;                  // 120; guess: set while saves only count bytes; skipPayload in the solved BGSSaveGameBuffer_639990.h
+    std::uint64_t                                                           tickCount;               // 128
+    std::uint8_t                                                            unk130;                  // 130
+    FixedString260                                                          lastFile;                // 138; the name of the save used last
+    std::int32_t                                                            unk250;                  // 250
+    SaveFileReader6149f0*                                                   unk258;                  // 258; set while a save is open
+    std::uint64_t                                                           unk260[0xA];             // 260
+    std::uint16_t                                                           unk2B0;                  // 2B0
+    bool                                                                    unk2B2;                  // 2B2
+    BGSSaveLoadFileEntry*                                                   pendingSaveEntry;        // 2B8
+    BSTArray<BSFixedString>                                                 unk2C0;                  // 2C0
+    BSTArray<BSFixedString>                                                 unk2D8;                  // 2D8
+    std::uint8_t                                                            unk2F0;                  // 2F0
+    Thread                                                                  thread;                  // 2F8
+    BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> unk370;                  // 3B8
 };
 static_assert(offsetof(BGSSaveLoadManager, playerIDNameMap) == 0x70, "BGSSaveLoadManager::playerIDNameMap offset");
 static_assert(offsetof(BGSSaveLoadManager, saveGameList) == 0x100, "BGSSaveLoadManager::saveGameList offset");

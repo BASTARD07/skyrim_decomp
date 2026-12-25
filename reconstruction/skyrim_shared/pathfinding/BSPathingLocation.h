@@ -49,7 +49,8 @@
 // ReadFloat, ReadUInt32, WriteFloat, WriteUInt32: GUESS(low); as in the solved units BSPathingAvoidNode_11fe7f0.h and unmapped/support/FreeFunction_11b8320.h, with the results of the classes that implement them
 // SetLocation, GetNode, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_point, a_height, a_triangleOut, a_cells, a_newLocation, a_index, a_size: GUESS(low)
 // unk04, unk0C, unk2C, unk34, unk44, unk4C, Slot00, Slot02, Slot03: GUESS(low)
-// BSNavmesh::Function11e2320, BSNavmesh::Function11e71f0, BSPathingLocation::Function11b6e50, BSPathingLocation::Function11b7070, BSPathingLocation::Function11b70b0: GUESS(low)
+// BSPathingLocation::GetPathingCell: GUESS(low); as in the solved unit BSPathingLocation_11b81e0.h
+// BSNavmesh::Function11e2320, BSNavmesh::Function11e71f0, BSPathingLocation::Function11b6e50, BSPathingLocation::Function11b70b0: GUESS(low)
 #pragma once
 
 #include "bscore/BSScrapArray.h"
@@ -236,8 +237,8 @@ public:
     // Hands out the navmesh of the location; false when there is none.
     bool Function11b6e50(BSTSmartPointer<BSNavmesh>& a_navMesh) const;  // callee at 0x11b6e50
 
-    // guess: gives the pathing cell of the location.
-    const BSTSmartPointer<BSPathingCell>& Function11b7070() const;  // callee at 0x11b7070
+    // Gives the pathing cell of the location.
+    const BSTSmartPointer<BSPathingCell>& GetPathingCell() const;  // callee at 0x11b7070
 
     bool HasNavMeshData() const;   // callee at 0x11b7080
     bool Function11b70b0() const;  // callee at 0x11b70b0
@@ -292,8 +293,8 @@ public:
     // guess: tells whether the path has enough nodes and stays connected.
     bool IsValid() const;  // callee at 0x11d7a50
 
-    // guess: hands out a path node by its index, as a pointer like GetLastNode in BSPathingSolution_11c7090.h does.
-    // The index is not checked: a check does not fit the compared code of 0x11be520.
+    // Hands out a path node by its index, as a pointer like GetLastNode in BSPathingSolution_11c7090.h does. The index is
+    // not checked.
     BSPathingNode* GetNode(std::uint32_t a_index) { return &currentPathingNodes[a_index]; }
 
     std::uint32_t                          unk04;                        // 04

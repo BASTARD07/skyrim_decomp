@@ -15,18 +15,18 @@ namespace
 
 // guess: works out a new tangent for the first path node when the path begins at its first virtual node
 // and the first two nodes are far enough apart.
-void Pathing::Function11be520(const BSPathingRequest* a_request, BSPathingSolution* a_solution)
+void Pathing::Function11be520(const BSPathingRequest& a_request, BSPathingSolution& a_solution)
 {
-    if (a_request->start.location.clientData == kClientData1 && a_solution->firstLoadedVirtualNodeIndex == 0 &&
-        a_solution->currentPathingNodes.size() >= 2) {
-        BSPathingNode* const first = a_solution->GetNode(0);
-        const BSPathingNode* const second = a_solution->GetNode(1);
-        // NOTE: original: both pointers are tested although the size check has passed
+    if (a_request.start.location.clientData == kClientData1 && a_solution.firstLoadedVirtualNodeIndex == 0 &&
+        a_solution.currentPathingNodes.size() >= 2) {
+        BSPathingNode* const first = a_solution.GetNode(0);
+        const BSPathingNode* const second = a_solution.GetNode(1);
+        // NOTE: original tests both pointers although the size check has passed; the sibling's version of the function does too
         if (first && second) {
             if ((second->location.location - first->location.location).SqrLength() > g_float17ff7dc) {
                 // NOTE: original: the global is used without a null check
                 first->tangent = g_instance31ec8d8->Function11bd0e0(
-                    a_request->start.tangent, &first->location, &second->location, a_request->actorAttributes.radius);
+                    a_request.start.tangent, first->location, second->location, a_request.actorAttributes.radius);
             }
         }
     }

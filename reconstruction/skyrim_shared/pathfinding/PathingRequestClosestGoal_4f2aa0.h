@@ -33,3 +33,4 @@ public:
 };
 static_assert(offsetof(PathingRequestClosestGoal, goals) == 0x100, "PathingRequestClosestGoal::goals offset");
 static_assert(offsetof(PathingRequestClosestGoal, closestGoalIndex) == 0x118, "PathingRequestClosestGoal::closestGoalIndex offset");
+static_assert(sizeof(PathingRequestClosestGoal) == 0x120, "PathingRequestClosestGoal size");

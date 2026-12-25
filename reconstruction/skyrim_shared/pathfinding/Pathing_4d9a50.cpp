@@ -17,30 +17,31 @@ namespace
     constexpr float kNoPath = FLT_MAX;
 }
 
-// guess: searches a way through teleport doors between two points; on success the path also keeps both points.
+// Searches a way through teleport doors between two locations; on success the path also keeps both points.
 // The body of 0x4d98d0, repeated here because the image holds an inlined copy of it in 0x4d9a50.
-inline bool Pathing::Function4d98d0(const NiPoint3& a_from, const NiPoint3& a_to, TeleportPath& a_path, std::uint32_t a_arg4,
-    float a_arg5, void* a_arg6, std::uint32_t a_arg7)
+inline bool Pathing::Function4d98d0(const BSPathingLocation& a_from, const BSPathingLocation& a_to, TeleportPath& a_path,
+    TELEPORT_DOOR_PATH_RESTRICTION a_restriction, float a_maxDistance, BSPathingLockData* a_lockData, DOOR_LOCK_DISPOSITION a_lockDisposition)
 {
     AutoMemContext context(kMemContext4E);
     TeleportDoorSearch search;
     a_path.Clear();
     a_path.spaces.Reserve(kReservedItems);
     a_path.teleportRefs.Reserve(kReservedItems);
-    if (search.Function4e48b0(a_from, a_to, a_path, a_arg4, a_arg5, a_arg6, a_arg7)) {
-        a_path.start = a_from;
-        a_path.end = a_to;
+    if (search.BuildNodePath(a_from, a_to, a_path, a_restriction, a_maxDistance, a_lockData, a_lockDisposition)) {
+        a_path.start = a_from.location;
+        a_path.end = a_to.location;
         return true;
     }
     return false;
 }
 
-// guess: gives the length of the way through teleport doors between two points, or the largest float when there is none.
-float Pathing::Function4d9a50(const NiPoint3& a_from, const NiPoint3& a_to, float a_arg5, void* a_arg6, std::uint32_t a_arg7)
+// Gives the length of the way through teleport doors between two locations, or the largest float when there is none.
+float Pathing::Function4d9a50(const BSPathingLocation& a_from, const BSPathingLocation& a_to, float a_maxDistance, BSPathingLockData* a_lockData,
+    DOOR_LOCK_DISPOSITION a_lockDisposition)
 {
     TeleportPath path;
-    if (Function4d98d0(a_from, a_to, path, 0, a_arg5, a_arg6, a_arg7)) {
-        return path.Function4e6cb0();
+    if (Function4d98d0(a_from, a_to, path, AnySpace, a_maxDistance, a_lockData, a_lockDisposition)) {
+        return path.ComputeLength();
     }
     return kNoPath;
 }

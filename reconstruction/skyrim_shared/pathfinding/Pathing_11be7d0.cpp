@@ -7,10 +7,11 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "Pathing_11be7d0.h"
 
-// guess: runs a pass over the nodes of a solution, without the last one when that is flagged.
-void Pathing::Function11be7d0(BSPathingSolution* a_solution, float a_arg2)
+// guess: works out the tangents of the nodes of a solution, without the last one when that is flagged.
+void Pathing::Function11be7d0(BSPathingSolution& a_solution, float a_radius)
 {
-    BSScrapArray<BSTSmartPointer<Element11be7d0>> array;
-    // the work object refers to the pointer it is given, so both live only for this one expression
-    Work11c7210(&array, a_solution, a_arg2).Function11c7210();
+    BSScrapArray<BSTSmartPointer<BSNavmesh>> navMeshes;
+    FindMatchingEdgeFunctorKeepSmartPointers edgeFunctor(navMeshes);
+    PathTangentPass11c7210 pass(edgeFunctor, a_solution, a_radius);
+    pass.Function11c7210();
 }

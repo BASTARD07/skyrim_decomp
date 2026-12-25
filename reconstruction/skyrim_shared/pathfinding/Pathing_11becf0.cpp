@@ -8,13 +8,14 @@
 #include "Pathing_11becf0.h"
 
 // guess: smooths a triangle path with the ray cast that keeps to the triangles the request prefers.
-bool Pathing::Function11becf0(const PathingRequest* a_request, void* a_arg2, void* a_arg5, void* a_arg6, void* a_arg8,
-    void* a_arg9)
+bool Pathing::Function11becf0(const PathingRequest& a_request, BSPathingSolution& a_solution, const NiPoint3& a_from,
+    const NiPoint3& a_to, const BSScrapArray<BSFastNavmeshTriLocation>& a_triangles,
+    const BSScrapArray<BSFastNavmeshEdgeHandle>& a_edges)
 {
     PathRequestSettings settings;
-    a_request->ReadSettings(settings);
+    a_request.ReadSettings(settings);
     PathSmootherRayCastUsePreferredTris rayCast(settings);
-    BSScrapArray<void*> array;
+    BSScrapArray<BSFastNavmeshEdgeHandle> segmentEdges;
     TrianglePathWaterAndLedgeSplitter splitter(a_request);
-    return Function11bf0c0(a_request, a_arg2, &rayCast, &splitter, a_arg5, a_arg6, &array, a_arg8, a_arg9);
+    return Function11bf0c0(a_request, a_solution, rayCast, splitter, a_from, a_to, segmentEdges, a_triangles, a_edges);
 }

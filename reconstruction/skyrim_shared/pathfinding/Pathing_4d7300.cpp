@@ -26,10 +26,7 @@ BSPathingLocation Pathing::Function4d7300(const NiPoint3& a_location, TESObjectC
             PathingCellInfo info;
             info.worldSpaceID = worldSpaceID;
             if (worldSpaceID) {
-                std::int32_t x;
-                std::int32_t y;
-                a_cell->GetCoordinates(x, y);
-                info.cellID = (static_cast<std::int16_t>(x) << 16) | static_cast<std::uint16_t>(y);
+                info.cellID = a_cell->GetKeyForCell();
             } else {
                 info.cellID = a_cell->formID;
             }

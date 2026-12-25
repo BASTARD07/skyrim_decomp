@@ -2,8 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing, except the bodies named under Adapted bodies, which follow solved units of this project; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: BSPathingLOSGrid::operator new follows PathingCell_4dfe60.h; LOSGridTable::Iterator, begin and end follow skyrim/ai/combat/CombatBehaviorTreeManager_874660.h; LOSGridTable::Find has the walk of the one in bsscript/BSTScatterTableBase_9bad10.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_b_f4_mbstarray.cpp:92 resembles BSPathingLOSGrid::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
+// Adapted bodies: LOSGridTable::Iterator, begin and end follow skyrim/ai/combat/CombatBehaviorTreeManager_874660.h; LOSGridTable::Find has the walk of the one in bsscript/BSTScatterTableBase_9bad10.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_a_f4.cpp:79 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSPathingLOSGridMap, BSPathingLOSGrid: EXE_RTTI; the slots are those of the class tables
 // BSPathingLOSGridCell: EXE_RTTI; laid out as in the solved unit BSPathingLOSGridCell_1201e10.h
@@ -12,10 +11,10 @@
 // BSPathingLOSGrid::Func2_1410ED660: CRASHLOGGER_PDB(59818@2026.10.24)
 // CRC32Calculator::SizeOf32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSScrapArray.h
 // LOSGridTable, LOSGridTable::GridEntry: STANDIN GUESS(low); a hash table written out for this one use
-// LOSGridTable::Iterator, LOSGridTable::GridEntry::key, LOSGridTable::GridEntry::value, LOSGridTable::GridEntry::next, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries, cur, endPtr, begin, end, Get, GetValue, Find, DestroyEntry, Clear, Insert, LOSGridTable::Read, LOSGridTable::size, a_key, a_value, a_cur, a_end, a_replaced: GUESS(low)
-// BSPathingLOSGrid::Read, Function12014f0, Function12022c0, Function12002f0, Function1200410, Function1200530, Function1200650, Function1200c70, Function1200e20, Function1200fc0, Function12010e0, Function1202030, Slot01, Slot02: GUESS(low)
-// grids, cells, BSPathingLOSGridMap::location, BSPathingLOSGridMap::radius, lock, refCount, navMeshInfo, unk08, unk38, unk3C, unk74, unk84, a_location, a_radius, a_stream, a_navMeshes, a_losMap, a_arg2, a_size: GUESS(low)
-// result, found, hash, entry, remaining, replaced, count, navMeshID, grid, i, navMeshes: GUESS(low)
+// LOSGridTable::Iterator, LOSGridTable::GridEntry::key, LOSGridTable::GridEntry::value, LOSGridTable::GridEntry::next, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries, cur, endPtr, begin, end, Get, GetValue, Find, LOSGridTable::size, a_key, a_value, a_cur, a_end: GUESS(low)
+// BSPathingLOSGrid::Read, Function12014f0, Function12002f0, Function1200410, Function1200530, Function1200650, Function1200c70, Function1200e20, Function1200fc0, Function12010e0, Function1202030, Slot01, Slot02: GUESS(low)
+// grids, cells, BSPathingLOSGridMap::location, BSPathingLOSGridMap::radius, lock, refCount, navMeshInfo, unk08, unk38, unk3C, unk74, unk84, a_location, a_radius, a_stream, a_navMeshes, a_losMap, a_arg2: GUESS(low)
+// result, found, hash, entry, navMeshes: GUESS(low)
 #pragma once
 
 #include "BSPathingLocation.h"
@@ -44,15 +43,6 @@ static_assert(sizeof(BSPathingLOSGridCell) == 0x38, "BSPathingLOSGridCell size")
 class BSPathingLOSGrid
 {
 public:
-    // Starts without cells and without a navmesh.
-    BSPathingLOSGrid() : navMeshInfo(nullptr) {}
-
-    // The engine heap.
-    static void* operator new(std::size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
-
     virtual ~BSPathingLOSGrid();                                    // 00
     virtual void Read(BSPathingStreamRead* a_stream);               // 01
     virtual void Func2_1410ED660(BSPathingStreamWrite* a_stream);  // 02
@@ -167,55 +157,6 @@ public:
             }
         }
         return false;
-    }
-
-    // guess: destroys the key and the value of a used slot.
-    // noexcept: the target's exception data has no entry at this call; the callee is empty in its solved unit unmapped/leaves/Leaf1202840, so it cannot throw. The merged bscore/BSTScrapHashMap_4030f0.h declares its entry callees the same way.
-    static void DestroyEntry(const std::uint32_t& a_key, BSPathingLOSGrid* const& a_value) noexcept;  // callee at 0x1202840
-
-    // Empties every used slot, then counts all slots as free again.
-    void Clear()
-    {
-        if (entries) {
-            GridEntry* entry = entries;
-            std::uint32_t remaining = capacity;
-            while (remaining--) {
-                if (entry->next) {
-                    DestroyEntry(entry->key, entry->value);
-                    entry->next = nullptr;
-                }
-                ++entry;
-            }
-        } else {
-            capacity = 0;
-        }
-        freeCount = capacity;
-        lastFree = capacity;
-    }
-
-    bool Function12022c0(const std::uint32_t& a_key, BSPathingLOSGrid* const& a_value, bool* a_replaced);  // callee at 0x12022c0
-
-    // Stores a grid under the ID of its navmesh.
-    void Insert(const std::uint32_t& a_key, BSPathingLOSGrid* const& a_value)
-    {
-        bool replaced;
-        Function12022c0(a_key, a_value, &replaced);
-    }
-
-    // Replaces the content by the grids in a stream.
-    void Read(BSPathingStreamRead* a_stream)
-    {
-        Clear();
-
-        std::uint32_t count;
-        a_stream->ReadUInt32(count);
-        for (std::uint32_t i = 0; i < count; ++i) {
-            std::uint32_t navMeshID;
-            a_stream->ReadUInt32(navMeshID);
-            BSPathingLOSGrid* grid = new BSPathingLOSGrid();
-            grid->Read(a_stream);
-            Insert(navMeshID, grid);
-        }
     }
 
     std::uint32_t unk00;      // 00

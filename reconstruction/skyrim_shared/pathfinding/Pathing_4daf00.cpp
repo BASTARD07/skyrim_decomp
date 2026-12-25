@@ -24,10 +24,7 @@ bool Pathing::Function4daf00(TESObjectCELL* a_gameCell, BSTSmartPointer<BSPathin
         PathingCellInfo info;
         info.worldSpaceID = worldSpaceID;
         if (worldSpaceID) {
-            std::int32_t x;
-            std::int32_t y;
-            a_gameCell->GetCoordinates(x, y);
-            info.cellID = (static_cast<std::int16_t>(x) << 16) | static_cast<std::uint16_t>(y);
+            info.cellID = a_gameCell->GetKeyForCell();
         } else {
             info.cellID = a_gameCell->formID;
         }

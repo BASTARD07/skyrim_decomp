@@ -14,10 +14,11 @@ namespace
 }
 
 // guess: walks what lies around a point on one navmesh, collects the edges within the radius and tells whether there are any.
-bool Pathing::Function11b9d40(const BSTSmartPointer<BSNavmesh>& a_navMesh, const NiPoint3& a_location, float a_radius, float a_arg5, float a_arg6, BSScrapArray<Result1abca28>& a_results)
+bool Pathing::Function11b9d40(const BSTSmartPointer<BSNavmesh>& a_navMesh, const NiPoint3& a_location, float a_radius,
+    float a_maxHeightBelow, float a_maxHeightAbove, BSScrapArray<BSFastNavmeshEdgeLocation>& a_results)
 {
     AutoMemContext context(kPathingMemContext);
-    SortIntersectingEdgesFunctor visitor(a_location, a_radius, a_arg5, a_arg6, a_results);
+    SortIntersectingEdgesFunctor visitor(a_location, a_radius, a_maxHeightBelow, a_maxHeightAbove, a_results);
     Function11c4560(&Function11c6fd0, a_navMesh, a_location, a_radius, visitor);
     return !a_results.empty();
 }
