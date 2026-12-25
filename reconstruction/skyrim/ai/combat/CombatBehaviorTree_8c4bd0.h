@@ -1,16 +1,15 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorExpression.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; community declarations).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
-// CombatBehaviorTreeNodeObject, CombatBehaviorTreeNodeObject1, CombatBehaviorTreeCreateContextNode, CombatBehaviorTreeValueNode, CombatBehaviorTreeValueNodeT: EXE_RTTI STANDIN; views of the node classes of CombatBehaviorTreeNodeObject_55f3e0.h, CombatBehaviorTreeNodeObjectBase_879640.h and CombatBehaviorTreeValueNodeT_87d4f0.h, whose common base declares no constructor
+// CombatBehaviorTreeNodeObject, CombatBehaviorTreeNodeObject1, CombatBehaviorTreeCreateContextNode, CombatBehaviorTreeValueNode, CombatBehaviorTreeValueNodeT, CombatBehaviorTreeConditionalNode: EXE_RTTI STANDIN; views of the node classes of CombatBehaviorTreeNodeObject_55f3e0.h, CombatBehaviorTreeNodeObjectBase_879640.h, CombatBehaviorTreeConditionalNode_55f290.h and CombatBehaviorTreeValueNodeT_87d4f0.h, whose common base declares no constructor
 // CombatBehaviorTree_8c4bd0, TreeBuilder, CreateTree, CreateLink, GetNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a view of CombatBehaviorTree
-// CombatBehaviorTreeHeapNode, CombatBehaviorCallExpression, a_call, CreateNode, CreateContextNode, ValueNode, Func, MemberFunc, BuildTree, TreeBuilder::operator<<, TreeBuilder::operator[], nodes, node, value, arg0: GUESS(low)
-// Function118990, kValueNodeFormat_1959108, a_name, a_node, a_next, a_child, a_root, a_size, a_value, a_arg0, a_function, a_buffer, a_format: GUESS(low)
+// CombatBehaviorTreeHeapNode, CombatBehaviorCallExpression, CombatBehaviorOperand, Type, AddChild, ConditionalNode, expression, failOtherwise, a_call, CreateNode, CreateContextNode, ValueNode, Func, MemberFunc, BuildTree, TreeBuilder::operator<<, TreeBuilder::operator[], nodes, node, value, arg0: GUESS(low)
+// Function118990, kConditionalNodeFormat_19582a8, kValueNodeFormat_1959108, a_expression, a_failOtherwise, a_condition, a_left, a_right, a_operand, a_arg1, a_name, a_node, a_next, a_child, a_root, a_size, a_value, a_arg0, a_function, a_buffer, a_format: GUESS(low)
 #pragma once
 
 #include "../../../bscore/BSFixedString.h"
 #include "../../../bscore/BSTArray.h"
 #include "../../../bscore/MemoryManager.h"
-#include "../../../unmapped/support/FreeFunction_4270d0.h"
 #include "CombatBehaviorExpression.h"
 #include "CombatBehaviorTreeNode_8752f0.h"
 
@@ -171,8 +170,8 @@ public:
 
     // Makes a node whose behavior takes one argument.
     template <class T, class ARG0>
-    // __forceinline: a thin step of the tree builder, meant to become part of the function that writes the tree down.
-    static __forceinline CombatBehaviorTreeNode* CreateNode(ARG0 a_arg0)
+    // __forceinline: expanded at each of its uses, while the maker without arguments stays a call.
+    static __forceinline CombatBehaviorTreeNode* CreateNode(const ARG0& a_arg0)
     {
         return new CombatBehaviorTreeNodeObject1<T, typename CombatBehaviorOperand<ARG0>::Type>(a_arg0);
     }
@@ -186,7 +185,7 @@ public:
 
     // Names a node and wraps it in the node that holds its value.
     template <class T = std::uint32_t, class VALUE>
-    // __forceinline: a thin step of the tree builder, meant to become part of the function that writes the tree down.
+    // __forceinline: expanded at each of its uses, although it is larger than the makers that stay calls.
     static __forceinline TreeBuilder ValueNode(const char* a_name, const VALUE& a_value, CombatBehaviorTreeNode* a_node)
     {
         CombatBehaviorTreeNode* const valueNode = new CombatBehaviorTreeValueNodeT<T, typename CombatBehaviorOperand<VALUE>::Type>(a_node, a_value);
@@ -198,23 +197,15 @@ public:
 
     // Names a node and puts it under a node that enters it only when the condition holds.
     template <class E>
-    // __forceinline: a thin step of the tree builder, meant to become part of the function that writes the tree down.
-    static __forceinline TreeBuilder ConditionalNode(const char* a_name, const CombatBehaviorExpression<E>& a_condition, CombatBehaviorTreeNode* a_node, bool a_failOtherwise = true)
+    // __forceinline: expanded at each of its uses, although it is larger than the makers that stay calls.
+    static __forceinline TreeBuilder ConditionalNode(const char* a_name, const CombatBehaviorExpression<E>& a_condition, CombatBehaviorTreeNode* a_node, bool a_failOtherwise = true, const char* a_format = kConditionalNodeFormat_19582a8)
     {
         CombatBehaviorTreeHeapNode* const conditionalNode = new CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<E>>(a_condition, a_failOtherwise);
         char text[0x104];
-        Function118990(text, sizeof(text), kConditionalNodeFormat_19582a8, a_name);
+        Function118990(text, sizeof(text), a_format, a_name);
         reinterpret_cast<BSFixedString&>(conditionalNode->name) = BSFixedString(text);
         conditionalNode->AddChild(a_node);
         return TreeBuilder(a_name, a_node);
-    }
-
-    // Names a node that is entered with the given chance.
-    template <class CHANCE>
-    // __forceinline: a thin step of the tree builder, meant to become part of the function that writes the tree down.
-    static __forceinline TreeBuilder RandomNode(const char* a_name, const CHANCE& a_chance, CombatBehaviorTreeNode* a_node)
-    {
-        return ConditionalNode(a_name, Func(Function4270d0, a_chance), a_node);
     }
 
     // Wraps a call of a function without operands.
