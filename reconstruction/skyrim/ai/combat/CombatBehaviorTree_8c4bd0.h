@@ -20,7 +20,7 @@
 extern const char kConditionalNodeFormat_19582a8[];  // 0x19582a8, defined in the image; the format of the name of a conditional node
 extern const char kValueNodeFormat_1959108[];  // 0x1959108, defined in the image; the format of the name under which a value node is added
 
-int Function118990(char* a_buffer, std::size_t a_size, const char* a_format, ...);  // compared callee: 0x118990
+int Function118990(char* a_buffer, std::size_t a_size, const char* a_format, ...);  // callee at 0x118990
 
 // The nodes come from the engine's heap.
 class CombatBehaviorTreeHeapNode : public CombatBehaviorTreeNode
@@ -133,7 +133,7 @@ public:
     public:
         TreeBuilder(const char* a_name, CombatBehaviorTreeNode* a_node);  // callee at 0x874040
 
-        TreeBuilder(const TreeBuilder& a_other);                  // declared only: every builder is made where it is used
+        TreeBuilder(const TreeBuilder& a_other);                  // declared only: the functions below return a builder by value, and no copy is ever made
 
         // Gives back the storage of the list; the nodes themselves belong to the tree.
         ~TreeBuilder()

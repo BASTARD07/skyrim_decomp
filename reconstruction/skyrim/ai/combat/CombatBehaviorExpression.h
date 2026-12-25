@@ -52,7 +52,7 @@ public:
     bool Function673bb0();  // callee at 0x673bb0, declared only
 };
 
-// Complete, so that a pointer to a member function of one of them is a single address.
+// Complete, so that a pointer to a member function of one of them has its final size.
 class CombatGroup
 {
 };

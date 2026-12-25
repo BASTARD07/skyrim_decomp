@@ -47,6 +47,7 @@ extern SettingT<GameSettingCollection> g_setting20a3c38;  // 0x20a3c38, defined 
 
 float Function8ce1d0(SettingT<GameSettingCollection>* a_setting);  // callee at 0x8ce1d0
 
+// guess: the two priorities that the nodes of the search get; only the numbers are known.
 constexpr COMBAT_SEARCH_PRIORITY kSearchPriorityLow = static_cast<COMBAT_SEARCH_PRIORITY>(0);
 constexpr COMBAT_SEARCH_PRIORITY kSearchPriorityHigh = static_cast<COMBAT_SEARCH_PRIORITY>(30);
 

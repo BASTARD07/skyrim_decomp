@@ -1,5 +1,5 @@
-// Source exposure: mixed (the image's run-time type information; the listing of the pinned image; community declarations; Fallout 4 (FO4) PDB names; what is labelled there in the included bscore/BSTScatterTableKernel_12b7770.h, bssystem/AutoRegisterFactory.h, leaves/StaticZeroTable.h, unmapped/support/FreeFunction_549640.h and unmapped/support/ScatterTable_7cfae0.h).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the image's run-time type information; the listing of the pinned image; what is labelled there in the included bscore/BSTScatterTableKernel_12b7770.h, bssystem/AutoRegisterFactory.h, leaves/StaticZeroTable.h, unmapped/support/FreeFunction_549640.h and unmapped/support/ScatterTable_7cfae0.h, among it community declarations and Fallout 4 (FO4) PDB names, of which no text stands in this file).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; specialises the factory manager and registration templates of bssystem/AutoRegisterFactory.h; the manager's table is declared with the included table kernel
 // 0x7c89f0 RegisterActorHandlers_7c89f0
 // CI hash: 0x7c89f0 ?RegisterActorHandlers_7c89f0@@YAXXZ
