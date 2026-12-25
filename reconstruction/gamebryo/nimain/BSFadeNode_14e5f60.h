@@ -1,6 +1,7 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; solved units; the pinned image listing).
 // Code origin: adapted from the sibling body named in the .cpp, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427d0000_0_f2.cpp:172
 // BSFadeNode::OnVisible, NiNode::OnVisible: CRASHLOGGER_PDB(59818@2026.10.24); the meaning of the third argument is a guess
 // BSFadeNode, NiNode, NiAVObject, NiCamera, NiCullingProcess, NiPoint3, NiMatrix3, NiTransform, entry, x, y, z, rotate, translate, scale, world, flags, userData, fadeAmount, camera, cameraRelatedUpdates, currentFade, unk13C, unk153: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -73,12 +74,11 @@ public:
 };
 static_assert(offsetof(NiCamera, lodAdjust) == 0x184, "NiCamera::lodAdjust offset");
 
+// Partial view: the virtual functions are not declared; the start of the object is unnamed here.
 class NiCullingProcess
 {
 public:
-    virtual ~NiCullingProcess();  // 00
-
-    std::uint8_t    unk08[0x10];           // 008
+    std::uint8_t    unk00[0x18];           // 000
     const NiCamera* camera;                // 018
     std::uint8_t    unk20[0xFC];           // 020
     bool            cameraRelatedUpdates;  // 11C

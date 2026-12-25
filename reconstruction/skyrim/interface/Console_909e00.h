@@ -10,8 +10,8 @@
 // ScriptTask909e00, ScriptQueue909e00, Function992740, Function9927c0, a_script, a_target, a_unk, a_task, a_size, unk00, unk08, unk0C, unk10, unk20, unk60, g_unk3255e38, g_quest3255e40, g_consoleTarget325606c: GUESS(low)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:736 resembles GFxValue::GetString (found by the origin check after drafting; not opened; nothing was copied from it; MIT)
 // NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, ObjectRefHandle, TESForm, TESObjectREFR: from skyrim/ai/combat/CombatGroup_81f390.h, labelled there
-// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_140b50000_1_o2.cpp:27 resembles GFxValue::IsManagedValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_140b40000_a_o2.cpp:749 resembles GFxValue::GetString (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b50000_1_o2.cpp:27 resembles GFxValue::IsManagedValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_a_o2.cpp:749 resembles GFxValue::GetString (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

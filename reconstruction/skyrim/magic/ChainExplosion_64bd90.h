@@ -1,6 +1,7 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB layouts; solved units of this project; the pinned image listing).
 // Code origin: drafted from the pinned image listing, then aligned with the cited CC0 Fallout 4 body, which has the same logic; names as labelled below
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_0_f2.cpp:92
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_0_f4_mbsscraparray-bstarray.cpp:432 (FindNextTarget; name only)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_0_f4.cpp:938 (LaunchProjectile; name only)

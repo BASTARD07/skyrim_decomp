@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; FO4 PDB hints through the solved units named below; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; FO4 PDB hints through the solved units named below; sibling symbol map; the pinned image listing).
 // Code origin: adapted from the cited CC0 Fallout 4 body, corrected to the pinned image listing; checked afterwards against the cited CC0 Fallout: New Vegas body, which gives ReadTextureData
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405a0000_3_o2.cpp:1541

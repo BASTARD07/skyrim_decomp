@@ -10,8 +10,8 @@
 // AreaLocation, position, space, location, radius, refCount, unk0C, controller, areaForm, unk20, unk28, unk2D, reference, unk54, GetAttackerHandle, g_clock324430c, kUpdateInterval: GUESS(low); the names of the merged units CombatAreaReference_80ee00.h and _80ef80.h, but for controller
 // GetReferencePositionInSpace, a_ref, a_out: GUESS(low); the name of the merged unit skyrim_shared/refs/TESObjectREFR_2f0b70.h
 // a_buffer, unk00, unk08: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151e include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatAreaReference::Update, bActive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 

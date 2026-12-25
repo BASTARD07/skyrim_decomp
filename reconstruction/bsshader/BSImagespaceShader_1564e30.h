@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing).
 // Code origin: written from the listing, except the pass drawing block, which follows a solved unit (see Adapted bodies); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // Adapted bodies: the block that draws the pass under the lock, from the solved reconstruction/bsshader/BSImagespaceShader_1565090.cpp. The rest corresponds to the sister function cited below and was written from the listing before that was opened. The lock guard comes from the included shared header bscore/BSSpinLockGuard_199fa0.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_8_f4.cpp:321

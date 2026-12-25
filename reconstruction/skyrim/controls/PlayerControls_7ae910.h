@@ -12,8 +12,8 @@
 // moveInputVec, lookInputVec, prevMoveVec, prevLookVec, unk20, autoMove, NiPoint2, x, y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_userEvents32048d0: GUESS(low); the name of the merged unit skyrim/controls/ShoutHandler_7b50c0.h
 // Slot02, Slot03, kDeviceNone, kNoCode, text, BSTArray::_data, BSTArray::_capacity, unk000, unk020, unk25, unk28, UserEvents::unk00: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_140d20000_4_o2.cpp:1104 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_140d20000_4_o2.cpp:1105 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_4_o2.cpp:1104 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_4_o2.cpp:1105 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // PlayerControls::ForceReleaseHeldStateHandlers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 

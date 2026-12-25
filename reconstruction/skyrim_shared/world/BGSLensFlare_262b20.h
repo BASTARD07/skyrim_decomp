@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources, also through the included array header; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources, also through the included array header; sibling symbol map; the pinned image listing).
 // Code origin: adapted from the sibling body cited below, corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSLensFlare::Load, NiPointer::NiPointer, NiPointer::~NiPointer, BGSLensFlareSprite::operator new and ClearArray follow the sibling file cited below (CC0-1.0); NiRefObject::IncRefCount and ::DecRefCount follow CommonLibSSE-NG src/RE/N/NiRefObject.cpp (b93280e, MIT); the editor ID part has the form of skyrim_shared/forms/BGSVoiceType_3aebd0.cpp

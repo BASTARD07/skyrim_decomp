@@ -1,6 +1,7 @@
 // Source exposure: mixed (sibling sources; CrashLogger PDB names; community headers; the pinned image listing).
 // Code origin: adapted from the sibling bodies named in the .cpp, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_b_o2.cpp:632 (opened and adapted: PickObjects, ClearArray, RemoveAll, GetSize)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_b_o2.cpp:717 (opened and adapted: SortResults, GetAt, SetAt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_b_f2.cpp:51 (opened and adapted: FindClosest)

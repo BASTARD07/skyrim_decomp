@@ -30,7 +30,7 @@ void BSScaleformTranslator::Translate(TranslateInfo* a_translateInfo)
             wchar_t*            text = static_cast<wchar_t*>(buffer.QPtr());
             wcscpy_s(text, count, a_translateInfo->key);
             if (length != 0 && text[length - 1] == L'\r') {
-                text[length - 1] = L'\0';
+                text[length - 1] = 0;
             }
             lookup.Seteb1d20(text, 0);
             if (translator.GetTranslation(translation, lookup)) {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; merged units).
+// Source exposure: mixed (sibling symbol map; the pinned image listing; community declarations; merged units).
 // Code origin: original reconstruction from the pinned image listing, except the map helpers, which follow a merged unit; names as labelled below.
 // Adapted bodies: BSTHashMap::SetAt, BSTHashMap::QSize and BSTScatterTableBase::QSize follow the merged bsscript/SkyrimVM_9da5f0.h
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
