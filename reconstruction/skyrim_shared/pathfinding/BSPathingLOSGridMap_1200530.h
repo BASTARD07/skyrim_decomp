@@ -1,0 +1,27 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the included header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Adapted bodies: Function12002f0, repeated from BSPathingLOSGridMap_12002f0.cpp
+// Function12002f0, navMeshes: GUESS(low)
+#pragma once
+
+#include "BSPathingLOSGridMap_12002f0.h"
+
+// The body of 0x12002f0, repeated here because the image holds an inlined copy of it in 0x1200530.
+inline void BSPathingLOSGridMap::Function12002f0(const BSPathingLocation& a_location, float a_radius)
+{
+    lock.LockForWrite();
+    location = a_location;
+    radius = a_radius;
+
+    BSScrapArray<BSTSmartPointer<BSNavmesh>> navMeshes;
+    // NOTE: original: the global is used without a null check
+    g_instance31eccb8->FindConnectedNavmeshesForLocation5(location, a_radius, navMeshes);
+    if (navMeshes.size() != 0) {
+        Function12010e0(navMeshes);
+    } else {
+        radius = 0.0f;
+    }
+    lock.UnlockForWrite();
+}

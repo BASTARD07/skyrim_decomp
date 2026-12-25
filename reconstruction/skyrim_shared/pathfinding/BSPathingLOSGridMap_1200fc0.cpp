@@ -1,0 +1,26 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling names).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x1200fc0 BSPathingLOSGridMap::Function1200fc0
+// Adapted bodies: none in this file; the headers name their own
+#include "BSPathingLOSGridMap_1200fc0.h"
+
+// Writes the map to a stream: the number of grids, each navmesh ID with its grid, then the location and the three numbers.
+void BSPathingLOSGridMap::Function1200fc0(BSPathingStreamWrite* a_stream)
+{
+    a_stream->Slot04(grids.capacity - grids.freeCount);
+    for (LOSGridIterator it = Begin(grids); it.current != End(grids); ++it) {
+        std::uint32_t navMeshID;
+        BSPathingLOSGrid* grid;
+        it.Get(navMeshID, grid);
+        a_stream->Slot04(navMeshID);
+        // NOTE: original: the grid is used without a null check
+        grid->Func2_1410ED660(a_stream);
+    }
+    a_stream->Slot01(unk38);
+    WriteLocation(&location, a_stream);
+    a_stream->Slot01(radius);
+    a_stream->Slot01(unk74);
+}
