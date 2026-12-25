@@ -3,6 +3,7 @@
 // Code origin: the declarations are in TESPackage_499cf0.h.
 // TESPackage::GetLocationReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in TESPackage_499cf0.h
 // a_actor, aliasLocation, location, marker, quest, reference, target: GUESS(low) STANDIN; placeholder names
+// a_out, a_quest: GUESS(low)
 #pragma once
 
 #include "TESPackage_499cf0.h"

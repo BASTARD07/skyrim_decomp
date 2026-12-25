@@ -25,14 +25,14 @@
 // TESQuest::FindAliasData: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::GetWorldSpace, TESObjectREFR::GetDistanceBetweenSquared, ActorProcess::GetPackageThatIsRunning, TESQuest::GetAlias: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TargetType, kTarget, kTargetLocation: GUESS(low); after PACK_LOC_TARGET and PACK_LOC_TARGET_LOCATION of the sibling
-// PackageLocation::FindAnchorReference, PackageLocation::FindAnchorPoint, PackageLocation::FindAliasReference, PackageLocation::FindQuestReference, a_context, a_out, a_position, a_cell, a_world, a_quest: GUESS(low)
+// PackageLocation::FindAnchorReference, PackageLocation::FindAnchorPoint, PackageLocation::FindAliasReference, PackageLocation::FindQuestReference, a_out, a_position, a_cell, a_world, a_quest: GUESS(low)
 // kNullHandle: GUESS(low); the name that the merged units give to the empty handle
 // PackageLocation::Function4a4c30, PackageLocation::Function4a3480, PackageLocation::Function4a3550, PackageLocation::Function4a35f0, PackageLocation::Function4a3690, keyword, aliasID, targetIndex, packageDataID, a_actor, a_radius, a_description, a_parent: GUESS(low)
 // TESObjectREFR::Function303b00, TESObjectREFR::Function303b30, TESObjectREFR::Function303b60, TESObjectREFR::IsNearPoint449a30, TESObjectREFR::DistanceSquaredTo, a_unk2, a_unk3, a_inCell, a_inWorldSpace: GUESS(low); named as in the merged units that hold them
-// ActorProcess::Function6ea950, ActorProcess::Function6ea9c0, Actor::Function6767c0, Actor::GetEditorInteriorCell, Actor::Function6a2150, TESObjectCELL::GetCellForm, TESObjectCELL::GetWorldCoordinates, TESObjectCELL::GetWorldSpace, a_x, a_y: GUESS(low); named as in the merged units that hold them
+// ActorProcess::Function6ea950, ActorProcess::Function6ea9c0, Actor::Function6767c0, Actor::GetEditorInteriorCell, Actor::Function6a2150, TESObjectCELL::GetCellForm, TESObjectCELL::GetWorldCoordinates, a_x, a_y: GUESS(low); named as in the merged units that hold them
 // g_pointOrigin331c458, a_point, RefPtr17ebe0, ObjectRefHandlePtr: GUESS(low)
 // TESForm::Slot01 to Slot3A, TESObjectREFR::Slot3B to Slot52, unk20, unk30, unk42, unk68: GUESS(low); the slot or the offset
-// age, entry, index, ref: GUESS(low) STANDIN; placeholder names
+// ref: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

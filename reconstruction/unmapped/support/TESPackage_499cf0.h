@@ -8,10 +8,10 @@
 // packFlags, packType: GUESS(low); PACKAGE_DATA::packFlags and PACKAGE_DATA::packType of the community header, written flat here
 // TESFollowPackageData, TESEscortPackageData, TESEatPackageData, TESUseItemPackageData, TESAmbushPackageData, TESUseWeaponPackageData, TESDialoguePackageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class names of the RTTI list include/RE/Offsets_RTTI.h
 // TESPackage::GetLocationWorld, TESPackage::GetLocationCoord, TESPackage::GetLocationReference, TESPackage::GetSecondLocationCoord, TESPackage::GetPackageSecondLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESPackage::Function499f50, TESPackage::GetCustomPackageData, TESFollowPackageData::location, TESEscortPackageData::location, TESEatPackageData::location, TESUseItemPackageData::location, TESAmbushPackageData::location, TESUseWeaponPackageData::location, TESDialoguePackageData::location2: GUESS(low)
+// TESPackage::Function499f50, TESPackage::GetCustomPackageData, location, TESDialoguePackageData::location2: GUESS(low)
 // unk08, unk10, unk25, unk40, unk78, unkE0, unkE4: GUESS(low); the offset
 // g_player3230778: GUESS(low); named as in the merged unit bsscript/Actor_6abc00.h
-// location, world: GUESS(low) STANDIN; placeholder names
+// world: GUESS(low) STANDIN; placeholder names
 // NiPoint3, TESForm, GetLinkedRef, GetWorldSpace, Function303b00, GetPackageThatIsRunning, Function6ea950, currentProcess, Function6767c0, kNearPackageStartLocation, kObjectID, Function4a35f0, kInCell, kAlias_Location, kNearReference, PackageLocation, kObjectType, Function4a3480, kNearLinkedReference, kAlias_Reference, kNearEditorLocation, Function4a3550, TESObjectCELL, ObjectRefHandle, ObjectRefHandlePtr, TESWorldSpace, TESObjectREFR, Actor, TESQuest: from unmapped/support/PackageLocation_4a4c30.h, labelled there
 #pragma once
 

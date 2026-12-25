@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; PackageLocation_4a4c30.h, PackageLocation_4a4fc0.h and the merged header bscore/AutoMemContext.h; the pinned image listing).
+// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; PackageLocation_4a4c30.h, PackageLocation_4a4fc0.h the merged header bscore/AutoMemContext.h and the declarations of skyrim_shared/refs/BSPointerHandleLookup.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: declarations as labelled below.
 // IPackageData, IPackageDataAIWorldLocationHandle, AIWorldLocationContext: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -7,7 +7,9 @@
 // Function449940, a_location, a_ref, a_radius: GUESS(low)
 // PackageLocation::IsRefAtLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in PackageLocation_4a4c30.h
 // actor, aliasLocation, atLocation, cell, form, handle, marker, packageTarget, position, target, world: GUESS(low) STANDIN; placeholder names
-// GetSmartPointer, NiPoint3, ActorCharacter, Cell, TESForm, GetFormType, parentCell, GetLinkedRef, IsNearPoint449a30, Function303b30, GetEditorLocation2, Function303b60, Function303b00, Function6a2150, IsInteriorCell, worldLocMarker, FindAliasData, CreateRefHandleByAliasID, IAIWorldLocationHandle, TESObjectCELL, g_pointOrigin331c458, ObjectRefHandle, BSPointerHandleManagerInterface, FormType, TESWorldSpace, TESObjectREFR, Actor, BGSLocation, TESQuest: from unmapped/support/PackageLocation_4a4c30.h, labelled there
+// a_out, a_position, a_cell, a_world: GUESS(low)
+// NiPoint3, ActorCharacter, Cell, TESForm, GetFormType, parentCell, GetLinkedRef, IsNearPoint449a30, Function303b30, GetEditorLocation2, Function303b60, Function303b00, Function6a2150, IsInteriorCell, worldLocMarker, FindAliasData, CreateRefHandleByAliasID, IAIWorldLocationHandle, TESObjectCELL, g_pointOrigin331c458, ObjectRefHandle, BSPointerHandleManagerInterface, FormType, TESWorldSpace, TESObjectREFR, Actor, BGSLocation, TESQuest: from unmapped/support/PackageLocation_4a4c30.h, labelled there
+// GetSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #pragma once
 
