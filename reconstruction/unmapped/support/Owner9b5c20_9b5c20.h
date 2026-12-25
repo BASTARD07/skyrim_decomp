@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Owner9b5c20, RefCounted9b5c20, ScatterTable9b5c20, Map9b5c20, SharedPtr9b5c20, SharedTable9b5c20, Value9b7860, Value9b7790, Value9b7a00, Pair9b7a00: GUESS(low)
+// Owner9b5c20, RefCounted9b5c20, ScatterTable9b5c20, Map9b5c20, SharedPtr9b5c20, SharedTable9b5c20, Table, Value9b7860, Value9b7790, Value9b7a00, Pair9b7a00: GUESS(low)
 // Tag9b7200, Tag9b7100, Tag20bc9ec, GetAt, SetAt, SetAtImpl, Release, GetOrAdd9b5c20, GetOrAdd9b5d90, GetOrAdd9b5ff0, kTableContext: GUESS(low)
 // a_key, a_other, a_previous, a_ptr, a_size, a_value, chainEnd, entries, first, freeCount, lastFree, map, old, previous, ptr, refCount, second, sentinel, size, table, table00, table70, tableE0, scope, unk00, pair, unk08, unk18, unk30, unkA0: GUESS(low)
-// The merged Table9b7790.h, Table9b7860.h and Table19cb50.h have the lookups of the three tables. Their value types have no constructor, so this unit has its own.
+// The merged Table9b7790.h, Table9b7860.h and Table19cb50.h have the lookups of the three tables. Their value types leave out what a new object starts with, so this unit has its own: the count and the inner tables have constructors here.
 // MemoryManager, MemoryContextScope: from the included headers, labelled there
 #pragma once
 
@@ -115,7 +115,7 @@ struct Pair9b7a00
     void* unk08;  // 08
 };
 
-// It has no constructor of its own: the original fills the object with zeros before its members are constructed.
+// Like the other two values it has no constructor of its own, so a new one is filled with zeros before its members are constructed.
 struct Value9b7a00 : RefCounted9b5c20
 {
     Pair9b7a00            pair;    // 08
@@ -124,6 +124,7 @@ struct Value9b7a00 : RefCounted9b5c20
 };
 static_assert(sizeof(Value9b7a00) == 0x78, "Value9b7a00 size");
 
+// noinline: the original calls 0x9b90e0 for this type and has the same code inlined for the other two.
 template <>
 void SharedPtr9b5c20<Value9b7a00>::Release(Value9b7a00* a_ptr) noexcept;  // callee at 0x9b90e0
 
@@ -132,8 +133,10 @@ template <class T>
 class SharedTable9b5c20
 {
 public:
+    // The chained hash table with the shared objects.
     struct Table
     {
+        // Stores a value under a key.
         void SetAt(const std::uint32_t& a_key, const SharedPtr9b5c20<T>& a_value)
         {
             bool previous;
@@ -142,7 +145,13 @@ public:
 
         bool SetAtImpl(const std::uint32_t& a_key, const SharedPtr9b5c20<T>& a_value, bool& a_previous);  // declared only
 
-        std::uint8_t unk00[0x28];  // 00
+        std::uint32_t unk00;      // 00
+        std::uint32_t size;       // 04
+        std::uint32_t freeCount;  // 08
+        std::uint32_t lastFree;   // 0C
+        void*         sentinel;   // 10
+        std::uint64_t unk18;      // 18
+        void*         entries;    // 20
     };
 
     bool GetAt(const std::uint32_t& a_key, SharedPtr9b5c20<T>& a_value) const;  // declared only

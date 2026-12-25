@@ -1,14 +1,15 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; public Fallout 4 sibling, named by the origin check only; through the included headers, community headers and sibling symbol-file names; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// FormTable1f8e80, ScatterTable1f8e80, Traits1f8e80, CellForms, CellTable, WorldForms, WorldTable, FileForms, FileTable: GUESS(low)
-// Heap1f8e80, GetAt, SetAt, Add, AddAt, AddTo, AddCell, FindFile, HashKey: GUESS(low)
-// a_a, a_b, a_c, a_d, a_cell, a_form, a_id, a_index, a_key, a_place, a_size, a_unused, a_value, a_x, a_y, a_zero, arCRC, arKey: GUESS(low)
-// chainEnd, count, entry, flag, flags, forms, hash, previous, table, unk00, unk08, unk18, unk30, unk38, unk40, unk42: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// FormTable1f8e80, ScatterTable1f8e80, Traits1f8e80, KeyType, ValueType, EntryType, HashPolicy, StorageType, Base, Entry: GUESS(low)
+// Heap1f8e80, GetAt, SetAt, HashKey, GetWorldSpace: GUESS(low)
+// a_index, a_key, a_size, a_value, a_x, a_y, arCRC, arKey: GUESS(low)
+// chainEnd, entry, hash, previous, table, unk00, unk08, unk18, unk42: GUESS(low)
 // TESForm, TESObjectCELL, TESWorldSpace, TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
 // formID, cellFlags, worldSpace, IsInteriorCell, GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::GetFile: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTScatterTable, ScatterTableEntry, ScatterTableCRCHash, ScatterTableHeapStorage, MemoryManager, MemoryContextScope: from the included headers, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_4_o2.cpp:1231 resembles TESObjectCELL::GetWorldSpace (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -26,6 +27,7 @@ inline void HashKey(std::uint32_t& arCRC, TESFile* const& arKey)
     CRC32Calculator::SizeOf64(arCRC, reinterpret_cast<const std::uint64_t&>(arKey));
 }
 
+// The types and the policies of a table: keys are hashed with a checksum, places come from the heap.
 template <class K, class V>
 struct Traits1f8e80
 {
@@ -44,6 +46,7 @@ public:
     typedef BSTScatterTable<Traits1f8e80<K, V>> Base;
     typedef typename Base::EntryType            Entry;
 
+    // Starts without places.
     ScatterTable1f8e80()
     {
         this->uiSize = 0;
@@ -82,10 +85,12 @@ public:
     static Entry chainEnd;  // ends every chain; the game has one for each type of table
 };
 
+// A table behind one word whose use is not known.
 template <class K, class V>
 class FormTable1f8e80
 {
 public:
+    // Both hand the call on to the table.
     bool GetAt(const K& a_key, V& a_value) const { return table.GetAt(a_key, a_value); }
     void SetAt(const K& a_key, const V& a_value) { table.SetAt(a_key, a_value); }
 
@@ -116,6 +121,9 @@ public:
     void GetCoordinates(std::int32_t& a_x, std::int32_t& a_y);  // callee at 0x2bc660
     bool IsInteriorCell() const { return cellFlags & 1; }
 
+    // Gives the world space of an exterior cell. An interior has none.
+    TESWorldSpace* GetWorldSpace() const { return IsInteriorCell() ? nullptr : worldSpace; }
+
     std::uint16_t  cellFlags;    // 40
     std::uint8_t   unk42[0xE6];  // 42
     TESWorldSpace* worldSpace;   // 128
@@ -128,83 +136,3 @@ struct Heap1f8e80
 {
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 };
-
-// What is kept for one cell.
-class CellForms : public Heap1f8e80
-{
-public:
-    CellForms() : flags(0) {}
-
-    void Add(TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b);  // callee at 0x1f8d60
-
-    FormTable1f8e80<std::uint32_t, void*> forms;  // 00
-    std::uint32_t                         flags;  // 30
-};
-static_assert(sizeof(CellForms) == 0x38, "CellForms size");
-
-// The cells, by form ID for an interior and by coordinates for the others.
-class CellTable : public FormTable1f8e80<std::uint32_t, CellForms*>
-{
-public:
-    // Each adds a form to the entry of a cell and makes that entry first if there is none.
-    void AddCell(TESObjectCELL* a_cell, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b);                       // compared: 0x1f8e80
-    void AddAt(void* a_unused, std::int16_t a_x, std::int16_t a_y, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b);  // compared: 0x1f8fe0
-};
-
-// What is kept for one world space.
-class WorldForms : public Heap1f8e80
-{
-public:
-    WorldForms() : unk30(nullptr), flag(true) {}
-
-    void Add(TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b, void* a_place, std::uint32_t a_c, std::uint32_t a_d);  // callee at 0x1f9880
-    void AddCell(TESObjectCELL* a_cell, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b);                             // callee at 0x1f96b0
-
-    FormTable1f8e80<std::uint64_t, void*> forms;  // 00
-    void*                                 unk30;  // 30
-    bool                                  flag;   // 38
-};
-static_assert(sizeof(WorldForms) == 0x40, "WorldForms size");
-
-// The world spaces, by form ID.
-class WorldTable : public FormTable1f8e80<std::uint32_t, WorldForms*>
-{
-public:
-    // Each adds a form to the entry of a world space and makes that entry first if there is none.
-    void AddCell(TESObjectCELL* a_cell, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b);                             // compared: 0x1f9cb0
-    void Add(TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b, void* a_place, std::uint32_t a_c, std::uint32_t a_d);  // compared: 0x1f9df0
-};
-
-// What is kept for one file.
-class FileForms : public Heap1f8e80
-{
-public:
-    FileForms() : unk30(nullptr), unk38(nullptr), unk40(0) {}
-
-    void Add(TESForm* a_form, std::uint32_t a_a);                                       // callee at 0x1fa0b0
-    void AddTo(TESForm* a_form, void* a_zero, std::uint32_t a_id, std::uint32_t a_a);  // callee at 0x1fa3f0
-    void AddAt(TESForm* a_form, std::uint32_t a_x, std::uint32_t a_y, void* a_zero, std::uint32_t a_id,
-               std::uint32_t a_a);  // callee at 0x1fa670
-
-    FormTable1f8e80<std::uint32_t, void*> forms;  // 00
-    void*                                 unk30;  // 30
-    void*                                 unk38;  // 38
-    std::uint32_t                         unk40;  // 40
-};
-static_assert(sizeof(FileForms) == 0x48, "FileForms size");
-
-// The files, by address.
-class FileTable : public FormTable1f8e80<TESFile*, FileForms*>
-{
-public:
-    // Each adds a form to the entry of a file, makes that entry first if there is none, and counts the form.
-    void Add(TESForm* a_form, std::uint32_t a_a);                                                                           // compared: 0x1fb790
-    void AddTo(TESForm* a_form, std::uint32_t a_id, std::uint32_t a_a);                                                     // compared: 0x1fb910
-    void AddAt(TESForm* a_form, std::uint32_t a_x, std::uint32_t a_y, std::uint32_t a_id, std::uint32_t a_a);  // compared: 0x1fba60
-
-    TESFile* FindFile(std::uint32_t a_id);  // callee at 0x1fc310, the file that a form ID belongs to
-
-    std::uint8_t  unk30[0x48];  // 30
-    std::uint32_t count;        // 78
-};
-static_assert(offsetof(FileTable, count) == 0x78, "FileTable::count offset");
