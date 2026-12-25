@@ -1,5 +1,6 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of 0x3f6640 (skyrim_shared/audio/BGSAcousticSpaceListener_3f6640): source copied, names replaced by placeholders.
+// Code origin: adapted from this project's reconstruction of 0x3f6640 (skyrim_shared/audio/BGSAcousticSpaceListener_3f6640), names replaced by placeholders; the constructor is original, from the pinned image listing of 0x9194a0, which holds it inline.
+// Adapted bodies: Function_293160::Function293160 from 0x3f6640.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
 // Function_293160, BSCRC32, Entry293160, SetEntry, GetNewEntry, Grow, Function293160, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries, g_sentinel207b65c: GUESS(low)

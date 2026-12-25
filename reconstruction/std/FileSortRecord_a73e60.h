@@ -20,7 +20,7 @@
 // A text that owns its characters.
 struct SortText_a73e60
 {
-    // Copies the characters; a missing text becomes an empty one.
+    // Copies the characters; a missing text becomes an empty one. Set measures the text itself when the length is 0.
     SortText_a73e60(const SortText_a73e60& a_other) : data(nullptr), length(0), capacity(0) { Set(a_other.QString(), 0); }
     ~SortText_a73e60();  // callee at 0x10d6a0
 

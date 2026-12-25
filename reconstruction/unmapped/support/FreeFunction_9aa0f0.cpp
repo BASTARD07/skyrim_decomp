@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing). Includes bsscaleform/GFxValue.h; declarations of unmapped/leaves/StaticDataReaders.h, leaves/ScriptParseCommands_01.h and bsmain/SettingT_c3a80.h, labelled there
+// Source exposure: mixed (community declarations; the pinned image listing). Includes bsscaleform/GFxValue.h; declarations of leaves/ScriptParseCommands_01.h and bsmain/SettingT_c3a80.h, labelled there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, written from the pinned image listing.
 // 0x9aa0f0 Function9aa0f0
@@ -60,7 +60,7 @@ void Function9aa0f0(const FxDelegateArgs& a_arguments)
         // An option's entry is its number less 13, so the entries 6 to 9 are those of the options 19 to 22.
         // guess: this version of the game dropped those four options and their settings. The lines that fetched their entries
         // stayed, the lines that filled them went.
-        // BUG: original still fetches the four entries, so the movie gets them back without a value.
+        // BUG: original still fetches the four entries, although nothing fills them.
         entries.GetElement(6, &entry);
         entries.GetElement(7, &entry);
         entries.GetElement(8, &entry);
@@ -75,14 +75,14 @@ void Function9aa0f0(const FxDelegateArgs& a_arguments)
         entries.GetElement(11, &entry);
         value.SetNumber(24);
         entry.SetMember(kText_1989920, value);
-        value.SetNumber(g_object21a05b0->ReadStatic9844c0() ? 1.0 : 0.0);
+        value.SetNumber(g_object21a05b0->Function9844c0() ? 1.0 : 0.0);
         entry.SetMember(kText_1978594, value);
         value.SetNumber(g_defaultValue_18a6e6c);
         entry.SetMember(kText_1989928, value);
         entries.GetElement(12, &entry);
         value.SetNumber(25);
         entry.SetMember(kText_1989920, value);
-        value.SetNumber(g_object21a05b0->ReadStatic9844b0() ? 1.0 : 0.0);
+        value.SetNumber(g_object21a05b0->Function9844b0() ? 1.0 : 0.0);
         entry.SetMember(kText_1978594, value);
         value.SetNumber(g_defaultValue_18a6e70);
         entry.SetMember(kText_1989928, value);

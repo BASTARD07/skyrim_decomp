@@ -60,7 +60,9 @@ class TESWeather;
 class TESWordOfPower;
 class TESWorldSpace;
 
-// The allocation context the registration of script functions runs in.
+// The allocation context that the registration functions in FreeFunction_a1fbf0.cpp, FreeFunction_a37fe0.cpp and
+// FreeFunction_a65770.cpp set for their whole run, so that the function objects are created in it. The constructors
+// below look up their script types in another one, ScriptRegistryContext of main's header.
 constexpr std::uint32_t kNativeRegistrationContext = 25;
 
 namespace BSScript

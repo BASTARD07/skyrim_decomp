@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations; the pinned image listing). Includes bsscaleform/GFxValue.h; declarations of unmapped/leaves/StaticDataReaders.h, leaves/ScriptParseCommands_01.h and bsmain/SettingT_c3a80.h, labelled there
+// Source exposure: mixed (community declarations; the pinned image listing). Includes bsscaleform/GFxValue.h; declarations of leaves/ScriptParseCommands_01.h and bsmain/SettingT_c3a80.h, labelled there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, written from the pinned image listing.
 // FxDelegateArgs, FxDelegateHandler, GFxMovieView: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FxDelegateArgs::responseID, FxDelegateArgs::handler, FxDelegateArgs::movie, FxDelegateArgs::args, FxDelegateArgs::numArgs: GUESS(low)
 // GFxValue, GetElement, IsArray, SetMember, SetNumber: from bsscaleform/GFxValue.h, labelled there
-// StaticDataReaders, StaticDataReaders::ReadStatic9844b0, StaticDataReaders::ReadStatic9844c0: STANDIN GUESS(low); a view with the names of the merged unmapped/leaves/StaticDataReaders.h, which declares both as static readers of a word; here they are called on an object and give a truth value
-// g_object21a05b0: GUESS(low); the object the two readers are called on
+// Object21a05b0, Object21a05b0::Function9844b0, Object21a05b0::Function9844c0: GUESS(low); names chosen here from the addresses
+// g_object21a05b0: GUESS(low); the object the two callees are called on
 // g_f_20d0348: GUESS(low); the name the merged leaves/ScriptParseCommands_01.h gives this value
 // g_defaultValue_18a6e54: GUESS(low); the name the merged bsmain/SettingT_c3a80.h gives this value
 // g_setting_2077c00, g_setting_2077c18, g_setting_2077c30, g_setting_20793b8, g_setting_20793d0, g_setting_20793e8, g_setting_20bc7f0, g_setting_20bc808, g_setting_20bc820, g_setting_20bc838, g_setting_20bc850, g_setting_20bc868, g_setting_20bc880, g_setting_20bc898, g_setting_20bc8b0, g_setting_20bc8c8, g_value34364e4: GUESS(low); values of settings, named by their addresses
@@ -35,14 +35,16 @@ public:
 static_assert(offsetof(FxDelegateArgs, args) == 0x28, "FxDelegateArgs::args offset");
 
 // The object that answers for two of the options.
-class StaticDataReaders
+// NOTE: StaticDataReaders in unmapped/leaves/StaticDataReaders.h holds the same two callees as static readers of a word.
+// The calls here pass an object and test a truth value, so here they are members of that object's class.
+class Object21a05b0
 {
 public:
-    bool ReadStatic9844b0();  // callee at 0x9844b0
-    bool ReadStatic9844c0();  // callee at 0x9844c0
+    bool Function9844b0();  // callee at 0x9844b0, declared only
+    bool Function9844c0();  // callee at 0x9844c0, declared only
 };
 
-extern StaticDataReaders* g_object21a05b0;
+extern Object21a05b0* g_object21a05b0;
 
 extern float g_f_20d0348;
 extern float g_setting_2077c00;
