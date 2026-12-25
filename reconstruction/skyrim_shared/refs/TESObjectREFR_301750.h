@@ -1,0 +1,267 @@
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources; Fallout 4 PDB names through a merged unit).
+// Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: TESObjectREFR::InitFromLeveledItemBase and the constructor, destructor and operator[] of BSScrapArray from the cited sibling files (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140480260.cpp:362
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea4240.cpp:119
+// TESObjectREFR, TESLevItem, TESLeveledList, CALCED_OBJECT, ContainerItemExtra, ExtraDataList, OBJ_REFR, TESObjectCELL, LOADED_REF_DATA, ScrapHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// SetObjectReference, a_object, objectReference, angle, location, data, parentCell, loadedData, extraList, form, count, containerItem, owner, healthMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSScrapArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSScrapArrayAllocator, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _allocator, _data, _capacity, _size, a_num, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayAllocatorFunctor, pAllocator: SYMBOLS(fo4-pdb); as in the merged unit skyrim/ai/SweptShape_56b580.h
+// InitFromLeveledItemBase, InitScripts, GetLeveledItemBase, CalculateCurrentFormListForRef, IsDefault, AddToExtraDataList, InitialReserve, leveledItem, calcedObjects, leveledList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kObjectChange, kInitialCapacity: GUESS(low)
+// ContainerItemExtra::conditional: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a union there
+// a_ref, list, object, a_elementSize, a_allocator, a_functor, a_count, a_capacity, functor, a_index, unk0A, unk0C, unk00, unk20, unk30, unk38, Unk3B to Unk83: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "declarations/TESForm.h"
+
+class ScrapHeap;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+// The element count of an engine array.
+class BSTArrayBase
+{
+public:
+    class IAllocatorFunctor
+    {
+    public:
+        virtual bool Allocate(std::uint32_t a_num, std::uint32_t a_elementSize) = 0;
+        virtual bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount,
+                                std::uint32_t a_shiftCount, std::uint32_t a_backCopyCount,
+                                std::uint32_t a_elementSize) = 0;
+        virtual void Deallocate() = 0;
+        // Holds nothing to release.
+        virtual ~IAllocatorFunctor() {}
+    };
+
+    BSTArrayBase();   // callee at 0xce0970
+    ~BSTArrayBase();  // callee at 0xce0ca0
+
+    bool InitialReserve(IAllocatorFunctor& a_functor, std::uint32_t a_count, std::uint32_t a_elementSize);  // callee at 0xce09f0
+
+    std::uint32_t _size;  // 00
+};
+
+// Passes an array's storage requests on to its allocator.
+template <class Allocator>
+class BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
+{
+public:
+    // Remembers the allocator to call.
+    explicit BSTArrayAllocatorFunctor(Allocator* a_allocator) : pAllocator(a_allocator) {}
+
+    bool Allocate(std::uint32_t a_num, std::uint32_t a_elementSize) override;
+    bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount, std::uint32_t a_shiftCount,
+                    std::uint32_t a_backCopyCount, std::uint32_t a_elementSize) override;
+    void Deallocate() override;
+    // Holds nothing to release.
+    ~BSTArrayAllocatorFunctor() override {}
+
+    Allocator* pAllocator;  // 08
+};
+
+// The storage of a scratch array, which keeps the heap it came from.
+class BSScrapArrayAllocator
+{
+public:
+    // Starts without storage.
+    BSScrapArrayAllocator() : _allocator(nullptr), _data(nullptr), _capacity(0) {}
+
+    void Deallocate();  // callee at 0xce11f0
+
+    ScrapHeap*    _allocator;  // 00
+    void*         _data;       // 08
+    std::uint32_t _capacity;   // 10
+};
+static_assert(sizeof(BSScrapArrayAllocator) == 0x18, "BSScrapArrayAllocator size");
+
+// A scratch array whose elements need no destructor of their own.
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
+{
+public:
+    // Starts empty, with room for a number of elements.
+    explicit BSScrapArray(std::uint32_t a_capacity)
+    {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+        InitialReserve(functor, a_capacity, sizeof(T));
+    }
+
+    // Gives the storage back.
+    ~BSScrapArray()
+    {
+        if (_data) {
+            BSScrapArrayAllocator::Deallocate();
+            _size = 0;
+        }
+    }
+
+    // The number of elements.
+    std::uint32_t size() const { return _size; }
+
+    // The element at an index.
+    T& operator[](std::uint32_t a_index) { return static_cast<T*>(_data)[a_index]; }
+};
+
+class ExtraDataList;
+
+// The ownership and condition of an item inside a container.
+class ContainerItemExtra
+{
+public:
+    bool IsDefault() const;                                                          // callee at 0x155ef0
+    void AddToExtraDataList(ExtraDataList* extraList, TESBoundObject* object) const;  // callee at 0x156060
+
+    TESForm* owner;        // 00
+    void*    conditional;  // 08
+    float    healthMult;   // 10
+};
+static_assert(sizeof(ContainerItemExtra) == 0x18, "ContainerItemExtra size");
+
+// One item a leveled list came up with.
+struct CALCED_OBJECT
+{
+    TESBoundObject*    form;           // 00
+    std::uint16_t      count;          // 08
+    std::uint16_t      unk0A;          // 0A
+    std::uint32_t      unk0C;          // 0C
+    ContainerItemExtra containerItem;  // 10
+};
+static_assert(sizeof(CALCED_OBJECT) == 0x28, "CALCED_OBJECT size");
+
+class TESLeveledList
+{
+public:
+    void CalculateCurrentFormListForRef(TESObjectREFR* a_ref, BSScrapArray<CALCED_OBJECT>& list);  // callee at 0x1e9530
+};
+
+// Partial view of a leveled item form.
+class TESLevItem
+{
+public:
+    std::uint64_t  unk00[6];     // 00
+    TESLeveledList leveledList;  // 30
+};
+static_assert(offsetof(TESLevItem, leveledList) == 0x30, "TESLevItem::leveledList offset");
+
+class ExtraDataList
+{
+public:
+    TESLevItem* GetLeveledItemBase();  // callee at 0x166f90
+
+    void* unk00;  // 00
+};
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+// Partial view of an object reference.
+class TESObjectREFR : public TESForm
+{
+public:
+    virtual void Unk3B();  // 3B
+    virtual void Unk3C();  // 3C
+    virtual void Unk3D();  // 3D
+    virtual void Unk3E();  // 3E
+    virtual void Unk3F();  // 3F
+    virtual void Unk40();  // 40
+    virtual void Unk41();  // 41
+    virtual void Unk42();  // 42
+    virtual void Unk43();  // 43
+    virtual void Unk44();  // 44
+    virtual void Unk45();  // 45
+    virtual void Unk46();  // 46
+    virtual void Unk47();  // 47
+    virtual void Unk48();  // 48
+    virtual void Unk49();  // 49
+    virtual void Unk4A();  // 4A
+    virtual void Unk4B();  // 4B
+    virtual void Unk4C();  // 4C
+    virtual void Unk4D();  // 4D
+    virtual void Unk4E();  // 4E
+    virtual void Unk4F();  // 4F
+    virtual void Unk50();  // 50
+    virtual void Unk51();  // 51
+    virtual void Unk52();  // 52
+    virtual void Unk53();  // 53
+    virtual void Unk54();  // 54
+    virtual void Unk55();  // 55
+    virtual void Unk56();  // 56
+    virtual void Unk57();  // 57
+    virtual void Unk58();  // 58
+    virtual void Unk59();  // 59
+    virtual void Unk5A();  // 5A
+    virtual void Unk5B();  // 5B
+    virtual void Unk5C();  // 5C
+    virtual void Unk5D();  // 5D
+    virtual void Unk5E();  // 5E
+    virtual void Unk5F();  // 5F
+    virtual void Unk60();  // 60
+    virtual void Unk61();  // 61
+    virtual void Unk62();  // 62
+    virtual void Unk63();  // 63
+    virtual void Unk64();  // 64
+    virtual void Unk65();  // 65
+    virtual void Unk66();  // 66
+    virtual void Unk67();  // 67
+    virtual void Unk68();  // 68
+    virtual void Unk69();  // 69
+    virtual void Unk6A();  // 6A
+    virtual void Unk6B();  // 6B
+    virtual void Unk6C();  // 6C
+    virtual void Unk6D();  // 6D
+    virtual void Unk6E();  // 6E
+    virtual void Unk6F();  // 6F
+    virtual void Unk70();  // 70
+    virtual void Unk71();  // 71
+    virtual void Unk72();  // 72
+    virtual void Unk73();  // 73
+    virtual void Unk74();  // 74
+    virtual void Unk75();  // 75
+    virtual void Unk76();  // 76
+    virtual void Unk77();  // 77
+    virtual void Unk78();  // 78
+    virtual void Unk79();  // 79
+    virtual void Unk7A();  // 7A
+    virtual void Unk7B();  // 7B
+    virtual void Unk7C();  // 7C
+    virtual void Unk7D();  // 7D
+    virtual void Unk7E();  // 7E
+    virtual void Unk7F();  // 7F
+    virtual void Unk80();  // 80
+    virtual void Unk81();  // 81
+    virtual void Unk82();  // 82
+    virtual void Unk83();  // 83
+    virtual void SetObjectReference(TESBoundObject* a_object);  // 84
+
+    void InitFromLeveledItemBase();  // compared: 0x301750
+    void InitScripts();              // callee at 0x2e7400
+
+    std::uint64_t    unk20[2];    // 20
+    std::uint64_t    unk30;       // 30
+    std::uint64_t    unk38;       // 38
+    OBJ_REFR         data;        // 40
+    TESObjectCELL*   parentCell;  // 60
+    LOADED_REF_DATA* loadedData;  // 68
+    ExtraDataList    extraList;   // 70
+};
+static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");

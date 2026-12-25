@@ -1,0 +1,92 @@
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources).
+// Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: TESObjectREFR::UpdateChildActivates from the cited sibling file (CC0-1.0).
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:28214
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 include/layout_support.h:285
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_b_f4.cpp:52
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_9_f4.cpp:1171
+// TESObjectREFR, ExtraDataList, OBJ_REFR, NiPoint3, TESObjectCELL, LOADED_REF_DATA, REF_ACTIVATE_DATA, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ActivateRef, a_activator, a_arg2, a_object, a_count, a_defaultProcessingOnly, objectReference, angle, location, data, parentCell, loadedData, extraList, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UpdateChildActivates, GetActivateRefChildren: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in the cited Fallout 4 files, and the names of the cited New Vegas body
+// GetActivateChildrenTimer, SetActivateChildrenTimer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// BSSimpleList, m_item, m_pkNext, hRef, fDelay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// g_secondsSinceLastFrame3275608: GUESS(low); the name of the merged unit skyrim/ai/DialoguePackage_7b91d0.h
+// BSSimpleList::IsEmpty: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); declared there without a body
+// ObjectRefHandlePtr, a_timer, unk00, unk38: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "BSPointerHandleLookup.h"
+#include "declarations/TESForm.h"
+
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
+using ObjectRefHandlePtr = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
+
+extern float g_secondsSinceLastFrame3275608;  // data at 0x3275608
+
+// A singly linked list that starts with its first item.
+template <class T>
+class BSSimpleList
+{
+public:
+    // Whether the list holds nothing; an empty list is one node without an item.
+    bool IsEmpty() const { return !m_pkNext && !m_item; }
+
+    T                m_item;    // 00
+    BSSimpleList<T>* m_pkNext;  // 08
+};
+
+// A reference to activate, and how long after the start.
+struct REF_ACTIVATE_DATA
+{
+    ObjectRefHandle hRef;    // 00
+    float           fDelay;  // 04
+};
+
+class ExtraDataList
+{
+public:
+    BSSimpleList<REF_ACTIVATE_DATA*>* GetActivateRefChildren();           // callee at 0x168b00
+    float                             GetActivateChildrenTimer();         // callee at 0x169100
+    void                              SetActivateChildrenTimer(float a_timer);  // callee at 0x1690d0
+
+    void* unk00;  // 00
+};
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+// Partial view of an object reference; it counts its users in the second base.
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    bool ActivateRef(TESObjectREFR* a_activator, std::uint8_t a_arg2, TESBoundObject* a_object, std::int32_t a_count,
+                     bool a_defaultProcessingOnly);  // callee at 0x2f11b0
+    bool UpdateChildActivates();                     // compared: 0x302d50
+
+    std::uint64_t    unk30;       // 30
+    std::uint64_t    unk38;       // 38
+    OBJ_REFR         data;        // 40
+    TESObjectCELL*   parentCell;  // 60
+    LOADED_REF_DATA* loadedData;  // 68
+    ExtraDataList    extraList;   // 70
+};
+static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");

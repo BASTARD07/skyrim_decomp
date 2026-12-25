@@ -1,0 +1,30 @@
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names are labelled in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x496dd0 TESPackage::~TESPackage
+// Adapted bodies: none
+#include "TESPackage_496dd0.h"
+
+// Takes the package out of the process lists where that is needed, then deletes what it owns.
+TESPackage::~TESPackage()
+{
+    if (!Function1c2280(TESDataHandler::singleton)) {
+        // The package counts as used while the process lists handle it.
+        ++refCount;
+        if (IsBitSet(g_saveLoadGame3223e18->flags340, BGSSaveLoadGame::kSaveLoadBit1) || packData.packType == PACKAGE_PROCEDURE_TYPE::kAlarm ||
+            packData.packType == PACKAGE_PROCEDURE_TYPE::kTrespass) {
+            g_processLists219e570->Function77eb20(this);
+        }
+        --refCount;
+    }
+    if (TESDataHandler::singleton->IsTemporaryFormID(formID)) {
+        packData.packFlags &= ~kPackFlag11;
+    }
+    delete packLoc;
+    delete packTarg;
+    delete idleCollection;
+    delete data;
+    packConditions.Function4a6d90();
+    TESForm::ClearData();
+}
