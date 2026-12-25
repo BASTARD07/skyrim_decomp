@@ -6,6 +6,9 @@
 // ActorBase_6c4e20, CachedValues_6c4e20, g_actorValueList6c4e20, CalcActorValueMax, GetCachedValue, SetCachedValue, unk08, unkC0: GUESS(low) STANDIN
 // Actor::OnSetStaticPath, Actor::OnWarpActorMultiple: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::Function6a7fb0, Actor::Function6a81d0, Actor::Function6a8460, Actor::Function6a8490, Actor::Function6a8620, Actor::Function6a88b0, Actor::Function6a8d40, Actor::Function6a9240, Actor::Function6a92a0, Actor::Function6a95a0, Actor::Function6a9600, Actor::Function6a9700, a_message, a_entry, a_request, a_change, a_arg, a_list: GUESS(low)
+// MovementMessageActivateDoor, MovementMessagePlayIdle, MovementMessageActorCollision, MovementMessageNewPath: EXE_RTTI
+// MovementMessagePathComplete, MovementMessageFreezeDirection, MovementMessageSetStaticPath, MovementMessageApproachingDoor: EXE_RTTI
+// MovementMessageResult, Request6a9240, Change6a95a0, Arg6a9600, WarpEntry, WarpList: GUESS(low)
 #pragma once
 
 #include <cstddef>
