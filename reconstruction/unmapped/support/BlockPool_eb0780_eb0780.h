@@ -14,7 +14,7 @@ public:
     static constexpr std::size_t kMaximumItems = 0xFF;
     static constexpr std::size_t kLargeItemFactor = 8;
 
-    // Empties the pool and works out the number that is kept for a block: the items of a size that fit, at most 255.
+    // Sets the item size, clears four members and works out the number that is kept for a block: the items of a size that fit, at most 255.
     // When not even one fits, it is eight times the item size, cut to a byte.
     void Initialize(std::size_t a_itemSize);  // compared: 0xeb0780
 
