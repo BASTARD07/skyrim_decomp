@@ -1,0 +1,49 @@
+// Source exposure: mixed (sibling sources; symbol names of the 2013 linker map and community declarations through the merged headers; the pinned image listing).
+// Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140610000_f_o2.cpp:473
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140620000_3_o2.cpp:549 (KillTable)
+// Adapted bodies: TESTopicInfo::KillSDM and ReleaseTable, after the cited sibling files; ReleaseTable also follows ClearEachImpl of the merged bsscript/BSTScatterTableBase_9bb380.h
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x3f1380 TESTopicInfo::KillSDM
+#include "TESTopicInfo_3f1380.h"
+
+// Gives a block back to the engine heap.
+inline void FreeStorage(void* a_storage)
+{
+    if (g_memoryManagerState != MemoryManagerReady) {
+        g_memoryManager.EnsureInit(g_memoryManagerState);
+    }
+    g_memoryManager.Free(a_storage, false);
+}
+
+// Calls the visitor on every used entry, clears it and gives the storage back. The table is empty afterwards.
+template <class Key, class Value>
+inline void ReleaseTable(BSTScatterTableBase<Key, Value>& a_table, void (*a_visit)(const Key&, const Value&))
+{
+    auto* entry = a_table.entries;
+    if (entry) {
+        for (std::uint32_t remaining = a_table.capacity; remaining--; ++entry) {
+            if (entry->next) {
+                a_visit(entry->key, entry->value);
+                entry->next = nullptr;
+            }
+        }
+        FreeStorage(a_table.entries);
+        a_table.entries = nullptr;
+        a_table.capacity = 0;
+    } else {
+        a_table.capacity = 0;
+    }
+    a_table.freeCount = a_table.capacity;
+    a_table.lastFree = a_table.capacity;
+}
+
+// Empties the tables all topic infos share, at the end of the game.
+void TESTopicInfo::KillSDM()
+{
+    g_table_209deb0.ClearEachImpl(Table174cf80::IgnoreEntry, true);
+    ReleaseTable(g_table209dee0, DestroyEntry3f42b0);
+    ReleaseTable(g_table209df10, DestroyEntry3f4370);
+    ReleaseTable(g_table209df40, DestroyEntry3f4130);
+}
