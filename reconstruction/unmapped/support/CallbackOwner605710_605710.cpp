@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "CallbackOwner605710_605710.h"
 
-// The callbacks are taken back first.
+// Hands over two empty callbacks before the members go.
 CallbackOwner605710::~CallbackOwner605710()
 {
     SetCallbacks(std::function<void()>(), std::function<void()>());

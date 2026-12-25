@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// CountList399680, CountedItem399680, CountEntry399680, AddCount, GetCount, a_item, a_target, context, count, entries, entry, id, kMemoryContext, unk00: GUESS(low)
+// CountTarget399680, CountList399680, CountedItem399680, CountEntry399680, AddCount, GetCount, a_item, a_target, context, count, entries, entry, id, kMemoryContext, unk00: GUESS(low)
 // BSTArray, AutoMemContext: from the included headers, labelled there
 #pragma once
 

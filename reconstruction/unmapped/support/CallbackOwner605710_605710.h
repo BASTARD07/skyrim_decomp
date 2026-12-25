@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// CallbackOwner605710, CallbackOwnerSingleton605710, Part585610, Name605710, SetCallbacks, a_first, a_second, first, second, g_callbackOwner3220818, name, part, text, unk00, unk88: GUESS(low)
+// CallbackOwner605710, CallbackOwnerSingleton605710, Part585610, SetCallbacks, a_first, a_second, first, second, g_callbackOwner3220818, name, part, unk00, unk88: GUESS(low)
+// BSFixedString: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
@@ -9,24 +10,18 @@
 
 #include <functional>
 
+#include "../../bscore/BSFixedString.h"
+
 class CallbackOwner605710;
 
 extern CallbackOwner605710* g_callbackOwner3220818;  // pointer at 0x3220818
 
-// Forgets the only object of the class when it ends.
+// Guess: a base that keeps a global pointer to the object while it lives.
 struct CallbackOwnerSingleton605710
 {
-    // Guess: the pointer names this object.
     ~CallbackOwnerSingleton605710() { g_callbackOwner3220818 = nullptr; }
 
     std::uint64_t unk00;  // 00
-};
-
-struct Name605710
-{
-    ~Name605710();  // callee at 0xeb1100
-
-    const char* text;  // 00
 };
 
 struct Part585610
@@ -46,7 +41,7 @@ public:
     std::function<void()> first;      // 08
     std::function<void()> second;     // 48
     std::uint64_t         unk88[3];   // 88
-    Name605710            name;       // A0
+    BSFixedString         name;       // A0
     Part585610            part;       // A8
 };
 static_assert(offsetof(CallbackOwner605710, part) == 0xA8, "CallbackOwner605710::part offset");

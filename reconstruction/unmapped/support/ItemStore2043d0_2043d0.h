@@ -11,7 +11,7 @@
 #include "../../bscore/BSTArray_73c7e0.h"
 #include "../../bscore/MemoryManager.h"
 
-// A text in a block of the game's heap.
+// Guess: a text with its length and room.
 struct HeapText2043d0
 {
     // Starts without a text.
@@ -28,11 +28,10 @@ class ItemStore2043d0;
 extern ItemStore2043d0* g_itemStore219e5b8;  // pointer at 0x219e5b8
 extern ItemStore2043d0* g_itemStore21a3e48;  // pointer at 0x21a3e48
 
-// Remembers the only object of the class.
+// Guess: a base that keeps a global pointer to the object while it lives.
 struct ItemStoreSingleton2043d0
 {
-    // Guess: this is where the only object begins.
-    ItemStoreSingleton2043d0() { g_itemStore219e5b8 = reinterpret_cast<ItemStore2043d0*>(this); }
+    ItemStoreSingleton2043d0();
     ~ItemStoreSingleton2043d0();  // callee at 0x205db0
 };
 
@@ -52,3 +51,9 @@ public:
     HeapText2043d0                         text;   // 18
 };
 static_assert(sizeof(ItemStore2043d0) == 0x28, "ItemStore2043d0 size");
+
+// Sets the global pointer.
+inline ItemStoreSingleton2043d0::ItemStoreSingleton2043d0()
+{
+    g_itemStore219e5b8 = static_cast<ItemStore2043d0*>(this);
+}

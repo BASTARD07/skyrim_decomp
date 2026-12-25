@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// MakeAnimationPath549180, Path549180, Path549180::Append3bacf0, SplitPathec10e0, a_file, a_path, a_folder, a_text, folder, g_animationSuffix549180: GUESS(low) STANDIN
+// MakeAnimationPath549180, Path549180, Path549180::Append3bacf0, Path549180::Set, a_maxLength, SplitPathec10e0, a_file, a_path, a_folder, a_text, folder, g_animationSuffix549180: GUESS(low) STANDIN
 // buffer, unk104, text, length, capacity: GUESS(low) STANDIN
 #pragma once
 
@@ -23,6 +23,8 @@ struct Path549180
 
     // noexcept: the caller's exception data has no change of state after this call, and the callee has no exception data.
     void Append3bacf0(const char* a_text) noexcept;  // callee at 0x3bacf0
+
+    bool Set(const char* a_text, std::uint32_t a_maxLength);  // callee at 0x19ebc0
 
     char          buffer[0x104];  // 000
     std::uint32_t unk104;         // 104

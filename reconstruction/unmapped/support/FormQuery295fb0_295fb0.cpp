@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FormQuery295fb0_295fb0.h"
 
-// The rest starts empty; the reference is kept as a handle.
+// unk18 and unk28 get their values from Function296110; the reference is kept as a handle.
 FormQuery295fb0::FormQuery295fb0(std::uint32_t a_type, TESObjectREFR* a_reference) :
     type(a_type),
     form(nullptr),

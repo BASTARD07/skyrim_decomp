@@ -67,7 +67,7 @@ struct QueryPart227ed0
     std::uint64_t unk00[3];  // 00
 };
 
-// What a query found.
+// Guess: what a query found.
 struct QueryResult295fb0
 {
     // Starts empty.
@@ -81,16 +81,16 @@ struct QueryResult295fb0
 };
 static_assert(sizeof(QueryResult295fb0) == 0x38, "QueryResult295fb0 size");
 
-// Asks for something about a form, or about a type of forms, and a reference.
+// Guess: asks for something about a form, or about a type of forms, and a reference.
 class FormQuery295fb0
 {
 public:
-    // Asks for a type of forms.
+    // For a type of forms.
     FormQuery295fb0(std::uint32_t a_type, TESObjectREFR* a_reference);  // compared: 0x295fb0
-    // Asks for one form.
+    // For one form.
     FormQuery295fb0(TESForm* a_form, TESObjectREFR* a_reference);       // compared: 0x296060
 
-    // Looks up the forms of the wanted type and sets unk18 to unk48 for a walk over them.
+    // The listing shows that it looks up something for the type and sets unk18 to unk48.
     // noexcept: it only looks up and stores, and the constructors' exception data has no state for this call.
     void Function296110() noexcept;  // callee at 0x296110
 
