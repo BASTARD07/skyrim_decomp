@@ -43,6 +43,7 @@ static_assert(sizeof(Record3444c0) == 0x20, "Record3444c0 size");
 // Copies the name text, then the value and the type.
 inline Record3444c0::Record3444c0(const Record3444c0& a_other)
 {
+    // literal: OBSERVED; empty string
     name.Set(a_other.name._data ? a_other.name._data : "", 0);
     value = a_other.value;
     type = a_other.type;
