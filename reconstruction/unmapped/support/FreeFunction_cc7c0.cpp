@@ -6,7 +6,7 @@
 // Functioncc7c0, Matrix4x4_cc7c0, g_sourceMatrix_cc7c0, g_destMatrix_cc7c0: GUESS(low) STANDIN
 #include "FreeFunction_cc7c0.h"
 
-// Copies the 64-byte aligned global source matrix into the global destination matrix.
+// Copies the 16-byte aligned 64-byte global source matrix into the global destination matrix.
 void Functioncc7c0() {
     g_destMatrix_cc7c0 = g_sourceMatrix_cc7c0;
 }
