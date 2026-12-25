@@ -32425,7 +32425,7 @@
 {"id":"sse-steam-1-7-104-0x10de370","build_id":"sse-steam-1-7-104","rva":17687408,"size":99,"status":"mapped","name":"bhkCharacterProxy::LoadBinary","name_origin":"COMMUNITY","name_source":"@e3a5cc5d","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x10de3e0","build_id":"sse-steam-1-7-104","rva":17687520,"size":103,"status":"mapped","name":"bhkCharacterProxy::LinkObject","name_origin":"COMMUNITY","name_source":"@2868c407","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x10de450","build_id":"sse-steam-1-7-104","rva":17687632,"size":77,"status":"matched","name":"bhkCharacterProxy::RegisterStreamables","name_origin":"COMMUNITY","name_source":"@17562d0b","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x10de450.json","report":"reports/sse-steam-1-7-104/0x10de450.json"},
-{"id":"sse-steam-1-7-104-0x10de4b0","build_id":"sse-steam-1-7-104","rva":17687728,"size":73,"status":"mapped","name":"bhkCharacterProxy::SaveBinary","name_origin":"COMMUNITY","name_source":"@911493a1","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
+{"id":"sse-steam-1-7-104-0x10de4b0","build_id":"sse-steam-1-7-104","rva":17687728,"size":73,"status":"matched","name":"bhkCharacterProxy::SaveBinary","name_origin":"COMMUNITY","name_source":"@911493a1","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x10de4b0.json","report":"reports/sse-steam-1-7-104/0x10de4b0.json"},
 {"id":"sse-steam-1-7-104-0x10de660","build_id":"sse-steam-1-7-104","rva":17688160,"size":234,"status":"mapped","name":"bhkCharacterProxy::CreateClone","name_origin":"COMMUNITY","name_source":"@9289b582","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x10de750","build_id":"sse-steam-1-7-104","rva":17688400,"size":362,"status":"mapped","name":"bhkCharacterProxy::Unk_2F","name_origin":"COMMUNITY","name_source":"@e1059826","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x10de8c0","build_id":"sse-steam-1-7-104","rva":17688768,"size":187,"status":"mapped","name":"bhkCharacterProxy::Unk_2B","name_origin":"COMMUNITY","name_source":"@0849ad39","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
@@ -104431,7 +104431,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-25T17:15:58Z",
+  "updated_at": "2026-12-25T17:24:42Z",
   "work_items": [
     {
       "id": "pin-target",
