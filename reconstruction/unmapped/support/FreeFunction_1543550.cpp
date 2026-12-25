@@ -6,21 +6,24 @@
 // Function1543550, SetStateA_1543550, SetStateB_1543550, SetStateC_1543550, Device_1543550, Renderer_1543550, g_dirtyA_1543550, g_dirtyB_1543550, g_stateA_1543550, g_stateB_1543550, g_stateC_1543550, g_baseIndex_1543550, g_renderer_1543550, Draw_1543550: GUESS(low) STANDIN
 #include "FreeFunction_1543550.h"
 
-static void SetStateA_1543550(std::uint32_t value) {
+// Updates g_stateA_1543550 and marks g_dirtyA_1543550 when the state changes.
+static inline void SetStateA_1543550(std::uint32_t value) {
     if (g_stateA_1543550 != value) {
         g_dirtyA_1543550 |= 0x80u;
         g_stateA_1543550 = value;
     }
 }
 
-static void SetStateB_1543550(std::uint32_t value) {
+// Updates g_stateB_1543550 and marks g_dirtyB_1543550 when the state changes.
+static inline void SetStateB_1543550(std::uint32_t value) {
     if (g_stateB_1543550 != value) {
         g_dirtyB_1543550 |= 1u;
         g_stateB_1543550 = value;
     }
 }
 
-static void SetStateC_1543550(std::uint32_t value) {
+// Updates g_stateC_1543550 and marks g_dirtyB_1543550 when the state changes.
+static inline void SetStateC_1543550(std::uint32_t value) {
     if (g_stateC_1543550 != value) {
         g_dirtyB_1543550 |= 1u;
         g_stateC_1543550 = value;

@@ -15,6 +15,7 @@ struct InlineStr_12978e0 {
     std::uint64_t unk18;
     char inlineBuf[0x20];
 
+    // Returns the inline buffer when data matches inlineMarker, otherwise returns data.
     const char* Get() const {
         return (inlineMarker == data) ? inlineBuf : data;
     }
