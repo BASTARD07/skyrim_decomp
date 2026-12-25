@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x138dd50",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "plain, signed and unsigned bytes, an enumeration, one-byte structs",
+        "pointers to non-constant bytes"
+      ],
+      "still_differs": "The loop that copies the rest of the bytes moves a pointer in the target and uses an index in the best try.",
+      "suspected_cause": "The allocator's step for one element has another form for bytes.",
+      "best_similarity": 0.92,
+      "similarity_basis": "aligned instruction similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

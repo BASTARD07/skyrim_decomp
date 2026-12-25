@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x148cd00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "test of the copied member and of the source member",
+        "switch on the type",
+        "members set in the body of the constructor"
+      ],
+      "still_differs": "The type of the copied value is compared before it is stored; the best try stores first.",
+      "suspected_cause": "The value is the script engine's variable; its real copy constructor probably works on a type word and a union.",
+      "best_similarity": 0.98,
+      "similarity_basis": "aligned instruction similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
