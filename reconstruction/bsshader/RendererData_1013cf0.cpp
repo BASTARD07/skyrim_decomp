@@ -26,12 +26,6 @@ namespace BSGraphics
         , forwarder(nullptr)
         , context(nullptr)
     {
-        std::memset(renderTargets, 0, sizeof(renderTargets));
-        // NOTE: original clears the depth stencils and the 3D textures a second time, right after their constructors
-        // have cleared them.
-        std::memset(depthStencils, 0, sizeof(depthStencils));
-        std::memset(cubemapRenderTargets, 0, sizeof(cubemapRenderTargets));
-        std::memset(texture3DRenderTargets, 0, sizeof(texture3DRenderTargets));
-        std::memset(clearColor, 0, sizeof(clearColor));
+        ClearTables();
     }
 }

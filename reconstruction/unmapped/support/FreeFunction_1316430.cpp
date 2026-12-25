@@ -21,7 +21,7 @@ namespace
 constexpr std::int32_t kGeoIdLogLevel = 3;
 }
 
-// Turns a Windows location number into the game's own country number, 1 to 237 in the order of the two-letter codes.
+// Turns a Windows location number into the game's own country number, 1 to 237.
 // An unknown location is logged and gives 0.
 std::int32_t GeoIdToCountryEnum(std::int32_t a_geoId)
 {

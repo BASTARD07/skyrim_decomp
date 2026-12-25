@@ -5,7 +5,7 @@
 // BSGraphics, Renderer, KillWindow, UpdateRenderTargetsAndStates: CRASHLOGGER_PDB(59818@2026.10.24)
 // RendererWindow, RenderTargetData, DepthStencilData, RendererData, CubemapRenderTargetData, hWnd, windowX, windowY, windowWidth, windowHeight, swapChain, renderView, resourceView, texture, textureCopy, RTV, SRV, SRVCopy, UAV, views, readOnlyViews, depthSRV, stencilSRV, cubeSideRTV, adapter, desiredRefreshRate, actualRefreshRate, scaleMode, scanlineOrdering, isNotWindowed, fullScreen, borderlessDisplay, readOnlyDepth, instantiated, requestedWindowSizeChange, newWidth, newHeight, presentInterval, forwarder, context, renderWindows, renderTargets, depthStencils, cubemapRenderTargets, texture3DRenderTargets, clearColor, clearStencil, lock, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RendererShadowState: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// IUnknown, IDXGISwapChain, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11DepthStencilView, ID3D11UnorderedAccessView, ID3D11DeviceContext, g_rendererContext, g_shadowState, psResourceModifiedBits, psSamplerModifiedBits, textureAddressMode, textureFilterMode, psResourceViews, RefreshRate, numerator, denominator, resourceViewCopy, unorderedAccessView, unk25, unknown00, unknown0C, unknown13C: GUESS(low) STANDIN
+// IUnknown, IDXGISwapChain, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11DepthStencilView, ID3D11UnorderedAccessView, ID3D11DeviceContext, g_rendererContext, g_shadowState, psResourceModifiedBits, psSamplerModifiedBits, textureAddressMode, textureFilterMode, psResourceViews, RefreshRate, numerator, denominator, resourceViewCopy, unorderedAccessView, unk25, unknown00, unknown0C, unknown13C, ClearTables: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -164,6 +164,17 @@ namespace BSGraphics
     struct RendererData
     {
         RendererData();  // compared: 0x1013cf0
+
+        // Empties every table of render targets and sets the clear colour to black. The tables may hold anything, so it
+        // does not rely on what the constructors of their entries do.
+        void ClearTables()
+        {
+            std::memset(renderTargets, 0, sizeof(renderTargets));
+            std::memset(depthStencils, 0, sizeof(depthStencils));
+            std::memset(cubemapRenderTargets, 0, sizeof(cubemapRenderTargets));
+            std::memset(texture3DRenderTargets, 0, sizeof(texture3DRenderTargets));
+            std::memset(clearColor, 0, sizeof(clearColor));
+        }
 
         std::uint32_t           adapter;                    // 0000
         RefreshRate             desiredRefreshRate;         // 0004

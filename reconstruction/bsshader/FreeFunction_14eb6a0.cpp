@@ -282,7 +282,8 @@ const char* Function14eb6a0(std::int32_t a_technique)
         return gTechniqueName_33d3f60;
     }
 
-    // NOTE: original writes the number of an unknown technique into a local text and returns the fixed one.
+    // An unknown technique is to be named by its number.
+    // BUG: original returns the fixed text instead of this one, so the number is lost.
     char text[kUnknownTextSize];
     Unlock118990::Function118990(text, sizeof(text), kText_1b3160c, a_technique);
     return kText_1b31614;
