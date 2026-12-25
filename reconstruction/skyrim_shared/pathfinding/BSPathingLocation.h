@@ -7,6 +7,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator=, treated as adapted; the file itself was not used)
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementPlannerAgentWarp.cpp:110 (the name BSPathingLocation::Write, by way of the solved unit skyrim/ai/movement/MovementPlannerAgentWarp_7a9dd0.h; the file itself was not used)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_b_o2.cpp:73 (the name BSPathingLocation::Read, by way of the solved unit BSPathingLocation_11b81e0.h)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_a_o2.cpp:237 (the name BSNavmesh::ComputeTriangleZForLocation)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_c_o2.cpp:498 (the name BSPathingSolution::IsValid; its body was read, nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -31,8 +33,10 @@
 // QNavmeshID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshInfo, navMeshID, approxLocation, connectedDoorsArray, adjacentMeshesArray, connectedDoorCount, adjacentMeshCount, preferredPercent, navMesh, bounds, preferredStartIndex, uiFlags, BSCompressedNavmeshBounds: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetNavMesh: SYMBOLS(tesv-2013-map); as in the solved unit unmapped/support/FreeFunction_4dd310.h
-// BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, HasNavMeshData, GetNavMeshAndTriangle: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, HasNavMeshData, GetNavMeshAndTriangle, ClearTriangleData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingLocation::Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the solved unit BSPathingLocation_11b81e0.h
+// BSNavmesh::ComputeTriangleZForLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged NavmeshEdgeStack1241770.h guesses GetTriangleHeight for this address
+// BSPathingSolution::IsValid: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingLocation::Write: SIBLING(fo4-private@1b765c70, author-permission); as in the solved unit skyrim/ai/movement/MovementPlannerAgentWarp_7a9dd0.h
 // BSPathingNode, actionAtNode, MovementMessage, tangent, BSVirtualPathingNode, BSPathingSolution, virtualPathingNodes, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes, incompletePath, requestGoalUnused: CRASHLOGGER_PDB(59818@2026.10.24); the last two without the prefix the type has there
 // BSPathingStart, BSPathingGoal, targetPoint, targetAngleTolerance, zDelta, goalRadius, normalizeSpeedAtGoal, BSPathingActorAttributes, radius, height, lockData, BSPathingLockData, data, BSPathingRestrictions, avoidNodeArray, MovementActorAvoidanceParameters, actors, MovementActorAvoidanceParameters::flags: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -43,7 +47,7 @@
 // BSPathingCellManager, GetExteriorCellWidth, GetPathingCell, IsCloseTo, FindPotentialNavmeshesForLocation1, FindPotentialNavmeshesForLocation2, FindConnectedNavmeshesForLocation3, FindConnectedNavmeshesForLocation4, FindConnectedNavmeshesForLocation5, FindConnectedNavmeshesForLocation6, GetWaterHeight: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // a_location, a_radius, a_navMeshesOut, a_navMeshOut, a_hintCell, a_cell, a_cellOut, a_loc1, a_cell1, a_loc2, a_cell2, a_tolerance: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ReadFloat, ReadUInt32, WriteFloat, WriteUInt32: GUESS(low); as in the solved units BSPathingAvoidNode_11fe7f0.h and unmapped/support/FreeFunction_11b8320.h, with the results of the classes that implement them
-// SetLocation, GetNode, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_triangleOut, a_cells, a_newLocation, a_index, a_size: GUESS(low)
+// SetLocation, GetNode, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_point, a_height, a_triangleOut, a_cells, a_newLocation, a_index, a_size: GUESS(low)
 // unk04, unk0C, unk2C, unk34, unk44, unk4C, Slot00, Slot02, Slot03: GUESS(low)
 // BSNavmesh::Function11e2320, BSNavmesh::Function11e71f0, BSPathingLocation::Function11b6e50, BSPathingLocation::Function11b7070, BSPathingLocation::Function11b70b0: GUESS(low)
 #pragma once
@@ -185,6 +189,9 @@ public:
     // guess: gives a point of a triangle, probably its center.
     NiPoint3 Function11e2320(std::uint16_t a_triangle) const;  // callee at 0x11e2320
 
+    // guess: gives the height of a triangle at a point; false when it has none there.
+    bool ComputeTriangleZForLocation(std::uint16_t a_triangle, const NiPoint3& a_point, float& a_height) const;  // callee at 0x11e3a50
+
     // guess: lists the grid cells that a triangle lies in.
     void Function11e71f0(std::uint16_t a_triangle, BSScrapArray<std::uint32_t>& a_cells) const;  // callee at 0x11e71f0
 };
@@ -237,6 +244,8 @@ public:
 
     bool GetNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& a_navMeshOut, std::uint16_t& a_triangleOut) const;
 
+    void ClearTriangleData();  // callee at 0x11b7d80
+
     void Read(BSPathingStreamRead& a_stream);          // callee at 0x11b81e0
     void Write(BSPathingStreamWrite& a_stream) const;  // callee at 0x11b8320
 
@@ -279,6 +288,9 @@ class BSPathingSolution : public BSIntrusiveRefCounted
 {
 public:
     ~BSPathingSolution();  // callee at 0x11d7300
+
+    // guess: tells whether the path has enough nodes and stays connected.
+    bool IsValid() const;  // callee at 0x11d7a50
 
     // guess: hands out a path node by its index, as a pointer like GetLastNode in BSPathingSolution_11c7090.h does.
     // The index is not checked: a check does not fit the compared code of 0x11be520.

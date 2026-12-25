@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing; the sources of the included header).
+// Source exposure: mixed (community declarations; the executable's run-time type information; one name from a sibling decompilation; the pinned image listing; the sources of the included header).
 // Code origin: declarations written from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -12,6 +12,8 @@
 // hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function4dae30, Function4daf00, Function4db240, Function4db5d0, Function4d71a0, Function4d7300, Function4d7410, Function4d74c0, Function4d75a0, Function4d7630, Function4d7d70, Function4d7ec0, Function4d98d0, Function4d9a50, Function4da580, Function4dab30, Function4dac70: GUESS(low); that these methods belong to Pathing is a guess too, as for the next group
 // Function11b94c0, Function11b9630, Function11b9af0, Function11b9c10, Function11b9d40, Function11bae60, Function11bb0d0, Function11bb220, Function11bb5b0, Function11bc210, Function11bc7f0, Function11bc8b0, Function11bcfb0, Function11bd0e0, Function11be3c0, Function11be520, Function11be7d0, Function11becf0, Function11bee50, Function11bef90, Function11bf0c0: GUESS(low)
+// BuildPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a method of BSPathing there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_f4.cpp:216 (the name BSPathing::BuildPath)
 // EdgeFoundVisitor::Slot01, g_instance31ec8d8: GUESS(low)
 // a_info, a_gameCell, a_actor, a_ref, a_formID, a_spaceOut, a_collidable, a_request, a_requestOut, a_solution, a_resultOut, a_results, a_navMesh, a_triangle, a_locationOut, a_heightOut, a_first, a_second, a_from, a_to, a_shared, a_rayCast, a_splitter, a_array, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_arg7, a_arg8, a_arg9: GUESS(low)
 #pragma once
@@ -84,6 +86,7 @@ public:
     bool Function4dab30(const BSPathingLocation& a_first, const BSPathingLocation& a_second);
     bool Function4dac70(const BSNavmeshInfo* a_first, const BSNavmeshInfo* a_second);
 
+    bool BuildPath(const BSTSmartPointer<BSPathingRequest>& a_request, const BSTSmartPointer<BSPathingSolution>& a_solution);  // 0x11b90f0
     std::uint32_t Function11b94c0(BSPathingLocation& a_location, std::uint32_t a_arg2, void* a_arg3);
     bool Function11b9630(BSPathingLocation& a_location, std::uint32_t a_arg2, BSScrapArray<BSTSmartPointer<BSNavmesh>>& a_navMeshes, float a_radius, void* a_arg3);
     bool Function11b9af0(const NiPoint3& a_location, float a_radius, Result1abca28& a_resultOut);
