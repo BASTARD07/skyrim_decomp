@@ -1924,6 +1924,40 @@ class OldBaseTests(Replay):
         self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges').__len__(), 1)
         self.assertFalse(self.w.state(self.bot, 7).get('done'))
 
+    def record_refused(self, why, stale=(0x1000,)):
+        self.bot.precheck = lambda *args, **kw: {}
+        self.w.stale = list(stale)
+
+        def refuse(tag, units, rvas, state):
+            state.set('record_why', {'4096': why})
+            return self.bot.work, {0x1000}
+        self.bot.build_records = refuse
+
+    def test_an_accepted_record_that_binds_newer_text_than_ci_gets_main_merged(self):
+        self.record_refused('source or recipe differs')
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
+                         [self.old, git(self.w.origin, 'rev-parse', 'main')])
+        self.assertEqual(len(self.w.state(self.bot, 7, self.branch()).get('old_base_merges')), 1)
+        self.assertFalse(self.merged(7))
+        raw = b'ValueError: CI confirmation: source or recipe differs [entry a-0x1000, record reports/a/0x1000.json]'
+        self.assertEqual(pr_bot.refusal_reason(raw), pr_bot.OLD_CI_TEXT)
+
+    def test_a_record_refused_for_another_reason_stays_a_fault(self):
+        self.record_refused('compiler inputs changed')
+        with self.assertRaisesRegex(pr_bot.Stop, 'record could not be written'):
+            self.run_pr()
+        self.assertEqual(self.branch(), self.old)
+
+    def test_after_enough_merges_the_record_refusal_stays_a_fault(self):
+        self.record_refused('source or recipe differs')
+        self.w.state(self.bot, 7).set('old_base_merges', [time.time()] * pr_bot.OLD_BASE_MERGES)
+        with self.assertRaisesRegex(pr_bot.Stop, 'record could not be written'):
+            self.run_pr()
+        self.assertEqual(self.branch(), self.old)
+        self.assertFalse(self.merged(7))
+
     def ci_leaves_no_result(self):
         """CI refuses the head before it compiles, and again when the bot asks for a fresh run."""
         self.w.ci.runs.clear()

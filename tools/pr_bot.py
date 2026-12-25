@@ -1054,6 +1054,7 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 OLD_BASE_MERGES = 3
 CI_RULES = ('tools', '.github/workflows')  # what CI judges a head by, read from the main it branched off
 FIX_HEAD_WAITS = (2, 4, 8)
+OLD_CI_TEXT = 'source or recipe differs'  # tools/ci_confirmation.py: CI compiled another text than the record binds
 OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
                     'head. You only need to act if a later status here asks you to.')
@@ -8170,6 +8171,10 @@ class Bot:
                 # An accepted function whose record is not rewritten stays bound to the old unit text on main,
                 # so it blocks the merge whatever else matched; a function new in this PR just isn't credited.
                 accepted = sorted(refused & (set(extra) | set(stale)))
+                if any(decision['record_why'].get(r) == OLD_CI_TEXT for r in accepted):
+                    # Main changed this unit after CI compiled the head, so building the record again cannot help and
+                    # the fault would keep every other PR from starting. A head with main in it gets a new CI run.
+                    self.merge_newer_main(pr, state)
                 if accepted:
                     decision.update(blocked='record', merge=False, record_refused=accepted)
                     print(f'{stamp()} pr {number}: BOT/HOST FAULT: record could not be written for accepted '
