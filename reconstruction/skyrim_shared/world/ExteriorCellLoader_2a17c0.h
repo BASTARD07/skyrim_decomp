@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CellLoaderTask: EXE_RTTI
 // ExteriorCellLoader, Initialize: SYMBOLS(tesv-2013-map)
-// ExteriorCellEntry, g_scatterTableSentinel207b7a8, ExteriorCellScatterTraits, RoundUpToPowerOfTwo, a_count, size, tries, ExteriorCellTableKernel, pSentinel, ExteriorCellTableStorage, pTable, ExteriorCellScatterTable, storage, entry, left, ExteriorCellQueuedMap, kFirstSize, table, a_size, lock, queuedCells, g_exteriorCellLoader, EntryType, Key, Value, pNext, unk00: GUESS(low)
+// ExteriorCellEntry, ExteriorCellScatterTraits, ExteriorCellScatterTable, ExteriorCellQueuedMap, queuedCells, table, g_exteriorCellLoader, EntryType, Key, Value, pNext, pSentinel, pTable, unk00: GUESS(low); named as in the merged ExteriorCellLoader_2a1aa0.h and ExteriorCellLoader_2a1790.h
+// g_scatterTableSentinel207b7a8, RoundUpToPowerOfTwo, a_count, size, tries, ExteriorCellTableKernel, ExteriorCellTableStorage, storage, entry, left, kFirstSize, a_size, queueLock: GUESS(low)
 #pragma once
 
 #include "../../bscore/BSReadWriteLock.h"
@@ -125,7 +126,7 @@ public:
     // Makes the one loader, unless there is one.
     static void Initialize();  // compared: 0x2a17c0
 
-    BSReadWriteLock       lock;         // 00
+    BSReadWriteLock       queueLock;    // 00
     ExteriorCellQueuedMap queuedCells;  // 08
 };
 static_assert(sizeof(ExteriorCellLoader) == 0x38, "ExteriorCellLoader size");

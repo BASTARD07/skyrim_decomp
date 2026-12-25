@@ -59,8 +59,8 @@ public:
     {
         EntryType* entry = pTable;
         if (entry) {
-            for (std::uint32_t left = uiSize; left != 0;) {
-                --left;
+            std::uint32_t left = uiSize;
+            while (left--) {
                 if (entry->pNext) {
                     a_functor(entry->key, entry->value);
                     entry->pNext = nullptr;

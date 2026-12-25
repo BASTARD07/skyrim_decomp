@@ -8,7 +8,7 @@
 // Adapted bodies: bhkWorldObject::GetCollisionFilterInfo
 // hkpCollidable, collisionFilterInfo, hkpWorldObject, GetCollidable, collidable, bhkWorldObject, bhkNiCollisionObject, Flag, kReset, kSyncOnUpdate, pad1C, body, RagDollBone, boneID, bonePos, boneRot, RagDollData, boneCount, bones, bip01Rot, flags, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCollisionFilterInfo, object, UpdateNodeFromRagDollData, collision, SetMotionType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CollisionFilterInfo24bdd0, unk07, bodyPart, unk0D, a_motion, unk1A, UpdateBones, a_node, a_boneIndex, a_create, GetBhkCollisionObject, unk00, Unk_2A, Unk_2B, Unk_2C, Unk_2D, a_arg2, a_arg3, Unk_2F, Unk_30, filter: GUESS(low)
+// CollisionFilterInfo24bdd0, layer, unk07, bodyPart, unk0D, a_motion, unk1A, UpdateBones, a_node, a_boneIndex, a_create, GetBhkCollisionObject, unk00, Unk_2A, Unk_2B, Unk_2C, Unk_2D, a_arg2, a_arg3, Unk_2F, Unk_30, filter: GUESS(low)
 #pragma once
 
 #include <cstddef>

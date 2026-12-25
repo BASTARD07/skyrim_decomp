@@ -66,7 +66,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
 // The handle that names nothing.
-extern const std::uint32_t g_invalidHandle219e55c;
+extern const ObjectRefHandle g_invalidHandle219e55c;
 
 // Gives a_out the handle of a reference; also for a null one.
 void CreateRefHandle17e640(ObjectRefHandle& a_out, TESObjectREFR* a_reference);  // callee at 0x17e640
@@ -75,7 +75,7 @@ void CreateRefHandle17e640(ObjectRefHandle& a_out, TESObjectREFR* a_reference); 
 inline ObjectRefHandle GetRefHandle(TESObjectREFR* a_reference)
 {
     if (a_reference && (a_reference->refCount & BSHandleRefObject::kRefCountMask) == 0) {
-        return ObjectRefHandle{g_invalidHandle219e55c};
+        return g_invalidHandle219e55c;
     }
     ObjectRefHandle handle;
     CreateRefHandle17e640(handle, a_reference);

@@ -22,7 +22,7 @@ public:
 
 private:
     // The record of a kind, or null.
-    BSExtraData* GetByType(ExtraDataType a_type);  // callee at 0x17e840
+    BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
 
     std::uint8_t    unk00[0x18];  // 00
     BSReadWriteLock _lock;        // 18

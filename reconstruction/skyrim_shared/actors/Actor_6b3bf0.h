@@ -5,7 +5,7 @@
 // Actor, TESObjectREFR, TESForm, TESBoundObject, TESNPC, BipedAnim: EXE_RTTI
 // Actor::WornArmorChanged_14060CFD0: CRASHLOGGER_PDB(59818@2026.10.24); the name carries a stale address suffix that is not this build's address
 // GetBiped2, BSTSmartPointer, _ptr, OBJ_REFR, objectReference, data, GetActorBase, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESNPC::Function3c43b0, TESNPC::Function3c5590, DismemberedObjectArray, VirtualSlot01 to VirtualSlot7E, a_changedItem, a_context, a_objects, unk008, unk01B: GUESS(low)
+// TESNPC::Function3c43b0, TESNPC::Function3c5590, DismemberedObjectArray, VirtualSlot01 to VirtualSlot7E, a_changedItem, a_objects, unk008, unk01B: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -35,7 +35,7 @@ public:
     // Updates the actor's worn models after an armour change.
     void Function3c43b0(Actor* a_actor, const BSTSmartPointer<BipedAnim>& a_biped, TESForm* a_changedItem);
     // Adds every bound object worn in the biped slots to a_objects, once each.
-    void Function3c5590(void* a_context, const BSTSmartPointer<BipedAnim>& a_biped, DismemberedObjectArray& a_objects);  // callee at 0x3c5590
+    void Function3c5590(Actor* a_actor, const BSTSmartPointer<BipedAnim>& a_biped, DismemberedObjectArray& a_objects);  // callee at 0x3c5590
 };
 
 struct OBJ_REFR
