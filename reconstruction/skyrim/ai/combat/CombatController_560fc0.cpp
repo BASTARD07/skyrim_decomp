@@ -6,8 +6,8 @@
 // Adapted bodies: none
 #include "CombatController_560fc0.h"
 
-// Hands an actor to the combat group. When the actor is the player and the group is the one that the player reports, gets
-// the group of the attacker from the combat manager first.
+// Hands an actor to the controller's combat group. Does nothing without an actor. When the actor is the player and
+// combatGroup is the group that the player reports, first replaces combatGroup with what 0x854300 returns for the attacker.
 void CombatController_560fc0::AddMember560fc0(Actor* a_actor)
 {
     if (a_actor) {
