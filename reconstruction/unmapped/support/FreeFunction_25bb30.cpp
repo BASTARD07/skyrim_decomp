@@ -16,6 +16,7 @@ Form25bb30* FindForm25bb30(std::uint32_t a_number)
         Form25bb30* const item = *it;
         if (item && item->number == a_number) {
             found = item;
+            // The search stops at the first form with the number.
             it = forms.End();
         } else {
             ++it;

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// CallbackSender1388580, Send, Receiver1388580, Receive, Lock, HeldReceiver1388580, WeakReceiver1388580, Counter1388580, Counts1388580, a_other, held, uses, Release12ed4a0, a_callback, counts, receiver, target, unk00: GUESS(low)
+// CallbackSender1388580, Send, Receiver1388580, Receive, Lock, HeldReceiver1388580, WeakReceiver1388580, Counter1388580, Counts1388580, count, a_other, held, uses, Release12ed4a0, a_callback, counts, receiver, target, unk00: GUESS(low)
 // bnet::UniquePtr, bnet::BaseCallback: from the included header, labelled there
 #pragma once
 
@@ -13,6 +13,7 @@ public:
     virtual void Receive(bnet::UniquePtr<bnet::BaseCallback> a_callback) = 0;  // 00
 };
 
+// The count of holders; the last one that leaves ends the receiver.
 struct Counter1388580
 {
     std::uint32_t count;  // 00
