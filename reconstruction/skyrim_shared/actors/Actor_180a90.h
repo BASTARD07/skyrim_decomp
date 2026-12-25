@@ -25,14 +25,15 @@
 // AIProcess::GetPackageThatIsRunning, GetCurrentProcessType, Function675310, Function6874a0, Function6a51b0, Function6d6d40, a_slotIndex, a_selected, Function728540, a_sink: GUESS(low); as in the merged units of those addresses
 // Function728500, a_change, HandChange728500, HandChange728500::kind, HandChange728500::leftHand, Function728520, Function726fa0, a_weapon: GUESS(low)
 // CreateRefHandle17e4b0, a_outHandle, a_actor: GUESS(low); as in the merged unit skyrim/magic/CommandEffect_5c48a0.h, under the name of bsscript/ConsoleFunctions_372630.h
-// Actor::IsDoingFavor, Actor::GetPackageThatIsRunning: GUESS(low); inline accessors with the null test, named after the functions of the process they call
+// Actor::IsDoingFavor, Actor::GetPackageThatIsRunning: GUESS(low); accessors of the actor for the functions of its process, named after them; CommonLibSSE-NG has the second as Actor::GetCurrentPackage, with the same test for an actor without a process
 // The powerof3 CommonLibSSE source has a similar accessor Actor::IsDoingFavor; it was found after this one was written and was not used
 // Actor::GetCurrentProcess: GUESS(low); as in the merged unit skyrim/magic/EnhanceWeaponEffect_64d290.h
 // Character::Function41edd0, a_fighter, a_weap, a_unk3, a_combatStyle, Character::Function67bf60: GUESS(low); that the first belongs to Character is not proven
 // Character::Function67c0d0: GUESS(low); as in the merged unit skyrim_shared/actors/Character_67c0d0.h
 // g_player3230778: GUESS(low); the name of many merged units
 // CallPlayer748d10, a_flag: GUESS(low); as in the merged unit skyrim/camera/FirstPersonState_8f46d0.h
-// PlayerCharacter::Function776a80, GetSkills, GetHandWeapon, GetPackageTarget, IsDrawingBow, handle: GUESS(low)
+// PlayerCharacter::Function776a80, GetSkills, GetHandWeapon, IsDrawingBow, handle: GUESS(low)
+// GetPackageTarget: GUESS(low); the step f4blk_140d90000_8_f4.cpp:538 takes twice, with the same test for an actor without a process
 // ActorState::Unk14, IMovementState::Unk01 to IMovementState::Unk13, IPostAnimationChannelUpdateFunctor::Unk01, UnkA2 to UnkA5, UnkA7 to UnkB3, UnkB5 to UnkDE, unk00, unk000, MagicTarget::unk11, unk10, unk12, unk14, unk038, unk0E8, unk100, unk170, unk1E8, unk200, unk2B8, unk5A8: GUESS(low)
 // a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of TESObjectREFR::GetMagicCaster there
 // BGSInstancedQuestObjective, TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only

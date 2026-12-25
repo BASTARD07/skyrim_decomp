@@ -1,12 +1,11 @@
 // Source exposure: mixed (community headers; sibling sources; sibling symbol map; CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: declarations follow CommonLibSSE-NG; one declaration of the array classes for the units that share them. The merged bscore/BSTArray_ce0a20.h has the same classes without the inline release of a scratch array.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the capacity constructor, the destructor and operator[], from f4g_1400fc840.cpp:33 and f4g_140ea4240.cpp:119; PushBack, from f4blk_140810000_d_f4.cpp:260; Find, from f4blk_1405d0000_6_f4.cpp:102; ReserveMore, from f4blk_1407f0000_b_o2.cpp:412; iterator, begin, end, Clear, Remove and Erase, from f4blk_1400c0000_c_f4.cpp:616 (all CC0-1.0); Add, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) by way of the merged bscore/BSTArray_3aa130.h, with the same steps in the sibling file f4blk_140810000_d_f4.cpp:50
+// Adapted bodies: the capacity constructor, the destructor and operator[], from f4g_1400fc840.cpp:33 and f4g_140ea4240.cpp:119; PushBack, from f4blk_140810000_d_f4.cpp:260; Find, from f4blk_1405d0000_6_f4.cpp:102; iterator, begin, end, Clear, Remove and Erase, from f4blk_1400c0000_c_f4.cpp:616 (all CC0-1.0); Add, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) by way of the merged bscore/BSTArray_3aa130.h, with the same steps in the sibling file f4blk_140810000_d_f4.cpp:50
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea4240.cpp:119
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:260
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_6_f4.cpp:102
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_b_o2.cpp:412
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:50
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_c_f4.cpp:616
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
@@ -25,22 +24,21 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_3_f5_mbstarray.cpp:64 resembles BSTArray::Add (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14057b9d0.cpp:49 resembles BSTArray::PushBack (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140604520.cpp:43 resembles BSTArray::iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14279b4e0.cpp:124 resembles iterator::operator* (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14279b4e0.cpp:125 resembles iterator::operator++ (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_6_o2.cpp:1213 resembles BSTArray::begin (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_6_o2.cpp:1214 resembles BSTArray::end (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140080000_e_f4.cpp:60 resembles BSTArray::Remove (named by the origin check after the code was written; CC0-1.0)
 // a_elementSize: GUESS(low)
-// BSTArray, BSScrapArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTSmallArrayHeapAllocator, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSTSmallArrayHeapAllocator::Data, _allocator, _data, _capacity, _size, _local, heap, local, size, capacity, data, operator[], a_num, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray, BSScrapArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTSmallArrayHeapAllocator, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSTSmallArrayHeapAllocator::Data, _allocator, _data, _capacity, _size, _local, heap, local, size, data, operator[], a_num, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor: EXE_RTTI
-// AddUninitialized, SetAllocSize: SYMBOLS(tesv-2013-map); as in the merged unit bsscript/TESNPC_3c5590.h
+// AddUninitialized: SYMBOLS(tesv-2013-map); as in the merged unit bsscript/TESNPC_3c5590.h
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bscore/BSTArray_ce0a20.h
 // BSTArrayBase::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_items, a_to, a_from: GUESS(low)
+// a_items, a_to, a_from, a_count: GUESS(low)
 // BSTArray::iterator, pPtr, apPtr, aRhs, begin, end, Clear, Remove, Erase, auiIndex, auiCount, aIter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray::PushBack, BSTArray::Add, BSTArray::Find, BSTArray::ForEach, arItem, arFunctor, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_capacity, a_count, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Functor, found, allocator, ReserveMore, a_allocator, a_allocSize, a_newSize, a_index, kNoIndex: GUESS(low)
+// a_capacity, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Functor, found, allocator, a_allocator, a_allocSize, a_index, kNoIndex: GUESS(low)
 // ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
@@ -76,8 +74,6 @@ public:
     bool InitialReserve(const IAllocatorFunctor& a_allocator, std::uint32_t a_capacity, std::uint32_t a_elementSize);  // callee at 0xce09f0
     // Reserves one more slot; returns its index or kNoIndex.
     std::uint32_t AddUninitialized(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_elementSize);  // callee at 0xce0a20
-    // Makes room for a number of elements.
-    bool SetAllocSize(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_newSize, std::uint32_t a_elementSize);  // callee at 0xce0c10
 
     // Moves a_count elements from index a_from to index a_to and so closes the gap between them.
     void RemoveElements(void* a_items, std::uint32_t a_to, std::uint32_t a_from, std::uint32_t a_count, std::uint32_t a_elementSize);  // callee at 0xce0980
@@ -94,9 +90,6 @@ class BSTArrayHeapAllocator
 public:
     // Gives the block back.
     void Deallocate();
-
-    // How many elements the block has room for.
-    std::uint32_t capacity() const { return _capacity; }
     // The elements.
     void* data() const { return _data; }
 
@@ -113,9 +106,6 @@ public:
     BSScrapArrayAllocator() : _allocator(nullptr), _data(nullptr), _capacity(0) {}
 
     void Deallocate();  // callee at 0xce11f0
-
-    // How many elements the block has room for.
-    std::uint32_t capacity() const { return _capacity; }
     // The elements.
     void* data() const { return _data; }
 
@@ -130,8 +120,6 @@ template <std::uint32_t N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    // How many elements fit.
-    std::uint32_t capacity() const { return _capacity; }
     // The elements.
     void* data() { return _local ? static_cast<void*>(_data.local) : _data.heap; }
 
@@ -176,7 +164,6 @@ public:
         iterator(const iterator& aRhs) : pPtr(aRhs.pPtr) {}
         ~iterator() {}
 
-        T& operator*() const { return *pPtr; }
         T* operator->() const { return pPtr; }
 
         // Steps to the next element.
@@ -193,7 +180,7 @@ public:
 
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
 
-    // Starts empty; out of line in the image.
+    // Starts empty.
     BSTArray();
 
     // Starts empty, with room for a number of elements.
@@ -265,13 +252,6 @@ public:
         return found;
     }
 
-    // Makes room for a number of further elements; the count of elements stays.
-    void ReserveMore(std::uint32_t a_count)
-    {
-        if (this->size() + a_count > this->capacity()) {
-            SetAllocSize(Functor(this), this->capacity(), this->size() + a_count, sizeof(T));
-        }
-    }
 
     // Appends a copy; an array that cannot grow stays as it is. Returns the index of the element, or kNoIndex.
     std::uint32_t Add(const T& arItem)

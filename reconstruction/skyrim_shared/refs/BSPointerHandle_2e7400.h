@@ -168,9 +168,7 @@ public:
 };
 
 // Points the output at the object the handle names, or at nothing when the handle is empty or stale.
-// The body follows the listings of the lookups but is not compared: its register choice and block order
-// differ. The managers below keep it visible so the compiler sees that the output's address is not kept,
-// which the callers' code shows (they keep the pointer in a register across later calls and stores).
+// The body follows the lookups of the image but is not compared; the units call the managers below.
 class BSPointerHandleLookup
 {
 public:

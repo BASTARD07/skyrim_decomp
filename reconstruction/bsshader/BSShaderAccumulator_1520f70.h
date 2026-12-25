@@ -38,7 +38,7 @@ public:
     void UpdateSunOcclusionTestResults();  // compared: 0x1520f70
 
     // Takes the result of one test when it has arrived.
-    void UpdateSunOcclusionTestResult(std::uint32_t a_index)  // own body at 0x1521440
+    void UpdateSunOcclusionTestResult(std::uint32_t a_index)  // own body at 0x1521440, compared in the merged unit bsshader/BSShaderAccumulator_1521440
     {
         if (a_index >= kTestCount) {
             return;

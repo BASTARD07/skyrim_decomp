@@ -10,7 +10,7 @@
 #include "PlayerControls_8f95b0.h"
 
 // Ends what the player holds on to with a button: block, bow draw and spell casts, and the held attack button.
-// The same body as in PlayerControls_7aea30.cpp, where it is compared; repeated here because the function at 0x7afb40 holds its steps too.
+// The same body as in PlayerControls_7aea30.cpp, where it is compared; the function at 0x7afb40 takes the same steps.
 inline void PlayerControls::Function7aea30()
 {
     if (g_player3230778) {

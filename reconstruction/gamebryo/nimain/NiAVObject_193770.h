@@ -1,13 +1,9 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names).
-// Code origin: declarations, with short members that follow the community class or the cited sibling body; one declaration for the units that share these classes.
+// Source exposure: mixed (community headers; sibling sources named below but not opened; CrashLogger PDB names).
+// Code origin: declarations, with short members that follow the community class; one declaration for the units that share these classes.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiRefObject::IncRefCount and NiRefObject::DecRefCount, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp (MIT); NiAVObject::DetachParent, from the sibling file below (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b90000_8_f4.cpp:764
+// Adapted bodies: NiRefObject::IncRefCount and NiRefObject::DecRefCount, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiSwitchNode.h:18 resembles NiTArray::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffect.cpp:263 resembles NiTArray::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403c4ce0.cpp:529 resembles NiTArray::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp:753 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, NiObject, NiObjectNET, NiAVObject, NiNode, NiTArray, NiTObjectArray, NiObjectNET::name, controllers, extra, extraDataSize, maxSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiAVObject::~NiAVObject, NiAVObject::GetRTTI, NiAVObject::LoadBinary, NiAVObject::LinkObject, NiAVObject::RegisterStreamables, NiAVObject::SaveBinary, NiAVObject::IsEqual, NiAVObject::ProcessClone, NiAVObject::UpdateControllers, NiAVObject::PerformOp, NiAVObject::AttachProperty, NiAVObject::SetMaterialNeedsUpdate, NiAVObject::SetDefaultMaterialNeedsUpdateFlag, NiAVObject::GetObjectByName, NiAVObject::SetSelectiveUpdateFlags, NiAVObject::UpdateDownwardPass, NiAVObject::UpdateSelectedDownwardPass, NiAVObject::UpdateRigidDownwardPass, NiAVObject::UpdateWorldBound, NiAVObject::UpdateWorldData, NiAVObject::UpdateTransformAndBounds, NiAVObject::PreAttachUpdate, NiAVObject::PostAttachUpdate, NiAVObject::OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,13 +11,12 @@
 // The virtual functions of NiObject and NiObjectNET that no other line here names, as in declarations/NiObject.h and declarations/NiObjectNET.h, labelled there
 // a_child, a_childOut, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::local, NiAVObject::flags, NiAVObject::Flag, kHidden, NiAVObject::unk10A, a_data, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiNode::children, NiTArray::~NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls it Update
-// NiAVObject::DetachParent, NiTArray::GetSize, NiTArray::GetAt, NiTArray::RemoveAt, uiIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiObject::CreateDeepCopy, NiObject::Clone: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiObject_edca40.h and NiAVObject_edc850.h
 // a_out: GUESS(low)
 // NiAVObject::UpdateCollisionObject, a_update: GUESS(low); the name the merged units give this callee
 // flags02Bit0to3, flags02Bit4, flags02High: GUESS(low); the flags02 byte of the CrashLogger type, split into its bits
 // NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only, the units bring the definition
-// kNoParentIndex, NiAVObject::GetParentIndex, NiRefObject::unk0C, unk3C, unk40, unk7C, unkF8, unk10C, count: GUESS(low)
+// NiRefObject::unk0C, unk3C, unk40, unk7C, unkF8, unk10C, count: GUESS(low)
 // AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, AsLinesGeom, AsBhkNiCollisionObject, AsBhkBlendCollisionObject, AsBhkAttachmentCollisionObject, AsBhkRigidBody, AsBhkLimitedHingeConstraint, PostLinkObject, StreamCanSkip, GetStreamableRTTI, GetBlockAllocationSize, GetGroup, SetGroup, AsNiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_arg2, a_cloning, a_firstAvail, a_flag, a_func, a_group, a_idx, a_name, a_needsUpdate, a_object, a_parent, a_process, a_property, a_rigid, a_selectiveUpdate, a_selectiveUpdateTransforms, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody, BSDynamicTriShape, BSFadeNode, BSFixedString, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiAlphaProperty, NiCloningProcess, NiControllerManager, NiCullingProcess, NiGeometry, NiObjectGroup, NiParticles, NiRTTI, NiStream, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, PerformOpFunc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
@@ -105,13 +100,6 @@ class NiTArray
 public:
     virtual ~NiTArray();  // 00
 
-    // The number of slots in use, empty ones between them included.
-    std::uint32_t GetSize() const { return _freeIdx; }
-
-    // The element at an index.
-    const T& GetAt(std::uint32_t uiIndex) const { return _data[uiIndex]; }
-
-    T RemoveAt(std::uint32_t uiIndex);  // callee at 0xee3760
 
     T*            _data;        // 08
     std::uint16_t _capacity;    // 10
@@ -133,8 +121,6 @@ struct NiUpdateData
     std::uint32_t flags;  // 04
 };
 
-// The place of an object that has no parent.
-constexpr std::uint32_t kNoParentIndex = 0xFFFFFFFF;
 
 // The base of all objects of the scene library.
 class NiObject : public NiRefObject
@@ -241,15 +227,6 @@ public:
     void UpdateCollisionObject(bool a_update);  // callee at 0x106b550
     void UpdateObjectUpwards(NiUpdateData& a_data);  // callee at 0xee0930
 
-    // The place among the parent's children, or kNoParentIndex.
-    std::uint32_t GetParentIndex() const { return parentIndex; }
-
-    // Forgets the parent node and the place in its children.
-    void DetachParent()
-    {
-        parent = nullptr;
-        parentIndex = kNoParentIndex;
-    }
 
     NiNode*       parent;        // 30
     std::uint32_t parentIndex;   // 38

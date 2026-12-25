@@ -12,7 +12,7 @@ namespace
     // Looks for a keyword that is on the vendor's list, and stops at the first one.
     struct VendorKeywordVisitor
     {
-        inline BSContainer::ForEachResult operator()(const BGSKeyword* a_keyword) const
+        BSContainer::ForEachResult operator()(const BGSKeyword* a_keyword) const
         {
             if (a_keyword && Function320140(list, a_keyword) >= 0) {
                 matches = true;

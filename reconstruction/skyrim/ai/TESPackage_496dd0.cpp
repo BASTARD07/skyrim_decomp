@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x496dd0 TESPackage::~TESPackage
 // Adapted bodies: none
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:3977 (TESPackage::~TESPackage of an earlier game; read after drafting, only the meaning of the flag was taken from it)
 #include "TESPackage_496dd0.h"
 
 // Takes the package out of the process lists where that is needed, then deletes what it owns.
@@ -18,8 +19,9 @@ TESPackage::~TESPackage()
         }
         --refCount;
     }
+    // guess: ends the leave to trespass before the package is taken apart; only a package made at run time can have it.
     if (TESDataHandler::singleton->IsTemporaryFormID(formID)) {
-        packData.packFlags &= ~kPackFlag11;
+        packData.packFlags &= ~kTrespassEnabled;
     }
     delete packLoc;
     delete packTarg;

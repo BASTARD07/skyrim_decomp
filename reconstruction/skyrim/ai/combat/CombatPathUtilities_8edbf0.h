@@ -46,7 +46,7 @@ class CombatPathRequestAdapter : public CombatPathRequest<CombatPathingRequestAd
 {
 };
 
-// The goals are released out of line.
+// Releases the goals and then their storage. The body at 0x4f6700 is compared in the merged unit skyrim_shared/pathfinding/FlyHoverGoals_4f6700.cpp.
 template <>
 BSTArray<BSPathingGoal>::~BSTArray();  // callee at 0x4f6700
 

@@ -8,7 +8,7 @@
 // SetFixedString, a_string: GUESS(low); a member named Set in the merged unmapped/support/ExtraTextDisplayData_189740.h
 // a_str, a_flags: GUESS(low); as in the merged unmapped/support/ExtraTextDisplayData_189740.h
 // kMaxNameLength, CanHaveCustomName, kNoTemperFactor, buffer, formID: GUESS(low)
-// Adapted bodies: ExtraTextDisplayData::SetName is the inner step of the cited sibling body, named after the community method, whose body CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/E/ExtraTextDisplayData.cpp:66 (MIT) sets the same members.
+// Adapted bodies: ExtraTextDisplayData::SetName is the inner step of the cited sibling body, named after the community method, whose body CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/E/ExtraTextDisplayData.cpp:66 (MIT) sets the same members. The sibling step has the same test for a message and a quest; the community method tests the message only.
 #pragma once
 
 #include <cstddef>

@@ -20,7 +20,7 @@
 #include "../bsmain/TaskQueueInterface_65b1f0.h"
 #include "BSQueuedResourceCollection_193770.h"
 
-// The image calls this instantiation out of line here; its body is compared in a merged unit.
+// Takes the new object before it lets the old one go. The body at 0x19b940 is compared in a merged unit.
 template <>
 NiPointer<NiAVObject>& NiPointer<NiAVObject>::operator=(NiAVObject* a_rhs);  // callee at 0x19b940
 

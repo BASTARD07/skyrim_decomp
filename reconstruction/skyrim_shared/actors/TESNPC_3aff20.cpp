@@ -34,9 +34,7 @@ float TESNPC::Function3aff20(TESNPC* a_npc, TESForm* a_item)
         case static_cast<std::uint32_t>(FormType::Weapon): {
             TESObjectWEAP* const weapon = dynamic_cast<TESObjectWEAP*>(a_item);
             if (weapon) {
-                // guess: the original hands the character over as the owner of its values, so that no character gives no owner
-                ActorValueOwner* const owner = a_npc;
-                rating = owner->Function41e980(weapon, kWholeRating, kWholeRating, false);
+                rating = static_cast<ActorValueOwner*>(a_npc)->Function41e980(weapon, kWholeRating, kWholeRating, false);
             }
             break;
         }
