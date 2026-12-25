@@ -12,9 +12,10 @@
 // Actor::Function69d450: GUESS(low); called with the faction and the rank cut to 8 bits, presumably to set the actor's rank in it
 // a_faction, a_rank: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Actor::AddToFaction (RE/A/Actor.h)
 // TESForm::unk08, faction, rank, actor: GUESS(low)
-// GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as skyrim_shared/refs/TESObjectREFR.h names it
+// GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); used with the author's permission as reported by the maintainer; as skyrim_shared/refs/TESObjectREFR.h names it
 // currentProcess, ActorValueOwner, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names Actor and its bases use there
 // actorValueOwner, unknown20, unknownC0, Unk_01 to Unk_E1, enable, refraction, alpha, value: GUESS(low)
+// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>
@@ -46,6 +47,8 @@ public:
     virtual ~ActorValueOwner();  // 00
     virtual float Unk_01(std::int32_t value);  // 01
 };
+
+// The process data of an actor; declared only.
 class ActorProcess;
 
 class Actor : public TESObjectREFR

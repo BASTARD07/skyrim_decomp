@@ -24,8 +24,6 @@
 #include "unmapped/support/Obj12586e0.h"
 
 // Text with room for 5999 characters in place; longer text moves to the heap block.
-// The merged unit and the InlineText template of ServiceRequest.h are built the same way, but with a
-// shorter inline room, and neither has an append that can be used from another file.
 class InlineText1446420
 {
 public:

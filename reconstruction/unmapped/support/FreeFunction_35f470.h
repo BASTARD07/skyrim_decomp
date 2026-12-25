@@ -20,7 +20,6 @@
 #include "../leaves/StaticDataReaders.h"
 
 
-// Partial view of ActorValueOwner: its table up to the last slot that is called.
 extern __declspec(thread) bool g_flag_tls_0x600;  // one for each thread
 extern ConsoleLog* g_31dfb70;  // address 0x31dfb70
 extern PlayerCharacter* g_player3230778;  // address 0x3230778

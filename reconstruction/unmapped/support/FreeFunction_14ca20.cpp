@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; sibling game-code names through bscore/BSSimpleList_2409f0.h, labelled there; declarations of skyrim_shared/magic/EffectSetting.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; sibling game-code names through bscore/BSSimpleList_2409f0.h, labelled there; a partial view of EffectSetting, which skyrim_shared/magic/EffectSetting.h declares).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -22,9 +22,7 @@ RecordList_14ca20* Function14ca20(const EffectFilter_14ca20* filter, bool matchA
         }
         if (sortByName) {
             bool inserted = false;
-            RecordList_14ca20* node = result;
-            RecordList_14ca20* previous = 0;
-            while (node && !inserted) {
+            for (RecordList_14ca20 *node = result, *previous = 0; node && !inserted; previous = node, node = node->m_pkNext) {
                 if (!node->m_item) {
                     node->m_item = entry;
                     inserted = true;
@@ -41,8 +39,6 @@ RecordList_14ca20* Function14ca20(const EffectFilter_14ca20* filter, bool matchA
                     node->m_pkNext = new RecordList_14ca20(entry);
                     inserted = true;
                 }
-                previous = node;
-                node = node->m_pkNext;
             }
         } else {
             result->AddHead(entry, 0, 0);

@@ -1,4 +1,4 @@
-// Source exposure: mixed (partial views of or names from bssystem/FreeFunction_285e20.h, labelled there; names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community declarations through CommonLibSSE-NG names; declarations from reconstruction/leaves/EventSourceSend_01.h, labelled there; the pinned image listing; the included header EventSourceSend_01.h).
+// Source exposure: mixed (partial views of or names from bssystem/FreeFunction_285e20.h, labelled there; names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community declarations through CommonLibSSE-NG names; declarations from reconstruction/leaves/EventSourceSend_01.h, labelled there; the pinned image listing; the included headers EventSourceSend_01.h and FreeFunction_223420.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Calendar::Update.
 // Recipe: reconstruction/recipes/o2-fpfast.json

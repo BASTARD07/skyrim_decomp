@@ -57,7 +57,8 @@ static_assert(offsetof(PlayerCamera, isWeapSheathed) == 0x162, "sheathed flag of
 extern PlayerCamera* g_playerCamera31a5478;
 
 // How far a drawn weapon or readied magic has come.
-enum class WEAPON_STATE : std::uint32_t
+// Signed here, unlike the CommonLibSSE-NG declaration: Script::IsWeaponMagicOutConditionFunction compares it as signed.
+enum class WEAPON_STATE : std::int32_t
 {
     kSheathed = 0,
     kWantToDraw = 1,

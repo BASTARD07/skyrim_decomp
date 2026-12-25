@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // hkRootLevelContainer_b2ef70::findObjectByType, hkRootLevelContainer_b2ef70, typeName, prevObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// NamedVariant_b2ef70, name, className, variant, getTypeName, holds, namedVariants, numNamedVariants, i, : GUESS(low)
+// NamedVariant_b2ef70, name, className, variant, getTypeName, holds, namedVariants, numNamedVariants, i: GUESS(low)
 // hkRefVariant, getClass, object: from bshavok/hkRefVariant_bfab20.h, labelled there
 // hkClass, GetName, hkString, strCmp: from bshavok/hkStaticClassNameRegistry_b323f0.h, labelled there
 #pragma once

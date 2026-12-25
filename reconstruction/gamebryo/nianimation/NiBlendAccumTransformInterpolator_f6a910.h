@@ -22,7 +22,7 @@ struct AccumMatrix
     float entries[3][3];  // 00
 };
 
-extern const AccumMatrix g_identityMatrix20ced98;  // the engine's identity matrix
+extern const AccumMatrix g_identityMatrix20ced98;  // guess: the engine's identity matrix
 
 class NiBlendAccumTransformInterpolator : public NiBlendInterpolator
 {

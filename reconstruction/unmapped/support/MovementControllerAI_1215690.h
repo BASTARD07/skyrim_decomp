@@ -1,9 +1,9 @@
 // Source exposure: mixed (partial views of or names from skyrim/ai/movement/MovementControllerAI_1213070.h, bssystem/QueuedHelmet_19ba70.h, bscore/BSTArray_585690.h, bscore/BSTArray.h, skyrim/ai/movement/MovementControllerNPC_797dc0.h, labelled there; names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: MovementControllerAI_1215690::DestroyAllAgents.
-// MovementControllerAI_1215690::DestroyAllAgents, Clear, GetData, GetPointer, spArbitersA, spAgentsA, uiRefCount, size, kData, bLocal, pHeap, aLocal, pObject, uiRaw, uiCount, pData, index, p, uiCapacity: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// MovementControllerAI_1215690::DestroyAllAgents, Clear, GetData, GetPointer, spArbitersA, spAgentsA, uiRefCount, size, kData, bLocal, pHeap, aLocal, pObject, uiRaw, uiCount, pData, index, p, uiCapacity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp, in a class named here
 // i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// BSTSmallArrayHeapAllocatorCore_1215690, IMovementArbiter_1215690, ActiveSmartPtr_1215690, IMovementAgent_1215690: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// BSTSmallArrayHeapAllocatorCore_1215690, IMovementArbiter_1215690, ActiveSmartPtr_1215690, IMovementAgent_1215690: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp, with an address added here
 // BSTSmallArraySecond_1215690, BSTSmallArrayHeapAllocatorSecond_1215690: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // ActiveSmartPtrSecond_1215690: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // MovementControllerAI_1215690: STANDIN GUESS(low); partial view of MovementControllerAI (skyrim/ai/movement/MovementControllerAI_1213070.h): what the code uses
@@ -199,7 +199,7 @@ struct BSTSmallArrayHeapAllocator_1215690 : public BSTSmallArrayHeapAllocatorCor
         return bLocal ? static_cast<void*>(kData.aLocal) : kData.pHeap;
     }
 
-        // The elements, inline or in a heap block; the array ends their lifetime itself.
+    // The elements, inline or in a heap block; the array ends their lifetime itself.
     union ElementStorage
     {
         // Leaves the elements unconstructed.

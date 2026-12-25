@@ -1,13 +1,15 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing); bscore/AutoMemContext.h, labelled there.
-// Code origin: original reconstruction from pinned-image observations, in the form of the matched unit gamebryo/nimain/BSSubIndexTriShape_ff5d10.
+// Code origin: original reconstruction from pinned-image observations, in the form of the matched unit gamebryo/nimain/BSSubIndexTriShape_ff5d10, with the member copy as a function of its own as in gamebryo/nimain/BSMultiIndexTriShape_1574e40.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiCloningProcess, CreateClone, Deallocate, a_size, a_alignment, a_alignmentRequired, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Ownerf1d700: GUESS(low)
-// BSTriShape: EXE_RTTI
+// Ownerf1d700: STANDIN GUESS(low); a view of BSSegmentedTriShape
+// NiTriShape, BSSegmentedTriShape: EXE_RTTI
+// name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, userData, fadeAmount, lastUpdatedFrameCounter, propertyState, effectState, skinInstance, modelData: GUESS(low); as gamebryo/nimain/NiTriBasedGeom.h names them
+// objectFlags, unk2C, unk3C, unk108, unk10C, unk130: GUESS(low)
 // MemoryManager::Allocate, MemoryManager::EnsureInit, SegmentData, index, unkTriCount, unkFlags, numTris, flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, CopyMembers, g_memoryManager, g_memoryManagerGuard, kCloneContext: GUESS(low)
 // a_guard, a_memory, a_ptr, a_dest, context, clone, i: GUESS(low)
-// unknown08, unknown09, unknown10, unknown11: GUESS(low)
+// unknown08, unknown09, unknown11: GUESS(low)
 // segmentData, numSegments, unk144, unk148, unk149, unk14A: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #pragma once
@@ -73,20 +75,44 @@ public:
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 // A triangle shape, of which only the size and the member copy are used here.
-class BSTriShape : public NiObject
+class NiTriShape : public NiObject
 {
 public:
-    BSTriShape();
-    ~BSTriShape() override;
+    NiTriShape();
+    ~NiTriShape() override;
 
-    void CopyMembers(BSTriShape* a_dest, NiCloningProcess& a_cloning);
+    void CopyMembers(NiTriShape* a_dest, NiCloningProcess& a_cloning);
 
-    std::uint8_t unknown10[0x128];  // 010
+    const char*   name;                     // 010
+    void*         controllers;              // 018
+    void**        extra;                    // 020
+    std::uint16_t extraDataSize;            // 028
+    std::uint16_t maxSize;                  // 02A
+    std::uint32_t unk2C;                    // 02C
+    void*         parent;                   // 030
+    std::uint32_t parentIndex;              // 038
+    std::uint32_t unk3C;                    // 03C
+    void*         collisionObject;          // 040
+    float         local[13];                // 048, rotation, position and scale
+    float         world[13];                // 07C, the same three
+    float         previousWorld[13];        // 0B0, the same three
+    float         worldBound[4];            // 0E4, center and radius
+    std::uint32_t objectFlags;              // 0F4
+    void*         userData;                 // 0F8
+    float         fadeAmount;               // 100
+    std::uint32_t lastUpdatedFrameCounter;  // 104
+    std::uint32_t unk108;                   // 108
+    std::uint32_t unk10C;                   // 10C
+    void*         propertyState;            // 110
+    void*         effectState;              // 118
+    void*         skinInstance;             // 120
+    void*         modelData;                // 128
+    std::uint64_t unk130;                   // 130
 };
-static_assert(sizeof(BSTriShape) == 0x138, "BSTriShape size");
+static_assert(sizeof(NiTriShape) == 0x138, "NiTriShape size");
 
 // A triangle shape divided into segments; its RTTI name is BSSegmentedTriShape.
-class Ownerf1d700 : public BSTriShape
+class Ownerf1d700 : public NiTriShape
 {
 public:
     static constexpr std::uint32_t kCloneContext = 0x3D;
@@ -102,13 +128,34 @@ public:
 
     // Starts with an empty segment table.
     Ownerf1d700() :
-        BSTriShape()
+        NiTriShape()
     {
         numSegments = 0;
         unk144 = 0;
         segmentData = nullptr;
         unk148 = false;
         unk149 = false;
+    }
+
+    // Copies this shape into another one, which gets a segment table of its own; a table it already has is given back.
+    void CopyMembers(Ownerf1d700* a_dest, NiCloningProcess& a_cloning)
+    {
+        NiTriShape::CopyMembers(a_dest, a_cloning);
+
+        if (a_dest->segmentData != nullptr) {
+            delete[] a_dest->segmentData;
+        }
+        if (segmentData != nullptr) {
+            a_dest->numSegments = numSegments;
+            a_dest->unk148 = unk148;
+            a_dest->segmentData = new SegmentData[numSegments];
+            for (std::uint32_t i = 0; i < numSegments; ++i) {
+                a_dest->segmentData[i] = segmentData[i];
+            }
+        } else {
+            a_dest->segmentData = nullptr;
+            a_dest->numSegments = 0;
+        }
     }
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;

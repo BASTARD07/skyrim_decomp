@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; sibling game-code names through bscore/BSSimpleList_2409f0.h, labelled there; declarations of skyrim_shared/magic/EffectSetting.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; sibling game-code names through bscore/BSSimpleList_2409f0.h, labelled there; a partial view of EffectSetting, which skyrim_shared/magic/EffectSetting.h declares).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Function14ca20: GUESS(low); the body is adapted from the file named in the .cpp

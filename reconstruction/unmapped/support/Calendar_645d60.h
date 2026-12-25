@@ -1,20 +1,20 @@
-// Source exposure: mixed (partial views of or names from bssystem/FreeFunction_285e20.h, labelled there; names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community declarations through CommonLibSSE-NG names; declarations from reconstruction/leaves/EventSourceSend_01.h, labelled there; the pinned image listing; the included header EventSourceSend_01.h).
+// Source exposure: mixed (partial views of or names from bssystem/FreeFunction_285e20.h, labelled there; names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community declarations through CommonLibSSE-NG names; declarations from reconstruction/leaves/EventSourceSend_01.h, labelled there; the pinned image listing; the included headers EventSourceSend_01.h and FreeFunction_223420.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Calendar::Update.
 // Calendar, TESGlobal, value, gameYear, gameMonth, gameDay, gameHour, gameDaysPassed, timeScale, midnightsPassed, rawDaysPassed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Calendar::Update, afSeconds: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // GetEventSource: GUESS(low); as in bssystem/FreeFunction_285e20.h
 // days, midnight, DaysInMonth: GUESS(low)
-// unknown00, a_index: GUESS(low)
+// unknown00: GUESS(low)
 // Event_646e80: from leaves/EventSourceSend_01.h, labelled there
-// Function223420, hour, day, month, year, daysInMonth, : GUESS(low); names chosen here
+// Function223420: from unmapped/support/FreeFunction_223420.h, labelled there
+// hour, day, month, year, daysInMonth: GUESS(low); names chosen here
 #pragma once
 
 #include <cstdint>
 
 #include "../../leaves/EventSourceSend_01.h"
-
-int Function223420(int a_index);  // compared: 0x223420
+#include "FreeFunction_223420.h"
 
 // What the midnight event carries.
 struct Event_646e80
@@ -22,7 +22,7 @@ struct Event_646e80
     std::int32_t days;  // 00; how many days have begun
 };
 
-// Gives the source of the given kind of event.
+// Gives the source of the given kind of event; not defined here.
 template <class Event>
 BSTEventSource<Event>* GetEventSource();
 

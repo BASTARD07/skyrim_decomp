@@ -2,8 +2,8 @@
 // Code origin: adapted from this project's reconstruction of 0xa135b0 (reconstruction/unmapped/support/FreeFunction_a135b0.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Parameter_a1a0f0, NativeFunctionBase_a1a0f0, NativeFunction9_a1a0f0, NativeLatentFunction9_a1a0f0, NativeFunction4_a1a0f0, NativeFunction1_a1a0f0: STANDIN GUESS(low); views of the script library's function classes with their constructors
-// RegisterMessageNatives, kShowName_1845cc4, kShowAsHelpMessageName_199bab0, kResetHelpMessageName_199bac8, Function_a19850, Function_a19ff0, name, type, stub, Parameters, isLatent: GUESS(low); after the script names the registration passes
-// ScriptTypeValue_a135b0, TypeInfo, NativeFunctionBase_14aa0f0, kNativeRegistrationContext: from unmapped/support/FreeFunction_a135b0.h, labelled there
+// RegisterMessageNatives, kShowName_1845cc4, kShowAsHelpMessageName_199bab0, kResetHelpMessageName_199bac8, Function_a19850, Function_a19ff0, name, type, stub: GUESS(low); after the script names the registration passes
+// ScriptTypeValue_a135b0, TypeInfo, NativeFunctionBase_14aa0f0, parameters, isLatent, kNativeRegistrationContext: from unmapped/support/FreeFunction_a135b0.h, labelled there
 // Allocate, context: GUESS(low)
 // Data_1833070: from leaves/VPtrDispatch1.h, labelled there
 // Functiona1b010: from unmapped/wrappers/FreeFunction_a1b010.h, labelled there
@@ -35,7 +35,7 @@ struct Parameter_a1a0f0
     BSScript::TypeInfo type;  // 08
 };
 
-// The shared base with access to the parameter list and to the latent flag.
+// The shared base, made in the game's memory manager.
 class NativeFunctionBase_a1a0f0 : public NativeFunctionBase_14aa0f0
 {
 public:
@@ -49,9 +49,6 @@ public:
     NativeFunctionBase_a1a0f0(const char* a_name, const char* a_className, bool a_isStatic, std::uint32_t a_paramCount) :
         NativeFunctionBase_14aa0f0(a_name, a_className, a_isStatic, a_paramCount)
     {}
-
-    // Gives the list of parameters the base made room for.
-    inline Parameter_a1a0f0* Parameters() { return *reinterpret_cast<Parameter_a1a0f0**>(unk30); }
 };
 
 // A function on a message with nine float arguments that returns a boolean.
@@ -65,15 +62,15 @@ public:
     {
         AutoMemContext context(ScriptRegistryContext);
         returnValue = ScriptTypeValue_a135b0(BSScript::TypeInfo::kBool);
-        Parameters()[0].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
-        Parameters()[1].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
-        Parameters()[2].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
-        Parameters()[3].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
-        Parameters()[4].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
-        Parameters()[5].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
-        Parameters()[6].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
-        Parameters()[7].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
-        Parameters()[8].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
+        parameters[0].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
+        parameters[1].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
+        parameters[2].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
+        parameters[3].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
+        parameters[4].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
+        parameters[5].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
+        parameters[6].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
+        parameters[7].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
+        parameters[8].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
     }
 
     ~NativeFunction9_a1a0f0() override;
@@ -107,10 +104,10 @@ public:
     {
         AutoMemContext context(ScriptRegistryContext);
         returnType = BSScript::TypeInfo(BSScript::TypeInfo::kNone);
-        Parameters()[0].type = BSScript::TypeInfo(BSScript::TypeInfo::kString);
-        Parameters()[1].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
-        Parameters()[2].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
-        Parameters()[3].type = BSScript::TypeInfo(BSScript::TypeInfo::kInt);
+        parameters[0].type = BSScript::TypeInfo(BSScript::TypeInfo::kString);
+        parameters[1].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
+        parameters[2].type = BSScript::TypeInfo(BSScript::TypeInfo::kFloat);
+        parameters[3].type = BSScript::TypeInfo(BSScript::TypeInfo::kInt);
     }
 
     ~NativeFunction4_a1a0f0() override;
@@ -129,7 +126,7 @@ public:
     {
         AutoMemContext context(ScriptRegistryContext);
         returnType = BSScript::TypeInfo(BSScript::TypeInfo::kNone);
-        Parameters()[0].type = BSScript::TypeInfo(BSScript::TypeInfo::kString);
+        parameters[0].type = BSScript::TypeInfo(BSScript::TypeInfo::kString);
     }
 
     ~NativeFunction1_a1a0f0() override;

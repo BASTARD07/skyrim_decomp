@@ -9,7 +9,7 @@
 // CI hash: 0x334930 ?IsWeaponMagicOutConditionFunction@Script@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z
 #include "Script_334930.h"
 
-// Reports whether the subject's weapon or magic is being drawn or is already out.
+// Reports whether the subject's weapon or magic is being drawn or is out; while it is put away it still counts as out.
 bool Script::IsWeaponMagicOutConditionFunction(TESObjectREFR* a_thisObj, void*, void*, double& a_result)
 {
     a_result = 0.0;
@@ -17,7 +17,7 @@ bool Script::IsWeaponMagicOutConditionFunction(TESObjectREFR* a_thisObj, void*, 
     double value = 0.0;
     if (character)
     {
-        if (static_cast<std::int32_t>(character->GetWeaponState()) >= static_cast<std::int32_t>(WEAPON_STATE::kDrawn) ||
+        if (character->GetWeaponState() >= WEAPON_STATE::kDrawn ||
             character->GetWeaponState() == WEAPON_STATE::kDrawing)
         {
             value = 1.0;

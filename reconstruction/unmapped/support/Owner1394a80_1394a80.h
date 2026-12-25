@@ -17,7 +17,7 @@ class ControlBlock1394a80
 {
 public:
     virtual void Destroy();  // 00
-    // Freeing the block never throws, as for the reference-count blocks of the standard library.
+    // noexcept: the target's exception data has a terminate state covering this call
     virtual void DeleteThis() noexcept;  // 01
 
     // Counts one weak reference more.
@@ -68,8 +68,8 @@ struct Handler1394a80
 // Not reconstructed here; guess: moves a_handler into a stored callback, which it makes in a_storage when a_size is large enough.
 Holder1396af0<Item1396af0> MakeItem_138c050(Handler1394a80&& a_handler, void* a_storage, std::size_t a_size);
 
-// guess: the stored form of the callback. Its table is at 0x1b00cf8. The merged Obj1396af0 is a view of the same class from
-// slot 03 of that table; it has the handler as one unknown word, which cannot be copied as is done here.
+// guess: the stored form of the callback. The merged Obj1396af0 is, by a guess, the same class; it has the handler as one
+// unknown word, which cannot be copied as is done here.
 class Owner1394a80
 {
 public:

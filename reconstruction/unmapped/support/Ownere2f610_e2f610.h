@@ -3,9 +3,9 @@
 // Code origin: original, from the pinned image listing.
 // GArrayLH: from thirdparty/scaleform/GFxSpriteDef_d5a700.h, labelled there
 // GRect, left, top, right, bottom: from thirdparty/scaleform/GFxEditTextCharacter_d91e00.h, labelled there
-// Obje037f0, Functione037f0: from unmapped/support/FreeFunction_e037f0.h, labelled there
+// Obje037f0, unk08, Functione037f0: from unmapped/support/FreeFunction_e037f0.h, labelled there
 // Ownere2f610, Linee2f610, ViewRecte2f610, Clear, Parte2f610, kNone, kStartValue, lines, viewRect, part: GUESS(low) STANDIN; the class is not identified, only what the constructor uses is declared
-// unk00, unk08, unk0C, unk18, unk20, unk28, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C, unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk90, unk98, unk9C, unkA0, unkA8, unkAC, unkB0, unkB4, unkB8, unkBC, unk100, unk108: GUESS(low); members named by offset
+// unk18, unk20, unk28, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C, unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk90, unk98, unk9C, unkA0, unkA8, unkAC, unkB0, unkB4, unkB8, unkBC, unk100, unk108: GUESS(low); members named by offset
 #pragma once
 
 #include <cstddef>
@@ -32,16 +32,13 @@ struct ViewRecte2f610 : GRect<float>
 };
 static_assert(sizeof(ViewRecte2f610) == 0x10, "ViewRecte2f610 size");
 
-// What Functione037f0 sets up. The merged Obje037f0 has a pointer at 08, where the class below keeps a number of half
-// that size, so the function is given this view of the object instead.
-struct Parte2f610
+// The object that Functione037f0 sets up, with the room after its known members.
+struct Parte2f610 : Obje037f0
 {
     // Sets the part up through Functione037f0.
-    Parte2f610() { Functione037f0(reinterpret_cast<Obje037f0*>(this)); }
+    Parte2f610() { Functione037f0(this); }
 
-    std::uint64_t unk00;      // 00, left to Functione037f0
-    std::int32_t unk08;       // 08
-    std::uint32_t unk0C[13];  // 0C, left to Functione037f0
+    std::uint64_t unk28[3];  // 28
 };
 static_assert(sizeof(Parte2f610) == 0x40, "Parte2f610 size");
 

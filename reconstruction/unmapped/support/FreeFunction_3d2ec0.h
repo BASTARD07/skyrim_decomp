@@ -5,7 +5,7 @@
 // first, second, array, size: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Function3d2ec0: GUESS(low); the name is our own, the body is adapted from the f4_decomp file
 // ResetPairState_3d2ec0, ResetPairArray_3d2ec0, ResetPairClear_3d2ec0, object: GUESS(low); names chosen here or after the f4_decomp file named in the .cpp
-// Function3d4830, Function3df4c0, g_object31e07a0, g_object31e0850, g_pointer31e05a8, g_value31e05b0, head, unk38, unk40, unk48, unk50, unk54, unk58, unk60, unk64, unk65, unk98, unkA0, unkA1, unkA3, unkA4: GUESS(low); names chosen here, unk names say the place
+// Function3d4830, Function3df4c0, g_object31e07a0, g_object31e0850, g_pointer31e05a8, g_value31e05b0, head, unk38, unk40, unk48, unk50, unk54, unk58, unk60, unk64, unk65, unk98, unkA0, unkA1, unkA2, unkA3, unkA4: GUESS(low); names chosen here, unk names say the place
 // Clear, pArray, BGSTypedKeywordValueArray: from skyrim_shared/forms/BGSTypedKeywordValueArray_ce0ed0.h, labelled there
 // Function4a67c0, Obj4a67c0: from unmapped/support/Obj4a67c0.h, labelled there
 #pragma once
@@ -40,7 +40,8 @@ struct ResetPairState_3d2ec0
     ResetPairArray_3d2ec0 second;     // 80
     std::uint64_t         unk98;      // 98
     bool                  unkA0;      // A0
-    std::uint8_t          unkA1[2];   // A1
+    bool                  unkA1;      // A1
+    bool                  unkA2;      // A2
     bool                  unkA3;      // A3
     std::uint8_t          unkA4[12];  // A4
 };
@@ -64,8 +65,8 @@ inline void ResetPairClear_3d2ec0(ResetPairState_3d2ec0* state)
     state->unk58 = 0;
     state->unk60 = 0;
     state->unk64 = false;
-    state->unkA1[0] = 0;
-    state->unkA1[1] = 0;
+    state->unkA1 = false;
+    state->unkA2 = false;
     state->unkA0 = false;
     state->unkA3 = false;
     if (state->first.array.pArray) {
