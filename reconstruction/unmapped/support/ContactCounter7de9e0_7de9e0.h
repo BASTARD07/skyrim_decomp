@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ContactCounter7de9e0, RemoveContact, Handle7de9e0, CountedHandle7de9e0, AddCount, Owner7de9e0, RemoveContactAt, a_change, a_other, a_collidable, value, unk2C, CountedHandles7de9e0, Find, Reference7de9e0, FindCollidableRef, GetHandle, CreateHandle7de9e0, a_index, a_first, a_second, a_handle, a_out, a_reference, capacity, contacts, count, elements, found, g_nullHandle219e55c, handle, index, kOwnerType, kNotFound, kReferenceMask, other, owner, refCount, formType, unk00, unk0C, unk14, unk1B: GUESS(low)
+// ContactCounter7de9e0, RemoveContact, reference, Handle7de9e0, CountedHandle7de9e0, AddCount, Owner7de9e0, RemoveContactAt, a_change, a_other, a_collidable, value, unk2C, CountedHandles7de9e0, Find, Reference7de9e0, FindCollidableRef, GetHandle, CreateHandle7de9e0, a_index, a_first, a_second, a_handle, a_out, a_reference, capacity, contacts, count, elements, found, g_nullHandle219e55c, handle, index, kOwnerType, kNotFound, kReferenceMask, other, owner, refCount, formType, unk00, unk0C, unk14, unk1B: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -32,6 +32,7 @@ static_assert(offsetof(Reference7de9e0, refCount) == 0x28, "Reference7de9e0::ref
 // A handle as its bare number.
 struct Handle7de9e0
 {
+    // Compares the bare numbers.
     bool operator==(const Handle7de9e0& a_other) const { return value == a_other.value; }
 
     std::uint32_t value;  // 00

@@ -7,19 +7,14 @@
 // Adapted bodies: none
 #include "CameraState8083d0_8083d0.h"
 
-// In the shot mode a missing shot, or one whose own scale is not above zero, uses the default scale.
+// The scale is one outside the shot mode and for a shot that is not valid.
 float CameraState8083d0::GetTimeScale()
 {
     float scale = 1.0f;
     if (mode == kShotMode) {
         BSSpinLockGuard guard(lock);
-        if (!shot || shot->IsValid()) {
-            if (shot) {
-                scale = shot->timeScale;
-            }
-            if (!shot || !(scale > 0.0f)) {
-                scale = g_default20a54f8;
-            }
+        if (!HasInvalidShot()) {
+            scale = GetShotScale();
         }
     }
     return g_dividend20ccacc / g_divisor20ccac8 * scale;

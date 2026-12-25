@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// CameraState8083d0, GetTimeScale, Shot8083d0, IsValid, g_default20a54f8, g_dividend20ccacc, g_divisor20ccac8, guard, kShotMode, lock, mode, scale, shot, timeScale, unk00, unk24, unk38: GUESS(low)
+// CameraState8083d0, GetTimeScale, HasInvalidShot, GetShotScale, Shot8083d0, IsValid, g_default20a54f8, g_dividend20ccacc, g_divisor20ccac8, guard, kShotMode, lock, mode, scale, shot, timeScale, unk00, unk24, unk38: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,8 +28,14 @@ class CameraState8083d0
 public:
     static constexpr std::int32_t kShotMode = 4;
 
-    // Gives the time scale of the current shot times a factor of the program.
+    // Gives the time scale for the camera times a factor of the program.
     float GetTimeScale();  // compared: 0x8083d0
+
+    // Tells whether there is a shot that is not valid.
+    bool HasInvalidShot() const { return shot && !shot->IsValid(); }
+
+    // Gives the scale of the shot, or the default when there is no shot or its scale is not above zero.
+    float GetShotScale() const { return shot && shot->timeScale > 0.0f ? shot->timeScale : g_default20a54f8; }
 
     std::uint8_t unk00[0x20];  // 00
     std::int32_t mode;         // 20

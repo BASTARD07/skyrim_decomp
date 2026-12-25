@@ -61,6 +61,6 @@ class Updater7f7ce0
 public:
     void UpdateNodes(UpdateData7f7ce0& a_data);  // callee at 0x7f7de0
 
-    // Empties the list of the scene and updates with the time of the frame.
+    // Updates with the time of the frame. Before that, the list of the scene is emptied if the flag is set and there is a scene.
     void Update();  // compared: 0x7f7ce0
 };

@@ -20,6 +20,7 @@ struct Point101ec30
     float y;  // 04
     float z;  // 08
 
+    // Copies the three coordinates one by one.
     Point101ec30& operator=(const Point101ec30& a_other)
     {
         x = a_other.x;
