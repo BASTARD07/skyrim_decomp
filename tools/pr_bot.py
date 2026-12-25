@@ -765,7 +765,7 @@ def binding_image_bytes(tree):
         return None
 
 
-def add_image_references(tree, task_json, rvas, image_bytes):
+def add_image_references(tree, task_json, rvas, image_bytes, image=None):
     """List each function's references in its pack from the image, for `rvas` whose pack lists none; the RVAs written.
 
     The export has no function at such an RVA, so its pack lists no references, and bind places a relocation
@@ -787,7 +787,10 @@ def add_image_references(tree, task_json, rvas, image_bytes):
         if pack.get('references'):
             continue
         size = int(str(fn['size']), 0)
-        pack['references'] = contrib.build_pack(image_bytes, rva, size, {}, {})['references']
+        if image is None:  # ImageFacts can fail even when the function body is readable.
+            pack['references'] = contrib.build_pack(image_bytes, rva, size, {}, {})['references']
+        else:
+            pack['references'] = contrib.decode_pack(image.pe, rva, size, {}, facts=image)[2]
         pack['size'] = size
         path.write_text(json.dumps(pack, indent=2, default=hex) + '\n')
         written.append(rva)
@@ -6535,22 +6538,31 @@ class Bot:
         out, why = {}, {}
         def sizes(rvas):
             return published_sizes(self.tree, rvas)
-        image = []  # read once, when first needed
-        facts = []  # export_pack.ImageFacts of it, for the funclet targets
+        image = facts = None
+        image_loaded = False
         for task, (cpp, rvas) in zip(tasks, sorted(units.items())):
             hints = ci_hash_hints((self.tree / cpp).read_text(), rvas)
             # A task the export did not write has no records to hint from.
             made = task / 'task.json'
             if made.is_file():
+                if not image_loaded:  # share the image tables across missing functions and funclet targets
+                    image_loaded = True
+                    try:
+                        image = binding_image_bytes(self.tree)
+                        if image:
+                            import contrib  # noqa: F401  puts export_pack on the path
+                            import export_pack
+                            facts = export_pack.ImageFacts(blob=image)
+                    except Exception as exc:
+                        print(f'{stamp()} {tid_of(task)}: no funclet targets listed ({type(exc).__name__}: {exc})',
+                              file=sys.stderr, flush=True)
                 filled = fill_missing_sizes(made, sizes)
                 if filled:
                     print(f'{stamp()} {tid_of(task)}: size from the published row for '
                           f'{", ".join(hex(r) for r in filled)} (the analysis has no function there)', flush=True)
-                    if not image:
-                        image.append(binding_image_bytes(self.tree))
                     try:
-                        listed = add_image_references(self.tree, made, set(filled), image[0]) if image[0] else []
-                        why_not = None if image[0] else 'no binding image: neither .local/verifier/config.json nor a local runner names one'
+                        listed = add_image_references(self.tree, made, set(filled), image, facts) if image else []
+                        why_not = None if image else 'no binding image: neither .local/verifier/config.json nor a local runner names one'
                     except Exception as exc:  # the attempt still runs; bind then names what it left unbound
                         listed, why_not = [], f'{type(exc).__name__}: {exc}'
                     if why_not:
@@ -6560,14 +6572,8 @@ class Bot:
                         print(f'{stamp()} {tid_of(task)}: references from the image for '
                               f'{", ".join(hex(r) for r in listed)}', flush=True)
                 try:  # the attempt still runs without them; bind then names what it left unbound
-                    if not image:
-                        image.append(binding_image_bytes(self.tree))
-                    if image[0]:
-                        if not facts:
-                            import contrib  # noqa: F401  puts export_pack on the path
-                            import export_pack
-                            facts.append(export_pack.ImageFacts(blob=image[0]))
-                        listed = add_funclet_targets(self.tree, made, set(rvas), facts[0])
+                    if facts is not None:
+                        listed = add_funclet_targets(self.tree, made, set(rvas), facts)
                         if listed:
                             print(f'{stamp()} {tid_of(task)}: EH funclet targets listed for '
                                   f'{", ".join(hex(r) for r in listed)}', flush=True)
