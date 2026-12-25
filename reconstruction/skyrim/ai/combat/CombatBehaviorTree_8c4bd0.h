@@ -3,7 +3,7 @@
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeNodeObject, CombatBehaviorTreeNodeObject1, CombatBehaviorTreeCreateContextNode, CombatBehaviorTreeValueNode, CombatBehaviorTreeValueNodeT, CombatBehaviorTreeConditionalNode: EXE_RTTI STANDIN; views of the node classes of CombatBehaviorTreeNodeObject_55f3e0.h, CombatBehaviorTreeNodeObjectBase_879640.h, CombatBehaviorTreeConditionalNode_55f290.h and CombatBehaviorTreeValueNodeT_87d4f0.h, whose common base declares no constructor
 // CombatBehaviorTree_8c4bd0, TreeBuilder, CreateTree, CreateLink, GetNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a view of CombatBehaviorTree
-// CombatBehaviorTreeHeapNode, CombatBehaviorCallExpression, CombatBehaviorOperand, Type, AddChild, ConditionalNode, expression, failOtherwise, a_call, CreateNode, CreateContextNode, ValueNode, Func, MemberFunc, BuildTree, TreeBuilder::operator<<, TreeBuilder::operator[], nodes, node, value, arg0: GUESS(low)
+// CombatBehaviorTreeHeapNode, Type, AddChild, ConditionalNode, expression, failOtherwise, a_call, CreateNode, CreateContextNode, ValueNode, Func, MemberFunc, BuildTree, TreeBuilder::operator<<, TreeBuilder::operator[], nodes, node, value, arg0: GUESS(low)
 // Function118990, kConditionalNodeFormat_19582a8, kValueNodeFormat_1959108, a_expression, a_failOtherwise, a_condition, a_left, a_right, a_operand, a_arg1, a_name, a_node, a_next, a_child, a_root, a_size, a_value, a_arg0, a_function, a_buffer, a_format: GUESS(low)
 // BSTArray, Clear: from skyrim/ai/combat/CombatBehaviorSavedData.h; BSFixedString: from bscore/BSFixedString.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
 #pragma once
@@ -94,53 +94,32 @@ public:
     bool       failOtherwise;
 };
 
-// An expression made from a call; the merged class has no constructor.
-template <class T>
-class CombatBehaviorCallExpression : public CombatBehaviorExpression<T>
-{
-public:
-    explicit CombatBehaviorCallExpression(const T& a_call) { this->expression = a_call; }
-};
-
-// The type in which a node or a call keeps an operand: the expression made from a call is kept as a plain expression.
-template <class T>
-struct CombatBehaviorOperand
-{
-    using Type = T;
-};
-
-template <class T>
-struct CombatBehaviorOperand<CombatBehaviorCallExpression<T>>
-{
-    using Type = CombatBehaviorExpression<T>;
-};
-
 // Compares the result of a call with a value.
 template <class A, class B>
-inline CombatBehaviorCallExpression<CombatBehaviorBinaryExpression<A, B, OpGreaterThan>> operator>(const CombatBehaviorExpression<A>& a_left, const B& a_right)
+inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpGreaterThan>> operator>(const CombatBehaviorExpression<A>& a_left, const B& a_right)
 {
     CombatBehaviorBinaryExpression<A, B, OpGreaterThan> comparison;
     comparison.left = a_left.expression;
     comparison.right = a_right;
-    return CombatBehaviorCallExpression<CombatBehaviorBinaryExpression<A, B, OpGreaterThan>>(comparison);
+    return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpGreaterThan>>(comparison);
 }
 
 template <class A, class B>
-inline CombatBehaviorCallExpression<CombatBehaviorBinaryExpression<A, B, OpEquals>> operator==(const CombatBehaviorExpression<A>& a_left, const B& a_right)
+inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpEquals>> operator==(const CombatBehaviorExpression<A>& a_left, const B& a_right)
 {
     CombatBehaviorBinaryExpression<A, B, OpEquals> comparison;
     comparison.left = a_left.expression;
     comparison.right = a_right;
-    return CombatBehaviorCallExpression<CombatBehaviorBinaryExpression<A, B, OpEquals>>(comparison);
+    return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpEquals>>(comparison);
 }
 
 // Turns the result of a call around.
 template <class A>
-inline CombatBehaviorCallExpression<CombatBehaviorUnaryExpression<A, OpNot>> operator!(const CombatBehaviorExpression<A>& a_operand)
+inline CombatBehaviorExpression<CombatBehaviorUnaryExpression<A, OpNot>> operator!(const CombatBehaviorExpression<A>& a_operand)
 {
     CombatBehaviorUnaryExpression<A, OpNot> negation;
     negation.operand = a_operand.expression;
-    return CombatBehaviorCallExpression<CombatBehaviorUnaryExpression<A, OpNot>>(negation);
+    return CombatBehaviorExpression<CombatBehaviorUnaryExpression<A, OpNot>>(negation);
 }
 
 // The merged views of this class have no operators for the children of a node.
@@ -183,7 +162,7 @@ public:
     template <class T, class ARG0>
     static CombatBehaviorTreeNode* CreateNode(const ARG0& a_arg0)
     {
-        return new CombatBehaviorTreeNodeObject1<T, typename CombatBehaviorOperand<ARG0>::Type>(a_arg0);
+        return new CombatBehaviorTreeNodeObject1<T, ARG0>(a_arg0);
     }
 
     // Makes the node of a context.
@@ -197,7 +176,7 @@ public:
     template <class T = std::uint32_t, class VALUE>
     static TreeBuilder ValueNode(const char* a_name, const VALUE& a_value, CombatBehaviorTreeNode* a_node)
     {
-        CombatBehaviorTreeNode* const valueNode = new CombatBehaviorTreeValueNodeT<T, typename CombatBehaviorOperand<VALUE>::Type>(a_node, a_value);
+        CombatBehaviorTreeNode* const valueNode = new CombatBehaviorTreeValueNodeT<T, VALUE>(a_node, a_value);
         a_node->name = BSFixedString(a_name);
         char text[0x104];
         Function118990(text, sizeof(text), kValueNodeFormat_1959108, a_name);
@@ -221,38 +200,40 @@ public:
 
     // Wraps a call of a function without operands.
     template <class R>
-    static CombatBehaviorCallExpression<CombatBehaviorFunc<R (*)()>> Func(R (*a_function)())
+    static CombatBehaviorExpression<CombatBehaviorFunc<R (*)()>> Func(R (*a_function)())
     {
         CombatBehaviorFunc<R (*)()> call;
         call.function = a_function;
-        return CombatBehaviorCallExpression<CombatBehaviorFunc<R (*)()>>(call);
+        return CombatBehaviorExpression<CombatBehaviorFunc<R (*)()>>(call);
     }
 
     // Wraps a call of a function with one operand.
     template <class R, class A0, class ARG0>
-    static CombatBehaviorCallExpression<CombatBehaviorFunc1<R (*)(A0), typename CombatBehaviorOperand<ARG0>::Type>> Func(R (*a_function)(A0), const ARG0& a_arg0)
+    static CombatBehaviorExpression<CombatBehaviorFunc1<R (*)(A0), ARG0>> Func(R (*a_function)(A0), const ARG0& a_arg0)
     {
-        CombatBehaviorFunc1<R (*)(A0), typename CombatBehaviorOperand<ARG0>::Type> call;
+        CombatBehaviorFunc1<R (*)(A0), ARG0> call;
         call.function = a_function;
         call.arg0 = a_arg0;
-        return CombatBehaviorCallExpression<CombatBehaviorFunc1<R (*)(A0), typename CombatBehaviorOperand<ARG0>::Type>>(call);
+        return CombatBehaviorExpression<CombatBehaviorFunc1<R (*)(A0), ARG0>>(call);
     }
 
     // Wraps a call of a function with two operands.
     template <class R, class A0, class A1, class ARG0, class ARG1>
-    static CombatBehaviorCallExpression<CombatBehaviorFunc2<R (*)(A0, A1), ARG0, ARG1>> Func(R (*a_function)(A0, A1), const ARG0& a_arg0, const ARG1& a_arg1)
+    static CombatBehaviorExpression<CombatBehaviorFunc2<R (*)(A0, A1), ARG0, ARG1>> Func(R (*a_function)(A0, A1), const ARG0& a_arg0, const ARG1& a_arg1)
     {
         CombatBehaviorFunc2<R (*)(A0, A1), ARG0, ARG1> call;
         call.function = a_function;
         call.arg0 = a_arg0;
         call.arg1 = a_arg1;
-        return CombatBehaviorCallExpression<CombatBehaviorFunc2<R (*)(A0, A1), ARG0, ARG1>>(call);
+        return CombatBehaviorExpression<CombatBehaviorFunc2<R (*)(A0, A1), ARG0, ARG1>>(call);
     }
 
     // Wraps a call of a member function of the current T.
     template <class T, class FUNCTION>
     static CombatBehaviorExpression<CombatBehaviorMemberFunc<T, FUNCTION>> MemberFunc(FUNCTION a_function)
     {
-        return { { a_function } };
+        CombatBehaviorMemberFunc<T, FUNCTION> call;
+        call.function = a_function;
+        return CombatBehaviorExpression<CombatBehaviorMemberFunc<T, FUNCTION>>(call);
     }
 };

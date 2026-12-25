@@ -8,7 +8,7 @@
 // TESObjectREFR, IMovementState, ActorState, Actor, CombatGroup, CombatPath, MagicSystem: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // GetCurrentObject, EvaluateOperand: GUESS(low); helper templates
 // TESObjectREFR::~TESObjectREFR, TESObjectREFR::unk08, IMovementState::~IMovementState, ActorState::unk08, CombatBehaviorFunc::function, CombatBehaviorFunc1::function, CombatBehaviorFunc1::arg0, CombatBehaviorFunc2::function, CombatBehaviorFunc2::arg0, CombatBehaviorFunc2::arg1, CombatBehaviorMemberFunc::function, CombatBehaviorMemberFunc1::function, CombatBehaviorMemberFunc1::arg0, OpNot::Apply, OpAnd::Apply, OpOr::Apply, OpEquals::Apply, OpNotEquals::Apply, OpLessThan::Apply, OpGreaterThan::Apply, CombatBehaviorUnaryExpression::operand, CombatBehaviorBinaryExpression::left, CombatBehaviorBinaryExpression::right, CombatBehaviorExpression::Result, CombatBehaviorExpression::expression: GUESS(low); the offsets, sizes, order and constants are from the listing
-// IMovementState::Function11d69f0, ActorState::Function8b0db0, ActorState::Function8b0dc0, Actor::Function673bb0: GUESS(low)
+// IMovementState::Function11d69f0, ActorState::Function8b0db0, ActorState::Function8b0dc0, Actor::Function673bb0, a_expression: GUESS(low)
 #pragma once
 
 #include "CombatBehaviorSavedData.h"
@@ -244,6 +244,10 @@ class CombatBehaviorExpression
 {
 public:
     using Result = typename std::decay<decltype(std::declval<const T&>()())>::type;
+
+    CombatBehaviorExpression() = default;
+    // Keeps a copy of what computes the value.
+    explicit CombatBehaviorExpression(const T& a_expression) : expression(a_expression) {}
 
     decltype(auto) operator()() const { return expression(); }
     operator Result() const { return expression(); }

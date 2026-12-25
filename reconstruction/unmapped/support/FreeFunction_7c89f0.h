@@ -29,8 +29,8 @@ class IHandlerFunctor;
 class BSFixedStringCI_7c89f0 : public FixedString_7cfae0
 {
 public:
-    // Pools the text. The class also takes a missing text and gives the shared string of 0x17eed0 for it; the
-    // registrations of this unit always have one.
+    // Pools the text. A name is never null: for a missing text it is the shared empty string, the rule that the merged
+    // NonNullString27b620 (skyrim_shared/forms/TESObjectANIO_27b620.h) has as well.
     BSFixedStringCI_7c89f0(const char* a_text) :
         FixedString_7cfae0(a_text)
     {
@@ -98,6 +98,8 @@ public:
 };
 typedef BSTCreateFactoryManager<BSFixedStringCI, IHandlerFunctor<Actor, BSFixedStringCI>, 256> ActorHandlerManager_7c89f0;
 static_assert(offsetof(ActorHandlerManager_7c89f0, table) == 0x8, "table offset");
+// The 256 entries stand inside the table: ScatterTable_7cfae0.h declares their room behind the sentinel.
+static_assert(sizeof(ScatterTable_7cfae0::unk18) == 256 * sizeof(Entry_7cfae0), "room for the 256 entries");
 static_assert(sizeof(ActorHandlerManager_7c89f0) == 0x1828, "manager size");
 
 // AutoRegisterFactory.h declares this template with a constructor that takes no name. The actor handlers are
