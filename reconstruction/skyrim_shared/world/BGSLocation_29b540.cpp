@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; names from the 2013 linker map; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; symbol names from the 2013 linker map; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing before the cited sibling bodies were read; the table iteration and BSTTuple follow other bodies, listed below; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

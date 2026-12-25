@@ -1,12 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources the included shared headers name).
-// Code origin: adapted from the cited sibling body, corrected to the pinned image listing; names are labelled in the header
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_1_f2.cpp:92 resembles BSScaleformManager::InitMovieViewport (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxMovieDef.cpp:10 (MemoryParams::MemoryParams); found by the origin check after drafting, not opened, nothing was adapted from it
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources the included headers name).
+// Code origin: adapted from the cited sibling body, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x116fda0 BSScaleformManager::LoadMovie
-// Adapted bodies: BSScaleformManager::LoadMovie from the cited sibling file; GPtr from bsscaleform/BSScaleformManager_1170350.h and FreeFunction_1178880.h
+// Adapted bodies: BSScaleformManager::LoadMovie from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248 (CC0-1.0)
 #include "BSScaleformManager_116fda0.h"
 
 // The allocation context of the movies.

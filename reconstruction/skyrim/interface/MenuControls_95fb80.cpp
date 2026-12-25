@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the sources the included headers name).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; the names labelled in the header were taken from it
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412a0000_a_o2.cpp:465
@@ -24,7 +24,7 @@ void MenuControls::ProcessInputEventByType(InputEvent* a_event)
         }
         break;
     case INPUT_EVENT_TYPE::kChar:
-        if (g_controlMap->textEntryCount > 0) {
+        if (g_controlMap31a5690->textEntryCount > 0) {
             AutoMemContext context(kMenuMemoryContext);
             message = g_mouseMessageSource3210e30->GetCharEvent(static_cast<CharEvent*>(a_event)->keycode, 0);
         }

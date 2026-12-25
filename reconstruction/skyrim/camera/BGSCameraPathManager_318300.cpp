@@ -1,12 +1,11 @@
-// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the pinned image listing).
-// Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies; names from them are labelled
+// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Code origin: drafted from the pinned image listing and adapted from the cited fnv_decomp body; names from the sibling files are labelled
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bgscamerapathmanager.cpp:85
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_0_f4.cpp:83
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_1_f4.cpp:495
-// Recipe: reconstruction/recipes/o2-fpfast.json
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x318300 BGSCameraPathManager::GetCameraPathToPlay
-// Adapted bodies: BGSCameraPathManager::GetCameraPathToPlay follows the first cited sibling body (CC0-1.0) up to the test of the path that may have no shots; the sum of the shot times is read from the listing. ShotNode::IsEmpty follows the second one (CC0-1.0)
+// Adapted bodies: BGSCameraPathManager::GetCameraPathToPlay follows momusdigital/fnv_decomp@2b07cb3e src/bgscamerapathmanager.cpp:85 (CC0-1.0) up to the test of the path that may have no shots; the sum of the shot times is read from the listing
 #include "BGSCameraPathManager_318300.h"
 
 // Gives the first camera path that fits the two references, and the time its shots take together. A path is dropped when it may
@@ -33,11 +32,11 @@ BGSCameraPath* BGSCameraPathManager::GetCameraPathToPlay(TESObjectREFR* apAction
         } else if (!result->shots.IsEmpty()) {
             arfMaxTime = 0.0f;
             bool valid = true;
-            for (const ShotNode* node = &result->shots; node && !node->IsEmpty() && valid; node = node->next) {
+            for (const BSSimpleList<BGSCameraShot*>* node = &result->shots; node && !node->IsEmpty() && valid; node = node->next) {
                 const BGSCameraShot* shot = node->item;
                 if (shot) {
-                    if (shot->minTime != 0.0f || shot->maxTime != 0.0f) {
-                        arfMaxTime += shot->maxTime;
+                    if (shot->data.minTime != 0.0f || shot->data.maxTime != 0.0f) {
+                        arfMaxTime += shot->data.maxTime;
                     } else {
                         result = nullptr;
                         valid = false;

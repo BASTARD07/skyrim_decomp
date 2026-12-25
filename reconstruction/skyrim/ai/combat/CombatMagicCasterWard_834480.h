@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the other sources of the included header).
-// Code origin: adapted from the first cited sibling body, checked against the pinned image listing; the second one only names a callee
+// Code origin: adapted from f4blk_141050000_5_f2.cpp:137, cited below, and checked against the pinned image listing; f4blk_141050000_5_f4.cpp:777 only names a callee
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141050000_5_f2.cpp:137
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141050000_5_f4.cpp:777
-// Adapted bodies: CombatMagicCasterWard::CheckStopCast follows the first cited sibling body (CC0-1.0); this game asks about the attacker and marks a stopped timer with a zero duration
+// Adapted bodies: CombatMagicCasterWard::CheckStopCast from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141050000_5_f2.cpp:137 (CC0-1.0); this game asks about the attacker and marks a stopped timer with a zero duration
 // CombatMagicCasterWard, CombatMagicCasterWard::GetObjectType, CombatMagicCasterWard::SaveGame, CombatMagicCasterWard::LoadGame, CombatMagicCasterWard::CheckStartCast, CombatMagicCasterWard::cooldownTimer, a_combatController, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, as in RE/C/CombatMagicCasterWard.h
 // CombatMagicCasterWard::CheckStopCast: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); given to this address because its steps are the opposite of the merged start check just before it, not proved
 // CombatMagicCasterWard::CheckForThreat: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit skyrim/ai/combat/CombatMagicCasterWard_8343c0.h

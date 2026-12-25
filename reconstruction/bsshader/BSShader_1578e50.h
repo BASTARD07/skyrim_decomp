@@ -1,25 +1,26 @@
-// Source exposure: mixed (the pinned image listing; run-time type information; solved units; sibling sources; community declarations; CrashLogger PDB names and sibling symbol data through the included headers).
-// Code origin: written from the pinned image listing before the cited sibling bodies were read; the class declarations follow the sources named below.
+// Source exposure: mixed (sibling sources; community declarations; the image's run-time type information; sibling symbol map; the pinned image listing; the sources the included headers name).
+// Code origin: written from the pinned image listing before the cited sibling bodies were read
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none taken over; BSShader::Load does the work of the second cited sibling body, which reads five kinds of shader instead of two.
-// Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228 (names only, through the solved header)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142890000_1_o2.cpp:216
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142890000_1_o2.cpp:311
-// BSReloadShaderI::ReloadShaders, BSShader::ReloadShaders, BSShader::Load, apStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiRefObject, NiRefObject::_refCount, NiBoneMatrixSetterI, BSReloadShaderI, BSShader, shaderType, vertexShaders, pixelShaders, fxpFilename: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReloadShaderI::ReloadShaders, BSShader::ReloadShaders, BSShader::Load, apStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); BSShader::Load does the work of the body at line 311 there, which reads five kinds of shader instead of two
+// NiBoneMatrixSetterI, BSReloadShaderI, BSShader: EXE_RTTI
+// shaderType, vertexShaders, pixelShaders, fxpFilename, BSGraphics::VertexShader, BSGraphics::PixelShader, id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the two shader structures are partial views
 // BSIStream, TIStream: EXE_RTTI; the stream state sits behind the virtual table
-// BSGraphics::Renderer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// g_renderer3331f40: GUESS(low); type and name as in the merged skyrim/interface/BookMenu_9070e0.h; other merged units give this address other names
-// BSGraphics::VertexShader, BSGraphics::PixelShader, id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// SetAtImpl, NoOpPreviousValueFunctor: SYMBOLS(fo4-pdb); as in the solved bscore/BSTScatterTable.h
-// uiSize, uiFree, uiLastFree, arKey, arValue, arPreviousValue: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; as in the solved bscore/BSTScatterTable.h
-// Function100fc10, Function100ffe0, ShaderMap, SetAt, Table, table, previous, a_stream, a_shader, vertexShaderCount, pixelShaderCount, shader, pSentinel, pTable, unk0C, unk00, unk18, unk24: GUESS(low); pSentinel and pTable as in the merged unmapped/support/ScatterTable_402cd0.h
+// SetAtImpl: SYMBOLS(fo4-pdb); as in the merged bscore/BSTScatterTable.h
+// uiSize, uiFree, uiLastFree, arKey, arValue, arPreviousValue: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; as in the merged bscore/BSTScatterTable.h
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228 (names only, through the merged header)
+// ShaderMap, SetAt, Table, table, previous, a_shader, vertexShaderCount, pixelShaderCount, shader, pSentinel, pTable, unk00, unk18, unk24: GUESS(low); pSentinel and pTable as in the merged unmapped/support/ScatterTable_402cd0.h
+// NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; BSGraphics::Renderer, g_renderer3331f40: from bsshader/Renderer_1578e50.h; BSIOStreamTraits: from bssystem/BSIOStreamTraits.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSTScatterTable.h"
+#include "bsshader/Renderer_1578e50.h"
 #include "bssystem/BSIOStreamTraits.h"
+#include "gamebryo/nimain/NiRefObject_435d30.h"
 
 namespace BSTIOStream
 {
@@ -35,17 +36,6 @@ class BSIStream : public BSTIOStream::TIStream<BSIOStreamTraits>
 {
 };
 static_assert(sizeof(BSIStream) == 0x20, "BSIStream size");
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
-static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class NiBoneMatrixSetterI
 {
@@ -72,11 +62,6 @@ namespace BSGraphics
         std::uint32_t id;  // 00
     };
 }
-
-// Stands for a caller that does not ask for the value an insert replaces.
-struct NoOpPreviousValueFunctor
-{
-};
 
 // Partial view of a hash set of shaders, found by their numbers.
 template <class T>
@@ -130,21 +115,6 @@ public:
 static_assert(offsetof(BSShader, vertexShaders) == 0x28, "BSShader::vertexShaders offset");
 static_assert(offsetof(BSShader, pixelShaders) == 0x58, "BSShader::pixelShaders offset");
 static_assert(sizeof(BSShader) == 0x90, "BSShader size");
-
-namespace BSGraphics
-{
-    // Partial view; only what reads shaders is declared.
-    class Renderer
-    {
-    public:
-        // callee at 0x100fc10, declared only; reads one vertex shader from the stream, or gives nothing
-        VertexShader* Function100fc10(BSIStream* a_stream, BSShader* a_shader);
-        // callee at 0x100ffe0, declared only; reads one pixel shader from the stream, or gives nothing
-        PixelShader* Function100ffe0(BSIStream* a_stream, BSShader* a_shader);
-    };
-}
-
-extern BSGraphics::Renderer g_renderer3331f40;  // rva: 0x3331f40
 
 inline void BSShader::Load(BSIStream* apStream)
 {

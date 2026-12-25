@@ -1,11 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; sibling sources; the pinned image listing).
-// Code origin: the compared body adapted from the cited sibling, with offsets, slots, order, constants and calls corrected to the pinned image listing
+// Source exposure: mixed (community declarations; sibling sources; the pinned image listing; the sources the included headers name).
+// Code origin: adapted from the cited sibling, with offsets, slots, order, constants and calls corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_0_f5.cpp:137
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:21760
-// Recipe: reconstruction/recipes/o2-fpfast.json
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x8fcd50 PlayerCameraTransitionState::Update
-// Adapted bodies: PlayerCameraTransitionState::Update from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_0_f5.cpp:137, NiPoint3::Unitize from its Normalize at :26 there; NiQuaternion::ToRotation and NiMatrix3::SetCol from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:21760 (CC0-1.0), through the merged unit gamebryo/nimain/NiQuaternion_2fbdf0; NiPoint3::operator*= from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:89 (MIT)
+// Adapted bodies: PlayerCameraTransitionState::Update from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_0_f5.cpp:137 (CC0-1.0)
 #include "PlayerCameraTransitionState_8fcd50.h"
 
 // Places the camera on the way between the two states and hands over to the second one when the time is up.
@@ -25,8 +24,8 @@ void PlayerCameraTransitionState::Update(BSTSmartPointer<TESCameraState>& a_next
     if (camera->GetNode(cameraRoot) && transitionFrom && transitionTo) {
         NiQuaternion                    startRotation;
         NiQuaternion                    endRotation;
-        NiPoint3                        startTranslation;
-        NiPoint3                        endTranslation;
+        NiPoint3                        startTranslation(0.0f, 0.0f, 0.0f);
+        NiPoint3                        endTranslation(0.0f, 0.0f, 0.0f);
         BSTSmartPointer<TESCameraState> ignored;
         if (updateFrom) {
             transitionFrom->Update(ignored);

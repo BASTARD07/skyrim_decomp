@@ -1,38 +1,23 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read; names from it are labelled.
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; the sources the included header names).
+// Code origin: drafted from the pinned image listing before the cited sibling body was read; names from it are labelled
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:153
-// BSFaceGenAnimationData, BSFaceGenKeyframeMultiple, unk100, values, count, isUpdated, type, unk0C, NiQuaternion, w, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSFaceGenAnimationData::CalculateRotationQuaternion, rotation, BSFaceGenKeyframeMultiple::GetQuantity, NiQuaternion::SetRotationFromEulerXYZ, fX, fZ, fY: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiQuaternion::operator!=, a_index, a_xAngle, a_yAngle, a_zAngle, a_rhs, g_identity20cf010, Clamp, a_value, a_min, a_max, LimitAngle, a_angle, kUnsetAngle, kQuarterTurn, kXAngleIndex, kYAngleIndex, kZAngleIndex, unk000: GUESS(low)
+// BSFaceGenAnimationData, BSFaceGenKeyframeMultiple, unk100, values, count, isUpdated, type, unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSFaceGenAnimationData is a partial view up to the values read here
+// BSFaceGenAnimationData::CalculateRotationQuaternion, rotation, BSFaceGenKeyframeMultiple::GetQuantity, fX, fZ, fY: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// a_index, g_identity20cf010, Clamp, a_value, a_min, a_max, LimitAngle, a_angle, kUnsetAngle, kQuarterTurn, kXAngleIndex, kYAngleIndex, kZAngleIndex, unk00, unk000: GUESS(low)
+// NiQuaternion: from gamebryo/nimain/NiPoint3_8fcd50.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class NiQuaternion
-{
-public:
-    // Builds the rotation from three angles.
-    void SetRotationFromEulerXYZ(float a_xAngle, float a_zAngle, float a_yAngle);  // callee at 0xef9110, declared only
-
-    // True when any of the four parts differs.
-    bool operator!=(const NiQuaternion& a_rhs) const
-    {
-        return w != a_rhs.w || x != a_rhs.x || y != a_rhs.y || z != a_rhs.z;
-    }
-
-    float w;  // 00
-    float x;  // 04
-    float y;  // 08
-    float z;  // 0C
-};
-static_assert(sizeof(NiQuaternion) == 0x10, "NiQuaternion size");
+#include "gamebryo/nimain/NiPoint3_8fcd50.h"
 
 // The rotation that turns nothing.
 extern const NiQuaternion g_identity20cf010;  // rva: 0x20cf010
 
 // A list of face values with one weight for each.
+// Partial view: the base class BSFaceGenKeyframe is left out.
 class BSFaceGenKeyframeMultiple
 {
 public:
@@ -51,6 +36,7 @@ public:
 };
 static_assert(sizeof(BSFaceGenKeyframeMultiple) == 0x20, "BSFaceGenKeyframeMultiple size");
 
+// Partial view: the base class NiExtraData is left out.
 class BSFaceGenAnimationData
 {
 public:

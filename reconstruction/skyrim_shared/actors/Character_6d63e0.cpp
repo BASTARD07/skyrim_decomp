@@ -1,11 +1,11 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; merged units; the pinned image listing).
-// Code origin: adapted from the cited sibling bodies; the worn items are a call here, and offsets, slots and the object index come from the pinned image listing.
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Code origin: adapted from the cited sibling bodies; the worn items are a call here, and offsets, slots and the object index come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_3_f4.cpp:248
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor_magic.cpp:689
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6d63e0 Actor::PreloadPermanentMagic
-// Adapted bodies: Actor::PreloadPermanentMagic and IsPermanentSpell (momusdigital/f4_decomp@ac7151ed and momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); in the header SpellData::GetSpell (momusdigital/f4_decomp@ac7151ed).
+// Adapted bodies: Actor::PreloadPermanentMagic and IsPermanentSpell (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_3_f4.cpp:248 and momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor_magic.cpp:689, CC0-1.0)
 #include "Character_6d63e0.h"
 
 // True for the kinds of spell that work all the time.
@@ -22,7 +22,7 @@ void Actor::PreloadPermanentMagic()
     constexpr std::uint32_t kEveryActorAbility = 24;  // the default object that every actor has as an ability
 
     for (std::uint32_t i = 0;; ++i) {
-        const SpellData* data = objectReference->actorEffects;
+        const SpellData* data = static_cast<TESActorBase*>(GetObjectReference())->actorEffects;
         SpellItem* spell = data ? data->GetSpell(i) : nullptr;
         if (!spell) {
             break;

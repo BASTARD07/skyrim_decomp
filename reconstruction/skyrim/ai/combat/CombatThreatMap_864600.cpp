@@ -1,17 +1,17 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
-// Code origin: drafted from the pinned image listing; HasAltTrigger and the functor constructors adapted from the cited sibling, whose AddThreat has the same start with many more steps; the New Vegas AddThreat, which makes the same tests, was read after the match
+// Source exposure: mixed (community declarations; sibling sources; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Code origin: drafted from the pinned image listing; the cited f4_decomp AddThreat has the same start with many more steps; the New Vegas AddThreat, which makes the same tests, was read after the match
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a7e90.cpp:457
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/combat/projectile.cpp:3020
-// Recipe: reconstruction/recipes/o2-fpfast.json
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x864600 CombatThreatMap::AddThreat
-// Adapted bodies: BGSProjectile::HasAltTrigger from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a7e90.cpp:115, MagicItemTraversalFunctor and HealthDamageFunctor constructors from :142 and :158 there (CC0-1.0)
+// Adapted bodies: none in this file; the small helpers in the header are named there
 #include "CombatThreatMap_864600.h"
 
 // Remembers a projectile as a threat, with all the damage it can do and the time until it goes off.
 void CombatThreatMap::AddThreat(Projectile* apProjectile)
 {
-    if ((apProjectile->flags & Projectile::kUnk0) == 0) {
+    if ((apProjectile->flags & kUnk0) == 0) {
         const BGSProjectile* const base = apProjectile->GetProjectileBase();
         const float                radius = base->data.collisionRadius;
         float                      damage = apProjectile->weaponDamage;

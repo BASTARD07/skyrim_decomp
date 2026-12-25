@@ -1,35 +1,22 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing).
+// Source exposure: mixed (sibling sources; the pinned image listing; the sources the included headers name).
 // Code origin: drafted from the pinned image listing before the cited sibling bodies were read; names from them are labelled
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142a20000_0_f5.cpp:59 (names only; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_0_o2.cpp:478
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fad9b0.cpp:571
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00640000_od.cpp:3812
-// Adapted bodies: none written from them; CombatFormulas::CheckKnockdown has the same logic as the first and the third cited body, the second one gives its name (CC0-1.0)
 // CombatFormulas, CombatFormulas::CheckKnockdown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_owner, a_damage, kPercent, kAgility, kRollScale, kRollRange: GUESS(low)
-// fKnockdownBaseHealthThreshold, fKnockdownCurrentHealthThreshold, fKnockdownDamageMult, fKnockdownDamageBase, fKnockdownAgilMult, fKnockdownAgilBase, fKnockdownChance: GUESS(low); called after the settings that f4_decomp defines in src/f4staging/f4blk_142a20000_0_f5.cpp, matched by their part in the formula
-// ActorValueOwner, ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue, ActorValue, ActorValue::kHealth, a_akValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_owner, a_damage, kPercent, kAgility, kRollScale, kRollRange, health, rawChance, chance, generator, roll: GUESS(low)
+// fKnockdownBaseHealthThreshold, fKnockdownCurrentHealthThreshold, fKnockdownDamageMult, fKnockdownDamageBase, fKnockdownAgilMult, fKnockdownAgilBase, fKnockdownChance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names of settings defined there in src/f4staging/f4blk_142a20000_0_f5.cpp; which address is which setting is a guess from its part in the formula
 // StaticSingleton, Single_1ea850: GUESS(low) STANDIN; from the included merged header
 // NextBelowce44e0, a_generator, a_limit: GUESS(low) STANDIN; as in the merged unit unmapped/support/FreeFunction_526f60.h
+// ActorValueOwner, ActorValue: from skyrim_shared/actors/ActorValueOwner_69ff80.h; labelled there
 #pragma once
 
 #include <cstdint>
 
-#include "../../leaves/StaticSingleton.h"
-
-enum class ActorValue : std::uint32_t
-{
-    kHealth = 24
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();                                  // 00
-    virtual float GetActorValue(ActorValue a_akValue);           // 01
-    virtual float GetPermanentActorValue(ActorValue a_akValue);  // 02
-    virtual float GetBaseActorValue(ActorValue a_akValue);       // 03
-};
+#include "leaves/StaticSingleton.h"
+#include "skyrim_shared/actors/ActorValueOwner_69ff80.h"
 
 // The rules that turn hits and weapons into numbers.
 class CombatFormulas

@@ -1,22 +1,16 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
-// Code origin: adapted from the first cited sibling body, corrected to the pinned image listing; names are labelled in the header
+// Source exposure: mixed (community declarations; sibling sources; the pinned image listing; the sources the included headers name).
+// Code origin: adapted from the cited f4g_140d76e30.cpp, corrected to the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1459
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:91296
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406dbfd0.cpp:618
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:511
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14022bfd0.cpp:96 resembles CFilter::GetLayer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_3_o2.cpp:310 resembles CFilter::GetSystemGroup (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_7_o2.cpp:150 resembles Actor::GetCharController (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Resembles powerof3/CommonLibSSE@654e55f src/RE/C/CFilter.cpp:26 (CFilter::GetSystemGroup) and src/RE/A/Actor.cpp:380 (Actor::GetCharController); found by the origin check after drafting, not opened, nothing was adapted from them
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x68f2e0 Actor::MoveHavok
-// Adapted bodies: Actor::MoveHavok, GetCharControllerFilter and the CFilter members from the first cited sibling file; ActorState::IsSwimming from the third; bhkWorldObject::GetHavokBody, GetCollidable, GetCollisionFilter and SetCollisionFilter from the merged bshavok/bhkRigidBody.h
+// Adapted bodies: Actor::MoveHavok from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1459 (CC0-1.0)
 #include "Actor_68f2e0.h"
 
-constexpr std::uint32_t kSitSleepBits = 0xF << 14;
-constexpr float         kHavokScale = 0.0142875f;
-constexpr float         kNegativeHalf = -0.5f;
+constexpr float kHavokScale = 0.0142875f;
+constexpr float kNegativeHalf = -0.5f;
 
 // Moves the actor's character controller, ragdoll and collision objects into the Havok world of its cell.
 void Actor::MoveHavok(bool a_forceRec)
@@ -28,7 +22,7 @@ void Actor::MoveHavok(bool a_forceRec)
     }
 
     const bool           ragdoll = IsInRagdollState();
-    const std::uint32_t  sitSleepBits = actorState1 & kSitSleepBits;
+    const std::uint32_t  sitSleepBits = GetSitSleepBits();
     TESObjectCELL* const cell = parentCell;
     bhkWorld* const      world = cell ? cell->GetbhkWorld() : nullptr;
     bhkWorld* const      oldWorld = controller->Unk_0F();
@@ -49,10 +43,10 @@ void Actor::MoveHavok(bool a_forceRec)
         // The cosine is the second number of it.
         const float  cosine = _mm_cvtss_f32(_mm_shuffle_ps(sineCosine, sineCosine, 1));
         hkQuaternion rotation;
-        rotation.x = 0.0f;
-        rotation.y = 0.0f;
-        rotation.z = sine;
-        rotation.w = cosine;
+        rotation.vec.quad[0] = 0.0f;
+        rotation.vec.quad[1] = 0.0f;
+        rotation.vec.quad[2] = sine;
+        rotation.vec.quad[3] = cosine;
         controller->Function1066290(rotation);
         controller->SetPosition(data.location);
         if (!ragdoll) {
@@ -62,7 +56,7 @@ void Actor::MoveHavok(bool a_forceRec)
         if (sitSleepBits != 0) {
             bhkSerializable* const havokObject = controller->Unk_10();
             if (havokObject) {
-                bhkWorldObject* const worldObject = havokObject->unk18;
+                bhkWorldObject* const worldObject = static_cast<bhkWorldObject*>(havokObject->serializable);
                 if (worldObject) {
                     CFilter filter = worldObject->GetCollisionFilter();
                     if (filter.GetLayer() == COL_LAYER::kCharController) {
@@ -73,7 +67,7 @@ void Actor::MoveHavok(bool a_forceRec)
             }
         }
 
-        if (this != g_actor31df300 && data.objectReference && !IsImmobile()) {
+        if (this != g_actor31df300 && data.objectReference && !IsImmobile(this)) {
             currentProcess->Function701e60(this);
         }
     }

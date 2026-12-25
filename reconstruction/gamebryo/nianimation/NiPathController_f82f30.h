@@ -1,29 +1,25 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; solved units; community declarations; sibling symbol map; CrashLogger PDB names; run-time type information).
-// Code origin: written from the pinned image listing; the order of the steps follows the position-key twin in the cited sibling body, and the accessors are adapted from the bodies named below.
+// Source exposure: mixed (sibling sources; sibling symbol map; community declarations; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Code origin: written from the pinned image listing; the order of the steps follows the position-key twin in the cited sibling body
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPathController::Functionf82f30 follows NiPathController::ReplacePathData of the cited sibling (CC0-1.0), which does the same for the position keys; NiFloatData::GetAnim and the NiFloatData constructor (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiFloatData.cpp:5 and :21, MIT); NiPathController::GetPctKeys from the position-key accessor of the cited sibling (CC0-1.0); NiFloatKey::GetKeyAt follows the solved NiAnimationKey_f602e0.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_0_f5.cpp:227
-// NiPathController, NiTimeController: EXE_RTTI
-// NiObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiFloatData, GetAnim, numKeys, keys, type, keySize, NiFloatKey, KeyType, kNoInterp, kLink, kBez, kTCB, kEuler, kStrip, GetKeyAt, a_index, a_keySize, _time, _value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: NiFloatData::GetAnim and the NiFloatData constructor (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiFloatData.cpp:5 and :21, MIT); NiPathController::GetPctKeys from the position-key accessor of the cited sibling (CC0-1.0); NiFloatKey::GetKeyAt follows the merged NiAnimationKey_f602e0.h
+// NiPathController, NiTimeController, NiFloatData: EXE_RTTI; NiPathController is a partial view
+// NiPosData, NiObjectNET: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
+// NiFloatData::GetAnim, numKeys, keys, type, keySize, NiFloatKey, KeyType, kNoInterp, kLink, kBez, kTCB, kEuler, kStrip, GetKeyAt, a_index, a_keySize, _time, _value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiNumKeys, eType, ucSize, pkKeys, pkLastKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // lastPathIdx, lastPctIdx, pathData, percentData: SYMBOLS(fo4-pdb)
-// NiPathController::Functionf82f30, NiFloatData::Functionf60d00, GetPctKeys, bytes, a_size, unk12, unk34, unk48, unk4A, unk54: GUESS(low)
+// NiPathController::Functionf82f30, NiFloatData::Functionf60d00, GetPctKeys, bytes, a_size, unk12, unk34, unk48, unk4A, unk54, Unk_25 to Unk_2E: GUESS(low)
+// NiObject: from gamebryo/nimain/NiAVObject_8fcd50.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; MemoryManager: from bscore/MemoryManager.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/MemoryManager.h"
-#include "../nimain/NiPointer.h"
+#include "bscore/MemoryManager.h"
+#include "gamebryo/nimain/NiAVObject_8fcd50.h"
 
-class NiObject : public NiRefObject
-{
-public:
-    NiObject();  // callee at 0xedcbc0
-};
-static_assert(sizeof(NiObject) == 0x10, "NiObject size");
+class NiPosData;
 
 // One float key; its kind decides how much more data follows these two members.
 class NiFloatKey
@@ -82,12 +78,12 @@ static_assert(offsetof(NiFloatData, keys) == 0x18, "NiFloatData::keys offset");
 static_assert(offsetof(NiFloatData, keySize) == 0x24, "NiFloatData::keySize offset");
 static_assert(sizeof(NiFloatData) == 0x28, "NiFloatData size");
 
-class NiPosData;
-class NiObjectNET;
-
 class NiTimeController : public NiObject
 {
 public:
+    virtual void Unk_25(); virtual void Unk_26(); virtual void Unk_27(); virtual void Unk_28(); virtual void Unk_29(); virtual void Unk_2A();
+    virtual void Unk_2B(); virtual void Unk_2C(); virtual void Unk_2D(); virtual void Unk_2E();
+
     std::uint16_t     flags;             // 10
     std::uint16_t     unk12;             // 12
     float             frequency;         // 14

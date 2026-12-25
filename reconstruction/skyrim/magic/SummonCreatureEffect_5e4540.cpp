@@ -1,9 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
-// Code origin: original, except GetActorHandle, which follows a merged unit named under Adapted bodies
+// Source exposure: mixed (community headers; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Code origin: original
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5e4540 SummonCreatureEffect::FinishLoadGame
-// Adapted bodies: GetActorHandle, see the header
+// Adapted bodies: none
 #include "SummonCreatureEffect_5e4540.h"
 
 // Restores the tie between the summoner and the creature after a load; while the placement visual still plays, the visual is put
@@ -21,9 +21,7 @@ void SummonCreatureEffect::FinishLoadGame(BGSLoadFormBuffer* a_buf)
             unkBA = false;
         }
         if (creature && creature->currentProcess) {
-            ActorHandle summonerHandle;
-            GetActorHandle(summoner, summonerHandle);
-            creature->currentProcess->Function726ce0(summonerHandle, creature.get(), this);
+            creature->currentProcess->Function726ce0(GetHandle(summoner), creature.get(), this);
         }
     } else if (creature) {
         creature->Function6d87a0(summoner, this);

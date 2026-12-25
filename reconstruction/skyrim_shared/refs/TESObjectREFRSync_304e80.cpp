@@ -1,8 +1,8 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read; names from it are labelled in the header.
+// Source exposure: mixed (sibling sources; CrashLogger PDB names; the pinned image listing; the sources the included headers name).
+// Code origin: drafted from the pinned image listing before the cited sibling body was read; names from it are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_7_o2.cpp:417
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x304e80 TESObjectREFRSync::Add
 // Adapted bodies: none; Add has the same logic as the cited sibling body
 #include "TESObjectREFRSync_304e80.h"

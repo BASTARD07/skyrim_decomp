@@ -1,14 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
-// Code origin: adapted from the first cited sibling body, corrected to the pinned image listing; names are labelled in the header
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources the included headers name).
+// Code origin: adapted from the cited f4_decomp body, corrected to the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_f_f4.cpp:660
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:67388
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_e_o2.cpp:346 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_7_o2.cpp:150 resembles Actor::GetCharController (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Resembles powerof3/CommonLibSSE@654e55f src/RE/A/Actor.cpp:380 (Actor::GetCharController); found by the origin check after drafting, not opened, nothing was adapted from it
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x67f7b0 Actor::EvaluatePackage
-// Adapted bodies: Actor::EvaluatePackage and Actor::GetProcessLevel from the first cited sibling file; Actor::Function68cb60 from unmapped/support/Obj68cb60.cpp
+// Adapted bodies: Actor::EvaluatePackage from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_f_f4.cpp:660 (CC0-1.0); Actor::Function68cb60 in the header from the merged unmapped/support/Obj68cb60.cpp
 #include "Actor_67f7b0.h"
 
 constexpr float kDoorSearchRadius = 5000.0f;
@@ -46,7 +43,7 @@ void Actor::EvaluatePackage(bool a_immediate, bool a_resetAI)
                 if (currentProcess->IsFollower()) {
                     const ObjectRefHandlePtr leader(currentProcess->GetTarget());
                     if (leader) {
-                        Actor* const leaderActor = leader->formType == FormType::ActorCharacter ? static_cast<Actor*>(leader.get()) : nullptr;
+                        Actor* const leaderActor = leader->AsActor();
                         if (leaderActor) {
                             leaderActor->extraList.RemoveFollower(GetHandle());
                         }
@@ -64,7 +61,7 @@ void Actor::EvaluatePackage(bool a_immediate, bool a_resetAI)
                 }
                 currentProcess->SetTargetActivated(false);
                 currentProcess->CheckforNewPackage(this, true);
-                AIProcess* const process = currentProcess;
+                ActorProcess* const process = currentProcess;
                 if (editorPackage && process->currentPackage.package != editorPackage) {
                     process->ChangePackage(this, editorPackage);
                     currentProcess->SetPackageDoneOnce(false);
@@ -87,7 +84,7 @@ void Actor::EvaluatePackage(bool a_immediate, bool a_resetAI)
                         if (controller) {
                             controller->flags &= ~static_cast<std::uint32_t>(CHARACTER_FLAGS::kChaseBip);
                         }
-                        const ObjectRefHandle furniture{ g_invalidHandle219e55c };
+                        const ObjectRefHandle furniture;
                         currentProcess->Function7246a0(this, SIT_SLEEP_STATE::kNormal, furniture, -1);
                         Function68cb60(-1, nullptr);
                         break;

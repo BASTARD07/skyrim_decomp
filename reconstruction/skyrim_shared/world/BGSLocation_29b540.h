@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; names from the 2013 linker map; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; symbol names from the 2013 linker map; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing before the cited sibling bodies were read; the table iteration and BSTTuple follow other bodies, listed below; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Partial views: only the members the compared function uses are declared.
@@ -150,6 +150,7 @@ public:
     void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize, std::uint32_t a_flags);  // callee at 0x639f00
 };
 
+// Partial view: the base classes TESForm, TESFullName and BGSKeywordForm are left out.
 class BGSLocation
 {
 public:

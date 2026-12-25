@@ -1,7 +1,8 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; nothing was taken from it
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_0_o2.cpp:360
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x41f760 ActorValueOwner::GetAttackStaminaCost
 // Adapted bodies: none; ActorValueOwner::GetAttackStaminaCost has the logic of CombatFormulas::CalcAttackActionPointsDrain in the cited sibling file (CC0-1.0)
 #include "ActorValueOwner_41f760.h"

@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; solved units; community declarations; CrashLogger PDB names).
-// Code origin: adapted from the cited Fallout 4 body; the New Vegas body, read after the match, has the same steps; names are labelled in the header.
+// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Code origin: adapted from the cited f4_decomp body; the cited fnv_decomp body, read after the match, has the same steps; offsets, sizes and slots come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0xf54030 NiControllerSequence::CopyMembers
-// Adapted bodies: NiControllerSequence::CopyMembers from the cited sibling (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c11dc0.cpp:276
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollersequence_noehsc_variant.cpp:1338
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0xf54030 NiControllerSequence::CopyMembers
+// Adapted bodies: NiControllerSequence::CopyMembers from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c11dc0.cpp:276 (CC0-1.0)
 #include "NiControllerSequence_f54030.h"
 
 // Copies this sequence into pkDest. Interpolators and controllers are cloned; a sequence that a manager owns shares

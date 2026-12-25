@@ -1,5 +1,5 @@
-// Source exposure: mixed (sibling sources, found by the origin check only; community headers; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
-// Code origin: original; the listing and the declarations labelled in the header only
+// Source exposure: mixed (community headers; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Code origin: original
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9457b0 InventoryMenu::Function9457b0

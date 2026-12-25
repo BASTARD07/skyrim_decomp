@@ -1,10 +1,10 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read; names from it are labelled.
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; the sources the included header names).
+// Code origin: drafted from the pinned image listing before the cited sibling body was read; names from it are labelled
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:153
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x4240b0 BSFaceGenAnimationData::CalculateRotationQuaternion
-// Adapted bodies: none written from it; BSFaceGenAnimationData::CalculateRotationQuaternion has the same logic as the cited sibling body (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0).
+// Adapted bodies: none written from it; BSFaceGenAnimationData::CalculateRotationQuaternion has the same logic as the cited sibling body (CC0-1.0)
 #include "BSFaceGenAnimationData_4240b0.h"
 
 #include <cfloat>

@@ -1,12 +1,11 @@
-// Source exposure: mixed (community headers; sibling sources; symbol files through the included headers; the pinned image listing).
-// Code origin: first drafted from the pinned image listing and the merged 0x4b61a0 (bscore/ScatterTable_4b61a0); KillTable and HashMapDeleter were then adapted from the cited sibling file; names from the siblings are labelled.
+// Source exposure: mixed (community headers; sibling sources; the pinned image listing; the sources the included headers name).
+// Code origin: drafted from the pinned image listing before the two cited sibling bodies of that name were read; it has the same steps and takes its name from them
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0x30edc0 TESWorldSpace::ClearCellMap
-// Adapted bodies: KillTable and HashMapDeleter::operator() from the third cited sibling line (CC0-1.0), KillTable also from Clear in the merged 0x4b61a0. ClearCellMap was drafted before the two sibling bodies of that name were read; it has the same steps and takes its name from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_4_f4.cpp:28
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1814
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140320000_9_o2.cpp:718
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x30edc0 TESWorldSpace::ClearCellMap
+// Adapted bodies: none in this file; the clearing of the table is in skyrim_shared/world/TESWorldSpace_2f3bf0.h
 #include "TESWorldSpace_30edc0.h"
 
 #include "bscore/AutoMemContext.h"

@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling sources; the executable's RTTI; the pinned image listing).
 // Code origin: adapted from the cited sibling bodies and corrected against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: BGSQueuedObjectUpgrade::Perform, EntryBase::IsLoaded, BGSTerrainNode::GetChild and BtoHandle, all from f4blk_1407c0000_8_o2.cpp, the first cited sibling file (CC0-1.0); BtoHandle::Release follows the handle destructor of the merged BGSQueuedObjectDowngrade_51b280.h.
+// Adapted bodies: BGSQueuedObjectUpgrade::Perform, EntryBase::IsLoaded, BGSTerrainNode::GetChild and BtoHandle, all from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_8_o2.cpp:926 (CC0-1.0); BtoHandle::Release follows the handle destructor of the merged BGSQueuedObjectDowngrade_51b280.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_8_o2.cpp:926
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_e_o2.cpp:105 (the release of an entry, read for comparison)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_5_o2.cpp:72 resembles EntryBase::IsLoaded (not opened while drafting; nothing was adapted from it; CC0-1.0)

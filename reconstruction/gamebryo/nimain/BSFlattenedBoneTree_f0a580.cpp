@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: adapted from the cited sibling bodies, checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_6_o2.cpp:581
@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf0a580 BSVisit::TraverseScenegraphAVObjects
 // CI hash: 0xf0a580 ??$TraverseScenegraphAVObjects@UFindBoneByTransformVisitor@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAUFindBoneByTransformVisitor@@@Z
-// Adapted bodies: BSVisit::TraverseScenegraphAVObjects follows the first two cited sibling bodies and FindBoneByTransformVisitor::operator() the third (CC0-1.0); this game's bone reference holds a plain pointer and there is no separate found flag
+// Adapted bodies: BSVisit::TraverseScenegraphAVObjects from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_6_o2.cpp:581 and src/f4staging/f4blk_141ba0000_2_o2.cpp:810 there (CC0-1.0)
 #include "BSFlattenedBoneTree_f0a580.h"
 
 // Shows an object and everything below it to the visitor, the object first, until the bone of the transform is found. The visitor skips the branch the search came from.

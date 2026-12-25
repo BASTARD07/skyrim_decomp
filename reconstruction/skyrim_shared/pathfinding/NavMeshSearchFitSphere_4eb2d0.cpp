@@ -1,11 +1,11 @@
-// Source exposure: mixed (sibling sources; sibling symbol map; community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; class shapes and names from the sibling searches and merged units as labelled in the header.
+// Source exposure: mixed (sibling sources; sibling symbol map; community declarations; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Code origin: drafted from the pinned image listing, except IsWater, which follows a merged unit; class shapes and names from the sibling searches and merged units as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_9_f4_mnipoint3ops.cpp:250
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_5_o2.cpp:386
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4eb2d0 NavMeshSearchFitSphere::IsGoalNode
-// Adapted bodies: none in this file; IsWater in the header follows a merged unit
+// Adapted bodies: none in this file
 #include "NavMeshSearchFitSphere_4eb2d0.h"
 
 // Whether the sphere fits at the node: no avoided place there, room for the radius around the point and, when asked for,
