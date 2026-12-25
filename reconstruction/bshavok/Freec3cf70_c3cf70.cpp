@@ -8,12 +8,24 @@
 // CI hash: 0xc3cf70 ?CheckPackfileHeader_c3cf70@Freec3cf70@@SAHPEBUPackfileHeader_c3cf70@@PEAPEBD@Z
 #include "Freec3cf70_c3cf70.h"
 
+// kText_1a120e0, kText_1a120f0, kText_1a12130, kText_1a12190, kText_1a121e0, kText_1a12240: GUESS(low)
+// kText_1a122a8, kText_1a122d8, kText_1a122f8: GUESS(low)
+extern const char kText_1a120e0[];
+extern const char kText_1a120f0[];
+extern const char kText_1a12130[];
+extern const char kText_1a12190[];
+extern const char kText_1a121e0[];
+extern const char kText_1a12240[];
+extern const char kText_1a122a8[];
+extern const char kText_1a122d8[];
+extern const char kText_1a122f8[];
+
 // Returns zero if the program can load a packfile with this header; otherwise returns one and gives the reason.
 int Freec3cf70::CheckPackfileHeader_c3cf70(const PackfileHeader_c3cf70* a_header, const char** a_error)
 {
     if (!a_header) {
         if (a_error) {
-            *a_error = "Pointer is null";
+            *a_error = kText_1a120e0;
         }
         return 1;
     }
@@ -21,50 +33,50 @@ int Freec3cf70::CheckPackfileHeader_c3cf70(const PackfileHeader_c3cf70* a_header
     const PackfileHeader_c3cf70 expected;
     if (a_header->magic0 != expected.magic0 || a_header->magic1 != expected.magic1) {
         if (a_error) {
-            *a_error = "Missing packfile magic header. Is this from a binary file?";
+            *a_error = kText_1a120f0;
         }
         return 1;
     }
     if (a_header->layoutRules.pointerSize != g_hostLayoutRules20c2888.pointerSize) {
         if (a_error) {
-            *a_error = "Trying to process a binary file with a different pointer size than this platform.";
+            *a_error = kText_1a12130;
         }
         return 1;
     }
     if (a_header->layoutRules.littleEndian != g_hostLayoutRules20c2888.littleEndian) {
         if (a_error) {
-            *a_error = "Trying to process a binary file with a different endian than this platform.";
+            *a_error = kText_1a12190;
         }
         return 1;
     }
     if (a_header->layoutRules.reusePadding != g_hostLayoutRules20c2888.reusePadding) {
         if (a_error) {
-            *a_error = "Trying to process a binary file with a different padding optimization than this platform.";
+            *a_error = kText_1a121e0;
         }
         return 1;
     }
     if (a_header->layoutRules.emptyBaseClass != g_hostLayoutRules20c2888.emptyBaseClass) {
         if (a_error) {
             *a_error =
-                "Trying to process a binary file with a different empty base class optimization than this platform.";
+                kText_1a12240;
         }
         return 1;
     }
     if ((reinterpret_cast<std::uintptr_t>(a_header) & 3) != 0) {
         if (a_error) {
-            *a_error = "Packfile data source needs to be 4 byte aligned";
+            *a_error = kText_1a122a8;
         }
         return 1;
     }
     if (a_header->contentsVersion[0] == -1) {
         if (a_error) {
-            *a_error = "Packfile file format is too old";
+            *a_error = kText_1a122d8;
         }
         return 1;
     }
     if (hkString::strCmp(a_header->contentsVersion, GetContentsVersion_b34220()) != 0) {
         if (a_error) {
-            *a_error = "Packfile contents are not up to date";
+            *a_error = kText_1a122f8;
         }
         return 1;
     }
