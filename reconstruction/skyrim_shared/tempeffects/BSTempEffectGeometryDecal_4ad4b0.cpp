@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140730de0.cpp:373 (BSTempEffectGeometryDecal::DecalProjection, the same size and place of the coordinates)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tempeffects/bstempeffectgeometrydecal.cpp:1914 (the same loop inside BSTempEffectGeometryDecal::BuildDecalGeometry)
 // 0x4ad4b0 BSTempEffectGeometryDecal::Function4ad4b0
-// Adapted bodies: none
+// Adapted bodies: none in this file; GetAttributeOffset is named in the header.
 #include "BSTempEffectGeometryDecal_4ad4b0.h"
 
 #include <cstring>
