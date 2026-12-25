@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; merged units of this project; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; merged units of this project; the pinned image listing; the executable's run-time type information).
 // Code origin: adapted from the cited sibling body, which is the horse's, and corrected to the pinned image listing; declarations follow the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -20,6 +20,7 @@
 // g_frameSeconds327560c: GUESS(low); the name of the merged unit skyrim/camera/TweenMenuCameraState_8ff8c0.h
 // g_playerControls31a5698, g_dragonLookSpeed20ba588, g_dragonMaxPitch20b3ed0, g_dragonPitchZoom20ba690, unk*: GUESS(low)
 // TESForm, BSHandleRefObject, BSIntrusiveRefCounted, NiPointer: from the included headers, labelled there
+// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 #pragma once
 
 #include <cstddef>
@@ -37,11 +38,29 @@ class BSTSmartPointer;
 
 using RefHandle = std::uint32_t;
 
-// Partial view: the bases that a counted pointer to an actor needs.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+struct BSAnimationGraphEvent;
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// A placed reference. Partial view: only its bases.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 };
 
+// An actor. Partial view: the bases after the reference and the members are left out.
 class Actor : public TESObjectREFR
 {
 };

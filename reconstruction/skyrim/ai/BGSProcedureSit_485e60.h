@@ -1,10 +1,10 @@
-// Source exposure: mixed (pinned-image listing, community headers, sibling sources).
+// Source exposure: mixed (pinned-image listing, community headers, sibling sources, the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_f_f4.cpp:227
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:158
 // BGSProcedureSit, IProcedureTreeExecState, IPackageData, IAITarget, IAIWorldLocationHandle, IPackageDataAIWorldLocationHandle, BGSVisitProceduresInitActorLocation, IVisitProcedures: EXE_RTTI; the bases as in the run-time type information of the image
-// InitActorLocation, arContext, arVisitor, BGSProcessContext, pActor, AITargetContext, GetTargetHandle, IsAtTarget, apRef, BGSProcedureSit::Parameters: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// InitActorLocation, arContext, arVisitor, BGSProcessContext, pActor, AITargetContext, GetTargetHandle, IsAtTarget, apRef, BGSProcedureBase::Parameters: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcessParams, GetDataList, rParams, rExecState, pQuest, pDataList, ParameterArray, GetParam: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit BGSProcedureFollow_46ee20 has them
 // Actor::SetFlyState, newState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the unit skyrim_shared/actors/Actor_6a4530 has them
 // BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
@@ -19,6 +19,9 @@
 // rUser, bStop, bResult: GUESS(low); as the units BGSPackageDataRef_4539e0 and BGSProcedureFlightGrab_46d520 name them
 // a_index, a_list, a_user, a_quest, unk08, unk18, unk070, unk090, unk09C, unk0F4, Unk01 to Unk09, Slot3B to Slot8C: GUESS(low)
 // ParameterArray::parameters, ParameterArray::unk08, ParameterArray::resolved: GUESS(low); the layout of the same array in the merged unit unmapped/support/FreeFunction_45c350.h
+// IMovementState, IMovementInterface: EXE_RTTI; partial views, the bases of ActorState
+// IProcedure, BGSProcedureBase: EXE_RTTI STANDIN; as in the merged skyrim/ai/BGSProcedureBase.h, which has other names for the slots
+// unk28, unk30: GUESS(low); the names of that header
 #pragma once
 
 #include <cstddef>
@@ -202,12 +205,20 @@ public:
     virtual ~ActorValueOwner();  // 00
 };
 
-// The base that keeps what an actor is doing; only its destructor is declared.
-class ActorState
+class IMovementInterface
 {
 public:
-    virtual ~ActorState();  // 00
+    virtual ~IMovementInterface();  // 00
+};
 
+class IMovementState : public IMovementInterface
+{
+};
+
+// The base that keeps what an actor is doing. Partial view: the slots after the destructor are left out.
+class ActorState : public IMovementState
+{
+public:
     std::uint32_t actorState1;  // 08
     std::uint32_t actorState2;  // 0C
 };
@@ -344,21 +355,37 @@ public:
 };
 static_assert(offsetof(BGSVisitProceduresInitActorLocation, bStop) == 0x1E, "BGSVisitProceduresInitActorLocation::bStop offset");
 
-// The package procedure that seats an actor.
-class BGSProcedureSit
+// Partial view: the slots after the last one named here are left out.
+class IProcedure
 {
 public:
-    virtual ~BGSProcedureSit();  // 00
-    virtual void Unk01();  // 01
-    virtual void Unk02();  // 02
-    virtual void Unk03();  // 03
-    virtual void Unk04();  // 04
-    virtual void Unk05();  // 05
-    virtual void Unk06();  // 06
-    virtual void Unk07();  // 07
-    virtual void Unk08();  // 08
-    virtual void Unk09();  // 09
-    virtual void InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const;  // 0A, compared: 0x485e60
+    virtual ~IProcedure();   // 00
+    virtual void Unk01();    // 01
+    virtual void Unk02();    // 02
+    virtual void Unk03();    // 03
+    virtual void Unk04();    // 04
+    virtual void Unk05();    // 05
+    virtual void Unk06();    // 06
+    virtual void Unk07();    // 07
+    virtual void Unk08();    // 08
+    virtual void Unk09();    // 09
+    virtual void InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const = 0;  // 0A
+};
 
+// The base of the package procedures.
+class BGSProcedureBase : public IProcedure
+{
+public:
     ParameterArray Parameters;  // 08
+    std::uint32_t  unk28;       // 28
+    void*          unk30;       // 30
+};
+static_assert(sizeof(BGSProcedureBase) == 0x38, "BGSProcedureBase size");
+
+// The package procedure that seats an actor.
+class BGSProcedureSit : public BGSProcedureBase
+{
+public:
+    ~BGSProcedureSit() override;  // 00
+    void InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const override;  // 0A, compared: 0x485e60
 };

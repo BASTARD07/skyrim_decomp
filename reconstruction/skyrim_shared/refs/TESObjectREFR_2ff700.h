@@ -4,13 +4,15 @@
 // Adapted bodies: ExtraDataList::GetByType with the lock, from the cited sibling file (CC0-1.0); as in the merged unit skyrim_shared/refs/TESObjectREFR_2f3af0.h, here with the record's class as a template argument.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14047c410.cpp:40
 // TESObjectREFR, TESForm, TESBoundObject, TESFurniture, Actor, BSTArray, ExtraDataType, kUsedMarkers, kReservedMarkers, FormType, Furniture, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// ExtraUsedMarkers, ExtraReservedMarkers, BSExtraData, next, BaseExtraList, BaseExtraList::data, presence, ExtraDataList, _lock, GetByType, a_type, formFlags, formID, inGameFormFlags, formType, GetType, BSTArray::data, capacity, size, usedMarkers, reservedMarkerArray, unk28, MarkerUsedData, markerID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraUsedMarkers, ExtraReservedMarkers, BSExtraData, next, BaseExtraList, ExtraDataList::_extraData, BaseExtraList::data, presence, ExtraDataList, _lock, GetByType, a_type, formFlags, formID, inGameFormFlags, formType, GetType, BSTArray::data, capacity, size, usedMarkers, reservedMarkerArray, unk28, MarkerUsedData, markerID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetExtraDataUnsafe, actorinMarker, expiration: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetMarkerUser, GetMarkerReserver, auiIndex, CalculateFirstFreeMarkerFunctor, pActorC, rFurRef, uiMarkerid, pReservedMarkerExtraData, ForEachEnabledMarkerIndex, arFunctor, apActorC, abIgnoreReservations, locker: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
 // Function2ff700, unk*: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, BSPointerHandle, BSPointerHandleManagerInterface, NiPointer, BSHandleRefObject: declared and labelled in the included headers
+// BaseExtraList::~BaseExtraList: EXE_RTTI; the class table of the image has this one function
+// BaseFormComponent: EXE_RTTI; partial view, the base of a form
 #pragma once
 
 #include <cstddef>
@@ -98,7 +100,7 @@ public:
     std::uint8_t* presence;  // 10
 };
 
-class ExtraDataList : public BaseExtraList
+class ExtraDataList
 {
 public:
     BSExtraData* GetByType(ExtraDataType a_type) const;           // callee at 0x17e840
@@ -112,15 +114,23 @@ public:
         return static_cast<T*>(GetExtraDataUnsafe(a_type));
     }
 
-    mutable BSReadWriteLock _lock;  // 18
+    BaseExtraList           _extraData;  // 00
+    mutable BSReadWriteLock _lock;       // 18
 };
 static_assert(offsetof(ExtraDataList, _lock) == 0x18, "ExtraDataList::_lock offset");
 
-// Partial view: the slots after the destructor are left out.
-class TESForm
+// The base of the forms and of their parts. Partial view: the slots after the destructor are left out.
+class BaseFormComponent
 {
 public:
-    virtual ~TESForm();  // 00
+    virtual ~BaseFormComponent();  // 00
+};
+
+// Partial view: the slots after the destructor are left out.
+class TESForm : public BaseFormComponent
+{
+public:
+    ~TESForm() override;  // 00
 
     std::uint64_t unk08;            // 08
     std::uint32_t formFlags;        // 10
@@ -174,6 +184,7 @@ static_assert(offsetof(TESObjectREFR, objectReference) == 0x40, "TESObjectREFR::
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 
+// An actor. Partial view: the bases after the reference and the members are left out.
 class Actor : public TESObjectREFR
 {
 };

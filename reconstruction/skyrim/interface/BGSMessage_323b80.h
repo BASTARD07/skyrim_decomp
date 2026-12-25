@@ -12,6 +12,7 @@
 // GetFormFile, AddFormCompileIndex, LookupFormByID, a_form, a_idx, a_id, a_file, a_formID: GUESS(low); the names of the merged unit skyrim/interface/BGSMenuDisplayObject_1d8ff0.h
 // SetFormInitialized, a_set, iconFormID, ownerQuestFormID, g_errorCount_tls_0x774, g_errorsOff332dedc, SetErrorsOff, a_off, SkipErrorReport, errorCount, kInitializedBit: GUESS(low)
 // TESForm, BaseFormComponent, TESFile: from the included header, labelled there
+// BGSStoryManagerTreeForm, BGSStoryManagerTreeForm::lastVisitorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the first base of a quest
 #pragma once
 
 #include <cstddef>
@@ -32,12 +33,8 @@ public:
     const char* data;  // 00
 };
 
-// Partial views of two kinds of form: only what the checked casts name.
+// Partial view for a checked cast: its second base, the icon, is left out.
 class BGSMenuIcon : public TESForm
-{
-};
-
-class TESQuest : public TESForm
 {
 };
 
@@ -61,6 +58,18 @@ public:
     virtual const char*   GetFullName() const;        // 05
 
     BSFixedString fullName;  // 08
+};
+
+// Partial view: the slots the class adds are left out.
+class BGSStoryManagerTreeForm : public TESForm
+{
+public:
+    std::uint32_t lastVisitorID;  // 20
+};
+
+// Partial view for a checked cast: only the bases.
+class TESQuest : public BGSStoryManagerTreeForm, public TESFullName
+{
 };
 
 class BGSLocalizedStringDL
@@ -145,8 +154,9 @@ inline void SetErrorsOff(bool a_off)
     }
 }
 
-// guess: what is left of a step that reported errors. The thread's count is cleared while reports are off and put back,
-// so it is the same afterwards.
+// guess: what is left of a step that reported errors. Reports are switched off for all threads, the count of this thread is
+// cleared, reports are switched on again and the count is put back. Another thread can see the switch in between; the
+// count of this thread is the same afterwards.
 inline void SkipErrorReport()
 {
     const std::int32_t errorCount = g_errorCount_tls_0x774;

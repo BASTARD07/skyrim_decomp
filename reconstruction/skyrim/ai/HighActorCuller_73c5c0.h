@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned-image listing, community headers, CrashLogger PDB names, sibling sources).
+// Source exposure: mixed (pinned-image listing, community headers, CrashLogger PDB names, sibling sources, the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -15,7 +15,7 @@
 // NiAVObject::HasFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiAVObject::Flag, kNotVisible: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSFadeNode, unk128, unk12C, currentFade: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// NiTObjectArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize, NiNode::children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTObjectArray, NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize, NiNode::children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiCullingProcess, GetRTTI, GetAsNiNode, GetAsNiSwitchNode, GetAsBSFadeNode, GetAsBSMultiBoundNode, GetAsBSGeometry, GetAsNiTriStrips, GetAsBSTriShape, GetAsBSSegmentedTriShape, GetAsBSSubIndexTriShape, GetAsBSDynamicTriShape, GetAsNiGeometry, GetAsNiTriBasedGeom, GetAsNiTriShape, GetAsNiParticles, GetAsBSLines, GetAsBhkNiCollisionObject, GetAsBhkBlendCollisionObject, GetAsBhkAttachmentCollisionObject, GetAsBhkRigidBody, GetAsBhkLimitedHingeConstraint, Process1, a_object, a_arg2, useVirtualAppend, visibleSet, camera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the slots 00 to 16 agree with the image's own table of the class and with the merged gamebryo/nimain/BSFadeNodeCuller.h
 // BSMultiBoundSphere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); center and radius named after the merged unit HighActorCuller_73c350
 // TESForm, BSHandleRefObject, NiPointer: declared in the included headers
@@ -27,6 +27,7 @@
 // nVisFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function1514ce0: GUESS(low); at 0x1514ce0, guess: tells whether the bound can be seen from the point
 // NiCullingProcess::unk020, Slot3B to Slot6F, unk070, unk090, unk09C, unk0E8, unk10C, a_other, a_flag, a_point, a_process, a_bound: GUESS(low)
+// IMovementState, IMovementInterface: EXE_RTTI; partial views, the bases of ActorState
 #pragma once
 
 #include <cstddef>
@@ -84,7 +85,7 @@ public:
     union
     {
         float        radius;   // 0C
-        std::int32_t radiusBits;  // 0C, the integer view other code tests against zero
+        std::int32_t radiusBits;  // 0C, the integer view; not used here, other units test it against zero
     };
 };
 static_assert(sizeof(NiBound) == 0x10, "NiBound size");
@@ -132,16 +133,22 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
 // An array of objects.
 template <class T>
-class NiTObjectArray
+class NiTArray
 {
 public:
-    virtual ~NiTObjectArray();  // 00
+    virtual ~NiTArray();  // 00
 
     T*            _data;        // 08
     std::uint16_t _capacity;    // 10
     std::uint16_t _freeIdx;     // 12
     std::uint16_t _size;        // 14
     std::uint16_t _growthSize;  // 16
+};
+
+// An array that holds counted objects.
+template <class T>
+class NiTObjectArray : public NiTArray<T>
+{
 };
 static_assert(sizeof(NiTObjectArray<void*>) == 0x18, "NiTObjectArray size");
 
@@ -324,12 +331,20 @@ public:
     virtual ~ActorValueOwner();  // 00
 };
 
-// The base that keeps what an actor is doing; only its destructor is declared.
-class ActorState
+class IMovementInterface
 {
 public:
-    virtual ~ActorState();  // 00
+    virtual ~IMovementInterface();  // 00
+};
 
+class IMovementState : public IMovementInterface
+{
+};
+
+// The base that keeps what an actor is doing. Partial view: the slots after the destructor are left out.
+class ActorState : public IMovementState
+{
+public:
     std::uint32_t actorState1;  // 08
     std::uint32_t actorState2;  // 0C
 };

@@ -33,7 +33,7 @@ inline void ImpactData::FinishLoadGame()
             if (sTargetWorldObjectCount != count) {
                 LogLoadGameError(g_worldObjectCountChanged1943120, reference->GetFormEditorID(), reference->GetFormID(), sTargetWorldObjectCount, count);
             } else {
-                // NOTE: original: the index that was tested above is tested once more in here.
+                // NOTE: original: the index is tested once more in here, after calls that could have changed it.
                 RestoreWorldObject(*reference.get());
             }
         }

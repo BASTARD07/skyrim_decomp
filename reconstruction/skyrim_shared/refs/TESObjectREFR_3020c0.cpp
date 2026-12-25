@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c26e0.cpp:139
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3020c0 TESObjectREFR::Function3020c0
-// Adapted bodies: NiTObjectArray::UpdateSize, and its use after Compact, from the cited sibling bodies (CC0-1.0)
+// Adapted bodies: NiTArray::UpdateSize, and its use after Compact, from the cited sibling bodies (CC0-1.0)
 #include "TESObjectREFR_3020c0.h"
 
 // Takes every child with one fixed name off the root node of the 3D, then closes the gaps in the child list and numbers the children anew.

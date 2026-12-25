@@ -9,11 +9,13 @@
 // GArray, GArrayDataBase::data, GArrayDataBase::size, GArrayDataBase::policy: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one class here, several layers there
 // RaceSexMenu::Function96af50, GArray::Function905790, DestroyItems_905220, FxResponseArgsList::values, FxResponseArgsList::Add, GFxValue::IsManaged, a_object, a_data, a_count, kManagedShift, g_methodName197f0d0, g_methodName197f0e0: GUESS(low)
 // unk08, unk0C, unk18, unk24: GUESS(low)
+// BSIntrusiveRefCounted: from bscore/BSIntrusiveRefCounted.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSIntrusiveRefCounted.h"
 #include "bsinput/BSWin32SystemUtility_1598ef0.h"
 #include "bsscaleform/GMemoryHeap.h"
 
@@ -156,12 +158,13 @@ public:
 static_assert(offsetof(IMenu, uiMovie) == 0x10, "IMenu::uiMovie offset");
 static_assert(sizeof(IMenu) == 0x30, "IMenu size");
 
-class MenuEventHandler
+// Handles one kind of input. Partial view: the slots after the destructor are left out. The count of the base is at 08.
+class MenuEventHandler : public BSIntrusiveRefCounted
 {
 public:
     virtual ~MenuEventHandler();  // 00
 
-    std::uint64_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
 };
 static_assert(sizeof(MenuEventHandler) == 0x10, "MenuEventHandler size");
 

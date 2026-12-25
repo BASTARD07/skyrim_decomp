@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations and CrashLogger PDB names through merged units; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations and CrashLogger PDB names through merged units; the pinned image listing; the executable's run-time type information).
 // Code origin: adapted from the cited sibling bodies, which do the same steps in two other members, and corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: IsUsingDetailedPath from GetDistanceToParameterImpl, f4_decomp src/f4staging/f4blk_142500000_a_o2.cpp:921; GetNumNodes and GetLastNode from f4_decomp src/f4staging/f4blk_142500000_a_f2.cpp:101
@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // MovementAgentPathFollowerStandard, MovementAgent, IMovementPlannerAgent, IPipelineStageInterface, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementInterface, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent, IMovementControllerRegisterInterface: EXE_RTTI; the bases lie at the offsets of the run-time type information, which also has the compared function in slot 06 of the query interface
-// MovementAgent::refCount, movementState, IMovementState: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged IMovementQueryPathFollowing.h
+// MovementAgent::movementState, IMovementState: CRASHLOGGER_PDB(59818@2026.10.24); the counted base from there too
 // pRegisterInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the unit MovementAgentPathFollowerStandard_11d0d60 has it
 // BSPathingSolution, BSPathingRequest, BSPathingNode, VirtualPathingNodes, iFirstLoadedVirtualNodeIndex, iLastLoadedVirtualNodeIndex, CurrentPathingNodes, bIncompletePath, bRequestGoalUnused: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views
 // ComputeDistanceBetweenParameters, afStartParameter, afGoalParameter, GetNumNodes, GetLastNode, StartLocation, fGoalHalfHeight, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -118,12 +118,12 @@ public:
     T* _ptr;  // 00
 };
 
-class MovementAgent
+// Partial view: the slots after the destructor are left out. The count of the base is at 08.
+class MovementAgent : public BSIntrusiveRefCounted
 {
 public:
     virtual ~MovementAgent();  // 00
 
-    std::uint32_t   refCount;       // 08
     IMovementState* movementState;  // 10
 };
 

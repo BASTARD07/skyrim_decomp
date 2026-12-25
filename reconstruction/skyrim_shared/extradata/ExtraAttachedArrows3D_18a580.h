@@ -27,10 +27,12 @@
 
 class BGSProjectile;
 
+// A scene object; the classes between it and the counted base are left out.
 class NiAVObject : public NiRefObject
 {
 };
 
+// The part of a save that belongs to one form. Partial view: its second base, the form data, is left out.
 class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 public:

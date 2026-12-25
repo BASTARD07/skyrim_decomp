@@ -104,7 +104,8 @@ public:
 };
 static_assert(sizeof(BSScrapArray<void*>) == 0x20, "BSScrapArray size");
 
-// A chained hash table from names to numbers.
+// A chained hash table from names to numbers, in the community layout: that one counts the 8 bytes in front of the
+// table proper, which other units leave to the map around it.
 template <class Key, class Value>
 class BSTScatterTable
 {

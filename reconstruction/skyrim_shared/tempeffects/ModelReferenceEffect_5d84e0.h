@@ -15,7 +15,8 @@
 // NiObject: from the included header, labelled there
 // ModelReferenceEffect::FinishArtReady, ModelReferenceEffect::AttachHitEffectArt, BGSLoadGameSubBuffer::CreateLoadFormData, arBuffer, apForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ModelReferenceEffect::kArtReady: GUESS(low); after a local variable of the cited CheckArtReady
-// BSFree, BGSSaveLoadBuffer::Free, apMemory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a guess: that BSFree is the boundary which the exception data shows
+// BSFree: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the exception data shows a boundary there, that it is this function is a guess
+// BGSSaveLoadBuffer::Free, apMemory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LoadControllerManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); TESObjectREFR_LoadControllerManager there
 // SimpleAnimationGraphManagerHolder::Function556500: GUESS(low); named as in the merged unit SimpleAnimationGraphManagerHolder_556500.h
 // IAnimationGraphManagerHolder::Function553160, AnimationStreamLoadGame::AnimationStreamLoadGame, AnimationStreamLoadGame::loadBuffer, a_loadBuffer, a_stream, a_manager, a_time, unkFlags, unk*, BSTempEffect::Slot25 to BSTempEffect::Slot35, ReferenceEffect::Slot36 to ReferenceEffect::Slot3E: GUESS(low); the Slot names are virtual slots that are not used here

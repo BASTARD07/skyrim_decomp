@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_8_o2.cpp:696
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c26e0.cpp:139
-// TESObjectREFR, NiObject, NiObjectNET, NiAVObject, NiNode, NiTObjectArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR, NiObject, NiObjectNET, NiAVObject, NiNode, NiTObjectArray, NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESObjectREFR::Get3D2, NiObject::AsNode, NiObjectNET::name, NiAVObject::parentIndex, NiNode::children, NiNode::DetachChild2, a_child: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTObjectArray::_data, NiTObjectArray::_capacity, NiTObjectArray::_freeIdx, NiTObjectArray::_size, NiTObjectArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, a_string, value, NiRefObject, NiPointer: from the included headers, labelled there
-// NiTArray::Compact, NiTArray::UpdateSize, NiNode::CompactChildArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the first two belong to the base class NiTArray there
+// NiTArray::Compact, NiTArray::UpdateSize, NiNode::CompactChildArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::Function3020c0, g_nodeName182a490, NiObject::Slot02, NiObject::Slot04 to NiObject::Slot24, NiAVObject::Slot25 to NiAVObject::Slot34, NiNode::Slot35 to NiNode::Slot37, TESObjectREFR::Slot3B to TESObjectREFR::Slot6F, unk18, unk3C: GUESS(low); the Slot names are virtual slots that are not used here
 // BSHandleRefObject: EXE_RTTI; the base of a reference at 0x20
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
@@ -111,10 +111,10 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
 // An array with free places in it.
 template <class T>
-class NiTObjectArray
+class NiTArray
 {
 public:
-    virtual ~NiTObjectArray();  // 00
+    virtual ~NiTArray();  // 00
 
     void Compact();  // callee at 0x21fa20
 
@@ -134,6 +134,12 @@ public:
     std::uint16_t _freeIdx;     // 12
     std::uint16_t _size;        // 14
     std::uint16_t _growthSize;  // 16
+};
+
+// An array that holds counted objects.
+template <class T>
+class NiTObjectArray : public NiTArray<T>
+{
 };
 static_assert(sizeof(NiTObjectArray<NiPointer<NiAVObject>>) == 0x18, "NiTObjectArray size");
 

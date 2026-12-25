@@ -15,7 +15,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles BSPointerHandleManagerInterface::GetSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectREFR, TESForm, ScriptEventSourceHolder, BSTEventSource, ObjectRefHandle, BSHandleRefObject, DeleteThis, IncRefCount, DecRefCount, kRefCountMask, NiPointer, reset, get, a_rhs, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// DoorTeleportData, linkedDoor, position, rotation, DoorTeleportData::flags, ExtraDataList, BaseExtraList::data, BaseExtraList::presence, _lock, AddChange, a_changeFlags, kLockExtra, formFlags, formID, inGameFormFlags, formType, TESLockChangedEvent, lockedObject, SendEvent, a_event, REFR_LOCK, BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DoorTeleportData, linkedDoor, position, rotation, DoorTeleportData::flags, ExtraDataList, ExtraDataList::_extraData, BaseExtraList::data, BaseExtraList::presence, _lock, AddChange, a_changeFlags, kLockExtra, formFlags, formID, inGameFormFlags, formType, TESLockChangedEvent, lockedObject, SendEvent, a_event, REFR_LOCK, BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetLockData, GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/extradata/ExtraDataList_163940.h
 // RemoveLock: GUESS(low); the name of the merged unit skyrim_shared/extradata/BSExtraDataList.h
 // GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -26,6 +26,8 @@
 // Function3011f0, a_object, lockChangedEvent, old, entry, index, age, Unk01..Unk09, unk*: GUESS(low)
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
+// BaseExtraList::~BaseExtraList: EXE_RTTI; the class table of the image has this one function
+// BaseFormComponent: EXE_RTTI; partial view, the base of a form
 #pragma once
 
 #include <cstddef>
@@ -33,6 +35,8 @@
 
 #include <intrin.h>
 
+// The count of a reference. Its base NiRefObject is written out here, as in the merged
+// skyrim_shared/refs/BSPointerHandleLookup.h.
 class BSHandleRefObject
 {
 public:
@@ -218,23 +222,31 @@ public:
     std::uint8_t* presence;  // 10
 };
 
-class ExtraDataList : public BaseExtraList
+class ExtraDataList
 {
 public:
     REFR_LOCK*        GetLockData();      // callee at 0x164480
     DoorTeleportData* GetTeleportData();  // callee at 0x1644b0
     void              RemoveLock();       // callee at 0x16e7d0
 
-    std::uint64_t _lock;  // 18
+    BaseExtraList _extraData;  // 00
+    std::uint64_t _lock;       // 18
 };
 
-class TESForm
+// The base of the forms and of their parts.
+class BaseFormComponent
 {
 public:
-    virtual ~TESForm();                                  // 00
-    virtual void Unk01();                                // 01
-    virtual void Unk02();                                // 02
-    virtual void Unk03();                                // 03
+    virtual ~BaseFormComponent();  // 00
+    virtual void Unk01();          // 01
+    virtual void Unk02();          // 02
+    virtual void Unk03();          // 03
+};
+
+class TESForm : public BaseFormComponent
+{
+public:
+    ~TESForm() override;  // 00
     virtual void Unk04();                                // 04
     virtual void Unk05();                                // 05
     virtual void Unk06();                                // 06

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community headers; CrashLogger names).
+// Source exposure: mixed (the pinned image listing; sibling sources; community headers; CrashLogger names; the executable's run-time type information).
 // Code origin: adapted from the cited sibling bodies; layouts, the lock and the calls come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: InventoryEntryData::CountAndPruneEntries and the BSSimpleList members; the list destructor and RemoveAll as in the merged leaves/SimpleListDeletingDtor.h.

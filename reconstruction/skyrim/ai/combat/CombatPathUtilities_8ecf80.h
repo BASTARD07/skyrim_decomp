@@ -18,6 +18,7 @@
 // CombatPath::Function8da190, CombatPathRequest::pathingRequest, T, RefrPointer, ElementAt, a_array, a_index, a_actor, a_arg, a_size, a_other, apRef, afRadius, held, pointer, unk04: GUESS(low)
 // AITimer, aiTimer: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, NiRefObject, BSIntrusiveRefCounted: from the included headers, labelled there
+// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 #pragma once
 
 #include <cstddef>
@@ -33,8 +34,25 @@
 
 class Actor;
 
-// Partial view: the bases that a counted pointer to a reference needs.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+struct BSAnimationGraphEvent;
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// A placed reference. Partial view: only its bases.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 };
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; sibling symbol map; community declarations; the pinned image listing).
+// Source exposure: mixed (sibling sources; sibling symbol map; community declarations; the pinned image listing; the executable's run-time type information).
 // Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing, except SwapItems and Swap, which follow reconstruction/bsscript/SkyrimVM_9d7450.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d30000_a_f5.cpp:371

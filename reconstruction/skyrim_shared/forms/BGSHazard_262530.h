@@ -218,10 +218,11 @@ struct BGSHazardData
 };
 static_assert(sizeof(BGSHazardData) == 0x38, "BGSHazardData size");
 
-// The kind of level-of-detail fade the object's model takes.
+// Partial view: only the callee; the bases and the members are left out.
 class TES
 {
 public:
+    // The kind of level-of-detail fade the object's model takes.
     static std::uint32_t GetLODMult(TESForm* apObj);  // callee at 0x1aa120
 };
 

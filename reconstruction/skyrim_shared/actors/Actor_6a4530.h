@@ -265,6 +265,7 @@ enum class FLY_STATE : std::uint32_t
     kTakeOff = 1
 };
 
+// An actor. Partial view: the bases after the reference and the members are left out.
 class Actor : public TESObjectREFR
 {
 public:

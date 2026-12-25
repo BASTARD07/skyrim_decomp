@@ -12,13 +12,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e2a30.cpp:128 resembles QueuedHandles::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409ce020.cpp:52 resembles BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgstextureset.cpp:96
-// BGSTextureSet, BSTextureSet, TESTexture, BSTextureDB::QueuedHandles, BSAutoQueuedResourceCollection, QueuedFile: EXE_RTTI
+// BGSTextureSet, BSTextureSet, TESTexture, BSTextureDB::QueuedHandles, BSAutoQueuedResourceCollection, QueuedFile, IOTask, BSTask, BSQueuedResourceCollectionBase: EXE_RTTI
 // BGSTextureSet::QueueTextureSet, aePriority, apParent, abNoSpecular, spCollection, pParent, ePriority: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// QueuedFile::IncRefCount, QueuedFile::DecRefCount, QueuedFile::refCount, BSTSmartPointer, BSTSmartPointer::ptr, BSTSmartPointer::Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// QueuedFile::IncRefCount, QueuedFile::DecRefCount, BSTSmartPointer, BSTSmartPointer::ptr, BSTSmartPointer::Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QueuedFile::BeginProcessing: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESBoundObject, TESBoundObject::boundData, textures, textureName, decalData, BGSTextureSet::flags, textureFileIDs, DecalData, BSFixedString, BSFixedString::_data, kDiffuse, kEnvironment, kUsedTotal, BSResource, BSResource::ID, file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueuedHandles::AddRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the callee at 0xfd6850, which queues one texture by its ID
-// QueuedFile::unk0C, QueuedFile::unk10, QueuedFile::unk13, priority, threadDepthMarker, dependency, children, QueuedFile::state, PostFlushNotify, PostFlushNotify::state, PostFlushNotify::next, pendingCount, needNotifyFlag, unk55, queue, _capacity, _local, _size: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTask::refCount, BSTask::unk0C, BSTask::unk10, BSTask::unk13, priority, threadDepthMarker, dependency, children, QueuedFile::state, PostFlushNotify, PostFlushNotify::state, PostFlushNotify::next, pendingCount, needNotifyFlag, unk55, queue, _capacity, _local, _size: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_tls_0x5d4: GUESS(low); as in the merged bssystem/QueuedAnimationObject_194a20.h
 // QueuedEntryArray32dad0, heap, inside, BSTextureSet::unk08, unk2C, a_id, a_arg2, a_environment, a_level, a_arg5, a_size, a_value, remaining, old: GUESS(low)
 #pragma once
@@ -35,11 +35,30 @@ struct DecalData;
 // The level of detail the thread loads textures with.
 extern __declspec(thread) std::uint32_t g_tls_0x5d4;
 
-// A task that loads files. It is counted.
-class QueuedFile
+// A task for the task threads. It is counted. Partial view: the slots after the destructor are left out.
+class BSTask
 {
 public:
-    virtual ~QueuedFile();  // 00
+    virtual ~BSTask();  // 00
+
+    long          refCount;   // 08
+    std::uint32_t unk0C;      // 0C
+    std::uint8_t  unk10[2];   // 10
+    std::uint8_t  priority;   // 12
+    std::uint8_t  unk13[5];   // 13
+};
+static_assert(sizeof(BSTask) == 0x18, "BSTask size");
+
+// A task for the loader threads.
+class IOTask : public BSTask
+{
+};
+
+// A task that loads files.
+class QueuedFile : public IOTask
+{
+public:
+    ~QueuedFile() override;  // 00
 
     // Adds one user.
     void IncRefCount()
@@ -60,15 +79,10 @@ public:
 
     void BeginProcessing();  // callee at 0xfc7a60
 
-    long          refCount;           // 08
-    std::uint32_t unk0C;              // 0C
-    std::uint8_t  unk10[2];           // 10
-    std::uint8_t  priority;           // 12
-    std::uint8_t  unk13[5];           // 13
-    std::int32_t  threadDepthMarker;  // 18
-    QueuedFile*   dependency;         // 20
-    void*         children;           // 28
-    std::int32_t  state;              // 30
+    std::int32_t threadDepthMarker;  // 18
+    QueuedFile*  dependency;         // 20
+    void*        children;           // 28
+    std::int32_t state;              // 30
 };
 static_assert(sizeof(QueuedFile) == 0x38, "QueuedFile size");
 
@@ -142,10 +156,22 @@ struct ID
 };
 }
 
+// A task that loads several resources together.
+class BSQueuedResourceCollectionBase : public QueuedFile, public PostFlushNotify
+{
+public:
+    ~BSQueuedResourceCollectionBase() override;
+
+    std::uint32_t pendingCount;    // 50
+    bool          needNotifyFlag;  // 54
+    bool          unk55;           // 55
+};
+static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x58, "BSQueuedResourceCollectionBase size");
+
 namespace BSTextureDB
 {
-// The textures one task brings in together.
-class QueuedHandles : public QueuedFile, public PostFlushNotify
+// The textures one task brings in together. The template between this class and its base is left out.
+class QueuedHandles : public BSQueuedResourceCollectionBase
 {
 public:
     QueuedHandles(std::uint32_t aePriority, QueuedFile* apParent);  // callee at 0xfd6790
@@ -155,10 +181,7 @@ public:
 
     void AddRequest(const BSResource::ID& a_id, bool a_arg2, bool a_environment, std::uint32_t a_level, bool a_arg5);  // callee at 0xfd6850
 
-    std::uint32_t          pendingCount;    // 50
-    bool                   needNotifyFlag;  // 54
-    bool                   unk55;           // 55
-    QueuedEntryArray32dad0 queue;           // 58
+    QueuedEntryArray32dad0 queue;  // 58
 };
 static_assert(sizeof(QueuedHandles) == 0x88, "QueuedHandles size");
 }

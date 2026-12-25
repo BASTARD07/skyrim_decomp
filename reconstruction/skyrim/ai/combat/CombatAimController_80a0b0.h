@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; CrashLogger PDB names; community declarations through merged units; merged units of this project; the pinned image listing).
+// Source exposure: mixed (sibling sources; CrashLogger PDB names; community declarations through merged units; merged units of this project; the pinned image listing; the executable's run-time type information).
 // Code origin: CheckAim was drafted from the pinned image listing before the cited sibling body was read, then given its names; CombatController, CombatActorRef and CombatActorLock follow the merged unit skyrim/ai/combat/CombatActorRef.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CombatController::GetAttackerRef and CombatActorLock::CombatActorLock from skyrim/ai/combat/CombatActorRef.h; CombatAimController::GetAttacker from f4_decomp src/f4staging/f4blk_140fe0000_f_f5.cpp:378

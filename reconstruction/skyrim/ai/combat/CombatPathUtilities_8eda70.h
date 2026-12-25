@@ -61,7 +61,8 @@ public:
     virtual ~BSPathingRequest();  // 00
 };
 
-// Holds one reference to a shared object.
+// Holds one reference to a shared object. CombatPathUtilities_8ecf80.h and the merged CombatPathT_8e8f40.h guess an empty
+// base for the counting; with the members of the landing request that base gives a wrong size, so it is left out here.
 template <class T>
 class BSTSmartPointer
 {

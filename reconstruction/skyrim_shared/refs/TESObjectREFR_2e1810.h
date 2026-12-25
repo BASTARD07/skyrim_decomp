@@ -18,6 +18,7 @@
 // NiRefObject, BSTEventSource, bhkCharacterMoveFinishEvent: EXE_RTTI; the bases of the character controller
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
+// BaseFormComponent: EXE_RTTI; partial view, the base of a form
 #pragma once
 
 #include <cstddef>
@@ -41,6 +42,7 @@ static_assert(offsetof(CollisionVisitorData, pOwner) == 0x10, "CollisionVisitorD
 
 using VisitCallback = void (*)(bhkWorldObject*, CollisionVisitorData*);
 
+// A scene object. Partial view: only the callee; its bases and members are left out.
 class NiAVObject
 {
 public:
@@ -164,11 +166,18 @@ enum class FormType : std::uint8_t
 
 class Actor;
 
-// Partial view: the slots after the destructor are left out.
-class TESForm
+// The base of the forms and of their parts. Partial view: the slots after the destructor are left out.
+class BaseFormComponent
 {
 public:
-    virtual ~TESForm();  // 00
+    virtual ~BaseFormComponent();  // 00
+};
+
+// Partial view: the slots after the destructor are left out.
+class TESForm : public BaseFormComponent
+{
+public:
+    ~TESForm() override;  // 00
 
     std::uint64_t unk08;            // 08
     std::uint32_t formFlags;        // 10
@@ -179,7 +188,8 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// The count of a reference and the flags in its low bits.
+// The count of a reference and the flags in its low bits. Its base NiRefObject is written out here, as in the merged
+// skyrim_shared/refs/BSPointerHandleLookup.h.
 class BSHandleRefObject
 {
 public:
@@ -238,6 +248,7 @@ public:
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, loadedData) == 0x68, "TESObjectREFR::loadedData offset");
 
+// An actor. Partial view: the bases after the reference and the members are left out.
 class Actor : public TESObjectREFR
 {
 public:

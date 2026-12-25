@@ -32,7 +32,7 @@ class TESObjectCELL;
 struct LOADED_REF_DATA;
 class bhkShape;
 
-// Partial views of the 3D objects: only the two callees are declared.
+// Partial views of the 3D objects: only the two callees are declared; the bases of NiAVObject are left out.
 class NiAVObject
 {
 };

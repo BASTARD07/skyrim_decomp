@@ -42,7 +42,8 @@ public:
 };
 static_assert(sizeof(InventoryEntryData) == 0x18, "InventoryEntryData size");
 
-class BGSDefaultObjectManager
+// Partial view: the table of the default objects is left out.
+class BGSDefaultObjectManager : public TESForm
 {
 public:
     static BGSEquipSlot* GetLeftHandEquip();   // callee at 0x38fa30

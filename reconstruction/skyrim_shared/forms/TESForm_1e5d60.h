@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; sibling symbol map; community headers; CrashLogger names; Fallout 4 PDB names through the included header).
+// Source exposure: mixed (the pinned image listing; sibling sources; sibling symbol map; community headers; CrashLogger names; Fallout 4 PDB names through the included header; the executable's run-time type information).
 // Code origin: adapted from the cited sibling body; offsets, the parameter and the calls come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESForm::RemoveFromDataStructures and FormMap::GetAt.
@@ -15,6 +15,7 @@
 // CRC32Calculator::SizeOf32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadGame, gBGSSaveLoadGame, BGSSaveLoadGame::Function616ee0, TESDataHandler::singleton, TESDataHandler::UpdateMinTempFormId: GUESS(low)
 // kTemporaryBit, unk00, unk08, unk14, unk20, a_force, a_removedForm, a_formId, a_crc, a_data, a_key, a_value: GUESS(low)
+// BaseFormComponent: EXE_RTTI; partial view, the base of a form
 #pragma once
 
 #include <cstddef>
@@ -91,10 +92,17 @@ public:
     static TESDataHandler* singleton;  // data at 0x219ded8
 };
 
-class TESForm
+// The base of the forms and of their parts. Partial view: the slots after the destructor are left out.
+class BaseFormComponent
 {
 public:
-    virtual ~TESForm();
+    virtual ~BaseFormComponent();  // 00
+};
+
+class TESForm : public BaseFormComponent
+{
+public:
+    ~TESForm() override;  // 00
 
     static constexpr std::uint32_t kTemporaryBit = 14;
 

@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; sibling symbol map; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except the copy, swap and write sequence, which follows reconstruction/bssystem/BSFile_eaf320.cpp, and MemoryManager::Instance, which follows reconstruction/bscore/MemoryManager.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSResourceNiBinaryStream, stream, buffer, streamPos, lastError, a_buffer, a_bytes, a_componentSizes, a_numComponents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSResourceNiBinaryStream, stream, buffer, streamPos, a_buffer, a_bytes, a_componentSizes, a_numComponents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream, BufferInfo, ReadFn, WriteFn, a_this, good, seek, tell, get_info, set_endian_swap, a_numBytes, a_buf, a_doSwap, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base and the slots as in the run-time type information and class table of the image
 // BSResource, BSResource::Stream, BufferType, MemoryManager, MemoryManager::Allocate, GetThreadScrapHeap, a_size, a_alignment, a_alignmentRequired, ScrapHeap, ScrapHeap::Allocate, ScrapHeap::Deallocate, a_mem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the image passes GetThreadScrapHeap a zero argument the community header does not have
 // MemoryManager::Instance: SYMBOLS(fo4-pdb)
@@ -75,6 +75,7 @@ public:
 };
 static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");
 
+// Partial view: the member after the stream position is left out.
 class BSResourceNiBinaryStream : public NiBinaryStream
 {
 public:
@@ -94,7 +95,6 @@ public:
 
     BSResource::Stream* stream;     // 20
     BufferType*         buffer;     // 28
-    std::uint32_t       streamPos;  // 30
-    std::uint32_t       lastError;  // 34
+    std::uint64_t       streamPos;  // 30; 64 bits wide in this build, as the merged units of the class have it
 };
-static_assert(sizeof(BSResourceNiBinaryStream) == 0x38, "a resource stream is 0x38 bytes");
+static_assert(offsetof(BSResourceNiBinaryStream, streamPos) == 0x30, "BSResourceNiBinaryStream::streamPos offset");

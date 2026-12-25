@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing; the executable's run-time type information).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; the executable's run-time type information; CrashLogger PDB names).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; offsets are read from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_7_f4.cpp:137
@@ -13,7 +13,7 @@
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
 // MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
-// postUpdateDispelList, MagicTarget::flags, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// postUpdateDispelList, SpellDispelData, MagicTarget::flags, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -21,6 +21,7 @@
 
 struct Effect;
 struct LOADED_REF_DATA;
+class SpellDispelData;
 class TESObjectCELL;
 class TESWordOfPower;
 
@@ -319,7 +320,8 @@ public:
 };
 static_assert(offsetof(TESShout, variations) == 0x60, "TESShout::variations offset");
 
-// The count of a reference and the flags in its low bits.
+// The count of a reference and the flags in its low bits. Its base NiRefObject is written out here, as in the merged
+// skyrim_shared/refs/BSPointerHandleLookup.h.
 class BSHandleRefObject
 {
 public:
@@ -472,8 +474,8 @@ class MagicTarget
 public:
     virtual ~MagicTarget();  // 00
 
-    void*        postUpdateDispelList;  // 08
-    std::uint8_t flags;                 // 10
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned-image listing, community headers, CrashLogger PDB names, sibling sources).
+// Source exposure: mixed (pinned-image listing, community headers, CrashLogger PDB names, sibling sources, the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/packagelocation.cpp:875
@@ -17,6 +17,7 @@
 // MakeRefHandle, kLiveCountMask: GUESS(low); after the merged unit skyrim/ai/PackageLocation_4a36b0
 // LoadValue, a_value, a_swapSize, Unk10, Unk11, unk09, unk0A, handle, _handle: GUESS(low)
 // BSHandleRefObject, refCount: declared in the included header
+// BaseFormComponent: EXE_RTTI; partial view, the base of a form
 #pragma once
 
 #include <cstddef>
@@ -42,10 +43,17 @@ public:
     }
 };
 
-class TESForm
+// The base of the forms and of their parts. Partial view: the slots after the destructor are left out.
+class BaseFormComponent
 {
 public:
-    virtual ~TESForm();  // 00
+    virtual ~BaseFormComponent();  // 00
+};
+
+class TESForm : public BaseFormComponent
+{
+public:
+    ~TESForm() override;  // 00
 
     static TESForm* LookupByID(std::uint32_t a_formID);  // callee at 0x1e5860
 

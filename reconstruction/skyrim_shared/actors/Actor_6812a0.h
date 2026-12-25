@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; sibling symbol map; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (sibling sources; sibling symbol map; community headers; CrashLogger PDB names; the pinned image listing; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing before the cited counterpart was read; Actor::GetCurrentTarget and TESPackage::SetPackFlag are adapted from the cited sibling bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_f_o2.cpp:588
@@ -28,6 +28,7 @@
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members
 // boolBits, updateTargetTimer, criticalStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk000, unk024, unk070, unk090, unk09C, unk0F4, unk100, unkD34: GUESS(low)
+// IMovementState, IMovementInterface: EXE_RTTI; partial views, the bases of ActorState
 #pragma once
 
 #include <cstddef>
@@ -306,12 +307,20 @@ public:
     virtual ~ActorValueOwner();  // 00
 };
 
-// The base that keeps what an actor is doing; only its destructor is declared.
-class ActorState
+class IMovementInterface
 {
 public:
-    virtual ~ActorState();  // 00
+    virtual ~IMovementInterface();  // 00
+};
 
+class IMovementState : public IMovementInterface
+{
+};
+
+// The base that keeps what an actor is doing. Partial view: the slots after the destructor are left out.
+class ActorState : public IMovementState
+{
+public:
     std::uint32_t actorState1;  // 08
     std::uint32_t actorState2;  // 0C
 };

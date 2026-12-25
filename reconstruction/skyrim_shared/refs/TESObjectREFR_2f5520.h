@@ -1,51 +1,36 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: ExtraAnimNoteReceiver's constructor from the cited sibling file (CC0-1.0); the array constructor from the merged unit skyrim_shared/forms/TESImagespaceManager_14ed370.h, the heap access from skyrim/papyrus/Faction_a34c40.h and the handle constructor from bsscript/GameFunctions_35cfa0.h.
+// Adapted bodies: ExtraAnimNoteReceiver's constructor from the cited sibling file (CC0-1.0); the array constructor from the merged unit skyrim_shared/forms/TESImagespaceManager_14ed370.h and the handle constructor from bsscript/GameFunctions_35cfa0.h.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:5169
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_5_o2.cpp:775 resembles ObjectRefHandle::ObjectRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectREFR, ExtraDataType, kAnimNoteReceiver, NiTArray, NiTPrimitiveArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// CreateAnimNoteReceiver, ExtraAnimNoteReceiver, BSExtraData, GetType, next, BaseExtraList, BaseExtraList::data, presence, ExtraDataList, _lock, GetByType, Add, a_type, kRefCountMask, a_maxSize, a_growBy, a_size, a_alignment, a_alignmentRequired: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CreateAnimNoteReceiver, ExtraAnimNoteReceiver, BSExtraData, GetType, next, BaseExtraList, ExtraDataList::_extraData, BaseExtraList::data, presence, ExtraDataList, _lock, GetByType, Add, a_type, kRefCountMask, a_maxSize, a_growBy, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pReceiver: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// MemoryManager, EnsureInit, Allocate, BSAnimNoteReceiver, IBSAnimNoteReceiver, BSAnimReceiverType, BSAnimNote, _data, _capacity, _freeIdx, _size, _growthSize: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_memoryManager369a810, g_memoryManagerState369ac98: GUESS(low); the names of the merged unit skyrim/papyrus/Faction_a34c40.h
+// MemoryManager: from bscore/MemoryManager.h, labelled there
+// BSAnimNoteReceiver, IBSAnimNoteReceiver, BSAnimReceiverType, BSAnimNote, _data, _capacity, _freeIdx, _size, _growthSize: CRASHLOGGER_PDB(59818@2026.10.24)
 // native, g_invalidHandle219e55c, CreateRefHandle17e640, ObjectRefHandle, refCount: GUESS(low); the names of the merged unit bsscript/GameFunctions_35cfa0.h
 // Function2212d0, owner, receivers, a_note: GUESS(low); the names of the merged unit gamebryo/nianimation/BSAnimNoteReceiver_2212d0.h
 // NiAllocRaw, a_bytes: GUESS(low); the names of the merged unit skyrim_shared/forms/TESImagespaceManager_14ed370.h
-// AllocateFromGameHeap, a_state, a_out, a_ref, a_extra, a_receiver, unk*: GUESS(low)
+// a_out, a_ref, a_extra, a_receiver, unk*: GUESS(low)
 // TESForm, formFlags, formID, inGameFormFlags, formType, BSHandleRefObject, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
 // Get3D2, GetFireNode, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // vslot3B..vslot99: GUESS(low)
+// BaseExtraList::~BaseExtraList: EXE_RTTI; the class table of the image has this one function
+// BaseFormComponent: EXE_RTTI; partial view, the base of a form
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/MemoryManager.h"
+
 enum class ExtraDataType
 {
     kAnimNoteReceiver = 0x69
 };
-
-class MemoryManager
-{
-public:
-    void  EnsureInit(std::uint32_t* a_state);                                                   // callee at 0xcde810
-    void* Allocate(std::uint32_t a_size, std::uint32_t a_alignment, bool a_alignmentRequired);  // callee at 0xcde250
-};
-
-extern MemoryManager g_memoryManager369a810;       // data at 0x369a810
-extern std::uint32_t g_memoryManagerState369ac98;  // data at 0x369ac98
-
-// Takes a block from the game heap, which is set up on first use.
-inline void* AllocateFromGameHeap(std::size_t a_size)
-{
-    if (g_memoryManagerState369ac98 != 2) {
-        g_memoryManager369a810.EnsureInit(&g_memoryManagerState369ac98);
-    }
-    return g_memoryManager369a810.Allocate(static_cast<std::uint32_t>(a_size), 0, false);
-}
 
 class NiAVObject;
 class TESBoundObject;
@@ -73,7 +58,7 @@ class BSExtraData
 {
 public:
     // Extra data lives on the game heap.
-    static void* operator new(std::size_t a_size) { return AllocateFromGameHeap(a_size); }
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     // Belongs to no list yet.
     BSExtraData() : next(nullptr) {}
@@ -93,13 +78,14 @@ public:
     std::uint8_t* presence;  // 10
 };
 
-class ExtraDataList : public BaseExtraList
+class ExtraDataList
 {
 public:
     BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
     BSExtraData* Add(BSExtraData* a_extra);              // callee at 0x17e0e0
 
-    std::uint64_t _lock;  // 18
+    BaseExtraList _extraData;  // 00
+    std::uint64_t _lock;       // 18
 };
 
 struct BSAnimReceiverType;
@@ -150,7 +136,7 @@ class BSAnimNoteReceiver : public IBSAnimNoteReceiver
 {
 public:
     // Receivers live on the game heap.
-    static void* operator new(std::size_t a_size) { return AllocateFromGameHeap(a_size); }
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     void Function2212d0(BSAnimNote* a_note) override;  // 01
 
@@ -173,11 +159,18 @@ public:
 };
 static_assert(sizeof(ExtraAnimNoteReceiver) == 0x18, "ExtraAnimNoteReceiver size");
 
-// Partial view: the slots after the destructor are left out.
-class TESForm
+// The base of the forms and of their parts. Partial view: the slots after the destructor are left out.
+class BaseFormComponent
 {
 public:
-    virtual ~TESForm();  // 00
+    virtual ~BaseFormComponent();  // 00
+};
+
+// Partial view: the slots after the destructor are left out.
+class TESForm : public BaseFormComponent
+{
+public:
+    ~TESForm() override;  // 00
 
     std::uint64_t unk08;            // 08
     std::uint32_t formFlags;        // 10
@@ -188,7 +181,8 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// The count of a reference and the flags in its low bits.
+// The count of a reference and the flags in its low bits. Its base NiRefObject is written out here, as in the merged
+// skyrim_shared/refs/BSPointerHandleLookup.h.
 class BSHandleRefObject
 {
 public:

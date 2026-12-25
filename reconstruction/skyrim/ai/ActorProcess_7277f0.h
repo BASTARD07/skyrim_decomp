@@ -71,11 +71,12 @@ public:
     T* _ptr;  // 00
 };
 
-// A scene node; only its reference count is used here.
+// A scene node; only its reference count is used here, and the classes between the two are left out.
 class NiNode : public NiRefObject
 {
 };
 
+// An actor. Partial view: only these two callees; the bases and the members are left out.
 class Actor
 {
 public:

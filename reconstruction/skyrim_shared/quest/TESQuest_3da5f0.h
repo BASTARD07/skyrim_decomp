@@ -38,7 +38,7 @@ namespace BSContainer
     };
 }
 
-// Partial view of a dialogue topic.
+// Partial view of a dialogue topic: only the callee; the bases and the members are left out.
 class TESTopic
 {
 public:

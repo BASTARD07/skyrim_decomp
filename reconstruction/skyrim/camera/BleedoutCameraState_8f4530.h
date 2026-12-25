@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; merged units of this project; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; merged units of this project; the pinned image listing; the executable's run-time type information).
 // Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing; GetTargetPos follows the listing; declarations follow the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BleedoutCameraState::UpdateTranslation from f4_decomp f4blk_141240000_2_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:112; NiPoint3::operator= from f4_decomp f4blk_141240000_6_o2.cpp:791;
@@ -23,6 +23,7 @@
 // g_zeroPoint331c458: GUESS(low); the name most merged units use for this global
 // PlayerCamera::Function8fb240, PlayerCamera::Function8fa5d0, Actor::Function687450, a_target, a_position, a_flag, unk*, Unk_3B..Unk_6E: GUESS(low)
 // TESForm, BSHandleRefObject, BSIntrusiveRefCounted, NiObject, NiPointer: from the included headers, labelled there
+// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 #pragma once
 
 #include <cstddef>
@@ -120,7 +121,25 @@ public:
 };
 static_assert(offsetof(NiAVObject, world.translate) == 0xA0, "NiAVObject::world offset");
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+struct BSAnimationGraphEvent;
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// A placed reference. Partial view: its bases and the slots up to the last one named here.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_3B();  // 3B
@@ -178,6 +197,7 @@ public:
     virtual NiAVObject* Get3D1(bool a_firstPerson) const;  // 6F
 };
 
+// An actor. Partial view: the bases after the reference and the members are left out.
 class Actor : public TESObjectREFR
 {
 public:

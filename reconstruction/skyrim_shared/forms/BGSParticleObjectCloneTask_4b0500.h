@@ -82,6 +82,7 @@ struct ModelEntry4b0500
 };
 static_assert(offsetof(ModelEntry4b0500, data) == 0x28, "ModelEntry4b0500::data offset");
 
+// Partial view: only the callee; the bases and the members are left out.
 class TES
 {
 public:
