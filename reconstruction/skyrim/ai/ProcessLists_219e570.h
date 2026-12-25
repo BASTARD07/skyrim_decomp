@@ -819,7 +819,7 @@ public:
 
     bool Function78c890(NiPointer<Actor>& a_out);  // callee at 0x78c890
     void Function78d610(bool a_arg1);  // compared: 0x78d610
-    void Function78d720(bool a_arg1);  // compared: 0x78d720
+    void Function78d720(bool a_arg1);  // callee at 0x78d720
 
     static bool Function78ca60(Actor* a_actor, const BSTSmartPointer<RefrInteraction>& a_interaction, bool a_arg3);  // compared: 0x78ca60
     static bool Function78cce0(const BSTSmartPointer<RefrInteraction>& a_interaction, std::int32_t a_kind);          // compared: 0x78cce0
@@ -964,8 +964,8 @@ public:
     void operator()(const NiPointer<Actor>& a_actor) const
     {
         TESObjectCELL* const cell = a_actor->parentCell;
-        if (!a_actor->IsInTempChangeList() && !a_actor->IsUnk21() && a_actor->IsProcessMe() && a_actor->currentProcess && a_actor->Get3D() &&
-            a_actor->Get3D()->parent && !a_actor->IsDeleted() && !a_actor->IsDisabled() && cell && cell->IsAttached()) {
+        if (!a_actor->IsInTempChangeList() && !a_actor->IsUnk21() && a_actor->IsProcessMe() && a_actor->currentProcess && a_actor->Get3D2() &&
+            a_actor->Get3D2()->parent && !a_actor->IsDeleted() && !a_actor->IsDisabled() && cell && cell->IsAttached()) {
             actors->Add(a_actor);
             if (cell->IsUnk13()) {
                 flaggedActors->Add(a_actor);

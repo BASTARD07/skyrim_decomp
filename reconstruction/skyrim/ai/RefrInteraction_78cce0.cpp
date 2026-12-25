@@ -7,7 +7,7 @@
 #include "RefrInteraction_78cce0.h"
 
 // The state in which an actor gets up from what it does.
-static SIT_SLEEP_STATE GetLeavingState(SIT_SLEEP_STATE a_state)
+inline SIT_SLEEP_STATE GetLeavingState(SIT_SLEEP_STATE a_state)
 {
     switch (a_state) {
     case SIT_SLEEP_STATE::kWantToSit:

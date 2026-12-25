@@ -9,14 +9,14 @@
 #include "PlayerSkills_78dcb0.h"
 
 // The largest whole number that is not above the value.
-static float Floor(float a_value)
+inline float Floor(float a_value)
 {
     float whole = static_cast<float>(static_cast<std::int32_t>(a_value));
     return a_value - whole < 0.0f ? whole - 1.0f : whole;
 }
 
 // The sum of the numbers up to a level.
-static float SumOfLevels(float a_level)
+inline float SumOfLevels(float a_level)
 {
     return Floor((a_level + 1.0f) * a_level * 0.5f);
 }

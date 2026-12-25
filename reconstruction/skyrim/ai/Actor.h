@@ -87,7 +87,7 @@
 // TESFullName::Unk01 to TESFullName::Unk04: GUESS(low); purpose unknown
 // DoorTeleportData, DoorTeleportData::linkedDoor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DoorTeleportData::Function191880: GUESS(low); named by address or slot, purpose unknown
-// TESObjectREFR, TESObjectREFR::Set3D, TESObjectREFR::Get3D, TESObjectREFR::TryChangeSkyCellActorsProcessLevel, TESObjectREFR::IsDead, TESObjectREFR::CreateRefHandle, TESObjectREFR::IsAnOwner, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// TESObjectREFR, TESObjectREFR::Set3D, TESObjectREFR::Get3D2, TESObjectREFR::TryChangeSkyCellActorsProcessLevel, TESObjectREFR::IsDead, TESObjectREFR::CreateRefHandle, TESObjectREFR::IsAnOwner, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // TESObjectREFR::unk38, TESObjectREFR::unk98, TESObjectREFR::Unk03B to TESObjectREFR::Unk0A1: GUESS(low); purpose unknown
 // TESObjectREFR::Function2e4920, TESObjectREFR::Function1e5ee0: GUESS(low); named by address or slot, purpose unknown
 // TESObjectREFR::GetDistanceBetweenSquared, TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -706,7 +706,7 @@ public:
     virtual void Unk06D();  // 06D
     virtual void Unk06E();  // 06E
     virtual void Unk06F();  // 06F
-    virtual NiAVObject* Get3D() const;  // 070
+    virtual NiAVObject* Get3D2() const;  // 070
     virtual void Unk071();  // 071
     virtual void Unk072();  // 072
     virtual void Unk073();  // 073

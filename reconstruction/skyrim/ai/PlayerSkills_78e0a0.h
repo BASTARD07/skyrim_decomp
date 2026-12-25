@@ -18,7 +18,7 @@
 // PlayerSkills::Function78dcb0, PlayerSkills::Function78e0a0: GUESS(low); named by address or slot, purpose unknown
 // PlayerSkills::IsSkill, PlayerSkills::SkillIndex: GUESS(low)
 // a_event, a_index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_skill, a_useMult, a_useOffset, a_improveMult, a_improveOffset, a_entryPoint, a_perkOwner, a_value, a_actor, a_message, a_text, a_quest, a_extra, a_actorValue, a_points, a_source, a_arg4, a_scale, a_silent, a_count: GUESS(low)
+// a_skill, a_useMult, a_useOffset, a_improveMult, a_improveOffset, a_entryPoint, a_perkOwner, a_value, a_actor, a_message, a_text, a_quest, a_extra, a_actorValue, a_points, a_source, a_kind, a_scale, a_silent, a_count: GUESS(low)
 #pragma once
 
 #include "ProcessLists_219e570.h"
@@ -118,7 +118,7 @@ public:
         std::uint32_t legendaryLevels[18];  // 0E0
     };
 
-    void Function78dcb0(ActorValue a_skill, float a_points, TESForm* a_source, std::uint32_t a_arg4, bool a_scale, bool a_silent);  // compared: 0x78dcb0
+    void Function78dcb0(ActorValue a_skill, float a_points, TESForm* a_source, std::uint32_t a_kind, bool a_scale, bool a_silent);  // compared: 0x78dcb0
     void Function78e0a0(ActorValue a_skill, std::uint32_t a_count);  // compared: 0x78e0a0
 
 private:

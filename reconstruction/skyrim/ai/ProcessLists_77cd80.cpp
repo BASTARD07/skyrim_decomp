@@ -8,6 +8,7 @@
 
 // Lets every actor look for a new package. Then an actor in a cell the world object turns down loses its model, and one without a model is
 // attached to a cell the world object accepts.
+// NOTE: when a list may have changed, the original goes back to index 0 and then steps on, so the first entry is not looked at again.
 void ProcessLists::Function77cd80()
 {
     for (std::uint32_t level = 0; level < ProcessType::kCount; ++level) {
@@ -25,12 +26,12 @@ void ProcessLists::Function77cd80()
                         if (actor->TryChangeSkyCellActorsProcessLevel()) {
                             i = 0;
                         }
-                    } else if (actor->Get3D() && (!cell || !g_tes32303b8->Function1a2200(cell, false))) {
+                    } else if (actor->Get3D2() && (!cell || !g_tes32303b8->Function1a2200(cell, false))) {
                         if (actor->lock.TryLock()) {
                             actor->Set3D(nullptr, false);
                             actor->lock.Unlock();
                         }
-                    } else if (!actor->Get3D() && !g_modelLoader219e5e8->IsReferenceQueued(actor.get()) && !actor->IsDisabled() && !actor->IsDeleted()) {
+                    } else if (!actor->Get3D2() && !g_modelLoader219e5e8->IsReferenceQueued(actor.get()) && !actor->IsDisabled() && !actor->IsDeleted()) {
                         if (cell && g_tes32303b8->Function1a2200(cell, true)) {
                             cell->AttachReference(actor.get(), false);
                             actor->Function6790a0();

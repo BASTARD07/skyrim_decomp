@@ -14,7 +14,7 @@ void UpdateActorPostPhysics(const ActorHandle& a_handle)
 {
     const ActorRefPtr actor(a_handle);
     const bool        ragdoll = actor->IsInRagdollState();
-    if (actor->Get3D() && !actor->Get3D()->IsUnk20()) {
+    if (actor->Get3D2() && !actor->Get3D2()->IsUnk20()) {
         if (!actor->IsSittingOrSleeping() && !ragdoll) {
             actor->Function7dd0f0();
         }
