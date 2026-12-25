@@ -9,7 +9,7 @@
 #include <cstring>
 
 // Matches a string prefix against three global prefix strings and returns the matching index or -1.
-std::int32_t Function125bbe0(const char* text) {
+std::int32_t Function125bbe0(const char* text) noexcept {
     std::int32_t result = -1;
     if (text != nullptr) {
         if (std::strncmp(text, g_prefix0_125bbe0, std::strlen(g_prefix0_125bbe0)) == 0) {
