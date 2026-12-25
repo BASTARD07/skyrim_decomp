@@ -5,12 +5,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_7_f4.cpp:366
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409e0000_b_f4_mbstarray.cpp:221 (GetValue)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d00000_f_o2.cpp:818 (the lookup loop)
-// FadeInSPG, StartFade, apData, afFadeInTime, afTime, abFadeIn, fTotalFadeTime, fFadeTime, bFadeIn, BSTScatterTableBase::GetValue, BSTScatterTableBase::FindImpl, kKey, rValue, auiSize, uiHash: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// FadeInSPG, StartFade, apData, afFadeInTime, afTime, abFadeIn, fTotalFadeTime, fFadeTime, bFadeIn, peffect, BSTScatterTableBase::GetValue, BSTScatterTableBase::FindImpl, kKey, rValue, auiSize, uiHash: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTempEffectSPG, data, spg3D, BGSShaderParticleGeometryData, NiAVObject, BSTHashMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetAt, AllEffectsMap, CreateGeometry: SYMBOLS(tesv-2013-map)
 // ProcessLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessLists::Function784ad0, g_processLists219e570: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_379f60.h
-// a_effect, PointerMapTraits_4b4f20, KeyType, ValueType, HashPolicy, StorageType, HashKey, arCRC, arKey, kValue, K, V: GUESS(low)
+// a_effect, PointerMapTraits_4b4f20, KeyType, ValueType, HashPolicy, StorageType, HashKey, arCRC, arKey, kValue, pEntry, kFunctor, K, V: GUESS(low)
 // EntryType: SIBLING(fo4-private@1b765c70, author-permission)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228 (through the included table header)
 #pragma once

@@ -15,7 +15,7 @@
 // Actor::IsDoingFavor, Actor::GetPackageThatIsRunning: GUESS(low); inline accessors with the null test, named after the functions of the process they call
 // The powerof3 CommonLibSSE source has a similar accessor Actor::IsDoingFavor; it was found after this one was written and was not used
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// kMemContextActor, kFullStop, a_other, a_owner, unk00, unk000, unk05, MagicTarget::unk11, unk12, unk14, unk1B, unk1C, unk20, unk30, unk38, unk70, unk94, unk98, unk028, unk0D0, Slot01 to SlotDE: GUESS(low)
+// kMemContextActor, kFullStop, a_other, a_owner, unk00, unk000, unk05, MagicTarget::unk11, unk12, unk14, unk1B, unk1C, unk20, unk30, unk38, unk70, unk9C, unk028, unk0D0, Slot01 to SlotDE: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -101,6 +101,7 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+// Only the values used here are listed; a package's data stores the type in one byte.
 enum PACKAGE_PROCEDURE_TYPE : std::uint32_t
 {
     kSpectator = 24,
@@ -285,13 +286,13 @@ public:
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68
-    std::uint64_t    unk70[4];      // 70
-    std::uint16_t    refScale;      // 90
-    std::int8_t      modelState;    // 92
-    bool             preDestroyed;  // 93
-    std::uint32_t    unk94;         // 94
-    std::uint64_t    unk98;         // 98
+    std::uint64_t    unk70[5];      // 70
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class MagicTarget

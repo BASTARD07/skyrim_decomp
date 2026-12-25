@@ -11,7 +11,7 @@
 // TES::CanAttach3D, apRef, GetVisibleDistant: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR, Load3D, a_backgroundLoading, ShouldBackgroundClone, Get3D2, NiAVObject, NiRefObject, DeleteThis, DecRefCount, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueuedEntry, QueuedHandle, QueuedHandleArray, entry, inlineCapacity, heapItems, inlineItems, count, kStateLoaded, kStateFailed, kStateMask, ctrl, data, g_tes32303b8, uiMemoryContext: GUESS(low); names of merged units of this project
-// IsReady, kNoModel, refCount, ReferencePtr, Unk_01 to Unk_6F, Unk01 to Unk17, unk00, unk04, unk08, unk10, unk1B, unk1C, unk8C, unk90, unk2C4, unk2D0, unk2D8: GUESS(low)
+// IsReady, kNoModel, refCount, ReferencePtr, Unk_01 to Unk_6F, Unk01 to Unk19, unk00, unk04, unk08, unk10, unk1B, unk1C, unk8C, unk90, unk2C4, unk2D0, unk2D8: GUESS(low)
 // TESObjectCELL, LOADED_REF_DATA, parentCell, loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk30, unk70: GUESS(low)
 #pragma once
@@ -257,7 +257,7 @@ struct QueuedHandleArray
     std::uint32_t count;  // 28
 };
 
-// A reference whose model is loaded in the background. Partial view.
+// A reference whose model is loaded in the background. Partial view: the slots of its bases are listed here, the bases are left out.
 class QueuedReference
 {
 public:
@@ -275,7 +275,7 @@ public:
     virtual void Unk0B();             // 0B
     virtual void Unk0C();             // 0C
     virtual void Unk0D();             // 0D
-    virtual void Unk0E();             // 0E
+    virtual void DoRequestHandles();  // 0E, compared: 0x1938b0
     virtual void Unk0F();             // 0F
     virtual void Unk10();             // 10
     virtual void Unk11();             // 11
@@ -286,9 +286,7 @@ public:
     virtual void Unk16();             // 16
     virtual void Unk17();             // 17
     virtual bool BackgroundClone();   // 18, compared: 0x193770
-
-    // guess: virtual like its sibling; its slot is not known here
-    void DoRequestHandles();  // compared: 0x1938b0
+    virtual void Unk19();             // 19
 
 protected:
     void CreateAnimationGraph(const NiPointer<TESObjectREFR>& aspHolder);                      // callee at 0x194880

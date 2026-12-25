@@ -15,14 +15,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_4_f2.cpp:30 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (found by the origin check after drafting; the names follow CommonLibSSE-NG as labelled below, the body was not copied; MIT)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28 resembles NiPoint3::operator+ (found by the origin check after drafting; the names follow CommonLibSSE-NG as labelled below, the body was not copied; MIT)
-// CombatAreaRadius, CombatArea: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatArea::CheckStraightLine, CombatArea::CheckLocation, arLocation, afRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the cited body is the one of CombatAreaShape, which holds a shape of any kind
+// CombatAreaRadius, CombatArea, CombatObject: CRASHLOGGER_PDB(59818@2026.10.24); the bases and the number of slots of each class come from the image's run-time type information and class tables
+// CombatArea::CheckStraightLine, CombatArea::CheckLocation, arStart, arEnd, arLocation, afRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the cited body is the one of CombatAreaShape, which holds a shape of any kind
 // CombatMathUtilities, CombatMathUtilities::Shape, CombatMathUtilities::LineSegment, CombatMathUtilities::Sphere, LineSegment::Start, LineSegment::Vector, LineSegment::fSquaredLength, Sphere::Center, Sphere::fRadius, arCenter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged SweptShape_56b580.h has the same members under symbol-file names
 // CalculateIntersection, a_line, a_sphere, a_enter, a_leave: GUESS(low); the sibling reaches such a function through a table entry named pCalculateIntersection
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::operator-, NiPoint3::operator+, NiPoint3::operator*, NiPoint3::operator=, NiPoint2, NiPoint2::x, NiPoint2::y, a_x, a_y, a_z, a_rhs, a_scalar: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_value32049a0: GUESS(low); the name of the merged unit unmapped/support/ObjectRefHandle_20e10.h; guess: the number of the kind sphere
 // CombatAreaRadius::center, CombatAreaRadius::radius: GUESS(low); the names of the merged unit CombatAreaRadius_80e890.h
-// LineSegment::LineSegment, LineSegment::Set, a_start, a_vector, a_radius, Shape::uiType, a_type, CombatArea::unk*, CombatArea::Unk*, CombatAreaRadius::unk*: GUESS(low)
+// LineSegment::LineSegment, LineSegment::Set, a_start, a_vector, a_radius, Shape::uiType, a_type, CombatObject::refCount, CombatObject::unk0C, CombatObject::Unk*, CombatArea::unk*, CombatArea::Unk*, CombatAreaRadius::unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -105,19 +105,34 @@ static_assert(sizeof(LineSegment) == 0x1C, "LineSegment size");
 bool CalculateIntersection(const LineSegment& a_line, const Sphere& a_sphere, float& a_enter, float& a_leave);  // callee at 0x5666c0
 }
 
-// Partial view.
-class CombatArea
+// The counted base of the shared combat objects.
+class CombatObject
 {
 public:
-    virtual ~CombatArea();                                                         // 00
-    virtual void Unk01();                                                          // 01
-    virtual void Unk02();                                                          // 02
-    virtual void Unk03();                                                          // 03
-    virtual void Unk04();                                                          // 04
-    virtual void Unk05();                                                          // 05
-    virtual bool CheckLocation(const NiPoint3& arLocation, float afRadius) const;  // 06
+    virtual ~CombatObject();  // 00
+    virtual void Unk01();     // 01
+    virtual void Unk02();     // 02
+    virtual void Unk03();     // 03
+    virtual void Unk04();     // 04
 
-    std::uint64_t unk08;  // 08
+    std::uint32_t refCount;  // 08
+    std::uint32_t unk0C;     // 0C
+};
+static_assert(sizeof(CombatObject) == 0x10, "CombatObject size");
+
+// Partial view of the members.
+class CombatArea : public CombatObject
+{
+public:
+    ~CombatArea() override;                                                         // 00
+    virtual void Unk05();                                                           // 05
+    virtual bool CheckLocation(const NiPoint3& arLocation, float afRadius) const;   // 06
+    virtual bool CheckStraightLine(const NiPoint3& arStart, NiPoint3& arEnd) const;  // 07
+    virtual void Unk08();                                                           // 08
+    virtual void Unk09();                                                           // 09
+    virtual void Unk0A();                                                           // 0A
+    virtual void Unk0B();                                                           // 0B
+
     std::uint64_t unk10;  // 10
     std::uint64_t unk18;  // 18
     std::uint64_t unk20;  // 20
@@ -128,7 +143,7 @@ static_assert(sizeof(CombatArea) == 0x30, "CombatArea size");
 class CombatAreaRadius : public CombatArea
 {
 public:
-    bool CheckStraightLine(const NiPoint3& arStart, NiPoint3& arEnd) const;  // compared: 0x80e900; its own slot is not known
+    bool CheckStraightLine(const NiPoint3& arStart, NiPoint3& arEnd) const override;  // 07, compared: 0x80e900
 
     NiPoint3      center;    // 30
     std::uint32_t unk3C[3];  // 3C

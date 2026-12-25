@@ -1,9 +1,10 @@
 // Source exposure: mixed (sibling sources; community headers; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: CombatUtilities::CalculateAnticipatedLocation, from the Fallout 4 body cited below; the operators and SqrLength of NiPoint3, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28 (MIT)
+// Adapted bodies: CombatUtilities::CalculateAnticipatedLocation, from the first Fallout 4 file cited below; the operators and SqrLength of NiPoint3, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28 (MIT)
+// Original: the bodies of CalculateAnticipatedPathLocation and CalculateAnticipatedLocationSimple come from the pinned image listing; only their names are those the first cited file calls
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_6_f2.cpp:163
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_4_o2.cpp:155
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_4_o2.cpp:155 (the declaration of CheckStraightPathNavmesh and a use of it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -31,7 +32,6 @@ class TESBoundObject;
 
 struct NiPoint3
 {
-    NiPoint3() {}
     NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
     NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
 

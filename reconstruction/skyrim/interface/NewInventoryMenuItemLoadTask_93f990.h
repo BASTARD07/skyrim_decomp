@@ -16,7 +16,8 @@
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // BSTArrayBase::AddUninitialized, a_allocator, a_allocSize, a_itemSize, BSTArrayAllocatorFunctor::_allocator: GUESS(low); as the merged unit bscore/BSTArray_3aa130.h
 // ModelEntry, ModelEntry::IsPending, ModelEntry::kLoadStateMask, ModelEntry::kLoadState1, ModelEntry::kLoadState2, ModelEntry::state, loadState, ModelHandle, ModelHandle::entry, TESModel::Request, a_handle, a_file, a_args, a_bound, a_ref, a_name, a_item, A, N, kMenuTextureLevel: GUESS(low)
-// QueuedResourceEntry::handle, QueuedResourceEntry::name, info, model, args, index, pending, unk00, unk08, PostFlushNotify::unk0C, unk1B, unk1C, unk2C, unk34, unk78: GUESS(low)
+// BSQueuedResourceCollection::DoRequestHandles: GUESS(low); the slot the compared function overrides, under its name
+// QueuedResourceEntry::handle, QueuedResourceEntry::name, info, model, args, index, pending, unk00, unk08, PostFlushNotify::unk0C, unk1B, unk1C, unk2C, unk34, unk78, Unk01 to Unk12: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -236,6 +237,17 @@ class QueuedFile
 {
 public:
     virtual ~QueuedFile();  // 00
+    virtual void Unk01();  // 01
+    virtual void Unk02();  // 02
+    virtual void Unk03();  // 03
+    virtual void Unk04();  // 04
+    virtual void Unk05();  // 05
+    virtual void Unk06();  // 06
+    virtual void Unk07();  // 07
+    virtual void Unk08();  // 08
+    virtual void Unk09();  // 09
+    virtual void Unk0A();  // 0A
+    virtual void Unk0B();  // 0B
 
     std::int32_t  refCount;           // 08
     std::uint32_t unk0C;              // 0C
@@ -254,15 +266,26 @@ class PostFlushNotify
 {
 public:
     virtual ~PostFlushNotify();  // 00
+    virtual void Unk01();        // 01
+    virtual void Unk02();        // 02
 
     std::uint32_t    state;  // 08
     std::uint32_t    unk0C;  // 0C
     PostFlushNotify* next;   // 10
 };
 
+// The image has a base class with slots 0C to 11 and a class template with slot 12; they are one class here.
 class BSQueuedResourceCollection : public QueuedFile, public PostFlushNotify
 {
 public:
+    virtual void Unk0C();  // 0C
+    virtual void Unk0D();  // 0D
+    virtual void DoRequestHandles();  // 0E
+    virtual void Unk0F();  // 0F
+    virtual void Unk10();  // 10
+    virtual void Unk11();  // 11
+    virtual void Unk12();  // 12
+
     // Queues a resource, and counts it when it is still on its way.
     void Add(ModelHandle&& a_handle, BSFixedString&& a_name)
     {
@@ -283,7 +306,7 @@ public:
 class NewInventoryMenuItemLoadTask : public BSQueuedResourceCollection
 {
 public:
-    void DoRequestHandles();  // compared: 0x93f990
+    void DoRequestHandles() override;  // 0E, compared: 0x93f990
 
     std::uint64_t   unk78;     // 78
     TESBoundObject* pBound;    // 80

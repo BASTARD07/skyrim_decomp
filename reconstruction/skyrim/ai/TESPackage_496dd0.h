@@ -169,8 +169,8 @@ public:
 };
 static_assert(sizeof(PackageTarget) == 0x18, "PackageTarget size");
 
-// Stored in one byte in the package's data; only the values used here are listed.
-enum class PACKAGE_PROCEDURE_TYPE : std::uint8_t
+// Only the values used here are listed; a package's data stores the type in one byte.
+enum PACKAGE_PROCEDURE_TYPE : std::uint32_t
 {
     kAlarm = 21,
     kTrespass = 23
@@ -178,13 +178,13 @@ enum class PACKAGE_PROCEDURE_TYPE : std::uint8_t
 
 struct PACKAGE_DATA
 {
-    std::uint32_t          packFlags;              // 00
-    PACKAGE_PROCEDURE_TYPE packType;               // 04
-    std::uint8_t           interruptOverrideType;  // 05
-    std::uint8_t           maxSpeed;               // 06
-    std::uint8_t           unk07;                  // 07
-    std::uint16_t          foBehaviorFlags;        // 08
-    std::uint16_t          packageSpecificFlags;   // 0A
+    std::uint32_t packFlags;              // 00
+    std::uint8_t  packType;               // 04
+    std::uint8_t  interruptOverrideType;  // 05
+    std::uint8_t  maxSpeed;               // 06
+    std::uint8_t  unk07;                  // 07
+    std::uint16_t foBehaviorFlags;        // 08
+    std::uint16_t packageSpecificFlags;   // 0A
 };
 static_assert(sizeof(PACKAGE_DATA) == 0xC, "PACKAGE_DATA size");
 

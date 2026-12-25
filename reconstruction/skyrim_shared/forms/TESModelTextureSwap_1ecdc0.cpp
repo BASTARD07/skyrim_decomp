@@ -33,7 +33,7 @@ bool TESModelTextureSwap::UnpackTextureSwapChunkData(void* apData, std::uint32_t
             remaining--;
             std::int32_t index3D = -1;
             char         name[kMaxNameLength];
-            name[0] = 0;
+            name[0] = 0;  // as in the cited sibling body; the name read below replaces it
 
             if (size < sizeof(std::uint32_t)) {
                 return false;

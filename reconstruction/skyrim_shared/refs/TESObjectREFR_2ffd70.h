@@ -9,9 +9,9 @@
 // TESObjectREFR::GetRadius, TESObjectREFR::HasRadiusOverride, ExtraDataList::GetRadius, IsNearZero, value, epsilon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LOADED_REF_DATA::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_radiusMarker31df280, g_defaultRadius20a8588, kRadiusEpsilon, TESForm::unk00, unk20, unk30, unk38: GUESS(low)
+// g_radiusMarker31df280, g_defaultRadius20a8588, kRadiusEpsilon, unk20, unk30, unk38: GUESS(low)
 // BaseExtraList, BaseExtraList::data, BaseExtraList::presence, _extraData, _lock, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has the later layout, whose list has a virtual destructor
-// unk94, unk98: GUESS(low)
+// unk90, unk9C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -34,11 +34,12 @@ struct NiPoint3
     float z;  // 08
 };
 
-// Partial view of a form; no virtual function is used here.
+// Partial view of a form: the virtual functions after the destructor are left out.
 class TESForm
 {
 public:
-    void*         unk00;            // 00
+    virtual ~TESForm();  // 00
+
     void*         sourceFiles;      // 08
     std::uint32_t formFlags;        // 10
     std::uint32_t formID;           // 14
@@ -141,12 +142,13 @@ public:
     TESObjectCELL*   parentCell;  // 60
     LOADED_REF_DATA* loadedData;  // 68
     ExtraDataList    extraList;   // 70
-    std::uint16_t    refScale;      // 90
-    std::int8_t      modelState;    // 92
-    bool             preDestroyed;  // 93
-    std::uint32_t    unk94;         // 94
-    std::uint64_t    unk98;         // 98
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 

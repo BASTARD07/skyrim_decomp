@@ -14,7 +14,7 @@
 // a_from, a_skipDisabled, a_anyWorldspace, g_player3230778: GUESS(low); the last as in the merged unit skyrim/ai/AIProcess_6eca70.h
 // g_invalidHandle219e55c: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_372630.h
 // Actor::GetPackageThatIsRunning: GUESS(low); an inline accessor with the null test, named after the function of the process it calls
-// Actor::GetPackageTarget, ObjectRefPtr, g_maxHeadTrackDistance209ff20, g_maxHeadTrackDistanceLarge209ff50, unk00, unk000, unk1B, unk1C, unk20, unk30, unk38, unk70, unk94, unk98, unk0A0, unk100: GUESS(low)
+// Actor::GetPackageTarget, ObjectRefPtr, g_maxHeadTrackDistance209ff20, g_maxHeadTrackDistanceLarge209ff50, unk00, unk000, unk1B, unk1C, unk20, unk30, unk38, unk70, unk9C, unk0A0, unk100: GUESS(low)
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -79,13 +79,13 @@ public:
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68
-    std::uint64_t    unk70[4];      // 70
-    std::uint16_t    refScale;      // 90
-    std::int8_t      modelState;    // 92
-    bool             preDestroyed;  // 93
-    std::uint32_t    unk94;         // 94
-    std::uint64_t    unk98;         // 98
+    std::uint64_t    unk70[5];      // 70
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 enum class RACE_SIZE : std::uint32_t

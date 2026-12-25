@@ -9,10 +9,11 @@
 // TESCombatStyle, TESCombatStyle::generalData, CombatStyleGeneralData, CombatStyleGeneralData::offensiveMult, CombatStyleGeneralData::defensiveMult, CombatStyleGeneralData::groupOffensiveMult, CombatStyleGeneralData::meleeScoreMult, CombatStyleGeneralData::magicScoreMult, CombatStyleGeneralData::rangedScoreMult, CombatStyleGeneralData::shoutScoreMult, CombatStyleGeneralData::unarmedScoreMult, CombatStyleGeneralData::staffScoreMult, CombatStyleGeneralData::avoidThreatChance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the form
 // TESRace::QCanUseMeleeWeapons, Character::GetCombatStyle: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectWEAP::Function28c260: GUESS(low); as in the merged unit skyrim_shared/forms/TESObjectWEAP.h
+// TESNPC::Function3aff20, a_npc, a_item, ActorValueOwner::Function41e980, a_2, a_3, a_4, a_5: GUESS(low); the last as in the merged unit skyrim_shared/actors/ActorValueOwner_41e980.h; its float result is read from the use at 0x3aff20, that unit declares none
 // a_unk3: GUESS(low); an argument handed on as it came, its type is not known
 // Character::Function41edd0, a_fighter, a_weap, a_combatStyle, ActorValueOwner::Function41ec50, kNPCFormType, kThirdKind, kFourthKind, kThirdKindMult: GUESS(low); that this belongs to Character is not proven
 // g_unarmedScoreMult20a7100, g_boundWeaponBonus20a7c28, TESObjectWEAP::HasFlag, a_bit, TESObjectWEAP::IsHandToHand, TESObjectWEAP::IsBowOrCrossbow: GUESS(low)
-// Slot01 to Slot53, unk0, unkA, unkB, unk000, unk11, unk12, unk14, unk18, unk1B, unk1C, unk20, unk2C, unk30, unk38, unk40, unk70, unk94, unk98, unk19A: GUESS(low); slots and regions no code here uses
+// Slot01 to Slot53, unk0, unkA, unkB, unk11, unk12, unk14, unk18, unk1B, unk1C, unk20, unk2C, unk30, unk38, unk40, unk70, unk9C, unk19A: GUESS(low); slots and regions no code here uses
 #pragma once
 
 #include <cstddef>
@@ -245,7 +246,8 @@ class ActorValueOwner
 public:
     virtual ~ActorValueOwner();  // 00
 
-    float Function41ec50(TESObjectWEAP* a_weap, void* a_unk3);  // callee at 0x41ec50
+    float Function41e980(void* a_2, float a_3, float a_4, bool a_5);  // compared callee: 0x41e980
+    float Function41ec50(TESObjectWEAP* a_weap, void* a_unk3);        // callee at 0x41ec50
 };
 
 class BGSDestructibleObjectForm : public BaseFormComponent
@@ -320,6 +322,8 @@ static_assert(sizeof(TESRaceForm) == 0x10, "TESRaceForm size");
 
 class TESNPC : public TESActorBase, public TESRaceForm
 {
+public:
+    static float Function3aff20(TESNPC* a_npc, TESForm* a_item);  // compared: 0x3aff20
 };
 
 struct NiPoint3
@@ -346,14 +350,14 @@ public:
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68
-    std::uint64_t    unk70[4];      // 70
-    std::uint16_t    refScale;      // 90
-    std::int8_t      modelState;    // 92
-    bool             preDestroyed;  // 93
-    std::uint32_t    unk94;         // 94
-    std::uint64_t    unk98;         // 98
+    std::uint64_t    unk70[5];      // 70
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
+static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class MagicTarget
@@ -382,7 +386,7 @@ public:
     TESCombatStyle* GetCombatStyle();  // compared callee: 0x6c8000
 };
 
-class TESObjectWEAP
+class TESObjectWEAP : public TESBoundObject
 {
 public:
     // bit numbers in flags2
@@ -407,7 +411,7 @@ public:
     // Whether the weapon shoots arrows or bolts.
     bool IsBowOrCrossbow() const { return animationType == kBow || animationType == kCrossbow; }
 
-    std::uint8_t  unk000[0x198];  // 000
+    std::uint8_t  unk30[0x168];   // 030
     std::uint16_t flags2;         // 198
     std::uint8_t  unk19A[0x03];   // 19A
     std::uint8_t  animationType;  // 19D

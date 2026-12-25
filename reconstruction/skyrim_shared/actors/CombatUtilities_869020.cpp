@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x869020 CombatUtilities::CalculateAnticipatedLocation
-// Adapted bodies: CombatUtilities::CalculateAnticipatedLocation, from the Fallout 4 body cited below; the helpers named in the header
+// Adapted bodies: CombatUtilities::CalculateAnticipatedLocation, from the Fallout 4 body cited below; the header says where its inline helpers come from
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_6_f2.cpp:163
 #include "CombatUtilities_869020.h"
 

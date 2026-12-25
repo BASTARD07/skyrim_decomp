@@ -9,7 +9,7 @@
 // BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian, a_data, a_size, TESForm::LookupByID, a_formID, ImageSpaceModifierInstance, ImageSpaceModifierInstanceForm, strength, target, age, flags, unk10, ImageSpaceModifierInstance::DeleteThis, NiAVObject, a_strength, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged unit uses
 // TESImageSpaceModifier::Apply: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_crossfadeInstance, g_nextCrossfadeInstance, g_crossfadeDuration, g_crossfadeElapsed: GUESS(low); the names the merged skyrim_shared/world/TESImageSpaceModifier_2a4100.h uses; that the first of the two times is the duration is a guess
+// g_crossfadeInstance, g_nextCrossfadeInstance, g_crossfadeDuration, g_crossfadeElapsed: GUESS(low); the names the merged skyrim_shared/world/TESImageSpaceModifier_2a4100.h uses; that the time at 0x31a57d8 is the duration is a guess
 // ImageSpaceModifierInstance::m_uiRefCount: GUESS(low); the name the merged skyrim_shared/world/ImageSpaceModifierInstance.h uses
 // apLoadGameBuffer, ReadElementCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // g_updateTime219e5f0: GUESS(low); as in the merged unit gamebryo/nimain/NiAVObject_2d67d0.h

@@ -9,7 +9,7 @@
 // TESForm, TESQuest, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
 // BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian, TESForm::LookupByID, BSTArray, BSTArray::size, BSTArray::capacity, T, a_value, a_data, a_size, IAllocatorFunctor, Allocate, Reallocate, Deallocate, a_formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged unit uses
-// Add, AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission)
+// Add, AddUninitialized, BSTArrayAllocatorFunctor: SIBLING(fo4-private@1b765c70, author-permission); the functor's declaration as the merged bsshader/ShadowSceneNode.h labels it
 // SetAllocSize: SYMBOLS(tesv-2013-map)
 // apLoadGameBuffer, arTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function53d3b0, ReserveMore, pBuffer, iAllocSize, iSize, pAllocator, index, a_swapSize, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_allocator, a_allocSize, a_newSize: GUESS(low)

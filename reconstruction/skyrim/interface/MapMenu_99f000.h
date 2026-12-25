@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the listing and community declarations, except TESObjectREFR::GetParentCell, which follows CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MapMenu, IMapCameraCallbacks, IMapCameraCallbacks::Unk_00, IMapCameraCallbacks::Unk_01, IMapCameraCallbacks::~IMapCameraCallbacks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); which of the first two slots the compared function fills is a guess
+// MapMenu, IMapCameraCallbacks, IMapCameraCallbacks::Unk_00, IMapCameraCallbacks::Unk_01, IMapCameraCallbacks::~IMapCameraCallbacks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class table of the image has the compared function in slot 00
 // MapMenu::localMapMenu, MapMenu::cameraRootRef, LocalMapMenu::unk30, LocalMapMenu::unk34, LocalMapMenu::unk38, LocalMapMenu::unk3C: CRASHLOGGER_PDB(59818@2026.10.24)
 // IMenu, IMenu::uiMovie, IMenu::menuFlags, UI_MENU_FLAGS, UI_MENU_FLAGS::kUsesCursor, GFxMovieView, GFxMovieView::SetMouseCursorCount, a_count, LocalMapMenu, MenuOpenCloseEvent, BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kShow, IUIMessageData, a_menuName, a_type, a_data, InterfaceStrings, InterfaceStrings::cursorMenu, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -218,7 +218,7 @@ static_assert(sizeof(LocalMapMenu) == 0x30400, "local map size");
 class MapMenu : public IMenu, public BSTEventSink<MenuOpenCloseEvent>, public IMapCameraCallbacks
 {
 public:
-    void Unk_00() override;  // compared: 0x99f000
+    void Unk_00() override;  // 00 of IMapCameraCallbacks, compared: 0x99f000
 
     // guess: switches between the world map and the local map
     void Function99e640(bool a_useWorldMap);  // callee at 0x99e640

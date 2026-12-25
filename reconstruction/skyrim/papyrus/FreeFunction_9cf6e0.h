@@ -46,7 +46,7 @@ namespace BSScript
         virtual void     ConvertHandleToString(VMHandle a_handle, BSFixedString& a_strOut) const = 0;  // 0B
     };
 
-    // The script machine, up to the one slot used here; the parameters of the other slots are left out.
+    // The script machine, up to the one slot used here. The other slots only keep the order: their parameters and results are left out.
     class IVirtualMachine
     {
     public:

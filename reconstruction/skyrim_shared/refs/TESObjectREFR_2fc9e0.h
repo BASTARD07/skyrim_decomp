@@ -10,15 +10,15 @@
 // Activator, Container, Door, MovableStatic, Projectile, Hazard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, objectReference, angle, location, TESObjectREFR::data, x, y, z, BSFixedString, BSFixedString::_data, c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArrayAllocator, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _allocator, _data, _capacity, _size, a_num, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PopulateGraphProjectsToLoad: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); that this function is the one of that name is a guess
+// PopulateGraphProjectsToLoad: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class table of the image has the function in slot 72, where CommonLibSSE-NG lists that name
 // BSStaticStringT, cBuffer, pString, sLen, sMaxLen, BSScrapArray, BSTArrayAllocatorFunctor, allocator, AddUninitialized, Add: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AnimationSystemUtils, RetrieveBehaviorGraphDataFrom3D, NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStaticStringT::Set: SYMBOLS(tesv-2013-map); as in the merged unit unmapped/support/BSStringT_19ebc0.h
 // CopyFrom, sourceLength, copied, a_maxLength, a_length: GUESS(low); the names of the merged unit unmapped/support/BSStringT_19ebc0.h
 // Function2fd880, HasSearchableBase, Function2eeb70, searchable, name, result, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
-// ap3D, arProjects, a_object, a_modelName, a_outGraphPath, GetText, a_text, a_other, a_item, a_allocator, a_allocSize, a_itemSize, a_elementSize, functor, slot, base, size, unk00, unk20, unk30, unk38: GUESS(low)
+// ap3D, arProjects, a_object, a_modelName, a_outGraphPath, GetText, a_text, a_other, a_item, a_allocator, a_allocSize, a_itemSize, a_elementSize, functor, slot, base, Unk01 to Unk71, unk20, unk30, unk38: GUESS(low)
 // TESObjectCELL, LOADED_REF_DATA, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk70, unk94, unk98: GUESS(low)
+// unk70, unk9C: GUESS(low)
 #pragma once
 
 #include <algorithm>
@@ -70,7 +70,8 @@ public:
         }
     }
 
-    bool Set(const char* a_text, std::uint32_t a_maxLength);  // own body at 0x19ebc0, compared in the merged unit unmapped/support/BSStringT_19ebc0.h; called out of line here
+    // The body is below, because the exception data of the compared function shows that the compiler knew it cannot throw.
+    bool Set(const char* a_text, std::uint32_t a_maxLength);  // own body at 0x19ebc0, compared in the merged unit unmapped/support/BSStringT_19ebc0.h; called here
 
     // The text, never null.
     const char* GetText() const { return pString ? pString : ""; }
@@ -206,11 +207,70 @@ struct NiPoint3
     float z;  // 08
 };
 
-// Partial view of a form; no virtual function is used here.
+// Partial view of a form.
 class TESForm
 {
 public:
-    void*         unk00;            // 00
+    virtual ~TESForm();     // 00
+    virtual void Unk01();  // 01
+    virtual void Unk02();  // 02
+    virtual void Unk03();  // 03
+    virtual void Unk04();  // 04
+    virtual void Unk05();  // 05
+    virtual void Unk06();  // 06
+    virtual void Unk07();  // 07
+    virtual void Unk08();  // 08
+    virtual void Unk09();  // 09
+    virtual void Unk0A();  // 0A
+    virtual void Unk0B();  // 0B
+    virtual void Unk0C();  // 0C
+    virtual void Unk0D();  // 0D
+    virtual void Unk0E();  // 0E
+    virtual void Unk0F();  // 0F
+    virtual void Unk10();  // 10
+    virtual void Unk11();  // 11
+    virtual void Unk12();  // 12
+    virtual void Unk13();  // 13
+    virtual void Unk14();  // 14
+    virtual void Unk15();  // 15
+    virtual void Unk16();  // 16
+    virtual void Unk17();  // 17
+    virtual void Unk18();  // 18
+    virtual void Unk19();  // 19
+    virtual void Unk1A();  // 1A
+    virtual void Unk1B();  // 1B
+    virtual void Unk1C();  // 1C
+    virtual void Unk1D();  // 1D
+    virtual void Unk1E();  // 1E
+    virtual void Unk1F();  // 1F
+    virtual void Unk20();  // 20
+    virtual void Unk21();  // 21
+    virtual void Unk22();  // 22
+    virtual void Unk23();  // 23
+    virtual void Unk24();  // 24
+    virtual void Unk25();  // 25
+    virtual void Unk26();  // 26
+    virtual void Unk27();  // 27
+    virtual void Unk28();  // 28
+    virtual void Unk29();  // 29
+    virtual void Unk2A();  // 2A
+    virtual void Unk2B();  // 2B
+    virtual void Unk2C();  // 2C
+    virtual void Unk2D();  // 2D
+    virtual void Unk2E();  // 2E
+    virtual void Unk2F();  // 2F
+    virtual void Unk30();  // 30
+    virtual void Unk31();  // 31
+    virtual void Unk32();  // 32
+    virtual void Unk33();  // 33
+    virtual void Unk34();  // 34
+    virtual void Unk35();  // 35
+    virtual void Unk36();  // 36
+    virtual void Unk37();  // 37
+    virtual void Unk38();  // 38
+    virtual void Unk39();  // 39
+    virtual void Unk3A();  // 3A
+
     void*         sourceFiles;      // 08
     std::uint32_t formFlags;        // 10
     std::uint32_t formID;           // 14
@@ -235,6 +295,63 @@ static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 class TESObjectREFR : public TESForm
 {
 public:
+    virtual void Unk3B();  // 3B
+    virtual void Unk3C();  // 3C
+    virtual void Unk3D();  // 3D
+    virtual void Unk3E();  // 3E
+    virtual void Unk3F();  // 3F
+    virtual void Unk40();  // 40
+    virtual void Unk41();  // 41
+    virtual void Unk42();  // 42
+    virtual void Unk43();  // 43
+    virtual void Unk44();  // 44
+    virtual void Unk45();  // 45
+    virtual void Unk46();  // 46
+    virtual void Unk47();  // 47
+    virtual void Unk48();  // 48
+    virtual void Unk49();  // 49
+    virtual void Unk4A();  // 4A
+    virtual void Unk4B();  // 4B
+    virtual void Unk4C();  // 4C
+    virtual void Unk4D();  // 4D
+    virtual void Unk4E();  // 4E
+    virtual void Unk4F();  // 4F
+    virtual void Unk50();  // 50
+    virtual void Unk51();  // 51
+    virtual void Unk52();  // 52
+    virtual void Unk53();  // 53
+    virtual void Unk54();  // 54
+    virtual void Unk55();  // 55
+    virtual void Unk56();  // 56
+    virtual void Unk57();  // 57
+    virtual void Unk58();  // 58
+    virtual void Unk59();  // 59
+    virtual void Unk5A();  // 5A
+    virtual void Unk5B();  // 5B
+    virtual void Unk5C();  // 5C
+    virtual void Unk5D();  // 5D
+    virtual void Unk5E();  // 5E
+    virtual void Unk5F();  // 5F
+    virtual void Unk60();  // 60
+    virtual void Unk61();  // 61
+    virtual void Unk62();  // 62
+    virtual void Unk63();  // 63
+    virtual void Unk64();  // 64
+    virtual void Unk65();  // 65
+    virtual void Unk66();  // 66
+    virtual void Unk67();  // 67
+    virtual void Unk68();  // 68
+    virtual void Unk69();  // 69
+    virtual void Unk6A();  // 6A
+    virtual void Unk6B();  // 6B
+    virtual void Unk6C();  // 6C
+    virtual void Unk6D();  // 6D
+    virtual void Unk6E();  // 6E
+    virtual void Unk6F();  // 6F
+    virtual void Unk70();  // 70
+    virtual void Unk71();  // 71
+    virtual bool PopulateGraphProjectsToLoad(const NiAVObject* ap3D, BSScrapArray<BSStaticStringT<260>>& arProjects) const;  // 72, compared: 0x2fc9e0
+
     // True when the base object exists and has one of six form types.
     bool HasSearchableBase() const
     {
@@ -260,20 +377,18 @@ public:
         return result;
     }
 
-    bool PopulateGraphProjectsToLoad(const NiAVObject* ap3D, BSScrapArray<BSStaticStringT<260>>& arProjects) const;  // compared: 0x2fc9e0
-
     std::uint64_t    unk20[2];      // 20
     std::uint64_t    unk30;         // 30
     std::uint64_t    unk38;         // 38
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68
-    std::uint64_t    unk70[4];      // 70
-    std::uint16_t    refScale;      // 90
-    std::int8_t      modelState;    // 92
-    bool             preDestroyed;  // 93
-    std::uint32_t    unk94;         // 94
-    std::uint64_t    unk98;         // 98
+    std::uint64_t    unk70[5];      // 70
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");

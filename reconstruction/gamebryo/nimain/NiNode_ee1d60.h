@@ -6,62 +6,86 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_c_f4.cpp:27 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427b0000_c_o2.cpp:1250 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409b0000_5_o2.cpp:97 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiSwitchNode.h:18 resembles NiTArray::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffect.cpp:263 resembles NiTArray::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403c4ce0.cpp:529 resembles NiTArray::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiAVObject, NiNode, NiTArray, NiTObjectArray, NiPointer, NiPointer::operator=, NiPointer::operator->, NiPointer::operator bool, NiPointer::_ptr, a_ptr, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, NiObjectNET, NiAVObject, NiNode, NiTArray, NiTObjectArray, NiObjectNET::name, controllers, extra, extraDataSize, maxSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::~NiAVObject, NiAVObject::GetRTTI, NiAVObject::LoadBinary, NiAVObject::LinkObject, NiAVObject::RegisterStreamables, NiAVObject::SaveBinary, NiAVObject::IsEqual, NiAVObject::ProcessClone, NiAVObject::UpdateControllers, NiAVObject::PerformOp, NiAVObject::AttachProperty, NiAVObject::SetMaterialNeedsUpdate, NiAVObject::SetDefaultMaterialNeedsUpdateFlag, NiAVObject::GetObjectByName, NiAVObject::SetSelectiveUpdateFlags, NiAVObject::UpdateDownwardPass, NiAVObject::UpdateSelectedDownwardPass, NiAVObject::UpdateRigidDownwardPass, NiAVObject::UpdateWorldBound, NiAVObject::UpdateWorldData, NiAVObject::UpdateTransformAndBounds, NiAVObject::PreAttachUpdate, NiAVObject::PostAttachUpdate, NiAVObject::OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::~NiNode, NiNode::GetRTTI, NiNode::AsNode, NiNode::CreateClone, NiNode::LoadBinary, NiNode::LinkObject, NiNode::RegisterStreamables, NiNode::SaveBinary, NiNode::IsEqual, NiNode::ProcessClone, NiNode::UpdateControllers, NiNode::PerformOp, NiNode::AttachProperty, NiNode::GetObjectByName, NiNode::SetSelectiveUpdateFlags, NiNode::UpdateDownwardPass, NiNode::UpdateSelectedDownwardPass, NiNode::UpdateRigidDownwardPass, NiNode::UpdateWorldBound, NiNode::UpdateTransformAndBounds, NiNode::OnVisible, NiNode::AttachChild, NiNode::InsertChildAt, NiNode::DetachChild1, NiNode::DetachChild2, NiNode::DetachChildAt1, NiNode::DetachChildAt2, NiNode::SetAt1, NiNode::SetAt2, NiNode::UpdateUpwardPass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, NiPointer, NiPointer::operator=, NiPointer::operator->, NiPointer::_ptr, a_ptr, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The virtual functions of NiObject and NiObjectNET as in declarations/NiObject.h and declarations/NiObjectNET.h, labelled there
+// kNoParentIndex, NiAVObject::GetParentIndex, NiAVObject::unk3C, NiRefObject::unk0C: GUESS(low)
 // a_child, a_childOut, NiAVObject::parent, NiAVObject::parentIndex, NiNode::children, NiTArray::~NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::DetachParent, NiTArray::GetSize, NiTArray::GetAt, NiTArray::RemoveAt, uiIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ReferenceCountStorage, ReferenceCountStorage::vtable, ReferenceCountStorage::refCount, AddReference, DropReference, a_counted, kNoParentIndex, NiAVObject::GetParentIndex, NiAVObject::unk3C: GUESS(low) STANDIN; the count is read as in the merged NiNode_ee1ed0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "declarations/NiObjectNET.h"
-
+class bhkAttachmentCollisionObject;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNiCollisionObject;
+class bhkRigidBody;
+class BSDynamicTriShape;
+class BSFadeNode;
 class BSFixedString;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
 class NiAlphaProperty;
 class NiCloningProcess;
+class NiControllerManager;
 class NiCullingProcess;
+class NiGeometry;
 class NiNode;
 class NiObject;
+class NiObjectGroup;
+class NiParticles;
 class NiRTTI;
 class NiStream;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
 class NiUpdateData;
 class PerformOpFunc;
-template <class T>
-class NiPointer;
 
-// The count every scene object carries after its virtual function table.
-struct ReferenceCountStorage
+// An object that counts its references.
+class NiRefObject
 {
-    void* vtable;             // 00
-    long  refCount;           // 08
-};
-static_assert(offsetof(ReferenceCountStorage, refCount) == 0x08, "reference count offset");
+public:
+    virtual ~NiRefObject();     // 00
+    virtual void DeleteThis();  // 01
 
-// Adds a reference to a scene object.
-template <class T>
-inline void AddReference(T* a_counted)
-{
-    // scene objects are shared across threads
-    _InterlockedIncrement(&reinterpret_cast<ReferenceCountStorage*>(a_counted)->refCount);
-}
-
-// Drops a reference to a scene object and deletes it with the last one.
-template <class T>
-inline void DropReference(T* a_counted)
-{
-    // scene objects are shared across threads
-    const long count = _InterlockedDecrement(&reinterpret_cast<ReferenceCountStorage*>(a_counted)->refCount);
-    if (count == 0) {
-        a_counted->DeleteThis();
+    // Takes one reference.
+    void IncRefCount()
+    {
+        // the count is shared across threads
+        _InterlockedIncrement(&_refCount);
     }
-}
+
+    // Gives one reference back and deletes the object with the last one.
+    void DecRefCount()
+    {
+        // the count is shared across threads
+        const long count = _InterlockedDecrement(&_refCount);
+        if (count == 0) {
+            DeleteThis();
+        }
+    }
+
+    long          _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 // A counting pointer.
 template <class T>
@@ -72,7 +96,7 @@ public:
     explicit NiPointer(T* a_ptr)
     {
         if (a_ptr) {
-            AddReference(a_ptr);
+            a_ptr->IncRefCount();
         }
         _ptr = a_ptr;
     }
@@ -82,7 +106,7 @@ public:
     {
         if (_ptr) {
             // scene objects are shared across threads
-            const long count = _InterlockedDecrement(&reinterpret_cast<ReferenceCountStorage*>(_ptr)->refCount);
+            const long count = _InterlockedDecrement(&_ptr->_refCount);
             if (count == 0) {
                 _ptr->DeleteThis();
             }
@@ -96,11 +120,11 @@ public:
         T* const incoming = a_rhs._ptr;
         if (old != incoming) {
             if (incoming) {
-                AddReference(incoming);
+                incoming->IncRefCount();
             }
             _ptr = incoming;
             if (old) {
-                DropReference(old);
+                old->DecRefCount();
             }
         }
         return *this;
@@ -112,11 +136,11 @@ public:
         T* const old = _ptr;
         if (old != a_rhs) {
             if (a_rhs) {
-                AddReference(a_rhs);
+                a_rhs->IncRefCount();
             }
             _ptr = a_rhs;
             if (old) {
-                DropReference(old);
+                old->DecRefCount();
             }
         }
         return *this;
@@ -156,6 +180,69 @@ class NiTObjectArray : public NiTArray<T>
 static_assert(sizeof(NiTObjectArray<NiPointer<int>>) == 0x18, "NiTObjectArray size");
 
 constexpr std::uint32_t kNoParentIndex = 0xFFFFFFFF;
+
+class NiObject : public NiRefObject
+{
+public:
+    ~NiObject() override;  // 00
+    virtual const NiRTTI* GetRTTI() const;  // 02
+    virtual NiNode* AsNode();  // 03
+    virtual NiSwitchNode* AsSwitchNode();  // 04
+    virtual BSFadeNode* AsFadeNode();  // 05
+    virtual BSMultiBoundNode* AsMultiBoundNode();  // 06
+    virtual BSGeometry* AsGeometry();  // 07
+    virtual NiTriStrips* AsTriStrips();  // 08
+    virtual BSTriShape* AsTriShape();  // 09
+    virtual BSSegmentedTriShape* AsSegmentedTriShape();  // 0A
+    virtual BSSubIndexTriShape* AsSubIndexTriShape();  // 0B
+    virtual BSDynamicTriShape* AsDynamicTriShape();  // 0C
+    virtual NiGeometry* AsNiGeometry();  // 0D
+    virtual NiTriBasedGeom* AsNiTriBasedGeom();  // 0E
+    virtual NiTriShape* AsNiTriShape();  // 0F
+    virtual NiParticles* AsParticlesGeom();  // 10
+    virtual BSLines* AsLinesGeom();  // 11
+    virtual bhkNiCollisionObject* AsBhkNiCollisionObject();  // 12
+    virtual bhkBlendCollisionObject* AsBhkBlendCollisionObject();  // 13
+    virtual bhkAttachmentCollisionObject* AsBhkAttachmentCollisionObject();  // 14
+    virtual bhkRigidBody* AsBhkRigidBody();  // 15
+    virtual bhkLimitedHingeConstraint* AsBhkLimitedHingeConstraint();  // 16
+    virtual NiObject* CreateClone(NiCloningProcess& a_cloning);  // 17
+    virtual void LoadBinary(NiStream& a_stream);  // 18
+    virtual void LinkObject(NiStream& a_stream);  // 19
+    virtual bool RegisterStreamables(NiStream& a_stream);  // 1A
+    virtual void SaveBinary(NiStream& a_stream);  // 1B
+    virtual bool IsEqual(NiObject* a_object);  // 1C
+    virtual void ProcessClone(NiCloningProcess& a_cloning);  // 1D
+    virtual void PostLinkObject(NiStream& a_stream);  // 1E
+    virtual bool StreamCanSkip();  // 1F
+    virtual const NiRTTI* GetStreamableRTTI() const;  // 20
+    virtual std::uint32_t GetBlockAllocationSize() const;  // 21
+    virtual NiObjectGroup* GetGroup() const;  // 22
+    virtual void SetGroup(NiObjectGroup* a_group);  // 23
+    virtual NiControllerManager* AsNiControllerManager();  // 24
+};
+static_assert(sizeof(NiObject) == 0x10, "NiObject community size");
+
+class NiObjectNET : public NiObject
+{
+public:
+    ~NiObjectNET() override;  // 00
+    const NiRTTI* GetRTTI() const override;  // 02
+    void LoadBinary(NiStream& a_stream) override;  // 18
+    void LinkObject(NiStream& a_stream) override;  // 19
+    bool RegisterStreamables(NiStream& a_stream) override;  // 1A
+    void SaveBinary(NiStream& a_stream) override;  // 1B
+    bool IsEqual(NiObject* a_object) override;  // 1C
+    void ProcessClone(NiCloningProcess& a_cloning) override;  // 1D
+    void PostLinkObject(NiStream& a_stream) override;  // 1E
+
+    const char*   name;           // 10
+    void*         controllers;    // 18
+    void**        extra;          // 20
+    std::uint16_t extraDataSize;  // 28
+    std::uint16_t maxSize;        // 2A
+};
+static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
 class NiAVObject : public NiObjectNET
 {

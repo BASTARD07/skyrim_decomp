@@ -2,9 +2,9 @@
 // Code origin: declarations follow the community headers and the merged units named under Adapted bodies; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenkeyframe.cpp:282
-// BSFaceGenKeyframe, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, type, unk0C, BSFaceGenKeyframeMultiple, values, isUpdated: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSFaceGenKeyframe, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0D, type, unk0C, BSFaceGenKeyframeMultiple, values, isUpdated: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSFaceGenKeyframeMultiple::count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFaceGenKeyframeMultiple::AddTo: SYMBOLS(tesv-2013-map); its slot in the virtual table is not known, so it is declared without one
+// BSFaceGenKeyframeMultiple::AddTo, BSFaceGenKeyframe::AddTo: SYMBOLS(tesv-2013-map); slot 01 in the class tables of the image, where the base has no body
 // BSFaceGenKeyframe::IsMultiple: SYMBOLS(tesv-2013-map); slot 0C, which the community header calls Unk_0C and notes as returning 1 for this class and 0 for the base
 // array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor, array_reserve::BSTArrayHeapAllocator: declared in unmapped/represented/BSTArrayReserve.h
 // KeyframeArraySize, KeyframeArray, KeyframeArray::data, size, unk14, GetType, a_index, AddUninitialized, a_allocator, a_allocSize, a_itemSize, Add, a_item, functor, index, kKeyframeContext, kNoIndex, a_other, a_size, a_list, added, last: GUESS(low)
@@ -18,12 +18,14 @@
 #include "../../bscore/MemoryManager.h"
 #include "../../unmapped/represented/BSTArrayReserve.h"
 
+class KeyframeArray;
+
 // One frame of a face animation. The result types of the unnamed slots are not known.
 class BSFaceGenKeyframe
 {
 public:
-    virtual ~BSFaceGenKeyframe();  // 00
-    virtual void Unk_01();         // 01
+    virtual ~BSFaceGenKeyframe();                   // 00
+    virtual bool AddTo(KeyframeArray& a_list) = 0;  // 01
     virtual void Unk_02();         // 02
     virtual void Unk_03();         // 03
     virtual void Unk_04();         // 04
@@ -35,6 +37,7 @@ public:
     virtual void Unk_0A();         // 0A
     virtual void Unk_0B();         // 0B
     virtual bool IsMultiple();     // 0C
+    virtual void Unk_0D();         // 0D
 
     // The kind of shapes the frame drives.
     std::uint32_t GetType() const { return type; }
@@ -91,7 +94,7 @@ public:
 
     BSFaceGenKeyframeMultiple(const BSFaceGenKeyframeMultiple& a_other);  // callee at 0x431230
 
-    bool AddTo(KeyframeArray& a_list);  // compared: 0x431520
+    bool AddTo(KeyframeArray& a_list) override;  // 01, compared: 0x431520
 
     float*        values;     // 10
     std::uint32_t count;      // 18

@@ -26,7 +26,7 @@
 // InventoryChanges::InitScripts, containerObjects, numContainerObjects, ContainerObject, NiNPShortPoint3, BOUND_DATA, boundMin, boundMax, boundData, deathItem, voiceType, baseTemplateForm, templateForms, BGSVoiceType, TESLevItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // initScriptEvent, a_ref, holder, event, base, index, age, entry, old, unk00, unk08, unk14, unk2C, unk40, unk30, unk38, kDeletedFlag, kNPCFormType, kContainerFormType: GUESS(low)
 // TESObjectCELL, LOADED_REF_DATA, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk70, unk94, unk98: GUESS(low)
+// unk70, unk9C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -77,8 +77,8 @@ public:
     // Points at nothing.
     NiPointer() : ptr(nullptr) {}
 
-    // Shares the other pointer's object and adds a use of its own. The code compared here stores the pointer twice, as
-    // for AttachedReference in the merged bscore/CountedReference.h: the constructor sets it and Attach sets it again.
+    // Shares the other pointer's object and adds a use of its own; the form of AttachedReference in the merged
+    // bscore/CountedReference.h.
     NiPointer(const NiPointer& a_rhs) : ptr(a_rhs.ptr) { Attach(a_rhs.ptr); }
 
     // Drops the use.
@@ -363,12 +363,12 @@ public:
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68
-    std::uint64_t    unk70[4];      // 70
-    std::uint16_t    refScale;      // 90
-    std::int8_t      modelState;    // 92
-    bool             preDestroyed;  // 93
-    std::uint32_t    unk94;         // 94
-    std::uint64_t    unk98;         // 98
+    std::uint64_t    unk70[5];      // 70
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");

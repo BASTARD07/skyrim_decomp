@@ -9,7 +9,8 @@
 // ContainerItemExtra::IsDefault, Compare, Copy, apOther: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSScrapArray, BSScrapArrayAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSTArray_3aa130.h
-// QBuffer, QAllocSize, pBuffer, iAllocSize: from the allocator of the merged bscore/BSTArray_3aa130.h, labelled there
+// QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_3aa130.h
+// pBuffer, iAllocSize: GUESS(low); as in the merged bscore/BSTArray_3aa130.h
 // QSize, pScrapHeap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_index, unk0C: GUESS(low)

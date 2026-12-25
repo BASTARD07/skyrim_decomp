@@ -19,14 +19,16 @@
 // UI3DSceneManager::DetachChildFrom, a_child, a_slot, g_uiSceneManager3230a00: GUESS(low)
 // type, a_loadedModel, a_itemBase, display, held, old, count: GUESS(low); local values
 // a_form: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags02Bit0to3, flags02Bit4, flags02High: GUESS(low); the PDB's flags02 byte, split into its bits
-// Slot00 to Slot83, unk00, unk1C, unk20, NiRefObject::unk0C: GUESS(low); neutral names
+// Slot00 to Slot83, unk00, unk10, unk10C, unk1C, unk20, NiRefObject::unk0C: GUESS(low); neutral names
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
+class BSFadeNode;
 class BaseFormComponent;
 class NiNode;
 class NiRTTI;
@@ -41,16 +43,6 @@ enum class FormType : std::uint8_t
     Book        = 0x1B,
     Weapon      = 0x29,
     Shout       = 0x77
-};
-
-// Partial view: only the bit cleared when a model is unloaded is singled out.
-class BSFadeNode
-{
-public:
-    std::uint8_t unk00[0x109];      // 000
-    std::uint8_t flags02Bit0to3 : 4;  // 109
-    std::uint8_t flags02Bit4 : 1;
-    std::uint8_t flags02High : 3;
 };
 
 class NiRefObject
@@ -133,7 +125,24 @@ public:
     virtual BSFadeNode*   AsFadeNode();     // 05
 };
 
+// Partial view: only the bit cleared when a model is unloaded is singled out.
 class NiAVObject : public NiObject
+{
+public:
+    std::uint8_t  unk10[0xF9];         // 010
+    std::uint8_t  flags02Bit0to3 : 4;  // 109
+    std::uint8_t  flags02Bit4 : 1;
+    std::uint8_t  flags02High : 3;
+    std::uint16_t unk10A;  // 10A
+    std::uint32_t unk10C;  // 10C
+};
+static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
+
+class NiNode : public NiAVObject
+{
+};
+
+class BSFadeNode : public NiNode
 {
 };
 

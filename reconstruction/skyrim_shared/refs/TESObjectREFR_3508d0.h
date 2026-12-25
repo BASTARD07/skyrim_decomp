@@ -15,7 +15,7 @@
 // bhkCharacterController::SetPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkVector4::w, kHavokScale, scaled, a_other, a_update, unk00, unk008, unk20, unk30, unk38, Unk3B to Unk6F: GUESS(low)
 // refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk70, unk94, unk98: GUESS(low)
+// unk70, unk9C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,7 +28,6 @@ struct LOADED_REF_DATA;
 
 struct NiPoint3
 {
-    NiPoint3() {}
     // Copies the three coordinates.
     NiPoint3(const NiPoint3& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
 
@@ -198,13 +197,13 @@ public:
     OBJ_REFR         data;        // 40
     TESObjectCELL*   parentCell;  // 60
     LOADED_REF_DATA* loadedData;  // 68
-    std::uint64_t    unk70[4];    // 70
-    std::uint16_t    refScale;      // 90
-    std::int8_t      modelState;    // 92
-    bool             preDestroyed;  // 93
-    std::uint32_t    unk94;         // 94
-    std::uint64_t    unk98;         // 98
+    std::uint64_t    unk70[5];    // 70
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
 

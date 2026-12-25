@@ -15,7 +15,7 @@
 // ContainerItemExtra::conditional: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a union there
 // a_ref, list, object, a_elementSize, a_allocator, a_functor, a_count, a_capacity, functor, a_index, unk0C, unk00, unk20, unk30, unk38, Unk3B to Unk83: GUESS(low)
 // BaseExtraList, BaseExtraList::data, BaseExtraList::presence, _extraData, _lock, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has the later layout, whose list has a virtual destructor
-// unk94, unk98: GUESS(low)
+// unk90, unk9C: GUESS(low)
 // CALCED_OBJECT::count: the name is the community one; its width of 32 bits is that of the addition in TESLeveledList::AddCalcedObject
 #pragma once
 
@@ -278,11 +278,12 @@ public:
     TESObjectCELL*   parentCell;  // 60
     LOADED_REF_DATA* loadedData;  // 68
     ExtraDataList    extraList;   // 70
-    std::uint16_t    refScale;      // 90
-    std::int8_t      modelState;    // 92
-    bool             preDestroyed;  // 93
-    std::uint32_t    unk94;         // 94
-    std::uint64_t    unk98;         // 98
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");

@@ -11,7 +11,7 @@
 // CreateRefHandle17e4b0, a_outHandle, a_ref, AIProcess::Function728500, g_playerCamera31a5478, g_actor31df300, g_player3230778, a_modeName: GUESS(low); as in the merged units that use those addresses
 // HandChange728500, HandChange728500::kind, HandChange728500::leftHand, a_change, kChangeKind, Actor::GetHandWeapon, a_actor, kWeaponFormType, g_hudMode191c180: GUESS(low)
 // g_invalidHandle219e55c: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_372630.h
-// Slot01 to SlotB3, unk000, unk11, unk12, unk14, unk1B, unk1C, unk30, unk38, unk70, unk94, unk98, unk0D0: GUESS(low); slots and regions no code here uses
+// Slot01 to SlotB3, unk000, unk11, unk12, unk14, unk1B, unk1C, unk30, unk38, unk70, unk9C, unk0D0: GUESS(low); slots and regions no code here uses
 // BSHandleRefObject, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -267,13 +267,13 @@ public:
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68
-    std::uint64_t    unk70[4];      // 70
-    std::uint16_t    refScale;      // 90
-    std::int8_t      modelState;    // 92
-    bool             preDestroyed;  // 93
-    std::uint32_t    unk94;         // 94
-    std::uint64_t    unk98;         // 98
+    std::uint64_t    unk70[5];      // 70
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class MagicTarget
