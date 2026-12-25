@@ -10,13 +10,13 @@
 // Activator, Container, Door, MovableStatic, Projectile, Hazard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, objectReference, angle, location, TESObjectREFR::data, x, y, z, BSFixedString, BSFixedString::_data, c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArrayAllocator, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _allocator, _data, _capacity, _size, a_num, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PopulateGraphProjectsToLoad: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class table of the image has the function in slot 72, where CommonLibSSE-NG lists that name
+// PopulateGraphProjectsToLoad, apRoot3D, arProjects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class table of the image has the function in slot 72, where CommonLibSSE-NG lists that name
 // BSStaticStringT, cBuffer, pString, sLen, sMaxLen, BSScrapArray, BSTArrayAllocatorFunctor, allocator, AddUninitialized, Add: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AnimationSystemUtils, RetrieveBehaviorGraphDataFrom3D, NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStaticStringT::Set: SYMBOLS(tesv-2013-map); as in the merged unit unmapped/support/BSStringT_19ebc0.h
 // CopyFrom, sourceLength, copied, a_maxLength, a_length: GUESS(low); the names of the merged unit unmapped/support/BSStringT_19ebc0.h
 // Function2fd880, HasSearchableBase, Function2eeb70, searchable, name, result, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
-// ap3D, arProjects, a_object, a_modelName, a_outGraphPath, GetText, a_text, a_other, a_item, a_allocator, a_allocSize, a_itemSize, a_elementSize, functor, slot, base, Unk01 to Unk71, unk20, unk30, unk38: GUESS(low)
+// a_object, a_modelName, a_outGraphPath, GetText, a_text, a_other, a_item, a_allocator, a_allocSize, a_itemSize, a_elementSize, functor, slot, base, Unk01 to Unk71, unk20, unk30, unk38: GUESS(low)
 // TESObjectCELL, LOADED_REF_DATA, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk70, unk9C: GUESS(low)
 #pragma once
@@ -350,7 +350,7 @@ public:
     virtual void Unk6F();  // 6F
     virtual void Unk70();  // 70
     virtual void Unk71();  // 71
-    virtual bool PopulateGraphProjectsToLoad(const NiAVObject* ap3D, BSScrapArray<BSStaticStringT<260>>& arProjects) const;  // 72, compared: 0x2fc9e0
+    virtual bool PopulateGraphProjectsToLoad(const NiAVObject* apRoot3D, BSScrapArray<BSStaticStringT<260>>& arProjects) const;  // 72, compared: 0x2fc9e0
 
     // True when the base object exists and has one of six form types.
     bool HasSearchableBase() const

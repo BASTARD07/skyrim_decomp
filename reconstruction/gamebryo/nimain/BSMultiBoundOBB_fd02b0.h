@@ -20,6 +20,7 @@ public:
     void Functionfcf840(NiPoint3* a_vertices) const;  // callee at 0xfcf840, declared only; works out the eight corners
 
     // Tells whether the box is flat: all bits of the height are clear. The cited sibling makes the same test on the bits.
+    // RULE-EXCEPTION: R19, comparing the float itself with zero does not reproduce the function.
     bool HasNoHeight() const { return reinterpret_cast<const std::int32_t&>(size.z) == 0; }
 
     static constexpr std::int32_t kOutside = 2;  // what NiPlane::WhichSide answers for a point behind the plane

@@ -12,6 +12,7 @@
 
 #include "Character_41edd0.h"
 
+// RULE-EXCEPTION: R5, a form stores this number in one byte, but the function is only reproduced with the full width here.
 enum class FormType : std::uint32_t
 {
     Armor = 0x1A,

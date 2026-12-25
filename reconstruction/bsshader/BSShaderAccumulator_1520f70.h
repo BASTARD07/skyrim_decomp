@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
+// Only the function used here is declared; the members and the size of the object are not worked out.
 class SunOcclusionRenderer
 {
 public:

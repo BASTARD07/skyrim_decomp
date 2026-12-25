@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB facts, no name taken from them; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Actor::GetHeadingTarget and Actor::GetMaxHeadTrackDistance, from the Fallout 4 bodies cited below

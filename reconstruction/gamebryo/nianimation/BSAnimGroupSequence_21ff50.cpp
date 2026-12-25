@@ -8,14 +8,14 @@
 #include "BSAnimGroupSequence_21ff50.h"
 
 // Builds a sequence of an animation group from a plain one: the text keys and the root are shared, the rest is copied.
-BSAnimGroupSequence::BSAnimGroupSequence(NiRefObject* apAnimGroup, NiControllerSequence* apSeq) :
-    NiControllerSequence(apSeq->name, 0, 1)
+BSAnimGroupSequence::BSAnimGroupSequence(NiRefObject* a_group, NiControllerSequence* a_source) :
+    NiControllerSequence(a_source->name, 0, 1)
 {
-    animGroup = apAnimGroup;
-    textKeys = apSeq->textKeys;
-    accumRoot = apSeq->accumRoot;
-    accumRootName.Copy(apSeq->accumRootName);
+    animGroup = a_group;
+    textKeys = a_source->textKeys;
+    accumRoot = a_source->accumRoot;
+    accumRootName.Copy(a_source->accumRootName);
 
-    NiCloningProcess cloningProcess;
-    apSeq->Functionf59170(this, cloningProcess);
+    NiCloningProcess cloning;
+    a_source->Functionf59170(this, cloning);
 }

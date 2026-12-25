@@ -2,16 +2,18 @@
 // Code origin: original, from the listing and community declarations, except TESObjectREFR::GetParentCell, which follows CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MapMenu, IMapCameraCallbacks, IMapCameraCallbacks::Unk_00, IMapCameraCallbacks::Unk_01, IMapCameraCallbacks::~IMapCameraCallbacks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class table of the image has the compared function in slot 00
-// MapMenu::localMapMenu, MapMenu::cameraRootRef, LocalMapMenu::unk30, LocalMapMenu::unk34, LocalMapMenu::unk38, LocalMapMenu::unk3C: CRASHLOGGER_PDB(59818@2026.10.24)
+// MapMenu::localMapMenu, MapMenu::cameraRootRef, MapMenuMarker, LocalMapMenu::mapMarkers, LocalMapMenu::unk18, LocalMapMenu::unk30, LocalMapMenu::unk34, LocalMapMenu::unk38, LocalMapMenu::unk3C, LocalMapMenu::localCullingProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // IMenu, IMenu::uiMovie, IMenu::menuFlags, UI_MENU_FLAGS, UI_MENU_FLAGS::kUsesCursor, GFxMovieView, GFxMovieView::SetMouseCursorCount, a_count, LocalMapMenu, MenuOpenCloseEvent, BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LocalMapCullingProcess, BSCullingProcess, BSCullingJob, LocalMapCamera, BSShaderAccumulator, ImageSpaceShaderParam, NiNode, cullingProcess, cullingJob, camera, accumulator, imageSpaceShaderParam, renderTarget, renderMode, unk30358: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged gamebryo/nimain/BSCullingProcess_248530.h
+// BSTArray, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase::_size, GFxValue, _objectInterface, _type, _value, LocalMapMenu::unk303A0, unk303B8, unk303D0, unk303E8, unk303F0, unk303F8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kShow, IUIMessageData, a_menuName, a_type, a_data, InterfaceStrings, InterfaceStrings::cursorMenu, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, TESObjectREFR::parentCell, TESObjectREFR::GetParentCell, TESObjectCELL, PlayerCharacter, TutorialMenu, TutorialMenu::OpenTutorialMenu, a_tutorial, DEFAULT_OBJECT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::IsInInteriorOrOutsideWorld: GUESS(low); as the merged unit skyrim_shared/refs/TESObjectREFR_2f3da0.cpp
 // MapMenu::Function99e640, a_useWorldMap: GUESS(low); as the merged unit skyrim/interface/MapMenu_99ed20.h
 // BSPointerHandle, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// LocalMapMenu::Function9943e0, a_reference, kMapTutorial, kMenuContext, g_player3230778, gTargetHandle3230774, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_flag3258c10, reference, IMenu::ShowCursor, LocalMapMenu::unk40, LocalMapMenu::unk303A0, TESForm::unk1B, TESForm::unk1C: GUESS(low)
-// Slot00 to Slot37, unk00, unk08, unk18, unk20, unk30464, unk30585, unk30586, unk30587: GUESS(low); neutral names
+// LocalMapMenu::Function9943e0, a_reference, kMapTutorial, kMenuContext, g_player3230778, gTargetHandle3230774, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_flag3258c10, reference, IMenu::ShowCursor, BSTArray::unk0C, BSTArray::unk14, GFxValue::unk0C, TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// Slot00 to Slot37, unk00, unk08, IMenu::unk18, unk20, unk30464, unk30585, unk30586, unk30587: GUESS(low); neutral names
 #pragma once
 
 #include <cstddef>
@@ -198,20 +200,88 @@ public:
     virtual ~IMapCameraCallbacks();  // 02
 };
 
-// Partial view: the marker list and the culling process are left out.
+struct MapMenuMarker;
+class BSShaderAccumulator;
+class NiNode;
+
+// An engine array.
+template <class T>
+class BSTArray
+{
+public:
+    T*            _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
+    std::uint32_t _size;      // 10
+    std::uint32_t unk14;      // 14
+};
+static_assert(sizeof(BSTArray<MapMenuMarker>) == 0x18, "array size");
+
+// A script value.
+class GFxValue
+{
+public:
+    void*         _objectInterface;  // 00
+    std::uint32_t _type;             // 08
+    std::uint32_t unk0C;             // 0C
+    std::uint64_t _value;            // 10
+};
+static_assert(sizeof(GFxValue) == 0x18, "script value size");
+
+// The four parts below have their real sizes only; nothing here reads them.
+struct BSCullingProcess
+{
+    std::uint64_t unk00000[0x603F];  // 00000
+};
+
+struct BSCullingJob
+{
+    std::uint64_t unk00[0xD];  // 00
+};
+
+struct LocalMapCamera
+{
+    std::uint64_t unk00[0xD];  // 00
+};
+
+struct ImageSpaceShaderParam
+{
+    std::uint64_t unk00[0x10];  // 00
+};
+
+// Finds what the local map shows and draws it.
+struct LocalMapCullingProcess
+{
+    BSCullingProcess               cullingProcess;         // 00000
+    BSCullingJob                   cullingJob;             // 301F8
+    LocalMapCamera                 camera;                 // 30260
+    NiPointer<BSShaderAccumulator> accumulator;            // 302C8
+    ImageSpaceShaderParam          imageSpaceShaderParam;  // 302D0
+    std::uint32_t                  renderTarget;           // 30350
+    std::uint32_t                  renderMode;             // 30354
+    NiPointer<NiNode>              unk30358;               // 30358
+};
+static_assert(sizeof(LocalMapCullingProcess) == 0x30360, "local map culling process size");
+
 class LocalMapMenu
 {
 public:
     // guess: centers the local map on a reference
     void Function9943e0(const NiPointer<TESObjectREFR>& a_reference);  // callee at 0x9943e0
 
-    std::uint64_t unk00[0x6];      // 00000
-    float         unk30;           // 00030
-    float         unk34;           // 00034
-    float         unk38;           // 00038
-    float         unk3C;           // 0003C
-    std::uint64_t unk40[0x606C];   // 00040
-    std::uint64_t unk303A0[0xC];   // 303A0
+    BSTArray<MapMenuMarker> mapMarkers;           // 00000
+    GFxValue                unk18;                // 00018
+    float                   unk30;                // 00030
+    float                   unk34;                // 00034
+    float                   unk38;                // 00038
+    float                   unk3C;                // 0003C
+    LocalMapCullingProcess  localCullingProcess;  // 00040
+    std::uint64_t           unk303A0[3];          // 303A0, a texture
+    GFxValue                unk303B8;             // 303B8
+    GFxValue                unk303D0;             // 303D0
+    void*                   unk303E8;             // 303E8
+    void*                   unk303F0;             // 303F0
+    std::uint64_t           unk303F8;             // 303F8
 };
 static_assert(sizeof(LocalMapMenu) == 0x30400, "local map size");
 

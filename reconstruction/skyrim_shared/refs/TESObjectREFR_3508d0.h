@@ -8,12 +8,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectREFR, Actor, NiAVObject, NiTransform, NiMatrix3, NiUpdateData, OBJ_REFR, NiPoint3, bhkCharacterController, hkpCharacterContext, hkpCharacterStateType, hkVector4, TESObjectCELL, LOADED_REF_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Get3D2, SetPositionImpl, a_applyCenterOffset, a_forceWarp, context, kFlying, objectReference, angle, location, data, parentCell, loadedData, entry, rotate, translate, scale, local, time, flags, x, y, z, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpCharacterContext::~hkpCharacterContext, GetClassType, CalcContentStatistics, a_collector, a_class, hkClass, hkStatisticsCollector, memSizeAndFlags, referenceCount, characterType, stateManager, hkpCharacterStateManager, currentState, previousState, filterEnable, maxLinearAcceleration, maxLinearVelocity, gain: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::Update, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetPositionOnAxis: CRASHLOGGER_PDB(59818@2026.10.24); without the address suffix it has there
 // a_reference, a_axis, a_coordinate: GUESS(low); after the parameters of the cited sibling function
 // UpdateCollisionObject, SetPositionBase, a_newPosition, GetState, Function675310: GUESS(low); the names the merged units give these callees
 // bhkCharacterController::SetPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// hkVector4::w, kHavokScale, scaled, a_other, a_update, unk00, unk008, unk20, unk30, unk38, Unk3B to Unk6F: GUESS(low)
+// hkVector4::w, kHavokScale, scaled, a_other, a_update, unk00, unk0C, unk14, unk29, unk2A, unk008, unk20, unk30, unk38, Unk3B to Unk6F: GUESS(low)
 // refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk70, unk9C: GUESS(low)
 #pragma once
@@ -88,11 +89,36 @@ enum hkpCharacterStateType : std::int32_t
     kFlying = 4,
 };
 
+class hkClass;
+class hkStatisticsCollector;
+class hkpCharacterStateManager;
+
+// The state machine of a character; its counted base is written out here.
 class hkpCharacterContext
 {
 public:
+    virtual ~hkpCharacterContext();                                                                        // 00
+    virtual const hkClass* GetClassType() const;                                                           // 01
+    virtual void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const;  // 02
+
     hkpCharacterStateType GetState() const;  // callee at 0xb97880
+
+    std::uint16_t                   memSizeAndFlags;        // 08
+    std::int16_t                    referenceCount;         // 0A
+    std::uint32_t                   unk0C;                  // 0C
+    std::uint32_t                   characterType;          // 10
+    std::uint32_t                   unk14;                  // 14
+    const hkpCharacterStateManager* stateManager;           // 18
+    hkpCharacterStateType           currentState;           // 20
+    hkpCharacterStateType           previousState;          // 24
+    bool                            filterEnable;           // 28
+    std::uint8_t                    unk29;                  // 29
+    std::uint16_t                   unk2A;                  // 2A
+    float                           maxLinearAcceleration;  // 2C
+    float                           maxLinearVelocity;      // 30
+    float                           gain;                   // 34
 };
+static_assert(sizeof(hkpCharacterContext) == 0x38, "hkpCharacterContext size");
 
 // Partial view of the object that moves a character through the physics world.
 class bhkCharacterController

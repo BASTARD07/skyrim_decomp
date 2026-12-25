@@ -12,7 +12,7 @@
 // Projectile, TESObjectREFR, OBJ_REFR, NiPoint3, NiMatrix3, NiTransform, NiAVObject, TESObjectCELL, LOADED_REF_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Get3D2, objectReference, angle, location, data, parentCell, loadedData, entry, NiTransform::rotate, translate, scale, local, x, y, z, velocity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has the projectile's own members eight bytes later than the header
 // Projectile::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Sync3DWithReference: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); named in the comment above the cited body
+// Sync3DWithReference: SYMBOLS(tesv-2013-map); listed there for this class, guess: that it is this function
 // NiASin, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there in NiMath.h
 // ToEulerAnglesZXY: SYMBOLS(tesv-2013-map); as in the merged unit gamebryo/nimain/NiMatrix3_edf800.cpp
 // a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of the class's other angle functions

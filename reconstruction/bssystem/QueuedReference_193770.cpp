@@ -10,7 +10,7 @@
 bool QueuedReference::BackgroundClone()
 {
     bool                  cloned = false;
-    AutoMemContext        memContext(uiMemoryContext);
+    AutoMemContext        memContext(memoryContext);
     const ObjectRefHandle handle = hRef;
     ReferencePtr          ref(handle);
     if (ref && ref->ShouldBackgroundClone()) {

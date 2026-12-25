@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSShaderProperty, NiShadeProperty, NiObjectNET, BSShaderPropertyLightData, BSEffectShaderData, NiTexture, NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, BSTSmartPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// alpha, lastRenderPassState, flags, renderPassList, debugRenderPassList, fadeNode, effectData, lightData, material, RenderPassArray, head, unk80, NiObjectNET::name, controllers, extra, extraDataSize, maxSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// alpha, lastRenderPassState, flags, renderPassList, debugRenderPassList, fadeNode, effectData, lightData, material, RenderPassArray, head, NiColorA, red, green, blue, NiColorA::alpha, unk80, NiObjectNET::name, controllers, extra, extraDataSize, maxSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // nodeFilterFunction, baseTexture, paletteTexture, blockOutTexture, textureClampMode, fillColor, rimColor, baseFillScale, baseFillAlpha, baseRimAlpha, uOffset, vOffset, uScale, vScale, edgeExponent, boundDiameter, srcBlend, destBlend, zTestFunc, alphaTestRef, grayscaleToColor, grayscaleToAlpha, ignoreTextureAlpha, baseTextureProjectedUVs, ignoreBaseGeomTexAlpha, lighting, BSEffectShaderData::alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ClearRenderPass, RenderPassArray::Clear: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSShaderMaterial, BSRenderPass, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -138,7 +138,7 @@ public:
     {
         T* const object = _ptr;
         if (object && object->DecRef() == 0) {
-            delete _ptr;
+            delete _ptr;  // the member again: deleting the local copy does not reproduce the function
         }
     }
 
@@ -174,7 +174,7 @@ public:
         ~RenderPassArray() { Clear(); }
 
         // Gives every pass back and forgets them.
-        void Clear();  // own body at 0x14e77f0
+        void Clear();  // own body at 0x14e77f0, repeated inline in BSShaderProperty_14e7640.cpp; other units call it
 
         BSRenderPass* head;   // 00
         std::uint64_t unk08;  // 08

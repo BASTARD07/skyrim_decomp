@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CombatUtilities::CalculateAnticipatedLocation, from f4blk_1410b0000_6_f2.cpp:163 (Fallout 4); the operators and SqrLength of NiPoint3, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28 (MIT)
-// Original: the bodies of CalculateAnticipatedPathLocation and CalculateAnticipatedLocationSimple come from the pinned image listing; only their names are those f4blk_1410b0000_6_f2.cpp calls
+// Original: the bodies of LocationAlongPath and CalculateAnticipatedLocationSimple come from the pinned image listing; the name of the second is the one f4blk_1410b0000_6_f2.cpp calls
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_6_f2.cpp:163
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_4_o2.cpp:155 (the declaration of CheckStraightPathNavmesh and a use of it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -16,11 +16,11 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsprimitive_ob1_variant.cpp:1369 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00520000_o2.cpp:45175 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140848730.cpp:147 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// CombatUtilities, CombatUtilities::CalculateAnticipatedLocation, CombatUtilities::CalculateAnticipatedPathLocation, CombatUtilities::CalculateAnticipatedLocationSimple, CombatUtilities::CheckStraightPathNavmesh, apRef, apActor, afTime, arLocation, arStartLocation, arEndLocation, afMinDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatUtilities, CombatUtilities::CalculateAnticipatedLocation, CombatUtilities::CalculateAnticipatedLocationSimple, CombatUtilities::CheckStraightPathNavmesh, apRef, apActor, afTime, arLocation, arStartLocation, arEndLocation, afMinDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, TESForm::formType, TESObjectREFR, TESObjectREFR::GetLinearVelocity, a_velocity, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, Actor, MovementControllerNPC, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Actor::Function6a51b0: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_37b150.h
 // MovementInterfaceKey, MovementControllerNPC::QueryInterface, a_key: GUESS(low); as in the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11d16a0.h
-// PathInterface3350950, PathInterface3350950::GetLocationAfter, g_movementInterfaceKey3350950, g_minAnticipatedMove20a1690, kActorFormType, a_time, a_location: GUESS(low)
+// CombatUtilities::LocationAlongPath, PathInterface3350950, PathInterface3350950::GetLocationAfter, g_movementInterfaceKey3350950, g_minAnticipatedMove20a1690, kActorFormType, a_time, a_location: GUESS(low)
 // NiPoint3::NiPoint3, NiPoint3::operator=, NiPoint3::SqrLength, operator+, operator*, a_x, a_y, a_z, a_rhs, a_scalar: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot00 to Slot85, unk08, unk1B, unk20: GUESS(low)
 #pragma once
@@ -269,7 +269,7 @@ public:
         TESObjectREFR* apRef, const NiPoint3& arStartLocation, NiPoint3& arEndLocation, float afMinDistance);  // callee at 0x86a000
 
     // Asks the actor's movement where its path will have taken it; false when it follows none.
-    static bool CalculateAnticipatedPathLocation(Actor* apActor, float afTime, NiPoint3& arLocation)
+    static bool LocationAlongPath(Actor* apActor, float afTime, NiPoint3& arLocation)
     {
         if (apActor) {
             MovementControllerNPC* const controller = apActor->Function6a51b0();

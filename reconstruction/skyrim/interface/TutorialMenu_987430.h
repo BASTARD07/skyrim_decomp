@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing and its run-time type information).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB facts, no name taken from them; the pinned image listing and its run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies; the array follows the merged bscore/BSTArray_3aa130.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: LoadGame, FindFirstGreaterEqualSorted, ArrayQuickSortFunctor::Compare, SortedInsert, GetData and Insert from the cited f4_decomp files (CC0-1.0); the functor from the merged bscore/BSTArray_3aa130.h and bsshader/ShadowSceneNode.h.

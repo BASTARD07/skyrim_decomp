@@ -10,7 +10,8 @@
 // hRef, spCloned3D, uiModelHandleIndex, HandleA, aspHolder, arRef, apObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TES::CanAttach3D, apRef, GetVisibleDistant: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR, Load3D, a_backgroundLoading, ShouldBackgroundClone, Get3D2, NiAVObject, NiRefObject, DeleteThis, DecRefCount, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QueuedEntry, QueuedHandle, QueuedHandleArray, entry, inlineCapacity, heapItems, inlineItems, count, kStateLoaded, kStateFailed, kStateMask, ctrl, data, g_tes32303b8, uiMemoryContext: GUESS(low); names of merged units of this project
+// QueuedEntry, QueuedHandle, QueuedHandleArray, entry, inlineCapacity, heapItems, inlineItems, count, kStateLoaded, kStateFailed, kStateMask, ctrl, data, g_tes32303b8: GUESS(low); names of merged units of this project
+// memoryContext: GUESS(low)
 // IsReady, kNoModel, refCount, ReferencePtr, Unk_01 to Unk_6F, Unk01 to Unk19, unk00, unk04, unk08, unk10, unk1B, unk1C, unk8C, unk90, unk2C4, unk2D0, unk2D8: GUESS(low)
 // TESObjectCELL, LOADED_REF_DATA, parentCell, loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk30, unk70: GUESS(low)
@@ -296,7 +297,7 @@ protected:
 
     std::uint64_t         unk08;               // 008
     std::uint64_t         unk10;               // 010
-    std::uint32_t         uiMemoryContext;     // 018
+    std::uint32_t         memoryContext;       // 018
     std::uint32_t         unk1C[15];           // 01C
     QueuedHandleArray<2>  HandleA;             // 058
     std::uint32_t         uiModelHandleIndex;  // 088

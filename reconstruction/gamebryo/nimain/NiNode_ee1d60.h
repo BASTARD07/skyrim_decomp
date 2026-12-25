@@ -105,6 +105,7 @@ public:
     ~NiPointer()
     {
         if (_ptr) {
+            // RULE-EXCEPTION: R16, a call of DecRefCount here does not reproduce the compared function.
             // scene objects are shared across threads
             const long count = _InterlockedDecrement(&_ptr->_refCount);
             if (count == 0) {

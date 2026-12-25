@@ -8,7 +8,7 @@
 // Actor, Actor::currentProcess, Actor::combatController, CombatController, CombatController::inventory, CombatInventory, AIProcess, TESObjectREFR, TESObjectREFR::GetScale, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::GetEquippedLeftHand, AIProcess::GetEquippedRightHand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function6874a0: GUESS(low); the name the merged unit gives the function at 0x6874a0
-// apItem, apMinRange, apMaxRange, minRange, maxRange, g_maxDesiredRange20a15e8, unk00, unk100: GUESS(low)
+// a_item, a_minRange, a_maxRange, minRange, maxRange, g_maxDesiredRange20a15e8, unk00, unk100: GUESS(low)
 // CombatInventory::unk1A4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a whole number there, read as a float here; the sibling body calls this range the optimal one
 #pragma once
 
@@ -66,16 +66,16 @@ class CombatUtilities
 public:
     static float CalculateDesiredAttackRange(Actor* apAttacker, TESObjectREFR* apTarget);  // compared: 0x86b5d0
 
-    static bool  IsOffensiveItem(TESForm* apItem);                                                                          // callee at 0x86b1b0
-    static void  CalculateItemRanges(Actor* apActor, TESForm* apItem, float* apMinRange, float* apMaxRange, TESForm* apAmmo);  // callee at 0x86aca0
+    static bool  IsOffensiveItem(TESForm* a_item);                                                                          // callee at 0x86b1b0
+    static void  CalculateItemRanges(Actor* apActor, TESForm* a_item, float* a_minRange, float* a_maxRange, TESForm* apAmmo);  // callee at 0x86aca0
     static float GetAttackerTargetExtents(TESObjectREFR* apAttacker, TESObjectREFR* apTarget);                              // callee at 0x8669a0
 
     // The longest range at which the actor can use the item.
-    static float CalculateItemMaxRange(Actor* apActor, TESForm* apItem)
+    static float CalculateItemMaxRange(Actor* apActor, TESForm* a_item)
     {
         float minRange = 0.0f;
         float maxRange = 0.0f;
-        CalculateItemRanges(apActor, apItem, &minRange, &maxRange, nullptr);
+        CalculateItemRanges(apActor, a_item, &minRange, &maxRange, nullptr);
         return maxRange;
     }
 };

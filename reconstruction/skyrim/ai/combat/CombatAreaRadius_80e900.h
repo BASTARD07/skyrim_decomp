@@ -22,7 +22,7 @@
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::operator-, NiPoint3::operator+, NiPoint3::operator*, NiPoint3::operator=, NiPoint2, NiPoint2::x, NiPoint2::y, a_x, a_y, a_z, a_rhs, a_scalar: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_value32049a0: GUESS(low); the name of the merged unit unmapped/support/ObjectRefHandle_20e10.h; guess: the number of the kind sphere
 // CombatAreaRadius::center, CombatAreaRadius::radius: GUESS(low); the names of the merged unit CombatAreaRadius_80e890.h
-// LineSegment::LineSegment, LineSegment::Set, a_start, a_vector, a_radius, Shape::uiType, a_type, CombatObject::refCount, CombatObject::unk0C, CombatObject::Unk*, CombatArea::unk*, CombatArea::Unk*, CombatAreaRadius::unk*: GUESS(low)
+// LineSegment::LineSegment, LineSegment::Set, a_start, a_vector, a_radius, Shape::kind, a_kind, CombatObject::refCount, CombatObject::unk0C, CombatObject::Unk*, CombatArea::unk*, CombatArea::Unk*, CombatAreaRadius::unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -72,9 +72,9 @@ namespace CombatMathUtilities
 struct Shape
 {
     // A shape of a kind.
-    explicit Shape(std::uint32_t a_type) : uiType(a_type) {}
+    explicit Shape(std::uint32_t a_kind) : kind(a_kind) {}
 
-    std::uint32_t uiType;  // 00
+    std::uint32_t kind;  // 00
 };
 
 struct Sphere : public Shape

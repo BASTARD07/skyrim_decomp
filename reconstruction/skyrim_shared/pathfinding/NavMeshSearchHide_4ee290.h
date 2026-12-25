@@ -8,7 +8,7 @@
 // XYLength, BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetEdgeCover: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the sibling member is NavMeshTriangle_GetEdgeCover
 // NavMeshMath_Get2DBaryCentricCoord: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// BSFastNavmeshTriHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSFastNavmeshTriHandle, BSFastNavmeshTriLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AStarSearch::GetNodeConnections, AStarNode, NodeData, pNavMesh, usTriangle, Location, GetCostForPoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PathingRequestHide: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmesh, BSNavmeshTriangle, vertices, triangles, NiPoint3, x, y, z, a_rhs, BSTArray, BSTArray::operator[], BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the array members are the stored values behind the accessors of those names

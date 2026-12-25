@@ -39,6 +39,9 @@ class TESObjectCELL;
 class TESQuest;
 struct LOADED_REF_DATA;
 
+// The handle classes are written out here: with those of BSPointerHandleLookup.h, whose handle has no constructor, the
+// function is not reproduced.
+
 // Counts the users of a reference; the higher bits of the count hold its handle.
 class BSHandleRefObject
 {

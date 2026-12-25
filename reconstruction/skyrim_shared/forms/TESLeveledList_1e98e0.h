@@ -7,6 +7,7 @@
 // TESLeveledList, CALCED_OBJECT, ContainerItemExtra, owner, conditional, healthMult, TESBoundObject, form, count, containerItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); count has 16 bits there, the addition compared here has 32
 // TESLeveledList::AddCalcedObject, arCont, apObject, aiCount, apExtra: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ContainerItemExtra::IsDefault, Compare, Copy, apOther: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ContainerItemExtra::ContainerItemExtra: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSScrapArray, BSScrapArrayAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSTArray_3aa130.h
 // QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_3aa130.h

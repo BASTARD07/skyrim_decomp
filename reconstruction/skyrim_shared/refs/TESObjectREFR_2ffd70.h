@@ -9,7 +9,7 @@
 // TESObjectREFR::GetRadius, TESObjectREFR::HasRadiusOverride, ExtraDataList::GetRadius, IsNearZero, value, epsilon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LOADED_REF_DATA::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_radiusMarker31df280, g_defaultRadius20a8588, kRadiusEpsilon, unk20, unk30, unk38: GUESS(low)
+// g_radiusMarker31df280, g_defaultRadius20a8588, kRadiusEpsilon, kRadiusOverrideBit, unk20, unk30, unk38: GUESS(low)
 // BaseExtraList, BaseExtraList::data, BaseExtraList::presence, _extraData, _lock, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has the later layout, whose list has a virtual destructor
 // unk90, unk9C: GUESS(low)
 #pragma once
@@ -130,8 +130,10 @@ static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 class TESObjectREFR : public TESForm
 {
 public:
+    static constexpr std::uint32_t kRadiusOverrideBit = 13;
+
     // Whether the reference carries its own radius.
-    bool HasRadiusOverride() const { return (formFlags >> 13) & 1; }
+    bool HasRadiusOverride() const { return (formFlags >> kRadiusOverrideBit) & 1; }
 
     float GetRadius() const;  // compared: 0x2ffd70
 

@@ -13,7 +13,7 @@
 // BSTScatterTable, const_iterator, pCur, pEnd, apStart, apEnd, arOther, ForEach, arFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTScatterTableEntry, key, value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FirstUsedEntry, found, a_start, a_end: GUESS(low); after the merged unit bscore/BSTScatterTable436e90.h
-// arKey, arValue, aFunctor: GUESS(low); the parameter names of the cited sibling methods
+// arKey, arValue, aFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); parameters of the cited methods
 // BSTScatterTableEntry::next, BSTScatterTable::capacity, freeCount, sentinel, entries, lastFree, it, last, unk00, unk08, unk0C, unk14, unk18, unk20, unk2C, unk30, unk31: GUESS(low)
 #pragma once
 

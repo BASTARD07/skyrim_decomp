@@ -12,7 +12,7 @@ void QueuedReference::DoRequestHandles()
     const ObjectRefHandle handle = hRef;
     ReferencePtr          ref(handle);
     if (ref) {
-        AutoMemContext memContext(uiMemoryContext);
+        AutoMemContext memContext(memoryContext);
         if (ref->GetVisibleDistant() && !ref->Get3D2()) {
             UseDistant3D();
         }

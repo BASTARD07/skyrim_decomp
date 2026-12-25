@@ -3,9 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::UpdateChildActivates from the cited sibling file (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:28214
-// ftime, plist, fcurrentActivateChildrenTimer, fnewActivateChildrenTimer, bactive, pdata: GUESS(low); the names the note above the cited sibling body gives
 // kActivatingChildren: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// child: GUESS(low); other names are labelled in the header
+// waiting, elapsed, node, before, after, entry, child: GUESS(low); other names are labelled in the header
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x302d50 TESObjectREFR::UpdateChildActivates
 #include "TESObjectREFR_302d50.h"
@@ -15,31 +14,31 @@ constexpr std::uint32_t kActivatingChildren = 1 << 26;
 // Activates the linked references whose delay ran out during this frame; returns whether any are still waiting.
 bool TESObjectREFR::UpdateChildActivates()
 {
-    bool bactive = false;
-    const float ftime = g_secondsSinceLastFrame3275608;
-    BSSimpleList<REF_ACTIVATE_DATA*>* plist = extraList.GetActivateRefChildren();
-    const float fcurrentActivateChildrenTimer = extraList.GetActivateChildrenTimer();
-    float fnewActivateChildrenTimer = fcurrentActivateChildrenTimer + ftime;
+    bool waiting = false;
+    const float elapsed = g_secondsSinceLastFrame3275608;
+    BSSimpleList<REF_ACTIVATE_DATA*>* node = extraList.GetActivateRefChildren();
+    const float before = extraList.GetActivateChildrenTimer();
+    float after = before + elapsed;
 
-    while (plist && !plist->IsEmpty()) {
-        REF_ACTIVATE_DATA* pdata = plist->m_item;
-        if (pdata->fDelay > fcurrentActivateChildrenTimer) {
-            if (pdata->fDelay <= fnewActivateChildrenTimer) {
-                ObjectRefHandlePtr child(pdata->hRef);
+    while (node && !node->IsEmpty()) {
+        REF_ACTIVATE_DATA* entry = node->m_item;
+        if (entry->fDelay > before) {
+            if (entry->fDelay <= after) {
+                ObjectRefHandlePtr child(entry->hRef);
                 if (child) {
                     child->ActivateRef(this, 0, nullptr, 1, false);
                 }
             } else {
-                bactive = true;
+                waiting = true;
             }
         }
-        plist = plist->m_pkNext;
+        node = node->m_pkNext;
     }
 
-    if (!bactive) {
+    if (!waiting) {
         RemoveChange(kActivatingChildren);
-        fnewActivateChildrenTimer = 0.0f;
+        after = 0.0f;
     }
-    extraList.SetActivateChildrenTimer(fnewActivateChildrenTimer);
-    return bactive;
+    extraList.SetActivateChildrenTimer(after);
+    return waiting;
 }

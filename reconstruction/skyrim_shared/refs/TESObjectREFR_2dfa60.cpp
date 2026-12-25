@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::GetEditorLocation2 from the cited sibling file (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:37068
-// pstartingPosition: GUESS(low); the name the note above the sibling body gives
-// result, fallbackCell: GUESS(low); other names are labelled in the header
+// result, placed, fallbackCell: GUESS(low); other names are labelled in the header
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2dfa60 TESObjectREFR::GetEditorLocation2
 #include "TESObjectREFR_2dfa60.h"
@@ -31,10 +30,10 @@ bool TESObjectREFR::GetEditorLocation2(NiPoint3& a_outPos, NiPoint3& a_outRot, T
     }
 
     if (a_outWorldOrCell) {
-        ExtraStartingPosition* pstartingPosition = static_cast<ExtraStartingPosition*>(extraList.GetByType(ExtraDataType::kStartingPosition));
-        if (pstartingPosition) {
-            a_outPos = pstartingPosition->startPosition.pos;
-            a_outRot = pstartingPosition->startPosition.rot;
+        ExtraStartingPosition* placed = static_cast<ExtraStartingPosition*>(extraList.GetByType(ExtraDataType::kStartingPosition));
+        if (placed) {
+            a_outPos = placed->startPosition.pos;
+            a_outRot = placed->startPosition.rot;
             result = true;
         } else if (!CanBeMoved()) {
             a_outPos = data.location;

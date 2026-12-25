@@ -4,13 +4,11 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_004e0000_od.cpp:3068
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAnimGroupSequence, NiControllerSequence: EXE_RTTI
-// cloningProcess: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiControllerSequence::name, arraySize, arrayGrowBy, interpArray, idTagArray, seqWeight, textKeys, cycleType, frequency, beginKeyTime, endKeyTime, lastTime, weightedLastTime, lastScaledTime, owner, state, offset, startTime, endTime, destFrame, partnerSequence, accumRootName, accumRoot, deprecatedStringPalette, curAnimNIdx, animNotes, numNotes, removableObjects, InterpArrayItem, IDTag, a_cloning, unkA2, unkA4, unkB3, unkB4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in the merged gamebryo/nimain/NiObject_f55200.h
 // BSFixedString, a_rhs, _data, NiTextKeyExtraData, NiControllerManager, NiStringPalette, BSAnimNote: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiCloningProcess and its tables, NiAVObject: from the included gamebryo/nimain/NiAVObject_edc850.h, labelled there
-// Functionf59170, a_dest, a_name, a_slots, a_growBy, animGroup, unk34, unk5C, unk7C: GUESS(low)
-// apAnimGroup, apSeq: GUESS(low); the names the "pdb params" note above the sibling body gives
+// Functionf59170, a_group, a_source, cloning, a_dest, a_name, a_slots, a_growBy, animGroup, unk34, unk5C, unk7C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -93,7 +91,7 @@ static_assert(sizeof(NiControllerSequence) == 0xB8, "NiControllerSequence size")
 class BSAnimGroupSequence : public NiControllerSequence
 {
 public:
-    BSAnimGroupSequence(NiRefObject* apAnimGroup, NiControllerSequence* apSeq);  // compared: 0x21ff50
+    BSAnimGroupSequence(NiRefObject* a_group, NiControllerSequence* a_source);  // compared: 0x21ff50
     ~BSAnimGroupSequence() override;
 
     NiPointer<NiRefObject> animGroup;  // B8

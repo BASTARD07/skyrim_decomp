@@ -16,7 +16,7 @@ void BGSEntryPointFunction::SetBooleanGraphVariableFunction(TESObjectREFR*, std:
         if (!apData || apData->GetType() == BGSEntryPointFunctionData::FunctionType::kBooleanGraphVariable) {
             const BGSEntryPointFunctionDataBooleanGraphVariable* variable = static_cast<const BGSEntryPointFunctionDataBooleanGraphVariable*>(apData);
             BShkbAnimationGraph* graph = static_cast<BShkbAnimationGraph*>(apFunctionArgument[0]);
-            // The null test is in the cited sibling body too, although the check above has made it.
+            // The check above tests only as many arguments as the global count says, so the graph is tested here as well.
             if (graph && std::strlen(variable->GetText()) != 0) {
                 const BSFixedStringCI name(variable->GetText());
                 graph->SetGraphVariableBool(name, true);

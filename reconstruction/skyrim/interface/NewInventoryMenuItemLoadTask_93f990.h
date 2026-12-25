@@ -8,7 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c80000_8_f4.cpp:230 resembles BSQueuedResourceCollection::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NewInventoryMenuItemLoadTask, NewInventoryMenuItemLoadTask::DoRequestHandles, NewInventoryMenuItemLoadTask::pBound, NewInventoryMenuItemLoadTask::pTempRef, BoundObjectInfo, BoundObjectInfo::BoundObjectInfo, BoundObjectInfo::pModel, BoundObjectInfo::uiLODMult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class name is also in the image's type information
 // BSQueuedResourceCollection, BSQueuedResourceCollection::Add, BSTArray::Add: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSQueuedResourceCollection::pendingCount, BSQueuedResourceCollection::needNotifyFlag, BSQueuedResourceCollection::queue, PostFlushNotify, PostFlushNotify::state, PostFlushNotify::next, QueuedResourceEntry, QueuedFile, QueuedFile::refCount, QueuedFile::unk0C, QueuedFile::unk10, QueuedFile::priority, QueuedFile::unk13, QueuedFile::threadDepthMarker, QueuedFile::parent, QueuedFile::children, QueuedFile::state: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSQueuedResourceCollection::pendingCount, BSQueuedResourceCollection::needNotifyFlag, BSQueuedResourceCollection::queue, PostFlushNotify, PostFlushNotify::state, PostFlushNotify::next, QueuedResourceEntry, QueuedFile, QueuedFile::refCount, QueuedFile::unk0C, QueuedFile::unk10, QueuedFile::priority, QueuedFile::unk13, QueuedFile::parent, QueuedFile::children, QueuedFile::state: CRASHLOGGER_PDB(59818@2026.10.24)
+// QueuedFile::memoryContext: GUESS(low); as in bssystem/QueuedReference_193770.h, whose functions read it so; the CrashLogger type has a thread marker there
 // BSModelDB, BSModelDB::DBTraits, BSModelDB::DBTraits::ArgsType, BSModelDB::DBTraits::ArgsType::LODmult, BSModelDB::DBTraits::ArgsType::texLoadLevel, BSModelDB::DBTraits::ArgsType::unk8, BSModelDB::DBTraits::ArgsType::unk9, BSModelDB::DBTraits::ArgsType::unkA, BSModelDB::DBTraits::ArgsType::postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESForm::formType, FormType, FormType::Static, TESBoundObject, TESBoundObject::BOUND_DATA, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, TESObjectREFR, TESObjectSTAT, TESModel, BSFixedString, BSFixedString::BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArray::data, BSTArray::capacity, BSTArrayBase, BSTArrayBase::_size, BSTArrayBase::IAllocatorFunctor, BSTArrayBase::IAllocatorFunctor::Allocate, BSTArrayBase::IAllocatorFunctor::Reallocate, BSTArrayBase::IAllocatorFunctor::Deallocate, BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::data, BSTSmallArrayHeapAllocator::capacity, BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_local, BSTSmallArrayHeapAllocator::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -254,7 +255,7 @@ public:
     std::uint16_t unk10;              // 10
     std::uint8_t  priority;           // 12
     std::uint8_t  unk13[5];           // 13
-    std::int32_t  threadDepthMarker;  // 18
+    std::uint32_t memoryContext;      // 18
     std::uint32_t unk1C;              // 1C
     QueuedFile*   parent;             // 20
     void*         children;           // 28

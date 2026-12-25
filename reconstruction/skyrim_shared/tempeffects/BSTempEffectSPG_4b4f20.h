@@ -10,7 +10,8 @@
 // SetAt, AllEffectsMap, CreateGeometry: SYMBOLS(tesv-2013-map)
 // ProcessLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessLists::Function784ad0, g_processLists219e570: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_379f60.h
-// a_effect, PointerMapTraits_4b4f20, KeyType, ValueType, HashPolicy, StorageType, HashKey, arCRC, arKey, kValue, pEntry, kFunctor, K, V: GUESS(low)
+// kValue, pEntry, kFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_effect, PointerMapTraits_4b4f20, KeyType, ValueType, HashPolicy, StorageType, HashKey, a_crc, a_key, K, V: GUESS(low)
 // EntryType: SIBLING(fo4-private@1b765c70, author-permission)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228 (through the included table header)
 #pragma once
@@ -25,9 +26,9 @@
 class BGSShaderParticleGeometryData;
 
 // Hashes the address, not the record.
-inline void HashKey(std::uint32_t& arCRC, BGSShaderParticleGeometryData* const& arKey)
+inline void HashKey(std::uint32_t& a_crc, BGSShaderParticleGeometryData* const& a_key)
 {
-    CRC32Calculator::SizeOf64(arCRC, reinterpret_cast<std::uint64_t>(arKey));
+    CRC32Calculator::SizeOf64(a_crc, reinterpret_cast<std::uint64_t>(a_key));
 }
 
 // The types of a table from one pointer to another, with entries from the process allocator.
@@ -41,7 +42,8 @@ struct PointerMapTraits_4b4f20
     typedef ScatterTableHeapStorage<EntryType> StorageType;
 };
 
-// The map: the table with the lookup and the plain insert.
+// The hash map from its scatter table on, with the lookup and the plain insert. The whole map has eight bytes before the
+// table, as in quest/TESQuest_3d90a0.h; the merged BSTempEffectSPG.h names the static at the table, so this view starts there.
 template <class K, class V>
 class BSTHashMap : public BSTScatterTable<PointerMapTraits_4b4f20<K, V>>
 {
@@ -109,7 +111,7 @@ public:
 
     void CreateGeometry();  // callee at 0x4b5290
 
-    static BSTHashMap<BGSShaderParticleGeometryData*, BSTempEffectSPG*> AllEffectsMap;  // data at 0x20b2f28
+    static BSTHashMap<BGSShaderParticleGeometryData*, BSTempEffectSPG*> AllEffectsMap;  // the table at 0x20b2f28
 
     BGSShaderParticleGeometryData* data;            // 30
     NiAVObject*                    spg3D;           // 38

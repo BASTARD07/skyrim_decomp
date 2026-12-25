@@ -20,6 +20,7 @@
 // BSHandleRefObject, DeleteThis, IncRefCount, DecRefCount, kRefCountMask, NiPointer, NiPointer::reset, NiPointer::get, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::InitScripts, SendInitScript, IsDeleted, GetHandle, CreateHandle, BSPointerHandleSmartPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPointer::Attach: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTArray, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase::_size, BSSpinLock, _owningThread, _lockCount, BSTEventSink, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_object: GUESS(low)
 // refCount, HandleEntry, flags, ptr, handle, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, ObjectRefHandlePtr, a_out, unk04, unk0C: GUESS(low); the names of the merged unit BSPointerHandleLookup.h
 // g_invalidHandle219e55c: GUESS(low); it has the name and type of many merged units, such as bsscript/GameFunctions_356ff0.h
@@ -38,6 +39,9 @@
 
 class TESObjectCELL;
 struct LOADED_REF_DATA;
+
+// The handle classes are written out here: with those of BSPointerHandleLookup.h, whose handle has no constructor, the
+// function is not reproduced.
 
 // Counts the users of a reference; the higher bits of the count hold its handle.
 class BSHandleRefObject
@@ -208,12 +212,41 @@ struct TESInitScriptEvent
     NiPointer<TESObjectREFR> objectInitialized;  // 00
 };
 
+// An engine array.
+template <class T>
+class BSTArray
+{
+public:
+    T*            _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
+    std::uint32_t _size;      // 10
+    std::uint32_t unk14;      // 14
+};
+
+struct BSSpinLock
+{
+    std::uint32_t _owningThread;  // 00
+    std::uint32_t _lockCount;     // 04
+};
+
+template <class Event>
+class BSTEventSink;
+
+// Hands an event to everyone who asked for it.
 template <class Event>
 class BSTEventSource
 {
 public:
     void SendEvent(const Event* a_event);  // callee at 0x2fb050
+
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
 };
+static_assert(sizeof(BSTEventSource<TESInitScriptEvent>) == 0x58, "BSTEventSource size");
 
 // Partial view of the object that holds the event sources of the script system.
 class ScriptEventSourceHolder

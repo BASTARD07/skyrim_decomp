@@ -9,10 +9,10 @@
 #include "TESObjectREFR_2fc9e0.h"
 
 // Adds the behaviour graph project that belongs to the given 3D to the list; returns whether there is one.
-bool TESObjectREFR::PopulateGraphProjectsToLoad(const NiAVObject* ap3D, BSScrapArray<BSStaticStringT<260>>& arProjects) const
+bool TESObjectREFR::PopulateGraphProjectsToLoad(const NiAVObject* apRoot3D, BSScrapArray<BSStaticStringT<260>>& arProjects) const
 {
     BSStaticStringT<260> projectFilename;
-    if (ap3D && Function2fd880(ap3D, projectFilename)) {
+    if (apRoot3D && Function2fd880(apRoot3D, projectFilename)) {
         arProjects.Add(projectFilename);
         return true;
     }

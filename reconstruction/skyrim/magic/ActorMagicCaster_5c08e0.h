@@ -11,7 +11,7 @@
 // NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // kCastingArtAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectSetting::GetLight, CastingFlags, CastingFlags::bits, CastingFlags::Test: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESObjectLIGH::GenDynamic: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named in the comments of the cited light body
+// TESObjectLIGH::GenDynamic: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in src/f4staging/f4blk_140320000_0_f4.cpp:309
 // ActorMagicCaster::AttachLight: SYMBOLS(fo4-pdb); guess: that this step is the function of that name
 // ShadowSceneNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // RefAttachTechniqueInput::AttachNodes, ShadowSceneNode::FindQueuedAddLight, RunCollisionCommandE, Actor::GetCurrentProcessType, g_shadowSceneNode20d68b0: GUESS(low); the names merged units give these callees and this global, as skyrim/magic/ActorMagicCaster_5c0700.h does with Function5c0cd0

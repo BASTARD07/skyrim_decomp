@@ -13,6 +13,7 @@
 // InitFromLeveledItemBase, InitScripts, GetLeveledItemBase, CalculateCurrentFormListForRef, IsDefault, AddToExtraDataList, InitialReserve, leveledItem, calcedObjects, leveledList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kObjectChange, kInitialCapacity: GUESS(low)
 // ContainerItemExtra::conditional: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a union there
+// TESLeveledList::InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, GetChanceNone, GetMultCalc, GetLevDifferenceMax, GetCanContainFormsOfType, a_type, LEVELED_OBJECT, entries, chanceNone, llFlags, numEntries, chanceGlobal, TESGlobal, unk13, unk18, BOUND_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_ref, list, object, a_elementSize, a_allocator, a_functor, a_count, a_capacity, functor, a_index, unk0C, unk00, unk20, unk30, unk38, Unk3B to Unk83: GUESS(low)
 // BaseExtraList, BaseExtraList::data, BaseExtraList::presence, _extraData, _lock, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has the later layout, whose list has a virtual destructor
 // unk90, unk9C: GUESS(low)
@@ -22,6 +23,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "declarations/BaseFormComponent.h"
 #include "declarations/TESForm.h"
 
 class ScrapHeap;
@@ -137,11 +139,34 @@ struct CALCED_OBJECT
 };
 static_assert(sizeof(CALCED_OBJECT) == 0x28, "CALCED_OBJECT size");
 
-class TESLeveledList
+struct LEVELED_OBJECT;
+class TESGlobal;
+
+// A list of things to pick from by level.
+class TESLeveledList : public BaseFormComponent
 {
 public:
+    ~TESLeveledList() override;                                        // 00
+    void InitializeDataComponent() override;                           // 01
+    void ClearDataComponent() override;                                // 02
+    void CopyComponent(BaseFormComponent* a_rhs) override;             // 03
+    virtual std::uint8_t GetChanceNone();                              // 04
+    virtual bool         GetMultCalc();                                // 05
+    virtual std::int32_t GetLevDifferenceMax();                        // 06
+    virtual bool         GetCanContainFormsOfType(FormType a_type) const;  // 07
+
     void CalculateCurrentFormListForRef(TESObjectREFR* a_ref, BSScrapArray<CALCED_OBJECT>& list);  // callee at 0x1e9530
+
+    LEVELED_OBJECT* entries;       // 08
+    std::int8_t     chanceNone;    // 10
+    std::uint8_t    llFlags;       // 11
+    std::uint8_t    numEntries;    // 12
+    std::uint8_t    unk13;         // 13
+    std::uint32_t   unk14;         // 14
+    void*           unk18;         // 18
+    TESGlobal*      chanceGlobal;  // 20
 };
+static_assert(sizeof(TESLeveledList) == 0x28, "TESLeveledList size");
 
 // Partial view of a leveled item form.
 class TESLevItem
