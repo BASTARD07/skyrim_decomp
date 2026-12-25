@@ -65,7 +65,8 @@ public:
     // The result given when no request was made. The name of the enumerator is not known.
     static constexpr BSPlatform::BNetResult kNoAnswer = static_cast<BSPlatform::BNetResult>(2);
 
-    // Each empties a_out, starts a request on every source, waits for them all and returns the shared result.
+    // Each empties a_out. When state and its unk0A are set, it then starts its kind of requests on every source, waits for
+    // them and returns the result they share. Otherwise it returns kNoAnswer.
     BSPlatform::BNetResult Function12bdab0(BSTArray<BSPlatform::BSUserContent>& a_out);  // compared: 0x12bdab0
     BSPlatform::BNetResult Function12bdcf0(BSTArray<BSPlatform::BSUserContent>& a_out);  // compared: 0x12bdcf0
     BSPlatform::BNetResult Function12be160(BSTArray<BSPlatform::BSUserContent>& a_out);  // compared: 0x12be160

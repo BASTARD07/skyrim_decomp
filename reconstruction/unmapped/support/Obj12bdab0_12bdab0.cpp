@@ -12,9 +12,9 @@
 // Adapted bodies: none.
 #include "Obj12bdab0_12bdab0.h"
 
-// Empties a_out. When state is set and its unk0A too, starts a search on every source, waits for the answers, which the callback copies,
-// and returns the result that the request recorded. Otherwise returns kNoAnswer.
-// The value the callback stores in result is replaced after the wait.
+// Empties a_out. When state is set and its unk0A too, starts a search on every source, waits for it
+// and returns the result that the request recorded. Otherwise returns kNoAnswer. The callback copies the content when its result is zero.
+// NOTE: the value the callback stores in result is replaced after the wait, as in the original.
 BSPlatform::BNetResult Obj12bdab0::Function12bdab0(BSTArray<BSPlatform::BSUserContent>& a_out)
 {
     auto result = kNoAnswer;
