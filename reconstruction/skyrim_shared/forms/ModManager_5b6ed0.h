@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ModManager: EXE_RTTI
 // data, TESFile, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString, _data, IsChecked, FindModByFileName_14016D1B0, SetChecked: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSFixedString, _data, IsChecked, FindModByFileName_14016D1B0, SetChecked, CheckMastersPresent, ReadPluginsTxt, WritePluginsTxt: CRASHLOGGER_PDB(59818@2026.10.24)
 // FixModDependencies: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CheckMastersPresent, a_checked, ReadPluginsTxt, a_names, a_unk, WritePluginsTxt, a_files, a_name, g_dataHandler219ded8: GUESS(low)
+// a_checked, a_names, a_unk, a_files, a_name, g_dataHandler219ded8: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 

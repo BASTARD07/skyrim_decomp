@@ -2,9 +2,9 @@
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // CombatBehaviorTreeNode: EXE_RTTI
-// name, parent, children: CRASHLOGGER_PDB(59818@2026.10.24)
+// name, parent, children, GetName, Enter, Exit, Update, Abort, SaveGame, LoadGame, Validate, GetType: CRASHLOGGER_PDB(59818@2026.10.24)
 // WeightedRandomChildSelector, SelectChild, childCount, CombatBehaviorTreeValueNode, GetValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_node, a_currentChild, kNoChild, pickedChildren, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09: GUESS(low)
+// a_node, a_currentChild, kNoChild, pickedChildren: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 
@@ -25,20 +25,20 @@ private:
     std::uint32_t pickedChildren;  // 00, one bit for each child
 };
 
-// A node of the tree that decides what a fighter does.
+// A node of the tree that decides what a fighter does. Only the places of slots 01 to 09 count here, so they stand without parameters and results.
 class CombatBehaviorTreeNode
 {
 public:
     virtual ~CombatBehaviorTreeNode();  // 00
-    virtual void Unk01();               // 01
-    virtual void Unk02();               // 02
-    virtual void Unk03();               // 03
-    virtual void Unk04();               // 04
-    virtual void Unk05();               // 05
-    virtual void Unk06();               // 06
-    virtual void Unk07();               // 07
-    virtual void Unk08();               // 08
-    virtual void Unk09();               // 09
+    virtual void GetName();             // 01
+    virtual void Enter();               // 02
+    virtual void Exit();                // 03
+    virtual void Update();              // 04
+    virtual void Abort();               // 05
+    virtual void SaveGame();            // 06
+    virtual void LoadGame();            // 07
+    virtual void Validate();            // 08
+    virtual void GetType();             // 09
 
     const char*              name;        // 08, the text of a pooled string
     CombatBehaviorTreeNode*  parent;      // 10

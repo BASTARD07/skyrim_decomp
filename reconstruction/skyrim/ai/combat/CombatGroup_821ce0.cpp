@@ -6,7 +6,7 @@
 // CI hash: 0x821ce0 ?UpdateMembers@CombatGroup@@QEAAXXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_0_f5.cpp:235 CombatGroup::UpdateMembers (CC0-1.0)
 // Adapted bodies: CombatGroup::UpdateMembers
-// kFullyDetected, kHeadVisible, i, member, j, target, state, lowDistance: GUESS(low)
+// kFullyDetected, kHeadVisible, i, entry, member, j, target, state, lowDistance: GUESS(low)
 #include "CombatGroup_821ce0.h"
 
 // Lets the members that are not fully processed notice the targets, near ones without any doubt.

@@ -63,6 +63,7 @@ bool CombatInventory::AddItem(CombatInventoryItem* a_item, BGSEquipSlot* a_slot)
                 item->itemSlot = itemSlot;
                 BSTArray<NiPointer<CombatInventoryItem>, BSTArrayHeapAllocator>& items = inventoryItems[static_cast<std::int32_t>(item->GetCategory())];
                 const std::uint32_t place = FindSortedPlace(items, item, CompareItems_82a100);
+                // NOTE: original tests the place, although the search always gives one.
                 if (place != BSTArrayBase::kNoIndex) {
                     items.InsertAt(place, item);
                 }
@@ -99,6 +100,7 @@ inline void AddBuiltFrom(BSTArray<T, A>& a_array, From* a_from)
 // Puts away what the same hands hold, then takes up the item.
 void CombatInventory::Equip(std::uint32_t a_slot, CombatInventoryItem* a_item)
 {
+    // NOTE: original names the list here and still reads the length from the member in the loop below, as the sibling body does.
     BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>& items = equippedItems;
     if (FindEquippedItem(items, a_item) != BSTArrayBase::kNoIndex) {
         return;

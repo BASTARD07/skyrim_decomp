@@ -13,7 +13,7 @@
 IntSeenData* TESObjectCELL::GetIntSeenSection(std::int8_t a_x, std::int8_t a_y, bool a_create)
 {
     // The allocation context for seen data.
-    constexpr std::uint32_t kSeenDataContext = 106;
+    constexpr std::uint32_t kSeenDataContext = 0x6A;
     constexpr std::uint32_t kSeenDataChanged = 1u << 31;
 
     AutoMemContext context(kSeenDataContext);

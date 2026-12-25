@@ -11,7 +11,7 @@
 // a_values, a_count, componentSize, count, longest, i, length, maximum, text, a_stream: GUESS(low)
 #include "NiStream_ee7ab0.h"
 
-// Writes one value as a single component.
+// Writes values, or the letters of a text, that all have the same size.
 template <class T>
 inline void NiStreamSaveBinary(NiBinaryStream& a_stream, const T* a_values, std::uint32_t a_count = 1)
 {

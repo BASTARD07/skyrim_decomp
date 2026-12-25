@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through HeldReference.h; names from a sibling symbol file through AutoMemContext.h; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names, also with layouts through HeldReference.h; names from a sibling symbol file through AutoMemContext.h; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, references, spinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AttachReference, ExitReferenceListLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // lootBag, DetermineCOCPlacement, FillLootBag, CreateLootBagAtRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// LootBagFiller, ReferenceVisitor2cf200, fill, CellReferenceSet, ForEach, a_visitor, unk00, _capacity, _free, _good, _sentinel, _entries, a_reference, unkB8, a_position, a_angle, AttachReference, a_persistent, ExitReferenceListLock, a_lootBag, g_lootBagObject21a3690: GUESS(low)
+// LootBagFiller, ReferenceVisitor2cf200, fill, CellReferenceSet, ForEach, a_visitor, unk00, _capacity, _free, _good, _sentinel, _entries, a_reference, unkB8, a_position, a_angle, a_persistent, unk18, unk20, a_lootBag, g_lootBagObject21a3690: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 
@@ -38,7 +39,7 @@ public:
     std::uint32_t  _good;      // 0C
     const void*    _sentinel;  // 10
     std::uint64_t  unk18;      // 18
-    TESObjectREFR* _entries;   // 20, the slots, each a reference and the next slot
+    void*          _entries;   // 20, the slots, each a reference and the next slot
 };
 
 class TESObjectCELL : public TESForm

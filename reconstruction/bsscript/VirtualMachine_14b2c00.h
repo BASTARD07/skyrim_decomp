@@ -39,7 +39,7 @@ public:
     const CharT* c_str() const { return _data; }
 
 private:
-    // noexcept: only the destructor calls it, and a destructor does not throw.
+    // noexcept: the exception data of 0x14a1a00 has a terminate state, which belongs to the release of a string there
     void ReleaseEntry() noexcept;  // callee at 0xeb1100
 
     const CharT* _data;  // 00

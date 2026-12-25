@@ -27,7 +27,7 @@ public:
 
     ~BSTScatterTableBase() { KillTable(); }
 
-    // noexcept: a throw while the slots are given back ends the program; the callers are built on that
+    // noexcept: the exception data of the destructor at 0x1f9120 has a terminate state and no cleanup of the table around this call
     void KillTable() noexcept;
 
     // Hands every value to a functor and empties its slot; gives the slots back when asked to.

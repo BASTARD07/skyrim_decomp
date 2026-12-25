@@ -18,6 +18,7 @@ void BGSAttackDataMap::Copy(const BGSAttackDataMap* a_other)
         AttackDataTable::Iterator it = a_other->attackDataMap.Begin();
         while (it.entry != a_other->attackDataMap.End()) {
             NiPointer<BGSAttackData> source;
+            // NOTE: original tests the entry, although the loop only stops at used ones.
             if (it.entry) {
                 source = it.entry->Value;
             }

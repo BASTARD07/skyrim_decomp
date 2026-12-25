@@ -17,15 +17,14 @@
 #include "BSTObjectArena_6bd7e0.h"
 
 class Counted20c650;
-// noexcept: called from a destructor.
+// noexcept: 0x21e5e0 calls it while it owns an object and has no exception data.
 void Release20c650(Counted20c650* a_object) noexcept;  // callee at 0x20c650
 
 // One owner of an object that is let go through a function of its own; an empty one is let go too.
 class Pointer20c650
 {
 public:
-    // noexcept: only a pointer changes its owner.
-    Pointer20c650(Pointer20c650&& a_other) noexcept : object(a_other.object) { a_other.object = nullptr; }
+    Pointer20c650(Pointer20c650&& a_other) : object(a_other.object) { a_other.object = nullptr; }
     ~Pointer20c650() { Release20c650(object); }
 
 private:

@@ -1,7 +1,8 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts through hkXmlStreamParser_cc0f00.h; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names, also with layouts through hkXmlStreamParser_cc0f00.h; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// hkXmlStreamParser_c6f370, advance, ParseValuecc13d0, a_text, a_value, Reader_c6f370, kValue, kFailure, ReadValues, a_values, a_count, BeginListc6f770, EndListc6f700, _skipWhiteSpace, parser: GUESS(low)
+// advance, _skipWhiteSpace: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkXmlStreamParser_c6f370, ParseValuecc13d0, a_text, a_value, Reader_c6f370, kValue, kFailure, ReadValues, a_values, a_count, BeginListc6f770, EndListc6f700, parser: GUESS(low)
 // hkXmlStreamParser, LexemeSpan, getLexeme: from the included header, labelled there
 #pragma once
 

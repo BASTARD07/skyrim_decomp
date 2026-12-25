@@ -25,6 +25,7 @@ void* bhkThreadMemorySource::blockAlloc(std::int32_t a_bytes)
         if (!block) {
             block = MemoryManager::Instance().Allocate(bytes, kAlignment, true);
             if (block) {
+                // NOTE: original works the size of the block out and never uses it.
                 a_bytes = static_cast<std::int32_t>(GetBlockSize_cddb50(&MemoryManager::Instance(), block, false));
                 break;
             }

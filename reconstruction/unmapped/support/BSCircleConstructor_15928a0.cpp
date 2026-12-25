@@ -6,7 +6,7 @@
 // CI hash: 0x15928a0 ?CreateWireData@BSCircleConstructor@@UEAA_NAEAV?$BSTArray@VNiPoint3@@VBSScrapArrayAllocator@@@@AEAV?$BSTArray@UNiColorA@@VBSScrapArrayAllocator@@@@AEAV?$BSTArray@EVBSScrapArrayAllocator@@@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d00000_7_f4_mbstarray-nipoint3copy-nipoint3.cpp:61 BSCircleConstructor::CreateWireData (CC0-1.0)
 // Adapted bodies: BSCircleConstructor::CreateWireData
-// a_array, kFullTurn, step, angle, sine, cosine: GUESS(low)
+// SetAllocSize, a_array, a_count, i, kFullTurn, step, angle, sine, cosine: GUESS(low)
 #include "BSCircleConstructor_15928a0.h"
 
 // Makes room for a number of elements.

@@ -23,7 +23,7 @@ public:
     }
 
 private:
-    // noexcept: only the destructor calls it, and a destructor does not throw.
+    // noexcept: the exception data of 0x17c7370 has a terminate state of its own that covers this release.
     static void Free(char* a_text) noexcept { MemoryManager::Instance().Deallocate(a_text, false); }
 
     char*         text;     // 00

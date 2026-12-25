@@ -42,7 +42,7 @@ class TriangleList1147360
 public:
     Triangle1147360* Add(const Triangle1147360& a_triangle);  // callee at 0x11520d0
 
-    std::uint64_t unk00;  // 00
+    std::uint64_t unk00;  // 00, the size of the list is not known
 };
 
 class MeshBuilder1147360
