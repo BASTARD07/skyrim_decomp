@@ -4,7 +4,6 @@
 // BSResource::AsyncArchiveStream: CRASHLOGGER_PDB(59818@2026.10.24); the class sits in an unnamed namespace in the image
 // BSResource::StreamBase, BSResource::Stream, BSResource::AsyncStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // StreamBase::DoOpen, StreamBase::DoClose, StreamBase::DoGetKey, StreamBase::DoGetInfo, StreamBase::totalSize, StreamBase::flags, StreamBase::kWritable, StreamBase::kRefCountBeg, StreamBase::kRefCountMask, StreamBase::IncRef, StreamBase::DecRef, AsyncStream::minPacketSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Stream::DoClone, Stream::DoRead, Stream::DoWrite, Stream::DoSeek, Stream::DoSetEndOfStream, Stream::DoGetName, Stream::DoCreateAsync, SeekMode, BSFixedString, a_out, a_buffer, a_toRead, a_read, a_toWrite, a_written, a_toSeek, a_mode, a_sought, a_dst, a_streamOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StreamBase::unk0C: GUESS(low); not read here, it places the reference count at the offset the image uses
 // AsyncStream::Unk_05, AsyncStream::Unk_06, AsyncStream::Unk_07, AsyncStream::Unk_08, AsyncStream::Unk_09, AsyncStream::Unk_0A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AsyncArchiveStream::source, AsyncArchiveStream::unk28, AsyncArchiveStream::unk30: GUESS(low); offsets from the image
@@ -20,13 +19,8 @@
 #include "../bscore/BSTSmartPointer.h"
 #include "LocationTree_ed13b0.h"
 
-class BSFixedString;
-
 namespace BSResource
 {
-    class AsyncStream;
-    enum class SeekMode;
-
     // Root of the resource streams; the reference count lives in the upper bits of flags.
     class StreamBase
     {
@@ -74,17 +68,9 @@ namespace BSResource
     };
     static_assert(sizeof(StreamBase) == 0x18, "StreamBase size");
 
-    // Synchronous stream.
+    // Synchronous stream; its own slots are not needed here.
     class Stream : public StreamBase
     {
-    public:
-        virtual void DoClone(BSTSmartPointer<Stream>& a_out) const = 0;                                                // 05
-        virtual ErrorCode DoRead(void* a_buffer, std::uint64_t a_toRead, std::uint64_t& a_read) const = 0;             // 06
-        virtual ErrorCode DoWrite(const void* a_buffer, std::uint64_t a_toWrite, std::uint64_t& a_written) const = 0;  // 07
-        virtual ErrorCode DoSeek(std::uint64_t a_toSeek, SeekMode a_mode, std::uint64_t& a_sought) const = 0;          // 08
-        virtual ErrorCode DoSetEndOfStream();                                                                          // 09
-        virtual bool DoGetName(BSFixedString& a_dst) const;                                                            // 0A
-        virtual ErrorCode DoCreateAsync(BSTSmartPointer<AsyncStream>& a_streamOut) const;                              // 0B
     };
 
     // Asynchronous stream.
