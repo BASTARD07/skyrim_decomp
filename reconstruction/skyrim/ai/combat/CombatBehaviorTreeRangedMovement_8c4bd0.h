@@ -1,0 +1,67 @@
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations, sibling decompilation code and community declarations).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
+// CombatBehaviorTreeRangedMovement, CombatBehaviorContextRangedMovement, CombatBehaviorStrafe, ConditionalChildSelector, CombatBehaviorChildSelector: EXE_RTTI
+// MovementStateView_11d69f0, Function11d69f0, Function8c3e70, Function8f3650, RandomNode, a_actor, a_name, a_chance, a_node: GUESS(low)
+// CombatBehaviorCallExpression, CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
+// kText_1964258, kText_1964270, kText_1964288, kText_195a908, kText_195a9b8, kText_19642a8, kText_19642b8, kText_195b6e8, kText_195c0b8, kText_19642c8, kText_19642e0, kText_19642f0, kText_195aa04, kText_19642f8: GUESS(low)
+#pragma once
+
+#include "CombatBehaviorTree_8c4bd0.h"
+
+class CombatBehaviorStrafe;
+class ConditionalChildSelector;
+template <class T>
+class CombatBehaviorChildSelector;
+
+// The texts are defined in the image; the tree only needs their addresses.
+extern const char kText_1964258[];  // 0x1964258, the name of the context node
+extern const char kText_1964270[];  // 0x1964270, the name of the node that repeats
+extern const char kText_1964288[];  // 0x1964288, the name of the selector of the range
+extern const char kText_195a908[];  // 0x195a908, the name of the selector outside the range
+extern const char kText_195a9b8[];  // 0x195a9b8, the name of the selector inside the range
+extern const char kText_19642a8[];  // 0x19642a8, the name of the linked tree for cover
+extern const char kText_19642b8[];  // 0x19642b8, the name of the node that takes cover
+extern const char kText_195b6e8[];  // 0x195b6e8, the name of the linked tree for the attack location
+extern const char kText_195c0b8[];  // 0x195c0b8, the name of the node that finds an attack location
+extern const char kText_19642c8[];  // 0x19642c8, the name of the node that keeps the range
+extern const char kText_19642e0[];  // 0x19642e0, the name of the selector of the strafing kind
+extern const char kText_19642f0[];  // 0x19642f0, the name of the strafing node
+extern const char kText_195aa04[];  // 0x195aa04, the name of the circling node
+extern const char kText_19642f8[];  // 0x19642f8, the name of the idle node
+
+float Function8f3650(Actor* a_actor);  // callee at 0x8f3650
+
+// Only the member the tree asks is declared.
+class CombatBehaviorContextRangedMovement
+{
+public:
+    bool Function8c3e70();  // callee at 0x8c3e70
+};
+
+// The member of IMovementState the tree asks, which the merged class does not declare.
+class MovementStateView_11d69f0 : public IMovementState
+{
+public:
+    bool Function11d69f0() const;  // callee at 0x11d69f0
+};
+
+// These instances stand elsewhere in the game; they are declared only.
+template <>
+CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorCircle>();  // callee at 0x8c58f0
+template <>
+CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorStrafe>();  // callee at 0x8c5980
+template <>
+CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorChildSelector<ConditionalChildSelector>>();  // callee at 0x8c5860
+template <>
+CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>();  // callee at 0x8879b0
+
+// The tree of an actor that moves while it fights from a distance.
+class CombatBehaviorTreeRangedMovement : public CombatBehaviorTree_8c4bd0
+{
+public:
+    // Adds a node that is entered with the given chance.
+    static TreeBuilder RandomNode(const char* a_name, CombatBehaviorCallExpression<CombatBehaviorFunc1<float (*)(Actor*), CombatBehaviorTree::CombatBehaviorAttacker>> a_chance, CombatBehaviorTreeNode* a_node);  // callee at 0x880fb0
+
+    void BuildTree() override;  // 00, compared: 0x8c4bd0
+};
