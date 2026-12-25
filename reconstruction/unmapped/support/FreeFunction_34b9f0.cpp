@@ -85,6 +85,7 @@ std::uint32_t Function34b9f0(ScriptCompiler_34b9f0*, ScriptCompileData_34b9f0* d
             output[written++] = input[offset];
         }
     }
+    // NOTE: original: the closing zero is written one byte past the last byte written, so the byte in between is left as it was.
     output[written + 1] = 0;
     return written;
 }

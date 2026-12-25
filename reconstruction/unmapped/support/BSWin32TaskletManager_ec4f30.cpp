@@ -27,7 +27,7 @@ BSWin32TaskletManager_ec4f30::BSWin32TaskletManager_ec4f30(std::uint32_t auiNumT
     uiNumThreadsCreated = 0;
     bTerminated = false;
     uiNumThreads = auiNumThreads;
-    InitializeCriticalSection(QueueLock);
+    InitializeCriticalSection(&QueueLock);
     StartSemaphore = CreateSemaphoreA(nullptr, 0, kMaxSemaphoreCount, nullptr);
     for (std::uint32_t index = 0; index < kQueues; ++index) {
         pQueueHead[index] = nullptr;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; declarations from unmapped/support/FreeFunction_f25ab0.h, unmapped/support/FreeFunction_f25ec0.h, unmapped/support/FreeFunction_f25ee0.h, unmapped/support/FreeFunction_f3a090.h, unmapped/support/FreeFunction_f3a3c0.h, unmapped/support/FreeFunction_f3bf20.h, unmapped/support/FreeFunction_f3e480.h, unmapped/support/Obj14eb200.h, unmapped/support/Ownerf3dd60_f3dd60.h, unmapped/support/Ownerf3e4c0_f3e4c0.h, bscore/Unlockeac790.h and gamebryo/nimain/Globals_f3dcc0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; declarations from unmapped/support/FreeFunction_f25ab0.h, unmapped/support/FreeFunction_f25ea0.h, unmapped/support/FreeFunction_f25ec0.h, unmapped/support/FreeFunction_f25ee0.h, unmapped/support/FreeFunction_f3a090.h, unmapped/support/FreeFunction_f3a3c0.h, unmapped/support/FreeFunction_f3bf20.h, unmapped/support/FreeFunction_f3e480.h, unmapped/support/Obj14eb200.h, unmapped/support/Ownerf3dd60_f3dd60.h, unmapped/support/Ownerf3e4c0_f3e4c0.h, bscore/Unlockeac790.h and gamebryo/nimain/Globals_f3dcc0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: InitializeCollisionTypes_f25680.
 // tests, intersections, triangleTests, triangleIntersections: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
@@ -6,13 +6,14 @@
 // CreateObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in gamebryo/nimain/NiCollisionData_f236a0.h
 // NiCollisionData, Ownerf38bb0, Functionf38bb0, Ownerf38ca0, Intersects: STANDIN GUESS(low); the names and signatures of gamebryo/nimain/NiCollisionData_f236a0.h, unmapped/support/Ownerf38bb0_f38bb0.h and unmapped/support/Ownerf38ca0_f38ca0.h, which cannot be included together: each brings its own NiPoint3
 // Functionf2d940, Functionf2e0b0, Functionf2e2a0, Functionf2f760, Functionf2f8d0, Functionf38550, Functionf38db0, Functionf39cc0, Functionf3a140, Functionf3a2c0, Functionf3a470, Functionf3bd60, Functionf3c2e0, Functionf3c440, Functionf3c5d0, Functionf3d300, Functionf3de30, Functionf3e560, g_initialized331dcd0, g_tests331dcd8, g_intersections331dce0, g_triangleTests331dce8, g_triangleIntersections331dcf0, g_text1a50a88, Routine, a_function, a_time, a_first, a_firstVelocity, a_second, a_secondVelocity, a_count, a_points: GUESS(low)
-// DispatchFn_f25ab0, gDispatchTable_f25ab0, g_callback331dd00, Pointf25ee0, Volumef25ee0, g_callback331dd08, Functionf3a090, Functionf3a3c0, LoadSphereBV_f3bf20, Functionf3e480, Calleeee5570, Functionf3dd60, Ownerf3dd60, Create, Ownerf3e4c0, Functioneac790, Unlockeac790, CallConditionFunction: from the 12 headers of main that the exposure line names, labelled there
+// DispatchFn_f25ab0, gDispatchTable_f25ab0, g_callback331dcf8, Callbackf25ea0, g_callback331dd00, Pointf25ee0, Volumef25ee0, g_callback331dd08, Functionf3a090, Functionf3a3c0, LoadSphereBV_f3bf20, Functionf3e480, Calleeee5570, Functionf3dd60, Ownerf3dd60, Create, Ownerf3e4c0, Functioneac790, Unlockeac790, CallConditionFunction: from the 13 headers of main that the exposure line names, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "FreeFunction_f25ab0.h"
+#include "FreeFunction_f25ea0.h"
 #include "FreeFunction_f25ec0.h"
 #include "FreeFunction_f25ee0.h"
 #include "FreeFunction_f3a090.h"
