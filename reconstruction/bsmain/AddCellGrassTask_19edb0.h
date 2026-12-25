@@ -1,5 +1,6 @@
 // Source exposure: mixed (community declarations and the pinned image listing; CrashLogger PDB names; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below. The origin check reports AddCellGrassTask::operator new as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_4_f4.cpp:112 (CC0-1.0); that file was not opened and nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_4_f4.cpp:112 resembles AddCellGrassTask::operator new (operatornew in the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, ExtraDataList, QueuedFile, IOTask, BSTask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
