@@ -6,8 +6,7 @@
 // CI hash: 0x158cac0 ?NameFor158cac0@Owner158cac0@@SAPEBDI@Z
 #include "Owner158cac0_158cac0.h"
 
-// Returns the text constant for selector 0..11, and a final constant for any larger selector. The texts are only
-// declared here, not defined in this repository; what the numbers stand for is not known.
+// Returns the text constant for selector 0..11, and a final constant for any larger selector.
 const char* Owner158cac0::NameFor158cac0(unsigned int a_index)
 {
     switch (a_index) {
