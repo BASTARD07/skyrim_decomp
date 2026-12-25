@@ -6142,7 +6142,7 @@ class Bot:
         rows = [fn for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'
                 and fn['rva'] not in skip and fn.get('report')]
         found = {}
-        for path, text in record_store.read_many(tree, {fn['report'] for fn in rows}):
+        for path, text in record_store.read_many(tree, {fn['report'] for fn in rows}, unit_fields=True):
             try:
                 source = json.loads(text).get('source') or {}
             except ValueError:
