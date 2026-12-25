@@ -12,7 +12,7 @@
 // SummonCreatureEffect::GetCommandedActor: GUESS(low); a name for reading the handle
 // GetActorHandle, a_handle: GUESS(low); does what the pointer constructor of BSPointerHandle does in CommonLibSSE-NG
 // ActorRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
-// AIProcess::Function726ce0, a_commanderHandle, a_commanded, a_actor, g_invalidHandle219e55c, g_processLists219e570, SummonCreatureEffect::unkBA, Slot01 to Slot2E: GUESS(low)
+// AIProcess::Function726ce0, a_commanderHandle, a_commanded, a_actor, g_invalidHandle219e55c, g_processLists219e570, SummonCreatureEffect::unkBA, Slot00 to Slot2E: GUESS(low)
 // unk08, unk1B, unk1C, unk30, unk58, unk90, unkBB: GUESS(low); regions no code here reads
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
@@ -161,7 +161,7 @@ inline void GetActorHandle(Actor* a_actor, ActorHandle& a_handle)
 class ActiveEffect
 {
 public:
-    virtual ~ActiveEffect();  // 00
+    virtual void Slot00();  // 00
     virtual void Slot01();  // 01
     virtual void Slot02();  // 02
     virtual void Slot03();  // 03
