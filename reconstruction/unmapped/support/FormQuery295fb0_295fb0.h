@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::formType, TESObjectREFR, BSHandleRefObject, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged BGSAIWorldLocationRefRadius_448850.h
+// TESForm, TESForm::formType, TESObjectREFR, BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged BGSAIWorldLocationRefRadius_448850.h
 // InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, ExtraDataList, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); object is a TESBoundObject there
-// GetReferenceHandle, refCount, CreateRefHandle17e640, g_emptyHandle219e55c, kCountMask, native, FormQuery295fb0, QueryResult295fb0, Function296110, a_form, a_native, a_reference, a_type, form, entry, item, next, reference, result, type, unk00, unk08, unk0C, unk18, unk1B, unk20, unk28, unk30, unk38, unk40, unk48: GUESS(low)
+// ObjectRefHandle, GetReferenceHandle, refCount, CreateRefHandle17e640, g_emptyHandle219e55c, kCountMask, native, FormQuery295fb0, QueryResult295fb0, Function296110, a_form, a_native, a_reference, a_type, form, entry, item, next, reference, result, type, unk08, unk0C, unk18, unk1B, unk20, unk28, unk30, unk38, unk40, unk48: GUESS(low)
 #pragma once
 
 #include <cstddef>
