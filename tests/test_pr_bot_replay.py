@@ -1500,6 +1500,12 @@ class ParallelCompareTests(Replay):
         with self.assertRaises(pr_bot.HostFailure):
             self.compare(6, attempt)
 
+    def test_a_lost_result_archive_is_not_a_mismatch(self):
+        def attempt(task):
+            return subprocess.CompletedProcess([], 1, b'', b'')
+        with self.assertRaises(pr_bot.HostFailure):
+            self.compare(1, attempt)
+
     def test_a_unit_whose_host_dropped_is_run_again_before_the_compare_gives_up(self):
         runs = {}
 
