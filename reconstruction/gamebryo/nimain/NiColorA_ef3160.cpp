@@ -13,7 +13,7 @@ inline float GetLarger(float a_left, float a_right)
     return a_left > a_right ? a_left : a_right;
 }
 
-// The alpha channel has a limit of its own. There is no lower limit.
+// Divides the three colors by the largest one when that is above one. The alpha channel has a limit of its own. There is no lower limit.
 void NiColorA_ef3160::ScaleToOne()
 {
     const float largest = GetLarger(GetLarger(green, red), blue);

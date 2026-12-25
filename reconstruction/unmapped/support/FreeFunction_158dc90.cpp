@@ -9,7 +9,7 @@
 constexpr std::uint32_t kRenderDepth = 1;
 constexpr std::uint32_t kAlphaTest = 1 << 16;
 
-// Lists what a technique of the distant tree shader defines; an entry without a name ends the list.
+// Lists what a shader technique defines; an entry without a name ends the list.
 ShaderDefine158dc90* GetDefines158dc90(std::uint32_t a_technique, ShaderDefine158dc90* a_defines)
 {
     const bool          isAlphaTested = (a_technique & kAlphaTest) != 0;

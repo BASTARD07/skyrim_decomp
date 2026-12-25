@@ -18,6 +18,7 @@ struct Point98bf00
 // A color without an alpha channel.
 struct Color98bf00
 {
+    // Copies the three parts one by one.
     Color98bf00(const Color98bf00& a_other) : red(a_other.red), green(a_other.green), blue(a_other.blue) {}
 
     float red;    // 0
@@ -30,6 +31,7 @@ struct Node98bf00;
 // What a node leads to; nothing at first.
 struct Links98bf00
 {
+    // Starts with nothing.
     Links98bf00() : item(nullptr), next(nullptr) {}
 
     void*       item;  // 00

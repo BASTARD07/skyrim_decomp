@@ -7,16 +7,13 @@
 // Adapted bodies: none
 #include "Inventory3DManager_93e480.h"
 
-#include <cmath>
-
-// Nothing changes while a model loads, or when the result would not be above zero.
+// Nothing changes while a model loads, without a model, or when the result would not be above zero.
 void Inventory3DManager::ChangeModelScale(float a_change)
 {
     if (!loadTask && loadedModels.size != 0) {
         const float scale = loadedModels.GetLast().model->scale + a_change;
         if (scale > 0.0f) {
-            ModelNode* const model = loadedModels.GetLast().model;
-            model->scale = std::fabs(scale);
+            loadedModels.GetLast().model->SetScale(scale);
         }
     }
 }
