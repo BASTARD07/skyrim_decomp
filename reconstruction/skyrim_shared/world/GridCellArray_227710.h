@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: local stand-ins (no ancestor has a shared header).
 // GridCellArray, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08, unk0C, length, pad14, cells, unk20, land3DAttached, GridCellArray::~GridCellArray, GridCellArray::KillAll, GridCellArray::SetCenter, GridCellArray::Detach, GridCellArray::ClearItem, GridCellArray::MoveItem, GridCellArray::SwapItem, GridArray::~GridArray, GridArray::DetachAll, GridArray::KillAll, GridArray::SetCenter, GridArray::Shift, GridArray::Detach, GridArray::ClearItem, GridArray::MoveItem, GridArray::SwapItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk08, unk0C, length, cells, unk20, land3DAttached, GridCellArray::~GridCellArray, GridCellArray::KillAll, GridCellArray::SetCenter, GridCellArray::Detach, GridCellArray::ClearItem, GridCellArray::MoveItem, GridCellArray::SwapItem, GridArray::~GridArray, GridArray::DetachAll, GridArray::KillAll, GridArray::SetCenter, GridArray::Shift, GridArray::Detach, GridArray::ClearItem, GridArray::MoveItem, GridArray::SwapItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GridArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GridCellArray::sub_1401D5440: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::Function2bcef0, Contains, GetCellSlot: GUESS(low); direct cell call, grid bounds and slot lookup. The forwarded argument type is unknown.
@@ -32,7 +32,6 @@ public:
     std::uint32_t unk08;
     std::uint32_t unk0C;
     std::uint32_t length;
-    std::uint32_t pad14;
 };
 static_assert(sizeof(GridArray) == 0x18, "GridArray size");
 
@@ -48,11 +47,13 @@ public:
     virtual void SwapItem(std::uint32_t a_fromX, std::uint32_t a_fromY, std::uint32_t a_toX, std::uint32_t a_toY);  // 08
     void sub_1401D5440(void* a_arg, std::uint32_t a_x, std::uint32_t a_y);
 
+    // Check both coordinates against the square grid.
     bool Contains(std::uint32_t a_x, std::uint32_t a_y) const
     {
         return a_x < length && a_y < length;
     }
 
+    // Return the slot address, or null for coordinates outside the grid.
     TESObjectCELL** GetCellSlot(std::uint32_t a_x, std::uint32_t a_y) const
     {
         const std::uint32_t width = length;
