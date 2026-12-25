@@ -57,8 +57,10 @@ void Function9aa0f0(const FxDelegateArgs& a_arguments)
         entry.SetMember(kText_1978594, value);
         value.SetNumber(Normalize(g_defaultValue_18a6e64, g_setting_20793b8, g_setting_20793d0));
         entry.SetMember(kText_1989928, value);
-        // BUG: original fetches the entries 6 to 9, the options between 18 and 23, but never sets a member in them.
-        // The next lines fill the entry 10.
+        // An option's entry is its number less 13, so the entries 6 to 9 are those of the options 19 to 22.
+        // guess: this version of the game dropped those four options and their settings. The lines that fetched their entries
+        // stayed, the lines that filled them went.
+        // BUG: original still fetches the four entries, so the movie gets them back without a value.
         entries.GetElement(6, &entry);
         entries.GetElement(7, &entry);
         entries.GetElement(8, &entry);
