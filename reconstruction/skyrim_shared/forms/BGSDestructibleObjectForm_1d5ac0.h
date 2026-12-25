@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdestructibleobjectform.cpp:1791
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b1f0d0.cpp:45 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:126 resembles QueuedFile::operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:126 resembles QueuedFile::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Base form: shared header declarations/BaseFormComponent.h for BaseFormComponent.
 // BGSDestructibleObjectForm, BGSDestructibleObjectForm::~BGSDestructibleObjectForm, BGSDestructibleObjectForm::InitializeDataComponent, BGSDestructibleObjectForm::ClearDataComponent, BGSDestructibleObjectForm::CopyComponent, a_rhs, BGSDestructibleObjectForm::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DestructibleObjectStage, DestructibleObjectData, health, numStages, flags, stages, replacementModelRefCount, preloadedReplacementModels, NiPointer, NiPointer::get, _ptr, a_ptr, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
