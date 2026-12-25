@@ -16,7 +16,7 @@ void PackageLocation::GetDescription(BSString& a_description, TESForm* a_parent)
         ObjectRefHandlePtr target(GetLocRefHandle());
         TESObjectCELL*     cell = target ? target->parentCell : nullptr;
         const char*        targetName = "(none)";
-        const char*        cellName = cell ? cell->GetFormEditorID() : targetName;
+        const char*        cellName = cell ? cell->GetFormEditorID() : "(none)";
         if (target) {
             targetName = target->GetFormEditorID();
         }

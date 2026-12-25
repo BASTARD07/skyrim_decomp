@@ -29,7 +29,7 @@ bool PackageLocation::IsAtLocation(Actor* a_actor, std::uint32_t a_radius)
     case kNearPackageStartLocation: {
         TESObjectCELL* cell = a_actor->Function303b30();
         TESWorldSpace* world = a_actor->Function303b00();
-        // NOTE: original clears the worldspace also without a start cell, so nothing is left to compare and the location cannot match then.
+        // NOTE: original also forgets the worldspace when the start cell is unknown: the package then has no start place and never matches.
         if (!cell || (actorCell && actorCell->IsInteriorCell())) {
             world = nullptr;
         } else {
@@ -55,7 +55,7 @@ bool PackageLocation::IsAtLocation(Actor* a_actor, std::uint32_t a_radius)
             if (form->GetFormType() == FormType::Cell && actorCell && actorCell->IsInteriorCell()) {
                 cell = static_cast<TESObjectCELL*>(form);
             } else {
-                // NOTE: original takes every other form for a worldspace, also a cell when the actor stands outside; such a cell never equals the worldspace below.
+                // Every other form is taken for a worldspace. A cell can end up here too; the comparison below then fails, as it should.
                 world = form;
             }
             float radius = static_cast<float>(a_radius);
