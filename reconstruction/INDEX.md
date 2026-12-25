@@ -77634,6 +77634,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj10f0f70` | `Function10f0f70` (GUESS) | `sse-steam-1-7-104` / `0x10f0f70` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f0f70.json` | matched | full | - |
 | `bshavok/hkgpConvexHull_10f0f90` | `Function10f0f90` (GUESS) | `sse-steam-1-7-104` / `0x10f0f90` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f0f90.json` | matched | full | - |
 | `unmapped/support/Obj10f0fb0` | `Function10f0fb0` (GUESS) | `sse-steam-1-7-104` / `0x10f0fb0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f0fb0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_10f0fe0` | `Function10f0fe0` (GUESS) | `sse-steam-1-7-104` / `0x10f0fe0` / 199 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f0fe0.json` | matched | full | - |
 | `unmapped/support/Obj10f10b0` | `Function10f10b0` (GUESS) | `sse-steam-1-7-104` / `0x10f10b0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f10b0.json` | matched | full | - |
 | `unmapped/support/Obj10f10c0` | `Function10f10c0` (GUESS) | `sse-steam-1-7-104` / `0x10f10c0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f10c0.json` | matched | full | - |
 | `unmapped/support/BSResourceFaceGenBinaryFile10f10d0` | `Function10f10d0` (GUESS) | `sse-steam-1-7-104` / `0x10f10d0` / 42 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f10d0.json` | matched | full | - |
