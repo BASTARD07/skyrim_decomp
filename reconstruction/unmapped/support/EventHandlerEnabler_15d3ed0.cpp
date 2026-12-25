@@ -1,4 +1,4 @@
-// Source exposure: mixed (the listing and the run-time type information of the pinned image; what is labelled there in the included reconstruction/bscore/BSTArray.h and reconstruction/bscore/BSTScatterTableHeapAllocator_14c9830.h).
+// Source exposure: mixed (the listing and the run-time type information of the pinned image; what is labelled there in the included reconstruction/bscore/BSTArray_3aa130.h and reconstruction/bscore/BSTScatterTableHeapAllocator_14c9830.h; of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // 0x15d3ed0 MarketplaceHandlers_15d3ed0::AddHandlers
