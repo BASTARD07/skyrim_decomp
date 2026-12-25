@@ -8,8 +8,9 @@
 // ToRotation: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiTimeController, NiSingleInterpController, NiTransformController, NiInterpolator, NiObjectNET, NiAVObject, NiTransform, NiPoint3, NiMatrix3, NiQuaternion, NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Start, Stop, SetTarget, IsTransformController, IsVertexController, ComputeScaledTime, Update1, Update2, Update3, Update4, Update5, Update6, IsBoolValueSupported, IsFloatValueSupported, IsQuaternionValueSupported, IsPoint3ValueSupported, IsColorAValueSupported, IsTransformValueSupported, Collapse, GetActiveTimeRange, GuaranteeTimeRange, GetSequenceInterpolator, ResolveDependencies, SetUpDependencies, AlwaysUpdate, NiColorA, NiAVObjectPalette: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString, _data, NiExtraData, name, controllers, extra, extraDataSize, maxSize, NiInterpolator::lastTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags, pad12, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, pad34, target, next, time, local, rotate, translate, scale, entry, x, y, z, w, kActive, kManagerControlled, kComputeScaledTime, kForceUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetBit, GetActive, GetComputeScaledTime, GetForceUpdate, SetCol, a_rotation, a_column, g_invalidTime, g_zeroPoint, g_identityQuaternion, g_invalidScale, unk10, a_bit, computed: GUESS(low)
+// GetBit, GetActive, GetComputeScaledTime, GetForceUpdate, SetCol, a_rotation, a_column, g_invalidTime, g_zeroPoint, g_identityQuaternion, g_invalidScale, unk14, unk2C, unk30, a_bit, computed: GUESS(low)
 // NiQuatTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // interpolator, a_data: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -30,6 +31,14 @@
 
 class NiAVObjectPalette;
 class NiColorA;
+class NiExtraData;
+class NiTimeController;
+
+class BSFixedString
+{
+public:
+    const char* _data;  // 00
+};
 
 class NiPoint3
 {
@@ -132,8 +141,14 @@ static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 class NiObjectNET : public NiObject
 {
 public:
-    std::uint8_t unk10[0x20];  // 10
+    BSFixedString     name;           // 10
+    NiTimeController* controllers;    // 18
+    NiExtraData**     extra;          // 20
+    std::uint16_t     extraDataSize;  // 28
+    std::uint16_t     maxSize;        // 2A
+    std::uint32_t     unk2C;          // 2C
 };
+static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
 class NiAVObject : public NiObjectNET
 {
@@ -175,7 +190,11 @@ public:
     virtual bool            ResolveDependencies(NiAVObjectPalette* a_palette);                             // 35
     virtual bool            SetUpDependencies();                                                           // 36
     virtual bool            AlwaysUpdate() const;                                                          // 37
+
+    float         lastTime;  // 10
+    std::uint32_t unk14;     // 14
 };
+static_assert(sizeof(NiInterpolator) == 0x18, "NiInterpolator size");
 
 class NiTimeController : public NiObject
 {

@@ -12,7 +12,7 @@
 // IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTempEffect::Function4a9be0, BSTempEffect::Function4a9c90, a_out, a_id: GUESS(low); from the solved units BSTempEffect_4a9be0 and BSTempEffect_4a9c90
 // BGSDecalManager::RemoveDecal, TaskQueueInterface, TaskQueueInterface::QueueRemoveDecal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); that these are the same functions is inferred from the arguments and the queue call
-// BGSDecalNode::Function203480, g_taskQueueInterface3242650, a_effectID, a_permanent, a_decal, effect, found, decal, remaining, refCount, unk0C, unk14, unk25, unk26, unk2C, unk30: GUESS(low)
+// BGSDecalNode::Function203480, g_taskQueue3242650, a_effectID, a_permanent, a_decal, effect, found, decal, remaining, refCount, unk0C, unk14, unk25, unk26, unk2C, unk30: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -112,7 +112,7 @@ class TaskQueueInterface
 public:
     void QueueRemoveDecal(std::uint32_t a_effectID, bool a_permanent);
 };
-extern TaskQueueInterface* g_taskQueueInterface3242650;
+extern TaskQueueInterface* g_taskQueue3242650;
 
 // Whether the current work has to be queued instead of done at once.
 bool IsTaskPoolRequired();

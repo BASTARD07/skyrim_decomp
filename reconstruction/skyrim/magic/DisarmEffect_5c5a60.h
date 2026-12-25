@@ -6,7 +6,7 @@
 // Actor, Actor::GetHandle, ActorState2, actorState2, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetHandle is matched to its callee by behaviour
 // ActorHandle, TaskQueueInterface, TaskQueueInterface::GetSingleton, a_target, a_caster: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); QueueActorDisarm takes non-const handles there
 // MagicTarget::GetTargetAsActor, ActiveEffect::Dispel, TaskQueueInterface::QueueActorDisarm: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActiveEffect::GetMagicTarget, Actor::IsStaggered, ActorHandle::nativeHandle, g_taskQueueInterface3242650, unk000, unk08, unk38, unk58: GUESS(low)
+// ActiveEffect::GetMagicTarget, Actor::IsStaggered, ActorHandle::nativeHandle, g_taskQueue3242650, unk000, unk08, unk38, unk58: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -70,11 +70,11 @@ public:
     void QueueActorDisarm(const ActorHandle& a_target, const ActorHandle& a_caster);  // callee at 0x6695d0, declared only
 };
 
-extern TaskQueueInterface* g_taskQueueInterface3242650;  // rva: 0x3242650
+extern TaskQueueInterface* g_taskQueue3242650;  // rva: 0x3242650
 
 inline TaskQueueInterface* TaskQueueInterface::GetSingleton()
 {
-    return g_taskQueueInterface3242650;
+    return g_taskQueue3242650;
 }
 
 // Partial view: the virtual functions after Update are left out.

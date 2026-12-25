@@ -17,7 +17,7 @@
 // BGSLensFlareSprite::Load: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the callee at 0x2633f0
 // AutoScrapBuffer: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoScrapBuffer::QPtr: SYMBOLS(fo4-pdb)
-// AutoScrapBuffer::ptr_, a_alignment, context, buffer, text, chunkId, spriteCount, sprite, item, count, remaining, i, a_array, a_object, a_block, kTextContext, kScratchAlignment, kMaxEditorIDSize, ClearArray, SwapEndian, a_value, bits: GUESS(low)
+// AutoScrapBuffer::ptr_, a_alignment, context, buffer, text, chunkId, spriteCount, sprite, item, count, remaining, i, a_array, a_object, kTextContext, kScratchAlignment, kMaxEditorIDSize, ClearArray, SwapEndian, a_value, bits: GUESS(low)
 // NiRefObject::unk0C, TESFile::unk000, ::unk2A4, TESFile::ReadValue, BGSLensFlare::Function1e6900, ::Function1e6640, ::SetFormFlag, BGSLensFlareSprite::unk10, ::unk28, ::unk2C, ::unk30, ::unk38, ::unk40, ::unk48, ::unk50: GUESS(low); three TESForm helpers that the shared TESForm header lacks
 #pragma once
 
@@ -155,7 +155,6 @@ public:
 
     // The sprites live on the engine's heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-    static void operator delete(void* a_block, std::size_t a_size);  // external: 0x15a743c
 
     std::uint64_t unk48;  // 48
     std::uint64_t unk50;  // 50

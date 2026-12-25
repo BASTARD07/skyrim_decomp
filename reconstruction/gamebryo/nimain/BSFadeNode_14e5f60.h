@@ -9,6 +9,7 @@
 // ComputeFadeAlpha: CRASHLOGGER_PDB(59818@2026.10.24)
 // position, distanceScale, GetFadeKind, kAlwaysShownKind, g_fadeEnabled20d663c, g_fadeDistanceOverride33d3c54, g_fadeFrame20d6690, g_frameSeconds20d68d4: GUESS(low); as in BSFadeNode_14e7120.h and BSFadeNode_14e6440.h
 // g_fadeNodes20d663d, g_fadeSeconds20d666c, g_fadeStepLimit20d668c, kFadeSettledBit, kAlwaysDrawnBit, a_other, a_position, a_distanceScale, a_viewpoint, a_distance, a_maxAlpha, a_bit, unk08, unk20, unkB0, unkF8, unk104, unk110: GUESS(low)
+// NiPointer, _ptr, NiTObjectArray, _data, _capacity, _freeIdx, _size, _growthSize, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lodAdjust, unk128, unk12C, unk134, unk140, unk154, a_process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_alphaGroupIndex: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 #pragma once
@@ -85,12 +86,34 @@ public:
 };
 static_assert(offsetof(NiCullingProcess, cameraRelatedUpdates) == 0x11C, "NiCullingProcess::cameraRelatedUpdates offset");
 
+// A counted pointer; partial view.
+template <class T>
+class NiPointer
+{
+public:
+    T* _ptr;  // 00
+};
+
+// The engine's array of object pointers; partial view.
+template <class T>
+class NiTObjectArray
+{
+public:
+    virtual ~NiTObjectArray();  // 00
+
+    T*            _data;        // 08
+    std::uint16_t _capacity;    // 10
+    std::uint16_t _freeIdx;     // 12
+    std::uint16_t _size;        // 14
+    std::uint16_t _growthSize;  // 16
+};
+
 class NiNode : public NiAVObject
 {
 public:
     void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex);  // callee at 0xee2cc0
 
-    std::uint8_t unk110[0x18];  // 110
+    NiTObjectArray<NiPointer<NiAVObject>> children;  // 110
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 

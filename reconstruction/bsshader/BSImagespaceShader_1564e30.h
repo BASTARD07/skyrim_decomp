@@ -9,6 +9,8 @@
 // BSImagespaceShader, BSShader, NiRefObject, ImageSpaceEffect, ImageSpaceEffect::Render, a_shape, a_param, ImageSpaceEffectParam, BSTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetupTechnique, RestoreTechnique, SetupMaterial, RestoreMaterial, SetupGeometry, RestoreGeometry, GetTechniqueName, ReloadShaders, BSImagespaceShader::Unk_0A, BSImagespaceShader::Unk_0B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots, the uncalled ones without parameters
 // active, effects, effectParams, effectTextures, effectInputs, unk70, unk88, ImageSpaceTexture, ImageSpaceManager, NiTPrimitiveArray, _data, _capacity, _freeIdx, _size, _growthSize, NiRect, left, right, top, bottom, NiColorA, red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBoneMatrixSetterI, BSReloadShaderI, Unk_00, shaderType, vertexShaders, pixelShaders, fxpFilename: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ShaderTableLayout: declared and labelled in bsshader/ShaderTableLayout.h
 // GetWidth, GetHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community getters take the absolute distance, plain differences here
 // BSRenderPass, BSBatchRenderer, SetupAndDrawPass, ClearBSShaders, GetThreadRenderContextLock, Renderer, SetScissorRect, UpdateViewPort, RenderTargetManager, SetDepthStencilRenderTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_prop, a_passEnum: GUESS(low); spelled as in the solved BSImagespaceShader_1565090.h
@@ -21,13 +23,14 @@
 // clearColor: GUESS(low); the sister class has four floats here, the community header two unnamed words
 // Function15550b0, Function1015730, scissorRect, HasScissor, SetScissorMode, RendererShadowState, dirtyFlags, scissorMode: GUESS(low)
 // g_shaderParam3698a80, g_defaultShaderParam3698ab0, g_clearMainTarget3336401, g_renderer3331f40, g_renderTargetManager3335600, g_imageSpaceManager33d40a0, g_shadowState20cfc00: GUESS(low)
-// target, clear, color, scissor, pass, guard, kTechnique, kClearMode, kNoTarget, kScissorDirtyBit, unk08, unk0C, unk10, unk00, unk04, unk09, a_target, a_mode, a_slice, a_flag, a_other: GUESS(low)
+// target, clear, color, scissor, pass, guard, kTechnique, kClearMode, kNoTarget, kScissorDirtyBit, unk08, unk0C, unk00, unk04, unk09, unk24, a_target, a_mode, a_slice, a_flag, a_other: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSSpinLockGuard_199fa0.h"
+#include "bsshader/ShaderTableLayout.h"
 
 class BSTriShape;
 class ImageSpaceManager;
@@ -166,7 +169,23 @@ public:
     std::uint32_t unk0C;      // 0C
 };
 
-class BSShader : public NiRefObject
+// Partial view: only the destructor is declared.
+class NiBoneMatrixSetterI
+{
+public:
+    virtual ~NiBoneMatrixSetterI();  // 00
+};
+
+class BSReloadShaderI
+{
+public:
+    virtual void Unk_00() = 0;  // 00
+};
+
+class BSShader :
+    public NiRefObject,          // 00
+    public NiBoneMatrixSetterI,  // 10
+    public BSReloadShaderI       // 18
 {
 public:
     virtual void SetupTechnique();    // 02
@@ -180,7 +199,11 @@ public:
 
     BSRenderPass* MakeRenderPass(void* a_prop, BSTriShape* a_shape, std::uint32_t a_passEnum, std::uint8_t a_numLights, void** a_lights);
 
-    std::uint64_t unk10[16];  // 10
+    std::int32_t                       shaderType;     // 20
+    std::uint32_t                      unk24;          // 24
+    ResearchLayouts::ShaderTableLayout vertexShaders;  // 28
+    ResearchLayouts::ShaderTableLayout pixelShaders;   // 58
+    const char*                        fxpFilename;    // 88
 };
 static_assert(sizeof(BSShader) == 0x90, "BSShader size");
 

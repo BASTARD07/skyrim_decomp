@@ -3,8 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesnpc.cpp:1679
 // TESNPC::Revert, TESActorBase::Revert, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESNPC, TESActorBase, TESBoundAnimObject, TESActorBaseData, TESContainer, TESSpellList, TESAIForm, TESFullName, ActorValueOwner, BGSDestructibleObjectForm, BGSSkinForm, BGSKeywordForm, BGSAttackDataForm, BGSPerkRankArray, TESRaceForm, BGSOverridePackCollection, MenuOpenCloseEvent, BSTEventSink, TESRace, BGSLoadGameBuffer, BGSLoadFormData, BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases, order and sizes only
+// TESNPC, TESActorBase, TESBoundAnimObject, TESActorBaseData, TESContainer, TESSpellList, TESFullName, ActorValueOwner, BGSDestructibleObjectForm, BGSSkinForm, BGSKeywordForm, BGSAttackDataForm, BGSPerkRankArray, TESRaceForm, BGSOverridePackCollection, MenuOpenCloseEvent, BSTEventSink, TESRace, BGSLoadGameBuffer, BGSLoadFormData, BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases, order and sizes only
 // ACTOR_BASE_DATA, actorBaseFlags, kFemale, actorData, IsFemale, race, headRelatedData, originalRace, height, weight, faceData, HeadRelatedData, hairColor, faceDetails, FaceData, morphs, parts, BGSColorForm, BGSTextureSet, TESNPC::ChangeFlags, kFace, kGender, kRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sourceFiles, formFlags, inGameFormFlags, formType, NiNPShortPoint3, x, y, z, BOUND_DATA, boundMin, boundMax, TESBoundObject, boundData, buffer, bufferPosition, ContainerObject, containerObjects, numContainerObjects, allowStolenItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadGameBuffer::unk10, BGSLoadGameBuffer::unk18, BGSLoadGameBuffer::unk1C, BGSLoadGameBuffer::unk20, BGSKeyword, keywords, numKeywords, PerkRankData, perks, perkCount, BGSListForm, spectatorOverRidePackList, observeCorpseOverRidePackList, guardWarnOverRidePackList, enterCombatOverRidePackList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESAIForm: declared and labelled in skyrim_shared/forms/TESAIForm.h
 // formID, size, uncompressedSize, form, changeFlags, oldChangeFlags, flags, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // attackDataMap, BGSAttackDataMap, TESActorBaseData::SetActorBaseFlag: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetChangeFlags, GetOldChangeFlags: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); here they return whether a flag is set
@@ -16,18 +19,29 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../forms/TESAIForm.h"
+
 class TESForm;
 class BGSColorForm;
 class BGSTextureSet;
 class BGSAttackDataMap;
 class MenuOpenCloseEvent;
+class BGSKeyword;
+class BGSListForm;
+struct ContainerObject;
+struct PerkRankData;
 
 class BGSLoadGameBuffer
 {
 public:
     virtual ~BGSLoadGameBuffer();  // 00
 
-    std::uint64_t unk08[0x4];  // 08
+    void*         buffer;          // 08
+    std::uint64_t unk10;           // 10
+    std::uint32_t unk18;           // 18
+    std::uint32_t unk1C;           // 1C
+    std::uint32_t unk20;           // 20
+    std::uint32_t bufferPosition;  // 24
 };
 static_assert(sizeof(BGSLoadGameBuffer) == 0x28, "BGSLoadGameBuffer size");
 
@@ -55,10 +69,11 @@ public:
 };
 static_assert(sizeof(BGSLoadFormBuffer) == 0x50, "BGSLoadFormBuffer size");
 
-class TESBoundAnimObject
+// Partial view: the slots after Revert are not declared.
+class TESForm
 {
 public:
-    virtual ~TESBoundAnimObject();                  // 00
+    virtual ~TESForm();                             // 00
     virtual void Unk01();                           // 01
     virtual void Unk02();                           // 02
     virtual void Unk03();                           // 03
@@ -78,7 +93,42 @@ public:
     virtual void Unk11();                           // 11
     virtual void Revert(BGSLoadFormBuffer* a_buf);  // 12
 
-    std::uint64_t unk08[0x5];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+// The corners of the box around an object.
+struct NiNPShortPoint3
+{
+    std::int16_t x;  // 00
+    std::int16_t y;  // 02
+    std::int16_t z;  // 04
+};
+
+struct BOUND_DATA
+{
+    NiNPShortPoint3 boundMin;  // 00
+    NiNPShortPoint3 boundMax;  // 06
+};
+static_assert(sizeof(BOUND_DATA) == 0xC, "BOUND_DATA size");
+
+// The class between this one and TESForm adds no members.
+class TESBoundObject : public TESForm
+{
+public:
+    BOUND_DATA    boundData;  // 20
+    std::uint32_t unk2C;      // 2C
+};
+static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
+
+class TESBoundAnimObject : public TESBoundObject
+{
 };
 static_assert(sizeof(TESBoundAnimObject) == 0x30, "TESBoundAnimObject size");
 
@@ -114,8 +164,11 @@ class TESContainer
 public:
     virtual ~TESContainer();  // 00
 
-    std::uint64_t unk08[0x2];  // 08
+    ContainerObject** containerObjects;     // 08
+    std::uint32_t     numContainerObjects;  // 10
+    bool              allowStolenItems;     // 14
 };
+static_assert(sizeof(TESContainer) == 0x18, "TESContainer size");
 
 class TESSpellList
 {
@@ -123,14 +176,6 @@ public:
     virtual ~TESSpellList();  // 00
 
     std::uint64_t unk08;  // 08
-};
-
-class TESAIForm
-{
-public:
-    virtual ~TESAIForm();  // 00
-
-    std::uint64_t unk08[0x4];  // 08
 };
 
 class TESFullName
@@ -168,7 +213,9 @@ class BGSKeywordForm
 public:
     virtual ~BGSKeywordForm();  // 00
 
-    std::uint64_t unk08[0x2];  // 08
+    BGSKeyword**  keywords;     // 08
+    std::uint32_t numKeywords;  // 10
+    std::uint32_t unk14;        // 14
 };
 
 class BGSAttackDataForm
@@ -186,7 +233,9 @@ class BGSPerkRankArray
 public:
     virtual ~BGSPerkRankArray();  // 00
 
-    std::uint64_t unk08[0x2];  // 08
+    PerkRankData* perks;      // 08
+    std::uint32_t perkCount;  // 10
+    std::uint32_t unk14;      // 14
 };
 
 class TESActorBase :
@@ -232,7 +281,10 @@ class BGSOverridePackCollection
 public:
     virtual ~BGSOverridePackCollection();  // 00
 
-    std::uint64_t unk08[0x4];  // 08
+    BGSListForm* spectatorOverRidePackList;      // 08
+    BGSListForm* observeCorpseOverRidePackList;  // 10
+    BGSListForm* guardWarnOverRidePackList;      // 18
+    BGSListForm* enterCombatOverRidePackList;    // 20
 };
 
 template <class Event>

@@ -12,17 +12,30 @@
 // bhkSerializable, bhkSerializable::GetWorld1, bhkSerializable::GetWorld2, bhkWorld, bhkCharacterRigidBody, referencedObject, hkpRigidBody, hkpMotion, hkpRigidBody::world, hkpRigidBody::motion, hkpMotion::transform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ahkpWorld, ahkpWorld::userData, ahkpWorld::sub_140A7CAF0: CRASHLOGGER_PDB(59818@2026.10.24)
 // LockForRead, UnlockForRead, LockForWrite, UnlockForWrite: SYMBOLS(tesv-2013-map)
-// bhkCharRigidBodyController::GetPositionImpl, kCenterOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the offset from the pinned image listing
-// WorldLock, WorldLock::world, WorldLock::mode, WorldLockMode, kRead, kWrite, kReleased, a_mode, owner, bhkCharacterRigidBody::GetRigidBody, bhkCharacterController::GetWorld, hkpRigidBody::GetWorld, hkpCharacterRigidBody::Functionb98910, ahkpWorld::Functionb5b240, hkpMotion::Functionb4f5a0, g_flag20d24e8, g_vector19ba670, unk000, unk00, unk08, unk010, unk018, unk0D0, a_owner, a_time, a_out, turnedOffset, transform, body, lock, Slot02 to Slot26: GUESS(low)
+// bhkCharRigidBodyController::GetPositionImpl, kCenterOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the offset from the pinned image listing; the community header calls this member direction
+// BSSpinLock, _owningThread, _lockCount, BSTArray, BSTEventSource, sinks, pendingRegisters, pendingUnregisters, BSTEventSource::lock, notifying, bhkCharacterMoveFinishEvent, hkStepInfo, startTime, endTime, deltaTime, invDeltaTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray::_data, BSTArray::_capacity, BSTArray::_size: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkReferencedObject, hkpCharacterContext, hkpCharacterStateManager, memSizeAndFlags, referenceCount, characterType, stateManager, currentState, previousState, filterEnable, maxLinearAcceleration, maxLinearVelocity, gain, bhkICharOrientationController, bhkShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// forwardVec, stepInfo, outVelocity, initialVelocity, velocityMod, rotCenter, pushDelta, fakeSupportStart, up, supportNorm, orientationCtrl, bhkCharacterController::context, bhkCharacterController::flags, wantState, velocityTime, rotMod, rotModTime, calculatePitchTimer, acrobatics, center, waterHeight, jumpHeight, fallStartHeight, fallTime, gravity, pitchAngle, rollAngle, pitchMult, scale, swimFloatHeight, actorHeight, speedPct, pushCount, shapes, lodDistance, supportBody, bumpedForce, bumpedBody, bumpedCharCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); counted pointers are written as plain ones
+// bhkCharacterController::unk26C, ::unk270, ::unk278, ::unk290, ::unk298, ::unk2A0, ::unk2A8, ::unk2D0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray::unk0C, BSTArray::unk14, BSTEventSource::unk51, ::unk52, ::unk54, hkReferencedObject::unk0C, hkpCharacterContext::unk014, ::unk29, ::unk2A, bhkCharacterController::unk068, ::unk120, ::unk198, ::unk2BC: GUESS(low)
+// BSTEventSink: declared and labelled in declarations/BSTEventSink.h; hkVector4: in bshavok/hkVector4.h
+// WorldLock, WorldLock::world, WorldLock::mode, WorldLockMode, kRead, kWrite, kReleased, a_mode, owner, bhkCharacterRigidBody::GetRigidBody, bhkCharacterController::GetWorld, hkpRigidBody::GetWorld, hkpCharacterRigidBody::Functionb98910, ahkpWorld::Functionb5b240, hkpMotion::Functionb4f5a0, g_flag20d24e8, g_vector19ba670, unk000, unk00, unk08, unk018, a_owner, a_time, a_out, turnedOffset, transform, body, worldLock, Slot02 to Slot26: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bshavok/hkVector4.h"
+#include "declarations/BSTEventSink.h"
 #include "gamebryo/nimain/NiPointer.h"
 #include "leaves/VectorTransforms.h"
 
 class ahkpWorld;
+class bhkICharOrientationController;
+class bhkShape;
+class hkpCharacterStateManager;
+struct bhkCharacterMoveFinishEvent;
 
 // A serializable physics object; the virtual functions of its bases are placeholders.
 class bhkSerializable : public NiRefObject
@@ -156,8 +169,81 @@ public:
     hkpCharacterRigidBody* referencedObject;  // 10
 };
 
+class BSSpinLock
+{
+public:
+    std::uint32_t _owningThread;  // 00
+    std::uint32_t _lockCount;     // 04
+};
+
+template <class T>
+class BSTArray
+{
+public:
+    T*            _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
+    std::uint32_t _size;      // 10
+    std::uint32_t unk14;      // 14
+};
+
+template <class Event>
+class BSTEventSource
+{
+public:
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
+    std::uint8_t                   unk51;               // 51
+    std::uint16_t                  unk52;               // 52
+    std::uint32_t                  unk54;               // 54
+};
+static_assert(sizeof(BSTEventSource<bhkCharacterMoveFinishEvent>) == 0x58, "BSTEventSource size");
+
+// The time span of a physics step.
+class hkStepInfo
+{
+public:
+    float startTime;     // 00
+    float endTime;       // 04
+    float deltaTime;     // 08
+    float invDeltaTime;  // 0C
+};
+
+// Partial view: of the virtual functions only the destructor is declared.
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();  // 00
+
+    std::uint16_t memSizeAndFlags;  // 08
+    std::int16_t  referenceCount;   // 0A
+    std::uint32_t unk0C;            // 0C
+};
+static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
+
+// The state a character moves in; partial view.
+class hkpCharacterContext : public hkReferencedObject
+{
+public:
+    std::uint32_t                   characterType;          // 10
+    std::uint32_t                   unk014;                 // 14
+    const hkpCharacterStateManager* stateManager;           // 18
+    std::uint32_t                   currentState;           // 20
+    std::uint32_t                   previousState;          // 24
+    bool                            filterEnable;           // 28
+    std::uint8_t                    unk29;                  // 29
+    std::uint16_t                   unk2A;                  // 2A
+    float                           maxLinearAcceleration;  // 2C
+    float                           maxLinearVelocity;      // 30
+    float                           gain;                   // 34
+};
+static_assert(sizeof(hkpCharacterContext) == 0x38, "hkpCharacterContext size");
+
 // Moves a character through the physics world; partial view.
-class bhkCharacterController : public NiRefObject
+class bhkCharacterController : public NiRefObject, public BSTEventSource<bhkCharacterMoveFinishEvent>
 {
 public:
     virtual void GetPositionImpl(TransformData::Vector& a_pos, bool a_applyCenterOffset) const = 0;  // 02
@@ -168,10 +254,61 @@ public:
     // The world the character is in, or null.
     bhkWorld* GetWorld() const { return GetWorldImpl(); }
 
-    std::uint8_t          unk010[0xB0];   // 010
-    TransformData::Vector kCenterOffset;  // 0C0
-    std::uint8_t          unk0D0[0x260];  // 0D0
+    std::uint64_t                  unk068;                     // 068
+    hkVector4                      forwardVec;                 // 070
+    hkStepInfo                     stepInfo;                   // 080
+    hkVector4                      outVelocity;                // 090
+    hkVector4                      initialVelocity;            // 0A0
+    hkVector4                      velocityMod;                // 0B0
+    TransformData::Vector          kCenterOffset;              // 0C0
+    hkVector4                      rotCenter;                  // 0D0
+    hkVector4                      pushDelta;                  // 0E0
+    hkVector4                      fakeSupportStart;           // 0F0
+    hkVector4                      up;                         // 100
+    hkVector4                      supportNorm;                // 110
+    std::uint64_t                  unk120[14];                 // 120, two bounds first
+    bhkICharOrientationController* orientationCtrl;            // 190
+    std::uint64_t                  unk198[9];                  // 198, the surface the character stands on is at 1A0
+    hkpCharacterContext            context;                    // 1E0
+    std::uint32_t                  flags;                      // 218
+    std::uint32_t                  wantState;                  // 21C
+    float                          velocityTime;               // 220
+    float                          rotMod;                     // 224
+    float                          rotModTime;                 // 228
+    float                          calculatePitchTimer;        // 22C
+    float                          acrobatics;                 // 230
+    float                          center;                     // 234
+    float                          waterHeight;                // 238
+    float                          jumpHeight;                 // 23C
+    float                          fallStartHeight;            // 240
+    float                          fallTime;                   // 244
+    float                          gravity;                    // 248
+    float                          pitchAngle;                 // 24C
+    float                          rollAngle;                  // 250
+    float                          pitchMult;                  // 254
+    float                          scale;                      // 258
+    float                          swimFloatHeight;            // 25C
+    float                          actorHeight;                // 260
+    float                          speedPct;                   // 264
+    std::uint32_t                  pushCount;                  // 268
+    std::uint32_t                  unk26C;                     // 26C
+    std::uint64_t                  unk270;                     // 270
+    std::uint64_t                  unk278;                     // 278
+    bhkShape*                      shapes[2];                  // 280
+    std::uint64_t                  unk290;                     // 290
+    std::uint32_t                  unk298;                     // 298
+    float                          lodDistance;                // 29C
+    std::uint64_t                  unk2A0;                     // 2A0
+    std::uint64_t                  unk2A8;                     // 2A8
+    hkpRigidBody*                  supportBody;                // 2B0
+    float                          bumpedForce;                // 2B8
+    std::uint32_t                  unk2BC;                     // 2BC
+    hkpRigidBody*                  bumpedBody;                 // 2C0
+    hkpRigidBody*                  bumpedCharCollisionObject;  // 2C8
+    std::uint64_t                  unk2D0[12];                 // 2D0, a hash table first
 };
+static_assert(offsetof(bhkCharacterController, kCenterOffset) == 0xC0, "bhkCharacterController::kCenterOffset offset");
+static_assert(offsetof(bhkCharacterController, context) == 0x1E0, "bhkCharacterController::context offset");
 static_assert(sizeof(bhkCharacterController) == 0x330, "bhkCharacterController size");
 
 // Hears about the contacts of a character body.

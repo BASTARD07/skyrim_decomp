@@ -20,13 +20,13 @@
 class bhkCollisionObject
 {
 public:
-    bhkRigidBody* GetRigidBody();
+    bhkRigidBody* GetRigidBody();  // callee at 0x2fa190
 };
 
 class NiAVObject
 {
 public:
-    bhkCollisionObject* GetCollisionObject();
+    bhkCollisionObject* GetCollisionObject() const;  // callee at 0x405a50
 };
 
 class TESObjectCELL

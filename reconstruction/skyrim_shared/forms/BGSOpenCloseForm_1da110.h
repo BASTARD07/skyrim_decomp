@@ -8,11 +8,11 @@
 // BGSOpenCloseForm, BGSOpenCloseForm::GetOpenState, OPEN_STATE, kNone, kOpen, kOpening, kClosed, kClosing, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kFormTypeActivator, kFormTypeTalkingActivator, kFormTypeContainer, kFormTypeDoor, kFormTypeFlora, kFormTypeFurniture: GUESS(low); the values and type names are those of the FormType list in CommonLibSSE-NG
 // TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::GetObjectReference, TESObjectREFR::data, OBJ_REFR, objectReference, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRTTI, NiRTTI::name, NiRTTI::baseRTTI, NiRTTI::GetBaseRTTI, NiRTTI::IsKindOf, a_rtti, NiRTTI_NiControllerManager, NiRefObject, NiRefObject::DeleteThis, NiObject, NiObject::GetRTTI, NiObjectNET, NiObjectNET::GetControllers, NiObjectNET::name, controllers, NiAVObject, NiTimeController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRTTI, NiRTTI::name, NiRTTI::baseRTTI, NiRTTI::GetBaseRTTI, NiRTTI::IsKindOf, a_rtti, NiRTTI_NiControllerManager, NiRefObject, NiRefObject::DeleteThis, NiObject, NiObject::GetRTTI, NiObjectNET, NiObjectNET::GetControllers, NiObjectNET::name, controllers, NiObjectNET::extra, extraDataSize, maxSize, NiExtraData, NiAVObject, NiTimeController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiControllerManager, GetSequenceByName, a_name, NiControllerSequence, AnimState, kAnimating, NiControllerSequence::state, NiControllerSequence::Animating, FixedStrings, FixedStrings::GetSingleton, open, close, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HasOpenCloseComponent: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESObjectREFR::HasAction, kActionOpen: GUESS(low); the first from the solved unit TESObjectREFRExtraPrefixLayout, the second after the sibling's open action
-// state, root, manager, openSequence, closeSequence, a_form, a_flags, a_object, GetControllerManager, result, Slot3B to Slot6F, BSFixedString::data, useCount, unk0C, unk10, unk20, FixedStrings::unk000: GUESS(low)
+// state, root, manager, openSequence, closeSequence, a_form, a_flags, a_object, GetControllerManager, result, Slot3B to Slot6F, BSFixedString::data, useCount, unk0C, unk10, unk20, unk2C, FixedStrings::unk000: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -47,6 +47,8 @@ public:
     BSFixedString close;       // 098
 };
 static_assert(offsetof(FixedStrings, open) == 0x90, "FixedStrings::open offset");
+
+class NiExtraData;
 
 class NiRTTI
 {
@@ -119,10 +121,14 @@ public:
     // The first controller of the object.
     NiTimeController* GetControllers() const { return controllers; }
 
-    BSFixedString name;             // 10
-    NiTimeController* controllers;  // 18
+    BSFixedString     name;           // 10
+    NiTimeController* controllers;    // 18
+    NiExtraData**     extra;          // 20
+    std::uint16_t     extraDataSize;  // 28
+    std::uint16_t     maxSize;        // 2A
+    std::uint32_t     unk2C;          // 2C
 };
-static_assert(offsetof(NiObjectNET, controllers) == 0x18, "NiObjectNET::controllers offset");
+static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
 class NiAVObject : public NiObjectNET
 {

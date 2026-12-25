@@ -2,9 +2,10 @@
 // Code origin: adapted from the sibling destructor named below; base declarations follow the solved unit BGSApparatus_25c550
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectbook.cpp:344
-// BaseFormComponent, TESBoundObject, TESFullName, TESModelTextureSwap, TESIcon, TESValueForm, TESWeightForm, TESDescription, BGSDestructibleObjectForm, BGSMessageIcon, BGSPickupPutdownSounds, BGSKeywordForm, TESObjectBOOK: EXE_RTTI
+// BaseFormComponent, TESForm, TESBoundObject, TESModel, TESFullName, TESModelTextureSwap, TESIcon, TESValueForm, TESWeightForm, TESDescription, BGSDestructibleObjectForm, BGSMessageIcon, BGSPickupPutdownSounds, BGSKeywordForm, TESObjectBOOK: EXE_RTTI
 // TESFullName::fullName, OBJ_BOOK, OBJ_BOOK::flags, OBJ_BOOK::type, OBJ_BOOK::Teaches, actorValueToAdvance, spell, teaches, SpellItem, TESObjectSTAT, TESObjectBOOK::data, inventoryModel, itemCardDescription: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESBoundObject::unk08, TESModelTextureSwap::unk08, TESIcon::unk08, TESValueForm::unk08, TESWeightForm::unk08, TESDescription::unk08, BGSDestructibleObjectForm::unk08, BGSMessageIcon::unk08, BGSPickupPutdownSounds::unk08, BGSKeywordForm::unk08, OBJ_BOOK::unk02, OBJ_BOOK::unk04: GUESS(low)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType, NiNPShortPoint3, x, y, z, BOUND_DATA, boundMin, boundMax, boundData, model, textures, addons, numTextures, numAddons, AlternateTexture, alternateTextures, numAlternateTextures, icon, BGSSoundDescriptorForm, pickupSound, putdownSound, BGSKeyword, keywords, numKeywords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::unk1B, TESForm::unk1C, TESBoundObject::unk2C, TESModel::unk24, TESModelTextureSwap::unk34, BGSKeywordForm::unk14, TESIcon::unk08, TESValueForm::unk08, TESWeightForm::unk08, TESDescription::unk08, BGSDestructibleObjectForm::unk08, OBJ_BOOK::unk02, OBJ_BOOK::unk04: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -12,6 +13,8 @@
 
 #include "bscore/BSFixedString.h"
 
+class BGSKeyword;
+class BGSSoundDescriptorForm;
 class SpellItem;
 class TESObjectSTAT;
 
@@ -23,13 +26,46 @@ public:
     virtual ~BaseFormComponent() {}
 };
 
-class TESBoundObject
+class TESForm : public BaseFormComponent
+{
+public:
+    virtual ~TESForm();
+
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+// The corners of the box around an object.
+struct NiNPShortPoint3
+{
+    std::int16_t x;  // 00
+    std::int16_t y;  // 02
+    std::int16_t z;  // 04
+};
+
+struct BOUND_DATA
+{
+    NiNPShortPoint3 boundMin;  // 00
+    NiNPShortPoint3 boundMax;  // 06
+};
+static_assert(sizeof(BOUND_DATA) == 0xC, "BOUND_DATA size");
+
+// The class between this one and TESForm adds no members.
+class TESBoundObject : public TESForm
 {
 public:
     virtual ~TESBoundObject();
 
-    std::uint64_t unk08[5];  // 08
+    BOUND_DATA    boundData;  // 20
+    std::uint32_t unk2C;      // 2C
 };
+static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
 class TESFullName : public BaseFormComponent
 {
@@ -40,13 +76,32 @@ public:
     BSFixedString fullName;  // 08
 };
 
-class TESModelTextureSwap : public BaseFormComponent
+class TESModel : public BaseFormComponent
 {
 public:
+    virtual ~TESModel();
+
+    BSFixedString  model;        // 08
+    void*          textures;     // 10
+    std::uint32_t* addons;       // 18
+    std::uint16_t  numTextures;  // 20
+    std::uint16_t  numAddons;    // 22
+    std::uint32_t  unk24;        // 24
+};
+static_assert(sizeof(TESModel) == 0x28, "TESModel size");
+
+class TESModelTextureSwap : public TESModel
+{
+public:
+    struct AlternateTexture;
+
     virtual ~TESModelTextureSwap();
 
-    std::uint64_t unk08[6];  // 08
+    AlternateTexture* alternateTextures;     // 28
+    std::uint32_t     numAlternateTextures;  // 30
+    std::uint32_t     unk34;                 // 34
 };
+static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
 class TESIcon : public BaseFormComponent
 {
@@ -94,7 +149,7 @@ class BGSMessageIcon : public BaseFormComponent
 public:
     virtual ~BGSMessageIcon();
 
-    std::uint64_t unk08[2];  // 08
+    TESIcon icon;  // 08
 };
 
 class BGSPickupPutdownSounds : public BaseFormComponent
@@ -102,7 +157,8 @@ class BGSPickupPutdownSounds : public BaseFormComponent
 public:
     virtual ~BGSPickupPutdownSounds();
 
-    std::uint64_t unk08[2];  // 08
+    BGSSoundDescriptorForm* pickupSound;   // 08
+    BGSSoundDescriptorForm* putdownSound;  // 10
 };
 
 class BGSKeywordForm : public BaseFormComponent
@@ -110,7 +166,9 @@ class BGSKeywordForm : public BaseFormComponent
 public:
     virtual ~BGSKeywordForm();
 
-    std::uint64_t unk08[2];  // 08
+    BGSKeyword**  keywords;     // 08
+    std::uint32_t numKeywords;  // 10
+    std::uint32_t unk14;        // 14
 };
 
 struct OBJ_BOOK

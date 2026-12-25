@@ -15,7 +15,7 @@
 // NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer, NiAVObject, NiAVObject::parent, NiNode, NiNode::DetachChild2, a_child, a_obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what is used here is declared
 // BSTArray, BSTArray::~BSTArray, BSTArrayHeapAllocator, BSTArrayBase, capacity, size, operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout and callees as in bscore/BSTArray.h
 // IsTaskPoolRequired, TaskQueueInterface, TaskQueueInterface::QueueNodeDetach: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTArrayHeapAllocator::block, BSTArrayHeapAllocator::Free, BSTArrayBase::usedCount, BSTArray::GetData, refCount, ptr, DataItem::Reset, kMemoryContext, a_index, g_taskQueueInterface3242650, Slot02 to Slot37, unk*: GUESS(low)
+// BSTArrayHeapAllocator::block, BSTArrayHeapAllocator::Free, BSTArrayBase::usedCount, BSTArray::GetData, refCount, ptr, DataItem::Reset, kMemoryContext, a_index, g_taskQueue3242650, Slot02 to Slot37, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -150,7 +150,7 @@ public:
     void QueueNodeDetach(NiAVObject* a_obj);  // callee at 0x667ad0, declared only
 };
 
-extern TaskQueueInterface* g_taskQueueInterface3242650;  // rva: 0x3242650
+extern TaskQueueInterface* g_taskQueue3242650;  // rva: 0x3242650
 
 bool IsTaskPoolRequired();  // callee at 0x6e49e0, declared only
 
@@ -227,7 +227,7 @@ public:
             AutoMemContext context(kMemoryContext);
             if (arrow3D.ptr && arrow3D.ptr->parent) {
                 if (IsTaskPoolRequired()) {
-                    g_taskQueueInterface3242650->QueueNodeDetach(arrow3D.ptr);
+                    g_taskQueue3242650->QueueNodeDetach(arrow3D.ptr);
                 } else {
                     arrow3D.ptr->parent->DetachChild2(arrow3D.ptr);
                 }

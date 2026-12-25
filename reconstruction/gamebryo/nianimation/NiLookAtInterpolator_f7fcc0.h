@@ -7,10 +7,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_e_o2.cpp:76
 // NiLookAtInterpolator, NiLookAtInterpolator::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // CopyMembers, NiLookAtInterpolator::NiLookAtInterpolator, Axis, AXIS_X, AXIS_Y, AXIS_Z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiInterpolator, NiAVObject, NiPoint3, NiQuaternion, x, y, z, w, NiPointer, _ptr, BSFixedString, _data, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiInterpolator, NiAVObject, NiPoint3, NiQuaternion, x, y, z, w, NiPointer, _ptr, BSFixedString, _data, lastTime, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // emptyLookAtName, lookAt, targetName: GUESS(low); as in NiAVObject_edc850.h and NiLookAtInterpolator.h
-// Flags, flags, value, bits, flip, axis, transform, interpolators, kFlip, unk10, a_size, a_dest, a_flip, a_axis, a_lookAt, a_other, a_ptr, old, count: GUESS(low)
+// Flags, flags, value, bits, flip, axis, transform, interpolators, kFlip, unk14, a_size, a_dest, a_flip, a_axis, a_lookAt, a_other, a_ptr, old, count: GUESS(low)
 // GetFlip, SetFlip, GetAxis, SetAxis: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the look-at controller there, used on the interpolator here
 // NiQuatTransform, translate, rotate, scale: GUESS(low); the parts are NiPoint3 and NiQuaternion of the community headers
 // Clone: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the owner here is a stand-in, the callee is solved as NiAVObject::Clone
@@ -108,8 +108,10 @@ public:
     void            CopyMembers(NiInterpolator* a_dest, NiCloningProcess& a_cloning);  // callee at 0xf6cba0
     NiInterpolator* Clone();                                                           // callee at 0xedc850
 
-    std::uint8_t unk10[0x8];  // 10
+    float         lastTime;  // 10
+    std::uint32_t unk14;     // 14
 };
+static_assert(sizeof(NiInterpolator) == 0x18, "NiInterpolator size");
 
 class NiLookAtInterpolator : public NiInterpolator
 {

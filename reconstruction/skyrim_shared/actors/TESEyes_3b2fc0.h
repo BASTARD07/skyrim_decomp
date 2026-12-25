@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405a0000_3_o2.cpp:1541
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/teseyes.cpp:183 (opened after the draft; the name ReadTextureData)
 // TESEyes, TESEyes::Load, TESEyes::flags, TESForm, TESForm::Load, TESForm::LoadObjectBound, TESForm::SetFormEditorID, TESFullName, TESTexture, TESFile, a_mod, a_str, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::GetFormType, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoScrapBuffer, TESFullName::LoadFullNameChunk: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoScrapBuffer::QPtr: SYMBOLS(fo4-pdb)
@@ -118,7 +119,13 @@ public:
     void FinishInitItem(bool a_initialized);      // callee at 0x1e60b0, declared only
     void Function1e6640(TESFile* a_mod);  // callee at 0x1e6640, declared only
 
-    std::uint64_t unk08[0x3];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

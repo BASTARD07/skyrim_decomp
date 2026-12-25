@@ -9,19 +9,33 @@
 // BSHandleRefObject, NiPointer: declared and labelled in skyrim_shared/refs/BSPointerHandleLookup.h
 // Actor::Jump: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::GetControllingActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); other merged units call this callee GetMount, a name CrashLogger gives to 0x6d32c0
-// Actor, TESObjectREFR, TESObjectREFR::GetScale, TESForm, PlayerCharacter, BGSAction, PlayerControls, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, GetObject, objects, objectInit, currentProcess, boolFlags, AIProcess, bhkCharacterController, context, hkpCharacterContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Actor, TESObjectREFR, TESObjectREFR::GetScale, TESForm, BGSAction, PlayerControls, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, GetObject, objects, objectInit, currentProcess, boolFlags, AIProcess, bhkCharacterController, context, hkpCharacterContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSFixedString, ActionInput, ActionOutput, BGSActionData, TESActionData, Process, source, target, action, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit named above
 // AIProcess::GetCharacterController_14067BDF0: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkCharacterController::Jump, bhkCharacterController::GetState, canJump, height, baseHeight, controller: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// hkpCharacterContext::Functionb97880, PlayerControls::Function7ae440, TESForm::Slot00, ActionInput::Slot01, ActionInput::Slot02, ActionInput::Slot03, BGSActionData::Slot04, a_index, a_second, a_unk20, a_source, a_action, a_target, a_out, a_height, a_object, unk000, unk00, unk08, unk20, unk24, unk14, unk2C, unk30, unk5C, unk100, kObjectCount, kActionType2, kControlMode, kState5, jumper, actionData, TestBit, a_flags, a_bit: GUESS(low)
+// hkpCharacterContext::Functionb97880, PlayerControls::Function7ae440, TESForm::Slot00, ActionInput::Slot01, ActionInput::Slot02, ActionInput::Slot03, BGSActionData::Slot04, a_index, a_second, a_unk20, a_source, a_action, a_target, a_out, a_height, a_object, unk000, unk00, unk20, unk24, unk14, unk2C, unk5C, kObjectCount, kActionType2, kControlMode, kState5, jumper, actionData, TestBit, a_flags, a_bit: GUESS(low)
 // kActionJump, kGettingOnOffMountBit: GUESS(low); after the enumerators kActionJump and kGettingOnOffMount of CommonLibSSE-NG (MIT)
-// g_player31df300, g_playerControls31a5698, g_jumpsBlocked20b6898, g_jumpHeight20a8960, g_state5JumpFactor20a8978: GUESS(low)
+// OBJ_REFR, objectReference, angle, location, BSReadWriteLock, _writerThread, BSReadWriteLock::_lock, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, BSExtraData, ExtraDataList, _extraData, ExtraDataList::_lock, IAnimationGraphManagerHolder, BSAnimationGraphEvent, LOADED_REF_DATA, TESObjectCELL, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members after the extra data list are 8 higher in this build
+// TESForm::unk1B, TESForm::unk1C, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
+// MagicTarget, SpellDispelData, postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, actorState1, actorState2, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, updateTargetTimer, criticalStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// MagicTarget::unk11, MagicTarget::unk12, MagicTarget::unk14, Actor::unk0F4, Actor::unk100: GUESS(low)
+// NiPoint3, x, y, z, boolBits: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink: declared and labelled in declarations/BSTEventSink.h
+// g_actor31df300, g_playerControls31a5698, g_jumpsBlocked20b6898, g_jumpHeight20a8960, g_state5JumpFactor20a8978: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "declarations/BSTEventSink.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+
+class TESBoundObject;
+class BSExtraData;
+class TESObjectCELL;
+struct BSAnimationGraphEvent;
+struct LOADED_REF_DATA;
 
 class BSFixedString
 {
@@ -36,7 +50,13 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint64_t unk08[3];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -44,15 +64,76 @@ class BGSAction : public TESForm
 {
 };
 
-// A placed reference; partial view.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+// What a reference places, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+class BSReadWriteLock
+{
+public:
+    std::uint32_t _writerThread;  // 00
+    std::uint32_t _lock;          // 04
+};
+
+class BaseExtraList
+{
+public:
+    struct PresenceBitfield;
+
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+
+class ExtraDataList
+{
+public:
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
+};
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
+
+// Partial view: only the destructor is declared.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// A placed reference.
+class TESObjectREFR :
+    public TESForm,                              // 00
+    public BSHandleRefObject,                    // 20
+    public BSTEventSink<BSAnimationGraphEvent>,  // 30
+    public IAnimationGraphManagerHolder          // 38
 {
 public:
     float GetScale() const;  // callee at 0x2e6f30
 
-    std::uint64_t unk30[0x19];  // 030
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    ExtraDataList    extraList;     // 70
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
-static_assert(sizeof(TESObjectREFR) == 0xF8, "the part before Actor::currentProcess");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class hkpCharacterContext
 {
@@ -86,7 +167,59 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
-class Actor : public TESObjectREFR
+// Partial view: of the virtual functions only the destructor is declared.
+class MagicTarget
+{
+public:
+    struct SpellDispelData;
+
+    virtual ~MagicTarget();  // 00
+
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
+    std::uint8_t     unk11;                 // 11
+    std::uint16_t    unk12;                 // 12
+    std::uint32_t    unk14;                 // 14
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// Partial view: only the destructor is declared.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
+};
+
+// Partial view: of the virtual functions only the destructor is declared.
+class ActorState
+{
+public:
+    virtual ~ActorState();  // 00
+
+    std::uint32_t actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
+};
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
+
+// Partial view: only the destructor is declared.
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+struct BSTransformDeltaEvent;
+struct bhkCharacterMoveFinishEvent;
+
+// Partial view: the members after boolFlags are not declared.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
     static constexpr std::uint32_t kGettingOnOffMountBit = 3;
@@ -94,16 +227,16 @@ public:
     void Jump();                                        // compared: 0x675110
     bool GetControllingActor(NiPointer<Actor>& a_out);  // callee at 0x6d3890
 
-    AIProcess*    currentProcess;  // 0F8
-    std::uint8_t  unk100[0x104];   // 100
-    std::uint32_t boolFlags;       // 204
+    std::uint32_t boolBits;           // 0E8
+    float         updateTargetTimer;  // 0EC
+    std::uint32_t criticalStage;      // 0F0
+    std::uint32_t unk0F4;             // 0F4
+    AIProcess*    currentProcess;     // 0F8
+    std::uint32_t unk100[65];         // 100
+    std::uint32_t boolFlags;          // 204
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");
 static_assert(offsetof(Actor, boolFlags) == 0x204, "boolFlags offset");
-
-class PlayerCharacter : public Actor
-{
-};
 
 class PlayerControls
 {
@@ -188,7 +321,7 @@ public:
     bool Process() override;  // 05, callee at 0x78db80
 };
 
-extern PlayerCharacter* g_player31df300;
+extern Actor*           g_actor31df300;  // the player
 extern PlayerControls*  g_playerControls31a5698;
 extern bool             g_jumpsBlocked20b6898;   // guess: set while nobody may jump
 extern float            g_jumpHeight20a8960;     // guess: the height of a jump at normal size

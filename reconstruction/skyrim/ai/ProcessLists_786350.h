@@ -5,11 +5,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_f_f4.cpp:463
 // ProcessLists::RequestHighestDetectionLevelAgainstActor: CRASHLOGGER_PDB(59818@2026.10.24)
 // DETECTION_PRIORITY, kDetectionPriorityHighest, Actor::RequestDetectionState, Actor::GetCommandingActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ProcessLists, highActorHandles, TESForm, formFlags, TESObjectREFR, IsDead, a_notEssential, Actor, a_actor, a_target, a_priority, boolBits, currentProcess, boolFlags, AIProcess, ActorHandle, DetectionState, level, unk14, unk15: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ProcessLists, highActorHandles, TESForm, TESObjectREFR, IsDead, a_notEssential, Actor, a_actor, a_target, a_priority, boolBits, currentProcess, boolFlags, AIProcess, ActorHandle, DetectionState, level, unk14, unk15: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // kProcessMe, kInTempChangeList, kPlayerTeammate, kIsCommandedActor, kDoNotShowOnStealthMeter, IsPlayerTeammate, IsCommandedActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, data, size, _data, _capacity, _size, a_pos: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, a_handle, a_out: STANDIN GUESS(low); as in the merged unit HandleManager18ff80_442be0.h
-// a_losCount, a_flags, a_bit, TestBit, IsInTempChangeList, IsProcessed, IsHiddenFromStealthMeter, kFormBit21, kLowestLevel, unk00, unk08, unk0C, unk18, unk30, unkEC, unk100, NiRefObject, refCount, g_player31df300, g_playerHandle3230774: GUESS(low)
+// a_losCount, a_flags, a_bit, TestBit, IsInTempChangeList, IsProcessed, IsHiddenFromStealthMeter, kFormBit21, kLowestLevel, unk00, unk0C, NiRefObject, refCount, g_actor31df300, g_playerHandle3230774: GUESS(low)
+// OBJ_REFR, objectReference, angle, location, BSReadWriteLock, _writerThread, BSReadWriteLock::_lock, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, BSExtraData, ExtraDataList, _extraData, ExtraDataList::_lock, IAnimationGraphManagerHolder, BSAnimationGraphEvent, LOADED_REF_DATA, TESObjectCELL, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members after the extra data list are 8 higher in this build
+// TESForm::unk1B, TESForm::unk1C, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
+// MagicTarget, SpellDispelData, postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, actorState1, actorState2, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, updateTargetTimer, criticalStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// MagicTarget::unk11, MagicTarget::unk12, MagicTarget::unk14, Actor::unk0F4, Actor::unk100: GUESS(low)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink: declared and labelled in declarations/BSTEventSink.h
 // Slot01 to Slot98: GUESS(low); the virtual functions before IsDead
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -22,7 +29,14 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "declarations/BSTEventSink.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+
+class TESBoundObject;
+class BSExtraData;
+class TESObjectCELL;
+struct BSAnimationGraphEvent;
+struct LOADED_REF_DATA;
 
 // Says whether one bit of a word of flags is set.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
@@ -46,36 +60,104 @@ public:
     virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot2A();
     virtual void Slot2B(); virtual void Slot2C(); virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30();
     virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36();
-    virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot3A(); virtual void Slot3B(); virtual void Slot3C();
-    virtual void Slot3D(); virtual void Slot3E(); virtual void Slot3F(); virtual void Slot40(); virtual void Slot41(); virtual void Slot42();
-    virtual void Slot43(); virtual void Slot44(); virtual void Slot45(); virtual void Slot46(); virtual void Slot47(); virtual void Slot48();
-    virtual void Slot49(); virtual void Slot4A(); virtual void Slot4B(); virtual void Slot4C(); virtual void Slot4D(); virtual void Slot4E();
-    virtual void Slot4F(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52(); virtual void Slot53(); virtual void Slot54();
-    virtual void Slot55(); virtual void Slot56(); virtual void Slot57(); virtual void Slot58(); virtual void Slot59(); virtual void Slot5A();
-    virtual void Slot5B(); virtual void Slot5C(); virtual void Slot5D(); virtual void Slot5E(); virtual void Slot5F(); virtual void Slot60();
-    virtual void Slot61(); virtual void Slot62(); virtual void Slot63(); virtual void Slot64(); virtual void Slot65(); virtual void Slot66();
-    virtual void Slot67(); virtual void Slot68(); virtual void Slot69(); virtual void Slot6A(); virtual void Slot6B(); virtual void Slot6C();
-    virtual void Slot6D(); virtual void Slot6E(); virtual void Slot6F(); virtual void Slot70(); virtual void Slot71(); virtual void Slot72();
-    virtual void Slot73(); virtual void Slot74(); virtual void Slot75(); virtual void Slot76(); virtual void Slot77(); virtual void Slot78();
-    virtual void Slot79(); virtual void Slot7A(); virtual void Slot7B(); virtual void Slot7C(); virtual void Slot7D(); virtual void Slot7E();
-    virtual void Slot7F(); virtual void Slot80(); virtual void Slot81(); virtual void Slot82(); virtual void Slot83(); virtual void Slot84();
-    virtual void Slot85(); virtual void Slot86(); virtual void Slot87(); virtual void Slot88(); virtual void Slot89(); virtual void Slot8A();
-    virtual void Slot8B(); virtual void Slot8C(); virtual void Slot8D(); virtual void Slot8E(); virtual void Slot8F(); virtual void Slot90();
-    virtual void Slot91(); virtual void Slot92(); virtual void Slot93(); virtual void Slot94(); virtual void Slot95(); virtual void Slot96();
-    virtual void Slot97(); virtual void Slot98();
+    virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
 
-    void*         unk08;      // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t unk14;      // 14
-    std::uint64_t unk18;      // 18
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+// What a reference places, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+class BSReadWriteLock
 {
 public:
-    virtual bool IsDead(bool a_notEssential) const;  // 99
+    std::uint32_t _writerThread;  // 00
+    std::uint32_t _lock;          // 04
 };
+
+class BaseExtraList
+{
+public:
+    struct PresenceBitfield;
+
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+
+class ExtraDataList
+{
+public:
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
+};
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
+
+// Partial view: only the destructor is declared.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// A placed reference.
+class TESObjectREFR :
+    public TESForm,                              // 00
+    public BSHandleRefObject,                    // 20
+    public BSTEventSink<BSAnimationGraphEvent>,  // 30
+    public IAnimationGraphManagerHolder          // 38
+{
+public:
+    virtual void Slot3B(); virtual void Slot3C(); virtual void Slot3D(); virtual void Slot3E(); virtual void Slot3F(); virtual void Slot40();
+    virtual void Slot41(); virtual void Slot42(); virtual void Slot43(); virtual void Slot44(); virtual void Slot45(); virtual void Slot46();
+    virtual void Slot47(); virtual void Slot48(); virtual void Slot49(); virtual void Slot4A(); virtual void Slot4B(); virtual void Slot4C();
+    virtual void Slot4D(); virtual void Slot4E(); virtual void Slot4F(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52();
+    virtual void Slot53(); virtual void Slot54(); virtual void Slot55(); virtual void Slot56(); virtual void Slot57(); virtual void Slot58();
+    virtual void Slot59(); virtual void Slot5A(); virtual void Slot5B(); virtual void Slot5C(); virtual void Slot5D(); virtual void Slot5E();
+    virtual void Slot5F(); virtual void Slot60(); virtual void Slot61(); virtual void Slot62(); virtual void Slot63(); virtual void Slot64();
+    virtual void Slot65(); virtual void Slot66(); virtual void Slot67(); virtual void Slot68(); virtual void Slot69(); virtual void Slot6A();
+    virtual void Slot6B(); virtual void Slot6C(); virtual void Slot6D(); virtual void Slot6E(); virtual void Slot6F(); virtual void Slot70();
+    virtual void Slot71(); virtual void Slot72(); virtual void Slot73(); virtual void Slot74(); virtual void Slot75(); virtual void Slot76();
+    virtual void Slot77(); virtual void Slot78(); virtual void Slot79(); virtual void Slot7A(); virtual void Slot7B(); virtual void Slot7C();
+    virtual void Slot7D(); virtual void Slot7E(); virtual void Slot7F(); virtual void Slot80(); virtual void Slot81(); virtual void Slot82();
+    virtual void Slot83(); virtual void Slot84(); virtual void Slot85(); virtual void Slot86(); virtual void Slot87(); virtual void Slot88();
+    virtual void Slot89(); virtual void Slot8A(); virtual void Slot8B(); virtual void Slot8C(); virtual void Slot8D(); virtual void Slot8E();
+    virtual void Slot8F(); virtual void Slot90(); virtual void Slot91(); virtual void Slot92(); virtual void Slot93(); virtual void Slot94();
+    virtual void Slot95(); virtual void Slot96(); virtual void Slot97(); virtual void Slot98();
+    virtual bool IsDead(bool a_notEssential) const;  // 99
+
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    ExtraDataList    extraList;     // 70
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
+};
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class AIProcess;
 class Actor;
@@ -105,7 +187,59 @@ enum DETECTION_PRIORITY
     kDetectionPriorityHighest = 3
 };
 
-class Actor : public TESObjectREFR
+// Partial view: of the virtual functions only the destructor is declared.
+class MagicTarget
+{
+public:
+    struct SpellDispelData;
+
+    virtual ~MagicTarget();  // 00
+
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
+    std::uint8_t     unk11;                 // 11
+    std::uint16_t    unk12;                 // 12
+    std::uint32_t    unk14;                 // 14
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// Partial view: only the destructor is declared.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
+};
+
+// Partial view: of the virtual functions only the destructor is declared.
+class ActorState
+{
+public:
+    virtual ~ActorState();  // 00
+
+    std::uint32_t actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
+};
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
+
+// Partial view: only the destructor is declared.
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+struct BSTransformDeltaEvent;
+struct bhkCharacterMoveFinishEvent;
+
+// Partial view: the members after boolFlags are not declared.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
     // Bit numbers in boolBits.
@@ -128,12 +262,13 @@ public:
     ActorHandle     GetCommandingActor() const;                                             // callee: 0x69c120
     DetectionState* RequestDetectionState(Actor* a_target, DETECTION_PRIORITY a_priority);  // callee: 0x6a2300
 
-    std::uint64_t unk30[23];       // 30
-    std::uint32_t boolBits;        // E8
-    std::uint32_t unkEC[3];        // EC
-    AIProcess*    currentProcess;  // F8
-    std::uint32_t unk100[65];      // 100
-    std::uint32_t boolFlags;       // 204
+    std::uint32_t boolBits;           // 0E8
+    float         updateTargetTimer;  // 0EC
+    std::uint32_t criticalStage;      // 0F0
+    std::uint32_t unk0F4;             // 0F4
+    AIProcess*    currentProcess;     // 0F8
+    std::uint32_t unk100[65];         // 100
+    std::uint32_t boolFlags;          // 204
 };
 static_assert(offsetof(Actor, boolBits) == 0xE8, "Actor::boolBits offset");
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
@@ -154,7 +289,7 @@ public:
 
 using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 
-extern Actor*      g_player31df300;        // rva: 0x31df300
+extern Actor*      g_actor31df300;         // rva: 0x31df300
 extern ActorHandle g_playerHandle3230774;  // rva: 0x3230774
 
 class BSTArrayHeapAllocator

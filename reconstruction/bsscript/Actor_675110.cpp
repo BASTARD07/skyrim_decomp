@@ -22,7 +22,7 @@ void Actor::Jump()
     NiPointer<Actor>        jumper;
     if (controller && GetControllingActor(jumper) && !TestBit(jumper->boolFlags, kGettingOnOffMountBit)) {
         bool canJump;
-        if (jumper.get() == g_player31df300) {
+        if (jumper.get() == g_actor31df300) {
             canJump = g_playerControls31a5698->Function7ae440(BGSDefaultObjectManager::kActionJump, kControlMode);
             if (!canJump && controller->GetState() == kState5) {
                 canJump = true;

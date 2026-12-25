@@ -9,7 +9,12 @@
 // BSPSysArrayEmitter::BSPSysArrayEmitter, BSPSysArrayEmitter::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // CopyMembers, GetAt, SetAt, SetSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiTArray, _data, _capacity, _freeIdx, _size, _growthSize, NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// emitterObjects, unk10, unk78, unk7C, a_size, a_dest, a_index, a_element, a_other, a_object, object, old, count, index, null: GUESS(low)
+// NiPSysModifier, name, order, target, active, NiParticleSystem, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiPSysEmitter: EXE_RTTI
+// speed, speedVariance, declination, declinationVariance, planarAngle, planarAngleVariance, initialColor, initialRadius, radiusVariance, lifeSpan, lifeSpanVariance: GUESS(low); as in the merged gamebryo/niparticle/NiPSysEmitter_fa0290.h
+// linkedObject: GUESS(low); as in the merged gamebryo/niparticle/NiPSysVolumeEmitter.h
+// NiPSysModifier::unk1C, NiPSysModifier::unk29, NiPSysModifier::unk2A, NiPSysModifier::unk2C, NiPSysEmitter::unk30, NiPSysEmitter::unk6C: GUESS(low)
+// emitterObjects, unk78, unk7C, a_size, a_dest, a_index, a_element, a_other, a_object, object, old, count, index, null: GUESS(low)
 // GetSize, a_cloning: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_5_f4.cpp:130 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiSwitchNode.h:18 resembles NiTArray::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -26,6 +31,8 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
+
+class NiParticleSystem;
 
 class NiAVObject : public NiObject
 {
@@ -125,12 +132,54 @@ public:
     ~NiTPrimitiveArray() override;  // 00
 };
 
-class NiPSysVolumeEmitter : public NiObject
+class BSFixedString
+{
+public:
+    const char* _data;  // 00
+};
+
+// Partial view: the virtual functions are not declared.
+class NiPSysModifier : public NiObject
+{
+public:
+    BSFixedString     name;    // 10
+    std::uint32_t     order;   // 18
+    std::uint32_t     unk1C;   // 1C
+    NiParticleSystem* target;  // 20
+    bool              active;  // 28
+    std::uint8_t      unk29;   // 29
+    std::uint16_t     unk2A;   // 2A
+    std::uint32_t     unk2C;   // 2C
+};
+static_assert(sizeof(NiPSysModifier) == 0x30, "NiPSysModifier size");
+
+// Partial view: the virtual functions are not declared.
+class NiPSysEmitter : public NiPSysModifier
+{
+public:
+    std::uint32_t unk30;                // 30
+    float         speed;                // 34
+    float         speedVariance;        // 38
+    float         declination;          // 3C
+    float         declinationVariance;  // 40
+    float         planarAngle;          // 44
+    float         planarAngleVariance;  // 48
+    float         initialColor[4];      // 4C
+    float         initialRadius;        // 5C
+    float         radiusVariance;       // 60
+    float         lifeSpan;             // 64
+    float         lifeSpanVariance;     // 68
+    std::uint32_t unk6C;                // 6C
+};
+static_assert(sizeof(NiPSysEmitter) == 0x70, "NiPSysEmitter size");
+
+// Partial view: the virtual functions are not declared.
+class NiPSysVolumeEmitter : public NiPSysEmitter
 {
 public:
     void CopyMembers(NiPSysVolumeEmitter* a_dest, NiCloningProcess& a_cloning);  // callee at 0xfc0300
 
-    std::uint8_t unk10[0x68];  // 10
+    NiAVObject* linkedObject;  // 70
 };
 static_assert(sizeof(NiPSysVolumeEmitter) == 0x78, "NiPSysVolumeEmitter size");
 

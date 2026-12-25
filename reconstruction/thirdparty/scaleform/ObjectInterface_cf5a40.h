@@ -18,6 +18,10 @@
 // GASGlobalContext, GASStringBuiltinManager, GRefCountBaseNTS, GASStringContext, GASEnvironment: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; GRefCountBaseNTS is a template there and is reduced to a virtual destructor and a count
 // GASEnvironment::stringContext: GUESS(low); NG lays the global context and version out flat at 0xF0, here they are grouped as the string context the callees take
 // GRefCountBaseNTS::~GRefCountBaseNTS, GRefCountBaseNTS::refCount, GASStringBuiltinManager::GetStringManager, GASStringManager, GASStringNode::unk00, GASStringNode::unk14, GASEnvironment::unk00, a_text: GUESS(low)
+// GRefCountNTSImpl::_refCount, GRefCountWeakSupportImpl, GWeakPtrProxy, weakProxy, Cxform, Cxform::matrix, GMatrix2D, GMatrix2D::data, GFxCharacter::resourceID, parentClip, colorTransform, GFxCharacter::matrix, GFxCharacter::unk70, ::unk78, ::unk80, ::unk88, ::unk8C, ::unk90, ::unk94, ::unk96: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxResourceID, GFxResourceID::id, GFxLogBase, GFxLogBase::~GFxLogBase, GFxCharacter::createdFrame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); createdFrame is a 64-bit member there
+// GRefCountNTSImpl: CRASHLOGGER_PDB(59818@2026.10.24)
+// GRefCountNTSImpl::~GRefCountNTSImpl, GRefCountNTSImpl::unk0C, GFxCharacter::unk24, GFxCharacter::unk2C: GUESS(low)
 // GFxASCharacter, GFxCharacter, GFxCharacter::~GFxCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GFxASCharacter derives from GFxCharacter at 0x00 and GASObjectInterface at 0x98 there
 // GFxASCharacter, GFxCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // GFxValue::ObjectInterface::ResolveCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -32,7 +36,9 @@ class GASEnvironment;
 class GASObject;
 class GASObjectInterface;
 class GFxASCharacter;
+class GFxSprite;
 class GFxValue;
+class GWeakPtrProxy;
 
 // An interned script string with its own reference count.
 class GASStringNode
@@ -212,13 +218,72 @@ class GASObject : public GASRefCountBase, public GASObjectInterface
 {
 };
 
-// The part of a display character that comes before its object part.
-class GFxCharacter
+// The number a character has in its movie file.
+class GFxResourceID
 {
 public:
-    virtual ~GFxCharacter();  // 00
+    std::uint32_t id;  // 00
+};
 
-    std::uint8_t unk08[0x90];  // 08
+// The counted head of a character; the proxy serves weak references.
+class GRefCountNTSImpl
+{
+public:
+    virtual ~GRefCountNTSImpl();  // 00
+
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+static_assert(sizeof(GRefCountNTSImpl) == 0x10, "GRefCountNTSImpl size");
+
+class GRefCountWeakSupportImpl : public GRefCountNTSImpl
+{
+public:
+    GWeakPtrProxy* weakProxy;  // 10
+};
+static_assert(sizeof(GRefCountWeakSupportImpl) == 0x18, "GRefCountWeakSupportImpl size");
+
+// Partial view: only the destructor is declared.
+class GFxLogBase
+{
+public:
+    virtual ~GFxLogBase();  // 00
+};
+
+// The colour change of a character: a factor and an addend for each channel.
+class Cxform
+{
+public:
+    float matrix[4][2];  // 00
+};
+
+class GMatrix2D
+{
+public:
+    float data[2][3];  // 00
+};
+
+// The part of a display character that comes before its object part.
+class GFxCharacter : public GRefCountWeakSupportImpl, public GFxLogBase
+{
+public:
+    ~GFxCharacter() override;  // 00
+
+    GFxResourceID resourceID;      // 20
+    std::uint32_t unk24;           // 24
+    std::int32_t  createdFrame;    // 28
+    std::uint32_t unk2C;           // 2C
+    GFxSprite*    parentClip;      // 30
+    Cxform        colorTransform;  // 38
+    GMatrix2D     matrix;          // 58
+    std::uint64_t unk70;           // 70
+    std::uint64_t unk78;           // 78
+    std::uint64_t unk80;           // 80
+    std::uint32_t unk88;           // 88
+    std::uint32_t unk8C;           // 8C
+    std::uint32_t unk90;           // 90
+    std::uint16_t unk94;           // 94
+    std::uint16_t unk96;           // 96
 };
 
 // A display character; its object part sits at 0x98.
