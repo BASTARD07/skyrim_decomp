@@ -11,7 +11,7 @@
 // BSTArrayAllocatorFunctor: EXE_RTTI STANDIN
 // BSFixedString, entry: from bscore/BSFixedString_eb1040.h, labelled there
 // Accepts_a6e040: from unmapped/support/FreeFunction_a6e040.h, labelled there
-// FileSortRecord, SortHead_a73e60, SortNumber_a73e60, SortText_a73e60, SortByFile_a73e60, CopyItems, GetFile, Set, QString, QSize, swap, SortText_a73e60::data, SortText_a73e60::capacity, length, allocator, number, text, head, name, files, saved, item, last, index, i, unk00, unk04, unk08, unk18, unk68, unk70, unk78, A, T, a_allocator, a_arg, a_capacity, a_copyCount, a_copyFrom, a_count, a_from, a_functor, a_index, a_itemSize, a_left, a_length, a_newCount, a_oldCount, a_other, a_right, a_text, a_to: GUESS(low) STANDIN
+// FileSortRecord, SortHead_a73e60, SortNumber_a73e60, SortText_a73e60, SortByFile_a73e60, CopyItems, GetFile, Set, QString, QSize, swap, SortText_a73e60::data, SortText_a73e60::capacity, length, allocator, number, text, head, name, files, saved, item, last, index, unk00, unk04, unk08, unk18, unk68, unk70, unk78, A, T, a_allocator, a_arg, a_capacity, a_copyCount, a_copyFrom, a_count, a_from, a_functor, a_index, a_itemSize, a_left, a_length, a_newCount, a_oldCount, a_other, a_right, a_text, a_to: GUESS(low) STANDIN
 // Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), by way of the merged 0x3aa130.
 #pragma once
 

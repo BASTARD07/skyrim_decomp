@@ -13,7 +13,6 @@
 // CI hash: 0xa73e60 ??$_Sort_unchecked@PEAUFileSortRecord@@USortByFile_a73e60@@@std@@YAXPEAUFileSortRecord@@0_JUSortByFile_a73e60@@@Z
 // 0xa74320 FileSortRecord::FileSortRecord
 // CI hash: 0xa74320 ??0FileSortRecord@@QEAA@AEBU0@@Z
-// file: GUESS(low)
 // Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), in the included header.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 #include "FileSortRecord_a73e60.h"
