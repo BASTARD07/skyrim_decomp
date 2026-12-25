@@ -94,7 +94,7 @@ public:
     bool       failOtherwise;
 };
 
-// Compares the result of a call with a value.
+// Compares the result of a call with a value; used by the tree of 0x8c8b10.
 template <class A, class B>
 inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpGreaterThan>> operator>(const CombatBehaviorExpression<A>& a_left, const B& a_right)
 {

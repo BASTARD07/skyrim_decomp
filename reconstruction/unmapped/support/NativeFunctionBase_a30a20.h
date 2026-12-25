@@ -90,6 +90,7 @@ namespace BSScript
     public:
         using TypeInfo::TypeInfo;
 
+        // A type is one word, so it is handed over by value, like a number.
         ScriptType_a30a20& operator=(ScriptType_a30a20 a_other)
         {
             raw = a_other.raw;
@@ -323,6 +324,7 @@ namespace BSScript
     template <class T>
     struct ScriptTypeOf
     {
+        // Asks a_vm for the script class of the form type T.
         static ScriptType_a30a20 Get(IVirtualMachine* a_vm)
         {
             BSTSmartPointer<ObjectTypeInfo> scriptClass = { nullptr };
@@ -330,6 +332,7 @@ namespace BSScript
         }
     };
 
+    // The plain types need no help from the machine: their Get gives the script type at once.
     template <>
     struct ScriptTypeOf<void>
     {
@@ -386,8 +389,10 @@ namespace BSScript
         ScriptType_a30a20 type;  // 08
     };
 
+    // The described parameters of a function and how many there are.
     struct ParameterTable_a30a20
     {
+        // The parameter at a_index.
         ScriptParameter_a30a20& Entry(std::uint32_t a_index) { return entries[a_index]; }
 
         ScriptParameter_a30a20* entries;       // 00

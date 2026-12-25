@@ -1,78 +1,48 @@
-// Source exposure: mixed (the image's run-time type information; the listing of the pinned image; community declarations; sibling game-code names through ScatterTable_7cfae0.h; what is labelled there in the included bssystem/AutoRegisterFactory.h, leaves/StaticZeroTable.h and unmapped/support/ScatterTable_7cfae0.h).
+// Source exposure: mixed (the image's run-time type information; the listing of the pinned image; community declarations; Fallout 4 PDB names; what is labelled there in the included bscore/BSTScatterTableKernel_12b7770.h, bssystem/AutoRegisterFactory.h, leaves/StaticZeroTable.h, unmapped/support/FreeFunction_549640.h and unmapped/support/ScatterTable_7cfae0.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; specialises the factory manager and registration templates of bssystem/AutoRegisterFactory.h over the table of ScatterTable_7cfae0.h
+// Code origin: original reconstruction from the pinned image listing; specialises the factory manager and registration templates of bssystem/AutoRegisterFactory.h; the manager's table is declared with the included table kernel
 // Adapted bodies: none.
-// BSFixedStringCI: STANDIN EXE_RTTI
-// BSTStaticHashMap_7c89f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class name BSTStaticHashMap
 // AutoRegisterFactory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, IHandlerFunctor, AutoRegisterCreator, BSTCreateFactoryManager, ActionActivateDoneHandler, AddRagdollHandler, AllowRotationHandler, AnimatedCameraDeltaStartHandler, AnimatedCameraEndHandler, AnimatedCameraStartHandler, AnimationDrivenHandler, AnimationObjectDrawHandler, AnimationObjectLoadHandler, AnticipateAttackHandler, ArrowAttachHandler, ArrowDetachHandler, ArrowReleaseHandler, AttackStopHandler, AttackWinEndHandler, AttackWinStartHandler, BedEnterHandler, BedFurnitureExitHandler, BowDrawnHandler, BowReleaseHandler, BowZoomStartHandler, BowZoomStopHandler, CameraOverrideStartHandler, CameraOverrideStopHandler, CameraShakeHandler, ChairEnterHandler, ChairFurnitureExitHandler, DeathEmoteHandler, DeathStopHandler, DecapitateHandler, DisableCharacterBumperHandler, DisableCharacterPitchHandler, EnableCharacterBumperHandler, EnableCharacterPitchHandler, EndSummonAnimationHandler, ExitCartBeginHandler, ExitCartEndHandler, FlightActionEndHandler, FlightActionEntryEndHandler, FlightActionGrabHandler, FlightActionHandler, FlightActionReleaseHandler, FlightCrashLandStartHandler, FlightCruisingHandler, FlightHoveringHandler, FlightLandEndHandler, FlightLandHandler, FlightLandingHandler, FlightPerchingHandler, FlightTakeOffHandler, GetUpEndHandler, GetUpStartHandler, HeadTrackingOffHandler, HeadTrackingOnHandler, HitFrameHandler, IdleDialogueEnterHandler, IdleDialogueExitHandler, InterruptCastHandler, JumpAnimEventHandler, KillActorHandler, KillMoveEndHandler, KillMoveStartHandler, LeftHandSpellCastHandler, LeftHandSpellFireHandler, MTStateHandler, MotionDrivenHandler, MountDismountEndHandler, NPCAttachHandler, NPCDetachHandler, PairedStopHandler, PickNewIdleHandler, PitchOverrideEndHandler, PitchOverrideStartHandler, PlayerBedEnterHandler, PlayerChairEnterHandler, PlayerFurnitureExitHandler, RagdollStartHandler, RecoilStopHandler, RemoveRagdollHandler, RightHandSpellCastHandler, RightHandSpellFireHandler, RightHandWeaponDrawHandler, RightHandWeaponSheatheHandler, StaggeredStopHandler, StopMountCameraHandler, VampireFeedEndHandler, VoiceSpellCastHandler, VoiceSpellFireHandler, WeaponBeginDrawRightHandler, WeaponBeginSheatheRightHandler, WeaponLeftSwingHandler, WeaponRightSwingHandler, ZeroPitchHandler: EXE_RTTI
-// BSTDerivedCreator, Sentinel_20b8ae8, Entry_7cfae0, FixedString_7cfae0, NoOpPreviousValueFunctor_7cfae0, ScatterTable_7cfae0, SetAtImpl, uiSize, uiFree, uiLastFree, pSentinel, pTable: from the included headers, labelled there
-// RegisterActorHandlers_7c89f0, ActorHandlerManager_7c89f0, BSTCreateFactoryManager::GetSingleton, BSTCreateFactoryManager::unk00, BSTCreateFactoryManager::table, ActorHandlerTable_7c89f0, BSTStaticHashMap_7c89f0::Insert, SharedString_17eed0, a_text, a_creator, previous, a_name, creator, instance, Handler, Parameter, Parent, T, kText_193a9f8, kText_193aa10, kText_193aa28, kText_193aa40, kText_193aa58, kText_193aa70, kText_193aa88, kText_193aaa8, kText_193aac8, kText_193aae0, kText_193ab00, kText_193ab20, kText_193ab38, kText_193ab58, kText_193ab78, kText_193ab98, kText_193abb8, kText_193abd8, kText_193abf8, kText_193ac08, kText_193ac20, kText_193ac38, kText_193ac50, kText_193ac60, kText_193ac80, kText_193ac98, kText_193acb0, kText_193acc8, kText_193ace8, kText_193ad00, kText_193ad18, kText_193ad30, kText_193ad48, kText_193ad60, kText_193ad78, kText_193ad90, kText_193ada8, kText_193adc0, kText_193add8, kText_193adf8, kText_193ae10, kText_193ae28, kText_193ae48, kText_193ae68, kText_193ae80, kText_193ae98, kText_193aea8, kText_193aec0, kText_193aed8, kText_193aef0, kText_193af08, kText_193af20, kText_193af38, kText_193af50, kText_193af70, kText_193af88, kText_193afa0, kText_193afc0, kText_193afd8, kText_193aff0, kText_193b008, kText_193b020, kText_193b038, kText_193b050, kText_193b068, kText_193b080, kText_193b098, kText_193b0b0, kText_193b0c8, kText_193b0f0, kText_193b108, kText_193b118, kText_193b130, kText_193b148, kText_193b160, kText_193b180, kText_193b1a0, kText_193b1c0, kText_193b1e0, kText_193b200, kText_193b220, kText_193b238, kText_193b258, kText_193b270, kText_193b290, kText_193b2b0, kText_193b2d0, kText_193b2e8, kText_193b300, kText_193b320, kText_193b338, kText_193b348, kText_193b360: GUESS(low)
-// BSFixedStringCI_7c89f0: GUESS(low) STANDIN; stands in for BSFixedStringCI, the key class in the type information of the manager
+// SetAtImpl_7cfae0: SYMBOLS(fo4-pdb) STANDIN
+// BSFixedStringCI, IBSTCreator, BSTDerivedCreator, BSTScatterTableKernel, BSTScatterTableTraits, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, EntryType, uiSize, uiFree, uiLastFree, Sentinel_20b8ae8, NoOpPreviousValueFunctor_7cfae0: from the included headers, labelled there
+// RegisterActorHandlers_7c89f0, ActorHandlerManager_7c89f0, BSTCreateFactoryManager::GetSingleton, BSTCreateFactoryManager::unk00, BSTCreateFactoryManager::table, ActorHandlerTable_7c89f0, pSentinel, entries, pTable, arKey, arValue, arPreviousValue, previous, a_name, creator, instance, Handler, Parameter, Parent, T, kText_193a9f8, kText_193aa10, kText_193aa28, kText_193aa40, kText_193aa58, kText_193aa70, kText_193aa88, kText_193aaa8, kText_193aac8, kText_193aae0, kText_193ab00, kText_193ab20, kText_193ab38, kText_193ab58, kText_193ab78, kText_193ab98, kText_193abb8, kText_193abd8, kText_193abf8, kText_193ac08, kText_193ac20, kText_193ac38, kText_193ac50, kText_193ac60, kText_193ac80, kText_193ac98, kText_193acb0, kText_193acc8, kText_193ace8, kText_193ad00, kText_193ad18, kText_193ad30, kText_193ad48, kText_193ad60, kText_193ad78, kText_193ad90, kText_193ada8, kText_193adc0, kText_193add8, kText_193adf8, kText_193ae10, kText_193ae28, kText_193ae48, kText_193ae68, kText_193ae80, kText_193ae98, kText_193aea8, kText_193aec0, kText_193aed8, kText_193aef0, kText_193af08, kText_193af20, kText_193af38, kText_193af50, kText_193af70, kText_193af88, kText_193afa0, kText_193afc0, kText_193afd8, kText_193aff0, kText_193b008, kText_193b020, kText_193b038, kText_193b050, kText_193b068, kText_193b080, kText_193b098, kText_193b0b0, kText_193b0c8, kText_193b0f0, kText_193b108, kText_193b118, kText_193b130, kText_193b148, kText_193b160, kText_193b180, kText_193b1a0, kText_193b1c0, kText_193b1e0, kText_193b200, kText_193b220, kText_193b238, kText_193b258, kText_193b270, kText_193b290, kText_193b2b0, kText_193b2d0, kText_193b2e8, kText_193b300, kText_193b320, kText_193b338, kText_193b348, kText_193b360: GUESS(low)
 #pragma once
 
+#include "../../bscore/BSTScatterTableKernel_12b7770.h"
 #include "../../bssystem/AutoRegisterFactory.h"
 #include "../../leaves/StaticZeroTable.h"
+#include "FreeFunction_549640.h"
 #include "ScatterTable_7cfae0.h"
 
 #include <cstddef>
 #include <cstdint>
 
-class BSFixedStringCI;
 class Actor;
 template <class Handler, class Parameter>
 class IHandlerFunctor;
 
-// The name a handler is registered under: a string of the scatter table that may also be made from no text. The type
-// information calls the key of the manager BSFixedStringCI; the merged class of that name has
-// the same constructor on top of the other declaration of the pooled string, so it is no key of this table.
-class BSFixedStringCI_7c89f0 : public FixedString_7cfae0
+// Makers by handler name, with room for 256 entries in the object. The merged ScatterTable_7cfae0 declares the same
+// callee, but its key is a private string type that cannot take a BSFixedStringCI.
+class ActorHandlerTable_7c89f0 :
+    public BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringCI, IBSTCreator<IHandlerFunctor<Actor, BSFixedStringCI>>*,
+        BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringCI>,
+        BSTScatterTableHeapAllocator<IHandlerFunctor<Actor, BSFixedStringCI>>, 256>>
 {
 public:
-    // Pools the text; no text gives the shared empty string. The constructor serves callers with and without a text, as the
-    // one of the merged BSFixedStringCI does; the callers of this unit all give one.
-    BSFixedStringCI_7c89f0(const char* a_text) :
-        FixedString_7cfae0(a_text)
-    {
-        if (!a_text) {
-            Copy(SharedString_17eed0());
-        }
-    }
+    ~ActorHandlerTable_7c89f0();
 
-    static const FixedString_7cfae0& SharedString_17eed0();  // callee at 0x17eed0, declared only
+    // Stores a maker under a name, over any maker the name already has.
+    bool SetAtImpl_7cfae0(const BSFixedStringCI& arKey, IBSTCreator<IHandlerFunctor<Actor, BSFixedStringCI>>* const& arValue, NoOpPreviousValueFunctor_7cfae0& arPreviousValue);
+
+    EntryType* pSentinel;                           // 0010
+    std::uint8_t entries[256 * sizeof(EntryType)];  // 0018, storage the entries are constructed in
+    EntryType* pTable;                              // 1818
 };
+static_assert(offsetof(ActorHandlerTable_7c89f0, pTable) == 0x1818, "pTable offset");
+static_assert(sizeof(ActorHandlerTable_7c89f0) == 0x1820, "table size");
 
-// The scatter table of the actor handler manager. The merged layout has no constructor.
-class ActorHandlerTable_7c89f0 : public ScatterTable_7cfae0
-{
-public:
-    // Starts empty: no entries, and chains that end at the sentinel.
-    ActorHandlerTable_7c89f0()
-    {
-        uiSize = 0;
-        uiFree = 0;
-        uiLastFree = 0;
-        pSentinel = reinterpret_cast<Entry_7cfae0*>(Sentinel_20b8ae8);
-        pTable = nullptr;
-    }
-};
-
-// The map from a handler's name to its maker, with room for 256 of them inside the object: the engine's static hash
-// map, which puts the operations by key and value on top of the scatter table.
-class BSTStaticHashMap_7c89f0 : public ActorHandlerTable_7c89f0
-{
-public:
-    // Stores the maker under the name; a maker already stored there is replaced.
-    void Insert(const FixedString_7cfae0& a_name, void* const& a_creator)
-    {
-        NoOpPreviousValueFunctor_7cfae0 previous;
-        SetAtImpl(a_name, a_creator, previous);
-    }
-};
-
-// The makers of the actors' animation event handlers, by name. AutoRegisterFactory.h names this manager without its
-// storage, and leaves/StaticZeroTable.h holds the accepted unit of its accessor, 0x7d77b0, over a block without members.
-// Nothing is taken from there: the accessor and the constructor below are written over the members of the table.
+// The makers of the actors' animation event handlers. AutoRegisterFactory.h names this manager without its storage.
 template <>
 class BSTCreateFactoryManager<BSFixedStringCI, IHandlerFunctor<Actor, BSFixedStringCI>, 256>
 {
@@ -86,20 +56,22 @@ public:
         return instance;
     }
 
-    // Starts with an empty table.
+    // Starts empty: no entries, and chains that end at the sentinel.
     BSTCreateFactoryManager() :
         table()
     {
+        table.uiSize = 0;
+        table.uiFree = 0;
+        table.uiLastFree = 0;
+        table.pSentinel = reinterpret_cast<ActorHandlerTable_7c89f0::EntryType*>(Sentinel_20b8ae8);
+        table.pTable = nullptr;
     }
-    ~BSTCreateFactoryManager();
 
-    std::uint64_t unk00;            // 0000
-    BSTStaticHashMap_7c89f0 table;  // 0008
+    std::uint64_t unk00;             // 0000
+    ActorHandlerTable_7c89f0 table;  // 0008
 };
 typedef BSTCreateFactoryManager<BSFixedStringCI, IHandlerFunctor<Actor, BSFixedStringCI>, 256> ActorHandlerManager_7c89f0;
 static_assert(offsetof(ActorHandlerManager_7c89f0, table) == 0x8, "table offset");
-// The 256 entries stand inside the table: ScatterTable_7cfae0.h declares their room behind the sentinel.
-static_assert(sizeof(ScatterTable_7cfae0::unk18) == 256 * sizeof(Entry_7cfae0), "room for the 256 entries");
 static_assert(sizeof(ActorHandlerManager_7c89f0) == 0x1828, "manager size");
 
 // AutoRegisterFactory.h declares this template with a constructor that takes no name. The actor handlers are
@@ -109,10 +81,11 @@ class AutoRegisterFactory<Parent, ActorHandlerManager_7c89f0> : public Parent
 {
 public:
     // Adds the object to the manager under a_name.
-    explicit AutoRegisterFactory(const BSFixedStringCI_7c89f0& a_name)
+    explicit AutoRegisterFactory(const BSFixedStringCI& a_name)
     {
-        void* const creator = this;
-        ActorHandlerManager_7c89f0::GetSingleton().table.Insert(a_name, creator);
+        IBSTCreator<ActorHandlerManager_7c89f0::InterfaceType>* const creator = this;
+        NoOpPreviousValueFunctor_7cfae0 previous;
+        ActorHandlerManager_7c89f0::GetSingleton().table.SetAtImpl_7cfae0(a_name, creator, previous);
     }
 };
 
@@ -123,7 +96,7 @@ class AutoRegisterCreator<T, ActorHandlerManager_7c89f0> :
 {
 public:
     // Hands the name to the base, which does the registration.
-    explicit AutoRegisterCreator(const BSFixedStringCI_7c89f0& a_name) :
+    explicit AutoRegisterCreator(const BSFixedStringCI& a_name) :
         AutoRegisterFactory<BSTDerivedCreator<T, ActorHandlerManager_7c89f0::InterfaceType>, ActorHandlerManager_7c89f0>(a_name)
     {
     }
