@@ -47,7 +47,7 @@
 // MuzzleFlash::operator new, MuzzleFlash::operator delete, MuzzleFlash::GetBaseProjectile, MuzzleFlash::GetWeaponSource, MuzzleFlash::GetShooter: GUESS(low)
 // MuzzleFlash::Update, MuzzleFlash::Enable: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4staging/f4blk_140dc0000_e_o2.cpp:1284 and src/f4staging/f4blk_140f00000_d_o2.cpp:446
 // MuzzleFlash::enabled, MuzzleFlash::mpsEnabled, MuzzleFlash::updateLight, MuzzleFlash::enableTimer: CRASHLOGGER_PDB(59818@2026.10.24)
-// RemoveAll: GUESS(low); the specialisation of BSSimpleList::RemoveAll for crimes; it deletes them
+// RemoveAll: GUESS(low); the specialisation of BSSimpleList::RemoveAll for the lights of the shots; it frees the nodes and calls the given function for the items
 // ProcessLists, ProcessLists::runDetection, ProcessLists::showDetectionStats, ProcessLists::statdetect, ProcessLists::processHigh, ProcessLists::processLow, ProcessLists::processMHigh, ProcessLists::processMLow, ProcessLists::runEditorSchedules, ProcessLists::showDialogueSubtitles, ProcessLists::numberHighActors, ProcessLists::removeExcessDeadTimer, ProcessLists::movementSyncSema, ProcessLists::highActorHandles, ProcessLists::lowActorHandles, ProcessLists::middleHighActorHandles, ProcessLists::middleLowActorHandles, ProcessLists::allProcesses, ProcessLists::globalCrimes, ProcessLists::globalTempEffects, ProcessLists::globalEffectsLock, ProcessLists::magicEffects, ProcessLists::magicEffectsLock, ProcessLists::interfaceEffects, ProcessLists::interfaceEffectsLock, ProcessLists::tempShouldMoves, ProcessLists::aliveActorList, ProcessLists::initPackageLocationsQueue, ProcessLists::packageLocationsQueueLock, ProcessLists::initAnimPositionQueue, ProcessLists::syncPositionQueue, ProcessLists::playerActionCommentTimer, ProcessLists::playerKnockObjectCommentTimer, ProcessLists::currentLowActor, ProcessLists::currentMiddleHighActor, ProcessLists::currentMiddleLowActor, ProcessLists::runSchedules, ProcessLists::runMovement, ProcessLists::runAnimations, ProcessLists::updateActorsInPlayerCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // ProcessLists::StopCombatAndAlarmOnActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessLists::MoveFollowersOnToPlayer, ProcessLists::GetAlarmRunningOnPlayer, ProcessLists::GetActorRefInHigh, ProcessLists::UpdateFollowerTempList, ProcessLists::GetActorTargetinganObject, ProcessLists::IsActorTargetingREFinPackage, ProcessLists::NullOutActorsPackage, ProcessLists::ChangeProcessLevel, ProcessLists::AddActorToTempChangeList, ProcessLists::SaveTempEffects, ProcessLists::LoadGame, ProcessLists::Revert, ProcessLists::AddActorToInitPackageLocationsQueue, ProcessLists::LowMovementMessages, ProcessLists::CalculateAliveActorList, ProcessLists::StopCombatandAlarmonPlayerTeammates, ProcessLists::FindOwnerSellsObject, ProcessLists::SpawnReferenceMuzzleFlash, ProcessLists::UpdateReferenceMuzzleFlashes, ProcessLists::RemoveReferenceMuzzleFlash, ProcessLists::AlertActorsToDoorOpen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -398,12 +398,13 @@ public:
     // Ends a round; the next one goes on after the last actor when the time ran out.
     static void Reset()
     {
-        // read first: the image adds the old start before the index, and only this form keeps that order
-        const std::uint32_t lastStart = start;
+        // where the next round starts, counted on from the start of this one
+        std::uint32_t next = start;
         if (!done) {
             index = 0;
         } else if (count != 0) {
-            start = (lastStart + index) % count;
+            next += index;
+            start = next % count;
         } else {
             start = 0;
         }

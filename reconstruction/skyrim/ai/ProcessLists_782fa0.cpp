@@ -7,7 +7,6 @@
 #include "ProcessLists_782fa0.h"
 
 // Moves every actor of the lists that are updated often to the list of the ones updated least.
-// NOTE: the three loops are written out; one shared helper gave other code when it was tried.
 void ProcessLists::Function782fa0()
 {
     // the call takes the actor out of the list, so the index stays

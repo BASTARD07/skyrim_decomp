@@ -9,8 +9,8 @@
 #include "ProcessLists_781090.h"
 
 // Ends the fight of an actor and, unless told otherwise, its alarm. For the player the fights of the teammates and the pursuit end too.
-// forceinline: a step of the loop below that the engine folds into it. The image holds this body twice, as its own function at 0x780fd0 and expanded in the function below. The two call each
-// other, so a plain inline member stays a call here.
+// forceinline: a step of the loop below that the engine folds into it. The image holds the body twice, inside the function below and
+// as a function of its own (0x780fd0); a plain inline member stays a call here, since the two functions call each other.
 __forceinline void ProcessLists::StopCombatAndAlarmOnActor(Actor* a_actor, bool a_keepAlarm)
 {
     if (a_actor) {

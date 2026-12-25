@@ -31,8 +31,10 @@
   0x17ebe0 for other objects). A const handle, a const copy or an element read through a const reference goes to the one that leaves it alone (0x2676c0, 0x17ed00).
   So the call tells whether the original had a const array or a const parameter.
 - Declare the answer first (`bool left = false;`), before the counted pointers, set it in the inner block and test it after all of them.
-- For the sum: read one of the two into a local at the top of the function. In our trials the compiler put the global that the function names
-  later first in the sum, whatever the order in the source. The local moves the first use, and the load itself still happens in the branch.
+- For the sum: a local that starts as the old value, gets the second one added in the branch (`next += index;`) and is stored back at the end. In our
+  trials the compiler put the global that the function names later first in the sum, whatever the order in the source.
+- A float test that matches only when it is negated (`!(a >= b)` for `a < b`): use the fast float recipe `o2-fpfast.json` for the unit; the plain test
+  then matches (0x781620, 0x786780).
 - Several states that lead to one of two results: a `switch` with one group of cases for each result, and a default that returns the input.
 
 ## Limits

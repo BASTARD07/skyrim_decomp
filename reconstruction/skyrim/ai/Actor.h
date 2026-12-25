@@ -374,14 +374,6 @@ class BSSpinLockGuard
 {
 public:
     explicit BSSpinLockGuard(BSSpinLock& a_lock) : lock(&a_lock) { lock->Lock(0); }
-    // A guard for a lock that may be missing.
-    explicit BSSpinLockGuard(BSSpinLock* a_lock) : lock(nullptr)
-    {
-        if (a_lock) {
-            lock = a_lock;
-            lock->Lock(0);
-        }
-    }
     ~BSSpinLockGuard()
     {
         if (lock) {
@@ -616,7 +608,7 @@ public:
         return HasExtraData_Unsafe(a_type);
     }
 
-    // NOTE: the callers pass the list of an actor, so it is never null.
+    // The followers of a list that may be missing.
     static ExtraFollower* GetFollowerExtra(ExtraDataList* a_list) { return a_list ? a_list->GetFollowerExtra() : nullptr; }
 
     static constexpr std::uint32_t kInteraction = 0xA9;
