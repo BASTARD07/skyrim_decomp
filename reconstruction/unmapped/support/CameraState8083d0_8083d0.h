@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // CameraState8083d0, GetTimeScale, HasInvalidShot, GetShotScale, Shot8083d0, IsValid, g_default20a54f8, g_dividend20ccacc, g_divisor20ccac8, guard, kShotMode, lock, mode, scale, shot, timeScale, unk00, unk24, unk38: GUESS(low)
+// BSSpinLock, BSSpinLockGuard: from the included header, labelled there
 #pragma once
 
 #include <cstddef>

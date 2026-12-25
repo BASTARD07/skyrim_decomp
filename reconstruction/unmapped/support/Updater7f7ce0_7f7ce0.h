@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Updater7f7ce0, Update, UpdateData7f7ce0, UpdateNodes, Scene7f7ce0, Program7f7ce0, NodeArray7f7ce0, Clear, a_data, capacity, count, data, elements, first, flags, last, g_frameSeconds3275608, g_isListed20d8740, g_program33d40a0, index, nodes, scene, time, unk00, unk000, unk0C, unk14, unk08: GUESS(low)
+// NiPointer, NiRefObject: from the included header, labelled there
 #pragma once
 
 #include <cstddef>

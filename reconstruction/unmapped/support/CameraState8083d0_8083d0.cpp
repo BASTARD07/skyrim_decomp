@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "CameraState8083d0_8083d0.h"
 
-// The scale is one outside the shot mode and for a shot that is not valid.
+// The factor alone is the result outside the shot mode and for a shot that is not valid.
 float CameraState8083d0::GetTimeScale()
 {
     float scale = 1.0f;

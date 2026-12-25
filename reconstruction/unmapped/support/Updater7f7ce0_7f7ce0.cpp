@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Updater7f7ce0_7f7ce0.h"
 
-// The list is only emptied while a global flag is set.
+// Empties the list if the flag is set and there is a scene, then passes the time of the frame to the update of the nodes.
 void Updater7f7ce0::Update()
 {
     if (g_isListed20d8740) {

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ContactCounter7de9e0, RemoveContact, reference, Handle7de9e0, CountedHandle7de9e0, AddCount, Owner7de9e0, RemoveContactAt, a_change, a_other, a_collidable, value, unk2C, CountedHandles7de9e0, Find, Reference7de9e0, FindCollidableRef, GetHandle, CreateHandle7de9e0, a_index, a_first, a_second, a_handle, a_out, a_reference, capacity, contacts, count, elements, found, g_nullHandle219e55c, handle, index, kOwnerType, kNotFound, kReferenceMask, other, owner, refCount, formType, unk00, unk0C, unk14, unk1B: GUESS(low)
+// hkpCollidable: GUESS(low) STANDIN; declared only, as in the merged TESHavokUtilities_404740.h
 #pragma once
 
 #include <cstddef>
