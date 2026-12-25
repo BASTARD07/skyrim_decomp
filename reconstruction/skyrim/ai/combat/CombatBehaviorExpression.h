@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410d0000_2_f4.cpp:292 resembles CombatBehaviorMemberFunc::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141180000_8_o2.cpp:217 resembles CombatBehaviorBinaryExpression::operator() (the body was on main before; this change did not open that file, and nothing was adapted from it here; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141180000_6_o2.cpp:179 resembles CombatBehaviorExpression::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// FLY_STATE, GameSettingCollection, SettingT, CastingType, CombatBehaviorTree, CombatBehaviorAttacker, CombatBehaviorTarget, CombatBehaviorFunc, CombatBehaviorFunc1, CombatBehaviorFunc2, CombatBehaviorMemberFunc, CombatBehaviorMemberFunc1, OpNot, OpAnd, OpOr, OpEquals, OpNotEquals, OpLessThan, OpGreaterThan, CombatBehaviorUnaryExpression, CombatBehaviorBinaryExpression, CombatBehaviorExpression: EXE_RTTI; the names stand in the run-time type names of the image's node classes; FLY_STATE is declared with the default underlying type of an enumeration
+// FLY_STATE, GameSettingCollection, SettingT, CastingType, CombatBehaviorTree, CombatBehaviorAttacker, CombatBehaviorTarget, CombatBehaviorFunc, CombatBehaviorFunc1, CombatBehaviorFunc2, CombatBehaviorMemberFunc, CombatBehaviorMemberFunc1, OpNot, OpAnd, OpOr, OpEquals, OpNotEquals, OpLessThan, OpGreaterThan, CombatBehaviorUnaryExpression, CombatBehaviorBinaryExpression, CombatBehaviorExpression: EXE_RTTI; the names stand in the run-time type names of the image's node classes; the enumeration is declared with the type int
 // TESObjectREFR, IMovementState, ActorState, Actor, CombatGroup, CombatPath, MagicSystem: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // GetCurrentObject, EvaluateOperand: GUESS(low); helper templates
 // TESObjectREFR::~TESObjectREFR, TESObjectREFR::unk08, IMovementState::~IMovementState, ActorState::unk08, CombatBehaviorFunc::function, CombatBehaviorFunc1::function, CombatBehaviorFunc1::arg0, CombatBehaviorFunc2::function, CombatBehaviorFunc2::arg0, CombatBehaviorFunc2::arg1, CombatBehaviorMemberFunc::function, CombatBehaviorMemberFunc1::function, CombatBehaviorMemberFunc1::arg0, OpNot::Apply, OpAnd::Apply, OpOr::Apply, OpEquals::Apply, OpNotEquals::Apply, OpLessThan::Apply, OpGreaterThan::Apply, CombatBehaviorUnaryExpression::operand, CombatBehaviorBinaryExpression::left, CombatBehaviorBinaryExpression::right, CombatBehaviorExpression::Result, CombatBehaviorExpression::expression: GUESS(low); the offsets, sizes, order and constants are from the listing
@@ -52,7 +52,7 @@ public:
     bool Function673bb0();  // callee at 0x673bb0, declared only
 };
 
-// Complete, so that pointers to their member functions have the compact form the image stores.
+// Complete, so that a pointer to a member function of one of them is a single address.
 class CombatGroup
 {
 };

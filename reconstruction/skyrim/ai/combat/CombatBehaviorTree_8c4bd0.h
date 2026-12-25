@@ -213,7 +213,9 @@ public:
         Function118990(text, sizeof(text), a_format, a_name);
         conditionalNode->name = BSFixedString(text);
         conditionalNode->AddChild(a_node);
-        // NOTE: original hands on the inner node here, not the conditional node that was just put above it.
+        // The builder keeps the inner node, so that brackets behind it still add children to that node. The condition stays
+        // in the tree: the conditional node is now the parent, and << and [] both join a node by its topmost parent (see
+        // AddRootOf in TreeBuilder_873e50.cpp).
         return TreeBuilder(a_name, a_node);
     }
 

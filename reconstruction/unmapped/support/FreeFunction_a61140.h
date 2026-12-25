@@ -42,8 +42,8 @@ struct CallbackMap_32590b0
 };
 static_assert(sizeof(CallbackMap_32590b0) == 0x30, "callback map size");
 
-// The one manager of the scripts that wait for a quest: SkyrimScript::QuestCallbackMgr in the image's run-time type
-// information. Its constructor at 0x9c6260 empties the three maps and registers the object for the three events.
+// The one manager of the scripts that wait for a quest. It listens to three kinds of event and keeps a locked map of
+// waiting scripts for each of them.
 class Singleton_32590b0 :
     public BSTEventSink<TESQuestStageItemDoneEvent>,  // 000
     public BSTEventSink<TESQuestStartStopEvent>,      // 008

@@ -8,7 +8,7 @@
 
 #include "CombatBehaviorTree_8c4bd0.h"
 
-// Builds the tree: the actor finds a weapon, walks to it while it does not aim, and picks up the weapon and its ammunition.
+// Builds the tree. Guess from the names of its nodes: the actor finds a weapon, walks to it while it does not aim, and picks it up.
 void CombatBehaviorTreeAcquireWeapon::BuildTree()
 {
     CreateTree(
