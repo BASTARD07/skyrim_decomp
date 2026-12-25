@@ -12,7 +12,7 @@
 #include "FreeFunction_a97540.h"
 
 /* Gives the decompressor the dictionary that the compressor used. */
-// inflate.c:1280
+// inflate.c:1267
 int inflateSetDictionary(z_streamp strm, const Bytef *dictionary, uInt dictLength)
 {
     struct inflate_state *state;

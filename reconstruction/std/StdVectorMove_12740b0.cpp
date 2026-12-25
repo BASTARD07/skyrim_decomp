@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "StdVectorMove_12740b0.h"
 
-// The vector is written out as a whole. The compared function moves a range of shared pointers into raw memory and lets
-// go of what it built there through the function at 0x12652d0, which the merged unit
+// The vector is written out as a whole. The compared function moves a range of shared pointers into raw memory. At the end the
+// library releases what is left over, an empty range here, through the function at 0x12652d0 that the merged unit
 // std/Std_vector_std__shared_ptr_void_12652d0 compares.
 template class std::vector<std::shared_ptr<SharedItem12740b0>>;
