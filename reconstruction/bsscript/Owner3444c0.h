@@ -1,0 +1,54 @@
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the FNV sibling decompilation; bsscript/Script_344620.h and skyrim_shared/world/TESRegionDataLandscape.h labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from this project's reconstruction of 0x344620 (reconstruction/bsscript/Script_344620.cpp, .h).
+// Record3444c0, Record3444c0::name, ::value, ::type, Text3444c0, a_other, a_from, a_to, a_owner, entry, Function3444c0, Owner3444c0: GUESS(low) STANDIN
+// BSStringT, BSStringT::Set, ::_data, ::_size, ::_capacity: from skyrim_shared/world/TESRegionDataLandscape.h, labelled there
+// BSSimpleList, head, link, IsBare, Append, HeapObject344620: from bsscript/Script_344620.h, labelled there
+// Adapted bodies: Script::CopyVariableList
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesscript.cpp:1281 and :1599 (file opened while drafting, before this unit was written)
+#pragma once
+
+#include <cstdint>
+
+#include "Script_344620.h"
+#include "../skyrim_shared/world/TESRegionDataLandscape.h"
+
+// The merged BSStringT, empty on creation and released by its destructor.
+struct Text3444c0 : public BSStringT
+{
+    // Starts without a buffer.
+    Text3444c0()
+    {
+        _data = nullptr;
+        _size = 0;
+        _capacity = 0;
+    }
+    ~Text3444c0();
+};
+
+// A named value kept in a list.
+struct Record3444c0 : public HeapObject344620
+{
+    // Copies another record, including its name text.
+    inline Record3444c0(const Record3444c0& a_other);
+
+    Text3444c0    name;   // 00
+    std::uint64_t value;  // 10
+    std::uint32_t type;   // 18
+};
+static_assert(sizeof(Record3444c0) == 0x20, "Record3444c0 size");
+
+// Copies the name text, then the value and the type.
+inline Record3444c0::Record3444c0(const Record3444c0& a_other)
+{
+    name.Set(a_other.name._data ? a_other.name._data : "", 0);
+    value = a_other.value;
+    type = a_other.type;
+}
+
+class Owner3444c0
+{
+public:
+    // Appends a heap copy of every record in a_from to a_to.
+    static void Function3444c0(BSSimpleList<Record3444c0*>* a_from, BSSimpleList<Record3444c0*>* a_to, Owner3444c0* a_owner);  // compared: 0x3444c0
+};
