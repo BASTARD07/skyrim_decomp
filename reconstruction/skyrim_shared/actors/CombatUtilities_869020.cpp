@@ -14,7 +14,7 @@ void CombatUtilities::CalculateAnticipatedLocation(TESObjectREFR* apRef, float a
     if (afTime <= 0.0f) {
         arLocation = apRef->data.location;
     } else {
-        Actor* const actor = apRef->formType == kActorFormType ? static_cast<Actor*>(apRef) : nullptr;
+        Actor* const actor = apRef->formType == FormType::ActorCharacter ? static_cast<Actor*>(apRef) : nullptr;
         if (!LocationAlongPath(actor, afTime, arLocation)) {
             CalculateAnticipatedLocationSimple(apRef, afTime, arLocation);
         }

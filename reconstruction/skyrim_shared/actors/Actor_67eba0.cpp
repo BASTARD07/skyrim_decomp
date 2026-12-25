@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x67eba0 Actor::CalculateSellsBuysObject
-// Adapted bodies: Actor::CalculateSellsBuysObject, from the Fallout 4 body cited below; the inline helpers named in the header
+// Adapted bodies: Actor::CalculateSellsBuysObject, from the Fallout 4 body cited below; the shared headers name theirs
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_e_o2.cpp:987
 #include "Actor_67eba0.h"
 
@@ -30,7 +30,7 @@ namespace
 bool Actor::CalculateSellsBuysObject(
     TESBoundObject* object, bool stolen, bool buying, bool ignoreStolenRestrictions, bool ignoreKeywords)
 {
-    bool eligible = object->formType != kKeyFormType;
+    bool eligible = object->formType != FormType::KeyMaster;
     if (eligible && GetVendorFaction() && vendorFaction->vendorData.vendorSellBuyList) {
         BGSKeywordForm* const keywords = object->GetKeywordForm();
         if (keywords) {

@@ -20,7 +20,7 @@ bool TESObjectREFR::GetEditorLocation2(NiPoint3& a_outPos, NiPoint3& a_outRot, T
                 a_outWorldOrCell = parentCell;
             } else if (a_fallback) {
                 TESObjectCELL* fallbackCell = static_cast<TESObjectCELL*>(a_fallback);
-                if (a_fallback->formType == FormType::Cell && !fallbackCell->IsInterior()) {
+                if (a_fallback->formType == FormType::Cell && !fallbackCell->IsInteriorCell()) {
                     a_outWorldOrCell = fallbackCell->worldSpace;
                 } else {
                     a_outWorldOrCell = a_fallback;

@@ -16,13 +16,13 @@ void BSTempEffectSPG::FadeInSPG(BGSShaderParticleGeometryData* apData, float afF
         return;
     }
     BSTempEffectSPG* peffect;
-    if (AllEffectsMap.GetValue(apData, peffect) && peffect) {
+    if (AllEffectsMap.table.GetValue(apData, peffect) && peffect) {
         return;
     }
     peffect = new BSTempEffectSPG;
     peffect->data = apData;
     peffect->CreateGeometry();
     peffect->StartFade(afFadeInTime, true);
-    AllEffectsMap.SetAt(apData, peffect);
+    AllEffectsMap.table.SetAt(apData, peffect);
     g_processLists219e570->Function784ad0(peffect);
 }

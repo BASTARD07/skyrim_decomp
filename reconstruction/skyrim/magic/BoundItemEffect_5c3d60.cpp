@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/magic/bounditemeffect.cpp:2512
 // 0x5c3d60 BoundItemEffect::Function5c3d60
-// Adapted bodies: BoundItemEffect::Function5c3d60, in outline only (add the weapon, equip it, otherwise dispel), from the sibling body above; TESForm::As, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESForm.h (MIT)
+// Adapted bodies: BoundItemEffect::Function5c3d60, in outline only (add the weapon, equip it, otherwise dispel), from the sibling body above; the shared headers name theirs
 #include "BoundItemEffect_5c3d60.h"
 
 // Gives the actor the bound weapon of this effect and equips it, or ends the effect when that cannot be done.
@@ -16,10 +16,10 @@ void BoundItemEffect::Function5c3d60(Actor* a_actor)
         BGSEquipSlot* slot = nullptr;
         if (weapon->Function1d7470() == BGSDefaultObjectManager::Function38fa50()) {
             switch (castingSource) {
-            case CastingSource::kLeftHand:
+            case MagicSystem::CastingSource::kLeftHand:
                 slot = BGSDefaultObjectManager::GetLeftHandEquip();
                 break;
-            case CastingSource::kRightHand:
+            case MagicSystem::CastingSource::kRightHand:
                 slot = BGSDefaultObjectManager::GetRightHandEquip();
                 break;
             }

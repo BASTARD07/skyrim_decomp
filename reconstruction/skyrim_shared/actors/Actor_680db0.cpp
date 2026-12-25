@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x680db0 Actor::InitiateMovementBlockedPackage
-// Adapted bodies: Actor::InitiateMovementBlockedPackage, from the Fallout 4 body cited below; Actor::GetProcessLevel, see the header
+// Adapted bodies: Actor::InitiateMovementBlockedPackage, from the Fallout 4 body cited below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_1_f4.cpp:379
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor_magic.cpp:1449 (the shorter InitiateMovementBlockedPackage of an earlier game; read after drafting, nothing was taken from it)
 #include "Actor_680db0.h"

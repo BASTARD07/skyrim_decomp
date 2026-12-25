@@ -22,7 +22,7 @@ void ExtraTextDisplayData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     if (CanHaveCustomName() && ownerInstance == kCustomName) {
         char buffer[kMaxNameLength];
         apLoadGameBuffer->LoadStringA(buffer);
-        displayName.Set(buffer, 0);
-        SetName(displayName.c_str());
+        SetFixedString(&displayName, buffer, 0);
+        SetName(displayName.value);
     }
 }

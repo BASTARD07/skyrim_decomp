@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141280000_d_f4.cpp:473
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141280000_c_o2.cpp:129
 // 0x93eb20 Inventory3DManager::UnloadModel
-// Adapted bodies: Inventory3DManager::UnloadModel and the inline Inventory3DManager::GetBoundObj, from the two sibling bodies above, with the branches of the merged Inventory3DManager_93e6b0.cpp; NiRefObject::IncRefCount, NiRefObject::DecRefCount and the NiPointer members, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp and include/RE/N/NiSmartPointer.h (MIT)
+// Adapted bodies: Inventory3DManager::UnloadModel and the inline Inventory3DManager::GetBoundObj, from the two sibling bodies above, with the branches of the merged Inventory3DManager_93e6b0.cpp; the shared headers name theirs
 #include "Inventory3DManager_93eb20.h"
 
 // Takes a loaded item model off the menu scene and gives its node back for a later release.
@@ -26,7 +26,7 @@ void Inventory3DManager::UnloadModel(LoadedInventoryModel& a_loadedModel)
             object->UnClone3D(tempRef);
         }
     }
-    g_uiSceneManager3230a00->DetachChildFrom(a_loadedModel.spModel, a_loadedModel.unk18);
-    QueueNiRefObjectForDeferredRelease(NiPointer<NiRefObject>(a_loadedModel.spModel));
+    g_uiSceneManager3230a00->DetachChildFrom(a_loadedModel.spModel.get(), a_loadedModel.unk18);
+    QueueNiRefObjectForDeferredRelease(NiPointer<NiRefObject>(a_loadedModel.spModel.get()));
     a_loadedModel.spModel = nullptr;
 }

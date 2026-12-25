@@ -12,11 +12,11 @@
 void TESLeveledList::AddCalcedObject(BSScrapArray<CALCED_OBJECT>& arCont, TESBoundObject* apObject, std::int32_t aiCount, const ContainerItemExtra* apExtra)
 {
     bool found = false;
-    for (std::uint32_t i = 0; i < arCont.QSize(); ++i) {
+    for (std::uint32_t i = 0; i < arCont.size(); ++i) {
         if (arCont[i].form == apObject && ((!apExtra && arCont[i].containerItem.IsDefault()) || !arCont[i].containerItem.Compare(apExtra))) {
             arCont[i].count += aiCount;
             found = true;
-            i = arCont.QSize();
+            i = arCont.size();
         }
     }
     if (!found) {
@@ -26,6 +26,6 @@ void TESLeveledList::AddCalcedObject(BSScrapArray<CALCED_OBJECT>& arCont, TESBou
         if (apExtra) {
             calced.containerItem.Copy(apExtra);
         }
-        arCont.Add<const CALCED_OBJECT&>(calced);
+        arCont.Add(calced);
     }
 }

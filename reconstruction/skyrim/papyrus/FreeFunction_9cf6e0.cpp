@@ -19,11 +19,11 @@ void WritePapyrusLog(TESForm* a_form, const char* a_message, BSScript::IVirtualM
     BSFixedString name;
     static BSFixedString noneName(g_noneText17e3be0);
     if (a_form) {
-        const VMTypeID typeID = a_form->formType;
+        const VMTypeID typeID = static_cast<VMTypeID>(a_form->formType);
         const VMHandle handle = policy->GetHandleForObject(typeID, a_form);
         policy->ConvertHandleToString(handle, name);
     } else {
         name.Copy(noneName);
     }
-    Papyrus::WriteLogLineFormatted(name._data, a_message, a_vm, a_stackId, a_severity);
+    Papyrus::WriteLogLineFormatted(name.value, a_message, a_vm, a_stackId, a_severity);
 }

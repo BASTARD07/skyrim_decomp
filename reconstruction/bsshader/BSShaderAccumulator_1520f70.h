@@ -2,7 +2,8 @@
 // Code origin: adapted in part; the layout follows CrashLogger and the merged unit bsshader/BSShaderAccumulator_1521440, the rest comes from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: BSShaderAccumulator::UpdateSunOcclusionTestResult, from the merged unit bsshader/BSShaderAccumulator_1521440
-// BSShaderAccumulator, UpdateSunOcclusionTestResults, UpdateSunOcclusionTestResult, SunOcclusionTest, occlusionQuery, percentOccluded, pixelCount, frameCount, waiting, sunPixelCount, waitingForSunQuery, percentSunOccludedStored, sunOcclusionTests: CRASHLOGGER_PDB(59818@2026.10.24)
+// UpdateSunOcclusionTestResults, UpdateSunOcclusionTestResult, SunOcclusionTest, occlusionQuery, percentOccluded, pixelCount, frameCount, waiting, sunPixelCount, waitingForSunQuery, percentSunOccludedStored, sunOcclusionTests: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSShaderAccumulator: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, bases are left out
 // SunOcclusionRenderer, gSunOcclusionRenderer, QueryOcclusionPixels: GUESS(low); names of the merged unit bsshader/BSShaderAccumulator_1521440
 // query, a_index, a_query, a_wait, a_flush, kTestCount, kFullPixelCount, kFewPixels, kNoResult, unk00: GUESS(low)
 #pragma once

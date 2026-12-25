@@ -8,7 +8,6 @@
 
 namespace
 {
-    constexpr std::uint8_t kNPCFormType = 0x2B;
 
     // guess: two kinds of weapon that a fighter hardly or never takes
     constexpr std::uint32_t kThirdKind = 3;
@@ -17,7 +16,7 @@ namespace
 }
 
 // guess: weighs the strength of a weapon by what the race can use and by the fighter's combat style.
-float Character::Function41edd0(TESForm* a_fighter, TESObjectWEAP* a_weap, void* a_unk3, TESCombatStyle* a_combatStyle)
+float Character::Function41edd0(TESForm* a_fighter, TESObjectWEAP* a_weap, const void* a_unk3, TESCombatStyle* a_combatStyle)
 {
     if (a_weap && a_weap->HasFlag(TESObjectWEAP::kNotUsedInNormalCombat)) {
         return 0.0f;
@@ -25,16 +24,16 @@ float Character::Function41edd0(TESForm* a_fighter, TESObjectWEAP* a_weap, void*
 
     float   score;
     TESNPC* npc;
-    if (a_fighter->formType == kNPCFormType) {
+    if (a_fighter->formType == FormType::NPC) {
         npc = static_cast<TESNPC*>(a_fighter);
-        score = npc->Function41ec50(a_weap, a_unk3);
+        score = CalculateValue(npc, a_weap, a_unk3);
         if (!a_combatStyle) {
             a_combatStyle = npc->GetCombatStyle();
         }
     } else {
         Character* const character = static_cast<Character*>(a_fighter);
         npc = static_cast<TESNPC*>(character->data.objectReference);
-        score = character->Function41ec50(a_weap, a_unk3);
+        score = CalculateValue(character, a_weap, a_unk3);
         if (!a_combatStyle) {
             a_combatStyle = character->GetCombatStyle();
         }

@@ -48,7 +48,7 @@ void EnhanceWeaponEffect::Finish()
     }
 
     EnchantmentItem* enchantment = nullptr;
-    if (GetBaseObject()->data.associatedForm && GetBaseObject()->data.associatedForm->formType == kEnchantmentFormType) {
+    if (GetBaseObject()->data.associatedForm && GetBaseObject()->data.associatedForm->formType == FormType::Enchantment) {
         enchantment = static_cast<EnchantmentItem*>(GetBaseObject()->data.associatedForm);
     }
 

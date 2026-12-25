@@ -21,7 +21,7 @@ bool TESObjectREFR::UpdateChildActivates()
     float after = before + elapsed;
 
     while (node && !node->IsEmpty()) {
-        REF_ACTIVATE_DATA* entry = node->m_item;
+        REF_ACTIVATE_DATA* entry = node->item;
         if (entry->fDelay > before) {
             if (entry->fDelay <= after) {
                 ObjectRefHandlePtr child(entry->hRef);
@@ -32,7 +32,7 @@ bool TESObjectREFR::UpdateChildActivates()
                 waiting = true;
             }
         }
-        node = node->m_pkNext;
+        node = node->next;
     }
 
     if (!waiting) {

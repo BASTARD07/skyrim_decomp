@@ -24,5 +24,5 @@ void WritePapyrusLog2(BGSBaseAlias* a_alias, const char* a_message, BSScript::IV
     } else {
         name.Copy(noneName);
     }
-    Papyrus::WriteLogLineFormatted(name._data, a_message, a_vm, a_stackId, a_severity);
+    Papyrus::WriteLogLineFormatted(name.value, a_message, a_vm, a_stackId, a_severity);
 }

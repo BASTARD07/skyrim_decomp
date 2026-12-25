@@ -21,10 +21,10 @@ void TESObjectREFR::Function2e6870(BGSRefAlias* a_alias)
             if (entry) {
                 BSSimpleList<ExtraDataList*>* node = entry->extraLists;
                 while (node && !node->IsEmpty()) {
-                    ExtraDataList* itemExtra = node->m_item;
-                    node = node->m_pkNext;
-                    const std::uint32_t ownHandle = GetHandle().native_handle();
-                    if (itemExtra->GetReferenceHandle().native_handle() == ownHandle) {
+                    ExtraDataList* itemExtra = node->item;
+                    node = node->next;
+                    const std::uint32_t ownHandle = GetHandle().handle;
+                    if (itemExtra->GetReferenceHandle().handle == ownHandle) {
                         itemExtra->Function172a00(a_alias);
                         if (a_alias->ClearsNameOnRemove() && a_alias->Function2fb870()) {
                             itemExtra->DropTextDisplayFrom(a_alias->Function2fb870(), a_alias->GetOwningQuest());

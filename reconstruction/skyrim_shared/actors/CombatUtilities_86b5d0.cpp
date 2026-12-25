@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x86b5d0 CombatUtilities::CalculateDesiredAttackRange
-// Adapted bodies: CalculateDesiredAttackRange and CalculateItemMaxRange, from the cited f4_decomp files (CC0-1.0).
+// Adapted bodies: CalculateDesiredAttackRange, from f4blk_1410b0000_8_o2.cpp:645 (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_8_o2.cpp:645
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_d_o2.cpp:602 (CalculateItemMaxRange)
 // leftItem, rightItem, leftRange, rightRange, itemRange, range: GUESS(low)

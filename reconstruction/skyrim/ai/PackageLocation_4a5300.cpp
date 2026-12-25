@@ -24,6 +24,8 @@ void PackageLocation::SaveGame(BGSSaveGameBuffer* a_buffer) const
         a_buffer->SaveForm(data.object, 0);
         break;
     case kObjectType:
+        a_buffer->SaveValue(data.eObjType);
+        break;
     case kAlias_Reference:
     case kAlias_Location:
     case Unk10:

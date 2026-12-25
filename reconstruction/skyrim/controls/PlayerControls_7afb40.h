@@ -7,6 +7,7 @@
 #pragma once
 
 #include "PlayerControls_7aea30.h"
+#include "PlayerControls_8f95b0.h"
 
 // Ends what the player holds on to with a button: block, bow draw and spell casts, and the held attack button.
 // The same body as in PlayerControls_7aea30.cpp, where it is compared; repeated here because the function at 0x7afb40 holds its steps too.

@@ -6,8 +6,10 @@
 // BSMultiBoundOBB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSMultiBoundOBB::WithinFrustum: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSMultiBoundOBB::rotation, BSMultiBoundOBB::unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); guess: the flag tells that the box needs no turning
-// Functionfcf840, HasNoHeight, kOutside, a_planes, a_vertices, corners, flat, firstCorner, cornerStep, visible, planeBit, plane, allOutside, corner: GUESS(low)
+// Functionfcf840, HasNoHeight, kOutside, a_planes, a_vertices, corners, flat, firstCorner, cornerStep, visible, planeBit, plane, allOutside, corner, heightBits: GUESS(low)
 #pragma once
+
+#include <cstring>
 
 #include "BSMultiBoundAABB_fce760.h"
 
@@ -19,9 +21,14 @@ public:
 
     void Functionfcf840(NiPoint3* a_vertices) const;  // callee at 0xfcf840, declared only; works out the eight corners
 
-    // Tells whether the box is flat: all bits of the height are clear. The cited sibling makes the same test on the bits.
-    // RULE-EXCEPTION: R19, comparing the float itself with zero does not reproduce the function.
-    bool HasNoHeight() const { return reinterpret_cast<const std::int32_t&>(size.z) == 0; }
+    // Tells whether the box is flat: all bits of the height are clear. The cited sibling copies the height into a whole number
+    // and tests that in the same way (line 72 of its file).
+    bool HasNoHeight() const
+    {
+        std::uint32_t heightBits;
+        std::memcpy(&heightBits, &size.z, sizeof(heightBits));
+        return heightBits == 0;
+    }
 
     static constexpr std::int32_t kOutside = 2;  // what NiPlane::WhichSide answers for a point behind the plane
 

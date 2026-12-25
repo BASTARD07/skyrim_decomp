@@ -3,62 +3,20 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_c_f4.cpp:609
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_c_f4.cpp:698
-// ExtraFollower, ExtraFollower::actorFollowers, ExtraFollower::FollowerInfo, FollowerInfo::actor, FollowerInfo::intendedFollowDistance, BSExtraData, BSExtraData::next, TESForm, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraFollower, ExtraFollower::actorFollowers, ExtraFollower::FollowerInfo, FollowerInfo::actor, FollowerInfo::intendedFollowDistance, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ExtraFollower::RemoveNonFollowers: SYMBOLS(tesv-2013-map)
-// Actor::IsFollowing, pTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, a_handle, a_out, ActorPointer18ff80: STANDIN GUESS(low); as in the merged skyrim/magic/CommandEffect_5c4d80.h
-// ArraySize180a90, Move, count, a_items, a_to, a_from, a_count, a_itemSize, FollowerArray, Iterator, item, a_item, a_other, items, capacity, unk0C, sizeInfo, IndexOf, FollowerArray::data, FollowerArray::size, Clear, Erase, a_where, index, Begin, End: GUESS(low) STANDIN; mostly as in the merged bscore/ErasableArray190370.h
-// unk1B, unk1C, unk14, kFollowerContext, a_leader, it, last, follower: GUESS(low)
+// ArraySize180a90, Move, count, a_items, a_to, a_from, a_count, a_itemSize, FollowerArray, Iterator, item, a_item, a_other, items, capacity, unk0C, sizeInfo, IndexOf, Clear, Erase, a_where, index, Begin, End: GUESS(low) STANDIN; mostly as in the merged bscore/ErasableArray190370.h
+// unk14, kFollowerContext, a_leader, it, last, follower: GUESS(low)
 // Adapted bodies: FollowerArray follows the merged bscore/ErasableArray190370.h (the cited sibling file has begin, end and Erase of the same form); HandleManager18ff80 follows the merged skyrim/magic/CommandEffect_5c4d80.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140604520.cpp:43 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESObjectCELL, LOADED_REF_DATA, parentCell, loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk30, unk70: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
-#include "../refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectCELL;
-struct LOADED_REF_DATA;
-
-// Partial view.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    std::uint8_t     unk30[0x30];  // 30
-    TESObjectCELL*   parentCell;   // 60
-    LOADED_REF_DATA* loadedData;   // 68
-    std::uint8_t     unk70[0x30];  // 70
-};
-static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
-
-class Actor : public TESObjectREFR
-{
-public:
-    // Tells whether the actor's package makes it follow the target.
-    bool IsFollowing(Actor* pTarget);  // callee at 0x69ff80
-};
-
-using ActorHandle = BSPointerHandle<Actor>;
+#include "../actors/Actor_180a90.h"
 
 template <class T>
 class HandleManager18ff80
@@ -85,15 +43,6 @@ public:
     std::uint32_t count;  // 00
 };
 
-// Partial view: only the virtual destructor is declared; other slots are left out.
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;  // 08
-};
-
 class ExtraFollower : public BSExtraData
 {
 public:
@@ -114,6 +63,8 @@ public:
         {
         public:
             explicit Iterator(FollowerInfo* a_item) : item(a_item) {}
+            // The copy constructor and the destructor are a guess: the merged BSTArrayIterator of bscore/BSTArray_ce0a20.h
+            // declares both as well.
             Iterator(const Iterator& a_other) : item(a_other.item) {}
             ~Iterator() {}
 

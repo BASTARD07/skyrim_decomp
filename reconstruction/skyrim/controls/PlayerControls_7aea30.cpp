@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing).
-// Code origin: original; the listing and community declarations only, except the declaration of PlayerControls::DoAction, which follows the cited sibling
+// Code origin: drafted from the pinned image listing and community declarations; the declaration of PlayerControls::DoAction in the shared header follows the cited sibling
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_2_f4_mbsfixedstring-bsintrusiverefcounted.cpp:248
 // 0x7aea30 PlayerControls::Function7aea30

@@ -4,101 +4,32 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_3_o2.cpp:452
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:925
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:1730
-// ActorMagicCaster, ActorMagicCaster::castingArtData, ActorMagicCaster::actor, ActorMagicCaster::light, ActorMagicCaster::castingSource, ActorMagicCaster::flags, ActorMagicCaster::GetCasterAsActor, ActorMagicCaster::GetMagicNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RefAttachTechniqueInput, RefAttachTechniqueInput::attachedArt, RefAttachTechniqueInput::physicsWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor, Actor::selectedSpells, Actor::parentCell, TESObjectCELL, TESObjectCELL::GetbhkWorld, bhkWorld, MagicItem, MagicItem::GetAVEffect, EffectSetting, TESObjectLIGH, NiAVObject, NiNode, NiLight, BSLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EffectSetting::EffectSettingData, EffectSetting::EffectSettingData::light, EffectSetting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
+// ActorMagicCaster::castingArtData, ActorMagicCaster::actor, ActorMagicCaster::light, ActorMagicCaster::castingSource, ActorMagicCaster::flags, ActorMagicCaster::GetCasterAsActor, ActorMagicCaster::GetMagicNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorMagicCaster: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
+// RefAttachTechniqueInput::attachedArt, RefAttachTechniqueInput::physicsWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RefAttachTechniqueInput: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
+// NiLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
 // kCastingArtAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EffectSetting::GetLight, CastingFlags, CastingFlags::bits, CastingFlags::Test: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESObjectLIGH::GenDynamic: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in src/f4staging/f4blk_140320000_0_f4.cpp:309
+// CastingFlags, CastingFlags::bits, CastingFlags::Test: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorMagicCaster::AttachLight: SYMBOLS(fo4-pdb); guess: that this step is the function of that name
-// ShadowSceneNode: CRASHLOGGER_PDB(59818@2026.10.24)
-// RefAttachTechniqueInput::AttachNodes, ShadowSceneNode::FindQueuedAddLight, RunCollisionCommandE, Actor::GetCurrentProcessType, g_shadowSceneNode20d68b0: GUESS(low); the names merged units give these callees and this global, as skyrim/magic/ActorMagicCaster_5c0700.h does with Function5c0cd0
-// ActorMagicCaster::Function5c08e0, ActorMagicCaster::Function5c0cd0, CastingFlags::Set, kProcessHigh, a_bit, a_niLight, a_reference, a_node, a_dynamic, a_useRadius, a_affectOwnerOnly, a_object, a_option, a_intoChildren, a_force, source, spell, spellLight, node, created: GUESS(low)
-// Slot00 to Slot0D, unk00, unk008, unk18, unk38, unk68, unkB0, unkC0, unkD0: GUESS(low); neutral names
+// RefAttachTechniqueInput::AttachNodes, RunCollisionCommandE: GUESS(low); the names merged units give these callees and this global, as skyrim/magic/ActorMagicCaster_5c0700.h does with Function5c0cd0
+// ActorMagicCaster::Function5c08e0, ActorMagicCaster::Function5c0cd0, CastingFlags::Set, kProcessHigh, a_bit, a_object, a_option, a_intoChildren, a_force, source, spell, spellLight, node, created: GUESS(low)
+// Slot00 to Slot0D, unk00, unk008, unk18, unk38, unkB0, unkC0, unkD0: GUESS(low); neutral names
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../gamebryo/nimain/NiPointer.h"
-
-class bhkWorld;
-class NiAVObject;
-class NiLight;
-class NiNode;
-
-class BSLight : public NiRefObject
-{
-};
-
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetbhkWorld() const;  // callee at 0x2be9b0
-};
-
-class Actor;
-
-class TESObjectLIGH
-{
-public:
-    // guess: makes the light object of this form for a reference, under a node
-    NiLight* GenDynamic(Actor* a_reference, NiNode* a_node, bool a_dynamic, bool a_useRadius, bool a_affectOwnerOnly);  // callee at 0x274390
-};
-
-// Partial view: the light in the data block.
-class EffectSetting
-{
-public:
-    struct EffectSettingData
-    {
-        std::uint8_t   unk00[0x20];  // 00
-        TESObjectLIGH* light;        // 20
-    };
-
-    // The light a caster holds while this effect is ready.
-    TESObjectLIGH* GetLight() const { return data.light; }
-
-    std::uint8_t      unk00[0x68];  // 00
-    EffectSettingData data;         // 68
-};
-static_assert(offsetof(EffectSetting, data) == 0x68, "effect data offset");
-
-class MagicItem
-{
-public:
-    EffectSetting* GetAVEffect() const;  // callee at 0x150aa0
-};
-
-// Partial view: the cell and the selected spells.
-class Actor
-{
-public:
-    std::int32_t GetCurrentProcessType() const;  // callee at 0x675520
-
-    std::uint8_t   unk00[0x60];        // 000
-    TESObjectCELL* parentCell;         // 060
-    std::uint8_t   unk68[0x160];       // 068
-    MagicItem*     selectedSpells[4];  // 1C8
-};
-static_assert(offsetof(Actor, parentCell) == 0x60, "parent cell offset");
-static_assert(offsetof(Actor, selectedSpells) == 0x1C8, "selected spells offset");
-
-class ShadowSceneNode
-{
-public:
-    BSLight* FindQueuedAddLight(NiLight* a_niLight);  // callee at 0x150f7b0
-};
-
-extern ShadowSceneNode* g_shadowSceneNode20d68b0;  // data at 0x20d68b0
+#include "ActiveEffect_5c3d60.h"
+#include "../../skyrim_shared/world/TESObjectCELL_2dfa60.h"
+#include "../../bsshader/ShadowSceneNode_65b1f0.h"
 
 // guess: turns the collision of a node tree on
 bool RunCollisionCommandE(NiAVObject* a_object, bool a_option, bool a_intoChildren, bool a_force);  // callee at 0x104d120
 
 // Partial view: the root classes are not declared, only their fields' offsets.
-class RefAttachTechniqueInput
+struct RefAttachTechniqueInput
 {
 public:
     bool AttachNodes();  // callee at 0x1f6170

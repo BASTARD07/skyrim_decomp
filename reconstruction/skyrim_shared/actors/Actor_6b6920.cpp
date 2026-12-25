@@ -12,7 +12,8 @@
 void Actor::SetupGraphTweener(const NiPoint3& arTargetLocation, const NiPoint3& arTargetOrient)
 {
     const float entryAngle = WrapAngle(WrapAngle(arTargetOrient.z) - WrapAngle(data.angle.z));
-    // NOTE: original: the table of names is fetched anew for each of the three variables.
+    // NOTE: original: the table of names is fetched anew for each of the three variables, the first time before the share
+    // of the turn is worked out.
     FixedStrings* const strings = FixedStrings::GetSingleton();
     SetGraphVariable(strings->tweenEntryDirection, entryAngle / kTwoPi);
 

@@ -4,28 +4,18 @@
 // Adapted bodies: WritePapyrusLog, whose naming step follows the cited f4_decomp file (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141350000_c_f4.cpp:144 (FormObjectNameCallback::operator(), the same naming step)
 // WritePapyrusLog, Papyrus::WriteLogLineFormatted: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSScript, IObjectHandlePolicy, IVirtualMachine, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, HasParent, GetParentHandle, GetHandleScriptsMovedFrom, GetObjectForHandle, PersistHandle, ReleaseHandle, ConvertHandleToString, SetLinkedCallback, TraceStack, FormatAndPostMessage, Update, UpdateTasklets, SetOverstressed, IsCompletelyFrozen, RegisterObjectType, GetScriptObjectType1, GetScriptObjectType2, GetScriptObjectTypeNoLoad1, GetScriptObjectTypeNoLoad2, GetTypeIDForScriptObject, GetScriptObjectsWithATypeID, GetParentNativeType, TypeIsValid, ReloadType, TasksToJobs, CalculateFullReloadList, CreateObject1, CreateObject2, CreateArray1, CreateArray2, BindNativeMethod, SetCallableFromTasklets1, SetCallableFromTasklets2, ForEachBoundObject, FindBoundObject, MoveBoundObjects, ResetAllBoundObjects, CastObject, SetPropertyValue, GetPropertyValue, GetVariableValue1, GetVariableValue2, SendEvent, SendEventAll, DispatchStaticCall, DispatchMethodCall1, DispatchMethodCall2, DispatchUnboundMethodCall, IsWaitingOnLatent, ReturnFromLatent, GetErrorLogger, GetObjectHandlePolicy1, a_typeID, a_handle, a_srcData, a_strOut, VMHandle, VMTypeID, TESForm, formType, BSFixedString, _data, a_string, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_form, a_message, a_vm, a_stackId, a_severity, a_source, g_noneText17e3be0, unk08, kScriptMemoryContext: GUESS(low)
+// BSScript, IObjectHandlePolicy, IVirtualMachine, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, HasParent, GetParentHandle, GetHandleScriptsMovedFrom, GetObjectForHandle, PersistHandle, ReleaseHandle, ConvertHandleToString, SetLinkedCallback, TraceStack, FormatAndPostMessage, Update, UpdateTasklets, SetOverstressed, IsCompletelyFrozen, RegisterObjectType, GetScriptObjectType1, GetScriptObjectType2, GetScriptObjectTypeNoLoad1, GetScriptObjectTypeNoLoad2, GetTypeIDForScriptObject, GetScriptObjectsWithATypeID, GetParentNativeType, TypeIsValid, ReloadType, TasksToJobs, CalculateFullReloadList, CreateObject1, CreateObject2, CreateArray1, CreateArray2, BindNativeMethod, SetCallableFromTasklets1, SetCallableFromTasklets2, ForEachBoundObject, FindBoundObject, MoveBoundObjects, ResetAllBoundObjects, CastObject, SetPropertyValue, GetPropertyValue, GetVariableValue1, GetVariableValue2, SendEvent, SendEventAll, DispatchStaticCall, DispatchMethodCall1, DispatchMethodCall2, DispatchUnboundMethodCall, IsWaitingOnLatent, ReturnFromLatent, GetErrorLogger, GetObjectHandlePolicy1, a_typeID, a_handle, a_srcData, a_strOut, VMHandle, VMTypeID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_form, a_message, a_vm, a_stackId, a_severity, a_source, g_noneText17e3be0, kScriptMemoryContext: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/forms/TESForm_180a90.h"
+#include "../../bscore/BSFixedString.h"
+
 using VMHandle = std::uint64_t;
 using VMTypeID = std::uint32_t;
-
-class BSFixedString
-{
-public:
-    // An empty string.
-    BSFixedString() : _data(nullptr) {}
-    BSFixedString(const char* a_string);             // callee at 0xeb0f90
-    ~BSFixedString();                                // callee at 0xeb1100
-    BSFixedString& Copy(const BSFixedString& a_rhs);  // callee at 0xeb11e0
-
-    const char* _data;  // 00
-};
 
 namespace BSScript
 {
@@ -104,17 +94,6 @@ namespace Papyrus
     // Writes the message to the script log, with the name of the object it is about in front.
     void WriteLogLineFormatted(const char* a_source, const char* a_message, BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, std::uint32_t a_severity);  // callee at 0x9d55a0
 }
-
-// Partial view of TESForm: the form type.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A, also the script type id of the form
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "formType offset");
 
 // The allocation context of the script code; guess: named after its use here.
 constexpr std::uint32_t kScriptMemoryContext = 0x14;

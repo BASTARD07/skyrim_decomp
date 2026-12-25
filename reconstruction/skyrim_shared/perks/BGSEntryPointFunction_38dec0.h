@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; offsets and calls follow the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Partial views: only the members and virtual slots the compared function needs are named.
@@ -13,7 +13,8 @@
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // BGSEntryPointFunctionDataBooleanGraphVariable::variable: GUESS(low); as in the merged BGSEntryPointFunctionDataBooleanGraphVariable_38e5b0.h
 // BShkbAnimationGraph::SetGraphVariableBool: CRASHLOGGER_PDB(59818@2026.10.24); it names 0xbd3040 so, and the merged gamebryo/nianimation/BShkbAnimationGraph_bd6c20.cpp has the same body at another address
-// BShkbAnimationGraph, a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BShkbAnimationGraph: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
 // g_entryPointGraphVariableArgCount, kFunctionSetGraphVariable, unk10: GUESS(low)
 #pragma once
 
@@ -46,7 +47,7 @@ public:
 };
 static_assert(sizeof(BSFixedStringCI) == 0x8, "BSFixedStringCI size");
 
-// The animation graph of an actor or object.
+// The animation graph of an actor or object. Partial view: the bases and the members are left out.
 class BShkbAnimationGraph
 {
 public:

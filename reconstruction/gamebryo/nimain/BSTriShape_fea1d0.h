@@ -4,21 +4,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTriShape: EXE_RTTI
 // NiObject, NiSkinInstance, NiSkinData, NiSkinPartition, skinData, skinPartition, skinInstance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// NiObject::CreateDeepCopy, NiObject::Clone: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiObject_edca40.h and NiAVObject_edc850.h
-// BSTriShape::Functionfea1d0, Functionfea340, Functionfea5d0, a_out, a_arg1, a_arg2, a_arg3, kAll, copy, partition, skin, unk010: GUESS(low)
+// BSTriShape::Functionfea1d0, Functionfea340, Functionfea5d0, a_arg1, a_arg2, a_arg3, kAll, copy, partition, skin: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "NiPointer.h"
-
-class NiObject : public NiRefObject
-{
-public:
-    void      CreateDeepCopy(NiPointer<NiObject>& a_out);  // callee at 0xedca40
-    NiObject* Clone();                                     // callee at 0xedc850
-};
+#include "NiAVObject_193770.h"
+#include "../../skyrim_shared/refs/BSPointerHandle_2e7400.h"
 
 class NiSkinData : public NiObject
 {
@@ -37,8 +30,17 @@ public:
 };
 static_assert(offsetof(NiSkinInstance, skinPartition) == 0x18, "NiSkinInstance::skinPartition offset");
 
+// Partial view of a shape.
+class BSGeometry : public NiAVObject
+{
+public:
+    std::uint64_t             unk110[4];     // 110
+    NiPointer<NiSkinInstance> skinInstance;  // 130
+};
+static_assert(offsetof(BSGeometry, skinInstance) == 0x130, "BSGeometry::skinInstance offset");
+
 // Partial view of a triangle shape.
-class BSTriShape : public NiObject
+class BSTriShape : public BSGeometry
 {
 public:
     static constexpr std::uint32_t kAll = 0xFFFFFFFF;
@@ -46,8 +48,4 @@ public:
     bool Functionfea1d0(void* a_arg1, float a_arg2);  // compared: 0xfea1d0
     bool Functionfea340(void* a_arg1, float a_arg2);  // callee at 0xfea340, declared only
     bool Functionfea5d0(void* a_arg1, float a_arg2, std::uint32_t a_arg3);  // callee at 0xfea5d0, declared only
-
-    std::uint64_t             unk010[36];    // 010
-    NiPointer<NiSkinInstance> skinInstance;  // 130
 };
-static_assert(offsetof(BSTriShape, skinInstance) == 0x130, "BSTriShape::skinInstance offset");

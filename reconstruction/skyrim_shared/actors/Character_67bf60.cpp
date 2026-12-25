@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x67bf60 Character::Function67bf60
-// Adapted bodies: Character::Function67c0d0 and the small helpers of TESObjectCELL and LOADED_REF_DATA, see the header
+// Adapted bodies: Character::Function67c0d0, see the header
 #include "Character_67bf60.h"
 
 // Follows an actor that moves outdoors: in the sky cell its physics comes and goes with the loaded area, and in a grid

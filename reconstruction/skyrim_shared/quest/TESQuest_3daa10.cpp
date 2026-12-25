@@ -22,10 +22,10 @@ void TESQuest::AddTopic(TESTopic* apTopic)
         BSTArray<TESTopic*>* ptopics = GetTopicArray(etype, apTopic->ownerBranch);
         if (etype < kBranchedTotal && !ptopics && apTopic->ownerBranch) {
             ptopics = new BSTArray<TESTopic*>;
-            branchedDialogue[etype].table.SetAt(apTopic->ownerBranch, ptopics);
+            SetTopicArray(branchedDialogue[etype], apTopic->ownerBranch, ptopics);
         }
         if (ptopics) {
-            ptopics->push_back(apTopic);
+            ptopics->Add(apTopic);
             apTopic->ownerQuest = this;
         } else if (apTopic->GetDialogueType() != kSceneDialogue) {
             apTopic->ownerQuest = nullptr;

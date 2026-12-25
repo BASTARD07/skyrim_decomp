@@ -12,7 +12,7 @@ TESPackage::~TESPackage()
     if (!TESDataHandler::singleton->Function1c2280()) {
         // The package counts as used while the process lists handle it.
         ++refCount;
-        if (IsBitSet(g_saveLoadGame3223e18->flags340, BGSSaveLoadGame::kSaveLoadBit1) || packData.packType == PACKAGE_PROCEDURE_TYPE::kAlarm ||
+        if (IsBitSet(gBGSSaveLoadGame->flags340, BGSSaveLoadGame::kSaveLoadBit1) || packData.packType == PACKAGE_PROCEDURE_TYPE::kAlarm ||
             packData.packType == PACKAGE_PROCEDURE_TYPE::kTrespass) {
             g_processLists219e570->Function77eb20(this);
         }
