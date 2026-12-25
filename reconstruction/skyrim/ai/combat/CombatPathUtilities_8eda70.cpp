@@ -1,0 +1,25 @@
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; sibling sources).
+// Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_f_o2.cpp:720
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_f_o2.cpp:3351
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411f0000_8_o2.cpp:268
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_8_f4.cpp:185 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bd0000_3_f4.cpp:375 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x8eda70 CombatPathUtilities::CreateLandingPath
+// destination, landRequest, path: GUESS(low)
+// Adapted bodies: CombatPathUtilities::CreateLandingPath, the CombatPathT constructor and CombatPathDestinationLocation, from the cited sibling bodies (CC0-1.0)
+#include "CombatPathUtilities_8eda70.h"
+
+// Makes a path that lands a flying actor at a place, facing the given way, and starts it.
+CombatPath* CombatPathUtilities::CreateLandingPath(Actor* apActor, const BGSWorldLocation& arDestinationWorldLoc, float afHeading, float afSearchRadius,
+                                                   LANDING_TYPE aeLandingType, std::uint32_t aParameters)
+{
+    CombatPathDestinationLocation destination(arDestinationWorldLoc);
+    CombatPathRequestLanding landRequest(nullptr, afHeading, aeLandingType, afSearchRadius);
+    CombatPath* path = new CombatPathT<CombatPathRequestLanding, CombatPathDestinationLocation>(apActor, landRequest, destination);
+    path->Function8da190();
+    path->sub_14082CCB0(aParameters);
+    return path;
+}

@@ -1,0 +1,205 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; CrashLogger PDB names; sibling sources; through the bscore headers, sibling symbol-file names).
+// Code origin: declarations adapted from the cited sibling file and from the merged units of these classes; offsets checked against the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: IOTask::DecRefCount, NiPointer::operator= and the SimpleAnimationGraphManagerLoadingTask constructor and operator new from the sibling file below (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:178
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:153 (SimpleAnimationGraphManagerLoadingTask::operator new, operatornew in the origin check)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:80 resembles IOTask::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409b0000_5_o2.cpp:97 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// IAnimationGraphManagerHolder, SimpleAnimationGraphManagerHolder, IAnimationGraphManagerLoadingTask, SimpleAnimationGraphManagerLoadingTask, QueuedFile, PostFlushNotify, BSQueuedResourceCollectionBase, QueuedHandles: EXE_RTTI
+// animationGraphManager, loadingTask, BSTSmartPointer, BSAnimationGraphManager, NiPointer, NiAVObject, BSFixedString, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BeginProcessing, pendingCount, needNotifyFlag, AnimationSystemUtils, RetrieveBehaviorGraphDataFrom3D: CRASHLOGGER_PDB(59818@2026.10.24)
+// CreateBackgroundSimpleManager, ar3DForInfo, aePriority, IO_TASK_PRIORITY, holder, priority, projectFiles, loadingState, eState, IOTask, DecRefCount, iRefCount, task, BSStaticStringT, buffer, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// text, count, old, a_size, a_path, a_unk, a_object, a_outGraphPath, kMemoryContext3A: GUESS(low)
+// a_unused: GUESS(low); as the merged gamebryo/nimain/NiAVObject_549600.h names it, whose body does not read it
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <intrin.h>
+
+#include "bscore/AutoMemContext.h"
+#include "bscore/MemoryManager.h"
+
+class BSAnimationGraphManager;
+class NiAVObject;
+class SimpleAnimationGraphManagerHolder;
+enum IO_TASK_PRIORITY : std::uint32_t;
+
+// A pooled string.
+class BSFixedString
+{
+public:
+    // The empty string.
+    BSFixedString() : text(nullptr) {}
+    ~BSFixedString();  // callee at 0xeb1100
+
+    const char* text;  // 00
+};
+static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
+
+namespace AnimationSystemUtils
+{
+    // Reads the path of the behavior project an object names; false when it names none.
+    bool RetrieveBehaviorGraphDataFrom3D(NiAVObject* a_object, std::uintptr_t a_unused, BSFixedString& a_outGraphPath);  // callee at 0x549600
+}
+
+// A counted task for the loader threads.
+class IOTask
+{
+public:
+    virtual ~IOTask();  // 00
+
+    // Gives one reference back; the last one deletes the task.
+    void DecRefCount()
+    {
+        // other threads count references in the same word
+        const long count = _InterlockedDecrement(&iRefCount);
+        if (count == 0) {
+            delete this;
+        }
+    }
+
+    // volatile: the interlocked intrinsics take a pointer to volatile long
+    volatile long iRefCount;  // 08
+    std::uint32_t eState;     // 0C; zero when there is nothing to wait for
+    std::uint64_t unk10;      // 10
+};
+
+class QueuedFile : public IOTask
+{
+public:
+    void BeginProcessing();  // callee at 0xfc7a60
+
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint32_t unk30;  // 30
+};
+static_assert(sizeof(QueuedFile) == 0x38, "QueuedFile size");
+
+// The base that hears when the resource database was flushed.
+class PostFlushNotify
+{
+public:
+    virtual ~PostFlushNotify();
+
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+};
+
+class BSQueuedResourceCollectionBase : public QueuedFile, public PostFlushNotify
+{
+public:
+    std::uint32_t pendingCount;    // 50
+    bool          needNotifyFlag;  // 54
+};
+static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x58, "BSQueuedResourceCollectionBase size");
+
+namespace BShkbHkxDB
+{
+    class QueuedHandles : public BSQueuedResourceCollectionBase
+    {
+    public:
+        std::uint64_t unk58;  // 58
+        std::uint64_t unk60;  // 60
+        std::uint64_t unk68;  // 68
+        std::uint64_t unk70;  // 70
+        std::uint64_t unk78;  // 78
+        std::uint64_t unk80;  // 80
+        std::uint64_t unk88;  // 88
+        std::uint64_t unk90;  // 90
+    };
+    static_assert(sizeof(QueuedHandles) == 0x98, "QueuedHandles size");
+}
+
+// A string that keeps its characters in the object, as long as they fit.
+template <std::uint32_t N>
+struct BSStaticStringT
+{
+    char          buffer[N];  // 000
+    char*         pString;     // 108
+    std::uint16_t sLen;        // 110
+    std::uint16_t sMaxLen;     // 112
+};
+static_assert(sizeof(BSStaticStringT<260>) == 0x118, "BSStaticStringT size");
+
+class IAnimationGraphManagerLoadingTask : public BShkbHkxDB::QueuedHandles
+{
+public:
+    IAnimationGraphManagerLoadingTask(const char* a_path, IO_TASK_PRIORITY priority);  // callee at 0x554b90
+    ~IAnimationGraphManagerLoadingTask() override;
+
+    BSStaticStringT<260> projectFiles[2];  // 098
+    std::uint32_t        loadingState;     // 2C8
+};
+static_assert(sizeof(IAnimationGraphManagerLoadingTask) == 0x2D0, "IAnimationGraphManagerLoadingTask size");
+
+class SimpleAnimationGraphManagerLoadingTask : public IAnimationGraphManagerLoadingTask
+{
+public:
+    // Loads the project at a path for a holder.
+    SimpleAnimationGraphManagerLoadingTask(const char* a_path, IO_TASK_PRIORITY priority, SimpleAnimationGraphManagerHolder* holder) :
+        IAnimationGraphManagerLoadingTask(a_path, priority), holder(holder)
+    {}
+    ~SimpleAnimationGraphManagerLoadingTask() override;
+
+    // Objects of this class live on the engine heap.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
+    SimpleAnimationGraphManagerHolder* holder;  // 2D0
+};
+static_assert(sizeof(SimpleAnimationGraphManagerLoadingTask) == 0x2D8, "SimpleAnimationGraphManagerLoadingTask size");
+
+template <class T>
+class NiPointer
+{
+public:
+    // Takes a reference to the new object and gives back the one to the old object.
+    NiPointer& operator=(T* task)
+    {
+        T* old = _ptr;
+        if (old != task) {
+            if (task) {
+                // other threads count references in the same word
+                _InterlockedIncrement(&task->iRefCount);
+            }
+            _ptr = task;
+            if (old) {
+                old->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    explicit operator bool() const { return _ptr != nullptr; }
+    T* operator->() const { return _ptr; }
+
+    T* _ptr;  // 00
+};
+
+template <class T>
+class BSTSmartPointer
+{
+public:
+    T* _ptr;  // 00
+};
+
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+// Partial view: the slots after the destructor are left out.
+class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
+{
+public:
+    bool CreateBackgroundSimpleManager(std::uintptr_t a_unk, NiAVObject* ar3DForInfo, IO_TASK_PRIORITY aePriority);  // compared: 0x556360
+
+    static constexpr std::uint32_t kMemoryContext3A = 0x3A;
+
+    BSTSmartPointer<BSAnimationGraphManager>          animationGraphManager;  // 08
+    NiPointer<SimpleAnimationGraphManagerLoadingTask> loadingTask;            // 10
+};
+static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18, "SimpleAnimationGraphManagerHolder size");
