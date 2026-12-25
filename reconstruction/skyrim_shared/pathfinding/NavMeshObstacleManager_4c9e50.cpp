@@ -34,6 +34,7 @@ void NavMeshObstacleManager::Update()
             const std::uint32_t doneTasks = Function4d4510();
             const std::uint32_t allTasks = Function4d3f50();
             // Queued changes may go in as soon as no task is left to wait for; without any, only finished tasks are worth a pause.
+            // NOTE: original: each case tests the timer for itself, as in the cited navmeshobstaclemanager.cpp.
             bool mayPause = false;
             if (!CurrentNavMeshTaskMap.empty()) {
                 if (allTasks != 0) {

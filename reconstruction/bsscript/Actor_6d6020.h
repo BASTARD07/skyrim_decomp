@@ -26,7 +26,7 @@
 // TESRace, TESDescription, fileOffset, descriptionText, MagicItem, SpellItem, BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // ExtraDataList, ExtraDataList::~ExtraDataList, ExtraDataList::_lock, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetAliasInstanceArray, a_index: GUESS(low); GetDefaultObject as the merged skyrim_shared/actors/Character_6cbdb0.h declares it
-// BGSListForm, TESObjectARMO, levSpells, numShouts, numlevSpells, Actor::race, shouts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectARMO, levSpells, numShouts, numlevSpells, Actor::race, shouts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpellData::unk24: GUESS(low)
 // BSTEventSink, BSTEventSource, BSEventNotifyControl, BSFixedString, BSTArray, BSSimpleList: declared and labelled in the included headers
 // BaseExtraList::data, BaseExtraList::presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in the base of the list there
@@ -221,7 +221,6 @@ public:
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class BGSKeyword;
-class BGSListForm;
 class SpellItem;
 class BGSVoiceType;
 class TESLevItem;

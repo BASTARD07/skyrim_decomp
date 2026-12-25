@@ -18,7 +18,7 @@ void CombatPath::BuildRequest()
     const ActorPointer mover(actorhandle);
     if (mover) {
         const BSTSmartPointer<CombatPathingRequest> request(CreateRequest());
-        const BSPathingLocation                     origin = g_pathing31df208->MakePathingLocation(mover.get());
+        const BSPathingLocation                     origin = g_pathing31df208->BuildFollowPath(mover.get());
         request->start.location = origin;
         request->SetInitialPathHeading(mover->GetMovementHeading());
         Slot07();

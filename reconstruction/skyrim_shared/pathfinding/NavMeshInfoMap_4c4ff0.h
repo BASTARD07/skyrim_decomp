@@ -1,14 +1,16 @@
 // Source exposure: mixed (sibling sources; community headers; the pinned image listing and its run-time type information).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTScatterTable::end, iterator::iterator and iterator::GetNext, from f4blk_140740000_e_f4.cpp of momusdigital/f4_decomp@ac7151ed (CC0-1.0); iterator::FirstUsedEntry, from the merged unit bscore/BSTScatterTable436e90.h; BSTScatterTable::size, from CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT)
+// Adapted bodies: BSTScatterTable::end and iterator::iterator, from f4blk_140740000_e_f4.cpp, BSTScatterTable::GetNext and iterator::operator++, from f4blk_1408b0000_f_f5_mnipoint3ops-nipoint3.cpp, both of momusdigital/f4_decomp@ac7151ed (CC0-1.0); iterator::FirstUsedEntry, from the merged unit bscore/BSTScatterTable436e90.h; BSTScatterTable::size, from CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_e_f4.cpp:360
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_f_f5_mnipoint3ops-nipoint3.cpp:230 (GetNext)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_1_f4_mbstarray.cpp:120 resembles iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_d_o2_mbstarray.cpp:208 resembles Reserve (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NavMeshInfoMap, BSNavmeshInfoMap, BSNavmeshInfo, BSNavmeshInfoMap::IVisitor, GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, Load, a_mod, InitItemImpl, SetAltered, a_set, a_id, a_results, a_info, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PrecomputedNavmeshInfoPathMap, BSPrecomputedNavmeshInfoPathMap, allPaths, infoToIndexMap, updateAll, infoMap, ckNavMeshInfoMap, mapLock, init, BSTSingletonExplicit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTScatterTable, BSTScatterTable::size, _capacity, _free, _good, _sentinel, BSTScatterTable::end, BSTScatterTable::iterator, entry_type, entry_type::next, entry_type::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Iterator::GetNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of iterator here
-// BSTScatterTable::_entries, current, last, found, FirstUsedEntry, a_from, a_to, key, Key, T, a_table, a_outValue, a_array, a_count, Reserve, NavmeshInfoArray, unk00, unk08, unk20: GUESS(low); FirstUsedEntry as in bscore/BSTScatterTable436e90.h
+// BSTScatterTable, BSTScatterTable::size, _capacity, _free, _good, _sentinel, BSTScatterTable::end, BSTScatterTable::iterator, entry_type, entry_type::next, entry_type::value, a_key, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTHashMapBase::GetNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of BSTScatterTable here
+// BSTScatterTable::_entries, current, last, found, FirstUsedEntry, a_from, a_to, key, Key, T, a_table, a_where, a_array, a_count, Reserve, NavmeshInfoArray, unk00, unk08, unk20: GUESS(low); FirstUsedEntry as in bscore/BSTScatterTable436e90.h
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, SetAllocSize_ce0c10, BSReadWriteLock, BSReadLockGuard, TESForm: declared in the included headers
 #pragma once
 
@@ -61,15 +63,13 @@ public:
             return a_from;
         }
 
-        // Reads the value of the current entry and steps to the next one in use.
-        void GetNext(T& a_outValue)
+        // Steps to the next entry that is in use, or to the end.
+        iterator& operator++()
         {
-            if (current) {
-                a_outValue = current->value;
-            }
             do {
                 ++current;
             } while (current < last && !current->next);
+            return *this;
         }
 
         entry_type* current;  // 00
@@ -81,6 +81,16 @@ public:
 
     // The place after the last entry.
     entry_type* end() const { return _entries ? _entries + _capacity : nullptr; }
+
+    // Reads the key and the value at a place, if it has an entry, and steps to the next one.
+    void GetNext(iterator& a_where, Key& a_key, T& a_value) const
+    {
+        if (a_where.current) {
+            a_key = a_where.current->key;
+            a_value = a_where.current->value;
+        }
+        ++a_where;
+    }
 
     std::uint64_t unk00;      // 00
     std::uint32_t unk08;      // 08

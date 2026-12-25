@@ -30,6 +30,7 @@ void Actor::CastPermanentMagic(bool abReset, bool abActorBase, bool abRace, bool
             const TESActorBase* actorBase = static_cast<const TESActorBase*>(data.objectReference);
             if (actorBase && actorBase->actorEffects) {
                 std::uint32_t spellCount = actorBase->actorEffects->numSpells;
+                // NOTE: original: both spell loops end early by moving the index to the end, as in the cited sibling body.
                 for (std::uint32_t i = 0; i < spellCount; ++i) {
                     if (castPermanentMagic.Function5cfde0(actorBase->actorEffects->spells[i]) != BSContainer::ForEachResult::kContinue) {
                         i = spellCount;  // ends the walk

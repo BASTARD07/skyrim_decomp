@@ -12,9 +12,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403eff60.cpp:151 resembles TESForm::GetFormFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_b_f4.cpp:300 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fc3510.cpp:292 resembles GetFormFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor::UpdateSkyCellSkin, Actor::RemoveFarSkinObject, Actor::GetProcessLevel, Actor::GetNPC, AIProcess::QFarGeometry, AIProcess::SetFarGeometry, AIProcess::Set3DUpdateFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESNPC::InitParts, TESNPC::usFarDistance, TES::GetCellPriority, ModelLoader, ModelLoader::QueueReference, ModelLoader::GetSingleton, IO_TASK_PRIORITY, TESObjectREFR::GetInventoryObjectCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Actor::UpdateSkyCellSkin, Actor::RemoveFarSkinObject, Actor::GetProcessLevel, Actor::GetNPC, AIProcess::SetFarGeometry, AIProcess::Set3DUpdateFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESNPC::InitParts, TESNPC::usFarDistance, TES::GetCellPriority, ModelLoader, ModelLoader::QueueReference, ModelLoader::GetSingleton, IO_TASK_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, NiPoint3::NiPoint3, NiPoint3::SqrLength, a_ref, a_cell, a_position, a_x, a_y, a_z, a_rhs, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess::HasFarGeometry: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_700020.h
+// GetItemCount: CRASHLOGGER_PDB(59818@2026.10.24); a member of PlayerCharacter there
 // AddObjectToContainer, a_object, a_extraList, a_count, a_fromRefr, Get3D2, GetBiped2, ExtraDataList, BSTSmartPointer, BipedAnim, NiCamera, TES, farSkin, TESObjectARMO, TES::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kHigh, RESET_3D_FLAGS, kModel, kSkyCellSkin: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetWorldCamera_1405B6060: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -262,7 +264,7 @@ public:
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
 
-    std::int32_t GetInventoryObjectCount(const TESBoundObject* a_object);  // callee at 0x2e8630; PlayerCharacter::GetItemCount in the merged unit of that address
+    std::int32_t GetItemCount(TESBoundObject* a_object);  // callee at 0x2e8630; a member of PlayerCharacter in the merged unit of that address
 
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
@@ -511,7 +513,7 @@ struct HighProcessData;
 class AIProcess
 {
 public:
-    bool QFarGeometry() const;                    // callee at 0x701e40; HasFarGeometry in the merged unit of that address
+    bool HasFarGeometry() const;                  // callee at 0x701e40
     void SetFarGeometry(bool a_far);              // callee at 0x701e20
     void Set3DUpdateFlag(RESET_3D_FLAGS a_flags);  // callee at 0x724600
 

@@ -36,7 +36,6 @@
 struct BSAnimationGraphEvent;
 struct LOADED_REF_DATA;
 class TESObjectCELL;
-class ActiveEffect;
 class ActorMagicCaster;
 class ActorMover;
 class AIProcess;

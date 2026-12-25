@@ -22,9 +22,9 @@ bool Actor::UpdateSkyCellSkin()
                 const float    farDistance = npc->usFarDistance;
                 if (farDistance > 0.0f && toCamera.SqrLength() > farDistance * farDistance) {
                     farAway = true;
-                    if (!currentProcess->QFarGeometry()) {
+                    if (!currentProcess->HasFarGeometry()) {
                         currentProcess->SetFarGeometry(true);
-                        if (GetInventoryObjectCount(farSkin) == 0) {
+                        if (GetItemCount(farSkin) == 0) {
                             AddObjectToContainer(farSkin, nullptr, 1, nullptr);
                         }
                         if (Get3D2()) {

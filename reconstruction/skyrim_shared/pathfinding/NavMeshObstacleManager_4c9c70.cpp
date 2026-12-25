@@ -19,11 +19,7 @@ void NavMeshObstacleManager::OnDoorRemove(TESObjectREFR* a_reference)
         }
         RemoveFirstEqualFast(QueuedRefsToAddA, a_reference);
         RemoveFirstEqualFast(QueuedClosedDoorA, a_reference);
-        FormIDArray& openDoors = QueuedOpenDoorA;
-        const std::uint32_t openIndex = Find(openDoors, a_reference->GetFormID());
-        if (openIndex != kNotFound) {
-            RemoveFast(openDoors, openIndex, 1);
-        }
+        RemoveFirstEqualFast(QueuedOpenDoorA, a_reference->GetFormID());
         AddUnique(QueuedRemovedDoorA, a_reference->GetFormID());
     }
 }

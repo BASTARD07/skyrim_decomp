@@ -144,8 +144,6 @@ struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
         return functorOwner->Reallocate(a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, a_elemSize);
     }
     void Deallocate() override { functorOwner->Deallocate(); }
-    // Owns nothing.
-    ~BSTArrayAllocatorFunctor() override {}
 
     Allocator* functorOwner;  // 08
 };

@@ -7,7 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:122 resembles BSIntrusiveRefCounted::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// CombatPath::BuildRequest, CombatController::SetupPathingRequest, Pathing::MakePathingLocation, apActor, BSPathingRequest::SetInitialPathHeading, afHeading, Actor::QMovementControllerNPC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatPath::BuildRequest, CombatController::SetupPathingRequest, BSPathingRequest::SetInitialPathHeading, afHeading, Actor::QMovementControllerNPC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Pathing::BuildFollowPath: CRASHLOGGER_PDB(59818@2026.10.24); it returns the place of the actor
 // IMovementQueryPathingState, IMovementQueryPathingState::GetCurrentRequest, IMovementQueryPathingState::GetCurrentPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingSolution, BSPathingSolution::firstLoadedVirtualNodeIndex, BSPathingSolution::lastLoadedVirtualNodeIndex, BSPathingSolution::currentPathingNodes, BSPathingSolution::bIncompletePath, BSPathingSolution::bRequestGoalUnused, BSPathingNode, BSIntrusiveRefCounted::_refCount: CRASHLOGGER_PDB(59818@2026.10.24); the node array written out as plain members
 // BSIntrusiveRefCounted, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::IncRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -410,7 +411,7 @@ typedef BSPointerHandleSmartPointer<HandleManager18ff80<Actor>> ActorPointer;
 class Pathing
 {
 public:
-    BSPathingLocation MakePathingLocation(const Actor* apActor);  // callee at 0x4d71a0; BuildFollowPath in the CrashLogger table and in merged callers
+    BSPathingLocation BuildFollowPath(Actor* a_actor);  // callee at 0x4d71a0
 };
 
 extern Pathing* g_pathing31df208;  // rva: 0x31df208

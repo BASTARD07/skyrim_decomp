@@ -11,7 +11,7 @@
 // OnDoorRemove, RemoveObstacleForReference, QueuedClosedDoorA, QueuedOpenDoorA, QueuedRemovedDoorA, Find, AddUnique, RemoveFast, RemoveFirstEqualFast, GetObjectReference, GetFormID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CellAttachDetachEvent: EXE_RTTI; the event sink is the first base of the manager in the run-time type information of the image
 // TESObjectDOOR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// tail, moved, a_index, a_count, openIndex, openDoors, unk008, ReferenceArray, FormIDArray, kNotFound, found, count, index, a_array, a_value, a_reference, T, A, kDoorFormType, IsSliding, kObstacleMemContext, g_obstacleLock31ecc80: GUESS(low); IsSliding, kObstacleMemContext and the lock as in the merged units that have them
+// tail, moved, a_index, a_count, unk008, ReferenceArray, FormIDArray, kNotFound, found, count, index, a_array, a_value, a_reference, T, A, kDoorFormType, IsSliding, kObstacleMemContext, g_obstacleLock31ecc80: GUESS(low); IsSliding, kObstacleMemContext and the lock as in the merged units that have them
 // AutoMemContext, BSReadWriteLock, BSWriteLockGuard, BSTArray, BSTArrayHeapAllocator, ArrayMove_ce0980, TESForm, FormType, NiRefObject: declared in the included headers
 // TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
 // BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of a reference as the run-time type information of the image has them
@@ -189,10 +189,9 @@ inline void RemoveFast(BSTArray<T, A>& a_array, std::uint32_t a_index, std::uint
     a_array.iSize -= a_count;
 }
 
-// Takes the first equal value out of an array. Tells whether it was there.
+// Takes the first equal value out of an array. Tells whether it was there. The version for references has its own body at 0x4d1f40.
 template <class T, class A>
-// noinline: own body at 0x4d1f40, which unmapped/wrappers/BSTArrayFindEraseUnordered.cpp compares; the image calls it out of line
-__declspec(noinline) inline bool RemoveFirstEqualFast(BSTArray<T, A>& a_array, const T& a_value)
+inline bool RemoveFirstEqualFast(BSTArray<T, A>& a_array, const T& a_value)
 {
     const std::uint32_t index = Find(a_array, a_value);
     if (index != kNotFound) {

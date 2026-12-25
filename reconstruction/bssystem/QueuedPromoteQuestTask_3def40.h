@@ -3,17 +3,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405f0000_1_f4.cpp:146
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405d9b50.cpp:562
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140400c00.cpp:174 (BSTArray::DestructItems)
 // QueuedPromoteQuestTask, QueuedPromoteReferencesTask, IOTask, BSTask: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // QueuedPromoteQuestTask::AddReference, aiFormID, apLocation, RefDataArray, PromotedRefsArray, pOwner, pQuest, LocationReferencesArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSLocationReferenceIDArray, pLocation, ReferenceIDArray, index, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSLocationReferenceIDArray, pLocation, ReferenceIDArray, BSTArray::DestructItems, index, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray::Add, BSTArray::AddUninitialized, BSTArray::ConstructItems, BSTArrayBase::AddUninitialized: SYMBOLS(tesv-2013-map); as the merged bsscript/SkyrimVM_9d96a0.h labels them
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor, Allocate, Reallocate, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// _data, _capacity, _size, size, data, BGSLocation, TESForm, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _data, _capacity, _size, size, data, a_count, BGSLocation, TESForm, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAllocatorFunctor::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::Free: GUESS(low); the name of the merged bscore/BSTArray.h
 // BSTArrayAllocatorFunctor: EXE_RTTI
-// BSTArrayNoIndex, functorOwner, a_allocator, a_functor, a_capacity, a_item, a_other, a_index, a_first, a_copies, item, unk08, unk0C, taskData, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08: GUESS(low)
-// Adapted bodies: BSTArray::Add, AddUninitialized and ConstructItems, from the merged bsscript/SkyrimVM_9d96a0.h; BSTArray::~BSTArray, from the merged bscore/BSTArray.h; BSTArrayAllocatorFunctor, from the merged bscore/BSTArray_73c7e0.h.
+// BSTArrayNoIndex, functorOwner, a_allocator, a_functor, a_capacity, a_item, a_other, a_index, a_first, a_copies, first, item, unk08, unk0C, taskData, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08: GUESS(low)
+// Adapted bodies: BSTArray::Add, AddUninitialized and ConstructItems, from the merged bsscript/SkyrimVM_9d96a0.h; BSTArray::~BSTArray, from the merged bscore/BSTArray.h; BSTArray::DestructItems, after f4g_140400c00.cpp:174 (CC0-1.0); BSTArrayAllocatorFunctor, from the merged bscore/BSTArray_73c7e0.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b70000_0_f5_mbsfixedstring-bsscraparray-bstarray.cpp:270 resembles BSTArray::DestructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea4240.cpp:40 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSTArray::operator[] resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (not opened while drafting; nothing was adapted from it; MIT)
@@ -86,25 +88,24 @@ struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
                     std::uint32_t a_shiftCount, std::uint32_t a_backCopyCount,
                     std::uint32_t a_elemSize) override;
     void Deallocate() override;
-    // Owns nothing.
-    ~BSTArrayAllocatorFunctor() override {}
 
     Allocator* functorOwner;  // 08
 };
 
-// An engine array whose elements need no destructor of their own.
+// An engine array.
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
     // Starts empty.
-    BSTArray() {}
+    BSTArray() = default;
     BSTArray(const BSTArray& a_other);  // callee at 0x3ddb70 for std::uint32_t
 
-    // Gives the heap block back.
+    // Destroys the elements and gives the heap block back.
     ~BSTArray()
     {
         if (this->_data) {
+            DestructItems(0, _size);
             Allocator::Free();
             _size = 0;
         }
@@ -143,6 +144,15 @@ private:
         for (std::uint32_t i = 0; i < a_copies; ++i) {
             new (item) T(a_item);
             ++item;
+        }
+    }
+
+    // Destroys a run of elements.
+    void DestructItems(std::uint32_t a_first, std::uint32_t a_count)
+    {
+        T* const first = data() + a_first;
+        for (std::uint32_t i = 0; i < a_count; ++i) {
+            first[i].~T();
         }
     }
 };

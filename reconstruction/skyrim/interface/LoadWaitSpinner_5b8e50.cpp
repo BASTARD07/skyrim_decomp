@@ -1,12 +1,11 @@
-// Source exposure: mixed (the pinned image listing; community declarations and helper bodies; the executable's RTTI; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community declarations and helper bodies; the executable's RTTI; CrashLogger PDB names; a sibling source).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ca2a40.cpp:17 (BSTAtomicValue)
 // 0x5b8e50 LoadWaitSpinner::ProcessMessage
-// Adapted bodies: GFxValue::IsObjectType, after CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:691 (GFxValue::IsObject) (MIT).
+// Adapted bodies: GFxValue::IsObjectType, after CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:691 (GFxValue::IsObject) (MIT); BSTAtomicValue::Get, from f4g_141ca2a40.cpp:17 (CC0-1.0), where Increment and Decrement are only declared.
 #include "LoadWaitSpinner_5b8e50.h"
-
-#include <intrin.h>
 
 // Counts who wants the spinner, fades it in for the first and out after the last, and passes other messages on.
 UI_MESSAGE_RESULTS LoadWaitSpinner::ProcessMessage(UIMessage* a_message)
@@ -34,8 +33,7 @@ UI_MESSAGE_RESULTS LoadWaitSpinner::ProcessMessage(UIMessage* a_message)
             {
                 const auto* data = static_cast<const BSUIMessageData*>(a_message->data);
                 if (data && data->data.b) {
-                    // The count is shared between threads.
-                    _InterlockedIncrement(reinterpret_cast<volatile long*>(&unk60));
+                    unk60.Increment();
                 }
                 if (!fadeIn) {
                     const GFxValue::ValueType kind = root.GetType();
@@ -51,10 +49,9 @@ UI_MESSAGE_RESULTS LoadWaitSpinner::ProcessMessage(UIMessage* a_message)
             {
                 const auto* data = static_cast<const BSUIMessageData*>(a_message->data);
                 if (data && data->data.b) {
-                    // The count is shared between threads.
-                    _InterlockedDecrement(reinterpret_cast<volatile long*>(&unk60));
+                    unk60.Decrement();
                 }
-                if (unk60 > 0) {
+                if (unk60.Get() > 0) {
                     result = UI_MESSAGE_RESULTS::kIgnore;
                 } else {
                     const GFxValue::ValueType kind = root.GetType();

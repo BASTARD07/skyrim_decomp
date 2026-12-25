@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations and helper bodies; the executable's RTTI; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community declarations and helper bodies; the executable's RTTI; CrashLogger PDB names; a sibling source).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // LoadWaitSpinner, IMenu, BSSystemEvent, BSGamerProfileEvent, BGSSaveLoadManagerEvent, BGSSaveLoadManager, BSTEventSource, BSSaveDataEvent, RaceSexMenuEvent::NameChangedEvent: EXE_RTTI
@@ -8,10 +8,12 @@
 // UIMessage, menu, UI_MESSAGE_TYPE, kUpdate, kShow, kHide, UI_MESSAGE_RESULTS, kHandled, kIgnore, kPassOn, IUIMessageData, IUIMessageData::~IUIMessageData, BSUIMessageData, BSUIMessageData::~BSUIMessageData, str, fixedStr, BSUIMessageData::Data, b, u, f, p, BSFixedString, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InterfaceStrings, loadWaitSpinner, UIMessage::type, BSTEventSource::AddEventSink, a_sink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue, GFxValue::GetType, ObjectInterface, ValueType, kObject, kArray, kDisplayObject, kTypeMask, a_name, a_result, a_args, a_numArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTAtomicValue, BSTAtomicValue::Get, Increment, Decrement, Value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ca2a40.cpp:17 (BSTAtomicValue)
 // ObjectInterface::Invoke: CRASHLOGGER_PDB(59818@2026.10.24)
 // LoadWaitSpinner::Function5b9170, LoadWaitSpinner::Function5b91b0, GFxValue::IsObjectType, a_type, kSaveStarted, kSaveEnded, kListen, SpinnerUpdate: GUESS(low)
 // objectInterface, GFxValue::type, GFxValue::object, a_object, a_isDisplayObject, g_interfaceStrings21a05c8, g_saveLoadManager3223e60, g_fadeInMethod18f51d0, g_fadeOutMethod18f51e0, unk*: GUESS(low)
-// Adapted bodies: GFxValue::IsObjectType, after CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:691 (GFxValue::IsObject) (MIT).
+// Adapted bodies: GFxValue::IsObjectType, after CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:691 (GFxValue::IsObject) (MIT); BSTAtomicValue::Get, from f4g_141ca2a40.cpp:17 (CC0-1.0), where Increment and Decrement are only declared.
 // FxDelegateHandler::_refCount: GUESS(low); a member of its base GRefCountImplCore in CommonLibSSE-NG
 // BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink, BSEventNotifyControl: declared and labelled in the included headers
@@ -19,6 +21,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 #include "bscore/BSSpinLock.h"
 #include "bscore/BSTArray.h"
@@ -42,6 +45,23 @@ public:
     bool operator==(const BSFixedString& a_rhs) const { return _data == a_rhs._data; }
 
     const char* _data;  // 00
+};
+
+// A number that several threads change.
+template <class T>
+class BSTAtomicValue
+{
+public:
+    // The number now.
+    T Get() const { return Value; }
+
+    // Adds one in a single step for all threads; returns the new number.
+    T Increment() { return static_cast<T>(_InterlockedIncrement(reinterpret_cast<volatile long*>(&Value))); }
+
+    // Takes one away in a single step for all threads; returns the new number.
+    T Decrement() { return static_cast<T>(_InterlockedDecrement(reinterpret_cast<volatile long*>(&Value))); }
+
+    T Value;  // 00
 };
 
 // A value handed to or taken from a movie.
@@ -216,9 +236,9 @@ public:
     void Function5b9170();  // callee at 0x5b9170; guess: counts one more user of the spinner
     void Function5b91b0();  // callee at 0x5b91b0; counts one user less and hides the menu after the last
 
-    GFxValue      root;             // 48
-    std::uint32_t unk60;            // 60; how many users want the spinner
-    bool          fadeIn;           // 64
+    GFxValue                      root;    // 48
+    BSTAtomicValue<std::uint32_t> unk60;   // 60; how many users want the spinner
+    bool                          fadeIn;  // 64
 };
 static_assert(offsetof(LoadWaitSpinner, root) == 0x48, "LoadWaitSpinner::root offset");
 static_assert(offsetof(LoadWaitSpinner, unk60) == 0x60, "LoadWaitSpinner::unk60 offset");
