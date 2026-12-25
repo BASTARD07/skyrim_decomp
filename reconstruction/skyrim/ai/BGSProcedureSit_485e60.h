@@ -18,6 +18,7 @@
 // TESForm, BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: declared in the included headers
 // rUser, bStop, bResult: GUESS(low); as the units BGSPackageDataRef_4539e0 and BGSProcedureFlightGrab_46d520 name them
 // a_index, a_list, a_user, a_quest, unk08, unk18, unk070, unk090, unk09C, unk0F4, Unk01 to Unk09, Slot3B to Slot8C: GUESS(low)
+// ParameterArray::parameters, ParameterArray::unk08, ParameterArray::resolved: GUESS(low); the layout of the same array in the merged unit unmapped/support/FreeFunction_45c350.h
 #pragma once
 
 #include <cstddef>
@@ -312,7 +313,12 @@ class ParameterArray
 {
 public:
     IPackageData* GetParam(std::uint32_t a_index, const BGSPackageDataList* a_list) const;  // 0x45c380
+
+    void*         parameters;  // 00
+    std::uint64_t unk08[2];    // 08
+    bool          resolved;    // 18
 };
+static_assert(sizeof(ParameterArray) == 0x20, "ParameterArray size");
 
 // Goes through the procedures of a package.
 class IVisitProcedures
