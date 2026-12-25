@@ -55,6 +55,7 @@ bool PackageLocation::IsAtLocation(Actor* a_actor, std::uint32_t a_radius)
             if (form->GetFormType() == FormType::Cell && actorCell && actorCell->IsInteriorCell()) {
                 cell = static_cast<TESObjectCELL*>(form);
             } else {
+                // NOTE: original takes every other form for a worldspace, also a cell when the actor stands outside; such a cell never equals the worldspace below.
                 world = form;
             }
             float radius = static_cast<float>(a_radius);
