@@ -586,7 +586,7 @@ class ReviewTimeout(Waiting):
 
 
 class SmallFixOffered(Waiting):
-    """A session run stopped before the merge: rejected functions can be fixed first, or left out."""
+    """A session run stopped before the review or the merge: refused functions can be fixed first, or left out."""
 
 
 class SessionRefusal(Stop):
@@ -1002,6 +1002,8 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 # Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
 # merge starts a new run, and main can move again before it is read.
 OLD_BASE_MERGES = 3
+CI_RULES = ('tools', '.github/workflows')  # what CI judges a head by, read from the main it branched off
+FIX_HEAD_WAITS = (2, 4, 8)
 OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
                     'head. You only need to act if a later status here asks you to.')
@@ -1020,10 +1022,10 @@ AUTOFIX_WHAT = {'header': 'a unit header over the line budget was trimmed (free-
 AUTOFIX_MESSAGE = ('Fix mechanical unit problems\n\n{lines}\n\n'
                    'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>\n')
 
-SMALL_FIX_COMMENT = ('The review found small problems in {count} function(s), so a maintainer fixed them and pushed one '
-                     'commit to your branch. You stay the author. Both hosts compare the new head, and a fresh reviewer '
-                     'judges the changed units. Nothing is needed from you.')
-SMALL_FIX_MESSAGE = ('Fix small review findings\n\n{lines}\n\n'
+SMALL_FIX_COMMENT = ('Small problems would have kept {count} function(s) out of the merge, so a maintainer fixed them and '
+                     'pushed one commit to your branch. You stay the author. Both hosts compare the new head, and a fresh '
+                     'reviewer judges every function that has no approval yet. Nothing is needed from you.')
+SMALL_FIX_MESSAGE = ('Fix small problems before the merge\n\n{lines}\n\n'
                      'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>\n')
 
 MAIN_MERGED_COMMENT = ('Main conflicted with your branch only in unit header comment blocks or near-miss record '
@@ -3592,7 +3594,7 @@ class Bot:
         if not self.dry_run:
             if self.login not in self.maintainers:
                 raise Stop(f'{self.login} is outside the maintainer set (check SR_MAINTAINERS and repository access)')
-            cap = int(self.github_env.get('SR_PR_CLAIM_LIMIT', '10'))
+            cap = int(self.github_env.get('SR_PR_CLAIM_LIMIT', str(POOL_SIZE + WAITING_PRS)))
             if cap < 1:
                 raise Stop('SR_PR_CLAIM_LIMIT must be a positive integer')
             self.pr_claims = pr_claims.Claims(self.claim_api, REPOSITORY, self.login, self.maintainers, cap=cap)
@@ -4254,16 +4256,18 @@ class Bot:
         return digest_v2.tu_digest(self.tree, check_source_digest.fresh_closure(self.tree, cpp))
 
     def offer_small_fix(self, pr, state, decision, units, reasons, approved):
-        """Stop a session run before the merge when the review or the precheck rejected functions.
+        """Stop a session run when the precheck (before the review) or the review (before the merge) rejected functions.
 
         The session then fixes them in the folder named here (`--fix`), or lands the PR without them (`--land`).
         `approved` are the functions the review approved; the digests their units had then are kept, so that a fix
-        elsewhere need not have them reviewed again. One fix per PR.
+        elsewhere need not have them reviewed again. One fix per PR. `fix_declined` holds the functions `--land` was
+        given for, so what the review rejects afterwards is still offered; True declines everything.
         """
         number, head = pr['number'], pr['headRefOid']
+        declined = state.get('fix_declined') or ()
         if (self.dry_run or self.config.get('review_backend') != 'session' or not reasons
                 or decision.get('blocked') not in (None, 'companion', 'stale')
-                or state.get('fix_declined') or self.small_fixes(number, head)):
+                or declined is True or set(reasons) <= set(declined) or self.small_fixes(number, head)):
             return
         info = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'maintainerCanModify')
         if not info.get('maintainerCanModify'):
@@ -4303,6 +4307,11 @@ class Bot:
         print(f'  edit only these files: {", ".join(files)}\n  in: {folder.resolve().as_posix()}\n'
               '  then run the same command with --fix, or with --land to leave these functions out', flush=True)
         raise SmallFixOffered(f'{len(reasons)} rejected function(s): run again with --fix or --land')
+
+    def decline_small_fix(self, number, head):
+        """`--land`: leave out the functions the last offer named, or every rejected one when nothing was offered yet."""
+        state = State(self.work / 'state', number, head)
+        state.set('fix_declined', (state.get('fix_offer') or {}).get('rejected') or True)
 
     def push_small_fix(self, pr):
         """Push the session's edits as one commit to the contributor's branch; returns the new head."""
@@ -4379,7 +4388,7 @@ class Bot:
             raise Stop('the small fix was not pushed: an edited unit does not compile, or the branch moved or refused '
                        f'the push; the edits are still in {folder}')
         written[-1].set('small_fix', dict(written[-1].get('small_fix'), arrived=True))
-        self.say(number, sticky_body(sha, SMALL_FIX_COMMENT.format(count=len(offer['rejected']))))
+        self.say(number, sticky_body(sha, SMALL_FIX_COMMENT.format(count=len(written[-1].get('small_fix')['functions']))))
         print(f'{stamp()} small fix {sha[:12]} pushed', flush=True)
         with self.root_lock:
             self.run(['git', 'worktree', 'remove', '--force', folder], check=False)
@@ -6384,6 +6393,10 @@ class Bot:
                         self.merge_newer_main(dict(number=number, headRefOid=head), state)
                     raise Stop('hash check left no result')
                 elif probed_at is None:
+                    # Another run on this head would use the same old rules and fail the same way.
+                    if (run.get('conclusion') == 'failure' and state is not None and not state.get('old_base_merges')
+                            and self.rules_moved(number, head)):
+                        self.merge_newer_main(dict(number=number, headRefOid=head), state)
                     probed_at = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
                     if not self.probe_hash_run(number, head, force=True):
                         raise Waiting(f'hash run not requested: {state.get("probe_blocked") if state else "unknown"}')
@@ -6404,6 +6417,7 @@ class Bot:
                 # of the same head is still running the slot is busy anyway, and the caller only sees this
                 # exception once that compare ends, so yielding early would throw away a result that arrives
                 # minutes later and cost the head a tick.
+                self.demand[0] = max(self.demand[0] - 1, 0)  # one place per PR that asks, not everyone's at once
                 raise Waiting('hash check has not finished; slot released for waiting PRs')
             time.sleep(20)
         table = results_from_report(found[0]) if found else {}
@@ -6454,6 +6468,52 @@ class Bot:
         if late and isinstance(base, str) and re.fullmatch(r'[0-9a-f]{40}', base):
             late -= self.target_rvas_at(base)
         return sorted(late)
+
+    def rules_moved(self, number, head):
+        """True when main changed the tools or workflows since `head` branched off: CI would judge it by the old ones."""
+        with self.root_lock:
+            self.fetch_main_and_pr(number)
+            base = self.run(['git', 'merge-base', 'origin/main', head], check=False)
+            if base.returncode:
+                return False
+            return self.run(['git', 'diff', '--quiet', base.stdout.decode().strip(), 'origin/main', '--', *CI_RULES],
+                            check=False).returncode == 1
+
+    def shows_head(self, number, head):
+        """True once GitHub names `head`; it can name the old one for a moment after a push."""
+        for wait in (*FIX_HEAD_WAITS, None):
+            if self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid').get('headRefOid') == head:
+                return True
+            if wait is not None:
+                time.sleep(wait)
+        return False
+
+    def merge_main_after_fix(self, pr):
+        """The head to go on with after a small fix: main merged into it when CI would otherwise use older rules.
+
+        Done at once, so the run of the fix alone is superseded instead of waited for. Any failure leaves the fix as
+        it is, and `host1` still merges main if that run fails.
+        """
+        number, head = pr['number'], pr['headRefOid']
+        try:
+            if not self.shows_head(number, head):
+                raise Stop('GitHub does not show the fix as the head yet')
+            if not self.rules_moved(number, head):
+                return head
+            sha = self.merge_main_into_branch(pr, push_error=True)
+        except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
+            print(f'{stamp()} pr {number}: main was not merged after the fix ({type(exc).__name__}: {exc})',
+                  file=sys.stderr, flush=True)
+            return head
+        if not sha:
+            return head
+        State(self.work / 'state', number, sha).set('old_base_merges', [time.time()])
+        print(f'{stamp()} main merged into the branch ({sha[:12]}): its CI rules were older', flush=True)
+        try:
+            self.shows_head(number, sha)  # `process` stops when GitHub still names the fix
+        except (Stop, subprocess.SubprocessError, OSError, ValueError):
+            pass  # the merge is pushed either way
+        return sha
 
     def merge_newer_main(self, pr, state):
         """Merge main into a branch whose CI run compiled an older one, then stop: the new head starts from the top.
@@ -7134,6 +7194,10 @@ class Bot:
                 record['waiting'] = isinstance(exc, Waiting)
                 start = now if now is not None else began  # the time spent waiting inside this run counts too
                 record['since'] = previous.get('since', start) if (previous or {}).get('waiting') else start
+                # A review that timed out would cost another whole call, so it keeps the growing delay.
+                if (record['waiting'] and not isinstance(exc, ReviewTimeout)
+                        and at - record['since'] < AT_ONCE_WAIT):
+                    record['next'] = at + min(WAIT_RETRY * 2 ** min(record['count'] - 1, 10), FAILURE_BACKOFF_FIRST)
                 if isinstance(exc, ReviewerPaused):
                     # The doubling delay would sleep past the reviewer's return; before it, a try only repeats the
                     # steps ahead of the review. The hold is saved, so the usual cap keeps a restart under another
@@ -7420,6 +7484,11 @@ class Bot:
         behind = old_base_only(refused)
         # Before the review: the new head is compared and reviewed as a whole.
         author_must_merge = bool(behind) and self.merge_newer_main(pr, state) is None
+        # A session fixes what the precheck refused before the review, so one review covers those functions too.
+        # Not when approvals of an earlier head carry over: that review comes first, or the fix would drop them.
+        if not state.get('review_text' + sfx) and not state.get('carried_review'):
+            self.offer_small_fix(pr, state, {}, check_units,
+                                 {r: '; '.join(lines) for r, lines in refused.items() if r not in behind}, [])
         reused = sorted(r for r in passed if r in unchanged)
         passed = [r for r in passed if r not in unchanged]
         leak, verdict, notes, evidence_kinds, grounds, places = 'no', {}, {}, [], {}, []
@@ -10208,9 +10277,13 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
 
 
 POOL_SIZE = 3
-
-# How long a PR that waits for an outside job keeps the next one from starting (`in_hand`).
+# How many PRs may wait for an outside job (CI, a review) besides those being worked on, before no new one starts.
+# The bot holds a claim on each, so this also bounds its claims.
+WAITING_PRS = 2
+# How long such a wait counts towards that number (`in_hand`).
 AT_ONCE_WAIT = 3600
+# Seconds until a waiting PR is looked at again; doubles up to FAILURE_BACKOFF_FIRST, so a finished job is soon seen.
+WAIT_RETRY = 60
 # After a failed try to file the issue of `announce_fault`, the next one waits this long.
 FAULT_ISSUE_RETRY = 3600
 FAULT_ISSUE = """The PR bot run by {login} is stuck on PR #{number}, so it starts no other PR.
@@ -10458,8 +10531,8 @@ def on_fault(state):
 
 
 def in_hand(state, now):
-    """True while a begun head waits for an outside job (the hash run, the reviewer). After AT_ONCE_WAIT the next PR
-    may start, so one CI run that never comes cannot stop the whole intake."""
+    """True while a begun head waits for an outside job (the hash run, the reviewer). After AT_ONCE_WAIT it no
+    longer counts towards WAITING_PRS. The bot's claim on it still counts towards SR_PR_CLAIM_LIMIT."""
     ledger = state.get('failure') or {}
     return (state.get('blocked') != 'bot-error' and bool(ledger.get('waiting'))
             and now - ledger.get('since', now) < AT_ONCE_WAIT)
@@ -10492,9 +10565,9 @@ def announce_fault(bot, pr, state, fault, held):
 
 
 def prs_at_once(env):
-    """How many PRs the poll takes at once: `SR_PRS_AT_ONCE`, default 1, at most POOL_SIZE."""
+    """How many PRs the poll takes at once: `SR_PRS_AT_ONCE`, default and at most POOL_SIZE."""
     value = str(env.get('SR_PRS_AT_ONCE') or '').strip()
-    return min(max(int(value), 1), POOL_SIZE) if value.isdecimal() else 1
+    return min(max(int(value), 1), POOL_SIZE) if value.isdecimal() else POOL_SIZE
 
 
 def open_work(bot, candidates, directory, inflight, leak_policy, now, last_heads=None):
@@ -10806,8 +10879,9 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     `board` (see bot_status.Board) posts this bot's state to the status issue and takes `/update` from it, beside the
     loop. Without a `drain_timeout`, or after an `/update`, a drain lasts at most bot_status.HURRIED_DRAIN but is not
     cut during a landing; `drain_cap` is then the limit for a stuck landing.
-    `at_once` bounds the PRs begun and not finished, on every lane but the read-only self-review recheck, and while
-    one of them has failed on a fault of the bot only that one runs (`open_work`). None sets no such bound.
+    `at_once` bounds the PRs worked on, on every lane but the read-only self-review recheck and the merge lane.
+    WAITING_PRS more may wait for an outside job meanwhile. While one of them has failed on a fault of the bot only
+    that one runs (`open_work`). None sets no such bound.
     """
     with open(bot.work / 'poll.lock', 'a+') as lock:
         try:
@@ -11134,18 +11208,23 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             rechecks += 1
                         continue
                     if at_once is not None:
-                        running = {n for n in inflight if fast_lanes.get(n) is not recheck_pool}
-                        if (faults and number not in faults or len(running) >= at_once
-                                or number not in waiting_prs | set(faults)
-                                and len(running | waiting_prs) >= at_once):
-                            if faults and number not in faults:
-                                held_up.append(number)
+                        if faults and number not in faults:
+                            held_up.append(number)
+                            continue
+                        running = {n for n in inflight if fast_lanes.get(n) not in (recheck_pool, merge_pool)}
+                        if (number not in waiting_prs | set(faults)
+                                and len(running | waiting_prs) >= at_once + WAITING_PRS
+                                and not merge_ready(state, pr, bot.maintainers)):
                             continue
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
                         continue
                     # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
                     if not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
+                        continue
+                    if (at_once is not None and len(running) >= at_once
+                            and not merge_ready(state, pr, bot.maintainers)):
+                        bot.demand[0] += 1  # a PR that only waits for CI gives its place to this one
                         continue
                     if pr.get('mergeable') == 'CONFLICTING':
                         executor, lane = conflict_pool, conflict_slots
@@ -11535,7 +11614,7 @@ def main(argv=None):
     p.add_argument('--seed-state', type=Path, help='--dry-run: copy this state directory in first')
     p.add_argument('--sample-limit', type=int, help='--dry-run: replay this many recent PRs plus saved bot-error heads')
     p.add_argument('--fix', action='store_true', help='session: push the small fix made in the offered folder, then go on')
-    p.add_argument('--land', action='store_true', help='session: leave the rejected functions out and merge the rest')
+    p.add_argument('--land', action='store_true', help='session: leave out what was offered for a fix and go on')
     p.add_argument('--head')
     p.add_argument('--base')
     p.add_argument('--root', type=Path, default=ROOT, help='checkout holding .local and origin')
@@ -11646,9 +11725,10 @@ def main(argv=None):
                 bot.session_fault_first(a.number)
             with bot.claim_pr(pr), bot.noting_session_fault(pr) if session and not a.dry_run else contextlib.nullcontext():
                 if a.land:
-                    State(bot.work / 'state', a.number, pr['headRefOid']).set('fix_declined', True)
+                    bot.decline_small_fix(a.number, pr['headRefOid'])
                 if a.fix:
                     pr['headRefOid'] = bot.push_small_fix(pr)  # in place: a fault is noted for the new head
+                    pr['headRefOid'] = bot.merge_main_after_fix(pr)
                 print(json.dumps(bot.process(pr, base=a.base), indent=1))
         except pr_claims.ClaimError as exc:
             print(f'pr-bot: {exc}', file=sys.stderr)
