@@ -1,6 +1,8 @@
-// Source exposure: mixed (the listing and the run-time type information of the pinned image; what is labelled there in the included reconstruction/unmapped/support/EventHandlerEnabler_15d3ed0.h, reconstruction/bscore/BSTArray_3aa130.h and reconstruction/bscore/BSTScatterTableHeapAllocator_14c9830.h; of which no text stands in this file).
+// Source exposure: mixed (the listing and the run-time type information of the pinned image; what is labelled there in the included reconstruction/unmapped/support/EventHandlerEnabler_15d3ed0.h, reconstruction/bscore/BSTArray_3aa130.h and reconstruction/bscore/BSTScatterTableHeapAllocator_14c9830.h; of which no text stands in this file; Fallout 4 sibling, only the locations that the origin check reports).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_7_o2.cpp:139 resembles DestroyRange (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d30000_a_f5.cpp:275 resembles ClearArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x15d13f0 MarketplaceShop_15d13f0::Fill
 // MarketplaceCategory, name, items, unk38, type, unk58, unk60, unk64, MarketplaceItem, AddCategory, a_name, a_type, a_unk64, a_translate, MarketplaceShop_15d13f0, MarketplaceShop_15d13f0::Fill, enablers, categories, DestroyItem, a_item, DestroyRange, a_first, a_count, index, ClearArray, a_array, T: GUESS(low)
 // kText_1b5892c, kText_1b58938, kText_1b58948, kText_1b58960, kText_1b58540, kText_1b58530, kText_1b58978, kText_1b58980, kText_1b58990, kText_1b589a0, kText_1b589b8: GUESS(low)

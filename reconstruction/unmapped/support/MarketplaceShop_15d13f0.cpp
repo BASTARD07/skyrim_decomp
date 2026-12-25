@@ -1,4 +1,4 @@
-// Source exposure: mixed (the listing and the run-time type information of the pinned image; what is labelled there in the included reconstruction/unmapped/support/EventHandlerEnabler_15d3ed0.h, reconstruction/bscore/BSTArray_3aa130.h and reconstruction/bscore/BSTScatterTableHeapAllocator_14c9830.h; of which no text stands in this file).
+// Source exposure: mixed (the listing and the run-time type information of the pinned image; what is labelled there in the included reconstruction/unmapped/support/EventHandlerEnabler_15d3ed0.h, reconstruction/bscore/BSTArray_3aa130.h and reconstruction/bscore/BSTScatterTableHeapAllocator_14c9830.h; of which no text stands in this file; Fallout 4 sibling, only the locations that the origin check reports).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
