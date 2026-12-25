@@ -166,6 +166,8 @@ public:
     {
         // Starts at an entry, with a place to stop at.
         ConstIterator(const EntryType* apCurr, const EntryType* apEnd) : pCurr(apCurr), pEnd(apEnd) {}
+        // Holds nothing that has to be released.
+        ~ConstIterator() {}
 
         bool operator!=(const ConstIterator& arRhs) const { return pCurr != arRhs.pCurr; }
 

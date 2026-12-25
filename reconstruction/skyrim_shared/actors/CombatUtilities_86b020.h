@@ -8,6 +8,7 @@
 // TESShout, TESShout::Variation, TESShout::variations, Variation::word, Variation::spell, Variation::recoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Enchantment, Spell, Scroll, Weapon, Ammo, Shout: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESShout::Function387e20: GUESS(low); named as in the merged unit skyrim_shared/dialogue/TESShout_387e20.h
+// The function at 0x41ec50 is the free function CalculateValue in the merged unit unmapped/support/FreeFunction_41ec50.h, a guess there; that it belongs to CombatUtilities is a guess here
 // CombatUtilities::Function41ec50, apItem, a_owner, a_weapon, a_ammo, unk*, BaseFormComponent::Slot01 to BaseFormComponent::Slot03, TESForm::Slot04 to TESForm::Slot3A, TESBoundObject::Slot3B to TESBoundObject::Slot52, MagicItem::Slot53 to MagicItem::Slot63, TESObjectREFR::Slot3B to TESObjectREFR::Slot9D: GUESS(low); the Slot names are virtual slots that are not used here
 // TESFullName, fullName, BGSMenuDisplayObject, menuDispObject, BGSEquipType, equipSlot, TESDescription, fileOffset, descriptionText, TESModel, model, textures, numTextures, TESModelTextureSwap, alternateTextures, numAlternateTextures, TESTexture, textureName, TESIcon, TESEnchantableForm, castingType, amountofEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38

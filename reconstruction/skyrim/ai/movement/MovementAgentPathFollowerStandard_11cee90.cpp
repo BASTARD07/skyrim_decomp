@@ -13,8 +13,7 @@
 #include <cmath>
 
 // Adds up the way from the current place on the path to its last node and, when the whole path is there, the gap between
-// that node and one place of the request. A height difference below the allowed one does not count. The sibling calls that
-// place StartLocation; its use here fits the goal better, so the member name is doubtful.
+// that node and the goal of the request. A height difference below the allowed one does not count.
 bool MovementAgentPathFollowerStandard::Function11cee90(float& arfRetDistance)
 {
     BSReadLockGuard guard(lock);
@@ -23,7 +22,7 @@ bool MovementAgentPathFollowerStandard::Function11cee90(float& arfRetDistance)
         float distance = spPath->ComputeDistanceBetweenParameters(fLastParameter, static_cast<float>(spPath->GetNumNodes() - 1));
         if (!spPath->bIncompletePath && !spPath->bRequestGoalUnused &&
             spPath->iLastLoadedVirtualNodeIndex == spPath->VirtualPathingNodes.size - 1) {
-            const NiPoint3 delta = spPath->GetLastNode()->Location - spRequest->StartLocation;
+            const NiPoint3 delta = spPath->GetLastNode()->Location - spRequest->GoalLocation;
             if (std::fabs(delta.z) < spRequest->fGoalHalfHeight) {
                 distance += std::sqrt(delta.x * delta.x + delta.y * delta.y);
             } else {

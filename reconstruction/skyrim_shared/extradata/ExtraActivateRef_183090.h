@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_f4_mbsuntypedpointerhandle.cpp:172
 // BSExtraData: from BSExtraData.h; TESForm: from skyrim_shared/forms/TESForm.h; the handle lookup and its smart pointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // ExtraActivateRef, ExtraActivateRef::IsNotEqual, ExtraActivateRef::parents, ExtraActivateRef::activateFlags, a_rhs, REF_ACTIVATE_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The CrashLogger names call this address ExtraActivateRef::IsEqual; the function returns true when the data differ, so the community name is used
 // BSSimpleList, BSSimpleList::Node, BSSimpleList::item, BSSimpleList::next, BSSimpleList::_listHead: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the list
 // TESObjectREFR, TESObjectREFR::GetHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, only the bases and the callee at 0x2f60c0
 // ExtraActivateRef::GetData, apRef, REF_ACTIVATE_DATA::hActivateRef, REF_ACTIVATE_DATA::fActivateDelay, CountSimpleListItems, arList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

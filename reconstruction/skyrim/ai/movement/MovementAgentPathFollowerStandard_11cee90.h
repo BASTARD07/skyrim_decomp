@@ -12,7 +12,8 @@
 // MovementAgent::movementState, IMovementState: CRASHLOGGER_PDB(59818@2026.10.24); the counted base from there too
 // pRegisterInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the unit MovementAgentPathFollowerStandard_11d0d60 has it
 // BSPathingSolution, BSPathingRequest, BSPathingNode, VirtualPathingNodes, iFirstLoadedVirtualNodeIndex, iLastLoadedVirtualNodeIndex, CurrentPathingNodes, bIncompletePath, bRequestGoalUnused: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views
-// ComputeDistanceBetweenParameters, afStartParameter, afGoalParameter, GetNumNodes, GetLastNode, StartLocation, fGoalHalfHeight, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ComputeDistanceBetweenParameters, afStartParameter, afGoalParameter, GetNumNodes, GetLastNode, fGoalHalfHeight, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GoalLocation: GUESS(low); in the CrashLogger PDB layout this place lies in the goal record of the request, which follows the start record; the sibling calls it StartLocation
 // fLastParameter, eState, spRequest, spPath, IsUsingDetailedPath, arfRetDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, NiPoint3::operator-, x, y, z, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer, BSTSmartPointer::operator->, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
@@ -102,7 +103,7 @@ public:
     virtual ~BSPathingRequest();  // 00
 
     std::uint64_t unk10[9];         // 10
-    NiPoint3      StartLocation;    // 58; the name in the sibling, doubtful: the code measures the gap at the end of the path with it
+    NiPoint3      GoalLocation;     // 58
     std::uint32_t unk64[9];         // 64
     float         fGoalHalfHeight;  // 88
 };
