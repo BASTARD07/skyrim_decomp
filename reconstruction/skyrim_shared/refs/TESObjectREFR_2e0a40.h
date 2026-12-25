@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESObjectREFR::Get3D2, ExtraDataList, NiAVObject, bhkCollisionObject, bhkWorldObject, bhkRigidBody, hkpRigidBody, hkpCollidable, NiRTTI, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function5d54b0, TESBoundObject, OBJ_REFR, cachedReference5d54b0, cachedResult5d54b0, bhkRigidBodyRTTI3337678: GUESS(low)
+// TESObjectREFR::Function5d54b0, TESBoundObject, OBJ_REFR, cachedReference5d54b0, cachedResult5d54b0, bhkRigidBodyRTTI3337678, GetCollidablePtr, GetFilterInfo: GUESS(low)
 // Adapted bodies: none known. The origin check reports IsKindOf as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 (CC0-1.0) and momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_6_o2.cpp:351 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_6_o2.cpp:351 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)

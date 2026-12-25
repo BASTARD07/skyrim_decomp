@@ -24,6 +24,16 @@ namespace
     {
         return IsKindOf(object, &bhkRigidBodyRTTI3337678) ? static_cast<bhkRigidBody*>(object) : nullptr;
     }
+
+    inline const hkpCollidable* GetCollidablePtr(hkpRigidBody* body)
+    {
+        return body ? &body->collidable : nullptr;
+    }
+
+    inline std::uint32_t GetFilterInfo(const hkpRigidBody* body, const hkpCollidable* collidable)
+    {
+        return body && collidable ? collidable->filterInfo : 0;
+    }
 }
 
 bool TESObjectREFR::Function5d54b0(TESObjectREFR* candidate)
@@ -49,9 +59,8 @@ bool TESObjectREFR::Function5d54b0(TESObjectREFR* candidate)
                             hkpRigidBody* hkBody = rigidBody->referencedObject;
                             if (hkBody && static_cast<std::uint8_t>(hkBody->motionKind - 4) > 1)
                             {
-                                hkpRigidBody* hkBodyForCollidable = rigidBody->referencedObject;
-                                const hkpCollidable* collidable = hkBodyForCollidable ? &hkBodyForCollidable->collidable : nullptr;
-                                const std::uint32_t layer = (hkBodyForCollidable && collidable ? collidable->filterInfo : 0) & 0x7F;
+                                const hkpCollidable* collidable = GetCollidablePtr(rigidBody->referencedObject);
+                                const std::uint32_t layer = GetFilterInfo(rigidBody->referencedObject, collidable) & 0x7F;
                                 if (layer - 4 <= 1)
                                 {
                                     result = true;
