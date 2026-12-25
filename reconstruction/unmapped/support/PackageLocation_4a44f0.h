@@ -4,7 +4,7 @@
 // IPackageData, IPackageDataAIWorldLocationHandle, AIWorldLocationContext: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BGSPackageDataList, BGSPackageDataList::GetByUID, IAITarget, IAITarget::GetTargetRef, AITargetContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // user, packageData, quest, a_user, a_quest, a_uid, a_context: GUESS(low); after the members and arguments of the sibling
-// Function449940, a_location, a_ref, a_radius: GUESS(low)
+// Function449940, kRefCheckMemoryContext, a_location, a_ref, a_radius: GUESS(low)
 // PackageLocation::IsRefAtLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in PackageLocation_4a4c30.h
 // actor, aliasLocation, atLocation, cell, form, handle, marker, packageTarget, position, target, world: GUESS(low) STANDIN; placeholder names
 // a_out, a_position, a_cell, a_world: GUESS(low)
@@ -19,6 +19,9 @@
 #include "PackageLocation_4a4c30.h"
 #include "PackageLocation_4a4fc0.h"
 #include "bscore/AutoMemContext.h"
+
+// The number of the allocation context that the reference check runs under; what the engine calls it is not known.
+constexpr std::uint32_t kRefCheckMemoryContext = 0x73;
 
 // One value of a package's settings.
 class IPackageData

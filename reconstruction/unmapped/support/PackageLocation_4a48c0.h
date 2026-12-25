@@ -35,7 +35,6 @@ public:
     {
         if (_data) {
             MemoryManager::Instance().Deallocate(_data, false);
-            _data = nullptr;
         }
     }
 
@@ -53,29 +52,22 @@ public:
                 needed = _capacity;
             }
         }
+        // NOTE: original also returns true when no block could be taken: needed is then 0 and length wraps around.
         if (needed <= length) {
             length = needed - 1;
         }
         if (_data) {
             if (a_str) {
-                if (_capacity >= 1) {
-                    if (_data > a_str && _data <= a_str + length) {
-                        memmove_s(_data, _capacity, a_str, length);
-                    } else if (_data != a_str) {
-                        memcpy_s(_data, _capacity, a_str, length);
-                    }
-                    _data[length] = 0;
-                    _size = static_cast<std::uint16_t>(length <= 0xFFFF ? length : 0xFFFF);
-                } else {
-                    _size = 0;
+                if (_data > a_str && _data <= a_str + length) {
+                    memmove_s(_data, _capacity, a_str, length);
+                } else if (_data != a_str) {
+                    memcpy_s(_data, _capacity, a_str, length);
                 }
-            } else if (needed) {
+                _data[length] = 0;
+                _size = static_cast<std::uint16_t>(length <= 0xFFFF ? length : 0xFFFF);
+            } else {
                 _data[0] = 0;
                 _size = 0;
-            } else {
-                _data = nullptr;
-                _size = 0;
-                _capacity = 0;
             }
             if (oldData != _data && oldData) {
                 MemoryManager::Instance().Deallocate(oldData, false);

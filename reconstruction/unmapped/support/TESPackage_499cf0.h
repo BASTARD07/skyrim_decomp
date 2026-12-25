@@ -158,5 +158,5 @@ public:
 };
 static_assert(offsetof(DialoguePackage, unkE4) == 0xE4, "DialoguePackage::unkE4 offset");
 
-// The player's own reference.
+// An actor that the game keeps in a global; taken to be the player, after the name in the merged unit.
 extern Actor* g_player3230778;

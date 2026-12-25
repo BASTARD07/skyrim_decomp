@@ -18,7 +18,7 @@ inline void PackageLocation::FindQuestReference(TESQuest* a_quest, NiPointer<TES
             ObjectRefHandle marker = aliasLocation->worldLocMarker;
             BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(marker, a_out);
         }
-    // NOTE: original asks for the kind a third time for the reference alias.
+    // NOTE: original asks for the kind a fourth time on the way to a reference alias.
     } else if (Function4a3480() == kAlias_Reference) {
         BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(a_quest->CreateRefHandleByAliasID(aliasID), a_out);
     }

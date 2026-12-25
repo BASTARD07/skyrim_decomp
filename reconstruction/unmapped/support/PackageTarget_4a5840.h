@@ -92,6 +92,7 @@ public:
     // Changes the kind; for a new kind other than the linked reference it also clears the target.
     void SetTargType(PACK_TARG_TYPE a_type)
     {
+        // NOTE: original compares the old kind first, also when a constructor calls this before any kind has been set.
         if (targType == a_type) {
             return;
         }

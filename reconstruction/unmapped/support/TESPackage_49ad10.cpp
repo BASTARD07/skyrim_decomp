@@ -27,6 +27,7 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* a_actor)
                 if (first) {
                     result = first->data.location;
                 } else if (!cell->IsInteriorCell()) {
+                    // NOTE: original looks the cell up a second time.
                     static_cast<TESObjectCELL*>(location->Function4a35f0())->GetWorldCoordinates(result.x, result.y);
                     result.z = 0.0f;
                 }

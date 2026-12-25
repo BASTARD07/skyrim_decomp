@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; PackageTarget_4a5840.h, PackageLocation_4a4c30.h and the merged units skyrim/magic/CommandEffect_5c4b10.h and bsscript/GameFunctions_35cfa0.h; the pinned image listing).
+// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; PackageTarget_4a5840.h, PackageLocation_4a4c30.h and the merged units skyrim/magic/CommandEffect_5c4b10.h and bsscript/GameFunctions_35cfa0.h; declarations of skyrim_shared/refs/BSPointerHandleLookup.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: declarations as labelled below.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:814 resembles GetRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -9,20 +9,22 @@
 // PackageTarget::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in PackageTarget_4a5840.h
 // a_buffer, formID, handle: GUESS(low) STANDIN; placeholder names
 // aliasID, object: from unmapped/support/PackageTarget_4a5840.h, labelled there
+// BSHandleRefObject, refCount, kRefCountMask: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
 #include <cstdint>
 
 #include "PackageTarget_4a5840.h"
+#include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 // Makes a handle that names a reference.
 void CreateRefHandle17e640(ObjectRefHandle& a_out, TESObjectREFR* a_ref);
 
-// Gives back a handle of a reference, or the empty handle for a reference that nothing holds.
+// Gives back a handle of a reference, or the empty handle for a reference whose reference count is zero.
 inline ObjectRefHandle GetRefHandle(TESObjectREFR* a_ref)
 {
     ObjectRefHandle handle;
-    if (a_ref && (a_ref->refCount & 0x3FF) == 0) {
+    if (a_ref && (a_ref->refCount & BSHandleRefObject::kRefCountMask) == 0) {
         handle = kNullHandle;
     } else {
         CreateRefHandle17e640(handle, a_ref);

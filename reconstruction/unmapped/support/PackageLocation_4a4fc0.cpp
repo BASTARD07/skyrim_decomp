@@ -29,6 +29,7 @@ bool PackageLocation::IsAtLocation(Actor* a_actor, std::uint32_t a_radius)
     case kNearPackageStartLocation: {
         TESObjectCELL* cell = a_actor->Function303b30();
         TESWorldSpace* world = a_actor->Function303b00();
+        // NOTE: original clears the worldspace also without a start cell, so nothing is left to compare and the location cannot match then.
         if (!cell || (actorCell && actorCell->IsInteriorCell())) {
             world = nullptr;
         } else {

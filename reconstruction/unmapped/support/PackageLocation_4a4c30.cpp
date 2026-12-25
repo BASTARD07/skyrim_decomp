@@ -19,6 +19,7 @@ TESObjectREFR* PackageLocation::Function4a4c30(Actor* a_actor)
             ref = target.get();
         } break;
         case kNearLinkedReference:
+            // NOTE: original passes no keyword here, although this kind of location holds one.
             if (a_actor && a_actor->GetLinkedRef(nullptr)) {
                 // NOTE: original looks the linked reference up a second time.
                 ref = a_actor->GetLinkedRef(nullptr);

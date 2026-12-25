@@ -84,7 +84,7 @@ inline void PackageLocation::FindAnchorPoint(AIWorldLocationContext* a_context, 
 // Tells whether a reference is at this location, seen from the actor and quest of the context.
 bool PackageLocation::IsRefAtLocation(AIWorldLocationContext* a_context, TESObjectREFR* a_ref)
 {
-    AutoMemContext memoryContext(0x73);
+    AutoMemContext memoryContext(kRefCheckMemoryContext);
     bool           atLocation = false;
     if (a_ref) {
         switch (locType) {

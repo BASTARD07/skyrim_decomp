@@ -25,6 +25,7 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* a_actor)
         switch (location->Function4a3480()) {
         case PackageLocation::kInCell:
             if (location->Function4a35f0()) {
+                // NOTE: original looks the cell up a second time.
                 world = static_cast<TESObjectCELL*>(location->Function4a35f0())->GetWorldSpace();
             }
             break;
