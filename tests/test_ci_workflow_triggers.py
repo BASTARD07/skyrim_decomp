@@ -68,5 +68,30 @@ class CheckWorkflowCacheCleanup(unittest.TestCase):
         self.assertIn('cache/save@', steps[1])
 
 
+class PublishWorkflow(unittest.TestCase):
+    text = (WORKFLOWS / 'pages.yml').read_text()
+    check = (WORKFLOWS / 'check.yml').read_text()
+
+    def test_the_site_is_published_from_the_check_and_never_built_twice(self):
+        self.assertIn('workflow_run:\n    workflows: [Infrastructure checks]', self.text)
+        self.assertIn('name: Infrastructure checks\n', self.check)
+        self.assertNotIn('actions/checkout', self.text)
+        self.assertNotIn('ci_check.py', self.text)
+
+    def test_only_a_site_whose_check_passed_on_a_main_push_is_published(self):
+        self.assertIn("github.event.workflow_run.event == 'push'", self.text)
+        self.assertIn('check.yml/runs?branch=main&event=push', self.text)
+        # The upload follows the check in the same job, without `always()`, so a failed check leaves no site.
+        job = self.check.split('\n  check:\n', 1)[1].split('\n  # Every main push saves', 1)[0]
+        steps = job.split('\n      - ')
+        ran = next(i for i, s in enumerate(steps) if 'tools/ci_check.py' in s)
+        site = next(i for i, s in enumerate(steps) if 'name: checked-site' in s)
+        self.assertLess(ran, site)
+        self.assertIn("if: github.event_name == 'push'", steps[site])
+        self.assertNotIn('always()', steps[site])
+        self.assertNotIn('continue-on-error', job)
+        self.assertIn('--name checked-site', self.text)
+
+
 if __name__ == '__main__':
     unittest.main()
