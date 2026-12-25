@@ -4,6 +4,7 @@
 // Text1339ab0, Text1339ab0::string, Handler1339ab0, Handler1339ab0::owner, Handler1339ab0::name, Item1339ab0, MakeItem_1332ca0, a_handler, a_buffer, a_size: GUESS(low) STANDIN
 // Callable1339ab0, Callable1339ab0::unk00, Callable1339ab0::functor, CopyTo: GUESS(low) STANDIN
 // Base130ef10, Holder130ef10: from unmapped/support/Obj130ef10.h; BSStringT, DynamicMemoryManagementPol: from bscore/BSStringT_10d660.h, labelled there
+// Adapted bodies: adapted from this project's reconstruction of 0x130e150 (unmapped/support/Callable130e150).
 #pragma once
 
 #include "Obj130ef10.h"

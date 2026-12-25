@@ -21,7 +21,8 @@ public:
     // Returns the process-wide table of names, built on first use.
     static Owner1544f0* Function1544f0();
 
-    // The names of animation variables. They fill the object from its first byte, so it has no virtual functions.
+    // The names of animation variables. Guess from the places its readers use: names from the first byte to the last,
+    // which leaves no room for virtual functions.
     const BSFixedStringCI& QWeaponSpeedMult() const { return weaponSpeedMult; }
     const BSFixedStringCI& QLeftWeaponSpeedMult() const { return leftWeaponSpeedMult; }
     const BSFixedStringCI& QSpeed() const { return speed; }

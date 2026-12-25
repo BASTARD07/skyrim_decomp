@@ -7,7 +7,7 @@
 // 0x6b8fa0 ActorMovementMessageHandlers::ActorMovementMessageHandlers
 // ActorMovementMessageMap, RawMessageHandlerWrapperType, IMessageHandlerWrapper, MessageHandlerWrapper, BSTFreeList, BSTStaticFreeList, MovementMessageWarpToLocation, MovementMessageActivateDoor, MovementMessageBlocked, MovementMessagePlayIdle, MovementMessageActorCollision, MovementMessageNewPath, MovementMessagePathComplete, MovementMessagePathFailed, MovementMessageFreezeDirection, MovementMessageSetStaticPath, MovementMessageMovementTypeChange, MovementMessageJump, MovementMessageApproachingDoor, MovementMessageWarpToMultiple: EXE_RTTI
 // ActorMovementMessageHandlers, BSTSingletonExplicit, s_singleton, BSTFreeListElem, Value, word, Register, HashTextce2240: GUESS(low)
-// Lock, Unlock, Allocate, Free, freeList, handlers, handler, lock, free, next, item, items, unk00, a_item, a_found, a_handler, classTable, function, adjustment: GUESS(low)
+// Lock, Unlock, Allocate, Free, freeList, handlers, handler, lock, free, next, item, items, a_item, a_found, a_handler, classTable, function, adjustment: GUESS(low)
 // kText_191c128, kText_191c140, kText_191c160, s_typeID_3242fc4, s_typeID_3242fc8, s_typeID_3242fcc: GUESS(low)
 // MessageType, MessageHandler, Id, Pointer, M: GUESS(low)
 // a_actor, a_hash, a_message, a_seed, a_text, elem, found, i, old, raw, replaced, result, wrapper, Elem, Handle, Item, T: GUESS(low)
@@ -270,7 +270,7 @@ public:
     template <class M>
     struct MessageHandlerWrapper : public IMessageHandlerWrapper
     {
-        MovementMessageResult Handle(Actor* a_actor, const void* a_message) override;
+        MovementMessageResult Handle(Actor* a_actor, const void* a_message) override;  // declared only
 
         typename MessageHandler<M>::Pointer handler;  // 08
     };
@@ -317,4 +317,4 @@ class ActorMovementMessageHandlers : public ActorMovementMessageMap<16>, public 
 public:
     ActorMovementMessageHandlers();  // compared: 0x6b8fa0
 };
-static_assert(sizeof(ActorMovementMessageMap<16>) == 0x3C0, "the offset of the singleton base");
+static_assert(sizeof(ActorMovementMessageMap<16>) == 0x3C0, "the size of the map, which the singleton base follows");

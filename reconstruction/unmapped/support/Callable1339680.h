@@ -4,6 +4,7 @@
 // Handler1339680, Handler1339680::owner, Handler1339680::name, Item1339680, MakeItem_1332570, a_handler, a_buffer, a_size: GUESS(low) STANDIN
 // Callable1339680, Callable1339680::unk00, Callable1339680::functor, CopyTo: GUESS(low) STANDIN
 // Base130ef10, Holder130ef10: from unmapped/support/Obj130ef10.h; BSFixedString: from bscore/BSFixedString.h, labelled there
+// Adapted bodies: adapted from this project's reconstruction of 0x130e150 (unmapped/support/Callable130e150).
 #pragma once
 
 #include "Obj130ef10.h"

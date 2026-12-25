@@ -9,8 +9,8 @@
 
 namespace BSGraphics
 {
-    // Clears the members a new renderer reads before the device exists, makes the lock,
-    // then clears the tables of render targets and the clear colour.
+    // Clears the members a new renderer reads before the device exists, then the tables of render targets and the clear
+    // colour. The lock is a member and sets itself up.
     RendererData::RendererData()
         : adapter(0)
         , scaleMode(0)
