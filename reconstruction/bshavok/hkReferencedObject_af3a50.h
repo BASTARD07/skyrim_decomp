@@ -1,13 +1,15 @@
-// Source exposure: mixed (pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names, also through the included headers; a function name from the 2013 symbol map; locations in the FNV, FO3 and FO4 siblings, reported by the origin check and not opened).
+// Source exposure: mixed (pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names, also through the included headers; names from the 2013 symbol map; locations in the FNV, FO3 and FO4 siblings, reported by the origin check and not opened).
 // Code origin: original reconstruction written from the pinned image listing; declarations from CommonLibSSE-NG; the bodies named under "Adapted bodies" are adapted from it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkBaseObject, hkReferencedObject, hkStringPtr, hkRefPtr, hkArray, hkVector4, hkbBindable, hkbNode, memSizeAndFlags, referenceCount, _data, _ptr, _size, _capacityAndFlags, quad, a_rhs, a_ptr, kCapacityMask, a_x, a_y, a_z, a_w, finishing, reserve, hkHalf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what the constructors and destructors of Havok objects touch
+// hkBaseObject, hkReferencedObject, hkStringPtr, hkRefPtr, hkArray, hkVector4, hkbBindable, hkbNode, memSizeAndFlags, referenceCount, _data, _ptr, _size, _capacityAndFlags, quad, a_rhs, a_ptr, kCapacityMask, a_x, a_y, a_z, a_w, finishing, hkFinishLoadedObjectFlag, reserve, hkHalf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what the constructors and destructors of Havok objects touch
 // variableBindingSet, cachedBindables, areBindablesCached, userData, name, id, cloneState, hkbEventProperty, payload: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkQsTransform, translation, rotation, scale, hkAabb, min, max: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // hkbModifier, hkbGenerator, hkpWorldPostSimulationListener: EXE_RTTI
-// _reserve: SYMBOLS(tesv-2013-map)
-// g_vector19ba510, g_vector19ba670, g_vector19ba810, setZero, setAll, hkEnum8, hkEnum32, _storage, a_value, addReference, removeReference, setPayload, AllocateBlock, FreeBlock, TlsGetValue, hkMemoryRouter, g_hkMemoryRouterTlsSlot, allocator58, CachedBindable, unk00, unk08, enable, adopt, a_index, a_other, a_payload, a_size: GUESS(low)
-// hkFinishLoadedObjectFlag, removeReferenceUnlocked, getBlockAllocator, hkArrayUtil, _reserveMore, clear, reserveExactly, setSize, pushBack, pushBackCopy, copyConstruct, assign, hkPointerMap, clearAndDeallocate, destroy, unk0C, _bits, hkString, memCpy, IdentityInitializer, kIdentity, getIdentity, g_identity: GUESS(low)
+// hkArrayUtil, _reserve, _reserveMore, addReference, removeReference: SYMBOLS(tesv-2013-map)
+// hkMemoryRouter, hkString: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
+// TlsGetValue: OBSERVED; imported by name
+// g_vector19ba510, g_vector19ba670, g_vector19ba810, setZero, setAll, hkEnum8, hkEnum32, _storage, a_value, setPayload, AllocateBlock, FreeBlock, g_hkMemoryRouterTlsSlot, allocator58, CachedBindable, unk00, unk08, enable, adopt, a_index, a_other, a_payload, a_size: GUESS(low)
+// removeReferenceUnlocked, getBlockAllocator, clear, reserveExactly, setSize, pushBack, pushBackCopy, copyConstruct, assign, hkPointerMap, clearAndDeallocate, destroy, unk0C, _bits, memCpy, IdentityInitializer, kIdentity, getIdentity, g_identity: GUESS(low)
 // a_flag, a_place, a_string, a_allocator, a_array, a_numElements, a_elementSize, a_element, a_fill, a_data, a_source, a_dst, a_src, a_numBytes: GUESS(low)
 // Adapted bodies: the hkRefPtr constructors, assignment and destructor are similar to CommonLibSSE-NG@b93280e include/RE/H/hkRefPtr.h:12-91, the constructors and the assignment (hkVector4::operator=) of hkVector4 to src/RE/H/hkVector4.cpp (MIT).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp:750 resembles hkReferencedObject::operator new (operatornew in the origin check) (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -213,11 +215,12 @@ namespace hkString
     void memCpy(void* a_dst, const void* a_src, int a_numBytes);  // callee at 0xaa5f70
 }
 
-namespace hkArrayUtil
+class hkArrayUtil
 {
-    void _reserve(hkMemoryAllocator& a_allocator, void* a_array, int a_numElements, int a_elementSize);  // callee at 0xaa36f0
-    void _reserveMore(hkMemoryAllocator& a_allocator, void* a_array, int a_elementSize);                 // callee at 0xaa3780
-}
+public:
+    static void _reserve(hkMemoryAllocator& a_allocator, void* a_array, int a_numElements, int a_elementSize);  // callee at 0xaa36f0
+    static void _reserveMore(hkMemoryAllocator& a_allocator, void* a_array, int a_elementSize);                 // callee at 0xaa3780
+};
 
 // A growing array; the top bit of the capacity says that the array does not own its data.
 template <class T>

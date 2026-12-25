@@ -4,8 +4,9 @@
 // hkpTriggerVolume: EXE_RTTI
 // hkpContactListener, hkpEntityListener: EXE_RTTI
 // hkpEntity, hkpWorld, world, hkpPropertyValue, data, unk08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// addContactListener, setProperty: CRASHLOGGER_PDB(59818@2026.10.24)
-// addEntityListener, removeEntityListener, removeContactListener, removeProperty, removeReferences, PropertyKey, kTriggerVolumeOrder, kTriggerVolume, Event, g_int32664f4: GUESS(low)
+// addContactListener, removeContactListener, setProperty: CRASHLOGGER_PDB(59818@2026.10.24)
+// removeReferences: SYMBOLS(tesv-2013-map)
+// addEntityListener, removeEntityListener, removeProperty, PropertyKey, kTriggerVolumeOrder, kTriggerVolume, Event, g_int32664f4: GUESS(low)
 // contactPointCallback, collisionAddedCallback, collisionRemovedCallback, contactPointAddedCallback, contactPointRemovedCallback, contactProcessCallback, hkpContactPointEvent, hkpCollisionEvent, hkpContactPointAddedEvent, hkpContactPointRemovedEvent, hkpContactProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the functions start with a capital letter there
 // addTriggerVolume, unk00, unk10, unk28, unk38, unk48, unk50, a_body, a_event, a_key, a_listener, a_numObjects, a_objects, a_stride, a_value, a_world: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once

@@ -1,9 +1,8 @@
 // Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkbStateMachine::StateInfo: EXE_RTTI
+// hkbStateMachine, hkbStateMachine::StateInfo: EXE_RTTI
 // listeners, enterNotifyEvents, exitNotifyEvents, transitions, generator, name, stateId, probability, enable: OBSERVED; names, offsets and kinds as in the class descriptions in the image
-// hkbStateMachine: GUESS(low)
 #pragma once
 
 #include <cstddef>

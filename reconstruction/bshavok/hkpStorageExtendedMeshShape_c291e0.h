@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpStorageExtendedMeshShape: EXE_RTTI
 // vertices, indices8, indices16, indices32, materialIndices, materials, namedMaterials, materialIndices16, meshstorage, shapestorage: OBSERVED; names, offsets and kinds as in the class descriptions in the image
-// MeshSubpartStorage, ShapeSubpartStorage, a_other, storage, part, addTrianglesSubpart, addShapesSubpart, g_class3271810, a_flag, a_part: GUESS(low)
+// Material, unk00, unk08, MeshSubpartStorage, ShapeSubpartStorage, a_other, storage, part, addTrianglesSubpart, addShapesSubpart, g_class3271810, a_flag, a_part: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,6 +17,13 @@ extern const hkClass g_class3271810;  // rva: 0x3271810
 class hkpStorageExtendedMeshShape : public hkpExtendedMeshShape
 {
 public:
+    // One surface material; the loader steps over both kinds of them in 16 bytes.
+    struct Material
+    {
+        std::uint64_t unk00;  // 00
+        std::uint64_t unk08;  // 08
+    };
+
     // The data of one triangle subpart.
     struct MeshSubpartStorage : public hkReferencedObject
     {
@@ -27,8 +34,8 @@ public:
         hkArray<std::uint16_t> indices16;          // 30
         hkArray<std::uint32_t> indices32;          // 40
         hkArray<std::uint8_t>  materialIndices;    // 50
-        hkArray<std::uint32_t> materials;          // 60
-        hkArray<std::uint64_t> namedMaterials;     // 70
+        hkArray<Material>      materials;          // 60
+        hkArray<Material>      namedMaterials;     // 70
         hkArray<std::uint16_t> materialIndices16;  // 80
     };
 
@@ -38,7 +45,7 @@ public:
         ShapeSubpartStorage(hkFinishLoadedObjectFlag a_flag);  // callee at 0xc2a540
 
         hkArray<std::uint8_t>  materialIndices;    // 10
-        hkArray<std::uint32_t> materials;          // 20
+        hkArray<Material>      materials;          // 20
         hkArray<std::uint16_t> materialIndices16;  // 30
     };
 

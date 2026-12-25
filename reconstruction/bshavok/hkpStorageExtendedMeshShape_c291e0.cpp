@@ -52,8 +52,8 @@ hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape(hkFinishLoadedObjectFla
             } else {
                 part.materialIndexBase = storage->materialIndices16._data;
             }
-            void* materials = storage->namedMaterials._size ? static_cast<void*>(storage->namedMaterials._data) : storage->materials._data;
-            part.materialStriding = 16;
+            Material* materials = storage->namedMaterials._size ? storage->namedMaterials._data : storage->materials._data;
+            part.materialStriding = sizeof(Material);
             part.materialBase = materials;
         }
         for (int i = 0; i < shapesSubparts._size; ++i) {
