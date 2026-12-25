@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:903
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142810dd0.cpp:159
 // 0x150ed00 ShadowSceneNode::UpdateQueuedObjectLighting
-// Adapted bodies: ShadowSceneNode::UpdateQueuedObjectLighting (fnv_decomp).
+// Adapted bodies: ShadowSceneNode::UpdateQueuedObjectLighting (fnv_decomp); NiTArray::GetAt in the header, from the merged unit NiNode_ee1330.
 #include "ShadowSceneNode_150ed00.h"
 
 // Refreshes the lights of all geometry below an object; of a switch node only the child that is on. Reports whether
@@ -32,7 +32,7 @@ bool ShadowSceneNode::UpdateQueuedObjectLighting(NiAVObject* a_object, ShadowSce
         }
     } else {
         for (; i < node->children._freeIdx; ++i) {
-            NiAVObject* child = node->children.GetAt(i);
+            NiAVObject* child = node->children.GetAt(i).get();
             if (child) {
                 if (child->AsGeometry()) {
                     result &= BSGeometry::AttachNearbyLights(child, a_sceneNode, a_activeLightsOnly, a_room, a_portal);

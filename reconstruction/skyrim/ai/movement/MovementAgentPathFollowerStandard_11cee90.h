@@ -1,33 +1,37 @@
 // Source exposure: mixed (sibling sources; community declarations and CrashLogger PDB names through merged units; the pinned image listing).
-// Code origin: adapted from the cited sibling bodies, which do the same steps in two other members, and corrected to the pinned image listing; the lock follows a merged unit.
+// Code origin: adapted from the cited sibling bodies, which do the same steps in two other members, and corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: IsUsingDetailedPath from GetDistanceToParameterImpl of the second cited sibling; GetNumNodes and GetLastNode from the first one;
-// BSReadLockGuard from skyrim/ai/movement/MovementAgentPathFollowerStandard_11ceb40.h
+// Adapted bodies: IsUsingDetailedPath from GetDistanceToParameterImpl, f4_decomp src/f4staging/f4blk_142500000_a_o2.cpp:921; GetNumNodes and GetLastNode from f4_decomp src/f4staging/f4blk_142500000_a_f2.cpp:101
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_a_f2.cpp:101
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_a_o2.cpp:921
 // CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 (MIT): NiPoint3::operator- has the same shape
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:434 resembles BSReadLockGuard::BSReadLockGuard, :435 BSReadLockGuard::~BSReadLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// MovementAgentPathFollowerStandard: EXE_RTTI
+// MovementAgentPathFollowerStandard, MovementAgent, IMovementPlannerAgent, IPipelineStageInterface, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementInterface, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent, IMovementControllerRegisterInterface: EXE_RTTI; the bases lie at the offsets of the run-time type information, which also has the compared function in slot 06 of the query interface
+// MovementAgent::refCount, movementState, IMovementState: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged IMovementQueryPathFollowing.h
+// pRegisterInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the unit MovementAgentPathFollowerStandard_11d0d60 has it
 // BSPathingSolution, BSPathingRequest, BSPathingNode, VirtualPathingNodes, iFirstLoadedVirtualNodeIndex, iLastLoadedVirtualNodeIndex, CurrentPathingNodes, bIncompletePath, bRequestGoalUnused: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views
 // ComputeDistanceBetweenParameters, afStartParameter, afGoalParameter, GetNumNodes, GetLastNode, StartLocation, fGoalHalfHeight, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // fLastParameter, eState, spRequest, spPath, IsUsingDetailedPath, arfRetDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiPoint3, NiPoint3::operator-, x, y, z, a_x, a_y, a_z, a_rhs, BSReadWriteLock, LockForRead, UnlockForRead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, NiPoint3::operator-, x, y, z, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer, BSTSmartPointer::operator->, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// BSReadLockGuard, a_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit
-// lock: GUESS(low)
-// PathingNodeArray, PathingNodeArray::GetData, a_index, VirtualPathingNodeArray, data, capacity, size, MovementAgentPathFollowerStandard::Function11cee90, kLastPathState, kPathState13, unk*: GUESS(low)
+// BSReadWriteLock, BSReadLockGuard, BSIntrusiveRefCounted: declared in the included headers
+// PathingNodeArray, PathingNodeArray::GetData, a_index, VirtualPathingNodeArray, data, capacity, size, IMovementQueryPathFollowing::Function11cee90, MovementAgentPathFollowerStandard::Function11cee90, lock, Slot01 to Slot05, kLastPathState, kPathState13, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSIntrusiveRefCounted.h"
+#include "bscore/BSReadWriteLock.h"
+
+class IMovementControllerRegisterInterface;
+class IMovementState;
+
 class NiPoint3
 {
 public:
-    NiPoint3() {}
     NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
 
     // The way from another point to this one.
@@ -36,32 +40,6 @@ public:
     float x;  // 0
     float y;  // 4
     float z;  // 8
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();    // callee at 0xce3250
-    void UnlockForRead();  // callee at 0xce3510
-
-    std::uint32_t unk00;  // 00
-    std::uint32_t unk04;  // 04
-};
-
-// Holds a lock for reading for the length of a scope.
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : lock(&a_lock) { lock->LockForRead(); }
-    ~BSReadLockGuard()
-    {
-        if (lock) {
-            lock->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* lock;
 };
 
 // Partial view: a path runs from the location of one node to that of the next.
@@ -117,10 +95,12 @@ static_assert(offsetof(BSPathingSolution, CurrentPathingNodes) == 0x90, "BSPathi
 static_assert(offsetof(BSPathingSolution, bIncompletePath) == 0xA8, "BSPathingSolution::bIncompletePath offset");
 
 // Partial view of what the path was searched for.
-class BSPathingRequest
+class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
-    std::uint64_t unk00[0xB];       // 00
+    virtual ~BSPathingRequest();  // 00
+
+    std::uint64_t unk10[9];         // 10
     NiPoint3      StartLocation;    // 58
     std::uint32_t unk64[9];         // 64
     float         fGoalHalfHeight;  // 88
@@ -138,15 +118,66 @@ public:
     T* _ptr;  // 00
 };
 
-// This view starts at the query interface inside the agent, 0x28 bytes into it, which is the object the function gets.
-class MovementAgentPathFollowerStandard
+class MovementAgent
+{
+public:
+    virtual ~MovementAgent();  // 00
+
+    std::uint32_t   refCount;       // 08
+    IMovementState* movementState;  // 10
+};
+
+class IPipelineStageInterface
+{
+public:
+    virtual ~IPipelineStageInterface();  // 00
+};
+
+class IMovementInterface
+{
+public:
+    virtual ~IMovementInterface();  // 00
+};
+
+class IMovementPlannerAgent : public IPipelineStageInterface {};
+class IMovementPathManagerAgent : public IPipelineStageInterface {};
+class IMovementSetPathFollowing : public IMovementInterface {};
+class IMovementHandlerAgent : public IPipelineStageInterface {};
+
+// Answers questions about the path being followed. Later slots are not declared.
+class IMovementQueryPathFollowing : public IMovementInterface
+{
+public:
+    virtual void Slot01();                                   // 01
+    virtual void Slot02();                                   // 02
+    virtual void Slot03();                                   // 03
+    virtual void Slot04();                                   // 04
+    virtual void Slot05();                                   // 05
+    virtual bool Function11cee90(float& arfRetDistance) = 0;  // 06
+};
+
+class IMovementPlayIdleResult
+{
+public:
+    virtual ~IMovementPlayIdleResult();  // 00
+};
+
+// Partial view up to the path.
+class MovementAgentPathFollowerStandard :
+    public MovementAgent,                // 000
+    public IMovementPlannerAgent,        // 018
+    public IMovementPathManagerAgent,    // 020
+    public IMovementQueryPathFollowing,  // 028
+    public IMovementSetPathFollowing,    // 030
+    public IMovementPlayIdleResult,      // 038
+    public IMovementHandlerAgent         // 040
 {
 public:
     static constexpr std::uint32_t kLastPathState = 8;
     static constexpr std::uint32_t kPathState13 = 13;
 
     // guess: gives the length of the way that is still left; false without a path.
-    bool Function11cee90(float& arfRetDistance);  // compared: 0x11cee90
+    bool Function11cee90(float& arfRetDistance) override;  // 06 of IMovementQueryPathFollowing, compared: 0x11cee90
 
     // True in the states that follow a path, once it has nodes.
     bool IsUsingDetailedPath() const
@@ -154,14 +185,16 @@ public:
         return ((eState >= 1 && eState <= kLastPathState) || eState == kPathState13) && spPath && spPath->GetNumNodes() != 0;
     }
 
-    std::uint8_t       unk00[0xD8];     // 00
-    float              fLastParameter;  // D8
-    std::uint32_t      unkDC[3];        // DC
-    BSReadWriteLock    lock;            // E8
-    std::uint32_t      eState;          // F0
-    std::uint32_t      unkF4;           // F4
-    BSTSmartPointer<BSPathingRequest>  spRequest;  // F8
-    BSTSmartPointer<BSPathingSolution> spPath;     // 100
+    std::uint64_t                         unk048[0x17];        // 048
+    float                                 fLastParameter;      // 100
+    std::uint32_t                         unk104;              // 104
+    IMovementControllerRegisterInterface* pRegisterInterface;  // 108
+    BSReadWriteLock                       lock;                // 110
+    std::uint32_t                         eState;              // 118
+    std::uint32_t                         unk11C;              // 11C
+    BSTSmartPointer<BSPathingRequest>     spRequest;           // 120
+    BSTSmartPointer<BSPathingSolution>    spPath;              // 128
 };
-static_assert(offsetof(MovementAgentPathFollowerStandard, lock) == 0xE8, "MovementAgentPathFollowerStandard::lock offset");
-static_assert(offsetof(MovementAgentPathFollowerStandard, spPath) == 0x100, "MovementAgentPathFollowerStandard::spPath offset");
+static_assert(offsetof(MovementAgentPathFollowerStandard, fLastParameter) == 0x100, "MovementAgentPathFollowerStandard::fLastParameter offset");
+static_assert(offsetof(MovementAgentPathFollowerStandard, lock) == 0x110, "MovementAgentPathFollowerStandard::lock offset");
+static_assert(offsetof(MovementAgentPathFollowerStandard, spPath) == 0x128, "MovementAgentPathFollowerStandard::spPath offset");

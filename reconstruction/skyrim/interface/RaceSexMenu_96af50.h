@@ -1,10 +1,10 @@
 // Source exposure: mixed (sibling sources, named by the origin check only; community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the GFxValue constructors and FxResponseArgs::FxResponseArgs, after CommonLibSSE-NG (MIT) src/RE/G/GFxValue.cpp and include/RE/F/FxResponseArgs.h; GFxValue::~GFxValue and GFxValue::IsManaged, after the merged bsscaleform/GFxValue.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:196 resembles GFxValue::GFxValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GMemoryHeap and g_globalHeap: from bsscaleform/GMemoryHeap.h; BSWin32SystemUtility: from bsinput/BSWin32SystemUtility_1598ef0.h, labelled there
-// RaceSexMenu, IMenu, IMenu::uiMovie, GFxMovieView, FxDelegate, FxDelegate::Invoke, FxDelegate::a_movieView, FxDelegate::a_methodName, FxDelegate::a_args, FxResponseArgsBase, FxResponseArgsBase::GetValues, a_params, FxResponseArgs, FxResponseArgs::_values, FxResponseArgs::_index, FxResponseArgsList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// RaceSexMenu, IMenu, MenuEventHandler, IMenu::uiMovie, GFxMovieView, FxDelegate, FxDelegate::Invoke, FxDelegate::a_movieView, FxDelegate::a_methodName, FxDelegate::a_args, FxResponseArgsBase, FxResponseArgsBase::GetValues, a_params, FxResponseArgs, FxResponseArgs::_values, FxResponseArgs::_index, FxResponseArgsList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectRelease, GFxValue::ValueType, GFxValue::ValueType::kUndefined, GFxValue::ValueType::kNull, GFxValue::ValueType::kBoolean, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value, GFxValue::a_rhs, GFxValue::a_value, GFxValue::ValueUnion, GFxValue::ValueUnion::obj, GFxValue::ValueUnion::number, GFxValue::ValueUnion::boolean: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GArray, GArrayDataBase::data, GArrayDataBase::size, GArrayDataBase::policy: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one class here, several layers there
 // RaceSexMenu::Function96af50, GArray::Function905790, DestroyItems_905220, FxResponseArgsList::values, FxResponseArgsList::Add, GFxValue::IsManaged, a_object, a_data, a_count, kManagedShift, g_methodName197f0d0, g_methodName197f0e0: GUESS(low)
@@ -156,7 +156,19 @@ public:
 static_assert(offsetof(IMenu, uiMovie) == 0x10, "IMenu::uiMovie offset");
 static_assert(sizeof(IMenu) == 0x30, "IMenu size");
 
-class RaceSexMenu : public IMenu
+class MenuEventHandler
+{
+public:
+    virtual ~MenuEventHandler();  // 00
+
+    std::uint64_t unk08;  // 08
+};
+static_assert(sizeof(MenuEventHandler) == 0x10, "MenuEventHandler size");
+
+// Partial view: its members are left out.
+class RaceSexMenu :
+    public IMenu,            // 00
+    public MenuEventHandler  // 30
 {
 public:
     void Function96af50();  // compared: 0x96af50

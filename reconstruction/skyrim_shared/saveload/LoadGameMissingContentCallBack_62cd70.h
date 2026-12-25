@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the smart pointer and reference count, which follow CommonLibSSE-NG, Function6259e0, which follows the solved 0x6259e0, and operator new, which follows the solved 0x146a80
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; merged units of this project; the pinned image listing; the executable's run-time type information).
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies in the .cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -8,15 +8,18 @@
 // UI, UI::IsMenuOpen: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger names call the class MenuManager
 // IMessageBoxCallback, IMessageBoxCallback::~IMessageBoxCallback, IMessageBoxCallback::Run, IMessageBoxCallback::Message, IMessageBoxCallback::unk0C, a_msg, kUnk1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the listing compares the message as one byte
 // BGSSaveLoadManager, BGSSaveLoadManager::Thread, BGSSaveLoadManager::Thread::isRunnning, BGSSaveLoadManager::Thread::isBusy, BGSSaveLoadManager::Thread::haveTask, BGSSaveLoadManager::Thread::asyncSaveLoadOperationQueue, BGSSaveLoadManager::thread, BGSSaveLoadManager::unk370: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSThread, BSThread::lock, BSThread::thread, ownerThread, threadID, ownerThreadID, initialized, BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size, sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSTEventSink, BSTEventSource, BSSaveDataEvent, NameChangedEvent, BSSystemEvent, BGSSaveLoadManagerEvent: EXE_RTTI; partial views, the bases of the manager
+// RTL_CRITICAL_SECTION and its members, lockOwner, BSTEventSource::lockCount: GUESS(low)
 // Request, Request::~Request, Request::unk0C, Request::unk10, BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount, BSTSmartPointer, BSTSmartPointer::_ptr, a_rhs, BSTMessageQueue, BSTMessageQueue::Push, BSTMessageQueue::TryPush, BSTMessageQueue::Pop, BSTMessageQueue::TryPop, a_obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header has the count as a volatile unsigned word
 // IUIMessageData, IUIMessageData::~IUIMessageData, IUIMessageData::unk08, BSUIMessageData, BSUIMessageData::~BSUIMessageData, BSUIMessageData::Data, BSUIMessageData::str, BSUIMessageData::fixedStr, BSUIMessageData::data, b, u, f, p, BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InterfaceStrings, InterfaceStrings::bsUIMessageData, InterfaceStrings::mainMenu, InterfaceStrings::journalMenu, UI_MESSAGE_TYPE, kUpdate, a_menuName, a_type, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InterfaceStrings::unk258: GUESS(low); CommonLibSSE-NG has menuTextureDegradeEvent here, but whether its order still holds at this offset is not known
 // BGSSaveLoadManager::Thread::sub_14058C2E0: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSSaveLoadManager::Function6259e0: GUESS(low); named as in the solved unit BGSSaveLoadManager_6259e0.h
-// Request_62b950, Request_62b950::payload, Request_62b950::id, Request_62b950::active, Request_62b950::urgent, source: GUESS(low); named as in the solved unit FreeFunction_62b950.h
+// BGSSaveLoadManager::Function6259e0: GUESS(low); named as in the merged unit BGSSaveLoadManager_6259e0.h
+// Request_62b950, Request_62b950::payload, Request_62b950::id, Request_62b950::active, Request_62b950::urgent, source: GUESS(low); named as in the merged unit FreeFunction_62b950.h
 // ShownProgress20baf10, ShownProgress20baf10::level, ShownProgress20baf10::experience, ShownProgress20baf10::nextExperience, g_shownProgress20baf10: GUESS(low); named as in BGSSaveLoadManager_625850.h
-// g_saveLoadManager3223e60, g_ui219e5c0, g_interfaceStrings21a05c8, g_uiMessageQueue21a05c0: GUESS(low); named as in other solved units
+// g_saveLoadManager3223e60, g_ui219e5c0, g_interfaceStrings21a05c8, g_uiMessageQueue21a05c0: GUESS(low); named as in other merged units
 // Function62e6a0, Function9a77c0, a_name, a_request, a_size, held, Request::operator new, unk000, unk00, unk50, unk52, unk54, unk68, unkB0, unk150, LoadGameMissingContentCallBack::payload, LoadGameMissingContentCallBack::id: GUESS(low)
 #pragma once
 
@@ -117,17 +120,86 @@ public:
 };
 static_assert(sizeof(Request_62b950) == 0x28, "Request_62b950 size");
 
-// Partial view.
-class BGSSaveLoadManager
+struct RTL_CRITICAL_SECTION
+{
+    void*          debugInfo;       // 00
+    std::int32_t   lockCount;       // 08
+    std::int32_t   recursionCount;  // 0C
+    void*          owningThread;    // 10
+    void*          lockSemaphore;   // 18
+    std::uintptr_t spinCount;       // 20
+};
+static_assert(sizeof(RTL_CRITICAL_SECTION) == 0x28, "RTL_CRITICAL_SECTION size");
+
+// Partial view: the slots after the destructor are left out.
+class BSThread
 {
 public:
-    // Partial view: the base class and the storage of the queue are not declared.
-    class Thread
+    virtual ~BSThread();  // 00
+
+    RTL_CRITICAL_SECTION lock;           // 08
+    void*                thread;         // 30
+    void*                ownerThread;    // 38
+    std::uint32_t        threadID;       // 40
+    std::uint32_t        ownerThreadID;  // 44
+    bool                 initialized;    // 48
+};
+static_assert(sizeof(BSThread) == 0x50, "BSThread size");
+
+template <class T>
+class BSTArray
+{
+public:
+    T*            data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t size;      // 10
+};
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Sends events of one kind to those who asked for them.
+template <class Event>
+class BSTEventSource
+{
+public:
+    BSTArray<BSTEventSink<Event>*> sinks;                // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;     // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;   // 30
+    std::uint32_t                  lockOwner;            // 48
+    std::uint32_t                  lockCount;            // 4C
+    bool                           notifying;            // 50
+};
+
+class BSSaveDataEvent;
+class BSSystemEvent;
+struct BGSSaveLoadManagerEvent;
+
+namespace RaceSexMenuEvent
+{
+    struct NameChangedEvent;
+}
+
+// Partial view.
+class BGSSaveLoadManager :
+    public BSTEventSink<BSSaveDataEvent>,                     // 000
+    public BSTEventSink<RaceSexMenuEvent::NameChangedEvent>,  // 008
+    public BSTEventSink<BSSystemEvent>,                       // 010
+    public BSTEventSource<BGSSaveLoadManagerEvent>            // 018
+{
+public:
+    // Partial view: the storage of the queue is not declared.
+    class Thread : public BSThread
     {
     public:
         void sub_14058C2E0(BSTSmartPointer<Request>* a_request);  // callee at 0x62a160, declared only
 
-        std::uint8_t                              unk00[0x50];                  // 00
         bool                                      isRunnning;                   // 50
         bool                                      isBusy;                       // 51
         std::uint16_t                             unk52;                        // 52
@@ -149,7 +221,7 @@ public:
         }
     }
 
-    std::uint8_t                              unk000[0x2F8];  // 000
+    std::uint64_t                             unk070[81];     // 070
     Thread                                    thread;         // 2F8
     BSTMessageQueue<BSTSmartPointer<Request>> unk370;         // 3B8; the name keeps the offset that CommonLibSSE-NG writes beside it
 };

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; sibling sources).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; the executable's run-time type information).
 // Code origin: written from the pinned image listing, except the end of the child array clean-up, which is adapted from the cited sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_8_o2.cpp:696
@@ -8,17 +8,25 @@
 // NiTObjectArray::_data, NiTObjectArray::_capacity, NiTObjectArray::_freeIdx, NiTObjectArray::_size, NiTObjectArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, a_string, value, NiRefObject, NiPointer: from the included headers, labelled there
 // NiTArray::Compact, NiTArray::UpdateSize, NiNode::CompactChildArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the first two belong to the base class NiTArray there
-// TESObjectREFR::Function3020c0, g_nodeName182a490, NiObject::Slot02, NiObject::Slot04 to NiObject::Slot37, TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, unk18, unk3C: GUESS(low); the Slot names are virtual slots that are not used here
+// TESObjectREFR::Function3020c0, g_nodeName182a490, NiObject::Slot02, NiObject::Slot04 to NiObject::Slot24, NiAVObject::Slot25 to NiAVObject::Slot34, NiNode::Slot35 to NiNode::Slot37, TESObjectREFR::Slot3B to TESObjectREFR::Slot6F, unk18, unk3C: GUESS(low); the Slot names are virtual slots that are not used here
+// BSHandleRefObject: EXE_RTTI; the base of a reference at 0x20
+// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
+// TESForm: from the included header, labelled there
 #pragma once
 
 #include "../../bscore/BSFixedString.h"
 #include "../../gamebryo/nimain/NiPointer.h"
+#include "../forms/TESForm.h"
 
 #include <cstddef>
 #include <cstdint>
 
 class NiAVObject;
 class NiNode;
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
 
 extern const char g_nodeName182a490[];  // rva: 0x182a490
 
@@ -61,22 +69,6 @@ public:
     virtual void Slot22();  // 22
     virtual void Slot23();  // 23
     virtual void Slot24();  // 24
-    virtual void Slot25();  // 25
-    virtual void Slot26();  // 26
-    virtual void Slot27();  // 27
-    virtual void Slot28();  // 28
-    virtual void Slot29();  // 29
-    virtual void Slot2A();  // 2A
-    virtual void Slot2B();  // 2B
-    virtual void Slot2C();  // 2C
-    virtual void Slot2D();  // 2D
-    virtual void Slot2E();  // 2E
-    virtual void Slot2F();  // 2F
-    virtual void Slot30();  // 30
-    virtual void Slot31();  // 31
-    virtual void Slot32();  // 32
-    virtual void Slot33();  // 33
-    virtual void Slot34();  // 34
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
@@ -93,6 +85,23 @@ static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 class NiAVObject : public NiObjectNET
 {
 public:
+    virtual void Slot25();  // 25
+    virtual void Slot26();  // 26
+    virtual void Slot27();  // 27
+    virtual void Slot28();  // 28
+    virtual void Slot29();  // 29
+    virtual void Slot2A();  // 2A
+    virtual void Slot2B();  // 2B
+    virtual void Slot2C();  // 2C
+    virtual void Slot2D();  // 2D
+    virtual void Slot2E();  // 2E
+    virtual void Slot2F();  // 2F
+    virtual void Slot30();  // 30
+    virtual void Slot31();  // 31
+    virtual void Slot32();  // 32
+    virtual void Slot33();  // 33
+    virtual void Slot34();  // 34
+
     NiNode*       parent;       // 30
     std::uint32_t parentIndex;  // 38
     std::uint8_t  unk3C[0xD4];  // 3C
@@ -143,69 +152,32 @@ public:
 };
 static_assert(offsetof(NiNode, children) == 0x110, "NiNode::children offset");
 
-// Partial view: the virtual functions only.
-class TESObjectREFR
+// The count of a reference and the flags in its low bits.
+class BSHandleRefObject : public NiRefObject
+{
+};
+
+struct BSAnimationGraphEvent;
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
 {
 public:
-    virtual ~TESObjectREFR();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void Slot19();  // 19
-    virtual void Slot1A();  // 1A
-    virtual void Slot1B();  // 1B
-    virtual void Slot1C();  // 1C
-    virtual void Slot1D();  // 1D
-    virtual void Slot1E();  // 1E
-    virtual void Slot1F();  // 1F
-    virtual void Slot20();  // 20
-    virtual void Slot21();  // 21
-    virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual void Slot24();  // 24
-    virtual void Slot25();  // 25
-    virtual void Slot26();  // 26
-    virtual void Slot27();  // 27
-    virtual void Slot28();  // 28
-    virtual void Slot29();  // 29
-    virtual void Slot2A();  // 2A
-    virtual void Slot2B();  // 2B
-    virtual void Slot2C();  // 2C
-    virtual void Slot2D();  // 2D
-    virtual void Slot2E();  // 2E
-    virtual void Slot2F();  // 2F
-    virtual void Slot30();  // 30
-    virtual void Slot31();  // 31
-    virtual void Slot32();  // 32
-    virtual void Slot33();  // 33
-    virtual void Slot34();  // 34
-    virtual void Slot35();  // 35
-    virtual void Slot36();  // 36
-    virtual void Slot37();  // 37
-    virtual void Slot38();  // 38
-    virtual void Slot39();  // 39
-    virtual void Slot3A();  // 3A
+    virtual ~BSTEventSink();  // 00
+};
+
+// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// Partial view of a placed reference.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+{
+public:
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D
@@ -262,4 +234,16 @@ public:
     virtual NiAVObject* Get3D2() const;  // 70
 
     void Function3020c0();  // compared: 0x3020c0
+
+    TESBoundObject*  objectReference;  // 40
+    float            angle[3];         // 48
+    float            location[3];      // 54
+    TESObjectCELL*   parentCell;       // 60
+    LOADED_REF_DATA* loadedData;       // 68
+    std::uint64_t    unk70[5];         // 70
+    std::uint16_t    refScale;         // 98
+    std::int8_t      modelState;       // 9A
+    bool             preDestroyed;     // 9B
+    std::uint32_t    unk9C;            // 9C
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");

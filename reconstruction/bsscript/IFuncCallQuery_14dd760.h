@@ -2,12 +2,12 @@
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; the array destructor follows reconstruction/bscore/BSScrapArray_9c5200.h, BSFixedStringCS follows reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed7b0.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142790000_4_f4.cpp:215
-// BSScript, BSScript::Internal, IFuncCallQuery, CallType, kMember, kStatic, kGetter, kSetter, GetFunctionCallInfo, a_callType, a_arg2, a_arg3, a_arg4, a_arg5, pad0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSScript, BSScript::Internal, IFuncCallQuery, CallType, kMember, kStatic, kGetter, kSetter, GetFunctionCallInfo, a_callType, a_arg2, a_arg3, a_arg4, a_arg5: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Variable, Variable::Cleanup, varType, value, TypeInfo, TypeInfo::RawType, kNone, ObjectTypeInfo, ObjectTypeInfo::name, BSFixedString, BSTSmartPointer, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
 // IVMSaveLoadInterface, SaveGame, LoadGame, MarkSaveInvalid, GetSaveGameVersion, CleanupSave, Unk_06, DropAllRunningData, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, GetStackByID, GetWritableStringTable, GetWritableStringTable2, WritableStringTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot signatures reduced
 // IFuncCallQuery::PreSave, Variable::PreSave, AddToStringTable, BSFixedStringCS, BSFixedStringCS::BSFixedStringCS, saveLoad, string, DecRef, object, rawType, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // parentTypeInfo, docString, ObjectTypeInfo::data, BSScrapArrayAllocator::data, a_rhs, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QClassType, BSScrapArrayAllocator::Free, allocator, unk20, unk24, unk28, held, a_index, item, count, i, refCount, callType, objectType, self, args, table, known: GUESS(low)
+// QClassType, BSScrapArrayAllocator::Free, allocator, unk0C, unk20, unk24, unk28, held, a_index, item, count, i, refCount, callType, objectType, self, args, table, known: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_5_f4_mbsscraparray-bstarray.cpp:94 resembles BSScrapArray::~BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:68 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -31,7 +31,7 @@ public:
     const char* data;  // 00
 };
 
-// A pooled string of its own type over the same storage, with a destructor of its own at 0x1c69f0. Starts empty.
+// A pooled string of its own type over the same storage. Starts empty; its implicit destructor is at 0x1c69f0.
 class BSFixedStringCS : public BSFixedString
 {
 public:
@@ -63,7 +63,7 @@ struct BSScrapArrayAllocator
     void Free();  // callee at 0xce11f0
 
     void*         allocator;  // 00
-    void*         data;   // 08
+    void*         data;       // 08
     std::uint32_t capacity;   // 10
 };
 
@@ -112,6 +112,7 @@ namespace BSScript
             kNone = 0,
         };
 
+        // Clears the whole word, then sets the type code, which is only its lower half.
         explicit TypeInfo(RawType a_type)
         {
             data = 0;
@@ -208,7 +209,7 @@ namespace BSScript
             void PreSave(IVMSaveLoadInterface& saveLoad);  // compared: 0x14dd760
 
             std::uint32_t refCount;  // 08
-            std::uint32_t pad0C;     // 0C
+            std::uint32_t unk0C;     // 0C
         };
         static_assert(sizeof(IFuncCallQuery) == 0x10, "IFuncCallQuery size");
     }

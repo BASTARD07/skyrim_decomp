@@ -14,9 +14,10 @@
 // BSSimpleList::RemoveAll, BSSimpleList::DeallocateFunction, apNode, apArgument, apDeallocateFn, apArg, m_item, m_pkNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the header include/BSSimpleList.h there
 // BSSimpleList::~BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData, InventoryEntryData::object, extraLists, countDelta, TESBoundObject, ExtraDataList, BSSimpleList, T, BaseExtraList, BSExtraData, PresenceBitfield, ExtraDataList::_extraData, ExtraDataList::_lock, BaseExtraList::data, BaseExtraList::presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseExtraList::~BaseExtraList: EXE_RTTI; the class table of the image has this one function
 // ExtraDataList::GetCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::RemoveCount, ExtraDataList::Function1573b0: GUESS(low); the names of the merged units that compare these callees
-// unk00, a_item, a_wornIgnore, previous, current, moved, rest: GUESS(low)
+// a_item, a_wornIgnore, previous, current, moved, rest: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -29,11 +30,15 @@ class TESBoundObject;
 struct PresenceBitfield;
 
 // The extra data of one object and the kinds it has.
-struct BaseExtraList
+class BaseExtraList
 {
-    BSExtraData*      data;      // 00
-    PresenceBitfield* presence;  // 08
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
 };
+static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
 
 class ExtraDataList
 {
@@ -53,8 +58,7 @@ public:
         return Function1573b0();
     }
 
-    std::uint64_t   unk00;       // 00
-    BaseExtraList   _extraData;  // 08
+    BaseExtraList   _extraData;  // 00
     BSReadWriteLock _lock;       // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");

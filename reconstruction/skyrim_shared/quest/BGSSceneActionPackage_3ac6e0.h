@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community headers; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; sibling sources; community headers; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTArray::begin, end and ForEach from the cited sibling files (CC0-1.0); IsAtLastProcedure from the merged unit skyrim_shared/quest/BGSSceneActionPackage_3ac2e0.h.
@@ -12,15 +12,26 @@
 // QualifyAsCurrentPackage, InitializeChosenPackage, SetCurrentPackage, ClearCurrentDataforProcess, SetupNewPackage, StartNewPackage, EndInterruptPackage, RememberPackageStartLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); taken by their place in the sibling body
 // GetProcedureIndexRunning, SetCurrentSceneActionComplete: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, data, capacity, size, BSContainer, ForEachResult, kStop, kContinue, BOOL_FLAGS, kScenePackage, currentProcess, boolFlags, procedureType, actorID, startPhase, endPhase, flags, BGSSceneAction::unk14, unk15, unk16, index, unk1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_packageProcedures20b7dc0, kLastProcedure, IsAtLastProcedure, a_package, a_process, type, Unk01..Unk0F: GUESS(low); the names of the merged unit skyrim_shared/quest/BGSSceneActionPackage_3ac2e0.h
+// g_packageProcedures20b7dc0, kLastProcedure, IsAtLastProcedure, a_package, a_process, type, Unk01..Unk13: GUESS(low); the names of the merged unit skyrim_shared/quest/BGSSceneActionPackage_3ac2e0.h
 // Function672e00: GUESS(low); the name of the merged unit skyrim_shared/actors/Owner672e00.h
 // a_stage, a_arg, unk00, unk000, unk100, unk0C, BSTArray::unk14: GUESS(low)
+// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
+// MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
+// postUpdateDispelList, MagicTarget::flags, actorState1, actorState2, boolBits, updateTargetTimer, criticalStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, BSHandleRefObject: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "skyrim_shared/forms/TESForm.h"
+#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+
 class Actor;
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
 class BGSScene;
 
 namespace BSContainer
@@ -33,13 +44,13 @@ namespace BSContainer
 }
 
 // Partial view of a package.
-class TESPackage
+class TESPackage : public TESForm
 {
 public:
     bool QualifyAsCurrentPackage(Actor* apActor);  // callee at 0x49d800
     void InitializeChosenPackage(Actor* apActor);  // callee at 0x49db00
 
-    std::uint64_t unk00[27];      // 00
+    std::uint64_t unk20[23];      // 20
     std::int32_t  procedureType;  // D8
 };
 static_assert(offsetof(TESPackage, procedureType) == 0xD8, "procedureType offset");
@@ -66,8 +77,95 @@ public:
 };
 static_assert(offsetof(AIProcess, CurrentPackage) == 0x18, "CurrentPackage offset");
 
+struct BSAnimationGraphEvent;
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// Partial view of a placed reference: the slots the class adds are left out.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+{
+public:
+    TESBoundObject*  objectReference;  // 40
+    float            angle[3];         // 48
+    float            location[3];      // 54
+    TESObjectCELL*   parentCell;       // 60
+    LOADED_REF_DATA* loadedData;       // 68
+    std::uint64_t    unk70[5];         // 70
+    std::uint16_t    refScale;         // 98
+    std::int8_t      modelState;       // 9A
+    bool             preDestroyed;     // 9B
+    std::uint32_t    unk9C;            // 9C
+};
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
+
+// The effects of magic on an object. Partial view: the slots after the destructor are left out.
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();  // 00
+
+    void*        postUpdateDispelList;  // 08
+    std::uint8_t flags;                 // 10
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// Partial view: the slots after the destructor are left out.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
+};
+
+class IMovementInterface
+{
+public:
+    virtual ~IMovementInterface();  // 00
+};
+
+class IMovementState : public IMovementInterface
+{
+};
+
+// What an actor is doing, in two words of bits.
+class ActorState : public IMovementState
+{
+public:
+    std::uint32_t actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
+};
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
+
+class BSTransformDeltaEvent;
+class bhkCharacterMoveFinishEvent;
+
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
 // Partial view of an actor.
-class Actor
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
     enum BOOL_FLAGS : std::uint32_t
@@ -80,10 +178,12 @@ public:
     void EndInterruptPackage(bool a_arg);                        // callee at 0x687080
     void RememberPackageStartLocation();                        // callee at 0x6a2150
 
-    std::uint64_t unk00[31];       // 000
-    AIProcess*    currentProcess;  // 0F8
-    std::uint32_t unk100[65];      // 100
-    std::uint32_t boolFlags;       // 204
+    std::uint32_t boolBits;           // 0E8
+    float         updateTargetTimer;  // 0EC
+    std::uint32_t criticalStage;      // 0F0
+    AIProcess*    currentProcess;     // 0F8
+    std::uint32_t unk100[65];         // 100
+    std::uint32_t boolFlags;          // 204
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");
 static_assert(offsetof(Actor, boolFlags) == 0x204, "boolFlags offset");
@@ -122,6 +222,8 @@ public:
     virtual void Unk0F();                              // 0F
     virtual void StartAction(BGSScene* apParentScene);  // 10
     virtual void EndAction(BGSScene* apParentScene);    // 11
+    virtual void Unk12();                              // 12
+    virtual void Unk13();                              // 13
 
     std::uint32_t actorID;     // 08
     std::uint16_t startPhase;  // 0C

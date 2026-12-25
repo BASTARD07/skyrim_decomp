@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community headers; the executable's run-time type information).
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: drafted from the pinned image listing; the header names the adapted inline bodies it uses
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // kHavokShapeContext, scope: GUESS(low); other names are labelled in the headers

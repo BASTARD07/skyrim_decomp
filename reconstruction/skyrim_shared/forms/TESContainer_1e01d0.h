@@ -7,8 +7,8 @@
 // TESContainer, TESBoundObject: EXE_RTTI
 // TESContainer::InitComponent, ContainerObject::InitItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // pContainerObjectsA, uiNumContainerObjects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ContainerObject, ContainerObject::count, ContainerObject::obj, ContainerObject::itemExtra, ContainerItemExtra, ContainerItemExtra::owner, ContainerItemExtra::healthMult, global, rank, TESGlobal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ContainerItemExtra::Function155dd0, RemoveObjectAt, objectID, a_containerForm, a_index: GUESS(low)
+// ContainerObject, ContainerObject::count, ContainerObject::obj, ContainerObject::itemExtra, ContainerItemExtra, ContainerItemExtra::owner, ContainerItemExtra::healthMult, global, rank, TESGlobal, boundData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ContainerItemExtra::Function155dd0, RemoveObjectAt, objectID, unk2C, a_containerForm, a_index: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,7 +20,11 @@ class TESGlobal;
 
 class TESBoundObject : public TESForm
 {
+public:
+    std::int16_t  boundData[6];  // 20
+    std::uint32_t unk2C;         // 2C
 };
+static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
 // Ownership and condition of a container entry.
 struct ContainerItemExtra

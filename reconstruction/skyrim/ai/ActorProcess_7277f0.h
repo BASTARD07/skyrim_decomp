@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned-image listing, community headers, sibling sources).
+// Source exposure: mixed (pinned-image listing, community headers, CrashLogger PDB names, sibling sources).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e78710.cpp:117
@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// ActorProcess: EXE_RTTI; CommonLibSSE-NG calls the class AIProcess
+// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls the class AIProcess
 // AIProcess::UpdateDeferredHideDismemberedLimbs, AIProcess::apActor, AIProcess::afDeltaTime, HideDismemberedLimb, aeLimbIndex, apDismemberedLimbRoot, apReplacementLimb, abExplosion: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DeferredHideLimb, dismemberTimer, limbIndex, dismemberedLimbRoot, replacementLimb, next, explosion, MiddleHighProcessData, headDeferredHideLimb, AIProcess::middleHigh, AIProcess::middleLow, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // VATS, VATSMode, VATS_MODE, kKillCam: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view

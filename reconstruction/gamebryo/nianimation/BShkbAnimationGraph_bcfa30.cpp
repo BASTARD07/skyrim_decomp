@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; through the merged units, sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image listing, except the inline array and table bodies, which follow merged units as named in the header.
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; through the merged units, sibling symbol-file names; the executable's run-time type information).
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbcfa30 BShkbAnimationGraph::GetVariableNamesbcfa30

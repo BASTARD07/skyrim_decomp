@@ -1,11 +1,11 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; merged units of this project; the pinned image listing).
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; declarations follow the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BGSMessage::InitItemImpl from BGSMessage::InitItem of the first cited sibling; BSSimpleList::GetItem, GetNext and IsEmpty from the second one
+// Adapted bodies: BGSMessage::InitItemImpl from BGSMessage::InitItem of fnv_decomp bgsmessage.cpp:47; BSSimpleList::GetItem, GetNext and IsEmpty from fnv_decomp bssimplelist.inl:47
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsmessage.cpp:47
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:47
 // BGSMessage, BGSMessage::InitItemImpl, BGSMessage::icon, BGSMessage::ownerQuest, BGSMessage::menuButtons, BGSMessage::flags, BGSMessage::displayTime, BGSMessage::MESSAGEBOX_BUTTON, MESSAGEBOX_BUTTON::text, MESSAGEBOX_BUTTON::conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString, BSSimpleList, BSSimpleList::item, BSSimpleList::next, BGSMenuIcon, TESQuest, TESFullName, TESFullName::fullName, TESDescription, TESDescription::fileOffset, TESDescription::descriptionText, BGSLocalizedStringDL, BGSLocalizedStringDL::id, TESCondition, TESCondition::head, TESConditionItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// GetFullNameLength, GetFullName, BSFixedString, BSSimpleList, BSSimpleList::item, BSSimpleList::next, BGSMenuIcon, TESQuest, TESFullName, TESFullName::fullName, TESDescription, TESDescription::fileOffset, TESDescription::descriptionText, BGSLocalizedStringDL, BGSLocalizedStringDL::id, TESCondition, TESCondition::head, TESConditionItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSSimpleList::GetItem, BSSimpleList::GetNext, BSSimpleList::IsEmpty, BGSMessage::GetButtonList, IsFormInitialized: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESCondition::InitItem, a_owner: SIBLING(fo4-private@1b765c70, author-permission); the name of the merged unit skyrim_shared/conditions/TESCondition_4a6940.h
 // Sibling source: fo4-private@1b765c70 src/Shared/AI/TESCondition.cpp:172, through that merged unit
@@ -32,6 +32,7 @@ public:
     const char* data;  // 00
 };
 
+// Partial views of two kinds of form: only what the checked casts name.
 class BGSMenuIcon : public TESForm
 {
 };
@@ -55,6 +56,9 @@ class TESFullName : public BaseFormComponent
 public:
     void InitializeDataComponent() override;  // 01
     void ClearDataComponent() override;       // 02
+
+    virtual std::uint32_t GetFullNameLength() const;  // 04
+    virtual const char*   GetFullName() const;        // 05
 
     BSFixedString fullName;  // 08
 };

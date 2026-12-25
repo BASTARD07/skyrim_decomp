@@ -10,7 +10,8 @@
 // boundChannels, bumpedChannels, graphs, subManagers, variableCache, animationGraph, updateLock, dependentManagerLock, activeGraph, generateDepth, BSSpinLockGuard, _lock, a_lock, a_pauseAttempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VisitActiveGraph, arFunctorC, AnimationSystemUtils::VisithkbGraphFunctor, pFunctor, pPtr, auiIndex, uiCapacity, pHeap, uiSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_unk326fb50, Obj17b0700: declared in unmapped/support/Obj17b0700.h
-// GetSharedNamebd2ff0, VisitGraph7dda40, Visitor7dda40, a_visitor, a_graph, graphLock, refCount, kMemoryContext3A, currentThread, sleeper, uiCounter, attempts, acquired, kFastSpinThreshold, a_milliseconds: GUESS(low)
+// BSIntrusiveRefCounted: from the included header, labelled there
+// GetSharedNamebd2ff0, VisitGraph7dda40, Visitor7dda40, a_visitor, a_graph, graphLock, kMemoryContext3A, currentThread, sleeper, uiCounter, attempts, acquired, kFastSpinThreshold, a_milliseconds: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -18,6 +19,7 @@
 #include <intrin.h>
 
 #include "bscore/AutoMemContext.h"
+#include "bscore/BSIntrusiveRefCounted.h"
 #include "bscore/BSSpinLock.h"
 #include "unmapped/support/Obj17b0700.h"
 
@@ -133,11 +135,12 @@ struct BSAnimationGraphVariableCache
 };
 static_assert(sizeof(BSAnimationGraphVariableCache) == 0x30, "BSAnimationGraphVariableCache size");
 
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
 template <class Event>
 class BSTEventSink
 {
 public:
-    virtual ~BSTEventSink();
+    virtual ~BSTEventSink();  // 00
 };
 
 struct Visitor7dda40;
@@ -153,14 +156,15 @@ namespace AnimationSystemUtils
     };
 }
 
-class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>
+class BSAnimationGraphManager :
+    public BSTEventSink<BSAnimationGraphEvent>,  // 00
+    public BSIntrusiveRefCounted                 // 08
 {
 public:
     void VisitActiveGraph(const AnimationSystemUtils::VisithkbGraphFunctor& arFunctorC) const;  // compared: 0x7dd8c0
 
     static constexpr std::uint32_t kMemoryContext3A = 0x3A;
 
-    std::uint32_t                                       refCount;              // 08
     BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>  boundChannels;         // 10
     BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>  bumpedChannels;        // 28
     BSTSmallArray<BSTSmartPointer<BShkbAnimationGraph>> graphs;                // 40

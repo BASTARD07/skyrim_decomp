@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Projectile::GetRotation from the cited sibling file (CC0-1.0).

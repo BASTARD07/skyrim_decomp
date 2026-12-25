@@ -5,22 +5,25 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tempeffects/bstempeffectparticle.cpp:110
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_6_o2.cpp:351 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSTempEffectParticle, BSTempEffect, NiObject, NiObjectNET, NiAVObject, NiTimeController, NiControllerManager, NiControllerSequence, NiPointer, NiRTTI, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSTempEffectParticle::particleObject, BSTempEffect::lifetime, BSTempEffect::cell, BSTempEffect::age, BSTempEffect::initialized, BSTempEffect::effectID, NiObject::GetRTTI, NiRTTI::name, NiRTTI::baseRTTI, NiObjectNET::controllers, NiControllerManager::stringMap, NiControllerManager::GetSequenceByName, a_name, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTempEffectParticle, BSTempEffect, NiObjectNET, NiAVObject, NiTimeController, NiControllerManager, NiControllerSequence, NiPointer, NiRTTI, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSTempEffectParticle::particleObject, BSTempEffect::lifetime, BSTempEffect::cell, BSTempEffect::age, BSTempEffect::initialized, BSTempEffect::effectID, NiTimeController::flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next, NiRTTI::name, NiRTTI::baseRTTI, NiObjectNET::controllers, NiControllerManager::stringMap, NiControllerManager::GetSequenceByName, a_name, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiControllerSequence::endKeyTime, NiControllerSequence::Activate, a_interpIndex, a_maxOffset, a_seqWeight, a_easeInTime, a_partnerSequence, a_transition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffectParticle::PlaySequence, apcSequenceName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSFixedStringCS, other: GUESS(low); named as in the merged unit skyrim_shared/refs/TESObjectREFR_1da490.h
 // g_rtti331dd58: GUESS(low); named as in the merged unit bsscript/GameFunctions_350bc0.h
-// SequenceMapTraits, IsKindOf, ToControllerManager, a_type, a_object, key, hash, entry, sequence, NiObject::Slot01, NiObject::unk08, unk10, unk18, unk14, unk25, unk26, unk2C, unk48, unk70: GUESS(low)
+// SequenceMapTraits, IsKindOf, ToControllerManager, a_type, a_object, key, hash, entry, sequence, unk*: GUESS(low)
+// NiObject: from declarations/NiObject.h, labelled there
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 #pragma once
 
 #include "../../bscore/BSTScatterTable.h"
+#include "../../declarations/NiObject.h"
 
 #include <cstddef>
 #include <cstdint>
 
 class NiControllerSequence;
+class NiObjectNET;
 class TESObjectCELL;
 
 // The type record of a class; it points to the record of the base class.
@@ -34,22 +37,20 @@ public:
 extern const NiRTTI g_rtti331dd58;  // data at 0x331dd58, presumably the record of NiControllerManager
 
 // Partial view.
-class NiObject
-{
-public:
-    virtual ~NiObject();                     // 00
-    virtual void          Slot01();          // 01
-    virtual const NiRTTI* GetRTTI() const;   // 02
-
-    std::uint64_t unk08;  // 08
-};
-static_assert(sizeof(NiObject) == 0x10, "NiObject size");
-
-// Partial view.
 class NiTimeController : public NiObject
 {
 public:
-    std::uint8_t unk10[0x38];  // 10
+    std::uint16_t     flags;             // 10
+    float             frequency;         // 14
+    float             phase;             // 18
+    float             loKeyTime;         // 1C
+    float             hiKeyTime;         // 20
+    float             startTime;         // 24
+    float             lastTime;          // 28
+    float             weightedLastTime;  // 2C
+    float             scaledTime;        // 30
+    NiObjectNET*      target;            // 38
+    NiTimeController* next;              // 40
 };
 static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController size");
 

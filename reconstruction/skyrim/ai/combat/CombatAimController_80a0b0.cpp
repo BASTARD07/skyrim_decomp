@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x80a0b0 CombatAimController::CheckAim
-// Adapted bodies: AngleDifference, from AngleDifference4728f0 in that merged unit; the second cited sibling, GetAngleDelta, has the same cases and also gives the side
+// Adapted bodies: AngleDifference, from AngleDifference4728f0 in that merged unit; GetAngleDelta, at f4_decomp src/f4staging/f4blk_1406c0000_7_f2.cpp:12, has the same cases and also gives the side
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_f_f5.cpp:378
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_7_f2.cpp:12
 // AngleDifference, a_from, a_to, kPi, kTwoPi, kDegreesToHalfRadians, attacker, heading, direction, difference: GUESS(low)

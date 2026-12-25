@@ -7,11 +7,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14016dd00.cpp:142
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142800000_a_f4.cpp:264
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_d_f4.cpp:1079
-// BSNavmeshSearch: EXE_RTTI
+// BSNavmeshSearch, AStarSearch, BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle: EXE_RTTI; the search has three virtual functions
+// Search, IsGoal, a_node: GUESS(low); as in the merged skyrim/ai/combat/CombatNavmeshSearchT.h
 // GetSearchedTriangles, GetNodeMap, BSFastNavmeshTriHandle, SetAllocSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmesh, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SearchNode, SearchNodeMap, SearchNodeMap::Entry, SearchNodeMap::Iterator, first, second, pEntry, pEnd, uiSize, uiFree, uiLastFree, pSentinel, pEntries, Node, Count, FirstUsedEntry, found, nodes, navmesh, triangle, unk00, unk18, handle, node, a_navmesh, a_triangle, a_entry, a_end, a_rhs, a_newSize, a_triangles: GUESS(low); the table names as in the merged unit bscore/BSTScatterTable436e90.h
+// SearchNode, SearchNodeMap, SearchNodeMap::Entry, SearchNodeMap::Iterator, first, second, pEntry, pEnd, uiSize, uiFree, uiLastFree, pSentinel, pEntries, Node, Count, FirstUsedEntry, found, nodes, navmesh, triangle, unk00, unk008, unk18, Location, Edge, ConnectionCount, handle, node, a_entry, a_end, a_rhs, a_newSize, a_triangles: GUESS(low); the table names as in the merged unit bscore/BSTScatterTable436e90.h
 // BSTArray, BSTArrayBase, BSTArrayAllocatorFunctor, BSScrapArrayAllocator, SetAllocSize_ce0c10: declared in the included headers
 #pragma once
 
@@ -22,11 +23,13 @@
 #include "../../bscore/UniqueArray179ef0.h"
 
 class BSNavmesh;
+struct BSFastNavmeshEdgeHandle;
+struct BSFastNavmeshTriLocation;
 
 // Names one triangle of a loaded navigation mesh.
 struct BSFastNavmeshTriHandle
 {
-    BSFastNavmeshTriHandle(BSNavmesh* a_navmesh, std::uint16_t a_triangle) : navmesh(a_navmesh), triangle(a_triangle) {}
+    // Copies the mesh and the triangle number.
     BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& a_rhs) : navmesh(a_rhs.navmesh), triangle(a_rhs.triangle) {}
 
     BSNavmesh*    navmesh;   // 00
@@ -137,15 +140,29 @@ private:
 };
 static_assert(sizeof(SearchNodeMap) == 0x28, "SearchNodeMap size");
 
-class BSNavmeshSearch
+// An A* search over places joined by links. Partial view up to the nodes.
+template <class Location, class Edge, int ConnectionCount>
+class AStarSearch
 {
 public:
+    virtual ~AStarSearch();                       // 00
+    virtual bool Search() = 0;                    // 01
+    virtual bool IsGoal(SearchNode* a_node) = 0;  // 02
+
+    std::uint64_t unk008[8];  // 008
+    SearchNodeMap nodes;      // 048
+};
+
+class BSNavmeshSearch : public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>
+{
+public:
+    ~BSNavmeshSearch() override;               // 00
+    bool Search() override;                    // 01
+    bool IsGoal(SearchNode* a_node) override;  // 02
+
     // Adds the triangles that the search has reached to an array.
     bool GetSearchedTriangles(BSScrapArray<BSFastNavmeshTriHandle>& a_triangles);  // compared: 0x11fffb0
 
 private:
     const SearchNodeMap& GetNodeMap() const { return nodes; }
-
-    std::uint64_t unk00[9];  // 00
-    SearchNodeMap nodes;     // 48
 };

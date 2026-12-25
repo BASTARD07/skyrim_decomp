@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::SaveHavokData from the two cited sibling files (CC0-1.0).
@@ -10,6 +10,7 @@
 // 0x2e1810 TESObjectREFR::SaveHavokData
 #include "TESObjectREFR_2e1810.h"
 
+// Any value but zero keeps the walk from updating flags; what this one stands for is not known.
 constexpr std::uint32_t kSkipFlagUpdate = 0x13;
 
 // Saves the state of the reference's bodies in the Havok world.

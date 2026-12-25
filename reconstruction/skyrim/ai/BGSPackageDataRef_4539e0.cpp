@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_1_o2.cpp:197
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_e_f5.cpp:8
 // 0x4539e0 BGSPackageDataRef::AllocateLocation
-// Adapted bodies: BGSPackageDataRef::AllocateLocation (first cited function of f4_decomp); the smart pointers follow the merged unit ObjectListItem_450e00.h.
+// Adapted bodies: BGSPackageDataRef::AllocateLocation (f4_decomp src/f4staging/f4blk_1406b0000_1_o2.cpp:197); the smart pointers follow the merged unit ObjectListItem_450e00.h.
 #include "BGSPackageDataRef_4539e0.h"
 
 namespace
@@ -29,5 +29,5 @@ const IAIWorldLocation* BGSPackageDataRef::AllocateLocation(AIWorldLocationConte
     if (refr && refr->AsActor()) {
         radius += refr->GetRadius();
     }
-    return CreateRefLocation448940(refr ? static_cast<const CountedRef450e00<Refr450e00>&>(refr) : user, radius);
+    return CreateRefLocation448940(refr ? refr : user, radius);
 }

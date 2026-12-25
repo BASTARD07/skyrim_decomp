@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_0_o2.cpp:646
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_4_o2.cpp:322
-// ActorProcess: EXE_RTTI; CommonLibSSE-NG calls the class AIProcess
+// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls the class AIProcess
 // AIProcess::AddQueuedItem, AIProcess::apActor, AIProcess::aQueueEquip, AIProcess::apObject, AIProcess::arParams: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QueuedItem, next, object, equipParams, queuedFiles, equip, ObjectEquipParams, extraDataList, count, equipSlot, unk18, playEquipSounds, forceEquip, showMessage, unk23, unk24: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MiddleHighProcessData, itemstoEquipUnequip, AIProcess::middleLow, AIProcess::middleHigh, ExtraDataList, BGSEquipSlot, TESBoundObject, QueuedFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views

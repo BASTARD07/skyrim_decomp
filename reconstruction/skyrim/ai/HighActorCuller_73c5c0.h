@@ -8,32 +8,46 @@
 // MobIterOperator, MobIterOperator::~MobIterOperator, MobIterOperator::Operate, MobIterOperator::processType: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSFadeNodeCuller: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the culling process with no members of its own
 // NiObjectNET, NiAVObject, NiCamera, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layouts without their own virtual functions, none is called here
-// name, controllers, extra, extraDataSize, parent, parentIndex, unk03C, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A, pad10C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// name, controllers, extra, extraDataSize, parent, parentIndex, unk03C, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, NiMatrix3, NiTransform, NiBound, x, y, z, entry, rotate, translate, scale, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiBound::radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the merged unit NiNode_ee1330 uses the same name, the cited f4_decomp body has the same union
 // NiAVObject::HasFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiAVObject::Flag, kNotVisible: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSFadeNode, unk128, unk12C, currentFade: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// childrenData, childrenCapacity, childrenFreeIdx, childrenSize, childrenGrowSize, unk120: GUESS(low); the child array written out as plain words
+// NiTObjectArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize, NiNode::children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiCullingProcess, GetRTTI, GetAsNiNode, GetAsNiSwitchNode, GetAsBSFadeNode, GetAsBSMultiBoundNode, GetAsBSGeometry, GetAsNiTriStrips, GetAsBSTriShape, GetAsBSSegmentedTriShape, GetAsBSSubIndexTriShape, GetAsBSDynamicTriShape, GetAsNiGeometry, GetAsNiTriBasedGeom, GetAsNiTriShape, GetAsNiParticles, GetAsBSLines, GetAsBhkNiCollisionObject, GetAsBhkBlendCollisionObject, GetAsBhkAttachmentCollisionObject, GetAsBhkRigidBody, GetAsBhkLimitedHingeConstraint, Process1, a_object, a_arg2, useVirtualAppend, visibleSet, camera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the slots 00 to 16 agree with the image's own table of the class and with the merged gamebryo/nimain/BSFadeNodeCuller.h
 // BSMultiBoundSphere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); center and radius named after the merged unit HighActorCuller_73c350
-// NiPointer, NiPointer::_ptr, NiPointer::operator->, NiPointer::get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, BSHandleRefObject, NiPointer: declared in the included headers
 // TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// TESObjectREFR::GetNiNode: CRASHLOGGER_PDB(59818@2026.10.24); at 0x2ebce0
+// TESObjectREFR::Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
+// MagicTarget, postUpdateDispelList, MagicTarget::flags, SpellDispelData, ActorValueOwner, ActorState, actorState1, actorState2, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an actor as the run-time type information of the image has them
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members
 // nVisFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function1514ce0: GUESS(low); at 0x1514ce0, guess: tells whether the bound can be seen from the point
-// NiCullingProcess::unk020, Actor::unk000, a_other, a_flag, a_point, a_process, a_bound: GUESS(low)
+// NiCullingProcess::unk020, unk070, unk090, unk09C, unk0E8, unk10C, a_other, a_flag, a_point, a_process, a_bound: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
 #include "gamebryo/nimain/BSMultiBoundShape.h"
+#include "skyrim_shared/forms/TESForm.h"
+#include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class BSMultiBound;
 class NiAVObject;
 class NiCamera;
 class NiVisibleArray;
+class BSTransformDeltaEvent;
+class SpellDispelData;
+class bhkCharacterMoveFinishEvent;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+struct BSAnimationGraphEvent;
+template <class Event>
+class BSTEventSource;
 
 class NiPoint3
 {
@@ -111,20 +125,30 @@ public:
     std::uint8_t  unk108;                   // 108
     std::uint8_t  flags02;                  // 109
     std::uint16_t unk10A;                   // 10A
-    std::uint32_t pad10C;                   // 10C
+    std::uint32_t unk10C;                   // 10C
 };
 static_assert(offsetof(NiAVObject, worldBound) == 0xE4, "NiAVObject::worldBound offset");
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
+// An array of objects.
+template <class T>
+class NiTObjectArray
+{
+public:
+    virtual ~NiTObjectArray();  // 00
+
+    T*            _data;        // 08
+    std::uint16_t _capacity;    // 10
+    std::uint16_t _freeIdx;     // 12
+    std::uint16_t _size;        // 14
+    std::uint16_t _growthSize;  // 16
+};
+static_assert(sizeof(NiTObjectArray<void*>) == 0x18, "NiTObjectArray size");
+
 class NiNode : public NiAVObject
 {
 public:
-    NiAVObject**  childrenData;      // 110, preceded in the full type by the array's own table
-    std::uint16_t childrenCapacity;  // 118
-    std::uint16_t childrenFreeIdx;   // 11A
-    std::uint16_t childrenSize;      // 11C
-    std::uint16_t childrenGrowSize;  // 11E
-    std::uint64_t unk120;            // 120
+    NiTObjectArray<NiPointer<NiAVObject>> children;  // 110
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 
@@ -188,28 +212,93 @@ class BSFadeNodeCuller : public NiCullingProcess
 {
 };
 
-template <class T>
-class NiPointer
+enum class BSEventNotifyControl : std::int32_t
 {
-public:
-    // Reads the held pointer.
-    T* get() const { return _ptr; }
-    // Reaches the held object.
-    T* operator->() const { return _ptr; }
-
-    T* _ptr;  // 00
+    kContinue = 0
 };
 
-class TESObjectREFR
+// Receives events of one kind.
+template <class Event>
+class BSTEventSink
 {
 public:
-    NiAVObject* GetNiNode();
+    virtual ~BSTEventSink();                                                                                    // 00
+    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
 };
 
-class Actor : public TESObjectREFR
+// The base that keeps the animation graphs of an object; only its destructor is declared.
+class IAnimationGraphManagerHolder
 {
 public:
-    std::uint8_t  unk000[0x27C];  // 000
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+{
+public:
+    // The model of the reference. Slot 70 of the class table; the culler calls the function directly.
+    NiAVObject* Get3D2() const;  // callee at 0x2ebce0
+
+    TESBoundObject*  objectReference;  // 040
+    float            angle[3];         // 048
+    float            location[3];      // 054
+    TESObjectCELL*   parentCell;       // 060
+    LOADED_REF_DATA* loadedData;       // 068
+    std::uint64_t    unk070[4];        // 070
+    std::uint64_t    unk090;           // 090
+    std::uint16_t    refScale;         // 098
+    std::int8_t      modelState;       // 09A
+    bool             preDestroyed;     // 09B
+    std::uint32_t    unk09C;           // 09C
+};
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
+
+// The base that magic effects work on; only its destructor is declared.
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();  // 00
+
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// The base that keeps the actor values; only its destructor is declared.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
+};
+
+// The base that keeps what an actor is doing; only its destructor is declared.
+class ActorState
+{
+public:
+    virtual ~ActorState();  // 00
+
+    std::uint32_t actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
+};
+
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+// Partial view: of its own members only the visibility flags are known here.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
+{
+public:
+    std::uint32_t unk0E8[0x65];   // 0E8
     std::uint32_t nVisFlags : 4;  // 27C
 };
 

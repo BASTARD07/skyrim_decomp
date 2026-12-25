@@ -1,7 +1,7 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; 2013 map names; merged units of this project; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; 2013 map names; merged units of this project; the pinned image listing; the executable's run-time type information).
 // Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing; declarations follow the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: MenuTopicManager::ClearTopicList from the first cited sibling; BSSimpleList::GetItem, GetNext, IsEmpty, RemoveAll, ~BSSimpleList and RemoveHead from the second one;
+// Adapted bodies: MenuTopicManager::ClearTopicList from fnv_decomp menutopic.cpp:404; BSSimpleList::GetItem, GetNext, IsEmpty, RemoveAll, ~BSSimpleList and RemoveHead from fnv_decomp bssimplelist.inl:47;
 // their callbacks from the merged unit bscore/BSSimpleList_4a31a0.h; BSAutoLock and BSCriticalSection from the merged unit bscore/BSSmallBlockAllocator_cea540.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/dialogue/menutopic.cpp:404
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:47
@@ -21,7 +21,8 @@
 // RTL_CRITICAL_SECTION and its members, Lock, Unlock, a_lock, lock: GUESS(low); the names of the merged unit bscore/BSSmallBlockAllocator_cea540.h
 // BSSimpleList::DestroyCallback, a_entry, a_context, a_destroy: GUESS(low); after the merged unit bscore/BSSimpleList_4a31a0.h
 // DeleteAllItems: GUESS(low); after DeleteAllItems3daf90 of the merged unit skyrim_shared/quest/TESQuest_3daf90.h
-// a_list, a_clearGreeting, unk00, unk08, unk0C, unk16, BSString::data, BSString::size, BSString::capacity: GUESS(low)
+// BSTEventSink, MenuOpenCloseEvent, PositionPlayerEvent: EXE_RTTI; partial views, the bases of the manager
+// a_list, a_clearGreeting, unk0C, unk16, BSString::data, BSString::size, BSString::capacity: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -182,7 +183,20 @@ public:
 };
 static_assert(sizeof(DialogueResponse) == 0x40, "DialogueResponse size");
 
-class MenuTopicManager
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+class MenuOpenCloseEvent;
+struct PositionPlayerEvent;
+
+class MenuTopicManager :
+    public BSTEventSink<MenuOpenCloseEvent>,  // 00
+    public BSTEventSink<PositionPlayerEvent>  // 08
 {
 public:
     struct Dialogue
@@ -216,8 +230,6 @@ public:
 
     void ClearTopicList(BSSimpleList<Dialogue*>* a_list, bool a_clearGreeting);  // compared: 0x5eec80
 
-    std::uint64_t                unk00;                 // 00
-    std::uint64_t                unk08;                 // 08
     std::uint64_t                unk10;                 // 10
     BSSimpleList<Dialogue*>*     selectedResponseNode;  // 18
     BSSimpleList<Dialogue*>*     dialogueList;          // 20

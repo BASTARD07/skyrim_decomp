@@ -16,7 +16,7 @@ void BGSProcedureSit::InitActorLocation(BGSProcessContext& arContext, BGSVisitPr
         return;
     }
 
-    const IAITarget* target = static_cast<BGSPackageDataTarget*>(Parameters.GetParam(0, arContext.rParams.GetDataList()));
+    const IAITarget* target = static_cast<IAITarget*>(Parameters.GetParam(0, arContext.rParams.GetDataList()));
     if (!target) {
         return;
     }
@@ -24,7 +24,7 @@ void BGSProcedureSit::InitActorLocation(BGSProcessContext& arContext, BGSVisitPr
     arVisitor.Function4964f0(target);
     Actor* actor = arContext.rParams.pActor;
     if (actor->Function673b40()) {
-        const AITargetContext      targetContext(actor, arContext.rParams.pQuest);
+        const AITargetContext      targetContext(*actor, arContext.rParams.pQuest);
         ObjectRefHandle            occupiedHandle;
         const OccupiedFurniturePtr occupied(actor->currentProcess->Function725300(occupiedHandle));
         if (!occupied || !target->IsAtTarget(targetContext, occupied.get())) {

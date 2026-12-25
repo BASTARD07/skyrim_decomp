@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing and its run-time type information).
-// Code origin: original reconstruction from the pinned image listing, except the inlined array bodies, which follow a merged unit (see the header).
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfff310 BSBoneLODExtraData::CopyMembers
@@ -13,6 +13,7 @@ void BSBoneLODExtraData::CopyMembers(BSBoneLODExtraData* a_dest)
 {
     NiExtraData::CopyMembers(a_dest);
     for (std::uint32_t i = 0; i < lods.count; ++i) {
+        // NOTE: original: the entry is copied first, and the one that goes in is made from the parts of the copy.
         const BoneLODEntry entry(lods[i]);
         a_dest->lods.InsertSorted({ entry.key, entry.lodName });
     }

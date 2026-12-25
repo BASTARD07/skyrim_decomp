@@ -1,24 +1,30 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing; through bscore/AutoMemContext.h, sibling symbol-file names).
+// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing; through bscore/AutoMemContext.h, sibling symbol-file names; the executable's run-time type information).
 // Code origin: declarations adapted from the community headers and the cited sibling file; offsets checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: EventTable::Find and the hkbEventBase and hkbEvent constructors from the sibling file below (CC0-1.0); the loop of Find is that of the merged BShkbAnimationGraph_bd5830.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141620000_1_f4.cpp:140
-// BShkbAnimationGraph, BSFixedString, Actor, BSFadeNode, hkbGeneratorOutput, hkbBehaviorGraph, hkbBindable, hkbNode, hkbCharacter, hkbEventPayload, hkbEventQueue, hkRefPtr, _ptr, hkbAttachmentManager, hkbGeneratorOutputListener, hkaDefaultAnimationControlMapperData, BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BShkbAnimationGraph, BSFixedString, Actor, BSFadeNode, hkbGeneratorOutput, hkbBehaviorGraph, hkbBindable, hkbNode, hkbCharacter, hkbEventPayload, hkbEventQueue, hkRefPtr, _ptr, hkbAttachmentManager, hkbGeneratorOutputListener, hkaDefaultAnimationControlMapperData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // characterInstance, projectDBData, behaviorGraph, holder, rootNode, generatorOutputs, interpolationAmounts, physicsWorld, isActive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext::character, behavior, nodeToIndexMap, eventQueue, sharedEventQueue, generatorOutputListener, eventTriggeredTransition, world, attachmentManager, animationCache: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_03, Activate, Update, a_context, a_timestep, hkbEventBase::id, payload, sender, hkbBindable::variableBindingSet, cachedBindables, areBindablesCached, hkbNode::userData, name, id, cloneState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CRC32Calculator, SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NotifyAnimationGraph, ProjectDBData: CRASHLOGGER_PDB(59818@2026.10.24)
 // arRequest, handleEvent, e, hkbContext, hkbEvent, hkbEventBase, EventIDMap, pCharacterData, hkBool, key, value, next: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); that slot 6 is handleEvent is a guess
-// EventTable, Entry, Find, capacity, sentinel, entries, out, hash, entry, a_key, a_id, a_character, a_world, a_attachmentManager, a_animationCache, kMemoryContext3A, text, m_cBooleanValue, a_crc, a_data: GUESS(low)
+// EventTable, Entry, Find, EventTable::capacity, sentinel, entries, out, hash, entry, a_key, a_id, a_character, a_world, a_attachmentManager, a_animationCache, kMemoryContext3A, text, m_cBooleanValue, a_crc, a_data: GUESS(low)
 // hkbCharacter::nearbyCharacters, hkbCharacter::currentLOD, hkbCharacter::numTracksInLOD, hkbCharacter::name, hkbCharacter::ragdollDriver, hkbCharacter::characterControllerDriver, hkbCharacter::footIkDriver, hkbCharacter::handIkDriver, hkbCharacter::setup, hkbCharacter::behaviorGraph, hkbCharacter::projectData, hkbCharacter::animationBindingSet, hkbCharacter::raycastInterface, hkbCharacter::world, hkbCharacter::eventQueue, hkbCharacter::worldFromModel, hkbCharacter::poseLocal, hkbCharacter::numPoseLocal, hkbCharacter::deleteWorldFromModel, hkbCharacter::deletePoseLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); pointers to types not used here are kept bare
 // nearbyCharactersSize, nearbyCharactersCapacity, unk24, unk9E: GUESS(low)
+// BSIRagdollDriver, BSTEventSource, BSTEventSink, BSTransformDeltaEvent, BSAnimationGraphEvent: EXE_RTTI; partial views, the bases of the graph
+// sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// lockOwner, lockCount: GUESS(low)
+// BSIntrusiveRefCounted: from the included header, labelled there
+// BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size, hkbCharacterSetup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
+#include "bscore/BSIntrusiveRefCounted.h"
 #include "bshavok/bhkWorld.h"
 #include "bshavok/hkReferencedObject.h"
 
@@ -27,6 +33,7 @@ class BSFadeNode;
 class hkaDefaultAnimationControlMapperData;
 class hkbAttachmentManager;
 class hkbBehaviorGraph;
+class hkbCharacterSetup;
 class hkbEventPayload;
 class hkbEventQueue;
 class hkbGeneratorOutputListener;
@@ -56,7 +63,7 @@ public:
     void*         characterControllerDriver;  // 38
     void*         footIkDriver;               // 40
     void*         handIkDriver;               // 48
-    void*         setup;                      // 50
+    hkbCharacterSetup* setup;                 // 50
     hkbBehaviorGraph* behaviorGraph;          // 58
     void*         projectData;                // 60
     void*         animationBindingSet;        // 68
@@ -226,15 +233,60 @@ struct ProjectDBData
 };
 static_assert(offsetof(ProjectDBData, pCharacterData) == 0x160, "pCharacterData offset");
 
-// Partial view: the bases and the members not used here are unk regions.
-class BShkbAnimationGraph
+template <class T>
+class BSTArray
+{
+public:
+    T*            data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t size;      // 10
+    std::uint32_t unk14;     // 14
+};
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Sends events of one kind to those who asked for them.
+template <class Event>
+class BSTEventSource
+{
+public:
+    BSTArray<BSTEventSink<Event>*> sinks;                // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;     // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;   // 30
+    std::uint32_t                  lockOwner;            // 48
+    std::uint32_t                  lockCount;            // 4C
+    bool                           notifying;            // 50
+};
+
+// Partial view: the slots after the destructor are left out.
+class BSIRagdollDriver
+{
+public:
+    virtual ~BSIRagdollDriver();  // 00
+};
+
+class BSTransformDeltaEvent;
+struct BSAnimationGraphEvent;
+
+// Partial view: the members not used here are named by their place.
+class BShkbAnimationGraph :
+    public BSIRagdollDriver,                       // 000
+    public BSIntrusiveRefCounted,                  // 008
+    public BSTEventSource<BSTransformDeltaEvent>,  // 010
+    public BSTEventSource<BSAnimationGraphEvent>   // 068
 {
 public:
     bool NotifyAnimationGraph(const BSFixedString& arRequest);  // compared: 0xbcf690
 
     static constexpr std::uint32_t kMemoryContext3A = 0x3A;
 
-    std::uint8_t        unk000[0xC0];             // 000
     hkbCharacter        characterInstance;        // 0C0
     std::uint8_t        unk160[0xA0];             // 160
     ProjectDBData*      projectDBData;            // 200

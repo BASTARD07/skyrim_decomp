@@ -5,22 +5,25 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_9_f2.cpp:195
 // MovementAgent, IPipelineStageInterface, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent, MovementAgentPathFollowerStandard, IMovementControllerRegisterInterface, IMovementSelectIdle: EXE_RTTI; partial views, the bases as in the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h
 // IMovementInterface, IMovementState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MovementAgent::refCount, movementState: GUESS(low); the names of that unit
+// MovementAgent::movementState: GUESS(low); the name of that unit
+// RegisterInterface, UnregisterInterface, a_key, a_handler: GUESS(low); the names and slots of that unit
 // MovementAgentPathFollowerStandard::PickPathStartIdle, pRegisterInterface, spStoredIdle, IMovementControllerRegisterInterface::GetInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IdleResultMovementData, DynamicAnimationFilename, MovementCorrection, eCorrectionType, PathIdleData, refCount, Correction, IdleData, MovementSelectIdleUtils: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views, the sizes are those of the listing
 // GetInterface is in slot 03: CrashLogger PDB 59818@2026.10.24 has two functions of that name there, in slots 02 and 03
 // MovementSelectIdleUtils::PickPathStartIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); guess: that the callee, which takes fewer parameters, is this function
 // BSTSmartPointer, BSTSmartPointer::operator->, BSTSmartPointer::operator=, BSTSmartPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // g_selectIdleName3350a30, g_stateName3350a10, a_name, a_state, a_selectIdle, a_query, a_idle, a_correction, a_other, a_size, movementValues, parameters, times, unk*, Slot*: GUESS(low)
-// BSFixedString, MemoryManager: from the included headers, labelled there
+// BSFixedString, BSIntrusiveRefCounted, MemoryManager: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSFixedString.h"
+#include "bscore/BSIntrusiveRefCounted.h"
 #include "bscore/MemoryManager.h"
 
+class IMovementInterface;
 class IMovementSelectIdle;
 class IMovementState;
 
@@ -32,10 +35,10 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();            // 00
-    virtual void  Slot01();                                     // 01
+    virtual void  RegisterInterface(const BSFixedString& a_key, IMovementInterface* a_handler);  // 01
     virtual void  Slot02();                                     // 02
     virtual void* GetInterface(const BSFixedString& a_name) const;  // 03
-    virtual void  Slot04();                                     // 04
+    virtual void  UnregisterInterface(const BSFixedString& a_key);  // 04
 };
 
 // The movement that an idle animation brings, and the animation's file.
@@ -93,12 +96,12 @@ public:
     T* _ptr;  // 00
 };
 
-class MovementAgent
+// Partial view: the slots after the destructor are left out. The count of the base is at 08.
+class MovementAgent : public BSIntrusiveRefCounted
 {
 public:
     virtual ~MovementAgent();  // 00
 
-    std::uint32_t   refCount;       // 08
     IMovementState* movementState;  // 10
 };
 

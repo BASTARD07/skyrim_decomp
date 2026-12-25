@@ -5,6 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_6_o2.cpp:366
 // PackageLocation::LoadGame, apLoadGameBuffer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // PackageLocation, PackageLocation::~PackageLocation, AllocateLocation, GetAsPackageLocation, IsRefAtLocation, a_context, a_ref, PackageLocation::Type, kNearReference, kInCell, kNearPackageStartLocation, kNearEditorLocation, kObjectID, kObjectType, kAlias_Reference, kAlias_Location, locType, rad, PackageLocation::data, PackageLocation::Data, object, refHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAIWorldLocationHandle: EXE_RTTI; the base of the location
+// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
 // IAIWorldLocation, AIWorldLocationContext, TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // eObjType, uiAliasID, uiPackDataUID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of the union of the class there
 // ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one handle word
@@ -12,15 +14,18 @@
 // ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged unit uses
 // CreateRefHandle17e640, a_out: GUESS(low); the name of the merged unit bsscript/GameFunctions_35cfa0
 // g_invalidHandle219e55c: GUESS(low); the name most merged units give it
-// MakeRefHandle, kLiveCountMask, handleRefCount: GUESS(low); after the merged unit skyrim/ai/PackageLocation_4a36b0
-// LoadValue, a_value, a_swapSize, Unk10, Unk11, unk09, unk0A, unk20, handle, _handle: GUESS(low)
+// MakeRefHandle, kLiveCountMask: GUESS(low); after the merged unit skyrim/ai/PackageLocation_4a36b0
+// LoadValue, a_value, a_swapSize, Unk10, Unk11, unk09, unk0A, handle, _handle: GUESS(low)
+// BSHandleRefObject, refCount: declared in the included header
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+
 class IAIWorldLocation;
-struct AIWorldLocationContext;
+class AIWorldLocationContext;
 
 // A save game being read; no data member is used here.
 class BGSLoadGameBuffer
@@ -40,7 +45,7 @@ public:
 class TESForm
 {
 public:
-    virtual ~TESForm();
+    virtual ~TESForm();  // 00
 
     static TESForm* LookupByID(std::uint32_t a_formID);  // callee at 0x1e5860
 
@@ -52,16 +57,38 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class TESObjectREFR : public TESForm
+struct BSAnimationGraphEvent;
+template <class Event>
+class BSTEventSource;
+
+enum class BSEventNotifyControl : std::int32_t
+{
+    kContinue = 0
+};
+
+// Receives events of one kind.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();                                                                                    // 00
+    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
+};
+
+// The base that keeps the animation graphs of an object; only its destructor is declared.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// Partial view: the bases only.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     // The part of the count word that says how many hold the reference.
     static constexpr std::uint32_t kLiveCountMask = 0x3FF;
-
-    std::uint64_t unk20;           // 20
-    std::uint32_t handleRefCount;  // 28
 };
-static_assert(offsetof(TESObjectREFR, handleRefCount) == 0x28, "TESObjectREFR::handleRefCount offset");
 
 struct ObjectRefHandle
 {
@@ -76,7 +103,7 @@ void CreateRefHandle17e640(ObjectRefHandle& a_out, TESObjectREFR* a_ref);  // ca
 inline ObjectRefHandle MakeRefHandle(TESObjectREFR* a_ref)
 {
     ObjectRefHandle handle;
-    if (a_ref && (a_ref->handleRefCount & TESObjectREFR::kLiveCountMask) == 0) {
+    if (a_ref && (a_ref->refCount & TESObjectREFR::kLiveCountMask) == 0) {
         handle._handle = g_invalidHandle219e55c;
     } else {
         CreateRefHandle17e640(handle, a_ref);
@@ -84,8 +111,19 @@ inline ObjectRefHandle MakeRefHandle(TESObjectREFR* a_ref)
     return handle;
 }
 
+class PackageLocation;
+
+class IAIWorldLocationHandle
+{
+public:
+    virtual ~IAIWorldLocationHandle();                                                                 // 00
+    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& a_context) const = 0;     // 01
+    virtual PackageLocation* GetAsPackageLocation();                                                   // 02
+    virtual bool IsRefAtLocation(AIWorldLocationContext& a_context, TESObjectREFR* a_ref) const = 0;  // 03
+};
+
 // A place a package runs at: how it is named, how far it reaches, and the reference, form or number that names it.
-class PackageLocation
+class PackageLocation : public IAIWorldLocationHandle
 {
 public:
     enum Type
@@ -111,10 +149,10 @@ public:
         std::uint8_t    uiPackDataUID;
     };
 
-    virtual ~PackageLocation();                                                             // 00
-    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext* a_context);    // 01
-    virtual PackageLocation* GetAsPackageLocation();                                        // 02
-    virtual bool IsRefAtLocation(AIWorldLocationContext* a_context, TESObjectREFR* a_ref);  // 03
+    ~PackageLocation() override;                                                                     // 00
+    const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& a_context) const override;      // 01
+    PackageLocation* GetAsPackageLocation() override;                                                // 02
+    bool IsRefAtLocation(AIWorldLocationContext& a_context, TESObjectREFR* a_ref) const override;  // 03
 
     void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);  // compared: 0x4a5460
 

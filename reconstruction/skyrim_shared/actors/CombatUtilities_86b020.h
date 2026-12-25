@@ -1,14 +1,19 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; offsets are read from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_7_f4.cpp:137
 // CombatUtilities, CombatUtilities::CalculateItemDPS, apAttacker, apSecondaryItem, HealthDamageFunctor, HealthDamageFunctor::pCaster, HealthDamageFunctor::pTarget, HealthDamageFunctor::HealthDamageFunctor, MagicItemTraversalFunctor::Result, MagicItemTraversalFunctor::result, damage, object, caster, target: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MagicItemTraversalFunctor, MagicItemTraversalFunctor::operator(), a_effect, Effect, MagicItem, MagicItem::GetCastingType, MagicItem::GetChargeTime, MagicItem::Traverse, a_visitor, CastingType, kFireAndForget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::formType, FormType, TESObjectREFR, TESObjectREFR::GetCurrentAmmo, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESBoundObject, TESObjectCELL, LOADED_REF_DATA, Actor, MagicTarget, ActorValueOwner, TESAmmo, TESObjectWEAP, WEAPON_TYPE, kBow, kStaff, kCrossbow, TESObjectWEAP::formEnchanting, TESObjectWEAP::animationType, EnchantmentItem, SpellItem, TESWordOfPower: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BaseFormComponent, TESForm, formFlags, formID, inGameFormFlags, TESForm::formType, FormType, BSHandleRefObject, DeleteThis, TESObjectREFR, TESObjectREFR::GetCurrentAmmo, TESBoundObject::boundData, Actor, TESAmmo, TESObjectWEAP, WEAPON_TYPE, kBow, kStaff, kCrossbow, TESEnchantableForm::formEnchanting, TESObjectWEAP::animationType, EnchantmentItem, SpellItem, TESWordOfPower: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESShout, TESShout::Variation, TESShout::variations, Variation::word, Variation::spell, Variation::recoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Enchantment, Spell, Scroll, Weapon, Ammo, Shout: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESShout::Function387e20: GUESS(low); named as in the merged unit skyrim_shared/dialogue/TESShout_387e20.h
-// CombatUtilities::Function41ec50, apItem, a_owner, a_weapon, a_ammo, unk00, unk08, unk0C, unk1B, unk20, unk30, unk70, unk98, TESForm::Slot01 to TESForm::Slot3A, TESBoundObject::Slot3B to TESBoundObject::Slot52, MagicItem::Slot53 to MagicItem::Slot63, TESObjectREFR::Slot3B to TESObjectREFR::Slot9D: GUESS(low); the Slot names are virtual slots that are not used here
+// CombatUtilities::Function41ec50, apItem, a_owner, a_weapon, a_ammo, BSHandleRefObject::refCount, unk*, BaseFormComponent::Slot01 to BaseFormComponent::Slot03, TESForm::Slot04 to TESForm::Slot3A, TESBoundObject::Slot3B to TESBoundObject::Slot52, MagicItem::Slot53 to MagicItem::Slot63, TESObjectREFR::Slot3B to TESObjectREFR::Slot9D: GUESS(low); the Slot names are virtual slots that are not used here
+// TESFullName, fullName, BGSMenuDisplayObject, menuDispObject, BGSEquipType, equipSlot, TESDescription, fileOffset, descriptionText, TESModel, model, textures, numTextures, TESModelTextureSwap, alternateTextures, numAlternateTextures, TESTexture, textureName, TESIcon, TESEnchantableForm, castingType, amountofEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
+// MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
+// postUpdateDispelList, MagicTarget::flags, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -29,14 +34,20 @@ enum class FormType : std::uint8_t
     Shout = 119,
 };
 
-// Partial view.
-class TESForm
+// The base of the forms and of their parts.
+class BaseFormComponent
 {
 public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
+    virtual ~BaseFormComponent();  // 00
+    virtual void Slot01();         // 01
+    virtual void Slot02();         // 02
+    virtual void Slot03();         // 03
+};
+
+// Partial view.
+class TESForm : public BaseFormComponent
+{
+public:
     virtual void Slot04();  // 04
     virtual void Slot05();  // 05
     virtual void Slot06();  // 06
@@ -93,12 +104,12 @@ public:
     virtual void Slot39();  // 39
     virtual void Slot3A();  // 3A
 
-    std::uint64_t unk08;       // 08
-    std::uint32_t unk10;       // 10
-    std::uint32_t unk14;       // 14
-    std::uint16_t unk18;       // 18
-    FormType      formType;    // 1A
-    std::uint8_t  unk1B[0x5];  // 1B
+    std::uint64_t unk08;            // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    FormType      formType;         // 1A
+    std::uint8_t  unk1B[0x5];       // 1B
 };
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
@@ -132,7 +143,8 @@ public:
     virtual void Slot51();  // 51
     virtual void Slot52();  // 52
 
-    std::uint8_t unk20[0x10];  // 20
+    std::int16_t  boundData[6];  // 20
+    std::uint32_t unk2C;         // 2C
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
@@ -205,20 +217,93 @@ enum class WEAPON_TYPE : std::uint8_t
     kCrossbow = 9,
 };
 
-// Partial view.
-class TESObjectWEAP : public TESBoundObject
+// The parts that forms are made of. Partial views: the slots the classes add are left out.
+class TESFullName : public BaseFormComponent
 {
 public:
-    std::uint8_t     unk30[0x60];     // 030
-    EnchantmentItem* formEnchanting;  // 090
-    std::uint8_t     unk98[0x105];    // 098
-    WEAPON_TYPE      animationType;   // 19D
+    const char* fullName;  // 08
+};
+static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
+
+class BGSMenuDisplayObject : public BaseFormComponent
+{
+public:
+    TESBoundObject* menuDispObject;  // 08
+};
+
+class BGSEquipType : public BaseFormComponent
+{
+public:
+    void* equipSlot;  // 08
+};
+
+class TESDescription : public BaseFormComponent
+{
+public:
+    std::uint32_t fileOffset;       // 08
+    std::uint32_t descriptionText;  // 0C
+};
+
+class TESModel : public BaseFormComponent
+{
+public:
+    const char*   model;        // 08
+    void*         textures;     // 10
+    std::uint64_t unk18;        // 18
+    std::uint16_t numTextures;  // 20
+};
+static_assert(sizeof(TESModel) == 0x28, "TESModel size");
+
+class TESModelTextureSwap : public TESModel
+{
+public:
+    void*         alternateTextures;     // 28
+    std::uint32_t numAlternateTextures;  // 30
+};
+static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
+
+class TESTexture : public BaseFormComponent
+{
+public:
+    const char* textureName;  // 08
+};
+
+class TESIcon : public TESTexture
+{
+};
+static_assert(sizeof(TESIcon) == 0x10, "TESIcon size");
+
+class TESEnchantableForm : public BaseFormComponent
+{
+public:
+    EnchantmentItem* formEnchanting;       // 08
+    std::uint16_t    castingType;          // 10
+    std::uint16_t    amountofEnchantment;  // 12
+};
+static_assert(sizeof(TESEnchantableForm) == 0x18, "TESEnchantableForm size");
+
+// Partial view: the bases up to the enchantment; the later ones, from 0xA0 on, are not declared.
+class TESObjectWEAP :
+    public TESBoundObject,       // 000
+    public TESFullName,          // 030
+    public TESModelTextureSwap,  // 040
+    public TESIcon,              // 078
+    public TESEnchantableForm    // 088
+{
+public:
+    std::uint8_t unkA0[0xFD];    // 0A0
+    WEAPON_TYPE  animationType;  // 19D
 };
 static_assert(offsetof(TESObjectWEAP, formEnchanting) == 0x90, "TESObjectWEAP::formEnchanting offset");
 static_assert(offsetof(TESObjectWEAP, animationType) == 0x19D, "TESObjectWEAP::animationType offset");
 
 // Partial view.
-class TESShout : public TESForm
+class TESShout :
+    public TESForm,               // 00
+    public TESFullName,           // 20
+    public BGSMenuDisplayObject,  // 30
+    public BGSEquipType,          // 40
+    public TESDescription         // 50
 {
 public:
     struct Variation
@@ -230,13 +315,40 @@ public:
 
     std::int32_t Function387e20() const;  // callee at 0x387e20; guess: the variation in use
 
-    std::uint8_t unk20[0x40];    // 20
-    Variation    variations[3];  // 60
+    Variation variations[3];  // 60
 };
 static_assert(offsetof(TESShout, variations) == 0x60, "TESShout::variations offset");
 
+// The count of a reference and the flags in its low bits.
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();  // 00
+    virtual void DeleteThis();     // 01
+
+    std::uint32_t refCount;  // 08
+    std::uint32_t unk0C;     // 0C
+};
+
+struct BSAnimationGraphEvent;
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
 // Partial view.
-class TESObjectREFR : public TESForm
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     virtual void Slot3B();  // 3B
@@ -340,36 +452,75 @@ public:
     virtual void Slot9D();  // 9D
     virtual TESAmmo* GetCurrentAmmo() const;  // 9E
 
-    std::uint8_t     unk20[0x20];      // 20
     TESBoundObject*  objectReference;  // 40
     float            angle[3];         // 48
     float            location[3];      // 54
     TESObjectCELL*   parentCell;       // 60
     LOADED_REF_DATA* loadedData;       // 68
-    std::uint8_t     unk70[0x30];      // 70
+    std::uint64_t    unk70[5];         // 70
+    std::uint16_t    refScale;         // 98
+    std::int8_t      modelState;       // 9A
+    bool             preDestroyed;     // 9B
+    std::uint32_t    unk9C;            // 9C
 };
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-// Partial view.
+// The effects of magic on an object. Partial view: the slots after the destructor are left out.
 class MagicTarget
 {
 public:
     virtual ~MagicTarget();  // 00
 
-    std::uint8_t unk08[0x10];  // 08
+    void*        postUpdateDispelList;  // 08
+    std::uint8_t flags;                 // 10
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
-// Partial view.
+// Partial view: the slots after the destructor are left out.
 class ActorValueOwner
 {
 public:
     virtual ~ActorValueOwner();  // 00
 };
 
-// Partial view: the first three bases; the function hands the third, at 0xB8, on.
-class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner
+class IMovementInterface
+{
+public:
+    virtual ~IMovementInterface();  // 00
+};
+
+class IMovementState : public IMovementInterface
+{
+};
+
+// What an actor is doing, in two words of bits.
+class ActorState : public IMovementState
+{
+public:
+    std::uint32_t actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
+};
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
+
+class BSTransformDeltaEvent;
+class bhkCharacterMoveFinishEvent;
+
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+// Partial view: the function hands the base at 0xB8 on.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 };
 

@@ -13,7 +13,7 @@ void NavMeshObstacleManager::OnDoorClose(TESObjectREFR* a_doorRef)
     AutoMemContext memContext(kObstacleMemContext);
     BSWriteLockGuard guard(g_obstacleLock31ecc80);
 
-    const std::uint32_t formID = a_doorRef->GetFormID();
+    const std::uint32_t formID = a_doorRef->formID;
     TESBoundObject* object = a_doorRef->GetObjectReference();
     if (object->formType == TESObjectDOOR::kDoorFormType) {
         if (!static_cast<TESObjectDOOR*>(object)->IsSliding()) {

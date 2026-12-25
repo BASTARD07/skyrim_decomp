@@ -1,14 +1,15 @@
-// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ExtraDataList::GetByType with the lock, from the cited sibling file (CC0-1.0); as in the merged unit skyrim_shared/refs/TESObjectREFR_2f3af0.h, here with the record's class as a template argument.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14047c410.cpp:40
 // TESObjectREFR, TESForm, TESBoundObject, TESFurniture, Actor, BSTArray, ExtraDataType, kUsedMarkers, kReservedMarkers, FormType, Furniture, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// ExtraUsedMarkers, ExtraReservedMarkers, BSExtraData, next, BaseExtraList, BaseExtraList::data, presence, ExtraDataList, _lock, GetByType, a_type, formFlags, formID, inGameFormFlags, formType, extraList, BSTArray::data, capacity, size, usedMarkers, reservedMarkerArray, unk28, MarkerUsedData, markerID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraUsedMarkers, ExtraReservedMarkers, BSExtraData, next, BaseExtraList, BaseExtraList::data, presence, ExtraDataList, _lock, GetByType, a_type, formFlags, formID, inGameFormFlags, formType, GetType, BSTArray::data, capacity, size, usedMarkers, reservedMarkerArray, unk28, MarkerUsedData, markerID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetExtraDataUnsafe, actorinMarker, expiration: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetMarkerUser, GetMarkerReserver, auiIndex, CalculateFirstFreeMarkerFunctor, pActorC, rFurRef, uiMarkerid, pReservedMarkerExtraData, ForEachEnabledMarkerIndex, arFunctor, apActorC, abIgnoreReservations, locker: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// OBJ_REFR::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of the reference data there
-// Function2ff700, unk00, unk08, unk0C, unk14, unk1B, unk30, unk48: GUESS(low)
+// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
+// Function2ff700, unk*: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, BSPointerHandle, BSPointerHandleManagerInterface, NiPointer, BSHandleRefObject: declared and labelled in the included headers
 #pragma once
 
@@ -19,7 +20,9 @@
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class Actor;
+class TESObjectCELL;
 class TESObjectREFR;
+struct LOADED_REF_DATA;
 
 enum class ExtraDataType
 {
@@ -37,7 +40,8 @@ using ActorHandle = BSPointerHandle<Actor>;
 class BSExtraData
 {
 public:
-    virtual ~BSExtraData();  // 00
+    virtual ~BSExtraData();                 // 00
+    virtual ExtraDataType GetType() const;  // 01
 
     BSExtraData* next;  // 08
 };
@@ -88,7 +92,8 @@ static_assert(sizeof(ExtraReservedMarkers) == 0x30, "ExtraReservedMarkers size")
 class BaseExtraList
 {
 public:
-    std::uint64_t unk00;     // 00
+    virtual ~BaseExtraList();  // 00
+
     BSExtraData*  data;      // 08
     std::uint8_t* presence;  // 10
 };
@@ -111,6 +116,7 @@ public:
 };
 static_assert(offsetof(ExtraDataList, _lock) == 0x18, "ExtraDataList::_lock offset");
 
+// Partial view: the slots after the destructor are left out.
 class TESForm
 {
 public:
@@ -129,18 +135,43 @@ class TESBoundObject : public TESForm
 {
 };
 
-// Partial view of a reference.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+struct BSAnimationGraphEvent;
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// Partial view of a placed reference: the slots the class adds are left out.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     std::uint32_t Function2ff700(const Actor* apActorC, bool abIgnoreReservations);  // compared: 0x2ff700
 
-    std::uint64_t   unk30[2];         // 30
-    TESBoundObject* objectReference;  // 40
-    std::uint64_t   unk48[5];         // 48
-    ExtraDataList   extraList;        // 70
+    TESBoundObject*  objectReference;  // 40
+    float            angle[3];         // 48
+    float            location[3];      // 54
+    TESObjectCELL*   parentCell;       // 60
+    LOADED_REF_DATA* loadedData;       // 68
+    ExtraDataList    extraList;        // 70
+    std::uint64_t    unk90;            // 90
+    std::uint16_t    refScale;         // 98
+    std::int8_t      modelState;       // 9A
+    bool             preDestroyed;     // 9B
+    std::uint32_t    unk9C;            // 9C
 };
 static_assert(offsetof(TESObjectREFR, objectReference) == 0x40, "TESObjectREFR::objectReference offset");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 
 class Actor : public TESObjectREFR

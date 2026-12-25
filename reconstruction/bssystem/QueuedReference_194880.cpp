@@ -20,7 +20,8 @@ void QueuedReference::CreateAnimationGraph(const NiPointer<TESObjectREFR>& aspHo
             AnimationSystemUtils::QueuedReferenceAnimationTask task(aspHolder, ProjectToLoadA, kProjectCount, kPriority);
             task.AttemptForceProcess();
             BSTSmartPointer<BipedAnim> biped;
-            if (biped = aspHolder->GetBiped2()) {
+            biped = aspHolder->GetBiped2();
+            if (biped) {
                 biped->LoadBipedAnimationGraphs();
             }
         }

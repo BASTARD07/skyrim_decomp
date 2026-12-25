@@ -1,21 +1,22 @@
 // Source exposure: mixed (sibling sources; CrashLogger PDB names; community declarations through merged units; merged units of this project; the pinned image listing).
 // Code origin: CheckAim was drafted from the pinned image listing before the cited sibling body was read, then given its names; CombatController, CombatActorRef and CombatActorLock follow the merged unit skyrim/ai/combat/CombatActorRef.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: CombatController::GetAttackerRef and CombatActorLock::CombatActorLock from skyrim/ai/combat/CombatActorRef.h; CombatAimController::GetAttacker from the first cited sibling
+// Adapted bodies: CombatController::GetAttackerRef and CombatActorLock::CombatActorLock from skyrim/ai/combat/CombatActorRef.h; CombatAimController::GetAttacker from f4_decomp src/f4staging/f4blk_140fe0000_f_f5.cpp:378
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_f_f5.cpp:378
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_7_f2.cpp:12
-// CombatAimController: EXE_RTTI; its other bases and most of its slots are left out
+// CombatAimController, CombatAimControllerBase, CombatObject, NiRefObject: EXE_RTTI; the class table of the image has the compared function in slot 07
+// NiRefObject::DeleteThis, GetObjectType, SaveGame, LoadGame, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AITimer, AITimer::aiTimer, AITimer::timer: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatAimController::CheckAim, CombatAimController::Update, CombatAimController::GetAttacker: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CrashLogger calls the compared function IsFacingTarget
 // mcaster, P, field_24, combat_control, target, priority1, priority2: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatController, attackerHandle, targetHandle, handleCount, cachedAttacker, cachedTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatController::GetAttackerRef: GUESS(low); the names of CombatActorRef.h
-// Slot00 to Slot07, aimFlags, AITimer::GetStartTime, a_handle, a_actor, a_other, a_maxAngle: GUESS(low)
+// Slot05, Slot06, Slot09, Slot0A, aimFlags, AITimer::GetStartTime, a_handle, a_actor, a_other, a_maxAngle: GUESS(low)
 // Character: CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::Function6add10: GUESS(low); the name of the merged unit skyrim_shared/actors/Character_6add10.h
 // g_clock324430c: GUESS(low); the name most merged units use for this global
 // Functionedbe70, a_vector: GUESS(low); the name of the merged unit unmapped/support/FreeFunction_edbe70.h, which takes a view of the first two numbers
-// CombatAimController::refCount: GUESS(low)
+// NiRefObject::refCount: GUESS(low)
 // Actor, NiPoint3, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, unk00, unk30: from the included headers, labelled there
 #pragma once
 
@@ -24,6 +25,8 @@
 
 #include "skyrim_shared/refs/HeldReference.h"
 
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
 class MagicCaster;
 
 // The direction of a vector in the ground plane, in radians.
@@ -45,6 +48,7 @@ struct CombatActorRef
 {
     // Names an actor by the one or the other.
     CombatActorRef(std::uint32_t a_handle, Actor* a_actor) : handle{ a_handle }, actor(a_actor) {}
+    // Copies the handle and the pointer.
     CombatActorRef(const CombatActorRef& a_other) : handle{ a_other.handle.handle }, actor(a_other.actor) {}
 
     ActorHandle handle;  // 00
@@ -98,20 +102,37 @@ struct AITimer
     float timer;    // 4
 };
 
-class CombatAimController
+class NiRefObject
 {
 public:
-    virtual ~CombatAimController();  // 00
-    virtual void Slot01();           // 01
-    virtual void Slot02();           // 02
-    virtual void Slot03();           // 03
-    virtual void Slot04();           // 04
-    virtual void Slot05();           // 05
-    virtual void Slot06();           // 06
-    virtual void Slot07();           // 07
-    virtual void Update();           // 08
+    virtual ~NiRefObject();     // 00
+    virtual void DeleteThis();  // 01
 
-    bool CheckAim(float a_maxAngle);  // compared: 0x80a0b0
+    std::uint32_t refCount;  // 08
+};
+
+class CombatObject : public NiRefObject
+{
+public:
+    virtual std::uint32_t GetObjectType() = 0;           // 02
+    virtual void SaveGame(BGSSaveGameBuffer* a_buf);  // 03
+    virtual void LoadGame(BGSLoadGameBuffer* a_buf);  // 04
+};
+static_assert(sizeof(CombatObject) == 0x10, "CombatObject size");
+
+class CombatAimControllerBase : public CombatObject
+{
+};
+
+class CombatAimController : public CombatAimControllerBase
+{
+public:
+    virtual void Slot05();                    // 05
+    virtual void Slot06();                    // 06
+    virtual bool CheckAim(float a_maxAngle);  // 07, compared: 0x80a0b0
+    virtual void Update();                    // 08
+    virtual void Slot09();                    // 09
+    virtual void Slot0A();                    // 0A
 
     // The actor that aims, or nobody without a combat controller.
     CombatActorRef GetAttacker() const
@@ -119,7 +140,6 @@ public:
         return combat_control ? combat_control->GetAttackerRef() : CombatActorRef(0, nullptr);
     }
 
-    std::uint32_t     refCount;        // 08
     MagicCaster*      mcaster;         // 10
     NiPoint3          P;               // 18
     std::uint32_t     field_24;        // 24

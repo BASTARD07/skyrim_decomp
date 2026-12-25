@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; the pinned image listing; the executable's run-time type information).
 // Code origin: declarations adapted from the community headers and the cited sibling files; offsets checked against the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NonTransControllerTargetFinder::operator() and the ConstructionInfo constructor from the first sibling file below, hkRefPtr from the second, BSTArray::begin and BSTArray::end from the third, BSTArray::ForEach from the fourth (all CC0-1.0).
+// Adapted bodies: NonTransControllerTargetFinder::operator() and the ConstructionInfo constructor from f4_decomp f4blk_141630000_a_o2.cpp:1309, hkRefPtr from f4blk_141610000_d_f4.cpp:95, BSTArray::begin and BSTArray::end from f4blk_141610000_d_o2.cpp:91, BSTArray::ForEach from f4blk_140690000_b_o2.cpp:458 (all CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141630000_a_o2.cpp:1309
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_d_f4.cpp:95
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_d_o2.cpp:91
@@ -24,11 +24,16 @@
 // UpdateControllerTargetsbcc140, current, a_current, a_functor, result, last, a_skeleton, a_root, a_other, targetsDirty: GUESS(low)
 // hkbCharacter::nearbyCharacters, hkbCharacter::currentLOD, hkbCharacter::numTracksInLOD, hkbCharacter::name, hkbCharacter::ragdollDriver, hkbCharacter::characterControllerDriver, hkbCharacter::footIkDriver, hkbCharacter::handIkDriver, hkbCharacter::setup, hkbCharacter::behaviorGraph, hkbCharacter::projectData, hkbCharacter::animationBindingSet, hkbCharacter::raycastInterface, hkbCharacter::world, hkbCharacter::eventQueue, hkbCharacter::worldFromModel, hkbCharacter::poseLocal, hkbCharacter::numPoseLocal, hkbCharacter::deleteWorldFromModel, hkbCharacter::deletePoseLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); pointers to types not used here are kept bare
 // nearbyCharactersSize, nearbyCharactersCapacity, unk24, unk9E: GUESS(low)
+// BSIRagdollDriver, BSTEventSource, BSTEventSink, BSTransformDeltaEvent, BSAnimationGraphEvent: EXE_RTTI; partial views, the bases of the graph
+// sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// lockOwner, lockCount: GUESS(low)
+// BSIntrusiveRefCounted: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSIntrusiveRefCounted.h"
 #include "bshavok/hkReferencedObject_aa26b0.h"
 
 class BSFadeNode;
@@ -249,16 +254,50 @@ public:
     std::uint32_t         uiFloatSlots;  // 10
 };
 
-// Partial view: the bases and the members not used here are unk regions.
-class BShkbAnimationGraph
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Sends events of one kind to those who asked for them.
+template <class Event>
+class BSTEventSource
+{
+public:
+    BSTArray<BSTEventSink<Event>*> sinks;                // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;     // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;   // 30
+    std::uint32_t                  lockOwner;            // 48
+    std::uint32_t                  lockCount;            // 4C
+    bool                           notifying;            // 50
+};
+
+// Partial view: the slots after the destructor are left out.
+class BSIRagdollDriver
+{
+public:
+    virtual ~BSIRagdollDriver();  // 00
+};
+
+class BSTransformDeltaEvent;
+struct BSAnimationGraphEvent;
+
+// Partial view: the members not used here are named by their place.
+class BShkbAnimationGraph :
+    public BSIRagdollDriver,                       // 000
+    public BSIntrusiveRefCounted,                  // 008
+    public BSTEventSource<BSTransformDeltaEvent>,  // 010
+    public BSTEventSource<BSAnimationGraphEvent>   // 068
 {
 public:
     void UpdateControllerTargetsbcc140();  // compared: 0xbcc140
 
-    std::uint8_t                   unk000[0xC0];       // 000
     hkbCharacter                   characterInstance;  // 0C0
     BSTArray<void*>                boneNodes;          // 160
-    BSTArray<BShkNonTransformController*> fadeControllers;    // 178
+    BSTArray<BShkNonTransformController*> fadeControllers;  // 178
     std::uint8_t                   unk190[0x88];       // 190
     NiPointer<BSFadeNode>          rootNode;           // 218
     std::uint8_t                   unk220[0x22];       // 220

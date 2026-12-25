@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; sibling sources).
-// Code origin: original reconstruction from the pinned image listing, except the bodies named below, which follow merged units; the first cited sibling body, a related function, was read after drafting, and only the name SendLockChanged comes from it.
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; sibling sources; the executable's run-time type information).
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; f4blk_1403e0000_d_o2.cpp:462 of f4_decomp, a related function, was read after drafting, and only the name SendLockChanged comes from it
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSHandleRefObject, NiPointer, BSPointerHandleLookup, BSPointerHandleManagerInterface and BSPointerHandleSmartPointer from the merged unit skyrim_shared/refs/BSPointerHandleLookup.h, whose NiPointer has no copy constructor; NiPointer's copy constructor and Attach follow AttachedReference of the merged unit bscore/CountedReference.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_d_o2.cpp:462
@@ -15,7 +15,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles BSPointerHandleManagerInterface::GetSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectREFR, TESForm, ScriptEventSourceHolder, BSTEventSource, ObjectRefHandle, BSHandleRefObject, DeleteThis, IncRefCount, DecRefCount, kRefCountMask, NiPointer, reset, get, a_rhs, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// DoorTeleportData, linkedDoor, position, rotation, DoorTeleportData::flags, ExtraDataList, BaseExtraList::data, BaseExtraList::presence, _lock, AddChange, a_changeFlags, kLockExtra, extraList, TESLockChangedEvent, lockedObject, SendEvent, a_event, REFR_LOCK, BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DoorTeleportData, linkedDoor, position, rotation, DoorTeleportData::flags, ExtraDataList, BaseExtraList::data, BaseExtraList::presence, _lock, AddChange, a_changeFlags, kLockExtra, formFlags, formID, inGameFormFlags, formType, TESLockChangedEvent, lockedObject, SendEvent, a_event, REFR_LOCK, BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetLockData, GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/extradata/ExtraDataList_163940.h
 // RemoveLock: GUESS(low); the name of the merged unit skyrim_shared/extradata/BSExtraDataList.h
 // GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -23,7 +23,9 @@
 // SendLockChanged: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a free function there
 // GetHandle, ChangeFlags, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Attach: GUESS(low); the name of the merged unit bscore/CountedReference.h
-// Function3011f0, a_object, lockChangedEvent, old, entry, index, age, Unk01..Unk09, unk00, unk08, unk30, unk000: GUESS(low)
+// Function3011f0, a_object, lockChangedEvent, old, entry, index, age, Unk01..Unk09, unk*: GUESS(low)
+// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
 #pragma once
 
 #include <cstddef>
@@ -200,20 +202,30 @@ struct DoorTeleportData
 };
 static_assert(sizeof(DoorTeleportData) == 0x20, "DoorTeleportData size");
 
-class REFR_LOCK;
 class BSExtraData;
+class REFR_LOCK;
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
 
-class ExtraDataList
+// The records of a list and the bits that tell which types it has.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*  data;      // 08
+    std::uint8_t* presence;  // 10
+};
+
+class ExtraDataList : public BaseExtraList
 {
 public:
     REFR_LOCK*        GetLockData();      // callee at 0x164480
     DoorTeleportData* GetTeleportData();  // callee at 0x1644b0
     void              RemoveLock();       // callee at 0x16e7d0
 
-    std::uint64_t unk00;     // 00
-    BSExtraData*  data;      // 08
-    std::uint8_t* presence;  // 10
-    std::uint64_t _lock;     // 18
+    std::uint64_t _lock;  // 18
 };
 
 class TESForm
@@ -231,12 +243,34 @@ public:
     virtual void Unk09();                                // 09
     virtual bool AddChange(std::uint32_t a_changeFlags);  // 0A
 
-    std::uint64_t unk08[3];  // 08
+    std::uint64_t unk08;            // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B[5];         // 1B
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// Partial view of a reference.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+struct BSAnimationGraphEvent;
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// Partial view of a placed reference: the slots the class adds are left out.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     enum ChangeFlags : std::uint32_t
@@ -255,9 +289,19 @@ public:
 
     void Function3011f0();  // compared: 0x3011f0
 
-    std::uint64_t unk30[8];   // 30
-    ExtraDataList extraList;  // 70
+    TESBoundObject*  objectReference;  // 40
+    float            angle[3];         // 48
+    float            location[3];      // 54
+    TESObjectCELL*   parentCell;       // 60
+    LOADED_REF_DATA* loadedData;       // 68
+    ExtraDataList    extraList;        // 70
+    std::uint64_t    unk90;            // 90
+    std::uint16_t    refScale;         // 98
+    std::int8_t      modelState;       // 9A
+    bool             preDestroyed;     // 9B
+    std::uint32_t    unk9C;            // 9C
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 
 // Tells listeners that the lock of a reference is not what it was.

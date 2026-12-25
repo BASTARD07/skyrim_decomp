@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; through the merged units, sibling symbol-file names).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; through the merged units, sibling symbol-file names; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing before the cited sibling bodies were read; the array and table bodies follow the merged units named below; names from the siblings are labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTScatterTable::begin, BSTScatterTable::end and Iterator from skyrim/ai/combat/CombatBehaviorTreeManager_874660.h; BSScrapArray::Clear, SetAllocSize and Add from bscore/BSTSmallArray_19aa30.h, bscore/BSTArray2d3e00.h and IAnimationGraphManagerHolder_553620.h.
@@ -9,17 +9,23 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_1_f4.cpp:103 (BSTScatterTable::begin; read after this function matched)
 // BShkbAnimationGraph, BSFixedString, BSFixedString::_data, projectDBData, BSTScatterTable, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, data, capacity, size, next, begin, end, entries, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProjectDBData: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetAllocSize_ce0c10: SYMBOLS(tesv-2013-map); the name of the accepted unit bscore/BSTArray2d3e00.h
+// SetAllocSize_ce0c10: SYMBOLS(tesv-2013-map); the name of the merged unit bscore/BSTArray2d3e00.h
 // array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: declared in unmapped/represented/BSTArrayReserve.h
 // Iterator, cur, freeCount, sentinel, found, key, Clear, Add, AddUninitialized, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetVariableNamesbcfa30, variableIndices, Entry, endPtr, Count, ScrapFunctor, allocator, SetAllocSize: GUESS(low)
 // a_names, a_other, a_cur, a_end, a_item, a_newSize, a_functor, a_capacity, a_itemSize, a_array, a_allocator, a_allocSize, item, count: GUESS(low)
+// BSIRagdollDriver, BSTEventSource, BSTEventSink, BSTransformDeltaEvent, BSAnimationGraphEvent: EXE_RTTI; partial views, the bases of the graph
+// sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// lockOwner, lockCount: GUESS(low)
+// BSIntrusiveRefCounted: from the included header, labelled there
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <new>
 
+#include "bscore/BSIntrusiveRefCounted.h"
 #include "unmapped/represented/BSTArrayReserve.h"
 
 // A pooled string.
@@ -181,13 +187,59 @@ struct ProjectDBData
 };
 static_assert(offsetof(ProjectDBData, variableIndices) == 0x70, "variableIndices offset");
 
-// Partial view: everything before the project data is one unknown region.
-class BShkbAnimationGraph
+template <class T>
+class BSTArray
+{
+public:
+    T*            data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t size;      // 10
+    std::uint32_t unk14;     // 14
+};
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Sends events of one kind to those who asked for them.
+template <class Event>
+class BSTEventSource
+{
+public:
+    BSTArray<BSTEventSink<Event>*> sinks;                // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;     // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;   // 30
+    std::uint32_t                  lockOwner;            // 48
+    std::uint32_t                  lockCount;            // 4C
+    bool                           notifying;            // 50
+};
+
+// Partial view: the slots after the destructor are left out.
+class BSIRagdollDriver
+{
+public:
+    virtual ~BSIRagdollDriver();  // 00
+};
+
+class BSTransformDeltaEvent;
+struct BSAnimationGraphEvent;
+
+// Partial view: the character and the arrays between the bases and the project data are not used here.
+class BShkbAnimationGraph :
+    public BSIRagdollDriver,                       // 000
+    public BSIntrusiveRefCounted,                  // 008
+    public BSTEventSource<BSTransformDeltaEvent>,  // 010
+    public BSTEventSource<BSAnimationGraphEvent>   // 068
 {
 public:
     void GetVariableNamesbcfa30(BSScrapArray<BSFixedString>& a_names) const;  // compared: 0xbcfa30
 
-    std::uint8_t   unk000[0x200];  // 000
+    std::uint64_t  unk0C0[40];     // 0C0
     ProjectDBData* projectDBData;  // 200
 };
 static_assert(offsetof(BShkbAnimationGraph, projectDBData) == 0x200, "projectDBData offset");

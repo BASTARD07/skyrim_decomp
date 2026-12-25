@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x8f4530 BleedoutCameraState::UpdateTranslation
-// Adapted bodies: BleedoutCameraState::UpdateTranslation from the first cited sibling; NiPoint3::operator= from the second one;
+// Adapted bodies: BleedoutCameraState::UpdateTranslation from f4_decomp f4blk_141240000_2_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:112; NiPoint3::operator= from f4_decomp f4blk_141240000_6_o2.cpp:791;
 // NiPoint3::operator+= and NiMatrix3::operator* from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:58 and src/RE/N/NiMatrix3.cpp:187 (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_2_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:112
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_6_o2.cpp:791

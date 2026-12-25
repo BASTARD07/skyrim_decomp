@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_1_o2.cpp:197
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_e_f5.cpp:8
-// BGSPackageDataRef, IAIWorldLocationHandle, IPackageData: EXE_RTTI
-// a_context: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSPackageDataRef, IAITarget, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle, IPackageData: EXE_RTTI; two template bases between the first two are left out
+// a_context, GetAsPackageLocation, IsRefAtLocation, PackageLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAIWorldLocation, AIWorldLocationContext, AITargetContext, AllocateLocation, rUser, rPackageData, pQuest, TESObjectREFR::GetRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PackageTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); GetRef is the name the merged unit PackageTarget_4a5d10.h gives the callee
 // BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSPointerHandleManagerInterface::GetSmartPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -120,11 +120,15 @@ public:
 // Builds a location of the given radius around a reference.
 const IAIWorldLocation* CreateRefLocation448940(const CountedRef450e00<Refr450e00>& a_ref, float a_radius);  // callee at 0x448940
 
+class PackageLocation;
+
 class IAIWorldLocationHandle
 {
 public:
-    virtual ~IAIWorldLocationHandle();                                                              // 00
-    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& a_context) const = 0;  // 01
+    virtual ~IAIWorldLocationHandle();                                                               // 00
+    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& a_context) const = 0;   // 01
+    virtual PackageLocation* GetAsPackageLocation();                                                 // 02
+    virtual bool IsRefAtLocation(AIWorldLocationContext& a_context, Refr450e00* a_ref) const = 0;  // 03
 };
 
 class IPackageData
@@ -133,8 +137,17 @@ public:
     virtual ~IPackageData();  // 00
 };
 
+class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData
+{
+};
+
+// What a procedure is aimed at; its own virtual functions are left out.
+class IAITarget : public IPackageDataAIWorldLocationHandle
+{
+};
+
 // A reference among the data of a package, given as a package target.
-class BGSPackageDataRef : public IAIWorldLocationHandle, public IPackageData
+class BGSPackageDataRef : public IAITarget
 {
 public:
     const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& a_context) const override;  // 01, compared: 0x4539e0

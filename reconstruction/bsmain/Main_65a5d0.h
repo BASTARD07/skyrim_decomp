@@ -4,6 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d30000_a_f5.cpp:371
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d40000_3_f2.cpp:51
 // AutoMemContext, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: from the included headers, labelled there
+// PositionPlayerEvent, BSGamerProfileEvent: EXE_RTTI; the two event sinks are the bases of Main in the run-time type information of the image
+// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Main, Actor, ActorHandle, ProcessLists, highActorHandles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
 // Main::OnIdle_UpdateHighActorsArraySorted, fMaxDistance, HighActorSortLambda, pfSqMaxDist, BSTTuple, first, second, TupleUtils, FirstObjectSortingFunctor, ArraySort, ArrayPartitionRecursive, ArrayQuickSortRecursive, arArray, arFunctor, aiLowIndex, aiHighIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArrayInternal, SwapItems, SwapItems::Swap, Swap: SYMBOLS(tesv-2013-map); as in the merged unit named above
@@ -22,6 +24,10 @@
 #include "bscore/BSTArray.h"
 
 class Actor;
+struct BSGamerProfileEvent;
+struct PositionPlayerEvent;
+template <class Event>
+class BSTEventSource;
 
 struct ActorHandle
 {
@@ -139,26 +145,39 @@ struct HighActorSortLambda
     float& pfSqMaxDist;  // 00
 };
 
-// The handles of the actors that get the most attention.
-class ActorHandleArray : public BSTArray<ActorHandle>
-{
-public:
-    template <class F>
-    void ForEach(const F& a_functor);  // callee at 0x65fda0
-};
+// Calls a functor for every element.
+template <class T, class F>
+void ForEach(BSTArray<T>& a_array, const F& a_functor);  // callee at 0x65fda0
 
 class ProcessLists
 {
 public:
-    std::uint64_t    unk00[6];          // 00
-    ActorHandleArray highActorHandles;  // 30
+    std::uint64_t         unk00[6];          // 00
+    BSTArray<ActorHandle> highActorHandles;  // 30, the actors that get the most attention
 };
 static_assert(offsetof(ProcessLists, highActorHandles) == 0x30, "highActorHandles offset");
 
-extern ProcessLists*        g_processLists219e570;             // data at 0x219e570
-extern BSTArray<ActorEntry> g_array32307a0;                   // data at 0x32307a0; the actors in order
+extern ProcessLists*        g_processLists219e570;  // data at 0x219e570
+extern BSTArray<ActorEntry> g_array32307a0;         // data at 0x32307a0; the actors in order
 
-class Main
+enum class BSEventNotifyControl : std::int32_t
+{
+    kContinue = 0
+};
+
+// Receives events of one kind.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();                                                                                    // 00
+    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
+};
+
+// Partial view: its members are left out.
+class Main :
+    public BSTEventSink<PositionPlayerEvent>,  // 00
+    public BSTEventSink<BSGamerProfileEvent>   // 08
 {
 public:
     void OnIdle_UpdateHighActorsArraySorted(float fMaxDistance);  // compared: 0x65a5d0

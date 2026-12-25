@@ -37,6 +37,7 @@ class BSTSmartPointer;
 
 using RefHandle = std::uint32_t;
 
+// Partial view: the bases that a counted pointer to an actor needs.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
@@ -71,6 +72,7 @@ extern float g_frameSeconds327560c;      // data at 0x327560c
 extern float g_dragonMaxPitch20b3ed0;    // data at 0x20b3ed0, in degrees
 extern float g_dragonPitchZoom20ba690;   // data at 0x20ba690
 
+// Partial view: the slots after the destructor are left out.
 class TESCamera
 {
 public:

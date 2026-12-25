@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ImpactData::FinishLoadGame, with its last part as ImpactData::RestoreWorldObject, and Projectile::FinishLoadGame from the cited fnv_decomp file (CC0-1.0); the f4_decomp one was read after the match and gives two member names.
@@ -33,6 +33,7 @@ inline void ImpactData::FinishLoadGame()
             if (sTargetWorldObjectCount != count) {
                 LogLoadGameError(g_worldObjectCountChanged1943120, reference->GetFormEditorID(), reference->GetFormID(), sTargetWorldObjectCount, count);
             } else {
+                // NOTE: original: the index that was tested above is tested once more in here.
                 RestoreWorldObject(*reference.get());
             }
         }

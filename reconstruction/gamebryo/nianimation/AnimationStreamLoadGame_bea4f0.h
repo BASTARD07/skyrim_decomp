@@ -1,14 +1,14 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing and its run-time type information; through the merged units, sibling symbol-file names).
-// Code origin: original, except the array bodies, which follow the merged IAnimationGraphManagerHolder_553620.h, and ID (copy constructor, FileKey), which follows the merged EntryDBBase_20bd20.h.
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSScrapArray::Add and BSScrapArray::SetAllocSize from IAnimationGraphManagerHolder_553620.h and bscore/BSTArray2d3e00.h; ID::ID(const ID&) and ID::FileKey from bssystem/EntryDBBase_20bd20.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142522880.cpp:29 resembles BSScrapArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140242360.cpp:91 (BSScrapArray::Add; read after the array bodies were drafted)
 // AnimationStreamLoadGame, IAnimationStreamRead: EXE_RTTI
-// BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, data, capacity, size, BSResource::ID, file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SetAllocSize_ce0c10: SYMBOLS(tesv-2013-map); the name of the accepted unit bscore/BSTArray2d3e00.h
+// BGSLoadGameBuffer, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, data, capacity, size, BSResource::ID, file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetAllocSize_ce0c10: SYMBOLS(tesv-2013-map); the name of the merged unit bscore/BSTArray2d3e00.h
 // array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: declared in unmapped/represented/BSTArrayReserve.h
-// Functionbea4f0, ReadFlag, GetVersion, ReadID, ReadCount, Slot00, Slot02, Slot03, Slot04, Slot06, Slot08, Slot09, Slot0A, kFirstVersionWithFlag, FileKey, IsEmpty, SetAllocSize, ScrapFunctor, allocator: GUESS(low)
+// Functionbea4f0, ReadFlag, GetVersion, ReadID, ReadCount, loadBuffer, Slot02, Slot03, Slot04, Slot06, Slot08, Slot09, Slot0A, kFirstVersionWithFlag, FileKey, IsEmpty, SetAllocSize, ScrapFunctor, allocator: GUESS(low)
 // Add, AddUninitialized, Clear, QBuffer, QAllocSize, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_files, a_flag, a_value, a_item, a_newSize, a_functor, a_capacity, a_itemSize, a_array, a_allocator, a_allocSize, a_other: GUESS(low)
 #pragma once
@@ -39,6 +39,8 @@ namespace BSResource
     };
     static_assert(sizeof(ID) == 0xC, "ID size");
 }
+
+class BGSLoadGameBuffer;
 
 // The storage of a scratch array, which keeps the heap it came from.
 class BSScrapArrayAllocator
@@ -106,7 +108,7 @@ static_assert(sizeof(BSScrapArray<void*>) == 0x20, "BSScrapArray size");
 class IAnimationStreamRead
 {
 public:
-    virtual void         Slot00();                          // 00
+    virtual ~IAnimationStreamRead();                        // 00
     virtual std::uint8_t GetVersion();                      // 01
     virtual void         Slot02();                          // 02
     virtual void         Slot03();                          // 03
@@ -127,4 +129,6 @@ public:
 
     // guess: the first save version that carries the flag
     static constexpr std::uint8_t kFirstVersionWithFlag = 0x35;
+
+    BGSLoadGameBuffer* loadBuffer;  // 08
 };

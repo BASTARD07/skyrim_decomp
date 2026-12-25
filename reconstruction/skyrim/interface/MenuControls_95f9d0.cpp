@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project; the pinned image listing).
-// Code origin: original, from the pinned image listing
+// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project; the pinned image listing; the executable's run-time type information).
+// Code origin: drafted from the pinned image listing; the header names the adapted inline bodies it uses
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0x95f9d0 MenuControls::Function95f9d0

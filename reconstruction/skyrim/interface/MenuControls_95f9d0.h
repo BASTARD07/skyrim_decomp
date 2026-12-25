@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project; the pinned image listing).
-// Code origin: original, from the pinned image listing; the constructors of the events follow the merged unit bsinput/ButtonEvent_cfafe0.h
+// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project; the pinned image listing; the executable's run-time type information).
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: IDEvent::IDEvent from the merged unit bsinput/ButtonEvent_cfafe0.h; UI::GameIsPaused from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/U/UI.cpp (MIT)
@@ -15,10 +15,16 @@
 // EventSource992740::Function9928f0: GUESS(low); CrashLogger calls it Console::ProcessConsoleCommandQueue, which does not fit the owner's merged name
 // g_tes32303b8, g_ui219e5c0, g_interfaceStrings21a05c8, g_uiMessageQueue21a05c0: GUESS(low); the names other units of this project give these globals
 // MenuControls::Function95f9d0, UI::Function1169d20, UI::Function116aa10, Function9acff0, a_flag, g_userEvents32048d0, kNoDevice, kNoIDCode, unk*, Unk_*: GUESS(low)
+// BSTEventSink, BSTEventSource, ICellAttachDetachEventSource, CellAttachDetachEvent, PositionPlayerEvent, ArchiveStreamOpenedEvent, MenuModeChangeEvent: EXE_RTTI; partial views, the bases of TES and MenuControls
+// BSTArray, sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// attachDetachEvents, lockOwner, lockCount: GUESS(low); the event source is a base class of its owner in the run-time type information
+// BSIntrusiveRefCounted: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../bscore/BSIntrusiveRefCounted.h"
 
 class BSFixedString
 {
@@ -86,8 +92,7 @@ public:
 };
 static_assert(sizeof(ButtonEvent) == 0x30, "ButtonEvent size");
 
-// Partial view: the slots up to the one for buttons.
-class MenuEventHandler
+class MenuEventHandler : public BSIntrusiveRefCounted
 {
 public:
     virtual ~MenuEventHandler();                     // 00
@@ -104,13 +109,68 @@ class MenuOpenHandler : public MenuEventHandler
 {
 };
 
-// Partial view: two flags of cell tests that are under way.
-class TES
+template <class T>
+class BSTArray
 {
 public:
-    std::uint8_t unk000[0x137];     // 000
-    bool         runningCellTests;   // 137
-    bool         runningCellTests2;  // 138
+    T*            data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t size;      // 10
+    std::uint32_t unk14;     // 14
+};
+static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Sends events of one kind to those who asked for them.
+template <class Event>
+class BSTEventSource
+{
+public:
+    BSTArray<BSTEventSink<Event>*> sinks;                // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;     // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;   // 30
+    std::uint32_t                  lockOwner;            // 48
+    std::uint32_t                  lockCount;            // 4C
+    bool                           notifying;            // 50
+};
+
+struct CellAttachDetachEvent;
+struct PositionPlayerEvent;
+class MenuModeChangeEvent;
+
+namespace BSResource
+{
+    struct ArchiveStreamOpenedEvent;
+}
+
+class ICellAttachDetachEventSource
+{
+public:
+    virtual ~ICellAttachDetachEventSource();  // 00
+
+    BSTEventSource<CellAttachDetachEvent> attachDetachEvents;  // 08
+};
+static_assert(sizeof(ICellAttachDetachEventSource) == 0x60, "ICellAttachDetachEventSource size");
+
+// Partial view: two flags of cell tests that are under way.
+class TES :
+    public ICellAttachDetachEventSource,                        // 000
+    public BSTEventSink<BSResource::ArchiveStreamOpenedEvent>,  // 060
+    public BSTEventSink<PositionPlayerEvent>                    // 068
+{
+public:
+    std::uint64_t unk070[24];         // 070
+    std::uint8_t  unk130[7];          // 130
+    bool          runningCellTests;   // 137
+    bool          runningCellTests2;  // 138
 };
 static_assert(offsetof(TES, runningCellTests) == 0x137, "TES::runningCellTests offset");
 
@@ -131,7 +191,7 @@ static_assert(offsetof(UI, numPausesGame) == 0x160, "UI::numPausesGame offset");
 
 class IUIMessageData;
 
-enum class UI_MESSAGE_TYPE
+enum class UI_MESSAGE_TYPE : std::uint32_t
 {
     kReshow = 2
 };
@@ -180,12 +240,15 @@ extern UserEvents*       g_userEvents32048d0;        // data at 0x32048d0
 extern UIMessageQueue*   g_uiMessageQueue21a05c0;    // data at 0x21a05c0
 
 // Partial view: the handler that opens menus.
-class MenuControls
+class MenuControls :
+    public BSTEventSink<InputEvent*>,         // 00
+    public BSTEventSink<MenuModeChangeEvent>  // 08
 {
 public:
     void Function95f9d0();  // compared: 0x95f9d0
 
-    std::uint8_t     unk00[0x68];      // 00
+    std::uint64_t    unk10;            // 10
+    std::uint64_t    unk18[10];        // 18
     MenuOpenHandler* menuOpenHandler;  // 68
 };
 static_assert(offsetof(MenuControls, menuOpenHandler) == 0x68, "MenuControls::menuOpenHandler offset");

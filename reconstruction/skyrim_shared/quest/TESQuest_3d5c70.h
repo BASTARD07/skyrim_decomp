@@ -5,36 +5,28 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:795
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_2_o2.cpp:67
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:779
-// TESQuest, TESForm, TESObjectREFR, BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// refAliasMap, unk0A0, aliasAccessLock, formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuest, TESObjectREFR, BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// refAliasMap, unk0A0, aliasAccessLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTScatterTable, BSTScatterTableEntry, BSTScatterTableDefaultKVStorage::Key, BSTScatterTableDefaultKVStorage::Value, pNext, EntryType, ConstIterator, pCurr, pEnd, apCurr, apEnd, arRhs, BeginImpl, EndImpl, GetOccupied, apStart, bFound, uiSize, uiFree, uiLastFree, pTerminator, pTable: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTHashMap::GetValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of the iterator there, which returns the value
-// table: GUESS(low); as in skyrim_shared/quest/TESQuest_3d90a0.h (contributed separately, not merged)
+// table: GUESS(low)
 // g_invalidHandle219e55c: GUESS(low); as in the merged unit bsscript/GameFunctions_3678f0.h
 // RefPtr17ebe0: GUESS(low); the name of the merged unit skyrim/ai/ActorProcess_720580.h
 // ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function3d5c70, a_refID, arValue, pCur, unk00, TESForm::unk08, unk10, unk18: GUESS(low)
+// Function3d5c70, a_refID, arValue, pCur, unk*: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject: declared and labelled in the included headers
+// BGSStoryManagerTreeForm, BGSStoryManagerTreeForm::lastVisitorID, TESFullName, TESFullName::fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the bases of a quest
+// TESForm, BaseFormComponent: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSReadWriteLock.h"
+#include "skyrim_shared/forms/TESForm.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint64_t unk08;    // 08
-    std::uint32_t unk10;    // 10
-    std::uint32_t formID;   // 14
-    std::uint64_t unk18;    // 18
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
+// Partial view: the bases that a counted pointer to a reference needs.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
@@ -66,7 +58,7 @@ public:
     {
         // Starts at an entry, with a place to stop at.
         ConstIterator(const EntryType* apCurr, const EntryType* apEnd) : pCurr(apCurr), pEnd(apEnd) {}
-        // Nothing to give back.
+        // Holds nothing that has to be released.
         ~ConstIterator() {}
 
         // Copies out the value at this place, if there is one.
@@ -145,13 +137,31 @@ struct BSTHashMap
 };
 static_assert(sizeof(BSTHashMap<std::uint32_t, ObjectRefHandle>) == 0x30, "BSTHashMap size");
 
+// Partial view: the slots the class adds are left out.
+class BGSStoryManagerTreeForm : public TESForm
+{
+public:
+    std::uint32_t lastVisitorID;  // 20
+};
+static_assert(sizeof(BGSStoryManagerTreeForm) == 0x28, "BGSStoryManagerTreeForm size");
+
+// Partial view: the slots the class adds are left out.
+class TESFullName : public BaseFormComponent
+{
+public:
+    const char* fullName;  // 08
+};
+static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
+
 // Partial view of a quest.
-class TESQuest
+class TESQuest :
+    public BGSStoryManagerTreeForm,  // 000
+    public TESFullName               // 028
 {
 public:
     bool Function3d5c70(std::uint32_t a_refID) const;  // compared: 0x3d5c70
 
-    std::uint64_t                              unk00[14];        // 000
+    std::uint64_t                              unk038[7];        // 038
     BSTHashMap<std::uint32_t, ObjectRefHandle> refAliasMap;      // 070
     std::uint64_t                              unk0A0[6];        // 0A0
     mutable BSReadWriteLock                    aliasAccessLock;  // 0D0

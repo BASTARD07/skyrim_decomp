@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies, the array accessors from CommonLibSSE-NG; offsets are read from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_9_f2.cpp:107
@@ -16,6 +16,7 @@ float CombatUtilities::CalculateActorRange(Actor* apActor, TESObjectREFR* apTarg
 {
     float range = 0.0F;
     if (apActor && apActor->currentProcess) {
+        // NOTE: original: both helpers look for the process again, and the first for the list in it.
         range = GetMaximumEquippedRange(apActor);
         if (range == 0.0F && IsActorUsingUnarmed(apActor)) {
             const float scale = apActor->GetScale();

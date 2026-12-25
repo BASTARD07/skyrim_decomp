@@ -1,25 +1,31 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; sibling sources).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; sibling sources; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_f_o2.cpp:720
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_f_o2.cpp:3351
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411f0000_8_o2.cpp:268
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_8_f4.cpp:185 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bd0000_3_f4.cpp:375 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1411dba90.cpp:28 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e00000_f_f4.cpp:1616 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatPath, CombatPath::CombatPath, CombatPath::~CombatPath, CombatPath::actorhandle, CombatPath::state, CombatPath::last_state, CombatPath::speed, CombatPath::PathRetryTimer, CombatPath::timer, CombatPath::speedcontroller, CombatPath::sub_14082CCB0, CombatPathT: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatPathUtilities, CombatPathUtilities::CreateLandingPath, apActor, arDestinationWorldLoc, afHeading, afSearchRadius, aeLandingType, aParameters, LANDING_TYPE, apLandingRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CombatPathDestinationLocation, CombatPathDestinationLocation::location, CombatPathRequestLanding, CombatPathRequestLanding::spRequest, CombatPathRequestLanding::hLandingRef, CombatPathRequestLanding::fHeading, CombatPathRequestLanding::eLandingType, CombatPathRequestLanding::fSearchRadius, Request, Destination, request, destination: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSWorldLocation, BGSWorldLocation::pos, BGSWorldLocation::cellOrWorldSpace, NiPoint3, NiRefObject::_refCount, Actor, TESForm, TESObjectREFR, BSTSmartPointer, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatPathDestinationLocation, CombatPathDestinationLocation::location, CombatPathRequestLanding, CombatPathRequestLanding::hLandingRef, CombatPathRequestLanding::fHeading, CombatPathRequestLanding::eLandingType, CombatPathRequestLanding::fSearchRadius, Request, Destination, request, destination: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSWorldLocation, BGSWorldLocation::pos, BGSWorldLocation::cellOrWorldSpace, NiPoint3, Actor, TESForm, TESObjectREFR, BSTSmartPointer, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // g_defaultRadius19675c0: GUESS(low); named as in the merged unit skyrim/ai/combat/CombatPathT_8e9920.h
-// CombatPath::Function8da190, BSPathingRequest, BSPathingRequest::refCount, CombatPathDestinationLocation::radius, a_actor, a_location, a_arg, a_size, held, pointer, unk0C: GUESS(low)
+// CombatPath::Function8da190, pathingRequest, Adapted, T, CombatPathDestinationLocation::radius, a_actor, a_location, a_arg, a_size, held, pointer: GUESS(low)
+// CombatObject, CombatPathRequest, CombatPathDestination, CombatPathingRequestAdapter, CombatPathRequestAdapter, PathingRequestFlyLand, BSPathingRequest: EXE_RTTI; their order and offsets as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
+// AITimer, aiTimer: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiRefObject, BSIntrusiveRefCounted: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
+#include "../../../bscore/BSIntrusiveRefCounted.h"
 #include "../../../bscore/MemoryManager.h"
+#include "../../../gamebryo/nimain/NiObject.h"
 
 class Actor;
 class TESForm;
@@ -48,13 +54,11 @@ struct BGSWorldLocation
 };
 static_assert(sizeof(BGSWorldLocation) == 0x18, "BGSWorldLocation size");
 
-// What the request keeps a reference to.
-class BSPathingRequest
+// What the request keeps a reference to. Partial view: the slots after the destructor are left out.
+class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSPathingRequest();  // 00
-
-    long refCount;  // 08
 };
 
 // Holds one reference to a shared object.
@@ -62,12 +66,13 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    BSTSmartPointer() : pointer(nullptr) {}
     // Shares the object with the other pointer.
     BSTSmartPointer(const BSTSmartPointer& a_rhs) : pointer(a_rhs.pointer)
     {
         if (a_rhs.pointer) {
             // The count is changed atomically, since several threads hold references.
-            _InterlockedIncrement(&a_rhs.pointer->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&a_rhs.pointer->_refCount));
         }
     }
     // Gives the reference back; the last holder deletes the object.
@@ -75,7 +80,7 @@ public:
     {
         T* held = pointer;
         // The count is changed atomically, since several threads hold references.
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->_refCount)) == 0) {
             delete held;
         }
     }
@@ -84,21 +89,45 @@ public:
 };
 
 // The part of a path that says how to search for it.
-class CombatPathRequestLanding
+template <class T>
+class CombatPathRequest
+{
+public:
+    BSTSmartPointer<T> pathingRequest;  // 00
+};
+
+// Partial views: the classes between these two are left out.
+class CombatPathingRequestAdapter : public BSPathingRequest
+{
+};
+
+class PathingRequestFlyLand;
+
+// A request that wraps one of the flying requests; only the wrapped type's name is used here.
+template <class Adapted>
+class CombatPathRequestAdapter : public CombatPathRequest<CombatPathingRequestAdapter>
+{
+};
+
+// Searches for a way down.
+class CombatPathRequestLanding : public CombatPathRequestAdapter<PathingRequestFlyLand>
 {
 public:
     CombatPathRequestLanding(TESObjectREFR* apLandingRef, float afHeading, LANDING_TYPE aeLandingType, float afSearchRadius);  // callee at 0x8db080
 
-    BSTSmartPointer<BSPathingRequest> spRequest;      // 00
-    std::uint32_t                     hLandingRef;    // 08
-    float                             fHeading;       // 0C
-    LANDING_TYPE                      eLandingType;   // 10
-    float                             fSearchRadius;  // 14
+    std::uint32_t hLandingRef;    // 08
+    float         fHeading;       // 0C
+    LANDING_TYPE  eLandingType;   // 10
+    float         fSearchRadius;  // 14
 };
 static_assert(sizeof(CombatPathRequestLanding) == 0x18, "CombatPathRequestLanding size");
 
 // The part of a path that says where it leads.
-class CombatPathDestinationLocation
+class CombatPathDestination
+{
+};
+
+class CombatPathDestinationLocation : public CombatPathDestination
 {
 public:
     // Leads to one place.
@@ -109,28 +138,38 @@ public:
 };
 static_assert(sizeof(CombatPathDestinationLocation) == 0x20, "CombatPathDestinationLocation size");
 
-// The base of the paths that an actor follows in combat.
-class CombatPath
+// The base of the combat objects; its slots past the destructor are not declared here.
+class CombatObject : public NiRefObject
 {
 public:
-    // Paths are allocated from the game heap.
+    // Combat objects are allocated from the game heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+};
+static_assert(sizeof(CombatObject) == 0x10, "CombatObject size");
 
+struct AITimer
+{
+    float aiTimer;  // 0
+    float timer;    // 4
+};
+
+// The base of the paths that an actor follows in combat.
+class CombatPath : public CombatObject
+{
+public:
     explicit CombatPath(Actor* a_actor);  // callee at 0x8d8ba0
-    virtual ~CombatPath();                // 00, callee at 0x8d8c20
+    ~CombatPath() override;               // 00, callee at 0x8d8c20
 
     void Function8da190();                   // callee at 0x8da190
     void sub_14082CCB0(std::uint32_t a_arg);  // callee at 0x8d95e0
 
-    std::uint32_t _refCount;          // 08
-    std::uint32_t unk0C;              // 0C
-    std::uint32_t actorhandle;        // 10
-    std::uint32_t state;              // 14
-    std::uint32_t last_state;         // 18
-    std::uint32_t speed;              // 1C
-    float         PathRetryTimer[2];  // 20
-    float         timer[2];           // 28
-    void*         speedcontroller;    // 30
+    std::uint32_t actorhandle;      // 10
+    std::uint32_t state;            // 14
+    std::uint32_t last_state;       // 18
+    std::uint32_t speed;            // 1C
+    AITimer       PathRetryTimer;   // 20
+    AITimer       timer;            // 28
+    void*         speedcontroller;  // 30
 };
 static_assert(sizeof(CombatPath) == 0x38, "CombatPath size");
 

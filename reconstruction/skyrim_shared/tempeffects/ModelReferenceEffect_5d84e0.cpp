@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling sources; solved units of this project).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling sources; merged units of this project; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies; offsets are read from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_5_f5.cpp:356
@@ -23,6 +23,7 @@ void ModelReferenceEffect::FinishArtReady()
     } else {
         flags &= ~kAttached;
     }
+    // NOTE: original: the flag that was just set or cleared is read back.
     if (!(flags & kAttached)) {
         UpdatePosition();
     }

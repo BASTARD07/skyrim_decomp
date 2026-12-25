@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesform.cpp:590
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00440000_o2.cpp:43159 resembles TESForm::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_e_o2.cpp:788 resembles TESForm::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESForm::RemoveFromDataStructures, pAllForms, AllFormsMapLock, AllFormsEditorIDMapLock: SYMBOLS(tesv-2013-map); the first also names the cited fnv_decomp body
+// TESForm::RemoveFromDataStructures, pAllForms, AllFormsMapLock, AllFormsEditorIDMapLock: SYMBOLS(tesv-2013-map); RemoveFromDataStructures is also the name of the body at fnv_decomp src/fallout_shared/tesform.cpp:590
 // FormMap, FormMapEntry, FormMapEntry::key, FormMapEntry::value, FormMapEntry::next, FormMap::GetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FormScatterTable::Remove, FormScatterTable::capacity, FormScatterTable::freeCount, FormScatterTable::sentinel, FormScatterTable::entries: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); part of FormMap here
 // TESForm::IsTemporary: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

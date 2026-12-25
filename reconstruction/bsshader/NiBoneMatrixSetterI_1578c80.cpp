@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142890000_0_f4.cpp:137
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0x1578c80 NiBoneMatrixSetterI::SetBoneMatrices
-// Adapted bodies: NiBoneMatrixSetterI::SetBoneMatrices from the cited sibling
+// 0x1578c80 BSShader::SetBoneMatrices
+// Adapted bodies: BSShader::SetBoneMatrices from the cited sibling
 #include "NiBoneMatrixSetterI_1578c80.h"
 
 static constexpr std::uint32_t kMemoryContext = 0x1A;
@@ -14,7 +14,7 @@ static constexpr std::uint32_t kBoneSlot = 10;
 static constexpr std::uint32_t kPreviousBoneSlot = 9;
 
 // Skips a skin this thread uploaded last and a partition without bones.
-void NiBoneMatrixSetterI::SetBoneMatrices(NiSkinInstance* a_skin, const NiSkinPartition::Partition* a_partition, const NiTransform* a_transform)
+void BSShader::SetBoneMatrices(NiSkinInstance* a_skin, const NiSkinPartition::Partition* a_partition, const NiTransform* a_transform)
 {
     AutoMemContext context(kMemoryContext);
     if (g_lastSkin_tls_0x2a00 != a_skin && a_partition && a_partition->numBones != 0) {

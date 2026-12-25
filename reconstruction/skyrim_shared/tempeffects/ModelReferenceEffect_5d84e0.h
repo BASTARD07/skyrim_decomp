@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling sources; solved units of this project).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling sources; merged units of this project; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies; offsets are read from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_5_f5.cpp:356
@@ -10,27 +10,27 @@
 // SimpleAnimationGraphManagerHolder::animationGraphManager, SimpleAnimationGraphManagerHolder::loadingTask, BSAnimationGraphManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer, BGSLoadGameBuffer::buffer, BGSLoadGameBuffer::unk10, BGSLoadGameBuffer::unk18, BGSLoadGameBuffer::unk1C, BGSLoadGameBuffer::unk20, BGSLoadGameBuffer::bufferPosition, BGSLoadGameBuffer::GetVersion, BGSLoadFormBuffer, BGSLoadFormData, formID, size, uncompressedSize, form, changeFlags, oldChangeFlags, version, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadBuffer, BGSSaveLoadBuffer::buffer, BGSLoadGameSubBuffer::buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiObject, NiObject::AsNiControllerManager, NiObjectNET, NiObjectNET::controllers, NiAVObject, NiTimeController, NiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// AnimationStreamLoadGame, IAnimationStreamRead: EXE_RTTI
+// NiObjectNET, NiObjectNET::controllers, NiAVObject, NiTimeController, NiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// AnimationStreamLoadGame, IAnimationStreamRead, BSTEventSink, BSAnimationGraphEvent: EXE_RTTI
+// NiObject: from the included header, labelled there
 // ModelReferenceEffect::FinishArtReady, ModelReferenceEffect::AttachHitEffectArt, BGSLoadGameSubBuffer::CreateLoadFormData, arBuffer, apForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ModelReferenceEffect::kArtReady: GUESS(low); after a local variable of the cited CheckArtReady
 // BSFree, BGSSaveLoadBuffer::Free, apMemory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a guess: that BSFree is the boundary which the exception data shows
 // LoadControllerManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); TESObjectREFR_LoadControllerManager there
 // SimpleAnimationGraphManagerHolder::Function556500: GUESS(low); named as in the merged unit SimpleAnimationGraphManagerHolder_556500.h
-// IAnimationGraphManagerHolder::Function553160, AnimationStreamLoadGame::AnimationStreamLoadGame, AnimationStreamLoadGame::loadBuffer, a_loadBuffer, a_stream, a_manager, a_time, unkFlags, unk08, unk14, unk22, unk25, unk26, unk2C, unk42, unk44, unk60, unkD4, NiObject::Slot01 to NiObject::Slot23, BSTempEffect::Slot01 to BSTempEffect::Slot3A: GUESS(low); the Slot names are virtual slots that are not used here
+// IAnimationGraphManagerHolder::Function553160, AnimationStreamLoadGame::AnimationStreamLoadGame, AnimationStreamLoadGame::loadBuffer, a_loadBuffer, a_stream, a_manager, a_time, unkFlags, unk*, BSTempEffect::Slot25 to BSTempEffect::Slot35, ReferenceEffect::Slot36 to ReferenceEffect::Slot3E: GUESS(low); the Slot names are virtual slots that are not used here
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/MemoryManager.h"
+#include "../../declarations/NiObject.h"
 
 class BGSArtObject;
 class BGSArtObjectCloneTask;
 class BGSLoadFormBuffer;
 class BSAnimationGraphManager;
-class NiControllerManager;
-class NiNode;
 class ReferenceEffectController;
 class SimpleAnimationGraphManagerLoadingTask;
 class TESForm;
@@ -39,52 +39,7 @@ class TESObjectREFR;
 class TESRace;
 class bhkWorld;
 
-// Partial view.
-class NiObject
-{
-public:
-    virtual ~NiObject();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void Slot19();  // 19
-    virtual void Slot1A();  // 1A
-    virtual void Slot1B();  // 1B
-    virtual void Slot1C();  // 1C
-    virtual void Slot1D();  // 1D
-    virtual void Slot1E();  // 1E
-    virtual void Slot1F();  // 1F
-    virtual void Slot20();  // 20
-    virtual void Slot21();  // 21
-    virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual NiControllerManager* AsNiControllerManager();  // 24
-
-    std::uint64_t unk08;  // 08
-};
-static_assert(sizeof(NiObject) == 0x10, "NiObject size");
-
+// Partial view: only what gives the controller manager of an object.
 class NiTimeController : public NiObject
 {
 };
@@ -224,46 +179,9 @@ public:
 static_assert(sizeof(RefAttachTechniqueInput) == 0x48, "RefAttachTechniqueInput size");
 
 // Partial view.
-class BSTempEffect
+class BSTempEffect : public NiObject
 {
 public:
-    virtual ~BSTempEffect();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void Slot19();  // 19
-    virtual void Slot1A();  // 1A
-    virtual void Slot1B();  // 1B
-    virtual void Slot1C();  // 1C
-    virtual void Slot1D();  // 1D
-    virtual void Slot1E();  // 1E
-    virtual void Slot1F();  // 1F
-    virtual void Slot20();  // 20
-    virtual void Slot21();  // 21
-    virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual void Slot24();  // 24
     virtual void Slot25();  // 25
     virtual void Slot26();  // 26
     virtual void Slot27();  // 27
@@ -282,7 +200,6 @@ public:
     virtual void Slot34();  // 34
     virtual void Slot35();  // 35
 
-    std::uint64_t  unk08;        // 08
     float          lifetime;     // 10
     std::uint32_t  unk14;        // 14
     TESObjectCELL* cell;         // 18
@@ -305,6 +222,9 @@ public:
     virtual void Slot39();  // 39
     virtual void Slot3A();  // 3A
     virtual void UpdatePosition();  // 3B
+    virtual void Slot3C();  // 3C
+    virtual void Slot3D();  // 3D
+    virtual void Slot3E();  // 3E
 
     ReferenceEffectController* controller;     // 30
     std::uint32_t              target;         // 38
@@ -316,8 +236,21 @@ public:
 };
 static_assert(sizeof(ReferenceEffect) == 0x48, "ReferenceEffect size");
 
+struct BSAnimationGraphEvent;
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
 // Partial view.
-class ModelReferenceEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder
+class ModelReferenceEffect :
+    public ReferenceEffect,                     // 00
+    public SimpleAnimationGraphManagerHolder,   // 48
+    public BSTEventSink<BSAnimationGraphEvent>  // 60
 {
 public:
     enum : std::uint32_t
@@ -329,7 +262,6 @@ public:
     void FinishArtReady();      // compared: 0x5d84e0
     bool AttachHitEffectArt();  // callee at 0x5d78f0
 
-    std::uint64_t           unk60;              // 60
     RefAttachTechniqueInput hitEffectArtData;   // 68
     BGSLoadGameSubBuffer    loadGameSubBuffer;  // B0
     BGSArtObject*           artObject;          // B8

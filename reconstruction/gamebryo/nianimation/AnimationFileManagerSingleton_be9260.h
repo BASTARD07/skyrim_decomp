@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; the pinned image listing; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing; the inline bodies named below are adapted from the cited sibling files and the merged FreeFunction_bc8780.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTArray::RemoveFast and RHandleType::~RHandleType from the sibling files below (CC0-1.0); ReleaseEntryAction from the merged FreeFunction_bc8780.cpp.
@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14009bfa0.cpp:539 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140375120.cpp:301 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // AnimationFileManagerSingleton, AnimationFileInfo, crc32Filename, extension, crc32Path, QueuedAnimation, LoadedAnimation, fileInfo, counter, lockA, lockB, currentAnimation, queuedAnimations, loadedAnimations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationClipLoaderSingleton: EXE_RTTI; partial view
 // BSSpinLock, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RHandleType, pEntry, ReleaseEntryAction, apEntry, RemoveFast, auiIndex, auiCount, uiMoveCount, uiAvailable, count, MoveItems, items, destIndex, srcIndex, itemSize, data, size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Functionbe9260, a_fileInfo, a_other, FileKey, Find, kNotFound, kLastReference, kQueuedForRelease, handle, item, entry, manager, current, expected, done, found: GUESS(low)
@@ -104,7 +105,14 @@ public:
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
-class AnimationFileManagerSingleton
+// Partial view: the slots after the destructor are left out.
+class IAnimationClipLoaderSingleton
+{
+public:
+    virtual ~IAnimationClipLoaderSingleton();  // 00
+};
+
+class AnimationFileManagerSingleton : public IAnimationClipLoaderSingleton
 {
 public:
     struct AnimationFileInfo
@@ -134,7 +142,7 @@ public:
     };
     static_assert(sizeof(LoadedAnimation) == 0x18, "LoadedAnimation size");
 
-    virtual ~AnimationFileManagerSingleton();  // 00
+    ~AnimationFileManagerSingleton() override;  // 00
 
     bool Functionbe9260(const AnimationFileInfo& a_fileInfo);  // compared: 0xbe9260
 

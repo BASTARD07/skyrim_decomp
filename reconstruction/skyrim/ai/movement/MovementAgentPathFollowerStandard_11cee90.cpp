@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x11cee90 MovementAgentPathFollowerStandard::Function11cee90
-// Adapted bodies: MovementAgentPathFollowerStandard::Function11cee90 from ComputeDistanceToCurrentGoal of the first cited sibling and GetDistanceToParameterImpl of the second one
+// Adapted bodies: MovementAgentPathFollowerStandard::Function11cee90 from ComputeDistanceToCurrentGoal, f4_decomp src/f4staging/f4blk_142500000_a_f2.cpp:101, and GetDistanceToParameterImpl, f4_decomp src/f4staging/f4blk_142500000_a_o2.cpp:921
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_a_f2.cpp:101
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_a_o2.cpp:921
 // guard, onPath, distance: GUESS(low)

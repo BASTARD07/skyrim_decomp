@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only (powerof3/CommonLibSSE declarations through the included header)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // kOwnUses: GUESS(low)
-// 0x4b0500 BGSParticleObjectCloneTask::Function4b0500
+// 0x4b0500 BGSParticleObjectCloneTask::Process
 // Adapted bodies: none here; NiPointer4b0500 in the header follows the merged NiPointer named there.
 #include "BGSParticleObjectCloneTask_4b0500.h"
 
@@ -14,7 +14,7 @@ constexpr std::uint32_t kOwnUses = 2;
 }
 
 // Gets the particle object: a copy the world offers, else the model itself when no one else uses it, else a fresh clone.
-bool BGSParticleObjectCloneTask::Function4b0500()
+bool BGSParticleObjectCloneTask::Process()
 {
     NiPointer4b0500<NiAVObject> model(ModelHandle->data.pointer);
     if (model.pointer) {

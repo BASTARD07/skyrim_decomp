@@ -21,7 +21,7 @@ constexpr float         kMinFade = 0.00001f;
 // Culls the actor's model and records in the actor which visibility tests it passed.
 void HighActorCuller::Operate(Actor* a_actor)
 {
-    NiAVObject* object = a_actor->GetNiNode();
+    NiAVObject* object = a_actor->Get3D2();
     std::uint32_t visFlags = 0;
     if (object) {
         BSFadeNode* fadeNode = object->AsFadeNode();

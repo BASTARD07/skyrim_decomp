@@ -2,12 +2,16 @@
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_3_f4.cpp:343
-// AutoMemContext, BSHandleRefObject, NiPointer: from the included headers, labelled there
+// AutoMemContext, TESForm, BSHandleRefObject, NiPointer: from the included headers, labelled there
 // QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueuedReference::CreateAnimationGraph, aspHolder, ProjectToLoadA, BSStaticStringT, QLength, HasAnimationGraphManager, LoadBipedAnimationGraphs, AttemptForceProcess, IO_TASK_PRIORITY, aspReference, apProjects, auiProjectCount, aePriority, spReference, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AnimationSystemUtils, QueuedReferenceAnimationTask, IAnimationGraphManagerLoadingTask: EXE_RTTI
-// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR, GetBiped2, IAnimationGraphManagerHolder, BSTSmartPointer, BSTSmartPointer::operator=, a_rhs, BSTSmartPointerIntrusiveRefCount, Acquire, Release, BipedAnim, IncRef, DecRef, root, objects, bufferedObjects, actorRef, BIPOBJECT, item, addon, part, skinTexture, partClone, weaponManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
-// BSTSmartPointer::ptr, BipedAnim::refCount, RefManager, a_object, kPartCount, cBuffer, projects, projectCount, AnimationEventSink, kUnknownLength, kMemoryContext, kProjectCount, kPriority, Unk_*, unk*: GUESS(low)
+// AnimationSystemUtils, QueuedReferenceAnimationTask, IAnimationGraphManagerLoadingTask, BSTask, IOTask, QueuedFile, PostFlushNotify, BSQueuedResourceCollectionBase, BSModelDB::QueuedHandles, TESModelDB::TESQueuedHandles, QueuedModel, BShkbHkxDB::QueuedHandles: EXE_RTTI; the bases as in the run-time type information of the image
+// pendingCount, needNotifyFlag: CRASHLOGGER_PDB(59818@2026.10.24)
+// projectFiles, loadingState, BSStaticStringT::buffer: GUESS(low); as the unit SimpleAnimationGraphManagerHolder_556360 names them
+// BSTask::refCount, taskData: GUESS(low); as in the merged bssystem/QueuedFile_fc7900.h
+// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, GetBiped2, IAnimationGraphManagerHolder, BSTSmartPointer, BSTSmartPointer::operator=, a_rhs, BSTSmartPointerIntrusiveRefCount, Acquire, Release, BipedAnim, IncRef, DecRef, root, objects, bufferedObjects, actorRef, BIPOBJECT, item, addon, part, skinTexture, partClone, weaponManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
+// BSTSmartPointer::ptr, BipedAnim::refCount, RefManager, a_object, kPartCount, unk08, kUnknownLength, kMemoryContext, kProjectCount, kPriority, Unk_*, unk*: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_7_f4.cpp:508 resembles BipedAnim::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:162 resembles BSTSmartPointerIntrusiveRefCount::Acquire (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140118c50.cpp:186 resembles BSTSmartPointerIntrusiveRefCount::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -23,6 +27,7 @@
 #include <intrin.h>
 
 #include "bscore/AutoMemContext.h"
+#include "skyrim_shared/forms/TESForm.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 // A string that keeps its characters in the object.
@@ -37,7 +42,7 @@ public:
     // The number of characters; counted when it is not recorded.
     std::uint32_t QLength() const { return sLen == kUnknownLength ? static_cast<std::uint32_t>(std::strlen(pString)) : sLen; }
 
-    char          cBuffer[N];  // 000
+    char          buffer[N];  // 000
     char*         pString;     // 108
     std::uint16_t sLen;        // 110
     std::uint16_t sMaxLen;     // 112
@@ -46,10 +51,12 @@ static_assert(sizeof(BSStaticStringT<260>) == 0x118, "the size its array destruc
 
 class BGSTextureSet;
 class NiAVObject;
-class TESForm;
 class TESModel;
 class TESObjectARMA;
 class WeaponAnimationGraphManagerHolder;
+struct BSAnimationGraphEvent;
+template <class Event>
+class BSTEventSource;
 
 // One part of a body.
 struct BIPOBJECT
@@ -148,6 +155,21 @@ public:
     T* ptr;  // 00
 };
 
+enum class BSEventNotifyControl : std::int32_t
+{
+    kContinue = 0
+};
+
+// Receives events of one kind.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();                                                                                    // 00
+    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
+};
+
+// The base that keeps the animation graphs of an object.
 class IAnimationGraphManagerHolder
 {
 public:
@@ -156,89 +178,8 @@ public:
     bool HasAnimationGraphManager() const;  // callee at 0x552eb0
 };
 
-// Partial view: the virtual functions are placeholders.
-class TESForm
-{
-public:
-    virtual ~TESForm();     // 00
-    virtual void Unk_01();  // 01
-    virtual void Unk_02();  // 02
-    virtual void Unk_03();  // 03
-    virtual void Unk_04();  // 04
-    virtual void Unk_05();  // 05
-    virtual void Unk_06();  // 06
-    virtual void Unk_07();  // 07
-    virtual void Unk_08();  // 08
-    virtual void Unk_09();  // 09
-    virtual void Unk_0A();  // 0A
-    virtual void Unk_0B();  // 0B
-    virtual void Unk_0C();  // 0C
-    virtual void Unk_0D();  // 0D
-    virtual void Unk_0E();  // 0E
-    virtual void Unk_0F();  // 0F
-    virtual void Unk_10();  // 10
-    virtual void Unk_11();  // 11
-    virtual void Unk_12();  // 12
-    virtual void Unk_13();  // 13
-    virtual void Unk_14();  // 14
-    virtual void Unk_15();  // 15
-    virtual void Unk_16();  // 16
-    virtual void Unk_17();  // 17
-    virtual void Unk_18();  // 18
-    virtual void Unk_19();  // 19
-    virtual void Unk_1A();  // 1A
-    virtual void Unk_1B();  // 1B
-    virtual void Unk_1C();  // 1C
-    virtual void Unk_1D();  // 1D
-    virtual void Unk_1E();  // 1E
-    virtual void Unk_1F();  // 1F
-    virtual void Unk_20();  // 20
-    virtual void Unk_21();  // 21
-    virtual void Unk_22();  // 22
-    virtual void Unk_23();  // 23
-    virtual void Unk_24();  // 24
-    virtual void Unk_25();  // 25
-    virtual void Unk_26();  // 26
-    virtual void Unk_27();  // 27
-    virtual void Unk_28();  // 28
-    virtual void Unk_29();  // 29
-    virtual void Unk_2A();  // 2A
-    virtual void Unk_2B();  // 2B
-    virtual void Unk_2C();  // 2C
-    virtual void Unk_2D();  // 2D
-    virtual void Unk_2E();  // 2E
-    virtual void Unk_2F();  // 2F
-    virtual void Unk_30();  // 30
-    virtual void Unk_31();  // 31
-    virtual void Unk_32();  // 32
-    virtual void Unk_33();  // 33
-    virtual void Unk_34();  // 34
-    virtual void Unk_35();  // 35
-    virtual void Unk_36();  // 36
-    virtual void Unk_37();  // 37
-    virtual void Unk_38();  // 38
-    virtual void Unk_39();  // 39
-    virtual void Unk_3A();  // 3A
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-// The base at 30 that receives animation events.
-class AnimationEventSink
-{
-public:
-    virtual ~AnimationEventSink();  // 00
-};
-
 // Partial view: the bases and the virtual functions up to the one called here; the members after them are left out.
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public AnimationEventSink, public IAnimationGraphManagerHolder
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_3B();  // 3B
@@ -316,18 +257,82 @@ enum IO_TASK_PRIORITY : std::uint32_t
 {
 };
 
-class IAnimationGraphManagerLoadingTask
+// A task for the task threads.
+class BSTask
 {
 public:
-    virtual ~IAnimationGraphManagerLoadingTask();  // callee at 0x554780
+    virtual ~BSTask();  // 00
+
+    std::uint32_t refCount;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint64_t taskData;  // 10
+};
+
+// A task for the loader threads.
+class IOTask : public BSTask
+{
+};
+static_assert(sizeof(IOTask) == 0x18, "IOTask size");
+
+// A task that loads files.
+class QueuedFile : public IOTask
+{
+public:
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint32_t unk30;  // 30
+};
+static_assert(sizeof(QueuedFile) == 0x38, "QueuedFile size");
+
+// The base that hears when the resource database was flushed.
+class PostFlushNotify
+{
+public:
+    virtual ~PostFlushNotify();  // 00
+
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+};
+
+// A task that loads several resources together.
+class BSQueuedResourceCollectionBase : public QueuedFile, public PostFlushNotify
+{
+public:
+    std::uint32_t pendingCount;    // 50
+    bool          needNotifyFlag;  // 54
+};
+static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x58, "BSQueuedResourceCollectionBase size");
+
+namespace BShkbHkxDB
+{
+    // Partial view: the entries are left as numbers.
+    class QueuedHandles : public BSQueuedResourceCollectionBase
+    {
+    public:
+        std::uint64_t unk58;  // 58
+        std::uint64_t unk60;  // 60
+        std::uint64_t unk68;  // 68
+        std::uint64_t unk70;  // 70
+        std::uint64_t unk78;  // 78
+        std::uint64_t unk80;  // 80
+        std::uint64_t unk88;  // 88
+        std::uint64_t unk90;  // 90
+    };
+    static_assert(sizeof(QueuedHandles) == 0x98, "QueuedHandles size");
+}
+
+class IAnimationGraphManagerLoadingTask : public BShkbHkxDB::QueuedHandles
+{
+public:
+    ~IAnimationGraphManagerLoadingTask() override;  // callee at 0x554780
 
     bool AttemptForceProcess();  // callee at 0x554990
 
-    std::uint64_t        unk008[18];    // 008
-    BSStaticStringT<260> projects[2];   // 098
-    std::uint32_t        projectCount;  // 2C8
-    std::uint32_t        unk2CC;        // 2CC
+    BSStaticStringT<260> projectFiles[2];  // 098
+    std::uint32_t        loadingState;     // 2C8
 };
+static_assert(sizeof(IAnimationGraphManagerLoadingTask) == 0x2D0, "IAnimationGraphManagerLoadingTask size");
 
 namespace AnimationSystemUtils
 {
@@ -342,13 +347,42 @@ namespace AnimationSystemUtils
     static_assert(sizeof(QueuedReferenceAnimationTask) == 0x2D8, "QueuedReferenceAnimationTask size");
 }
 
-// A reference whose model is loaded in the background. Partial view.
-class QueuedReference
+namespace BSModelDB
+{
+    // Partial view: the entries are left as numbers.
+    class QueuedHandles : public BSQueuedResourceCollectionBase
+    {
+    public:
+        std::uint64_t unk58;  // 58
+        std::uint64_t unk60;  // 60
+        std::uint64_t unk68;  // 68
+        std::uint64_t unk70;  // 70
+        std::uint64_t unk78;  // 78
+        std::uint64_t unk80;  // 80
+    };
+}
+
+namespace TESModelDB
+{
+    class TESQueuedHandles : public BSModelDB::QueuedHandles
+    {
+    };
+    static_assert(sizeof(TESQueuedHandles) == 0x88, "TESQueuedHandles size");
+}
+
+class QueuedModel : public TESModelDB::TESQueuedHandles
+{
+public:
+    std::uint32_t unk88;  // 88
+};
+
+// A reference whose model is loaded in the background. Partial view; most of its virtual functions are left out.
+class QueuedReference : public QueuedModel
 {
 public:
     // Loads the animation graphs of a reference that has none yet, and those of its body parts.
     void CreateAnimationGraph(const NiPointer<TESObjectREFR>& aspHolder);  // compared: 0x194880
 
-    std::uint64_t        unk000[18];         // 000
     BSStaticStringT<260> ProjectToLoadA[2];  // 090
 };
+static_assert(offsetof(QueuedReference, ProjectToLoadA) == 0x90, "QueuedReference::ProjectToLoadA offset");

@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:153 (SimpleAnimationGraphManagerLoadingTask::operator new, operatornew in the origin check)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:80 resembles IOTask::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409b0000_5_o2.cpp:97 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// IAnimationGraphManagerHolder, SimpleAnimationGraphManagerHolder, IAnimationGraphManagerLoadingTask, SimpleAnimationGraphManagerLoadingTask, QueuedFile, PostFlushNotify, BSQueuedResourceCollectionBase, QueuedHandles: EXE_RTTI
+// IAnimationGraphManagerHolder, SimpleAnimationGraphManagerHolder, IAnimationGraphManagerLoadingTask, SimpleAnimationGraphManagerLoadingTask, BSTask, QueuedFile, PostFlushNotify, BSQueuedResourceCollectionBase, QueuedHandles: EXE_RTTI
 // animationGraphManager, loadingTask, BSTSmartPointer, BSAnimationGraphManager, NiPointer, NiAVObject, BSFixedString, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BeginProcessing, pendingCount, needNotifyFlag, AnimationSystemUtils, RetrieveBehaviorGraphDataFrom3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // CreateBackgroundSimpleManager, ar3DForInfo, aePriority, IO_TASK_PRIORITY, holder, priority, projectFiles, loadingState, eState, IOTask, DecRefCount, iRefCount, task, BSStaticStringT, buffer, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -44,11 +44,18 @@ namespace AnimationSystemUtils
     bool RetrieveBehaviorGraphDataFrom3D(NiAVObject* a_object, std::uintptr_t a_unused, BSFixedString& a_outGraphPath);  // callee at 0x549600
 }
 
-// A counted task for the loader threads.
-class IOTask
+// Partial view: the slots after the destructor are left out.
+class BSTask
 {
 public:
-    virtual ~IOTask();  // 00
+    virtual ~BSTask();  // 00
+};
+
+// A counted task for the loader threads.
+class IOTask : public BSTask
+{
+public:
+    ~IOTask() override;  // 00
 
     // Gives one reference back; the last one deletes the task.
     void DecRefCount()
@@ -82,7 +89,7 @@ static_assert(sizeof(QueuedFile) == 0x38, "QueuedFile size");
 class PostFlushNotify
 {
 public:
-    virtual ~PostFlushNotify();
+    virtual ~PostFlushNotify();  // 00
 
     std::uint64_t unk08;  // 08
     std::uint64_t unk10;  // 10
@@ -98,6 +105,7 @@ static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x58, "BSQueuedResourceC
 
 namespace BShkbHkxDB
 {
+    // The template between this class and its base is left out; the members are its own.
     class QueuedHandles : public BSQueuedResourceCollectionBase
     {
     public:
@@ -188,7 +196,7 @@ public:
 class IAnimationGraphManagerHolder
 {
 public:
-    virtual ~IAnimationGraphManagerHolder();
+    virtual ~IAnimationGraphManagerHolder();  // 00
 };
 
 // Partial view: the slots after the destructor are left out.

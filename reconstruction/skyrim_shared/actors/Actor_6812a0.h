@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406ca460.cpp:306 (a caller of that counterpart, with the same process level test)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028
 // Adapted bodies: Actor::GetCurrentTarget and TESPackage::SetPackFlag (the cited CC0 siblings); BGSDefaultObjectManager::GetObject and BGSDefaultObjectManager::IsObjectInitialized (CommonLibSSE-NG, MIT)
-// TESForm: from skyrim_shared/forms/TESForm.h; AutoMemContext: from bscore/AutoMemContext.h; BSPointerHandle: from skyrim_shared/refs/BSPointerHandleSmartPointer.h, labelled there
+// TESForm: from skyrim_shared/forms/TESForm.h; AutoMemContext: from bscore/AutoMemContext.h; BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleSmartPointer.h, labelled there
 // Actor::InitiateWaitForDialoguePackage: SYMBOLS(tesv-2013-map)
 // Actor::GetCurrentTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor, Actor::PutCreatedPackage, a_package, a_tempPackage, a_createdPackage, Actor::IsInCombat, Actor::currentProcess, Actor::currentCombatTarget, TESObjectREFR, AIProcess, AIProcess::processLevel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the actor's members lie 8 bytes further than there
@@ -23,7 +23,11 @@
 // g_invalidHandle219e55c, a_flag: GUESS(low); the value of an empty handle, named as in most merged units
 // Actor::Function691aa0, TESCustomPackageData::Function49f730, TESCustomPackageData::Function49f880, kWaitForDialogueProcedure, kPackFlag1, kPackFlag5, kInitiatePackageContext, kDefaultObjectCount: GUESS(low)
 // SlotXX: GUESS(low); placeholders that keep the named virtual functions at their recorded slots
-// unk000, unk020, unk024, unk100, unkD34: GUESS(low)
+// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
+// MagicTarget, postUpdateDispelList, MagicTarget::flags, SpellDispelData, ActorValueOwner, ActorState, actorState1, actorState2, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an actor as the run-time type information of the image has them
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members
+// boolBits, updateTargetTimer, criticalStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk000, unk024, unk070, unk090, unk09C, unk0F4, unk100, unkD34: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,6 +37,14 @@
 #include "skyrim_shared/forms/TESForm.h"
 #include "skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 
+class BSTransformDeltaEvent;
+class SpellDispelData;
+class bhkCharacterMoveFinishEvent;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+struct BSAnimationGraphEvent;
+template <class Event>
+class BSTEventSource;
 class Actor;
 using ActorHandle = BSPointerHandle<Actor>;
 
@@ -133,7 +145,29 @@ public:
 };
 static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
 
-class TESObjectREFR : public TESForm
+enum class BSEventNotifyControl : std::int32_t
+{
+    kContinue = 0
+};
+
+// Receives events of one kind.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();                                                                                    // 00
+    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
+};
+
+// The base that keeps the animation graphs of an object; only its destructor is declared.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// Partial view: only the slots are declared here, and the members before those of the actor.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     virtual void Slot3B();  // 3B
@@ -239,9 +273,64 @@ public:
     virtual void Slot9F();  // 9F
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
+
+    TESBoundObject*  objectReference;  // 040
+    float            angle[3];         // 048
+    float            location[3];      // 054
+    TESObjectCELL*   parentCell;       // 060
+    LOADED_REF_DATA* loadedData;       // 068
+    std::uint64_t    unk070[4];        // 070
+    std::uint64_t    unk090;           // 090
+    std::uint16_t    refScale;         // 098
+    std::int8_t      modelState;       // 09A
+    bool             preDestroyed;     // 09B
+    std::uint32_t    unk09C;           // 09C
+};
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
+
+// The base that magic effects work on; only its destructor is declared.
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();  // 00
+
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// The base that keeps the actor values; only its destructor is declared.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
 };
 
-class Actor : public TESObjectREFR
+// The base that keeps what an actor is doing; only its destructor is declared.
+class ActorState
+{
+public:
+    virtual ~ActorState();  // 00
+
+    std::uint32_t actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
+};
+
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+// Partial view up to the combat target.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
     virtual void SlotA2();  // A2
@@ -326,9 +415,12 @@ public:
         return ActorHandle(g_invalidHandle219e55c);
     }
 
-    std::uint8_t unk020[0xD8];      // 020
-    AIProcess* currentProcess;      // 0F8
-    std::uint32_t unk100;           // 100
+    std::uint32_t boolBits;           // 0E8
+    float updateTargetTimer;          // 0EC
+    std::uint32_t criticalStage;      // 0F0
+    std::uint32_t unk0F4;             // 0F4
+    AIProcess* currentProcess;        // 0F8
+    std::uint32_t unk100;             // 100
     ActorHandle currentCombatTarget;  // 104
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");

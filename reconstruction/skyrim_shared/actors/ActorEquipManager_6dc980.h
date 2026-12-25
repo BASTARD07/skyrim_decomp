@@ -6,9 +6,9 @@
 // ActorEquipManager::Function6dc980, a_entry: GUESS(low); unequips what an inventory entry has in the hands
 // BGSDefaultObjectManager::GetLeftHandEquip, BGSDefaultObjectManager::GetRightHandEquip: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged skyrim_shared/world/BGSDefaultObjectManager.h declares them
 // BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, ExtraDataList, TESBoundObject, Actor, BGSEquipSlot, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, ExtraDataList, TESBoundObject, boundData, Actor, BGSEquipSlot, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData::GetWornExtraDataList: CRASHLOGGER_PDB(59818@2026.10.24)
-// InventoryEntryData::Function228e80, a_leftHand, unk14: GUESS(low); the callee returns countDelta
+// InventoryEntryData::Function228e80, a_leftHand, unk14, unk2C: GUESS(low); the callee returns countDelta
 #pragma once
 
 #include <cstddef>
@@ -23,7 +23,11 @@ class BSSimpleList;
 
 class TESBoundObject : public TESForm
 {
+public:
+    std::int16_t  boundData[6];  // 20
+    std::uint32_t unk2C;         // 2C
 };
+static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
 class InventoryEntryData
 {

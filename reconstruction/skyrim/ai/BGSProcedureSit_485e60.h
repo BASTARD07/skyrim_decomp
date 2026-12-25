@@ -3,17 +3,21 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_f_f4.cpp:227
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:158
-// BGSProcedureSit, IProcedureTreeExecState, IPackageData, BGSVisitProceduresInitActorLocation: EXE_RTTI
-// InitActorLocation, arContext, arVisitor, BGSProcessContext, pActor, IAITarget, AITargetContext, GetTargetHandle, IsAtTarget, apRef, BGSPackageDataTarget, BGSProcedureSit::Parameters: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSProcedureSit, IProcedureTreeExecState, IPackageData, IAITarget, IAIWorldLocationHandle, IPackageDataAIWorldLocationHandle, BGSVisitProceduresInitActorLocation, IVisitProcedures: EXE_RTTI; the bases as in the run-time type information of the image
+// InitActorLocation, arContext, arVisitor, BGSProcessContext, pActor, AITargetContext, GetTargetHandle, IsAtTarget, apRef, BGSProcedureSit::Parameters: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcessParams, GetDataList, rParams, rExecState, pQuest, pDataList, ParameterArray, GetParam: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit BGSProcedureFollow_46ee20 has them
 // Actor::SetFlyState, newState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the unit skyrim_shared/actors/Actor_6a4530 has them
-// TESObjectREFR, Actor, AIProcess, GetCurrent3D, currentProcess, FLY_STATE, kPerching: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
+// MagicTarget, postUpdateDispelList, MagicTarget::flags, SpellDispelData, ActorValueOwner, ActorState, actorState1, actorState2, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an actor as the run-time type information of the image has them
+// IAIWorldLocation, AIWorldLocationContext, AllocateLocation, GetAsPackageLocation, IsRefAtLocation, PackageLocation, a_context, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the location context is taken by reference, as in the merged ObjectListItem_450e00.h
+// TESObjectREFR, Actor, boolBits, updateTargetTimer, criticalStage, AIProcess, GetCurrent3D, currentProcess, FLY_STATE, kPerching: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Function4964f0, Function673b40, Function2ffa60, Function725300, a_target, a_handle: GUESS(low); named after their addresses, as the merged units of these addresses do
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members
 // ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OccupiedFurniturePtr, TargetFurniturePtr: STANDIN GUESS(low); local names for the shared smart pointer over the two lookups
 // TESForm, BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: declared in the included headers
-// a_index, a_list, user, quest, a_user, a_quest, unk030, unk038, unk070, unk090, unk09C, unk0A0, Unk01 to Unk09, Slot3B to Slot8C: GUESS(low)
+// rUser, bStop, bResult: GUESS(low); as the units BGSPackageDataRef_4539e0 and BGSProcedureFlightGrab_46d520 name them
+// a_index, a_list, a_user, a_quest, unk08, unk18, unk070, unk090, unk09C, unk0F4, Unk01 to Unk09, Slot3B to Slot8C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,14 +28,44 @@
 
 class Actor;
 class NiAVObject;
+class AIWorldLocationContext;
 class BGSPackageDataList;
+class IAIWorldLocation;
+class PackageLocation;
 class TESBoundObject;
 class TESObjectCELL;
 class TESQuest;
+class BSTransformDeltaEvent;
+class SpellDispelData;
+class bhkCharacterMoveFinishEvent;
 struct LOADED_REF_DATA;
+struct BSAnimationGraphEvent;
+template <class Event>
+class BSTEventSource;
+
+enum class BSEventNotifyControl : std::int32_t
+{
+    kContinue = 0
+};
+
+// Receives events of one kind.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();                                                                                    // 00
+    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
+};
+
+// The base that keeps the animation graphs of an object; only its destructor is declared.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
 
 // A placed reference. Partial view: only the slots up to the one called here are declared.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     virtual void Slot3B();  // 3B
@@ -120,8 +154,6 @@ public:
 
     bool Function2ffa60() const;  // 0x2ffa60
 
-    std::uint64_t    unk030;           // 030
-    std::uint64_t    unk038;           // 038
     TESBoundObject*  objectReference;  // 040
     float            angle[3];         // 048
     float            location[3];      // 054
@@ -151,14 +183,59 @@ enum class FLY_STATE : std::uint32_t
     kPerching = 5
 };
 
-class Actor : public TESObjectREFR
+// The base that magic effects work on; only its destructor is declared.
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();  // 00
+
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// The base that keeps the actor values; only its destructor is declared.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
+};
+
+// The base that keeps what an actor is doing; only its destructor is declared.
+class ActorState
+{
+public:
+    virtual ~ActorState();  // 00
+
+    std::uint32_t actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
+};
+
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+// Partial view up to the process.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
     bool Function673b40() const;                  // 0x673b40
     bool SetFlyState(FLY_STATE newState);         // 0x6ae9c0
 
-    std::uint64_t unk0A0[11];      // 0A0
-    AIProcess*    currentProcess;  // 0F8
+    std::uint32_t boolBits;           // 0E8
+    float         updateTargetTimer;  // 0EC
+    std::uint32_t criticalStage;      // 0F0
+    std::uint32_t unk0F4;             // 0F4
+    AIProcess*    currentProcess;     // 0F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
@@ -189,31 +266,25 @@ public:
 };
 
 // Whom a target is looked up for, and the quest it belongs to.
-class AITargetContext
+struct AITargetContext
 {
-public:
     // Remembers the user and the quest.
-    AITargetContext(Actor* a_user, TESQuest* a_quest) :
-        user(a_user), quest(a_quest)
+    AITargetContext(TESObjectREFR& a_user, const TESQuest* a_quest) :
+        rUser(a_user), pQuest(a_quest)
     {
     }
 
-    Actor*    user;   // 00
-    TESQuest* quest;  // 08
+    TESObjectREFR&  rUser;   // 00
+    const TESQuest* pQuest;  // 08
 };
 
-// What a procedure is aimed at.
-class IAITarget
+class IAIWorldLocationHandle
 {
 public:
-    virtual ~IAITarget();                                                                      // 00
-    virtual void Unk01();                                                                      // 01
-    virtual void Unk02();                                                                      // 02
-    virtual void Unk03();                                                                      // 03
-    virtual ObjectRefHandle GetTargetHandle(const AITargetContext& arContext) const;           // 04
-    virtual void Unk05();                                                                      // 05
-    virtual void Unk06();                                                                      // 06
-    virtual bool IsAtTarget(const AITargetContext& arContext, TESObjectREFR* apRef) const;     // 07
+    virtual ~IAIWorldLocationHandle();                                                                 // 00
+    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& a_context) const = 0;     // 01
+    virtual PackageLocation* GetAsPackageLocation();                                                   // 02
+    virtual bool IsRefAtLocation(AIWorldLocationContext& a_context, TESObjectREFR* a_ref) const = 0;  // 03
 };
 
 class IPackageData
@@ -222,9 +293,18 @@ public:
     virtual ~IPackageData();  // 00
 };
 
-// A target among the data of a package.
-class BGSPackageDataTarget : public IAITarget, public IPackageData
+class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData
 {
+};
+
+// What a procedure is aimed at, as an entry of a package's data. Later slots are not declared.
+class IAITarget : public IPackageDataAIWorldLocationHandle
+{
+public:
+    virtual ObjectRefHandle GetTargetHandle(const AITargetContext& arContext) const = 0;        // 04
+    virtual void Unk05() = 0;                                                                   // 05
+    virtual void Unk06() = 0;                                                                   // 06
+    virtual bool IsAtTarget(const AITargetContext& arContext, TESObjectREFR* apRef) const = 0;  // 07
 };
 
 // The parameters a procedure was authored with; each names an entry of the package's data.
@@ -234,12 +314,29 @@ public:
     IPackageData* GetParam(std::uint32_t a_index, const BGSPackageDataList* a_list) const;  // 0x45c380
 };
 
-// Collects where an actor starts out.
-class BGSVisitProceduresInitActorLocation
+// Goes through the procedures of a package.
+class IVisitProcedures
 {
 public:
-    void Function4964f0(const IAITarget* a_target);  // 0x4964f0
+    virtual ~IVisitProcedures();  // 00
+    virtual void Unk01() = 0;     // 01
 };
+
+// Collects where an actor starts out.
+class BGSVisitProceduresInitActorLocation : public IVisitProcedures
+{
+public:
+    ~BGSVisitProceduresInitActorLocation() override;  // 00
+    void Unk01() override;                            // 01
+
+    void Function4964f0(const IAITarget* a_target);  // 0x4964f0
+
+    std::uint64_t unk08[2];  // 08
+    std::uint16_t unk18[3];  // 18
+    bool          bStop;     // 1E
+    bool          bResult;   // 1F
+};
+static_assert(offsetof(BGSVisitProceduresInitActorLocation, bStop) == 0x1E, "BGSVisitProceduresInitActorLocation::bStop offset");
 
 // The package procedure that seats an actor.
 class BGSProcedureSit

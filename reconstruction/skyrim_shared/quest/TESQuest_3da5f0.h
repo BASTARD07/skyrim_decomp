@@ -16,12 +16,16 @@
 // StartsEnabled, questDelayTime, flags, priority, questType, branchedDialogue, topics, data, capacity, size, begin, end, BSContainer, ForEachResult, kStop, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ForEachTopicFunctor, rFunctor, apTopics, iterator, BSTArrayIterator, pEntry, apEntry, aRhs, ForEach, arFunctor, eResult, it, itEnd: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTScatterTable, BSTScatterTableEntry, BSTScatterTableDefaultKVStorage::Key, BSTScatterTableDefaultKVStorage::Value, pNext, EntryType, ConstIterator, pCurr, pEnd, apCurr, apEnd, BeginImpl, EndImpl, ForEachImpl, aFunctor, arRhs, GetOccupied, apStart, bFound, uiSize, uiFree, uiLastFree, pTerminator, pTable: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// table: GUESS(low); as in skyrim_shared/quest/TESQuest_3d90a0.h (contributed separately, not merged)
-// Function3da5f0, Function3ee170, pCur, unk00, unk0C, unk14, unk18, unk0E0, endIt, kStartsEnabledBit: GUESS(low)
+// table: GUESS(low)
+// Function3da5f0, Function3ee170, pCur, unk*, endIt, kStartsEnabledBit: GUESS(low)
+// BGSStoryManagerTreeForm, BGSStoryManagerTreeForm::lastVisitorID, TESFullName, TESFullName::fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the bases of a quest
+// TESForm, BaseFormComponent: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "skyrim_shared/forms/TESForm.h"
 
 class BGSDialogueBranch;
 
@@ -137,6 +141,8 @@ public:
     {
         // Starts at an entry, with a place to stop at.
         ConstIterator(const EntryType* apCurr, const EntryType* apEnd) : pCurr(apCurr), pEnd(apEnd) {}
+        // Holds nothing that has to be released.
+        ~ConstIterator() {}
 
         bool operator!=(const ConstIterator& arRhs) const { return pCurr != arRhs.pCurr; }
 
@@ -217,8 +223,26 @@ struct BSTHashMap
 };
 static_assert(sizeof(BSTHashMap<BGSDialogueBranch*, BSTArray<TESTopic*>*>) == 0x30, "BSTHashMap size");
 
+// Partial view: the slots the class adds are left out.
+class BGSStoryManagerTreeForm : public TESForm
+{
+public:
+    std::uint32_t lastVisitorID;  // 20
+};
+static_assert(sizeof(BGSStoryManagerTreeForm) == 0x28, "BGSStoryManagerTreeForm size");
+
+// Partial view: the slots the class adds are left out.
+class TESFullName : public BaseFormComponent
+{
+public:
+    const char* fullName;  // 08
+};
+static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
+
 // Partial view of a quest.
-class TESQuest
+class TESQuest :
+    public BGSStoryManagerTreeForm,  // 000
+    public TESFullName               // 028
 {
 public:
     // Hands each topic of a list to another functor.
@@ -242,7 +266,7 @@ public:
 
     void Function3da5f0();  // compared: 0x3da5f0
 
-    std::uint64_t                                         unk00[27];                         // 000
+    std::uint64_t                                         unk038[20];                        // 038
     QUEST_DATA                                            data;                              // 0D8
     std::uint64_t                                         unk0E0[7];                         // 0E0
     BSTHashMap<BGSDialogueBranch*, BSTArray<TESTopic*>*> branchedDialogue[kBranchedTotal];  // 118

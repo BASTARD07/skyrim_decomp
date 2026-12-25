@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; sibling sources; sibling symbol map).
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources; sibling symbol map; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Projectile::GetCollisionShape from the cited sibling file (CC0-1.0).
@@ -15,7 +15,7 @@ constexpr std::uint32_t kHavokShapeContext = 0x35;
 
 // Returns the sphere the projectile collides with: a shared one for the usual radii, else one that is kept until
 // another radius is asked for.
-bhkSphereShape* Projectile::GetCollisionShape()
+bhkShape* Projectile::GetCollisionShape()
 {
     const float fCollisionRadius = GetBaseProjectile()->data.collisionRadius;
     if (fCollisionRadius == fMostCommonRadius1S.data) {

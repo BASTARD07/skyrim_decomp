@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names and sibling symbol-file names as used by merged units; the pinned image listing).
 // Code origin: declarations adapted from the cited sibling file and from the merged units of these classes; offsets checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the inline members of NiPathInterpolator, NiTFlags, NiPosKey and NiPosData and NiPointer::operator= from the first sibling file below (CC0-1.0); NiPosData::operator new as in the merged NiPosData_f71af0.h.
+// Adapted bodies: the inline members of NiPathInterpolator, NiTFlags, NiPosKey and NiPosData and NiPointer::operator= from f4_decomp f4blk_141c20000_1_f5_mnipoint3ops.cpp:199 (CC0-1.0); NiPosData::operator new as in the merged NiPosData_f71af0.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_1_f5_mnipoint3ops.cpp:199
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d30000_1_f4.cpp:1245 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_7_o2.cpp:22 resembles NiTFlags::SetBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_0_f2.cpp:272 resembles NiPosKey::GetKeyAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_0_f5.cpp:142 resembles NiPosData::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp:471 resembles NiPathInterpolator::SetCVDataNeedsUpdate (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiPathInterpolator, NiPosData: EXE_RTTI
+// NiPathInterpolator, NiKeyBasedInterpolator, NiPosData: EXE_RTTI
 // NiPosKey, NiAnimationKey, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiInterpolator, NiInterpolator::lastTime, NiPointer, _ptr, a_ptr, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReplacePathKeys, pkKeys, uiNumKeys, eType, SetOpenCurve, bOpen, SetCVDataNeedsUpdate, bUpdate, GetConstVelocity, SetConstantVelocityData, CVDATA_DIRTY_MASK, OPENCURVE_MASK, CONSTVELOCITY_MASK: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -158,8 +158,12 @@ public:
 };
 static_assert(sizeof(NiInterpolator) == 0x18, "NiInterpolator size");
 
+class NiKeyBasedInterpolator : public NiInterpolator
+{
+};
+
 // Partial view: the slots added by the class are left out.
-class NiPathInterpolator : public NiInterpolator
+class NiPathInterpolator : public NiKeyBasedInterpolator
 {
 public:
     static constexpr std::uint16_t CVDATA_DIRTY_MASK = 0x0001;

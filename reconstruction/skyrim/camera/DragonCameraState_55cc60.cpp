@@ -36,6 +36,7 @@ void DragonCameraState::HandleLookInput(const NiPoint2& a_input)
             freeRotation.x += g_playerControls31a5698->Function7ae130();
             freeRotation.y -= g_playerControls31a5698->Function7ae110();
         } else {
+            // NOTE: original: the pitch part of this sum is replaced at once by the angle of the player.
             freeRotation += ScaleLookDelta(g_dragonLookSpeed20ba588, a_input);
             freeRotation.y = -g_player3230778->GetRotationX();
         }

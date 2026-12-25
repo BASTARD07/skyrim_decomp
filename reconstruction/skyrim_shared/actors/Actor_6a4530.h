@@ -5,7 +5,7 @@
 // Adapted bodies: BGSDefaultObjectManager::GetObject and BGSDefaultObjectManager::IsObjectInitialized (CommonLibSSE-NG, MIT); BSTSmartPointer, BGSActionData and TESActionData follow the merged Actor_6a5040.h and PlayerCharacter_5c2bf0.h
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESForm: from skyrim_shared/forms/TESForm.h; BSFixedString: from bscore/BSFixedString.h, labelled there
+// TESForm: from skyrim_shared/forms/TESForm.h; BSFixedString: from bscore/BSFixedString.h; BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Actor::StartFlight, newState, Actor::SetFlyState, Actor::SetupGraphTweener, targetPosition, targetRotation, ActorMediator::DoAction, actionData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PathingRequestFly, PathingRequestFly::flightIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); size and members as the merged pathfinding/PathingRequestFly_4f50b0.h and PathingRequestFly_4f5290.h have them
 // unk100, unk104, unk110, unk114, unk118, unk11C, unk120: GUESS(low)
@@ -14,10 +14,11 @@
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, a_x, a_y, a_z, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR, TESObjectREFR::data, Actor, BGSAction, TESIdleForm, TESIdleForm::animFileName, TESIdleForm::animEventName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ActionInput, ActionInput::source, ActionInput::target, ActionInput::action, ActionInput::unk20, ActionInput::GetSourceActorState, ActionInput::Unk_02, ActionInput::GetSourceSequencer, ActorState, BGSAnimationSequencer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionOutput, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
 // ActionOutput::ActionOutput, ActorMediator, ActorMover, ActorMover::Function792040, PathingRequest, PathingRequest::GetTypeId, PathingRequest::refCount, g_3230a38, outRequest, ptr: GUESS(low); named as the merged units Actor_6a5040.h, ActorMediator_6dfe80.h and Character_69fb20.h name them
 // PathingRequestFlyTakeOff: CRASHLOGGER_PDB(59818@2026.10.24)
 // PathingRequestFlyTakeOff::FromRequest, a_request, PathingRequestFlyTakeOff::Function4f7960, kDefaultObjectCount, kActionPriority, a_unk20, a_source, a_action, a_target: GUESS(low)
-// TESObjectREFR::unk20, TESIdleForm::unk20, unk0C, unk14, unk24, unk2C, unk5C, unkD34: GUESS(low)
+// TESIdleForm::unk20, unk0C, unk14, unk24, unk2C, unk5C, unkD34: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -26,9 +27,13 @@
 
 #include "bscore/BSFixedString.h"
 #include "skyrim_shared/forms/TESForm.h"
+#include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class ActorState;
 class BGSAnimationSequencer;
+struct BSAnimationGraphEvent;
+template <class Event>
+class BSTEventSource;
 
 struct NiPoint3
 {
@@ -49,11 +54,32 @@ struct OBJ_REFR
 };
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
-class TESObjectREFR : public TESForm
+enum class BSEventNotifyControl : std::int32_t
+{
+    kContinue = 0
+};
+
+// Receives events of one kind.
+template <class Event>
+class BSTEventSink
 {
 public:
-    std::uint8_t unk20[0x20];  // 20
-    OBJ_REFR data;             // 40
+    virtual ~BSTEventSink();                                                                                    // 00
+    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
+};
+
+// The base that keeps the animation graphs of an object; only its destructor is declared.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// Partial view up to the placed data.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+{
+public:
+    OBJ_REFR data;  // 40
 };
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
 
@@ -148,11 +174,7 @@ static_assert(sizeof(BGSActionData) == 0x60, "BGSActionData size");
 class TESActionData : public BGSActionData
 {
 public:
-    // Builds the action record through its base.
-    TESActionData(std::uint32_t a_unk20, TESObjectREFR* a_source, BGSAction* a_action, TESObjectREFR* a_target) :
-        BGSActionData(a_unk20, a_source, a_action, a_target)
-    {
-    }
+    using BGSActionData::BGSActionData;
 };
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData size");
 

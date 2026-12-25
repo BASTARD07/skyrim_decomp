@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling sources; community declarations; merged units of this project; the pinned image listing).
 // Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing; GetTargetPos follows the listing; declarations follow the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BleedoutCameraState::UpdateTranslation from the first cited sibling; NiPoint3::operator= from the second one;
+// Adapted bodies: BleedoutCameraState::UpdateTranslation from f4_decomp f4blk_141240000_2_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:112; NiPoint3::operator= from f4_decomp f4blk_141240000_6_o2.cpp:791;
 // NiPoint3::operator+= and NiMatrix3::operator* from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:58 and src/RE/N/NiMatrix3.cpp:187 (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_2_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:112
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_6_o2.cpp:791
@@ -13,7 +13,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_4_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:21 resembles NiMatrix3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BleedoutCameraState, rotationMtx, zoom, pitch, yaw, randHeading, animatedBone, activeSound, useCurrentHeading: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BleedoutCameraState::UpdateTranslation, BleedoutCameraState::GetTargetPos: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiMatrix3, NiMatrix3::entry, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject, NiAVObject::world, BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiMatrix3, NiMatrix3::entry, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiObjectNET, NiObjectNET::controllers, NiTimeController, NiAVObject, NiAVObject::local, NiAVObject::world, BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiPoint3, NiPoint2, NiQuaternion, NiNode, w, x, y, z, a_translation, a_rotation, a_point, a_rhs, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Begin, End, Update, GetRotation, GetTranslation, SaveGame, LoadGame, Revert, SetCameraHandle, Unk_0A, ProcessWeaponDrawnChange, GetFreeRotationMode, SetFreeRotationMode, UpdateRotation, HandleLookInput, RefHandle, BSTSmartPointer, BGSLoadFormBuffer, BGSSaveFormBuffer, a_nextState, a_buf, a_handle, a_drawn, a_weaponSheathed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots
 // TESCameraState, TESCameraState::camera, TESCameraState::id, PlayerInputHandler, PlayerInputHandler::inputEventHandlingEnabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -22,13 +22,14 @@
 // operator==, operator+=, operator*: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the comparison and the sums of the community types
 // g_zeroPoint331c458: GUESS(low); the name most merged units use for this global
 // PlayerCamera::Function8fb240, PlayerCamera::Function8fa5d0, Actor::Function687450, a_target, a_position, a_flag, unk*, Unk_3B..Unk_6E: GUESS(low)
-// TESForm, BSHandleRefObject, BSIntrusiveRefCounted, NiPointer: from the included headers, labelled there
+// TESForm, BSHandleRefObject, BSIntrusiveRefCounted, NiObject, NiPointer: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSIntrusiveRefCounted.h"
+#include "gamebryo/nimain/NiObject.h"
 #include "skyrim_shared/forms/TESForm.h"
 #include "skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 
@@ -97,17 +98,25 @@ public:
     float     scale;      // 30
 };
 
-class NiAVObject
+class NiTimeController;
+
+// Partial view: the members are named only by their place.
+class NiObjectNET : public NiObject
 {
 public:
-    virtual ~NiAVObject();     // 00
-    virtual void DeleteThis();  // 01
+    std::uint64_t      unk10;        // 10
+    NiTimeController*  controllers;  // 18
+    std::uint64_t      unk20[2];     // 20
+};
+static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
-    // Drops one use of the object.
-    void DecRefCount();
-
-    std::uint8_t unk008[0x74];  // 008
-    NiTransform  world;         // 07C
+// Partial view: the slots the class adds are left out.
+class NiAVObject : public NiObjectNET
+{
+public:
+    std::uint64_t unk30[3];  // 30
+    NiTransform   local;     // 48
+    NiTransform   world;     // 7C
 };
 static_assert(offsetof(NiAVObject, world.translate) == 0xA0, "NiAVObject::world offset");
 
@@ -176,6 +185,7 @@ public:
     float Function687450();  // callee at 0x687450
 };
 
+// Partial view: the slots after the destructor are left out.
 class TESCamera
 {
 public:

@@ -7,12 +7,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_0_f4_mbstarray.cpp:256 resembles AddUnique (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (through bscore/UniqueArray179ef0.h)
 // NavMeshObstacleManager: CRASHLOGGER_PDB(59818@2026.10.24)
-// OnDoorClose, RemoveObstacleForReference, QueuedClosedDoorA, QueuedOpenDoorA, QueuedRemovedDoorA, Find, RemoveFast, AddUnique, RemoveFirstEqualFast, OpenDoorMap, ClosedDoorMap, BSTHashMap::HasKey, GetFormID, GetObjectReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESForm::~TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESBoundObject, TESObjectDOOR, TESObjectREFR, OBJ_REFR::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OnDoorClose, RemoveObstacleForReference, QueuedClosedDoorA, QueuedOpenDoorA, QueuedRemovedDoorA, Find, RemoveFast, AddUnique, RemoveFirstEqualFast, OpenDoorMap, ClosedDoorMap, BSTHashMap::HasKey, GetObjectReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CellAttachDetachEvent: EXE_RTTI; the event sink is the base of the manager in the run-time type information of the image
+// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent, IAnimationGraphManagerHolder, BSHandleRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
+// TESBoundObject, boundData, TESObjectDOOR, TESObjectREFR, OBJ_REFR::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DoorMap4c9af0, DoorMap4c9af0::Entry, key, held, unk08, capacity, freeCount, unk14, sentinel, unk20: STANDIN GUESS(low); layout as in the merged bscore/BSTHashMap4b6800.h
 // DoorMap4c9af0::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Append, kNotFound, functor, slot, item, index, found, count, tail, moved, a_index, a_count, T, A, DoorArray, DoorIDArray, hash, entry, unk00, unk1B, unk1C, unk20, IsSliding, kObstacleMemContext, g_obstacleLock31ecc80, kDoorFormType, a_array, a_value, a_key, a_doorRef: GUESS(low); IsSliding, kObstacleMemContext and the lock as in the merged units that have them
-// AutoMemContext, BSReadWriteLock, BSWriteLockGuard, CRC32Calculator, HashKey, BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, ArrayMove_ce0980: declared in the included headers
+// Append, kNotFound, functor, slot, item, index, found, count, tail, moved, a_index, a_count, T, A, DoorArray, DoorIDArray, hash, entry, unk00, unk008, unk2C, IsSliding, kObstacleMemContext, g_obstacleLock31ecc80, kDoorFormType, a_array, a_value, a_key, a_doorRef: GUESS(low); IsSliding, kObstacleMemContext and the lock as in the merged units that have them
+// AutoMemContext, BSReadWriteLock, BSWriteLockGuard, CRC32Calculator, HashKey, BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, ArrayMove_ce0980, TESForm, FormType, NiRefObject: declared in the included headers
 #pragma once
 
 #include <cstddef>
@@ -22,45 +24,64 @@
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/BSTArray_3aa130.h"
 #include "../../bscore/BSTHashMap4b6800.h"
+#include "../../gamebryo/nimain/NiPointer.h"
 #include "../../unmapped/wrappers/BSTArrayFindEraseUnordered.h"
+#include "../forms/TESForm.h"
 
-class TESForm
+struct CellAttachDetachEvent;
+struct BSAnimationGraphEvent;
+template <class Event>
+class BSTEventSource;
+
+enum class BSEventNotifyControl : std::int32_t
+{
+    kContinue = 0
+};
+
+// Receives events of one kind.
+template <class Event>
+class BSTEventSink
 {
 public:
-    virtual ~TESForm();  // 00
-
-    std::uint32_t GetFormID() const { return formID; }
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
+    virtual ~BSTEventSink();                                                                                    // 00
+    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
 };
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+// The base that keeps the animation graphs of an object; only its destructor is declared.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// The counted base that handles refer to.
+class BSHandleRefObject : public NiRefObject
+{
+};
 
 class TESBoundObject : public TESForm
 {
+public:
+    std::int16_t  boundData[6];  // 20
+    std::uint32_t unk2C;         // 2C
 };
+static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
 class TESObjectDOOR : public TESBoundObject
 {
 public:
-    static constexpr std::uint8_t kDoorFormType = 0x1D;
+    static constexpr FormType kDoorFormType = static_cast<FormType>(0x1D);
 
     bool IsSliding() const;  // callee at 0x2831c0
 };
 
 // Partial view up to the object that the reference places.
-class TESObjectREFR : public TESForm
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     // The object that this reference places in the world.
     TESBoundObject* GetObjectReference() const { return objectReference; }
 
-    std::uint64_t   unk20[4];         // 20
     TESBoundObject* objectReference;  // 40
 };
 static_assert(offsetof(TESObjectREFR, objectReference) == 0x40, "TESObjectREFR::objectReference offset");
@@ -177,7 +198,8 @@ static_assert(sizeof(DoorMap4c9af0) == 0x30, "DoorMap4c9af0 size");
 // Guards the queues of the manager.
 extern BSReadWriteLock g_obstacleLock31ecc80;
 
-class NavMeshObstacleManager
+// Partial view up to the maps of the doors.
+class NavMeshObstacleManager : public BSTEventSink<CellAttachDetachEvent>
 {
 public:
     enum : std::uint32_t
@@ -185,12 +207,15 @@ public:
         kObstacleMemContext = 0x4F,
     };
 
+    ~NavMeshObstacleManager() override;                                                                                                          // 00
+    BSEventNotifyControl ProcessEvent(const CellAttachDetachEvent* a_event, BSTEventSource<CellAttachDetachEvent>* a_eventSource) override;  // 01
+
     // Notes that a door has been closed.
     void OnDoorClose(TESObjectREFR* a_doorRef);  // compared: 0x4c9af0
 
     void RemoveObstacleForReference(TESObjectREFR* a_doorRef);  // callee at 0x4c9730
 
-    std::uint64_t unk00[29];           // 000
+    std::uint64_t unk008[28];          // 008
     DoorArray     QueuedClosedDoorA;   // 0E8
     DoorIDArray   QueuedOpenDoorA;     // 100
     DoorIDArray   QueuedRemovedDoorA;  // 118

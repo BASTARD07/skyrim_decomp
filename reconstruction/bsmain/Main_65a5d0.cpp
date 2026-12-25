@@ -16,6 +16,6 @@ void Main::OnIdle_UpdateHighActorsArraySorted(float fMaxDistance)
     AutoMemContext context(kMemoryContext);
     g_array32307a0.Clear();
     float squaredDistance = fMaxDistance == kNoLimit ? fMaxDistance : fMaxDistance * fMaxDistance;
-    g_processLists219e570->highActorHandles.ForEach(HighActorSortLambda{ squaredDistance });
+    ForEach(g_processLists219e570->highActorHandles, HighActorSortLambda{ squaredDistance });
     ArraySort<ActorOrder>(g_array32307a0);
 }

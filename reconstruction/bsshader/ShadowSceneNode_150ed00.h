@@ -7,7 +7,7 @@
 // ShadowSceneNode, NiSwitchNode, NiNode, NiAVObject: EXE_RTTI
 // ShadowSceneNode_UpdateQueuedObjectLighting, NiSwitchNode_GetActiveChild: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); written UpdateQueuedObjectLighting and GetActiveChild here
 // BSMultiBoundRoom, BSPortalSharedNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only their names are used
-// a_object, a_sceneNode, a_activeLightsOnly, a_room, a_portal: GUESS(low); respelled from the parameter names a comment of the first cited file lists
+// a_object, a_sceneNode, a_activeLightsOnly, a_room, a_portal: GUESS(low); respelled from the parameter names a comment of fnv_decomp src/bsshader/shadowscenenode.cpp lists
 // BSGeometry::AttachNearbyLights: CRASHLOGGER_PDB(59818@2026.10.24); at 0x150ee90
 // NiObjectNET, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local views, the overrides are left out
 // UpdateControllers, PerformOp, AttachProperty, SetMaterialNeedsUpdate, SetDefaultMaterialNeedsUpdateFlag, GetObjectByName, SetSelectiveUpdateFlags, UpdateDownwardPass, UpdateSelectedDownwardPass, UpdateRigidDownwardPass, UpdateWorldBound, UpdateWorldData, UpdateTransformAndBounds, PreAttachUpdate, PostAttachUpdate, OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -17,9 +17,12 @@
 // NiBound::radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the merged unit NiNode_ee1330 uses the same name
 // kHidden: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSwitchNode::flags, NiSwitchNode::index: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); partial view
-// NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize, NiNode::children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiObjectArray::GetAt: GUESS(low); as NiTArray::GetAt of the merged unit NiNode_ee1330
-// NiObjectArray, a_index, unk00: GUESS(low); the child array with its table as a plain word
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiSwitchNode.h:18 (NiTArray::GetAt, through the merged gamebryo/nimain/NiNode_ee1330.h)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffect.cpp:263 (similar body: NiTArray::GetAt; cited by that merged unit)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403c4ce0.cpp:529 (similar body: NiTArray::GetAt; found by the origin check)
+// NiTArray::GetAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as the merged unit NiNode_ee1330 has it
+// a_index: GUESS(low)
+// NiTObjectArray, NiTArray, NiPointer, NiPointer::_ptr, NiPointer::get, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize, NiNode::children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -132,26 +135,44 @@ public:
 static_assert(offsetof(NiAVObject, worldBound) == 0xE4, "NiAVObject::worldBound offset");
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
-// The children of a node.
-class NiObjectArray
+// Holds one use of an object.
+template <class T>
+class NiPointer
 {
 public:
-    // Reads one child; the slot may be empty.
-    NiAVObject* GetAt(std::uint32_t a_index) const { return _data[a_index]; }
+    // Reads the held pointer.
+    T* get() const { return _ptr; }
 
-    void*         unk00;        // 00
-    NiAVObject**  _data;        // 08
+    T* _ptr;  // 00
+};
+
+// An array of objects.
+template <class T>
+class NiTArray
+{
+public:
+    virtual ~NiTArray();  // 00
+
+    // The element at an index.
+    const T& GetAt(std::uint32_t a_index) const { return _data[a_index]; }
+
+    T*            _data;        // 08
     std::uint16_t _capacity;    // 10
     std::uint16_t _freeIdx;     // 12
     std::uint16_t _size;        // 14
     std::uint16_t _growthSize;  // 16
 };
-static_assert(sizeof(NiObjectArray) == 0x18, "NiObjectArray size");
+static_assert(sizeof(NiTArray<void*>) == 0x18, "NiTArray size");
+
+template <class T>
+class NiTObjectArray : public NiTArray<T>
+{
+};
 
 class NiNode : public NiAVObject
 {
 public:
-    NiObjectArray children;  // 110
+    NiTObjectArray<NiPointer<NiAVObject>> children;  // 110
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 
@@ -162,7 +183,7 @@ public:
     NiAVObject* GetActiveChild() const
     {
         if (index >= 0 && index < children._freeIdx) {
-            return children.GetAt(index);
+            return children.GetAt(index).get();
         }
         return nullptr;
     }

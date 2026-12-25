@@ -5,13 +5,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_d_o2.cpp:747 (BGSExplosion::QueueModelsImpl there)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_d_o2.cpp:645
 // BGSHazard::QueueModelsImpl: SYMBOLS(fo4-pdb)
-// TESQueuedHandles::AddRequest, TES::GetLODMult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unmapped/support/FreeFunction_1aa120.h calls the last one Function1aa120
+// TESQueuedHandles::AddRequest, TES::GetLODMult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unmapped/support/FreeFunction_1aa120.h calls TES::GetLODMult Function1aa120
 // arQueued, aePriority, apParent, apModel, arArgs, apObj: GUESS(low); spelled as in the cited file
 // BGSHazard, TESBoundObject, TESFullName, TESModel, TESImageSpaceModifiableForm, BGSImpactDataSet, TES: EXE_RTTI
 // BSModelDB::QueuedHandles, TESModelDB::TESQueuedHandles, BSQueuedResourceCollection: EXE_RTTI
 // BSQueuedResourceCollectionBase, pendingCount, needNotifyFlag, unk55, queue: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSPreloadable, BSModelDB, DBTraits, DBTraits::ArgsType, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// boundData, fullName, TESModel::GetModel, TESModel::SetModel, TESModel::GetAsModelTextureSwap, TESModel::model, textures, addons, numTextures, numAddons, TESModelTextureSwap, a_model: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// boundData, TESFullName::GetFullNameLength, TESFullName::GetFullName, fullName, TESModel::GetModel, TESModel::SetModel, TESModel::GetAsModelTextureSwap, TESModel::model, textures, addons, numTextures, numAddons, TESModelTextureSwap, a_model: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSHazardData, BGSHazard::data, limit, radius, lifetime, imageSpaceRadius, targetInterval, BGSHazardData::flags, spell, light, impactDataSet, sound, imageSpaceModifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, BSFixedString::_data, SpellItem, TESObjectLIGH, BGSSoundDescriptorForm, TESImageSpaceModifier, BSResource, BSResource::ID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString::HasValue: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -171,6 +171,9 @@ static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 class TESFullName : public BaseFormComponent
 {
 public:
+    virtual std::uint32_t GetFullNameLength() const;  // 04
+    virtual const char*   GetFullName() const;        // 05
+
     BSFixedString fullName;  // 08
 };
 

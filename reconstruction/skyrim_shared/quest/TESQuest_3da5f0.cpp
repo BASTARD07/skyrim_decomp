@@ -8,7 +8,7 @@
 // 0x3da5f0 TESQuest::Function3da5f0
 #include "TESQuest_3da5f0.h"
 
-// Calls 0x3ee170 on every topic of a quest that is not running from the start of a game.
+// Runs one function on every topic of the quest, unless the quest starts with the game.
 void TESQuest::Function3da5f0()
 {
     if (!StartsEnabled()) {
@@ -21,6 +21,7 @@ void TESQuest::Function3da5f0()
             branchedDialogue[i].table.ForEachImpl(functor);
         }
         for (int i = 0; i < kTotal - kBranchedTotal; ++i) {
+            // NOTE: original: the functor asks whether there is a list, which an array of the quest always is.
             functor(&topics[i]);
         }
     }

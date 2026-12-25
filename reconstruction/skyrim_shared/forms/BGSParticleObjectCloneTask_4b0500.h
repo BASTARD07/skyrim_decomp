@@ -3,14 +3,14 @@
 // SPDX-License-Identifier: GPL-3.0-only (powerof3/CommonLibSSE declarations through the included header)
 // Adapted bodies: NiPointer4b0500 follows NiPointer of the merged gamebryo/nimain/NiAVObject_ee09b0.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_6_f4.cpp:195
-// BGSParticleObjectCloneTask, TES: EXE_RTTI
+// BGSParticleObjectCloneTask, IOTask, BSTask, TES: EXE_RTTI; the class table of the image has the compared function in slot 05
+// Run, Finish, Cancel, GetDescription, Process, PostProcess, GenerateKey, Requeue, a_previousState, a_unk, a_dest, a_maxCount, a_newPriority: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the slots as in the merged bssystem/IOTask.h
 // BGSParticleObjectCloneTask::ModelHandle, uiFlags, spClone: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTask: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTask::refCount, BSTask::unk0C: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // taskData: GUESS(low); as in the merged bssystem/QueuedFile_fc7900.h
 // g_tes32303b8: GUESS(low); the name most merged units use for this global
 // NiPointer4b0500: GUESS(low) STANDIN; NiPointer with the counting constructor and destructor, which the included header leaves out
-// ModelEntry4b0500, data, unk00, unk20, kReuseWorldModel, kCloneSharedModel, kOwnUses, TES::Function1a9080, Function4b0500, a_model, a_clone, a_object, a_rhs, old, remaining, pointer, T: GUESS(low)
+// ModelEntry4b0500, data, unk00, unk20, kReuseWorldModel, kCloneSharedModel, kOwnUses, TES::Function1a9080, a_model, a_clone, a_object, a_rhs, old, remaining, pointer, T: GUESS(low)
 // NiCloningProcess, NiNode, NiAVObject, NiObject, NiRefObject: declared and labelled in the included headers
 #pragma once
 
@@ -91,10 +91,15 @@ public:
 
 extern TES* g_tes32303b8;  // data at 0x32303b8
 
+// A task for the task threads.
 class BSTask
 {
 public:
-    virtual ~BSTask();  // 00
+    virtual ~BSTask();                                                    // 00
+    virtual void Run() = 0;                                               // 01
+    virtual void Finish() = 0;                                            // 02
+    virtual void Cancel(std::uint32_t a_previousState, void* a_unk);      // 03
+    virtual bool GetDescription(char* a_dest, std::uint32_t a_maxCount);  // 04
 
     std::uint32_t refCount;  // 08
     std::uint32_t unk0C;     // 0C
@@ -102,11 +107,25 @@ public:
 };
 static_assert(sizeof(BSTask) == 0x18, "BSTask size");
 
-// Makes the particle object of a temporary effect from its loaded model.
-class BGSParticleObjectCloneTask : public BSTask
+// A task for the loader threads.
+class IOTask : public BSTask
 {
 public:
-    bool Function4b0500();
+    virtual bool Process();                             // 05
+    virtual void PostProcess();                         // 06
+    virtual void GenerateKey();                         // 07
+    virtual void Requeue(std::uint32_t a_newPriority);  // 08
+};
+static_assert(sizeof(IOTask) == 0x18, "IOTask size");
+
+// Makes the particle object of a temporary effect from its loaded model.
+class BGSParticleObjectCloneTask : public IOTask
+{
+public:
+    ~BGSParticleObjectCloneTask() override;  // 00
+    void Run() override;                     // 01
+    void Finish() override;                  // 02
+    bool Process() override;                 // 05, compared: 0x4b0500
 
     static constexpr std::uint32_t kReuseWorldModel = 1 << 0;
     static constexpr std::uint32_t kCloneSharedModel = 1 << 1;
