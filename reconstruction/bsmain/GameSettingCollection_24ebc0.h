@@ -14,7 +14,8 @@
 // BSFixedString::value: GUESS(low)
 // Unk20d030, Unk20d030::Function20d450: GUESS(low); a pooled string read from a plugin file, named after its constructor as in merged units
 // result, file: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// ReadDataEndian, a_value, read, kChunkDATA, text, a_text, a_file, unk000, unk08, unk118: GUESS(low)
+// SettingCollectionMap::settings, BSTCaseInsensitiveStringMap, NiTMapItem, NiTMapBase::_capacity, NiTMapBase::_data, NiTMapBase::_allocator, NiTStringTemplateMap::_copy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the map holds the members of its bases here
+// ReadDataEndian, a_value, read, kChunkDATA, text, a_text, a_file, unk000, unk08, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -104,7 +105,7 @@ public:
     virtual bool OpenHandle(bool a_create);            // 05
     virtual bool CloseHandle();                        // 06
     virtual void Unk_07();                             // 07
-    virtual void WriteAllSettings();                   // 08
+    virtual bool WriteAllSettings();                   // 08; the result as in the merged GameSettingCollection_147ca0.h
     virtual void ReadAllSettings();                    // 09
 
     std::uint8_t unk08[0x108];  // 008
@@ -112,11 +113,31 @@ public:
 };
 static_assert(offsetof(SettingCollection, handle) == 0x110, "SettingCollection::handle offset");
 
+template <class Key, class T>
+class NiTMapItem;
+
+// A hash map from names, in any letter case, to values.
+template <class T>
+class BSTCaseInsensitiveStringMap
+{
+public:
+    virtual ~BSTCaseInsensitiveStringMap();  // 00
+
+    std::uint32_t                _capacity;   // 08
+    std::uint32_t                unk0C;       // 0C
+    NiTMapItem<const char*, T>** _data;       // 10
+    std::uint64_t                _allocator;  // 18
+    bool                         _copy;       // 20
+};
+static_assert(sizeof(BSTCaseInsensitiveStringMap<Setting*>) == 0x28, "BSTCaseInsensitiveStringMap size");
+
 class SettingCollectionMap : public SettingCollection
 {
 public:
-    std::uint8_t unk118[0x28];  // 118
+    BSTCaseInsensitiveStringMap<Setting*> settings;  // 118
 };
+static_assert(offsetof(SettingCollectionMap, settings) == 0x118, "SettingCollectionMap::settings offset");
+static_assert(sizeof(SettingCollectionMap) == 0x140, "SettingCollectionMap size");
 
 class GameSettingCollection : public SettingCollectionMap
 {

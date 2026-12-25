@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB layout; sibling sources through a solved unit; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except BSTArrayIterator, GiftArray::begin and GiftArray::end, which follow the solved unit bscore/BSTArray_524890.h and its sibling source
+// Code origin: original reconstruction from the pinned image listing, except BSTArrayIterator, BSTArray::begin and BSTArray::end, which follow the solved unit bscore/BSTArray_524890.h and its sibling source, and BSTArray::Clear, which follows bscore/BSTArray.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407d0000_6_o2.cpp:139 (BSTArrayIterator, as credited in bscore/BSTArray_524890.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140a3d8e0.cpp:6 (BSTArrayIterator::BSTArrayIterator)
@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140219d00.cpp:318 (BSTArrayIterator::operator++)
 // 0x9308d0 GiftMenu::Function9308d0
 // it, item, gifter, result: GUESS(low)
-// Adapted bodies: BSTArrayIterator, GiftArray::begin and GiftArray::end follow bscore/BSTArray_524890.h of this project and the cited sibling source (CC0-1.0)
+// Adapted bodies: BSTArrayIterator, BSTArray::begin and BSTArray::end follow bscore/BSTArray_524890.h of this project and the cited sibling source (CC0-1.0); BSTArray::Clear follows bscore/BSTArray.h of this project
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "GiftMenu_9308d0.h"
 

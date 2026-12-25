@@ -7,8 +7,7 @@
 // ExtraHavok, ExtraHavok::GetType, ExtraHavok::world, ExtraHavok::cellMopp, CellMopp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer, NiPointer::get, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::Function17e840: GUESS(low); the merged unit bsscript/Actor_686570.h uses the same method name
-// a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter of ExtraDataList::GetByType, the name some merged units give 0x17e840
+// ExtraDataList::GetByType, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name most merged units give 0x17e840
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_4_f4.cpp:727
 // Adapted bodies: NiPointer (constructors, destructor, get), NiRefObject::IncRefCount, NiRefObject::DecRefCount
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -122,7 +121,7 @@ static_assert(sizeof(ExtraHavok) == 0x20, "ExtraHavok size");
 class ExtraDataList
 {
 public:
-    BSExtraData* Function17e840(ExtraDataType a_type) const;
+    BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
 
     bhkWorld* GetbhkWorld() const;  // compared: 0x16f140
 };

@@ -28,7 +28,7 @@ void BipedAnim::RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(NiAVO
             weaponNode->RemoveExtraData(FixedStrings::GetSingleton()->dvpg);
         }
     } else if (NiNode* const node = a_object->AsNode()) {
-        for (std::uint32_t i = 0; i < node->childCount; ++i) {
+        for (std::uint32_t i = 0; i < node->childrenFreeIdx; ++i) {
             RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(node->children[i]);
         }
     }

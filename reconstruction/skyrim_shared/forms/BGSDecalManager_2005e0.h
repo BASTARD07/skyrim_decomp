@@ -11,9 +11,9 @@
 // BGSDecalManager, decalCountCurrentFrame, skinDecalCountCurrentFrame, decalCount, skinDecalCount, decals, decalEmitters: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, and the emitters are plain pointers here because the image deletes them directly
 // BGSDecalEmitter, unk04, impactData, particleEmitter, BGSImpactData, BSTempEffectSimpleDecal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffectParticle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, only the counted base is declared
-// BSTArray, BSTArrayBase, BSTArray::data, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArray::data, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiRefObject::_refCount, NiPointer, NiPointer::_ptr, NiPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::unk0C, BSTArrayBase::unk04, BSTArray::IndexOf, aPos, a_item, a_items, a_to, a_from, a_count, a_itemSize: GUESS(low)
+// BSTArrayHeapAllocator::unk0C, BSTArrayBase::unk04, BSTArray::IndexOf, aPos, a_item, a_items, a_to, a_from, a_count, a_itemSize: GUESS(low)
 // BGSDecalManager::unk00, BGSDecalManager::unk14, BGSDecalEmitter::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: BGSDecalManager::UpdateDecalEmitters, BGSDecalEmitter::~BGSDecalEmitter, BSTArrayIterator (constructors, destructor, operator*, operator++, operator!=), BSTArray (QItemPtr, QBegin, QEnd, RemoveFast) from the cited siblings; NiPointer (destructor, reset) and NiRefObject::DecRefCount from CommonLibSSE-NG
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -142,8 +142,16 @@ public:
     std::uint32_t unk04;  // 04
 };
 
+class BSTArrayHeapAllocator
+{
+public:
+    void*         _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+
 template <class T>
-class BSTArray
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     using Iterator = BSTArrayIterator<T>;
@@ -157,7 +165,7 @@ public:
     // The position of an element, or null for an empty array.
     Iterator QItemPtr(std::uint32_t auiIndex)
     {
-        if (base._size == 0) {
+        if (_size == 0) {
             return Iterator(nullptr);
         }
         return Iterator(data() + auiIndex);
@@ -167,23 +175,18 @@ public:
     Iterator QBegin() { return QItemPtr(0); }
 
     // The position after the last element.
-    Iterator QEnd() { return QItemPtr(base._size); }
+    Iterator QEnd() { return QItemPtr(_size); }
 
     // Removes elements by moving the last ones into the gap; returns the position of the gap.
     Iterator RemoveFast(Iterator aPos, std::uint32_t auiCount)
     {
         const std::uint32_t auiIndex = IndexOf(aPos);
-        const std::uint32_t tail = base._size - auiIndex - auiCount;
+        const std::uint32_t tail = _size - auiIndex - auiCount;
         const std::uint32_t moved = tail < auiCount ? tail : auiCount;
-        base.MoveItems(_data, auiIndex, base._size - moved, moved, sizeof(T));
-        base._size -= auiCount;
+        MoveItems(_data, auiIndex, _size - moved, moved, sizeof(T));
+        _size -= auiCount;
         return QItemPtr(auiIndex);
     }
-
-    void*         _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-    BSTArrayBase  base;       // 10
 };
 static_assert(sizeof(BSTArray<BGSDecalEmitter*>) == 0x18, "BSTArray size");
 

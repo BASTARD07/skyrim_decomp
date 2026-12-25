@@ -75,6 +75,7 @@ public:
             for (std::uint32_t i = 0; i < count; ++i, ++item) {
                 item->~T();
             }
+            _size = 0;
         }
     }
 

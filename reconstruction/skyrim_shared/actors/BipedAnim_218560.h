@@ -13,9 +13,9 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_004a0000_od.cpp:3984
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (NiTPointerList::GetNext)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_b_o2.cpp:136 resembles NiTPointerList::GetNext (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSDecalPlacementVectorExtraData::shapes, NiTPointerList::count, NiNode::childCapacity, NiNode::childCount, RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone::a_object, GetBoneFromName::a_name, GetExtraDataByName::a_name, RemoveExtraData::a_name, GetBoneFromName::a_object, GetBoneFromName::a_flag, a_element, a_pos: GUESS(low)
-// unk08, unk0C, unk10, unk18, unk000, unk110: GUESS(low)
-// NiAVObject::name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, NiAVObject::flags, userData, fadeAmount, lastUpdatedFrameCounter, flags02, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointer types are simplified
+// BSDecalPlacementVectorExtraData::shapes, NiTPointerList::count, NiNode::childrenCapacity, NiNode::childrenFreeIdx (named as in gamebryo/nimain/BSFlattenedBoneTree_ef4f50.h), RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone::a_object, GetBoneFromName::a_name, GetExtraDataByName::a_name, RemoveExtraData::a_name, GetBoneFromName::a_object, GetBoneFromName::a_flag, a_element, a_pos: GUESS(low)
+// unk0C, unk18, unk000, unk110: GUESS(low)
+// NiExtraData::name, NiAVObject::name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, NiAVObject::flags, userData, fadeAmount, lastUpdatedFrameCounter, flags02, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointer types are simplified
 // NiPoint3, x, y, z, NiMatrix3, entry, NiTransform, rotate, translate, scale, NiBound, center, radius, unk03C, unk108, unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00C, unk02C, unk10C: GUESS(low)
 #pragma once
@@ -134,12 +134,12 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 class NiNode : public NiAVObject
 {
 public:
-    std::uint64_t unk110;         // 110
-    NiAVObject**  children;       // 118
-    std::uint16_t childCapacity;  // 120
-    std::uint16_t childCount;     // 122
+    std::uint64_t unk110;            // 110
+    NiAVObject**  children;          // 118
+    std::uint16_t childrenCapacity;  // 120
+    std::uint16_t childrenFreeIdx;   // 122, one past the last used place
 };
-static_assert(offsetof(NiNode, childCount) == 0x122, "NiNode::childCount offset");
+static_assert(offsetof(NiNode, childrenFreeIdx) == 0x122, "NiNode::childrenFreeIdx offset");
 
 // Partial view up to the skin.
 class BSGeometry : public NiAVObject
@@ -196,9 +196,9 @@ public:
 class NiExtraData : public NiObject
 {
 public:
-    std::uint32_t unk08;  // 08
-    std::uint32_t unk0C;  // 0C
-    std::uint64_t unk10;  // 10
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+    BSFixedString name;       // 10
 };
 static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
 

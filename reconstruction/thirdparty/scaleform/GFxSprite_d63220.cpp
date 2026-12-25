@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing; solved units of this project).
-// Code origin: original reconstruction from the pinned image listing, except the body listed under Adapted bodies; names are labelled in the header.
+// Code origin: the script value lookup is adapted from the solved GFxEditTextCharacter::Functiond94da0, the rest of the function is from the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
 // 0xd63220 GFxSprite::IsTabable

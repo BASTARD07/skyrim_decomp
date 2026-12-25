@@ -15,16 +15,17 @@
 // Actor, TESObjectREFR, TESForm, MagicTarget, TESBoundObject, TESNPC, AIProcess, ProcessLists, PlayerCharacter, TESDataHandler, MagicItem, NiAVObject, MovementControllerNPC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESForm, TESObjectREFR, Actor (their virtual functions): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used, most signatures are left out
 // Actor::Predestroy, TESObjectREFR::Predestroy, AIProcess::~AIProcess, BSSoundHandle, BSSoundHandle::IsValid, soundID: CRASHLOGGER_PDB(59818@2026.10.24)
-// formFlags, kTemporary, OBJ_REFR::objectReference, extraList, currentProcess, movementController, combatController, addedSpells, magicCasters, selectedSpells, highActorHandles, bulletAutoAim, autoAimActor, processLevel, PROCESS_TYPE::kHigh, PROCESS_TYPE::kMiddleHigh, RE::ActorHandle, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// formFlags, kTemporary, OBJ_REFR::objectReference, extraList, currentProcess, movementController, combatController, addedSpells, magicCasters, selectedSpells, highActorHandles, bulletAutoAim, autoAimActor, processLevel, PROCESS_TYPE, PROCESS_TYPE::kNone, PROCESS_TYPE::kHigh, PROCESS_TYPE::kMiddleHigh, RE::ActorHandle, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ACTOR_BASE_DATA::actorBaseFlags, ACTOR_BASE_DATA::kUnique (its bit number here), a_object, a_queue3DTasks, assumeSuccess, state, ExtraDataList, BaseExtraList::data (extraData here), BaseExtraList::presence, ExtraDataList::_lock (lock here), BSExtraData, BSTArray, BSTArray::operator[], BSTSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CleanUpOtherMobileObjects, RemoveHeadTrackTarget, GetAutoAimActorSimple, ClearAutoAim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESNPC::ClearUniqueActor, ReferenceBaseData::IsUniqueActor (a member of TESNPC here), RemoveActorFromPlayercombatList, RemoveReferenceMuzzleFlash, Dispel, ReferDestructorNullOut, NullOutTargetRef, NullOutActorInCrimeList, UnloadPermanentMagic, CheckSummonedActor, GetProcessLevel, DeleteCastPowers, ClearMagicCasters, Unload, predestroyed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); matched by their place in the body
 // Function164a40, Function164b30, Functioncc9dd0, Function1c2280, handle, Clear, GetData, GetSize, Free, inlineStorage, Count, refCount: GUESS(low)
-// Actor::GetHandle, BSTArray::data, BSTArray::capacity, BSTArray::size, BSTSmallArrayHeapAllocator::capacity, BSTSmallArrayHeapAllocator::heap, BSIntrusiveRefCounted::DecRef (in MovementControllerNPC here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the array members are named after the accessors there
+// TESObjectREFR::CreateRefHandle, BSTArray::data, BSTArray::capacity, BSTArray::size, BSTSmallArrayHeapAllocator::capacity, BSTSmallArrayHeapAllocator::heap, BSIntrusiveRefCounted::DecRef (in MovementControllerNPC here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the array members are named after the accessors there
 // TESForm::IsTemporary: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); declared in include/TESForm.h there
 // g_player3230778, g_dataHandler219ded8, g_processLists219e570, g_invalidHandle219e55c, g_zeroPoint331c458, kActorMemoryContext, kSelectedSpellCount, a_* parameters not named above, unk* fields: GUESS(low)
 // TESBoundObject::boundData, TESBoundObject::BOUND_DATA, boundMin, boundMax, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundObject::unk2C: GUESS(low)
+// MagicTarget::postUpdateDispelList, MagicTarget::flags, MagicTarget::SpellDispelData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -153,15 +154,16 @@ public:
     std::uint32_t unk14;  // 14
 };
 
+enum class PROCESS_TYPE : std::int32_t
+{
+    kNone = -1,
+    kHigh = 0,
+    kMiddleHigh = 1
+};
+
 class AIProcess
 {
 public:
-    enum ProcessLevel : std::uint8_t
-    {
-        kHigh = 0,
-        kMiddleHigh = 1
-    };
-
     ~AIProcess();                          // 0x6f00a0
     void RemoveHeadTrackTarget(TESObjectREFR* a_reference);  // 0x6fee40
 
@@ -196,12 +198,14 @@ public:
 class MagicTarget
 {
 public:
+    struct SpellDispelData;
+
     virtual ~MagicTarget();  // 00
 
     void Dispel(bool a_immediate);  // 0x5d1390
 
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
@@ -423,6 +427,8 @@ public:
     virtual void Unk_A0();                                  // A0
     virtual void UnequipItem();                             // A1
 
+    BSPointerHandle<TESObjectREFR> CreateRefHandle();  // 0x2f60c0
+
     std::uint64_t   unk30[2];         // 30
     TESBoundObject* objectReference;  // 40
     std::uint64_t   unk48[5];         // 48
@@ -578,15 +584,14 @@ public:
     virtual void CreateActorMover();                        // 124
     virtual void DestroyActorMover();                       // 125
 
-    ActorHandle GetHandle();                   // 0x2f60c0
     void CleanUpOtherMobileObjects();          // out of line at 0x690cb0
     void UnloadPermanentMagic();               // 0x6d6520
     void CheckSummonedActor(bool a_flag);      // 0x6d8d00
     void DeleteCastPowers();                   // 0x6d9f20
     void ClearMagicCasters();                  // 0x6d4c80
 
-    // The level the actor's process runs at, or -1 without a process.
-    int GetProcessLevel() const { return currentProcess ? currentProcess->processLevel : -1; }
+    // The level the actor's process runs at, or kNone without a process.
+    PROCESS_TYPE GetProcessLevel() const { return currentProcess ? static_cast<PROCESS_TYPE>(currentProcess->processLevel) : PROCESS_TYPE::kNone; }
 
     std::uint64_t                          unkB8[8];                             // 0B8
     AIProcess*                             currentProcess;                       // 0F8
@@ -665,7 +670,7 @@ inline void Actor::CleanUpOtherMobileObjects()
     if (g_player3230778 && g_player3230778->currentProcess) {
         g_player3230778->currentProcess->RemoveHeadTrackTarget(this);
     }
-    if (g_player3230778 && g_player3230778->GetAutoAimActorSimple().handle == GetHandle().handle) {
+    if (g_player3230778 && g_player3230778->GetAutoAimActorSimple().handle == CreateRefHandle().handle) {
         g_player3230778->ClearAutoAim();
     }
 }

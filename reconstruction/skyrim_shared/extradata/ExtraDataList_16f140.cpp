@@ -9,6 +9,6 @@
 // Returns the Havok world stored in the list's Havok entry, or null when the list has no such entry.
 bhkWorld* ExtraDataList::GetbhkWorld() const
 {
-    const ExtraHavok* havok = static_cast<const ExtraHavok*>(Function17e840(ExtraDataType::kHavok));
+    const ExtraHavok* havok = static_cast<const ExtraHavok*>(GetByType(ExtraDataType::kHavok));
     return (havok ? havok->world : NiPointer<bhkWorld>()).get();
 }

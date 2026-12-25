@@ -108,6 +108,7 @@ class GWeakPtr
 {
 public:
     // Returns the character, not counted; drops the proxy and returns null when the character is gone.
+    // The count is held only inside this function: returning the GPtr by value compiles to other code than the image has.
     GFxCharacter* Get()
     {
         GPtr<GFxCharacter> strong;

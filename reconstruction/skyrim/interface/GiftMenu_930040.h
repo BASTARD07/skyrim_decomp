@@ -10,7 +10,7 @@
 // BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount, BSTSmartPointer, T, BSTSmartPointer::operator=, a_rhs, BSTSmartPointer::get, BSTSmartPointer::operator bool, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view
 // Actor, BGSListForm, ActorHandle, IUIMessageData, UIMessageQueue, UIMessageQueue::AddMessage, a_menuName, a_type, a_data, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kShow, BSFixedString, BSFixedString::_data, InterfaceStrings, InterfaceStrings::giftMenu: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::GetActorHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name ExtraReservedMarkers_182280.h gives this callee
-// ActorHandle::_handle: GUESS(low)
+// BSPointerHandle, BSPointerHandle::_handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8: GUESS(low); named as in SendHUDMessage_936340.h
 // g_gifterHandle3256688, g_receiverHandle325668c, g_callbackFn3256690, g_filterList32565b8, g_showStolenItems32565c0: GUESS(low); after the getters in powerof3/CommonLibSSE src/RE/G/GiftMenu.cpp
 // g_flag20bac10, InterfaceStrings::unk000: GUESS(low)
@@ -24,11 +24,15 @@
 class BGSListForm;
 class IUIMessageData;
 
-class ActorHandle
+template <class T>
+class BSPointerHandle
 {
 public:
     std::uint32_t _handle;  // 0
 };
+
+class Actor;
+using ActorHandle = BSPointerHandle<Actor>;
 
 // Partial view: only the one call made here is declared.
 class Actor

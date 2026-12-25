@@ -11,7 +11,7 @@
 // The reference is null when its handle no longer names a living object.
 void ExtraDataList::ForEachLinkedRefChildPair(LinkedRefChildVisitor& arFunc)
 {
-    ExtraLinkedRefChildren* extra = static_cast<ExtraLinkedRefChildren*>(Function17e840(ExtraDataType::kLinkedRefChildren));
+    ExtraLinkedRefChildren* extra = static_cast<ExtraLinkedRefChildren*>(GetByType(ExtraDataType::kLinkedRefChildren));
     if (extra) {
         for (const ExtraLinkedRefChildren::LinkedRefChild& child : extra->linkedChildren) {
             const ObjectRefPtr ref(child.refr);

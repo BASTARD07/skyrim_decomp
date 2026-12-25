@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_5_o2_mbstarray.cpp:67 (EnchantmentItem::operator new (operatornew in the origin check))
 // TESForm: from declarations/TESForm.h, labelled there; MemoryManager: from bscore/MemoryManager.h, labelled there
 // TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, EnchantmentItem, Effect, EffectSetting, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots by number except the ones used
-// MagicSystem, CastingType, kConstantEffect, kFireAndForget, Delivery, kSelf, kTouch, SetCastingType, SetDelivery, effects, baseEffect, GetFullNameLength, GetFullName, SetFullName, a_type, a_delivery, a_name, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicSystem, CastingType, kConstantEffect, kFireAndForget, Delivery, kSelf, kTouch, SetCastingType, SetDelivery, effects, baseEffect, TESFullName::fullName, GetFullNameLength, GetFullName, SetFullName, a_type, a_delivery, a_name, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnchantmentItem::InitEnchantment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name stands only in a comment there, under BGSCreatedObjectManager
 // BGSCreatedObjectManager::SetEffectItemData, arEffectDataA (a_effectData here), abWeapon (a_weapon here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DEFAULT_OBJECT::kBaseWeaponEnchantment, DEFAULT_OBJECT::kBaseArmorEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers are one higher in this build
@@ -71,7 +71,7 @@ public:
 
     void SetFullName(const char* a_name);  // callee at 0x36dd20
 
-    const char* unk08;  // 08
+    const char* fullName;  // 08
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 

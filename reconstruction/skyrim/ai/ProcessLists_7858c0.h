@@ -15,12 +15,17 @@
 // TESForm, TESObjectREFR, ObjectRefHandle, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Actor, Actor::EndDialogue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); EndDialogue in slot 0DA as in RE/A/Actor.h
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::currentProcess, AIProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); currentProcess at 0xF8 for this runtime
+// Actor::unkA0: GUESS(low)
 // Actor::GetCurrentTarget, Actor::IsInDialogue: CRASHLOGGER_PDB(59818@2026.10.24); IsInDialogue as in the merged unit skyrim/ai/ActorProcess_6f70a0.h
 // TESForm::unk1B, TESForm::unk1C, TESForm::Slot01 to TESForm::Slot3A, TESObjectREFR::Slot3B to TESObjectREFR::SlotA1, Actor::SlotA2 to Actor::SlotD9: GUESS(low); slots this unit does not call
 // ActorRefPtr, ObjectRefPtr: STANDIN GUESS(low); local names for the shared smart pointer
 // g_player3230778: GUESS(low); the player pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, TESBoundObject, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
+// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -101,6 +106,27 @@ public:
     std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+class AIProcess;
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+// Which object a reference places, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -208,7 +234,20 @@ public:
     virtual void Slot9F();  // 9F
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
+
+    std::uint64_t    unk30;         // 30, table of a further base class
+    std::uint64_t    unk38;         // 38, table of a further base class
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    extraList[4];  // 70, kept as plain words
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ObjectRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
@@ -276,7 +315,11 @@ public:
 
     ObjectRefHandle GetCurrentTarget();  // callee at 0x67f470
     bool            IsInDialogue();      // callee at 0x6a15e0
+
+    std::uint8_t unkA0[0x58];     // A0
+    AIProcess*   currentProcess;  // F8
 };
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 class PlayerCharacter : public Actor
 {

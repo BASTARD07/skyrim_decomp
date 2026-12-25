@@ -20,7 +20,7 @@ void TaskQueueInterface::QueueActorKill(Actor* apActor, float afDamage, DISMEMBE
     if (apActor && !apActor->GetKillQueued()) {
         BSPackedTask task;
         task.uiType = kActorKillTask;
-        task.kArgs[0].uiValue = apActor->GetHandle().iHandle;
+        task.kArgs[0].uiValue = apActor->CreateRefHandle().handle;
         task.kArgs[1].fValue = afDamage;
         task.kArgs[2].pValue = apDismemberData;
         const float fForce = apActor->currentProcess ? apActor->currentProcess->GetDeathForce() : kDefaultDeathForce;

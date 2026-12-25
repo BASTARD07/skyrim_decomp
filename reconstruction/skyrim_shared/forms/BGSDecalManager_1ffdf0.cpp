@@ -19,7 +19,7 @@ namespace
 void BGSDecalManager::UpdateSimpleDecals()
 {
     BSNonReentrantSpinLockGuard guard(g_decalLock21a3df0);
-    unknownRenderer3331f40.Function1009cf0();
+    g_renderer3331f40.Function1009cf0();
     for (std::uint32_t i = 0; i < decals.size(); ++i) {
         BSTempEffectSimpleDecal* const decal = decals[i].get();
         if (decal) {
@@ -33,5 +33,5 @@ void BGSDecalManager::UpdateSimpleDecals()
         }
     }
     decals.Clear();
-    unknownRenderer3331f40.Function1009d10();
+    g_renderer3331f40.Function1009d10();
 }

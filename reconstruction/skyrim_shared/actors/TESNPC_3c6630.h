@@ -11,8 +11,9 @@
 // BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter_IsPCYoung (PlayerCharacter::IsPCYoung here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesnpc.cpp:2465
-// g_player3230778, DefaultObject, a_index, unk000, unk048, unk0, unk1, unk20, unk2_0, unk60, unk150: GUESS(low)
+// g_player3230778, DefaultObject, a_index, unk000, unk048, unk0, unk1, unk2C, unk30, unk2_0, unk60, unk150: GUESS(low)
 // PlayerFlags::unk2_7: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject::boundData, TESBoundObject::BOUND_DATA, boundMin, boundMax, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -46,18 +47,35 @@ public:
     virtual NiAVObject*    LoadGraphics(TESObjectREFR* a_ref);            // 47
 };
 
+struct NiNPShortPoint3
+{
+    std::int16_t x;  // 0
+    std::int16_t y;  // 2
+    std::int16_t z;  // 4
+};
+
 class TESBoundObject : public TESObject
 {
 public:
     virtual void          SetObjectVoiceType(BGSVoiceType* a_voiceType);  // 48
     virtual BGSVoiceType* GetObjectVoiceType() const;                     // 49
+
+    struct BOUND_DATA
+    {
+        NiNPShortPoint3 boundMin;  // 0
+        NiNPShortPoint3 boundMax;  // 6
+    };
+
+    BOUND_DATA    boundData;  // 20
+    std::uint32_t unk2C;      // 2C
 };
+static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
 // Partial view: only the voice type is named.
 class TESActorBase : public TESBoundObject
 {
 public:
-    std::uint8_t  unk20[0x38];  // 020
+    std::uint8_t  unk30[0x28];  // 030
     BGSVoiceType* voiceType;    // 058
     std::uint8_t  unk60[0xF0];  // 060
 };

@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESForm, TESObjectREFR, TESObjectREFR::GetHandle, Actor, AIProcess, ActorHandle, ObjectRefHandle, PlayerCharacter, PlayerCharacter::bulletAutoAim, PlayerCharacter::autoAimActor, ProcessLists, ProcessLists::highActorHandles, BSTArray, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESObjectREFR, TESObjectREFR::CreateRefHandle, Actor, AIProcess, ActorHandle, ObjectRefHandle, PlayerCharacter, PlayerCharacter::bulletAutoAim, PlayerCharacter::autoAimActor, ProcessLists, ProcessLists::highActorHandles, BSTArray, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::operator[], BSTArray::data, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::CleanUpOtherMobileObjects, Actor::pCurrentProcess, AIProcess::RemoveHeadTrackTarget, PlayerCharacter::GetAutoAimActorSimple, PlayerCharacter::ClearAutoAim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's RemoveHeadTrackTarget also takes the actor of the process
 // g_processLists219e570, g_player3230778, g_invalidHandle219e55c, g_zeroPoint331c458: GUESS(low); the names other merged units give these globals
@@ -78,7 +78,7 @@ static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    ObjectRefHandle GetHandle();  // callee at 0x2f60c0
+    ObjectRefHandle CreateRefHandle();  // callee at 0x2f60c0
 
     std::uint64_t unk30;            // 30, table of a further base class
     std::uint64_t unk38;            // 38, table of a further base class

@@ -6,14 +6,17 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_8_f4.cpp:141
 // BGSProcedureDialogueExecState: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSProcedureActivateExecState::Process (BGSProcedureDialogueExecState::Process here), ProcessHigh, ProcessLow, arContext, BGSProcessContext, BGSProcessParams, rParams, rProcessingActor, GetActor, fEventWaitTimer, hInitiatingActor, hTargetActor, bCompleted: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PROCESS_TYPE, kHigh, kMiddleHigh, kMiddleLow, kLow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the process levels of RE/A/AIProcess.h
+// PROCESS_TYPE, kNone, kHigh, kMiddleHigh, kMiddleLow, kLow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the process levels of RE/A/AIProcess.h
 // Actor::GetProcessLevel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name stands only in a comment there; the merged unit skyrim_shared/actors/Character_6af250.h calls it Function6af250
 // Actor::Function687080, a_arg, BGSProcessContext::Function4965e0: GUESS(low); as in the merged unit skyrim/ai/BGSProcedureDialogueExecState_462340.h
 // TESForm, TESObjectREFR, Actor, Actor::currentProcess, AIProcess, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, currentProcess at 0xF8 for this runtime
-// TESForm::unk1B, TESForm::unk1C, Actor::unk30, BGSProcedureDialogueExecState::unk00, unk14: GUESS(low)
+// TESForm::unk1B, TESForm::unk1C, Actor::unkA0, BGSProcedureDialogueExecState::unk00, unk14: GUESS(low)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80: STANDIN GUESS(low); as in the merged header skyrim_shared/saveload/HandleManager18ff80_442be0.h
 // BSPointerHandleSmartPointer, BSPointerHandleLookup, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, TESBoundObject, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
+// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -25,6 +28,7 @@ class AIProcess;
 
 enum class PROCESS_TYPE : std::int32_t
 {
+    kNone = -1,
     kHigh = 0,
     kMiddleHigh = 1,
     kMiddleLow = 2,
@@ -46,9 +50,42 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+// Which object a reference places, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
+public:
+    std::uint64_t    unk30;         // 30, table of a further base class
+    std::uint64_t    unk38;         // 38, table of a further base class
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    extraList[4];  // 70, kept as plain words
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Actor : public TESObjectREFR
 {
@@ -56,7 +93,7 @@ public:
     PROCESS_TYPE GetProcessLevel();           // callee at 0x6af250
     void         Function687080(bool a_arg);  // callee at 0x687080
 
-    std::uint8_t unk30[0xC8];     // 30
+    std::uint8_t unkA0[0x58];     // A0
     AIProcess*   currentProcess;  // F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");

@@ -9,8 +9,7 @@
 // ExtraLinkedRefChildren, ExtraLinkedRefChildren::GetType, ExtraLinkedRefChildren::linkedChildren, LinkedRefChild, LinkedRefChild::keyword, LinkedRefChild::refr, BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmallArray, BSTArray::data, BSTArray::size, BSTArray::empty, BSTArray::iterator, BSTArray::begin, BSTArray::end, BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_data, BSTSmallArrayHeapAllocator::heap, BSTSmallArrayHeapAllocator::local, BSTArrayBase::_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view of the array and its storage bases
 // TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// ExtraDataList::Function17e840: GUESS(low); the merged unit bsscript/Actor_686570.h uses the same method name
-// a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter of ExtraDataList::GetByType, the name some merged units give 0x17e840
+// ExtraDataList::GetByType, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name most merged units give 0x17e840
 // LinkedRefChildVisitor, LinkedRefChildVisitor::Slot00, LinkedRefChildVisitor::Visit, a_keyword, a_ref, ObjectRefPtr, TESForm::unk1B, TESForm::unk1C, BSTSmallArray::unk04, BSTSmallArray::unk1C, a_element, _element: GUESS(low)
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Adapted bodies: ExtraDataList::ForEachLinkedRefChildPair from the cited sibling; BSTSmallArray::iterator from BSTArrayIterator of the cited sibling file; BSTSmallArray (data, size, empty, begin, end) from CommonLibSSE-NG
@@ -149,7 +148,7 @@ public:
 class ExtraDataList
 {
 public:
-    BSExtraData* Function17e840(ExtraDataType a_type);
+    BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
 
     void ForEachLinkedRefChildPair(LinkedRefChildVisitor& arFunc);  // compared: 0x167c20
 };

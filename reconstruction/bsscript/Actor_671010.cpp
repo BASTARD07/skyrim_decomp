@@ -46,7 +46,7 @@ void Actor::Predestroy()
             g_processLists219e570->ReferDestructorNullOut(this);
             g_processLists219e570->NullOutTargetRef(this, true);
             g_processLists219e570->NullOutActorInCrimeList(this);
-            if (GetProcessLevel() == AIProcess::kMiddleHigh || GetProcessLevel() == AIProcess::kHigh) {
+            if (GetProcessLevel() == PROCESS_TYPE::kMiddleHigh || GetProcessLevel() == PROCESS_TYPE::kHigh) {
                 UnloadPermanentMagic();
             }
             CheckSummonedActor(true);

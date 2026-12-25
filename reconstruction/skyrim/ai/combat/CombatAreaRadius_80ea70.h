@@ -13,12 +13,14 @@
 // BSPathingRequest, start, restrictions, BSPathingStart, BSPathingRestrictions, areaRestrictions, BSPathingSearchAreaRestrictions, center, radius: CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // BSPathingRequest::unk00, BSPathingStart::position, BSPathingStart::unk0C, BSPathingRestrictions::unk00, unk48: GUESS(low)
 // Actor::GetBoundRadius: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit CombatController_562d30.h
-// TESForm, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
+// TESForm, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // CombatController, CombatController::attackerHandle, CombatController::handleCount, CombatController::cachedAttacker: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in CombatActorRef.h
 // CombatController::unk00, CombatController::unk2C, CombatController::GetAttackerRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, a_ref: STANDIN GUESS(low); as in CombatActorRef.h, whose Actor does not declare GetBoundRadius
 // BSPointerHandleManagerInterface, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, TESBoundObject, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
+// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -64,9 +66,35 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+// Which object a reference places, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
+public:
+    std::uint64_t    unk30;         // 30, table of a further base class
+    std::uint64_t    unk38;         // 38, table of a further base class
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    extraList[4];  // 70, kept as plain words
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Actor : public TESObjectREFR
 {

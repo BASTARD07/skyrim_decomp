@@ -21,7 +21,7 @@ void Actor::CleanUpOtherMobileObjects()
     if (g_player3230778 && g_player3230778->pCurrentProcess) {
         g_player3230778->pCurrentProcess->RemoveHeadTrackTarget(this);
     }
-    if (g_player3230778 && g_player3230778->GetAutoAimActorSimple().handle == GetHandle().handle) {
+    if (g_player3230778 && g_player3230778->GetAutoAimActorSimple().handle == CreateRefHandle().handle) {
         g_player3230778->ClearAutoAim();
     }
 }

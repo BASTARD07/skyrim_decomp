@@ -6,7 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_1_o2.cpp:986 (which type each name creates)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_3_f4_mbstarray.cpp:24 resembles PackageLocation::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESCustomPackageData, TESPackageData, BGSPackageDataList, IPackageData, BGSPackageDataFloat, BGSPackageDataBool, BGSPackageDataLocation, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle, PackageLocation, BSFixedString: EXE_RTTI STANDIN; partial views
-// TESCustomPackageData::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCustomPackageData::data, procedureTree, nameMap, templateParent, version, alwaysRecheckConditions, IProcedureTreeItem, BGSPackageDataNameMap, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); nameMap is a plain pointer here
+// BGSPackageDataList::data, uids, dataSize, nextUID: CRASHLOGGER_PDB(59818@2026.10.24)
 // InitWaitForDialoguePackageData, CreatePackageData, arTypeName, BGSPackageDataList::Add, apData, auiUID, BGSPackageDataList::DeleteData, BGSPackageDataBool::Set, value, flags, BGSPackageDataFloat::Data, SetLocType, aeType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit skyrim/ai/BGSPackageDataLocation_44dfd0.h calls SetLocType Function4a3490
 // BGSPackageDataLocation::pointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PACK_LOC_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -20,7 +21,10 @@
 
 #include "bscore/MemoryManager.h"
 
+class BGSPackageDataNameMap;
 class BSFixedString;
+class IProcedureTreeItem;
+class TESPackage;
 
 // The registered type names of the three package data objects.
 extern const BSFixedString g_floatTypeName;     // 0x31e9198
@@ -97,13 +101,19 @@ static_assert(offsetof(BGSPackageDataLocation, pointer) == 0x18, "BGSPackageData
 // Creates a package data object of a registered type, or nothing for an unknown name.
 IPackageData* CreatePackageData(const BSFixedString& arTypeName);  // callee at 0x4508f0
 
-// Partial view: only the calls, the members are not declared.
+// The values of a package, each with its id.
 class BGSPackageDataList
 {
 public:
     std::uint8_t Add(IPackageData* apData, std::uint8_t auiUID);  // callee at 0x44bf20
     void         DeleteData();                                    // callee at 0x44c300
+
+    IPackageData** data;      // 00
+    std::uint8_t*  uids;      // 08
+    std::uint16_t  dataSize;  // 10
+    std::uint8_t   nextUID;   // 12
 };
+static_assert(sizeof(BGSPackageDataList) == 0x18, "BGSPackageDataList size");
 
 class TESPackageData
 {
@@ -116,6 +126,12 @@ class TESCustomPackageData : public TESPackageData
 public:
     void InitWaitForDialoguePackageData();
 
-    BGSPackageDataList data;  // 08
+    BGSPackageDataList     data;                     // 08
+    IProcedureTreeItem*    procedureTree;            // 20
+    BGSPackageDataNameMap* nameMap;                  // 28
+    TESPackage*            templateParent;           // 30
+    std::uint16_t          version;                  // 38
+    bool                   alwaysRecheckConditions;  // 3A
 };
+static_assert(sizeof(TESCustomPackageData) == 0x40, "TESCustomPackageData size");
 static_assert(offsetof(TESCustomPackageData, data) == 0x08, "TESCustomPackageData::data offset");

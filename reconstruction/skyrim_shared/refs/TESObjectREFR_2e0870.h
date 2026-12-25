@@ -12,12 +12,16 @@
 // g_storyTeller21a36e8, g_menuTopicManager31df408, g_player3230778: GUESS(low); the names other merged units give these globals
 // g_dialogueValue20a0310: GUESS(low); a value filled at run time, probably of a game setting
 // kEndedSign, a_startTopic, a_unk05, a_unk06, a_unk07, a_reference, a_unk03, a_info, a_unk5, Function749e90::a_value, Unk3B..Unk4C, unk00: GUESS(low)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, TESBoundObject, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
+// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../forms/TESForm.h"
+#include "BSPointerHandleLookup.h"
 
 class PlayerCharacter;
 class TESObjectREFR;
@@ -64,7 +68,27 @@ public:
     bool BeginDialogueWithPlayer(TESObjectREFR* a_reference, bool a_unk03, TESTopicInfo* a_info, bool a_unk5);  // callee at 0x5ef4c0
 };
 
-class TESObjectREFR : public TESForm
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+// Which object a reference places, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     virtual void Unk3B();  // 3B
@@ -90,7 +114,20 @@ public:
     // guess: finds the line this reference opens with, from its own branch, another branch or the story teller.
     // The image also has a copy of this function at 0x2e01b0.
     TESTopicInfo* GetTopicInfoForPlayerGreeting();
+
+    std::uint64_t    unk30;         // 30, table of a further base class
+    std::uint64_t    unk38;         // 38, table of a further base class
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    extraList[4];  // 70, kept as plain words
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class PlayerCharacter : public TESObjectREFR
 {

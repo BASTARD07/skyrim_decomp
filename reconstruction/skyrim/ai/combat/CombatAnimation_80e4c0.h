@@ -16,10 +16,15 @@
 // Slot01, Slot02, Slot03, Slot04, unk14, unk24, unk2C, unk5C, unk84, GetDefaultObject::a_id: GUESS(low)
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, TESBoundObject, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
+// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class BSFixedString
 {
@@ -59,9 +64,42 @@ class BGSAction : public TESForm
 {
 };
 
-class TESObjectREFR : public TESForm
+struct NiPoint3
 {
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
 };
+
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+// Which object a reference places, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    std::uint64_t    unk30;         // 30, table of a further base class
+    std::uint64_t    unk38;         // 38, table of a further base class
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    extraList[4];  // 70, kept as plain words
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
+};
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Actor : public TESObjectREFR
 {
@@ -206,7 +244,7 @@ public:
     bool Execute() { return actionData.Process(); }
 
     static bool ConstructAndExecute(Actor* a_actor, ANIM a_anim);                           // compared: 0x80e4c0
-    static bool ConstructAndExecute(Actor* a_actor, TESObjectREFR* a_target, ANIM a_anim);  // 0x80e5d0
+    static bool ConstructAndExecute(Actor* a_actor, TESObjectREFR* a_target, ANIM a_anim);  // compared: 0x80e5d0, in CombatAnimation_80e5d0.cpp
 
     TESActionData               actionData;  // 00
     BSScrapArray<UtilsClipData> clipData;    // 60
