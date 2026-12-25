@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations; sibling sources; CrashLogger PDB names and sibling symbol map through the included header).
-// Code origin: drafted from the pinned image listing; ForEach is adapted from the cited sibling and the functor follows the merged unit SceneActionEmotion3a9c70_3a9c70.h.
+// Code origin: drafted from the pinned image listing; BSTArray::ForEach is adapted from the cited sibling, BSTArray::begin and end follow CommonLibSSE-NG and the functor follows the merged unit SceneActionEmotion3a9c70_3a9c70.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_2_o2.cpp:1467
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_d_f4.cpp:248 (BGSScene::AllowFaceTarget, the same shape as GetActorEmotion but another question; read after drafting, nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140410000_b_o2.cpp:1035 resembles BSTArray::ForEach (not opened while drafting; nothing was adapted from it; CC0-1.0)

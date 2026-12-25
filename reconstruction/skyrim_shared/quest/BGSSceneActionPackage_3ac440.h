@@ -1,13 +1,14 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names; sibling symbol map).
-// Code origin: drafted from the pinned image listing; the class declarations follow the merged unit BGSSceneActionPackage_3ac2e0.h and the cited siblings.
+// Code origin: drafted from the pinned image listing, no sibling body of EndAction for packages was found; the class declarations follow the merged unit BGSSceneActionPackage_3ac2e0.h and the cited siblings, AsActor the merged skyrim_shared/refs/HeldReference.h, BSTArray::operator[] CommonLibSSE-NG; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Partial views: only the members the compared function uses are declared.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_b_f4.cpp:192
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_c_f4.cpp:86
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e2e200.cpp:641
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BGSSceneActionPackage, BGSSceneAction, BGSScene, AIProcess, ActorPackage, TESPackage, TESQuest, EndAction, iActorID, iStartPhase, iEndPhase, iFlags, bActive, bActionComplete, iUniqueID, iCurrentPackIndex, PackagesA, pParentQuest, CurrentPackage, pPackage, pCurrentProcess, GetAliasedRef, BGSSceneAction::IsPackageActive (its name is used for the function of BGSScene here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSSceneActionPackage, BGSSceneAction, BGSScene, AIProcess, ActorPackage, TESPackage, TESQuest, EndAction, bActive, bActionComplete, iCurrentPackIndex, PackagesA, CurrentPackage, pPackage, GetAliasedRef, BGSSceneAction::IsPackageActive (its name is used for the function of BGSScene here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ClearCurrentDataforProcess, CheckforNewPackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSSceneAction::actorID, startPhase, endPhase, BGSSceneAction::flags, BGSSceneAction::index, BGSScene::parentQuest, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, Actor, BOOL_FLAGS, kScenePackage, boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); boolFlags sits 8 bytes later than in the community base layout
 // BSTArray, BSTArray::operator[], BSTArray::data, BSTArray::capacity, BSTArray::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the accessors there
 // BSTArray::GetData, AsActor, kActorFormType, Function6e9970, Function721f50: GUESS(low) STANDIN
@@ -78,11 +79,11 @@ public:
     };
 
     std::uint8_t  unkA0[0x58];       // 0A0
-    AIProcess*    pCurrentProcess;   // 0F8
+    AIProcess*    currentProcess;    // 0F8
     std::uint8_t  unk100[0x104];     // 100
     std::uint32_t boolFlags;         // 204
 };
-static_assert(offsetof(Actor, pCurrentProcess) == 0xF8, "Actor::pCurrentProcess offset");
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, boolFlags) == 0x204, "Actor::boolFlags offset");
 
 // Form type of an actor.
@@ -127,9 +128,9 @@ public:
     bool IsPackageActive(TESPackage* a_package, Actor* a_actor);  // callee at 0x3a8bb0
 
     std::uint8_t unk20[0x78];   // 20
-    TESQuest*    pParentQuest;  // 98
+    TESQuest*    parentQuest;   // 98
 };
-static_assert(offsetof(BGSScene, pParentQuest) == 0x98, "BGSScene::pParentQuest offset");
+static_assert(offsetof(BGSScene, parentQuest) == 0x98, "BGSScene::parentQuest offset");
 
 class BGSSceneAction
 {
@@ -154,14 +155,14 @@ public:
     virtual void Unk11();                        // 11
     virtual void EndAction(BGSScene* a_scene);   // 12
 
-    std::uint32_t iActorID;             // 08
-    std::uint16_t iStartPhase;          // 0C
-    std::uint16_t iEndPhase;            // 0E
-    std::uint32_t iFlags;               // 10
+    std::uint32_t actorID;              // 08
+    std::uint16_t startPhase;           // 0C
+    std::uint16_t endPhase;             // 0E
+    std::uint32_t flags;                // 10
     bool          bActive : 1;          // 14
     bool          bActionComplete : 1;  // 14, bit 1
     std::uint8_t  unknown15[3];         // 15
-    std::uint32_t iUniqueID;            // 18
+    std::uint32_t index;                // 18
 };
 static_assert(sizeof(BGSSceneAction) == 0x20, "BGSSceneAction size");
 

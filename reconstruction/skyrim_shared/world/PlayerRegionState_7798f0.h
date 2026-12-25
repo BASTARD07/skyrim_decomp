@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names and layouts; the pinned image listing).
-// Code origin: the region walk (the bodies named under Adapted bodies) is adapted from the cited sibling bodies; the compared function in the .cpp was written from the pinned image listing.
+// Code origin: the compared function was written from the pinned image listing; the region walk in the header is adapted from the cited sibling body, its array ends follow CommonLibSSE-NG; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_2_o2.cpp:302 (ForEach with the region test inlined, a function of its own there)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_1_f5_mbstarrayheap-bstarray.cpp:137 (types and member names)
@@ -8,10 +8,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413f0000_b_o2.cpp:561 resembles BSTArray::ForEach (found by the origin check, not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409c0000_8_o2.cpp:775 resembles BSTArray::begin (found by the origin check, not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_7_o2.cpp:192 resembles TESRegion::IsDeleted (found by the origin check, not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: BSTArray::ForEach, BSTArrayConstIterator, p, RegionSetIntersectTester's call operator and TESRegion::IsDeleted from the cited siblings; BSTArray::empty, begin and end from CommonLibSSE-NG include/RE/B/BSTArray.h (MIT).
+// Adapted bodies: BSTArray::ForEach, BSTArrayConstIterator, p, RegionSetIntersectTester's call operator and TESRegion::IsDeleted from the cited siblings; BSTArray::empty, begin and end from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT).
 // PlayerRegionState: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the PDB calls the two members regions and unk41
 // BorderRegions, bLastTestInBorderRegion, IsInsideRegion, IsDeleted, TESRegionPoint::TESRegionPoint, x, y, BSContainer, ForEachResult, kStop, kContinue, ForEach, RegionSetIntersectTester, testPoint, bInsideARegion: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESRegion, formFlags, pointLists, TESRegionPointList, RE::TESRegionPoint, BSSimpleList, item, next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members read here
+// TESRegion, formFlags, pointLists, TESRegionPointList, RE::TESRegionPoint, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members read here
+// m_item, m_pkNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/forms/BGSDebris_25f180.h
 // BSTArray, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, _size, empty, begin, end, NiPoint3, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function7798f0, HasContent, a_position, a_point, a_region, a_functor, Functor, element, tester, a_p, a_other, kDeletedBit, unk00, unk0C, unk14, unk40, unk42: GUESS(low)
 #pragma once
@@ -47,10 +48,10 @@ class BSSimpleList
 {
 public:
     // False for the first node of an empty list.
-    bool HasContent() const { return next || item; }
+    bool HasContent() const { return m_pkNext || m_item; }
 
-    T             item;  // 00
-    BSSimpleList* next;  // 08
+    T             m_item;    // 00
+    BSSimpleList* m_pkNext;  // 08
 };
 
 namespace BSContainer
@@ -132,8 +133,8 @@ struct RegionSetIntersectTester
     BSContainer::ForEachResult operator()(TESRegion* const& a_region)
     {
         if (!a_region->IsDeleted()) {
-            for (const BSSimpleList<TESRegionPointList*>* node = a_region->pointLists; !bInsideARegion && node && node->HasContent(); node = node->next) {
-                bInsideARegion = node->item->IsInsideRegion(testPoint);
+            for (const BSSimpleList<TESRegionPointList*>* node = a_region->pointLists; !bInsideARegion && node && node->HasContent(); node = node->m_pkNext) {
+                bInsideARegion = node->m_item->IsInsideRegion(testPoint);
             }
         }
         return bInsideARegion ? BSContainer::ForEachResult::kStop : BSContainer::ForEachResult::kContinue;

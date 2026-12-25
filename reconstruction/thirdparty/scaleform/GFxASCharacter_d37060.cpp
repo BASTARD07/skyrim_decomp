@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB layouts; the pinned image listing; solved units of this project).
-// Code origin: original reconstruction from the pinned image listing; names are labelled in the header.
+// Code origin: original reconstruction from the pinned image listing, except GFxMovieRoot::HasFlagBit, which follows the solved GFxASCharacter_d36b00.h; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xd37060 GFxASCharacter::Functiond37060
-// Adapted bodies: none
+// Adapted bodies: none in this file; the header names one
 #include "GFxASCharacter_d37060.h"
 
 // Switches bit 12 of the character flags, copies bit 21 of the movie's flags into bit 20 and marks the movie as dirty.

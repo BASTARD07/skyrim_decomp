@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_4_o2.cpp:559 (Find as a member of the array, and the visitor's members)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:159 (Find as a free function)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_0_f4_mbstarray.cpp:243 resembles Find (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSTArray, BSScrapArrayAllocator, Add, iSize: from bscore/BSTArray_4e9760.h, labelled there
+// BSTArray, BSScrapArrayAllocator, Add, iSize, QBuffer: from bscore/BSTArray_4e9760.h and the headers it includes, labelled there
 // BSNavmeshInfoMap, BSNavmeshInfoMap::~BSNavmeshInfoMap, GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, IVisitor, a_id, a_results, a_info, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshInfo, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the second argument is a point is a guess
 // IRecursiveVisitor, TraversePortal, VisitDoor, BSPathingDoor, arSourceInfo (a_sourceInfo here), arDestInfo (a_destInfo here), abIsPreferred (a_isPreferred here), apFrom (a_from here), apTo (a_to here), apDoor (a_door here), apMatchingDoor (a_matchingDoor here), TraverseConnectedNavmeshInfos, arStartInfo (a_startInfo here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the slots after the destructor are not visible in the listing

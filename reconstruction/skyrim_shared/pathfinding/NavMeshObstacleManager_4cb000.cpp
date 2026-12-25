@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing).
-// Code origin: adapted from f4blk_140750000_9_f4.cpp:344, corrected to the pinned image listing; names as labelled in the header
+// Source exposure: mixed (community headers; sibling sources; the executable's run-time type information; the pinned image listing).
+// Code origin: adapted from f4blk_140750000_9_f4.cpp:344, corrected to the pinned image listing; NiPointer follows a solved unit, NiRefObject CommonLibSSE-NG; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:344
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_b_f4.cpp:362 (BSTArray::iterator)

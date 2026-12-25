@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; the pinned image listing).
-// Code origin: the compared body adapted from the cited sibling, with offsets, slots, constants and calls corrected to the pinned image listing
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; the executable's run-time type information; the pinned image listing).
+// Code origin: the compared body adapted from the cited sibling, with offsets, slots, constants and calls corrected to the pinned image listing; the array accessors follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_7_f4.cpp:447
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -13,7 +13,8 @@
 // PathFollowerStateFollowPathToParameter::Init: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit skyrim_shared/pathfinding/PathFollowerStateFollowPathToParameter_1245e50.h calls it Function1245e50 and names its values first, second, third
 // first, second, third, endCheck, unk14: GUESS(low)
 // firstParameter, secondParameter, thirdParameter: GUESS(low); the members at 08, 0C, 10 and 18 are those of the merged unit, which calls them x, y, z and storedData
-// BSPathingSolution, currentPathingNodes, BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSPathingNode, actionAtNode, MovementMessage: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header skyrim_shared/pathfinding/BSPathingNode.h, whose MovementMessage stops before the slot called here
+// BSPathingSolution, currentPathingNodes: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSPathingNode, actionAtNode, MovementMessage: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header skyrim_shared/pathfinding/BSPathingNode.h, whose MovementMessage stops before the slot called here
 // NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingSolution::unk00, tangent, unk0C, unk2C, unk44, MovementMessage::Slot01, Slot02, Slot03, Slot04: GUESS(low)
 // BSTArray, BSTArray::data, BSTArray::size, BSTArray::operator[], BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, _size, a_pos: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

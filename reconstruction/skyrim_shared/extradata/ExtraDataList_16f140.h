@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read, except the NiPointer and reference-count helpers, which follow CommonLibSSE-NG; names as labelled below
+// Code origin: drafted from the pinned image listing before the cited sibling body was read, except the NiPointer and reference-count helpers, which follow CommonLibSSE-NG (the copy constructor in the order of the listing); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraDataList::GetbhkWorld: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the CrashLogger PDB (59818@2026.10.24) calls this function ExtraDataList::GetHavokWorld
 // ExtraDataList, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
@@ -9,7 +9,7 @@
 // NiPointer, NiPointer::get, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetByType, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name most merged units give 0x17e840
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_4_f4.cpp:727
-// Adapted bodies: NiPointer (constructors, destructor, get), NiRefObject::IncRefCount, NiRefObject::DecRefCount
+// Adapted bodies: NiPointer (constructors, destructor, get) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h, NiRefObject::IncRefCount and NiRefObject::DecRefCount from src/RE/N/NiRefObject.cpp there (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_4_o2.cpp:902 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)

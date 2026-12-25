@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
-// Code origin: BGSDecalManager::UpdateSimpleDecals adapted from the cited sibling body and corrected to the pinned image listing; the lock and the array clearing were drafted from the listing and merged units before the cited bodies of the same shape were read
+// Code origin: BGSDecalManager::UpdateSimpleDecals adapted from the cited sibling body and corrected to the pinned image listing; the lock and the array clearing were drafted from the listing and merged units before the cited bodies of the same shape were read; the array accessors follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdecalmanager.cpp:36
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d7cfa0.cpp:59 (BSNonReentrantSpinLock::Lock)
@@ -19,10 +19,11 @@
 // BGSDecalManager::unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNonReentrantSpinLock, BSNonReentrantSpinLock::Lock, BSNonReentrantSpinLock::Unlock, BSNonReentrantSpinLock::uiLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling waits longer after many tries and frees the word in another way
 // NiRefObject, NiPointer: declared and labelled in gamebryo/nimain/NiPointer.h
-// Adapted bodies: BGSDecalManager::UpdateSimpleDecals from the cited sibling; BSTArray (data, size, operator[]) from CharmedBaryon/CommonLibSSE-NG include/RE/B/BSTArray.h; BSTArray::Clear and BSTArray::DestroyItems follow the array destructor in bscore/BSTArray_585690.h of this project; BSNonReentrantSpinLock::Lock has the shape of the cited sibling body
+// Adapted bodies: BGSDecalManager::UpdateSimpleDecals from the cited sibling; BSTArray (data, size, operator[]) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h; BSTArray::Clear and BSTArray::DestroyItems follow the array destructor in bscore/BSTArray_585690.h of this project; BSNonReentrantSpinLock::Lock has the shape of the cited sibling body
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_a_f4_mbsscraparray-bstarray.cpp:109 resembles BSTArray::DestroyItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BGSDecalManager::decals: the community header has NiPointer<BSTempEffect> as the element type; the class used here derives from it
 #pragma once
 
 #include <cstddef>

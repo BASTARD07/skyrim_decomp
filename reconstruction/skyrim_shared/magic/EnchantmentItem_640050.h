@@ -15,7 +15,7 @@
 // AddFormToDataHandler, TESDataHandler, g_dataHandler219ded8, a_dataHandler, a_form: GUESS(low); as in merged units
 // EnchantmentItem::Function640050, a_size, a_enchantment, enchantment, InitEnchantment::baseEnchantment, InitEnchantment::effect, unk*, Unk_*: GUESS(low)
 // BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the accessors there
-// Adapted bodies: EnchantmentItem::InitEnchantment, from f4blk_140d10000_4_o2.cpp:523; the merged unit skyrim_shared/magic/EnchantmentItem_63f870.cpp holds the same body out of line
+// Adapted bodies: EnchantmentItem::InitEnchantment, from f4blk_140d10000_4_o2.cpp:523; the merged unit skyrim_shared/magic/EnchantmentItem_63f870.cpp holds the same body out of line, as Function63f870
 // EnchantmentItem::Data, EnchantmentItem::data, costOverride, EnchantmentItem::Data::flags, castingType, chargeOverride, delivery, spellType, chargeTime, Data::baseEnchantment, wornRestrictions, BGSListForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNPShortPoint3, x, y, z, BGSKeyword, keywords, numKeywords, BOUND_DATA, boundMin, boundMax, boundData, hostileCount, avEffectSetting, preloadCount, preloadedItem, QueuedFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointer types are simplified
 #pragma once

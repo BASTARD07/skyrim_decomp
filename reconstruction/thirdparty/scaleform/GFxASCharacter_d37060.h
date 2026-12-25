@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB layouts; the pinned image listing; solved units of this project).
-// Code origin: original reconstruction from the pinned image listing, except the body listed under Adapted bodies.
+// Code origin: original reconstruction from the pinned image listing, except GFxMovieRoot::HasFlagBit, which follows the solved GFxASCharacter_d36b00.h; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: GFxMovieRoot::HasFlagBit from the solved GFxASCharacter_d36b00.h.
 // GFxASCharacter, GFxASCharacter::~GFxASCharacter, Unk_01 to Unk_14: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a flat partial view, only the slots of the first table up to the one that is called

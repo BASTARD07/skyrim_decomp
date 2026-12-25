@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BipedAnim, BipedAnim::root, BipedAnim::objects, BipedAnim::bufferedObjects, BipedAnim::actorRef, BIPOBJECT, BIPOBJECT::item, TESForm, TESForm::formType, TESObjectREFR, Actor, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BipedAnim, BipedAnim::root, BipedAnim::objects, BipedAnim::bufferedObjects, BipedAnim::actorRef, BIPOBJECT, BIPOBJECT::item, TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, Actor, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiAVObject, NiNode, BSFixedString, BSFixedString::_data, FixedStrings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiAVObject::parent, NiNode::DetachChild2, FixedStrings::GetSingleton, FixedStrings::backpack, FormType, ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -10,7 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c03e0.cpp:701
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:137733 (an older version; read after drafting, nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:630 resembles TESForm::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BipedAnim::kNoSlot, TESForm::AsActor, RefrPointer, a_slot, GetBoneFromName::a_object, Function218000::a_object, a_flag3, a_flag4, GetBoneFromName::a_name, GetBoneFromName::a_flag, refCount, unk08, unk0004, unk000, unk1B, unk2774: GUESS(low)
+// BipedAnim::kNoSlot, TESForm::AsActor, RefrPointer, a_slot, GetBoneFromName::a_object, Function218000::a_object, a_flag3, a_flag4, GetBoneFromName::a_name, GetBoneFromName::a_flag, refCount, unk08, unk0004, unk000, unk1B, unk1C, unk2774: GUESS(low)
 // NiNode::a_child: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter of DetachChild2
 // Slot01 to Slot37 of NiAVObject and NiNode: GUESS(low); virtual slots that are not used here
 // HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -58,9 +58,13 @@ public:
     // This form as an actor, or null when it is something else.
     Actor* AsActor();
 
-    std::uint8_t unk08[0x12];  // 08
-    FormType     formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
+    std::uint64_t sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    FormType      formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");

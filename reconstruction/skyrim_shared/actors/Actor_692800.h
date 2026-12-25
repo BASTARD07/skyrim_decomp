@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; solved units of this project; sibling sources, not opened).
-// Code origin: original reconstruction from the pinned image listing, except the body listed under Adapted bodies.
+// Code origin: original reconstruction from the pinned image listing, except the constructor of Movement::MaxSpeeds, which follows the solved Character_685cd0.h; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_7_f4.cpp:25 resembles MaxSpeeds::MaxSpeeds (found by the similarity scan, not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: the constructor of Movement::MaxSpeeds from the solved Character_685cd0.h.

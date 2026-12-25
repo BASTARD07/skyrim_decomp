@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names; sibling symbol map).
-// Code origin: drafted from the pinned image listing; no sibling body of EndAction for packages was found, names from the siblings are labelled in the header.
+// Code origin: drafted from the pinned image listing, no sibling body of EndAction for packages was found; the class declarations follow the merged unit BGSSceneActionPackage_3ac2e0.h and the cited siblings, AsActor the merged skyrim_shared/refs/HeldReference.h, BSTArray::operator[] CommonLibSSE-NG; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3ac440 BGSSceneActionPackage::EndAction
@@ -11,7 +11,7 @@ void BGSSceneActionPackage::EndAction(BGSScene* a_scene)
 {
     bActive = false;
 
-    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> reference(a_scene->pParentQuest->GetAliasedRef(iActorID));
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> reference(a_scene->parentQuest->GetAliasedRef(actorID));
     TESPackage* package = nullptr;
     if (PackagesA.size != 0) {
         package = PackagesA[iCurrentPackIndex];
@@ -19,7 +19,7 @@ void BGSSceneActionPackage::EndAction(BGSScene* a_scene)
     if (reference && package) {
         Actor* actor = reference->AsActor();
         if (actor) {
-            AIProcess* process = actor->pCurrentProcess;
+            AIProcess* process = actor->currentProcess;
             if (process && process->CurrentPackage.pPackage == package && !a_scene->IsPackageActive(package, actor)) {
                 actor->boolFlags &= ~Actor::kScenePackage;
                 process->Function6e9970(nullptr, actor);

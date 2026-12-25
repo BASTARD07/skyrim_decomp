@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling declarations were read; names from them are labelled in the header.
+// Code origin: drafted from the pinned image listing before the cited sibling declarations were read; names from them are labelled in the header, offsets come from the listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_d_o2.cpp:733
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

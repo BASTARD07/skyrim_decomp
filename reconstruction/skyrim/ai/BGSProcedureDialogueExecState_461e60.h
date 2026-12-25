@@ -8,9 +8,9 @@
 // BGSProcedureActivateExecState::Process (BGSProcedureDialogueExecState::Process here), ProcessHigh, ProcessLow, arContext, BGSProcessContext, BGSProcessParams, rParams, rProcessingActor, GetActor, fEventWaitTimer, hInitiatingActor, hTargetActor, bCompleted: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PROCESS_TYPE, kNone, kHigh, kMiddleHigh, kMiddleLow, kLow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the process levels of RE/A/AIProcess.h
 // Actor::GetProcessLevel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name stands only in a comment there; the merged unit skyrim_shared/actors/Character_6af250.h calls it Function6af250
-// Actor::Function687080, a_arg, BGSProcessContext::Function4965e0: GUESS(low); as in the merged unit skyrim/ai/BGSProcedureDialogueExecState_462340.h
+// Actor::Function687080, BGSProcessContext::Function4965e0: GUESS(low); as in the merged unit skyrim/ai/BGSProcedureDialogueExecState_462340.h
 // TESForm, TESObjectREFR, Actor, Actor::currentProcess, AIProcess, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, currentProcess at 0xF8 for this runtime
-// TESForm::unk1B, TESForm::unk1C, Actor::unkA0, BGSProcedureDialogueExecState::unk00, unk14: GUESS(low)
+// Function687080::a_arg, TESForm::unk1B, TESForm::unk1C, Actor::unkA0, BGSProcedureDialogueExecState::unk00, unk14: GUESS(low)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80: STANDIN GUESS(low); as in the merged header skyrim_shared/saveload/HandleManager18ff80_442be0.h
 // BSPointerHandleSmartPointer, BSPointerHandleLookup, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

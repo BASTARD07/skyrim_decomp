@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; sibling symbol map through an included header; CrashLogger PDB names; the pinned image listing).
-// Code origin: Predestroy is adapted from f4blk_140d60000_f_o2.cpp:1299 where the two agree, corrected to the pinned image listing; the inline CleanUpOtherMobileObjects was drafted from the listing, f4blk_140d90000_6_f4.cpp:137 was read after that and gave names only; names as labelled in the header
+// Code origin: Predestroy is adapted from f4blk_140d60000_f_o2.cpp:1299 where the two agree, corrected to the pinned image listing; the inline CleanUpOtherMobileObjects was drafted from the listing, f4blk_140d90000_6_f4.cpp:137 was read after that and gave names only; the array helpers follow CommonLibSSE-NG and a merged unit; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_f_o2.cpp:1299
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_6_f4.cpp:137
@@ -17,7 +17,7 @@ namespace
 // actors' records, combat, summons and magic. Then gives up its process, spells and base class parts.
 void Actor::Predestroy()
 {
-    const TESNPC* const actorBase = static_cast<const TESNPC*>(objectReference);
+    const TESNPC* const actorBase = static_cast<const TESNPC*>(data.objectReference);
     if (actorBase && actorBase->IsUniqueActor()) {
         TESNPC::ClearUniqueActor(this);
     }
@@ -67,7 +67,7 @@ void Actor::Predestroy()
     addedSpells.Clear();
 
     TESObjectREFR::Predestroy();
-    predestroyed = true;
+    preDestroyed = true;
 
     for (std::uint32_t i = 0; i < kSelectedSpellCount; ++i) {
         if (selectedSpells[i]) {

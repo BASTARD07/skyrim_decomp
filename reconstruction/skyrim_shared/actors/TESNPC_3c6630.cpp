@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names, sibling sources, and the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read; names as labelled in the header
+// Code origin: drafted from the pinned image listing before the cited sibling body was read; PlayerCharacter::IsPCYoung follows that body; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3c6630 TESNPC::GetObjectVoiceType

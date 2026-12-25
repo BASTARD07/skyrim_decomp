@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the pinned image listing).
-// Code origin: adapted from the cited sibling body and checked against the pinned image listing.
+// Code origin: adapted from the cited sibling body and checked against the pinned image listing; layouts and slots come from the listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_b_f5.cpp:381
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/combat/projectile.cpp:1174 (an older version; read after drafting, nothing was adapted from it)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

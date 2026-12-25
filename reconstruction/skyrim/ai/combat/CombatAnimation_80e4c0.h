@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
-// Code origin: CombatAnimation follows the cited sibling, with every offset, size and call corrected to the pinned image listing, except Execute, which is the body of powerof3/CommonLibSSE; the rest is original
+// Code origin: CombatAnimation follows the cited sibling, with every offset, size and call corrected to the pinned image listing, except Execute, which is the body of powerof3/CommonLibSSE; the action classes follow the merged unit bsscript/ConsoleFunctions_376450.h; the rest is original
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ffa350.cpp:200
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_a_o2.cpp:354
 // CombatAnimation, CombatAnimation::CombatAnimation, Execute, ConstructAndExecute, ANIM, STATE, kNoChange, actionData, clipData, state, a_actor, a_target, a_anim: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); RE/C/CombatAnimation.h, whose Execute body is used as it is; ANIM is signed here
+// Adapted bodies: CombatAnimation::CombatAnimation follows the cited sibling (CC0-1.0); CombatAnimation::Execute from powerof3/CommonLibSSE@654e55f include/RE/C/CombatAnimation.h:40 (GPL-3.0)
 // g_animDefaultObjects: GUESS(low)
 // TESForm, BGSAction, TESObjectREFR, Actor, ActionInput, ActionOutput, BGSActionData, TESActionData, BGSActionData::Process, source, target, action, unk20, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the action classes as in the merged unit bsscript/ConsoleFunctions_376450.h
 // ActionInput::ActionInput, BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit skyrim/ai/AIProcess_6f0a20.h
@@ -31,7 +32,7 @@ class BSFixedString
 public:
     ~BSFixedString();  // callee at 0xeb1100
 
-    const char* data;  // 00
+    const char* _data;  // 00
 };
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 

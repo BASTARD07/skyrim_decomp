@@ -1,11 +1,11 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the executable's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; the array helpers follow the solved units named under "Adapted bodies".
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_6_f4_mbstarray-nipoint3copy.cpp:82
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1416b0000_1_o2_mhkmasktocmpfdat142dc0960.cpp:46 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_7_f4_mbsscraparray-bstarray.cpp:85 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSTArray::ReserveAdditional, from reconstruction/unmapped/represented/BSTArrayReserve.cpp; BSTArray::Add and the allocator functor, from reconstruction/bsshader/BSImagespaceShader_14f43e0.h.
-// BSFurnitureMarkerNode, BSFurnitureMarker, markers, offset, heading, NiExtraData, name, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFurnitureMarkerNode, BSFurnitureMarker, markers, offset, heading, NiExtraData, _refCount, name, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CommonLibSSE-NG splits the word into animationType and entryProperties
 // NiExtraData::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFurnitureMarkerNode::CopyMembers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -14,7 +14,7 @@
 // Add, AddUninitialized: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReserveAdditional: GUESS(low) STANDIN; as in unmapped/represented/BSTArrayReserve.h
 // pBuffer, iAllocSize, iSize, pAllocator, Reserve, kNotFound: GUESS(low); as in bsshader/BSImagespaceShader_14f43e0.h
-// a_dest, a_item, a_index, Allocate::a_count, ReserveAdditional::a_count, a_allocator, a_allocSize, a_newSize, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_rhs, refCount, unk04, unk0C: GUESS(low)
+// a_dest, a_item, a_index, Allocate::a_count, ReserveAdditional::a_count, a_allocator, a_allocSize, a_newSize, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_rhs, unk04, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -126,9 +126,9 @@ public:
 
     void CopyMembers(NiExtraData* a_dest);  // callee at 0xef9840
 
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-    const char*   name;      // 10
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+    const char*   name;       // 10
 };
 static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
 

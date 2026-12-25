@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: adapted from the cited sibling body and the merged list templates, corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
@@ -18,12 +18,12 @@
 // RemoveHead, IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// DestroyCallback, GetHead, entry, context, destroy, RemoveAll::next, impact, unk70, unk9C, unk0B0, unk1D8, Unk3B to UnkA1: GUESS(low)
+// DestroyCallback, GetHead, entry, context, destroy, RemoveAll::next, impact, unk90, unk9C, unk0B0, unk1D8, Unk3B to UnkA1: GUESS(low)
 // TESObjectREFR, IAnimationGraphManagerHolder, BSTEventSink, BSAnimationGraphEvent, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // IsMissileProjectile, IsGrenadeProjectile, IsFlameProjectile, IsBeamProjectile, Unk_A6, IsBarrierProjectile, OnKill, Process3D, PostLoad3D, UpdateImpl, a_root, a_delta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, BSHandleRefObject: declared and labelled in skyrim_shared/forms/TESForm.h and skyrim_shared/refs/BSPointerHandleLookup.h
 // Projectile::Flags, Projectile::Flags::kProcessedImpacts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESBoundObject, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members from refScale on lie 8 bytes further than there
+// TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESBoundObject, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members from refScale on lie 8 bytes further than there
 #pragma once
 
 #include <cstddef>
@@ -258,7 +258,8 @@ public:
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68
-    std::uint64_t    unk70[5];      // 70
+    std::uint64_t    extraList[4];  // 70, kept as plain words
+    std::uint64_t    unk90;         // 90
     std::uint16_t    refScale;      // 98
     std::int8_t      modelState;    // 9A
     bool             preDestroyed;  // 9B

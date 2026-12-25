@@ -1,12 +1,12 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; solved units of this project).
-// Code origin: declarations follow the community headers and the solved units; offsets come from the pinned image listing.
+// Code origin: drafted from the pinned image listing and the cited sibling body; NiPointer::operator= follows CommonLibSSE-NG and BSTSmartPointer::operator= the solved BSTempEffectGeometryDecal_4adbf0.cpp; names are labelled below.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tempeffects/bstempeffectgeometrydecal.cpp:489 (BSTempEffectGeometryDecal::Initialize under another name)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b10000_d_o2.cpp:462 resembles BSTSmartPointer::operator= (found by the origin check, not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141090000_d_f4.cpp:215 resembles BSTSmartPointer::operator= (found by the similarity scan, not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_2_o2.cpp:30 resembles NiPointer::operator= (found by the similarity scan, not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: NiPointer::operator= from CommonLibSSE-NG include/RE/N/NiSmartPointer.h (MIT); BSTSmartPointer::operator= from the solved BSTempEffectGeometryDecal_4adbf0.cpp.
+// Adapted bodies: NiPointer::operator= from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h (MIT); BSTSmartPointer::operator= from the solved BSTempEffectGeometryDecal_4adbf0.cpp, which calls it BSTempEffectGeometryDecal::Assign.
 // NiRefObject, _refCount, DeleteThis, BSTempEffect, Initialize, initialized: declared and labelled in BSTempEffect.h; AutoMemContext: in bscore/AutoMemContext.h
 // BSTempEffectGeometryDecal, attachedGeometry, attachedGeometryParent, queuedDecal, BSGeometry, skinInstance, NiSkinInstance, NiNode, NiPointer, _ptr, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // IOTask, BSTask, Run, Finish, Cancel, GetDescription, Process, PostProcess, GenerateKey, Requeue, refCount, unk0C, unk10, a_previousState, a_unk, a_dest, a_maxCount, a_newPriority: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)

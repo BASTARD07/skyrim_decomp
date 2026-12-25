@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; solved units of this project).
-// Code origin: drafted from the pinned image listing before the cited sibling bodies were read; names are labelled in the header.
+// Code origin: drafted from the pinned image listing before the cited sibling bodies were read, nothing was adapted from them; GetAttributeOffset in the header follows CommonLibSSE-NG; names are labelled there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_3_o2.cpp:52 (the same copy for one vertex at a time)

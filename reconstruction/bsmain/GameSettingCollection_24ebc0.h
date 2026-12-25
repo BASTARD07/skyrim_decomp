@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/settings/xgamesetting.cpp:13
@@ -11,7 +11,7 @@
 // Type, kInt, kFloat, kString, a_name: GUESS(low); the numbers and names of the merged unit unmapped/support/Setting_fc25d0.h, which declares the enum unsigned; the listing fits a signed one
 // BSFixedString, BSFixedString::~BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low); the merged unit bscore/BSFixedString.h gives this name to the function at 0x20d100 as a guess
-// BSFixedString::value: GUESS(low)
+// BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk20d030, Unk20d030::Function20d450: GUESS(low); a pooled string read from a plugin file, named after its constructor as in merged units
 // result, file: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // SettingCollectionMap::settings, BSTCaseInsensitiveStringMap, NiTMapItem, NiTMapBase::_capacity, NiTMapBase::_data, NiTMapBase::_allocator, NiTStringTemplateMap::_copy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the map holds the members of its bases here
@@ -53,7 +53,7 @@ public:
 
     const char* data() const;  // 0x20d100
 
-    const char* value;  // 00
+    const char* _data;  // 00
 };
 
 // A pooled record text that can be read from a plugin file.

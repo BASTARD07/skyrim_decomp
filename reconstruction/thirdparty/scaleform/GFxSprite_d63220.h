@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing; solved units of this project).
-// Code origin: original reconstruction from the pinned image listing, except the body named in the .cpp.
+// Code origin: the script value lookup of the .cpp is adapted from the solved GFxEditTextCharacter::Functiond94da0, the rest of the function is from the pinned image listing; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The script types (GASString, GASValue, GASEnvironment, GASObject and their members) and g_named94da0_1a297b8 are declared and labelled in the included header.
 // Adapted bodies: none in this file; GFxSprite::IsTabable in the .cpp follows a solved unit

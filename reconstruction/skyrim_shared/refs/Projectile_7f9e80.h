@@ -14,7 +14,8 @@
 // NiAVObject, NiAVObject::local, NiAVObject::flags, NiAVObject::Flag, kSelectiveUpdate, NiObject::AsNode, NiNode, Projectile, Projectile::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Projectile::scale sits 8 bytes later than in the community base layout
 // Projectile::Init3D, TESObjectREFR::HasAddonFlags, TESObjectREFR::AddMasterParticleAddonNodes, NiAVObject::SetSelectiveUpdate, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, Release, refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiMatrix3::SetEulerAnglesZXY, NiTimeController, NiTimeController::StartAnimations: CRASHLOGGER_PDB(59818@2026.10.24); the names of the merged units
-// NiObject, StartAnimations::a_object, Release::a_object, HasAddonFlags::a_node, AddMasterParticleAddonNodes::a_node, a_angleZ, a_angleX, a_angleY, a_manager, a_update, a_right, object, last, Unk01..Unk6F, unk08, unk60, unk7C, unkA0: GUESS(low)
+// NiObject, StartAnimations::a_object, Release::a_object, HasAddonFlags::a_node, AddMasterParticleAddonNodes::a_node, a_angleZ, a_angleX, a_angleY, a_manager, a_update, a_right, object, last, Unk01..Unk6F, unk08, unk7C, unk90, unk9C, unkA0: GUESS(low)
+// parentCell, loadedData, extraList, refScale, modelState, preDestroyed, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
 #pragma once
 
 #include <cstddef>
@@ -27,6 +28,8 @@
 
 class NiAVObject;
 class NiNode;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
 
 struct NiPoint3
 {
@@ -225,8 +228,15 @@ public:
     static bool HasAddonFlags(NiNode* a_node);                // callee at 0x2e63b0
     static void AddMasterParticleAddonNodes(NiNode* a_node);  // callee at 0x2e5e10
 
-    OBJ_REFR     data;         // 40
-    std::uint8_t unk60[0x40];  // 60
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    extraList[4];  // 70, kept as plain words
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 

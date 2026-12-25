@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; solved units of this project; the pinned image listing).
-// Code origin: drafted from the pinned image listing and the cited sibling body, which moves the body of a later engine; names from it are labelled; SetGamePosition has the shape of the two cited conversion helpers
+// Code origin: drafted from the pinned image listing and the cited sibling body, which moves the body of a later engine; names from it are labelled; the handle lookup follows skyrim_shared/refs/BSPointerHandleLookup.h; SetGamePosition has the shape of the two cited conversion helpers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_d_o2.cpp:196 (PlayerCamera::UpdateCameraRigidBodyPos)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 (BSHandleRefObject::IncRefCount)

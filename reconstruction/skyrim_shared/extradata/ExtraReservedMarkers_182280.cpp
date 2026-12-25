@@ -1,11 +1,11 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
-// Code origin: ExtraReservedMarkers::SetMarkerReserved adapted from the cited sibling body and corrected to the pinned image listing
+// Code origin: ExtraReservedMarkers::SetMarkerReserved adapted from the cited sibling body and corrected to the pinned image listing; the array accessors follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x182280 ExtraReservedMarkers::SetMarkerReserved
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_9_f4.cpp:266
 // kMemContext61, kPermanentTime: GUESS(low)
-// Adapted bodies: ExtraReservedMarkers::SetMarkerReserved from the cited sibling; BSTArray (size, operator[]) from CharmedBaryon/CommonLibSSE-NG include/RE/B/BSTArray.h
+// Adapted bodies: ExtraReservedMarkers::SetMarkerReserved from the cited sibling; BSTArray (size, operator[]) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h
 #include "ExtraReservedMarkers_182280.h"
 
 #include "bscore/AutoMemContext.h"

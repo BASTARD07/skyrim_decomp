@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
-// Code origin: ExtraReservedMarkers::SetMarkerReserved adapted from the cited sibling body and corrected to the pinned image listing
+// Code origin: ExtraReservedMarkers::SetMarkerReserved adapted from the cited sibling body and corrected to the pinned image listing; the array accessors follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_9_f4.cpp:266
 // ExtraReservedMarkers::SetMarkerReserved, Actor::GetActorHandle, BSTArray::Add, auiMarkerIndex, apActor, abVal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -10,7 +10,7 @@
 // ExtraReservedMarkers::lock, g_currentTime324430c: GUESS(low); names as in the merged unit extradata/ExtraReservedMarkers_1821a0.h
 // g_reserveTime20a0898, unk0C, unk14, a_index, a_actor, a_time, Arg0, Arg1, Arg2: GUESS(low)
 // BSReadWriteLock, BSWriteLockGuard: declared and labelled in bscore/BSReadWriteLock.h
-// Adapted bodies: ExtraReservedMarkers::SetMarkerReserved from the cited sibling; BSTArray (size, operator[]) from CharmedBaryon/CommonLibSSE-NG include/RE/B/BSTArray.h
+// Adapted bodies: ExtraReservedMarkers::SetMarkerReserved from the cited sibling; BSTArray (size, operator[]) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_d_o2.cpp:473 resembles BSPointerHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once

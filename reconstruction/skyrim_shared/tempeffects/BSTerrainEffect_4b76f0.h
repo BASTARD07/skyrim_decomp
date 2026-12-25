@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; solved units of this project).
-// Code origin: declarations follow the cited sibling and the community headers; offsets come from the pinned image listing.
+// Code origin: adapted from the cited sibling file and checked against the pinned image listing; declarations follow it and the community headers, offsets come from the listing; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_b_o2.cpp:126 (BSTerrainEffect::SetupTerrainEffect)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check, not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -12,10 +12,12 @@
 // UpdateEffectTransform, GetRotationMatrix, GetCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // InitializeModel, hTarget, FromRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_tes32303b8, position, FromRotation::a_rotation, GetRotationMatrix::a_rotation, a_rhs, unk54, unkA0, unkB0: GUESS(low)
+// g_tes32303b8, FromRotation::a_rotation, GetRotationMatrix::a_rotation, a_rhs, unk54, unkA0, unkB0: GUESS(low)
 // TES::a_position, unkAC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_position is the parameter of TES::GetCell
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, TESBoundObject, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
+// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -84,15 +86,36 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+class TESBoundObject;
+struct LOADED_REF_DATA;
+
+// Which object a reference places, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     NiMatrix3& GetRotationMatrix(NiMatrix3& a_rotation) const;  // callee at 0x2eedd0
 
-    std::uint8_t unk30[0x24];  // 30
-    NiPoint3     position;     // 54
+    std::uint64_t    unk30;         // 30, table of a further base class
+    std::uint64_t    unk38;         // 38, table of a further base class
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    extraList[4];  // 70, kept as plain words
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
-static_assert(offsetof(TESObjectREFR, position) == 0x54, "TESObjectREFR::position offset");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class TES
 {

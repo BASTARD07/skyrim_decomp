@@ -24,6 +24,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140a3d8e0.cpp:18 resembles BSTArray::IndexOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiRefObject::unk0C, BGSDecalEmitter::unk05, BGSDecalEmitter::unk06: GUESS(low)
+// BGSDecalManager::decals: the community header has NiPointer<BSTempEffect> as the element type; the class used here derives from it
 #pragma once
 
 #include <cstddef>

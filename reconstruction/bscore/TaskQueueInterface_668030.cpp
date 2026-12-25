@@ -34,6 +34,6 @@ void TaskQueueInterface::QueueActorKill(Actor* apActor, float afDamage, DISMEMBE
         task.kArgs[7].bValue = abSendEvent;
         task.kArgs[8].bValue = abRagdollInstant;
         apActor->SetKillQueued(true);
-        QueueTask(task);
+        QueueIfActive(task);
     }
 }

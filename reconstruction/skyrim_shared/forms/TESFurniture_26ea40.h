@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources and permitted sibling game code; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except TESFurniture::GetEntryPointFlags, which follows the merged unit skyrim_shared/forms/TESFurniture_26ef60.cpp of this project
+// Code origin: original reconstruction from the pinned image listing, except TESFurniture::GetEntryPointFlags, which follows the merged unit skyrim_shared/forms/TESFurniture_26ef60.cpp of this project, and BSTArray::size and BSTArray::operator[], which follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/Objects/TESFurniture.cpp:287
@@ -10,7 +10,7 @@
 // TESFurniture::GetEntryPointFlags: SIBLING(fo4-private@1b765c70, author-permission)
 // TESFurniture::SetEntryPointFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESFurniture::Function26ea40, FlagSource26ea40, FlagSource26ea40::unk00, FlagSource26ea40::flags, a_source, a_entryPoint, a_flag, a_flags, a_clear, unknown00, unk0C, unk14: GUESS(low)
-// Adapted bodies: TESFurniture::GetEntryPointFlags from fo4-private@1b765c70, author-permission, through the merged unit; BSTArray (size, operator[]) from CommonLibSSE-NG
+// Adapted bodies: TESFurniture::GetEntryPointFlags from fo4-private@1b765c70, author-permission, through the merged unit; BSTArray (size, operator[]) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

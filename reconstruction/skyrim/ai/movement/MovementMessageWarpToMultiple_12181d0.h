@@ -10,7 +10,8 @@
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 resembles BSTArray::operator[] (the accessor shape follows CommonLibSSE-NG as labelled below; MIT)
 // MovementMessage, MovementMessageWarpToLocation, MovementMessageWarpToMultiple, BSTArray, BSTArrayBase, BSTArrayHeapAllocator: EXE_RTTI
 // MovementReadStream::ReadArray, a_array, MovementMessageWarpToMultiple::Read, MovementMessage::Read, MovementMessage::Write, MovementMessage::Slot01, a_stream, MovementReadStream, MovementReadStream::Slot01, MovementReadStream::Slot02, MovementReadStream::Slot03, MovementReadStream::ReadUInt32, a_value, unk0C, unk2C, unk4C: GUESS(low); the slots follow the calls in the listing
-// refCount, BSPathingLocation, BSPathingLocation::location, navMeshInfo, navMeshInfoArray, pathingCell, BSPathingCell, triangle, flags, clientData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit MovementMessageWarpToLocation_1217c60.h
+// refCount, BSPathingLocation, BSPathingLocation::location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit MovementMessageWarpToLocation_1217c60.h
+// BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // Location, EulerAngles: SYMBOLS(fo4-pdb); as in the merged unit MovementMessageWarpToLocation_1217d70.h
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // warpTargets: GUESS(low); the name the merged unit MovementMessageWarpToMultiple.h gives it

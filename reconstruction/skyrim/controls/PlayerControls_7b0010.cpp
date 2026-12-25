@@ -38,7 +38,7 @@ bool PlayerControls::ShouldProcessPlayerInput() const
     if (g_menuManager219e5c0->GameIsPaused()) {
         return false;
     }
-    if (g_menuManager219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->faderMenu) && !HasValidHandle(g_player3230778->actorHandle1F0.handle)) {
+    if (g_menuManager219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->faderMenu) && !HasValidHandle(g_player3230778->actorHandle1F0._handle)) {
         return false;
     }
     if (g_vats31a5720->VATSMode == VATS_MODE::kKillCam) {

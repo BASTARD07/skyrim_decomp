@@ -8,7 +8,7 @@
 // BSPackedTaskArg, uiValue, fValue, bValue, pValue, BSPackedTask, uiType, kArgs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // apActor, afDamage, apDismemberData, abSendEvent, abRagdollInstant, task, fForce, kDirection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_rhs: GUESS(low); the parameter of the member-wise copy constructor of NiPoint3, as in the merged unit bsaudio/BSXAudio2AudioListener_cd8b90.h
-// QueueTask, a_task, a_queued, kActorKillTask, kDefaultDeathForce, unkA0: GUESS(low); the callees at 0x6ff1e0 and 0x6ff250 are merged as AIProcess::Function6ff1e0 and Function6ff250
+// QueueIfActive, a_task, a_queued, kActorKillTask, kDefaultDeathForce, unkA0: GUESS(low); QueueIfActive as in the merged bscore/TaskQueueInterface_66bfc0.h; the callees at 0x6ff1e0 and 0x6ff250 are merged as AIProcess::Function6ff1e0 and Function6ff250
 // OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, TESBoundObject, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
 // TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -128,5 +128,5 @@ class TaskQueueInterface
 {
 public:
     void QueueActorKill(Actor* apActor, float afDamage, DISMEMBER_DATA* apDismemberData, bool abSendEvent, bool abRagdollInstant);  // compared: 0x668030
-    void QueueTask(const BSPackedTask& a_task);  // 0x66bfc0
+    void QueueIfActive(BSPackedTask& a_task);  // 0x66bfc0
 };

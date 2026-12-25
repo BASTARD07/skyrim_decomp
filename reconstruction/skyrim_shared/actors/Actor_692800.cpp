@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; solved units of this project; sibling sources, not opened).
-// Code origin: original reconstruction from the pinned image listing; names are labelled in the header.
+// Code origin: original reconstruction from the pinned image listing, except the constructor of Movement::MaxSpeeds, which follows the solved Character_685cd0.h; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x692800 Actor::Function692800
-// Adapted bodies: none
+// Adapted bodies: none in this file; the header names one
 #include "Actor_692800.h"
 
 #include <cmath>

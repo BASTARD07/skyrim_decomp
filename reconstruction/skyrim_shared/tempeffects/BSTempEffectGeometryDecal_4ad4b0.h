@@ -1,10 +1,10 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; solved units of this project).
-// Code origin: drafted from the pinned image listing before the cited sibling bodies were read; nothing was adapted from them.
+// Code origin: drafted from the pinned image listing before the cited sibling bodies were read, nothing was adapted from them; GetAttributeOffset follows CommonLibSSE-NG; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_3_o2.cpp:52 (the same copy for one vertex at a time)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140730de0.cpp:373 (BSTempEffectGeometryDecal::DecalProjection, the same size and place of the coordinates)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tempeffects/bstempeffectgeometrydecal.cpp:1914 (the same loop inside BSTempEffectGeometryDecal::BuildDecalGeometry)
-// Adapted bodies: GetAttributeOffset from CommonLibSSE-NG include/RE/V/VertexDesc.h (MIT).
+// Adapted bodies: GetAttributeOffset from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/V/VertexDesc.h (MIT).
 // BSTempEffectGeometryDecal, BSGraphics, Vertex, Attribute, VA_TEXCOORD0, GetAttributeOffset, a_attribute, NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, and NG has the attribute offset as a method of its VertexDesc
 // FloatToHalf: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function4ad4b0 (that it belongs to this class is a guess too), GetVertexSize, HalfTexCoord, u, v, Set, kUnusedVertex, kOffsetMask, a_desc, a_texCoord: GUESS(low)

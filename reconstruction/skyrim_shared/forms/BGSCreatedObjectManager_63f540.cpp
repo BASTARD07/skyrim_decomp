@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
-// Code origin: BGSCreatedObjectManager::IncrementRef and the table lookup adapted from the cited sibling bodies and corrected to the pinned image listing
+// Code origin: BGSCreatedObjectManager::IncrementRef and the table lookup adapted from the cited sibling bodies and corrected to the pinned image listing; AlchemyItem::GetFormID follows CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x63f540 BGSCreatedObjectManager::IncrementRef

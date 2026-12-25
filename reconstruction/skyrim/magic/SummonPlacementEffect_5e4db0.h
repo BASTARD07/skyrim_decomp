@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing, except FixedStrings::GetSingleton, which follows the merged skyrim/magic/NonActorMagicCaster_5d91e0.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SummonPlacementEffect, SummonPlacementEffect::ProcessEvent, SummonPlacementEffect::location, SummonPlacementEffect::cloneTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ReferenceEffect, ReferenceEffect::controller, ReferenceEffectController, ReferenceEffectController::HandleEvent, SimpleAnimationGraphManagerHolder, BSTEventSink, BSTEventSink::ProcessEvent, BSTEventSource, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN

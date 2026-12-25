@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; solved units of this project; the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read, the name is from the sibling; UI::GameIsPaused and PlayerCharacter::GetLifeState follow CommonLibSSE-NG
+// Code origin: drafted from the pinned image listing before the cited sibling body was read, the name is from the sibling; UI::GameIsPaused and PlayerCharacter::GetLifeState follow CommonLibSSE-NG and HasValidHandle in the .cpp a solved unit; names are labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_4_o2.cpp:169 (the same checks; that copy has no real name)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_4_o2_mbstarrayheap.cpp:274 (PlayerControls::ShouldProcessPlayerInput, the name)
@@ -14,7 +14,7 @@
 // g_menuManager219e5c0, g_interfaceStrings21a05c8, g_vats31a5720, g_player3230778: GUESS(low); named as in HUDMenu_936410.h, ActorUpdater_7839c0.h and ReadyWeaponHandler_7b38d0.h
 // BSHandleRefObject, BSHandleRefObject::DeleteThis: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject::refCount, BSHandleRefObject::unk0C, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable: GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
-// ActorHandle::handle, PlayerCharacter::actorHandle1F0, PlayerControls::unk000, PlayerControlsData::unk00, UI::unk000, InterfaceStrings::unk000, VATS::unk00, PlayerCharacter::unk000, PlayerCharacter::unk0CC: GUESS(low)
+// ActorHandle::_handle, PlayerCharacter::actorHandle1F0, PlayerControls::unk000, PlayerControlsData::unk00, UI::unk000, InterfaceStrings::unk000, VATS::unk00, PlayerCharacter::unk000, PlayerCharacter::unk0CC: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -43,7 +43,7 @@ extern HandleEntry g_handleTable[];  // data at 0x21a4280
 class ActorHandle
 {
 public:
-    std::uint32_t handle;  // 0
+    std::uint32_t _handle;  // 0
 };
 
 class BSFixedString

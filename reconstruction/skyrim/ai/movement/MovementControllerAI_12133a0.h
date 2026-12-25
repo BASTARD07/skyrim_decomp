@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; the pinned image listing).
-// Code origin: the compared body and its types adapted from the cited sibling, with offsets, slots and calls corrected to the pinned image listing
+// Code origin: the compared body and its types adapted from the cited sibling, with offsets, slots and calls corrected to the pinned image listing; the storage accessor of the small array follows CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_c_f4.cpp:320
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_c_f4.cpp:125 resembles BSTSmallArray::operator[] (the array types follow it)

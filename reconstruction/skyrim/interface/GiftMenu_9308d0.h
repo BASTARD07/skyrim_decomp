@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB layout; sibling sources through a solved unit; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except BSTArrayIterator, BSTArray::begin and BSTArray::end, which follow the solved unit bscore/BSTArray_524890.h and its sibling source, and BSTArray::Clear, which follows bscore/BSTArray.h
+// Code origin: original reconstruction from the pinned image listing, except BSTArrayIterator, which follows the solved unit bscore/BSTArray_524890.h and the cited sibling sources, BSTArray::begin and BSTArray::end, which follow the solved unit bscore/BSTEventSource_cf2b60.h, and BSTArray::Clear, which follows bscore/BSTArray.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407d0000_6_o2.cpp:139 (BSTArrayIterator, as credited in bscore/BSTArray_524890.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140a3d8e0.cpp:6 (BSTArrayIterator::BSTArrayIterator)
@@ -15,7 +15,8 @@
 // BSTArray, BSTArray::begin, BSTArray::end, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size (in BSTArray here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::Clear, BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::unk0C, BSTArray::unk14: GUESS(low); as in bscore/BSTArray.h
 // BSTArrayIterator::operator*, BSTArrayIterator::operator++, BSTArrayIterator::operator!=, a_array, a_index, a_other: GUESS(low)
-// HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, a_handle, a_out: STANDIN GUESS(low); after skyrim/ai/DialoguePackage_7b91d0.h and skyrim/magic/CommandEffect_5c4970.h
+// HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, a_out: STANDIN GUESS(low); as in skyrim/magic/CommandEffect_5c4970.h; skyrim/ai/DialoguePackage_7b91d0.h calls the manager HandleManager7b91d0
+// BSPointerHandleManagerInterface::a_handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_gifterHandle3256688: GUESS(low); named as in GiftMenu_930040.h
 // GiftMenu::Function9308d0, ItemList::Function903920, ItemList::Function930c80, a_item, a_changes, a_result, GiftMenu::unk00, TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

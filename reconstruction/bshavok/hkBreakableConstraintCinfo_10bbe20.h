@@ -8,9 +8,10 @@
 // hkMemoryRouter, hkMemoryRouter::heap: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // hkpConstraintData::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
 // CloneConstraintData, constraintData, kConstraintMemoryContext, AllocateHavokObject, FreeHavokObject, g_hkMemoryRouterTlsSlot, a_data, a_cloning, a_object, a_size, a_index: GUESS(low); as in bshavok/hkConstraintCinfo.h and bshavok/CinfoTransform.h, whose hkpConstraintData has no constructor
-// BridgeAtom, atomType, atoms, breakThreshold, removeOnBreak, restoreVelocity, unk08, unk10, unk38, unk3A: GUESS(low); as in bshavok/hkBreakableConstraintCinfo_10bc090.h, except unk08 and unk10, which are named by their offsets in the atom
+// BridgeAtom, atomType, atoms, breakThreshold, removeOnBreak, restoreVelocity, unk38: GUESS(low); as in bshavok/hkBreakableConstraintCinfo_10bc090.h
 // GetBreakThreshold, GetRemoveOnBreak: GUESS(low)
-// wrappedConstraint, SetWrappedConstraint, wrapped, context, source, data, unk00, unk0C: GUESS(low); as in bshavok/hkBreakableConstraintCinfo_10bbf40.h and hkMalleableConstraintCinfo_108ff60.cpp
+// SetWrappedConstraint, wrapped, context, source, data: GUESS(low); as in bshavok/hkBreakableConstraintCinfo_10bbf40.h and hkMalleableConstraintCinfo_108ff60.cpp
+// wrappedConstraint, unk00, unk08, unk0C, unk10, unk3A: GUESS(low); hkBreakableConstraintCinfo_10bc090.h calls the member at 30 ownerInstance
 #pragma once
 
 #include <cstddef>

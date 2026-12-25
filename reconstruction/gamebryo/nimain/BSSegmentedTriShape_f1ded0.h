@@ -7,7 +7,7 @@
 // NiTriShape_f17ca0: STANDIN EXE_RTTI; the base class, from gamebryo/nimain/NiTriShape_f17ca0.h, labelled there
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // NiGeometryData, NiPoint2, NiPoint3, NiColorA: from the headers that gamebryo/nimain/NiTriShape_f17ca0.h includes, labelled there
-// SegmentData, index, unkTriCount, unkFlags, numTris, flags: CRASHLOGGER_PDB(59818@2026.10.24); as in gamebryo/nimain/BSSegmentedTriShape_f1e0c0.h
+// SegmentData, index, unkTriCount, unkFlags, numTris, flags: CRASHLOGGER_PDB(59818@2026.10.24); as in gamebryo/nimain/BSSegmentedTriShape_f1e0c0.h, which calls the record SegmentData_f1e0c0
 // segments, segmentsChanged: GUESS(low); as in gamebryo/nimain/BSSegmentedTriShape_f1e0c0.h
 // numSegments, unk144, unk149, unk14A, a_numSegments, a_unused: GUESS(low); a_unused is passed by position but never read, its type is unknown
 // a_vertices, a_vertex, a_normal, a_color, a_texture, a_nbtMethod, a_triangles, a_triList: GUESS(low); as in gamebryo/nimain/NiTriShape_f17ca0.h

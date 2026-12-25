@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; sibling symbol map through an included header; CrashLogger PDB names; the pinned image listing).
-// Code origin: Predestroy is adapted from f4blk_140d60000_f_o2.cpp:1299 where the two agree, corrected to the pinned image listing; the inline CleanUpOtherMobileObjects was drafted from the listing, f4blk_140d90000_6_f4.cpp:137 was read after that and gave names only; names as labelled below
+// Code origin: Predestroy is adapted from f4blk_140d60000_f_o2.cpp:1299 where the two agree, corrected to the pinned image listing; the inline CleanUpOtherMobileObjects was drafted from the listing, f4blk_140d90000_6_f4.cpp:137 was read after that and gave names only; the array helpers follow CommonLibSSE-NG and a merged unit; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_f_o2.cpp:1299
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_6_f4.cpp:137
@@ -16,10 +16,10 @@
 // Actor, TESObjectREFR, TESForm, MagicTarget, TESBoundObject, TESNPC, AIProcess, ProcessLists, PlayerCharacter, TESDataHandler, MagicItem, NiAVObject, MovementControllerNPC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESForm, TESObjectREFR, Actor (their virtual functions): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used, most signatures are left out
 // Actor::Predestroy, TESObjectREFR::Predestroy, AIProcess::~AIProcess, BSSoundHandle, BSSoundHandle::IsValid, soundID: CRASHLOGGER_PDB(59818@2026.10.24)
-// formFlags, kTemporary, OBJ_REFR::objectReference, extraList, currentProcess, movementController, combatController, addedSpells, magicCasters, selectedSpells, highActorHandles, bulletAutoAim, autoAimActor, processLevel, PROCESS_TYPE, PROCESS_TYPE::kNone, PROCESS_TYPE::kHigh, PROCESS_TYPE::kMiddleHigh, RE::ActorHandle, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType, kTemporary, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, parentCell, loadedData, refScale, modelState, preDestroyed, TESObjectCELL, LOADED_REF_DATA, extraList, currentProcess, movementController, combatController, addedSpells, magicCasters, selectedSpells, highActorHandles, bulletAutoAim, autoAimActor, processLevel, PROCESS_TYPE, PROCESS_TYPE::kNone, PROCESS_TYPE::kHigh, PROCESS_TYPE::kMiddleHigh, RE::ActorHandle, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ACTOR_BASE_DATA::actorBaseFlags, ACTOR_BASE_DATA::kUnique (its bit number here), a_object, a_queue3DTasks, assumeSuccess, state, ExtraDataList, BaseExtraList::data (extraData here), BaseExtraList::presence, ExtraDataList::_lock (lock here), BSExtraData, BSTArray, BSTArray::operator[], BSTSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CleanUpOtherMobileObjects, RemoveHeadTrackTarget, GetAutoAimActorSimple, ClearAutoAim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESNPC::ClearUniqueActor, ReferenceBaseData::IsUniqueActor (a member of TESNPC here), RemoveActorFromPlayercombatList, RemoveReferenceMuzzleFlash, Dispel, ReferDestructorNullOut, NullOutTargetRef, NullOutActorInCrimeList, UnloadPermanentMagic, CheckSummonedActor, GetProcessLevel, DeleteCastPowers, ClearMagicCasters, Unload, predestroyed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); matched by their place in the body
+// TESNPC::ClearUniqueActor, ReferenceBaseData::IsUniqueActor (a member of TESNPC here), RemoveActorFromPlayercombatList, RemoveReferenceMuzzleFlash, Dispel, ReferDestructorNullOut, NullOutTargetRef, NullOutActorInCrimeList, UnloadPermanentMagic, CheckSummonedActor, GetProcessLevel, DeleteCastPowers, ClearMagicCasters, Unload: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); matched by their place in the body
 // Function164a40, Function164b30, Functioncc9dd0, Function1c2280, handle, Clear, GetData, GetSize, Free, inlineStorage, Count, refCount: GUESS(low)
 // TESObjectREFR::CreateRefHandle, BSTArray::data, BSTArray::capacity, BSTArray::size, BSTSmallArrayHeapAllocator::capacity, BSTSmallArrayHeapAllocator::heap, BSIntrusiveRefCounted::DecRef (in MovementControllerNPC here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the array members are named after the accessors there
 // TESForm::IsTemporary: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); declared in include/TESForm.h there
@@ -277,10 +277,13 @@ public:
 
     bool IsTemporary() const { return (formFlags >> kTemporary) & 1; }
 
-    std::uint64_t unk08;      // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t unk14;      // 14
-    std::uint64_t unk18;      // 18
+    std::uint64_t sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -320,6 +323,18 @@ public:
     std::uint32_t actorBaseFlags;  // 38
 };
 static_assert(offsetof(TESNPC, actorBaseFlags) == 0x38, "TESNPC::actorBaseFlags offset");
+
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+// Which object a reference places, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -430,14 +445,17 @@ public:
 
     BSPointerHandle<TESObjectREFR> CreateRefHandle();  // 0x2f60c0
 
-    std::uint64_t   unk30[2];         // 30
-    TESBoundObject* objectReference;  // 40
-    std::uint64_t   unk48[5];         // 48
-    ExtraDataList   extraList;        // 70
-    std::uint64_t   unk90;            // 90
-    std::uint8_t    unk98[3];         // 98
-    bool            predestroyed;     // 9B
-    std::uint32_t   unk9C;            // 9C
+    std::uint64_t    unk30;         // 30, table of a further base class
+    std::uint64_t    unk38;         // 38, table of a further base class
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    ExtraDataList    extraList;     // 70
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
@@ -610,7 +628,7 @@ static_assert(offsetof(Actor, movementController) == 0x150, "Actor::movementCont
 static_assert(offsetof(Actor, addedSpells) == 0x190, "Actor::addedSpells offset");
 static_assert(offsetof(Actor, selectedSpells) == 0x1C8, "Actor::selectedSpells offset");
 
-class PlayerCharacter
+class PlayerCharacter : public Actor
 {
 public:
     void RemoveActorFromPlayercombatList(Actor* a_actor);  // 0x776890
@@ -625,12 +643,10 @@ public:
         bulletAutoAim = g_zeroPoint331c458;
     }
 
-    std::uint8_t unk000[0xF8];    // 000
-    AIProcess*   currentProcess;  // 0F8
-    std::uint8_t unk100[0x394];   // 100
-    NiPoint3     bulletAutoAim;   // 494
-    std::uint8_t unk4A0[0x528];   // 4A0
-    ActorHandle  autoAimActor;    // 9C8
+    std::uint8_t unk1E8[0x2AC];  // 1E8
+    NiPoint3     bulletAutoAim;  // 494
+    std::uint8_t unk4A0[0x528];  // 4A0
+    ActorHandle  autoAimActor;   // 9C8
 };
 static_assert(offsetof(PlayerCharacter, bulletAutoAim) == 0x494, "PlayerCharacter::bulletAutoAim offset");
 static_assert(offsetof(PlayerCharacter, autoAimActor) == 0x9C8, "PlayerCharacter::autoAimActor offset");

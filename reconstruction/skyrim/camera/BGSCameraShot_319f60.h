@@ -7,13 +7,13 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator=)
 // BGSCameraShot, BGSCameraShot::data, CAMERA_SHOT_DATA, CAMERA_SHOT_DATA::targetPercentBetweenActors, NiPoint3, x, y, z, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject, NiAVObject::local, NiAVObject::world, VATS, PlayerCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, without the bases
 // BGSCameraShot::targetNode, BGSCameraShot::cameraNode: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiMatrix3::ToEulerAnglesXYZ, a_x, a_y, a_z: SYMBOLS(tesv-2013-map); declared in gamebryo/nimain/NiMatrix3_eddc30.h
+// NiMatrix3::ToEulerAnglesXYZ: SYMBOLS(tesv-2013-map); declared in gamebryo/nimain/NiMatrix3_eddc30.h
 // BGSCameraShot::hasRotationKeys: GUESS(low); named and typed as in the merged BGSCameraShot_318f20.h
 // g_zeroPoint331c458: GUESS(low); named as in the merged bsaudio/SoundInfo_e3ae0.h
 // PlayerCamera::Function8f9310: GUESS(low); named as in PlayerCamera_8f8c70.h
 // BGSCameraShot::GetTargetPos, VATSLocation::VATS_GetTargetPercentagePos (VATS::GetTargetPercentagePos here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // g_vats31a5720, g_playerCamera31a5478: GUESS(low); named as in ActorUpdater_7839c0.h and BGSSaveLoadManager_6231f0.h
-// a_percentage, BGSCameraShot::unk00, BGSCameraShot::unk84, BGSCameraShot::unk98, CAMERA_SHOT_DATA::unk00, CAMERA_SHOT_DATA::unk28, NiAVObject::unk00: GUESS(low)
+// a_percentage, a_x, a_y, a_z, BGSCameraShot::unk00, BGSCameraShot::unk84, BGSCameraShot::unk98, CAMERA_SHOT_DATA::unk00, CAMERA_SHOT_DATA::unk28, NiAVObject::unk00: GUESS(low)
 // BGSCameraShot::unkA8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

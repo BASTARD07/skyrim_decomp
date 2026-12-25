@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names, sibling sources, and the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read; names as labelled below
+// Code origin: drafted from the pinned image listing before the cited sibling body was read; PlayerCharacter::IsPCYoung follows that body; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
 // TESNPC::GetObjectVoiceType, TESNPC::SetObjectVoiceType, TESRace::defaultVoiceTypes, TESActorBase::voiceType, TESNPC::race, a_voiceType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

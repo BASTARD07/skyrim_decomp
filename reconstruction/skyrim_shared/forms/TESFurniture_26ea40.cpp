@@ -1,11 +1,11 @@
 // Source exposure: mixed (community declarations; sibling sources and permitted sibling game code; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except TESFurniture::GetEntryPointFlags, which follows the merged unit skyrim_shared/forms/TESFurniture_26ef60.cpp of this project
+// Code origin: original reconstruction from the pinned image listing, except TESFurniture::GetEntryPointFlags, which follows the merged unit skyrim_shared/forms/TESFurniture_26ef60.cpp of this project, and BSTArray::size and BSTArray::operator[], which follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x26ea40 TESFurniture::Function26ea40
 // kMemContext65: GUESS(low)
-// Adapted bodies: TESFurniture::GetEntryPointFlags from fo4-private@1b765c70, author-permission, through the merged unit; BSTArray (size, operator[]) from CommonLibSSE-NG
+// Adapted bodies: TESFurniture::GetEntryPointFlags from fo4-private@1b765c70, author-permission, through the merged unit; BSTArray (size, operator[]) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT)
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/Objects/TESFurniture.cpp:287
 #include "TESFurniture_26ea40.h"
 

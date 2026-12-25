@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; the executable's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing before the cited siblings were read (nothing was taken from them), except the actor lock types and the NiPoint3 copies, which follow the merged headers skyrim/ai/combat/CombatActorRef.h and CombatAreaReference_80ee00.h of this project
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141040000_2_f5_mbsintrusiverefcounted-bsscraparray-bstarray.cpp:114 (CombatController::GetAttacker, the same step with other fields)
@@ -6,17 +6,18 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatAreaRadius, CombatArea, CombatObject: EXE_RTTI
 // CombatAreaRadius::Function80ea70 (declared in CombatArea, which adds the slot), a_request: GUESS(low)
-// NiRefObject, NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::refCount, NiRefObject::unk0C, CombatArea::Slot05, CombatArea::Slot07, CombatArea::Slot08, CombatArea::Slot09, CombatArea::unk18, CombatAreaRadius::center, CombatAreaRadius::unk3C, CombatAreaRadius::radius: GUESS(low); center and radius as in the merged unit CombatAreaRadius_80e890.h
+// NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::unk0C, CombatArea::Slot05, CombatArea::Slot07, CombatArea::Slot08, CombatArea::Slot09, CombatArea::unk18, CombatAreaRadius::center, CombatAreaRadius::unk3C, CombatAreaRadius::radius: GUESS(low); center and radius as in the merged unit CombatAreaRadius_80e890.h
 // CombatArea::controller: GUESS(low); the owner, read here as a combat controller
 // CombatArea::CheckLocation, a_pos, a_radius: GUESS(low); the name the merged unit CombatController_562d30.h gives slot 06
-// BSPathingRequest, start, restrictions, BSPathingStart, BSPathingRestrictions, areaRestrictions, BSPathingSearchAreaRestrictions, center, radius: CRASHLOGGER_PDB(59818@2026.10.24); partial views
-// BSPathingRequest::unk00, BSPathingStart::position, BSPathingStart::unk0C, BSPathingRestrictions::unk00, unk48: GUESS(low)
+// BSPathingRequest, start, restrictions, BSPathingStart, BSPathingRestrictions, avoidNodeArray, areaRestrictions, BSPathingSearchAreaRestrictions, center, radius: CRASHLOGGER_PDB(59818@2026.10.24); partial views
+// BSPathingRequest::unk00, BSPathingStart::position, BSPathingStart::unk0C, BSPathingRequest::unk48, CombatController::unk2C: GUESS(low)
+// BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged unit skyrim/ai/AIProcess_6eca70.h uses
 // Actor::GetBoundRadius: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit CombatController_562d30.h
 // TESForm, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // CombatController, CombatController::attackerHandle, CombatController::handleCount, CombatController::cachedAttacker: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in CombatActorRef.h
-// CombatController::unk00, CombatController::unk2C, CombatController::GetAttackerRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, a_ref: STANDIN GUESS(low); as in CombatActorRef.h, whose Actor does not declare GetBoundRadius
+// CombatController::unk00, CombatController::GetAttackerRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, a_ref: STANDIN GUESS(low); as in CombatActorRef.h, whose Actor does not declare GetBoundRadius
 // BSPointerHandleManagerInterface, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, TESBoundObject, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
@@ -30,6 +31,7 @@
 
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
+class BSPathingAvoidNodeArray;
 
 struct NiPoint3
 {
@@ -183,7 +185,7 @@ static_assert(sizeof(BSPathingSearchAreaRestrictions) == 0x10, "BSPathingSearchA
 // What a path search must keep to.
 struct BSPathingRestrictions
 {
-    std::uint64_t                   unk00;             // 00
+    BSPathingAvoidNodeArray*        avoidNodeArray;    // 00, a counted pointer
     BSPathingSearchAreaRestrictions areaRestrictions;  // 08
 };
 
@@ -203,8 +205,8 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
+    long          _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
 };
 
 class CombatObject : public NiRefObject

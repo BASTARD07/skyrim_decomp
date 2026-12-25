@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names and layouts; the pinned image listing).
-// Code origin: the function body was written from the pinned image listing, the region walk in the header is adapted from the cited sibling body; names are labelled in the header.
+// Code origin: the compared function was written from the pinned image listing; the region walk in the header is adapted from the cited sibling body, its array ends follow CommonLibSSE-NG; names are labelled there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_2_o2.cpp:302
