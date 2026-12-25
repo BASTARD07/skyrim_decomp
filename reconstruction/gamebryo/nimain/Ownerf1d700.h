@@ -1,14 +1,15 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing); bscore/AutoMemContext.h, labelled there.
 // Code origin: original reconstruction from pinned-image observations, in the form of the matched unit gamebryo/nimain/BSSubIndexTriShape_ff5d10.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiCloningProcess, CreateClone, Deallocate, a_size, a_alignment, a_alignmentRequired, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTriShape: RTTI
 // Ownerf1d700: GUESS(low)
+// BSTriShape: RTTI
 // MemoryManager::Allocate, MemoryManager::EnsureInit, SegmentData, index, unkTriCount, unkFlags, numTris, flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, CopyMembers, g_memoryManager, g_memoryManagerGuard, kCloneContext: GUESS(low)
 // a_guard, a_memory, a_ptr, a_dest, context, clone, i: GUESS(low)
 // unknown08, unknown09, unknown10, unknown11: GUESS(low)
 // segmentData, numSegments, unk144, unk148, unk149, unk14A: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -41,7 +42,7 @@ struct SegmentData
         return g_memoryManager.Allocate(a_size, 0, false);
     }
 
-    // Returns the table to the memory manager.
+    // Gives the table back to the memory manager.
     static void operator delete[](void* a_ptr)
     {
         if (g_memoryManagerGuard != 2) {

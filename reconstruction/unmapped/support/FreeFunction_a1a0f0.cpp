@@ -1,4 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations; run-time type information); FreeFunction_a135b0.h.
+// IVirtualMachine, BSScript::TypeInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in the included headers
 // Code origin: adapted from this project's reconstruction of 0xa135b0 (reconstruction/unmapped/support/FreeFunction_a135b0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa1a0f0 RegisterMessageNatives

@@ -8,6 +8,7 @@
 // TES: from bsmain/TES.h, labelled there
 // GetCoordinates, TESObjectCELL, TESWorldSpace, cellFlags, worldSpace: from skyrim_shared/world/TESObjectCELL.h, labelled there
 // abIncludeQueued: GUESS(low); as in the adapted body
+// TES_1a2100::IsCellInLoadedArea: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
 #pragma once
 
 #include "../../bsmain/SettingT.h"

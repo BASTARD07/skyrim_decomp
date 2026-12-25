@@ -5,6 +5,8 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf6a9e0 NiBlendAccumTransformInterpolator::CopyMembers
 // CI hash: 0xf6a9e0 ?CopyMembers@NiBlendAccumTransformInterpolator@@QEAAXPEAV1@PEAVNiCloningProcess@@@Z
+// NiObject, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; through the included header
+// NiBlendAccumTransformInterpolator::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 #include "NiBlendAccumTransformInterpolator_f6a9e0.h"
 
 // Copies this interpolator's blend state, per-entry records and accumulated transform into another one.

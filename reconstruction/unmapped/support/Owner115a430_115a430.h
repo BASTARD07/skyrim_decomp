@@ -5,6 +5,7 @@
 // Owner115a430, Owner115a430::unk08, Owner115a430::unk10, Owner115a430::unk18, Owner115a430::unk28, RefBase115a430, Entry115a430, Entries115a430, a_size, a_block, a_spinCount, Section115a430, Allocator115a430, Router115a430, kRefAndSize, kDontFree, kSpinCount: GUESS(low)
 // TlsGetValue, g_stackMemorySlot: from bshavok/LocalPointerArray_1b2b10.h, labelled there
 // Unk_00, BlockAlloc, BlockFree, unk00, heap, data, size, capacityAndFlags, GetRouter115a430: GUESS(low)
+// Owner115a430::Owner115a430: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
 #pragma once
 
 #include <cstddef>

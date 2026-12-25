@@ -4,7 +4,7 @@
 // ExtraDataList, Function173800, BSTSmartPointer, ptr, AddCellGrassTask, refCount: from bsmain/AddCellGrassTask_19edb0.h, labelled there
 // old: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // Owner173800: GUESS(low) STANDIN; empty on purpose, the compared function belongs to ExtraDataList
-// ExtraTask173800, TaskRef173800, AssignTask, kTaskExtraType, unk00, task, a_out, a_type, a_task, a_dst, a_src, record, remaining: GUESS(low)
+// ExtraTask173800, TaskRef173800, AssignTask, kTaskExtraType, unk00, task, a_out, a_task, a_dst, a_src, record, remaining: GUESS(low)
 #pragma once
 
 #include <cstddef>

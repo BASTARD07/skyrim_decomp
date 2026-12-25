@@ -4,8 +4,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_5_o2.cpp:136
 // Adapted bodies: GString_cfebf0::Functioncfebf0, from src/f4staging/f4blk_142120000_5_o2.cpp (0x1421251a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // HeapType, kGlobal, kLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_text, a_position, a_length, GMemoryHeap_cfebf0, Realloc, Free, Unk_0D, Unk_0E, GetAllocHeap, g_globalHeapcfebf0, GString_cfebf0, kHeapMask, kFlag, kKept, GetHeapType, type, flag, GetData, SetData, GetHeap, bits, unk08, Functioncfebf0, Functiond05260, a_data, a_object, a_oldPtr, a_newSize, a_ptr, oldData, oldSize, insertSize, byteIndex, newData, count: GUESS(low)
+// a_text, a_position, a_length, GMemoryHeap_cfebf0, Realloc, Free, Unk_0D, Unk_0E, GetAllocHeap, g_globalHeapcfebf0, GString_cfebf0, kHeapMask, kFlag, kKept, GetHeapType, type, GetData, SetData, GetHeap, bits, unk08, Functiond05260, a_data, a_object, a_oldPtr, a_newSize, a_ptr, oldData, oldSize, insertSize, byteIndex, newData, count: GUESS(low)
 // GString, GString::DataDesc, capacity, refCount, data, AllocDataCopy2, GMemoryHeap, UPInt: from thirdparty/scaleform/GString_cfdad0.h, labelled there
+// GString_cfebf0::Functioncfebf0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// heap: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -13,7 +15,7 @@
 
 #include "../../thirdparty/scaleform/GString_cfdad0.h"
 
-// The global heap with the slots these functions call; partial view of GMemoryHeap (thirdparty/scaleform/GString_cfdad0.h).
+// The global heap with the slots these functions call; partial view of GMemoryHeap of the Scaleform string header.
 class GMemoryHeap_cfebf0 : public GMemoryHeap
 {
 public:
@@ -26,7 +28,7 @@ public:
 
 extern GMemoryHeap_cfebf0* g_globalHeapcfebf0;
 
-// Partial view of GString (thirdparty/scaleform/GString_cfdad0.h), which lacks the data member and this method.
+// Partial view of GString of the Scaleform string header, which lacks the data member and this method.
 class GString_cfebf0 : public GString
 {
 public:
@@ -41,6 +43,7 @@ public:
         kKept = 2
     };
 
+    // Which heap the descriptor came from.
     HeapType GetHeapType() const { return static_cast<HeapType>(bits & kHeapMask); }
 
     // The descriptor without the heap bits.

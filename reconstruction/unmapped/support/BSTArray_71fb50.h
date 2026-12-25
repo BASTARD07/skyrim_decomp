@@ -18,6 +18,7 @@
 #include <intrin.h>
 #include <new>
 
+// Takes one reference off and returns what is left.
 inline long AtomicDecrement_71fb50(long* v)
 {
     long count = _InterlockedDecrement(v);  // the count is shared between threads

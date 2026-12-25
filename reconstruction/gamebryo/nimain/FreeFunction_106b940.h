@@ -7,6 +7,7 @@
 // visitor: GUESS(low) STANDIN; placeholder names
 // AsBhkNiCollisionObject, Unk_2E: from gamebryo/nimain/FreeFunction_6b8be0.h, labelled there
 // Visitor: GUESS(low) STANDIN; placeholder name
+// bhkNiCollisionObject: from gamebryo/nimain/FreeFunction_6b8be0.h, labelled there
 #pragma once
 
 #include "FreeFunction_6b8be0.h"

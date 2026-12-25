@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; unmapped/support/FreeFunction_1124950.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner11248f0, Function11248f0, a_unused0, a_unused1, a_job, a_openParts, openParts, FinishPart: GUESS(low); the owner is not identified
+// Owner11248f0, Function11248f0, a_unused0, a_unused1, a_job, a_openParts, FinishPart: GUESS(low); the owner is not identified
 // Function1124950, CounterOwner1124950, kind, openParts: from unmapped/support/FreeFunction_1124950.h, labelled there
 #pragma once
 

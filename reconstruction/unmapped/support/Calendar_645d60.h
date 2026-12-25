@@ -7,7 +7,7 @@
 // days, midnight, DaysInMonth: GUESS(low)
 // unknown00, a_index: GUESS(low)
 // Event_646e80: from leaves/EventSourceSend_01.h, labelled there
-// Function223420, hour, day, month, year, daysInMonth, newDays: GUESS(low); names chosen here
+// Function223420, hour, day, month, year, daysInMonth, : GUESS(low); names chosen here
 #pragma once
 
 #include <cstdint>

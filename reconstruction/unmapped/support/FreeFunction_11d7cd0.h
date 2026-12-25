@@ -4,6 +4,9 @@
 // path, start, end, total, span, first, last, delta, beginFraction, endFraction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // Function11d7cd0, Path_11d7cd0: GUESS(low); the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // segmentLength, points, i, next, unk00, epsilon: GUESS(low)
+// BSTSmallArray, GetData, size: from bscore/BSTSmallArray_19aa30.h, labelled there
+// Function1203bc0, Obj_1203bc0, Point2_1203bc0, length, position: from unmapped/support/FreeFunction_1203bc0.h, labelled there
+// a, b: GUESS(low)
 #pragma once
 
 #include <cstdint>

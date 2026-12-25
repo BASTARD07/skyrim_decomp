@@ -1,4 +1,5 @@
 // Source exposure: mixed (sibling source: names and declarations from momusdigital/f4_decomp@ac7151ed; LocalPointerArray_1b2b10.h, labelled there; unmapped/support/Obj115a8a0.h, named in the header; the pinned image listing).
+// Owner115a430::Owner115a430: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419d0000_0_f4.cpp:101
