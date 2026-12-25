@@ -31,9 +31,8 @@ the bot hit an internal error and a maintainer agent will look, never a stack tr
 revision starts the count again. Waiting for CI and verifier-host failures have their own backoff and never count.
 `pr_bot.py --dry-run` replays open PRs with all writes refused (no push, comment, merge,
 label, probe or live state write) and exits non-zero on any exception; a stage that would pay for a compile or a
-review ends that PR's run. `tools/pr_bot_deploy.py SHA` samples recent PRs and saved bot-error heads in a temporary checkout and only on
-success checks the SHA out in the service checkout and restarts the service (see the script header for the
-environment). A service wrapper that refreshes its checkout from main on every restart must honour the pin file
+review ends that PR's run. `tools/pr_bot_deploy.py SHA` checks that this version starts and only then
+checks the SHA out in the service checkout and restarts the service. A service wrapper that refreshes its checkout from main on every restart must honour the pin file
 the deploy writes, or it undoes the deploy. tests/test_pr_bot_replay.py replays the poll, review, hash-check and
 landing paths against scripted GitHub, CI, reviewer and compile-host fakes with real git.
 A PR that conflicts with main is not reviewed. If the contributor allows maintainer edits and only unit header
@@ -81,6 +80,7 @@ import bounded_run  # noqa: E402
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import claims as batch_claims  # noqa: E402
+import bot_awake  # noqa: E402
 import bot_sources  # noqa: E402
 import bot_stall  # noqa: E402
 import bot_status  # noqa: E402
@@ -3148,7 +3148,11 @@ WORK = bot_status.WorkMeter(STEP_NAMES)
 def work_summary(bot):
     """The status board's lines on the last hour: steps, running PRs, review calls and the machine."""
     running = [dict(entry) for progress in list(bot.progress_by_tag.values()) if (entry := progress.entry)]
-    return WORK.lines(running, TOKENS.calls_since(time.time() - bot_status.WORK_EVERY))
+    lines = WORK.lines(running, TOKENS.calls_since(time.time() - bot_status.WORK_EVERY))
+    failed = WORK.failed_reviews()
+    # First the line that `Board.keep_work` looks at, then the errors, one line each.
+    lines[1:1] = [f'Failed review, {times}x: {bot.publishable_error(why)}' for why, times in failed[:3]]
+    return lines
 
 
 def step_text(entry, now):
@@ -3417,11 +3421,21 @@ def kill_export(pid):
         pass
 
 
+END_NOTE = [lambda why: None]  # what leaves the next process the reason this one ends: `Board.end` once there is a board
+
+
 def stop_on_sigterm(signum=None, frame=None):
     """Service stop or restart: end the exporters first, since they sit in their own session and would outlive
     the bot holding the Ghidra project lock, and leave without recording the killed export as a host failure."""
     kill_live_groups()
-    os._exit(128 + signal.SIGTERM)
+    # On a thread and for two seconds only: this may have interrupted the very code that holds the board's lock.
+    note = threading.Thread(target=END_NOTE[0], args=('it was told to stop (by its operator, the service or a shutdown)',),
+                            daemon=True)
+    try:
+        note.start()
+        note.join(2)
+    finally:  # also when no thread can be started: the bot must end either way
+        os._exit(128 + signal.SIGTERM)
 
 
 def run_git_in_group(argv, cwd, timeout, env=None, **_):
@@ -3928,9 +3942,10 @@ class Bot:
             result = self.model_call('agy', model, chosen_effort, prompt, out, argv,
                                      input_bytes=agy_prompt_payload(prompt), timeout=timeout)
         except FileNotFoundError:
-            raise Stop('agy failed (agy binary missing)') from None
+            raise WORK.review_failed(Stop('agy failed (agy binary missing)')) from None
         except subprocess.TimeoutExpired:
-            raise ReviewTimeout('agy reviewer timed out') from None  # a wait, as for codex, not a bot error
+            # A wait, as for codex, not a bot error.
+            raise WORK.review_failed(ReviewTimeout('agy reviewer timed out')) from None
         text, error, status = parse_agy_stream(result.stdout)
         if result.returncode or status != 'SUCCESS' or text is None:
             raw_why = error.splitlines()[0] if error else ''
@@ -3938,7 +3953,7 @@ class Bot:
                 why = stderr_tail(raw_why.encode())
             else:
                 why = stderr_tail(result.stderr or result.stdout) or status or str(result.returncode)
-            raise Stop(f'agy failed ({why})' if why else 'agy failed')
+            raise WORK.review_failed(Stop(f'agy failed ({why})' if why else 'agy failed'))
         Path(out).write_text(text)
         return text, model
 
@@ -4136,7 +4151,7 @@ class Bot:
         except subprocess.TimeoutExpired:
             # No pause. Waiting keeps the error breaker out; the head's failure ledger still backs it off.
             print(f'{stamp()} codex timed out; this call only', file=sys.stderr, flush=True)
-            raise ReviewTimeout('codex reviewer timed out') from None
+            raise WORK.review_failed(ReviewTimeout('codex reviewer timed out')) from None
         else:
             if result.returncode == 0:
                 return Path(out).read_text(), 'codex' if model == REVIEW_MODEL else model
@@ -4145,11 +4160,11 @@ class Bot:
             errors = stderr_errors + json_errors
             diagnostic = '\n'.join(filter(None, ('\n'.join(json_errors), stderr_diag)))
             if not ACCOUNT_FAILURE.search(diagnostic):
-                raise Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed')
+                raise WORK.review_failed(Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed'))
             why = errors[-1][:200] if errors else 'account or capacity error'
         until = self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
         print(f'{stamp()} codex unavailable ({why}); codex skipped for {CODEX_PAUSE // 60} min', file=sys.stderr, flush=True)
-        raise ReviewerPaused(f'codex reviewer paused after a provider failure ({why})', until)
+        raise WORK.review_failed(ReviewerPaused(f'codex reviewer paused after a provider failure ({why})', until))
 
     def run_model(self, prompt, out, effort=None):
         """One review via the configured backend (`codex`, `agy`, or `session`); no other program stands in for it.
@@ -11252,7 +11267,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     )
     pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool = executors
     forced_restart = False
-    dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None))
+    ending = 'its loop finished'  # for the board: why this process ends
+    dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None), slept=WORK.slept)
     sleep = dog.resting('the poll loop', sleep)  # every wait of the loop goes through here
     dog.start()
     try:
@@ -11270,15 +11286,19 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             if restart_on and not draining and marker_text(restart_on) != marker_at_start:
                 draining = True
                 drain_started = tick_now
+                ending = 'to start on a new revision'
                 print(f'{stamp()} poll: a new revision is pinned; taking no new work until {len(inflight)} '
                       'running PR(s) finish, then restarting', flush=True)
             if board is not None and board.restart and not draining:
                 draining = True
                 drain_started = tick_now
+                ending = 'to restart, as an update command asked'
                 print(f'{stamp()} poll: /update asked for a restart; taking no new work until {len(inflight)} '
                       'running PR(s) finish, then restarting', flush=True)
             expired = restart_after and tick_now - started > restart_after
             if (draining or expired) and not inflight and maint is None:
+                if not draining:
+                    ending = 'for its regular restart'
                 return 0  # between cycles only; the supervisor restarts it on freshly fetched tools
             if expired and not restart_on and not draining and not timer_draining:
                 timer_draining = True
@@ -11296,6 +11316,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 print(f'{stamp()} poll: drain cap ({cap}s) reached with {len(waiting)} PR(s) still '
                       f'running ({waiting}){tail}; forcing restart', file=sys.stderr, flush=True)
                 forced_restart = True
+                ending += f', cutting off {len(waiting)} {"PR" if len(waiting) == 1 else "PRs"} after a wait of {round(drained / 60)} min'
                 break
             if (watcher is not None and not draining and (watch_job is None or watch_job.done())
                     and (watched is None or time.time() - watched >= watch_every)):
@@ -11527,6 +11548,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
         if not forced_restart:
             for future in list(inflight.values()):
                 future.result()
+    except BaseException as exc:
+        ending = ('its operator pressed Ctrl+C' if isinstance(exc, KeyboardInterrupt) else
+                  f'it crashed: {error_signature(exc)}')
+        raise
     finally:
         dog.done('the poll loop')  # finishing the running work is not a loop that hangs
         for ex in executors:
@@ -11534,6 +11559,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
         dog.stop()
         if board is not None:
             board.keep_work()
+            board.end(ending)
     if forced_restart and force_exit is not None:
         force_exit()
     return 0
@@ -11638,6 +11664,9 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     a replay in which every PR was skipped, because it ran none of the candidate.
     Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
     When a sampled replay had no PR to run, or only settled and conflicting ones, `self_test` decides instead.
+
+    Up to December 2026 bots ran a sampled replay of each new version before switching to it, so `--sample-limit` and
+    `--seed-state` must keep working while such a bot may still update.
 
     A sampled replay runs the heads with a saved bot error first and ends once the candidate did real work on
     REPLAY_PRS of them. Once half of the deploy's time limit is gone, or only large PRs are left, one such PR is
@@ -11842,9 +11871,9 @@ def main(argv=None):
                    help='--poll with --restart-on: maximum seconds to wait for running work after a new revision is '
                         'pinned before forcing exit (default: one hour, or longer while a PR is landing)')
     p.add_argument('--watch-main', type=int, metavar='SECONDS',
-                   help='--poll with --restart-on: every SECONDS pin a new origin/main after the deploy replay, '
+                   help='--poll with --restart-on: every SECONDS pin a new origin/main that starts, '
                         'so a merged fix reaches the bot without waiting for the supervisor restart (needs '
-                        'SR_BOT_SRC; SR_BOT_PYTHON and SR_BOT_DRY_RUN_LIMIT are optional)')
+                        'SR_BOT_SRC; SR_BOT_PYTHON is optional)')
     p.add_argument('--dry-run', action='store_true',
                    help='no merge, push, comment, label or live state write; alone, run every open PR once and '
                         'exit non-zero on any exception')
@@ -11896,10 +11925,6 @@ def main(argv=None):
         if a.drain_timeout is not None and a.drain_timeout < 0:
             p.error('--drain-timeout must not be negative')
         watcher = None
-        try:
-            replay_timeout = pr_bot_deploy.dry_run_timeout_from_env()
-        except ValueError as exc:
-            p.error(str(exc))
         if a.watch_main and (not a.restart_on or not os.environ.get('SR_BOT_SRC')):
             p.error('--watch-main needs --restart-on and SR_BOT_SRC')
         # The service wrapper that builds this command line lives in the operator's checkout and can be many
@@ -11913,9 +11938,8 @@ def main(argv=None):
                   'revision stays until the operator deploys another', flush=True)
         elif a.restart_on and os.environ.get('SR_BOT_SRC') and not a.dry_run:
             watcher = pr_bot_deploy.MainWatcher(
-                bot.root, Path(os.environ['SR_BOT_SRC']), os.environ.get('SR_BOT_PYTHON') or sys.executable,
-                a.restart_on.resolve(), int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10')), log=print,
-                dry_run_timeout=replay_timeout)
+                Path(os.environ['SR_BOT_SRC']), os.environ.get('SR_BOT_PYTHON') or sys.executable,
+                a.restart_on.resolve(), log=print)
         else:
             print(f'{stamp()} poll: NOT watching origin/main for a new revision (needs --restart-on and '
                   'SR_BOT_SRC); merged bot fixes reach this bot only at its next restart', flush=True)
@@ -11929,11 +11953,14 @@ def main(argv=None):
                 board = bot_status.Board(bot_status.gh_api(post), issue, bot.login, bot.work, running, watcher,
                                          board_mode(a.restart_on, a.restart_after, held, watcher),
                                          name=os.environ.get('SR_BOT_NAME', '').strip() or None,
-                                         summary=lambda: work_summary(bot))
+                                         summary=lambda: work_summary(bot), roots=[bot.root],
+                                         publish=bot.publishable_error)
+                END_NOTE[0] = board.end
             except Exception as exc:  # the board is an extra; the bot must start without it
                 print(f'{stamp()} board: off for this run: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
         if not a.dry_run:
             bot_sources.refresh(bot.root, runner=run_git_in_group)
+            print(f'{stamp()} poll: computer {bot_awake.keep_awake(os.environ)}', flush=True)
         at_once = prs_at_once(os.environ)
         return poll(bot, a.interval, a.restart_after, workers=at_once, at_once=at_once, refill_every=REFILL_EVERY,
                     board=board, restart_on=a.restart_on, watcher=watcher, watch_every=a.watch_main or WATCH_MAIN_EVERY,
