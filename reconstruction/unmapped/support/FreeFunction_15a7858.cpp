@@ -12,6 +12,7 @@
 void Function15a7858(std::uint8_t a_nested)
 {
     if (Helper_15a8ab0() && a_nested == 0) {
+        // Atomically clears the shared lock pointer.
         _InterlockedExchangePointer(&g_lock_15a7858, nullptr);
     }
 }

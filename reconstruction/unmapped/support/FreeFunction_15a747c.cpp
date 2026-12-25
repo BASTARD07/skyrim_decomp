@@ -10,5 +10,6 @@
 // Rotates a_value right by a_shift bits.
 std::uint64_t Function15a747c(std::uint64_t a_value, std::uint32_t a_shift)
 {
+    // Standard 64-bit bitwise right rotation.
     return _rotr64(a_value, static_cast<int>(a_shift));
 }
