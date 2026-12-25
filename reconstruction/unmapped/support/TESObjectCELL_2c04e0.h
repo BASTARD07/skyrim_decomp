@@ -17,7 +17,8 @@
 // TESForm2c04e0, TESBoundObject2c04e0, TESObjectREFR2c04e0, OBJ_REFR2c04e0, FormType2c04e0: GUESS(low) STANDIN; partial views of the types of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
 // ExtraDataList2c04e0: GUESS(low) STANDIN; partial view of the type of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
 // formFlags, formID, formType: CRASHLOGGER_PDB(59818@2026.10.24)
-// Lock, Unlock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Unlock: STANDIN GUESS(low)
 // BSSpinLock2c04e0: GUESS(low) STANDIN; partial view of the type of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
 // TESObjectCELL, references, spinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
