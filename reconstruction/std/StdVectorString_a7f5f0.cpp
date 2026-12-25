@@ -7,7 +7,7 @@
 #include "StdVectorString_a7f5f0.h"
 
 // A list that gets room for all its texts at first and is then filled one by one, as the writers of JsonCpp do. The
-// compared function is under reserve(). The two members themselves are not compared here; they share the helpers that
-// move and destroy the texts.
+// compared function is under reserve(). The two members themselves are not compared here; push_back is written out
+// with reserve because a file that fills such a list uses both, and both use the helpers that move and destroy the texts.
 template void std::vector<std::string>::reserve(std::size_t);
 template void std::vector<std::string>::push_back(const std::string&);

@@ -10,8 +10,8 @@
 
 #include <vector>
 
-// One more set of face coordinates that is added to the ones of the shape and the texture. 0x15a15c0 and 0x15a1ad0
-// read the scale from the file, and set the other number to one through the sum of the lengths of the four matrices.
+// One more set of face coordinates that is added to the ones of the shape and the texture. 0x15a15c0
+// reads the scale from a file and 0x15a1ad0 from memory; both set the other number to one through the sum of the lengths of the four matrices.
 struct FaceGenDetail
 {
     float               scale;            // 00

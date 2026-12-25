@@ -2,7 +2,7 @@
 // Code origin: adapted from adler32.c of zlib 1.2.7 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Adapted bodies: every function here, from madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805 adler32.c (Zlib); changed, as far as it occurs in them: old-style function heads written as prototypes, conditional blocks resolved, debug output left out, portability macros and the short names of tree members written out
+// Adapted bodies: every function here, from madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805 adler32.c (Zlib); changed, as far as it occurs in them: old-style function heads written as prototypes, conditional blocks resolved, debug output left out, portability macros and the short names of tree members written out, a few words of comments replaced, the macro BASE written as an enumerator
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_8_o2.cpp:987 resembles adler32_combine_ (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0xa9abb0 adler32_combine_
 // CI hash: 0xa9abb0 adler32_combine_

@@ -6,8 +6,6 @@
 // Adapted bodies: none
 #include "FR2MatrixVTC_15a3980.h"
 
-#include <cstring>
-
 // The rows of the first matrix, followed by the rows of the second. A matrix without elements adds nothing. Matrices of
 // different widths are reported, but joined all the same.
 template <class T>
@@ -19,25 +17,22 @@ FR2MatrixVTC<T> AppendRows(const FR2MatrixVTC<T>& a_first, const FR2MatrixVTC<T>
     {
         return FR2MatrixVTC<T>();
     }
-    if (firstEmpty && !secondEmpty)
+    if (firstEmpty)
     {
         return a_second;
     }
-    if (!firstEmpty && secondEmpty)
+    if (secondEmpty)
     {
         return a_first;
     }
 
-    if (a_first.numCols != a_second.numCols)
+    if (a_first.GetNumCols() != a_second.GetNumCols())
     {
         ReportFailedCheck(kMatrixFile, kAppendRowsLine);
     }
     FR2MatrixVTC<T> result(a_first.GetNumRows() + a_second.GetNumRows(), a_first.GetNumCols());
-    std::memcpy(result.GetRow(0), a_first.GetRow(0), a_first.numRows * a_first.numCols * sizeof(T));
-
-    const std::uint32_t moreRows = a_second.numRows;
-    T*                  end = result.GetRow(a_first.numRows);
-    std::memcpy(end, a_second.GetRow(0), moreRows * a_second.numCols * sizeof(T));
+    CopyRows(result.GetRow(0), a_first.GetRow(0), a_first.numRows, a_first.GetNumCols());
+    CopyRows(result.GetRow(a_first.numRows), a_second.GetRow(0), a_second.numRows, a_second.GetNumCols());
     return result;
 }
 

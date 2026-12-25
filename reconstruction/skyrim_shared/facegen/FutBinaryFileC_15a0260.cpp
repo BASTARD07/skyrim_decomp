@@ -42,7 +42,7 @@ bool FutBinaryFileC::OpenForAppending(const std::string& a_path)
 
     // One character more than the mark, which stays zero and ends the text.
     std::vector<char> mark(fileId.size() + 1);
-    // NOTE: a failed read leaves the file open; the other failures close it.
+    // A failed read has already recorded its error and closed the file.
     if (!Read(&mark[0], static_cast<std::uint32_t>(fileId.size()), 1))
     {
         return false;
@@ -75,6 +75,7 @@ bool FutBinaryFileC::CheckSignature(const std::string& a_path) const
         Function159f770(kReadError, a_path);
         return false;
     }
+    // NOTE: the vector is filled with zeros above, so the end of the text is already there.
     mark[fileId.size()] = 0;
     file.Close();
 

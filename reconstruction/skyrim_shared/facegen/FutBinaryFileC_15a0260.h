@@ -1,8 +1,9 @@
-// Source exposure: mixed (CrashLogger PDB names; FNV sibling names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; FNV sibling names, some of them from the symbol files of the Xbox 360 build; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // FutBinaryFileC: EXE_RTTI
-// m_fname, fileId, fptr, CheckSignature: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names only
+// CheckSignature: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name only
+// m_fname, fileId, fptr: SYMBOLS(fnv-x360-pdb); names only, read in include/FutBinaryFileC.h of the FNV sibling, which tags them so
 // OpenForReading, Create, OpenForUpdate, OpenForAppending, Write, Read, Slot07, Slot08, Seek, Close, a_path, a_buffer, a_size, a_count: GUESS(low)
 // ScopedFile, handle, kReadMode, kWriteMode, kAppendMode, kVersionDigit, kReadError, kFormatError, kOpenError, kCreateError: GUESS(low)
 // Function159f770: from unmapped/support/FreeFunction_159f770.h, labelled there; written again here because that

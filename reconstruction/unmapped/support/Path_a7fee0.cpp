@@ -20,6 +20,7 @@ void Path::addPathInArg(const std::string& /*path*/,
                         const InArgs& in,
                         InArgs::const_iterator& itInArg,
                         PathArgument::Kind kind) {
+  // RULE-EXCEPTION: R17, the two empty branches are the text of JsonCpp; each keeps a step from being added.
   if (itInArg == in.end()) {
     // Error: missing argument %d
   } else if ((*itInArg)->kind_ != kind) {

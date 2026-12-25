@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation, here and through the merged unmapped/support/FR2MatrixVTC_15a3b50.h).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation and the FNV sibling, here and through the merged unmapped/support/FR2MatrixVTC_15a3b50.h).
 // Code origin: the class, its members and its sized constructor are adapted from the cited sibling; the rest is original, from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142932f40.cpp:31

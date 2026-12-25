@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources through unmapped/support/FR2MatrixVTC_15a3b50.h).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation and the FNV sibling, through FR2MatrixVTC_15a4970.h).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x15a4970 FR2MatrixVTC<float>::GetSubMatrix
