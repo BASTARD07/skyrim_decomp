@@ -4,8 +4,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420d0000_9_o2.cpp:197
 // Scaleform, Render, Point, Matrix2x4, Transform, M, x, y: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_point, a_result: GUESS(low) STANDIN; parameter names
-// Adapted bodies: Transform is treated as adapted; the sibling sources cited in this header have a body of the same shape.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420a9860.cpp:415
+// Adapted bodies: Transform follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420d0000_9_o2.cpp:197 (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420a9860.cpp:415 resembles Transform (not opened while drafting;
+// nothing was adapted from it; found by a comparison after drafting; comments there attribute that text to an SDK,
+// so it is no source of Transform).
 #pragma once
 
 namespace Scaleform

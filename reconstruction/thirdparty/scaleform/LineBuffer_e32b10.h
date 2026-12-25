@@ -9,8 +9,11 @@
 // LineYOffsetComparator, Compare, Less, Flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LineArraye32b10, Pointe32b10, LineArraye32b10::Data, LineArraye32b10::Size, LineArraye32b10::Capacity, LineArraye32b10::GetSize, LineArraye32b10::LowerBound, Pointe32b10::x, Pointe32b10::y: GUESS(low) STANDIN
 // kShortLine, kStaticTextFlag, first, count, half, middle, top, unk18, unk89: GUESS(low) STANDIN
-// Adapted bodies: IsData8, GetLeading are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14228b630.cpp:278
+// Adapted bodies: IsData8 and GetLeading follow momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_a_o2.cpp:9 (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14228b630.cpp:278 resembles IsData8 (not opened while drafting;
+// nothing was adapted from it; found by a comparison after drafting; comments there attribute that text to an SDK,
+// so it is no source of IsData8).
+// The source cited next has a body of the same shape as GetLeading.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_b_o2.cpp:606
 #pragma once
 
