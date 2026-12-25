@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp:984
 // Adapted bodies: deflate_stored.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_6_o2.cpp (CC0-1.0; resemblance: deflate_stored, the same zlib function; nothing was adapted from that file)
+// CrashLogger lists 0xa97980 under another name; nothing in this body confirms that one, so the name here is a guess from what the code does.
 #include "FreeFunction_a97980.h"
 
 // flush_pending of deflate.c, inlined here as in the original; the out-of-line copy is at 0xa9a670.
