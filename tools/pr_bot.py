@@ -476,6 +476,14 @@ record.build_match_records(sys.argv[1], json.load(sys.stdin), sys.argv[2])
 """
 
 
+def refusal_reason(raw):
+    """The record step's own reason for a refusal, safe for a PR comment, or ''. Only a plain sentence of an
+    exception is kept: no digits or path characters, so no address, byte or host path can pass."""
+    line = stderr_tail(raw, 1000).split(' [entry ')[0]  # the suffix `check.validate_match` puts on every message
+    found = re.fullmatch(r"(?:\w+(?:Error|Exit): )?(?:CI confirmation: |Match record: )?([A-Za-z ,;'()-]{1,120})", line)
+    return found[1] if found else ''
+
+
 def stderr_tail(raw, limit=160):
     """Last stderr line of a failed helper, safe to show in a PR status: host paths and long hex runs are
     replaced, so the message names the failure (an OSError, a missing tool) and nothing from the host."""
@@ -2391,6 +2399,10 @@ def reason_text(decision, rva, code):
         if category in CATEGORY_FIX:
             return f'{CATEGORY_FIX[category][0].upper()}{CATEGORY_FIX[category][1:]}'
         return f'{text} ({category})' if category else text
+    if code == 'record':
+        why = decision.get('record_why') or {}
+        reason = why.get(rva) or why.get(str(rva))
+        return f'{text} ({reason})' if reason else text
     if code != 'review':
         return text
     unit = (decision.get('unit_files') or {}).get(rva)
@@ -2658,7 +2670,13 @@ def not_rereviewed_lines(decision):
             + ', '.join(f'0x{r:x}' for r in sorted(kept)) + '.']
 
 
-INT_KEYED_DECISION_FIELDS = ('verdicts', 'notes', 'grounds', 'unit_files', 'host_why', 'pre', 'regressed_hosts')
+INT_KEYED_DECISION_FIELDS = ('verdicts', 'notes', 'grounds', 'unit_files', 'host_why', 'pre', 'regressed_hosts',
+                             'record_why')
+
+
+def int_keys(mapping):
+    """`mapping` with integer RVA keys again after a JSON round-trip through state."""
+    return {(int(r, 0) if isinstance(r, str) else int(r)): v for r, v in (mapping or {}).items()}
 
 
 def int_keyed_decision(decision):
@@ -2667,7 +2685,7 @@ def int_keyed_decision(decision):
     for key in INT_KEYED_DECISION_FIELDS:
         mapping = out.get(key)
         if isinstance(mapping, dict):
-            out[key] = {(int(r, 0) if isinstance(r, str) else int(r)): v for r, v in mapping.items()}
+            out[key] = int_keys(mapping)
     return out
 
 
@@ -2739,7 +2757,8 @@ def outcome_body(sha, decision, leak_codes=()):
                      'functions or touch only your own unit, and push again; the bot re-checks the new head.')
         return '\n'.join(lines)
     if decision['blocked'] == 'record':
-        names = ', '.join(f'0x{r:x}' for r in decision.get('record_refused', []))
+        why = decision.get('record_why') or {}
+        names = ', '.join(f'0x{r:x}' + (f' ({why[r]})' if why.get(r) else '') for r in decision.get('record_refused', []))
         return (f'This PR changes a unit with already accepted function(s) {names}, and their '
                 f'record could not be written. That is a bot or host issue, not a problem in your change; '
                 f'nothing was merged and the maintainer re-runs it.')
@@ -7299,6 +7318,7 @@ class Bot:
         if not ci:
             raise Stop('no hash run evidence to build records from')
         out, failed, built = self.work / 'records' / tag, set(), set()
+        why = {}  # rva -> the record step's own reason, for the PR status
         # A carried function has no hash row to build a record from; its own accepted record moves to the new text.
         reasons = {**(state.get('carried') or {}), **(state.get('carried-c') or {})}
         carried = {int(r) for r in reasons} & set(rvas)
@@ -7381,6 +7401,7 @@ class Bot:
                 built_run = self.run(call, cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             if built_run.returncode or not made.is_file():
                 print(f'{stamp()} record 0x{rva:x} refused: {stderr_tail(built_run.stderr)}', file=sys.stderr, flush=True)
+                why[rva] = refusal_reason(built_run.stderr)
                 return rva, False  # the validator's refusal leaves the function drafted
             return rva, True
         for job in jobs:
@@ -7408,6 +7429,7 @@ class Bot:
             built |= carried - unmade
             failed |= unmade
         failed |= set(rvas) - built - failed
+        state.set('record_why', {r: text for r, text in why.items() if text})
         return out, failed
 
     # ---- one PR head ----
@@ -8017,6 +8039,7 @@ class Bot:
             matched = [r for r, v in decision['verdicts'].items() if v == 'matched']
             records, refused = self.build_records(f'{number}-{head[:8]}/records', check_units, set(matched), state)
             if refused:
+                decision['record_why'] = int_keys(state.get('record_why'))
                 for rva in refused:
                     decision['verdicts'][rva] = 'fail:record'
                 decision['merge'] = 'matched' in [v for r, v in decision['verdicts'].items() if r not in extra]
