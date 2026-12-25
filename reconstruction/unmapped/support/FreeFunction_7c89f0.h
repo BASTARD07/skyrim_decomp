@@ -29,8 +29,7 @@ class IHandlerFunctor;
 class BSFixedStringCI_7c89f0 : public FixedString_7cfae0
 {
 public:
-    // Pools the text. A name is never null: for a missing text it is the shared empty string, the rule that the merged
-    // NonNullString27b620 (skyrim_shared/forms/TESObjectANIO_27b620.h) has as well.
+    // Pools the text. A name is never null: for a missing text it is the shared empty string.
     BSFixedStringCI_7c89f0(const char* a_text) :
         FixedString_7cfae0(a_text)
     {
