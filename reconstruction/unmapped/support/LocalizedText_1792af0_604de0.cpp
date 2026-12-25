@@ -6,12 +6,13 @@
 // Adapted bodies: none.
 #include "LocalizedText_1792af0_604de0.h"
 
-// Keeps the file name and the title and reads one key for each group of languages.
+// Keeps the file name and the title and makes the three keys (guess: one for each group of languages).
 LocalizedText_1792af0::LocalizedText_1792af0(const char* a_file, const char* a_title, const char* a_key0, const char*,
     const char*, const char* a_key3, const char*, const char*, const char* a_key6, const char*, const char*) :
     unk78(a_file),
     unk88(a_title)
 {
+    // Each key is made from its text first and then copied into its place.
     {
         const TextTarget_125ac30 key(a_key0);
         unk00 = key;

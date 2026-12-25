@@ -11,7 +11,7 @@
 
 #include "../unmapped/leaves/ReturnLeaf1599440.h"
 
-// The leaf it derives from answers a question the game asks of this object.
+// guess: the base answers a question that the game asks of this object.
 class BSWin32SystemUtility : public ReturnLeaf1599440
 {
 public:

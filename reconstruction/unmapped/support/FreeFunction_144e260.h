@@ -19,11 +19,11 @@
 
 #include "FreeFunction_13e9ed0.h"
 
-// The fields of one record, as its constructor at 0x1443200 sets them; what they hold is not known.
+// The fields of one record; what they hold is not known.
 struct Fields144e260
 {
     // Sets the fields of a new record.
-    Fields144e260();
+    Fields144e260();  // callee at 0x1443200, declared only
 
     std::uint64_t unk0000[0x4] = {};  // 0000
     std::uint8_t unk0020[0x710];  // 0020

@@ -21,7 +21,7 @@
 
 #include "FreeFunction_13e9ed0.h"
 
-// The fields that the constructor at 0x134ddb0 sets; what they hold is not known.
+// A part of the record; what it holds is not known.
 struct Block134ddb0
 {
     InlineText<char, 0x28> unk0000;  // 0000
@@ -38,7 +38,7 @@ struct Block134ddb0
 };
 static_assert(sizeof(Block134ddb0) == 0x5A8, "Block134ddb0 size");
 
-// The fields that the constructor at 0x134f9d0 sets; what they hold is not known.
+// Another part of the record; what it holds is not known.
 struct Block134f9d0
 {
     std::uint64_t unk0000[0x62] = {};  // 0000
@@ -46,11 +46,11 @@ struct Block134f9d0
 };
 static_assert(sizeof(Block134f9d0) == 0x318, "Block134f9d0 size");
 
-// The fields of one record, as its constructor at 0x1353c00 sets them; what they hold is not known.
+// The fields of one record; what they hold is not known.
 struct Fields13ebb50
 {
     // Sets the fields of a new record.
-    Fields13ebb50();
+    Fields13ebb50();  // callee at 0x1353c00, declared only
 
     InlineText<char, 0x28> unk0000;  // 0000
     std::uint64_t unk0048 = 0;  // 0048
@@ -116,7 +116,7 @@ static_assert(sizeof(Record13ebb50) == 0x59A8, "Record13ebb50 size");
 
 struct Records13ebb50;
 
-// Stops with an error when the asked record count cannot be held.
+// Throws the length error of a vector: the asked record count cannot be held.
 [[noreturn]] void LengthError_1404300();
 
 // Moves the records into a block with room for a_count of them.

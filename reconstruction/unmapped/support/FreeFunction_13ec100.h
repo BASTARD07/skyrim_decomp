@@ -21,11 +21,11 @@
 #include "FreeFunction_13e9ed0.h"
 #include "FreeFunction_13ebb50.h"
 
-// The leading fields of one record, as its constructor at 0x134f4e0 sets them; what they hold is not known.
+// The leading fields of one record; what they hold is not known.
 struct Fields13ec100
 {
     // Sets the leading fields of a new record.
-    Fields13ec100();
+    Fields13ec100();  // callee at 0x134f4e0, declared only
 
     InlineText<char, 0x28> unk0000;  // 0000
     std::uint64_t unk0048 = 0;  // 0048

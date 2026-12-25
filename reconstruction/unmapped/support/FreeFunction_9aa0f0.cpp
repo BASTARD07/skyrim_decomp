@@ -58,7 +58,7 @@ void Function9aa0f0(const FxDelegateArgs& a_arguments)
         value.SetNumber(Normalize(g_defaultValue_18a6e64, g_setting_20793b8, g_setting_20793d0));
         entry.SetMember(kText_1989928, value);
         // BUG: original fetches the entries 6 to 9, the options between 18 and 23, but never sets a member in them, so the
-        // menu shows what it had for these four. The entry that the next lines fill is the tenth.
+        // menu shows what it had for these four. The next lines fill the entry 10.
         entries.GetElement(6, &entry);
         entries.GetElement(7, &entry);
         entries.GetElement(8, &entry);

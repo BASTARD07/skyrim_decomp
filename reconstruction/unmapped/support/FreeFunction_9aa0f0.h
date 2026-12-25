@@ -7,7 +7,7 @@
 // StaticDataReaders, StaticDataReaders::ReadStatic9844b0, StaticDataReaders::ReadStatic9844c0: STANDIN GUESS(low); a view with the names of the merged unmapped/leaves/StaticDataReaders.h, which declares both as static readers of a word; here they are called on an object and give a truth value
 // g_object21a05b0: GUESS(low); the object the two readers are called on
 // g_f_20d0348: GUESS(low); the name the merged leaves/ScriptParseCommands_01.h gives this value
-// g_defaultValue_18a6e54: GUESS(low); the name the merged bsmain/SettingT_c3a80.h gives this value, the default of the setting for the opacity of the display
+// g_defaultValue_18a6e54: GUESS(low); the name the merged bsmain/SettingT_c3a80.h gives this value
 // g_setting_2077c00, g_setting_2077c18, g_setting_2077c30, g_setting_20793b8, g_setting_20793d0, g_setting_20793e8, g_setting_20bc7f0, g_setting_20bc808, g_setting_20bc820, g_setting_20bc838, g_setting_20bc850, g_setting_20bc868, g_setting_20bc880, g_setting_20bc898, g_setting_20bc8b0, g_setting_20bc8c8, g_value34364e4: GUESS(low); values of settings, named by their addresses
 // g_defaultValue_18a6e50, g_defaultValue_18a6e58, g_defaultValue_18a6e5c, g_defaultValue_18a6e60, g_defaultValue_18a6e64, g_defaultValue_18a6e68, g_defaultValue_18a6e6c, g_defaultValue_18a6e70, g_defaultValue_18a6e74: GUESS(low); default values of the settings, named by their addresses
 // kText_1978594, kText_1989920, kText_1989928: GUESS(low); names of the members of a list entry

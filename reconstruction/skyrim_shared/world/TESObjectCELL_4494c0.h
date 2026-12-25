@@ -5,7 +5,7 @@
 // TESObjectCELL, TESObjectCELL::Function4494c0, TESObjectCELL::~TESObjectCELL, TESObjectCELL::ClearData, TESObjectCELL::Load, TESObjectCELL::CreateDuplicateForm, TESObjectCELL::FindInFileFast, TESObjectCELL::SaveGame, TESObjectCELL::LoadGame, TESObjectCELL::Revert, TESObjectCELL::InitItemImpl, TESObjectCELL::GetFormDetailedString, TESObjectCELL::SetAltered, TESObjectCELL::BelongsInGroup, TESObjectCELL::CreateGroupData, TESObjectCELL::GetFormEditorID, TESObjectCELL::SetFormEditorID, TESObjectCELL::IsParentForm, TESObjectCELL::IsFormTypeChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CellInfoNode, CellInfoSeed, TESObjectCELL::FillInfo: CRASHLOGGER_PDB(59818@2026.10.24); the decorated names are the PDB's
 // CellInfoNode::owner, CellInfoNode::info, CellInfoSeed::x, CellInfoSeed::y, CellInfoSeed::z: GUESS(low); offsets and the twelve-byte seed are read from the listing
-// g_interiorCellCreator_31e7780: GUESS(low); 0x454a40 stores the maker of interior cell locations at 0x31e7780
+// g_interiorCellCreator_31e7780: GUESS(low); unmapped/support/FreeFunction_454a40.cpp registers the maker of interior cell locations there
 // IBSTCreator: from bssystem/AutoRegisterFactory.h; IAIWorldLocation: from skyrim/ai/IAIWorldLocation.h, labelled there
 // unknown20: GUESS(low)
 #pragma once

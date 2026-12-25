@@ -25,7 +25,7 @@ public:
     // Returns a function-local static instance, built on first use.
     static Owner1c8530* Function1c8530();
 
-    // The default object at a place of the table; nothing before the data files have set it.
+    // The default object at a place of the table, or nothing when its place is not marked as set.
     static TESForm* GetObject(std::uint32_t a_index)
     {
         const Owner1c8530* const manager = Function1c8530();

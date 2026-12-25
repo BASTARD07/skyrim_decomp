@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing). Includes bsinput/BSWin32GamerProfile_d02b10.h, skyrim_shared/forms/TESFile_1cc400.h, unmapped/leaves/ReturnLeaf1599440.h, BGSSaveLoadManager_624a30.h, FreeFunction_6003c0.h, FreeFunction_611be0.h, FreeFunction_a68ac0.h and FxResponseArgs_97da30.h, labelled there
+// Source exposure: mixed (community declarations; the pinned image listing). Includes bsinput/BSWin32GamerProfile_d02b10.h and through it unmapped/leaves/ReturnLeaf1599440.h, skyrim_shared/forms/TESFile_1cc400.h, BGSSaveLoadManager_624a30.h, FreeFunction_6003c0.h, FreeFunction_611be0.h, FreeFunction_a68ac0.h and FxResponseArgs_97da30.h, labelled there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, written from the pinned image listing.
 // 0x95b5e0 MainMenu::Function95b5e0

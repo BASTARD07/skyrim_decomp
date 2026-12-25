@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; what is labelled there in the included bscore/BSTArray_a73e60.h, among it CrashLogger PDB names, community declarations and the sibling body of BSTArray::Add, fo4-private@1b765c70, by way of the merged 0x3aa130; what is labelled there in the included bscore/BSFixedString_eb1040.h and unmapped/support/FreeFunction_a6e040.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; what is labelled there in the included bscore/BSTArray_a73e60.h, among it CrashLogger PDB names, community declarations and the sibling body of BSTArray::Add, fo4-private@1b765c70, by way of the merged 0x3aa130; what is labelled there in the included bscore/BSFixedString_eb1040.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: mixed: the bodies named on the Adapted bodies line are treated as adapted, the release follows the pinned image listing; explicit instantiation of the compiler's standard sort for an element and an order written from the listing.
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
@@ -17,5 +17,5 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 #include "FileSortRecord_a73e60.h"
 
-// The standard sort of an array of records, with all its steps.
-template void std::sort<FileSortRecord*, SortByFile_a73e60>(FileSortRecord*, FileSortRecord*, SortByFile_a73e60);
+// The standard sort of an array of records; the other functions of this unit are its steps.
+template void std::_Sort_unchecked<FileSortRecord*, SortByFile_a73e60>(FileSortRecord*, FileSortRecord*, std::ptrdiff_t, SortByFile_a73e60);

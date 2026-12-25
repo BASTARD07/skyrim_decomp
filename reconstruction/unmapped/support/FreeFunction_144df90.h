@@ -18,11 +18,11 @@
 
 #include "FreeFunction_13e9ed0.h"
 
-// The fields of one record, as its constructor at 0x12a1310 sets them; what they hold is not known.
+// The fields of one record; what they hold is not known.
 struct Fields144df90
 {
     // Sets the fields of a new record.
-    Fields144df90();
+    Fields144df90();  // callee at 0x12a1310, declared only
 
     std::uint64_t unk0000[0x4] = {};  // 0000
     std::uint8_t unk0020[0x700];  // 0020
@@ -56,7 +56,7 @@ static_assert(sizeof(Record144df90) == 0x5618, "Record144df90 size");
 
 struct Records144df90;
 
-// Stops with an error when the asked record count cannot be held.
+// Throws the length error of a vector: the asked record count cannot be held.
 [[noreturn]] void LengthError_1456480();
 
 // Moves the records into a block with room for a_count of them.

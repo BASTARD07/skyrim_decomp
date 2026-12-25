@@ -171,7 +171,7 @@ CraftingSubMenus::ConstructibleObjectMenu::ConstructibleObjectMenu(GFxMovieView*
             g_setting20ad710.data.s,
         };
 
-        // Three values a category: its name, its bit in the filter of the list, and a mark that starts as false.
+        // Three values a category: its name, a bit of its own, and a mark that starts as false.
         GFxValue values[kCategoryCount * kValuesPerCategory];
         for (std::uint32_t i = 0; i < kCategoryCount; ++i) {
             values[i * kValuesPerCategory] = GFxValue(categoryNames[i]);
