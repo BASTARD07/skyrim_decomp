@@ -377,7 +377,7 @@ class Actor :
     public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
-    MovementControllerNPC* const& QMovementControllerNPC() const;  // callee at 0x6a51b0
+    const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;  // callee at 0x6a51b0
 
     std::uint32_t     boolBits;           // 0E8
     float             updateTargetTimer;  // 0EC

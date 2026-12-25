@@ -8,9 +8,9 @@
 // ActorState::GetAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::GetMount, a_outMount, Actor::IsAttacking, Actor::IsOverEncumbered, Actor::IsBlocking, PlayerCharacter::PlayerFlags, playerFlags, PlayerControls, PlayerControls::data, PlayerControlsData, moveInputVec, lookInputVec, prevMoveVec, prevLookVec, NiPoint2, NiPoint2::x, NiPoint2::y, DEFAULT_OBJECT, kActionSprintStart, kActionSprintStop, Setting, Setting::~Setting, Setting::Unk_01, Setting::Data, Setting::data, Setting::name, b, i, u, f, s: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // travelUseDoor, fastTraveling, overAutoAimTarget, showQuestItems, hasQueuedEquipAnim, escaping, forceQuestTargetRepath, sleeping, greetingPlayer, aiControlledToPos, aiControlledFromPos, aiControlledPackage, returnToLastKnownGoodPosition, isBeingChased, isInThirdPersonMode, target3DDistant, isInCombat, attemptedYieldInCurrentCombat, isLoading, shouldUpdateCrosshair, healthTutorialShown, magickaTutorialShown, staminaTutorialShown, goToJailQueued, isSprinting, isSungazing, dragonRideTargetLocked, everModded, servingJailTime, PlayerFlags::unk0_4, PlayerFlags::unk1_0, PlayerFlags::unk1_1, PlayerFlags::unk1_3, PlayerFlags::unk1_4, PlayerFlags::unk1_5, PlayerFlags::unk1_7, PlayerFlags::unk2_0, PlayerFlags::unk2_6, PlayerFlags::unk2_7, PlayerFlags::unk3_1, PlayerFlags::unk3_2, PlayerFlags::unk3_3, PlayerFlags::unk3_7, PlayerFlags::unk4_2, PlayerFlags::unk4_7: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActionInput, ActionInput::ACTIONPRIORITY, ActionInput::kTry, PlayerControls::DoAction, PlayerCharacter::UpdateControllerSprint, TESObjectREFR::GetWantSprinting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ActionInput, ActionInput::ACTIONPRIORITY, ActionInput::kTry, PlayerControls::DoAction, PlayerCharacter::UpdateControllerSprint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorState::DoGetMoveModeBits, Actor::IsRunning: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorState::kSprinting, a_bits, Actor::Function674890, a_action, a_priority, g_playerControls31a5698, g_setting20b82d8, mount, controls, wasSprinting, sprints, runs, blocks, isMoving, isBusy, isOverEncumbered, mayAttack, movesForward, movesStraight, hasStamina, isSprintingNow: GUESS(low)
+// TESObjectREFR::HasSyncSprint, ActorState::kSprinting, a_bits, Actor::Function674890, a_action, a_priority, g_playerControls31a5698, g_setting20b82d8, mount, controls, wasSprinting, sprints, runs, blocks, isMoving, isBusy, isOverEncumbered, mayAttack, movesForward, movesStraight, hasStamina, isSprintingNow: GUESS(low)
 // PlayerCharacter::unk2B8, PlayerControls::unk00, PlayerFlags::unk5_5, PlayerFlags::unk5_6, PlayerFlags::unk5_7, PlayerFlags::unk6: GUESS(low)
 // TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
 // BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of a reference as the run-time type information of the image has them
@@ -65,7 +65,7 @@ class TESObjectREFR :
     public IAnimationGraphManagerHolder           // 38
 {
 public:
-    bool GetWantSprinting();  // callee at 0x6aec50; guess: whether the animation graph says that it sprints; HasSyncSprint in the merged unit of that address
+    bool HasSyncSprint();  // callee at 0x6aec50; guess: whether the animation graph says that it sprints; IsSyncSprintState in CrashLogger
 
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60

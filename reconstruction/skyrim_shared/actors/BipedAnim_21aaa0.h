@@ -88,6 +88,7 @@ enum class MotionType : std::int32_t
     kKeyframed = 4
 };
 
+// Partial view: the slots after 2E are left out.
 class bhkNiCollisionObject : public NiCollisionObject
 {
 public:

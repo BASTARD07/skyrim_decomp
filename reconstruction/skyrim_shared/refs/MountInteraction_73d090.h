@@ -340,6 +340,7 @@ static_assert(sizeof(SyncQueueObj) == 0x10, "SyncQueueObj size");
 
 // The two handles keep the community names, but the image uses them the other way round: the one at 14 is looked up as an actor and is
 // the rider here; the one at 10 is the reference the merged refs/HandleOwner78c890_78c890.cpp tests for being an actor, the mount here.
+// Partial view: the slots after 09 are left out.
 class RefrInteraction : public SyncQueueObj
 {
 public:

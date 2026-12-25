@@ -12,13 +12,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:123 resembles BSIntrusiveRefCounted::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_9_o2.cpp:201 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSPathBuilder, BSPathingSearchRayCast: EXE_RTTI
+// BSPathBuilder, BSPathingSearchRayCast, BSTaskletManager: EXE_RTTI
 // BuildStraightPathUsingRayCasts, IPathBuilder, RAYCASTPATH_RESULT, BSRayCastPathRequest, BSRayCastPath, eType, eResult, spInitialPathRequest, StartLocation, GoalLocation, Edges, Nodes, spRequest, BuildPath, BSPathManager, QInstance, GetRayCastPath, BSPathManagerUtils, QIsTaskletThread, CopyTo, BSScrapArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSWin32TaskletManager, GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingRequest: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3, x, y, z, BSIntrusiveRefCounted, IncRef, DecRef, BSTSmartPointer, BSTSmartPointer::a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCurrentThreadId: OBSERVED; the import at 0x17c8440
-// kInProgress, kSucceeded, kFailed, kStraightPath, g_useRayCastPaths20d4278, IsMainThread, Slot00, Slot01, Slot02, a_threadID, a_from, a_to, a_outPath, a_request, a_start, a_goal, a_path, a_array, incoming, old, request, path, search, unk04, unk08, unk0C, unk2C, unk38, unk68, unk70, unk74, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkBC, unkC0: GUESS(low); IsMainThread as in the merged PathSearch_4e5530.h; that the nodes are plain locations rests on the step of the array destructor
+// kInProgress, kSucceeded, kFailed, kStraightPath, g_useRayCastPaths20d4278, Slot01, Slot02, Slot03, a_threadID, a_from, a_to, a_outPath, a_request, a_start, a_goal, a_path, a_array, incoming, old, request, path, search, unk04, unk08, unk0C, unk2C, unk38, unk68, unk70, unk74, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkBC, unkC0: GUESS(low); Slot03 as in the merged AStarSearch_123d670.h; that the nodes are plain locations rests on the step of the array destructor
 // BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Allocator, BSTArrayHeapAllocator::unk0C, BSTArrayBase::unk04: GUESS(low)
 // BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData, BSNavmeshInfo, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -236,27 +236,34 @@ public:
 };
 static_assert(sizeof(BSPathingSearchRayCast) == 0xC8, "BSPathingSearchRayCast size");
 
-// Knows the threads of the game. Partial view: the base BSTaskletManager, the slots after 03 and the members are left out.
-class BSWin32TaskletManager
+// Runs small jobs on threads of its own. Partial view: the slots after 03 and the members are left out.
+class BSTaskletManager
+{
+public:
+    virtual ~BSTaskletManager();                        // 00
+    virtual void Slot01();                              // 01
+    virtual void Slot02() = 0;                          // 02
+    virtual bool Slot03(std::uint32_t a_threadID) = 0;  // 03; guess: whether the thread is one of its own
+};
+
+class BSWin32TaskletManager : public BSTaskletManager
 {
 public:
     static BSWin32TaskletManager* GetSingleton();  // callee at 0xec3870
 
-    virtual void Slot00();                                // 00
-    virtual void Slot01();                                // 01
-    virtual void Slot02();                                // 02
-    virtual bool IsMainThread(std::uint32_t a_threadID);  // 03
+    ~BSWin32TaskletManager() override;               // 00
+    void Slot02() override;                          // 02
+    bool Slot03(std::uint32_t a_threadID) override;  // 03
 };
 
 namespace BSPathManagerUtils
 {
-    // Whether the calling thread is the one the manager asks about in slot 03. The sibling calls that a tasklet thread; the slot has its
-    // name, a guess, from a merged unit. Which of the two fits is not known.
+    // Whether the calling thread is one of the tasklet manager's own.
     inline bool QIsTaskletThread()
     {
         BSWin32TaskletManager* const manager = BSWin32TaskletManager::GetSingleton();
         const std::uint32_t          threadID = GetCurrentThreadId();
-        return manager->IsMainThread(threadID);
+        return manager->Slot03(threadID);
     }
 }
 

@@ -81,6 +81,6 @@ void TESFurniture::Function26e790(NiAVObject* a_root)
     }
     SetFlag(kCanSit, canSit);
     SetFlag(kCanSleep, canSleep);
-    SetFlag(kSit28, canLean);
-    SetFlag(kCanLean, HasKeyword(static_cast<BGSKeyword*>(BGSDefaultObjectManager::GetDefaultObject(kKeywordSpecialFurniture))));
+    SetFlag(kHasLeanMarker, canLean);
+    SetFlag(kIsSpecialFurniture, HasKeyword(static_cast<BGSKeyword*>(BGSDefaultObjectManager::GetDefaultObject(kKeywordSpecialFurniture))));
 }

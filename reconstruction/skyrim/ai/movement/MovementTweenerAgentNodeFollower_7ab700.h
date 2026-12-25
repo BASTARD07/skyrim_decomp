@@ -366,7 +366,7 @@ public:
     IMovementControllerRegisterInterface* pRegisterInterface;  // 28
     std::uint32_t                         MyID;                // 30
     ActorHandle                           hActor;              // 34
-    NiAVObject*                           spNodeToFollow;      // 38
+    NiPointer<NiAVObject>                 spNodeToFollow;      // 38
     BSReadWriteLock                       Lock;                // 40
 };
 static_assert(offsetof(MovementTweenerAgentNodeFollower, hActor) == 0x34, "hActor offset");

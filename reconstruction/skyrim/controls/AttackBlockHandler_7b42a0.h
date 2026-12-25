@@ -21,6 +21,8 @@
 // PlayerCharacter, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the event bases of the player are left out
 // TESObjectREFR::Slot*, TESObjectREFR::unk*, Actor::unk*, Actor::Slot*: GUESS(low)
 // BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerInputHandler, PlayerInputHandler::CanProcess, inputEventHandlingEnabled, HeldStateHandler, heldStateActive, triggerReleaseEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// AttackBlockHandler::string*: GUESS(low); as in the merged AttackBlockHandler_7b19c0.h, which also has the size of the class
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink, BSTEventSource, BSEventNotifyControl, BSHandleRefObject, TESForm: declared and labelled in the included headers
 #pragma once
@@ -411,9 +413,50 @@ extern Setting          g_powerAttackSubsequentDelay20b8368;   // data at 0x20b8
 extern Setting          g_powerBashInitialDelay20b8380;        // data at 0x20b8380
 extern Setting          g_powerBashSubsequentDelay20b8398;     // data at 0x20b8398
 
-// Turns the attack buttons into attacks, blocks and spells. Partial view: the base HeldStateHandler is left out; unk00 covers it.
-struct AttackBlockHandler
+// One kind of input that the player's controls pass on.
+class PlayerInputHandler
 {
+public:
+    virtual ~PlayerInputHandler();                     // 00
+    virtual bool CanProcess(InputEvent* a_event) = 0;  // 01
+    virtual void Slot02();                             // 02
+    virtual void Slot03();                             // 03
+    virtual void Slot04();                             // 04
+    virtual void Slot05();                             // 05
+    virtual void Slot06();                             // 06
+
+    bool          inputEventHandlingEnabled;  // 08
+    std::uint8_t  unk09;                      // 09
+    std::uint16_t unk0A;                      // 0A
+    std::uint32_t unk0C;                      // 0C
+};
+static_assert(sizeof(PlayerInputHandler) == 0x10, "PlayerInputHandler size");
+
+// Input from a button that may be held.
+class HeldStateHandler : public PlayerInputHandler
+{
+public:
+    ~HeldStateHandler() override;  // 00
+    virtual void Slot07();         // 07
+    virtual void Slot08();         // 08
+
+    bool          heldStateActive;      // 10
+    bool          triggerReleaseEvent;  // 11
+    std::uint16_t unk12;                // 12
+    std::uint32_t unk14;                // 14
+};
+static_assert(sizeof(HeldStateHandler) == 0x18, "HeldStateHandler size");
+
+// Turns the attack buttons into attacks, blocks and spells.
+struct AttackBlockHandler : public HeldStateHandler
+{
+    ~AttackBlockHandler() override;                // 00
+    bool CanProcess(InputEvent* a_event) override;  // 01
+    void Slot02() override;                        // 02
+    void Slot06() override;                        // 06
+    void Slot07() override;                        // 07
+    void Slot08() override;                        // 08
+
     // Which hand's button may turn into a power attack when it is held.
     enum POWER_ATTACK_STATE : std::uint32_t
     {
@@ -426,12 +469,27 @@ struct AttackBlockHandler
     void HandleMagicEvent(const ButtonEvent* a_event, MagicSystem::CastingSource a_source);  // callee at 0x7b3fe0
     void HandlePowerAttacks(float a_heldSecs);                                               // callee at 0x7b41f0
 
-    std::uint8_t       unk00[0x9C];           // 00
+    BSFixedString      string18;              // 18
+    BSFixedString      string20;              // 20
+    BSFixedString      string28;              // 28
+    BSFixedString      string30;              // 30
+    BSFixedString      string38;              // 38
+    BSFixedString      string40;              // 40
+    BSFixedString      string48;              // 48
+    BSFixedString      string50;              // 50
+    std::uint64_t      unk58;                 // 58
+    BSFixedString      string60;              // 60
+    std::uint64_t      unk68[4];              // 68
+    BSFixedString      string88;              // 88
+    std::uint64_t      unk90;                 // 90
+    std::uint32_t      unk98;                 // 98
     POWER_ATTACK_STATE eCheckForPowerAttack;  // 9C
     std::uint32_t      uiNumPowerAttacks;     // A0
     std::uint32_t      unkA4;                 // A4
     const Setting*     pInitialDelay;         // A8
     const Setting*     pSubsequentDelay;      // B0
+    std::uint64_t      unkB8;                 // B8
 };
+static_assert(sizeof(AttackBlockHandler) == 0xC0, "AttackBlockHandler size");
 static_assert(offsetof(AttackBlockHandler, eCheckForPowerAttack) == 0x9C, "AttackBlockHandler::eCheckForPowerAttack offset");
 static_assert(offsetof(AttackBlockHandler, pInitialDelay) == 0xA8, "AttackBlockHandler::pInitialDelay offset");

@@ -12,7 +12,7 @@ void PlayerCharacter::UpdateControllerSprint()
 {
     NiPointer<Actor> mount;
     if (GetMount(mount)) {
-        bool wasSprinting = mount->GetWantSprinting();
+        bool wasSprinting = mount->HasSyncSprint();
         PlayerControls* controls = g_playerControls31a5698;
 
         bool sprints = mount->DoGetMoveModeBits(ActorState::kSprinting);
@@ -21,7 +21,7 @@ void PlayerCharacter::UpdateControllerSprint()
         bool isMoving = sprints || runs || blocks;
         bool isBusy = mount->Function674890();
         bool isOverEncumbered = mount->IsOverEncumbered();
-        bool mayAttack = GetWantSprinting() || !mount->IsAttacking();
+        bool mayAttack = HasSyncSprint() || !mount->IsAttacking();
         bool movesForward = controls->data.prevMoveVec.y > 0.0f;
         bool movesStraight = std::fabsf(controls->data.prevMoveVec.x) < g_setting20b82d8.data.f;
         bool hasStamina = mount->GetActorValue(ActorValue::kStamina) > 0.0f;

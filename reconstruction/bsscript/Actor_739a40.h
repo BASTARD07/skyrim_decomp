@@ -16,10 +16,10 @@
 // BSTSmartPointerIntrusiveRefCount::Release resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:14 (MIT; found by the origin check; nothing was adapted from it)
 // TESForm comes from the merged skyrim_shared/forms/TESForm.h, BSHandleRefObject and NiPointer from skyrim_shared/refs/BSPointerHandleLookup.h.
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// Actor::DoReset3D, a_updateWeight, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, a_firstPerson, AIProcess::Set3DUpdateFlag, RESET_3D_FLAGS, a_flags, a_height, a_actor, a_rhs, kModel, kSkin, kHead, kFace, kScale, kSkeleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::DoReset3D, a_updateWeight, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::Get3D2, a_firstPerson, AIProcess::Set3DUpdateFlag, RESET_3D_FLAGS, a_flags, a_height, a_actor, a_rhs, kModel, kSkin, kHead, kFace, kScale, kSkeleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BipedAnim::RemoveAllParts, root, objects, bufferedObjects, actorRef, BIPOBJECT, item, addon, part, skinTexture, partClone, weaponManager, BIPOBJECT::unk28, BIPOBJECT::unk30, BIPOBJECT::unk38, BIPOBJECT::unk40, BIPOBJECT::unk48, BIPOBJECT::unk50, BIPOBJECT::unk58, BIPOBJECT::unk68, BIPOBJECT::unk70, BGSTextureSet, NiAVObject, NiNode, TESModel, TESObjectARMA, WeaponAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, BSTSmartPointerIntrusiveRefCount::Acquire, BSTSmartPointerIntrusiveRefCount::Release: SYMBOLS(tesv-2013-map)
-// TESObjectREFR::GetNiNode_1402917B0, AIProcess::Update3DModel_Impl, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
+// AIProcess::Update3DModel_Impl, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::SetHeight, a_target, a_object, old, biped, Actor::Function6af250, TaskQueueInterface, TaskQueueInterface::Function668b50, g_player3230778, g_actor31df300, g_taskQueue3242650: GUESS(low)
 // TESObjectREFR::Slot*, BipedAnim::unk2774, TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk68: GUESS(low); placeholders, the slot numbers up to A1 are those of the class's table in the image
 // TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
@@ -239,7 +239,7 @@ public:
     virtual void Slot6D();  // 6D
     virtual void Slot6E();  // 6E
     virtual void Slot6F();  // 6F
-    virtual void Slot70();  // 70
+    virtual NiAVObject* Get3D2() const;  // 70
     virtual void Slot71();  // 71
     virtual void Slot72();  // 72
     virtual void Slot73();  // 73
@@ -289,8 +289,6 @@ public:
     virtual void Slot9F();  // 9F
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
-
-    NiAVObject* GetNiNode_1402917B0() const;  // callee at 0x2ebce0; guess: the loaded 3D; Get3D2 in the merged unit of that address
 
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60

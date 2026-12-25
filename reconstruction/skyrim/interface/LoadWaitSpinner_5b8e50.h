@@ -211,7 +211,7 @@ public:
     };
 
     ~LoadWaitSpinner() override;                                       // 00
-    UI_MESSAGE_RESULTS ProcessMessage(UIMessage* a_message) override;  // 04; compared: 0x5b8e50
+    UI_MESSAGE_RESULTS ProcessMessage(UIMessage* a_message) override;  // 04, as in the class table of the image; compared: 0x5b8e50; CrashLogger gives the address the name of another class
 
     void Function5b9170();  // callee at 0x5b9170; guess: counts one more user of the spinner
     void Function5b91b0();  // callee at 0x5b91b0; counts one user less and hides the menu after the last

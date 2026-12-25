@@ -6,9 +6,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_d_o2_mbstarray.cpp:208 resembles Reserve (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NavMeshInfoMap, BSNavmeshInfoMap, BSNavmeshInfo, BSNavmeshInfoMap::IVisitor, GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, Load, a_mod, InitItemImpl, SetAltered, a_set, a_id, a_results, a_info, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PrecomputedNavmeshInfoPathMap, BSPrecomputedNavmeshInfoPathMap, allPaths, infoToIndexMap, updateAll, infoMap, ckNavMeshInfoMap, mapLock, init, BSTSingletonExplicit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTScatterTable, BSTScatterTable::size, _capacity, _free, _good, _sentinel, _entries, BSTScatterTable::end, BSTScatterTable::iterator, entry_type, entry_type::next, entry_type::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTScatterTable, BSTScatterTable::size, _capacity, _free, _good, _sentinel, BSTScatterTable::end, BSTScatterTable::iterator, entry_type, entry_type::next, entry_type::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Iterator::GetNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of iterator here
-// current, last, found, FirstUsedEntry, a_from, a_to, key, Key, T, a_table, a_outValue, a_array, a_count, Reserve, NavmeshInfoArray, unk00, unk08, unk20: GUESS(low); FirstUsedEntry as in bscore/BSTScatterTable436e90.h
+// BSTScatterTable::_entries, current, last, found, FirstUsedEntry, a_from, a_to, key, Key, T, a_table, a_outValue, a_array, a_count, Reserve, NavmeshInfoArray, unk00, unk08, unk20: GUESS(low); FirstUsedEntry as in bscore/BSTScatterTable436e90.h
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, SetAllocSize_ce0c10, BSReadWriteLock, BSReadLockGuard, TESForm: declared in the included headers
 #pragma once
 
@@ -142,7 +142,7 @@ public:
 
     BSNavmeshInfo* GetNavMeshInfoFixID(std::uint32_t a_id) override;                                               // 01
     BSNavmeshInfo* GetNavmeshInfo(std::uint32_t a_id) override;                                                    // 02
-    void           GetAllNavMeshInfo(NavmeshInfoArray& a_results) override;                                        // 03; compared: 0x4c4ff0
+    void           GetAllNavMeshInfo(NavmeshInfoArray& a_results) override;                                        // 03, as in the class table of the image; compared: 0x4c4ff0; CrashLogger gives the address the name of another class
     void           BuildListOfConnectedInfos(const BSNavmeshInfo* a_info, NavmeshInfoArray& a_results) override;  // 04
     void           ForEach(IVisitor* a_visitor) override;                                                          // 05
 

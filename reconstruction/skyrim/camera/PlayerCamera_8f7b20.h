@@ -1,11 +1,12 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; the executable's run-time type information).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies in PlayerCamera_8f7b20.cpp; f4blk_141240000_8_f4.cpp:252 has more steps and was read before the draft.
+// Code origin: PlayerCamera::~PlayerCamera and BSTSmallArray::clear are adapted from f4blk_141240000_8_f4.cpp:252, which has more steps; the order of the steps and the declarations here were checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_8_f4.cpp:252
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_c_f4.cpp:242 resembles BSTSmallArray::clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_5_f4.cpp:181 resembles NiPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1424fbb00.cpp:43 resembles BSTSmartPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -14,11 +15,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:123 resembles BSIntrusiveRefCounted::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // PlayerCamera, PlayerCamera::~PlayerCamera, PlayerCamera::Unk120, unk120: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCamera::cameraTarget, PlayerCamera::tempReturnStates, PlayerCamera::cameraStates, PlayerCamera::rigidBody, objectFadeHandle, lock, worldFOV, firstPersonFOV, pos, idleTimer, yaw, allowAutoVanityMode, CameraStates, CameraState, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESCamera, TESCamera::SetCameraRoot, TESCamera::Update, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled, TESCameraState, TESCameraState::Begin, TESCameraState::End, BSTSingletonSDM, BSTSmartPointer, BSTSmartPointer::reset, BSTSmartPointer::_ptr, NiNode, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiRefObject::DecRefCount, NiPointer, NiPointer::reset, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESCamera, TESCamera::SetCameraRoot, a_root, TESCamera::Update, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled, TESCameraState, TESCameraState::Begin, TESCameraState::End, BSTSingletonSDM, BSTSmartPointer, BSTSmartPointer::reset, BSTSmartPointer::operator->, BSTSmartPointer::_ptr, NiNode, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiRefObject::DecRefCount, NiPointer, NiPointer::reset, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Function558420: GUESS(low); the name the merged unit unmapped/support/FreeFunction_558420.h gives the callee
-// CameraStateArray, CameraStateArray::clear, CameraStateArray::data, CameraStateArray::Free, CameraStateArray::capacity, CameraStateArray::heap, CameraStateArray::local, CameraStateArray::size, g_playerCamera31a5478, kHavokContext, held, states, count, a_root, T, unk*: GUESS(low)
+// BSTSmallArray, BSTArray::clear, BSTArray::data, BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::capacity, BSTSmallArrayHeapAllocator::local, BSTSmallArrayHeapAllocator::heap, BSTArrayBase, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, clear and data stand in the small array itself here
+// BSTSmallArrayHeapAllocator::Free, elements, N, g_playerCamera31a5478, kHavokContext, held, count, T, unk*: GUESS(low)
 // AutoMemContext: from the included header bscore/AutoMemContext.h, labelled there
-// BSIntrusiveRefCounted, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount, bhkRigidBody: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
+// BSIntrusiveRefCounted, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount, NiObject, bhkRefObject, bhkRefObject::referencedObject, bhkSerializable, bhkSerializable::serializable, bhkWorldObject, bhkWorldObject::world, bhkEntity, bhkRigidBody, hkReferencedObject, hkpWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that it is a base rests on the offsets of the bases of CombatPathT in the image
 #pragma once
 
@@ -103,6 +105,12 @@ public:
         }
     }
 
+    // The object.
+    T* operator->() const { return _ptr; }
+
+    // Whether it points to an object.
+    explicit operator bool() const { return _ptr != nullptr; }
+
     T* _ptr;  // 00
 };
 
@@ -141,42 +149,54 @@ namespace CameraStates
     };
 }
 
-// The states to go back to, kept in place while there are few.
-class CameraStateArray
+// The number of elements of an array.
+class BSTArrayBase
 {
 public:
-    ~CameraStateArray();  // callee at 0x8fc2d0
+    std::uint32_t size;  // 00
+};
 
+// The room for the elements of a small array: in place, or a block of its own once they no longer fit.
+template <std::uint32_t N>
+class BSTSmallArrayHeapAllocator
+{
+public:
     void Free();  // callee at 0xce2900
-
-    // The first element.
-    BSTSmartPointer<TESCameraState>* data() { return capacity < 0 ? local : heap; }
-
-    // Lets go of every state and of the block that held them.
-    void clear()
-    {
-        if (data()) {
-            const std::uint32_t              count = size;
-            BSTSmartPointer<TESCameraState>* states = data();
-            for (std::uint32_t i = 0; i < count; ++i) {
-                states[i].~BSTSmartPointer();
-            }
-            Free();
-            size = 0;
-        }
-    }
 
     std::int32_t  capacity;  // 00; negative while the elements are kept in place
     std::uint32_t unk04;     // 04
     union
     {
-        BSTSmartPointer<TESCameraState>* heap;                         // 08
-        BSTSmartPointer<TESCameraState>  local[CameraStates::kTotal];  // 08
+        void*        heap;      // 08
+        std::uint8_t local[N];  // 08
     };
-    std::uint32_t size;   // 70
-    std::uint32_t unk74;  // 74
 };
-static_assert(sizeof(CameraStateArray) == 0x78, "CameraStateArray size");
+
+// An array that keeps up to N elements in place.
+template <class T, std::uint32_t N>
+class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public BSTArrayBase
+{
+public:
+    ~BSTSmallArray();  // for the camera's array a callee at 0x8fc2d0
+
+    // The first element.
+    T* data() { return static_cast<T*>(this->capacity < 0 ? this->local : this->heap); }
+
+    // Destroys every element and gives the block that held them back.
+    void clear()
+    {
+        if (data()) {
+            const std::uint32_t count = size;
+            T*                  elements = data();
+            for (std::uint32_t i = 0; i < count; ++i) {
+                elements[i].~T();
+            }
+            this->Free();
+            size = 0;
+        }
+    }
+};
+static_assert(sizeof(BSTSmallArray<BSTSmartPointer<TESCameraState>, CameraStates::kTotal>) == 0x78, "BSTSmallArray size");
 
 class TESCamera
 {
@@ -185,12 +205,12 @@ public:
     virtual void SetCameraRoot(const NiPointer<NiNode>& a_root);  // 01
     virtual void Update();                                        // 02
 
-    float           rotationInput[2];     // 08
-    float           translationInput[3];  // 10
-    float           zoomInput;            // 1C
-    NiNode*         cameraRoot;           // 20
-    TESCameraState* currentState;         // 28
-    bool            enabled;              // 30
+    float                           rotationInput[2];     // 08
+    float                           translationInput[3];  // 10
+    float                           zoomInput;            // 1C
+    NiPointer<NiNode>               cameraRoot;           // 20
+    BSTSmartPointer<TESCameraState> currentState;         // 28
+    bool                            enabled;              // 30
 };
 static_assert(sizeof(TESCamera) == 0x38, "TESCamera size");
 
@@ -212,8 +232,37 @@ inline BSTSingletonSDM<PlayerCamera>::~BSTSingletonSDM()
     g_playerCamera31a5478 = nullptr;
 }
 
-// A body of the physics. Partial view: the bases between it and the counted base are left out.
-class bhkRigidBody : public NiRefObject
+// Partial view, as are the physics classes below: the virtual functions after the last one shown are left out.
+class NiObject : public NiRefObject
+{
+};
+
+class hkReferencedObject;
+class bhkRefObject : public NiObject
+{
+public:
+    hkReferencedObject* referencedObject;  // 10
+};
+
+class bhkSerializable : public bhkRefObject
+{
+public:
+    bhkSerializable* serializable;  // 18
+};
+
+class hkpWorld;
+class bhkWorldObject : public bhkSerializable
+{
+public:
+    hkpWorld* world;  // 20
+};
+
+class bhkEntity : public bhkWorldObject
+{
+};
+
+// A body of the physics. Partial view: the members after those of its bases are left out.
+class bhkRigidBody : public bhkEntity
 {
 };
 
@@ -232,7 +281,7 @@ public:
     ~PlayerCamera() override;  // 00, compared: 0x8f7b20
 
     std::uint32_t                   cameraTarget;                        // 03C
-    CameraStateArray                tempReturnStates;                    // 040
+    BSTSmallArray<BSTSmartPointer<TESCameraState>, CameraStates::kTotal> tempReturnStates;  // 040
     BSTSmartPointer<TESCameraState> cameraStates[CameraStates::kTotal];  // 0B8
     Unk120*                         unk120;                              // 120
     NiPointer<bhkRigidBody>         rigidBody;                           // 128

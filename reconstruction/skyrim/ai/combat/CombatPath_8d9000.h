@@ -125,7 +125,7 @@ struct IMovementInterface
     virtual ~IMovementInterface();  // 00
 };
 
-// Takes the path that a mover should follow.
+// Takes the path that a mover should follow. Partial view: the slots after 02 are left out.
 class IMovementSetGoal : public IMovementInterface
 {
 public:
@@ -299,7 +299,7 @@ class Actor :
     public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
-    MovementControllerNPC* const& QMovementControllerNPC() const;  // callee at 0x6a51b0
+    const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;  // callee at 0x6a51b0
 
     std::uint32_t boolBits;           // 0E8
     float         updateTargetTimer;  // 0EC

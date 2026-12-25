@@ -14,7 +14,7 @@
 // PathingRequestFlyAction, PathingRequestFly: EXE_RTTI
 // ActorMediator, ActorMediator::DoAction, eActionType, hTarget, TargetLocation, pFormEntry, pFormAction, pFormActionFailed, bDisableCollisionChecks, uiTargetCollisionGroup: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::Function6a4840, ActorMover, ActorMover::Function792040, outRequest, PathingRequest, PathingRequest::GetTypeId, PathingRequestFlyActionType_4f5b00, hActor, g_3230a38, kDefaultObjectCount, kActionPriority, a_actionData, a_unk20, a_source, a_action, a_target, a_subject, ObjectRefHandle, ObjectRefPointer, request, flyAction, subject, object: GUESS(low)
-// ActionInput::unk24, ActionOutput::unk14, ActionOutput::unk2C, BGSActionData::unk5C, BGSDefaultObjectManager::unkD34, PathingRequestFly::unk104, PathingRequestFlyAction::unk108, PathingRequestFlyAction::unk13C, TESIdleForm::unk2E: GUESS(low)
+// ActionInput::unk24, ActionOutput::unk14, ActionOutput::unk2C, BGSActionData::unk5C, BGSDefaultObjectManager::unkD34, PathingRequestFly::unk*, PathingRequestFlyAction::unk13C, TESIdleForm::unk2E: GUESS(low)
 // TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
 // BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of a reference as the run-time type information of the image has them
 // Actor, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, AIProcess, MagicTarget, MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, ActorState::ActorState1, ActorState::ActorState2, actorState1, actorState2, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of an actor as the run-time type information of the image has them
@@ -318,14 +318,18 @@ class PathingRequestFly : public PathingRequest
 public:
     ObjectRefHandle hActor;  // 100; the actor that flies
     std::uint32_t   unk104;  // 104
+    void*           unk108;  // 108
+    std::uint32_t   unk110;  // 110
+    std::uint8_t    unk114;  // 114
+    void*           unk118;  // 118
+    std::uint8_t    unk120;  // 120
 };
-static_assert(sizeof(PathingRequestFly) == 0x108, "PathingRequestFly size");
+static_assert(sizeof(PathingRequestFly) == 0x128, "PathingRequestFly size");
 
 // A request to fly to a place and play an action there.
 class PathingRequestFlyAction : public PathingRequestFly
 {
 public:
-    std::uint64_t   unk108[4];                // 108
     std::int32_t    eActionType;              // 128
     ObjectRefHandle hTarget;                  // 12C
     NiPoint3        TargetLocation;           // 130

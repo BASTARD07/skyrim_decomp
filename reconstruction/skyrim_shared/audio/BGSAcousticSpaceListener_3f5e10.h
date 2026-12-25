@@ -17,13 +17,13 @@
 // BGSAcousticSpaceListener, BGSAcousticSpaceListener::~BGSAcousticSpaceListener, bhkEntityListener, Update, ContactPointRemovedCallback, Unk, a_delta, a_point, bhkWorldObject: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ContactPointAddedCallback, FindCollidableRef, BGSAcousticSpace, Activate: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpEntityListener, hkpEntityListener::~hkpEntityListener, EntityAddedCallback, EntityRemovedCallback, EntityShapeSetCallback, EntitySetMotionTypeCallback, EntityDeletedCallback, a_entity, hkpEntity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpRootCdPoint, hkContactPoint, hkVector4, position, separatingNormal, contact, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB, hkpCollidable, shape, hkpRigidBody, world, userData, collidable, referencedObject, rigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpRootCdPoint, hkContactPoint, hkVector4, position, separatingNormal, contact, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB, hkpCollidable, shape, world, userData, collidable, referencedObject, serializable, memSizeAndFlags, referenceCount, rigidBody, hkpWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Is3rdPersonVisible, CreateRefHandle, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject, IncRefCount, DecRefCount, kRefCountMask, NiPointer, NiPointer::NiPointer, NiPointer::~NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged refs/BSPointerHandleLookup.h
 // CRC32Calculator, SizeOf32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSTHashMap4b6800.h
 // DequeueRemoval, bufferRemovalOperations: GUESS(low); after BGSAcousticSpaceListener_DequeueRemoval and bBufferRemovalOperations of the cited sibling class
 // g_player3230778, g_playerCamera31a5478: GUESS(low); the names merged units give them
-// ObjectRefHandleSet, CalcHash, Remove, RemoveEntry, DestructEntry, hkVector4::w, removalQueue, GetCollidable, a_collidable, a_crc, a_data, a_key, a_entry, a_previous, a_ref, a_object, handle, capacity, freeCount, lastFree, sentinel, entries, spaceRef: GUESS(low)
+// ObjectRefHandleSet, CalcHash, Remove, RemoveEntry, DestructEntry, hkVector4::w, removalQueue, bhkWorldObject::GetCollidable, a_collidable, a_crc, a_data, a_key, a_entry, a_previous, a_ref, a_object, handle, capacity, freeCount, lastFree, sentinel, entries, spaceRef: GUESS(low)
 // TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
 // BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of a reference as the run-time type information of the image has them
 // Actor, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, AIProcess, MagicTarget, MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, ActorState::ActorState1, ActorState::ActorState2, actorState1, actorState2, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of an actor as the run-time type information of the image has them
@@ -36,8 +36,8 @@
 // BSHandleRefObject::refCount, BSHandleRefObject::unk0C: GUESS(low); as in the merged skyrim_shared/refs/BSPointerHandleLookup.h
 // TESObject, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // TESBoundObject::unk2C: GUESS(low)
-// entry_type::key, PlayerCamera::unk040, NiRefObject::unk0C: GUESS(low)
-// PlayerCamera, PlayerCamera::cameraTarget, TESCamera, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled, NiNode, TESCameraState, BSTSingletonSDM, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, bhkRigidBody: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
+// entry_type::key, PlayerCamera::unk040, NiRefObject::unk0C, hkReferencedObject::unk0C: GUESS(low)
+// PlayerCamera, PlayerCamera::cameraTarget, TESCamera, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled, NiNode, TESCameraState, BSTSingletonSDM, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiObject, bhkRefObject, bhkSerializable, bhkEntity, bhkRigidBody, hkBaseObject, hkReferencedObject, hkpWorldObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // TESCamera::SetCameraRoot, TESCamera::Update, a_root: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink, BSTEventSource, BSEventNotifyControl, TESForm: declared and labelled in the included headers
@@ -470,17 +470,31 @@ public:
     const void* shape;  // 00
 };
 
-// Partial view: the bases, hkpEntity and what it derives from, are left out; their first members are written out.
-class hkpRigidBody
+// Partial view, as are the physics classes below: the virtual functions after the last one shown are left out.
+class hkBaseObject
 {
 public:
-    virtual ~hkpRigidBody();  // 00
+    virtual ~hkBaseObject();  // 00
+};
 
-    std::uint64_t unk08;       // 08
-    void*         world;       // 10
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    std::uint16_t memSizeAndFlags;  // 08
+    std::int16_t  referenceCount;   // 0A
+    std::uint32_t unk0C;            // 0C
+};
+static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
+
+class hkpWorld;
+class hkpWorldObject : public hkReferencedObject
+{
+public:
+    hkpWorld*     world;       // 10
     std::uint64_t userData;    // 18
     hkpCollidable collidable;  // 20
 };
+static_assert(offsetof(hkpWorldObject, collidable) == 0x20, "hkpWorldObject::collidable offset");
 
 class NiRefObject
 {
@@ -492,17 +506,45 @@ public:
     std::uint32_t unk0C;      // 0C
 };
 
-// A body of the physics. Partial view: the bases between it and the counted base are left out.
-class bhkRigidBody : public NiRefObject
+class NiObject : public NiRefObject
+{
+};
+
+class bhkRefObject : public NiObject
 {
 public:
-    // The collidable of the body, or nothing while there is no body.
+    hkReferencedObject* referencedObject;  // 10
+};
+static_assert(sizeof(bhkRefObject) == 0x18, "bhkRefObject size");
+
+class bhkSerializable : public bhkRefObject
+{
+public:
+    bhkSerializable* serializable;  // 18
+};
+static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
+
+class bhkWorldObject : public bhkSerializable
+{
+public:
+    // The collidable of the object in the physics, or nothing while there is no such object.
     const hkpCollidable* GetCollidable() const
     {
-        return referencedObject ? &referencedObject->collidable : nullptr;
+        const hkpWorldObject* const object = static_cast<const hkpWorldObject*>(referencedObject);
+        return object ? &object->collidable : nullptr;
     }
 
-    hkpRigidBody* referencedObject;  // 10
+    hkpWorld* world;  // 20
+};
+static_assert(sizeof(bhkWorldObject) == 0x28, "bhkWorldObject size");
+
+class bhkEntity : public bhkWorldObject
+{
+};
+
+// A body of the physics. Partial view: its own members are left out.
+class bhkRigidBody : public bhkEntity
+{
 };
 
 class NiNode;
@@ -554,7 +596,7 @@ public:
     struct entry_type
     {
         ObjectRefHandle key;   // 00
-        entry_type*          next;  // 08
+        entry_type*     next;  // 08
     };
 
     // The hash the set files a handle under.
@@ -616,9 +658,9 @@ private:
     std::uint32_t capacity;   // 0C
     std::uint32_t freeCount;  // 10
     std::uint32_t lastFree;   // 14
-    entry_type*        sentinel;   // 18
+    entry_type*   sentinel;   // 18
     std::uint64_t unk20;      // 20
-    entry_type*        entries;    // 28
+    entry_type*   entries;    // 28
 };
 static_assert(sizeof(ObjectRefHandleSet) == 0x30, "ObjectRefHandleSet size");
 
@@ -633,7 +675,6 @@ public:
     virtual void EntityDeletedCallback(hkpEntity* a_entity);        // 05
 };
 
-class bhkWorldObject;
 class bhkEntityListener : public hkpEntityListener
 {
 public:

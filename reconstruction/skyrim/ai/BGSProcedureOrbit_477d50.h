@@ -384,7 +384,7 @@ public:
     T* _ptr;  // 00
 };
 
-// A place in the world that a package names.
+// A place in the world that a package names. Partial view: the slots after 12 are left out.
 class IAIWorldLocation
 {
 public:

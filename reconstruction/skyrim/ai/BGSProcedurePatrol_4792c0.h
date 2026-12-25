@@ -384,5 +384,5 @@ class BGSProcedureTyped : public Base
 class BGSProcedurePatrol : public BGSProcedureTyped<BGSProcedureBase>
 {
 public:
-    void InitExecState(BGSProcessContext& arContext) const override;  // 09, compared: 0x4792c0
+    void InitExecState(BGSProcessContext& arContext) const override;  // 09, as in the class table of the image; compared: 0x4792c0; CrashLogger gives the address the name of another class
 };

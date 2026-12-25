@@ -360,5 +360,5 @@ class MissileProjectile : public Projectile
 {
 public:
     ~MissileProjectile() override;  // 00
-    void Process3D() override;      // A9; compared: 0x7f2150
+    void Process3D() override;      // A9, as in the class table of the image; compared: 0x7f2150; CrashLogger gives the address the name of another class
 };

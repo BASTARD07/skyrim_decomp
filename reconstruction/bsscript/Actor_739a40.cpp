@@ -16,7 +16,7 @@
 // Drops the worn body parts when asked to, then rebuilds the actor's 3D, now or through the task queue.
 void Actor::DoReset3D(bool a_updateWeight)
 {
-    if (!GetNiNode_1402917B0()) {
+    if (!TESObjectREFR::Get3D2()) {
         return;
     }
     if (a_updateWeight) {

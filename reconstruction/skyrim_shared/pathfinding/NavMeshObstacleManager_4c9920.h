@@ -194,7 +194,7 @@ inline void RemoveFast(BSTArray<T, A>& a_array, std::uint32_t a_index, std::uint
 // Takes the first equal value out of an array. Tells whether it was there.
 template <class T, class A>
 // noinline: own body at 0x4d1f40, which unmapped/wrappers/BSTArrayFindEraseUnordered.cpp compares; the image calls it out of line
-__declspec(noinline) bool RemoveFirstEqualFast(BSTArray<T, A>& a_array, const T& a_value)
+__declspec(noinline) inline bool RemoveFirstEqualFast(BSTArray<T, A>& a_array, const T& a_value)
 {
     const std::uint32_t index = Find(a_array, a_value);
     if (index != kNotFound) {
@@ -212,7 +212,7 @@ public:
     {
         std::uint32_t key;    // 00
         void*         held;   // 08
-        entry_type*        next;   // 10
+        entry_type*   next;   // 10
     };
     static_assert(sizeof(entry_type) == 0x18, "DoorMap entry size");
 
@@ -239,9 +239,9 @@ public:
     std::uint32_t capacity;   // 0C
     std::uint32_t freeCount;  // 10
     std::uint32_t unk14;      // 14
-    entry_type*        sentinel;   // 18
+    entry_type*   sentinel;   // 18
     std::uint64_t unk20;      // 20
-    entry_type*        entries;    // 28
+    entry_type*   entries;    // 28
 };
 static_assert(sizeof(DoorMap) == 0x30, "DoorMap size");
 

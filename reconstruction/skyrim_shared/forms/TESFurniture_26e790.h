@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140310000_4_o2.cpp:553 (InitItemImpl sets one of the flags from a keyword there)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Partial views: class table slots after the last one declared are left out.
-// TESFurniture, EntryPointData, entryPoint, disabledEntryPoints, keyword, entryPointDataArray, workBenchData, furnFlags, associatedForm, ActiveMarker, kSit28, kCanLean, kCanSit, kCanSleep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFurniture, EntryPointData, entryPoint, disabledEntryPoints, keyword, entryPointDataArray, workBenchData, furnFlags, associatedForm, ActiveMarker, kCanSit, kCanSleep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundAnimObject, TESMagicTargetForm, TESObjectACTI, soundLoop, soundActivate, waterForm, flags, TESFullName, fullName, TESModel, model, textures, addons, numTextures, numAddons, TESModelTextureSwap, alternateTextures, numAlternateTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDestructibleObjectForm, data, BGSOpenCloseForm, BGSOpenCloseForm::~BGSOpenCloseForm, BGSKeywordForm, HasKeyword, a_keyword, GetDefaultKeyword, keywords, numKeywords, BGSKeyword, formEditorID, SpellItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiExtraData, NiExtraData::~NiExtraData, name, NiAVObject, BSFixedString, _data, a_key, BSFurnitureMarker, offset, heading, entryProperties, BSFurnitureMarkerNode, markers, BGSDefaultObjectManager, kKeywordSpecialFurniture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,7 +12,7 @@
 // FindBSFurnitureMarkerNode, GetExtraDataByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsMarkerEnabled: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Functionff13a0, g_fixedString332e398: GUESS(low); the names merged units give them
-// Function26e790, GetFrom, SetFlag, kMaxMarkers, sit, sleep, lean, a_object, a_index, a_root, a_flag, a_on, canSit, canSleep, canLean, count, node, marker, GetMarker, GetMarkerCount, IsSitMarker, IsSleepMarker, IsLeanMarker, unk10: GUESS(low)
+// kHasLeanMarker, kIsSpecialFurniture, Function26e790, GetFrom, SetFlag, kMaxMarkers, sit, sleep, lean, a_object, a_index, a_root, a_flag, a_on, canSit, canSleep, canLean, count, node, marker, GetMarker, GetMarkerCount, IsSitMarker, IsSleepMarker, IsLeanMarker, unk10: GUESS(low)
 // TESObject, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // TESBoundObject::unk2C: GUESS(low)
 // BSTArray, size, NiRefObject, NiObject, NiObjectNET, TESForm, BaseFormComponent: declared and labelled in the included headers
@@ -213,11 +213,12 @@ public:
         BGSKeyword*   keyword;              // 08
     };
 
-    // The community names. Here the bit of kSit28 stands for a place to lean, and that of kCanLean for the special furniture keyword.
+    // guess, from what this function stores in them: the community calls these two bits kSit28 and kCanLean.
+    static constexpr std::uint32_t kHasLeanMarker = 1u << 28;
+    static constexpr std::uint32_t kIsSpecialFurniture = 1u << 29;
+
     enum ActiveMarker : std::uint32_t
     {
-        kSit28 = 1u << 28,
-        kCanLean = 1u << 29,
         kCanSit = 1u << 30,
         kCanSleep = 1u << 31,
     };
@@ -231,7 +232,7 @@ public:
     }
 
     // Switches one of the flags above on or off.
-    void SetFlag(ActiveMarker a_flag, bool a_on)
+    void SetFlag(std::uint32_t a_flag, bool a_on)
     {
         if (a_on) {
             furnFlags |= a_flag;
