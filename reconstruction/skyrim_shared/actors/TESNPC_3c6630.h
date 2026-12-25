@@ -4,14 +4,15 @@
 // Base form: shared header declarations/TESForm.h for TESForm.
 // TESNPC::GetObjectVoiceType, TESNPC::SetObjectVoiceType, TESRace::defaultVoiceTypes, TESActorBase::voiceType, TESNPC::race, a_voiceType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, a_autoCalc, TESObject::Clone3D, a_ref, a_arg3, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics, TESObject::Unk_3B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::PlayerFlags, PlayerCharacter::playerFlags, unk2_6, PlayerCharacter::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); objectReference sits in the reference's data block there
-// kPlayerVoiceMale, kPlayerVoiceMaleChild, kPlayerVoiceFemale, kPlayerVoiceFemaleChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::PlayerFlags, PlayerCharacter::playerFlags, unk2_6, OBJ_REFR::objectReference (PlayerCharacter::objectReference here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); objectReference sits in the reference's data block there
+// DEFAULT_OBJECT::kPlayerVoiceMale, DEFAULT_OBJECT::kPlayerVoiceMaleChild, DEFAULT_OBJECT::kPlayerVoiceFemale, DEFAULT_OBJECT::kPlayerVoiceFemaleChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObject, TESBoundObject, TESActorBase, TESNPC, TESRace, PlayerCharacter, BGSVoiceType, NiAVObject, TESWaterForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESNPC::IsFemale: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerCharacter::IsPCYoung: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// PlayerCharacter_IsPCYoung (PlayerCharacter::IsPCYoung here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesnpc.cpp:2465
-// g_player3230778, DefaultObject, a_index, unk000, unk048, unk0, unk1, unk20, unk2_0, unk2_7, unk60, unk150: GUESS(low)
+// g_player3230778, DefaultObject, a_index, unk000, unk048, unk0, unk1, unk20, unk2_0, unk60, unk150: GUESS(low)
+// PlayerFlags::unk2_7: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

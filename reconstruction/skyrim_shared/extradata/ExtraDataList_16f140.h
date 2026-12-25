@@ -7,7 +7,8 @@
 // ExtraHavok, ExtraHavok::GetType, ExtraHavok::world, ExtraHavok::cellMopp, CellMopp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::_refCount, NiRefObject::_pad0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer, NiPointer::get, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::Function17e840, a_type: GUESS(low); the merged unit bsscript/Actor_686570.h uses the same method name
+// ExtraDataList::Function17e840: GUESS(low); the merged unit bsscript/Actor_686570.h uses the same method name
+// a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter of ExtraDataList::GetByType, the name some merged units give 0x17e840
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_4_f4.cpp:727
 // Adapted bodies: NiPointer (constructors, destructor, get), NiRefObject::IncRefCount, NiRefObject::DecRefCount
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)

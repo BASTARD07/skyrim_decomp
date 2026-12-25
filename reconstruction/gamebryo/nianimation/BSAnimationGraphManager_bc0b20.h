@@ -10,7 +10,8 @@
 // ResetChannelArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSAnimationGraphManager, BSAnimationGraphChannel, PollChannelUpdateImpl, ResetImpl, a_arg1, BSTSmartPointer, BSTArray, begin, end: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // boundChannels, bumpedChannels, graphs, subManagers, variableCache, updateLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the first and the last have their type here
-// Functionbc0b20, Functionbc22d0, a_channels, a_input, a_flag, ptr, data, capacity, size, refCount, unk0C, unk14: GUESS(low)
+// Functionbc0b20, Functionbc22d0, a_channels, a_input, a_flag, ptr, refCount, unk0C, unk14: GUESS(low)
+// BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the accessors there
 #pragma once
 
 #include <cstddef>

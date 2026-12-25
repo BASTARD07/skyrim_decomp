@@ -8,7 +8,7 @@
 // TESQuest, TESTopic, TESTopic::data, DIALOGUE_DATA, DIALOGUE_DATA::topicFlags, DIALOGUE_DATA::type, DIALOGUE_DATA::subtype, TESForm, TESObjectREFR, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSContainer::ForEachResult, kStop, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, TESTopicInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESQuest::GetAllMatchingInfosFunctor, infos, speaker, listener, found, TESTopic::GetAllMatchingInfos, a_infos, a_dispositionFailure, a_speaker, a_target, a_isConversation, a_previousTopic, a_startInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling takes a_startInfo only in a helper of that function
+// TESQuest::GetAllMatchingInfosFunctor, infos, speaker, listener, found, TESTopic::GetAllMatchingInfos, apAddToArray (a_infos here), abDispositionFailure (a_dispositionFailure here), apSpeaker (a_speaker here), apTarget (a_target here), abIsConversation (a_isConversation here), apPreviousTopic (a_previousTopic here), apStartInfo (a_startInfo here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling takes a_startInfo only in a helper of that function
 // GetAllMatchingInfosFunctor::previousTopic, GetAllMatchingInfosFunctor::isConversation, GetAllMatchingInfosFunctor::dispositionFailure: GUESS(low); named after the parameters they are passed as
 // ReferencePointer: STANDIN GUESS(low); a local name for the shared smart pointer
 // a_topic, unk08, unk10, unk20, unk28: GUESS(low)

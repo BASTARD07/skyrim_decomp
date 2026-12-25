@@ -16,7 +16,7 @@
 // ImpactData::unk44, ImpactData::unk46, ImpactData::unk48, ImpactData::unk49, NiPoint3, NiNode, BGSMaterialType, bhkCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FlameProjectile, FlameProjectile::expirationTimer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FlameProjectile::ResetExpirationTimer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); both cited bodies have this name; the older New Vegas one empties the list and calls a function as here, the Fallout 4 one only resets the timer and the flag
-// Projectile::SpawnMuzzleFlash: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the function the New Vegas body calls in the same place, unverified for this address
+// Projectile_SpawnMuzzleFlash (Projectile::SpawnMuzzleFlash here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the function the New Vegas body calls in the same place, unverified for this address
 // BSSimpleList, BSSimpleList::m_item, BSSimpleList::m_pkNext, BSSimpleList::RemoveAll, BSSimpleList::~BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission)
 // BSSimpleList::IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSSimpleList::RemoveHead: SYMBOLS(tesv-2013-map) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

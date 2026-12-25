@@ -6,7 +6,7 @@
 // GFxMovieRoot, GFxFocusGroupDescr, lastFocused, focusRectShown, focusGroups, focusGroupCount, controllerGroups, GWeakPtrProxy: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views with the PDB offsets
 // GRefCountImplCore, _refCount, GRefCountNTSImpl, AddRef, Release, GFxCharacter, GPtr, GPtr::_ptr, GPtr::get, TryAttach, TryDetach, a_rhs, T: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap, Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
-// GFxMovieRoot::Functiond63150, GetFocusGroup, GetLastFocused, a_character, a_controllerIdx, kFocusGroupCount: GUESS(low)
+// GFxMovieRoot::Functiond63150, GetFocusGroup, GetLastFocused, a_character, Functiond63150::a_controllerIdx, GetFocusGroup::a_controllerIdx, GetLastFocused::a_controllerIdx, kFocusGroupCount: GUESS(low)
 // GWeakPtrProxy::refCount, unk04, object, GWeakPtr, proxy, Get, strong, unk0000, unk00, unk0C, unk30, unk4D: GUESS(low)
 #pragma once
 

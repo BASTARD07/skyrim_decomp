@@ -7,7 +7,8 @@
 // GFxMovieRoot::Flag, kDirty, GFxMovieRoot::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 // GetMovieRoot, HasFlagBit, a_bit, GFxASCharacter::flags: GUESS(low); as in the solved units of 0xd37130 and 0xd36b00
-// Functiond37060, Functiond32580, SetFlagBit, a_set, a_enable, kFlagBit12, kFlagBit20, kFlagBit21, unk0000, unk008, unk0E0: GUESS(low)
+// Functiond37060, Functiond32580, SetFlagBit, a_set, a_enable, kFlagBit12, kFlagBit20, kFlagBit21, unk0000, unk008: GUESS(low)
+// unk0E0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

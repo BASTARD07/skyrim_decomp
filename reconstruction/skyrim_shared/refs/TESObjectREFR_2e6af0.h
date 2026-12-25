@@ -9,15 +9,16 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:56903 resembles BSSoundHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Partial views: only the members the compared function uses are declared.
 // Adapted bodies: AutoMemContext follows the merged bsscript/SkyrimVM_9d92a0.h; VoicePath follows PathBuffer in the merged skyrim_shared/audio/BGSSoundDescriptorForm_559970.cpp; BSSoundHandle::operator= is the same as in the merged skyrim_shared/extradata/ExtraSayToTopicInfo_186e70.h.
-// TESForm, TESForm::formID, TESObjectREFR, TESObjectREFR::UpdateInDialogue, TESObjectREFR::UpdateSoundCallBack, TESObjectREFR::PauseCurrentDialogue, TESObjectREFR::Get3D2, location, loadedData, extraList, LOADED_REF_DATA, data3D, a_response, a_unused: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image passes nothing to UpdateSoundCallBack
+// TESForm, TESForm::formID, TESObjectREFR, TESObjectREFR::UpdateInDialogue, TESObjectREFR::UpdateSoundCallBack, TESObjectREFR::PauseCurrentDialogue, TESObjectREFR::Get3D2, OBJ_REFR::location, loadedData, extraList, LOADED_REF_DATA, data3D, a_response, a_unused: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image passes nothing to UpdateSoundCallBack
 // NiPoint3, NiAVObject, DialogueResponse, voice, voiceSound, BGSSoundDescriptorForm, BSFixedString, BGSSoundOutput, BSISoundOutputModel, TESTopic, TESTopicInfo, parentTopic, DialogueItem, MenuTopicManager, currentTopicInfo, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList, ExtraDataList::data, ExtraDataList::presence, writerThread, lockCount, BSExtraData, ExtraSayToTopicInfo, voicePaused, subtitleSpeechDelay, ExtraSayToTopicInfo::sound, BSSoundHandle, kInvalidID, soundID, assumeSuccess, state, BSAudioManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList, BaseExtraList::data, BaseExtraList::presence, BSReadWriteLock::_writerThread (writerThread here), BSReadWriteLock::_lock (lockCount here), BSExtraData, ExtraSayToTopicInfo, voicePaused, subtitleSpeechDelay, ExtraSayToTopicInfo::sound, BSSoundHandle, kInvalidID, soundID, assumeSuccess, state, BSAudioManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSoundHandle::SetPosition, BSSoundHandle::SetObjectToFollow, BSSoundHandle::Play, BSSoundHandle::SetOutputModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAudioManager::BuildSoundDataFromFile, MenuTopicManager::EndDialogue, ResourceID, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24); ResourceID is BSResource::ID
 // ExtraSayToTopicInfo::GetItem, Function1692e0, Function16e0c0, Function300c30, Function300c60, Function3ef230, Function3f2930, Function5ec770, Functionccb0e0, Functioncc9f60, GetAudioManagercca610, FormatPathecdeb0, Lookup154440: GUESS(low); mostly the names of merged units
 // g_menuTopicManager31df408, g_player3230778, g_memoryContext_tls_0x768, g_voiceFolderPrefix1806250: GUESS(low)
 // g_cachedReference_tls_0x5F8, g_cachedObject_tls_0x5F0, GetCached3D: GUESS(low); the per-thread slots TESObjectREFR::Get3D2 reads in the merged skyrim_shared/refs/TESObjectREFR.cpp
-// VoicePath, chars, text, MenuTopicManager::unkB3, kPathBufferSize, a_* not named above, unkNN, SlotNN, previous: GUESS(low)
+// VoicePath, chars, text, kPathBufferSize, a_* not named above, unkNN, SlotNN, previous: GUESS(low)
+// MenuTopicManager::unkB3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

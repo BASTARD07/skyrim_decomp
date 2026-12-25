@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140310000_5_o2.cpp:606
 // TESFurniture, EntryPointData, EntryPointData::entryPoint, EntryPointData::keyword, entryPointDataArray, BGSKeyword: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the furniture
 // EntryPointData::disabledEntryPoints: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one word here, two halves there
-// BSTArray, BSTArray::size, BSTArray::operator[], _data, _capacity, _size, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view of the array and its storage bases
+// BSTArray, BSTArray::size, BSTArray::operator[], BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, _size, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view of the array and its storage bases
 // TESFurniture::GetEntryPointFlags: SIBLING(fo4-private@1b765c70, author-permission)
 // TESFurniture::SetEntryPointFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESFurniture::Function26ea40, FlagSource26ea40, FlagSource26ea40::unk00, FlagSource26ea40::flags, a_source, a_entryPoint, a_flag, a_flags, a_clear, unknown00, unk0C, unk14: GUESS(low)

@@ -2,11 +2,12 @@
 // Code origin: BGSCreatedObjectManager::IncrementRef and the table lookup adapted from the cited sibling bodies and corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_4_f4.cpp:165
-// BGSCreatedObjectManager::IncrementRef, BSTScatterTableKernel, BSTScatterTableKernel::FindEntry, BSTScatterTableKernel::SetAt, NoOpPreviousValueFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CreatedObjectManager_140d14a80::IncrementRef_140d14a80 (BGSCreatedObjectManager::IncrementRef here), BSTScatterTableKernel, BSTScatterTableKernel::FindEntry, BSTScatterTableKernel::SetAt, NoOpPreviousValueFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSCreatedObjectManager, CreatedMagicItemData, magicItem, refCount, pad0C, potions, poisons, lock, MagicItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the manager, with the counter declared without volatile
 // AlchemyItem, AlchemyItem::IsPoison, AlchemyItem::GetFormID, AlchemyItem::formID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsPoison comes from its base MagicItem and the form ID from TESForm
-// CRC32Calculator, CRC32Calculator::SizeOf32, a_crc, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Entry, Entry::key, Entry::value, Entry::next, capacity, freeCount, sentinel, entries, a_key, a_value, a_previous, a_item, Slot00 to Slot60, CreatedItemTable, CreatedItemTable::kernel, unk00, unk08, unk0C, unk18, unk98: GUESS(low)
+// CRC32Calculator, CRC32Calculator::SizeOf32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Entry, Entry::key, Entry::value, a_crc, a_data, capacity, freeCount, sentinel, entries, a_key, a_value, a_previous, a_item, Slot00 to Slot60, CreatedItemTable, CreatedItemTable::kernel, unk00, unk08, unk0C, unk18, unk98: GUESS(low)
+// entry_type::next (Entry::next here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLockGuard, BSSpinLock: declared and labelled in bscore/BSSpinLockGuard_199fa0.h and bscore/BSSpinLock.h
 // Adapted bodies: BGSCreatedObjectManager::IncrementRef, BSTScatterTableKernel::FindEntry from the cited sibling; AlchemyItem::GetFormID from CommonLibSSE-NG
 #pragma once

@@ -22,9 +22,10 @@
 // NiRefObject, NiRefObject::~NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, _refCount, NiPointer, _ptr, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer::Acquire, NiPointer::Release, a_object, old: GUESS(low); the form of the solved unit bsshader/ShadowSceneNode.h
 // CRC32Calculator, CRC32Calculator::SizeOf32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NavMeshObstacleManager::ProcessRemovedReferences, NavMeshObstacleManager::ReallyRemoveObstaclesForReference, FormIDMap, QueuedRefsToAddA, QueuedRefsToRemoveA, ObstaclesUpdateA, TESObjectREFR, BSNavmeshObstacleData, BSNavmeshReferenceObstacleArray, ObstacleA, BSTHashMap, BSTHashMap::GetAt, BSTHashMap::table, BSTScatterTableKernel, BSTScatterTableKernel::GetAt, freeCount, lastFree, sentinel, BSTArray, BSTArray::iterator, item, BSTArray::begin, BSTArray::end, BSTArray::Clear, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayBase, size, RemoveFirstEqualFast, a_formID, a_array, a_item, a_key, a_value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NavMeshObstacleManager::ProcessRemovedReferences, NavMeshObstacleManager::ReallyRemoveObstaclesForReference, FormIDMap, QueuedRefsToAddA, QueuedRefsToRemoveA, ObstaclesUpdateA, TESObjectREFR, BSNavmeshObstacleData, BSNavmeshReferenceObstacleArray, ObstacleA, BSTHashMap, BSTHashMap::GetAt, BSTHashMap::table, BSTScatterTableKernel, BSTScatterTableKernel::GetAt, freeCount, lastFree, sentinel, BSTArray, BSTArray::iterator, item, BSTArray::begin, BSTArray::end, BSTArray::Clear, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayBase, size, RemoveFirstEqualFast, aiFormID (a_formID here), array (a_array here), iterator::apItem (a_item here), BSTHashMap::key (a_key here), BSTHashMap::value (a_value here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QBuffer: SIBLING(fo4-private@1b765c70, author-permission); through the solved unit bscore/BSTArray_3aa130.h
-// BSTArray::operator[], capacity, entries, Entry, Entry::key, Entry::value, Entry::next, HashKey, a_crc, a_data, a_index, hash, entry, it, formID, obstacles, unk*: GUESS(low)
+// BSTArray::operator[], entries, Entry, Entry::key, Entry::value, HashKey, a_crc, a_data, a_index, hash, entry, it, formID, obstacles, unk*: GUESS(low)
+// BSTArrayHeapAllocator::capacity, entry_type::next (Entry::next here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

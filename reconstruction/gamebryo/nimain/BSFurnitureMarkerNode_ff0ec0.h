@@ -5,8 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1416b0000_1_o2_mhkmasktocmpfdat142dc0960.cpp:46 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_7_f4_mbsscraparray-bstarray.cpp:85 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSTArray::ReserveAdditional, from reconstruction/unmapped/represented/BSTArrayReserve.cpp; BSTArray::Add and the allocator functor, from reconstruction/bsshader/BSImagespaceShader_14f43e0.h.
-// BSFurnitureMarkerNode, BSFurnitureMarker, markers, offset, heading, animationType, entryProperties, NiExtraData, name, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MarkerUse, use: GUESS(low); as in gamebryo/nimain/MarkerArray_ff1590.h, the two flag words are copied as one
+// BSFurnitureMarkerNode, BSFurnitureMarker, markers, offset, heading, NiExtraData, name, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// uiFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CommonLibSSE-NG splits the word into animationType and entryProperties
 // NiExtraData::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFurnitureMarkerNode::CopyMembers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
@@ -14,7 +14,7 @@
 // Add, AddUninitialized: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReserveAdditional: GUESS(low) STANDIN; as in unmapped/represented/BSTArrayReserve.h
 // pBuffer, iAllocSize, iSize, pAllocator, Reserve, kNotFound: GUESS(low); as in bsshader/BSImagespaceShader_14f43e0.h
-// a_dest, a_item, a_index, a_count, a_allocator, a_allocSize, a_newSize, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_rhs, refCount, unk04, unk0C: GUESS(low)
+// a_dest, a_item, a_index, Allocate::a_count, ReserveAdditional::a_count, a_allocator, a_allocSize, a_newSize, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_rhs, refCount, unk04, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -34,19 +34,12 @@ struct NiPoint3
     float z;  // 08
 };
 
-// How an actor uses the marker: the animation and the sides it may enter from.
-struct MarkerUse
-{
-    std::uint16_t animationType;    // 00
-    std::uint16_t entryProperties;  // 02
-};
-
 // One place where an actor can use a piece of furniture.
 struct BSFurnitureMarker
 {
-    NiPoint3  offset;   // 00
-    float     heading;  // 0C
-    MarkerUse use;      // 10
+    NiPoint3      offset;   // 00
+    float         heading;  // 0C
+    std::uint32_t uiFlags;  // 10, the animation type and the entry sides, 16 bits each
 };
 static_assert(sizeof(BSFurnitureMarker) == 0x14, "BSFurnitureMarker size");
 

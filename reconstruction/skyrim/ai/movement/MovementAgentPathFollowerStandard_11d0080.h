@@ -6,8 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142520000_7_o2.cpp:153 resembles BSPathingSolution::GetNode (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 resembles BSTArray::operator[] (the accessor shape follows CommonLibSSE-NG as labelled below; MIT)
 // MovementAgentPathFollowerStandard: EXE_RTTI; partial view
-// StartMovingTowardsHalfwayPoint, data, currentParameter, solution, activeState, actionParameter, actionNodeIndex, PATH_FOLLOWER_STATE, kMovingTowardsHalfwayPoint, eState, followPath, halfwayEndCheck, endParameter, PathFollowerStateUpdateData, ICheckEndReachedFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IPathFollowerAction, IPathFollowerAction::Init, nodeParameter, approachParameter, GetPathFollowerAction, GetActionAtNode, a_action, IsValidNodeIndex, GetNode, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// StartMovingTowardsHalfwayPoint, data, currentParameter, solution, activeState, actionParameter, actionNodeIndex, PATH_FOLLOWER_STATE, State::MovingTowardsHalfwayPoint (kMovingTowardsHalfwayPoint here), eState, followPath, halfwayEndCheck, endParameter, PathFollowerStateUpdateData, ICheckEndReachedFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IPathFollowerAction, IPathFollowerAction::Init, nodeParameter, approachParameter, GetPathFollowerAction, GetActionAtNode, BSPathingNode::action (a_action here), IsValidNodeIndex, GetNode, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementAgentPathFollowerStandard::unk000, unk0A0, unk0CC, unk104, unk11C, unk130, unk150, unk158: GUESS(low)
 // PathFollowerStateFollowPathToParameter, PathFollowerState: EXE_RTTI
 // PathFollowerStateFollowPathToParameter::Init: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit skyrim_shared/pathfinding/PathFollowerStateFollowPathToParameter_1245e50.h calls it Function1245e50 and names its values first, second, third
@@ -15,7 +15,7 @@
 // BSPathingSolution, currentPathingNodes, BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSPathingNode, actionAtNode, MovementMessage: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header skyrim_shared/pathfinding/BSPathingNode.h, whose MovementMessage stops before the slot called here
 // NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingSolution::unk00, tangent, unk0C, unk2C, unk44, MovementMessage::Slot01, Slot02, Slot03, Slot04: GUESS(low)
-// BSTArray, BSTArray::data, BSTArray::size, BSTArray::operator[], _data, _capacity, _size, a_pos: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray, BSTArray::data, BSTArray::size, BSTArray::operator[], BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, _size, a_pos: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::unk0C: GUESS(low)
 // BSTSmartPointer, CountedObject: from bscore/BSTSmartPointer.h, labelled there
 #pragma once

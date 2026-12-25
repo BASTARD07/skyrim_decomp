@@ -7,11 +7,12 @@
 // TESForm: from declarations/TESForm.h, labelled there; MemoryManager: from bscore/MemoryManager.h, labelled there
 // TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, EnchantmentItem, Effect, EffectSetting, BSTArray, BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots by number except the ones used
 // MagicSystem, CastingType, kConstantEffect, kFireAndForget, Delivery, kSelf, kTouch, SetCastingType, SetDelivery, effects, baseEffect, GetFullNameLength, GetFullName, SetFullName, a_type, a_delivery, a_name, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EnchantmentItem::InitEnchantment, SetEffectItemData, a_effectData, a_weapon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kBaseWeaponEnchantment, kBaseArmorEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers are one higher in this build
+// FUN_140d14ea0 (a comment there names it BGSCreatedObjectManager::InitEnchantment; EnchantmentItem::InitEnchantment here), BGSCreatedObjectManager::SetEffectItemData, arEffectDataA (a_effectData here), abWeapon (a_weapon here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// DEFAULT_OBJECT::kBaseWeaponEnchantment, DEFAULT_OBJECT::kBaseArmorEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers are one higher in this build
 // GetDefaultObject63f870: GUESS(low); named as in the merged unit skyrim_shared/magic/EnchantmentItem_63f870.h
 // AddFormToDataHandler, TESDataHandler, g_dataHandler219ded8, a_dataHandler, a_form: GUESS(low); as in merged units
-// EnchantmentItem::Function640050, a_id, BSTArray::data, BSTArray::capacity, BSTArray::size, a_size, a_enchantment, enchantment, baseEnchantment, effect, unk*, Unk_*: GUESS(low)
+// EnchantmentItem::Function640050, a_id, a_size, a_enchantment, enchantment, InitEnchantment::baseEnchantment, InitEnchantment::effect, unk*, Unk_*: GUESS(low)
+// BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the accessors there
 // Adapted bodies: EnchantmentItem::InitEnchantment, from the second sibling body cited above; the merged unit skyrim_shared/magic/EnchantmentItem_63f870.cpp holds the same body out of line
 #pragma once
 

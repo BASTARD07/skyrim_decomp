@@ -8,7 +8,8 @@
 // boundChannels, bumpedChannels, graphs, subManagers, variableCache, updateLock, BSTSmallArray, BSScrapArray, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // SetTargets, arNodeToAnimateA, GetTargetImpl, SetTargetImpl, GetSize, Data, success, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // inlineElements, heapElements, storage, InlineCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// refCount, unk0C, capacity, allocator, data, size, ptr, a_index, a_target, unk14, unk1C: GUESS(low)
+// refCount, unk0C, ptr, a_index, a_target, unk14, unk1C: GUESS(low)
+// BSScrapArrayAllocator::_allocator (allocator here), BSScrapArrayAllocator::data, BSScrapArrayAllocator::capacity, BSTSmallArrayHeapAllocator::capacity (in BSTSmallArray here), BSTArrayBase::size (in both arrays here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the accessors there
 #pragma once
 
 #include <cstddef>

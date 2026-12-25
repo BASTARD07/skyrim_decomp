@@ -15,7 +15,8 @@
 // BSTArrayHeapAllocator, BSTArray, BSTArray::data, BSTArray::size, BSTArray::operator[], _data, _capacity, _size, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Renderer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Renderer::Function1009cf0, Renderer::Function1009d10, unknownRenderer3331f40: GUESS(low); names as in the merged units bsshader/Renderer_1009cf0.h, bsshader/Renderer_1009d10.h and quest/BGSMoviePlayer_6448f0.h
-// BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArray::DestroyItems, unk0C, unk14, a_item, a_count, BSNonReentrantSpinLockGuard, a_lock, lock, g_decalLock21a3df0, kFinalizeState, a_milliseconds: GUESS(low)
+// BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArray::DestroyItems, unk0C, BSTArray::unk14, a_item, DestroyItems::a_count, BSNonReentrantSpinLockGuard, a_lock, lock, g_decalLock21a3df0, kFinalizeState, a_milliseconds: GUESS(low)
+// BGSDecalManager::unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNonReentrantSpinLock, BSNonReentrantSpinLock::Lock, BSNonReentrantSpinLock::Unlock, BSNonReentrantSpinLock::uiLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling waits longer after many tries and frees the word in another way
 // NiRefObject, NiPointer: declared and labelled in gamebryo/nimain/NiPointer.h
 // Adapted bodies: BGSDecalManager::UpdateSimpleDecals from the cited sibling; BSTArray (data, size, operator[]) from CharmedBaryon/CommonLibSSE-NG include/RE/B/BSTArray.h; BSTArray::Clear and BSTArray::DestroyItems follow the array destructor in bscore/BSTArray_585690.h of this project; BSNonReentrantSpinLock::Lock has the shape of the cited sibling body

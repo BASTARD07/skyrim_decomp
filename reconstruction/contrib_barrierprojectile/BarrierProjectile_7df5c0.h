@@ -17,7 +17,7 @@
 // RemoveHead, IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// DestroyCallback, GetHead, entry, context, destroy, next, impact, kFlag400000, unk000, unk0B0, unk1D8: GUESS(low)
+// DestroyCallback, GetHead, entry, context, destroy, RemoveAll::next, impact, kFlag400000, unk000, unk0B0, unk1D8: GUESS(low)
 #pragma once
 
 #include <cstddef>

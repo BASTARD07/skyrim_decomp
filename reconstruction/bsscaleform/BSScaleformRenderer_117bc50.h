@@ -2,15 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_d_f4.cpp:77 resembles BSScaleformRenderer::BSScaleformRenderer (not opened while drafting; read only in a later review; nothing was adapted from it; CC0-1.0)
-// BSScaleformRenderer, BSScaleformRenderer::config, GPtr, GPtr::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RE::BSScaleformRenderer, BSScaleformRenderer::config, GPtr, GPtr::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScaleformRenderer::BSScaleformRenderer: GUESS(low); it fills the one member and returns the object
 // GRenderer, GMemoryHeap, GFxStateBag, GFxState, StateType, kNone, kRenderConfig, SetState, a_stateType, a_state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// the named virtual functions of GRenderer and GMemoryHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used, their signatures are not declared
+// GRenderer, GMemoryHeap (their named virtual functions): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used, their signatures are not declared
 // GetStateBagImpl, a_size, a_align: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap::Slot09: GUESS(low); the one-argument Alloc of the community header, renamed so that the two do not overload
-// GFxRenderConfig, RenderFlag, kStrokeNormal, kEdgeAA, renderer, maxCurvePixelError, renderFlags, strokerAAWidth, rendererCapBits, rendererVtxFmts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RE::GFxRenderConfig, RenderFlag, kStrokeNormal, kEdgeAA, renderer, maxCurvePixelError, renderFlags, strokerAAWidth, rendererCapBits, rendererVtxFmts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImpl, GRefCountImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
-// GRefCountImpl::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GRefCountImplCore::_refCount (in GRefCountImpl here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRenderer::Slot33, Slot34, Slot35: GUESS(low); after the last function the community header lists, so they belong to a derived renderer
 // CreateRenderer1189a50: GUESS(low); the function merged as Obj1189a50::Function1189a50, whose result is used here
 // g_renderer3331f40, g_globalHeap3275ae0, GPtr::Adopt, a_object, a_device, a_context, a_arg3, a_loader, a_renderer, a_flags: GUESS(low)

@@ -12,8 +12,8 @@
 // MovementReadStream::ReadArray, a_array, MovementMessageWarpToMultiple::Read, MovementMessage::Read, MovementMessage::Write, MovementMessage::Slot01, a_stream, MovementReadStream, MovementReadStream::Slot01, MovementReadStream::Slot02, MovementReadStream::Slot03, MovementReadStream::ReadUInt32, a_value, unk0C, unk10: GUESS(low); the slots follow the calls in the listing
 // refCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // warpTargets: GUESS(low); the name the merged unit MovementMessageWarpToMultiple.h gives it
-// BSTArray::Resize, BSTArrayHeapAllocator::Reserve, BSTArrayHeapAllocator::Grow, BSTArray::Clear, a_size, a_used, a_front, a_shift, a_stride: GUESS(low); as in the merged unit bscore/BSTArray_4f3df0.h; Clear is a step of its own as in the cited sibling
-// BSTArray::ConstructDefaultItems, start, count: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTArray::Resize, BSTArrayHeapAllocator::Reserve, BSTArrayHeapAllocator::Grow, BSTArray::Clear, Reserve::a_size, Grow::a_size, Resize::a_size, a_used, a_front, a_shift, a_stride: GUESS(low); as in the merged unit bscore/BSTArray_4f3df0.h; Clear is a step of its own as in the cited sibling
+// BSTArray::ConstructDefaultItems, MovementMessageWarpToLocationArray::start, MovementMessageWarpToLocationArray::count (parameters of the BSTArray function here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray::DestructItems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit bscore/BSTArray_1218440.h gives this name to the callee at 0x1218440, which the listing uses for the items an array gains
 // _data, _capacity, _size, BSTArray::operator[], BSTArray::data, a_pos: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once

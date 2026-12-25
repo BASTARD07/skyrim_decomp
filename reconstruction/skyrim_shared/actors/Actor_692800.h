@@ -4,12 +4,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_7_f4.cpp:25 resembles MaxSpeeds::MaxSpeeds (found by the similarity scan, not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: the constructor of Movement::MaxSpeeds from the solved Character_685cd0.h.
 // Actor, race, TESRace, BGSMovementType, TESObjectREFR::GetScale, ActorValueOwner, GetActorValue, ActorValue, kSpeedMult: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the methods of the reference are declared in Actor
-// Movement, SPEED_DIRECTIONS, SPEED_DIRECTION, kLeft, kRight, kForward, kBack, kRotations, MaxSpeeds, kWalk, kRun, kTotal, speeds, rotateWhileMovingRun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Movement, SPEED_DIRECTIONS, SPEED_DIRECTION, kLeft, kRight, kForward, kBack, kRotations, Movement::MaxSpeeds, kWalk, kRun, kTotal, speeds, rotateWhileMovingRun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WEAPON_STATE, kDrawn, ActorState2, weaponState, actorState2, IsWeaponDrawn: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG tests the three drawn states one by one, the image compares once
-// TESRace::GetMovementType, a_index: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the solved TESRace.h
+// TESRace::GetMovementType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the solved TESRace.h
 // GetMovementWeightEffect: CRASHLOGGER_PDB(59818@2026.10.24)
-// CanRun, Function6bdda0, a_weight, a_weaponDrawn: GUESS(low); as in the solved units of 0x674390, 0x6bdda0 and 0x4208a0
-// Function692800, Function3e6390, a_type, a_speeds, a_movementType, a_speed, a_akValue, direction, type, kPercent, unk000, unk0C0, unk0D0, unk00, unk08: GUESS(low)
+// Function6bdda0, a_weight, a_weaponDrawn: GUESS(low); as in the solved units of 0x674390, 0x6bdda0 and 0x4208a0
+// Actor::CanRun: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the unverified entry of the list for this RVA, as in the merged unit skyrim_shared/actors/Actor_674390.h
+// Function692800, Function3e6390, Function3e6390::a_type, a_speeds, a_movementType, a_speed, GetMovementType::a_index, direction, type, kPercent, unk000, unk0C0, unk0D0, unk00, unk08: GUESS(low)
+// ActorValueOwner::a_akValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

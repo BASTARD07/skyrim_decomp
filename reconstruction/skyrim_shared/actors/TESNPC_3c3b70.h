@@ -1,10 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESNPC, TESNPC::race, TESNPC::faceNPC, TESRace, TESRace::flags, BSFaceGenNiNode, PlayerCharacter, PlayerCharacter::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the flags sit in the race's data block there
+// TESNPC, TESNPC::race, TESNPC::faceNPC, TESRace, RACE_DATA::flags (TESRace::flags here), BSFaceGenNiNode, PlayerCharacter, OBJ_REFR::objectReference (PlayerCharacter::objectReference here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the flags sit in the race's data block there
 // NiPointer, NiPointer::_ptr, NiPointer::operator=, NiPointer::get, a_ptr, NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the bodies follow the listing
 // TESNPC::GetNumBaseOverlays, QueueNiRefObjectForDeferredRelease: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESNPC::Function3c3b70, TESNPC::Function3c2ec0, TESNPC::Function3c14a0, TESRace::Function3e7d10, TESRace::HasFaceGenHead, kFaceGenHeadShift, g_enabled20b06b8, g_player3230778, a_head, a_arg3, a_npc, a_arg4, a_object, unk000, unk0C, unk160: GUESS(low)
+// TESNPC::Function3c3b70, TESNPC::Function3c2ec0, TESNPC::Function3c14a0, TESRace::Function3e7d10, TESRace::HasFaceGenHead, kFaceGenHeadShift, g_enabled20b06b8, g_player3230778, a_head, Function3c3b70::a_arg3, Function3c2ec0::a_arg3, Function3e7d10::a_arg3, a_npc, a_arg4, a_object, unk000, unk0C, unk160: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140670000_b_o2.cpp:394
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)

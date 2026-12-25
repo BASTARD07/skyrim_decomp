@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: CombatObject::operator new and the constructors of BSTSmartPointer and CombatPathT follow the solved CombatPathT_8e8f40.h.
 // BSTArray, BSScrapArray: from bscore/BSTArray.h; MemoryManager: from bscore/MemoryManager.h; labelled there
-// CombatPathUtilities, CreatePath, BSTTuple, First, Second, BGSWorldLocation, Point, pSpace, a_actor, a_destination, a_radius, a_parameters, a_locations: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatPathUtilities, CreatePath, BSTTuple, First, Second, BGSWorldLocation, Point, pSpace, apActor (a_actor here), arDestination (a_destination here), afRadius (a_radius here), aParameters (a_parameters here), arLocationArray (a_locations here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPath, CombatPathT, CombatPathRequest, CombatPathRequestMultiGoal, CombatPathDestination, CombatPathDestinationLocations, CombatPathingRequestMultiGoal: EXE_RTTI; as in the solved CombatPathT_8e8f40.h
 // CombatObject, NiPoint3, x, y, z, Actor, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // CombatPath::CombatPath: CRASHLOGGER_PDB(59818@2026.10.24)

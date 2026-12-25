@@ -11,7 +11,8 @@
 // UpdateEffectTransform, GetRotationMatrix, GetCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // InitializeModel, hTarget, FromRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// gTES, position, a_rotation, a_position, a_rhs, unk08, unk30, unk54, unkA0, unkAC, unkB0: GUESS(low)
+// gTES, position, FromRotation::a_rotation, GetRotationMatrix::a_rotation, a_rhs, unk08, unk30, unk54, unkA0, unkB0: GUESS(low)
+// TES::a_position, unkAC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_position is the parameter of TES::GetCell
 #pragma once
 
 #include <cstddef>

@@ -7,9 +7,10 @@
 // ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, only the calls used here are declared
 // ExtraDataType, ExtraDataType::kLinkedRefChildren, BSExtraData, BSExtraData::GetType, BSExtraData::IsNotEqual, BSExtraData::next, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraLinkedRefChildren, ExtraLinkedRefChildren::GetType, ExtraLinkedRefChildren::linkedChildren, LinkedRefChild, LinkedRefChild::keyword, LinkedRefChild::refr, LinkedRefChild::pad0C, BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSmallArray, BSTSmallArray::data, BSTSmallArray::size, BSTSmallArray::empty, BSTSmallArray::iterator, BSTSmallArray::begin, BSTSmallArray::end, _capacity, _data, heap, local, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view of the array and its storage bases
+// BSTSmallArray, BSTArray::data, BSTArray::size, BSTArray::empty, BSTArray::iterator, BSTArray::begin, BSTArray::end, BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_data, BSTSmallArrayHeapAllocator::heap, BSTSmallArrayHeapAllocator::local, BSTArrayBase::_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view of the array and its storage bases
 // TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// ExtraDataList::Function17e840, a_type: GUESS(low); the merged unit bsscript/Actor_686570.h uses the same method name
+// ExtraDataList::Function17e840: GUESS(low); the merged unit bsscript/Actor_686570.h uses the same method name
+// a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter of ExtraDataList::GetByType, the name some merged units give 0x17e840
 // LinkedRefChildVisitor, LinkedRefChildVisitor::Slot00, LinkedRefChildVisitor::Visit, a_keyword, a_ref, ObjectRefPtr, TESForm::unk08, BSTSmallArray::unk04, BSTSmallArray::unk1C, a_element, _element: GUESS(low)
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Adapted bodies: ExtraDataList::ForEachLinkedRefChildPair from the cited sibling; BSTSmallArray::iterator from BSTArrayIterator of the cited sibling file; BSTSmallArray (data, size, empty, begin, end) from CommonLibSSE-NG

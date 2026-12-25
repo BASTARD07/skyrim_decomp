@@ -6,11 +6,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_c_f4.cpp:86
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e2e200.cpp:641
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BGSSceneActionPackage, BGSSceneAction, BGSScene, AIProcess, ActorPackage, TESPackage, TESQuest, EndAction, iActorID, iStartPhase, iEndPhase, iFlags, bActive, bActionComplete, iUniqueID, iCurrentPackIndex, PackagesA, pParentQuest, CurrentPackage, pPackage, pCurrentProcess, GetAliasedRef, IsPackageActive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSSceneActionPackage, BGSSceneAction, BGSScene, AIProcess, ActorPackage, TESPackage, TESQuest, EndAction, iActorID, iStartPhase, iEndPhase, iFlags, bActive, bActionComplete, iUniqueID, iCurrentPackIndex, PackagesA, pParentQuest, CurrentPackage, pPackage, pCurrentProcess, GetAliasedRef, BGSSceneAction::IsPackageActive (its name is used for the function of BGSScene here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ClearCurrentDataforProcess, CheckforNewPackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR, Actor, BOOL_FLAGS, kScenePackage, boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); boolFlags sits 8 bytes later than in the community base layout
 // PackageArray3ac440, GetData, data, capacity, size, AsActor, kActorFormType, Function6e9970, Function721f50: GUESS(low) STANDIN
-// a_scene, a_index, a_package, a_actor, a_force, a_aliasID, unk00, unk20, unk30, unkA0, unk100, unknown15, Unk01..Unk10: GUESS(low)
+// a_scene, a_index, Function6e9970::a_package, IsPackageActive::a_package, Function6e9970::a_actor, ClearCurrentDataforProcess::a_actor, CheckforNewPackage::a_actor, IsPackageActive::a_actor, a_force, unk00, unk20, unk30, unkA0, unk100, unknown15, Unk01..Unk10: GUESS(low)
+// a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter of TESQuest::CreateRefHandleByAliasID, the name there for GetAliasedRef
 // Adapted bodies: AsActor follows the merged skyrim_shared/refs/HeldReference.h
 #pragma once
 

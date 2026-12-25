@@ -8,12 +8,12 @@
 // g_animDefaultObjects: GUESS(low)
 // TESForm, BGSAction, TESObjectREFR, Actor, ActionInput, ActionOutput, BGSActionData, TESActionData, BGSActionData::Process, source, target, action, unk20, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the action classes as in the merged unit bsscript/ConsoleFunctions_376450.h
 // ActionInput::ActionInput, BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit skyrim/ai/AIProcess_6f0a20.h
-// ACTIONPRIORITY, kPriority2 (ACTIONPRIORITY_2 there), aePriority, apSource, apAction, apTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ACTIONPRIORITY, ACTIONPRIORITY::ACTIONPRIORITY_2 (kPriority2 here), aePriority, apSource, apAction, apTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSFixedString, BSScrapArrayAllocator, BSTArrayBase, BSTArray, _allocator, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the listing shows
 // ActionName, text: STANDIN GUESS(low); a name type with its own constructor and destructor, as ActionHandle in the merged unit unmapped/support/CombatAnimation_80e320.h; CommonLibSSE-NG declares plain BSFixedString members, and the merged TESTexture_1f2a60.h reads 0x1f3330 as a function that returns a string
 // BSScrapArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a class of its own over BSTArray as in the cited sibling
 // UtilsClipData: CRASHLOGGER_PDB(59818@2026.10.24); only named here
-// Slot01, Slot02, Slot03, Slot04, unk08, unk14, unk24, unk2C, unk5C, unk84, a_id: GUESS(low)
+// Slot01, Slot02, Slot03, Slot04, unk08, unk14, unk24, unk2C, unk5C, unk84, GetDefaultObject::a_id: GUESS(low)
 #pragma once
 
 #include <cstddef>

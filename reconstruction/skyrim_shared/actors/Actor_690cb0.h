@@ -13,7 +13,8 @@
 // Actor::CleanUpOtherMobileObjects, Actor::pCurrentProcess, AIProcess::RemoveHeadTrackTarget, PlayerCharacter::GetAutoAimActorSimple, PlayerCharacter::ClearAutoAim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's RemoveHeadTrackTarget also takes the actor of the process
 // g_processLists219e570, g_player3230778, g_invalidHandle219e55c, g_zeroPoint331c458: GUESS(low); the names other merged units give these globals
 // ActorPointer: STANDIN GUESS(low); a local name for the shared smart pointer
-// BSTArray::buffer, BSTArray::capacity, BSTArray::count, a_reference, a_index, a_right, unk00, unk08, unk30, unkA0, unk100, unk4A0: GUESS(low)
+// BSTArray::buffer, a_reference, a_index, a_right, unk00, unk08, unk30, unkA0, unk100, unk4A0: GUESS(low)
+// BSTArray::capacity, BSTArray::size (count here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the accessors there
 #pragma once
 
 #include <cstddef>

@@ -9,8 +9,9 @@
 // MovementControllerAI::UpdateLargeDelta, delta, output, MovementHandlerOutputDataLargeDelta, events, MovementUpdateDataLargeDelta, deltaTime, stepCount, stepDeltaTime, movement, MovementVector4, time, ActiveArbiterSmartPtr, IsActive, operator->, pointerAndActive, BSTArray::Swap, other: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // _refCount, arbiters, MovementArbiter, UpdateSmallDelta, MovementArbiter::UpdateLargeDelta: CRASHLOGGER_PDB(59818@2026.10.24); UpdateLargeDelta is slot 09 there
 // IMovementControllerRegisterInterface::Slot01 to IMovementControllerRegisterInterface::Slot04, MovementArbiter::Slot01 to MovementArbiter::Slot07: GUESS(low); slots this unit does not call
-// BSFixedString, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTSmallArrayHeapAllocator, _data, _capacity, _local, _size, data, local, heap, size, a_pos, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSmallArray, BSTArrayHeapAllocator::unk0C, unk04, unk00C: GUESS(low)
+// BSFixedString, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTSmallArrayHeapAllocator, _data, _capacity, _local, _size, data, local, heap, size, a_pos: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmallArray, BSTArrayHeapAllocator::unk0C, unk04, MovementVector4::x, MovementVector4::y, MovementVector4::z: GUESS(low)
+// unk00C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

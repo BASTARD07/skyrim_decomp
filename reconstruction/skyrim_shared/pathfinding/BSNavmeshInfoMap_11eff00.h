@@ -9,7 +9,7 @@
 // BSTArray, BSScrapArrayAllocator, Add, iSize: from bscore/BSTArray_4e9760.h, labelled there
 // BSNavmeshInfoMap, BSNavmeshInfoMap::~BSNavmeshInfoMap, GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, IVisitor, a_id, a_results, a_info, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshInfo, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the second argument is a point is a guess
-// IRecursiveVisitor, TraversePortal, VisitDoor, BSPathingDoor, a_sourceInfo, a_destInfo, a_isPreferred, a_from, a_to, a_door, a_matchingDoor, TraverseConnectedNavmeshInfos, a_startInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the slots after the destructor are not visible in the listing
+// IRecursiveVisitor, TraversePortal, VisitDoor, BSPathingDoor, arSourceInfo (a_sourceInfo here), arDestInfo (a_destInfo here), abIsPreferred (a_isPreferred here), apFrom (a_from here), apTo (a_to here), apDoor (a_door here), apMatchingDoor (a_matchingDoor here), TraverseConnectedNavmeshInfos, arStartInfo (a_startInfo here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the slots after the destructor are not visible in the listing
 // FindPreferredConnectedNavmeshInfosWithinRadiusVisitor, pResults, pCenter, fRadiusSquared, Find: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshInfoMap::Function11eff00, NavmeshInfoList, a_array, a_item, a_center, a_radius, kNotFound, index, count: GUESS(low)
 #pragma once

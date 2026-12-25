@@ -14,7 +14,7 @@
 // NiAVObject, NiAVObject::local, NiAVObject::flags, NiAVObject::Flag, kSelectiveUpdate, NiObject::AsNode, NiNode, Projectile, Projectile::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Projectile::scale sits 8 bytes later than in the community base layout
 // Projectile::Init3D, TESObjectREFR::HasAddonFlags, TESObjectREFR::AddMasterParticleAddonNodes, NiAVObject::SetSelectiveUpdate, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, Release, refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiMatrix3::SetEulerAnglesZXY, NiTimeController, NiTimeController::StartAnimations: CRASHLOGGER_PDB(59818@2026.10.24); the names of the merged units
-// NiObject, a_object, a_node, a_angleZ, a_angleX, a_angleY, a_manager, a_update, a_right, object, last, Unk01..Unk6F, unk00, unk08, unk10, unk60, unk7C, unkA0: GUESS(low)
+// NiObject, StartAnimations::a_object, Release::a_object, HasAddonFlags::a_node, AddMasterParticleAddonNodes::a_node, a_angleZ, a_angleX, a_angleY, a_manager, a_update, a_right, object, last, Unk01..Unk6F, unk00, unk08, unk10, unk60, unk7C, unkA0: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -6,7 +6,7 @@
 // ExtraReservedMarkers, reservedMarkerArray, MarkerUsedData, actorinMarker, markerID, expiration: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); expiration is a float in the image
 // ExtraDataType, BSExtraData, BSExtraData::GetType, BSExtraData::IsNotEqual, BSExtraData::next, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the call used here is declared
-// BSPointerHandle, BSPointerHandle::BSPointerHandle, BSPointerHandle::_handle, BSTArray, BSTArray::size, BSTArray::operator[], _data, _capacity, _size, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPointerHandle, BSPointerHandle::BSPointerHandle, BSPointerHandle::_handle, BSTArray, BSTArray::size, BSTArray::operator[], BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, _size, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraReservedMarkers::lock, g_currentTime324430c: GUESS(low); names as in the merged unit extradata/ExtraReservedMarkers_1821a0.h
 // g_reserveTime20a0898, unk0C, unk14, a_index, a_actor, a_time, Arg0, Arg1, Arg2: GUESS(low)
 // BSReadWriteLock, BSWriteLockGuard: declared and labelled in bscore/BSReadWriteLock.h

@@ -6,9 +6,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 (BSHandleRefObject::DecRefCount)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006a0000_o2.cpp:39862 (CharController::SetPositionNi, a helper of the same shape as SetGamePosition)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_c_o2_mnipoint3copy-nipoint3ops.cpp:58 (NiToHk, the same conversion as a function)
-// PlayerCamera, PlayerCamera::cameraTarget, PlayerCamera::rigidBody, TESForm, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, x, y, z, Actor, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSPointerHandle, a_handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// PlayerCamera, PlayerCamera::cameraTarget, PlayerCamera::rigidBody, TESForm, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, x, y, z, Actor, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSPointerHandle, BSPointerHandleManagerInterface::a_handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PlayerCamera::UpdateCameraRigidBodyPos: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSHandleRefObject::kRefCountMask, BSHandleRefObject::refCount, BSHandleRefObject::unk0C, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandle::handle, a_out, kIndexMask, kAgeMask, kInUseBit, kIndexShift: GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
+// BSHandleRefObject::refCount, BSHandleRefObject::unk0C, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandle::handle, a_out, kIndexMask, kAgeMask, kInUseBit, kIndexShift: GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
+// BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer: STANDIN GUESS(low); named as in skyrim_shared/saveload/HandleManager18ff80_442be0.h, declared again because that header has its own NiPointer
 // g_zeroVector: GUESS(low); named as in bshavok/CinfoTransform.h
 // OBJ_REFR::unk00, TESObjectREFR::unk30, TESForm::unk08, PlayerCamera::unk000, PlayerCamera::unk040, SetGamePosition, a_body, a_position, kCameraMemoryContext, kGameToHavokScale: GUESS(low)

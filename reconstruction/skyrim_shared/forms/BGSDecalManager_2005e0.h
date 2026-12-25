@@ -6,14 +6,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_4_f4.cpp:730
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140184800.cpp:224 (the later form of the emitter update)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141410000_e_f4_mbstarray.cpp:277 (the copy constructor and destructor of BSTArrayIterator)
-// BGSDecalManager::UpdateDecalEmitters: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// DecalCleanupOwner::BGSDecalManager_UpdateDecalEmitters (BGSDecalManager::UpdateDecalEmitters here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BGSDecalEmitter::Update, BGSDecalEmitter::~BGSDecalEmitter, BSTArrayIterator, m_pItem, QItemPtr, QBegin, QEnd, RemoveFast, auiCount, auiIndex, aOther, BSTArrayBase::MoveItems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSDecalManager, decalCountCurrentFrame, skinDecalCountCurrentFrame, decalCount, skinDecalCount, decals, decalEmitters: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, and the emitters are plain pointers here because the image deletes them directly
 // BGSDecalEmitter, unk04, pad05, pad06, impactData, particleEmitter, BGSImpactData, BSTempEffectSimpleDecal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffectParticle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, only the counted base is declared
-// BSTArray, BSTArrayBase, BSTArray::data, _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray, BSTArrayBase, BSTArray::data, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiRefObject::_refCount, NiRefObject::_pad0C, NiPointer, NiPointer::_ptr, NiPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSDecalManager::unk00, unk14, BGSDecalEmitter::unk00, BSTArray::unk0C, BSTArrayBase::unk04, BSTArray::IndexOf, aPos, a_item, a_items, a_to, a_from, a_count, a_itemSize: GUESS(low)
+// BSTArray::unk0C, BSTArrayBase::unk04, BSTArray::IndexOf, aPos, a_item, a_items, a_to, a_from, a_count, a_itemSize: GUESS(low)
+// BGSDecalManager::unk00, BGSDecalManager::unk14, BGSDecalEmitter::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: BGSDecalManager::UpdateDecalEmitters, BGSDecalEmitter::~BGSDecalEmitter, BSTArrayIterator (constructors, destructor, operator*, operator++, operator!=), BSTArray (QItemPtr, QBegin, QEnd, RemoveFast) from the cited siblings; NiPointer (destructor, reset) and NiRefObject::DecRefCount from CommonLibSSE-NG
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)

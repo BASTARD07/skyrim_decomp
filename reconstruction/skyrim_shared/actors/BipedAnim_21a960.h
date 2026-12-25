@@ -10,7 +10,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c03e0.cpp:701
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:137733 (an older version; read after drafting, nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:630 resembles TESForm::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BipedAnim::kNoSlot, TESForm::AsActor, RefrPointer, a_slot, a_object, a_flag3, a_flag4, a_name, a_flag, a_child, refCount, unk08, unk0004, unk000, unk1B, unk2774: GUESS(low)
+// BipedAnim::kNoSlot, TESForm::AsActor, RefrPointer, a_slot, GetBoneFromName::a_object, Function218000::a_object, a_flag3, a_flag4, GetBoneFromName::a_name, GetBoneFromName::a_flag, refCount, unk08, unk0004, unk000, unk1B, unk2774: GUESS(low)
+// NiNode::a_child: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter of DetachChild2
 // Slot01 to Slot37 of NiAVObject and NiNode: GUESS(low); virtual slots that are not used here
 // HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once

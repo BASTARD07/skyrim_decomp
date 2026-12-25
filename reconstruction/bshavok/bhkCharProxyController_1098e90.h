@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141dc0000_7_o2.cpp:670
 // bhkCharProxyController, bhkCharacterController, hkpCharacterProxyListener, bhkCharacterProxy, bhkCharacterPointCollector, bhkWorld: EXE_RTTI
 // CheckSupportImpl, GetPositionImpl, SetPositionImpl, GetTransformImpl, SetTransformImpl, GetLinearVelocityImpl, SetLinearVelocityImpl, GetCollisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Unk_09, Unk_0A, Unk_0B, Unk_0C, surfaceInfo, flags, kCanJump, proxy, unk5A0, unk5A8, a_pos, a_applyCenterOffset, a_forceWarp, a_tranform, a_velocity, a_collisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Unk_09, Unk_0A, Unk_0B, Unk_0C, surfaceInfo, flags, CHARACTER_FLAGS::kCanJump, proxy, unk5A0, unk5A8, a_pos, a_applyCenterOffset, a_forceWarp, a_tranform, a_velocity, a_collisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessConstraintsCallback, ContactPointAddedCallback, ContactPointRemovedCallback, CharacterInteractionCallback, ObjectInteractionCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used
 // bhkRefObject, bhkSerializable, SetReferencedObject, AdjustRefCount, GetWorld1, GetWorld2, referencedObject, serializable, a_object, a_increment, ignoredCollisionStartCollector, unk220, unk228, unk230, unk238: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpSurfaceInfo, supportedState, surfaceNormal, surfaceVelocity, surfaceDistanceExcess, surfaceIsDynamic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

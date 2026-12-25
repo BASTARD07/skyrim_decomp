@@ -7,13 +7,13 @@
 // NiTListItem, NiTListItem::next, NiTListItem::prev, NiTListItem::element, NiTPointerList, NiTPointerList::head, NiTPointerList::tail: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BSDecalPlacementVectorExtraData, NiAVObject::GetExtraDataByName, NiAVObject::RemoveExtraData: CRASHLOGGER_PDB(59818@2026.10.24)
-// BipedAnim::RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// BipedAB::BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone (a member of BipedAnim without the prefix here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiTPointerList::Find: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the call in the cited body, the body here is from the listing
 // NiTPointerList::GetNext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); through bsshader/ShadowSceneNode_1539b10.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_004a0000_od.cpp:3984
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (NiTPointerList::GetNext)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_b_o2.cpp:136 resembles NiTPointerList::GetNext (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSDecalPlacementVectorExtraData::shapes, NiTPointerList::count, NiNode::childCapacity, NiNode::childCount, a_object, a_name, a_flag, a_element, a_pos: GUESS(low)
+// BSDecalPlacementVectorExtraData::shapes, NiTPointerList::count, NiNode::childCapacity, NiNode::childCount, a_object, GetBoneFromName::a_name, GetExtraDataByName::a_name, RemoveExtraData::a_name, GetBoneFromName::a_flag, a_element, a_pos: GUESS(low)
 // unk08, unk0C, unk10, unk14, unk18, unk000, unk110, unk120, unk138: GUESS(low)
 #pragma once
 

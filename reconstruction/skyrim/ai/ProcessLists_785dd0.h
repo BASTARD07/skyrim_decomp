@@ -9,7 +9,7 @@
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unk08: GUESS(low)
 // TESObjectREFR::GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged header skyrim_shared/refs/TESObjectREFR.h gives this callee
-// a_other, a_ignoreDisabled, a_ignoreWorldspace: GUESS(low); as in the merged header skyrim_shared/refs/TESObjectREFR.h
+// GetDistanceBetweenSquared::a_other, a_ignoreDisabled, GetDistanceBetweenSquared::a_ignoreWorldspace: GUESS(low); as in the merged header skyrim_shared/refs/TESObjectREFR.h
 // ActorRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer, as in the merged unit skyrim/ai/ProcessLists_7861a0.h
 // g_player: GUESS(low); the player pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there

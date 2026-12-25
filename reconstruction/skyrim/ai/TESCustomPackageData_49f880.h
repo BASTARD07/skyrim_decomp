@@ -10,7 +10,7 @@
 // InitWaitForDialoguePackageData, CreatePackageData, arTypeName, BGSPackageDataList::Add, apData, auiUID, BGSPackageDataList::DeleteData, BGSPackageDataBool::Set, value, flags, BGSPackageDataFloat::Data, SetLocType, aeType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit skyrim/ai/BGSPackageDataLocation_44dfd0.h calls SetLocType Function4a3490
 // BGSPackageDataLocation::pointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PACK_LOC_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kNearPackageStartLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PackageLocation::kNearPackageStartLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PackageLocation::operator new, a_size, kBoolValue, g_floatTypeName, g_boolTypeName, g_locationTypeName, unk08, unk10: GUESS(low); guess: which name stands for which type follows the cited siblings
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once

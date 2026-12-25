@@ -11,8 +11,8 @@
 // Adapted bodies: BSTArray::ForEach, BSTArrayConstIterator, p, RegionSetIntersectTester's call operator and TESRegion::IsDeleted from the cited siblings; BSTArray::empty, begin and end from CommonLibSSE-NG include/RE/B/BSTArray.h (MIT).
 // PlayerRegionState: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the PDB calls the two members regions and unk41
 // BorderRegions, bLastTestInBorderRegion, IsInsideRegion, IsDeleted, TESRegionPoint::TESRegionPoint, x, y, BSContainer, ForEachResult, kStop, kContinue, ForEach, RegionSetIntersectTester, testPoint, bInsideARegion: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESRegion, formFlags, pointLists, TESRegionPointList, TESRegionPoint, BSSimpleList, item, next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members read here
-// BSTArray, _data, _capacity, _size, empty, begin, end, NiPoint3, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESRegion, formFlags, pointLists, TESRegionPointList, RE::TESRegionPoint, BSSimpleList, item, next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members read here
+// BSTArray, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, _size, empty, begin, end, NiPoint3, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function7798f0, HasContent, a_position, a_point, a_region, a_functor, Functor, element, tester, a_p, a_other, kDeletedBit, unk00, unk08, unk0C, unk14, unk40, unk42: GUESS(low)
 #pragma once
 

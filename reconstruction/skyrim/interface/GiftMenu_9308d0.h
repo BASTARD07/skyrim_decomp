@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140219d00.cpp:318 (BSTArrayIterator::operator++)
 // GiftMenu, GiftMenu::itemList, GiftMenu::itemCard, GiftMenu::unk58, ItemList, ItemCard, TESForm, TESObjectREFR, Actor, ActorHandle, InventoryChanges: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); declared as in bsscript/GameFunctions_35c9a0.h
-// BSTArrayIterator, BSTArrayIterator::current, GiftArray::GetData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bscore/BSTArray_524890.h
+// BSTArrayIterator, BSTArrayIterator::current, BSTArray::GetData (GiftArray::GetData here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bscore/BSTArray_524890.h
 // GiftArray, GiftArray::begin, GiftArray::end, BSTArrayIterator::operator*, BSTArrayIterator::operator++, BSTArrayIterator::operator!=, a_array, a_index, a_other: GUESS(low)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, a_handle, a_out: STANDIN GUESS(low); after skyrim/ai/DialoguePackage_7b91d0.h and skyrim/magic/CommandEffect_5c4970.h
 // g_gifterHandle3256688: GUESS(low); named as in GiftMenu_930040.h

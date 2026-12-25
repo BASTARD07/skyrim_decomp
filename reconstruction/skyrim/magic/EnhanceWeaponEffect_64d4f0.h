@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EnhanceWeaponEffect, Actor::GetEquippedWeaponEnchantment: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicCaster, MagicCaster::GetCasterAsActor, MagicItem, TESBoundObject, TESObjectWEAP, EnchantmentItem, Actor, ActorState2, ActorState2::weaponState, Actor::actorState2, WEAPON_STATE, kSheathed, kWantToDraw, kDrawing, kDrawn, kWantToSheathe, kSheathing: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// EnhanceWeaponEffect::CheckCast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the CrashLogger PDB calls this function EnhanceWeaponEffect::IsApplied
+// FUN_140d23940 (a comment there names it EnhanceWeaponEffect::CheckCast, the name used here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the CrashLogger PDB calls this function EnhanceWeaponEffect::IsApplied
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_3_o2.cpp:817
 // Obj64d610, Obj64d610::Function64d610, Obj64d620, Obj64d620::Function64d620, GlobalPush_153890: GUESS(low); named as in their merged units
-// Actor::GetWeapon6ca140, GetReasonId, TextGetter, kNoReasonId, g_noWeaponReason20b5788, g_enchantedReason20b578c, a_caster, a_arg2, a_arg3, a_reason, a_rightHand, a_id, a_text, unk000, unk0: GUESS(low)
+// Actor::GetWeapon6ca140, GetReasonId, TextGetter, kNoReasonId, g_noWeaponReason20b5788, g_enchantedReason20b578c, CheckCast::a_caster, a_arg2, a_arg3, a_reason, a_rightHand, a_id, a_text, unk000, unk0: GUESS(low)
 // Slot00 to Slot0B of MagicCaster: GUESS(low); virtual slots that are not used here
 #pragma once
 

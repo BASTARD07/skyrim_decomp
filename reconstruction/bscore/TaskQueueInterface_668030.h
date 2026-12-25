@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_9_f2.cpp:192
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/misc/taskqueueinterface.cpp:1612 (the function of the same name, which packs only three arguments; nothing was adapted from it)
-// TaskQueueInterface, Actor, AIProcess, ActorHandle, NiPoint3, x, y, z, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QueueActorKill, GetKillQueued, SetKillQueued, GetHandle, iHandle, GetDeathForce, GetDeathForceDirection, DISMEMBER_DATA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TaskQueueInterface, Actor, AIProcess, RE::ActorHandle, NiPoint3, x, y, z, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// QueueActorKill, GetKillQueued, SetKillQueued, GetHandle, BSUntypedPointerHandle::iHandle (a member of ActorHandle here), GetDeathForce, GetDeathForceDirection, DISMEMBER_DATA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPackedTaskArg, uiValue, fValue, bValue, pValue, BSPackedTask, uiType, kArgs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // apActor, afDamage, apDismemberData, abSendEvent, abRagdollInstant, task, fForce, kDirection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiPoint3::NiPoint3, a_rhs: GUESS(low); a member-wise copy, as in the merged unit bsaudio/BSXAudio2AudioListener_cd8b90.h
+// a_rhs: GUESS(low); the parameter of the member-wise copy constructor of NiPoint3, as in the merged unit bsaudio/BSXAudio2AudioListener_cd8b90.h
 // QueueTask, a_task, a_queued, kActorKillTask, kDefaultDeathForce, unk000: GUESS(low); the callees at 0x6ff1e0 and 0x6ff250 are merged as AIProcess::Function6ff1e0 and Function6ff250
 #pragma once
 

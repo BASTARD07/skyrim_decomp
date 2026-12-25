@@ -4,11 +4,12 @@
 // SummonPlacementEffect, SummonPlacementEffect::ProcessEvent, SummonPlacementEffect::location, SummonPlacementEffect::cloneTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ReferenceEffect, ReferenceEffect::controller, ReferenceEffectController, ReferenceEffectController::HandleEvent, SimpleAnimationGraphManagerHolder, BSTEventSink, BSTEventSink::ProcessEvent, BSTEventSource, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSAnimationGraphEvent, BSAnimationGraphEvent::tag, BSAnimationGraphEvent::holder, BSAnimationGraphEvent::payload, BSEventNotifyControl, kContinue, kStop, TESObjectREFR, BGSArtObject, NiAVObject, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// BSFixedString, BSFixedString::_data, BSFixedString::length, BSFixedString::c_str, BSFixedString::operator==, FixedStrings, FixedStrings::GetSingleton, FixedStrings::endAnim, BSAudioManager, BSAudioManager::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSFixedString, BSFixedString::_data, BSFixedString::length, BSFixedString::c_str, BSFixedString::operator==, RE::FixedStrings, FixedStrings::GetSingleton, FixedStrings::endAnim, BSAudioManager, BSAudioManager::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSSoundHandle, BSSoundHandle::BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state, BSSoundHandle::SetObjectToFollow, BSSoundHandle::Play: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // SummonPlacementEffect::artObject, SummonPlacementEffect::artObject3D, SummonPlacementEffect::loadedDataSubBuffer, SummonPlacementEffect::animationComplete, BSAudioManager::GetSoundHandleByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // FixedStrings::FixedStrings, FixedStrings::~FixedStrings: GUESS(low); as in skyrim/magic/NonActorMagicCaster_5d91e0.h
-// GetSoundEventName1f4ff0, kInvalidID, kSoundFlags, singleton, a_handle, a_name, a_flags, a_object, a_other, a_text, unk00, unk08, unk38, unk000, unk458: GUESS(low)
+// GetSoundEventName1f4ff0, kSoundFlags, singleton, a_handle, a_name, a_object, a_other, a_text, unk00, unk08, unk38, unk000, unk458: GUESS(low)
+// BSSoundHandle::kInvalidID, a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_flags is the last parameter of BSAudioManager::BuildSoundDataFromEditorID, the name there for GetSoundHandleByName
 #pragma once
 
 #include <cstddef>
