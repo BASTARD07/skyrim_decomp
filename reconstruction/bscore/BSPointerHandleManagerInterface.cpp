@@ -1,4 +1,4 @@
-// Source exposure: mixed.
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing
 // 0x240f50 BSPointerHandleManagerInterface::GetHandle
 // 0x18ff80 BSPointerHandleManagerInterface<TESObjectREFR, BSPointerHandleManager>::GetSmartPointer
