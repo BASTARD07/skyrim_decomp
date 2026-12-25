@@ -5,7 +5,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_92660.h"
 
-// Registers initialization callbacks for effect id 0x2D into global state.
+// Invokes Helper_5d0880 with &g_state_92660, id 0x2D, &CallbackA_5c79d0, &CallbackB_5c7720, and nullptr.
 void Function92660()
 {
     Helper_5d0880(&g_state_92660, 0x2D, &CallbackA_5c79d0, &CallbackB_5c7720, nullptr);

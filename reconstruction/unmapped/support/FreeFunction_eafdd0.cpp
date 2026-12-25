@@ -5,7 +5,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_eafdd0.h"
 
-// Clears g_flag_eafdd0 if set and runs the two shutdown helpers.
+// Clears g_flag_eafdd0 if set and calls Helper_eadaa0() followed by Helper_eae560().
 void Functioneafdd0()
 {
     if (g_flag_eafdd0)

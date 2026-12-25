@@ -8,11 +8,10 @@
 
 #include <intrin.h>
 
-// Releases g_lock_15a7858 when multithreaded initialization is active and a_nested is false.
+// Clears g_lock_15a7858 atomically when Helper_15a8ab0() returns non-zero and a_nested is zero.
 void Function15a7858(std::uint8_t a_nested)
 {
     if (Helper_15a8ab0() && a_nested == 0) {
-        // Atomic exchange clears the startup lock pointer using xchg.
         _InterlockedExchangePointer(&g_lock_15a7858, nullptr);
     }
 }

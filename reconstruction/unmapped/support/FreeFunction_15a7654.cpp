@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_15a7654.h"
 
-// Uninitializes CRT state for DLL unload along either the managed or native path.
+// Dispatches to Helper_15a9c06(&g_state_15a7654) when Helper_15a8ab0() is non-zero, or Helper_15a9c18() when Helper_15b9db4() is zero.
 void Function15a7654()
 {
     if (Helper_15a8ab0() != 0)

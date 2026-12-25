@@ -10,6 +10,6 @@ __m128 __vectorcall Function15a8096(__m128 a_0, __m128 a_1)
 {
     // Replicates the low lane of a_0 and a_1 into packed float lanes.
     const __m128 packed = _mm_shuffle_ps(a_0, a_1, 0);
-    // Adds the four-float vector constant before tail-calling Helper_15a8d00.
+    // Adds g_vec_15a8096 before tail-calling Helper_15a8d00.
     return Helper_15a8d00(_mm_add_ps(packed, g_vec_15a8096));
 }

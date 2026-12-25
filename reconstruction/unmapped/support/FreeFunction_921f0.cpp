@@ -5,7 +5,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_921f0.h"
 
-// Registers the absorb effect descriptor with its factory and target check callbacks.
+// Invokes Helper_5d0880 with g_name_921f0, id 4, Helper_5b9d90, 0, and Helper_5e6fc0.
 void Function921f0()
 {
     Helper_5d0880(g_name_921f0, 4u, Helper_5b9d90, 0u, Helper_5e6fc0);

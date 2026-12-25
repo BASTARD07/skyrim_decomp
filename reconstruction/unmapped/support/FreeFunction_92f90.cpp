@@ -5,7 +5,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_92f90.h"
 
-// Registers handlers for slot 0x1F on the global target object.
+// Invokes Helper_5d0880 with &g_target_92f90, id 0x1F, &Helper_5e6b60, 0, and &Helper_5e6fc0.
 void Function92f90()
 {
     Helper_5d0880(&g_target_92f90, 0x1Fu, &Helper_5e6b60, 0u, &Helper_5e6fc0);
