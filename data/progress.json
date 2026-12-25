@@ -32294,7 +32294,7 @@
 {"id":"sse-steam-1-7-104-0x8f7110","build_id":"sse-steam-1-7-104","rva":9400592,"size":194,"status":"mapped","name":"HorseCameraState::Unk_0A","name_origin":"COMMUNITY","name_source":"@f9247e0a","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x8f7360","build_id":"sse-steam-1-7-104","rva":9401184,"size":692,"status":"mapped","name":"ThirdPersonState::UpdateRotation","name_origin":"COMMUNITY","name_source":"@bd825bbb","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x8f7650","build_id":"sse-steam-1-7-104","rva":9401936,"size":73,"status":"matched","name":"HorseCameraState::~HorseCameraState","name_origin":"COMMUNITY","name_source":"@9391dff6","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x8f7650.json","report":"reports/sse-steam-1-7-104/0x8f7650.json"},
-{"id":"sse-steam-1-7-104-0x8f7700","build_id":"sse-steam-1-7-104","rva":9402112,"size":605,"status":"mapped","name":"IronSightsState::Update","name_origin":"COMMUNITY","name_source":"@570bf04b","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
+{"id":"sse-steam-1-7-104-0x8f7700","build_id":"sse-steam-1-7-104","rva":9402112,"size":605,"status":"matched","name":"IronSightsState::Update","name_origin":"COMMUNITY","name_source":"@570bf04b","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x8f7700.json","report":"reports/sse-steam-1-7-104/0x8f7700.json"},
 {"id":"sse-steam-1-7-104-0x8f79a0","build_id":"sse-steam-1-7-104","rva":9402784,"size":78,"status":"mapped","name":"IronSightsState::GetCurrentPosition","name_origin":"COMMUNITY","name_source":"@d54dae16","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x8f79f0","build_id":"sse-steam-1-7-104","rva":9402864,"size":288,"status":"mapped","name":"PlayerCamera::ctor","name_origin":"COMMUNITY","name_source":"@6177d1aa","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x8f7cf0","build_id":"sse-steam-1-7-104","rva":9403632,"size":2438,"status":"mapped","name":"PlayerCamera::SetCameraRoot","name_origin":"COMMUNITY","name_source":"@f06f7568","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
@@ -107633,7 +107633,8 @@
 {"id":"sse-steam-1-7-104-0x14133c0","build_id":"sse-steam-1-7-104","rva":21050304,"size":240,"status":"matched","name":"Function14133c0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x14133c0.json","report":"reports/sse-steam-1-7-104/0x14133c0.json"},
 {"id":"sse-steam-1-7-104-0x1413810","build_id":"sse-steam-1-7-104","rva":21051408,"size":2006,"status":"matched","name":"Function1413810","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1413810.json","report":"reports/sse-steam-1-7-104/0x1413810.json"},
 {"id":"sse-steam-1-7-104-0x1444580","build_id":"sse-steam-1-7-104","rva":21251456,"size":512,"status":"matched","name":"Function1444580","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1444580.json","report":"reports/sse-steam-1-7-104/0x1444580.json"},
-{"id":"sse-steam-1-7-104-0x1444790","build_id":"sse-steam-1-7-104","rva":21251984,"size":7270,"status":"matched","name":"Function1444790","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1444790.json","report":"reports/sse-steam-1-7-104/0x1444790.json"}
+{"id":"sse-steam-1-7-104-0x1444790","build_id":"sse-steam-1-7-104","rva":21251984,"size":7270,"status":"matched","name":"Function1444790","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1444790.json","report":"reports/sse-steam-1-7-104/0x1444790.json"},
+{"id":"sse-steam-1-7-104-0x7a3020","build_id":"sse-steam-1-7-104","rva":8007712,"size":561,"status":"matched","name":"Function7a3020","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x7a3020.json","report":"reports/sse-steam-1-7-104/0x7a3020.json"}
   ],
   "milestones": [
     {
@@ -107675,7 +107676,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-25T20:48:05Z",
+  "updated_at": "2026-12-25T20:48:59Z",
   "work_items": [
     {
       "id": "pin-target",

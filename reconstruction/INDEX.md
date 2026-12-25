@@ -42153,6 +42153,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_7a2ec0` | `Function7a2ec0` (GUESS) | `sse-steam-1-7-104` / `0x7a2ec0` / 114 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7a2ec0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_7a2f40` | `Function7a2f40` (GUESS) | `sse-steam-1-7-104` / `0x7a2f40` / 90 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7a2f40.json` | matched | full | - |
 | `unmapped/support/FreeFunction_7a2fa0` | `Function7a2fa0` (GUESS) | `sse-steam-1-7-104` / `0x7a2fa0` / 114 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7a2fa0.json` | matched | full | - |
+| `unmapped/support/Obj7a3020` | `Function7a3020` (GUESS) | `sse-steam-1-7-104` / `0x7a3020` / 561 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x7a3020.json` | matched | full | - |
 | `unmapped/support/FreeFunction_7a3260` | `Function7a3260` (GUESS) | `sse-steam-1-7-104` / `0x7a3260` / 152 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7a3260.json` | matched | full | - |
 | `skyrim/ai/movement/MovementHandlerAgentDirectControl_7a3300` | `Function7a3300` (GUESS) | `sse-steam-1-7-104` / `0x7a3300` / 188 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x7a3300.json` | matched | full | - |
 | `unmapped/leaves/MovementHandlerAgentDirectControl_7a33d0` | `Function7a33d0` (GUESS) | `sse-steam-1-7-104` / `0x7a33d0` / 172 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7a33d0.json` | matched | full | - |
@@ -49563,7 +49564,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/camera/HorseCameraState_8f76a0` | `HorseCameraState::GetFreeRotationMode` (GUESS) | `sse-steam-1-7-104` / `0x8f76a0` / 28 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f76a0.json` | matched | full | open |
 | `unmapped/leaves/TableStoreLeaf8f76c0` | `TableStoreLeaf8f76c0::~TableStoreLeaf8f76c0` (GUESS) | `sse-steam-1-7-104` / `0x8f76c0` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f76c0.json` | matched | family | open |
 | `skyrim/controls/IronSightsState_8f76e0` | `IronSightsState::Begin` (GUESS) | `sse-steam-1-7-104` / `0x8f76e0` / 14 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f76e0.json` | matched | full | open |
-| - | `IronSightsState::Update` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f7700` / 605 | - | - | mapped | - | - |
+| `skyrim/controls/IronSightsState_8f7700` | `IronSightsState::Update` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f7700` / 605 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f7700.json` | matched | full | - |
 | `skyrim/controls/IronSightsState` | `IronSightsState::GetRotation` (GUESS) | `sse-steam-1-7-104` / `0x8f7970` / 35 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f7970.json` | matched | full | open |
 | - | `IronSightsState::GetCurrentPosition` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f79a0` / 78 | - | - | mapped | - | - |
 | - | `PlayerCamera::ctor` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f79f0` / 288 | - | - | mapped | - | - |
