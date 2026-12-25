@@ -5,7 +5,7 @@
 // CombatBehaviorTreeNodeObject3: EXE_RTTI STANDIN; a view of the node class of the same name, whose merged form derives from a base without a constructor
 // arg0, arg1, arg2, a_arg0, a_arg1, a_arg2, kAcquireFlagUnk4, kAimPriorityUnk4, kText_1837610, kText_1845aa8, kText_1957c58, kText_1957c70, kText_1957c88, kText_1957c98, kText_1957cb8, kText_1957cd0, kText_1957ce0, kText_1957cf8, kText_1957d08, kText_1957d20, kText_1957d38, kText_1957d48, kText_1957d60, kText_1957d70, kText_1b58020: GUESS(low)
 // CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ConditionalNode, MemberFunc, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
-// CombatAcquireItem, CombatBehaviorAcquireItem, CombatBehaviorContextAcquireWeapon, CombatBehaviorFindWeapon: from skyrim/ai/combat/CombatBehaviorAcquireItem.h, labelled there
+// CombatAcquireItem, CombatBehaviorAcquireItem, CombatBehaviorContextAcquireWeapon, CombatBehaviorFindWeapon, Function879e60, Function879ed0, Function879ee0, Function879ef0: from skyrim/ai/combat/CombatBehaviorAcquireItem.h, labelled there
 #pragma once
 
 #include "CombatBehaviorAcquireItem.h"
