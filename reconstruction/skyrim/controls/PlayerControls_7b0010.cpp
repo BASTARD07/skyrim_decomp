@@ -5,7 +5,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_4_o2_mbstarrayheap.cpp:274 (PlayerControls::ShouldProcessPlayerInput, the name)
 // 0x7b0010 PlayerControls::ShouldProcessPlayerInput
 // HasValidHandle, a_handle, index, entry, kIndexMask, kAgeMask, kInUseBit, kIndexShift: GUESS(low); as in skyrim_shared/saveload/BGSSaveLoadManager_623310.cpp
-// handle: GUESS(low)
 // Adapted bodies: UI::GameIsPaused follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/U/UI.cpp (MIT); HasValidHandle follows the function of that name in skyrim_shared/saveload/BGSSaveLoadManager_623310.cpp (this project, MIT)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "PlayerControls_7b0010.h"
@@ -51,8 +50,7 @@ bool PlayerControls::ShouldProcessPlayerInput() const
         return false;
     }
 
-    const ActorHandle handle = g_playerHandle3230774;
-    if (g_refrDispatcher31df410->Function5503f0(handle)) {
+    if (g_refrDispatcher31df410->Function5503f0(GetPlayerHandle())) {
         return false;
     }
     if (g_player3230778->GetLifeState() != ACTOR_LIFE_STATE::kAlive || g_player3230778->GetKillQueued()) {

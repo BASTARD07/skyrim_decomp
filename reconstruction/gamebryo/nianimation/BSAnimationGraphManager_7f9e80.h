@@ -6,7 +6,7 @@
 // BSAnimationGraphManager, BShkbAnimationGraph (only named here): EXE_RTTI
 // BSAnimationGraphChannel, PollChannelUpdateImpl, ResetImpl, a_arg1, boundChannels, bumpedChannels, graphs, subManagers, variableCache, updateLock, dependentManagerLock, activeGraph, generateDepth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ResetChannelArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSAnimationGraphVariableCache, animationGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSAnimationGraphVariableCache, animationGraph, BSAnimationGraphManager::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AnimVariableCacheInfo: GUESS(low); as in the merged AnimationStreamLoadGame_553230.h
 // Functionbc0b20, Functionbc22d0, a_channels, a_input, a_flag, unk* fields: GUESS(low)
 // BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here

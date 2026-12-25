@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; the executable's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; the array members are those of bscore/BSTArray_ce0980.h, which names their sources (fo4-private for Add); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_4_o2.cpp:559 (the visitor's members)
 // BSNavmeshInfoMap, BSNavmeshInfoMap::~BSNavmeshInfoMap, GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, IVisitor, a_id, a_results, a_info, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the second argument is a point is a guess
-// IRecursiveVisitor, TraversePortal, VisitDoor, BSPathingDoor, arSourceInfo (a_sourceInfo here), arDestInfo (a_destInfo here), abIsPreferred (a_isPreferred here), apFrom (a_from here), apTo (a_to here), apDoor (a_door here), apMatchingDoor (a_matchingDoor here), TraverseConnectedNavmeshInfos, arStartInfo (a_startInfo here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the slots after the destructor are not visible in the listing
+// IRecursiveVisitor, TraversePortal, VisitDoor, BSPathingDoor, arSourceInfo (a_sourceInfo here), arDestInfo (a_destInfo here), abIsPreferred (a_isPreferred here), apFrom (a_from here), apTo (a_to here), apDoor (a_door here), apMatchingDoor (a_matchingDoor here), TraverseConnectedNavmeshInfos, arStartInfo (a_startInfo here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the visitor's own table has these two slots after the destructor, apart from the table of BSNavmeshInfoMap
 // FindPreferredConnectedNavmeshInfosWithinRadiusVisitor, pResults, pCenter, fRadiusSquared: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshInfoMap::Function11eff00, NavmeshInfoList, a_center, a_radius: GUESS(low)
 #pragma once
@@ -52,9 +52,8 @@ public:
 static_assert(sizeof(BSNavmeshInfoMap) == 0x8, "BSNavmeshInfoMap size");
 
 // Adds the infos of a walk that lie within a radius of the center to a list (the use is the sibling's description).
-class FindPreferredConnectedNavmeshInfosWithinRadiusVisitor : public BSNavmeshInfoMap::IRecursiveVisitor
+struct FindPreferredConnectedNavmeshInfosWithinRadiusVisitor : public BSNavmeshInfoMap::IRecursiveVisitor
 {
-public:
     // Remembers the list, the center and the squared radius.
     FindPreferredConnectedNavmeshInfosWithinRadiusVisitor(NavmeshInfoList& a_results, const NiPoint3& a_center, float a_radius) :
         pResults(&a_results), pCenter(&a_center), fRadiusSquared(a_radius * a_radius)

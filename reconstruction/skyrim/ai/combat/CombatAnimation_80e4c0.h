@@ -128,6 +128,10 @@ static_assert(sizeof(TESActionData) == 0x60, "TESActionData size");
 
 class UtilsClipData;
 
+// noinline: own body at 0x3ba7f0; 0x80e4c0 and 0x80e5d0 call it out of line
+template <>
+BSTArray<UtilsClipData, BSScrapArrayAllocator>::~BSTArray();  // callee at 0x3ba7f0
+
 // The default object (an action) of each animation.
 extern const std::uint32_t g_animDefaultObjects[];  // 0x20b96b8
 

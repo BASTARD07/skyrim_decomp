@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFadeNode: EXE_RTTI
 // BSFadeNode::HasAddonMarkerFlag, NiTimeController, NiTimeController::StartAnimations: CRASHLOGGER_PDB(59818@2026.10.24); the names of the merged units
-// StartAnimations::a_object, HasAddonMarkerFlag::a_node: GUESS(low); the merged unit has a member function without a parameter, the cited Fallout 4 body a static one that is given the node
+// StartAnimations::a_object, HasAddonMarkerFlag::a_node: GUESS(low); the merged unit has a member function without a parameter, the cited Fallout 4 body a static one that is given the node; the image passes the result of AsNode, a node of any class
 // The types of the included headers are declared and labelled there
 #pragma once
 

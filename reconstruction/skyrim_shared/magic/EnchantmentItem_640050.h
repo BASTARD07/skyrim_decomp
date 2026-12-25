@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_4_o2.cpp:523
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_5_o2_mbstarray.cpp:67 (EnchantmentItem::operator new (operatornew in the origin check))
 // EnchantmentItem, Effect, EffectSetting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots by number except the ones used
-// baseEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// baseEffect, GetSpellType, GetCastingType, GetDelivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnchantmentItem::InitEnchantment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name stands only in a comment there, under BGSCreatedObjectManager
 // BGSCreatedObjectManager::SetEffectItemData, arEffectDataA (a_effectData here), abWeapon (a_weapon here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DEFAULT_OBJECT::kBaseWeaponEnchantment, DEFAULT_OBJECT::kBaseArmorEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers are one higher in this build

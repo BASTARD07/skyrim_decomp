@@ -8,7 +8,7 @@
 // SummonPlacementEffect::artObject, SummonPlacementEffect::artObject3D, SummonPlacementEffect::loadedDataSubBuffer, SummonPlacementEffect::animationComplete, BSAudioManager::GetSoundHandleByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetSoundEventName1f4ff0, kSoundFlags, singleton, a_handle, a_name: GUESS(low)
 // a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_flags is the last parameter of BSAudioManager::BuildSoundDataFromEditorID, the name there for GetSoundHandleByName
-// SimpleAnimationGraphManagerLoadingTask, animationGraphManager, loadingTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; owning pointers there, plain ones here
+// SimpleAnimationGraphManagerLoadingTask, animationGraphManager, loadingTask, GetAnimationGraphManagerImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; owning pointers there, plain ones here
 // The types of the included headers are declared and labelled there
 #pragma once
 

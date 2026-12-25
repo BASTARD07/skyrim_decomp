@@ -4,8 +4,8 @@
 // Setting: STANDIN EXE_RTTI; the merged bsmain/Setting_fd1250.h declares its value as one plain number, so its view does not fit the units that read or write the value by type
 // Setting::Data, Data::b, Data::f, Data::i, Data::s, Data::u, Setting::data, Setting::name, Setting::Unk_01: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting::DataType, Setting::SetStringValue: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger puts SetStringValue in a template base of Setting
-// Type, kInt, kFloat, kString, a_name: GUESS(low); the numbers and names of the merged unit unmapped/support/Setting_fc25d0.h, which declares the enum unsigned; the listing fits a signed one
-// a_text: GUESS(low)
+// Type, kInt, kFloat, kString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers are those of the merged unit unmapped/support/Setting_fc25d0.h, which declares the enum unsigned; signed here
+// a_name, a_text: GUESS(low)
 #pragma once
 
 #include <cstdint>

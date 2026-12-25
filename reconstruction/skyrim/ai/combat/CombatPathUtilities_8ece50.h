@@ -2,13 +2,12 @@
 // Code origin: CombatPathUtilities::CreatePath is adapted from the cited sibling body and checked against the pinned image listing; the path classes follow the solved CombatPathT_8e8f40.h, with offsets from the listing; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1411f7bd0.cpp:274 (CombatPathUtilities::CreatePath, the overload for several locations)
-// Community source: BSTArray::~BSTArray resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 (named by the origin check after the code was written; MIT)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 resembles BSTArray::~BSTArray (named by the origin check after the code was written; CC0-1.0)
-// Adapted bodies: the constructor of CombatPathT, which that header does not have, was written for this unit.
+// Adapted bodies: none in this header; CombatPathUtilities::CreatePath in the .cpp follows the cited sibling. The constructor of CombatPathT, which CombatPathT_8e8f40.h does not declare, was written for this unit.
 // CombatPathUtilities, CreatePath, BSTTuple, First, Second, BGSWorldLocation, Point, pSpace, apActor (a_actor here), arDestination (a_destination here), afRadius (a_radius here), aParameters (a_parameters here), arLocationArray (a_locations here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPath, CombatPathT, CombatPathRequest, CombatPathRequestMultiGoal, CombatPathDestination, CombatPathDestinationLocations, CombatPathingRequestMultiGoal: EXE_RTTI; as in the solved CombatPathT_8e8f40.h
 // CombatPath::CombatPath: CRASHLOGGER_PDB(59818@2026.10.24)
 // AITimer, aiTimer, timer, STATE, actorhandle, state, last_state, speed, PathRetryTimer, speedcontroller: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows generated/crashlogger_pdb/types/CombatPath.h
+// CombatObject::GetObjectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function8da190, Function8d95e0, Request, Destination, pathingRequest, DestinationArray, Slot05 to Slot0C of CombatPath, a_other: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
@@ -79,13 +78,6 @@ public:
 static_assert(offsetof(CombatPath, actorhandle) == 0x10, "CombatPath::actorhandle offset");
 static_assert(offsetof(CombatPath, speedcontroller) == 0x30, "CombatPath::speedcontroller offset");
 static_assert(sizeof(CombatPath) == 0x38, "CombatPath size");
-
-// The locations need no destructor of their own.
-template <>
-inline BSTArray<LocationTuple>::~BSTArray()
-{
-    Clear();
-}
 
 // Gives the reference to the request back. Only declared: the class of the request is not known here.
 // noinline: own body at 0x8dd770; the unwind steps of 0x8ece50 call it out of line

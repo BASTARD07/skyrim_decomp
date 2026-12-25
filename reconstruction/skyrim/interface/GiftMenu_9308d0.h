@@ -24,8 +24,8 @@ struct ItemCard;
 
 extern ActorHandle g_gifterHandle3256688;  // data at 0x3256688
 
-// guess: chooses what the menu may list. It has no data: the two callers in the image pass an object they never write,
-// and ItemList::Function930c80 does not read it.
+// guess: a filter without data that chooses what the menu may list. Both callers in the image (0x930390 and 0x9308d0) pass
+// the address of an object of their own that they never write, and ItemList::Function930c80 never reads it.
 struct ItemFilter930c80
 {
 };

@@ -20,6 +20,10 @@
 
 class BSFixedString;
 
+// noinline: own body at 0x1c6510; 0x12133a0 calls it out of line
+template <>
+BSTArray<BSFixedString>::~BSTArray();  // callee at 0x1c6510
+
 struct MovementHandlerOutputDataLargeDelta
 {
     BSTArray<BSFixedString> events;  // 00

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; sibling sources; CrashLogger PDB names; the pinned image listing).
-// Code origin: shared declarations of the units that include this file (through HandleManager18ff80_18ff80.h or BSHandleRefObject_21a4280.h, which declare the handle types first); names as labelled below
+// Code origin: shared declarations of the units that include this file (through HandleManager18ff80_18ff80.h or BSHandleRefObject_3bfd30.h, which declare the handle types first); names as labelled below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_9_f2.cpp:192 (the names of the death force and kill queue members)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_9_f4.cpp:179 (the name Actor::GetActorHandle)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e2e200.cpp:641 (the name AIProcess::ClearCurrentDataforProcess)
@@ -20,11 +20,11 @@
 // AIProcess, AIProcess::processLevel, PROCESS_TYPE, kNone, kHigh, kMiddleHigh, kMiddleLow, kLow: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ACTOR_BASE_DATA::actorBaseFlags (a member of TESActorBase here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ACTOR_BASE_DATA::Flag::kUnique (a bit number in TESNPC here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// voiceType, TESNPC::race, faceNPC, RACE_DATA::flags (TESRace::flags here), defaultVoiceTypes, a_voiceType, DIALOGUE_DATA, topicFlags, DIALOGUE_DATA::type, subtype, Subtype, kHello, TESTopic::data, TESTopicInfo, BGSDialogueBranch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetObjectVoiceType, GetObjectVoiceType, voiceType, TESNPC::race, faceNPC, RACE_DATA::flags (TESRace::flags here), defaultVoiceTypes, a_voiceType, DIALOGUE_DATA, topicFlags, DIALOGUE_DATA::type, subtype, Subtype, kHello, TESTopic::data, TESTopicInfo, BGSDialogueBranch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::~AIProcess, Actor::GetCurrentTarget, Actor::IsInDialogue, Actor::IsOnFlyingMount, Actor::GetEquippedWeaponEnchantment, Actor::GetActorMover, Actor::GetBoundRadius, Actor::GetMovementWeightEffect, TESObjectREFR::GetRotationMatrix, TESNPC::GetNumBaseOverlays, TESNPC::GetFaceTint_1403602B0: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES, a_position: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // TES::CreateTextureImage, TES::GetCell: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::GetDistanceBetweenSquared, TESObjectREFR::GetInventoryChanges, Actor::CanRun, Actor::GetEquippedWeapon, TESNPC::IsFemale, TESRace::GetMovementType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectREFR::GetDistanceBetweenSquared, TESObjectREFR::GetInventoryChanges, Actor::CanRun, Actor::GetEquippedWeapon, TESNPC::IsFemale, TESRace::GetMovementType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged TESObjectREFR_22b2c0.h gives GetInventoryChanges an unused parameter, which the caller here does not pass
 // GetKillQueued, SetKillQueued, CleanUpOtherMobileObjects, UnloadPermanentMagic, CheckSummonedActor, DeleteCastPowers, ClearMagicCasters, GetProcessLevel, GetActorHandle, SetPathfindingGoal, RemoveActorFromPlayercombatList, GetAutoAimActorSimple, ClearAutoAim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); merged units name most of these callees by address
 // RemoveHeadTrackTarget, GetDeathForce, GetDeathForceDirection, ClearCurrentDataforProcess, CheckforNewPackage, ActorPackage, CurrentPackage, pPackage, TESObjectREFR::AddMasterParticleAddonNodes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESNPC::ClearUniqueActor, ReferenceBaseData::IsUniqueActor (a member of TESNPC here), TESObjectREFR::GetTopicInfoForPlayerGreeting, TESTopic::GetAllMatchingInfos, TESTopic::GetMatchingInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -34,7 +34,7 @@
 // g_tes32303b8, g_player3230778, g_invalidHandle219e55c: GUESS(low); the names other merged units give these globals
 // Function687080, Function6e9970, Function721f50, Function6f41d0, Function6bdda0, Function692800, Function756bf0, Function756b80, Function749e90, Function749eb0, Function3c2ec0, Function3c14a0, Function3bfd30, Function3c3b70, Function3e7d10, Function3e6390: GUESS(low)
 // HasFaceGenHead, kFaceGenHeadShift, kSelectedSpellCount, handle1F0, parameters not named above, unk* fields: GUESS(low)
-// NiPointer, ActiveEffect, ActorMagicCaster, ActorMover, BGSMovementType, BSFaceGenNiNode, BSPathingRequest, CombatController, EnchantmentItem, InventoryChanges, MagicItem, MovementControllerNPC, NiNode, NiSourceTexture, SpellItem, TESObjectWEAP, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
+// NiPointer, ActiveEffect, ActorMagicCaster, ActorMover, BGSMovementType, BSFaceGenNiNode, BSPathingRequest, CombatController, EnchantmentItem, InventoryChanges, MagicItem, MovementControllerNPC, NiNode, NiSourceTexture, SpellItem, TESObjectWEAP, TESPackage, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 #pragma once
 
 #include <cstddef>
@@ -68,7 +68,10 @@ class TESObjectWEAP;
 class TESPackage;
 class TESRace;
 class TESTopicInfo;
+struct BSAnimationGraphEvent;
+struct BSTransformDeltaEvent;
 struct LOADED_REF_DATA;
+struct bhkCharacterMoveFinishEvent;
 namespace Movement
 {
     struct MaxSpeeds;

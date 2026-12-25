@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add, through the merged bsshader/BSImagespaceShader_14f43e0.h)
-// Adapted bodies: BSTArray::operator[], begin and end follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT); BSTSmallArrayHeapAllocator::data follows :190 there; BSTArray::Resize from the merged bscore/BSTArray_4f3df0.cpp, the same logic as f4blk_142530000_6_o2.cpp:618 (CC0-1.0); BSTArray::Clear from the merged bscore/BSTArray.h, BSTArray::DestroyItems from the array destructor in bscore/BSTArray_585690.h; BSTArray::ReserveAdditional from unmapped/represented/BSTArrayReserve.cpp; BSTArray::Add and BSTArrayAllocatorFunctor from the merged bsshader/BSImagespaceShader_14f43e0.h, which credits Add to fo4-private (author-permission); BSTArray::Swap, Find, RemoveAll, RemoveAt, RemoveFast, ForEach, QItemPtr, QBegin, QEnd and BSTArrayIterator from the sibling sources cited for them (CC0-1.0); BSTSmallArray::Clear from the destructor in the merged bscore/BSTSmallArray_19aa30.h, without the element destructors
+// Adapted bodies: BSTArray::operator[], begin and end follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT); BSTSmallArrayHeapAllocator::data follows :190 there; BSTArray::Resize from the merged bscore/BSTArray_4f3df0.cpp, the same logic as f4blk_142530000_6_o2.cpp:618 (CC0-1.0); BSTArray::Clear from the merged bscore/BSTArray.h, BSTArray::DestroyItems and BSTArray::~BSTArray from the array destructor in bscore/BSTArray_585690.h; BSTArray::ReserveAdditional from unmapped/represented/BSTArrayReserve.cpp; BSTArray::Add and BSTArrayAllocatorFunctor from the merged bsshader/BSImagespaceShader_14f43e0.h, which credits Add to fo4-private (author-permission); BSTArray::Swap, Find, RemoveAll, RemoveAt, RemoveFast, ForEach, QItemPtr, QBegin, QEnd and BSTArrayIterator from the sibling sources cited for them (CC0-1.0); BSTSmallArray::Clear from the destructor in the merged bscore/BSTSmallArray_19aa30.h, without the element destructors
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142530000_6_o2.cpp:618 (BSTArray::Resize)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_c_f4.cpp:320 (BSTArray::Swap)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140210000_f_o2.cpp:57 (BSTArray::Find)
@@ -30,6 +30,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403f9830.cpp:152 resembles BSTSmallArray::operator[] (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140bd6ed0.cpp:249 resembles BSTSmallArray::begin (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140da19f0.cpp:387 resembles BSTSmallArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Community source: BSTArray::~BSTArray resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 (named by the origin check after the code was written; MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 resembles BSTArray::~BSTArray (named by the origin check after the code was written; CC0-1.0)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
 // BSScrapArray, BSScrapArrayAllocator, BSTSmallArray, BSTSmallArrayHeapAllocator, _data, _capacity, _size, _allocator, heap, local, data, size, empty, begin, end, a_pos, BSContainer, ForEachResult, kStop, kContinue, IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayIterator, m_pItem, aOther, BSTArrayConstIterator, p, QItemPtr, QBegin, QEnd, auiIndex, BSTArrayBase::MoveItems, BSTArray::Swap, BSTArray::Find, BSTArray::RemoveAt, BSTArray::RemoveFast, BSTArray::ForEach, BSTArray::ConstructDefaultItems, BSTArray::DestructItems, other, count: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged bscore/BSTArray_1218440.h gives the name DestructItems to the callee at 0x1218440, which the listing of 0x12181d0 uses for the items an array gains
@@ -191,7 +193,8 @@ public:
 
     // Starts empty.
     BSTArray() {}
-    ~BSTArray();  // for an array of strings: callee at 0x1c6510
+    // Destroys the elements and gives the storage back.
+    ~BSTArray() { Clear(); }
 
     // The first element.
     T* data() const { return static_cast<T*>(this->_data); }
@@ -261,8 +264,9 @@ public:
     }
 
     // Appends an element built from the given values.
+    // noinline: own body at 0x18d300 (furniture marker reservations); 0x182280 calls it out of line
     template <class Arg0, class Arg1, class Arg2>
-    std::uint32_t Add(Arg0 a_first, Arg1 a_second, Arg2 a_third);  // for the furniture markers: callee at 0x18d300
+    std::uint32_t Add(Arg0 a_first, Arg1 a_second, Arg2 a_third);  // callee at 0x18d300
 
     // Exchanges the contents of two arrays.
     void Swap(BSTArray& other)
@@ -340,8 +344,9 @@ public:
         return result;
     }
 
-    void ConstructDefaultItems(std::uint32_t start, std::uint32_t count);  // for the warp messages: callee at 0x1218440
-    void DestructItems(std::uint32_t start, std::uint32_t count);          // for the warp messages: callee at 0x1218480
+    // noinline: own bodies at 0x1218440 and 0x1218480 (warp messages); 0x12181d0 calls both out of line
+    void ConstructDefaultItems(std::uint32_t start, std::uint32_t count);  // callee at 0x1218440
+    void DestructItems(std::uint32_t start, std::uint32_t count);          // callee at 0x1218480
 
 private:
     // Destroys elements in order.

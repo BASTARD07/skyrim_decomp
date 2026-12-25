@@ -5,6 +5,7 @@
 // CombatAreaRadius, CombatArea: EXE_RTTI
 // CombatAreaRadius::Function80ea70 (declared in CombatArea, which adds the slot), a_request: GUESS(low)
 // CombatArea::Slot05, CombatArea::Slot07, CombatArea::Slot08, CombatArea::Slot09, CombatArea::Slot0B, CombatArea::unk18, CombatAreaRadius::center, CombatAreaRadius::unk3C, CombatAreaRadius::radius: GUESS(low); center and radius as in the merged unit CombatAreaRadius_80e890.h
+// CombatObject::GetObjectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatArea::controller: GUESS(low); the owner, read here as a combat controller
 // CombatArea::CheckLocation, a_pos, a_radius: GUESS(low); the name the merged unit CombatController_562d30.h gives slot 06
 // CombatController::unk2C: GUESS(low)
@@ -50,8 +51,9 @@ struct CombatActorLock
 class CombatController
 {
 public:
-    // The cached pointer is used while handleCount is non-zero, the handle otherwise. The steps are those of the merged
-    // skyrim/ai/combat/CombatActorRef.h, whose other members this unit cannot use.
+    // The cached pointer is used while handleCount is non-zero, the handle otherwise. The body is the class's own from
+    // the merged skyrim/ai/combat/CombatActorRef.h, whose other declarations this unit cannot use: both parts are chosen
+    // first and then handed over together, as in CombatController::GetAttacker of the cited Fallout 4 file.
     CombatActorRef GetAttackerRef() const
     {
         std::uint32_t handle;

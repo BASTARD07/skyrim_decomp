@@ -13,7 +13,7 @@
 void GiftMenu::Function9308d0()
 {
     for (BSTArrayConstIterator<TESBoundObject*> it = changedObjects.begin(); it != changedObjects.end(); ++it) {
-        TESBoundObject* object = *it;
+        TESBoundObject* object = *it;  // the callee is given the address of this copy, not of the array's element
         itemList->Function903920(object);
     }
 

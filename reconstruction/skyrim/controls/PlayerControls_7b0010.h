@@ -8,7 +8,7 @@
 // RefrDispatcher, RefrDispatcher::Function5503f0, a_handle, g_refrDispatcher31df410, g_playerHandle3230774: GUESS(low); named as in BGSSaveLoadManager_6231f0.h
 // g_menuManager219e5c0: GUESS(low); named as in HUDMenu_936410.h
 // PlayerControls::actionInterestedActor, PlayerControls::actorArrayLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerControls::Function7af7b0, a_actor, PlayerControlsData::unk2D, PlayerControls::unk054, PlayerControls::unk000, PlayerControlsData::unk00, UI::unk000: GUESS(low)
+// PlayerControls::Function7af7b0, a_actor, GetPlayerHandle, PlayerControlsData::unk2D, PlayerControls::unk054, PlayerControls::unk000, PlayerControlsData::unk00, UI::unk000: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -35,6 +35,9 @@ static_assert(offsetof(UI, numPausesGame) == 0x160, "UI::numPausesGame offset");
 extern UI* g_menuManager219e5c0;  // data at 0x219e5c0
 
 extern ActorHandle g_playerHandle3230774;  // data at 0x3230774
+
+// The handle of the player.
+inline ActorHandle GetPlayerHandle() { return g_playerHandle3230774; }
 
 struct RefrDispatcher
 {

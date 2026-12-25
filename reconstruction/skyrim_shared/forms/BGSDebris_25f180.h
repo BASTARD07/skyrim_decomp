@@ -6,7 +6,7 @@
 // BGSDebris, BGSDebris::~BGSDebris, BGSDebris::InitializeData, BGSDebris::ClearData, BGSDebris::Load, BGSDebris::data, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPreloadable, BGSPreloadable::~BGSPreloadable, BGSPreloadable::InitializeDataComponent, BGSPreloadable::ClearDataComponent, BGSPreloadable::CopyComponent, BGSPreloadable::Unk_04, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDebrisData, BGSDebrisData::percentage, BGSDebrisData::flags, BGSDebrisData::fileName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the two arrays after the file name are left out
-// BSResource::ErrorCode, BSModelDB::Demand, a_modelPath, a_modelOut, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSResource::ErrorCode, BSModelDB::Demand, a_modelPath, a_modelOut, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged unmapped/support/BSModelDB_fc92c0.h has a fourth parameter, which this caller does not pass
 // BSModelDB::DBTraits::ArgsType, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function25f2b0, a_root: GUESS(low)
 // Adapted bodies: BGSDebris::TestHavokLayer from the cited sibling

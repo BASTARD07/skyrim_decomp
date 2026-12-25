@@ -13,7 +13,7 @@
 #include "../../bsmain/Setting_24ebc0.h"
 #include "../../gamebryo/nimain/NiObject_eeae90.h"
 #include "../../gamebryo/nimain/NiPointer_3bfd30.h"
-#include "../refs/BSHandleRefObject_21a4280.h"
+#include "../refs/BSHandleRefObject_3bfd30.h"
 #include "../refs/TESObjectREFR_2f60c0.h"
 
 // Keeps the object alive until a later, safe moment.

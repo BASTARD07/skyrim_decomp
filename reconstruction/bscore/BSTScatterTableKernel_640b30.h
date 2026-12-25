@@ -76,7 +76,8 @@ public:
     }
 
     // Stores the value of a key, whether or not the key had one before.
-    bool SetAt(const Key& a_key, const Value& a_value, const NoOpPreviousValueFunctor& a_previous);  // for created magic items: callee at 0x640b30
+    // noinline: own body at 0x640b30 (created magic items); 0x63f540 calls it out of line
+    bool SetAt(const Key& a_key, const Value& a_value, const NoOpPreviousValueFunctor& a_previous);  // callee at 0x640b30
 
     std::uint32_t unk00;      // 00
     std::uint32_t capacity;   // 04

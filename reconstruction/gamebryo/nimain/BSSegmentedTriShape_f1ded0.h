@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // BSSegmentedTriShape: EXE_RTTI
-// NiTriShape_f17ca0: STANDIN EXE_RTTI; the base class, from gamebryo/nimain/NiTriShape_f17ca0.h, labelled there
+// NiTriShape_f17ca0: STANDIN EXE_RTTI; the merged view of NiTriShape, the base class in the run-time type information, with the constructor called here; from gamebryo/nimain/NiTriShape_f17ca0.h, labelled there
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // NiGeometryData, NiPoint2, NiPoint3, NiColorA: from the headers that gamebryo/nimain/NiTriShape_f17ca0.h includes, labelled there
 // SegmentData, index, unkTriCount, unkFlags, numTris, flags: CRASHLOGGER_PDB(59818@2026.10.24); as in gamebryo/nimain/BSSegmentedTriShape_f1e0c0.h, which calls the record SegmentData_f1e0c0

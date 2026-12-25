@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_9_f4.cpp:266
 // ExtraReservedMarkers::SetMarkerReserved, auiMarkerIndex, apActor, abVal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ExtraReservedMarkers, reservedMarkerArray, MarkerUsedData, actorinMarker, markerID, expiration: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); expiration is a float in the image
-// ExtraReservedMarkers::lock, g_currentTime324430c: GUESS(low); names as in the merged unit skyrim_shared/extradata/ExtraReservedMarkers_1821a0.h
+// ExtraReservedMarkers, ExtraReservedMarkers::GetType, reservedMarkerArray, MarkerUsedData, actorinMarker, markerID, expiration: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); expiration is a float in the image
+// ExtraReservedMarkers::lock: GUESS(low); as in the merged unit skyrim_shared/extradata/ExtraReservedMarkers_1821a0.h
+// g_clock324430c: GUESS(low); the name most merged units give this global
 // g_fReservationExpirationSeconds: OBSERVED; the name string of the setting record at 0x20a0890
 // BSReadWriteLock, BSWriteLockGuard: declared and labelled in bscore/BSReadWriteLock.h
 // Adapted bodies: ExtraReservedMarkers::SetMarkerReserved from the cited sibling
@@ -28,7 +29,7 @@ struct MarkerUsedData
 static_assert(sizeof(MarkerUsedData) == 0xC, "MarkerUsedData size");
 
 // The game time reservations are measured in.
-extern float g_currentTime324430c;  // data at 0x324430c
+extern float g_clock324430c;  // data at 0x324430c
 
 // How long an ordinary reservation lasts.
 extern Setting g_fReservationExpirationSeconds;  // data at 0x20a0890

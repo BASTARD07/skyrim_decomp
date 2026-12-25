@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_4_f4.cpp:730 (BGSDecalEmitter::~BGSDecalEmitter)
 // Adapted bodies: BGSDecalEmitter::~BGSDecalEmitter from the cited sibling (CC0-1.0)
 // BSTempEffectSimpleDecal, BSTempEffectGeometryDecal, BSTempEffectParticle: EXE_RTTI
-// effect3D, permanent, unk40, unk44, unk55, attachedGeometry, attachedGeometryParent, queuedDecal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// effect3D, permanent, unk40, unk44, unk55, attachedGeometry, attachedGeometryParent, queuedDecal, BSTempEffectSimpleDecal::Initialize, BSTempEffectGeometryDecal::Initialize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDecalManager, decalCountCurrentFrame, skinDecalCountCurrentFrame, decalCount, skinDecalCount, decals, decalEmitters, BGSDecalEmitter, unk04, impactData, particleEmitter, BGSImpactData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the community header has NiPointer<BSTempEffect> as the element type of decals, the class used here derives from it, and the emitters are plain pointers here because the image deletes them directly
 // BSTempEffectSimpleDecal::state, QueuedTempEffect: CRASHLOGGER_PDB(59818@2026.10.24)
 // DecalCleanupOwner::BGSDecalManager_UpdateDecalEmitters (BGSDecalManager::UpdateDecalEmitters here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

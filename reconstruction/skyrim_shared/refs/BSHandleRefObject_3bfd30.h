@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/BSHandleRefObject.h:18 resembles BSHandleRefObject::IncRefCount (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:19 resembles BSHandleRefObject::DecRefCount (named by the origin check after the code was written; CC0-1.0)
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable: STANDIN GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandle::handle: STANDIN GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
 
 #include <cstdint>
@@ -38,15 +38,6 @@ public:
     static constexpr std::uint32_t kRefCountMask = 0x3FF;
 };
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
-
-struct HandleEntry
-{
-    std::uint32_t      flags;  // 00
-    std::uint32_t      unk04;  // 04
-    BSHandleRefObject* ptr;    // 08
-};
-static_assert(sizeof(HandleEntry) == 0x10, "HandleEntry size");
-extern HandleEntry g_handleTable[];  // data at 0x21a4280
 
 template <class T>
 class BSPointerHandle

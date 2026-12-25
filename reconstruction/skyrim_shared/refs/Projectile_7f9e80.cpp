@@ -17,6 +17,7 @@ void Projectile::Init3D()
     if (object) {
         object->local.scale = fabsf(scale);
 
+        // NOTE: original; the model is asked for and tested a second time before it is placed.
         NiAVObject* placed = Get3D2();
         if (placed) {
             placed->local.translate = data.location;

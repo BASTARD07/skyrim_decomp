@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist_h_unit.cpp:935
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Partial view of FlameProjectile; its members sit 8 bytes later than in the community base layout.
-// FlameProjectile, FlameProjectile::expirationTimer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FlameProjectile, FlameProjectile::expirationTimer, FlameProjectile::UpdateImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FlameProjectile::ResetExpirationTimer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); both cited bodies have this name; the older New Vegas one empties the list and calls a function as here, the Fallout 4 one only resets the timer and the flag
 // The types of the included headers are declared and labelled there
 #pragma once

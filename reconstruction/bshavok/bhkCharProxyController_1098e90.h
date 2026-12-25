@@ -25,6 +25,8 @@ class hkTransform;
 extern const hkVector4 g_vector3337710;  // rva: 0x3337710, points straight down
 
 // Holds a world's read lock for the length of a scope; without a world nothing is locked.
+// The image keeps mode in the lock object but never reads it back; the Fallout 4 body cited above has the same number
+// beside its world and picks between two unlock calls by it.
 class ScopedWorldReadLock
 {
 public:
@@ -52,7 +54,7 @@ private:
     static constexpr std::uint32_t kRead = 0;
 
     ahkpWorld*    world;  // 00
-    std::uint32_t mode;   // 08; how the lock is held: the cited Fallout 4 body keeps the same number and picks the unlock call by it
+    std::uint32_t mode;   // 08; how the lock is held
 };
 
 struct hkpSurfaceInfo

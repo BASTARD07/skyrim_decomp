@@ -28,7 +28,7 @@ void ExtraReservedMarkers::SetMarkerReserved(std::uint32_t auiMarkerIndex, Actor
         MarkerUsedData& entry = reservedMarkerArray[i];
         if (auiMarkerIndex == entry.markerID) {
             entry.actorinMarker = apActor->GetActorHandle();
-            entry.expiration = g_currentTime324430c + time;
+            entry.expiration = g_clock324430c + time;
             return;
         }
     }
