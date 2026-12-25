@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; sibling symbol map through an included header; CrashLogger PDB names; the pinned image listing).
-// Code origin: Predestroy is adapted from f4blk_140d60000_f_o2.cpp:1299 where the two agree, corrected to the pinned image listing; the inline CleanUpOtherMobileObjects was drafted from the listing, f4blk_140d90000_6_f4.cpp:137 was read after that and gave names only; the array helpers follow CommonLibSSE-NG and a merged unit; names as labelled in the header
+// Code origin: Predestroy is adapted from f4blk_140d60000_f_o2.cpp:1299 where the two agree, corrected to the pinned image listing; the inline CleanUpOtherMobileObjects was drafted from the listing, f4blk_140d90000_6_f4.cpp:137 was read after that and gave names only; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_f_o2.cpp:1299
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_6_f4.cpp:137
@@ -39,7 +39,7 @@ void Actor::Predestroy()
         if (g_player3230778) {
             g_player3230778->RemoveActorFromPlayercombatList(this);
         }
-        if (g_dataHandler219ded8 && !g_dataHandler219ded8->Function1c2280()) {
+        if (g_dataHandler219ded8 && !g_dataHandler219ded8->IsClearingData()) {
             g_processLists219e570->RemoveReferenceMuzzleFlash(this);
             Dispel(true);
             CleanUpOtherMobileObjects();
@@ -59,7 +59,7 @@ void Actor::Predestroy()
     }
     DestroyActorMover();
 
-    if (g_dataHandler219ded8 && !g_dataHandler219ded8->Function1c2280()) {
+    if (g_dataHandler219ded8 && !g_dataHandler219ded8->IsClearingData()) {
         delete currentProcess;
     }
     currentProcess = nullptr;

@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; solved units of this project).
-// Code origin: drafted from the pinned image listing and the cited sibling body; NiPointer::operator= follows CommonLibSSE-NG and BSTSmartPointer::operator= the solved BSTempEffectGeometryDecal_4adbf0.cpp; names are labelled in the header.
+// Code origin: drafted from the pinned image listing and the cited sibling body; BSTSmartPointer::operator= follows the solved BSTempEffectGeometryDecal_4adbf0.cpp; names are labelled in the header.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

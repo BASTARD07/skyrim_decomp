@@ -3,11 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgscamerashot.cpp:330 (BGSCameraShot::GetTargetPos)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_5_f2.cpp:91 (the later form of BGSCameraShot::GetTargetPos)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:53 (the copy constructor and operator= of NiPoint3)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator=)
 // 0x319f60 BGSCameraShot::GetTargetPos
 // position, x, y, z: GUESS(low)
-// Adapted bodies: BGSCameraShot::GetTargetPos from the cited sibling source (CC0-1.0); offsets, order and the call to the camera follow the listing. NiPoint3::operator= has the shape of the cited sibling bodies (CC0-1.0)
+// Adapted bodies: BGSCameraShot::GetTargetPos from the cited sibling source (CC0-1.0); offsets, order and the call to the camera follow the listing
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "BGSCameraShot_319f60.h"
 

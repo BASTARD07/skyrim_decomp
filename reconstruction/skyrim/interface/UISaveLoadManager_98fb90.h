@@ -5,15 +5,19 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a20000_b_f4.cpp:126 (GFxValue::~GFxValue)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141260000_7_f4.cpp:57 (GFxValue::IsManagedValue)
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectRelease, GFxValue::ObjectInterface::PushBack, GFxValue::ObjectInterface::RemoveElements, a_val, a_obj, a_data, a_value, a_idx, a_count, GFxValue::ValueType, GFxValue::kUndefined, GFxValue::kArray, GFxValue::kManagedBit, GFxValue::kTypeMask, GFxValue::GFxValue, GFxValue::~GFxValue, GFxValue::IsManagedValue, GFxValue::IsArray, GFxValue::PushBack, GFxValue::ClearElements, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxMovieView, GFxMovieView::~GFxMovieView, GFxMovieView::GetMovieDef, GFxMovieView::GetCurrentFrame, GFxMovieView::HasLooped, GFxMovieView::GotoFrame, GFxMovieView::GotoLabeledFrame, GFxMovieView::SetPlayState, GFxMovieView::GetPlayState, GFxMovieView::SetVisible, GFxMovieView::GetVisible, GFxMovieView::IsAvailable, GFxMovieView::CreateString, GFxMovieView::CreateStringW, GFxMovieView::CreateObject, a_frameNumber, a_label, a_offset, a_state, a_visible, a_pathToVar, a_string, a_className, a_args, a_numArgs, GFxMovieDef, GPtr, T, GPtr::operator bool, GPtr::operator->, GPtr::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots up to the one called
-// BSTArray, BSTArray::_data, BSTArray::_capacity, BSTArray::_size, UISaveLoadManager, UISaveLoadManager::entryList, UISaveLoadManager::menuName, UISaveLoadManager::unk58, UISaveLoadManager::batchSize: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxMovieView, GFxMovieView::~GFxMovieView, GFxMovieView::GetMovieDef, GFxMovieView::GetCurrentFrame, GFxMovieView::HasLooped, GFxMovieView::GotoFrame, GFxMovieView::GotoLabeledFrame, GFxMovieView::SetPlayState, GFxMovieView::GetPlayState, GFxMovieView::SetVisible, GFxMovieView::GetVisible, GFxMovieView::IsAvailable, GFxMovieView::CreateString, GFxMovieView::CreateStringW, GFxMovieView::CreateObject, a_frameNumber, a_label, a_offset, a_state, a_visible, a_pathToVar, a_string, a_className, a_args, a_numArgs, GFxMovieDef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots up to the one called
+// UISaveLoadManager, UISaveLoadManager::entryList, UISaveLoadManager::menuName, UISaveLoadManager::unk58, UISaveLoadManager::batchSize: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadManager, BGSSaveLoadManager::GetSaveFileEntries, g_saveLoadManager3223e60, BGSSaveLoadFileEntry, UISaveLoadManager::unk54: GUESS(low); named as in UISaveLoadManager_991250.h
 // UISaveLoadManager::StartSaveLoadListLoading, UISaveLoadManager::uiCurrIndex, UISaveLoadManager::bLoadingSaves: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body there has the same steps, two more flags and another way to report
-// UISaveLoadManager::Function991670, a_movie, a_unk, a_listed, a_total, UISaveLoadManager::unk00, BSTArray::unk0C, GFxValue::unk0C: GUESS(low)
+// UISaveLoadManager::Function991670, a_movie, a_unk, a_listed, a_total, UISaveLoadManager::unk00, GFxValue::unk0C: GUESS(low)
+// The types of the included headers are declared and labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../bscore/BSTArray_ce0980.h"
+#include "../../bsscaleform/GPtr_cf3250.h"
 
 class GFxMovieDef;
 
@@ -78,27 +82,7 @@ public:
     virtual void          CreateObject(GFxValue* a_value, const char* a_className, const GFxValue* a_args, std::uint32_t a_numArgs);  // 0D
 };
 
-// A partial view of the counted pointer; copying and releasing are left out.
-template <class T>
-class GPtr
-{
-public:
-    explicit operator bool() const { return _ptr != nullptr; }
-    T* operator->() const { return _ptr; }
-
-    T* _ptr;  // 0
-};
-
 class BGSSaveLoadFileEntry;
-
-template <class T>
-struct BSTArray
-{
-    T*            _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-    std::uint32_t _size;      // 10
-};
 
 class BGSSaveLoadManager
 {
@@ -107,7 +91,7 @@ public:
 };
 extern BGSSaveLoadManager* g_saveLoadManager3223e60;  // data at 0x3223e60
 
-// A partial view, without the bases.
+// Partial view: the base classes are part of unk00.
 class UISaveLoadManager
 {
 public:

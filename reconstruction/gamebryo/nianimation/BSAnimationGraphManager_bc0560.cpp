@@ -13,9 +13,9 @@ bool BSAnimationGraphManager::SetTargets(const BSScrapArray<NiAVObject*>& arNode
 {
     BSSpinLockGuard lock(updateLock);
     bool success = false;
-    if (graphs.GetSize() == arNodeToAnimateA.GetSize()) {
+    if (graphs.size() == arNodeToAnimateA.size()) {
         success = true;
-        for (std::uint32_t index = 0; index < arNodeToAnimateA.GetSize(); ++index) {
+        for (std::uint32_t index = 0; index < arNodeToAnimateA.size(); ++index) {
             if (arNodeToAnimateA[index] && graphs[index]) {
                 if (graphs[index]->GetTargetImpl()) {
                     success = false;

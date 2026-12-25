@@ -6,7 +6,6 @@
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c03e0.cpp:701
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:137733 (an older version; read after drafting, nothing was adapted from it)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:630 resembles TESForm::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "BipedAnim_21a960.h"
 
 // Takes down the parts of one slot: every buffered part that comes from the same item, the slot's current part, and an actor's backpack node.

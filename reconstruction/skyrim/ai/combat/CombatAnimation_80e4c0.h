@@ -7,37 +7,24 @@
 // CombatAnimation, CombatAnimation::CombatAnimation, Execute, ConstructAndExecute, ANIM, STATE, kNoChange, actionData, clipData, state, a_actor, a_target, a_anim: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); RE/C/CombatAnimation.h, whose Execute body is used as it is; ANIM is signed here
 // Adapted bodies: CombatAnimation::CombatAnimation follows the cited sibling (CC0-1.0); CombatAnimation::Execute from powerof3/CommonLibSSE@654e55f include/RE/C/CombatAnimation.h:40 (GPL-3.0)
 // g_animDefaultObjects: GUESS(low)
-// TESForm, BGSAction, TESObjectREFR, Actor, ActionInput, ActionOutput, BGSActionData, TESActionData, BGSActionData::Process, source, target, action, unk20, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the action classes as in the merged unit bsscript/ConsoleFunctions_376450.h
-// ActionInput::ActionInput, BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit skyrim/ai/AIProcess_6f0a20.h
+// BGSAction, ActionInput, ActionOutput, BGSActionData, TESActionData, BGSActionData::Process, source, target, action, unk20, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the action classes as in the merged unit bsscript/ConsoleFunctions_376450.h
+// ActionInput::ActionInput: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit skyrim/ai/AIProcess_6f0a20.h
 // ACTIONPRIORITY, ACTIONPRIORITY::ACTIONPRIORITY_2 (kPriority2 here), aePriority, apSource, apAction, apTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSFixedString, BSScrapArrayAllocator, BSTArrayBase, BSTArray, _allocator, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the listing shows
-// ActionName, text: STANDIN GUESS(low); a name type with its own constructor and destructor, as ActionHandle in the merged unit unmapped/support/CombatAnimation_80e320.h; CommonLibSSE-NG declares plain BSFixedString members, and the merged TESTexture_1f2a60.h reads 0x1f3330 as a function that returns a string
-// BSScrapArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a class of its own over BSTArray as in the cited sibling
+// ActionName, text: STANDIN GUESS(low); a name type with its own constructor and an implicit destructor, as ActionHandle in the merged unit unmapped/support/CombatAnimation_80e320.h; CommonLibSSE-NG declares plain BSFixedString members, and the merged TESTexture_1f2a60.h reads 0x1f3330 as a function that returns a string
 // UtilsClipData: CRASHLOGGER_PDB(59818@2026.10.24); only named here
-// Slot01, Slot02, Slot03, Slot04, unk14, unk24, unk2C, unk5C, unk84, GetDefaultObject::a_id: GUESS(low)
-// TESForm::unk1B, TESForm::unk1C: GUESS(low)
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, TESBoundObject, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
-// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
+// Slot01, Slot02, Slot03, Slot04, unk14, unk24, unk2C, unk5C, unk84: GUESS(low)
+// The types of the included headers are declared and labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../../bscore/FixedStrings_1544f0.h"
+#include "../../../bscore/BSTArray_ce0980.h"
+#include "../../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* _data;  // 00
-};
-static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
-
-// A name that starts out with a shared text instead of nothing. The image has a destructor of its own for it at
-// 0x1c69f0, beside the one of the string at 0xeb1100.
+// A name that starts out with a shared text instead of nothing. Its destructor is the implicit one, which the image
+// has out of line at 0x1c69f0, beside the one of the string at 0xeb1100.
 struct ActionName
 {
     ActionName();  // callee at 0x1f3330
@@ -46,70 +33,8 @@ struct ActionName
 };
 static_assert(sizeof(ActionName) == 0x8, "ActionName size");
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint64_t sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
 class BGSAction : public TESForm
 {
-};
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-class TESBoundObject;
-class TESObjectCELL;
-struct LOADED_REF_DATA;
-
-// Which object a reference places, and where.
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
-};
-static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    std::uint64_t    unk30;         // 30, table of a further base class
-    std::uint64_t    unk38;         // 38, table of a further base class
-    OBJ_REFR         data;          // 40
-    TESObjectCELL*   parentCell;    // 60
-    LOADED_REF_DATA* loadedData;    // 68
-    std::uint64_t    extraList[4];  // 70, kept as plain words
-    std::uint64_t    unk90;         // 90
-    std::uint16_t    refScale;      // 98
-    std::int8_t      modelState;    // 9A
-    bool             preDestroyed;  // 9B
-    std::uint32_t    unk9C;         // 9C
-};
-static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
-
-class Actor : public TESObjectREFR
-{
-};
-
-class BGSDefaultObjectManager
-{
-public:
-    static TESForm* GetDefaultObject(std::uint32_t a_id);  // callee at 0x154440
 };
 
 // Only the priority used here.
@@ -181,40 +106,6 @@ public:
     bool Process() override;  // 05
 };
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData size");
-
-class BSScrapArrayAllocator
-{
-public:
-    // Starts without a heap or storage.
-    BSScrapArrayAllocator() : _allocator(nullptr), _data(nullptr), _capacity(0) {}
-
-    void*         _allocator;  // 00
-    void*         _data;       // 08
-    std::uint32_t _capacity;   // 10
-};
-
-class BSTArrayBase
-{
-public:
-    BSTArrayBase();  // callee at 0xce0970
-
-    std::uint32_t _size;  // 00
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // Starts empty.
-    BSTArray() {}
-    ~BSTArray();  // callee at 0x3ba7f0
-};
-
-// The array type the clips are kept in.
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
-{
-};
 
 class UtilsClipData;
 

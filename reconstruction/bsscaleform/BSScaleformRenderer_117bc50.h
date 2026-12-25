@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_d_f4.cpp:77 resembles BSScaleformRenderer::BSScaleformRenderer (not opened while drafting; read only in a later review; nothing was adapted from it; CC0-1.0)
-// RE::BSScaleformRenderer, BSScaleformRenderer::config, GPtr, GPtr::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RE::BSScaleformRenderer, BSScaleformRenderer::config: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScaleformRenderer::BSScaleformRenderer: GUESS(low); it fills the one member and returns the object
 // GRenderer, GMemoryHeap, GFxStateBag, GFxState, StateType, kNone, kRenderConfig, SetState, a_stateType, a_state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRenderer, GMemoryHeap (their named virtual functions): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used, their signatures are not declared
@@ -13,13 +13,15 @@
 // GRefCountImplCore::_refCount (in GRefCountImpl here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Renderer1189a50, Slot33, Slot34, Slot35: STANDIN GUESS(low); a class of its own because the slots come after the last one the community header lists for GRenderer
 // CreateRenderer1189a50: GUESS(low); the function merged as Obj1189a50::Function1189a50, whose result is used here
-// g_renderer3331f40, g_globalHeap3275ae0, GPtr::Adopt, a_object, a_device, a_context, a_arg3, a_loader, a_renderer, a_flags: GUESS(low)
+// g_renderer3331f40, g_globalHeap3275ae0, a_object, a_device, a_context, a_arg3, a_loader, a_renderer, a_flags: GUESS(low)
 // parameters, unk0C, unk14, unk34: GUESS(low)
+// The types of the included headers are declared and labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "unmapped/support/FreeFunction_1010920.h"
+#include "GPtr_cf3250.h"
 
 class GRefCountImpl
 {
@@ -30,44 +32,6 @@ public:
 
     std::uint32_t _refCount;  // 08
     std::uint32_t unk0C;      // 0C
-};
-
-// Owns one reference to its object.
-template <class T>
-class GPtr
-{
-public:
-    GPtr() :
-        _ptr(nullptr)
-    {
-    }
-
-    // Takes over a reference the caller already holds.
-    explicit GPtr(T* a_object) :
-        _ptr(a_object)
-    {
-    }
-
-    ~GPtr()
-    {
-        if (_ptr) {
-            _ptr->Release();
-        }
-    }
-
-    // Drops the current object and takes over a reference the caller already holds.
-    void Adopt(T* a_object)
-    {
-        if (_ptr) {
-            _ptr->Release();
-        }
-        _ptr = a_object;
-    }
-
-    T* operator->() const { return _ptr; }
-    T* get() const { return _ptr; }
-
-    T* _ptr;  // 00
 };
 
 // Partial view: the slots are in the community order, most signatures are left out.

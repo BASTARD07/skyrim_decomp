@@ -5,13 +5,16 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140730de0.cpp:373 (BSTempEffectGeometryDecal::DecalProjection, the same size and place of the coordinates)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tempeffects/bstempeffectgeometrydecal.cpp:1914 (the same loop inside BSTempEffectGeometryDecal::BuildDecalGeometry)
 // Adapted bodies: GetAttributeOffset from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/V/VertexDesc.h (MIT).
-// BSTempEffectGeometryDecal, BSGraphics, Vertex, Attribute, VA_TEXCOORD0, GetAttributeOffset, a_attribute, NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, and NG has the attribute offset as a method of its VertexDesc
+// BSGraphics, Vertex, Attribute, VA_TEXCOORD0, GetAttributeOffset, a_attribute: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, and NG has the attribute offset as a method of its VertexDesc
 // FloatToHalf: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function4ad4b0 (that it belongs to this class is a guess too), GetVertexSize, HalfTexCoord, u, v, Set, kUnusedVertex, kOffsetMask, a_desc, a_texCoord: GUESS(low)
+// Function4ad4b0 (that it belongs to this class is a guess too), GetVertexSize, HalfTexCoord, u, v, Set, kOffsetMask, a_desc, a_texCoord: GUESS(low)
 // a_source, a_target, a_texCoords, a_newIndices, a_vertexCount, a_vertexDesc, a_value: GUESS(low)
+// The types of the included headers are declared and labelled there
 #pragma once
 
 #include <cstdint>
+
+#include "BSTempEffectGeometryDecal_4ab410.h"
 
 namespace BSGraphics
 {
@@ -36,14 +39,6 @@ namespace BSGraphics
     }
 }
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
-
 std::uint16_t FloatToHalf(float a_value);  // callee at 0xfde800
 
 // A texture coordinate pair as the vertices store it.
@@ -58,13 +53,4 @@ struct HalfTexCoord
 
     std::uint16_t u;  // 00
     std::uint16_t v;  // 02
-};
-
-class BSTempEffectGeometryDecal
-{
-public:
-    static constexpr std::uint16_t kUnusedVertex = 0xFFFF;
-
-    static void Function4ad4b0(const std::uint8_t* a_source, std::uint8_t* a_target, const NiPoint3* a_texCoords,
-        const std::uint16_t* a_newIndices, std::uint32_t a_vertexCount, std::uint64_t a_vertexDesc);  // compared: 0x4ad4b0
 };

@@ -16,13 +16,13 @@ void UISaveLoadManager::StartSaveLoadListLoading(GPtr<GFxMovieView>& a_movie)
 {
     if (a_movie && entryList.IsArray() && batchSize > 0) {
         entryList.ClearElements();
-        for (std::uint32_t i = 0; i < g_saveLoadManager3223e60->GetSaveFileEntries()->_size; ++i) {
+        for (std::uint32_t i = 0; i < g_saveLoadManager3223e60->GetSaveFileEntries()->size(); ++i) {
             GFxValue entry;
             a_movie->CreateObject(&entry, nullptr, nullptr, 0);
             entryList.PushBack(entry);
         }
         bLoadingSaves = true;
     } else {
-        Function991670(a_movie, true, uiCurrIndex, g_saveLoadManager3223e60->GetSaveFileEntries()->_size);
+        Function991670(a_movie, true, uiCurrIndex, g_saveLoadManager3223e60->GetSaveFileEntries()->size());
     }
 }

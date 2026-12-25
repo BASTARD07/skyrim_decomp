@@ -27,7 +27,7 @@ const std::uint32_t kConstraintMemoryContext = 0x32;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
-// A partial view: only the heap allocator at 0x58 is reached here.
+// Partial view: only the heap allocator at 0x58 is reached here.
 struct hkMemoryRouter
 {
     std::uint8_t       unk00[0x58];  // 00

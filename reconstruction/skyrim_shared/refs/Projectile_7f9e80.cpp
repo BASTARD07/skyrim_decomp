@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x7f9e80 Projectile::Init3D
-// Adapted bodies: Projectile::Init3D from the cited file of momusdigital/f4_decomp@ac7151ed (CC0-1.0); the helpers in the header are named there
+// Adapted bodies: Projectile::Init3D from the cited file of momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 #include "Projectile_7f9e80.h"
 
 #include <math.h>

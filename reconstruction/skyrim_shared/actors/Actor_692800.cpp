@@ -34,7 +34,7 @@ float Actor::Function692800(std::int32_t a_movementType, std::int32_t a_speed)
                 }
             }
             speed *= GetScale();
-            float speedMult = std::fabs(actorValueOwner.GetActorValue(ActorValue::kSpeedMult)) * kPercent;
+            float speedMult = std::fabs(GetActorValue(ActorValue::kSpeedMult)) * kPercent;
             if (speedMult == 0.0f) {
                 speedMult = 1.0f;
             }

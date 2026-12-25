@@ -2,18 +2,15 @@
 // Code origin: drafted from the pinned image listing and the cited sibling body, which moves the body of a later engine; names from it are labelled; the handle lookup follows skyrim_shared/refs/BSPointerHandleLookup.h; SetGamePosition has the shape of the two cited conversion helpers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_d_o2.cpp:196 (PlayerCamera::UpdateCameraRigidBodyPos)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 (BSHandleRefObject::IncRefCount)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 (BSHandleRefObject::DecRefCount)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006a0000_o2.cpp:39862 (CharController::SetPositionNi, a helper of the same shape as SetGamePosition)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_c_o2_mnipoint3copy-nipoint3ops.cpp:58 (NiToHk, the same conversion as a function)
-// PlayerCamera, PlayerCamera::cameraTarget, PlayerCamera::rigidBody, TESForm, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESBoundObject, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, x, y, z, Actor, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSPointerHandle, BSPointerHandleManagerInterface::a_handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// PlayerCamera, PlayerCamera::cameraTarget, PlayerCamera::rigidBody, TESObjectREFR, TESObjectREFR::data, Actor, a_handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PlayerCamera::UpdateCameraRigidBodyPos: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSHandleRefObject::refCount, BSHandleRefObject::unk0C, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandle::handle, a_out, kIndexMask, kAgeMask, kInUseBit, kIndexShift: GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
-// BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_out, kIndexMask, kAgeMask, kInUseBit, kIndexShift: GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer: STANDIN GUESS(low); named as in skyrim_shared/saveload/HandleManager18ff80_442be0.h, declared again because that header has its own NiPointer
 // g_zeroVector: GUESS(low); named as in bshavok/CinfoTransform.h
-// TESObjectREFR::unk30, TESForm::unk1B, TESForm::unk1C, PlayerCamera::unk000, PlayerCamera::unk040, SetGamePosition, a_body, a_position, kCameraMemoryContext, kGameToHavokScale: GUESS(low)
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCamera::Function8f9310, a_x, a_y, a_z, PlayerCamera::unk000, PlayerCamera::unk040, SetGamePosition, a_body, a_position, kCameraMemoryContext, kGameToHavokScale: GUESS(low)
+// The types of the included headers are declared and labelled there
 #pragma once
 
 #include <cstddef>
@@ -22,6 +19,8 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bshavok/bhkRigidBody.h"
+#include "../../skyrim_shared/forms/TESForm_154440.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject_21a4280.h"
 
 // The allocation context of the camera's physics work.
 constexpr std::uint32_t kCameraMemoryContext = 0x33;
@@ -29,45 +28,6 @@ constexpr std::uint32_t kCameraMemoryContext = 0x33;
 constexpr float kGameToHavokScale = 0.0142875f;
 
 extern const hkVector4 g_zeroVector;  // rva: 0x19ba670
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    // Adds one reference; other threads may count at the same time.
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        // the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
-static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
-
-struct HandleEntry
-{
-    std::uint32_t      flags;  // 00
-    std::uint32_t      unk04;  // 04
-    BSHandleRefObject* ptr;    // 08
-};
-static_assert(sizeof(HandleEntry) == 0x10, "HandleEntry size");
-extern HandleEntry g_handleTable[];  // data at 0x21a4280
-
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t handle;  // 0
-};
 
 template <class T>
 class HandleManager18ff80
@@ -101,13 +61,6 @@ private:
     static constexpr std::uint32_t kIndexShift = 11;
 };
 
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
 // Moves a rigid body to a game position; the fourth part of the Havok position is not used and stays zero.
 inline void SetGamePosition(bhkRigidBody& a_body, const NiPoint3& a_position)
 {
@@ -119,52 +72,30 @@ inline void SetGamePosition(bhkRigidBody& a_body, const NiPoint3& a_position)
     a_body.SetPosition(scaled);
 }
 
-class TESBoundObject;
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
-};
-static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
-
-class TESForm
+// Partial view: the slots after those of the form and the members after the data are left out.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
-    virtual ~TESForm();  // 00
-
-    std::uint64_t sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
+    OBJ_REFR data;  // 40
 };
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    std::uint8_t unk30[0x10];  // 30
-    OBJ_REFR     data;         // 40
-};
-
-class Actor : public TESObjectREFR
+// Partial view: its members are left out.
+class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState, public BSTEventSink<BSTransformDeltaEvent>, public BSTEventSink<bhkCharacterMoveFinishEvent>, public IPostAnimationChannelUpdateFunctor
 {
 };
 
-// A partial view, without the bases.
+// Partial view: the base classes are part of unk000.
 class PlayerCamera
 {
 public:
-    void UpdateCameraRigidBodyPos();  // compared: 0x8fb0c0
+    void UpdateCameraRigidBodyPos();                       // 0x8fb0c0
+    void Function8f9310(float a_x, float a_y, float a_z);  // callee at 0x8f9310
 
-    std::uint8_t            unk000[0x3C];          // 000
-    BSPointerHandle<Actor>  cameraTarget;          // 03C
-    std::uint8_t            unk040[0x128 - 0x40];  // 040
-    NiPointer<bhkRigidBody> rigidBody;             // 128
+    std::uint8_t            unk000[0x3C];  // 000
+    BSPointerHandle<Actor>  cameraTarget;  // 03C
+    std::uint8_t            unk040[0xE8];  // 040
+    NiPointer<bhkRigidBody> rigidBody;     // 128
 };
 static_assert(offsetof(PlayerCamera, cameraTarget) == 0x3C, "PlayerCamera::cameraTarget offset");
 static_assert(offsetof(PlayerCamera, rigidBody) == 0x128, "PlayerCamera::rigidBody offset");

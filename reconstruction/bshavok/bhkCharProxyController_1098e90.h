@@ -3,65 +3,26 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ScopedWorldReadLock follows the merged bshavok/BhkCharRigidBodyController_109b570.cpp; bhkCharacterProxy::CheckSupport follows the cited sibling body
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141dc0000_7_o2.cpp:670
-// bhkCharProxyController, bhkCharacterController, hkpCharacterProxyListener, bhkCharacterProxy, bhkCharacterPointCollector, bhkWorld: EXE_RTTI
+// bhkCharProxyController, bhkCharacterController, hkpCharacterProxyListener, bhkCharacterProxy, bhkCharacterPointCollector: EXE_RTTI
 // CheckSupportImpl, GetPositionImpl, SetPositionImpl, GetTransformImpl, SetTransformImpl, GetLinearVelocityImpl, SetLinearVelocityImpl, GetCollisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_09, Unk_0A, Unk_0B, Unk_0C, surfaceInfo, flags, CHARACTER_FLAGS::kCanJump, proxy, unk5A0, unk5A8, a_pos, a_applyCenterOffset, a_forceWarp, a_tranform, a_velocity, a_collisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessConstraintsCallback, ContactPointAddedCallback, ContactPointRemovedCallback, CharacterInteractionCallback, ObjectInteractionCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used
-// bhkRefObject, bhkSerializable, SetReferencedObject, AdjustRefCount, GetWorld1, GetWorld2, referencedObject, serializable, a_object, a_increment, ignoredCollisionStartCollector, unk220, unk228, unk230, unk238: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ignoredCollisionStartCollector, unk220, unk228, unk230, unk238: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpSurfaceInfo, supportedState, surfaceNormal, surfaceVelocity, surfaceDistanceExcess, surfaceIsDynamic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ahkpWorld, userData: CRASHLOGGER_PDB(59818@2026.10.24)
-// LockForRead, UnlockForRead: SYMBOLS(tesv-2013-map)
 // bhkCharacterProxy::CheckSupport, arDirection, arGround, collector: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ScopedWorldReadLock, a_owner, world, mode, kRead, GetCharacterProxy, a_rhs, unk000, unk04, unk08, unk35, unk36, unk38, unk010, unk1E0, unk21C, g_vector3337710: GUESS(low)
+// ScopedWorldReadLock, a_owner, world, mode, kRead, GetCharacterProxy, a_rhs, unk04, unk08, unk35, unk36, unk38, unk010, unk1E0, unk21C, g_vector3337710: GUESS(low)
+// The types of the included headers are declared and labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bshavok/AhkpCharacterProxy_b9d2b0.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "bhkWorld_104fca0.h"
 
-class bhkWorld;
-class hkReferencedObject;
 class hkTransform;
 
 extern const hkVector4 g_vector3337710;  // rva: 0x3337710, points straight down
-
-// A partial view: only the pointer back to the engine's world is named.
-class ahkpWorld
-{
-public:
-    std::uint8_t unk000[0x430];  // 000
-    bhkWorld*    userData;       // 430
-};
-static_assert(offsetof(ahkpWorld, userData) == 0x430, "ahkpWorld::userData offset");
-
-class bhkRefObject : public NiObject
-{
-public:
-    virtual void SetReferencedObject(hkReferencedObject* a_object);  // 25
-    virtual void AdjustRefCount(bool a_increment);                   // 26
-
-    hkReferencedObject* referencedObject;  // 10
-};
-
-class bhkSerializable : public bhkRefObject
-{
-public:
-    virtual ahkpWorld* GetWorld1();  // 27
-    virtual ahkpWorld* GetWorld2();  // 28
-
-    bhkSerializable* serializable;  // 18
-};
-static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
-
-// A partial view: the members are not declared.
-class bhkWorld : public bhkSerializable
-{
-public:
-    void LockForRead();    // 0x104fca0
-    void UnlockForRead();  // 0x104fcc0
-};
 
 // Holds a world's read lock for the length of a scope; without a world nothing is locked.
 class ScopedWorldReadLock
@@ -155,7 +116,7 @@ public:
     virtual void ObjectInteractionCallback();     // 05
 };
 
-// A partial view: the second base class is part of unk010, and the virtual functions after 0D are left out.
+// Partial view: the second base class is part of unk010, and the virtual functions after 0D are left out.
 class alignas(16) bhkCharacterController : public NiRefObject
 {
 public:

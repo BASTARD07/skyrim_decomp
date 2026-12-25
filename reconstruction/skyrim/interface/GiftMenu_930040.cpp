@@ -1,11 +1,9 @@
 // Source exposure: mixed (community declarations; sibling sources; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except BSIntrusiveRefCounted::IncRef and BSIntrusiveRefCounted::DecRef, which follow CommonLibSSE-NG; BSTSmartPointer::operator= was drafted before the cited sibling body was read; names are labelled in the header
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_f_o2.cpp:661 (BSTSmartPointer::operator=, BSIntrusiveRefCounted::DecRef)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 (BSIntrusiveRefCounted::DecRef)
+// Code origin: original reconstruction from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x930040 GiftMenu::OpenMenu_Impl
-// Adapted bodies: BSIntrusiveRefCounted::IncRef and BSIntrusiveRefCounted::DecRef follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h (MIT); BSTSmartPointer::operator= has the shape of momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_f_o2.cpp:661 (CC0-1.0)
+// Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "GiftMenu_930040.h"
 

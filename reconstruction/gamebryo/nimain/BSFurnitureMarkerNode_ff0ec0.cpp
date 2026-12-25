@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the executable's run-time type information; the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read; the array helpers follow the solved units named under "Adapted bodies" in the header.
+// Code origin: drafted from the pinned image listing before the cited sibling body was read; the array helpers are those of bscore/BSTArray_ce0980.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_6_f4_mbstarray-nipoint3copy.cpp:82
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -12,7 +12,7 @@ void BSFurnitureMarkerNode::CopyMembers(BSFurnitureMarkerNode* a_dest)
 {
     NiExtraData::CopyMembers(a_dest);
 
-    const std::uint32_t          count = markers.iSize;
+    const std::uint32_t          count = markers.size();
     BSTArray<BSFurnitureMarker>& copies = a_dest->markers;
     copies.ReserveAdditional(count);
     for (std::uint32_t i = 0; i < count; ++i) {

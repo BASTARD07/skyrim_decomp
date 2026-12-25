@@ -3,34 +3,30 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1411f7bd0.cpp:274 (CombatPathUtilities::CreatePath, the overload for several locations)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: CombatObject::operator new and the constructor of BSTSmartPointer follow the solved CombatPathT_8e8f40.h; the constructor of CombatPathT, which that header does not have, was written for this unit.
-// BSTArray, BSScrapArray: from bscore/BSTArray.h; MemoryManager: from bscore/MemoryManager.h; labelled there
+// Community source: BSTArray::~BSTArray resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 (named by the origin check after the code was written; MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 resembles BSTArray::~BSTArray (named by the origin check after the code was written; CC0-1.0)
+// Adapted bodies: CombatObject::operator new follows the solved CombatPathT_8e8f40.h; the constructor of CombatPathT, which that header does not have, was written for this unit.
+// MemoryManager: from bscore/MemoryManager.h, labelled there
 // CombatPathUtilities, CreatePath, BSTTuple, First, Second, BGSWorldLocation, Point, pSpace, apActor (a_actor here), arDestination (a_destination here), afRadius (a_radius here), aParameters (a_parameters here), arLocationArray (a_locations here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPath, CombatPathT, CombatPathRequest, CombatPathRequestMultiGoal, CombatPathDestination, CombatPathDestinationLocations, CombatPathingRequestMultiGoal: EXE_RTTI; as in the solved CombatPathT_8e8f40.h
-// CombatObject, NiPoint3, x, y, z, Actor, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, _ptr, BSPointerHandle, _handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// CombatObject, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // CombatPath::CombatPath: CRASHLOGGER_PDB(59818@2026.10.24)
 // AITimer, aiTimer, timer, STATE, actorhandle, state, last_state, speed, PathRetryTimer, speedcontroller: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows generated/crashlogger_pdb/types/CombatPath.h
-// NiRefObject: from gamebryo/nimain/NiObject.h, labelled there
-// Function8da190, Function8d95e0, Request, Destination, pathingRequest, DestinationArray, a_size, a_other: GUESS(low)
+// Function8da190, Function8d95e0, Request, Destination, pathingRequest, DestinationArray, a_size, a_buffer, a_other: GUESS(low)
+// The types of the included headers are declared and labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../bscore/BSTArray.h"
 #include "../../../bscore/MemoryManager.h"
-#include "../../../gamebryo/nimain/NiObject.h"
+#include "../../../bscore/BSTSmartPointer_4adbf0.h"
+#include "../../../gamebryo/nimain/NiObject_eeae90.h"
+#include "../../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
 
-class Actor;
-class TESForm;
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
 class CombatPathingRequestMultiGoal;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // A point and the cell or world it lies in.
 struct BGSWorldLocation
@@ -51,14 +47,6 @@ struct BSTTuple
 using LocationTuple = BSTTuple<BGSWorldLocation, float>;
 static_assert(offsetof(LocationTuple, Second) == 0x18, "the radius follows the location");
 
-// A handle to a reference; zero is no reference.
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t _handle;  // 00
-};
-
 struct AITimer
 {
     float aiTimer;  // 00
@@ -68,10 +56,14 @@ static_assert(sizeof(AITimer) == 0x8, "AITimer size");
 
 enum class STATE : std::int32_t;
 
-// The base of the combat objects; its slots past the destructor are not declared here.
+// The base of the combat objects.
 class CombatObject : public NiRefObject
 {
 public:
+    virtual std::uint32_t GetObjectType();                        // 02
+    virtual void          SaveGame(BGSSaveGameBuffer* a_buffer);  // 03
+    virtual void          LoadGame(BGSLoadGameBuffer* a_buffer);  // 04
+
     // The engine heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 };
@@ -98,24 +90,16 @@ static_assert(offsetof(CombatPath, actorhandle) == 0x10, "CombatPath::actorhandl
 static_assert(offsetof(CombatPath, speedcontroller) == 0x30, "CombatPath::speedcontroller offset");
 static_assert(sizeof(CombatPath) == 0x38, "CombatPath size");
 
-// How a smart pointer counts its object. It has no data; that the pointer class derives from it is a guess, which
-// gives the image's offset for the destination half of a path.
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
+// The locations need no destructor of their own.
+template <>
+inline BSTArray<LocationTuple>::~BSTArray()
 {
-};
+    Clear();
+}
 
-// Holds one reference to a shared object.
-template <class T>
-class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
-{
-public:
-    // Starts without an object.
-    BSTSmartPointer() : _ptr(nullptr) {}
-    ~BSTSmartPointer();  // gives the reference back; declared only
-
-    T* _ptr;  // 00
-};
+// The release of the request is only declared here.
+template <>
+BSTSmartPointer<CombatPathingRequestMultiGoal>::~BSTSmartPointer();
 
 // The request half of a combat path: it holds the pathing request.
 template <class T>

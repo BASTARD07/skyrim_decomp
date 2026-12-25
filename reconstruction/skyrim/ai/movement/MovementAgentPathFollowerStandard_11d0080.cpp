@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; the executable's run-time type information; the pinned image listing).
-// Code origin: the compared body adapted from the cited sibling, with offsets, slots, constants and calls corrected to the pinned image listing; the array accessors follow CommonLibSSE-NG
+// Code origin: the compared body adapted from the cited sibling, with offsets, slots, constants and calls corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_7_f4.cpp:447
 // 0x11d0080 MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayPoint
@@ -14,9 +14,9 @@ void MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayPoint(const Pat
     float halfwayParameter = (currentParameter + actionParameter) * kHalfway;
     if (solution->IsValidNodeIndex(actionNodeIndex)) {
         const BSPathingNode&             node = solution->GetNode(actionNodeIndex);
-        BSTSmartPointer<MovementMessage> message{ nullptr };
+        BSTSmartPointer<MovementMessage> message;
         if (node.GetActionAtNode(message)) {
-            if (IPathFollowerAction* const action = message.ptr->GetPathFollowerAction()) {
+            if (IPathFollowerAction* const action = message->GetPathFollowerAction()) {
                 action->Init(data, static_cast<float>(actionNodeIndex), halfwayParameter);
             }
         }

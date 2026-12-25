@@ -14,7 +14,8 @@ constexpr float kEndedSign = -1.0f;
 bool TESObjectREFR::SetDialogueWithPlayer(bool a_flag, bool a_forceGreet, TESTopicInfo* a_topic)
 {
     if (a_flag) {
-        // NOTE: original; a given topic is not passed on, it only keeps this function from looking for one.
+        // NOTE: original; a given topic is not passed on, it only keeps this function from looking for one, and
+        // a_forceGreet is never read.
         TESTopicInfo* info = nullptr;
         if (!a_topic) {
             info = GetTopicInfoForPlayerGreeting();

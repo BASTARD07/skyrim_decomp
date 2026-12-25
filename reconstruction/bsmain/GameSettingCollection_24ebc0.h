@@ -9,18 +9,18 @@
 // TESFile, SeekNextSubrecord, GetCurrentSubRecordType, ReadData, isBigEndian, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting::DataType, Setting::SetStringValue: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger puts SetStringValue in a template base of Setting
 // Type, kInt, kFloat, kString, a_name: GUESS(low); the numbers and names of the merged unit unmapped/support/Setting_fc25d0.h, which declares the enum unsigned; the listing fits a signed one
-// BSFixedString, BSFixedString::~BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low); the merged unit bscore/BSFixedString.h gives this name to the function at 0x20d100 as a guess
-// BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk20d030, Unk20d030::Function20d450: GUESS(low); a pooled string read from a plugin file, named after its constructor as in merged units
 // result, file: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // SettingCollectionMap::settings, BSTCaseInsensitiveStringMap, NiTMapItem, NiTMapBase::_capacity, NiTMapBase::_data, NiTMapBase::_allocator, NiTStringTemplateMap::_copy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the map holds the members of its bases here
 // ReadDataEndian, a_value, read, kChunkDATA, text, a_text, a_file, unk000, unk08, unk0C: GUESS(low)
+// The types of the included headers are declared and labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "../bscore/FixedStrings_1544f0.h"
 
 // Partial view: only the members the compared function uses.
 class TESFile
@@ -44,17 +44,6 @@ public:
     bool         isBigEndian;    // 2E9
 };
 static_assert(offsetof(TESFile, isBigEndian) == 0x2E9, "TESFile::isBigEndian offset");
-
-// The pooled string handle; partial view.
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // 0xeb1100
-
-    const char* data() const;  // 0x20d100
-
-    const char* _data;  // 00
-};
 
 // A pooled record text that can be read from a plugin file.
 class Unk20d030 : public BSFixedString
