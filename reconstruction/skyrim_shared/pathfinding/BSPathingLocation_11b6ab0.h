@@ -17,7 +17,7 @@
 #include "../../gamebryo/nimain/NiPoint3_331c458.h"
 
 class BSPathingCell;
-class IPathFollowerAction;
+struct IPathFollowerAction;
 class MovementReadStream;
 
 class MovementMessage : public BSIntrusiveRefCounted

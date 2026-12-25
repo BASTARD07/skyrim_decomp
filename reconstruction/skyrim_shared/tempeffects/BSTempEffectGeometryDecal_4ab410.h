@@ -24,7 +24,7 @@
 #include "BSTempEffect_4b76f0.h"
 
 class QueuedTempEffect;
-struct BGSImpactData;
+class BGSImpactData;
 
 // Partial view: its members after unk55 are left out.
 class BSTempEffectSimpleDecal : public BSTempEffect
