@@ -1,0 +1,16 @@
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; community and sibling declarations through the included headers; the public Fallout 3 sibling decompilation, the public New Vegas sibling decompilation through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// 0x10dd3d0 bhkCharacterPointCollector::bhkCharacterPointCollector
+// CI hash: 0x10dd3d0 ??0bhkCharacterPointCollector@@QEAA@PEAV0@@Z
+// Adapted bodies: none.
+#include "bhkCharacterPointCollector_10dd3d0.h"
+
+// Starts empty and without a limit.
+bhkCharacterPointCollector::bhkCharacterPointCollector(bhkCharacterPointCollector* a_other) :
+    other(a_other)
+{
+    hits.Clear();
+    earlyOutDistance = kNoLimit;
+}
