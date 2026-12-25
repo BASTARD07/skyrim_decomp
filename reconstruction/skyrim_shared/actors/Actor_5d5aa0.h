@@ -45,7 +45,7 @@ class TESObjectREFR
 public:
     InventoryChanges* GetInventoryChanges();
 
-    std::uint8_t pad00[0xa0];
+    std::uint8_t unk00[160];  // 00
 };
 
 class Actor : public TESObjectREFR

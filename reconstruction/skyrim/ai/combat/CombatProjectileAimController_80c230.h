@@ -3,13 +3,35 @@
 // SPDX-License-Identifier: CC0-1.0
 // CombatProjectileAimController: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function80c230, NiPoint3, AITimer, flags, point, delta, timer, gUnk324430c: GUESS(low); member roles inferred from the listing offsets
+// Adapted bodies: none known. The origin check reports NiPoint3::operator+ as similar to
+// CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28 (MIT); that file was not opened while
+// drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
+// A three-component vector with member-wise assignment and addition.
 struct NiPoint3
 {
+    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+
+    NiPoint3& operator=(const NiPoint3& a_rhs)
+    {
+        x = a_rhs.x;
+        y = a_rhs.y;
+        z = a_rhs.z;
+        return *this;
+    }
+
+    NiPoint3 operator+(const NiPoint3& a_rhs) const
+    {
+        return NiPoint3(x + a_rhs.x, y + a_rhs.y, z + a_rhs.z);
+    }
+
     float x;
     float y;
     float z;
