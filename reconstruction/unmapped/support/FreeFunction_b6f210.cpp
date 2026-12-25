@@ -10,7 +10,7 @@
 void Functionb6f210(void* a_unused, Pair_b6f210* a_pair, Dispatch_b6f210* a_dispatch, Output_b6f210* a_out)
 {
 	(void)a_unused;
-	a_out->maxDist3030 = 3.4028208e+38f;
+	a_out->maxDist3030 = 3.402820018375656e+38f;
 	void* start = a_out->buf10;
 	a_out->cursor00 = start;
 	a_out->tail3090 = 0;
