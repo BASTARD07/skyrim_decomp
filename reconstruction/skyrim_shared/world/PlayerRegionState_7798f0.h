@@ -13,7 +13,7 @@
 // BorderRegions, bLastTestInBorderRegion, IsInsideRegion, IsDeleted, TESRegionPoint::TESRegionPoint, x, y, BSContainer, ForEachResult, kStop, kContinue, ForEach, RegionSetIntersectTester, testPoint, bInsideARegion: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESRegion, formFlags, pointLists, TESRegionPointList, RE::TESRegionPoint, BSSimpleList, item, next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members read here
 // BSTArray, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, _size, empty, begin, end, NiPoint3, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function7798f0, HasContent, a_position, a_point, a_region, a_functor, Functor, element, tester, a_p, a_other, kDeletedBit, unk00, unk08, unk0C, unk14, unk40, unk42: GUESS(low)
+// Function7798f0, HasContent, a_position, a_point, a_region, a_functor, Functor, element, tester, a_p, a_other, kDeletedBit, unk00, unk0C, unk14, unk40, unk42: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -55,7 +55,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
+    enum class ForEachResult
     {
         kStop = 0,
         kContinue = 1
@@ -91,7 +91,7 @@ public:
     void ForEach(Functor& a_functor) const
     {
         for (const T& element : *this) {
-            if (a_functor(element) == BSContainer::kStop) {
+            if (a_functor(element) == BSContainer::ForEachResult::kStop) {
                 break;
             }
         }
@@ -136,7 +136,7 @@ struct RegionSetIntersectTester
                 bInsideARegion = node->item->IsInsideRegion(testPoint);
             }
         }
-        return bInsideARegion ? BSContainer::kStop : BSContainer::kContinue;
+        return bInsideARegion ? BSContainer::ForEachResult::kStop : BSContainer::ForEachResult::kContinue;
     }
 
     const TESRegionPoint* testPoint;       // 00

@@ -97,6 +97,7 @@ static_assert(offsetof(BGSPackageDataLocation, pointer) == 0x18, "BGSPackageData
 // Creates a package data object of a registered type, or nothing for an unknown name.
 IPackageData* CreatePackageData(const BSFixedString& arTypeName);  // callee at 0x4508f0
 
+// Partial view: only the calls, the members are not declared.
 class BGSPackageDataList
 {
 public:

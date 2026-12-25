@@ -18,7 +18,7 @@ bool BSTerrainEffect::SetupTerrainEffect(const char* a_modelName, const BSPointe
                 NiMatrix3 rotation;
                 orientation.FromRotation(target->GetRotationMatrix(rotation));
                 location = target->position;
-                cell = gTES->GetCell(location);
+                cell = g_tes32303b8->GetCell(location);
                 collisionFilter = a_collisionFilter;
                 UpdateEffectTransform();
             }

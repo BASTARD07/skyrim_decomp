@@ -104,7 +104,7 @@ struct ImpactData
     std::int32_t        damageRootNodeType;  // 30
     std::int32_t        collidedLayer;       // 34
     NiNode*             damageRootNode;      // 38
-    std::uint32_t       impactResult;        // 40
+    std::int32_t        impactResult;        // 40
     std::uint16_t       unk44;               // 44
     std::uint16_t       unk46;               // 46
     std::uint8_t        unk48;               // 48

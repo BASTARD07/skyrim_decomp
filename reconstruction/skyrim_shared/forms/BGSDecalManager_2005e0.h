@@ -89,7 +89,7 @@ class BSTempEffectParticle : public NiRefObject
 class BGSDecalEmitter
 {
 public:
-    // Lets go of the particle effect.
+    // Lets go of the particle effect; the explicit reset is that of the cited sibling body.
     ~BGSDecalEmitter() { particleEmitter.reset(); }
 
     void Update();  // callee at 0x200bb0
@@ -111,7 +111,7 @@ public:
     // Points at the given element, or at nothing.
     explicit BSTArrayIterator(T* a_item) : m_pItem(a_item) {}
 
-    // Points where the other one points.
+    // Points where the other one points; written out as in the cited sibling body, like the destructor.
     BSTArrayIterator(const BSTArrayIterator& aOther) : m_pItem(aOther.m_pItem) {}
 
     ~BSTArrayIterator() {}

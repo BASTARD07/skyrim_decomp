@@ -10,7 +10,7 @@
 // BSStringT, BSStringT::EMPTY, BSStringT::c_str, _data, _size, _capacity: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTObjectArena, RE::BSTObjectArenaScrapAlloc, BSTObjectArenaScrapAllocBase::scrapHeap, allocate_bytes, a_bytes, T, Allocator, N, Page, next, cend, emplace_back, allocate_buffer, _head, _next, _tail, _free, _end, _begin, page, buf, a_args, Args: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // PageList, PageList::Append, pages, Append::a_page, items: GUESS(low); the list of filled pages, shaped like the solved unit of 0x419f10
-// Moon::Function40e8b0, Function40e8b0::a_sky, a_textures, kPhaseLengthMask, kPhaseCount, unk00, unk48, unk0C: GUESS(low)
+// Moon::Function40e8b0, Function40e8b0::a_sky, a_textures, kPhaseLengthMask, kPhaseCount, unk00, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>

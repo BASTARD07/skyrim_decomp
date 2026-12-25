@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_o2.cpp:228
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_8_f4.cpp:392
-// Adapted bodies: the destructor of BSTSmartPointer, from reconstruction/bsscript/Actor_a01990.h; the second sibling file has the same one, the third only gave the name Load.
+// Adapted bodies: the destructor of BSTSmartPointer, from reconstruction/bsscript/Actor_a01990.h; f4g_142796430.cpp:121 has the same one, f4blk_141600000_8_f4.cpp:392 only gave the name Load.
 // IAnimationGraphManagerHolder, GetAnimationGraphManagerImpl, NotifyAnimationGraph, a_eventName, a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAnimationGraphManager, BSTSmartPointer, boundChannels, bumpedChannels, graphs, subManagers, variableCache, updateLock, dependentManagerLock, activeGraph, generateDepth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the arrays, the cache and the locks are kept as plain words here
 // BSAnimationGraphManager::BSAnimationGraphManager: CRASHLOGGER_PDB(59818@2026.10.24)

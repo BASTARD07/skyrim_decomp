@@ -9,13 +9,15 @@
 // BGSSceneActionPackage, BGSSceneAction, BGSScene, AIProcess, ActorPackage, TESPackage, TESQuest, EndAction, iActorID, iStartPhase, iEndPhase, iFlags, bActive, bActionComplete, iUniqueID, iCurrentPackIndex, PackagesA, pParentQuest, CurrentPackage, pPackage, pCurrentProcess, GetAliasedRef, BGSSceneAction::IsPackageActive (its name is used for the function of BGSScene here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ClearCurrentDataforProcess, CheckforNewPackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR, Actor, BOOL_FLAGS, kScenePackage, boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); boolFlags sits 8 bytes later than in the community base layout
-// PackageArray3ac440, PackageArray3ac440::GetData, PackageArray3ac440::data, PackageArray3ac440::capacity, PackageArray3ac440::size, AsActor, kActorFormType, Function6e9970, Function721f50: GUESS(low) STANDIN
-// a_scene, a_index, Function6e9970::a_package, IsPackageActive::a_package, Function6e9970::a_actor, ClearCurrentDataforProcess::a_actor, CheckforNewPackage::a_actor, IsPackageActive::a_actor, a_force, unk00, unk20, unkA0, unk100, unknown15, Unk01..Unk10: GUESS(low)
+// BSTArray, BSTArray::operator[], BSTArray::data, BSTArray::capacity, BSTArray::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the accessors there
+// BSTArray::GetData, AsActor, kActorFormType, Function6e9970, Function721f50: GUESS(low) STANDIN
+// a_scene, a_index, Function6e9970::a_package, IsPackageActive::a_package, Function6e9970::a_actor, ClearCurrentDataforProcess::a_actor, CheckforNewPackage::a_actor, IsPackageActive::a_actor, a_force, unk00, unk20, unkA0, unk100, unknown15, Unk01..Unk11: GUESS(low)
 // a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter of TESQuest::CreateRefHandleByAliasID, the name there for GetAliasedRef
-// Adapted bodies: AsActor follows the merged skyrim_shared/refs/HeldReference.h
-// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::unk88, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); offsets as in generated/crashlogger_pdb/types/TESObjectREFR.h
-// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk94, TESObjectREFR::unk98: GUESS(low)
-// PackageArray3ac440::unk0C: GUESS(low)
+// Adapted bodies: AsActor follows the merged skyrim_shared/refs/HeldReference.h; BSTArray::operator[] has the shape of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14058c080.cpp:53 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
+// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
+// BSTArray::unk0C: GUESS(low)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -58,13 +60,12 @@ public:
     OBJ_REFR      data;             // 40
     void*         parentCell;       // 60
     void*         loadedData;       // 68
-    std::uint64_t extraList[3];     // 70, kept as plain words
-    std::uint64_t unk88;            // 88
-    std::uint16_t refScale;         // 90
-    std::int8_t   modelState;       // 92
-    bool          preDestroyed;     // 93
-    std::uint32_t unk94;            // 94
-    std::uint64_t unk98;            // 98
+    std::uint64_t extraList[4];     // 70, kept as plain words
+    std::uint64_t unk90;            // 90
+    std::uint16_t refScale;         // 98
+    std::int8_t   modelState;       // 9A
+    bool          preDestroyed;     // 9B
+    std::uint32_t unk9C;            // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
@@ -150,7 +151,8 @@ public:
     virtual void Unk0E();                        // 0E
     virtual void Unk0F();                        // 0F
     virtual void Unk10();                        // 10
-    virtual void EndAction(BGSScene* a_scene);   // 11
+    virtual void Unk11();                        // 11
+    virtual void EndAction(BGSScene* a_scene);   // 12
 
     std::uint32_t iActorID;             // 08
     std::uint16_t iStartPhase;          // 0C
@@ -163,14 +165,16 @@ public:
 };
 static_assert(sizeof(BGSSceneAction) == 0x20, "BGSSceneAction size");
 
-// Partial view of the package array.
-class PackageArray3ac440
+// Partial view of an engine array on the heap.
+template <class T>
+class BSTArray
 {
 public:
-    TESPackage** GetData() const { return data; }
-    TESPackage*  operator[](std::uint32_t a_index) const { return GetData()[a_index]; }
+    // The elements.
+    T*       GetData() const { return data; }
+    const T& operator[](std::uint32_t a_index) const { return GetData()[a_index]; }
 
-    TESPackage**  data;      // 00
+    T*            data;      // 00
     std::uint32_t capacity;  // 08
     std::uint32_t unk0C;     // 0C
     std::uint32_t size;      // 10
@@ -179,9 +183,9 @@ public:
 class BGSSceneActionPackage : public BGSSceneAction
 {
 public:
-    void EndAction(BGSScene* a_scene) override;  // compared: 0x3ac440
+    void EndAction(BGSScene* a_scene) override;  // 12; compared: 0x3ac440
 
-    std::uint32_t      iCurrentPackIndex;  // 20
-    PackageArray3ac440 PackagesA;          // 28
+    std::uint32_t         iCurrentPackIndex;  // 20
+    BSTArray<TESPackage*> PackagesA;          // 28
 };
 static_assert(offsetof(BGSSceneActionPackage, PackagesA) == 0x28, "BGSSceneActionPackage::PackagesA offset");

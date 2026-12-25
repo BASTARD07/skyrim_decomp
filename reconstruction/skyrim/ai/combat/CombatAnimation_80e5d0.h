@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
-// Code origin: CombatAnimation follows the cited sibling, with every offset, size and call corrected to the pinned image listing; the rest is original
+// Code origin: CombatAnimation follows the cited sibling, with every offset, size and call corrected to the pinned image listing, except Execute, which is the body of powerof3/CommonLibSSE; the rest is original
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ffa350.cpp:200
@@ -205,7 +205,8 @@ public:
     // Performs the prepared action.
     bool Execute() { return actionData.Process(); }
 
-    static bool ConstructAndExecute(Actor* a_actor, TESObjectREFR* a_target, ANIM a_anim);
+    static bool ConstructAndExecute(Actor* a_actor, ANIM a_anim);                           // 0x80e4c0
+    static bool ConstructAndExecute(Actor* a_actor, TESObjectREFR* a_target, ANIM a_anim);  // compared: 0x80e5d0
 
     TESActionData               actionData;  // 00
     BSScrapArray<UtilsClipData> clipData;    // 60

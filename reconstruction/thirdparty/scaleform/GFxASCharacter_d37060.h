@@ -44,7 +44,7 @@ public:
     virtual void Unk_01();  // 01
     virtual void Unk_02();  // 02
     virtual void Unk_03();  // 03
-    virtual void Unk_04();  // 04
+    virtual bool Unk_04();  // 04
     virtual void Unk_05();  // 05
     virtual void Unk_06();  // 06
     virtual void Unk_07();  // 07

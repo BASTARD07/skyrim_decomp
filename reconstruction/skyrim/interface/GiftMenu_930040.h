@@ -1,13 +1,16 @@
 // Source exposure: mixed (community declarations; sibling sources; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except BSIntrusiveRefCounted::IncRef and BSIntrusiveRefCounted::DecRef, which follow powerof3/CommonLibSSE; BSTSmartPointer::operator= was drafted before the cited sibling body was read
+// Code origin: original reconstruction from the pinned image listing, except BSIntrusiveRefCounted::IncRef and BSIntrusiveRefCounted::DecRef, which follow CommonLibSSE-NG; BSTSmartPointer::operator= was drafted before the cited sibling body was read
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_f_o2.cpp:661 (BSTSmartPointer::operator=, BSIntrusiveRefCounted::DecRef)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 (BSIntrusiveRefCounted::DecRef)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_9_f4.cpp:179 (the name Actor::GetActorHandle)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GiftMenu, GiftMenu::OpenMenu_Impl, a_gifter, a_receiver, a_callbackFn, a_filterList, a_showStolenItems, a_useFavorPoints: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // IGiftMenuScriptCallback, IGiftMenuScriptCallback::~IGiftMenuScriptCallback, IGiftMenuScriptCallback::Run, a_totalValueTransferred: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount, BSTSmartPointer, T, BSTSmartPointer::operator=, a_rhs, BSTSmartPointer::get, BSTSmartPointer::operator bool, BSTSmartPointer::_ptr: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); a partial view
-// Actor, BGSListForm, ActorHandle, IUIMessageData, UIMessageQueue, UIMessageQueue::AddMessage, a_menuName, a_type, a_data, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kShow, BSFixedString, BSFixedString::_data, InterfaceStrings, InterfaceStrings::giftMenu: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// ActorHandle::_handle, Actor::CreateHandle687400: GUESS(low); named as in skyrim/ai/combat/CombatGroup_821330.h
+// BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount, BSTSmartPointer, T, BSTSmartPointer::operator=, a_rhs, BSTSmartPointer::get, BSTSmartPointer::operator bool, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view
+// Actor, BGSListForm, ActorHandle, IUIMessageData, UIMessageQueue, UIMessageQueue::AddMessage, a_menuName, a_type, a_data, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kShow, BSFixedString, BSFixedString::_data, InterfaceStrings, InterfaceStrings::giftMenu: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::GetActorHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name ExtraReservedMarkers_182280.h gives this callee
+// ActorHandle::_handle: GUESS(low)
 // g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8: GUESS(low); named as in SendHUDMessage_936340.h
 // g_gifterHandle3256688, g_receiverHandle325668c, g_callbackFn3256690, g_filterList32565b8, g_showStolenItems32565c0: GUESS(low); after the getters in powerof3/CommonLibSSE src/RE/G/GiftMenu.cpp
 // g_flag20bac10, InterfaceStrings::unk000: GUESS(low)
@@ -31,7 +34,7 @@ public:
 class Actor
 {
 public:
-    ActorHandle CreateHandle687400();  // callee at 0x687400
+    ActorHandle GetActorHandle();  // callee at 0x687400
 };
 
 struct BSIntrusiveRefCounted

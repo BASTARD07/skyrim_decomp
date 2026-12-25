@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3ac440 BGSSceneActionPackage::EndAction
-// Adapted bodies: AsActor in the header, from the merged skyrim_shared/refs/HeldReference.h
+// Adapted bodies: AsActor in the header, from the merged skyrim_shared/refs/HeldReference.h; BSTArray::operator[] there has the shape of the one in CommonLibSSE-NG
 #include "BGSSceneActionPackage_3ac440.h"
 
 // Stops the action. When its actor still runs the scene's package and no other action wants that, the actor drops it and looks for another.

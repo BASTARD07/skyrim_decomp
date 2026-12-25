@@ -5,13 +5,14 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check, not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check, not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: NiPoint3's copy constructor and assignment from the cited sibling file.
-// BSTempEffect, cell, initialized: declared and labelled in BSTempEffect.h; BSPointerHandle, NiPointer, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject: in BSPointerHandleLookup.h
+// NiObject: declared and labelled in gamebryo/nimain/NiObject.h; BSPointerHandle, NiPointer, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject: in BSPointerHandleLookup.h
 // BSTerrainEffect, SetupTerrainEffect, orientation, location, collisionFilter, a_modelName, a_handle, a_collisionFilter, TESObjectREFR, TESForm, NiPoint3, NiMatrix3, NiQuaternion, TES, x, y, z, w: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// SetInterfaceEffect, GetStackable, GetStackableMatch, Push, Pop, a_set, a_effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTempEffect, lifetime, cell, age, initialized, effectID, TEMP_EFFECT_TYPE, Initialize, Attach, Detach, Update, Get3D, GetManagerHandlesSaveLoad, GetClearWhenCellIsUnloaded, GetType, SaveGame, LoadGame, FinishLoadGame, IsInterfaceEffect, SetInterfaceEffect, GetStackable, GetStackableMatch, Push, Pop, a_arg1, a_buf, a_set, a_effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shared BSTempEffect.h stops at slot 30
+// BSTEventSink, PositionPlayerEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots after the destructor are left out
 // UpdateEffectTransform, GetRotationMatrix, GetCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // InitializeModel, hTarget, FromRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// gTES, position, FromRotation::a_rotation, GetRotationMatrix::a_rotation, a_rhs, unk30, unk54, unkA0, unkB0: GUESS(low)
+// g_tes32303b8, position, FromRotation::a_rotation, GetRotationMatrix::a_rotation, a_rhs, unk54, unkA0, unkB0: GUESS(low)
 // TES::a_position, unkAC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_position is the parameter of TES::GetCell
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -21,7 +22,13 @@
 #include <cstdint>
 
 #include "../refs/BSPointerHandleLookup.h"
-#include "BSTempEffect.h"
+#include "../../gamebryo/nimain/NiObject.h"
+
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
+class NiAVObject;
+class TESObjectCELL;
+struct PositionPlayerEvent;
 
 class NiPoint3
 {
@@ -94,23 +101,57 @@ public:
     TESObjectCELL* GetCell(NiPoint3 a_position) const;  // callee at 0x1a3c60
 };
 
-extern TES* gTES;  // rva: 0x32303b8
+extern TES* g_tes32303b8;  // rva: 0x32303b8
 
-class BSTerrainEffect : public BSTempEffect
+enum class TEMP_EFFECT_TYPE;
+
+// An effect that lives for a limited time in a cell.
+class BSTempEffect : public NiObject
 {
 public:
-    // Slots 31 to 35 belong to BSTempEffect; the shared header stops at slot 30.
-    virtual void SetInterfaceEffect(bool a_set);                  // 31
-    virtual bool GetStackable() const;                            // 32
-    virtual bool GetStackableMatch(BSTempEffect* a_effect) const;  // 33
-    virtual void Push();                                          // 34
-    virtual void Pop();                                           // 35
+    ~BSTempEffect() override;                                      // 00
+    virtual void             Initialize();                         // 25
+    virtual void             Attach();                             // 26
+    virtual void             Detach();                             // 27
+    virtual bool             Update(float a_arg1);                 // 28
+    virtual NiAVObject*      Get3D() const;                        // 29
+    virtual bool             GetManagerHandlesSaveLoad() const;    // 2A
+    virtual bool             GetClearWhenCellIsUnloaded() const;   // 2B
+    virtual TEMP_EFFECT_TYPE GetType() const;                      // 2C
+    virtual void             SaveGame(BGSSaveGameBuffer* a_buf);   // 2D
+    virtual void             LoadGame(BGSLoadGameBuffer* a_buf);   // 2E
+    virtual void             FinishLoadGame(BGSLoadGameBuffer* a_buf);        // 2F
+    virtual bool             IsInterfaceEffect() const;                       // 30
+    virtual void             SetInterfaceEffect(bool a_set);                  // 31
+    virtual bool             GetStackable() const;                            // 32
+    virtual bool             GetStackableMatch(BSTempEffect* a_effect) const;  // 33
+    virtual void             Push();                                          // 34
+    virtual void             Pop();                                           // 35
+
+    float          lifetime;     // 10
+    TESObjectCELL* cell;         // 18
+    float          age;          // 20
+    bool           initialized;  // 24
+    std::uint32_t  effectID;     // 28
+};
+static_assert(sizeof(BSTempEffect) == 0x30, "BSTempEffect size");
+
+// Partial view: only the destructor's slot.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+class BSTerrainEffect : public BSTempEffect, public BSTEventSink<PositionPlayerEvent>
+{
+public:
     virtual bool SetupTerrainEffect(const char* a_modelName, const BSPointerHandle<TESObjectREFR>& a_handle, std::uint32_t a_collisionFilter);  // 36, compared: 0x4b76f0
 
     bool InitializeModel(const char* a_modelName);  // callee at 0x4b7ee0
     void UpdateEffectTransform();                   // callee at 0x4b7170
 
-    std::uint8_t                   unk30[0x8];       // 30
     NiQuaternion                   orientation;      // 38
     NiPoint3                       location;         // 48
     std::uint8_t                   unk54[0x48];      // 54

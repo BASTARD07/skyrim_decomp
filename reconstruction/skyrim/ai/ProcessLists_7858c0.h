@@ -18,7 +18,7 @@
 // Actor::GetCurrentTarget, Actor::IsInDialogue: CRASHLOGGER_PDB(59818@2026.10.24); IsInDialogue as in the merged unit skyrim/ai/ActorProcess_6f70a0.h
 // TESForm::unk1B, TESForm::unk1C, TESForm::Slot01 to TESForm::Slot3A, TESObjectREFR::Slot3B to TESObjectREFR::SlotA1, Actor::SlotA2 to Actor::SlotD9: GUESS(low); slots this unit does not call
 // ActorRefPtr, ObjectRefPtr: STANDIN GUESS(low); local names for the shared smart pointer
-// g_player: GUESS(low); the player pointer
+// g_player3230778: GUESS(low); the player pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -282,7 +282,7 @@ class PlayerCharacter : public Actor
 {
 };
 
-extern PlayerCharacter* g_player;  // 0x3230778
+extern PlayerCharacter* g_player3230778;  // 0x3230778
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;

@@ -12,7 +12,7 @@ void ProcessLists::StopAllActorsInDialog()
 {
     for (std::uint32_t i = 0; i < highActorHandles.size(); ++i) {
         const ActorRefPtr actor(highActorHandles[i]);
-        if (actor && actor->IsInDialogue() && ObjectRefPtr(actor->GetCurrentTarget()).get() != g_player) {
+        if (actor && actor->IsInDialogue() && ObjectRefPtr(actor->GetCurrentTarget()).get() != g_player3230778) {
             actor->EndDialogue();
         }
     }

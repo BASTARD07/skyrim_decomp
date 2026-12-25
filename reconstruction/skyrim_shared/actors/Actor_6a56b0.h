@@ -8,7 +8,7 @@
 // Actor::SetPathfindingGoal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_e_f4.cpp:431
 // ActorMover::Function78fca0, BSPathingAvoidNodeArray::refCount, BSPathingAvoidNodeArray::items, BSPathingAvoidNodeArray::capacity, BSPathingAvoidNodeArray::count, BSPathingAvoidNodeArray::IncRef, BSPathingAvoidNodeArray::DecRef, kMemoryContext, Function6f41d0::a_actor, a_avoidNodes, a_request, a_ptr: GUESS(low)
-// unk00, unk0C, unk14, unk1C, unk000, unk0A0: GUESS(low)
+// unk00, unk0C, unk14, unk1C, unk000: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_9_f2.cpp:106 resembles BSPathingAvoidNodeArray::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_9_f2.cpp:112 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)

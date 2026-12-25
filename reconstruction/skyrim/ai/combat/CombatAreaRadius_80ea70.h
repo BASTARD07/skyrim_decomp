@@ -5,9 +5,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatAreaRadius, CombatArea, CombatObject: EXE_RTTI
-// CombatAreaRadius::Function80ea70, a_request: GUESS(low)
+// CombatAreaRadius::Function80ea70 (declared in CombatArea, which adds the slot), a_request: GUESS(low)
 // NiRefObject, NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::refCount, NiRefObject::unk0C, CombatArea::Slot05, CombatArea::unk18, CombatAreaRadius::center, CombatAreaRadius::unk3C, CombatAreaRadius::radius: GUESS(low); center and radius as in the merged unit CombatAreaRadius_80e890.h
+// NiRefObject::refCount, NiRefObject::unk0C, CombatArea::Slot05, CombatArea::Slot07, CombatArea::Slot08, CombatArea::Slot09, CombatArea::unk18, CombatAreaRadius::center, CombatAreaRadius::unk3C, CombatAreaRadius::radius: GUESS(low); center and radius as in the merged unit CombatAreaRadius_80e890.h
 // CombatArea::controller: GUESS(low); the owner, read here as a combat controller
 // CombatArea::CheckLocation, a_pos, a_radius: GUESS(low); the name the merged unit CombatController_562d30.h gives slot 06
 // BSPathingRequest, start, restrictions, BSPathingStart, BSPathingRestrictions, areaRestrictions, BSPathingSearchAreaRestrictions, center, radius: CRASHLOGGER_PDB(59818@2026.10.24); partial views
@@ -190,8 +190,12 @@ public:
 class CombatArea : public CombatObject
 {
 public:
-    virtual void Slot05();                                                    // 05
-    virtual bool CheckLocation(const NiPoint3& a_pos, float a_radius) const;  // 06
+    virtual void Slot05() = 0;                                                    // 05
+    virtual bool CheckLocation(const NiPoint3& a_pos, float a_radius) const = 0;  // 06
+    virtual void Slot07() = 0;                                                    // 07
+    virtual void Slot08() = 0;                                                    // 08
+    virtual void Slot09() = 0;                                                    // 09
+    virtual void Function80ea70(BSPathingRequest* a_request) const = 0;           // 0A
 
     CombatController* controller;   // 10
     std::uint8_t      unk18[0x18];  // 18
@@ -201,7 +205,7 @@ static_assert(sizeof(CombatArea) == 0x30, "CombatArea size");
 class CombatAreaRadius : public CombatArea
 {
 public:
-    void Function80ea70(BSPathingRequest* a_request) const;  // compared: 0x80ea70
+    void Function80ea70(BSPathingRequest* a_request) const override;  // 0A; compared: 0x80ea70
 
     NiPoint3     center;      // 30
     std::uint8_t unk3C[0xC];  // 3C

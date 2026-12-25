@@ -17,8 +17,8 @@
 // BSTArray::capacity, BSTArray::size (count here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the accessors there
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::unk88, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); offsets as in generated/crashlogger_pdb/types/TESObjectREFR.h
-// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk94, TESObjectREFR::unk98: GUESS(low)
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
+// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
 // BSTArray::unk0C: GUESS(low)
 #pragma once
 
@@ -85,13 +85,12 @@ public:
     OBJ_REFR      data;             // 40
     void*         parentCell;       // 60
     void*         loadedData;       // 68
-    std::uint64_t extraList[3];     // 70, kept as plain words
-    std::uint64_t unk88;            // 88
-    std::uint16_t refScale;         // 90
-    std::int8_t   modelState;       // 92
-    bool          preDestroyed;     // 93
-    std::uint32_t unk94;            // 94
-    std::uint64_t unk98;            // 98
+    std::uint64_t extraList[4];     // 70, kept as plain words
+    std::uint64_t unk90;            // 90
+    std::uint16_t refScale;         // 98
+    std::int8_t   modelState;       // 9A
+    bool          preDestroyed;     // 9B
+    std::uint32_t unk9C;            // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 

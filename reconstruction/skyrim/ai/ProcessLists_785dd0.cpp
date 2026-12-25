@@ -14,8 +14,8 @@ std::int32_t ProcessLists::DistanceListCompareFn(const ActorHandle& ahCompare1, 
     const ActorRefPtr left(ahCompare1);
     const ActorRefPtr right(ahCompare2);
     if (left && right) {
-        const float leftDistance = left->GetDistanceBetweenSquared(g_player, false, false);
-        const float rightDistance = right->GetDistanceBetweenSquared(g_player, false, false);
+        const float leftDistance = left->GetDistanceBetweenSquared(g_player3230778, false, false);
+        const float rightDistance = right->GetDistanceBetweenSquared(g_player3230778, false, false);
         return leftDistance < rightDistance ? -1 : leftDistance > rightDistance;
     }
     return 0;

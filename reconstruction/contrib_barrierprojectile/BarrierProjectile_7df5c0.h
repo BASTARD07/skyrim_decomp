@@ -18,15 +18,22 @@
 // RemoveHead, IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// DestroyCallback, GetHead, entry, context, destroy, RemoveAll::next, impact, unk000, unk0B0, unk1D8: GUESS(low)
+// DestroyCallback, GetHead, entry, context, destroy, RemoveAll::next, impact, unk40, unk0B0, unk1D8, Unk3B to UnkA1: GUESS(low)
+// TESObjectREFR, IAnimationGraphManagerHolder, BSTEventSink, BSAnimationGraphEvent, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// IsMissileProjectile, IsGrenadeProjectile, IsFlameProjectile, IsBeamProjectile, Unk_A6, IsBarrierProjectile, OnKill, Process3D, PostLoad3D, UpdateImpl, a_root, a_delta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, BSHandleRefObject: declared and labelled in skyrim_shared/forms/TESForm.h and skyrim_shared/refs/BSPointerHandleLookup.h
 // Projectile::Flags, Projectile::Flags::kProcessedImpacts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "skyrim_shared/forms/TESForm.h"
+#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+
 class bhkCollisionObject;
 class BGSMaterialType;
+class NiAVObject;
 class NiNode;
 
 struct NiPoint3
@@ -109,18 +116,156 @@ struct ImpactData
 };
 static_assert(sizeof(ImpactData) == 0x50, "the image frees 0x50 bytes for one impact");
 
-// Partial view: the virtual table and the base classes are not declared.
-class Projectile
+struct BSAnimationGraphEvent;
+
+// Partial view: only the destructor's slot.
+template <class Event>
+class BSTEventSink
 {
 public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Partial view: only the destructor's slot.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// Partial view: the slots are not named, the members after the bases are not declared.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+{
+public:
+    virtual void Unk3B();  // 3B
+    virtual void Unk3C();  // 3C
+    virtual void Unk3D();  // 3D
+    virtual void Unk3E();  // 3E
+    virtual void Unk3F();  // 3F
+    virtual void Unk40();  // 40
+    virtual void Unk41();  // 41
+    virtual void Unk42();  // 42
+    virtual void Unk43();  // 43
+    virtual void Unk44();  // 44
+    virtual void Unk45();  // 45
+    virtual void Unk46();  // 46
+    virtual void Unk47();  // 47
+    virtual void Unk48();  // 48
+    virtual void Unk49();  // 49
+    virtual void Unk4A();  // 4A
+    virtual void Unk4B();  // 4B
+    virtual void Unk4C();  // 4C
+    virtual void Unk4D();  // 4D
+    virtual void Unk4E();  // 4E
+    virtual void Unk4F();  // 4F
+    virtual void Unk50();  // 50
+    virtual void Unk51();  // 51
+    virtual void Unk52();  // 52
+    virtual void Unk53();  // 53
+    virtual void Unk54();  // 54
+    virtual void Unk55();  // 55
+    virtual void Unk56();  // 56
+    virtual void Unk57();  // 57
+    virtual void Unk58();  // 58
+    virtual void Unk59();  // 59
+    virtual void Unk5A();  // 5A
+    virtual void Unk5B();  // 5B
+    virtual void Unk5C();  // 5C
+    virtual void Unk5D();  // 5D
+    virtual void Unk5E();  // 5E
+    virtual void Unk5F();  // 5F
+    virtual void Unk60();  // 60
+    virtual void Unk61();  // 61
+    virtual void Unk62();  // 62
+    virtual void Unk63();  // 63
+    virtual void Unk64();  // 64
+    virtual void Unk65();  // 65
+    virtual void Unk66();  // 66
+    virtual void Unk67();  // 67
+    virtual void Unk68();  // 68
+    virtual void Unk69();  // 69
+    virtual void Unk6A();  // 6A
+    virtual void Unk6B();  // 6B
+    virtual void Unk6C();  // 6C
+    virtual void Unk6D();  // 6D
+    virtual void Unk6E();  // 6E
+    virtual void Unk6F();  // 6F
+    virtual void Unk70();  // 70
+    virtual void Unk71();  // 71
+    virtual void Unk72();  // 72
+    virtual void Unk73();  // 73
+    virtual void Unk74();  // 74
+    virtual void Unk75();  // 75
+    virtual void Unk76();  // 76
+    virtual void Unk77();  // 77
+    virtual void Unk78();  // 78
+    virtual void Unk79();  // 79
+    virtual void Unk7A();  // 7A
+    virtual void Unk7B();  // 7B
+    virtual void Unk7C();  // 7C
+    virtual void Unk7D();  // 7D
+    virtual void Unk7E();  // 7E
+    virtual void Unk7F();  // 7F
+    virtual void Unk80();  // 80
+    virtual void Unk81();  // 81
+    virtual void Unk82();  // 82
+    virtual void Unk83();  // 83
+    virtual void Unk84();  // 84
+    virtual void Unk85();  // 85
+    virtual void Unk86();  // 86
+    virtual void Unk87();  // 87
+    virtual void Unk88();  // 88
+    virtual void Unk89();  // 89
+    virtual void Unk8A();  // 8A
+    virtual void Unk8B();  // 8B
+    virtual void Unk8C();  // 8C
+    virtual void Unk8D();  // 8D
+    virtual void Unk8E();  // 8E
+    virtual void Unk8F();  // 8F
+    virtual void Unk90();  // 90
+    virtual void Unk91();  // 91
+    virtual void Unk92();  // 92
+    virtual void Unk93();  // 93
+    virtual void Unk94();  // 94
+    virtual void Unk95();  // 95
+    virtual void Unk96();  // 96
+    virtual void Unk97();  // 97
+    virtual void Unk98();  // 98
+    virtual void Unk99();  // 99
+    virtual void Unk9A();  // 9A
+    virtual void Unk9B();  // 9B
+    virtual void Unk9C();  // 9C
+    virtual void Unk9D();  // 9D
+    virtual void Unk9E();  // 9E
+    virtual void Unk9F();  // 9F
+    virtual void UnkA0();  // A0
+    virtual void UnkA1();  // A1
+
+    std::uint8_t unk40[0x60];  // 40
+};
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
+
+// Partial view: the slots up to the one used.
+class Projectile : public TESObjectREFR
+{
+public:
+    virtual bool IsMissileProjectile();           // A2
+    virtual bool IsGrenadeProjectile();           // A3
+    virtual bool IsFlameProjectile();             // A4
+    virtual bool IsBeamProjectile();              // A5
+    virtual void Unk_A6();                        // A6
+    virtual bool IsBarrierProjectile();           // A7
+    virtual void OnKill();                        // A8
+    virtual void Process3D();                     // A9
+    virtual void PostLoad3D(NiAVObject* a_root);  // AA
+    virtual void UpdateImpl(float a_delta);       // AB
+    virtual bool ProcessImpacts();                // AC, 0x7fa910
+
     enum Flags : std::uint32_t
     {
         kProcessedImpacts = 1u << 22
     };
 
-    bool ProcessImpacts();  // 0x7fa910
-
-    std::uint8_t              unk000[0xA0];   // 000
     BSSimpleList<ImpactData*> impacts;        // 0A0
     std::uint8_t              unk0B0[0x124];  // 0B0
     std::uint32_t             flags;          // 1D4
@@ -132,5 +277,5 @@ static_assert(offsetof(Projectile, flags) == 0x1D4, "Projectile::flags offset");
 class BarrierProjectile : public Projectile
 {
 public:
-    bool ProcessImpacts();  // compared: 0x7df5c0
+    bool ProcessImpacts() override;  // AC; compared: 0x7df5c0
 };

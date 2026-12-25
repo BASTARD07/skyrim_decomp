@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing).
-// Code origin: adapted from the sibling body cited first, corrected to the pinned image listing; names as labelled in the header
+// Code origin: adapted from f4blk_140750000_9_f4.cpp:344, corrected to the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:344
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_b_f4.cpp:362 (BSTArray::iterator)
@@ -20,7 +20,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b76b0.cpp:31 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4cb000 NavMeshObstacleManager::ProcessRemovedReferences
-// Adapted bodies: NavMeshObstacleManager::ProcessRemovedReferences and the table and array helpers in the header, from the sibling file cited first; NiPointer in the header follows the solved unit bsshader/ShadowSceneNode.h and NiRefObject CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp (MIT)
+// Adapted bodies: NavMeshObstacleManager::ProcessRemovedReferences and the table and array helpers in the header, from f4blk_140750000_9_f4.cpp:344; NiPointer in the header follows the solved unit bsshader/ShadowSceneNode.h and NiRefObject CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp (MIT)
 #include "NavMeshObstacleManager_4cb000.h"
 
 // Drops the obstacles of every reference queued for removal, first from the list of obstacles to update, and empties the queue.

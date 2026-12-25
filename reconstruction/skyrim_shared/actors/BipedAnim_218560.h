@@ -14,7 +14,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (NiTPointerList::GetNext)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_b_o2.cpp:136 resembles NiTPointerList::GetNext (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSDecalPlacementVectorExtraData::shapes, NiTPointerList::count, NiNode::childCapacity, NiNode::childCount, RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone::a_object, GetBoneFromName::a_name, GetExtraDataByName::a_name, RemoveExtraData::a_name, GetBoneFromName::a_object, GetBoneFromName::a_flag, a_element, a_pos: GUESS(low)
-// unk08, unk0C, unk10, unk14, unk18, unk000, unk110, unk120, unk138: GUESS(low)
+// unk08, unk0C, unk10, unk18, unk000, unk110: GUESS(low)
 // NiAVObject::name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, NiAVObject::flags, userData, fadeAmount, lastUpdatedFrameCounter, flags02, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointer types are simplified
 // NiPoint3, x, y, z, NiMatrix3, entry, NiTransform, rotate, translate, scale, NiBound, center, radius, unk03C, unk108, unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00C, unk02C, unk10C: GUESS(low)

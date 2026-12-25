@@ -55,7 +55,7 @@ bool PlayerControls::ShouldProcessPlayerInput() const
     if (g_refrDispatcher31df410->Function5503f0(handle)) {
         return false;
     }
-    if (g_player3230778->GetLifeState() != ACTOR_LIFE_STATE::kAlive || g_player3230778->Function677c40()) {
+    if (g_player3230778->GetLifeState() != ACTOR_LIFE_STATE::kAlive || g_player3230778->GetKillQueued()) {
         return false;
     }
     if (data.remapMode) {

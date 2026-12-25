@@ -9,12 +9,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_5_f4.cpp:473 resembles BSTSmartPointerIntrusiveRefCount::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14134e1b0.cpp:117 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Partial views: only the members the compared function uses are declared.
-// Adapted bodies: BSTSmartPointer and BSTSmartPointerIntrusiveRefCount::Release, from the second cited file (the Release body also appears in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:14, MIT); NiPoint3::operator= from the third.
+// Adapted bodies: BSTSmartPointer and BSTSmartPointerIntrusiveRefCount::Release, from f4blk_140fd0000_5_f4_mnipoint3copy.cpp:176 (the Release body also appears in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:14, MIT); NiPoint3::operator= from include/NiPoint3.h:54 there.
 // TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::data, OBJ_REFR, objectReference, angle, location, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSTEventSink, BSAnimationGraphEvent, BSAnimationGraphManager, NiPoint3, NiMatrix3, entry, NiTransform, rotate, translate, NiTransform::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject, NiAVObject::local, NiAVObject::flags, NiAVObject::Flag, kSelectiveUpdate, NiObject::AsNode, NiNode, Projectile, Projectile::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Projectile::scale sits 8 bytes later than in the community base layout
 // Projectile::Init3D, TESObjectREFR::HasAddonFlags, TESObjectREFR::AddMasterParticleAddonNodes, NiAVObject::SetSelectiveUpdate, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, Release, refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiMatrix3::SetEulerAnglesZXY, NiTimeController, NiTimeController::StartAnimations: CRASHLOGGER_PDB(59818@2026.10.24); the names of the merged units
-// NiObject, StartAnimations::a_object, Release::a_object, HasAddonFlags::a_node, AddMasterParticleAddonNodes::a_node, a_angleZ, a_angleX, a_angleY, a_manager, a_update, a_right, object, last, Unk01..Unk6F, unk00, unk08, unk10, unk60, unk7C, unkA0: GUESS(low)
+// NiObject, StartAnimations::a_object, Release::a_object, HasAddonFlags::a_node, AddMasterParticleAddonNodes::a_node, a_angleZ, a_angleX, a_angleY, a_manager, a_update, a_right, object, last, Unk01..Unk6F, unk08, unk60, unk7C, unkA0: GUESS(low)
 #pragma once
 
 #include <cstddef>

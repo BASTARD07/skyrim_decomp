@@ -5,7 +5,7 @@
 // 0xbc0b20 BSAnimationGraphManager::Functionbc0b20
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_b_f4.cpp:163
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14160b530.cpp:52
-// Adapted bodies: ResetChannelArray in the header, from the second cited file. Names are labelled in the header.
+// Adapted bodies: ResetChannelArray in the header, from f4g_14160b530.cpp:52. Names are labelled in the header.
 #include "BSAnimationGraphManager_bc0b20.h"
 
 // Hands the input to the inner function under the update lock, then resets every bound channel.

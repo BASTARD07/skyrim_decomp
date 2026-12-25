@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14160b530.cpp:52
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_c_f4.cpp:43 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_e_f4.cpp:115 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: ResetChannelArray, from the second cited file; array begin and end have the same shape there.
+// Adapted bodies: ResetChannelArray, from f4g_14160b530.cpp:52; array begin and end have the same shape there.
 // BSSpinLock, BSSpinLockGuard: declared in bscore/BSSpinLock.h and bscore/BSSpinLockGuard_199fa0.h, labelled there
 // ResetChannelArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSAnimationGraphManager, BSAnimationGraphChannel, PollChannelUpdateImpl, ResetImpl, a_arg1, BSTSmartPointer, BSTArray, begin, end: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views

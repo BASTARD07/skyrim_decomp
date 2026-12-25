@@ -8,7 +8,7 @@
 // BSSoundHandle, BSSoundHandle::BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state, BSSoundHandle::SetObjectToFollow, BSSoundHandle::Play: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // SummonPlacementEffect::artObject, SummonPlacementEffect::artObject3D, SummonPlacementEffect::loadedDataSubBuffer, SummonPlacementEffect::animationComplete, BSAudioManager::GetSoundHandleByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // FixedStrings::FixedStrings, FixedStrings::~FixedStrings: GUESS(low); as in skyrim/magic/NonActorMagicCaster_5d91e0.h
-// GetSoundEventName1f4ff0, kSoundFlags, singleton, a_handle, a_name, a_object, a_other, a_text, unk00, unk08, unk38, unk000, unk458: GUESS(low)
+// GetSoundEventName1f4ff0, kSoundFlags, singleton, a_handle, a_name, a_object, a_other, unk08, unk38, unk000, unk458: GUESS(low)
 // BSSoundHandle::kInvalidID, a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_flags is the last parameter of BSAudioManager::BuildSoundDataFromEditorID, the name there for GetSoundHandleByName
 // BSAnimationGraphManager, SimpleAnimationGraphManagerLoadingTask, animationGraphManager, loadingTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; owning pointers there, plain ones here
 #pragma once

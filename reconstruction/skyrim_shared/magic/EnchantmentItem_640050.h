@@ -1,20 +1,21 @@
-// Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
 // Code origin: adapted from the sibling bodies cited below, corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_5_o2.cpp:145
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_4_o2.cpp:523
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_5_o2_mbstarray.cpp:67 (EnchantmentItem::operator new (operatornew in the origin check))
 // TESForm: from declarations/TESForm.h, labelled there; MemoryManager: from bscore/MemoryManager.h, labelled there
-// TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, EnchantmentItem, Effect, EffectSetting, BSTArray, BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots by number except the ones used
+// TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, EnchantmentItem, Effect, EffectSetting, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots by number except the ones used
 // MagicSystem, CastingType, kConstantEffect, kFireAndForget, Delivery, kSelf, kTouch, SetCastingType, SetDelivery, effects, baseEffect, GetFullNameLength, GetFullName, SetFullName, a_type, a_delivery, a_name, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnchantmentItem::InitEnchantment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name stands only in a comment there, under BGSCreatedObjectManager
 // BGSCreatedObjectManager::SetEffectItemData, arEffectDataA (a_effectData here), abWeapon (a_weapon here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DEFAULT_OBJECT::kBaseWeaponEnchantment, DEFAULT_OBJECT::kBaseArmorEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers are one higher in this build
-// GetDefaultObject63f870: GUESS(low); named as in the merged unit skyrim_shared/magic/EnchantmentItem_63f870.h
+// BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit skyrim_shared/magic/EnchantmentItem_63f870.h calls it GetDefaultObject63f870
+// a_id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddFormToDataHandler, TESDataHandler, g_dataHandler219ded8, a_dataHandler, a_form: GUESS(low); as in merged units
-// EnchantmentItem::Function640050, a_id, a_size, a_enchantment, enchantment, InitEnchantment::baseEnchantment, InitEnchantment::effect, unk*, Unk_*: GUESS(low)
+// EnchantmentItem::Function640050, a_size, a_enchantment, enchantment, InitEnchantment::baseEnchantment, InitEnchantment::effect, unk*, Unk_*: GUESS(low)
 // BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the accessors there
-// Adapted bodies: EnchantmentItem::InitEnchantment, from the second sibling body cited above; the merged unit skyrim_shared/magic/EnchantmentItem_63f870.cpp holds the same body out of line
+// Adapted bodies: EnchantmentItem::InitEnchantment, from f4blk_140d10000_4_o2.cpp:523; the merged unit skyrim_shared/magic/EnchantmentItem_63f870.cpp holds the same body out of line
 // EnchantmentItem::Data, EnchantmentItem::data, costOverride, EnchantmentItem::Data::flags, castingType, chargeOverride, delivery, spellType, chargeTime, Data::baseEnchantment, wornRestrictions, BGSListForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNPShortPoint3, x, y, z, BGSKeyword, keywords, numKeywords, BOUND_DATA, boundMin, boundMax, boundData, hostileCount, avEffectSetting, preloadCount, preloadedItem, QueuedFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointer types are simplified
 #pragma once
@@ -171,7 +172,12 @@ static_assert(sizeof(MagicItem) == 0x90, "MagicItem size");
 constexpr std::uint32_t kBaseWeaponEnchantment = 0xC6;
 constexpr std::uint32_t kBaseArmorEnchantment = 0xC7;
 
-TESForm* GetDefaultObject63f870(std::uint32_t a_id);                              // callee at 0x154440
+class BGSDefaultObjectManager
+{
+public:
+    static TESForm* GetDefaultObject(std::uint32_t a_id);  // callee at 0x154440
+};
+
 bool     AddFormToDataHandler(TESDataHandler* a_dataHandler, TESForm* a_form);  // callee at 0x1b6a70
 
 extern TESDataHandler* g_dataHandler219ded8;
@@ -192,7 +198,7 @@ public:
     // Starts from the base enchantment for weapons or armor, takes the effects over and, without a name, uses the name of the first effect.
     void InitEnchantment(const BSTArray<Effect>& a_effectData, bool a_weapon)
     {
-        TESForm* baseEnchantment = GetDefaultObject63f870(a_weapon ? kBaseWeaponEnchantment : kBaseArmorEnchantment);
+        TESForm* baseEnchantment = BGSDefaultObjectManager::GetDefaultObject(a_weapon ? kBaseWeaponEnchantment : kBaseArmorEnchantment);
         if (baseEnchantment) {
             Copy(baseEnchantment);
         } else {

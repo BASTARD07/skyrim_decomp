@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_4_o2.cpp:169 (the same checks; that copy has no real name)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_4_o2_mbstarrayheap.cpp:274 (PlayerControls::ShouldProcessPlayerInput, the name)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_9_f2.cpp:192 (the name Actor::GetKillQueued)
 // PlayerControls, PlayerControls::data, PlayerControlsData, PlayerControlsData::remapMode, UI, UI::numPausesGame, UI::GameIsPaused, UI::IsMenuOpen, a_menuName, BSFixedString, BSFixedString::_data, InterfaceStrings, InterfaceStrings::faderMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // VATS, VATS::VATSMode, VATS_MODE, VATS_MODE::kNone, VATS_MODE::kKillCam, ActorHandle, PlayerCharacter, ActorState1, ActorState1::lifeState, PlayerCharacter::actorState1, PlayerCharacter::GetLifeState, ACTOR_LIFE_STATE, ACTOR_LIFE_STATE::kAlive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PlayerControls::ShouldProcessPlayerInput: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there a protected member
 // PlayerCharacter::IsOnFlyingMount: CRASHLOGGER_PDB(59818@2026.10.24)
 // RefrDispatcher, RefrDispatcher::Function5503f0, a_handle, g_refrDispatcher31df410, g_playerHandle3230774, ActorState1::unk00, ActorState1::unk25: GUESS(low); named as in BGSSaveLoadManager_6231f0.h
-// PlayerCharacter::Function756bf0, PlayerCharacter::Function756b80, PlayerCharacter::Function677c40: GUESS(low); named as in PlayerCharacter_69f950.cpp and PlayerCharacterTyped.h
+// PlayerCharacter::Function756bf0, PlayerCharacter::Function756b80: GUESS(low); named as in PlayerCharacter_69f950.cpp and PlayerCharacterTyped.h
+// Actor::GetKillQueued (a member of PlayerCharacter here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name bscore/TaskQueueInterface_668030.h gives this callee
 // g_menuManager219e5c0, g_interfaceStrings21a05c8, g_vats31a5720, g_player3230778: GUESS(low); named as in HUDMenu_936410.h, ActorUpdater_7839c0.h and ReadyWeaponHandler_7b38d0.h
 // BSHandleRefObject, BSHandleRefObject::DeleteThis: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject::refCount, BSHandleRefObject::unk0C, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable: GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
@@ -111,7 +113,7 @@ public:
     bool Function756bf0() const;  // callee at 0x756bf0
     bool Function756b80() const;  // callee at 0x756b80
     bool IsOnFlyingMount();       // callee at 0x6abb10
-    bool Function677c40();        // callee at 0x677c40
+    bool GetKillQueued() const;   // callee at 0x677c40
 
     std::uint8_t           unk000[0xC8];          // 000
     ActorState1            actorState1;           // 0C8

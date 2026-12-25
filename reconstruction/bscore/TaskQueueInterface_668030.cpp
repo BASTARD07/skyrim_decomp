@@ -1,11 +1,11 @@
 // Source exposure: mixed (sibling sources; community declarations; the pinned image listing).
-// Code origin: adapted from the first cited sibling body, corrected to the pinned image listing; names as labelled in the header
+// Code origin: adapted from f4blk_140d50000_9_f2.cpp:192, corrected to the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_9_f2.cpp:192
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/misc/taskqueueinterface.cpp:1612 (the function of the same name, which packs only three arguments; nothing was adapted from it)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x668030 TaskQueueInterface::QueueActorKill
-// Adapted bodies: TaskQueueInterface::QueueActorKill follows the first cited sibling body (CC0-1.0)
+// Adapted bodies: TaskQueueInterface::QueueActorKill follows f4blk_140d50000_9_f2.cpp:192 (CC0-1.0)
 #include "TaskQueueInterface_668030.h"
 
 namespace

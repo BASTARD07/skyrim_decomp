@@ -6,7 +6,7 @@
 // GFxSprite, GFxSprite::IsTabable: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a flat partial view with the PDB offsets
 // environment: GUESS(low); the PDB layout has the script environment at 168 without a name
 // __proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of GASObjectInterface, whose base starts at 98
-// Slot00 to Slot04, Functiond5b700, flags, kFlags60, kNameLength, unk008, unk0B0, unk0EC, unk0EE: GUESS(low)
+// Slot01 to Slot04, Functiond5b700, flags, kFlags60, kNameLength, unk008, unk0B0, unk0EC, unk0EE: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,7 +19,7 @@ class GFxSprite
 public:
     static constexpr std::uint32_t kFlags60 = 0x60;
 
-    virtual void Slot00();  // 00
+    virtual ~GFxSprite();   // 00
     virtual void Slot01();  // 01
     virtual void Slot02();  // 02
     virtual void Slot03();  // 03
