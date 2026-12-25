@@ -2,10 +2,11 @@
 // Code origin: adapted from the sibling destructor named below; base declarations follow the solved unit BGSApparatus_25c550
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectbook.cpp:344
-// BaseFormComponent, TESForm, TESBoundObject, TESModel, TESFullName, TESModelTextureSwap, TESIcon, TESValueForm, TESWeightForm, TESDescription, BGSDestructibleObjectForm, BGSMessageIcon, BGSPickupPutdownSounds, BGSKeywordForm, TESObjectBOOK: EXE_RTTI
+// BaseFormComponent, TESForm, TESObject, TESBoundObject, TESModel, TESFullName, TESModelTextureSwap, TESTexture, TESIcon, TESValueForm, TESWeightForm, TESDescription, BGSDestructibleObjectForm, BGSMessageIcon, BGSPickupPutdownSounds, BGSKeywordForm, TESObjectBOOK: EXE_RTTI
 // TESFullName::fullName, OBJ_BOOK, OBJ_BOOK::flags, OBJ_BOOK::type, OBJ_BOOK::Teaches, actorValueToAdvance, spell, teaches, SpellItem, TESObjectSTAT, TESObjectBOOK::data, inventoryModel, itemCardDescription: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, NiNPShortPoint3, x, y, z, BOUND_DATA, boundMin, boundMax, boundData, model, textures, addons, numTextures, numAddons, AlternateTexture, alternateTextures, numAlternateTextures, icon, BGSSoundDescriptorForm, pickupSound, putdownSound, BGSKeyword, keywords, numKeywords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk1B, TESForm::unk1C, TESBoundObject::unk2C, TESModel::unk24, TESModelTextureSwap::unk34, BGSKeywordForm::unk14, TESIcon::unk08, TESValueForm::unk08, TESWeightForm::unk08, TESDescription::unk08, BGSDestructibleObjectForm::unk08, OBJ_BOOK::unk02, OBJ_BOOK::unk04: GUESS(low)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType, NiNPShortPoint3, x, y, z, BOUND_DATA, boundMin, boundMax, boundData, model, textures, addons, numTextures, numAddons, AlternateTexture, alternateTextures, numAlternateTextures, icon, BGSSoundDescriptorForm, pickupSound, putdownSound, keywords, numKeywords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::unk1B, TESForm::unk1C, TESBoundObject::unk2C, TESModel::unk24, TESModelTextureSwap::unk34, BGSKeywordForm::unk14, TESTexture::unk08, TESValueForm::unk08, TESWeightForm::unk08, TESDescription::unk08, BGSDestructibleObjectForm::unk08, OBJ_BOOK::unk02, OBJ_BOOK::unk04: GUESS(low)
+// BGSKeyword: EXE_RTTI
 #pragma once
 
 #include <cstddef>
@@ -56,8 +57,12 @@ struct BOUND_DATA
 };
 static_assert(sizeof(BOUND_DATA) == 0xC, "BOUND_DATA size");
 
-// The class between this one and TESForm adds no members.
-class TESBoundObject : public TESForm
+// Partial view: only the base is declared; it adds no members.
+class TESObject : public TESForm
+{
+};
+
+class TESBoundObject : public TESObject
 {
 public:
     virtual ~TESBoundObject();
@@ -103,12 +108,18 @@ public:
 };
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
-class TESIcon : public BaseFormComponent
+class TESTexture : public BaseFormComponent
+{
+public:
+    virtual ~TESTexture();
+
+    std::uint64_t unk08;  // 08
+};
+
+class TESIcon : public TESTexture
 {
 public:
     virtual ~TESIcon();
-
-    std::uint64_t unk08;  // 08
 };
 
 class TESValueForm : public BaseFormComponent

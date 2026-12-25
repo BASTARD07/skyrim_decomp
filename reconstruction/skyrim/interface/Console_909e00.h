@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: HandleManager17ebe0::GetSmartPointer from skyrim_shared/refs/BSPointerHandleLookup.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_b_f4_mbsscraparray-bstarrayheap-bstarray.cpp:153 (opened; a different function of the same name; nothing was adapted from it; CC0-1.0)
-// Console, Console::ExecuteCommand, Script::MakeTemporary: CRASHLOGGER_PDB(59818@2026.10.24)
+// Console::ExecuteCommand: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_params, FxDelegateArgs, FxDelegateHandler, GFxMovieView, _responseID, _handler, _movieView, _args, _numArgs, GFxValue, _type, _value, ValueUnion, string, managedString, kManagedBit, IsManagedValue, GetString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Script, parentQuest, TESQuest, SetCommand, a_command: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer, a_handle, a_out: STANDIN GUESS(low); as in the merged header BSPointerHandleLookup.h, which cannot be included here because its NiPointer has no copy constructor
@@ -13,6 +13,8 @@
 // NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, ObjectRefHandle, TESForm, TESObjectREFR: from skyrim/ai/combat/CombatGroup_81f390.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b50000_1_o2.cpp:27 resembles GFxValue::IsManagedValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_a_o2.cpp:749 resembles GFxValue::GetString (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Console: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view without its bases
+// Script::MakeTemporary: CRASHLOGGER_PDB(59818@2026.10.24); there a member of TESForm, which the included header declares without it
 #pragma once
 
 #include <cstddef>

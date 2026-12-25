@@ -2,64 +2,18 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_b_o2.cpp:137 (the unnamed Fallout 4 counterpart; opened after the draft, nothing was taken from it)
-// DisarmEffect, StaggerEffect, ActiveEffect, ActiveEffect::caster, ActiveEffect::target, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, DisarmEffect::Update, MagicTarget, TESObjectREFR, a_delta, a_force: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor, Actor::GetHandle, ActorState2, actorState2, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetHandle is matched to its callee by behaviour
-// ActorHandle, TaskQueueInterface, TaskQueueInterface::GetSingleton, a_target, a_caster: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); QueueActorDisarm takes non-const handles there
-// MagicTarget::GetTargetAsActor, ActiveEffect::Dispel, TaskQueueInterface::QueueActorDisarm: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActiveEffect::GetMagicTarget, Actor::IsStaggered, ActorHandle::nativeHandle, g_taskQueue3242650, unk000, unk08, unk38, unk58: GUESS(low)
+// DisarmEffect, StaggerEffect, ActiveEffect, ActiveEffect::caster, ActiveEffect::target, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, DisarmEffect::Update, a_delta, a_force: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TaskQueueInterface::GetSingleton, a_target, a_caster: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); QueueActorDisarm takes non-const handles there
+// ActiveEffect::Dispel, TaskQueueInterface::QueueActorDisarm: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActiveEffect::GetMagicTarget, g_taskQueue3242650, unk08, unk38, unk58: GUESS(low)
+// Actor, ActorHandle, MagicTarget, TESObjectREFR: declared and labelled in skyrim_shared/actors/Actor_675110.h and the headers it includes
+// TaskQueueInterface: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class TESObjectREFR;
-
-class ActorHandle
-{
-public:
-    // An empty handle.
-    ActorHandle() : nativeHandle(0) {}
-
-    std::uint32_t nativeHandle;  // 00
-};
-static_assert(sizeof(ActorHandle) == 0x4, "ActorHandle size");
-
-struct ActorState2
-{
-    std::uint32_t talkingToPlayer : 1;  // 0:00
-    std::uint32_t forceRun : 1;         // 0:01
-    std::uint32_t forceSneak : 1;       // 0:02
-    std::uint32_t headTracking : 1;     // 0:03
-    std::uint32_t reanimating : 1;      // 0:04
-    std::uint32_t weaponState : 3;      // 0:05
-    std::uint32_t wantBlocking : 1;     // 0:08
-    std::uint32_t flightBlocked : 1;    // 0:09
-    std::uint32_t recoil : 2;           // 0:10
-    std::uint32_t allowFlying : 1;      // 0:12
-    std::uint32_t staggered : 1;        // 0:13
-    std::uint32_t unk14 : 18;           // 0:14
-};
-static_assert(sizeof(ActorState2) == 0x4, "ActorState2 size");
-
-// Partial view.
-class Actor
-{
-public:
-    ActorHandle GetHandle();  // callee at 0x687400, declared only
-
-    // True while the actor's staggered bit is set.
-    bool IsStaggered() const { return actorState2.staggered; }
-
-    std::uint8_t unk000[0xCC];  // 000
-    ActorState2  actorState2;   // 0CC
-};
-static_assert(offsetof(Actor, actorState2) == 0xCC, "actorState2 offset");
-
-class MagicTarget
-{
-public:
-    Actor* GetTargetAsActor();  // callee at 0x5d26e0, declared only
-};
+#include "skyrim_shared/actors/Actor_675110.h"
 
 class TaskQueueInterface
 {

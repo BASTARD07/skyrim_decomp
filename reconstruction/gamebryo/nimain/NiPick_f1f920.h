@@ -1,14 +1,14 @@
-// Source exposure: mixed (sibling sources; CrashLogger PDB names; community headers; the pinned image listing).
+// Source exposure: mixed (sibling sources; CrashLogger PDB names; the image's run-time type information; community headers; the pinned image listing).
 // Code origin: adapted from the sibling bodies named in the .cpp, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_b_o2.cpp:632 (opened and adapted: PickObjects, ClearArray, RemoveAll, GetSize)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_b_o2.cpp:717 (opened and adapted: SortResults, GetAt, SetAt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_b_f2.cpp:51 (opened and adapted: FindClosest)
-// NiPick, PickObjects, Results, Record, NiTScrapArray, NiTArray, _data, _capacity, _freeIdx, _size, _growthSize, object, intersect, normal, distance, resultsCount, pickType, sortType, intersectType, coordinateType, frontOnly, observeAppCullFlag, returnNormal, returnSmoothNormal, returnTexture, returnColor, root, pickResults, origin, PickType, SortType, IntersectType, CoordinateType, FIND_ALL, FIND_FIRST, SORT, NO_SORT, BOUND_INTERSECT, TRIANGLE_INTERSECT, MODEL_COORDINATES, WORLD_COORDINATES: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPick, PickObjects, Results, Record, NiTScrapArray, _data, _capacity, _freeIdx, _size, _growthSize, object, intersect, normal, distance, resultsCount, pickType, sortType, intersectType, coordinateType, frontOnly, observeAppCullFlag, returnNormal, returnSmoothNormal, returnTexture, returnColor, root, pickResults, origin, PickType, SortType, IntersectType, CoordinateType, FIND_ALL, FIND_FIRST, SORT, NO_SORT, BOUND_INTERSECT, TRIANGLE_INTERSECT, MODEL_COORDINATES, WORLD_COORDINATES: CRASHLOGGER_PDB(59818@2026.10.24)
 // ClearArray, RemoveAll, GetSize, GetAt, SetAt, SortResults, FindClosest, FindIntersections: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiAVObject: EXE_RTTI
-// NiRefObject, NiRefObject::~NiRefObject, DeleteThis, DecRefCount, _refCount, NiPointer, _ptr, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, NiObjectNET, NiAVObject: STANDIN EXE_RTTI; partial views with their full base lists
+// NiRefObject::~NiRefObject, DeleteThis, DecRefCount, _refCount, NiPointer, _ptr, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function156ad00, a_memory, a_index, a_element, a_pick, a_root, count, i, first, closest, closestIndex, closer, record, unk0C: GUESS(low)
 // a_deleteRecords: GUESS(low)
 // a_origin: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -22,6 +22,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403c4ce0.cpp:529 resembles NiTArray::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_6_o2.cpp:231 resembles NiTArray::SetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nipick.cpp:19 resembles Results::SortResults (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiTScrapHeapInterface: EXE_RTTI
+// NiRefObject, NiTArray: STANDIN EXE_RTTI; partial views
+// NiTScrapHeapInterface::Deallocate, a_array: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the body is written for this unit
+// Community source: NiTArray::~NiTArray resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTArray.h:33 (not opened while drafting; nothing was adapted from it; MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_c_f4.cpp:856 resembles NiTArray::~NiTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
@@ -50,7 +55,16 @@ public:
     std::uint32_t unk0C;      // 0C
 };
 
-class NiAVObject : public NiRefObject
+// Partial views: only the base lists are declared.
+class NiObject : public NiRefObject
+{
+};
+
+class NiObjectNET : public NiObject
+{
+};
+
+class NiAVObject : public NiObjectNET
 {
 };
 
@@ -78,8 +92,17 @@ public:
     float z;  // 08
 };
 
-// An array of pointers whose storage comes from the scrap heap.
+// The scrap heap as the storage of an array.
 template <class T>
+class NiTScrapHeapInterface
+{
+public:
+    // Gives an array's storage back.
+    static void Deallocate(T* a_array) { Function156ad00(a_array); }
+};
+
+// An array; the interface says where its storage comes from.
+template <class T, class Interface>
 class NiTArray
 {
 public:
@@ -115,7 +138,7 @@ public:
     }
 
     // Gives the storage back.
-    virtual ~NiTArray() { Function156ad00(_data); }
+    virtual ~NiTArray() { Interface::Deallocate(_data); }
 
     T*            _data;        // 08
     std::uint16_t _capacity;    // 10
@@ -125,7 +148,7 @@ public:
 };
 
 template <class T>
-class NiTScrapArray : public NiTArray<T>
+class NiTScrapArray : public NiTArray<T, NiTScrapHeapInterface<T>>
 {
 };
 

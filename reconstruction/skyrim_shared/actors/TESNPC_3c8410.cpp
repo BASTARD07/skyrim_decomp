@@ -4,7 +4,7 @@
 // Adapted bodies: TESNPC::Revert from the cited CC0 sibling.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesnpc.cpp:1679
 // TESNPC::Revert: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// Recipe: reconstruction/recipes/o2-fpfast.json
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x3c8410 TESNPC::Revert
 #include "TESNPC_3c8410.h"
 
@@ -20,7 +20,7 @@ void TESNPC::Revert(BGSLoadFormBuffer* a_buf)
         originalRace = nullptr;
         Function3c8e10(0, 0);
         resetFlags = kResetAll;
-        SetAttackData(race->attackDataForm.attackDataMap);
+        SetAttackData(race->attackDataMap);
     }
 
     if (height == 0.0f) {

@@ -6,11 +6,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_d_o2.cpp:148 resembles Effect::SetMagnitude (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_d_o2.cpp:209 resembles Effect::SetArea (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_d_o2.cpp:270 resembles Effect::SetDuration (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// EffectSetting: EXE_RTTI
 // Effect, Effect::Effect, Effect::EffectItem, Effect::GetMagnitude, Effect::GetArea, Effect::GetDuration, effectItem, magnitude, area, duration, baseEffect, cost, conditions, TESCondition, TESCondition::TESCondition, TESCondition::~TESCondition, TESCondition::head, EffectSetting::data, EffectSettingData, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Effect::Copy, Effect::SetCost, Effect::SetMagnitude, Effect::SetDuration, TESCondition::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_src, a_owner: GUESS(low); from the solved unit TESCondition_4a6ab0
 // Effect::SetValues, Effect::SetArea, Effect::SetBaseEffect, Effect::SetConditions, HasFlagBit, kIgnoresDuration, kIgnoresMagnitude, kIgnoresArea, EffectSetting::unk00, unk0C, unk1C, a_other, a_baseEffect, a_magnitude, a_area, a_duration, a_conditions, a_bit, empty: GUESS(low)
+// EffectSetting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view without its bases
 #pragma once
 
 #include <cstddef>

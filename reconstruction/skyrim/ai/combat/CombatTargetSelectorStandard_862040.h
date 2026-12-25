@@ -5,12 +5,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410a0000_2_f4.cpp:569
 // CombatTargetSelectorStandard, CombatTargetSelector, CombatObject: EXE_RTTI
 // AITimer: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatController, CombatController::combatGroup, CombatGroup, Setting, Setting::data, Setting::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiRefObject::refCount, NiRefObject::unk0C, target, unk1C, unk20, unk28: GUESS(low); the names of the merged unit CombatTargetSelectorStandard_862200.h
 // controller, GetCombatGroup, AITimer::Start, a_now, a_seconds, Setting::unk00, g_clock324430c, Function81cce0: GUESS(low)
 // a_actor, a_buffer, a_group, Slot05: GUESS(low)
 // CombatTargetSelector::SelectTarget, CombatTargetSelectorStandard::SelectTarget, CombatTargetSelectorStandard::FindBestTarget, fCombatTargetSelectorSwitchedUpdateTime, fCombatTargetSelectorUpdateTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiRefObject: STANDIN EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>

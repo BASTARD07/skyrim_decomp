@@ -1,16 +1,18 @@
-// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; solved units; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; solved units; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from the sibling body named below and corrected to the pinned image listing; the small inline members are original
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdestructibleobjectform.cpp:1791
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b1f0d0.cpp:45 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:126 resembles QueuedFile::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Base form: shared header declarations/BaseFormComponent.h for BaseFormComponent.
-// BGSDestructibleObjectForm, BGSDestructibleObjectForm::~BGSDestructibleObjectForm, BGSDestructibleObjectForm::InitializeDataComponent, BGSDestructibleObjectForm::ClearDataComponent, BGSDestructibleObjectForm::CopyComponent, a_rhs, BGSDestructibleObjectForm::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DestructibleObjectStage, DestructibleObjectData, health, numStages, flags, stages, replacementModelRefCount, preloadedReplacementModels, NiPointer, NiPointer::get, _ptr, a_ptr, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDestructibleObjectForm::~BGSDestructibleObjectForm, BGSDestructibleObjectForm::InitializeDataComponent, BGSDestructibleObjectForm::ClearDataComponent, BGSDestructibleObjectForm::CopyComponent, a_rhs, BGSDestructibleObjectForm::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DestructibleObjectStage, DestructibleObjectData, health, numStages, flags, stages, replacementModelRefCount, preloadedReplacementModels, NiPointer, NiPointer::get, _ptr, a_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDestructibleObjectForm::PreloadReplacementModels, BGSDestructibleObjectForm::QueueStagePreloads, QueuedFile, QueuedFile::GetTotalChildrenCount, BSTask, IOTask, QueuedFile::parent, QueuedFile::children, state: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // IO_TASK_PRIORITY: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // a_object, a_size, BSTask::IncRefCount, BSTask::DecRefCount, BSTask::refCount, kPreloadPriority, unk0C, taskData, memContext, a_priority, a_parent, a_files, old, unk06, unk14: GUESS(low)
+// BGSDestructibleObjectForm: STANDIN EXE_RTTI; partial view
+// TESBoundObject: EXE_RTTI
 #pragma once
 
 #include <cstddef>

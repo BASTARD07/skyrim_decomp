@@ -1,19 +1,20 @@
-// Source exposure: mixed (community declarations; sibling sources; solved units; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; solved units; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing; the same function in the sibling source below was compared afterwards and gave the names; layouts from the cited declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_f_o2.cpp:194
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_f_o2.cpp:365
-// Base form: shared header skyrim_shared/forms/TESForm.h for TESForm, FormType and BaseFormComponent.
-// TESContainer, TESBoundObject, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, objectReference, TESObjectLIGH, TESObjectLIGH::data, TESObjectLIGH::CanBeCarried, OBJ_LIGH, time, radius, color, flags, TES_LIGHT_FLAGS, kCanCarry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectLIGH::data, TESObjectLIGH::CanBeCarried, OBJ_LIGH, time, radius, color, flags, TES_LIGHT_FLAGS, kCanCarry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kFormTypeScroll, kFormTypeArmor, kFormTypeBook, kFormTypeIngredient, kFormTypeLight, kFormTypeMisc, kFormTypeApparatus, kFormTypeWeapon, kFormTypeAmmo, kFormTypeKeyMaster, kFormTypeAlchemyItem, kFormTypeNote, kFormTypeConstructibleObject, kFormTypeSoulGem, kFormTypeLeveledItem: GUESS(low); the values and type names are those of the FormType list in CommonLibSSE-NG
 // TESContainer::ContainerCanHoldForm, TESContainer::ContainerCanHoldType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_form, a_type, reference, canHold, TESObjectREFR::unk20, TESObjectLIGH::unk20: GUESS(low)
+// a_form, a_type, reference, canHold, TESObjectLIGH::unk20: GUESS(low)
+// TESContainer, TESBoundObject, TESBoundAnimObject, TESObject, TESObjectLIGH: STANDIN EXE_RTTI; partial views
+// TESForm, TESObjectREFR and their bases, FormType: declared and labelled in skyrim_shared/actors/Actor_675110.h and the headers it includes
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "skyrim_shared/forms/TESForm.h"
+#include "skyrim_shared/actors/Actor_675110.h"
 
 constexpr FormType kFormTypeScroll = static_cast<FormType>(0x17);
 constexpr FormType kFormTypeArmor = static_cast<FormType>(0x1A);
@@ -31,23 +32,18 @@ constexpr FormType kFormTypeConstructibleObject = static_cast<FormType>(0x31);
 constexpr FormType kFormTypeSoulGem = static_cast<FormType>(0x34);
 constexpr FormType kFormTypeLeveledItem = static_cast<FormType>(0x35);
 
-class TESBoundObject : public TESForm
+// Partial views: only the bases are declared.
+class TESObject : public TESForm
 {
 };
 
-struct OBJ_REFR
+class TESBoundObject : public TESObject
 {
-    TESBoundObject* objectReference;  // 00
 };
 
-// Partial view: only the placed object is named.
-class TESObjectREFR : public TESForm
+class TESBoundAnimObject : public TESBoundObject
 {
-public:
-    std::uint64_t unk20[4];  // 20
-    OBJ_REFR data;           // 40
 };
-static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
 
 enum TES_LIGHT_FLAGS : std::uint32_t
 {
@@ -62,8 +58,8 @@ struct OBJ_LIGH
     std::uint32_t flags;   // 0C
 };
 
-// Partial view: only the start of the light data is named.
-class TESObjectLIGH : public TESBoundObject
+// Partial view: only its first base and the start of the light data are declared.
+class TESObjectLIGH : public TESBoundAnimObject
 {
 public:
     // Whether the light can be picked up.
@@ -74,7 +70,7 @@ public:
 };
 static_assert(offsetof(TESObjectLIGH, data) == 0xE0, "TESObjectLIGH::data offset");
 
-class TESContainer
+class TESContainer : public BaseFormComponent
 {
 public:
     // Whether a container can hold forms of a type at all; lights have a test of their own before this one.

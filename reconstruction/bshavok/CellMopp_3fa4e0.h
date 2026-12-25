@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names and layouts; merged units).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; sibling sources; community declarations; CrashLogger PDB names and layouts; merged units).
 // Code origin: adapted from the sibling destructor cited below and corrected to the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiRefObject::~NiRefObject from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:11 (MIT); NiTArray::~NiTArray from its include/RE/N/NiTArray.h:35 (MIT); CellMopp::Remove from the sibling line below; CellMopp::IsInWorld from the sibling line below (:387); CellMopp::Kill follows it (:249) and the merged unmapped/support/CellMopp_3faed0.cpp
@@ -12,11 +12,20 @@
 // BSTaskletManager, TaskEc3aa0: declared and labelled in bscore/BSTaskletManager_ec3aa0.h
 // CellMopp, CellMopp::~CellMopp, CellMopp::HeightFieldWeldingTasklet, weldingTasklets, rigidBodies: CRASHLOGGER_PDB(59818@2026.10.24)
 // CellMopp::Remove, CellMopp::Kill: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// BSWin32TaskletManager, BSWin32TaskletManager::GetSingleton, ahkpWorld, ahkpWorld::userData: CRASHLOGGER_PDB(59818@2026.10.24)
-// bhkRigidBody, bhkWorld, GetWorld1, RemoveFromCurrentWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the virtual functions between are placeholders
-// NiTArray, _data, _capacity, _freeIdx, _size, _growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSWin32TaskletManager, BSWin32TaskletManager::GetSingleton, ahkpWorld::userData: CRASHLOGGER_PDB(59818@2026.10.24)
+// bhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the virtual functions between are placeholders
+// _data, _capacity, _freeIdx, _size, _growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTArray::RemoveAll: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// CellMopp::ms_count, CellMopp::IsInWorld, bhkRigidBody::GetBhkWorld, Slot02 to Slot29, unk00, unk10, unk28, kMemoryContext, context, i, world: GUESS(low)
+// CellMopp::ms_count, CellMopp::IsInWorld, bhkRigidBody::GetBhkWorld, unk00, unk10, kMemoryContext, context, i, world: GUESS(low)
+// NiObject, bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, bhkRigidBody, hkBaseObject, hkReferencedObject, hkpWorld: STANDIN EXE_RTTI; partial views with their full base lists
+// ahkpWorld: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, its base from the image's run-time type information
+// GetWorld1, GetWorld2, RemoveFromCurrentWorld, bhkRefObject::referencedObject, memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTArray, NiTObjectArray, NiTNewInterface: EXE_RTTI
+// hkReferencedObject::unk0C, ahkpWorld::unk010, bhkSerializable::unk18, CellMopp::HeightFieldWeldingTasklet::unk28, Slot02 to Slot29: GUESS(low)
+// NiTNewInterface::Deallocate, a_array: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body is written for this unit
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:13381 resembles NiTNewInterface::Deallocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_f_f4.cpp:54 resembles NiTNewInterface::Deallocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_c_f4.cpp:856 resembles NiTArray::~NiTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -42,17 +51,39 @@ public:
     static BSWin32TaskletManager* GetSingleton();  // callee at 0xec3870
 };
 
-// The physics world with the link to its engine wrapper; partial view.
-class ahkpWorld
+class hkBaseObject
 {
 public:
-    std::uint8_t unk00[0x430];  // 000
+    virtual ~hkBaseObject() {}  // 00
+};
+
+// Partial view: of the virtual functions only the destructor is declared.
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    ~hkReferencedObject() override {}  // 00
+
+    std::uint16_t memSizeAndFlags;  // 08
+    std::int16_t  referenceCount;   // 0A
+    std::uint32_t unk0C;            // 0C
+};
+static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
+
+class hkpWorld : public hkReferencedObject
+{
+};
+
+// The physics world with the link to its engine wrapper; partial view.
+class ahkpWorld : public hkpWorld
+{
+public:
+    std::uint8_t unk010[0x420];  // 010
     bhkWorld*    userData;      // 430
 };
 static_assert(offsetof(ahkpWorld, userData) == 0x430, "userData offset");
 
-// A rigid body; partial view.
-class bhkRigidBody : public NiRefObject
+// Partial views of the engine's object classes: slots without a known name are placeholders.
+class NiObject : public NiRefObject
 {
 public:
     virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
@@ -60,13 +91,41 @@ public:
     virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13();
     virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
     virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E(); virtual void Slot1F();
-    virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24(); virtual void Slot25();
-    virtual void Slot26();
-    virtual ahkpWorld* GetWorld1();                // 27
-    virtual void Slot28();                         // 28
-    virtual void Slot29();                         // 29
-    virtual void RemoveFromCurrentWorld();         // 2A
+    virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();
+};
 
+class bhkRefObject : public NiObject
+{
+public:
+    virtual void Slot25(); virtual void Slot26();
+
+    hkReferencedObject* referencedObject;  // 10
+};
+
+// A serializable physics object.
+class bhkSerializable : public bhkRefObject
+{
+public:
+    virtual ahkpWorld* GetWorld1();         // 27
+    virtual ahkpWorld* GetWorld2();         // 28
+    virtual void Slot29();                  // 29
+    virtual void RemoveFromCurrentWorld();  // 2A
+
+    std::uint64_t unk18;  // 18
+};
+
+class bhkWorldObject : public bhkSerializable
+{
+};
+
+class bhkEntity : public bhkWorldObject
+{
+};
+
+// A rigid body; partial view.
+class bhkRigidBody : public bhkEntity
+{
+public:
     // The engine wrapper of the world the body is in, or null.
     bhkWorld* GetBhkWorld()
     {
@@ -75,12 +134,21 @@ public:
     }
 };
 
-// An array that owns its storage.
+// Keeps an array's storage with new and delete.
 template <class T>
+class NiTNewInterface
+{
+public:
+    // Destroys an array's elements and gives its storage back.
+    static void Deallocate(T* a_array) { delete[] a_array; }
+};
+
+// An array; the interface says where its storage comes from.
+template <class T, class Interface>
 class NiTArray
 {
 public:
-    virtual ~NiTArray() { delete[] _data; }  // 00
+    virtual ~NiTArray() { Interface::Deallocate(_data); }  // 00
 
     // Empties every slot in use.
     void RemoveAll()
@@ -97,6 +165,11 @@ public:
     std::uint16_t _freeIdx;     // 12
     std::uint16_t _size;        // 14
     std::uint16_t _growthSize;  // 16
+};
+
+template <class T>
+class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>>
+{
 };
 
 // The landscape collision of a cell.
@@ -149,7 +222,7 @@ public:
 
     TaskEc3aa0*                       unk10;               // 10
     HeightFieldWeldingTasklet         weldingTasklets[4];  // 18
-    NiTArray<NiPointer<bhkRigidBody>> rigidBodies;         // D8
+    NiTObjectArray<NiPointer<bhkRigidBody>> rigidBodies;   // D8
 };
 static_assert(offsetof(CellMopp, rigidBodies) == 0xD8, "CellMopp::rigidBodies offset");
 static_assert(sizeof(CellMopp) == 0xF0, "CellMopp size");

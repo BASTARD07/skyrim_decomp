@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; the image's run-time type information; the pinned image listing; community declarations through the lock header).
+// Source exposure: mixed (sibling sources; the image's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the lock header).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; ClearPath and TakeResult resemble the sibling bodies cited below, which were read only after these were written and gave names and the slot of ClearPath, no code
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTSmartPointer from skyrim/ai/movement/MovementPathManagerAgentAvoidBox_122f5f0.h and unmapped/support/Obj1230670.h; MovementAvoidBoxResultSignal::TakeResult from unmapped/support/Obj1230670.cpp; BSWriteLockGuard, through bscore/BSReadWriteLock.h
@@ -12,7 +12,7 @@
 // AvoidBoxResult, AvoidBoxResult::value, AvoidBoxResult::object, MovementAvoidBoxResultSignal::result, MovementAvoidBoxResultSignal::state, kStateEmpty, kStateReady, kStateTaken, a_out: GUESS(low); after the merged unit unmapped/support/Obj1230670.h
 // AvoidBoxManager_650910, g_avoidBoxManager_650910: GUESS(low); the names of the merged unit unmapped/support/MovementAvoidBoxEventAdapter_650910.h
 // MovementPathManagerAgentAvoidBox::ClearPath, IMovementPathManagerAgent::ClearPath, MovementAvoidBoxResultSignal, MovementAvoidBoxResultSignal::TakeResult, RemoveOperation, agentId, resultSignal, pathLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit MovementPathManagerAgentAvoidBox_122f5f0.h calls the field at 0x20 sourceVersion
-// a_agentId, unk08, unk0C, unk24, unk38, Slot01 to Slot0B, kStateIdle, kStatePending: GUESS(low)
+// a_agentId, unk0C, unk24, unk38, Slot01 to Slot0B, kStateIdle, kStatePending: GUESS(low)
 // BoolSetting, BoolSetting::unk00, BoolSetting::value, BoolSetting::name, g_setting20d49c0: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_9_f4.cpp:466 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_9_o2.cpp:1146 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -157,7 +157,7 @@ struct BSIntrusiveRefCounted
     std::uint32_t refCount;  // 00
 };
 
-class MovementAgent
+class MovementAgent : public BSIntrusiveRefCounted
 {
 public:
     virtual ~MovementAgent();                            // 00
@@ -174,9 +174,8 @@ public:
     virtual void Slot0B();                               // 0B
     virtual void LoadGame(BSPathingStreamRead& stream);  // 0C
 
-    BSIntrusiveRefCounted unk08;          // 08
-    std::uint32_t         unk0C;          // 0C
-    void*                 movementState;  // 10
+    std::uint32_t unk0C;          // 0C
+    void*         movementState;  // 10
 };
 static_assert(sizeof(MovementAgent) == 0x18, "MovementAgent size");
 

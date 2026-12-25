@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: AnimationFileInfo::packed, AnimationFileInfo::assign and AnimationFileInfo::operator= correspond to FileID::packed, FileID::assign and ID::operator= of the sister file cited below; AnimationFileInfo::operator== corresponds to ID::operator== of the solved reconstruction/bssystem/EntryDBBase_20bd20.h. The compared body follows neither.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140160240.cpp:31
-// AnimationFileManagerSingleton, AnimationFileManagerSingleton::~AnimationFileManagerSingleton, lockA, lockB, currentAnimation, AnimationFileInfo, crc32Filename, crc32Path, LoadedAnimation, fileInfo, counter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AnimationFileManagerSingleton::~AnimationFileManagerSingleton, lockA, lockB, currentAnimation, AnimationFileInfo, crc32Filename, crc32Path, LoadedAnimation, fileInfo, counter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // extension: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community member is four characters, read here as one word
 // BSSpinLock, _owningThread, _lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // packed, assign: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_key, a_other, Functionbe93f0, a_fileInfo, a_counter: GUESS(low)
 // kNone, kBusy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); values of BSResource::ErrorCode in include/RE/E/ErrorCodes.h, plain integers here; that the callee answers with that type is a guess
 // Functionbc5230, a_file, a_out, a_arg3, a_arg4, a_arg5, g_unk20c5ce0, unk00, unk08, unk1C, kFailed, kOtherFile, kLoaded, kPending: GUESS(low)
+// AnimationFileManagerSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view without its bases
 #pragma once
 
 #include <cstddef>

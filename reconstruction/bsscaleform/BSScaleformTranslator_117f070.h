@@ -1,13 +1,15 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; merged units; sibling sources).
+// Source exposure: mixed (sibling symbol map; the pinned image listing; community declarations; CrashLogger PDB names; merged units; sibling sources).
 // Code origin: adapted from the sibling body cited below and corrected to the pinned image listing; names as labelled below. The table fields follow the merged bsscaleform/BSScaleformTranslator.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSScaleformTranslator::Translate, from the sibling line below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422e0000_7_f4.cpp:74
-// GFxTranslator, GFxTranslator::GetCaps, GFxTranslator::OnWordWrapping, TranslateInfo, TranslateInfo::SetResult, key, result, instanceName, flags, BSTranslator, BSFixedStringW, BSScaleformTranslator, BSScaleformTranslator::Translate, translator, wwMode, a_translateInfo, a_resultText, a_resultLen: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// GFxTranslator::GetCaps, GFxTranslator::OnWordWrapping, TranslateInfo, TranslateInfo::SetResult, key, result, instanceName, flags, BSTranslator, BSFixedStringW, BSScaleformTranslator, BSScaleformTranslator::Translate, translator, wwMode, a_translateInfo, a_resultText, a_resultLen: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // wcslen, wcscpy_s: OBSERVED; standard C library functions, declared here by their standard names
 // BSTranslator::GetTranslation, arTranslation, arKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSFixedStringW::Seteb1d20, BSFixedStringW::Geteb1be0, BSFixedStringW::data, BSFixedStringW::BSFixedStringW, AutoScrapBuffer::QPtr, AutoScrapBuffer::ptr, a_text, a_flag, a_size, a_alignment, a_desc, unk08, unk10, unk1C, unk00, unk20, capacity, freeCount, good, sentinel, entries, a_destination, a_count, a_source, translation, lookup, length, count, buffer, text, kMarker, kScratchAlignment: GUESS(low)
+// BSFixedStringW::Seteb1d20, BSFixedStringW::Geteb1be0, BSFixedStringW::data, BSFixedStringW::BSFixedStringW, AutoScrapBuffer::ptr, a_text, a_flag, a_size, a_alignment, a_desc, unk08, unk10, unk1C, unk00, unk20, capacity, freeCount, good, sentinel, entries, a_destination, a_count, a_source, translation, lookup, length, count, buffer, text, kMarker, kScratchAlignment: GUESS(low)
+// GFxTranslator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view without its bases
+// AutoScrapBuffer::QPtr: SYMBOLS(fo4-pdb)
 #pragma once
 
 #include <cstddef>

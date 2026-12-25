@@ -5,11 +5,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420b0000_b_o2.cpp:204
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420b0000_b_o2.cpp:138
 // GMemoryHeap, GMemoryHeap::~GMemoryHeap, GMemoryHeap::LimitHandler, GMemoryHeap::SetLimit, GMemoryHeap::GetFootprint, LimitHandler::OnFreeSegment, newLimit, a_heap, a_overLimit, a_freeingSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the other virtual functions are placeholders
-// GFxMovieDef, MemoryContextImpl, MemoryContextImpl::heap, HeapLimit, HeapLimit::OnExceedLimit: CRASHLOGGER_PDB(59818@2026.10.24)
+// MemoryContextImpl, MemoryContextImpl::heap, HeapLimit, HeapLimit::OnExceedLimit: CRASHLOGGER_PDB(59818@2026.10.24)
 // refCountCollector, stringManager, MemoryContextImpl::unk28, GASRefCountCollector, GASStringManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap::GetLimit, HeapLimit::Collect, used, growth, raisedLimit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MemContext, UserLevelLimit, LastCollectionFootprint, CurrentLimit, HeapLimitMultiplier: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); positions from the pinned image listing
 // GASRefCountCollector::Updated256f0, MemoryPart28::Functiondfe870, MemoryPart28::Functiondfe5b0, MemoryPart28, Slot01 to Slot13, unk00, unk08, limit, a_force: GUESS(low)
+// GFxMovieDef: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

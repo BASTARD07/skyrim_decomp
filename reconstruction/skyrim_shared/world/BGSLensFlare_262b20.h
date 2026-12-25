@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources, also through the included array header; sibling symbol map; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources, also through the included array header; sibling symbol map; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from the sibling body cited below, corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSLensFlare::Load, NiPointer::NiPointer, NiPointer::~NiPointer, BGSLensFlareSprite::operator new and ClearArray follow the sibling file cited below (CC0-1.0); NiRefObject::IncRefCount and ::DecRefCount follow CommonLibSSE-NG src/RE/N/NiRefObject.cpp (b93280e, MIT); the editor ID part has the form of skyrim_shared/forms/BGSVoiceType_3aebd0.cpp
@@ -11,7 +11,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm: from declarations/TESForm.h; AutoMemContext: from bscore/AutoMemContext.h; BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_3aa130.h; MemoryManager: from bscore/MemoryManager.h; labelled there
 // BGSLensFlare, BGSLensFlare::Load, BSLensFlareRenderData, BSLensFlareRenderData::fadeDistRadiusScale, ::colorInfluence, ::sprites, BSLensFlareSpriteRenderData, a_mod, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject, NiRefObject::DeleteThis, ::IncRefCount, ::DecRefCount, ::_refCount, NiPointer, NiPointer::_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::DeleteThis, ::IncRefCount, ::DecRefCount, ::_refCount, NiPointer, NiPointer::_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::actualChunkSize, TESFile::isBigEndian, a_buf, a_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BGSLensFlareSprite: EXE_RTTI
 // BGSLensFlareSprite::Load: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the callee at 0x2633f0
@@ -19,6 +19,7 @@
 // AutoScrapBuffer::QPtr: SYMBOLS(fo4-pdb)
 // AutoScrapBuffer::ptr_, a_alignment, context, buffer, text, chunkId, spriteCount, sprite, item, count, remaining, i, a_array, a_object, kTextContext, kScratchAlignment, kMaxEditorIDSize, ClearArray, SwapEndian, a_value, bits: GUESS(low)
 // NiRefObject::unk0C, TESFile::unk000, ::unk2A4, TESFile::ReadValue, BGSLensFlare::PrepareLoad, ::LoadScriptData, ::SetInitialized, BGSLensFlareSprite::unk10, ::unk28, ::unk2C, ::unk30, ::unk38, ::unk40, ::unk48, ::unk50: GUESS(low); PrepareLoad, LoadScriptData and SetInitialized are TESForm helpers that the shared TESForm header lacks, named as in the solved unit BGSMaterialObject_320fc0
+// NiRefObject: STANDIN EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>

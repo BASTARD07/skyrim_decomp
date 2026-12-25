@@ -1,14 +1,14 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; solved units; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the image's run-time type information; solved units; the pinned image listing).
 // Code origin: adapted from the sibling bodies named in the .cpp, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_1_o2.cpp:535
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_1_o2.cpp:580
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_b_o2.cpp:690
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_d_f4.cpp:55
-// BSPSysArrayEmitter, NiPSysVolumeEmitter, NiTPrimitiveArray, NiAVObject: EXE_RTTI
+// BSPSysArrayEmitter, NiPSysVolumeEmitter, NiTPrimitiveArray, NiTMallocInterface, NiObjectNET, NiAVObject: EXE_RTTI
 // BSPSysArrayEmitter::BSPSysArrayEmitter, BSPSysArrayEmitter::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // CopyMembers, GetAt, SetAt, SetSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiTArray, _data, _capacity, _freeIdx, _size, _growthSize, NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _data, _capacity, _freeIdx, _size, _growthSize, NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPSysModifier, name, order, target, active, NiParticleSystem, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiPSysEmitter: EXE_RTTI
 // speed, speedVariance, declination, declinationVariance, planarAngle, planarAngleVariance, initialColor, initialRadius, radiusVariance, lifeSpan, lifeSpanVariance: GUESS(low); as in the merged gamebryo/niparticle/NiPSysEmitter_fa0290.h
@@ -23,6 +23,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_8_f4.cpp:339 resembles NiTArray::SetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiTArray: STANDIN EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>
@@ -34,7 +35,12 @@
 
 class NiParticleSystem;
 
-class NiAVObject : public NiObject
+// Partial views: the members are not declared.
+class NiObjectNET : public NiObject
+{
+};
+
+class NiAVObject : public NiObjectNET
 {
 };
 
@@ -88,7 +94,11 @@ public:
     T* _ptr;  // 00
 };
 
+// Takes an array's storage from the engine heap; only the name is used here.
 template <class T>
+class NiTMallocInterface;
+
+template <class T, class Interface>
 class NiTArray
 {
 public:
@@ -126,7 +136,7 @@ public:
 };
 
 template <class T>
-class NiTPrimitiveArray : public NiTArray<T>
+class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T>>
 {
 public:
     ~NiTPrimitiveArray() override;  // 00

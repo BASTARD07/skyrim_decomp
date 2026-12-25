@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; sibling sources; the pinned image listing).
 // Code origin: written from the listing, except the pass drawing block, which follows a solved unit (see Adapted bodies); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -6,11 +6,11 @@
 // Adapted bodies: the block that draws the pass under the lock, from the solved reconstruction/bsshader/BSImagespaceShader_1565090.cpp. The rest corresponds to the sister function cited below and was written from the listing before that was opened. The lock guard comes from the included shared header bscore/BSSpinLockGuard_199fa0.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_8_f4.cpp:321
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_e_o2.cpp:270 (opened for this function; ImageSpaceEffect::Render there is another function, nothing was adapted from it; CC0-1.0)
-// BSImagespaceShader, BSShader, NiRefObject, ImageSpaceEffect, ImageSpaceEffect::Render, a_shape, a_param, ImageSpaceEffectParam, BSTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSImagespaceShader, BSShader, ImageSpaceEffect, ImageSpaceEffect::Render, a_shape, a_param, ImageSpaceEffectParam, BSTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetupTechnique, RestoreTechnique, SetupMaterial, RestoreMaterial, SetupGeometry, RestoreGeometry, GetTechniqueName, ReloadShaders, BSImagespaceShader::Unk_0A, BSImagespaceShader::Unk_0B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots, the uncalled ones without parameters
 // Setup, ShutDown, BorrowTextures, ReturnTextures, IsActive, UpdateParams, SetRenderStates, RestoreRenderStates: CRASHLOGGER_PDB(59818@2026.10.24); slots, without parameters
-// active, effects, effectParams, effectTextures, effectInputs, unk70, unk88, ImageSpaceTexture, ImageSpaceManager, NiTPrimitiveArray, _data, _capacity, _freeIdx, _size, _growthSize, NiRect, left, right, top, bottom, NiColorA, red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiBoneMatrixSetterI, BSReloadShaderI, Unk_00, shaderType, vertexShaders, pixelShaders, fxpFilename: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// active, effects, effectParams, effectTextures, effectInputs, unk70, unk88, ImageSpaceTexture, ImageSpaceManager, _data, _capacity, _freeIdx, _size, _growthSize, NiRect, left, right, top, bottom, NiColorA, red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBoneMatrixSetterI, Unk_00, shaderType, vertexShaders, pixelShaders, fxpFilename: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShaderTableLayout: declared and labelled in bsshader/ShaderTableLayout.h
 // GetWidth, GetHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community getters take the absolute distance, plain differences here
 // BSRenderPass, BSBatchRenderer, SetupAndDrawPass, ClearBSShaders, GetThreadRenderContextLock, Renderer, SetScissorRect, UpdateViewPort, RenderTargetManager, SetDepthStencilRenderTarget: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -25,6 +25,8 @@
 // Function15550b0, Function1015730, scissorRect, HasScissor, SetScissorMode, RendererShadowState, dirtyFlags, scissorMode: GUESS(low)
 // g_shaderParam3698a80, g_defaultShaderParam3698ab0, g_clearMainTarget3336401, g_renderer3331f40, g_renderTargetManager3335600, g_imageSpaceManager33d40a0, g_shadowState20cfc00: GUESS(low)
 // target, clear, color, scissor, pass, guard, kTechnique, kClearMode, kNoTarget, kScissorDirtyBit, unk08, unk0C, unk00, unk04, unk09, unk24, a_target, a_mode, a_slice, a_flag, a_other: GUESS(low)
+// NiTArray, NiTPrimitiveArray, NiTMallocInterface: EXE_RTTI
+// BSReloadShaderI, NiRefObject: STANDIN EXE_RTTI; partial views
 #pragma once
 
 #include <cstddef>
@@ -67,18 +69,27 @@ public:
     std::int32_t Function15550b0();  // callee at 0x15550b0
 };
 
-// Partial view of the engine's pointer array.
+// Takes an array's storage from the engine heap; only the name is used here.
 template <class T>
-class NiTPrimitiveArray
+class NiTMallocInterface;
+
+// Partial views of the engine's arrays.
+template <class T, class Interface>
+class NiTArray
 {
 public:
-    virtual ~NiTPrimitiveArray();  // 00
+    virtual ~NiTArray();  // 00
 
     T*            _data;        // 08
     std::uint16_t _capacity;    // 10
     std::uint16_t _freeIdx;     // 12
     std::uint16_t _size;        // 14
     std::uint16_t _growthSize;  // 16
+};
+
+template <class T>
+class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T>>
+{
 };
 
 struct BSRenderPass

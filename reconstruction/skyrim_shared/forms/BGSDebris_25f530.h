@@ -1,18 +1,22 @@
-// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; solved units; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; solved units; the image's run-time type information; sibling symbol map; the pinned image listing).
 // Code origin: adapted from the sibling bodies named below and corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_b_o2.cpp:376
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdebris.cpp:90
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdebris.cpp:112
-// TESForm, TESForm::~TESForm, TESForm::InitializeDataComponent, TESForm::ClearDataComponent, TESForm::CopyComponent, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, TESForm::RemoveChange, TESForm::FindInFileFast, TESForm::CheckSaveGame, TESForm::SaveGame, TESForm::LoadGame, TESForm::InitLoadGame, TESForm::FinishLoadGame, TESForm::Revert, TESForm::InitItemImpl, TESForm::GetDescriptionOwnerFile, TESForm::GetSavedFormType, TESForm::GetFormDetailedString, TESForm::GetKnown, TESForm::GetRandomAnim, TESForm::GetPlayable, TESForm::IsHeadingMarker, TESForm::GetDangerous, TESForm::QHasCurrents, TESForm::GetObstacle, TESForm::QIsLODLandObject, TESForm::GetOnLocalMap, TESForm::GetMustUpdate, TESForm::SetOnLocalMap, TESForm::GetIgnoredBySandbox, TESForm::SetDelete, TESForm::SetAltered, TESForm::SaveObjectBound, TESForm::LoadObjectBound, TESForm::IsBoundObject, TESForm::IsObject, TESForm::IsMagicItem, TESForm::IsWater, TESForm::AsReference1, TESForm::AsReference2, TESForm::GetRefCount, TESForm::GetTextForParsedSubTag, TESForm::Copy, TESForm::BelongsInGroup, TESForm::CreateGroupData, TESForm::GetFormEditorID, TESForm::SetFormEditorID, a_rhs, a_createEditorID, a_arg2, a_changeFlags, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, sourceFiles, formFlags, formID, inGameFormFlags, formType, FormType, BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, FORM, FORM_GROUP, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSDebris, BGSDebris::ClearData, BGSDebris::Load, a_mod, BGSDebris::data, BGSPreloadable, BSSimpleList, BSSimpleList::item, BSSimpleList::next, BGSDebrisData, percentage, flags, fileName, textureIDs, addons, BSResource, BSResource::ID, file, ext, dir, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::~TESForm, TESForm::InitializeDataComponent, TESForm::ClearDataComponent, TESForm::CopyComponent, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, TESForm::RemoveChange, TESForm::FindInFileFast, TESForm::CheckSaveGame, TESForm::SaveGame, TESForm::LoadGame, TESForm::InitLoadGame, TESForm::FinishLoadGame, TESForm::Revert, TESForm::InitItemImpl, TESForm::GetDescriptionOwnerFile, TESForm::GetSavedFormType, TESForm::GetFormDetailedString, TESForm::GetKnown, TESForm::GetRandomAnim, TESForm::GetPlayable, TESForm::IsHeadingMarker, TESForm::GetDangerous, TESForm::QHasCurrents, TESForm::GetObstacle, TESForm::QIsLODLandObject, TESForm::GetOnLocalMap, TESForm::GetMustUpdate, TESForm::SetOnLocalMap, TESForm::GetIgnoredBySandbox, TESForm::SetDelete, TESForm::SetAltered, TESForm::SaveObjectBound, TESForm::LoadObjectBound, TESForm::IsBoundObject, TESForm::IsObject, TESForm::IsMagicItem, TESForm::IsWater, TESForm::AsReference1, TESForm::AsReference2, TESForm::GetRefCount, TESForm::GetTextForParsedSubTag, TESForm::Copy, TESForm::BelongsInGroup, TESForm::CreateGroupData, TESForm::GetFormEditorID, TESForm::SetFormEditorID, a_createEditorID, a_arg2, a_changeFlags, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, sourceFiles, formFlags, formID, inGameFormFlags, formType, FormType, BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, FORM, FORM_GROUP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDebris::ClearData, BGSDebris::Load, a_mod, BGSDebris::data, BSSimpleList, BSSimpleList::item, BSSimpleList::next, BGSDebrisData, percentage, flags, fileName, textureIDs, addons, BSResource, BSResource::ID, file, ext, dir, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::GetFormType, TESFile::actualChunkSize, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext: from bscore/AutoMemContext.h; MemoryManager: from bscore/MemoryManager.h; labelled there
 // AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSDebris::AddDebrisData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // modelName, lastData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm::PrepareLoad, TESForm::LoadScriptData, TESForm::SetInitialized, AutoScrapBuffer::QPtr, ptr_, a_alignment: GUESS(low); from the solved unit BGSMaterialObject_320fc0
+// TESForm::PrepareLoad, TESForm::LoadScriptData, TESForm::SetInitialized, ptr_, a_alignment: GUESS(low); from the solved unit BGSMaterialObject_320fc0
 // BGSDebrisData::Function25ea10, BGSDebris::Function25fae0, Function1eaf40, kDefaultPercentage, kEditorContext, kEditorIDSize, kChunkEDID, kChunkOBND, kChunkVMAD, kChunkDATA, kChunkMODT, context, scrap, buffer, size, position, end, debris, chunk, a_name, a_debris, a_textureIDs, a_addons, a_file, a_percentage, a_flags, unk000, unk0C, unk02, unk04, unk1B, unk1C, kFormTypeDebris: GUESS(low)
+// BGSDebris, TESForm, BGSPreloadable: STANDIN EXE_RTTI; partial views with their full base lists
+// BaseFormComponent: declared and labelled in declarations/BaseFormComponent.h
+// TESObjectREFR: EXE_RTTI
+// AutoScrapBuffer::QPtr: SYMBOLS(fo4-pdb)
 #pragma once
 
 #include <cstddef>
@@ -21,6 +25,7 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
+#include "declarations/BaseFormComponent.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -135,13 +140,13 @@ static_assert(sizeof(BGSDebrisData) == 0x40, "BGSDebrisData size");
 // Reads the texture IDs and the addon numbers of a model from the current chunk.
 void Function1eaf40(BSTArray<BSResource::ID>& a_textureIDs, BSTArray<std::uint32_t>& a_addons, TESFile* a_file);
 
-class TESForm
+class TESForm : public BaseFormComponent
 {
 public:
-    virtual ~TESForm();                                                        // 00
-    virtual void           InitializeDataComponent();                          // 01
-    virtual void           ClearDataComponent();                               // 02
-    virtual void           CopyComponent(TESForm* a_rhs);                      // 03
+    ~TESForm() override;                                                       // 00
+    void                   InitializeDataComponent() override;                 // 01
+    void                   ClearDataComponent() override;                      // 02
+    void                   CopyComponent(BaseFormComponent* a_rhs) override;             // 03
     virtual void           InitializeData();                                   // 04
     virtual void           ClearData();                                        // 05
     virtual bool           Load(TESFile* a_mod);                               // 06
@@ -205,10 +210,10 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class BGSPreloadable
+class BGSPreloadable : public BaseFormComponent
 {
 public:
-    virtual ~BGSPreloadable();
+    ~BGSPreloadable() override;
 };
 
 template <class T>

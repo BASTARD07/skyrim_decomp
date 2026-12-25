@@ -1,18 +1,20 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; solved units; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; solved units; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from the sibling body named in the .cpp, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427d0000_0_f2.cpp:172
 // BSFadeNode::OnVisible, NiNode::OnVisible: CRASHLOGGER_PDB(59818@2026.10.24); the meaning of the third argument is a guess
-// BSFadeNode, NiNode, NiAVObject, NiCamera, NiCullingProcess, NiPoint3, NiMatrix3, NiTransform, entry, x, y, z, rotate, translate, scale, world, flags, fadeAmount, camera, cameraRelatedUpdates, currentFade, unk13C, unk153: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSFadeNode, NiCamera, NiCullingProcess, NiPoint3, NiMatrix3, NiTransform, entry, x, y, z, rotate, translate, scale, world, flags, fadeAmount, camera, cameraRelatedUpdates, currentFade, unk13C, unk153: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // UpdateFadeAmount, FadeUpdateData, GetWorldLocation, GetLODAdjust, Has, Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ComputeFadeAlpha: CRASHLOGGER_PDB(59818@2026.10.24)
 // position, distanceScale, GetFadeKind, kAlwaysShownKind, g_fadeEnabled20d663c, g_fadeDistanceOverride33d3c54, g_fadeFrame20d6690, g_frameSeconds20d68d4: GUESS(low); as in BSFadeNode_14e7120.h and BSFadeNode_14e6440.h
 // g_fadeNodes20d663d, g_fadeSeconds20d666c, g_fadeStepLimit20d668c, kFadeSettledBit, kAlwaysDrawnBit, a_other, a_position, a_distanceScale, a_viewpoint, a_distance, a_maxAlpha, a_bit, Slot25 to Slot33, unk2C, unk30, unk20, unkB0, unkF8, unk104, unk110: GUESS(low)
-// NiAVObject::OnVisible, NiObjectNET, name, controllers, NiObjectNET::extra, extraDataSize, maxSize, NiExtraData, NiTimeController, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer, _ptr, NiTObjectArray, _data, _capacity, _freeIdx, _size, _growthSize, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::OnVisible, name, controllers, NiObjectNET::extra, extraDataSize, maxSize, NiExtraData, NiTimeController, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer, _ptr, _data, _capacity, _freeIdx, _size, _growthSize, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lodAdjust, unk128, unk12C, unk134, unk140, unk154, a_process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_alphaGroupIndex: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// NiTArray, NiTObjectArray, NiTNewInterface: EXE_RTTI
+// NiAVObject, NiNode, NiObjectNET: STANDIN EXE_RTTI; partial views
 #pragma once
 
 #include <cstddef>
@@ -123,18 +125,27 @@ public:
     T* _ptr;  // 00
 };
 
-// The engine's array of object pointers; partial view.
+// Takes an array's storage from the heap with new; only the name is used here.
 template <class T>
-class NiTObjectArray
+class NiTNewInterface;
+
+// The engine's arrays; partial views.
+template <class T, class Interface>
+class NiTArray
 {
 public:
-    virtual ~NiTObjectArray();  // 00
+    virtual ~NiTArray();  // 00
 
     T*            _data;        // 08
     std::uint16_t _capacity;    // 10
     std::uint16_t _freeIdx;     // 12
     std::uint16_t _size;        // 14
     std::uint16_t _growthSize;  // 16
+};
+
+template <class T>
+class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>>
+{
 };
 
 class NiNode : public NiAVObject

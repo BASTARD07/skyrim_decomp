@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; solved units; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; solved units; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from the sibling bodies named in the .cpp, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_6_f2.cpp:182
@@ -6,12 +6,11 @@
 // NiTransformController::Update: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetManagerControlled, DontDoUpdate, IsTranslateValid, IsRotateValid, IsScaleValid, SetTranslate, SetScale, NiQuatTransform::NiQuatTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ToRotation: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// NiTimeController, NiSingleInterpController, NiTransformController, NiInterpolator, NiObjectNET, NiAVObject, NiTransform, NiPoint3, NiMatrix3, NiQuaternion, NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiTimeController, NiTransformController, NiInterpolator, NiTransform, NiPoint3, NiMatrix3, NiQuaternion, NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Start, Stop, SetTarget, IsTransformController, IsVertexController, ComputeScaledTime, Update1, Update2, Update3, Update4, Update5, Update6, IsBoolValueSupported, IsFloatValueSupported, IsQuaternionValueSupported, IsPoint3ValueSupported, IsColorAValueSupported, IsTransformValueSupported, Collapse, GetActiveTimeRange, GuaranteeTimeRange, GetSequenceInterpolator, ResolveDependencies, SetUpDependencies, AlwaysUpdate, NiColorA, NiAVObjectPalette: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, _data, NiExtraData, name, controllers, extra, extraDataSize, maxSize, NiInterpolator::lastTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next, time, local, rotate, translate, scale, entry, x, y, z, w, kActive, kManagerControlled, kComputeScaledTime, kForceUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetBit, GetActive, GetComputeScaledTime, GetForceUpdate, SetCol, a_rotation, a_column, g_invalidTime, g_zeroPoint, g_identityQuaternion, g_invalidScale, unk12, unk14, unk34, unk2C, unk30, a_bit, computed: GUESS(low)
-// NiQuatTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // interpolator, a_data: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -21,6 +20,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_9_f2.cpp:35 resembles NiQuatTransform::IsScaleValid (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428d0000_9_f5_mnipoint3a-nipoint3copy-nipoint3ops-nipoint3-nirefobject.cpp:101 resembles NiAVObject::SetTranslate (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_7_f2.cpp:172 resembles NiTimeController::DontDoUpdate (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiInterpController, NiSingleInterpController: STANDIN EXE_RTTI; partial views
+// NiAVObject, NiObjectNET: STANDIN EXE_RTTI; partial views
+// NiQuatTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cfloat>
@@ -255,7 +257,12 @@ public:
 };
 static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController size");
 
-class NiSingleInterpController : public NiTimeController
+// Partial view: the virtual functions are not declared.
+class NiInterpController : public NiTimeController
+{
+};
+
+class NiSingleInterpController : public NiInterpController
 {
 public:
     NiInterpolator* interpolator;  // 48

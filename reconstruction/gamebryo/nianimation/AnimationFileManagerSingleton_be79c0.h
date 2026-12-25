@@ -5,13 +5,16 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a20000_b_f4.cpp:372 resembles BSAutoLock::BSAutoLock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_0_o2.cpp:1011 resembles BSAutoLock::~BSAutoLock (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// AnimationFileManagerSingleton, AnimationFileManagerSingleton::~AnimationFileManagerSingleton, lockA, BSTArray, _data, _capacity, _size, data, size, operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AnimationFileManagerSingleton::~AnimationFileManagerSingleton, lockA, BSTArray, _data, _capacity, _size, data, size, operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sub_140B09340: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock, Lock, Unlock, _owningThread, _lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCurrentThreadId: OBSERVED; the system import the target calls
 // pauseCount: GUESS(low)
 // BSAutoLock, held, a_lock, guard: GUESS(low); the guard follows reconstruction/gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h
 // Functionbe8c20, a_request, RequestListbe79c0, requests, a_list, a_pos, i, unk00, unk08, unk0C: GUESS(low)
+// BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AnimationFileManagerSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view without its bases
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -23,7 +26,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class BSSpinLock
 {
 public:
-    // noexcept: the compared exception data opens no unwind state around the acquire, so the call cannot throw; a spin lock acquire only spins and yields (declared the same way in the merged SkyrimVM_9d7450 and SkyrimVM_9d8910 units).
+    // noexcept: taking a spin lock only spins and yields, so it cannot throw; declared the same way in the merged SkyrimVM_9d7450 and SkyrimVM_9d8910 units.
     void Lock(std::uint32_t pauseCount = 0) noexcept;
 
     // Drops one hold when this thread owns the lock.
@@ -47,22 +50,32 @@ public:
     long          _lockCount;
 };
 
+// The storage and the element count of an engine array.
+class BSTArrayHeapAllocator
+{
+public:
+    void*         _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+
+class BSTArrayBase
+{
+public:
+    std::uint32_t _size;  // 00
+};
+
 // Partial view of the growable array.
 template <class T>
-class BSTArray
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     // The first entry.
-    T* data() { return _data; }
+    T* data() { return static_cast<T*>(_data); }
     // The number of entries.
     std::uint32_t size() const { return _size; }
     // The entry at a position.
     T& operator[](std::uint32_t a_pos) { return data()[a_pos]; }
-
-    T*            _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-    std::uint32_t _size;      // 10
 };
 
 // guess: a group of animation requests that is handled in one go.

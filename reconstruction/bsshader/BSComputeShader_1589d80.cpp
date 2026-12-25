@@ -15,7 +15,7 @@ std::uint32_t BSComputeShader::Function1589d80(ShaderFile1589d80* a_file)
         std::uint32_t count = 0;
         a_file->traits.Read(&count, sizeof(count));
         for (std::uint32_t i = 0; i < count; ++i) {
-            BSGraphics::ComputeShader* shader = g_constantPool3331f40.Function10102d0(a_file, this);
+            BSGraphics::ComputeShader* shader = g_renderer3331f40.Function10102d0(a_file, this);
             if (shader) {
                 shadersMap.SetAt(shader->id, shader);
             }

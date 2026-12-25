@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; solved units; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; solved units; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from the sibling bodies named in the .cpp, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -7,16 +7,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_e_o2.cpp:76
 // NiLookAtInterpolator, NiLookAtInterpolator::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // CopyMembers, NiLookAtInterpolator::NiLookAtInterpolator, Axis, AXIS_X, AXIS_Y, AXIS_Z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiInterpolator, NiAVObject, NiPoint3, NiQuaternion, x, y, z, w, NiPointer, _ptr, BSFixedString, _data, lastTime, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiInterpolator, NiPoint3, NiQuaternion, x, y, z, w, NiPointer, _ptr, BSFixedString, _data, lastTime, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // emptyLookAtName, lookAt, targetName: GUESS(low); as in NiAVObject_edc850.h and NiLookAtInterpolator.h
 // Flags, flags, value, bits, flip, axis, transform, interpolators, kFlip, unk14, a_size, a_dest, a_flip, a_axis, a_lookAt, a_other, a_ptr, old, count: GUESS(low)
 // GetFlip, SetFlip, GetAxis, SetAxis: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the look-at controller there, used on the interpolator here
-// NiQuatTransform, translate, rotate, scale: GUESS(low); the parts are NiPoint3 and NiQuaternion of the community headers
-// Clone: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the owner here is a stand-in, the callee is solved as NiAVObject::Clone
+// translate, rotate, scale: GUESS(low); the parts are NiPoint3 and NiQuaternion of the community headers
+// Clone: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); CrashLogger gives this callee to NiObject and a merged unit to NiAVObject; the shared NiObject header lacks this overload, so it is declared on the interpolator here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407d0000_b_o2.cpp:622 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiAVObject: EXE_RTTI
+// NiQuatTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

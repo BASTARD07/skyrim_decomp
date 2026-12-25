@@ -8,11 +8,13 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSDecalManager, BGSDecalNode, NiNode, NiAVObject, NiObjectNET, BSTempEffect, BSTempEffectSimpleDecal, NiRefObject, NiObject: EXE_RTTI
-// NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer, NiPointer::get, _ptr, lifetime, cell, age, initialized, effectID, decalNode, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer, NiPointer::get, _ptr, lifetime, cell, age, initialized, effectID, decalNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTempEffect::Function4a9be0, BSTempEffect::Function4a9c90, a_out, a_id: GUESS(low); from the solved units BSTempEffect_4a9be0 and BSTempEffect_4a9c90
-// BGSDecalManager::RemoveDecal, TaskQueueInterface, TaskQueueInterface::QueueRemoveDecal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); that these are the same functions is inferred from the arguments and the queue call
+// BGSDecalManager::RemoveDecal, TaskQueueInterface::QueueRemoveDecal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); that these are the same functions is inferred from the arguments and the queue call
 // BGSDecalNode::Function203480, g_taskQueue3242650, a_effectID, a_permanent, a_decal, effect, found, decal, remaining, refCount, unk0C, unk14, unk25, unk26, unk2C, unk30: GUESS(low)
+// TESObjectCELL: EXE_RTTI
+// TaskQueueInterface: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from the Fallout 4 siblings named below, with the layouts and order the pinned image listing shows.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -7,13 +7,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_6_f2.cpp:55
 // UpdateInterpolation, StopTweenMenuMode, NiQuaternion::ToRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TweenMenuCameraState, intialRotation, initialFOV, currentAddedRot, targetAddedRot, currentAddedFOV, targetAddedFOV, endingState: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// TESCameraState, Begin, End, Update, GetRotation, GetTranslation, SaveGame, LoadGame, Revert, a_nextState, a_rotation, a_translation, a_buf, camera, id, BGSSaveFormBuffer, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCamera, worldFOV, NiPoint2, SqrLength, a_rhs, a_scalar: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSTSmartPointer, NiPointer, NiNode, NiAVObject, NiRefObject, DeleteThis, local, NiTransform, rotate, translate, scale, NiMatrix3, entry, NiPoint3, NiQuaternion, w, x, y, z, NiUpdateData, time, flags, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Begin, End, Update, GetRotation, GetTranslation, SaveGame, LoadGame, Revert, a_nextState, a_rotation, a_translation, a_buf, camera, id, BGSSaveFormBuffer, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// worldFOV, NiPoint2, SqrLength, a_rhs, a_scalar: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSTSmartPointer, NiPointer, DeleteThis, local, NiTransform, rotate, translate, scale, NiMatrix3, entry, NiPoint3, NiQuaternion, w, x, y, z, NiUpdateData, time, flags, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting, Setting::data, Setting::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first member stands for the virtual table
 // TESCamera, TESCamera::GetNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged header skyrim/camera/TESCamera.h
 // NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_out, object, remaining, a_matrix, refCount, ptr, unk00, unk000, unk08, unk0C, unk10, unk138, unk1C: GUESS(low)
+// a_out, object, remaining, a_matrix, refCount, ptr, unk00, unk000, unk0C, unk138, unk1C: GUESS(low)
 // g_setting20ba748, g_setting20ba730, g_setting20ba778, g_unk327560c: GUESS(low); guess: two turning speeds, the zoom speed and the seconds since the last frame
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowlightshader.cpp:4116 resembles NiPoint2::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:23781 resembles NiPoint2::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -27,6 +27,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint2.h:16 resembles NiPoint2::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401d0000_c_f4.cpp:173 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint2.cpp:58 and :111 resemble NiPoint2::operator+= and NiPoint2::SqrLength (opened while drafting; the bodies kept are those of the sibling at f4blk_141250000_6_f2.cpp:8; MIT)
+// NiObject, NiObjectNET, NiAVObject, NiNode, TESCameraState, BSIntrusiveRefCounted: STANDIN EXE_RTTI; partial views with their full base lists
+// BSFixedString, _data, NiExtraData, NiTimeController, name, controllers, extra, extraDataSize, maxSize, BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObjectNET::unk2C, NiAVObject::unk30: GUESS(low)
+// PlayerCamera: STANDIN EXE_RTTI; partial view, only its first base is declared
+// NiRefObject: STANDIN EXE_RTTI; partial view
 #pragma once
 
 #include <cmath>
@@ -36,6 +41,8 @@
 
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
+class NiExtraData;
+class NiTimeController;
 template <class T> class BSTSmartPointer;
 
 // A named number the game can read from its settings.
@@ -138,13 +145,36 @@ public:
     std::uint32_t unk0C;     // 0C
 };
 
-class NiAVObject : public NiRefObject
+class BSFixedString
+{
+public:
+    const char* _data;  // 00
+};
+
+// Partial view: the virtual functions are not declared.
+class NiObject : public NiRefObject
+{
+};
+
+class NiObjectNET : public NiObject
+{
+public:
+    BSFixedString     name;           // 10
+    NiTimeController* controllers;    // 18
+    NiExtraData**     extra;          // 20
+    std::uint16_t     extraDataSize;  // 28
+    std::uint16_t     maxSize;        // 2A
+    std::uint32_t     unk2C;          // 2C
+};
+static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
+
+class NiAVObject : public NiObjectNET
 {
 public:
     void UpdateObjectUpwards(NiUpdateData& a_data);  // callee: 0xee0930
 
-    std::uint64_t unk10[7];  // 10
-    NiTransform   local;     // 48
+    std::uint8_t unk30[0x18];  // 30
+    NiTransform  local;        // 48
 };
 static_assert(offsetof(NiAVObject, local) == 0x48, "NiAVObject::local offset");
 
@@ -190,7 +220,13 @@ public:
 };
 static_assert(offsetof(PlayerCamera, worldFOV) == 0x13C, "PlayerCamera::worldFOV offset");
 
-class TESCameraState
+// The counted part of a shared object.
+struct BSIntrusiveRefCounted
+{
+    std::uint32_t _refCount;  // 00
+};
+
+class TESCameraState : public BSIntrusiveRefCounted
 {
 public:
     virtual ~TESCameraState();                                          // 00
@@ -203,7 +239,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* a_buf);                    // 07
     virtual void Revert(BGSLoadFormBuffer* a_buf);                      // 08
 
-    std::uint32_t unk08;   // 08
     std::uint32_t unk0C;   // 0C
     TESCamera*    camera;  // 10
     std::uint32_t id;      // 18

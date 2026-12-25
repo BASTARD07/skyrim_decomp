@@ -1,21 +1,37 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; sibling sources; the pinned image listing).
 // Code origin: written from the listing before the sister function was opened, then named after it and compared with it; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: MissileProjectile::MakeClutter corresponds to the sister body cited below, which also removes the body from the world first and sets a new system group; the filter helpers come from the included shared header bshavok/bhkRigidBody.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_4_f4.cpp:421
-// ArrowProjectile, TESObjectREFR, TESObjectREFR::~TESObjectREFR, Get3D2, parentCell, TESObjectCELL, GetbhkWorld, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetCollisionObject, bhkCollisionObject, GetRigidBody: CRASHLOGGER_PDB(59818@2026.10.24)
+// Get3D2, GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetCollisionObject, GetRigidBody: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkRigidBody, bhkWorldObject, bhkWorld, CFilter, GetCollisionFilter, SetCollisionFilter, MoveToWorld: from bshavok/bhkRigidBody.h, labelled there
-// Projectile, MissileProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner follows the sister function and the CrashLogger names of the functions around it
 // MakeClutter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kClutter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kLayerMask, a_body, collision, filter, world, unk08, Unk_01 to Unk_6F: GUESS(low)
+// kLayerMask, a_body, collision, filter, world: GUESS(low)
+// Projectile, MissileProjectile, ArrowProjectile: STANDIN EXE_RTTI; partial views; that MissileProjectile owns the function follows the sibling function and the CrashLogger names of the functions around it
+// TESForm, TESObjectREFR, IAnimationGraphManagerHolder, BSHandleRefObject, NiObjectNET, NiAVObject: STANDIN EXE_RTTI; partial views with their full base lists, the same as in skyrim_shared/actors/Actor_675110.h, which cannot be included beside bshavok/bhkRigidBody.h because each brings its own NiPointer
+// TESObjectCELL, bhkCollisionObject: STANDIN EXE_RTTI; partial views without their bases
+// TESForm::AsReference1, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, objectReference, angle, location, BSReadWriteLock, _writerThread, BSReadWriteLock::_lock, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, ExtraDataList, _extraData, ExtraDataList::_lock, BSAnimationGraphEvent, LOADED_REF_DATA, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, IsDead, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members after the extra data list are 8 higher in this build
+// Slot04 to Slot98, TESForm::unk1B, TESForm::unk1C, TESObjectREFR::unk90, TESObjectREFR::unk9C: GUESS(low)
+// BaseFormComponent, BSTEventSink: from declarations/BaseFormComponent.h and declarations/BSTEventSink.h, labelled there
+// BSExtraData, TESBoundObject: EXE_RTTI
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bshavok/bhkRigidBody.h"
+#include "declarations/BSTEventSink.h"
+#include "declarations/BaseFormComponent.h"
+
+class BSExtraData;
+class TESBoundObject;
+class TESObjectREFR;
+struct BSAnimationGraphEvent;
+struct LOADED_REF_DATA;
 
 class bhkCollisionObject
 {
@@ -23,7 +39,12 @@ public:
     bhkRigidBody* GetRigidBody();  // callee at 0x2fa190
 };
 
-class NiAVObject
+// Partial views: the members are not declared.
+class NiObjectNET : public NiObject
+{
+};
+
+class NiAVObject : public NiObjectNET
 {
 public:
     bhkCollisionObject* GetCollisionObject() const;  // callee at 0x405a50
@@ -35,128 +56,128 @@ public:
     bhkWorld* GetbhkWorld() const;
 };
 
-// Partial view of a placed reference; the unnamed slots only keep Get3D2 at its place.
-class TESObjectREFR
+// The handle count of a reference; partial view.
+class BSHandleRefObject : public NiRefObject
+{
+};
+
+class TESForm : public BaseFormComponent
 {
 public:
-    virtual ~TESObjectREFR();                       // 00
-    virtual void Unk_01();                    // 01
-    virtual void Unk_02();                    // 02
-    virtual void Unk_03();                    // 03
-    virtual void Unk_04();                    // 04
-    virtual void Unk_05();                    // 05
-    virtual void Unk_06();                    // 06
-    virtual void Unk_07();                    // 07
-    virtual void Unk_08();                    // 08
-    virtual void Unk_09();                    // 09
-    virtual void Unk_0A();                    // 0A
-    virtual void Unk_0B();                    // 0B
-    virtual void Unk_0C();                    // 0C
-    virtual void Unk_0D();                    // 0D
-    virtual void Unk_0E();                    // 0E
-    virtual void Unk_0F();                    // 0F
-    virtual void Unk_10();                    // 10
-    virtual void Unk_11();                    // 11
-    virtual void Unk_12();                    // 12
-    virtual void Unk_13();                    // 13
-    virtual void Unk_14();                    // 14
-    virtual void Unk_15();                    // 15
-    virtual void Unk_16();                    // 16
-    virtual void Unk_17();                    // 17
-    virtual void Unk_18();                    // 18
-    virtual void Unk_19();                    // 19
-    virtual void Unk_1A();                    // 1A
-    virtual void Unk_1B();                    // 1B
-    virtual void Unk_1C();                    // 1C
-    virtual void Unk_1D();                    // 1D
-    virtual void Unk_1E();                    // 1E
-    virtual void Unk_1F();                    // 1F
-    virtual void Unk_20();                    // 20
-    virtual void Unk_21();                    // 21
-    virtual void Unk_22();                    // 22
-    virtual void Unk_23();                    // 23
-    virtual void Unk_24();                    // 24
-    virtual void Unk_25();                    // 25
-    virtual void Unk_26();                    // 26
-    virtual void Unk_27();                    // 27
-    virtual void Unk_28();                    // 28
-    virtual void Unk_29();                    // 29
-    virtual void Unk_2A();                    // 2A
-    virtual void Unk_2B();                    // 2B
-    virtual void Unk_2C();                    // 2C
-    virtual void Unk_2D();                    // 2D
-    virtual void Unk_2E();                    // 2E
-    virtual void Unk_2F();                    // 2F
-    virtual void Unk_30();                    // 30
-    virtual void Unk_31();                    // 31
-    virtual void Unk_32();                    // 32
-    virtual void Unk_33();                    // 33
-    virtual void Unk_34();                    // 34
-    virtual void Unk_35();                    // 35
-    virtual void Unk_36();                    // 36
-    virtual void Unk_37();                    // 37
-    virtual void Unk_38();                    // 38
-    virtual void Unk_39();                    // 39
-    virtual void Unk_3A();                    // 3A
-    virtual void Unk_3B();                    // 3B
-    virtual void Unk_3C();                    // 3C
-    virtual void Unk_3D();                    // 3D
-    virtual void Unk_3E();                    // 3E
-    virtual void Unk_3F();                    // 3F
-    virtual void Unk_40();                    // 40
-    virtual void Unk_41();                    // 41
-    virtual void Unk_42();                    // 42
-    virtual void Unk_43();                    // 43
-    virtual void Unk_44();                    // 44
-    virtual void Unk_45();                    // 45
-    virtual void Unk_46();                    // 46
-    virtual void Unk_47();                    // 47
-    virtual void Unk_48();                    // 48
-    virtual void Unk_49();                    // 49
-    virtual void Unk_4A();                    // 4A
-    virtual void Unk_4B();                    // 4B
-    virtual void Unk_4C();                    // 4C
-    virtual void Unk_4D();                    // 4D
-    virtual void Unk_4E();                    // 4E
-    virtual void Unk_4F();                    // 4F
-    virtual void Unk_50();                    // 50
-    virtual void Unk_51();                    // 51
-    virtual void Unk_52();                    // 52
-    virtual void Unk_53();                    // 53
-    virtual void Unk_54();                    // 54
-    virtual void Unk_55();                    // 55
-    virtual void Unk_56();                    // 56
-    virtual void Unk_57();                    // 57
-    virtual void Unk_58();                    // 58
-    virtual void Unk_59();                    // 59
-    virtual void Unk_5A();                    // 5A
-    virtual void Unk_5B();                    // 5B
-    virtual void Unk_5C();                    // 5C
-    virtual void Unk_5D();                    // 5D
-    virtual void Unk_5E();                    // 5E
-    virtual void Unk_5F();                    // 5F
-    virtual void Unk_60();                    // 60
-    virtual void Unk_61();                    // 61
-    virtual void Unk_62();                    // 62
-    virtual void Unk_63();                    // 63
-    virtual void Unk_64();                    // 64
-    virtual void Unk_65();                    // 65
-    virtual void Unk_66();                    // 66
-    virtual void Unk_67();                    // 67
-    virtual void Unk_68();                    // 68
-    virtual void Unk_69();                    // 69
-    virtual void Unk_6A();                    // 6A
-    virtual void Unk_6B();                    // 6B
-    virtual void Unk_6C();                    // 6C
-    virtual void Unk_6D();                    // 6D
-    virtual void Unk_6E();                    // 6E
-    virtual void Unk_6F();                    // 6F
-    virtual NiAVObject* Get3D2() const;             // 70
+    ~TESForm() override;                                    // 00
+    void InitializeDataComponent() override;                // 01
+    void ClearDataComponent() override;                     // 02
+    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
+    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07(); virtual void Slot08(); virtual void Slot09();
+    virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C(); virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F();
+    virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
+    virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B();
+    virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E(); virtual void Slot1F(); virtual void Slot20(); virtual void Slot21();
+    virtual void Slot22(); virtual void Slot23(); virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27();
+    virtual void Slot28(); virtual void Slot29(); virtual void Slot2A();
+    virtual TESObjectREFR* AsReference1();  // 2B
+    virtual void Slot2C(); virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30(); virtual void Slot31();
+    virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36(); virtual void Slot37();
+    virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
 
-    std::uint64_t  unk08[11];   // 08
-    TESObjectCELL* parentCell;  // 60
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
-static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR parentCell offset");
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+class NiPoint3
+{
+public:
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+// What a reference places, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+class BSReadWriteLock
+{
+public:
+    std::uint32_t _writerThread;  // 00
+    std::uint32_t _lock;          // 04
+};
+
+class BaseExtraList
+{
+public:
+    struct PresenceBitfield;
+
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+
+class ExtraDataList
+{
+public:
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
+};
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
+
+// Partial view: only the destructor is declared.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// A placed reference.
+class TESObjectREFR :
+    public TESForm,                              // 00
+    public BSHandleRefObject,                    // 20
+    public BSTEventSink<BSAnimationGraphEvent>,  // 30
+    public IAnimationGraphManagerHolder          // 38
+{
+public:
+    virtual void Slot3B(); virtual void Slot3C(); virtual void Slot3D(); virtual void Slot3E(); virtual void Slot3F(); virtual void Slot40();
+    virtual void Slot41(); virtual void Slot42(); virtual void Slot43(); virtual void Slot44(); virtual void Slot45(); virtual void Slot46();
+    virtual void Slot47(); virtual void Slot48(); virtual void Slot49(); virtual void Slot4A(); virtual void Slot4B(); virtual void Slot4C();
+    virtual void Slot4D(); virtual void Slot4E(); virtual void Slot4F(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52();
+    virtual void Slot53(); virtual void Slot54(); virtual void Slot55(); virtual void Slot56(); virtual void Slot57(); virtual void Slot58();
+    virtual void Slot59(); virtual void Slot5A(); virtual void Slot5B(); virtual void Slot5C(); virtual void Slot5D(); virtual void Slot5E();
+    virtual void Slot5F(); virtual void Slot60(); virtual void Slot61(); virtual void Slot62(); virtual void Slot63(); virtual void Slot64();
+    virtual void Slot65(); virtual void Slot66(); virtual void Slot67(); virtual void Slot68(); virtual void Slot69(); virtual void Slot6A();
+    virtual void Slot6B(); virtual void Slot6C(); virtual void Slot6D(); virtual void Slot6E(); virtual void Slot6F();
+    virtual NiAVObject* Get3D2() const;  // 70
+    virtual void Slot71(); virtual void Slot72(); virtual void Slot73(); virtual void Slot74(); virtual void Slot75(); virtual void Slot76();
+    virtual void Slot77(); virtual void Slot78(); virtual void Slot79(); virtual void Slot7A(); virtual void Slot7B(); virtual void Slot7C();
+    virtual void Slot7D(); virtual void Slot7E(); virtual void Slot7F(); virtual void Slot80(); virtual void Slot81(); virtual void Slot82();
+    virtual void Slot83(); virtual void Slot84(); virtual void Slot85(); virtual void Slot86(); virtual void Slot87(); virtual void Slot88();
+    virtual void Slot89(); virtual void Slot8A(); virtual void Slot8B(); virtual void Slot8C(); virtual void Slot8D(); virtual void Slot8E();
+    virtual void Slot8F(); virtual void Slot90(); virtual void Slot91(); virtual void Slot92(); virtual void Slot93(); virtual void Slot94();
+    virtual void Slot95(); virtual void Slot96(); virtual void Slot97(); virtual void Slot98();
+    virtual bool IsDead(bool a_notEssential) const;  // 99
+
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    ExtraDataList    extraList;     // 70
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
+};
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 // Partial view: the members are not declared.
 class Projectile : public TESObjectREFR
@@ -170,7 +191,7 @@ public:
     void MakeClutter(bhkRigidBody* a_body);
 };
 
-// The class the unit is named after; it inherits the function.
+// The class the unit's folder is named for; it inherits the function.
 class ArrowProjectile : public MissileProjectile
 {
 };

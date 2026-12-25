@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420c0000_f_gs.cpp:4
 // 0xcf7f70 GFxValue::ObjectInterface::SetDisplayMatrix
-// Adapted bodies: SetDisplayMatrix and the GeometryRecord constructor from the sibling source (CC0-1.0); GMatrix2D constructor and SetMatrix from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GMatrix2D.h (MIT)
+// Adapted bodies: SetDisplayMatrix and the GeometryRecord constructor from the sibling source (CC0-1.0); the GMatrix2D constructor and SetMatrix in GFxSprite_d658f0.h from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GMatrix2D.h (MIT)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // kTwipsPerPixel, kFullScale, kHalfTurnDegrees, kPi, character, matrix, geometry: GUESS(low)
 #include "ObjectInterface_cf7f70.h"

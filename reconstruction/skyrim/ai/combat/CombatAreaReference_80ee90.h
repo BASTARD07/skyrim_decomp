@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_b_f5.cpp:281
 // CombatAreaReference, CombatAreaRadius, CombatArea, CombatObject: EXE_RTTI
 // AITimer: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, NiPoint3, x, y, z, a_rhs, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, NiPoint3, x, y, z, a_rhs, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatController, CombatController::combatGroup, CombatController::attackerHandle, CombatGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // AreaLocation, position, space, location, radius, refCount, unk0C, controller, areaForm, unk20, unk28, unk2D, reference, unk54, GetAttackerHandle, g_clock324430c, kUpdateInterval: GUESS(low); the names of the merged units CombatAreaReference_80ee00.h and _80ef80.h, but for controller
 // GetReferencePositionInSpace, a_ref, a_out: GUESS(low); the name of the merged unit skyrim_shared/refs/TESObjectREFR_2f0b70.h
@@ -14,6 +14,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatArea::Update: GUESS(low); the name of its override below
 // CombatAreaReference::Update, bActive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiRefObject: STANDIN EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>

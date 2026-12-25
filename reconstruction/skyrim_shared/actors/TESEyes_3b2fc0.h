@@ -1,9 +1,9 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; FO4 PDB hints through the solved units named below; sibling symbol map; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; FO4 PDB hints through the solved units named below; sibling symbol map; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from the cited CC0 Fallout 4 body, corrected to the pinned image listing; checked afterwards against the cited CC0 Fallout: New Vegas body, which gives ReadTextureData
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405a0000_3_o2.cpp:1541
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/teseyes.cpp:183 (opened after the draft; the name ReadTextureData)
-// TESEyes, TESEyes::flags, TESForm, TESForm::Load, TESForm::LoadObjectBound, TESForm::SetFormEditorID, TESFullName, TESTexture, TESFile, a_mod, a_str, a_set, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESEyes::flags, TESForm::Load, TESForm::LoadObjectBound, TESForm::SetFormEditorID, TESFile, a_mod, a_str, a_set, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::GetFormType, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::actualChunkSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoScrapBuffer, TESFullName::LoadFullNameChunk: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -12,12 +12,15 @@
 // ChunkID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm::PrepareLoad, TESForm::LoadScriptData, TESForm::SetInitialized: GUESS(low); named as in the solved unit BGSMaterialObject_320fc0
 // kEyesFormType, kEditorIDReadLimit, kFormLoadContext, kBounds, kFlags, kScripts, kEditorID, kFullName, kIcon, a_alignment, a_fullName, a_texture, ptr_, Slot01 to Slot32, unk*: GUESS(low)
+// TESEyes, TESForm, TESFullName, TESTexture: STANDIN EXE_RTTI; partial views with their full base lists
+// BaseFormComponent: declared and labelled in declarations/BaseFormComponent.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/AutoMemContext.h"
+#include "bscore/AutoMemContext.h"
+#include "declarations/BaseFormComponent.h"
 
 // A temporary block that is given back at the end of the scope.
 class AutoScrapBuffer
@@ -59,13 +62,13 @@ public:
 };
 static_assert(offsetof(TESFile, actualChunkSize) == 0x2A0, "actualChunkSize offset");
 
-class TESForm
+class TESForm : public BaseFormComponent
 {
 public:
-    virtual ~TESForm();                               // 00
-    virtual void Slot01();                            // 01
-    virtual void Slot02();                            // 02
-    virtual void Slot03();                            // 03
+    ~TESForm() override;                              // 00
+    void InitializeDataComponent() override;                // 01
+    void ClearDataComponent() override;                     // 02
+    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
     virtual void Slot04();                            // 04
     virtual void Slot05();                            // 05
     virtual bool Load(TESFile* a_mod);                // 06
@@ -129,10 +132,10 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class TESFullName
+class TESFullName : public BaseFormComponent
 {
 public:
-    virtual ~TESFullName();  // 00
+    ~TESFullName() override;  // 00
 
     static void LoadFullNameChunk(TESFullName* a_fullName, TESFile* a_mod);  // callee at 0x1e83d0, declared only
 
@@ -140,10 +143,10 @@ public:
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
-class TESTexture
+class TESTexture : public BaseFormComponent
 {
 public:
-    virtual ~TESTexture();  // 00
+    ~TESTexture() override;  // 00
 
     static void ReadTextureData(TESTexture* a_texture, TESFile* a_mod);  // callee at 0x1f3100, declared only
 

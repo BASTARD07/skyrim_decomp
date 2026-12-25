@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; merged units; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GRefCountImplCore, GRefCountImplCore::~GRefCountImplCore, GRefCountImplCore::_refCount, GMemoryHeap, GMemoryHeap::Alloc, GLock, GLock::GLock, GLock::cs, a_spinCount, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; that the lock member is a GLock is a guess from its size and argument
-// RefCountImplBase0, a_flag: GUESS(low); the names of the solved unit GRefCountImplCore_d747d0, where the two classes derive the other way round; which order is right is not settled
+// RefCountImplBase0, a_flag: GUESS(low); the names of the solved unit GRefCountImplCore_d747d0, where the two classes derive the other way round; the order here fits the CrashLogger PDB, whose GRefCountImplCore is 0x10 bytes with a count at 8 and owns this address
 // GRefCountImplCore::GRefCountImplCore, RefCountImplBase0::RefCountImplBase0, RefCountImplBase0::~RefCountImplBase0, shared, SharedBlockd74900, SharedBlockd74900::SharedBlockd74900, SharedBlockd74900::refCount, SharedBlockd74900::lock, g_globalHeap3275ae0, a_info: GUESS(low)
 // CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low); as in the solved unit LoadTaskData_d82850
 // GMemoryHeap::Slot01 to GMemoryHeap::Slot09, SharedBlockd74900::unk08, SharedBlockd74900::unk10, SharedBlockd74900::unk18: GUESS(low)

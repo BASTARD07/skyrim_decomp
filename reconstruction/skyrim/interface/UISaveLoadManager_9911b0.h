@@ -1,11 +1,12 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; solved units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except the entry list and batch size step, which follows the solved unit UISaveLoadManager_990d80.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxValue, FxDelegateArgs, FxDelegateHandler, GFxMovieView, BSFixedString, UI_MESSAGE_TYPE, kHide, UISaveLoadManager, UISaveLoadManager::unk50, UISaveLoadManager::unk58, BGSSaveLoadManager, BSWin32SaveDataSystemUtility: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue, FxDelegateArgs, FxDelegateHandler, GFxMovieView, BSFixedString, UI_MESSAGE_TYPE, kHide, UISaveLoadManager::unk50, UISaveLoadManager::unk58: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _objectInterface, _type, _value, number, _responseID, _handler, _movieView, _args, _numArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // entryList, menuName, batchSize, CharacterKey::characterID, CharacterKey::isModded, BGSSaveLoadManager::sub_140588740: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadManager::CharacterKey, a_key, GetSaveDataSystemUtility, BSWin32SaveDataSystemUtility::Function159aca0, Function116ec00, menu, payload, messageKind: GUESS(low); named as in the solved units BGSSaveLoadManager_6245d0.h, BSWin32SaveDataSystemUtility_159aca0.h and UISaveLoadManager_98f110.h
 // UISaveLoadManager::Function9911b0, callbackOwner, callArgs, g_uiSaveLoadManager31e0140, g_saveLoadManager3223e60, text, objectData, ValueData, other, unk00: GUESS(low)
+// UISaveLoadManager, BGSSaveLoadManager, BSWin32SaveDataSystemUtility: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views without their bases
 #pragma once
 
 #include <cstddef>

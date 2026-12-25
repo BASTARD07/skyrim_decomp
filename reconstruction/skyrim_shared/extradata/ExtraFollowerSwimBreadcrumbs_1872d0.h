@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources cited below and through AutoMemContext.h; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources cited below and through AutoMemContext.h; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing; ExtraFollowerSwimBreadcrumbs::RemoveFirstCrumb was then checked against the cited CC0 Fallout 4 body, and the BSSimpleList bodies and AutoMemContext follow the units named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSimpleList::~BSSimpleList, after the solved unit bscore/BSSimpleList_14c550.h and the fo4-private lines it cites; BSSimpleList::RemoveHead, with the release callback of the cited Fallout 4 RemoveHead and the branch order of the cited Fallout: New Vegas one.
@@ -8,10 +8,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:161
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:97
 // ExtraFollowerSwimBreadcrumbs, leaderState, leaderLocation, leaderNavMeshID, crumbs, ExtraFollowerSwimBreadcrumb, startLocation, startNavMeshID, endLocation, endNavMeshID, enteringWater: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSExtraData, BSExtraData::next, GetType, IsNotEqual, a_rhs, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSimpleList, m_item, m_pkNext, RemoveAll: SIBLING(fo4-private@1b765c70, author-permission)
+// BSExtraData::next, GetType, IsNotEqual, a_rhs, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// m_item, m_pkNext, RemoveAll: SIBLING(fo4-private@1b765c70, author-permission)
 // ExtraFollowerSwimBreadcrumbs::RemoveFirstCrumb, BSSimpleList::RemoveHead: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kMemoryContext, a_delete, a_data, unk21, unk22, unk24: GUESS(low)
+// BSExtraData: STANDIN EXE_RTTI; partial view
+// BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

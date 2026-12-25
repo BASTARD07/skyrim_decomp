@@ -21,6 +21,7 @@ void BSFadeNode::OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGrou
         if (GetFadeKind() == kAlwaysShownKind && g_fadeDistanceOverride33d3c54 == -1.0f) {
             const NiCamera& camera = *a_process.camera;
             float distance;
+            // Called for what it changes in the node; neither the alpha nor the distance is used here.
             ComputeFadeAlpha(FadeUpdateData(camera.GetWorldLocation(), camera.GetLODAdjust()), distance);
             if (!g_fadeEnabled20d663c) {
                 currentFade = 1.0f;

@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_e_o2.cpp:33
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_e_o2.cpp:76
 // 0xf7fcc0 NiLookAtInterpolator::CreateClone
-// Adapted bodies: CreateClone, CopyMembers, GetFlip, SetFlip, GetAxis, SetAxis, NiPointer::operator= (f4_decomp)
+// Adapted bodies: CreateClone, CopyMembers, GetFlip, SetFlip, GetAxis, SetAxis, NiPointer::operator= (f4_decomp; the last from the NiPointer view at f4blk_141c30000_e_o2.cpp:33)
 #include "NiLookAtInterpolator_f7fcc0.h"
 
 #include "bscore/AutoMemContext.h"

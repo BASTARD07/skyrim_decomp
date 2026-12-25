@@ -14,7 +14,7 @@ bhkCharRigidBodyController::~bhkCharRigidBodyController()
 {
     if (GetWorld()) {
         bhkCharacterRigidBody& wrapper = charRigidBody;
-        hkpCharacterRigidBody* body = wrapper.referencedObject;
+        hkpCharacterRigidBody* body = wrapper.GetCharacterBody();
         if (body) {
             ahkpWorld* physics = wrapper.GetWorld1();
             WorldLock  worldLock(physics ? physics->userData : nullptr, WorldLockMode::kWrite);

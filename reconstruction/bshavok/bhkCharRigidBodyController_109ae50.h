@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling symbol map; the pinned image listing; community declarations; CrashLogger PDB names; merged units; sibling sources).
+// Source exposure: mixed (sibling symbol map; the image's run-time type information; the pinned image listing; community declarations; CrashLogger PDB names; merged units; sibling sources).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies. The sibling body cited below was opened after this one was written; it takes the same steps for another physics library, and the name kCenterOffset is from it.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -8,19 +8,23 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141dc0000_2_f5_mbstalignedheaparrayallocator-bstarray-hkmaskalign-hkmasktocmpfdat142e43890.cpp:753 resembles bhkCharacterController::GetWorld (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiRefObject: declared and labelled in gamebryo/nimain/NiPointer.h
 // VectorTransforms, TransformData::Basis, TransformData::Frame, TransformData::Vector: declared and labelled in leaves/VectorTransforms.h
-// bhkCharacterController, bhkCharacterController::GetPositionImpl, bhkCharacterController::GetWorldImpl, bhkCharRigidBodyController, bhkCharRigidBodyController::charRigidBody, hkpCharacterRigidBodyListener, hkpCharacterRigidBody, a_pos, a_applyCenterOffset: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); partial views
-// bhkSerializable, bhkSerializable::GetWorld1, bhkSerializable::GetWorld2, bhkWorld, bhkCharacterRigidBody, referencedObject, hkpRigidBody, hkpMotion, hkpRigidBody::world, hkpRigidBody::motion, hkpMotion::transform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// ahkpWorld, ahkpWorld::userData, ahkpWorld::sub_140A7CAF0: CRASHLOGGER_PDB(59818@2026.10.24)
+// bhkCharacterController::GetPositionImpl, bhkCharacterController::GetWorldImpl, bhkCharRigidBodyController::charRigidBody, a_pos, a_applyCenterOffset: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); partial views
+// hkpRigidBody::world, hkpRigidBody::motion, hkpMotion::transform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ahkpWorld::userData, ahkpWorld::sub_140A7CAF0: CRASHLOGGER_PDB(59818@2026.10.24)
 // LockForRead, UnlockForRead, LockForWrite, UnlockForWrite: SYMBOLS(tesv-2013-map)
 // bhkCharRigidBodyController::GetPositionImpl, kCenterOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the offset from the pinned image listing; the community header calls this member direction
 // BSSpinLock, _owningThread, _lockCount, BSTArray, BSTEventSource, sinks, pendingRegisters, pendingUnregisters, BSTEventSource::lock, notifying, bhkCharacterMoveFinishEvent, hkStepInfo, startTime, endTime, deltaTime, invDeltaTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::_data, BSTArray::_capacity, BSTArray::_size: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkReferencedObject, hkpCharacterContext, hkpCharacterStateManager, memSizeAndFlags, referenceCount, characterType, stateManager, currentState, previousState, filterEnable, maxLinearAcceleration, maxLinearVelocity, gain, bhkICharOrientationController, bhkShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpCharacterContext, hkpCharacterStateManager, characterType, stateManager, currentState, previousState, filterEnable, maxLinearAcceleration, maxLinearVelocity, gain, bhkICharOrientationController, bhkShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // forwardVec, stepInfo, outVelocity, initialVelocity, velocityMod, rotCenter, pushDelta, fakeSupportStart, up, supportNorm, orientationCtrl, bhkCharacterController::context, bhkCharacterController::flags, wantState, velocityTime, rotMod, rotModTime, calculatePitchTimer, acrobatics, center, waterHeight, jumpHeight, fallStartHeight, fallTime, gravity, pitchAngle, rollAngle, pitchMult, scale, swimFloatHeight, actorHeight, speedPct, pushCount, shapes, lodDistance, supportBody, bumpedForce, bumpedBody, bumpedCharCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); counted pointers are written as plain ones
 // bhkCharacterController::unk26C, ::unk270, ::unk278, ::unk290, ::unk298, ::unk2A0, ::unk2A8, ::unk2D0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::unk0C, BSTArray::unk14, BSTEventSource::unk51, ::unk52, ::unk54, hkReferencedObject::unk0C, hkpCharacterContext::unk014, ::unk29, ::unk2A, bhkCharacterController::unk068, ::unk120, ::unk198, ::unk2BC: GUESS(low)
+// BSTEventSource::unk51, ::unk52, ::unk54, hkReferencedObject::unk0C, hkpCharacterContext::unk014, ::unk29, ::unk2A, bhkCharacterController::unk068, ::unk120, ::unk198, ::unk2BC: GUESS(low)
 // BSTEventSink: declared and labelled in declarations/BSTEventSink.h; hkVector4: in bshavok/hkVector4.h
-// WorldLock, WorldLock::world, WorldLock::mode, WorldLockMode, kRead, kWrite, kReleased, a_mode, owner, bhkCharacterRigidBody::GetRigidBody, bhkCharacterController::GetWorld, hkpRigidBody::GetWorld, hkpCharacterRigidBody::Functionb98910, ahkpWorld::Functionb5b240, hkpMotion::Functionb4f5a0, g_flag20d24e8, g_vector19ba670, unk000, unk00, unk08, unk018, bhkCharacterRigidBody::unk18, a_owner, a_time, a_out, turnedOffset, transform, body, worldLock, Slot02 to Slot26: GUESS(low)
+// WorldLock, WorldLock::world, WorldLock::mode, WorldLockMode, kRead, kWrite, kReleased, a_mode, owner, bhkCharacterRigidBody::GetRigidBody, bhkCharacterController::GetWorld, hkpRigidBody::GetWorld, hkpCharacterRigidBody::Functionb98910, ahkpWorld::Functionb5b240, hkpMotion::Functionb4f5a0, g_flag20d24e8, g_vector19ba670, a_owner, a_time, a_out, turnedOffset, transform, body, worldLock: GUESS(low)
+// NiObject, bhkRefObject, bhkSerializable, bhkWorld, bhkCharacterRigidBody, bhkCharacterController, bhkCharRigidBodyController, hkpCharacterRigidBody, hkpCharacterRigidBodyListener, hkpEntityListener, hkpWorldPostSimulationListener, hkpWorldObject, hkpEntity, hkpRigidBody, hkpMotion, hkBaseObject, hkReferencedObject, hkpWorld: STANDIN EXE_RTTI; partial views with their full base lists
+// ahkpWorld: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, its base from the image's run-time type information
+// GetWorld1, GetWorld2, RemoveFromCurrentWorld, bhkRefObject::referencedObject, memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayHeapAllocator, BSTArrayBase, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetCharacterBody, BSTArrayHeapAllocator::unk0C, ahkpWorld::unk010, bhkSerializable::unk18, hkpMotion::unk10, hkpRigidBody::unk018, Slot02 to Slot29: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -32,13 +36,48 @@
 #include "leaves/VectorTransforms.h"
 
 class ahkpWorld;
+class bhkWorld;
 class bhkICharOrientationController;
 class bhkShape;
 class hkpCharacterStateManager;
 struct bhkCharacterMoveFinishEvent;
 
-// A serializable physics object; the virtual functions of its bases are placeholders.
-class bhkSerializable : public NiRefObject
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}  // 00
+};
+
+// Partial view: of the virtual functions only the destructor is declared.
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    ~hkReferencedObject() override {}  // 00
+
+    std::uint16_t memSizeAndFlags;  // 08
+    std::int16_t  referenceCount;   // 0A
+    std::uint32_t unk0C;            // 0C
+};
+static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
+
+class hkpWorld : public hkReferencedObject
+{
+};
+
+// The physics library's world with the link to its engine wrapper; partial view.
+class ahkpWorld : public hkpWorld
+{
+public:
+    bool  Functionb5b240() const;    // callee at 0xb5b240
+    float sub_140A7CAF0() const;    // callee at 0xb5b3b0
+
+    std::uint8_t unk010[0x420];  // 010
+    bhkWorld*    userData;       // 430
+};
+static_assert(offsetof(ahkpWorld, userData) == 0x430, "userData offset");
+
+// Partial views of the engine's object classes: slots without a known name are placeholders.
+class NiObject : public NiRefObject
 {
 public:
     virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
@@ -46,10 +85,27 @@ public:
     virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13();
     virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
     virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E(); virtual void Slot1F();
-    virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24(); virtual void Slot25();
-    virtual void Slot26();
-    virtual ahkpWorld* GetWorld1();  // 27
-    virtual ahkpWorld* GetWorld2();  // 28
+    virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();
+};
+
+class bhkRefObject : public NiObject
+{
+public:
+    virtual void Slot25(); virtual void Slot26();
+
+    hkReferencedObject* referencedObject;  // 10
+};
+
+// A serializable physics object.
+class bhkSerializable : public bhkRefObject
+{
+public:
+    virtual ahkpWorld* GetWorld1();         // 27
+    virtual ahkpWorld* GetWorld2();         // 28
+    virtual void Slot29();                  // 29
+    virtual void RemoveFromCurrentWorld();  // 2A
+
+    std::uint64_t unk18;  // 18
 };
 
 // The engine's physics world; partial view.
@@ -61,18 +117,6 @@ public:
     void LockForWrite();    // callee at 0x104fce0
     void UnlockForWrite();  // callee at 0x104fd00
 };
-
-// The physics library's world with the link to its engine wrapper; partial view.
-class ahkpWorld
-{
-public:
-    bool  Functionb5b240() const;    // callee at 0xb5b240
-    float sub_140A7CAF0() const;    // callee at 0xb5b3b0
-
-    std::uint8_t unk000[0x430];  // 000
-    bhkWorld*    userData;       // 430
-};
-static_assert(offsetof(ahkpWorld, userData) == 0x430, "userData offset");
 
 enum class WorldLockMode : std::uint32_t
 {
@@ -129,31 +173,54 @@ public:
 };
 
 // How a body moves; partial view.
-class hkpMotion
+class hkpMotion : public hkReferencedObject
 {
 public:
     // guess: works out where the body is at the given time.
     void Functionb4f5a0(float a_time, TransformData::Frame& a_out) const;  // callee at 0xb4f5a0
 
-    std::uint64_t        unk00[4];   // 00
+    std::uint64_t        unk10[2];   // 10
     TransformData::Frame transform;  // 20
 };
 
+class hkpWorldObject : public hkReferencedObject
+{
+public:
+    ahkpWorld* world;  // 10
+};
+
+class hkpEntity : public hkpWorldObject
+{
+};
+
 // A body of the physics library; partial view.
-class hkpRigidBody
+class hkpRigidBody : public hkpEntity
 {
 public:
     // The world the body is in, or null.
     ahkpWorld* GetWorld() const { return world; }
 
-    std::uint64_t unk00[2];       // 000
-    ahkpWorld*    world;          // 010
     std::uint8_t  unk018[0x138];  // 018
     hkpMotion     motion;         // 150
 };
 static_assert(offsetof(hkpRigidBody, motion) == 0x150, "motion offset");
 
-class hkpCharacterRigidBody
+class hkpEntityListener
+{
+public:
+    virtual ~hkpEntityListener();  // 00
+};
+
+class hkpWorldPostSimulationListener
+{
+public:
+    virtual ~hkpWorldPostSimulationListener();  // 00
+};
+
+class hkpCharacterRigidBody :
+    public hkReferencedObject,             // 00
+    public hkpEntityListener,              // 10
+    public hkpWorldPostSimulationListener  // 18
 {
 public:
     hkpRigidBody* Functionb98910() const;  // callee at 0xb98910
@@ -163,11 +230,11 @@ public:
 class bhkCharacterRigidBody : public bhkSerializable
 {
 public:
-    // The body that stands for the character, or null.
-    hkpRigidBody* GetRigidBody() const { return referencedObject ? referencedObject->Functionb98910() : nullptr; }
+    // The physics library's character body, or null.
+    hkpCharacterRigidBody* GetCharacterBody() const { return static_cast<hkpCharacterRigidBody*>(referencedObject); }
 
-    hkpCharacterRigidBody* referencedObject;  // 10
-    std::uint64_t          unk18;             // 18
+    // The body that stands for the character, or null.
+    hkpRigidBody* GetRigidBody() const { return GetCharacterBody() ? GetCharacterBody()->Functionb98910() : nullptr; }
 };
 
 class BSSpinLock
@@ -177,15 +244,24 @@ public:
     std::uint32_t _lockCount;     // 04
 };
 
-template <class T>
-class BSTArray
+// The storage and the element count of an engine array.
+class BSTArrayHeapAllocator
 {
 public:
-    T*            _data;      // 00
+    void*         _data;      // 00
     std::uint32_t _capacity;  // 08
     std::uint32_t unk0C;      // 0C
-    std::uint32_t _size;      // 10
-    std::uint32_t unk14;      // 14
+};
+
+class BSTArrayBase
+{
+public:
+    std::uint32_t _size;  // 00
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
 };
 
 template <class Event>
@@ -212,18 +288,6 @@ public:
     float deltaTime;     // 08
     float invDeltaTime;  // 0C
 };
-
-// Partial view: of the virtual functions only the destructor is declared.
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();  // 00
-
-    std::uint16_t memSizeAndFlags;  // 08
-    std::int16_t  referenceCount;   // 0A
-    std::uint32_t unk0C;            // 0C
-};
-static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
 
 // The state a character moves in; partial view.
 class hkpCharacterContext : public hkReferencedObject
@@ -313,12 +377,10 @@ static_assert(offsetof(bhkCharacterController, context) == 0x1E0, "bhkCharacterC
 static_assert(sizeof(bhkCharacterController) == 0x330, "bhkCharacterController size");
 
 // Hears about the contacts of a character body.
-class hkpCharacterRigidBodyListener
+class hkpCharacterRigidBodyListener : public hkReferencedObject
 {
 public:
-    virtual ~hkpCharacterRigidBodyListener();
-
-    std::uint64_t unk08;  // 08
+    ~hkpCharacterRigidBodyListener() override;
 };
 
 // A character controller that drives a rigid body; partial view.

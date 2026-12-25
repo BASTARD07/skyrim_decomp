@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; solved units of this project; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
+// Source exposure: mixed (community declarations; solved units of this project; sibling decompilations, only as names and places the origin check reports; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ReferenceTable::Find, after FindOverlays in the solved unit skyrim_shared/actors/TESNPC.cpp.
@@ -7,13 +7,17 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:525 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140520000_3_f4.cpp:39 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ad0000_1_f4_mbstarray.cpp:52 resembles NiPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESNPC, NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPointer, NiPointer::reset, CRC32Calculator, CRC32Calculator::SizeOf64, ReferenceTable::Entry::next, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what is used here is declared
-// TESNPC::Function3c3ec0, ReferenceTable, ReferenceTable::Entry, ReferenceTable::Find, key, value, capacity, sentinel, entries, g_references209c958, refCount, ptr, a_key, a_value, a_out, a_crc, a_data, unk*: GUESS(low)
+// NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPointer, NiPointer::reset, CRC32Calculator, CRC32Calculator::SizeOf64, ReferenceTable::Entry::next, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what is used here is declared
+// ReferenceTable, ReferenceTable::Entry, ReferenceTable::Find, key, value, capacity, sentinel, entries, g_references209c958, refCount, ptr, a_key, a_value, a_out, a_crc, a_data, unk*: GUESS(low)
+// TESNPC and its bases: declared and labelled in skyrim_shared/actors/TESNPC_3c8410.h
+// NiRefObject: STANDIN EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "skyrim_shared/actors/TESNPC_3c8410.h"
 
 class NiRefObject
 {
@@ -84,8 +88,6 @@ public:
     static void SizeOf64(std::uint32_t& a_crc, std::uint64_t a_data);  // callee at 0xce25f0, declared only
 };
 
-class TESNPC;
-
 // guess: a hash table of one shared object per NPC. Colliding entries are chained; a free entry has no next
 // and the last one of a chain points at the sentinel.
 struct ReferenceTable
@@ -131,9 +133,3 @@ struct ReferenceTable
 static_assert(offsetof(ReferenceTable, entries) == 0x28, "entries offset");
 
 extern ReferenceTable g_references209c958;  // rva: 0x209c958
-
-class TESNPC
-{
-public:
-    void Function3c3ec0(NiPointer<NiRefObject>& a_out);  // compared: 0x3c3ec0
-};

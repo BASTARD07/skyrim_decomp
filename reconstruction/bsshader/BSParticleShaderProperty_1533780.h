@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; the image's run-time type information; the pinned image listing).
 // Code origin: original, written from the listing, except the array, bound and point helpers, which follow the sources named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the array accessors, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT), shortened; NiBound::SetCenterAndRadius and NiPoint3::operator=, from the solved reconstruction/gamebryo/nimain/NiNode_ee24d0.h, which takes them from the sister sources cited in the header.
@@ -10,34 +10,50 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nigeometry_decls.h:262
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427d0000_2_o2.cpp:528 resembles the compared walk: BSFadeNode::MergeWorldBounds (opened after the draft matched; a relative, not the same function; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_4_o2.cpp:109 resembles NiBound::SetCenterAndRadius (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSParticleShaderProperty, BSParticleShaderProperty::~BSParticleShaderProperty, particleEmitters, particleShaderGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community members are smart pointers, plain pointers here
-// BSParticleShaderEmitter, BSParticleShaderEmitter::~BSParticleShaderEmitter, GetBoundsObject, BSParticleShaderGeometry, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiAVObject, worldBound, NiBound, NiPoint3, center, radius, x, y, z, BSTArray, _data, _capacity, _size, size, operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSParticleShaderProperty::~BSParticleShaderProperty, particleEmitters, particleShaderGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community members are smart pointers, plain pointers here
+// GetBoundsObject, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// worldBound, NiBound, NiPoint3, center, radius, x, y, z, BSTArray, _data, _capacity, _size, size, operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Merge, SetCenterAndRadius, radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in reconstruction/gamebryo/nimain/NiNode_ee24d0.h
 // NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); as in the same header
 // a_center, a_radius: GUESS(low); as in the same header
-// Function1533780, bound, other, found, object, i, a_other, a_pos, kExtraRadius, Unk_01, unk00, unk08, unk0C: GUESS(low)
+// Function1533780, bound, other, found, object, i, a_other, a_pos, kExtraRadius, unk00, unk08, unk0C: GUESS(low)
+// BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, NiObject, NiObjectNET, NiAVObject, BSParticleShaderEmitter: STANDIN EXE_RTTI; partial views with their full base lists
+// NiRefObject::DeleteThis, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObjectNET::unk10, NiAVObject::unk30: GUESS(low)
+// BSParticleShaderProperty, BSParticleShaderGeometry: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views without their bases
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+// The storage and the element count of an engine array.
+class BSTArrayHeapAllocator
+{
+public:
+    void*         _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+
+class BSTArrayBase
+{
+public:
+    std::uint32_t _size;  // 00
+};
+
 // Partial view of the growable array.
 template <class T>
-class BSTArray
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     // The first entry.
-    T* data() { return _data; }
+    T* data() { return static_cast<T*>(_data); }
     // The number of entries.
     std::uint32_t size() const { return _size; }
     // The entry at a position.
     T& operator[](std::uint32_t a_pos) { return data()[a_pos]; }
-
-    T*            _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-    std::uint32_t _size;      // 10
 };
 
 class NiPoint3
@@ -79,11 +95,31 @@ struct NiBound
 };
 static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 
-// Partial view of a scene object.
-class NiAVObject
+// Partial views: the virtual functions of the general object and the members of the scene object before its bound are not declared.
+class NiRefObject
 {
 public:
-    std::uint32_t unk00[57];   // 00
+    virtual ~NiRefObject();     // 00
+    virtual void DeleteThis();  // 01
+
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+
+class NiObject : public NiRefObject
+{
+};
+
+class NiObjectNET : public NiObject
+{
+public:
+    std::uint64_t unk10[4];  // 10
+};
+
+class NiAVObject : public NiObjectNET
+{
+public:
+    std::uint32_t unk30[45];   // 30
     NiBound       worldBound;  // E4
 };
 static_assert(offsetof(NiAVObject, worldBound) == 0xE4, "NiAVObject worldBound offset");
@@ -96,11 +132,10 @@ struct BSParticleShaderGeometry
 };
 static_assert(offsetof(BSParticleShaderGeometry, modelBound) == 0x110, "BSParticleShaderGeometry modelBound offset");
 
-class BSParticleShaderEmitter
+// Partial view: the members are not declared.
+class BSParticleShaderEmitter : public NiRefObject
 {
 public:
-    virtual ~BSParticleShaderEmitter();     // 00
-    virtual void        Unk_01();           // 01
     virtual NiAVObject* GetBoundsObject();  // 02
 };
 
