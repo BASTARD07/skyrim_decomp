@@ -5,7 +5,6 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x4d7d70 Pathing::Function4d7d70
 // Adapted bodies: none in this file; the headers name their own
-// This unit builds with fast floating point.
 #include "Pathing_4d7d70.h"
 
 namespace

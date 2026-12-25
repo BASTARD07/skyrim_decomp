@@ -12,7 +12,7 @@ bool BSPathingLOSGridMap::Function1200650(const BSTSmartPointer<BSPathingLOSMap>
 {
     lock.LockForRead();
     BSScrapArray<BSTSmartPointer<BSNavmesh>> navMeshes(grids.size());
-    LOSGridTable::Iterator it = grids.begin();
+    BSTHashMap<std::uint32_t, BSPathingLOSGrid*>::Iterator it = grids.begin();
     while (it != grids.end()) {
         BSPathingLOSGrid* grid = it.GetValue();
         BSTSmartPointer<BSNavmesh> navMesh;

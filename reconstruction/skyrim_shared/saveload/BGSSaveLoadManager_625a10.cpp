@@ -14,7 +14,7 @@ void BGSSaveLoadManager::Function625a10(BGSSaveLoadFileEntry* a_entry)
 {
     if (!unk2B2) {
         delete pendingSaveEntry;
-        pendingSaveEntry = new BGSSaveLoadFileEntry(a_entry->fileName._data, a_entry->unk60);
+        pendingSaveEntry = new BGSSaveLoadFileEntry(a_entry->fileName.value, a_entry->unk60);
     }
     BSTSmartPointer<Request> request(new LoadEntryRequest(a_entry));
     Function6259e0(request);

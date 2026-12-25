@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; names, parameters and small types from a sibling decompilation; the pinned image listing; the sources of the included header).
+// Source exposure: mixed (community declarations; the executable's run-time type information; names, parameters and small types from a sibling decompilation, some of whose bodies were read for comparison; the pinned image listing; the sources of the included header).
 // Code origin: declarations written from the pinned image listing, some with the parameters of the cited sibling where the listing agrees; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -14,7 +14,7 @@
 // Function11b94c0, Function11b9630, Function11b9af0, Function11b9c10, Function11b9d40, Function11bae60, Function11bb0d0, Function11bb220, Function11bb5b0, Function11bc210, Function11bc7f0, Function11bc8b0, Function11bcfb0, Function11bd0e0, Function11be3c0, Function11be520, Function11be7d0, Function11becf0, Function11bee50, Function11bef90, Function11bf0c0: GUESS(low)
 // EdgeFoundVisitor::operator(), BSNavmeshEdgeLocation, BSFastNavmeshEdgeLocation, Sphere, AngleSinCosArc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TELEPORT_DOOR_PATH_RESTRICTION, DOOR_LOCK_DISPOSITION: GUESS(low); the names are the sibling's, from the file of BuildTeleportDoorPath below (CC0-1.0); that they belong to BSPathing is a guess
-// Each function below has the parameters of the sibling function named beside it, as far as the listing agrees; that it is the same function is a guess, and only the declaration was taken
+// Each function below has the parameters of the sibling function named beside it, as far as the listing agrees; that it is the same function is a guess. Only the declarations were taken, also where a body was read for comparison
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_f4_mnipoint3copy.cpp:98 (FindClosestOpenEdge: 0x11b9af0 and 0x11b9c10; EdgeFoundVisitor and BSNavmeshEdgeLocation stand there too)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_o2.cpp:595 (FindIntersectingOpenEdges: 0x11b9d40)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_e_f4.cpp:85 (CheckLineOfSight: 0x11bae60 and 0x11bb0d0)

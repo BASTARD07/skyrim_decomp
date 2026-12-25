@@ -20,7 +20,7 @@ BSPathingLocation Pathing::Function4d74c0(const NiPoint3& a_location, const TESW
     {
         AutoMemContext context(kPathingMemContext);
         PathingCellInfo info;
-        info.worldSpaceID = a_worldSpace->formID;
+        info.worldSpaceID = a_worldSpace->GetFormID();
         info.cellID = TESWorldSpace::GetKeyForWorldCoord(a_location);
         Function4db240(info, pathingCell);
     }

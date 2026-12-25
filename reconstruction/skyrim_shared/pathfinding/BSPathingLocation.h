@@ -3,12 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // The classes that the pathing units share. Slot numbers come from each class's virtual table in the image; SlotNN is a slot whose purpose is not known.
-// Adapted bodies: the NiPoint3 component constructor, operator+, operator- and SqrLength follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h and src/RE/N/NiPoint3.cpp (MIT); the NiPoint3 copy constructor has the body of the one in BSPathingLocation_11b66b0.h; the default constructor zeroes the components, as the avoid node made in 0x4db970 shows; NiPoint3::operator= is treated as adapted from momusdigital/f3_decomp (CC0-1.0), by way of the solved unit BSNavmesh_11e22c0.h; the PathingCellInfo constructor is that of PathingCell_4dfe60.h, and BSPathingRequest::operator new has the body of the one there
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator=, treated as adapted; the file itself was not used)
+// Adapted bodies: the NiPoint3 component constructor, operator+, operator- and SqrLength follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h and src/RE/N/NiPoint3.cpp (MIT); the NiPoint3 copy constructor has the body of the one in BSPathingLocation_11b66b0.h; the default constructor zeroes the components, as the avoid node made in 0x4db970 shows; NiPoint3::operator= is that of momusdigital/f4_decomp@ac7151ed include/NiPoint3.h (CC0-1.0); the PathingCellInfo constructor is that of PathingCell_4dfe60.h, and BSPathingRequest::operator new has the body of the one there
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (NiPoint3::operator=)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check; not opened, and nothing was adapted from it; CC0-1.0)
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementPlannerAgentWarp.cpp:110 (the name BSPathingLocation::Write, by way of the solved unit skyrim/ai/movement/MovementPlannerAgentWarp_7a9dd0.h; the file itself was not used)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_b_o2.cpp:73 (the name BSPathingLocation::Read, by way of the solved unit BSPathingLocation_11b81e0.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_a_o2.cpp:237 (the name BSNavmesh::ComputeTriangleZForLocation)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_1_f2_mbstarrayheap-nipoint3copy-nipoint3ops-nipoint3.cpp:66 (BSPathingSolution::GetNode)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:103 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -22,7 +23,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_f_f4.cpp:100 resembles BSPathingGoal::SetLocation (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
 // NiPoint3, x, y, z, operator+, operator-, SqrLength, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// NiPoint3::operator=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSPathingSolution::GetNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); its version of 0x11be520 has the same accessor
 // PathingRequest, BSTSingletonExplicit: EXE_RTTI
 // BSPathingStreamRead, BSPathingStreamWrite, BSPathingDoor: STANDIN EXE_RTTI; partial views, the slots after the last one shown are left out
 // GetType, CopyTo, PrintDebugText, BSPathingRequest::Read, BSPathingRequest::Write, FixupNumericID, GetSpace, GetBhkWorld, QValid, QAttached, QLoaded, IsInSameSpace, BSPathingCell::Write, BSPathingCell::Read, a_dest, a_debugText, a_visitor, a_out, a_otherCell, a_stream: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -45,7 +47,7 @@
 // BSPathingCellManager, GetExteriorCellWidth, GetPathingCell, IsCloseTo, FindPotentialNavmeshesForLocation1, FindPotentialNavmeshesForLocation2, FindConnectedNavmeshesForLocation3, FindConnectedNavmeshesForLocation4, FindConnectedNavmeshesForLocation5, FindConnectedNavmeshesForLocation6, GetWaterHeight: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // a_location, a_radius, a_navMeshesOut, a_navMeshOut, a_hintCell, a_cell, a_cellOut, a_loc1, a_cell1, a_loc2, a_cell2, a_tolerance: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ReadFloat, ReadUInt32, WriteFloat, WriteUInt32: GUESS(low); as in the solved units BSPathingAvoidNode_11fe7f0.h and unmapped/support/FreeFunction_11b8320.h, with the results of the classes that implement them
-// SetLocation, GetNode, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_point, a_height, a_triangleOut, a_cells, a_newLocation, a_index, a_size: GUESS(low)
+// SetLocation, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_point, a_height, a_triangleOut, a_cells, a_newLocation, a_index, a_size: GUESS(low)
 // unk04, unk0C, unk2C, unk34, unk44, unk4C, Slot00, Slot02, Slot03: GUESS(low)
 // BSPathingLocation::GetPathingCell: GUESS(low); as in the solved unit BSPathingLocation_11b81e0.h
 // BSNavmesh::Function11e2320, BSNavmesh::Function11e71f0, BSPathingLocation::Function11b6e50, BSPathingLocation::Function11b70b0: GUESS(low)

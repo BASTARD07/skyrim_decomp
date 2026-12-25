@@ -20,13 +20,13 @@ bool Pathing::Function4daf00(TESObjectCELL* a_gameCell, BSTSmartPointer<BSPathin
     bool found = false;
     if (a_gameCell) {
         const TESWorldSpace* world = a_gameCell->IsInteriorCell() ? nullptr : a_gameCell->worldSpace;
-        const FormID worldSpaceID = world ? world->formID : 0;
+        const FormID worldSpaceID = world ? world->GetFormID() : 0;
         PathingCellInfo info;
         info.worldSpaceID = worldSpaceID;
         if (worldSpaceID) {
             info.cellID = a_gameCell->GetKeyForCell();
         } else {
-            info.cellID = a_gameCell->formID;
+            info.cellID = a_gameCell->GetFormID();
         }
         found = Function4db240(info, a_cellOut);
     }

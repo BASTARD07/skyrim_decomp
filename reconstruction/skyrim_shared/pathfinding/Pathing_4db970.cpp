@@ -5,7 +5,6 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x4db970 ActorCollector4db970::Function4db970
 // Adapted bodies: none in this file; the headers name their own
-// This unit builds with fast floating point.
 #include "Pathing_4db970.h"
 
 // guess: adds an avoid node for an actor that is near enough to the center, unless it is the skipped one. Always returns true.

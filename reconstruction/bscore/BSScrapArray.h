@@ -31,15 +31,14 @@
 // BSTArray::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); here only BSScrapArray has it, which is an alias of BSTArray there
 // BSTArray::clear, BSScrapArray::clear: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); without a parameter there
 // BSTSmallArray, BSTSmallArrayHeapAllocator, heap, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSTSmallArray is an alias of BSTArray there, and front, which it has here, is a member of BSTArray there
-// CRC32Calculator, SizeOf32, SizeOf64: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bscore/BSTScatterTable.h
 // BSScrapArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an alias of its BSTArray there, a class of its own here
-// IAllocatorFunctor, IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAllocatorFunctor, IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); const as in bscore/BSTArray_3aa130.h, unlike there
 // atomic_ref, myRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the operators are written out here
 // Args, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names as in BSTArray::emplace_back
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// Add, AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); by way of bscore/BSTArray_3aa130.h. The solved unit bscore/BSTArrayAppendBase.h has 0xce0a20 under the guessed name AppendIndex, with a functor that is not const; Add hands a temporary one in
-// a_crc, a_data, BSTSmartPointer::operator=, Functionce0c10, Free, ForEach, Visitor, a_visitor, a_deallocate, Reserve, ReserveMore, Resize, GetData, kNoRoom, storage, a_storage, _target, a_target, functor, a_functor, a_capacity, a_wanted, a_room, a_items, a_item: GUESS(low)
+// Add, AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); by way of bscore/BSTArray_3aa130.h. The solved unit bscore/BSTArrayAppendBase.h has 0xce0a20 under the guessed name AppendIndex, with a functor that is not const
+// BSTSmartPointer::operator=, Functionce0c10, Free, ForEach, Visitor, a_visitor, a_deallocate, Reserve, ReserveMore, Resize, GetData, kNoRoom, storage, a_storage, _target, a_target, functor, a_functor, a_capacity, a_wanted, a_room, a_items, a_item: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -48,14 +47,6 @@
 #include <new>
 
 class ScrapHeap;
-
-// The checksum functions of the engine's hash tables. Each stores the checksum of the data in a_crc.
-class CRC32Calculator
-{
-public:
-    static void SizeOf32(std::uint32_t& a_crc, std::uint32_t a_data);  // callee at 0xce2570
-    static void SizeOf64(std::uint32_t& a_crc, std::uint64_t a_data);  // callee at 0xce25f0
-};
 
 // Counts up and down atomically on a number that lives elsewhere. Partial view.
 template <class T>
@@ -213,10 +204,10 @@ public:
     class IAllocatorFunctor
     {
     public:
-        virtual bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize) = 0;  // 00
+        virtual bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize) const = 0;  // 00
         virtual bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount, std::uint32_t a_shiftCount,
-            std::uint32_t a_backCopyCount, std::uint32_t a_elemSize) = 0;  // 01
-        virtual void Deallocate() = 0;                                     // 02
+            std::uint32_t a_backCopyCount, std::uint32_t a_elemSize) const = 0;  // 01
+        virtual void Deallocate() const = 0;                               // 02
         // Nothing to release. The image also has this body on its own, at 0x10fca0.
         virtual ~IAllocatorFunctor() {}  // 03
     };
@@ -247,10 +238,10 @@ struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
     // Remembers the storage to work on.
     explicit BSTArrayAllocatorFunctor(Allocator* a_storage) : storage(a_storage) {}
 
-    bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize) override;  // 00
+    bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize) const override;  // 00
     bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount, std::uint32_t a_shiftCount,
-        std::uint32_t a_backCopyCount, std::uint32_t a_elemSize) override;  // 01
-    void Deallocate() override;                                             // 02
+        std::uint32_t a_backCopyCount, std::uint32_t a_elemSize) const override;  // 01
+    void Deallocate() const override;                                       // 02
 
     Allocator* storage;  // 08
 };
@@ -262,7 +253,7 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     static constexpr std::uint32_t kNoRoom = 0xFFFFFFFF;
 
-    ~BSTArray();  // declared only; no compared function that uses this file needs it
+    ~BSTArray();  // declared only
 
     bool Resize(std::uint32_t a_items);  // callee at 0x4f3df0 for BSPathingLocation
 

@@ -12,7 +12,7 @@
 static constexpr std::uint32_t kSaveMemContext = 0x5B;
 
 // Keeps the name of the save used last and a value that goes with it.
-// The body of 0x624d70, repeated here because the image holds an inlined copy of it in 0x624b40.
+// Same body as in unmapped/support/BGSSaveLoadManager_624d70.cpp.
 inline void BGSSaveLoadManager::sub_140588F20(const char* a_name, std::uint32_t a_value)
 {
     // NOTE: original puts the context back by hand, so it stays changed when the call throws

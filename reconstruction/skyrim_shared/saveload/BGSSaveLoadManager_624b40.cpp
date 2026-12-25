@@ -20,7 +20,7 @@ void BGSSaveLoadManager::Function624b40()
     }
     const char* name = nullptr;
     if (!saveGameList.empty()) {
-        name = saveGameList.back()->fileName._data;
+        name = saveGameList.back()->fileName.value;
     }
     sub_140588F20(name, kNoId);
 }

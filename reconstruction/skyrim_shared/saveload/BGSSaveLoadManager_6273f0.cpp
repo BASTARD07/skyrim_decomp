@@ -15,7 +15,7 @@ namespace
 void BGSSaveLoadManager::Function6273f0()
 {
     for (std::uint32_t index = 0; index < unk2D8.size(); ++index) {
-        const char* name = unk2D8[index]._data;
+        const char* name = unk2D8[index].value;
         TESFile* loaded = g_dataHandler219ded8->FindModByFileName_14016D1B0(name);
         if (!loaded) {
             FixedString260 directory;

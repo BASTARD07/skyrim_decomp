@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The save manager and the classes it holds, for the units that work on it. Offsets are those of the CrashLogger layout where the listings use them.
-// Adapted bodies: BGSSaveLoadManager::Function6259e0 follows BGSSaveLoadManager_6259e0.cpp (MIT); the operator new bodies have the body of DualCastForm::operator new in skyrim_shared/forms/ConcreteFormFactory_BGSDualCastData_129__146a80.h (CC0-1.0); the FixedString260 constructor, destructor and c_str follow bshavok/bhkRigidBody_10572a0.h (MIT); BSTScatterTable::entry_type::destroy has the body of BSTHashMap4b6800::DestructEntry in bscore/BSTHashMap4b6800.h (MIT); BSTScatterTable::iterator::operator-> follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT)
+// Adapted bodies: BGSSaveLoadManager::Function6259e0 follows BGSSaveLoadManager_6259e0.cpp (MIT); the operator new bodies have the body of DualCastForm::operator new in skyrim_shared/forms/ConcreteFormFactory_BGSDualCastData_129__146a80.h (CC0-1.0); the FixedString260 constructor, destructor and c_str follow bshavok/bhkRigidBody_10572a0.h (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_2_f4.cpp:35 resembles BGSSaveLoadFileEntry::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
 // BGSSaveLoadManager, playerIDNameMap, saveGameList, thread, unk0A0, unk0A8, unk0AC, unk0B0, unk0B4, unk0B8, unk0C0, unk0C8, unk0E0, unk118, unk120, unk130, unk250, unk258, unk260, unk2B2, unk2C0, unk2D8, unk2F0, unk370: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk0E0 is the first of two words there, and unk370 keeps the offset that is written beside it there
 // BSSaveDataEvent, BSSystemEvent, BGSSaveLoadManagerEvent, RaceSexMenuEvent, RaceSexMenuEvent::NameChangedEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
@@ -12,21 +12,21 @@
 // CharacterKey::characterID, CharacterKey::isModded: CRASHLOGGER_PDB(59818@2026.10.24); that type has them as the first two words of SaveEntry
 // BGSSaveLoadFileEntry, fileName, characterName, characterTitle, currentLocation, playTime, characterRace, saveVersion, saveNumber, characterLevel, currentExperience, requiredExperience, screenshotWidth, screenshotHeight, unk4C, fileTime, saveTime, unk60, unk65, unk66, unk67, unk68, modded, saveType, BGSSaveLoadFileEntry::characterID, PopulateFileEntryData: CRASHLOGGER_PDB(59818@2026.10.24)
 // populateState: GUESS(low); named as in the solved unit BGSSaveLoadFileEntry_6149f0.h
-// BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bgs, saveload, Request: EXE_RTTI
 // Request::unk0C, Request::unk10: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Request::Request: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTMessageQueue, BSTCommonMessageQueue, BSTCommonStaticMessageQueue, Push, TryPush, Pop, TryPop, PushInternal, PopInternal, a_obj, BSTCommonMessageQueue::lock, queueBuffer, numEntries, pushIdx, popIdx: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSource, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTScatterTable, BSTScatterTable::_capacity, _free, _good, _sentinel, _entries, entry_type, destroy, iterator, erase, value, next, Key, a_key, a_first: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); _entries is in the table's allocator there
 // FixedString260, buffer, text, length, capacity, Format, Set, c_str, a_format, a_text, a_maxLength: GUESS(low); a string in its own buffer, as in bshavok/bhkRigidBody_10572a0.h and gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h
-// CharacterKey, SaveFileReader6149f0, AsOneValue, Function632c40, key, table, current, previous, at_end, remove, a_table, a_other, kRequestArg2, SIZE, a_name, a_arg2, a_flags, a_value, a_request, a_entry, a_list, a_size, GetExperience, GetCharacterLevel, a_current, a_required: GUESS(low)
-// Function623930, Function624650, Function624b40, Function6236e0, Function625850, Function6259e0, Function625a10, Function6273f0, lastFile, BSTScatterTable::unk00, BSTScatterTable::unk08, BSTScatterTable::unk20, unk74: GUESS(low)
+// CharacterKey, SaveFileReader6149f0, Function632c40, a_key, a_other, kRequestArg2, SIZE, a_name, a_arg2, a_flags, a_value, a_request, a_entry, a_list, a_size, GetExperience, GetCharacterLevel, a_current, a_required: GUESS(low)
+// Function623930, Function624650, Function624b40, Function6236e0, Function625850, Function6259e0, Function625a10, Function6273f0, lastFile, unk74: GUESS(low)
 #pragma once
 
+#include "bscore/BSFixedString.h"
 #include "bscore/BSSpinLock.h"
 #include "bscore/BSScrapArray.h"
 #include "bscore/BSTEventSink.h"
+#include "bscore/BSTHashMap_1200650.h"
 #include "bscore/BSThread.h"
 #include "bscore/MemoryManager.h"
 
@@ -40,16 +40,6 @@ struct RaceSexMenuEvent
 {
     struct NameChangedEvent;
 };
-
-// A pooled string.
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* _data;  // 00
-};
-static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 // A string held in its own fixed buffer. The solved units unmapped/support/BSStringT_19ebc0.h and BSStringT_1c9390.h
 // show it to be the engine's BSStringT with a storage policy that keeps 260 characters inline.
@@ -90,56 +80,6 @@ public:
     BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
     BSSpinLock                     lock;                // 48
     bool                           notifying;           // 50
-};
-
-// A chained hash table. The last entry of a chain points at the sentinel.
-template <class Key, class T>
-class BSTScatterTable
-{
-public:
-    struct entry_type
-    {
-        Key         key;    // 00
-        // Ends the value and marks the entry as free.
-        void destroy()
-        {
-            next = nullptr;
-            value.~T();
-        }
-
-        T           value;  // 08
-        entry_type* next;   // 10; null while the entry is free
-    };
-
-    // Walks one chain and remembers the entry before the current one, so the current one can be unlinked.
-    struct iterator
-    {
-        // Starts at the first entry of a chain.
-        iterator(BSTScatterTable* a_table, entry_type* a_first) :
-            table(a_table), current(a_first), previous(nullptr)
-        {}
-
-        iterator&   operator++();
-        entry_type* operator->() const { return current; }  // the current entry
-        bool        at_end() const;
-        void        remove();
-
-        BSTScatterTable* table;     // 00
-        entry_type*      current;   // 08
-        entry_type*      previous;  // 10
-    };
-
-    // Removes the entry with the given key, if there is one, and keeps its chain intact.
-    void erase(const Key& a_key);
-
-    std::uint64_t unk00;      // 00
-    std::uint32_t unk08;      // 08
-    std::uint32_t _capacity;  // 0C
-    std::uint32_t _free;      // 10
-    std::uint32_t _good;      // 14
-    entry_type*   _sentinel;  // 18
-    std::uint64_t unk20;      // 20
-    entry_type*   _entries;   // 28
 };
 
 // What the manager knows of one save file.
@@ -292,9 +232,6 @@ public:
     // guess: tells one character's saves from another's.
     struct CharacterKey
     {
-        // Reads both words as one 64-bit value; the cast is there because the hash callee takes the key in that form.
-        std::uint64_t AsOneValue() const { return *reinterpret_cast<const std::uint64_t*>(this); }
-
         // guess: true when the two keys are equal
         bool Function632c40(const CharacterKey& a_other) const;  // callee at 0x632c40
 
@@ -325,7 +262,7 @@ public:
         }
     }
 
-    BSTScatterTable<CharacterKey, BSFixedString>                            playerIDNameMap;         // 070
+    BSTHashMap<CharacterKey, BSFixedString>                                 playerIDNameMap;         // 070
     std::uint64_t                                                           unk0A0;                  // 0A0
     std::uint32_t                                                           unk0A8;                  // 0A8
     std::uint32_t                                                           unk0AC;                  // 0AC

@@ -9,8 +9,8 @@
 #include "GFxEditTextCharacter_d9d270.h"
 
 // Replaces the styled text with a new one from the global heap.
-// guess: the new one is then filled with everything the given styled text holds, from its start to its end. This
-// repeats the body in GFxEditTextCharacter_d9d270.cpp, because the image holds an inlined copy of it in 0xd9d5b0.
+// guess: the new one is then filled with everything the given styled text holds, from its start to its end.
+// Same body as in GFxEditTextCharacter_d9d270.cpp.
 inline void Scaleform::GFx::Clipboard::Functiond9d270(const Render::Text::StyledText& other)
 {
     if (styledText) {

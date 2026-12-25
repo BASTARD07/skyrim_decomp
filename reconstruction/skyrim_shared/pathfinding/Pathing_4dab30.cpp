@@ -14,7 +14,7 @@ namespace
 }
 
 // guess: tells whether two navmesh infos are the same or are linked through their adjacent navmeshes.
-// The body of 0x4dac70, repeated here because the image holds an inlined copy of it in 0x4dab30.
+// Same body as in Pathing_4dac70.cpp.
 inline bool Pathing::Function4dac70(const BSNavmeshInfo* a_first, const BSNavmeshInfo* a_second)
 {
     bool linked = false;

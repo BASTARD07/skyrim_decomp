@@ -8,7 +8,8 @@
 
 #include "Pathing.h"
 
-// The body of 0x4d75a0, repeated here because the image holds an inlined copy of it in 0x4da580.
+// Builds a pathing location for a point from the pathing cell found for its cell and world space.
+// Same body as in Pathing_4d75a0.cpp.
 inline BSPathingLocation Pathing::Function4d75a0(const NiPoint3& a_location, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace)
 {
     BSTSmartPointer<BSPathingCell> pathingCell;

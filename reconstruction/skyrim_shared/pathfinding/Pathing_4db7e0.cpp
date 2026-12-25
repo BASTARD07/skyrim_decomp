@@ -10,13 +10,6 @@
 namespace
 {
     constexpr FormType kDoorForm = static_cast<FormType>(0x1D);
-
-    // Tells whether a reference has a base object and that object is a door.
-    inline bool IsDoorReference(const TESObjectREFR* a_ref)
-    {
-        const TESBoundObject* base = a_ref ? a_ref->GetBaseObject() : nullptr;
-        return base && base->Is(kDoorForm);
-    }
 }
 
 // Makes the pathing door for a collidable that belongs to a door reference; false when it belongs to anything else.
@@ -24,7 +17,8 @@ bool Pathing::GetPathingDoorFromCollision(const hkpCollidable& a_collidable, BST
 {
     bool result = false;
     const TESObjectREFR* ref = TESHavokUtilities::FindCollidableRef(&a_collidable);
-    if (IsDoorReference(ref)) {
+    const TESBoundObject* base = ref ? ref->GetBaseObject() : nullptr;
+    if (base && base->formType == kDoorForm) {
         a_retDoor = new PathingDoor(ref->GetFormID());
         result = true;
     }

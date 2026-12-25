@@ -25,11 +25,11 @@ BSPathingLocation Pathing::Function4d7630(const BGSWorldLocation& a_location)
         TESObjectCELL* cell = nullptr;
         a_location.GetCellOrWorld(&cell, &worldSpace);
         if (worldSpace) {
-            info.worldSpaceID = worldSpace->formID;
+            info.worldSpaceID = worldSpace->GetFormID();
             info.cellID = TESWorldSpace::GetKeyForWorldCoord(a_location.pos);
         } else {
             // NOTE: original: the cell is used without a check that one was found
-            info.cellID = cell->formID;
+            info.cellID = cell->GetFormID();
         }
         Function4db240(info, pathingCell);
     }

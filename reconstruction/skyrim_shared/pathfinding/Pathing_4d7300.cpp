@@ -22,13 +22,13 @@ BSPathingLocation Pathing::Function4d7300(const NiPoint3& a_location, TESObjectC
         AutoMemContext context(kPathingMemContext);
         if (a_cell) {
             const TESWorldSpace* world = a_cell->IsInteriorCell() ? nullptr : a_cell->worldSpace;
-            const FormID worldSpaceID = world ? world->formID : 0;
+            const FormID worldSpaceID = world ? world->GetFormID() : 0;
             PathingCellInfo info;
             info.worldSpaceID = worldSpaceID;
             if (worldSpaceID) {
                 info.cellID = a_cell->GetKeyForCell();
             } else {
-                info.cellID = a_cell->formID;
+                info.cellID = a_cell->GetFormID();
             }
             Function4db240(info, pathingCell);
         }

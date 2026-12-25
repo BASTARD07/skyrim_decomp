@@ -18,11 +18,16 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ea0000_7_o2.cpp:121 (the name TeleportPath::Clear, by way of that unit; the file itself was not used)
 // TeleportPath::ComputeLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_0_f2_mbstarrayheap-nipoint3math-nipoint3ops.cpp:131 (the name TeleportPath::ComputeLength)
-// AStarNodePage, AStarNodeMap4e4720, AStarNodeMap4e4720::Entry, capacity, freeCount, lastFree, sentinel, entries, kMemContext4E, kReservedItems, a_node, a_nodes, a_from, a_to, a_path, search, unk00, unk08, unk14, unk20, unk1C0: GUESS(low)
+// Key4e5b10, Value4e5b10: GUESS(low); declared only; the key and value of the node table are not identified, the names are those of bsscript/Key4e5b10.h, which empties it
+// AStarNodePage, kMemContext4E, kReservedItems, a_node, a_nodes, a_from, a_to, a_path, search, unk14, unk1C0: GUESS(low)
 #pragma once
 
 #include "Pathing.h"
 #include "bscore/AutoMemContext.h"
+#include "bscore/BSTHashMap_1200650.h"
+
+struct Key4e5b10;
+struct Value4e5b10;
 
 // A cell or world space on the way.
 struct ParentSpaceNode
@@ -85,22 +90,6 @@ public:
     std::uint32_t           count;      // 30
 };
 
-// The nodes by their key: a chained hash table.
-template <class State, class Link>
-struct AStarNodeMap4e4720
-{
-    struct Entry;
-
-    std::uint64_t unk00;      // 00
-    std::uint32_t unk08;      // 08
-    std::uint32_t capacity;   // 0C
-    std::uint32_t freeCount;  // 10
-    std::uint32_t lastFree;   // 14
-    Entry*        sentinel;   // 18
-    std::uint64_t unk20;      // 20
-    Entry*        entries;    // 28
-};
-
 // The nodes still to be visited, sorted into buckets by fitness.
 template <class State, class Link>
 class AStarQueue
@@ -124,7 +113,7 @@ public:
     virtual bool IsGoalNode(const Node* a_node) const = 0;                                              // 02
 
     AStarNodeHeap<State, Link, 512> nodeHeap;            // 008
-    AStarNodeMap4e4720<State, Link> nodeMap;             // 040
+    BSTHashMap<Key4e5b10, Value4e5b10> nodeMap;          // 040; the nodes by their key
     AStarQueue<State, Link>         searchQueue;         // 070
     Node*                           bestNodeSoFar;       // 118
     Node*                           lastSearchedNode;    // 120

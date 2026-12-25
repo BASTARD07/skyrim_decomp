@@ -23,7 +23,7 @@ std::uint32_t Pathing::Function11b94c0(BSPathingLocation& a_location, std::uint3
     if (a_location.HasNavMeshData()) {
         return 1;
     }
-    const float radius = g_float20d3d48;
+    const float radius = g_setting20d3d40.data.f;
     BSScrapArray<BSTSmartPointer<BSNavmesh>> navMeshes;
     // NOTE: original: the global is used without a null check
     g_instance31eccb8->FindPotentialNavmeshesForLocation1(a_location, radius, navMeshes);

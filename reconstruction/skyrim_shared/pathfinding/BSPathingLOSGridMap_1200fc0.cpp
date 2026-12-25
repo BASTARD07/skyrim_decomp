@@ -11,7 +11,7 @@
 void BSPathingLOSGridMap::Function1200fc0(BSPathingStreamWrite* a_stream)
 {
     a_stream->WriteUInt32(grids.size());
-    for (LOSGridTable::Iterator it = grids.begin(); it != grids.end(); ++it) {
+    for (BSTHashMap<std::uint32_t, BSPathingLOSGrid*>::Iterator it = grids.begin(); it != grids.end(); ++it) {
         std::uint32_t navMeshID;
         BSPathingLOSGrid* grid;
         it.Get(navMeshID, grid);

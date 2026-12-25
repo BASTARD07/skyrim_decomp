@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Source exposure: mixed (the pinned image listing; a sibling decompilation, read for comparison; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11be520 Pathing::Function11be520
 // Adapted bodies: none in this file; the headers name their own
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_1_f2_mbstarrayheap-nipoint3copy-nipoint3ops-nipoint3.cpp:80 (AdjustPathStartTangent; read for comparison after the function was written; it gets its nodes from the same kind of GetNode and tests both pointers too)
 #include "Pathing_11be520.h"
 
 namespace
@@ -21,7 +22,7 @@ void Pathing::Function11be520(const BSPathingRequest& a_request, BSPathingSoluti
         a_solution.currentPathingNodes.size() >= 2) {
         BSPathingNode* const first = a_solution.GetNode(0);
         const BSPathingNode* const second = a_solution.GetNode(1);
-        // NOTE: original tests both pointers although the size check has passed; the sibling's version of the function does too
+        // NOTE: original: GetNode does not check the index, and both pointers are tested although the size was checked above
         if (first && second) {
             if ((second->location.location - first->location.location).SqrLength() > g_float17ff7dc) {
                 // NOTE: original: the global is used without a null check

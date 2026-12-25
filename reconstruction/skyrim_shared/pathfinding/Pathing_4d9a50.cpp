@@ -18,7 +18,7 @@ namespace
 }
 
 // Searches a way through teleport doors between two locations; on success the path also keeps both points.
-// The body of 0x4d98d0, repeated here because the image holds an inlined copy of it in 0x4d9a50.
+// Same body as in Pathing_4d98d0.cpp.
 inline bool Pathing::Function4d98d0(const BSPathingLocation& a_from, const BSPathingLocation& a_to, TeleportPath& a_path,
     TELEPORT_DOOR_PATH_RESTRICTION a_restriction, float a_maxDistance, BSPathingLockData* a_lockData, DOOR_LOCK_DISPOSITION a_lockDisposition)
 {
