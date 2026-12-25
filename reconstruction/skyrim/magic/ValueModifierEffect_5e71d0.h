@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffect, ActiveEffect::Flag, ValueModifierEffect, MagicTarget, ActorValueOwner, ActorState, Actor, TESObjectREFR, ActorValue, ACTOR_VALUE_MODIFIER, ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial, only the members these units use have their names
 // kHasConditions, IsDead, GetHeading, GetActorValue, RestoreActorValue, GetActorValueModifier, VisitEffects, ForEachActiveEffectVisitor, Accept, ForEachResult, kStop, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with the virtual functions, parameters and members of ActiveEffect and ValueModifierEffect
+// SpellDispelData, postUpdateDispelList, MagicTarget::flags, actorState1, actorState2, TESBoundObject, TESObjectCELL, objectReference, angle, location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The offsets of the members of TESObjectREFR are those of its CrashLogger layout.
 // GetMagnitude: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged unit skyrim/magic/ValueModifierEffect_5e7570.h binds the same callee
 // GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h uses the same name
 // SetActorValueModifiers: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -24,7 +26,10 @@ class ActiveEffect;
 class MagicTarget;
 class NiNode;
 class NiPoint3;
+class TESBoundObject;
+class TESObjectCELL;
 class TESRace;
+struct SpellDispelData;
 
 enum class ActorValue
 {
@@ -162,8 +167,22 @@ public:
     virtual void SlotA1();  // A1
     virtual void SlotA2();  // A2
 
-    std::uint8_t unk30[0x70];  // 30
+    std::uint64_t unk30;              // 30, the table of an event sink
+    std::uint64_t unk38;              // 38, the table of the animation graph holder
+    TESBoundObject* objectReference;  // 40
+    float angle[3];                   // 48
+    float location[3];                // 54
+    TESObjectCELL* parentCell;        // 60
+    void* loadedData;                 // 68
+    std::uint64_t unk70[3];           // 70, the extra data list
+    std::uint64_t unk88;              // 88
+    std::uint16_t refScale;           // 90
+    std::int8_t modelState;           // 92
+    bool preDestroyed;                // 93
+    std::uint32_t unk94;              // 94
+    std::uint64_t unk98;              // 98
 };
+static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
@@ -184,7 +203,8 @@ public:
     Actor* GetOwnerActor();
     void VisitEffects(ForEachActiveEffectVisitor& a_visitor);
 
-    std::uint8_t unk08[0x10];  // 08
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t flags;                     // 10
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
@@ -208,8 +228,8 @@ class ActorState
 public:
     virtual ~ActorState();  // 00
 
-    std::uint32_t unk08;  // 08
-    std::uint32_t unk0C;  // 0C
+    std::uint32_t actorState1;  // 08, bits
+    std::uint32_t actorState2;  // 0C, bits
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
 

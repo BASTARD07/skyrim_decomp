@@ -30,4 +30,5 @@ SOFTWARE.
 */
 #include "BSLightingShaderMaterialParallax_1525cf0.h"
 
+// Starts without a height texture.
 BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax() {}

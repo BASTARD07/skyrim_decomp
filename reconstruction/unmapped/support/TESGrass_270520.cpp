@@ -11,6 +11,7 @@
 // Clears the grass data, then reads the subrecords of a grass record.
 bool TESGrass::Load(TESFile* a_mod)
 {
+    // Compared as one byte, the size of the type that a form keeps.
     if (static_cast<std::uint8_t>(a_mod->GetFormType()) != static_cast<std::uint8_t>(FormType::Grass)) {
         return false;
     }

@@ -8,7 +8,7 @@
 // CI hash: 0xb49270 ?GetAabbImpl@hkpShapeCollection@@UEBAXAEBVhkTransform@@MAEAVhkAabb@@@Z
 // Adapted bodies: 0xb497a0, from the sibling body cited below (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/compound/collection/hkpshapecollection.cpp:399
-// kLargestFloat, largest, key, buffer, projection, box, a_name, stream, command: GUESS(low)
+// kLargestFloat, largest, key, buffer, projection, box: GUESS(low)
 #include "hkpShapeCollection_b497a0.h"
 
 // Close to the largest finite float: an empty range starts from it.
