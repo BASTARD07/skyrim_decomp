@@ -378,6 +378,20 @@ def git(ctx, *args, check=True, cwd=None):
     return proc.stdout.strip()
 
 
+def git_push(ctx, remote, refspec):
+    """git push that first asks the server which commits it has.
+
+    A push otherwise compares only branch tips. Once main has moved past the last fetch no tip is known here,
+    and git uploads the whole history, hundreds of megabytes, for a change of a few files.
+    """
+    count = int(ctx.env.get('GIT_CONFIG_COUNT') or 0)
+    env = {**ctx.env, 'GIT_CONFIG_COUNT': str(count + 1), f'GIT_CONFIG_KEY_{count}': 'push.negotiate',
+           f'GIT_CONFIG_VALUE_{count}': 'true'}
+    proc = ctx.run(['git', 'push', remote, refspec], cwd=ctx.repo, env=env, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise Stop(USAGE, f'git push {remote} {refspec} failed: {proc.stderr.strip()[:300]}')
+
+
 PATHS_PER_CALL = 100  # keeps one command line well under the 32,767 characters Windows allows (#3313)
 
 
@@ -1020,13 +1034,10 @@ def add_funclet_references(image_bytes, rva, refs, names, img=None):
     return None
 
 
-def build_pack(image_bytes, rva, size, identity, names):
-    """Pack of one function from the image: its bytes, instruction boundaries and the targets of its
-    calls, jumps and rip-relative references with any public name. Private (game-derived)."""
+def decode_pack(image, rva, size, names, *, facts=None):
+    """The code, instructions, references and decode note shared by local packs and the bot's missing functions."""
     from bind import switch_table_offset
-    from pecoff import PeImage
     import x64
-    image = PeImage(image_bytes)
     _sec, code = image.read(rva, size, 'function')
     rows, refs, note = [], {}, None
     try:
@@ -1055,10 +1066,19 @@ def build_pack(image_bytes, rva, size, identity, names):
             r = refs.setdefault(target, {'target_rva': target, 'kind': kind, 'at': [],
                                          'community_names': [{'name': n, 'kind': 'name'} for n in names.get(target, [])]})
             r['at'].append(off + field[0])
-    note = add_funclet_references(image_bytes, rva, refs, names) or note
+    note = add_funclet_references(image.blob, rva, refs, names, facts) or note
+    return code, rows, list(refs.values()), note
+
+
+def build_pack(image_bytes, rva, size, identity, names):
+    """Pack of one function from the image: its bytes, instruction boundaries and the targets of its
+    calls, jumps and rip-relative references with any public name. Private (game-derived)."""
+    from pecoff import PeImage
+    image = PeImage(image_bytes)
+    code, rows, refs, note = decode_pack(image, rva, size, names)
     pdata = [e for e in image.runtime_functions() if rva <= e[0] < rva + size]
     pack = {'pack_schema': 1, 'source': 'local-exe', 'identity': dict(identity, name_how=None),
-            'bytes_hex': code.hex(), 'instructions': rows, 'references': list(refs.values()),
+            'bytes_hex': code.hex(), 'instructions': rows, 'references': refs,
             'unwind_entries': len(pdata), 'note': note}
     life = object_lifetimes(image_bytes, rva)
     if life:
@@ -5363,7 +5383,7 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
     if (submit_branch(ctx, allow_default=not internal) != branch
             or git(ctx, 'rev-parse', pushed + '^{tree}') != index_tree):
         raise Stop(USAGE, 'branch or committed tree changed after preflight; inspect the commit before retrying')
-    git(ctx, 'push', push, f'{pushed}:refs/heads/{branch}')
+    git_push(ctx, push, f'{pushed}:refs/heads/{branch}')
     for tdir_i, task_i in picked:
         task_i['contrib']['submitted'] = branch
         (tdir_i / 'task.json').write_text(json.dumps(task_i, indent=2) + '\n')

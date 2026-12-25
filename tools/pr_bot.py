@@ -464,6 +464,26 @@ COMPILE_FAILED_EXIT = 3
 REFUSED_INCLUDE_EXIT = 4
 # The exits that mean the unit was compared (or refused for its own content); any other exit is the host's.
 COMPARE_EXITS = (0, 1, REFUSED_INCLUDE_EXIT, COMPILE_FAILED_EXIT)
+
+
+def last_attempt(task):
+    """The folder of the task's newest attempt, or None."""
+    return max((Path(task) / 'attempts').glob('[0-9]*'), default=None)
+
+
+def compile_timed_out(task, code):
+    """True when the attempt that ended with `code` was stopped by the compile time limit.
+
+    It exits like a unit that does not compile, but on a machine that is short of CPU it says nothing about the unit.
+    """
+    if code != COMPILE_FAILED_EXIT:
+        return False
+    try:
+        return json.loads((last_attempt(task) / 'error.json').read_text())['status'] == 'compile-timeout'
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 RECORD_CALL = """import json, sys
 sys.path.insert(0, sys.argv[1] + '/tools')
 import record
@@ -765,7 +785,7 @@ def binding_image_bytes(tree):
         return None
 
 
-def add_image_references(tree, task_json, rvas, image_bytes):
+def add_image_references(tree, task_json, rvas, image_bytes, image=None):
     """List each function's references in its pack from the image, for `rvas` whose pack lists none; the RVAs written.
 
     The export has no function at such an RVA, so its pack lists no references, and bind places a relocation
@@ -787,7 +807,10 @@ def add_image_references(tree, task_json, rvas, image_bytes):
         if pack.get('references'):
             continue
         size = int(str(fn['size']), 0)
-        pack['references'] = contrib.build_pack(image_bytes, rva, size, {}, {})['references']
+        if image is None:  # ImageFacts can fail even when the function body is readable.
+            pack['references'] = contrib.build_pack(image_bytes, rva, size, {}, {})['references']
+        else:
+            pack['references'] = contrib.decode_pack(image.pe, rva, size, {}, facts=image)[2]
         pack['size'] = size
         path.write_text(json.dumps(pack, indent=2, default=hex) + '\n')
         written.append(rva)
@@ -3874,7 +3897,8 @@ class Bot:
         if not self.dry_run:
             if self.login not in self.maintainers:
                 raise Stop(f'{self.login} is outside the maintainer set (check SR_MAINTAINERS and repository access)')
-            cap = int(self.github_env.get('SR_PR_CLAIM_LIMIT', str(POOL_SIZE + WAITING_PRS)))
+            cap = int(self.github_env.get('SR_PR_CLAIM_LIMIT',
+                                          str(max(POOL_SIZE, prs_at_once(self.github_env)) + WAITING_PRS)))
             if cap < 1:
                 raise Stop('SR_PR_CLAIM_LIMIT must be a positive integer')
             self.pr_claims = pr_claims.Claims(self.claim_api, REPOSITORY, self.login, self.maintainers, cap=cap)
@@ -5532,14 +5556,13 @@ class Bot:
     def _prepare_tree(self, base):
         self._ensure_clone()
         self.run(['git', 'fetch', '--quiet', str(self.root), base], cwd=self.tree, check=False)
-        if self.run(['git', 'rev-parse', '-q', '--verify', 'HEAD'], cwd=self.tree, check=False).returncode == 0:
-            # Only a tree that was checked out before has anything to undo; a fresh clone would
-            # materialise the whole repository here for nothing.
-            self.run(['git', 'reset', '--quiet', '--hard'], cwd=self.tree, check=False)
-            # data/target-hashes: an untracked shard left by a failed regenerate commit blocks the detach checkout.
-            # findings: a findings file the bot wrote for a PR and later merged arrives tracked in the next base, and
-            # git refuses to overwrite the stray untracked copy.
-            self.run(['git', 'clean', '-fdq', *self.CLEAN_DIRS], cwd=self.tree, check=False)
+        # The checkout below keeps an edited file that both revisions hold alike, so without a finished reset the
+        # last PR's text would be compared as this one's.
+        self.run(['git', 'reset', '--quiet', '--hard'], cwd=self.tree)
+        # data/target-hashes: an untracked shard left by a failed regenerate commit blocks the detach checkout.
+        # findings: a findings file the bot wrote for a PR and later merged arrives tracked in the next base, and
+        # git refuses to overwrite the stray untracked copy.
+        self.run(['git', 'clean', '-fdq', *self.CLEAN_DIRS], cwd=self.tree, check=False)
         self.run(['git', 'checkout', '--quiet', '--detach', base], cwd=self.tree)
         self._link_local()
 
@@ -5783,7 +5806,7 @@ class Bot:
         A retry takes whichever slot is free. Dropping the cached verdict because the report files are in another
         slot's tree repeated a compare of hundreds of units that had already finished.
         """
-        for index in (*range(POOL_SIZE), 'merge', 'maint', 'conflict'):
+        for index in (*range(MAX_POOL_SIZE), 'merge', 'maint', 'conflict'):
             donor = self.for_slot(index)
             if donor.tree == self.tree or not donor.reports_present(tag, verdicts):
                 continue
@@ -5867,6 +5890,9 @@ class Bot:
             lines.append(f'  second-host run (CI hash job, which compares the published target hashes): {evidence.get("host1")}')
         return lines
 
+    # Share include resolution across units only within a read-only pass. Each review chunk gets
+    # its own scope, and the next pass must see any checkout or overlay made between the two.
+    @check_source_digest.source_digest_cache()
     def review_context(self, units, functions, evidence=None, changed=None, old_flags=()):
         """What the Reviewer needs beyond the diff: the inputs the old review brief and packet gave it.
 
@@ -6116,7 +6142,7 @@ class Bot:
         rows = [fn for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'
                 and fn['rva'] not in skip and fn.get('report')]
         found = {}
-        for path, text in record_store.read_many(tree, {fn['report'] for fn in rows}):
+        for path, text in record_store.read_many(tree, {fn['report'] for fn in rows}, unit_fields=True):
             try:
                 source = json.loads(text).get('source') or {}
             except ValueError:
@@ -6125,6 +6151,7 @@ class Bot:
                 found[path] = source
         return [(fn, found[fn['report']]) for fn in rows if fn['report'] in found]
 
+    @check_source_digest.source_digest_cache()
     def companions(self, units, files, functions):
         """{unit: [rva]} of accepted functions the PR does not name whose acceptance the PR makes stale.
 
@@ -6198,6 +6225,7 @@ class Bot:
                 out[r] = row
         return out
 
+    @check_source_digest.source_digest_cache()
     def unchanged_accepted(self, base, files, units, credit_beyond=None):
         """RVAs of accepted functions whose own definition is the same at base and in the PR's tree.
 
@@ -6281,6 +6309,7 @@ class Bot:
             self.carry_targets[ref] = found  # a revision never changes; the tree's manifest can
         return found
 
+    @check_source_digest.source_digest_cache()
     def carry_host1(self, base, files, functions, units, host1, host2, state):
         """{str(rva): reason} for functions whose host 1 is carried from the Mac compare of the new text.
 
@@ -6529,22 +6558,31 @@ class Bot:
         out, why = {}, {}
         def sizes(rvas):
             return published_sizes(self.tree, rvas)
-        image = []  # read once, when first needed
-        facts = []  # export_pack.ImageFacts of it, for the funclet targets
+        image = facts = None
+        image_loaded = False
         for task, (cpp, rvas) in zip(tasks, sorted(units.items())):
             hints = ci_hash_hints((self.tree / cpp).read_text(), rvas)
             # A task the export did not write has no records to hint from.
             made = task / 'task.json'
             if made.is_file():
+                if not image_loaded:  # share the image tables across missing functions and funclet targets
+                    image_loaded = True
+                    try:
+                        image = binding_image_bytes(self.tree)
+                        if image:
+                            import contrib  # noqa: F401  puts export_pack on the path
+                            import export_pack
+                            facts = export_pack.ImageFacts(blob=image)
+                    except Exception as exc:
+                        print(f'{stamp()} {tid_of(task)}: no funclet targets listed ({type(exc).__name__}: {exc})',
+                              file=sys.stderr, flush=True)
                 filled = fill_missing_sizes(made, sizes)
                 if filled:
                     print(f'{stamp()} {tid_of(task)}: size from the published row for '
                           f'{", ".join(hex(r) for r in filled)} (the analysis has no function there)', flush=True)
-                    if not image:
-                        image.append(binding_image_bytes(self.tree))
                     try:
-                        listed = add_image_references(self.tree, made, set(filled), image[0]) if image[0] else []
-                        why_not = None if image[0] else 'no binding image: neither .local/verifier/config.json nor a local runner names one'
+                        listed = add_image_references(self.tree, made, set(filled), image, facts) if image else []
+                        why_not = None if image else 'no binding image: neither .local/verifier/config.json nor a local runner names one'
                     except Exception as exc:  # the attempt still runs; bind then names what it left unbound
                         listed, why_not = [], f'{type(exc).__name__}: {exc}'
                     if why_not:
@@ -6554,14 +6592,8 @@ class Bot:
                         print(f'{stamp()} {tid_of(task)}: references from the image for '
                               f'{", ".join(hex(r) for r in listed)}', flush=True)
                 try:  # the attempt still runs without them; bind then names what it left unbound
-                    if not image:
-                        image.append(binding_image_bytes(self.tree))
-                    if image[0]:
-                        if not facts:
-                            import contrib  # noqa: F401  puts export_pack on the path
-                            import export_pack
-                            facts.append(export_pack.ImageFacts(blob=image[0]))
-                        listed = add_funclet_targets(self.tree, made, set(rvas), facts[0])
+                    if facts is not None:
+                        listed = add_funclet_targets(self.tree, made, set(rvas), facts)
                         if listed:
                             print(f'{stamp()} {tid_of(task)}: EH funclet targets listed for '
                                   f'{", ".join(hex(r) for r in listed)}', flush=True)
@@ -6582,11 +6614,13 @@ class Bot:
 
         def attempt(task):
             ran = attempt_once(task)
-            if ran.returncode not in COMPARE_EXITS:
+            if ran.returncode not in COMPARE_EXITS or compile_timed_out(task, ran.returncode):
                 # A host that drops out mid-run fails the units it held with an infrastructure exit. The
                 # second run probes the hosts again and skips the dead one; without it the single exit
                 # discards every other unit's finished comparison once the whole batch ends.
                 ran = attempt_once(task)
+                if compile_timed_out(task, ran.returncode):
+                    raise HostFailure(f'verifier host ran out of compile time twice ({tid_of(task)})')
             if progress:
                 progress.advance(ran.returncode == 0)
             return ran
@@ -6653,10 +6687,9 @@ class Bot:
                     if done.returncode:
                         shutil.rmtree(retry)
                         continue
-                    isolated = retry / 'attempts/001' / f'0x{rva:x}' / 'report.json'
                     try:
-                        report = json.loads(isolated.read_text())
-                    except (OSError, ValueError):
+                        report = json.loads((last_attempt(retry) / f'0x{rva:x}' / 'report.json').read_text())
+                    except (OSError, ValueError, TypeError):
                         raise HostFailure(f'isolated verifier compare wrote no report ({retry.name})') from None
                     if report.get('result') != 'pass':
                         # A finished comparison that did not pass is a result about the unit, not a host fault
@@ -6681,10 +6714,9 @@ class Bot:
                     if done.returncode not in COMPARE_EXITS:
                         raise HostFailure(f'static helper compare did not complete (exit {done.returncode}, {retry.name})',
                                           error=self.publishable_error(done.stderr, done.stdout))
-                    isolated = retry / 'attempts/001' / f'0x{rva:x}' / 'report.json'
                     try:
-                        report = json.loads(isolated.read_text())
-                    except (OSError, ValueError):
+                        report = json.loads((last_attempt(retry) / f'0x{rva:x}' / 'report.json').read_text())
+                    except (OSError, ValueError, TypeError):
                         report = {}
                     if report.get('result') != 'pass':
                         # The helper's own reason replaces the external boundary's, which says nothing about it.
@@ -8106,6 +8138,7 @@ class Bot:
         shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
         return None if shown.returncode else shown.stdout.decode(errors='replace')
 
+    @check_source_digest.source_digest_cache()
     def precheck(self, tag, files, units, functions, host1, host2, state, unchanged=frozenset()):
         """{rva: [line]} for functions that passed both hosts but that a program can refuse before a review.
 
@@ -9242,7 +9275,7 @@ class Bot:
         """Every slot whose tree holds the PR's confirm tasks: another tree may have copied them to land the PR. A copy
         that broke off has fewer of them and is left out."""
         found = {}
-        for index in (*range(POOL_SIZE), 'merge'):
+        for index in (*range(MAX_POOL_SIZE), 'merge'):
             slot = self.for_slot(index)
             found[slot] = len(list((slot.tree / '.local/tasks').glob(f'prbot-{number}-{head[:8]}-*')))
         return [slot for slot, count in found.items() if count and count == max(found.values())]
@@ -10738,6 +10771,7 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
 
 
 POOL_SIZE = 3
+MAX_POOL_SIZE = 6  # the most that SR_PRS_AT_ONCE may ask for; trees of slots up to here are searched for finished work
 # How many PRs may wait for an outside job (CI, a review) besides those being worked on, before no new one starts.
 # The bot holds a claim on each, so this also bounds its claims.
 WAITING_PRS = 2
@@ -10767,7 +10801,7 @@ NOTICE_AUDITS_PER_TICK = 6  # sticky comments read per poll to confirm a held he
 # Parallel verifier attempts inside one PR's compare. A host that takes more compiles at once gets more; the host's
 # own slots, shared by every PR of the pool, still bound how many run.
 COMPARE_WORKERS = 4
-# A third compile starts only while the machine is not already overloaded by the first two; the 1-minute load
+# A third compile or a later one starts only while the machine is not already overloaded by the others; the 1-minute load
 # is compared with this many times the core count.
 EXTRA_SLOT_LOAD_FACTOR = 2
 EXTRA_SLOT_CPU_SHARE = 0.9  # on Windows, which has no load average: the most of all cores that may have been in use
@@ -10855,7 +10889,7 @@ def slot_free(running, workers, load=None, cores=None, cpu_share=None):
     """True when another PR may take a pool slot.
 
     The first BASE_SLOTS are always open; each further one only while the 1-minute load average is at most
-    EXTRA_SLOT_LOAD_FACTOR times the core count, so a busy machine keeps running two compiles, not three.
+    EXTRA_SLOT_LOAD_FACTOR times the core count, so a busy machine keeps running two compiles, not more.
     Windows has no load average: there it is open while the cores are not all in use.
     """
     if running >= workers:
@@ -11030,9 +11064,9 @@ def announce_fault(bot, pr, state, fault, held):
 
 
 def prs_at_once(env):
-    """How many PRs the poll takes at once: `SR_PRS_AT_ONCE`, default and at most POOL_SIZE."""
+    """How many PRs the poll takes at once: `SR_PRS_AT_ONCE`, default POOL_SIZE and at most MAX_POOL_SIZE."""
     value = str(env.get('SR_PRS_AT_ONCE') or '').strip()
-    return min(max(int(value), 1), POOL_SIZE) if value.isdecimal() else POOL_SIZE
+    return min(max(int(value), 1), MAX_POOL_SIZE) if value.isdecimal() else POOL_SIZE
 
 
 def open_work(bot, candidates, directory, inflight, leak_policy, now, last_heads=None):
@@ -11610,8 +11644,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             if pinned and inflight and not urgent and tick_now - started < UPDATE_EVERY:
                 if not pin_noted:
                     pin_noted = True
-                    print(f'{stamp()} poll: a new revision is pinned; restarting onto it when no PR is running; in '
-                          f'{round((UPDATE_EVERY - tick_now + started) / 60)} min no new PR is taken until then', flush=True)
+                    print(f'{stamp()} poll: a new revision is pinned; restarting onto it when no PR is running; if some '
+                          f'still run in {round((UPDATE_EVERY - tick_now + started) / 60)} min, no new PR starts from then on', flush=True)
             elif pinned:
                 draining = True
                 drain_started = tick_now
