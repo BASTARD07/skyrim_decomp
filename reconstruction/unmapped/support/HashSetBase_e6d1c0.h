@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // HashSetBase_e6d1c0::add, HashSetBase_e6d1c0, E, SetValue, pTable, EntryCount, SizeMask, NextInChain, HashValue, Value, pmemAddr, newSize, key, hashValue, pe, blankIndex, pblank, naturalIndex, pprev, index, o: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here

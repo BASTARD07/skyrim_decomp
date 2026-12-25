@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; declarations of bshavok/hkRefVariant_bfab20.h and bshavok/hkStaticClassNameRegistry_b323f0.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; declarations of bshavok/hkRefVariant_bfab20.h and bshavok/hkStaticClassNameRegistry_b323f0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // hkRootLevelContainer_b2ef70::findObjectByType, hkRootLevelContainer_b2ef70, typeName, prevObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
