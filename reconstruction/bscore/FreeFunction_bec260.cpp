@@ -12,6 +12,7 @@
 #include "BSSpinLockGuard_199fa0.h"
 
 // Reads an integer variable of an animation graph. The cache remembers where the graph keeps the value.
+// NOTE: original quirk: nothing is read while the cache is enabled but has no room at all.
 bool GetCachedVariableInt(const BSFixedString& a_variableName, std::int32_t& a_out, VariableCacheArraybec260& a_cache, const AnimationGraphPointerbec260& a_graph, BSSpinLock& a_lock)
 {
     VariableLookupbec260 lookup = { false, false };

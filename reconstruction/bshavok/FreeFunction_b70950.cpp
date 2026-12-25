@@ -10,16 +10,15 @@
 // Takes the needs of an atom off the sums in a_info. Contact and bridge atoms are not part of the sums.
 std::int32_t SubtractConstraintInfo(const hkpConstraintAtom* a_atom, ConstraintInfob70950& a_info)
 {
-    const hkpConstraintAtom* atom = a_atom;
     std::int32_t size = 0;
-    while (atom->type >= hkpConstraintAtom::kModifier_SoftContact) {
-        const ModifierAtomb70950* modifier = static_cast<const ModifierAtomb70950*>(atom);
+    while (a_atom->type >= hkpConstraintAtom::kModifier_SoftContact) {
+        const ModifierAtomb70950* modifier = static_cast<const ModifierAtomb70950*>(a_atom);
         size = modifier->childSize;
-        atom = modifier->child;
+        a_atom = modifier->child;
     }
-    if (atom->type != hkpConstraintAtom::kContact && atom->type != hkpConstraintAtom::kBridge) {
+    if (a_atom->type != hkpConstraintAtom::kContact && a_atom->type != hkpConstraintAtom::kBridge) {
         AtomListInfob70950 removed;
-        CollectInfob70080(atom, size, removed);
+        CollectInfob70080(a_atom, size, removed);
         a_info.numSolverElemTemps -= removed.numSolverElemTemps;
         a_info.numSolverResults -= removed.numSolverResults;
         a_info.sizeOfSchemas -= removed.sizeOfSchemas;

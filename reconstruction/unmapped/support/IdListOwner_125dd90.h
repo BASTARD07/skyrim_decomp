@@ -13,7 +13,7 @@
 #include "../../bscore/BSTArray_3aa130.h"
 #include "FreeFunction_125c000.h"
 
-// An engine array of numbers that can hold each number once. The included BSTArray has no iteration.
+// An engine array of numbers that can hold each number once. The included BSTArray has no iteration, so the ends are worked out here as in FreeFunction_125c000.h.
 class IdList125dd90 : public BSTArray<std::uint32_t, BSTArrayHeapAllocator>
 {
 public:

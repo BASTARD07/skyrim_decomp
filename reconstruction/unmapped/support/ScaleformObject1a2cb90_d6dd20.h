@@ -93,4 +93,32 @@ public:
     NodeList1a2cb90 nodes;   // 10
     Values1a2cb90   values;  // 20
 };
+// Calls every node of the list, then takes the nodes that are still in it out.
+// NOTE: original quirk: the first node is tested for null, which a closed ring never has.
+inline ScaleformObject1a2cb90::~ScaleformObject1a2cb90()
+{
+    ListNode1a2cb90* node = nodes.root.next;
+    if (node) {
+        while (node != nodes.GetRoot()) {
+            ListNode1a2cb90* current = node;
+            node = node->next;
+            current->Slot01(this, 1);
+        }
+    }
+
+    node = nodes.root.next;
+    if (node) {
+        while (node != nodes.GetRoot()) {
+            ListNode1a2cb90* current = node;
+            node = node->next;
+            if (current->next && current->prev) {
+                current->JoinNeighbours();
+            }
+            current->prev = nullptr;
+            current->next = nullptr;
+            current->owner = nullptr;
+        }
+    }
+}
+
 static_assert(sizeof(ScaleformObject1a2cb90) == 0x38, "the size the deleting destructor gives");

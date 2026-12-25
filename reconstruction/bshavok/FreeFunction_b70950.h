@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers (CommonLibSSE-NG) through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SubtractConstraintInfo, ConstraintInfob70950, AtomListInfob70950, ModifierAtomb70950, CollectInfob70080, atoms, atomsSize, unk02, unk14, a_atom, a_atomsSize, a_out, a_info, atom, size, removed: GUESS(low) STANDIN
+// SubtractConstraintInfo, ConstraintInfob70950, AtomListInfob70950, ModifierAtomb70950, CollectInfob70080, atoms, atomsSize, unk02, unk14, a_atom, a_atomsSize, a_out, a_info, size, removed: GUESS(low) STANDIN
 // maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps, modifierAtomSize, childSize, child: CRASHLOGGER_PDB(59818@2026.10.24); members of hkpConstraintInfo and hkpModifierConstraintAtom
 // hkpConstraintAtom, AtomType: from bshavok/hkpConstraintAtom.h, labelled there
 #pragma once

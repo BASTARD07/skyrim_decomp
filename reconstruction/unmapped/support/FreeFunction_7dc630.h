@@ -5,7 +5,7 @@
 // BSPointerHandle, BSPointerHandle::_handle: from the merged header BSPointerHandleSmartPointer.h, labelled there
 // SmallArrayHolder7dbdc0, SmallArrayHolder7dbdc0::array, SmallArrayAllocator7dbdc0::Storage: from the merged header SmallArrayHolder7dbdc0_7dbdc0.h, labelled there
 // Actor::CreateHandle687400: GUESS(low); the name of the merged CombatGroup_821330.h
-// gNullHandle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in skyrim_shared/world/BGSLocation.h, typed here as a handle
+// gNullHandle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in skyrim_shared/world/BGSLocation.h
 // Entry7dc630, Entry7dc630::unk00, Entry7dc630::actor, Entry7dc630::unk1C, GetEntry7dc630, Function7dc630, Function7dc760, a_holder, a_index, a_actor, handle, found: GUESS(low)
 #pragma once
 
@@ -26,7 +26,7 @@ public:
 };
 
 // The handle that names nothing.
-extern const ActorHandle gNullHandle;  // data at 0x219e55c
+extern std::uint32_t gNullHandle;  // data at 0x219e55c
 
 // One element of the holder's array: something that waits for an actor.
 struct Entry7dc630

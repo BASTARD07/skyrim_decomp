@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409b0000_a_o2.cpp:559
 // CombatBlackboard, CombatBlackboard::stackOffsets, CombatBlackboard::stack, CombatBlackboard::flags, AITimer::aiTimer, AITimer::timer: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatBlackboard::GetValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatBlackboard::GetValue, defaultStorage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); defaultStorage is the cleared buffer of the sibling body, in which it builds the default value
 // CombatBlackboardKey, CombatBlackboardKeyBase, AITimer: from the merged header CombatBlackboardKey_84c6c0.h, labelled there
 // CombatBehaviorStack84a4f0, CombatBehaviorStack84a4f0::buffer, CombatBehaviorStack84a4f0::bufferSize, CombatBehaviorStack84a4f0::size: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the fields of CombatBehaviorStack, whose merged header cannot be included beside CombatBlackboardKey_84c6c0.h
 // AITimer::AITimer: GUESS(low)
-// StackOffsetTable, StackOffsetTable::Entry, StackOffsetTable::GetAt, StackOffsetTable::Entry::key, StackOffsetTable::Entry::value, StackOffsetTable::Entry::next, StackOffsetTable::capacity, StackOffsetTable::sentinel, StackOffsetTable::entries, StackOffsetTable::unk00, StackOffsetTable::unk10, StackOffsetTable::unk20, a_key, a_value, hash, entry, offset, defaultStorage: GUESS(low); the scatter table CrashLogger keys by CombatBlackboardKeyBase*
+// StackOffsetTable, StackOffsetTable::Entry, StackOffsetTable::GetAt, StackOffsetTable::Entry::key, StackOffsetTable::Entry::value, StackOffsetTable::Entry::next, StackOffsetTable::capacity, StackOffsetTable::sentinel, StackOffsetTable::entries, StackOffsetTable::unk00, StackOffsetTable::unk10, StackOffsetTable::unk20, a_key, a_value, hash, entry, offset: GUESS(low); the scatter table CrashLogger keys by CombatBlackboardKeyBase*
 // HashKeyce25f0, a_hashOut: GUESS(low); the name of the merged BGSRefAlias_2fb870.h
 #pragma once
 
@@ -91,6 +91,7 @@ public:
     template <class T>
     T GetValue(const CombatBlackboardKey<T>& a_key) const
     {
+        // The default value is made in cleared storage and only when it is needed, as in the sibling body.
         alignas(T) std::uint8_t defaultStorage[sizeof(T)] = {};
         std::uint32_t offset;
         return stackOffsets.GetAt(&a_key, offset) ? *reinterpret_cast<const T*>(stack.buffer + offset) : *new (defaultStorage) T();

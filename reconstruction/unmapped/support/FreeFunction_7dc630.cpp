@@ -15,7 +15,7 @@ bool Function7dc630(SmallArrayHolder7dbdc0* a_holder, Actor* a_actor)
     for (std::uint32_t i = 0; i < a_holder->array.size && !found; ++i) {
         if (GetEntry7dc630(a_holder, i).actor._handle == handle._handle) {
             found = true;
-            GetEntry7dc630(a_holder, i).actor = gNullHandle;
+            GetEntry7dc630(a_holder, i).actor._handle = gNullHandle;
             Function7dc760(a_actor);
         }
     }

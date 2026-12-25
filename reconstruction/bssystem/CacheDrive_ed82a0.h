@@ -2,10 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CacheDrive_ed82a0, Resume, Join: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view of BSResource::CacheDrive
-// BSThread_ed82a0: STANDIN EXE_RTTI; BSThread with its size and the one method used here, because the merged BSThread_ce4190.h needs the system headers
+// BSThread_ed82a0: STANDIN EXE_RTTI; BSThread with the layout of the merged BSThread_ce4190.h, which needs the system headers
+// BSThread_ed82a0::criticalSection, BSThread_ed82a0::thread, BSThread_ed82a0::threadID, BSThread_ed82a0::running: GUESS(low); the names of BSThread_ce4190.h
+// CriticalSection_ed82a0, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(high) STANDIN; the documented Windows critical section
 // WaitForSingleObject, kNoTimeLimit: OBSERVED; the kernel32 import and its value for waiting without a limit
 // CacheDrive_ed82a0::Impl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// StopCaching, impl, unk08, unk58, finished, request, state, CopyRequest, cancelled, unk00, kDone: GUESS(low)
+// StopCaching, impl, unk08, unk38, unk44, unk49, unk58, finished, request, state, CopyRequest, cancelled, unk00, kDone: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,6 +19,18 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 
 constexpr unsigned long kNoTimeLimit = 0xFFFFFFFF;
 
+// The critical section of the operating system, with its documented members.
+struct CriticalSection_ed82a0
+{
+    void*         debugInfo;       // 00
+    std::int32_t  lockCount;       // 08
+    std::int32_t  recursionCount;  // 0C
+    void*         owningThread;    // 10
+    void*         lockSemaphore;   // 18
+    std::uint64_t spinCount;       // 20
+};
+static_assert(sizeof(CriticalSection_ed82a0) == 0x28, "CriticalSection_ed82a0 size");
+
 // The engine's thread class.
 class BSThread_ed82a0
 {
@@ -25,8 +39,18 @@ public:
 
     void Join();  // callee at 0xce4190
 
-    std::uint8_t unk08[0x48];  // 08
+    CriticalSection_ed82a0 criticalSection;  // 08
+    void*                  thread;           // 30
+    std::uint64_t          unk38;            // 38
+    std::uint32_t          threadID;         // 40
+    std::uint32_t          unk44;            // 44
+    bool                   running;          // 48
+    std::uint8_t           unk49[7];         // 49
 };
+static_assert(offsetof(BSThread_ed82a0, criticalSection) == 0x08, "BSThread_ed82a0::criticalSection offset");
+static_assert(offsetof(BSThread_ed82a0, thread) == 0x30, "BSThread_ed82a0::thread offset");
+static_assert(offsetof(BSThread_ed82a0, threadID) == 0x40, "BSThread_ed82a0::threadID offset");
+static_assert(offsetof(BSThread_ed82a0, running) == 0x48, "BSThread_ed82a0::running offset");
 static_assert(sizeof(BSThread_ed82a0) == 0x50, "BSThread_ed82a0 size");
 
 // The drive that copies files to another disk in the background.

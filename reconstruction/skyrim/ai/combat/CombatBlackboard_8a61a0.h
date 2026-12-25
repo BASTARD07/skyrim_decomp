@@ -2,7 +2,8 @@
 // Code origin: adapted from the sibling decompilation (CombatBlackboard::GetValue) to the layout of the pinned image; names as labelled below, the rest in CombatBlackboard_84a4f0.h and CombatBlackboard_878800.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTTuple, TESObjectREFR: EXE_RTTI; the merged CombatBlackboardKey_8a6360.h declares the key of this type
-// BSTTuple::BSTTuple, BSTTuple::first, BSTTuple::second: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTTuple::BSTTuple: GUESS(low); the community declaration also sets first, which the listing does not show here
+// BSTTuple::first, BSTTuple::second: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_other: GUESS(low)
 #pragma once
 
@@ -14,7 +15,7 @@ class TESObjectREFR;
 template <class First, class Second>
 struct BSTTuple
 {
-    BSTTuple() {}
+    BSTTuple() {}  // the default value clears first already
     BSTTuple(const BSTTuple& a_other) : first(a_other.first), second(a_other.second) {}
 
     First  first;   // 00

@@ -29,6 +29,7 @@ public:
     }
 
     // Takes over the block of a_other.
+    // noexcept: for the reason given at the constructor of InlineArray13f9c80.
     HeapItems13f9c80& operator=(HeapItems13f9c80&& a_other) noexcept
     {
         if (this != &a_other) {
@@ -76,6 +77,7 @@ public:
     }
 
     // Destroys the items, then takes over the heap block of a_other or moves its items one by one; a_other ends up empty.
+    // noexcept: for the reason given at the constructor.
     InlineArray13f9c80& operator=(InlineArray13f9c80&& a_other) noexcept
     {
         Clear();

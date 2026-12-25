@@ -15,6 +15,7 @@ std::uint32_t MemoryPageList14a15a0::Append(MemoryPageData14a15a0&& a_page)
 {
     using Storage = BSTSmallArrayHeapAllocator<3 * sizeof(MemoryPageData14a15a0)>;
     const std::uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Storage>(this), QAllocSize(), sizeof(MemoryPageData14a15a0));
+    // NOTE: original quirk: a failed growth is not tested for, unlike in the merged arrays.
     new (static_cast<MemoryPageData14a15a0*>(QBuffer()) + index) MemoryPageData14a15a0(std::move(a_page));
     return index;
 }
