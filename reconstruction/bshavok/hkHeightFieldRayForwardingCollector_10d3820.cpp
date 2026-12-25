@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/agent/heightfieldagent/hkpheightfieldagent_rtm_variant.cpp:414
 // 0x10d3820 hkHeightFieldRayForwardingCollector::addRayHit
 // Adapted bodies: addRayHit and its two vector helpers, from momusdigital/fnv_decomp@2b07cb3e (CC0-1.0)
+// setRotatedDir, setAddMul, min2: GUESS(low)
 #include "hkHeightFieldRayForwardingCollector_10d3820.h"
 
 namespace
