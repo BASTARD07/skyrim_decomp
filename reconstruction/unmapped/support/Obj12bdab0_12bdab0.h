@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Obj12bdab0, Obj12bdab0::Function12bdab0, Obj12bdab0::Function12bdcf0, Obj12bdab0::Function12be160, Obj12bdab0::Function12be3a0: GUESS(low)
 // BSPlatform::searchResultHandler: EXE_RTTI
-// SearchSource12bdab0, Search, Lookup, ContentCallback, Start12c02c0, Start12c05e0, Start12c0450, Start12c0760, CopyContent12c1b50, OnResult, handler: GUESS(low)
+// SearchSource12bdab0, Request1, Request2, Request3, Request4, Function132b110, AddRequest, ContentCallback, Start12c02c0, Start12c05e0, Start12c0450, Start12c0760, CopyContent12c1b50, OnResult, handler: GUESS(low)
 // state, sources, callback, unk40, unk48, result, lastRequestId, requestIds, unk78, unk90, kNoAnswer, a_out, a_callback, a_from, a_to, a_result, a_requestId, a_content, ClearContent12bdab0, a_array, content, count, request, i: GUESS(low)
-// slot0, slot1, slot2: STANDIN GUESS(low); unused virtual slots
+// slot0: STANDIN GUESS(low); an unused virtual slot
 #pragma once
 
 #include <cstddef>
@@ -27,6 +27,9 @@ namespace BSPlatform
     public:
         void OnResult(BNetResult a_result, std::uint64_t a_requestId, const BSTArray<BSUserContent>& a_content);  // callee at 0x12c1200, declared only
 
+        // Notes the number of a request that was started. Defined in Obj12bdab0_12c02c0.h.
+        void AddRequest(std::uint64_t a_requestId);
+
         ContentCallback         callback;       // 00
         std::uint32_t           unk40;          // 40
         std::uint64_t           unk48;          // 48
@@ -46,10 +49,13 @@ class SearchSource12bdab0
 {
 public:
     virtual void          slot0();
-    virtual void          slot1();
-    virtual void          slot2();
-    virtual std::uint64_t Search(ContentCallback a_callback);  // 18
-    virtual std::uint64_t Lookup(ContentCallback a_callback);  // 20
+    virtual std::uint64_t Request1(ContentCallback a_callback);  // 08
+    virtual std::uint64_t Request2(ContentCallback a_callback);  // 10
+    virtual std::uint64_t Request3(ContentCallback a_callback);  // 18
+    virtual std::uint64_t Request4(ContentCallback a_callback);  // 20
+
+    // The matched unit of this function, FreeFunction_132b110.h, declares it as a free function with untyped arguments.
+    std::uint64_t Function132b110(ContentCallback a_callback);  // callee at 0x132b110
 };
 
 // The owner of the sources. A partial view.
@@ -65,10 +71,10 @@ public:
     BSPlatform::BNetResult Function12be160(BSTArray<BSPlatform::BSUserContent>& a_out);  // compared: 0x12be160
     BSPlatform::BNetResult Function12be3a0(BSTArray<BSPlatform::BSUserContent>& a_out);  // compared: 0x12be3a0
 
-    std::shared_ptr<BSPlatform::searchResultHandler> Start12c02c0(ContentCallback a_callback);  // callee at 0x12c02c0, declared only
-    std::shared_ptr<BSPlatform::searchResultHandler> Start12c05e0(ContentCallback a_callback);  // callee at 0x12c05e0, declared only
-    std::shared_ptr<BSPlatform::searchResultHandler> Start12c0450(ContentCallback a_callback);  // callee at 0x12c0450, declared only
-    std::shared_ptr<BSPlatform::searchResultHandler> Start12c0760(ContentCallback a_callback);  // callee at 0x12c0760, declared only
+    std::shared_ptr<BSPlatform::searchResultHandler> Start12c02c0(ContentCallback a_callback);  // compared: 0x12c02c0, in Obj12bdab0_12c02c0.cpp
+    std::shared_ptr<BSPlatform::searchResultHandler> Start12c05e0(ContentCallback a_callback);  // compared: 0x12c05e0, in Obj12bdab0_12c02c0.cpp
+    std::shared_ptr<BSPlatform::searchResultHandler> Start12c0450(ContentCallback a_callback);  // compared: 0x12c0450, in Obj12bdab0_12c02c0.cpp
+    std::shared_ptr<BSPlatform::searchResultHandler> Start12c0760(ContentCallback a_callback);  // compared: 0x12c0760, in Obj12bdab0_12c02c0.cpp
 
     AccountState12a3ca0*           state;    // 00; guess: the class that Account_12a3ca0.h uses
     BSTArray<SearchSource12bdab0*> sources;  // 08
