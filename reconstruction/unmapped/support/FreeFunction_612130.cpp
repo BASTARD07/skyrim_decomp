@@ -7,10 +7,9 @@
 // Adapted bodies: none.
 #include "FreeFunction_612130.h"
 
-// Name of a change flag of a reference that is no actor.
-// BUG: original looks for a door in the type of the saved form (guess: the reference's own type, never that of the object
-// it stands for), so the flag of a door that leads elsewhere gets the fallback text instead of its own.
-inline const char* ObjectFlagName(std::int32_t a_flag, std::uint32_t a_type, bool a_short)
+// Name of a change flag of a reference that is no actor. guess: a_objectType is meant to be the type of the object that the
+// reference stands for, since a door has a flag of its own here.
+inline const char* ObjectFlagName(std::int32_t a_flag, std::uint32_t a_objectType, bool a_short)
 {
     switch (a_flag) {
     case 0x400:
@@ -26,7 +25,7 @@ inline const char* ObjectFlagName(std::int32_t a_flag, std::uint32_t a_type, boo
     case 0x800000:
         return a_short ? kText_19071b0 : kText_19071c0;
     }
-    if (a_type == FormTypes::Door) {
+    if (a_objectType == FormTypes::Door) {
         switch (a_flag) {
         case 0x20000:
             return a_short ? kText_1907238 : kText_1907248;
@@ -84,6 +83,8 @@ const char* FreeFunction_612130(std::int32_t a_flag, std::uint32_t a_type, bool 
             return a_short ? kText_1906db0 : kText_1906dc0;
         }
         if (a_type != FormTypes::ActorCharacter) {
+            // BUG: original hands over the type of the reference itself, not of its object, so the flag of a door that leads
+            // elsewhere gets the fallback text instead of its own.
             return ObjectFlagName(a_flag, a_type, a_short);
         }
         switch (a_flag) {

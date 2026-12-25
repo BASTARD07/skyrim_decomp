@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13e9ed0 (unmapped/support/FreeFunction_13e9ed0.cpp).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function13eb270, Records13eb270, Convert13eb270, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record13eb270: GUESS(low) STANDIN; members and start values from the code that builds a record
 // unk00, unk48, unk90, unk98, Reallocate_1403730, Grow_13f5c70, LengthError_14042a0: GUESS(low)
-// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, InlineText, HeapBlock, Items13e9ed0, JsonReadArray_13f1f30: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
+// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HookedText, HeapBlock, Items13e9ed0, JsonReadArray_13f1f30: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // Adapted bodies: Function13eb270 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
 #pragma once
@@ -14,15 +14,16 @@
 #include <cstdint>
 #include <new>
 
+#include "../buffers/HookedText_1268750.h"
 #include "FreeFunction_13e9ed0.h"
 
 // The record one array item is converted to.
 struct Record13eb270
 {
-    InlineText<char, 0x28> unk00;  // 00
-    InlineText<char, 0x28> unk48;  // 48
+    HookedText<0x28> unk00;  // 00
+    HookedText<0x28> unk48;  // 48
     std::uint64_t     unk90 = 0;  // 90
-    InlineText<char, 0x28> unk98;  // 98
+    HookedText<0x28> unk98;  // 98
 };
 static_assert(sizeof(Record13eb270) == 0xE0, "Record13eb270 size");
 

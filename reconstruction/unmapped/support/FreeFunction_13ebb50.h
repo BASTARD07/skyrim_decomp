@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13e9ed0 (unmapped/support/FreeFunction_13e9ed0.cpp).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function13ebb50, Records13ebb50, Convert13ebb50, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record13ebb50: GUESS(low) STANDIN; members and start values from the code that builds a record
 // fields, Reallocate_1403a80, Grow_13f6210, LengthError_1404300: GUESS(low)
-// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HeapBlock, InlineText, Items13e9ed0, JsonReadArray_13f1f30: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
+// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HeapBlock, HookedText, Items13e9ed0, JsonReadArray_13f1f30: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // Fields13ebb50: GUESS(low) STANDIN; members and start values from its constructor, which is not reconstructed here
 // Block134ddb0, Block134f9d0: GUESS(low) STANDIN; members and start values from the constructors 0x134ddb0 and 0x134f9d0, which are not reconstructed here
@@ -19,18 +19,19 @@
 #include <cstdint>
 #include <new>
 
+#include "../buffers/HookedText_1268750.h"
 #include "FreeFunction_13e9ed0.h"
 
 // A part of the record; what it holds is not known.
 struct Block134ddb0
 {
-    InlineText<char, 0x28> unk0000;  // 0000
+    HookedText<0x28> unk0000;  // 0000
     std::uint64_t unk0048 = 0;  // 0048
     std::uint64_t unk0050 = 0;  // 0050
-    InlineText<char, 0x40> unk0058;  // 0058
-    InlineText<char, 0x400> unk00B8;  // 00B8
-    InlineText<char, 0x68> unk04D8;  // 04D8
-    InlineText<char, 0x10> unk0560;  // 0560
+    HookedText<0x40> unk0058;  // 0058
+    HookedText<0x400> unk00B8;  // 00B8
+    HookedText<0x68> unk04D8;  // 04D8
+    HookedText<0x10> unk0560;  // 0560
     std::uint64_t unk0590 = 0;  // 0590
     std::uint64_t unk0598 = 0;  // 0598
     std::uint8_t unk05A0 = 0;  // 05A0
@@ -52,7 +53,7 @@ struct Fields13ebb50
     // Sets the fields of a new record.
     Fields13ebb50();  // callee at 0x1353c00, declared only
 
-    InlineText<char, 0x28> unk0000;  // 0000
+    HookedText<0x28> unk0000;  // 0000
     std::uint64_t unk0048 = 0;  // 0048
     std::uint64_t unk0050 = 0;  // 0050
     std::uint32_t unk0058 = 0x11;  // 0058
@@ -62,15 +63,15 @@ struct Fields13ebb50
     std::uint64_t unk00D0 = 0;  // 00D0
     std::uint8_t unk00D8 = 0;  // 00D8
     std::uint8_t unk00D9[0xFF];  // 00D9
-    InlineText<char, 0x40> unk01D8;  // 01D8
-    InlineText<char, 0x100> unk0238;  // 0238
-    InlineText<char, 0x100> unk0358;  // 0358
-    InlineText<char, 0x40> unk0478;  // 0478
-    InlineText<char, 0x100> unk04D8;  // 04D8
-    InlineText<char, 0x40> unk05F8;  // 05F8
+    HookedText<0x40> unk01D8;  // 01D8
+    HookedText<0x100> unk0238;  // 0238
+    HookedText<0x100> unk0358;  // 0358
+    HookedText<0x40> unk0478;  // 0478
+    HookedText<0x100> unk04D8;  // 04D8
+    HookedText<0x40> unk05F8;  // 05F8
     std::uint64_t unk0658 = 0;  // 0658
-    InlineText<char, 0x28> unk0660;  // 0660
-    InlineText<char, 0x70> unk06A8;  // 06A8
+    HookedText<0x28> unk0660;  // 0660
+    HookedText<0x70> unk06A8;  // 06A8
     std::uint8_t unk0738 = 0;  // 0738
     std::uint8_t unk0739[0x4F];  // 0739
     std::uint8_t unk0788 = 0;  // 0788
@@ -96,7 +97,7 @@ struct Fields13ebb50
     Block134ddb0 unk0DB8{};  // 0DB8
     std::uint64_t unk1360 = 0;  // 1360
     std::uint64_t unk1368 = 0;  // 1368
-    InlineText<char, 0x80> unk1370;  // 1370
+    HookedText<0x80> unk1370;  // 1370
     std::uint64_t unk1410[0x4] = {};  // 1410
     std::uint8_t unk1430[0x4000];  // 1430
     Block134f9d0 unk5430;  // 5430

@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <vector>
 
-#include "unmapped/support/Allocator3356368.h"
+#include "../support/Allocator3356368.h"
 
 // Frees memory through the program's two memory hooks. Getting memory is left out: no function here does it.
 template <class T>
@@ -46,6 +46,14 @@ template <std::size_t Room>
 class HookedText
 {
 public:
+    // Starts without text.
+    HookedText() :
+        length(0)
+    {
+        inlineText[0] = 0;
+        heap.clear();
+    }
+
     HookedText(const HookedText& a_other) :
         length(0)
     {

@@ -17,7 +17,8 @@ void StatsMenu::Function97da30()
     if (uiMovie) {
         FxResponseArgs<13> arguments;
         arguments.Add(g_player3230778->GetReferenceName());
-        // The callee declares its first result as a word; what it writes there is a number with a fraction.
+        // The callee is declared with a word as its first result. guess: the word is a number with a fraction, since it is
+        // divided by the other result to give a percentage.
         union
         {
             std::uint32_t word;
