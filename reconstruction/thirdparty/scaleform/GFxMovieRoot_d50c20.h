@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // GFxMovieRoot: STANDIN GUESS(low)
 // GMemoryHeap, GMemory, Elementd50c20, Arrayd50c20, Entryd50c20: STANDIN GUESS(low)
-// GMemoryHeap::~GMemoryHeap, GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B, GMemoryHeap::Free, GMemory::pGlobalHeap, GMemory::Free, Elementd50c20::Functioncf3270, Arrayd50c20::data, Arrayd50c20::size, Arrayd50c20::capacity, Arrayd50c20::heap, Arrayd50c20::Reserve, Entryd50c20::flags, Entryd50c20::pad01, Entryd50c20::array, Entryd50c20::unk28, GFxMovieRoot::unk00, GFxMovieRoot::entries, GFxMovieRoot::entryCount, GFxMovieRoot::Functiond50c20: GUESS(low)
+// GMemoryHeap::~GMemoryHeap, GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B, GMemoryHeap::Free, GMemory::pGlobalHeap, GMemory::Free, Elementd50c20::Functioncf3270, Arrayd50c20::data, Arrayd50c20::size, Arrayd50c20::capacity, Arrayd50c20::heap, Arrayd50c20::Reserve, Entryd50c20::flags, Entryd50c20::array, Entryd50c20::unk28, GFxMovieRoot::unk00, GFxMovieRoot::entries, GFxMovieRoot::entryCount, GFxMovieRoot::Functiond50c20: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -55,9 +55,8 @@ struct Arrayd50c20
 struct Entryd50c20
 {
     std::uint8_t flags;       // 00
-    std::uint8_t pad01[0x7];  // 01
     Arrayd50c20 array;        // 08
-    std::uint8_t unk28[0x28]; // 28
+    std::uint8_t unk28[40];   // 28
 };
 static_assert(sizeof(Entryd50c20) == 0x50, "Entryd50c20 size");
 
@@ -66,9 +65,9 @@ class GFxMovieRoot
 public:
     void Functiond50c20();
 
-    std::uint8_t unk00[0x2648];  // 0000
-    Entryd50c20 entries[0x10];   // 2648
-    std::uint32_t entryCount;    // 2B48
+    std::uint8_t unk00[9800];   // 0000
+    Entryd50c20 entries[16];    // 2648
+    std::uint32_t entryCount;   // 2B48
 };
 static_assert(offsetof(GFxMovieRoot, entries) == 0x2648, "entries offset");
 static_assert(offsetof(GFxMovieRoot, entryCount) == 0x2B48, "entryCount offset");

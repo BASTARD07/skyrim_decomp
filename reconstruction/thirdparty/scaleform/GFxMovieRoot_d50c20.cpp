@@ -9,6 +9,7 @@
 namespace
 {
 // Clears the array elements in reverse order and releases storage when shrinking past half capacity.
+// Matches an inlined Resize(0) helper: the else branch still calls Reserve when capacity == 0, while the fill loop is unreachable for newSize == 0.
 void ClearArray(Arrayd50c20& a_array)
 {
     std::uint64_t oldSize = a_array.size;
