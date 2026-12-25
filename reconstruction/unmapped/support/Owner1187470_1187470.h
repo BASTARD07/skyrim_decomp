@@ -5,7 +5,7 @@
 // Owner1187470, Element1187470, Element1187470::Release: GUESS(low) STANDIN; a Scaleform array of counted pointers, of which only the destructor is compared
 // DestructArray, a_ptr, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // data, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there data and size are members of GArrayDataBase, and capacity is one of its policy, GArrayDefaultPolicy
-// T, i: GUESS(low)
+// ElementPtr1187470, T, i: GUESS(low)
 // GPtr, GRefCountImplCore, GRefCountImplCore::refCount, GMemoryHeap::Free, g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h, labelled there
 #pragma once
 
@@ -29,6 +29,9 @@ public:
     }
 };
 
+// The counted pointer both this array and PointerArray_1187370 hold.
+typedef GPtr<Element1187470> ElementPtr1187470;
+
 // Destroys a_count elements from a_ptr on, the last one first.
 // NOTE: original steps back once more after the first element, and starts in front of it when there are none; it does not use
 // the pointer there.
@@ -49,7 +52,7 @@ public:
     // Destroys the pointers, the last one first, which releases what they hold, and frees their memory.
     ~Owner1187470();  // compared: 0x1187470
 
-    GPtr<Element1187470>* data;  // 00
+    ElementPtr1187470* data;     // 00
     std::uint64_t size;          // 08
     std::uint64_t capacity;      // 10
 };
