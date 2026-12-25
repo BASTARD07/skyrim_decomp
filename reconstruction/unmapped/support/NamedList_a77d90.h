@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// NamedList, NamedItem, NamedItemArray, AddUnique, Append, At, GetName, a_index, a_item, a_name, a_size, a_value, content, index, item, items, name, unk00, value: GUESS(low)
-// _stricmp: GUESS(low); the call goes through the import slot 0x17c91e8 and takes the stored name first
+// NamedList, NamedItem, NamedItemArray, AddUnique, Append, At, GetName, a_index, a_item, a_lhs, a_name, a_rhs, a_size, a_value, content, index, item, items, name, unk00, value: GUESS(low)
+// _stricmp: GUESS(low); the import at 0x17c91e8
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, BSFixedString, MemoryManager, Content125ac80: from the included headers, labelled there
 #pragma once
 
@@ -38,7 +38,8 @@ class NamedItemArray : public BSTArray<NamedItem*, BSTArrayHeapAllocator>
 public:
     NamedItem* At(std::uint32_t a_index) { return static_cast<NamedItem**>(QBuffer())[a_index]; }
 
-    // Adds an item. Unlike Add, it does not test whether there was room.
+    // Adds an item.
+    // BUG: unlike Add, it does not test whether there was room before it writes the item.
     void Append(NamedItem* a_item)
     {
         const std::uint32_t index =
@@ -50,7 +51,7 @@ public:
 class NamedList
 {
 public:
-    // Adds an item, unless there is no name or an item already has it in upper or lower case.
+    // Adds an item, unless there is no name or an item already has it; upper and lower case count as the same.
     void AddUnique(const char* a_name, const char* a_value);  // compared: 0xa77d90
 
     std::uint8_t   unk00[0x18];  // 00

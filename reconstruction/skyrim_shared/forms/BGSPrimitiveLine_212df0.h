@@ -32,7 +32,7 @@ struct Size212df0
     float z;  // 08
 };
 
-// A simple shape that marks a place.
+// A simple shape with a colour and a size.
 class BGSPrimitive
 {
 public:
@@ -61,4 +61,4 @@ public:
     static BGSPrimitiveLine* Create(float a_length, const Color212df0* a_color);  // compared: 0x212df0
 };
 
-extern const float g_lineWidth2079630;  // data at 0x2079630, the width and the height of every line
+extern const float g_lineWidth2079630;  // data at 0x2079630, the width and the height that Create gives a line
