@@ -32,7 +32,7 @@ enum ErrorCode_ed47f0
     kFileError_ed47f0 = 3
 };
 
-// Writes the engine's path separator for every slash and backslash, in place.
+// Replaces every slash and backslash, in place, with what 0xed79c0 returns; that it is the engine's path separator is a guess.
 inline void ConvertSeparators_ed47f0(char* a_path)
 {
     const char* from = a_path;

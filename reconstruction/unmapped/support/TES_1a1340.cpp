@@ -16,6 +16,7 @@
 // Guess: replaces the loaded grid with one of the new size, moving the cells that both have.
 void TES::ResizeGrid(std::uint32_t a_gridSize)
 {
+    // Allocations of this scope are made under memory context 0x59.
     AutoMemContext context(0x59);
     const std::uint32_t oldSize = gSetting2079eb0;
 
@@ -44,6 +45,7 @@ void TES::ResizeGrid(std::uint32_t a_gridSize)
             }
         }
 
+        // The old grid goes through its virtual destructor.
         delete loadedGrid;
         loadedGrid = grid;
     }

@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI; declarations of unmapped/support/FreeFunction_1305bc0.h, unmapped/support/Option13115a0.h and unmapped/support/ServiceQueue_13485b0.h, labelled there).
+// Source exposure: mixed (the pinned image listing, its strings and its RTTI; declarations of bssystem/WebRequest_1353b50.h, unmapped/support/InlineText_1360a70.h, unmapped/support/FreeFunction_1305bc0.h, unmapped/support/Option13115a0.h and unmapped/support/ServiceQueue_13485b0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // 0x12e3900 Function12e3900
 // CI hash: 0x12e3900 ?Function12e3900@@YA?AVServiceResult@@_KPEBDAEBUDownloadOptions1360ce0@@AEAV?$ResponseFactory@UResponse12dab80@@@@@Z
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// a_sessionId, a_options, a_factory, response, session: GUESS(low)
+// a_sessionId, a_options, a_factory, session: GUESS(low)
 #include "FreeFunction_12e3900.h"
 
 // Submits a new request for a session. The factory's response gets an error instead when the

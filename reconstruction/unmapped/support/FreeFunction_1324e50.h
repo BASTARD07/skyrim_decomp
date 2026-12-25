@@ -1,18 +1,19 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI; declarations of unmapped/support/Option13115a0.h, unmapped/support/ServiceQueue_13485b0.h and unmapped/support/ServiceSession.h, labelled there).
+// Source exposure: mixed (the pinned image listing, its strings and its RTTI; declarations of bssystem/WebRequest_1353b50.h, unmapped/support/Option13115a0.h, unmapped/support/ServiceQueue_13485b0.h and unmapped/support/ServiceSession.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // Function1324e50, Response131f790, Operation13bc1a0: GUESS(low) STANDIN
 // a_sessionToken, g_noSession3358f98: GUESS(low)
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
-// CreateForSession13115a0: from unmapped/support/Option13115a0.h, labelled there
+// CreateForSession13115a0, ServiceSession, WebRequestResult: from unmapped/support/Option13115a0.h, unmapped/support/ServiceSession.h and bssystem/WebRequest_1353b50.h, labelled there
 // kNoSession, kNotReady, queue, Create, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult: from unmapped/support/ServiceQueue_13485b0.h, labelled there
-// ServiceSession: from unmapped/support/ServiceSession.h, labelled there
 // unk000, sessionId, unk00008, a_error, a_response, a_operation, a_sessionId, a_factory: GUESS(low)
 // token: GUESS(low)
+// result, response, unk23038: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include "../../bssystem/WebRequest_1353b50.h"
 #include "Option13115a0.h"
 #include "ServiceQueue_13485b0.h"
 #include "ServiceSession.h"
@@ -27,7 +28,7 @@ struct Response131f790
 };
 static_assert(offsetof(Response131f790, sessionId) == 0x4C0, "Response131f790::sessionId offset");
 
-// The queued operation of this request.
+// The queued operation of this request. It begins like WebRequest, but the service queue takes it as a ServiceOperation.
 class Operation13bc1a0 : public ServiceOperation
 {
 public:
@@ -35,8 +36,13 @@ public:
 
     static void Destroy(void* a_operation);  // 0x131d930
 
-    std::uint8_t unk00008[0x23038];  // 00008
+    std::uint8_t          unk00008[0x21FB0];  // 00008  the request's settings and headers, built by the constructor at 0x13d39a0
+    WebRequestResult      result;             // 21FB8  what the server sends back
+    ServiceHolder<Response131f790> response;  // 23028  the caller's response, moved in by the constructor
+    void*                 unk23038;           // 23038  cleared by the constructor
 };
+static_assert(sizeof(Operation13bc1a0) == 0x23040, "Operation13bc1a0 size");
+static_assert(offsetof(Operation13bc1a0, result) == 0x21FB8, "Operation13bc1a0::result offset");
 
 // guess: what a failed session lookup is compared with.
 extern std::shared_ptr<ServiceSession> g_noSession3358f98;

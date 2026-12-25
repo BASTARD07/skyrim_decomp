@@ -5,7 +5,9 @@
 // 0x1a1340 TES::ResizeGrid
 // TES::ResizeGrid, TES: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
 // TES::gap00, TES::loadedGrid, AllocateGameHeap1a1340, GameHeap1a1340, g_gameHeap369a810, g_gameHeapState369ac98, MemMgrEnsure_cde810, MemMgrAlloc_cde250, a_size, a_gridSize, a_heap, a_state, a_alignment, a_aligned: GUESS(low)
-// GetCellSlot, GridCellArray, SetCenter, TESObjectCELL: from skyrim_shared/world/GridCellArray_226c40.h, labelled there
+// GetCellSlot, GridCellArray, TESObjectCELL: from skyrim_shared/world/GridCellArray_226c40.h, labelled there
+// GridArray, SetCenter: from skyrim_shared/world/GridArray_226c60.h, labelled there
+// unk08, unk0C: GUESS(low); members of skyrim_shared/world/GridArrayLayout.h, read here as the centre of the grid
 // Adapted bodies: ResizeGrid, from src/f4staging/f4blk_1400f0000_6_o2.cpp (0x1400f6600) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #pragma once
 

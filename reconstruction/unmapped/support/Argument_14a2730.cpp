@@ -1,5 +1,5 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/FreeFunction_14a3ab0.h and unmapped/support/Objeb1100.h, labelled there; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/FreeFunction_14a3ab0.h and bscore/BSFixedString.h, labelled there; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: Argument_14a2730::ReleaseBitStream.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x14a2730 Argument_14a2730::ReleaseBitStream
@@ -14,9 +14,10 @@ void Argument_14a2730::ReleaseBitStream(BitReader14a3ab0& arStream, std::uint32_
     switch ((Type)ReadInline<3>(arStream)) {
     case kIdentifier:
     case kString: {
-        // The string is read into a handle of its own, which lives to the end of the case; its destructor releases it.
-        Objeb1100_14a2730 kString_14a2730;
-        kString_14a2730.value = ReadInline<62>(arStream) << 2;
+        // The string is read into a handle of its own, which lives to the end of the case; its destructor releases it. The
+        // stream holds the pooled pointer without its two low bits.
+        BSFixedString kString_14a2730;
+        kString_14a2730.value = reinterpret_cast<const char*>(ReadInline<62>(arStream) << 2);
         break;
     }
     case kInt: {

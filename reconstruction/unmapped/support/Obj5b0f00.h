@@ -8,10 +8,10 @@
 #pragma once
 #include "ModManagerMenu_5b0cc0.h"
 
-// Called with the result when the download request has been answered.
-void ModManagerMenuDownloadDone(BSPlatform::BNetResult);
+// guess: called with the result when the download request has been answered.
+void ModManagerMenuDownloadDone(BSPlatform::BNetResult);  // callee at 0x5b1560, declared only
 
-// The delayed requests of the mod manager menu.
+// guess: the delayed requests of the mod manager menu.
 class Obj5b0f00
 {
 public:

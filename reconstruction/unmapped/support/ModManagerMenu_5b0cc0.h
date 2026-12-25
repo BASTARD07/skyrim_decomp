@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // ModManagerMenu, ModManagerMenu::AdvanceMovie: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPlatform::BNetResult: EXE_RTTI; name and kind from the table's type name
+// ModManagerMenuSchedule: GUESS(low); own name and signature
 // ModManagerMenuState, ModManagerMenuCallback, ModManagerMenuValue, ModManagerMenuRoute, ModManagerMenuTarget, ModManagerMenuBase, ModManagerMenuQueue, ModManagerMenuDelay, ModManagerMenuDispatch, ModManagerMenuSource, ModManagerMenuDestination, ModManagerMenuMode, ModManagerMenuRefresh, ModManagerMenuData, ModManagerMenuRequireReady, ModManagerMenuReady, ModManagerMenuTable, ModManagerMenuAction, ModManagerMenuBusy, ModManagerMenuUpdate, ModManagerMenuLoad, g_ModManagerMenuEmpty, ModManagerMenuText, g_ModManagerMenuMethod, ModManagerMenuMovie, ModManagerMenuRoot, ModManagerMenuInvoke, ModManagerMenuRelease, ModManagerMenuPoll, ModManagerMenuHas, ModManagerMenuClear, ModManagerMenuReset, ModManagerMenuSchedule, table, action, storage, self, owner, type, text, unknown00, route, callback, value, interval, time, input, ModManagerMenuManaged, ~ModManagerMenuValue, ModManagerMenuBase::AdvanceMovie: GUESS(low)
 #pragma once
 
@@ -12,6 +13,7 @@
 
 namespace BSPlatform
 {
+    // Declared only; int is what an unscoped enum has by default, no evidence of another type.
     enum BNetResult : int;
 }
 
@@ -30,7 +32,8 @@ struct ModManagerMenuState
     void ModManagerMenuClear(unsigned);
     void ModManagerMenuReset();
     void ModManagerMenuSchedule(ModManagerMenuCallback&);
-    void ModManagerMenuSchedule(std::function<void(BSPlatform::BNetResult)>);
+    // guess: takes the callback as a std::function of the answer.
+    void ModManagerMenuSchedule(std::function<void(BSPlatform::BNetResult)>);  // callee at 0x56ffd0, declared only
 };
 
 struct ModManagerMenuRoute;

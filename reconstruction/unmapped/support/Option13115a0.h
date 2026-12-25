@@ -8,7 +8,7 @@
 
 // Asks the caller for a response and ties it to the session.
 template <class Response>
-ServiceHolder<Response> CreateForSession13115a0(ResponseFactory<Response>& a_factory, std::uint64_t a_sessionId)
+inline ServiceHolder<Response> CreateForSession13115a0(ResponseFactory<Response>& a_factory, std::uint64_t a_sessionId)
 {
     ServiceHolder<Response> result = a_factory.Create();
     result.data->sessionId = a_sessionId;
@@ -40,7 +40,7 @@ public:
         Reset();
     }
 
-    // Destroys the value if there is one and marks it as absent, as CheckedOptional of CheckedOptional.h does.
+    // Destroys the value if there is one and marks it as absent, as CheckedOptional of unmapped/support/CheckedOptional.h does.
     // NOTE: original destructor of a local goes through this, although nothing reads the flag afterwards.
     void Reset()
     {

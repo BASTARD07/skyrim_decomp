@@ -46,7 +46,8 @@ bool ScriptRunner::EvaluateLine(Script3860e0* a_script, SCRIPT_OUTPUT a_expressi
         }
     } else if (!a_actionInit) {
         switch (a_expression) {
-        // NOTE: original lists Begin here too, although the branch above has already taken it.
+        // NOTE: original has Begin among the cases here although the branch above always takes it, so this label is never
+        // used; presumably the switch names every keyword of a block.
         case Begin:
         case End:
             break;
@@ -185,6 +186,8 @@ bool ScriptRunner::EvaluateLine(Script3860e0* a_script, SCRIPT_OUTPUT a_expressi
         default: {
             SCRIPT_FUNCTION3860e0* function = ScriptCompiler::GetFunctionDef(a_expression);
             if (!function) {
+                // NOTE: original formats an error text here and below and returns without using it; guess: it was meant
+                // for an error report or a log that this build leaves out.
                 BSString message;
                 message.Function127190(kText_1844eb0, a_expression, a_script->GetFormEditorID());
                 return false;

@@ -1,5 +1,5 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; gamebryo/nimain/NiNode_ee1560.h labelled there).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the pinned image listing; gamebryo/nimain/NiNode_ee1560.h labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: Object_f10460::Functionf10460.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf10460 Object_f10460::Functionf10460
@@ -11,13 +11,14 @@
 // Culls the two children, choosing their order by the side of the plane the camera is on.
 void Object_f10460::Functionf10460(NiCullingProcess& culler)
 {
-    Camera_f10460* camera = culler.camera;
-    int r = plane.Classify(camera->first);
+    NiCamera* camera = culler.camera;
+    int r = plane.Classify(camera->worldTranslate);
     if (r == 0) {
-        Vector_f10460 v;
-        v.x = camera->rotation[0][0];
-        v.y = culler.camera->rotation[1][0];
-        v.z = camera->rotation[2][0];
+        NiPoint3 v;
+        v.x = camera->worldRotate[0][0];
+        // NOTE: original takes the camera from the culler again here, although it already holds it.
+        v.y = culler.camera->worldRotate[1][0];
+        v.z = camera->worldRotate[2][0];
         r = plane.Classify(v);
     }
     Pair_f10460* p = children;

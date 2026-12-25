@@ -1,15 +1,15 @@
-// Source exposure: mixed (the pinned image listing; the sibling symbol map tesv-2013-map, a linker map; CrashLogger PDB names; CommonLibSSE-NG declarations; names of the sibling decompilation through the project's draft of AIProcess::LoadGame; what is labelled there in the included bscore/BSSpinLockGuard_199fa0.h, bscore/BSTArray_73c7e0.h, bscore/BSTSmartPointer.h, declarations/TESForm.h, skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/saveload/BGSSaveGameBuffer.h; declarations of skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h and skyrim_shared/saveload/HandleManager18ff80_442be0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the sibling symbol map tesv-2013-map, a linker map; CrashLogger PDB names; CommonLibSSE-NG declarations; names of the sibling decompilation through the project's draft of AIProcess::LoadGame; what is labelled there in the included bscore/BSSpinLockGuard_199fa0.h, bscore/BSTArray_73c7e0.h, bscore/BSTSmartPointer.h, declarations/TESForm.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/saveload/BGSSaveGameBuffer.h and bscore/BSFixedString.h; declarations of skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h and skyrim_shared/saveload/HandleManager18ff80_442be0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the member layout follows the CrashLogger PDB and the project's draft of AIProcess::LoadGame, whose sibling source is cited below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_f_o2.cpp:10 (CC0-1.0; names of members only)
-// Origin note: BSFixedString::c_str resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h:123 (MIT); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79 (CC0-1.0; GetArraySize)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14020fc00.cpp:550 resembles EmptyHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:220 resembles ItemArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x6f72c0 AIProcess::SaveGame
 // CI hash: 0x6f72c0 ?SaveGame@AIProcess@@QEAAXPEAVBGSSaveFormBuffer@@@Z
 // kPresent, kAbsent: GUESS(low)
-// Adapted bodies: none known. The origin check reports BSFixedString::c_str as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h:123 (MIT), EmptyHandle as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14020fc00.cpp:550 (CC0-1.0), ItemArray::operator[] as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:220 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
+// Adapted bodies: GetArraySize (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79, CC0-1.0). The origin check reports EmptyHandle as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14020fc00.cpp:550 (CC0-1.0), ItemArray::operator[] as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:220 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 #include "AIProcess_6f72c0.h"
 
 // The marks for a part that follows and for a part that is left out.
@@ -101,8 +101,6 @@ void AIProcess::SaveGame(BGSSaveFormBuffer* buffer)
         bothHandsValue = middleHigh->bothHands->Function228e80();
     }
     buffer->SaveDataEndian(&bothHandsValue, 4, 4, 0);
-    // NOTE: original allows for a missing array here and for the two lists below, although all three are members; the
-    // saves of BGSPackageDataObjectList (0x4523e0) and BGSLocation (0x29b860) do the same.
     const std::uint32_t deadCount = GetArraySize(&middleHigh->deadDetectList, middleHigh->deadDetectList._size);
     buffer->SaveVariable(deadCount);
     for (std::uint32_t i = 0; i < deadCount; ++i) {
@@ -258,7 +256,7 @@ void AIProcess::SaveGame(BGSSaveFormBuffer* buffer)
         buffer->SaveForm(high->unk358, 0);
         buffer->SaveForm(RefrPointer17ebe0(RefrHandleCopy(high->lastExtDoorActivated)).get(), 0);
         const BSFixedString& attackEvent = high->attackData.get() ? high->attackData->event : NoAttackEvent545380();
-        buffer->SaveString(attackEvent.c_str(), 0);
+        buffer->SaveString(GetText(attackEvent), 0);
         Actor* actor = buffer->GetActor();
         if (actor && static_cast<Character*>(actor)->ShouldSaveAnimationData()) {
             buffer->SaveDataEndian(&kPresent, 1, 1, 0);
@@ -270,9 +268,10 @@ void AIProcess::SaveGame(BGSSaveFormBuffer* buffer)
                 middleHigh->weaponSetCallback.Reset();
             }
             buffer->SaveDataEndian(&high->unk455, 1, 1, 0);
+            // NOTE: original reads the animation sets at places 3 and 4 without looking at how many there are.
             if (high->unk430.ptr && GetItem(middleHigh->animationSets, 3).animations) {
                 buffer->SaveDataEndian(&kPresent, 1, 1, 0);
-                buffer->SaveString(GetHeld(high->unk430)->animEvent.c_str(), 0);
+                buffer->SaveString(GetText(GetHeld(high->unk430)->animEvent), 0);
                 buffer->SaveDataEndian(&GetHeld(high->unk430)->actionIndex, 4, 4, 0);
             } else {
                 buffer->SaveDataEndian(&kAbsent, 1, 1, 0);
@@ -280,7 +279,7 @@ void AIProcess::SaveGame(BGSSaveFormBuffer* buffer)
             }
             if (middleHigh->unk230.ptr && GetItem(middleHigh->animationSets, 4).animations) {
                 buffer->SaveDataEndian(&kPresent, 1, 1, 0);
-                buffer->SaveString(GetHeld(middleHigh->unk230)->animEvent.c_str(), 0);
+                buffer->SaveString(GetText(GetHeld(middleHigh->unk230)->animEvent), 0);
             } else {
                 buffer->SaveDataEndian(&kAbsent, 1, 1, 0);
             }

@@ -1,33 +1,25 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; gamebryo/nimain/NiNode_ee1560.h labelled there).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the pinned image listing; gamebryo/nimain/NiNode_ee1560.h labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: Object_f10460::Functionf10460.
 // Object_f10460::Functionf10460: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// Classify, second, first, normal, distance, x, y, z, rotation, r, v, p, a, b, d: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// Object_f10460, Camera_f10460, Plane_f10460, Vector_f10460, Pair_f10460: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Classify, second, first, normal, distance, r, v, p, a, b, d: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// Object_f10460, Plane_f10460, Pair_f10460: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
 // Object_f10460::plane, Object_f10460::children: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
 // camera, culler: GUESS(low)
-// unk00, unk120: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
-// Cull, NiAVObject, NiCullingProcess: from gamebryo/nimain/NiNode_ee1560.h, labelled there
+// unk00, unk110, unk120: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
+// NiCamera: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its base and size, the lens is left as bytes
+// Cull, NiAVObject, NiCullingProcess, NiPoint3, x, y, z, worldRotate, worldTranslate: from gamebryo/nimain/NiNode_ee1560.h, labelled there
 #pragma once
 
 #include <cstdint>
 
 #include "../../gamebryo/nimain/NiNode_ee1560.h"
 
-// What the code uses of Vector: x, y and z.
-struct Vector_f10460
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-static_assert(sizeof(Vector_f10460) == 0xC, "Vector_f10460 size");
-
 // What the code uses of Plane: normal and distance.
 struct Plane_f10460
 {
     // Returns which side of the plane the point lies on: 1 in front, 2 behind, 0 on it.
-    int Classify(const Vector_f10460& v) const
+    int Classify(const NiPoint3& v) const
     {
         float d = normal.y * v.y + normal.x * v.x + normal.z * v.z - distance;
         if (d < 0) {
@@ -39,26 +31,18 @@ struct Plane_f10460
         return 0;
     }
 
-    Vector_f10460 normal;    // 00
-    float         distance;  // 0C
+    NiPoint3 normal;    // 00
+    float    distance;  // 0C
 };
 static_assert(sizeof(Plane_f10460) == 0x10, "Plane_f10460 size");
 
-// What the code uses of the camera: its world rotation and position; the unknown members only keep the places.
-struct Camera_f10460
-{
-    std::uint8_t  unk00[0x7C];     // 00
-    float         rotation[3][3];  // 7C
-    Vector_f10460 first;           // A0
-};
-
-// The part of the culling process this function reads: its camera.
-class NiCullingProcess
+// The camera. Its position and rotation in the world are those of its base; the lens behind them is not read here.
+class NiCamera : public NiAVObject
 {
 public:
-    std::uint64_t  unk00[3];  // 00
-    Camera_f10460* camera;    // 18
+    std::uint8_t unk110[0x188 - 0x110];  // 110
 };
+static_assert(sizeof(NiCamera) == 0x188, "NiCamera size");
 
 // What the code uses of Pair: first and second.
 struct Pair_f10460

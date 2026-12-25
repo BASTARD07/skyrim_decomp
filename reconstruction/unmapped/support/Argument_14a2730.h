@@ -1,27 +1,19 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/FreeFunction_14a3ab0.h and unmapped/support/Objeb1100.h, labelled there; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/FreeFunction_14a3ab0.h and bscore/BSFixedString.h, labelled there; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: Argument_14a2730::ReleaseBitStream.
 // kBool, kInt, kIdentifier, kLocalVar, kMemberVar, kFloat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // Argument_14a2730::ReleaseBitStream, Type, arStream, auiLocalVarBits, auiMemberVarBits, Skip, ReadInline, uiEnd, uiValue, aiBits, iEnd, auiBits: GUESS(low)
 // Argument_14a2730: GUESS(low)
-// kNull, kString, kString_14a2730, value: GUESS(low); names chosen here
+// kNull, kString, kString_14a2730: GUESS(low); names chosen here
 // Function14a3ab0, BitReader14a3ab0, words, offset, reader: from unmapped/support/FreeFunction_14a3ab0.h, labelled there
-// Objeb1100: from unmapped/support/Objeb1100.h, labelled there
-// Objeb1100_14a2730: GUESS(low) STANDIN; partial view of Objeb1100 (unmapped/support/Objeb1100.h), which lacks its value
+// BSFixedString, value: from bscore/BSFixedString.h, labelled there
 // uiLow, uiIndex: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
+#include "../../bscore/BSFixedString.h"
 #include "FreeFunction_14a3ab0.h"
-#include "Objeb1100.h"
-
-// Holds the eight bytes that the destructor of Objeb1100 works on.
-struct Objeb1100_14a2730 : Objeb1100
-{
-    std::uint64_t value;  // 00
-};
-static_assert(sizeof(Objeb1100_14a2730) == 0x8, "Objeb1100_14a2730 size");
 
 // The argument types and the function that skips one argument.
 struct Argument_14a2730
