@@ -9,7 +9,7 @@
 // a_out, kIndexMask, kAgeMask, kInUseBit, kIndexShift: GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer: STANDIN GUESS(low); named as in skyrim_shared/saveload/HandleManager18ff80_442be0.h, declared again because that header has its own NiPointer
 // g_zeroVector: GUESS(low); named as in bshavok/CinfoTransform.h
-// PlayerCamera::Function8f9310, a_x, a_y, a_z, PlayerCamera::unk000, PlayerCamera::unk040, SetGamePosition, a_body, a_position, kCameraMemoryContext, kGameToHavokScale: GUESS(low)
+// PlayerCamera::Function8f9310, a_x, a_y, a_z, PlayerCamera::unk000, PlayerCamera::unk040, TESObjectREFR::unk60, SetGamePosition, a_body, a_position, kCameraMemoryContext, kGameToHavokScale: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -72,13 +72,15 @@ inline void SetGamePosition(bhkRigidBody& a_body, const NiPoint3& a_position)
     a_body.SetPosition(scaled);
 }
 
-// Partial view: the slots after those of the form and the members after the data are left out.
+// Partial view: the slots after those of the form are left out, and the members after the data are not named.
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
-    OBJ_REFR data;  // 40
+    OBJ_REFR     data;         // 40
+    std::uint8_t unk60[0x40];  // 60
 };
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 // Partial view: its members are left out.
 class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState, public BSTEventSink<BSTransformDeltaEvent>, public BSTEventSink<bhkCharacterMoveFinishEvent>, public IPostAnimationChannelUpdateFunctor

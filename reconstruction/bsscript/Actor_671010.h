@@ -21,8 +21,6 @@
 #include "../skyrim_shared/refs/TESObjectREFR_2f60c0.h"
 #include "../bsaudio/BSSoundHandle_164a40.h"
 
-// The handle that names no actor.
-
 using ActorPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;
 
 // Partial view: only its count; the base classes and members around it are left out.

@@ -41,8 +41,6 @@ void MovementReadStream::ReadArray(BSTArray<T>& a_array)
     }
 }
 
-// The cell or world space a location lies in; its own members are not declared.
-
 // Tells an actor to appear at a place, facing a given way.
 class MovementMessageWarpToLocation : public MovementMessage
 {

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the executable's run-time type information; the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read; the array helpers are those of bscore/BSTArray_ce0980.h.
+// Code origin: drafted from the pinned image listing before the cited sibling body was read; the array helpers are those of bscore/BSTArray_ce0980.h, which names their sources (fo4-private for Add).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_6_f4_mbstarray-nipoint3copy.cpp:82
 // BSFurnitureMarkerNode, BSFurnitureMarker, markers, offset, heading: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

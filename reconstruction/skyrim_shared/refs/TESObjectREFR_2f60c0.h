@@ -29,6 +29,7 @@
 // GetKillQueued, SetKillQueued, CleanUpOtherMobileObjects, UnloadPermanentMagic, CheckSummonedActor, DeleteCastPowers, ClearMagicCasters, GetProcessLevel, GetActorHandle, SetPathfindingGoal, RemoveActorFromPlayercombatList, GetAutoAimActorSimple, ClearAutoAim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); merged units name most of these callees by address
 // RemoveHeadTrackTarget, GetDeathForce, GetDeathForceDirection, ClearCurrentDataforProcess, CheckforNewPackage, ActorPackage, CurrentPackage, pPackage, TESObjectREFR::HasAddonFlags, TESObjectREFR::AddMasterParticleAddonNodes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged gamebryo/nimain/BSFadeNode_2e63b0.h and the CrashLogger PDB call HasAddonFlags BSFadeNode::HasAddonMarkerFlag
 // TESNPC::ClearUniqueActor, ReferenceBaseData::IsUniqueActor (a member of TESNPC here), TESObjectREFR::GetTopicInfoForPlayerGreeting, TESQuest::GetAliasedRef, TESQuest::GetAllMatchingInfosFunctor, TESTopic::GetAllMatchingInfos, TESTopic::GetMatchingInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// The callee GetAliasedRef has another name in the CrashLogger names and in the merged quest/TESQuest_3d8590.h: CreateRefHandleByAliasID
 // PlayerCharacter_IsPCYoung (PlayerCharacter::IsPCYoung here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged skyrim/ai/AIProcess_6eca70.h uses
 // kMaxPath, HasAddonFlags::a_node, AddMasterParticleAddonNodes::a_node: GUESS(low)
@@ -397,7 +398,7 @@ public:
 
     ActorHandle      GetActorHandle();                                 // callee at 0x687400
     ObjectRefHandle  GetCurrentTarget();                               // callee at 0x67f470
-    PROCESS_TYPE     GetProcessLevel() const;                          // 0x6af250
+    PROCESS_TYPE     GetProcessLevel() const;                          // callee at 0x6af250
     bool             GetKillQueued() const;                            // callee at 0x677c40
     void             SetKillQueued(bool a_queued);                     // callee at 0x677c70
     bool             IsInDialogue();                                   // callee at 0x6a15e0
