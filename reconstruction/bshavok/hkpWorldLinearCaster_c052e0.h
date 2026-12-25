@@ -12,6 +12,7 @@
 // Partial declarations for this unit: other units of these classes still keep their own.
 
 struct hkpCdPoint;
+struct hkpCollisionAgentConfig;
 struct hkpLinearCastInput;
 
 class hkpCdPointCollector
@@ -65,7 +66,10 @@ static_assert(sizeof(hkpCollisionInput) == 0x60, "hkpCollisionInput size");
 
 struct alignas(0x10) hkpLinearCastCollisionInput : public hkpCollisionInput
 {
-    std::uint8_t unk60[0x20];  // 60
+    hkVector4 path;                    // 60
+    float maxExtraPenetration;         // 70
+    float cachedPathLength;            // 74
+    hkpCollisionAgentConfig* config;   // 78
 };
 static_assert(sizeof(hkpLinearCastCollisionInput) == 0x80, "hkpLinearCastCollisionInput size");
 

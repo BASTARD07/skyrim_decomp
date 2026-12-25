@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ValueAndConditionsEffect, ModifyActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// secondActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its actorValue, renamed because the base class has a member of that name
+// secondActorValue: GUESS(low); the community header calls it actorValue, which the base class has too
 // g_float20ab8d0, g_float20ab8e8: GUESS(low); named by address, the shares of the two cases
 // pad9C: GUESS(low)
 #pragma once

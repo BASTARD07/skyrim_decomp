@@ -1,10 +1,10 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; sibling sources; CrashLogger PDB names; the pinned image listing)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpCdBody, hkpBroadPhaseHandle, hkpTypedBroadPhaseHandle, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their virtual functions, parameters and members, except: the members of hkpCollisionFilter are not named, its own function Init is not declared, and the functions declared bool there return hkBool here
+// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpFilterType, hkpCdBody, hkpBroadPhaseHandle, hkpTypedBroadPhaseHandle, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their virtual functions, parameters and members, except: the function Init of hkpCollisionFilter is not declared declared, and the functions declared bool there return hkBool here
 // The order of the two IsCollisionEnabled overloads of hkpShapeCollectionFilter: OBSERVED; the listings show the one with two keys in slot 00; the community declaration numbers them 1 and 2
 // hkpCollisionFilterList: EXE_RTTI
-// filters, GetOwnerCollidable, GetRootCollidable: GUESS(low)
+// filters, unk30, unk3C, GetOwnerCollidable, GetRootCollidable: GUESS(low)
 // hkBool: from hkBool.h, labelled there
 #pragma once
 
@@ -110,6 +110,8 @@ public:
     virtual hkBool IsCollisionEnabled(const hkpWorldRayCastInput& a_input, const hkpCollidable& a_collidable) const = 0;  // 01
 };
 
+enum class hkpFilterType : std::uint32_t;
+
 // The bases are in the order the run-time type information records.
 class hkpCollisionFilter : public hkReferencedObject,
                            public hkpCollidableCollidableFilter,
@@ -121,7 +123,9 @@ public:
     // The filters here are asked about shape pairs only.
     using hkpShapeCollectionFilter::IsCollisionEnabled;
 
-    std::uint8_t unk30[0x18];  // 30
+    std::uint32_t unk30[2];  // 30
+    hkpFilterType type;      // 38
+    std::uint32_t unk3C[3];  // 3C
 };
 static_assert(sizeof(hkpCollisionFilter) == 0x48, "hkpCollisionFilter size");
 

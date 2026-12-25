@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffect, ActiveEffect::Flag, ValueModifierEffect, MagicTarget, ActorValueOwner, ActorState, Actor, TESObjectREFR, ActorValue, ACTOR_VALUE_MODIFIER, ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial, only the members these units use have their names
 // kHasConditions, IsDead, GetHeading, GetActorValue, RestoreActorValue, GetActorValueModifier, VisitEffects, ForEachActiveEffectVisitor, Accept, ForEachResult, kStop, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with the virtual functions, parameters and members of ActiveEffect and ValueModifierEffect
-// SpellDispelData, postUpdateDispelList, MagicTarget::flags, actorState1, actorState2, TESBoundObject, TESObjectCELL, objectReference, angle, location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicTarget::SpellDispelData, postUpdateDispelList, MagicTarget::flags, actorState1, actorState2, TESBoundObject, TESObjectCELL, objectReference, angle, location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The offsets of the members of TESObjectREFR are those of its CrashLogger layout.
 // GetMagnitude: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged unit skyrim/magic/ValueModifierEffect_5e7570.h binds the same callee
 // GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h uses the same name
@@ -29,7 +29,6 @@ class NiPoint3;
 class TESBoundObject;
 class TESObjectCELL;
 class TESRace;
-struct SpellDispelData;
 
 enum class ActorValue
 {
@@ -197,6 +196,8 @@ public:
         virtual ~ForEachActiveEffectVisitor() {}                               // 00
         virtual BSContainer::ForEachResult Accept(ActiveEffect* a_effect) = 0;  // 01
     };
+
+    struct SpellDispelData;
 
     virtual ~MagicTarget();  // 00
 
