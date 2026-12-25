@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2404,
-      "matched_bytes": 593309
+      "verified_matches": 2530,
+      "matched_bytes": 610303
     },
     "brekembe": {
       "handle": "brekembe",
@@ -88,8 +88,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1398,
-      "matched_bytes": 276544
+      "verified_matches": 1494,
+      "matched_bytes": 293540
     },
     "david581": {
       "handle": "david581",
@@ -187,8 +187,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1299,
-      "matched_bytes": 148812
+      "verified_matches": 1470,
+      "matched_bytes": 170655
     },
     "paultony7": {
       "handle": "paultony7",
@@ -295,8 +295,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 31513,
-      "matched_bytes": 1549541
+      "verified_matches": 31530,
+      "matched_bytes": 1551554
     },
     "struggle387": {
       "handle": "struggle387",
@@ -403,8 +403,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6499,
-      "matched_bytes": 833539
+      "verified_matches": 6630,
+      "matched_bytes": 838227
     }
   }
 }
