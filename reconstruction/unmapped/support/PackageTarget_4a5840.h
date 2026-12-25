@@ -7,10 +7,10 @@
 // PackageTarget::PackageTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PackageTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // PackageTarget::Target, handle, object, objType, aliasID, interruptTarg, targType, target, value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// formID: GUESS(low)
 // BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // PACK_TARG_TYPE, PTT_REFERENCE, PTT_OBJECT, PTT_TYPE, PTT_LINKEDREF, PTT_REF_ALIAS, PTT_INTERRUPT_DATA, PTT_SELF: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PACK_TARG_FILE, PACK_TARG_FILE_ALT, eTargType, iFormID, iValue, fPadding: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PACK_TARG_FILE, PACK_TARG_FILE_ALT, eTargType, iFormID, iValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// unk0C: GUESS(low); the offset
 // PackageTarget::GetDescription, PackageTarget::LoadGame, PackageTarget::GetTargReference, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType, PackageTarget::SetTargType, PackageTarget::SetTargValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_file, a_description, a_parent, a_buffer, a_type, a_value: GUESS(low)
 // TESForm, BSString, ObjectRefHandle, kNullHandle: from unmapped/support/PackageLocation_4a4c30.h, labelled there
@@ -41,7 +41,7 @@ struct PACK_TARG_FILE
     std::uint8_t  eTargType;  // 00
     std::uint32_t iFormID;    // 04
     std::int32_t  iValue;     // 08
-    float         fPadding;   // 0C
+    float         unk0C;      // 0C
 };
 static_assert(sizeof(PACK_TARG_FILE) == 0x10, "PACK_TARG_FILE size");
 
@@ -66,7 +66,6 @@ public:
         std::uint32_t   objType;
         std::uint32_t   aliasID;
         std::int32_t    interruptTarg;
-        std::uintptr_t  formID;  // the form number as a plugin record gives it
     };
 
     PackageTarget(PACK_TARG_FILE* a_file);

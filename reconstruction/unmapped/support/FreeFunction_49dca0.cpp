@@ -65,21 +65,22 @@ bool Function49dca0(const TESForm* a_form, PACKAGE_OBJECT_TYPE a_type)
             }
             break;
         case FormType::Armor:
-            if (a_type == POTYPE_ARMO || (a_type >= POTYPE_CLOT && a_type <= POTYPE_WEAR)) {
+            if (a_type == POTYPE_ARMO || (a_type >= POTYPE_COMBAT_WEARABLE && a_type <= POTYPE_WEARABLE)) {
                 matches = true;
             }
             break;
         case FormType::Weapon:
             switch (a_type) {
             case POTYPE_WEAP:
-            case POTYPE_CLOT:
-            case POTYPE_WEAR:
+            case POTYPE_COMBAT_WEARABLE:
+            case POTYPE_WEARABLE:
                 matches = true;
                 break;
             case POTYPE_WEAP_MELEE:
             case POTYPE_WEAP_RANGED: {
                 const TESObjectWEAP* weapon = static_cast<const TESObjectWEAP*>(a_form);
                 const int            type = weapon->animationType;
+                // NOTE: original also takes -1, which is not one of the kinds of weapon, for a melee weapon.
                 if (type >= -1 && type <= kTwoHandAxe && a_type == POTYPE_WEAP_MELEE) {
                     matches = true;
                 } else if (weapon->IsRangedKind() && a_type == POTYPE_WEAP_RANGED) {
@@ -90,7 +91,7 @@ bool Function49dca0(const TESForm* a_form, PACKAGE_OBJECT_TYPE a_type)
             }
             break;
         case FormType::Ammo:
-            if (a_type == POTYPE_AMMO || (a_type >= POTYPE_CLOT && a_type <= POTYPE_WEAR)) {
+            if (a_type == POTYPE_AMMO || (a_type >= POTYPE_COMBAT_WEARABLE && a_type <= POTYPE_WEARABLE)) {
                 matches = true;
             }
             break;

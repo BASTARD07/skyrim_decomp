@@ -24,7 +24,7 @@ void PackageLocation::GetDescription(BSString& a_description, TESForm* a_parent)
     } break;
     case kInCell: {
         // NOTE: original looks the cell up a second time.
-        const char* cellName = Function4a35f0() ? static_cast<TESForm*>(Function4a35f0())->GetFormEditorID() : "(none)";
+        const char* cellName = GetCell() ? GetCell()->GetFormEditorID() : "(none)";
         a_description.Function127190("In cell '%s'", cellName);
     } break;
     case kNearPackageStartLocation:

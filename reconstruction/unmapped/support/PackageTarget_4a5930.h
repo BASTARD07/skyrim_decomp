@@ -3,7 +3,7 @@
 // Code origin: the declarations are in PackageTarget_4a5840.h.
 // PackageTarget::PackageTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the constructor for the shorter record
 // a_file: GUESS(low) STANDIN; placeholder names
-// formID, iFormID, eTargType, iValue, aliasID, object, PACK_TARG_TYPE, PACK_TARG_FILE_ALT: from unmapped/support/PackageTarget_4a5840.h, labelled there
+// iFormID, eTargType, iValue, aliasID, object, PACK_TARG_TYPE, PACK_TARG_FILE_ALT: from unmapped/support/PackageTarget_4a5840.h, labelled there
 #pragma once
 
 #include "PackageTarget_4a5840.h"

@@ -70,7 +70,7 @@ bool PackageLocation::IsAtLocation(Actor* a_actor, std::uint32_t a_radius)
         }
     } break;
     case kInCell: {
-        TESObjectCELL* cell = static_cast<TESObjectCELL*>(Function4a35f0());
+        TESObjectCELL* cell = GetCell();
         if (cell && actorCell == cell) {
             atLocation = true;
         }

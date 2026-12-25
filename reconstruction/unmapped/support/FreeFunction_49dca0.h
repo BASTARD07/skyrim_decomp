@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: declarations as labelled below.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:274
-// PACKAGE_OBJECT_TYPE, POTYPE_NONE, POTYPE_ACTI, POTYPE_ARMO, POTYPE_BOOK, POTYPE_CONT, POTYPE_DOOR, POTYPE_INGR, POTYPE_LIGH, POTYPE_MISC, POTYPE_FLOR, POTYPE_FURN, POTYPE_WEAP, POTYPE_AMMO, POTYPE_KEYM, POTYPE_ALCH, POTYPE_FOOD, POTYPE_CLOT, POTYPE_WEAR: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PACKAGE_OBJECT_TYPE, POTYPE_NONE, POTYPE_ACTI, POTYPE_ARMO, POTYPE_BOOK, POTYPE_CONT, POTYPE_DOOR, POTYPE_INGR, POTYPE_LIGH, POTYPE_MISC, POTYPE_FLOR, POTYPE_FURN, POTYPE_WEAP, POTYPE_AMMO, POTYPE_KEYM, POTYPE_ALCH, POTYPE_FOOD: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// POTYPE_COMBAT_WEARABLE, POTYPE_WEARABLE: GUESS(low); after what answers to them: armor, weapons and ammunition
 // POTYPE_WEAP_MELEE, POTYPE_WEAP_RANGED, POTYPE_SPELL, POTYPE_SPELL_RANGED, POTYPE_SPELL_TOUCH, POTYPE_SPELL_SELF, POTYPE_ACTOR, POTYPE_FURN_BED, POTYPE_FURN_CHAIR, POTYPE_SHOUT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MagicItem, TESObjectTREE, TESFurniture, TESObjectWEAP: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with the members that this function uses
 // Delivery, kSelf, kTouch, kAimed, MagicItem::GetDelivery, MagicItem::IsFood, produceItem, animationType, WEAPON_TYPE, kTwoHandAxe, kBow, kStaff, kCrossbow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -38,8 +39,8 @@ enum PACKAGE_OBJECT_TYPE
     POTYPE_KEYM = 13,
     POTYPE_ALCH = 14,
     POTYPE_FOOD = 15,
-    POTYPE_CLOT = 16,
-    POTYPE_WEAR = 17,
+    POTYPE_COMBAT_WEARABLE = 16,
+    POTYPE_WEARABLE = 17,
     POTYPE_WEAP_MELEE = 19,
     POTYPE_WEAP_RANGED = 20,
     POTYPE_SPELL = 21,

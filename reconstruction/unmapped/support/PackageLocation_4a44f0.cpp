@@ -111,7 +111,7 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext* a_context, TESObje
             }
         } break;
         case kInCell: {
-            TESObjectCELL* cell = static_cast<TESObjectCELL*>(Function4a35f0());
+            TESObjectCELL* cell = GetCell();
             if (cell) {
                 atLocation = cell->IsInteriorCell() && a_ref->parentCell == cell;
             }

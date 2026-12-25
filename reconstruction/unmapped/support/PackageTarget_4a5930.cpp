@@ -17,7 +17,8 @@ PackageTarget::PackageTarget(PACK_TARG_FILE_ALT* a_file)
     case PTT_REFERENCE:
     case PTT_OBJECT:
     case PTT_LINKEDREF:
-        target.formID = a_file->iFormID;
+        // NOTE: original keeps the form number of the record in the pointer member, also for the kinds that are not a form.
+        target.object = reinterpret_cast<TESForm*>(static_cast<std::uintptr_t>(a_file->iFormID));
         break;
     case PTT_TYPE:
     case PTT_REF_ALIAS:
@@ -25,6 +26,7 @@ PackageTarget::PackageTarget(PACK_TARG_FILE_ALT* a_file)
         target.aliasID = a_file->iFormID;
         break;
     case PTT_SELF:
+        // NOTE: original clears the pointer member here, after the change of kind has already cleared the handle.
         target.object = nullptr;
         break;
     }
