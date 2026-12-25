@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiTexture32d910, BSTextureSet_32d910: GUESS(low) STANDIN
-// Function14ec0a0, a_path, a_unk2, a_texture, a_unk4, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, GetTexturePath, a_slot, SetTexture, g_textureFolder1836780, texture, name, path, strcpy_s, strcat_s: GUESS(low)
+// Function14ec0a0, a_path, a_unk2, a_texture, a_unk4, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, GetTexturePath, a_slot, g_textureFolder1836780, texture, name, path, strcpy_s, strcat_s: GUESS(low)
+// SetTexture: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "gamebryo/nimain/NiPointer.h"

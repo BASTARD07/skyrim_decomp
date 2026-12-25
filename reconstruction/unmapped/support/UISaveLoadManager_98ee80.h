@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SaveLoadEvent98ee80, SaveLoadSink98ee80, Callbacks98ee80, SingletonBase98ee80, ExternalTexture116f410, SaveEntries98ee80, Stringeb0f90, SaveLoadSource62f900, SaveLoadEvents159a8d0, UISaveLoadManager_98ee80: GUESS(low) STANDIN
-// ProcessEvent, a_event, g_instance31e0140, unk00, texture, unk08, unk0C, filePath, head, size, a_text, Functioneb0f90, Functioneb1100, data, Function62f900, a_sink, source, Function159a8d0, unk18, unk30, unk40, unk48, unk50, unk58, unk60, unk61: GUESS(low)
+// ProcessEvent, a_event, g_instance31e0140, unk00, texture, unk08, unk0C, filePath, head, size, a_text, data, Function62f900, a_sink, source, Function159a8d0, unk18, unk30, unk40, unk48, unk50, unk58, unk60, unk61: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -65,11 +65,8 @@ public:
 class Stringeb0f90
 {
 public:
-    explicit Stringeb0f90(const char* a_text) { Functioneb0f90(a_text); }
-    ~Stringeb0f90() { Functioneb1100(); }
-
-    void Functioneb0f90(const char* a_text);
-    void Functioneb1100();
+    explicit Stringeb0f90(const char* a_text);  // callee at 0xeb0f90
+    ~Stringeb0f90();                            // callee at 0xeb1100
 
     const char* data;  // 00
 };

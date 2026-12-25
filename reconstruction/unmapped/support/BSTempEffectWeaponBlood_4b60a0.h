@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiObject15153e0, BSTempEffect4a9910, BloodyWeapons20b2f60, BSTempEffectWeaponBlood_4b60a0: GUESS(low) STANDIN
-// Function15153e0, a_alpha, Function4a9910, a_time, unk08, age, unk14, unk18, lifetime, unk24, unk28, Function4b6800, a_weapon, unk00, capacity, free, lastFree, sentinel, unk20, entries, g_bloodyWeapons20b2f60, g_fadeTime20b2fb0, g_unk20b2fc8, g_unk20b2fe0, Function1558820, a_unk1, a_unk2, Clamp01, a_value, positive, Update, weapon, alpha, done, left, newAlpha: GUESS(low)
+// Function15153e0, a_alpha, Function4a9910, a_time, unk08, age, unk14, unk18, lifetime, unk24, unk28, Function4b6800, a_weapon, unk00, capacity, free, lastFree, sentinel, unk20, entries, g_bloodyWeapons20b2f60, g_fadeTime20b2fb0, g_unk20b2fc8, g_unk20b2fe0, Function1558820, a_unk1, a_unk2, Clamp01, a_value, positive, weapon, alpha, done, left, newAlpha: GUESS(low)
+// Update: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "gamebryo/nimain/NiPointer.h"

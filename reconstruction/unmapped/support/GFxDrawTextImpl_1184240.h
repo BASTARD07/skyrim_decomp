@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GMemoryHeap1184240, HtmlImageTags1184240, StringDatacfeb40, GStringcfeb40, StyledTexte4f680, DrawTextManager1180f60, GFxDrawTextImpl_1184240: GUESS(low) STANDIN
-// a_heap, data, size, capacity, heap, Functiond8de50, refCount, text, Functioncfeb40, ToCStr, bits, Functione4f680, a_text, a_size, a_unk3, a_images, a_unk5, a_unk6, a_unk7, Function1180f60, unk00, SetHtmlText, manager, Function1182f20, a_manager, images, styledText: GUESS(low)
+// a_heap, data, size, capacity, heap, Functiond8de50, refCount, text, Functioncfeb40, ToCStr, bits, Functione4f680, a_text, a_size, a_unk3, a_images, a_unk5, a_unk6, a_unk7, Function1180f60, unk00, manager, Function1182f20, a_manager, images, styledText: GUESS(low)
+// SetHtmlText: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>

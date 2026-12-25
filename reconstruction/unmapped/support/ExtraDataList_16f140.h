@@ -14,7 +14,8 @@ class bhkWorld16f140 : public NiRefObject
 {
 };
 
-// guess: counts the object before it takes it over.
+// guess: the counted pointer of the engine as this function has it: the copy counts the object before it stores it.
+// The merged NiPointer stores first, which gives other code here.
 template <class T>
 class CountedPointer16f140
 {

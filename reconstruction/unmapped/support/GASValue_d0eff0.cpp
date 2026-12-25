@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -9,6 +9,7 @@
 
 #include <cmath>
 
+// guess: gives the value as a whole number of 32 bits, by the rules of the script language.
 std::uint32_t GASValue_d0eff0::ToUInt32(GASEnvironmentd0eff0* a_env) const
 {
     if (type == kInteger) {

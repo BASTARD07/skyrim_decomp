@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GASEnvironmentd0eff0, GASValue_d0eff0: GUESS(low) STANDIN
-// ToUInt32, a_env, Functiond0e090, kInteger, type, integer, number, IsNotFinite, a_value, kExponent, bits, value, wrapped: GUESS(low)
+// a_env, Functiond0e090, kInteger, type, integer, number, IsNotFinite, a_value, kExponent, bits, value, wrapped: GUESS(low)
+// ToUInt32: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>

@@ -14,8 +14,8 @@ void PlayerCharacter_7414c0::StartWaiting(int a_hours)
         g_saveLoad3223e60->Function623160();
     }
     const float now = g_calendar21a05d0->Function646020();
-    EventSources1da8f0* const sources = Function1da8f0();
-    SleepStartEvent7414c0 event;
+    ScriptEventSourceHolder1da8f0* const sources = ScriptEventSourceHolder1da8f0::Function1da8f0();
+    SleepStartEvent76e430 event;
     event.start = now;
     event.desiredEnd = now + a_hours * (1.0F / 24.0F);
     sources->sleepStart.Function76e430(&event);

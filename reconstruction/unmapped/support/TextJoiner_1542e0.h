@@ -10,7 +10,7 @@
 #include <cstdint>
 #include <cstring>
 
-// noexcept: a guess; the caller has one guarded region, which starts at the free
+// noexcept: the exception data of 0x1542e0 has a terminate state, and it covers the free only
 inline void FreeText(char* a_text) noexcept
 {
     MemoryManager::Instance().Deallocate(a_text, false);

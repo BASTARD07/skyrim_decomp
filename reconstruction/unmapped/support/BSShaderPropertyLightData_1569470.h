@@ -2,8 +2,9 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ArraySizece0980, BSGeometry1569cc0, LightGeometryNode1569cc0, LightGeometry1569cc0, BSLight1569470, LightStorage1569470, LightArray1569470, BSShaderPropertyLightData_1569470: GUESS(low) STANDIN
-// Functionce0980, a_data, a_to, a_from, a_count, a_itemSize, size, unk04, Function1569cc0, a_geometry, a_unk2, first, last, count, next, previous, refCount, unk38, unk40, geometry, data, capacity, unk0C, Erase, a_index, items, PopLightListFence, kNoFence, lights, fence, unk1C, unk20, i, light: GUESS(low)
+// Functionce0980, a_data, a_to, a_from, a_count, a_itemSize, size, unk04, Function1569cc0, a_geometry, a_unk2, first, last, count, next, previous, refCount, unk38, unk40, geometry, data, capacity, unk0C, IsEmpty, Erase, a_index, items, kNoFence, lights, fence, unk1C, unk20, i, light: GUESS(low)
 // luminance, lodDimmer, pointLight, ambientLight, dynamic: CRASHLOGGER_PDB(59818@2026.10.24)
+// PopLightListFence: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>
@@ -66,6 +67,7 @@ struct LightStorage1569470
 class LightArray1569470 : public LightStorage1569470, public ArraySizece0980
 {
 public:
+    bool IsEmpty() const { return size == 0; }
     void Erase(std::uint32_t a_index)
     {
         BSLight1569470** const items = data;
@@ -77,7 +79,8 @@ public:
             Functionce0980(items, a_index, a_index + 1, size - a_index - 1, sizeof(BSLight1569470*));
             --size;
         }
-    }};
+    }
+};
 
 class BSShaderPropertyLightData_1569470
 {

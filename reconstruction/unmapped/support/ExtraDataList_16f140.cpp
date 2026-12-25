@@ -7,6 +7,8 @@
 // CI hash: 0x16f140 ?GetHavokWorld@ExtraDataList_16f140@@QEBAPEAVbhkWorld16f140@@XZ
 #include "ExtraDataList_16f140.h"
 
+// guess: gives the physics world of a cell, or nothing.
+// NOTE: original lets its own use of the world go before it returns the pointer; the extra data keeps the world alive.
 bhkWorld16f140* ExtraDataList_16f140::GetHavokWorld() const
 {
     const ExtraHavok16f140* const extra = Function17e840(1);

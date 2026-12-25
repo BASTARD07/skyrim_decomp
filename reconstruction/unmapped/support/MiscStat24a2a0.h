@@ -1,23 +1,26 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSFixedString24a2a0, ActorValueOwner24a2a0, Actor24a2a0, PlayerCharacter24a2a0, MiscStat24a2a0: GUESS(low) STANDIN
-// a_other, Functioneb1040, Functioneb1100, data, Unk_01, Unk_02, GetBaseActorValue, a_value, unk00, valueOwner, Function24a2a0, a_unk1, name, unk08, g_player31df300: GUESS(low)
+// StringEntryeb1100, BSFixedString24a2a0, ActorValueOwner24a2a0, ActorBase24a2a0, Actor24a2a0, PlayerCharacter24a2a0, MiscStat24a2a0: GUESS(low) STANDIN
+// a_other, data, entry, Unk_01, Unk_02, GetBaseActorValue, a_value, Function24a2a0, a_unk1, name, unk08, g_player31df300: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
+// guess: holds one use of the text of a string.
+class StringEntryeb1100
+{
+public:
+    StringEntryeb1100(const StringEntryeb1100& a_other);  // callee at 0xeb1040
+    ~StringEntryeb1100();                                 // callee at 0xeb1100
+
+    const char* data;  // 00
+};
+
 class BSFixedString24a2a0
 {
 public:
-    BSFixedString24a2a0(const BSFixedString24a2a0& a_other) { Functioneb1040(a_other); }
-    ~BSFixedString24a2a0() { Functioneb1100(); }
-
-    void Functioneb1040(const BSFixedString24a2a0& a_other);
-    // noexcept: a guess; the callers keep no state for a release that throws
-    void Functioneb1100() noexcept;
-
-    const char* data;  // 00
+    StringEntryeb1100 entry;  // 00
 };
 
 class ActorValueOwner24a2a0
@@ -29,11 +32,16 @@ public:
     virtual float GetBaseActorValue(std::uint32_t a_value);  // 03
 };
 
-class Actor24a2a0
+class ActorBase24a2a0
 {
 public:
-    std::uint8_t unk00[0xB8];          // 00
-    ActorValueOwner24a2a0 valueOwner;  // B8
+    virtual ~ActorBase24a2a0();  // 00
+
+    std::uint64_t unk08[0x16];  // 08
+};
+
+class Actor24a2a0 : public ActorBase24a2a0, public ActorValueOwner24a2a0
+{
 };
 
 class PlayerCharacter24a2a0 : public Actor24a2a0

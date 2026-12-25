@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ClearHeadtrackTarget: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESObjectREFR, HighProcessData_71dcf0: GUESS(low) STANDIN
+// TESForm71dcf0, TESObjectREFR71dcf0, HighProcessData_71dcf0: GUESS(low) STANDIN
 // unk08, g_null219e55c, a_type, a_setDefault, Function71fa50, a_target, Function71ea00, unk000, headTrackTargets, headTracked, target, handle: GUESS(low)
 #pragma once
 
@@ -10,10 +10,10 @@
 
 #include <cstdint>
 
-class TESForm
+class TESForm71dcf0
 {
 public:
-    virtual ~TESForm();  // 00
+    virtual ~TESForm71dcf0();  // 00
 
     void* sourceFiles;        // 08
     std::uint32_t formFlags;  // 10
@@ -24,7 +24,7 @@ public:
     std::uint32_t unk1C;      // 1C
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+class TESObjectREFR71dcf0 : public TESForm71dcf0, public BSHandleRefObject
 {
 };
 
@@ -34,10 +34,10 @@ class HighProcessData_71dcf0
 {
 public:
     void ClearHeadtrackTarget(int a_type, bool a_setDefault);
-    void Function71fa50(int a_type, TESObjectREFR* a_target);
+    void Function71fa50(int a_type, TESObjectREFR71dcf0* a_target);
     void Function71ea00();
 
     std::uint8_t unk000[0x140];                          // 000
-    BSPointerHandle<TESObjectREFR> headTrackTargets[6];  // 140
+    BSPointerHandle<TESObjectREFR71dcf0> headTrackTargets[6];  // 140
     bool headTracked[6];                                 // 158
 };

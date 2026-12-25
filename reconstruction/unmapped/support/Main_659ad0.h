@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Frustum659ad0, NiCamera659ad0, CullingProcess659ad0, TES659ad0, ShadowSceneNode1510b60, Scene659ad0, UpdateScope659ad0, Main_659ad0: GUESS(low) STANDIN
-// left, right, top, bottom, nearDistance, farDistance, orthographic, unk00, unk000, frustum, Functionf04850, a_frustum, camera, Function1a9df0, a_process, a_unk2, a_unk3, Function1a97b0, Function1510b60, a_camera, g_scene3230740, g_process34362a0, g_tes32303b8, g_shadowScene20d68b0, g_process3436048, g_updating332e470, UpdateCullingFrustum, context, scope: GUESS(low)
+// left, right, top, bottom, nearDistance, farDistance, orthographic, unk00, unk000, frustum, Functionf04850, a_frustum, camera, Function1a9df0, a_process, a_unk2, a_unk3, Function1a97b0, Function1510b60, a_camera, g_scene3230740, g_process34362a0, g_tes32303b8, g_shadowScene20d68b0, g_process3436048, g_updating332e470, context, scope: GUESS(low)
+// UpdateCullingFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "bscore/AutoMemContext.h"

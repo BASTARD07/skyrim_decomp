@@ -7,6 +7,7 @@
 // CI hash: 0x7eb550 ??0GrenadeProjectile@@QEAA@XZ
 #include "GrenadeProjectile_7eb550.h"
 
+// guess: makes a grenade that touched nothing yet.
 GrenadeProjectile::GrenadeProjectile() :
     unk1E8(false)
 {

@@ -4,8 +4,9 @@
 // EventSourcecf2b60, ControlMap_cefaa0: GUESS(low) STANDIN
 // newFlags, oldFlags, Functioncf2b60, a_event, a_flags, a_enable, a_storeState, kNotStored, unk000, events, unk060, storedControls, event: GUESS(low)
 // UserEventEnabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ToggleControls, enabledControls: GUESS(low); named after the members of ControlMap in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
+// enabledControls: GUESS(low); named after the members of ControlMap in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 // sinks, pendingRegisters, pendingUnregisters, lock, notifying: CRASHLOGGER_PDB(59818@2026.10.24)
+// ToggleControls: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "bscore/BSSpinLock.h"

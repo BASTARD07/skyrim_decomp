@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -11,7 +11,7 @@
 void BSShaderPropertyLightData_1569470::PopLightListFence(BSGeometry1569cc0* a_geometry)
 {
     unk20 = fence != kNoFence;
-    for (std::uint32_t i = lights.size - 1; lights.size && i >= fence && i != 0xFFFFFFFF; --i) {
+    for (std::uint32_t i = lights.size - 1; !lights.IsEmpty() && i >= fence && i != 0xFFFFFFFF; --i) {
         BSLight1569470* const light = lights.data[i];
         if (!light->dynamic) {
             light->geometry.Function1569cc0(a_geometry, false);

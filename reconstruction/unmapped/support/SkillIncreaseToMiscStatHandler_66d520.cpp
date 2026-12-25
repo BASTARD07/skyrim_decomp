@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -13,10 +13,9 @@ int SkillIncreaseToMiscStatHandler_66d520::ProcessEvent(const SkillIncreaseEvent
     if (a_event->player && a_event->player == g_player31df300) {
         g_skillIncreases31a5058.Function24a2a0(false);
         const BSFixedString24a2a0 name(g_skillIncreases31a5058.name);
-        const int value = static_cast<int>(a_event->player->valueOwner.GetBaseActorValue(a_event->actorValue));
-        ScriptEventSourceHolder66d520* const holder = ScriptEventSourceHolder66d520::Function1da8f0();
-        holder->trackedStats.Function24aa30(TrackedStatsEvent66d520(name, value));
-        return 0;
+        const int value = static_cast<int>(a_event->player->GetBaseActorValue(a_event->actorValue));
+        ScriptEventSourceHolder1da8f0* const holder = ScriptEventSourceHolder1da8f0::Function1da8f0();
+        holder->trackedStats.Function24aa30(TrackedStatsEvent24aa30(name, value));
     }
     return 0;
 }
