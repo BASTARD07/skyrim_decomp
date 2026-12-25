@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources named below but not opened; the pinned image listing).
-// Code origin: original declarations from the pinned image listing; the descriptor layout follows the merged unit gamebryo/nimain/BSCullingProcess_152b6d0.
+// Code origin: declarations from the pinned image listing and the community headers, except NiRefObject and NiPointer, which follow the merged header named under Adapted bodies; the descriptor layout follows the merged unit gamebryo/nimain/BSCullingProcess_152b6d0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiRefObject and NiPointer, from the merged header bsshader/ImageSpaceTexture_1554ed0.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)

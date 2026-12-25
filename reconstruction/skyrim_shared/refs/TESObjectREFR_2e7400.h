@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources; Fallout 4 PDB names through a merged unit).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: InitScripts, IsDeleted and GetHandle from the cited sibling file (CC0-1.0), whose copy of NiPointer also shaped this one; NiPointer::Attach and the copy constructor from the third cited sibling file (CC0-1.0) and the merged bscore/CountedReference.h; the handle lookup from the merged header skyrim_shared/refs/BSPointerHandleLookup.h; GetContainer from the merged unit skyrim_shared/refs/TESObjectREFR.cpp.
+// Adapted bodies: InitScripts, IsDeleted and GetHandle from f4blk_1403f0000_d_f4.cpp:640 (CC0-1.0), whose copy of NiPointer also shaped this one; GetHandle also after f4blk_140400000_d_f4.cpp:234 (CC0-1.0); NiPointer::Attach and the copy constructor from f4blk_1400e0000_1_f4.cpp:19 (CC0-1.0) and the merged bscore/CountedReference.h; the handle lookup from the merged header skyrim_shared/refs/BSPointerHandleLookup.h; GetContainer from the merged unit skyrim_shared/refs/TESObjectREFR.cpp.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_d_f4.cpp:640
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)

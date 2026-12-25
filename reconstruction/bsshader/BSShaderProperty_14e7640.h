@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: declarations follow the community headers and the CrashLogger layouts; the destructor shape was checked against the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiRefObject::IncRefCount and NiRefObject::DecRefCount (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSTSmartPointer::~BSTSmartPointer has the release step of the first sibling body below (CC0-1.0)
+// Adapted bodies: NiRefObject::IncRefCount and NiRefObject::DecRefCount (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSTSmartPointer::~BSTSmartPointer has the release step of f4blk_1427b0000_b_o2.cpp:649 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427b0000_b_o2.cpp:649
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
