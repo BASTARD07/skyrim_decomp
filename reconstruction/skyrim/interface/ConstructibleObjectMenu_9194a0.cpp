@@ -56,8 +56,8 @@ extern SettingT<GameSettingCollection> g_setting20afcd8;
 extern SettingT<GameSettingCollection> g_setting20afcf0;
 extern SettingT<GameSettingCollection> g_setting20afd08;
 
-// Names the menu after the workbench, assigns the keywords of the game's materials and item kinds to the categories, and hands
-// the list of categories to the movie.
+// Gives the menu the name of its furniture as the title, assigns keywords to the categories, and hands the list of categories to
+// the movie.
 CraftingSubMenus::ConstructibleObjectMenu::ConstructibleObjectMenu(GFxMovieView* a_view, TESFurniture* a_furniture) :
     CraftingSubMenu(a_view, a_furniture, GFxValue(kText_1973ab8))
 {

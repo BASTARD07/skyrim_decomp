@@ -82,7 +82,7 @@ namespace BSScript
         std::uint32_t unk04;        // 04
         std::uint8_t  unk08[0x30];  // 08
     };
-    static_assert(sizeof(ObjectTypeInfo) == 0x38, "the size the last holder passes to the delete");
+    static_assert(sizeof(ObjectTypeInfo) == 0x38, "ObjectTypeInfo size");
 
     // A script type that is copied as a whole. The merged TypeInfo does not declare its assignment.
     class ScriptType_a30a20 : public TypeInfo

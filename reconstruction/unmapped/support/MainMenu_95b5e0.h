@@ -33,7 +33,7 @@ extern const char kText_17f5d58[];
 // The movie function that takes these values.
 extern const char kText_197ba60[];
 
-// The menu that the game starts with.
+// Guess from its name: the menu that the game starts with.
 class MainMenu
 {
 public:

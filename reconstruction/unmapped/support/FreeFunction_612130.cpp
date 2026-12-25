@@ -8,8 +8,8 @@
 #include "FreeFunction_612130.h"
 
 // Name of a change flag of a reference that is no actor.
-// BUG: original looks for a door in the type of the saved form, which is that of the reference and never that of the
-// object it stands for, so the flag of a door that leads elsewhere gets the fallback text instead of its own.
+// BUG: original looks for a door in the type of the saved form (guess: the reference's own type, never that of the object
+// it stands for), so the flag of a door that leads elsewhere gets the fallback text instead of its own.
 inline const char* ObjectFlagName(std::int32_t a_flag, std::uint32_t a_type, bool a_short)
 {
     switch (a_flag) {

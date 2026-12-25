@@ -45,7 +45,7 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// The workbench the player uses.
+// Guess from its name: the piece of furniture a crafting menu belongs to.
 class TESFurniture : public TESForm
 {
 };
@@ -57,7 +57,7 @@ int FormatString(char* a_buffer, std::size_t a_size, const char* a_format, ...);
 class CategoryMap
 {
 public:
-    // Stores a value under a key; whether an older one was replaced does not matter to the callers.
+    // Stores a value under a key. What the table says about an older value is not handed on.
     bool Insert(const std::uint32_t& a_key, const std::uint32_t& a_value)
     {
         bool replaced;
@@ -69,7 +69,7 @@ public:
 };
 static_assert(sizeof(CategoryMap) == 0x30, "CategoryMap size");
 
-// Answers calls that come from the menu's movie.
+// Guess from its name: takes the calls of a menu's movie.
 class FxDelegateHandler
 {
 public:
@@ -78,7 +78,7 @@ public:
     std::uint8_t unk08[0x8];  // 08
 };
 
-// Is told when an actor starts or stops using a piece of furniture.
+// Guess from the event's name: is told about the use of a piece of furniture.
 template <>
 class BSTEventSink<TESFurnitureEvent>
 {
@@ -88,7 +88,7 @@ public:
 
 namespace CraftingSubMenus
 {
-    // What all crafting menus have in common.
+    // Guess from its name: the base class of the crafting menus.
     class CraftingSubMenu : public FxDelegateHandler, public BSTEventSink<TESFurnitureEvent>
     {
     public:
@@ -113,7 +113,7 @@ namespace CraftingSubMenus
     };
     static_assert(sizeof(CraftingSubMenu) == 0x100, "CraftingSubMenu size");
 
-    // The menu that makes things out of materials: forge, tanning rack, smelter. The merged ConstructibleObjectMenu_91d220.h
+    // Guess from its name: the menu in which things are made. The merged ConstructibleObjectMenu_91d220.h
     // declares this class for its destructor, on an array type without a constructor, so the constructor needs this fuller one.
     class ConstructibleObjectMenu : public CraftingSubMenu
     {
@@ -139,5 +139,5 @@ namespace CraftingSubMenus
         void* unk150 = nullptr;     // 150
         void* unk158 = nullptr;     // 158
     };
-    static_assert(sizeof(ConstructibleObjectMenu) == 0x160, "the size the deleting destructor passes to the delete");
+    static_assert(sizeof(ConstructibleObjectMenu) == 0x160, "ConstructibleObjectMenu size");
 }

@@ -8,8 +8,8 @@
 // Adapted bodies: none
 #include "MainMenu_95b5e0.h"
 
-// Tells the movie which entries of the menu can be used: whether there is a saved game, whether the player is signed in
-// and what the online services offer.
+// Tells the movie which entries of the menu can be used. Guess from the names of the callees: whether there is a saved game,
+// whether the player is signed in and what the online services offer.
 void MainMenu::Function95b5e0()
 {
     FxResponseArgs<15> arguments;
