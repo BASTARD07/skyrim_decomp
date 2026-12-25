@@ -22,8 +22,7 @@ public:
 struct InlineIdText12531b0
 {
     InlineIdText12531b0() : text(nullptr), length(0) {}
-    // RULE-EXCEPTION: R17, the image has this destructor out of line too, with the test and the store; it is
-    // merged as Owner1259250::Function1259250.
+    // Forgets the text. RULE-EXCEPTION: R17, the merged Owner1259250::Function1259250 (0x1259250) is this destructor.
     ~InlineIdText12531b0()
     {
         if (text) {

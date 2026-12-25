@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ClonedCallback141b3c0, Clone, BoundCallback141b3c0, Capture141b3c0, Bind1418cc0, OwnedTarget141b3c0, target, a_other, Slot0, Slot1, Slot2, a_capacity, a_capture, a_storage, capture, holder, unk00, unk08: GUESS(low)
+// ClonedCallback141b3c0, Clone, Capture141b3c0, Bind1418cc0, OwnedTarget141b3c0, target, a_other, Slot0, Slot1, Slot2, a_capacity, a_capture, a_storage, capture, holder, unk00, unk08: GUESS(low)
 // CloneableTarget141b3c0: GUESS(low) STANDIN; the merged MovedPayloadBinders1418cc0.h only names it
 // bnet::UniquePtr, bnet::BaseCallback: from the included header, labelled there
 #pragma once
@@ -34,10 +34,10 @@ struct Capture141b3c0
     OwnedTarget141b3c0 holder;  // 10
 };
 
-class BoundCallback141b3c0;
+class ClonedCallback141b3c0;
 
 // Makes a callback that takes over the capture; the merged MovedPayloadBinders1418cc0::Bind returns it as a plain pair.
-bnet::UniquePtr<BoundCallback141b3c0> Bind1418cc0(Capture141b3c0&& a_capture, void* a_storage, std::size_t a_capacity);  // callee at 0x1418cc0
+bnet::UniquePtr<ClonedCallback141b3c0> Bind1418cc0(Capture141b3c0&& a_capture, void* a_storage, std::size_t a_capacity);  // callee at 0x1418cc0
 
 class ClonedCallback141b3c0 : public bnet::BaseCallback
 {
@@ -46,9 +46,4 @@ public:
     bnet::UniquePtr<bnet::BaseCallback> Clone(void* a_storage, std::size_t a_capacity) const;  // compared: 0x141b3c0
 
     Capture141b3c0 capture;  // 08
-};
-
-// The callback that binding makes; only its base is known.
-class BoundCallback141b3c0 : public ClonedCallback141b3c0
-{
 };

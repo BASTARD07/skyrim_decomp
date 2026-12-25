@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // GetServiceState6003c0, ServiceState6003c0, kNone, kWaiting, kFailed, kReady: GUESS(low) STANDIN
 // Platform31e0138, SignInState6003c0, kSignedIn, kSigningIn, kSignInFailed, Function1253640, Function1257d50, a_callback, unk00, unk0A, g_platform31e0138: GUESS(low) STANDIN
-// kind, unk0B: GUESS(low)
 // g_textHash600b40, g_emptyHash600b40, kNoHash, state: GUESS(low) STANDIN
 // BSPlatform::BNetResult: from the included header, labelled there
 #pragma once
@@ -40,8 +39,6 @@ public:
 
     std::uint8_t unk00[0x0A];  // 00
     bool         unk0A;        // 0A
-    std::uint8_t unk0B[0x05];  // 0B
-    std::int32_t kind;         // 10; guess: which platform the game runs on
 };
 static_assert(offsetof(Platform31e0138, unk0A) == 0x0A, "unk0A offset");
 

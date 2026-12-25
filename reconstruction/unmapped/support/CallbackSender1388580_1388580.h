@@ -15,6 +15,8 @@ public:
 
 struct Counter1388580
 {
+    std::uint32_t count;  // 00
+
     void Release12ed4a0();  // callee at 0x12ed4a0
 };
 
