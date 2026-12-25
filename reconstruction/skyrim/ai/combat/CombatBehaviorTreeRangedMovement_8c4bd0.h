@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeRangedMovement, CombatBehaviorContextRangedMovement, CombatBehaviorStrafe, ConditionalChildSelector, CombatBehaviorChildSelector: EXE_RTTI
-// MovementStateView_11d69f0, Function11d69f0, Function8c3e70, Function8f3650, RandomNode, a_actor, a_name, a_chance, a_node: GUESS(low)
+// Function8c3e70, Function8f3650, RandomNode, a_actor, a_name, a_chance, a_node: GUESS(low)
 // CombatBehaviorCallExpression, CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // kText_1964258, kText_1964270, kText_1964288, kText_195a908, kText_195a9b8, kText_19642a8, kText_19642b8, kText_195b6e8, kText_195c0b8, kText_19642c8, kText_19642e0, kText_19642f0, kText_195aa04, kText_19642f8: GUESS(low)
 #pragma once
@@ -32,18 +32,10 @@ extern const char kText_19642f8[];  // 0x19642f8, the name of the idle node
 
 float Function8f3650(Actor* a_actor);  // callee at 0x8f3650
 
-// Only the member the tree asks is declared.
 class CombatBehaviorContextRangedMovement
 {
 public:
     bool Function8c3e70();  // callee at 0x8c3e70
-};
-
-// The member of IMovementState the tree asks, which the merged class does not declare.
-class MovementStateView_11d69f0 : public IMovementState
-{
-public:
-    bool Function11d69f0() const;  // callee at 0x11d69f0
 };
 
 // These instances have their own bodies in the game; they are declared only.

@@ -1,8 +1,6 @@
 // Source exposure: mixed (the image's run-time type information; the listing of the pinned image; community declarations; sibling game-code names through ScatterTable_7cfae0.h; what is labelled there in the included bssystem/AutoRegisterFactory.h, leaves/StaticZeroTable.h, unmapped/support/FreeFunction_549640.h and unmapped/support/ScatterTable_7cfae0.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the manager holds the table that ScatterTable_7cfae0.h declares
-// Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
-// BSTScatterTableKernel, GetNewEntry: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; through the included ScatterTable_7cfae0.h
 // Adapted bodies: none.
 // AutoRegisterFactory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, IHandlerFunctor, AutoRegisterCreator, BSTCreateFactoryManager, ActionActivateDoneHandler, AddRagdollHandler, AllowRotationHandler, AnimatedCameraDeltaStartHandler, AnimatedCameraEndHandler, AnimatedCameraStartHandler, AnimationDrivenHandler, AnimationObjectDrawHandler, AnimationObjectLoadHandler, AnticipateAttackHandler, ArrowAttachHandler, ArrowDetachHandler, ArrowReleaseHandler, AttackStopHandler, AttackWinEndHandler, AttackWinStartHandler, BedEnterHandler, BedFurnitureExitHandler, BowDrawnHandler, BowReleaseHandler, BowZoomStartHandler, BowZoomStopHandler, CameraOverrideStartHandler, CameraOverrideStopHandler, CameraShakeHandler, ChairEnterHandler, ChairFurnitureExitHandler, DeathEmoteHandler, DeathStopHandler, DecapitateHandler, DisableCharacterBumperHandler, DisableCharacterPitchHandler, EnableCharacterBumperHandler, EnableCharacterPitchHandler, EndSummonAnimationHandler, ExitCartBeginHandler, ExitCartEndHandler, FlightActionEndHandler, FlightActionEntryEndHandler, FlightActionGrabHandler, FlightActionHandler, FlightActionReleaseHandler, FlightCrashLandStartHandler, FlightCruisingHandler, FlightHoveringHandler, FlightLandEndHandler, FlightLandHandler, FlightLandingHandler, FlightPerchingHandler, FlightTakeOffHandler, GetUpEndHandler, GetUpStartHandler, HeadTrackingOffHandler, HeadTrackingOnHandler, HitFrameHandler, IdleDialogueEnterHandler, IdleDialogueExitHandler, InterruptCastHandler, JumpAnimEventHandler, KillActorHandler, KillMoveEndHandler, KillMoveStartHandler, LeftHandSpellCastHandler, LeftHandSpellFireHandler, MTStateHandler, MotionDrivenHandler, MountDismountEndHandler, NPCAttachHandler, NPCDetachHandler, PairedStopHandler, PickNewIdleHandler, PitchOverrideEndHandler, PitchOverrideStartHandler, PlayerBedEnterHandler, PlayerChairEnterHandler, PlayerFurnitureExitHandler, RagdollStartHandler, RecoilStopHandler, RemoveRagdollHandler, RightHandSpellCastHandler, RightHandSpellFireHandler, RightHandWeaponDrawHandler, RightHandWeaponSheatheHandler, StaggeredStopHandler, StopMountCameraHandler, VampireFeedEndHandler, VoiceSpellCastHandler, VoiceSpellFireHandler, WeaponBeginDrawRightHandler, WeaponBeginSheatheRightHandler, WeaponLeftSwingHandler, WeaponRightSwingHandler, ZeroPitchHandler: EXE_RTTI
@@ -52,8 +50,8 @@ class ActorHandlerMap_7c89f0 : public ActorHandlerTable_7c89f0
 };
 
 // The makers of the actors' animation event handlers, by name. AutoRegisterFactory.h names this manager without its
-// storage. The merged StaticZeroTable.h declares the getter too (0x7d77b0), but on an opaque block without the table;
-// here its body is in view, so that a caller sees that it does not throw.
+// storage. GetSingleton below is the function at 0x7d77b0; leaves/StaticZeroTable.h has it over a block without
+// members.
 template <>
 class BSTCreateFactoryManager<BSFixedStringCI, IHandlerFunctor<Actor, BSFixedStringCI>, 256>
 {

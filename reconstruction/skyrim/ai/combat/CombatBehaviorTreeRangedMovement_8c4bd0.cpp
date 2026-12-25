@@ -20,14 +20,14 @@ void CombatBehaviorTreeRangedMovement::BuildTree()
                             << TreeBuilder(kText_195c0b8, CreateLink(kText_195b6e8))
                             << TreeBuilder(kText_19642c8, CreateNode<CombatBehaviorMaintainOptimalRange>())
                             << RandomNode(kText_19642e0, Func(Function8f3650, CombatBehaviorTree::CombatBehaviorAttacker()), CreateNode<CombatBehaviorChildSelector<ConditionalChildSelector>>())
-                                   [ValueNode(kText_19642f0, MemberFunc<Actor>(static_cast<bool (IMovementState::*)() const>(&MovementStateView_11d69f0::Function11d69f0)), CreateNode<CombatBehaviorStrafe>())
+                                   [ValueNode(kText_19642f0, MemberFunc<Actor>(&IMovementState::Function11d69f0), CreateNode<CombatBehaviorStrafe>())
                                     << ValueNode(kText_195aa04, 1, CreateNode<CombatBehaviorCircle>())]
                             << TreeBuilder(kText_19642f8, CreateNode<CombatBehaviorIdle>(0.25f))]
                        << ValueNode(kText_195a9b8, 1, CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>())
                            [TreeBuilder(kText_19642b8, CreateLink(kText_19642a8))
                             << TreeBuilder(kText_195c0b8, CreateLink(kText_195b6e8))
                             << RandomNode(kText_19642e0, Func(Function8f3650, CombatBehaviorTree::CombatBehaviorAttacker()), CreateNode<CombatBehaviorChildSelector<ConditionalChildSelector>>())
-                                   [ValueNode(kText_19642f0, MemberFunc<Actor>(static_cast<bool (IMovementState::*)() const>(&MovementStateView_11d69f0::Function11d69f0)), CreateNode<CombatBehaviorStrafe>())
+                                   [ValueNode(kText_19642f0, MemberFunc<Actor>(&IMovementState::Function11d69f0), CreateNode<CombatBehaviorStrafe>())
                                     << ValueNode(kText_195aa04, 1, CreateNode<CombatBehaviorCircle>())]
                             << TreeBuilder(kText_19642f8, CreateNode<CombatBehaviorIdle>(0.25f))]]]]
             .GetNode());

@@ -35,6 +35,8 @@
 // ConditionalChildSelector, ValueChildSelector, CombatTrackTargetAimController, CombatBehaviorFlyingAttack, CombatProjectileAimController: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::Free: GUESS(low)
+// CombatBehaviorContextCloseMovement::Function882350, CombatBehaviorContextCloseMovement::Function882580: GUESS(low)
+// CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // Adapted bodies: BSPointerHandle::BSPointerHandle and BSPointerHandle::operator=, treated as adapted from the converting versions in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 and :146 (MIT)
 // PathingStreamLoadGame: EXE_RTTI STANDIN
@@ -394,6 +396,10 @@ public:
 
     NiPointer<CombatMovement887d80> object00;  // 00
     NiPointer<CombatObject> object08;  // 08
+
+    bool Function882350() const;  // callee at 0x882350, declared only
+    bool Function882580() const;  // callee at 0x882580, declared only
+    bool CheckShouldFallbackToRanged() const;  // callee at 0x882920, declared only
 };
 
 class CombatBehaviorAdvance

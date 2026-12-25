@@ -17,7 +17,7 @@ void CombatBehaviorTreeSearch::BuildTree()
                  [TreeBuilder(kText_1965990, CreateNode<CombatBehaviorIdle>(Func(Function8ce1d0, &g_setting20a3ae8)))
                   << TreeBuilder(kText_19659a8, CreateNode<CombatBehaviorRepeat>())
                          [TreeBuilder(kText_19659b8, CreateNode<CombatBehaviorParallel>())
-                              [TreeBuilder(kText_1b58020, CreateUpdateNode(MemberFunc<CombatBehaviorContextSearch>(static_cast<bool (CombatBehaviorContextSearch::*)()>(&ContextSearchView_8c8b10::Function8c67c0))))
+                              [TreeBuilder(kText_1b58020, CreateUpdateNode(MemberFunc<CombatBehaviorContextSearch>(&CombatBehaviorContextSearch::Function8c67c0)))
                                << TreeBuilder(kText_1965980, CreateNode<CombatBehaviorSequence>())
                                       [TreeBuilder(kText_19659c8, CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>())
                                            [TreeBuilder(kText_19659d8, CreateNode<CombatBehaviorSearchLocation>(kSearchPriorityHigh))
@@ -30,7 +30,7 @@ void CombatBehaviorTreeSearch::BuildTree()
                                                     << TreeBuilder(kText_1965a48, CreateNode<CombatBehaviorForceFail>())]]
                                        << TreeBuilder(kText_1965a58, CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>())
                                               [TreeBuilder(kText_1965a70, CreateNode<CombatBehaviorSearchInvestigateDoor>())
-                                               << ConditionalNode(kText_1965a88, MemberFunc<CombatBehaviorContextSearch>(static_cast<std::uint32_t (CombatBehaviorContextSearch::*)() const>(&ContextSearchView_8c8b10::Function8d0670)) > 30u, CreateNode<CombatBehaviorIdle>(Func(Function8ce1d0, &g_setting20a3c20)))
+                                               << ConditionalNode(kText_1965a88, MemberFunc<CombatBehaviorContextSearch>(&CombatBehaviorContextSearch::Function8d0670) > 30u, CreateNode<CombatBehaviorIdle>(Func(Function8ce1d0, &g_setting20a3c20)))
                                                << TreeBuilder(kText_1837640, CreateNode<CombatBehaviorIdle>(Func(Function8ce1d0, &g_setting20a3c38)))]]]]]]
             .GetNode());
 }

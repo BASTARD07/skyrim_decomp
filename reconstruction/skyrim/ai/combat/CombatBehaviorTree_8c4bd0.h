@@ -8,6 +8,9 @@
 // BSTArray, Free, data, size: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
+#include <cstddef>
+#include <cstdint>
+
 #include "../../../bscore/BSFixedString.h"
 #include "../../../bscore/MemoryManager.h"
 #include "CombatBehaviorExpression.h"

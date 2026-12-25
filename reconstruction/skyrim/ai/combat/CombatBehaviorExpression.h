@@ -8,6 +8,7 @@
 // TESObjectREFR, IMovementState, ActorState, Actor, CombatGroup, CombatPath, MagicSystem: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // GetCurrentObject, EvaluateOperand: GUESS(low); helper templates
 // TESObjectREFR::~TESObjectREFR, TESObjectREFR::unk08, IMovementState::~IMovementState, ActorState::unk08, CombatBehaviorFunc::function, CombatBehaviorFunc1::function, CombatBehaviorFunc1::arg0, CombatBehaviorFunc2::function, CombatBehaviorFunc2::arg0, CombatBehaviorFunc2::arg1, CombatBehaviorMemberFunc::function, CombatBehaviorMemberFunc1::function, CombatBehaviorMemberFunc1::arg0, OpNot::Apply, OpAnd::Apply, OpOr::Apply, OpEquals::Apply, OpNotEquals::Apply, OpLessThan::Apply, OpGreaterThan::Apply, CombatBehaviorUnaryExpression::operand, CombatBehaviorBinaryExpression::left, CombatBehaviorBinaryExpression::right, CombatBehaviorExpression::Result, CombatBehaviorExpression::expression: GUESS(low); the offsets, sizes, order and constants are from the listing
+// IMovementState::Function11d69f0, ActorState::Function8b0db0, ActorState::Function8b0dc0, Actor::Function673bb0: GUESS(low)
 #pragma once
 
 #include "CombatBehaviorSavedData.h"
@@ -23,22 +24,32 @@ public:
     std::uint8_t unk08[0xB8];  // 08
 };
 
+enum FLY_STATE : int;
+
 class IMovementState
 {
 public:
     virtual ~IMovementState();
+
+    bool Function11d69f0() const;  // callee at 0x11d69f0, declared only
 };
 
 class ActorState : public IMovementState
 {
 public:
     std::uint32_t unk08[2];  // 08
+
+    FLY_STATE Function8b0db0() const;  // callee at 0x8b0db0, declared only
+    bool      Function8b0dc0() const;  // callee at 0x8b0dc0, declared only
 };
 
 // Only the place of the actor's states matters here. The storage in front of them stands in for whatever precedes them
 // in the real class; which bases own it is not shown.
 class Actor : public TESObjectREFR, public ActorState
 {
+public:
+
+    bool Function673bb0();  // callee at 0x673bb0, declared only
 };
 
 // Complete, so that pointers to their member functions have the compact form the image stores.
