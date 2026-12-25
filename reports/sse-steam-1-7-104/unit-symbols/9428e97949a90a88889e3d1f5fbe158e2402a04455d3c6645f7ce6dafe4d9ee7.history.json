@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9428e97949a90a88889e3d1f5fbe158e2402a04455d3c6645f7ce6dafe4d9ee7.json",
+  "versions": [
+    {
+      "sha256": "9428e97949a90a88889e3d1f5fbe158e2402a04455d3c6645f7ce6dafe4d9ee7",
+      "base": null,
+      "added": [
+        "??1hkTrackerSerializableScanSnapshot@@UEAA@XZ",
+        "??_7hkTrackerSerializableScanSnapshot@@6B@",
+        "?unk@Global20bce08@@2VHeapAllocator20bce08@@A",
+        "??_7hkBaseObject@@6B@"
+      ]
+    }
+  ]
+}

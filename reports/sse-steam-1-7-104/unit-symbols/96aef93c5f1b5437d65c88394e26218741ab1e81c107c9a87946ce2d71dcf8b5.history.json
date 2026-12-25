@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96aef93c5f1b5437d65c88394e26218741ab1e81c107c9a87946ce2d71dcf8b5.json",
+  "versions": [
+    {
+      "sha256": "96aef93c5f1b5437d65c88394e26218741ab1e81c107c9a87946ce2d71dcf8b5",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?UpdateMorph@TESNPC@@QEAAXPEAVBGSHeadPart@@PEAVBSFaceGenNiNode@@@Z",
+        "?gFmt185f2a8@@3QBDB",
+        "sprintf_s",
+        "?gTable209c860@@3PAUEntry@Obj3bf4b0@@A",
+        "?gFmt185f408@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?g_faceGenManager219e5e0@@3PEAVBSFaceGenManager@@EA",
+        "?ApplyMorphByPart@BSFaceGenManager@@QEAAXPEAVBSFaceGenNiNode@@PEAVBGSHeadPart@@AEBVBSFixedString@@M@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?g_morphSliders209c690@@3QBUMorphSlider@@B",
+        "?Function3e89d0@TESRace@@QEAA_NXZ"
+      ]
+    }
+  ]
+}
