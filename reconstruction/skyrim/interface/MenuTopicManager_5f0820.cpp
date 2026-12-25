@@ -19,7 +19,7 @@ void MenuTopicManager::SkipText()
     if (dialogue) {
         topicInfo = dialogue->parentTopicInfo;
     }
-    SpeakerPointer speakerPointer(speaker);
+    ObjectRefHandlePtr17ebe0 speakerPointer(speaker);
     TESObjectREFR* ref = speakerPointer.get();
     Character*     actor = nullptr;
     if (ref && ref->formType == FormType::ActorCharacter) {

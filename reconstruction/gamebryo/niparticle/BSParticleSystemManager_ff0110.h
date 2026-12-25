@@ -11,7 +11,8 @@
 // emitters, handle, valueNode, particleCap, index, alwaysLoaded, addQueue: GUESS(low); reworded from the members of the cited sibling type
 // BSResource::RHandleType, BSNonReentrantSpinLock, BSNonReentrantSpinLock::Lock, BSNonReentrantSpinLock::Unlock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // From the included headers, labelled there: NiRefObject, NiPointer (gamebryo/nimain/NiPointer.h); BSTArray (bscore/BSTArray_3c39c0.h); NiAVObject, NiNode, BSValueNode (gamebryo/nimain/NiAVObject_fd90b0.h); BSAutoLock (bscore/BSAutoLock_4cb340.h)
-// RHandleType::entry, lock, ModelEntry, ModelHandle, kEmitterRoom, g_addQueueLock332e318, unk140, a_handle, a_alwaysLoaded, a_index, a_particleCap, a_valueNode, a_rhs: GUESS(low)
+// RHandleType::entry, lock, ModelEntry, ModelHandle, kEmitterRoom, g_addQueueLock332e318, unk140, a_handle, a_alwaysLoaded, a_index, a_particleCap, a_valueNode, a_rhs, a_size, a_milliseconds: GUESS(low)
+// Sleep: OBSERVED; Windows import
 #pragma once
 
 #include <intrin.h>

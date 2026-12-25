@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; look-alike sibling sources named below and through bscore/AutoMemContext.h; the sources of the included shared headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; look-alike sibling sources named below and through bscore/AutoMemContext.h; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -18,7 +18,7 @@ void RaceSexMenu::ChangeName(const char* a_name)
         args.Add(GFxValue(a_name));
         FxDelegate::Invoke(uiMovie.get(), g_setNameMethod197ee80, args);
 
-        GetEventSource<Event_9742a0>()->SendEvent(Event_9742a0{ g_player3230778->GetReferenceName() });
+        GetEventSource<RaceSexMenuEvent::NameChangedEvent>()->SendEvent(RaceSexMenuEvent::NameChangedEvent{ g_player3230778->GetReferenceName() });
         Function96b7d0();
     }
 }

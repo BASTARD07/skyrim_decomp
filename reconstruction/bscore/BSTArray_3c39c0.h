@@ -2,8 +2,9 @@
 // Code origin: declarations follow the community classes; the bodies named under Adapted bodies follow the cited siblings and were checked against the pinned image listings of the including units
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The engine arrays of the units that also add, take out or look for elements; the merged bscore/BSTArray.h only frees them.
-// Adapted bodies: BSTArray::begin and end (f4blk_1405c0000_d_o2.cpp:222), GetItemIndex (f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:48), Add (BSTArray.h:332, through the merged bscore/BSTArray_3aa130.h), DestructItems and Clear (f4g_140148c40.cpp:136), Remove (f4g_1404bc550.cpp:22, and NiPointerArray of the merged bscore/NiPointerArray_202aa0.h), reserve (the merged bscore/BSTArray_930d0.h); BSTSmallArray::data, begin and end (f4blk_141af0000_1_f4.cpp:469)
+// Adapted bodies: BSTArray::begin and end (f4blk_1405c0000_d_o2.cpp:222), GetItemIndex (f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:48), Add (BSTArray.h:332, through the merged bscore/BSTArray_3aa130.h, and f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:37), DestructItems and Clear (f4g_140148c40.cpp:136), Remove (f4g_1404bc550.cpp:22, and NiPointerArray of the merged bscore/NiPointerArray_202aa0.h), reserve (the merged bscore/BSTArray_930d0.h); BSTSmallArray::data, begin and end (f4blk_141af0000_1_f4.cpp:469)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_d_o2.cpp:222
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:37
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:48
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140148c40.cpp:136
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404bc550.cpp:22
@@ -38,13 +39,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_1_f4_mbstarrayheap-bstarray.cpp:133 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_d_f4.cpp:527 resembles BSTSmallArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_9_o2_mbstarrayheap-nipoint3.cpp:61 resembles BSTSmallArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSTArrayBase, BSTArrayBase::IAllocatorFunctor, IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, BSTArrayBase::_size, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSScrapArrayAllocator, BSScrapArrayAllocator::_allocator, BSScrapArrayAllocator::_data, BSScrapArrayAllocator::_capacity, BSTArray, BSTArray::begin, BSTArray::end, BSScrapArray, BSTSmallArray, BSTSmallArrayHeapAllocator, ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayBase, BSTArrayBase::IAllocatorFunctor, IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, BSTArrayBase::_size, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSScrapArrayAllocator, BSScrapArrayAllocator::_allocator, BSScrapArrayAllocator::_data, BSScrapArrayAllocator::_capacity, BSTArray, BSTArray::begin, BSTArray::end, BSScrapArray, BSTSmallArray, BSTSmallArrayHeapAllocator, ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayBase::AddUninitialized, BSTArray::Add, BSTArray::QBuffer, BSTArray::QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_3aa130.h
 // BSTArrayBase::MoveItems, BSTArray::GetItemIndex, BSTArray::DestructItems, BSTArray::Clear, BSTArray::Remove, BSTArray::reserve, BSTSmallArray::data, BSTSmallArray::begin, BSTSmallArray::end: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArrayBase::SetAllocSize: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray2d3e00.h
 // a_newSize: GUESS(low)
+// BSTArrayAllocatorFunctor: EXE_RTTI; as in the merged bscore/BSTArray_3aa130.h
+// CrashLogger calls the function of BSTArrayBase::MoveItems BSTArray::RemoveElements.
 // BSTArrayIterator, BSTArrayIterator::pCurrent, a_current: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; as in the merged bsshader/ShadowSceneNode.h
 // BSTArrayBase::kNotFound, a_rhs, BSTArrayAllocatorFunctor::_owner, BSTSmallArrayHeapAllocator::_heap, BSTSmallArrayHeapAllocator::QBuffer, a_functor, a_itemSize, a_allocSize, a_data, a_target, a_source, a_owner, a_item, a_index, a_freeMemory: GUESS(low)
 // BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_local, a_count, a_capacity, a_start: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

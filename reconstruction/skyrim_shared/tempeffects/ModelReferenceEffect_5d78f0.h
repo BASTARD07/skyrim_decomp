@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body; layout, slots and the end of the function come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_5_f4.cpp:382
@@ -7,7 +7,8 @@
 // ModelReferenceEffect, ModelReferenceEffect::hitEffectArtData, ModelReferenceEffect::artObject3D, ReferenceEffect, ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffectController, ReferenceEffectController::GetAttachRoot, AttachTechniqueInput, AttachTechniqueInput::Clear, AttachTechniqueInput::current3DRoot, AttachTechniqueInput::attachedArt, AttachTechniqueInput::attachPoint, RefAttachTechniqueInput, RefAttachTechniqueInput::actor, RefAttachTechniqueInput::actorRace, RefAttachTechniqueInput::physicsWorld, RefAttachTechniqueInput::collisionFilter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceEffect::GetTargetActor, RefAttachTechniqueInput::SetAttachRoot: CRASHLOGGER_PDB(59818@2026.10.24)
 // RunCollisionCommandE, a_object, a_option, a_intoChildren, a_force, AttachNodes: GUESS(low); as in the merged units gamebryo/nimain/BSFadeNode_104d120.h, unmapped/support/RefAttachTechniqueInput_1f6170.h and unmapped/support/Actor690be0.h
-// a_value, Slot01 to Slot8C, unk00, unk3C, unk48, unkA8: GUESS(low)
+// a_value, ReferenceEffectController::Slot01 to ReferenceEffectController::Slot0E, unk10, unk3C, unk48, unkA8: GUESS(low)
+// BSTempEffect: EXE_RTTI
 // TESForm, TESObjectREFR, Actor, FilterInfo690be0: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 
@@ -62,12 +63,20 @@ public:
     virtual NiAVObject* GetAttachRoot();  // 0F
 };
 
-class ReferenceEffect
+// Partial view: an effect that lasts for a limited time; its slots and members are left out.
+class BSTempEffect : public NiObject
+{
+public:
+    std::uint64_t unk10[4];  // 10
+};
+static_assert(sizeof(BSTempEffect) == 0x30, "BSTempEffect size");
+
+// Partial view: its slots are left out.
+class ReferenceEffect : public BSTempEffect
 {
 public:
     Actor* GetTargetActor();  // callee at 0x5db670
 
-    std::uint8_t               unk00[0x30];  // 00
     ReferenceEffectController* controller;   // 30
     std::uint32_t              target;       // 38
     std::uint8_t               unk3C[0x0C];  // 3C

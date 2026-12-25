@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_9_o2.cpp:301
 // BGSKeyword: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// a_number, kDeletedBit, kInitiallyDisabledBit, kFurnitureScaleKeyword, kLoadedCell, kExtraDataChange: GUESS(low)
+// a_number, kDeletedBit, kFurnitureScaleKeyword, kLoadedCell: GUESS(low)
 // From the included headers, labelled there: TESForm, TESObjectREFR, ExtraDataList, Actor, AIProcess, PlayerCharacter (skyrim_shared/refs/TESObjectREFR_6b2000.h); BGSDefaultObjectManager (skyrim_shared/forms/BGSDefaultObjectManager_8f57c0.h)
 #pragma once
 
@@ -14,13 +14,10 @@
 #include "skyrim_shared/forms/BGSDefaultObjectManager_8f57c0.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
-// The numbers of two form flags.
+// The number of the form flag of a deleted form.
 constexpr std::uint32_t kDeletedBit = 5;
-constexpr std::uint32_t kInitiallyDisabledBit = 11;
 // guess: from this state on the cell's references are loaded.
 constexpr std::uint8_t kLoadedCell = 2;
-// guess: the change flag of the extra data that keeps the cached scale.
-constexpr std::uint32_t kExtraDataChange = 1u << 31;
 
 class BGSKeyword : public TESForm
 {

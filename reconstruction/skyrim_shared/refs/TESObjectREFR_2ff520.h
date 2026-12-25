@@ -7,13 +7,13 @@
 // MarkerUsedData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ExtraUsedMarkers, ExtraReservedMarkers: EXE_RTTI STANDIN
 // ExtraReservedMarkers::ExtraReservedMarkers, ExtraReservedMarkers::reservedMarkerArray, ExtraReservedMarkers::unk28: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged ExtraReservedMarkers_303f20.h
-// ReservedMarkerArray, ReservedMarkerArray::data, ReservedMarkerArray::capacity, ReservedMarkerArray::unk0C, ReservedMarkerArray::size, ReservedMarkerArray::unk14: GUESS(low)
-// From the included headers, labelled there: BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there; MemoryManager (bscore/MemoryManager.h); TESForm, TESObjectREFR, ExtraDataList, BSExtraData, Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h)
+// From the included headers, labelled there: BSTArray (bscore/BSTArray_3c39c0.h); BSReadWriteLock, BSWriteLockGuard (bscore/BSReadWriteLock.h); MemoryManager (bscore/MemoryManager.h); TESForm, TESObjectREFR, ExtraDataList, BSExtraData, Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSTArray_3c39c0.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
 class ExtraUsedMarkers : public BSExtraData
@@ -24,17 +24,6 @@ public:
 
 struct MarkerUsedData;
 
-// The engine array of the reserved markers; its elements are not touched here.
-struct ReservedMarkerArray
-{
-    MarkerUsedData* data;      // 00
-    std::uint32_t   capacity;  // 08
-    std::uint32_t   unk0C;     // 0C
-    std::uint32_t   size;      // 10
-    std::uint32_t   unk14;     // 14
-};
-static_assert(sizeof(ReservedMarkerArray) == 0x18, "ReservedMarkerArray size");
-
 class ExtraReservedMarkers : public BSExtraData
 {
 public:
@@ -42,10 +31,7 @@ public:
 
     void SetMarkerReserved(std::uint32_t auiIndex, Actor* apActor, bool abVal);  // callee at 0x182280
 
-    ReservedMarkerArray reservedMarkerArray;  // 10
-    std::uint64_t       unk28;                // 28
+    BSTArray<MarkerUsedData> reservedMarkerArray;  // 10
+    std::uint64_t            unk28;                // 28
 };
 static_assert(sizeof(ExtraReservedMarkers) == 0x30, "ExtraReservedMarkers size");
-
-// The change flag of the marker lists of a reference.
-constexpr std::uint32_t kMarkerChange = 0x80000000;

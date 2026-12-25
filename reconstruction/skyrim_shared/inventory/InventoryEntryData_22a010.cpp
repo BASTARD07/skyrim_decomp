@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units; permitted sibling game code; sibling sources; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units; permitted sibling game code; sibling sources; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
 // Code origin: written from the pinned image listing.
 // Adapted bodies: none in this file; the list helper is in bscore/BSSimpleList_3033e0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

@@ -8,7 +8,7 @@
 // MovementAgentPathFollowerStandard: EXE_RTTI
 // PrepareActionAtNode, IsUsingDetailedPath, IPathFollowerAction, Init, Prepare, PathFollowerActionPrepareData, normalizedSpeed, PathFollowerStateUpdateData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // state, request, solution, actionSpeed, State, StartPath, WaitForFullStop, MoveTowardsGoal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetSpeedAtGoal, MovementAgentPathFollowerStandard::GetMovementState, movementState, a_update, a_parameter, a_actionParameter, a_data, a_nodeIndex, unk00, unk11C, unk130: GUESS(low)
+// GetSpeedAtGoal, MovementAgentPathFollowerStandard::GetMovementState, movementState, a_update, a_parameter, a_actionParameter, a_data, a_nodeIndex, unk00, unk18, unk11C, unk130: GUESS(low)
 // From the included headers, labelled there: MovementMessage, BSPathingNode, BSPathingSolution, BSPathingRequest (skyrim_shared/pathfinding/BSPathingSolution_8ded50.h); ActorState (skyrim_shared/refs/TESObjectREFR_6b2000.h)
 #pragma once
 
@@ -62,6 +62,7 @@ public:
         float speed = 0.0f;
         if (IsUsingDetailedPath()) {
             const BSPathingNode* lastNode = solution->GetLastNode();
+            // NOTE: original tests the node although a detailed path always has one
             if (!lastNode || (!solution->bIncompletePath && solution->lastLoadedVirtualNodeIndex == static_cast<std::int32_t>(solution->virtualPathingNodes._size - 1) &&
                               !lastNode->IsTeleportDoorNode())) {
                 speed = GetMovementState()->Function11d6ac0(request->goal.normalizeSpeedAtGoal);

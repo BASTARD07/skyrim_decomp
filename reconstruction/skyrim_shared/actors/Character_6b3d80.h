@@ -2,10 +2,11 @@
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies in the .cpp; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_a_o2.cpp:545
-// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, ObjectRefHandle, ObjectRefHandlePtr: declared in skyrim_shared/refs/BSPointerHandleSmartPointer.h
+// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, ObjectRefHandle, ObjectRefHandlePtr: from skyrim_shared/refs/BSPointerHandle_7ec1f0.h, gamebryo/nimain/NiPointer.h and skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 // currentCombatTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorKnowledge, ActorKnowledge::sub_1407186C0, DETECTION_PRIORITY: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_reference, kHighProcess, unk1F0: GUESS(low)
+// DETECTION_PRIORITY::kNone, DETECTION_PRIORITY::kNormal: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_reference: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_e_o2.cpp:865 resembles AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm, TESObjectREFR, AIProcess, Actor, Character: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there

@@ -44,7 +44,7 @@ enum class INTERACTION_EXIT : std::uint32_t
 
 // What two references do together. The members keep the community names, but the image uses them the other way round: 0x14 is looked
 // up as an actor, the rider of a mount, and 0x10 is the reference that GetTargetAsActor tests for being an actor (merged in
-// refs/HandleOwner78c890_78c890.cpp), the mount.
+// skyrim_shared/refs/HandleOwner78c890_78c890.cpp), the mount.
 class RefrInteraction : public SyncQueueObj
 {
 public:

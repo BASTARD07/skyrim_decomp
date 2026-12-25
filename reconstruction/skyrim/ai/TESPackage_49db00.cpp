@@ -3,22 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_d_o2.cpp:1208
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:520 resembles AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424a0000_7_f4.cpp:16 resembles TryLock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: TESPackage::InitializeChosenPackage from the cited sibling (CC0-1.0); TryLock after BSSpinLock::Lock in reconstruction/bscore/BSSpinLockGuard_199fa0.cpp
 // 0x49db00 TESPackage::InitializeChosenPackage
 // TryLock: GUESS(low); the name of a like method in the merged bsscript/SkyrimVM_9d7450.h
-// AsActor, a_lock, a_ref, current, target, leader, process: GUESS(low)
+// a_lock, current, target, leader, process: GUESS(low)
 #include "TESPackage_49db00.h"
 
 namespace
 {
-// The reference as an actor, or null when it is something else.
-inline Actor* AsActor(TESObjectREFR* a_ref)
-{
-    return a_ref->formType == FormType::ActorCharacter ? static_cast<Actor*>(a_ref) : nullptr;
-}
-
 // Takes the lock when it is free or already held by this thread; does not wait.
 inline bool TryLock(BSSpinLock& a_lock)
 {
@@ -53,7 +46,7 @@ void TESPackage::InitializeChosenPackage(Actor* a_actor)
                 if (current->packData.packType == static_cast<std::int8_t>(PACKAGE_PROCEDURE_TYPE::kFollow)) {
                     const ObjectRefHandlePtr target(process->GetTarget());
                     if (target) {
-                        Actor* leader = AsActor(target.get());
+                        Actor* leader = target->AsActor();
                         if (leader) {
                             leader->extraList.RemoveFollower(a_actor->GetActorHandle());
                         }

@@ -9,15 +9,16 @@
 // ControlMap, ControlMap::enabledControls, ControlMap::IsLookingControlsEnabled, UserEvents, UserEvents::USER_EVENT_FLAG, UserEvents::kLooking: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESGlobal, TESGlobal::value, kSittingAngleLimit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_controlMap31a5690, g_secondsSinceLastFrame3275608: GUESS(low)
-// Adapted bodies: BSClamp, after the cited sibling body.
+// Adapted bodies: BSClamp, after the cited sibling body; BGSDefaultObjectManager::GetSingleton, after the merged skyrim_shared/forms/BGSApparatus_286e20.h
 // g_sittingReturnSpeed20ba048, g_sittingTurnSpeed20ba060, g_sittingMaxRotation20ba078, unk00, unk20, unk28, unk30: GUESS(low)
 // singleton: GUESS(low)
-// From the included headers, labelled there: TESForm, SIT_SLEEP_STATE, ActorState, PlayerCharacter (skyrim_shared/refs/TESObjectREFR_6b2000.h); Setting (skyrim_shared/forms/Setting_692eb0.h); PlayerControls, PlayerControlsData (skyrim/controls/PlayerControls_8f57c0.h); BGSDefaultObjectManager (skyrim_shared/forms/BGSDefaultObjectManager_8f57c0.h)
+// From the included headers, labelled there: TESCameraState (skyrim/camera/TESCamera_8f9fd0.h); TESForm, SIT_SLEEP_STATE, ActorState, PlayerCharacter (skyrim_shared/refs/TESObjectREFR_6b2000.h); Setting (skyrim_shared/forms/Setting_692eb0.h); PlayerControls, PlayerControlsData (skyrim/controls/PlayerControls_8f57c0.h); BGSDefaultObjectManager (skyrim_shared/forms/BGSDefaultObjectManager_8f57c0.h)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "skyrim/camera/TESCamera_8f9fd0.h"
 #include "skyrim/controls/PlayerControls_8f57c0.h"
 #include "skyrim_shared/forms/BGSDefaultObjectManager_8f57c0.h"
 #include "skyrim_shared/forms/Setting_692eb0.h"
@@ -83,13 +84,13 @@ static_assert(offsetof(ControlMap, enabledControls) == 0x120, "ControlMap::enabl
 
 extern ControlMap* g_controlMap31a5690;  // data at 0x31a5690
 
-// Partial view: the camera state of the first person view.
-class FirstPersonState
+// Partial view: the camera state of the first person view. Its second base, the input handler, stands in the unnamed bytes.
+class FirstPersonState : public TESCameraState
 {
 public:
     void UpdateSittingRotation();  // compared: 0x8f57c0
 
-    std::uint8_t unk00[0x68];      // 00
+    std::uint8_t unk20[0x48];      // 20
     float        sittingRotation;  // 68
 };
 static_assert(offsetof(FirstPersonState, sittingRotation) == 0x68, "FirstPersonState::sittingRotation offset");

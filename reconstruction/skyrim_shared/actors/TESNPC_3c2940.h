@@ -6,7 +6,7 @@
 // FixedStrings, FixedStrings::GetSingleton, bsFaceGenNiNodeSkinned: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // InventoryChanges::GetWornMask: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // Function3cc770, HeadPartVisitor3ca230, HeadPartVisitor3ca230::root, HeadPartVisitor3ca230::race, HeadPartVisitor3ca230::hidden, GetBipedObjectMask, ShowPartitionsOutsidePrefix, g_namePrefix185f378: GUESS(low)
-// a_root, a_object, a_race, a_hidden, a_prefix, kHiddenFlag, unk000, mask, part, headPart: GUESS(low)
+// a_root, a_type, a_object, a_race, a_hidden, a_prefix, kHiddenFlag, unk000, mask, part, headPart: GUESS(low)
 // From the included headers, labelled there: TESForm, TESObjectREFR (skyrim_shared/refs/TESObjectREFR_6b2000.h); NiAVObject (gamebryo/nimain/NiAVObject_fd90b0.h); TESNPC, TESRace, BGSHeadPart, BIPED_OBJECT (skyrim_shared/actors/TESActorBase_3c2940.h)
 #pragma once
 

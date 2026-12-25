@@ -12,7 +12,7 @@
 // NavmeshSearchTriangleFlagFilter, FlagFilters, BSNavmeshFlagFilters, BSNavmeshFlagCosts, BSNavmeshFlagFilters::FlagCostsA, uiFlag, fHasFlagCost, fDoesntHaveFlagCost, fChangedFlagCost, uiMustHaveFlags, uiCantHaveFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NavmeshSearchAvoidNodeFilter, spAvoidNodes, NavmeshSearchEdgeLengthFilter, fMaxEdgeLength, BSPathingLockData, BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HighLevelSolutionFilter, LedgeFilter, DistFromCenterFilter, DoorFilter, BadNodeFilter, TriangleFlagsFilter, AvoidNodeFilter, EdgeLengthFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NavMeshSearchSLPoint::Function4f1250, BSNavmeshSearch::Function11ff790, BSScrapArray4f1250, ScrapStorage4f1250, a_start, a_goal, a_nodes, a_links, a_filters, a_count, functor, NavmeshSearchLedgeFilter::unk00, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1A0, unk1A8: GUESS(low)
+// NavMeshSearchSLPoint::Function4f1250, BSNavmeshSearch::Function11ff790, BSScrapArray4f1250, ScrapStorage4f1250, a_start, a_goal, a_nodes, a_links, a_filters, a_request, a_highLevelSolution, a_badNodes, a_count, functor, NavmeshSearchLedgeFilter::unk00, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1A0, unk1A8: GUESS(low)
 // BSScrapArray4f1250::InitialReserve: SYMBOLS(tesv-2013-map) STANDIN; as in the merged bscore/BSTArray_11fc30.h
 // AStarSearch, InlineArray, BSNavmeshInfo, BSScrapArrayAllocator, BSTArrayBase_930d0, array_reserve: declared and labelled in the included headers
 // NiPoint3: from gamebryo/nimain/NiPoint3_7fe600.h, labelled there

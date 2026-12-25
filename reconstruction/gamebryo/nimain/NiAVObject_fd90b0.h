@@ -2,14 +2,13 @@
 // Code origin: declarations follow the community classes; bases and slot counts were checked against the image's class tables; the bodies named under Adapted bodies follow the cited siblings
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The scene classes the units of this folder tree share. The merged gamebryo/nimain/NiAVObject.h brings a counted pointer without a destructor, so it cannot stand beside gamebryo/nimain/NiPointer.h.
-// Adapted bodies: NiNode::GetChild (tes_ob1_variant.cpp:3574); NiNode::CompactChildArray (f4blk_1407c0000_2_f4.cpp:265); NiAVObject::SetCollisionObject (the merged gamebryo/nimain/NiCollisionObject_156aec0.h, MIT); NiObject::IsKindOf (f4blk_140050000_3_o2.cpp:231); NiTArray::UpdateSize (f4g_1401c26e0.cpp:139); NiTArray::RemoveAll (tesobjectrefr.cpp:33692)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_3_o2.cpp:231
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c26e0.cpp:139
+// Adapted bodies: NiNode::GetChild (tes_ob1_variant.cpp:3574); NiNode::CompactChildArray (f4blk_1407c0000_2_f4.cpp:265); NiAVObject::SetCollisionObject (the merged gamebryo/nimain/NiCollisionObject_156aec0.h, MIT); NiObject::IsKindOf (the merged skyrim_shared/refs/NiNode_2e6190.h); NiTArray::UpdateSize (f4blk_1407c0000_2_f4.cpp:182); NiTArray::RemoveAll (tesobjectrefr.cpp:33692)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_3_o2.cpp:231 (NiObject::IsKindOf, the same walk; read after the match)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c26e0.cpp:139 (NiTArray::UpdateSize, the same body)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_2_f4.cpp:265
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:33692
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tes_ob1_variant.cpp:3574
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:25926 resembles NiObject::IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_3_o2.cpp:231 resembles NiObject::IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiObject, NiObject::GetRTTI, NiObject::AsNode, NiObject::AsBhkBlendCollisionObject, NiObjectNET, NiObjectNET::name, NiObjectNET::controllers, NiObjectNET::extra, NiObjectNET::extraDataSize, NiAVObject, NiAVObject::GetObjectByName, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::collisionObject, NiAVObject::local, NiAVObject::world, NiAVObject::previousWorld, NiAVObject::worldBound, NiAVObject::flags, NiAVObject::userData, NiAVObject::fadeAmount, NiAVObject::lastUpdatedFrameCounter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // NiNode, NiNode::DetachChildAt1, NiNode::children, NiCollisionObject, NiCollisionObject::Unk_25, NiCollisionObject::sceneObject, NiExtraData, NiRTTI, NiRTTI::name, NiRTTI::baseRTTI, BSNiNode, BSValueNode, BSValueNode::flags, BSValueNode::value, BSValueNode::associatedObject, BSMasterParticleSystem, a_name, a_idx, a_childOut: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize, NiTObjectArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

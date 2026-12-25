@@ -8,9 +8,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b4f050.cpp:50 resembles BSStaticStringT::c_str (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueuedReference::PopulateProjectToLoadArray, QueuedReference::QueueModels, QueuedReference::QPriority, AddRequest, QueuedReference::iKey, QueuedReference::hRef, QueuedReference::ProjectToLoadA, arRefr, ap3D, IO_TASK_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSStaticStringT, BSStringT::Set, BSStringT::c_str, BSStringT::GetLength, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSStaticStringT, BSStaticStringT::Set, BSStaticStringT::c_str, BSStaticStringT::GetLength, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// cBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h
 // BSModelDB, DBTraits, DBTraits::ArgsType, ArgsType::LODmult, ArgsType::texLoadLevel, ArgsType::unk8, ArgsType::unk9, ArgsType::unkA, ArgsType::postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QueuedReference::uiMemoryContext, QueuedReference::uiModelHandleIndex, QueuedReference::handleCount, QueuedReference::kProjectCount, cBuffer, kUnknownLength, a_text, a_maxLength, a_model, a_args, QueuedReference::Slot01 to QueuedReference::Slot12, unk008, unk01C, unk084, unk08C: GUESS(low); names of merged units of this project where one has them
+// QueuedReference::uiMemoryContext, QueuedReference::uiModelHandleIndex, QueuedReference::handleCount, QueuedReference::kProjectCount, kUnknownLength, a_text, a_maxLength, a_model, a_args, QueuedReference::Slot01 to QueuedReference::Slot12, unk008, unk01C, unk084, unk08C: GUESS(low); names of merged units of this project where one has them
 // ObjectRefHandle, TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 

@@ -1,8 +1,7 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; the sources of the included shared headers).
-// Code origin: adapted from the cited sibling bodies; order of calls, constants, offsets and the renumbering of the children come from the pinned image listing
+// Code origin: adapted from the cited sibling body; order of calls, constants and offsets come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_2_f4.cpp:265
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_8_o2.cpp:696
 // Adapted bodies: BGSTerrainManager::UnloadAll
 // BSResource, BSResource::IEntryDB, BSResource::EntryDB, BGSBtrDB, BGSBtoDB, BGSBttDB, DBTraits: EXE_RTTI; as in the merged unit bssystem/EntryDB_246390.h
 // BSResource::IEntryDB::Reset: GUESS(low); the sibling body calls such a method of its block caches at the same place

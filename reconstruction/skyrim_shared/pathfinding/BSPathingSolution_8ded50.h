@@ -10,7 +10,7 @@
 // BSPathingNode, BSPathingNode::location, BSPathingNode::actionAtNode, BSPathingNode::tangent, BSVirtualPathingNode, BSVirtualPathingNode::location, MovementMessage: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingSolution, BSPathingSolution::virtualPathingNodes, BSPathingSolution::firstLoadedVirtualNodeIndex, BSPathingSolution::lastLoadedVirtualNodeIndex, BSPathingSolution::currentPathingNodes, BSPathingSolution::bIncompletePath, BSPathingSolution::bRequestGoalUnused: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingStart, BSPathingStart::location, BSPathingStart::tangent, BSPathingGoal, BSPathingGoal::targetPoint, BSPathingGoal::targetAngleTolerance, BSPathingGoal::location, BSPathingGoal::zDelta, BSPathingGoal::goalRadius, BSPathingGoal::normalizeSpeedAtGoal, BSPathingRequest::start, BSPathingRequest::goal, Pathing: CRASHLOGGER_PDB(59818@2026.10.24)
-// PathingRequest, PathingRequestFly, PathingRequestFlyLand: EXE_RTTI
+// PathingRequest: EXE_RTTI
 // MovementMessage::GetMessageType, MovementMessage::AsPathFollowerAction, IPathFollowerAction, BSPathingNode::GetActionAtNode, BSPathingNode::IsTeleportDoorNode, BSPathingSolution::GetLastNode, BSPathingSolution::FindClosestPointOnVirtualPath, BSPathingGoal::operator=, arGoal, BSPathingRequest::speedParameters, BSPathingRequest::GetMovementParameters, IMovementSpeedParameters, IMovementSpeedParameters::GetNormalizedSpeed, Pathing::MakePathingLocation, apActor, apRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementMessageWarpToLocation, OptWarpToMessage, OptWarpToMessage::Location, OptWarpToMessage::Angle, OptWarpToMessage::uiMessageCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:65
@@ -22,6 +22,7 @@
 // BSVirtualPathingNode::action, BSPathingNode::Function1204030, BSPathingGoal::Function11cb430, Pathing::Function11be520, Pathing::Function11be5f0, Pathing::Function11be7d0, MovementMessage::Slot02 to MovementMessage::Slot04, a_action, a_other, a_location, a_closest, a_position, a_point, a_tolerance, a_arg2, a_arg3, a_request, a_solution, unk0C, unk2C, unk34, unk44, unk98, unkB4, unkB8, unkAA: GUESS(low)
 // NiPoint3: from gamebryo/nimain/NiPoint3_7fe600.h; BSTArray, BSTSmallArray: from bscore/BSTArray_3c39c0.h; BSTSmartPointer: from bscore/BSTSmartPointer_73cb60.h; labelled there
 // BSPathingRequest: EXE_RTTI
+// CrashLogger calls the first form of Pathing::MakePathingLocation Pathing::BuildFollowPath.
 #pragma once
 
 #include <cstddef>

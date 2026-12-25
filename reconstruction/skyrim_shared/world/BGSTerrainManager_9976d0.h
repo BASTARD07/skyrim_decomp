@@ -6,7 +6,7 @@
 // BGSTerrainManager, BGSTerrainManager::rootNode, BGSTerrainManager::hasLOD, BGSTerrainNode, BGSTerrainNode::UnloadDataRecurse, BGSTerrainUpdateManager, BGSTerrainUpdateManager::CancelAllUpdates: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSTerrainManager::UnloadAll, abUnloadStaticData, abShutdown, BGSTerrainManager::bStaticDataLoaded, BGSTerrainManager::KillSDM, BGSTerrainChunk::DeallocateStaticData, BGSDistantTreeBlock, BGSDistantTreeBlock::DeallocateStaticData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_2_f4.cpp:265
-// BGSTerrainManager::GetChunkForPoint: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged unit skyrim_shared/world/TESWorldSpace_30de30.h
+// BGSTerrainManager::GetChunkForPoint: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the merged skyrim_shared/world/BGSTerrainManager.cpp has its body, without a name
 // BGSTerrainManager::unk00, BGSTerrainManager::unk18, BGSTerrainManager::unk37: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk18 and unk37 run up to the next member used
 // BGSTerrainChunk, BGSTerrainChunk::unk00, BGSTerrainChunk::unk08, BGSTerrainChunk::unk10, BGSTerrainChunk::unk18, BGSTerrainUpdate, BGSTerrainUpdateManager::updates, g_updateManager3203350, g_object3203520, a_flags, a_shutdownStatic, a_point, a_mapChunk: GUESS(low); the globals as other merged units name them
 // NiNode, NiAVObject, NiPoint3: from gamebryo/nimain/NiAVObject_fd90b0.h; BSTArray: from bscore/BSTArray_3c39c0.h; labelled there

@@ -13,7 +13,7 @@
 void TESObjectREFR::UpdateEnableStateChildrenFlagsRecursive()
 {
     ObjectRefHandleList* node = extraList.Function165910();
-    while (node && (node->next || node->item.handle)) {
+    while (node && !node->IsEmpty()) {
         ObjectRefHandlePtr child(node->item);
         if (child) {
             bool disabled = IsDisabled();

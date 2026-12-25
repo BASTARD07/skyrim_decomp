@@ -10,6 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dc0ea0.cpp:514
 // TESObjectREFR_Events, TESObjectREFR_Events::SendEquip, arspActor, auiBaseObjectFormID, ausUniqueID, auiOriginalRefrFormID, abEquipped: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Attach, a_pointer: GUESS(low); the first as in the merged bscore/CountedReference.h
 // ActorEquipManager, ActorEquipManager::UnequipObject, BGSEquipSlot, ScriptEventSourceHolder, a_actor, a_object, a_extraData, a_count, a_slot, a_queueEquip, a_forceEquip, a_playSounds, a_applyNow, a_slotToReplace, a_arg1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESEquipEvent, TESEquipEvent::actor, TESEquipEvent::baseObject, TESEquipEvent::originalRefr, TESEquipEvent::uniqueID, TESEquipEvent::equipped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -28,15 +29,23 @@
 
 class BGSEquipSlot;
 
-// The merged gamebryo/nimain/NiPointer.h stores a copied pointer once. The copy constructor that this image uses for a reference
-// sets the pointer and then attaches it, which sets it again, as AttachedReference of the merged bscore/CountedReference.h does.
+// Takes one more reference to an object and stores the pointer to it; the step AttachedReference::Attach of the merged
+// bscore/CountedReference.h makes.
+template <class T>
+inline void Attach(NiPointer<T>& a_pointer, T* a_object)
+{
+    if (a_object) {
+        a_object->IncRefCount();
+    }
+    a_pointer._ptr = a_object;
+}
+
+// The copy constructor that this image uses for a reference: it sets the pointer and then attaches it. The one of the merged
+// gamebryo/nimain/NiPointer.h stores the pointer once and does not match here.
 template <>
 inline NiPointer<TESObjectREFR>::NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr)
 {
-    if (a_rhs._ptr) {
-        a_rhs._ptr->IncRefCount();
-    }
-    _ptr = a_rhs._ptr;
+    Attach(*this, a_rhs._ptr);
 }
 
 // Sent when an actor puts an item on or takes it off.

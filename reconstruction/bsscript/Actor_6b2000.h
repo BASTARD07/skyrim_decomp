@@ -9,6 +9,7 @@
 // BGSSoundDescriptorForm, BSISoundDescriptor, BSSoundHandle, BSSoundHandle::SetObjectToFollow, BSSoundHandle::Play, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state, BSAudioManager, BSAudioManager::BuildSoundDataFromDescriptor, a_node, a_soundHandle, a_descriptor, a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSFootstepEvent::BGSFootstepEvent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Obj737040, Obj737040::HasName, BSAudioManager::Functioncca610, CreateRefHandle17e4b0, gObj32309c8, g_invalidHandle219e55c, created, sound, footstep, response, result: GUESS(low)
+// CrashLogger calls the function of CreateRefHandle17e4b0 CreateRefHandleId.
 // a_name, a_actor, a_tag, a_outHandle, a_ref, kEventSoundFlags: GUESS(low)
 // BSFixedString comes from the merged bscore/BSFixedString.h.
 // From the included headers, labelled there: TESForm, TESObjectREFR, AIProcess, Actor, AnimResponse (skyrim_shared/refs/TESObjectREFR_6b2000.h); BSTEventSource (bscore/BSTEventSource_6afd40.h); TESNPC (skyrim_shared/actors/TESActorBase_3c2940.h)

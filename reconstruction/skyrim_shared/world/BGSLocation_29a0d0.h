@@ -9,7 +9,8 @@
 // BGSLocation::LoadLocation, BGSLocation::HandleLocationLoad, QueuedPromoteLocationReferencesTask::QueueMe, QueuedPromoteLocationReferencesTask::IncRefCount, QueuedPromoteLocationReferencesTask::DecRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there QueueMe belongs to the base class
 // QueuedPromoteLocationReferencesTask: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLocation, BGSLocation::parentLoc, BGSLocation::promoteRefsTask, BGSLocation::loadedCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QueuedPromoteLocationReferencesTask::location, a_location, unk00, unk50, unkB0, kLocationMemoryContext, a_size: GUESS(low)
+// QueuedPromoteLocationReferencesTask::location, a_location, unk20, unk50, unkB0, kLocationMemoryContext, a_size: GUESS(low)
+// TESForm: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -20,6 +21,7 @@
 #include "bscore/MemoryManager.h"
 #include "bssystem/QueuedPromoteReferencesTask_2939f0.h"
 #include "gamebryo/nimain/NiPointer.h"
+#include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
 class BGSLocation;
 
@@ -56,8 +58,8 @@ public:
 static_assert(offsetof(QueuedPromoteLocationReferencesTask, location) == 0x50, "QueuedPromoteLocationReferencesTask::location offset");
 static_assert(sizeof(QueuedPromoteLocationReferencesTask) == 0x58, "QueuedPromoteLocationReferencesTask size");
 
-// Partial view: the members after the last one used here are left out.
-class BGSLocation
+// Partial view: the two bases after the form stand as unnamed bytes, the members after the last one used here are left out.
+class BGSLocation : public TESForm
 {
 public:
     void LoadLocation();  // compared: 0x29a0d0
@@ -69,7 +71,7 @@ public:
         promoteRefsTask->QueueMe();
     }
 
-    std::uint8_t                                   unk00[0x48];      // 00
+    std::uint8_t                                   unk20[0x28];      // 20
     BGSLocation*                                   parentLoc;        // 48
     std::uint8_t                                   unk50[0x58];      // 50
     NiPointer<QueuedPromoteLocationReferencesTask> promoteRefsTask;  // A8

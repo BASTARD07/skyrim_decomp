@@ -1,10 +1,11 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; look-alike sibling sources named below and through bscore/AutoMemContext.h; the sources of the included shared headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; look-alike sibling sources named below and through bscore/AutoMemContext.h; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AutoMemContext: declared in bscore/AutoMemContext.h. GMemoryHeap, g_globalHeap: declared in bsscaleform/GMemoryHeap.h
 // RaceSexMenu, RaceSexMenu::ChangeName, a_name, unk040, camera, unk140, unk170, unk188, unk190, unk194, sex, unk19C, unk19E, unk1A0, unk1A1, unk1A2, unk1A4, MenuEventHandler, registered, unk0D, RaceSexCamera, unk38, unk40, unk48, unk50: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); taking the compared function for ChangeName is inferred from what it does
+// RaceSexMenuEvent, NameChangedEvent: EXE_RTTI; that the event sent here is this one is a guess, from what it carries
 // GetEventSource: CRASHLOGGER_PDB(59818@2026.10.24)
-// RaceSexMenu::Function96b7d0, Event_9742a0, Event_9742a0::name, g_setNameMethod197ee80, kNameContext, unk0E, unk19F: GUESS(low)
+// RaceSexMenu::Function96b7d0, NameChangedEvent::name, g_setNameMethod197ee80, kNameContext, unk0E, unk19F: GUESS(low)
 // From the included headers, labelled there: TESForm, Actor, PlayerCharacter (skyrim_shared/refs/TESObjectREFR_6b2000.h); TESNPC, TESFullName (skyrim_shared/actors/TESActorBase_3c2940.h); BSTEventSource (bscore/BSTEventSource_6afd40.h); BSTArray (bscore/BSTArray_3c39c0.h); TESCamera (skyrim/camera/TESCamera_8f9fd0.h); IMenu, GFxValue, FxResponseArgsList, FxDelegate (skyrim/interface/IMenu_945050.h)
 // SetFixedString20d150, a_string, a_text: GUESS(low); the merged skyrim_shared/world/TESObjectCELL_2c80e0.h calls it BSFixedString::Set
 #pragma once
@@ -34,11 +35,14 @@ inline void TESFullName::SetFullName(const char* a_name)
     SetFixedString20d150(fullName, a_name);
 }
 
-// Tells the new name.
-struct Event_9742a0
+namespace RaceSexMenuEvent
 {
-    const char* name;  // 00
-};
+    // Tells the new name.
+    struct NameChangedEvent
+    {
+        const char* name;  // 00
+    };
+}
 
 // The one source of an event type.
 template <class Event>

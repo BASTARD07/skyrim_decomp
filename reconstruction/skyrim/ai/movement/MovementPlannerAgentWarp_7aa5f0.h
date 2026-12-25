@@ -8,7 +8,7 @@
 // MovementPlannerAgentWarp, MovementPlannerAgentWarp::ResetStateToIdle, MovementPlannerAgentWarp::spBackwardPathQueue, MovementPlannerAgentWarp::spForwardPathQueue, MovementPlannerAgentWarp::eState, MovementPlannerAgentWarp::uiPathFailureCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSActorPathingMessageQueue, MessagesA, MessagesALock, BSActorPathingMessage, msgType, spRequest, PATHING_MESSAGE_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); which of the sibling's message members Skyrim has is a guess, the image shows only that one message takes 10 bytes
 // InitializedSpinLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kIdle, kWarping, a_size, unk00, unkA8: GUESS(low)
+// MovementPlannerAgentWarp::STATE, kIdle, kWarping, a_size, unk00, unkA8: GUESS(low)
 // Adapted bodies: BSActorPathingMessageQueue::operator new (operatornew in the origin check) and InitializedSpinLock's constructor follow f4blk_140f30000_d_f4_mbstarray.cpp:148 and f4blk_140f30000_c_f4.cpp:55
 // From the included headers, labelled there: BSTSmallArray (bscore/BSTArray_3c39c0.h); BSTSmartPointer, BSIntrusiveRefCounted (bscore/BSTSmartPointer_73cb60.h)
 // BSPathingRequest: EXE_RTTI

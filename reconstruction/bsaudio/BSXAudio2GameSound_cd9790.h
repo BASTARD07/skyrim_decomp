@@ -12,11 +12,11 @@
 // X3DAUDIO_DISTANCE_CURVE, pPoints, PointCount, X3DAUDIO_DSP_SETTINGS, pMatrixCoefficients, pDelayTimes, SrcChannelCount, DstChannelCount, LPFDirectCoefficient, LPFReverbCoefficient, ReverbLevel, DopplerFactor, EmitterToListenerAngle, EmitterToListenerDistance, EmitterVelocityComponent, ListenerVelocityComponent, X3DAUDIO_CONE, InnerAngle, OuterAngle, InnerVolume, OuterVolume, InnerLPF, OuterLPF, InnerReverb, OuterReverb: CRASHLOGGER_PDB(59818@2026.10.24)
 // X3DAUDIO_EMITTER, pCone, OrientFront, OrientTop, Position, Velocity, InnerRadius, InnerRadiusAngle, ChannelCount, ChannelRadius, pChannelAzimuths, pVolumeCurve, pLFECurve, pLPFDirectCurve, pLPFReverbCurve, pReverbCurve, CurveDistanceScalar, DopplerScalar: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSGameSound::Prepare, BSGameSound::requests, BSGameSound::soundMessageList, SoundMessageList, head, tail, BSSoundMessage: CRASHLOGGER_PDB(59818@2026.10.24)
-// MonitorRequests, MonitorRequests::capacity, heap, local, MonitorRequests::size, Slot02 to Slot0A: GUESS(low); the layout as in the merged bsaudio/BSGameSound_cd56b0.h
+// MonitorRequests, MonitorRequests::capacity, heap, local, MonitorRequests::size, Slot02 to Slot0A: GUESS(low); the layout of RequestListcd56b0 in the merged bsaudio/BSGameSound_cd56b0.h
 // BSXAudio2GameSound::Prepare, BSGameSound::OutputModelChangedImpl, BSXAudio2DataSrc::GetStreamPacket, IsStreaming, OnVoiceProcessingPassStart: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // StreamPacket::unk00008: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSXAudio2DataSrc::GetSampleCount, BSXAudio2DataSrc::Functioncdc240, BSXAudio2DataSrc::GetDurationMilliseconds, BSXAudio2GameSound::Functioncd53d0, kSoundContext, kMusicBit, kPreparedFlags, kStreamPacketCount, g_xAudio2Audio3273b28: GUESS(low)
-// operator new[], a_size, a_samples, a_opened, a_bytesRequired, ready, unk names, slot names: GUESS(low)
+// operator new[], a_size, a_samples, a_opened, a_bytesRequired, ready, BSXAudio2DataSrc::refCount, unk names, slot names: GUESS(low)
 // From the included headers, labelled there: NiPoint3 (gamebryo/nimain/NiPoint3_7fe600.h); BSXAudio2Audio, tWAVEFORMATEX (bsaudio/BSAudio_cd7470.h)
 // BSGameSound: EXE_RTTI
 #pragma once

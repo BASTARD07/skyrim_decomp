@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_7_f2.cpp:210
 // NiInterpolator, NiInterpolator::lastTime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiInterpolator::unk14: GUESS(low)
+// NiInterpolator::unk14, NiInterpolator::Slot25 to NiInterpolator::Slot38: GUESS(low)
 // NiBlendAccumTransformInterpolator, NiBlendInterpolator: EXE_RTTI
 // AddInterpInfo, pkInterpolator, fWeight, cPriority, fEaseSpinner, NiQuatTransform, HierApply, kAccum, IsTranslateValid, IsRotateValid, IsScaleValid, IsTransformInvalid, AccumArrayItem, ClearValues, m_fLastTime, m_kAccumTransform, m_kAccumulatedTransformValue, m_pkAccumArray, m_bReset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiQuaternion, x, y, z, w: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// flags, arraySize, interpCount, singleIdx, highPriority, nextHighPriority, interpArray, singleInterp, weightThreshold, singleTime, highWeightSum, nextHighWeightSum, highEaseSpinner, InterpArrayItem: GUESS(low); as in the merged NiBlendInterpolator_f5cba0.h
+// flags, arraySize, interpCount, singleIdx, highPriority, nextHighPriority, interpArray, singleInterp, weightThreshold, singleTime, highWeightSum, nextHighWeightSum, highEaseSpinner: GUESS(low); as in the merged NiBlendInterpolator_f5cba0.h
+// InterpArrayItem: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged NiBlendInterpolator_f5cba0.h
 // translate, rotate, scale: GUESS(low); as in the merged NiQuatTransform_f60100.h
 // g_identityRotation20ced98, Invalidate, kInvalid, g_noIndex1a52960, unk24, unk44, unk71: GUESS(low)
 // Adapted bodies: AddInterpInfo, IsTranslateValid, IsRotateValid, IsScaleValid and IsTransformInvalid from the cited sibling

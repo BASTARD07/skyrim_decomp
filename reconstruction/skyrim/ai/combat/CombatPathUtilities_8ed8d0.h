@@ -6,9 +6,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411f0000_8_o2.cpp:165
 // Adapted bodies: CombatPathUtilities::CreateLandingPath (from the merged Character_8ed500.cpp), CombatPathT::CombatPathT, CombatPathT::operator new (operatornew in the origin check); the shared headers name those of their helpers
 // CombatPathUtilities, CombatPathUtilities::CreateLandingPath, CombatPathRequestLanding::pRequest, CombatPathRequestLanding::hLandingRef, CombatPathRequestLanding::fHeading, CombatPathRequestLanding::eLandingType, CombatPathRequestLanding::fSearchRadius, apLandingRef, afHeading, aeLandingType, afSearchRadius, LANDING_TYPE, BGSWorldLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CombatPathT, CombatPath, CombatObject, NiRefObject, CombatPathRequestLanding, CombatPathDestinationLocation: EXE_RTTI
+// CombatPathT, CombatPath, CombatObject, NiRefObject, CombatPathRequestLanding, CombatPathDestinationLocation, PathingRequestFly, PathingRequestFlyLand: EXE_RTTI
 // CombatPath::CombatPath, CombatPath::actorhandle, CombatPath::last_state, CombatPath::PathRetryTimer, CombatPath::speedcontroller, AITimer, AITimer::aiTimer, AITimer::timer, STATE: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatPath::pathState, CombatPath::pathSpeed, CombatPath::pathTimer, CombatPath::Function8da190, CombatPath::Function8d95e0, CombatPathDestinationLocation::location, CombatPathDestinationLocation::radius: GUESS(low)
+// The members of BGSWorldLocation have the names that the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h guesses for them.
 // a_actor, a_speed, a_location, a_radius, a_request, a_destination, a_size, g_float19675c0: GUESS(low)
 // From the included headers, labelled there: TESForm, TESObjectREFR, Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h); BSPathingRequest, PathingRequest (skyrim_shared/pathfinding/BSPathingSolution_8ded50.h)
 #pragma once

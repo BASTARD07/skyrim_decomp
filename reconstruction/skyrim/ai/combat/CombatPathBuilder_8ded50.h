@@ -8,7 +8,7 @@
 // IPathBuilder::BuildPath, CombatPathBuilder::BuildPath, CombatPathBuilder::Advance, CombatPathBuilder::FinishPath, spRequest, spSolution, eState, uiStage, Flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetLastLoadedVirtualNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the origin check found the name there after the draft, its body was not opened
 // g_instance31ec8d8: GUESS(low); as in the merged skyrim_shared/pathfinding/Pathing_11be520.h
-// GetFlag, kFaceGoalBit, State, kStart, kRetry, kFailed, kDone, Slot02, g_goalAngle20a0e98: GUESS(low)
+// GetFlag, kFaceGoalBit, State, kStart, kRetry, kFailed, kDone, Slot02, g_goalAngle20a0e98, CombatPathBuilder::unk18, CombatPathingRequest::unk100: GUESS(low)
 // Function1203bc0, Function8e4e80, a_node, a_bit, a_builder, a_solution: GUESS(low)
 // NiPoint3, BSPathingRequest, PathingRequest, BSPathingSolution, BSVirtualPathingNode, Pathing: from skyrim_shared/pathfinding/BSPathingSolution_8ded50.h, labelled there
 #pragma once

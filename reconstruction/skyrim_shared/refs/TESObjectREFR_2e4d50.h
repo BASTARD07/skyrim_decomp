@@ -17,12 +17,6 @@
 
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
-// A handle that names nothing is zero.
-inline bool operator!(const ObjectRefHandle& a_handle)
-{
-    return a_handle.handle == 0;
-}
-
 struct REF_ACTIVATE_DATA
 {
     ObjectRefHandle activateRef;    // 00

@@ -2,7 +2,7 @@
 // Code origin: the declaration follows the community class; the base was checked against the image's class table
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// TESModel, TESModel::GetModel, TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numAddons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModel, TESModel::GetModel, TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numAddons, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModel::QueueChildData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:394
 // TESModel::unk24, a_parent, a_loadLevel: GUESS(low)

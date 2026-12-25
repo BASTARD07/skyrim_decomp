@@ -1,8 +1,9 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units; permitted sibling game code; sibling sources; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units; permitted sibling game code; sibling sources; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESSoulGem, linkedSoulGem, currentSoul, soulCapacity, GetContainedSoul, unk10A, unk10C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// a_level, node, list: GUESS(low)
+// TESObjectMISC: EXE_RTTI
+// a_level, node, list, TESSoulGem::unk030: GUESS(low)
 // From the included headers, labelled there: TESForm, TESBoundObject, ExtraDataList, SOUL_LEVEL (skyrim_shared/refs/TESObjectREFR_6b2000.h); BSSimpleList (bscore/BSSimpleList_3033e0.h)
 #pragma once
 

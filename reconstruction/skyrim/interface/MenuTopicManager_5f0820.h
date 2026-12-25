@@ -5,7 +5,7 @@
 // MenuTopicManager, MenuTopicManager::Dialogue, Dialogue::parentTopicInfo, Dialogue::currentResponse, MenuTopicManager::rootTopicInfo, MenuTopicManager::lastSelectedDialogue, MenuTopicManager::speaker, MenuTopicManager::isSayingGoodbye, MenuTopicManager::unkB3, MenuTopicManager::unkB4, MenuTopicManager::unkB5, MenuTopicManager::unkB6, MenuTopicManager::unkB7, MenuTopicManager::unkB8, MenuTopicManager::unkB9, MenuTopicManager::unkBA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESTopicInfo, TESTopicInfo::data, TOPIC_INFO_DATA, TOPIC_INFO_DATA::flags, TOPIC_INFO_DATA::timeUntilReset, kEndRunningScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraSayToTopicInfo, ExtraSayToTopicInfo::topic, ExtraSayToTopicInfo::voicePaused, TESTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SpeakerPointer, MenuTopicManager::Function5f04b0, Function98e4e0, Function98e5a0, a_skipRest, a_show, TESTopicInfo::EndsRunningScene, unk*: GUESS(low)
+// MenuTopicManager::Function5f04b0, Function98e4e0, Function98e5a0, a_skipRest, a_show, TESTopicInfo::EndsRunningScene, unk*: GUESS(low)
 // FormType, TESForm, ExtraDataList, TESObjectREFR, Character: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 
@@ -48,9 +48,6 @@ public:
     bool          voicePaused;  // 18
 };
 static_assert(offsetof(ExtraSayToTopicInfo, voicePaused) == 0x18, "ExtraSayToTopicInfo::voicePaused offset");
-
-// Holds the reference a handle names; the image looks it up through 0x17ebe0.
-using SpeakerPointer = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
 void Function98e4e0(bool a_show);  // callee at 0x98e4e0
 void Function98e5a0();             // callee at 0x98e5a0

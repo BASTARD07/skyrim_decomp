@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x7fe600 Projectile::Function7fe600
 #include "Projectile_7fe600.h"
 
@@ -12,21 +12,16 @@ void Projectile::Function7fe600()
     const float baseSpeed = static_cast<BGSProjectile*>(data.objectReference)->data.speed;
     const float speed = baseSpeed * GetPowerSpeedMult() * GetWeaponSpeedMult() * speedMult;
 
-    // The pitch, up being negative; the helper takes the angle as a vector.
-    const __m128 pitch = Function15a8050(_mm_set_ss(-data.angle.x));
-    const float  pitchSine = SineOf(pitch);
-    const float  pitchCosine = CosineOf(pitch);
+    // Up is a negative pitch.
+    const float pitch = -data.angle.x;
+    const float pitchSine = std::sin(pitch);
+    const float pitchCosine = std::cos(pitch);
 
-    // How far the shot moves: the ground part, which the heading shares out below, for both directions, and the height.
-    NiPoint3 length;
-    length.x = pitchCosine * speed;
-    length.y = pitchCosine * speed;
-    length.z = pitchSine * speed;
+    // How far the shot moves: on the ground, which the heading shares out below, and in height.
+    const NiPoint3 length(pitchCosine * speed, pitchCosine * speed, pitchSine * speed);
 
-    // The heading; the helper takes the angle as a vector.
-    const __m128 heading = Function15a8050(_mm_set_ss(data.angle.z));
-    const float  headingSine = SineOf(heading);
-    const float  headingCosine = CosineOf(heading);
+    const float headingSine = std::sin(data.angle.z);
+    const float headingCosine = std::cos(data.angle.z);
     linearVelocity.x = length.x * headingSine;
     linearVelocity.y = length.y * headingCosine;
     linearVelocity.z = length.z;

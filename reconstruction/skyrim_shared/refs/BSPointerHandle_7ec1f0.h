@@ -14,9 +14,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_9_f4_mbstarray.cpp:35 resembles BSPointerHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The merged BSPointerHandleLookup.h leaves out that BSHandleRefObject derives from NiRefObject and brings a counted pointer of its own, so it cannot stand beside gamebryo/nimain/NiPointer.h. This header gives the same handle classes on top of the latter.
 // Adapted bodies: from skyrim_shared/refs/BSPointerHandleLookup.h; BSHandleRefObject::IncRefCount, DecRefCount and QRefCount also follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:14 and :32 (MIT), BSPointerHandle::operator= the merged skyrim/ai/combat/HitData_7f08a0.h and CommonLibSSE-NG include/RE/B/BSPointerHandle.h:146 (MIT) and BSPointerHandleLookup::IsValid the merged skyrim_shared/refs/BSPointerHandleSmartPointer.h
-// BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::QRefCount, BSHandleRefObject::kRefCountMask, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandleSmartPointer, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::QRefCount, BSHandleRefObject::kRefCountMask, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandleSmartPointer, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, BSPointerHandleLookup::Reset, BSPointerHandleLookup::IsValid, kIndexMask, kAgeMask, kInUseBit, kIndexShift, a_out: STANDIN GUESS(low); the names of the merged header
 // HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer, HandleManager18ff80, HandleManager18ff80::GetSmartPointer: STANDIN GUESS(low); two more copies of the lookup in the image, named as in the merged BSPointerHandleLookup.h and skyrim_shared/saveload/HandleManager18ff80_442be0.h
+// BSPointerHandle::operator!: GUESS(low)
 // NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
@@ -46,7 +47,8 @@ public:
         }
     }
 
-    // How many references there are, without the handle bits. The count is read like a plain member here.
+    // How many references there are, without the handle bits. The cast takes off the volatile that the merged NiRefObject, after the
+    // community class, puts on the count; the image reads it here as an ordinary member, and a volatile read does not match.
     std::uint32_t QRefCount() const { return const_cast<const std::uint32_t&>(_refCount) & kRefCountMask; }
 };
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
@@ -75,6 +77,9 @@ public:
         handle = a_rhs.handle;
         return *this;
     }
+
+    // True when it names nothing.
+    bool operator!() const { return handle == 0; }
 
     std::uint32_t handle;  // 00
 };

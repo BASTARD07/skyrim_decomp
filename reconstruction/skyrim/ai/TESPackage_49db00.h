@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_d_o2.cpp:1208
 // TESPackage: EXE_RTTI
 // TESPackage::InitializeChosenPackage, TESPackage::CalculateProcedureType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PACKAGE_DATA, packFlags, packType, interruptOverrideType, maxSpeed, foBehaviorFlags, packageSpecificFlags, PACKAGE_PROCEDURE_TYPE, kFind, kFollow, TESPackage::packData, TESPackage::procedureType, TESPackage::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PACKAGE_DATA, packFlags, packType, interruptOverrideType, maxSpeed, foBehaviorFlags, packageSpecificFlags, PACKAGE_PROCEDURE_TYPE, kNone, kFind, kFollow, TESPackage::packData, TESPackage::procedureType, TESPackage::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_ref, unk2C, unk7, unk30: GUESS(low)
 // FormType, TESForm, ExtraDataList, TESObjectREFR, ActorPackage, AIProcess, Actor: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there

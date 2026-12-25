@@ -13,7 +13,7 @@ bool TESObjectREFR::SetMarkerReserved(std::uint32_t aiMarkerIndex, Actor* apActo
 {
     bool result = true;
     BSWriteLockGuard guard(extraList._lock);
-    AddChange(kMarkerChange);
+    AddChange(ChangeFlags::kGameOnlyExtra);
     if (apActor && abVal) {
         const ExtraUsedMarkers* const used = static_cast<ExtraUsedMarkers*>(extraList.GetByType(ExtraDataType::kUsedMarkers));
         if (used) {

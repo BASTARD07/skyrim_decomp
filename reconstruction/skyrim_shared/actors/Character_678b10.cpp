@@ -12,7 +12,7 @@ bool Actor::PutActorInChairBedQuick(TESObjectREFR* apFurniture, std::uint32_t au
 {
     bool initialized = false;
     if (!g_player3230778->IsSleepingorResting() || GetProcessLevel() == 0) {
-        if (apFurniture && !apFurniture->HasFormFlag(kInitiallyDisabledBit) && !apFurniture->HasFormFlag(kDeletedBit)) {
+        if (apFurniture && !apFurniture->IsDisabled() && !apFurniture->HasFormFlag(kDeletedBit)) {
             const bool loaded = apFurniture->Get3D2() != nullptr;
             const TESObjectCELL* cell = apFurniture->parentCell;
             if (apFurniture->IsPerch() || loaded || (cell && cell->cellState >= kLoadedCell)) {
@@ -26,7 +26,7 @@ bool Actor::PutActorInChairBedQuick(TESObjectREFR* apFurniture, std::uint32_t au
             const NiAVObject* root = Get3D2();
             if (root && apFurniture->HasKeywordHelper(BGSDefaultObjectManager::GetSingleton()->GetKeyword(kFurnitureScaleKeyword))) {
                 const float scale = GetScale() / root->local.scale;
-                AddChange(kExtraDataChange);
+                AddChange(ChangeFlags::kGameOnlyExtra);
                 extraList.SetCachedScale(root->local.scale, GetScale());
                 SetScale(scale);
             }

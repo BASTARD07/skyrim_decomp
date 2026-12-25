@@ -6,7 +6,7 @@
 // bhkNiCollisionObject::SetBody, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // TaskQueueInterface, TaskQueueInterface::Function668c80, bhkBlendCollisionObject::bhkBlendCollisionObject, g_taskQueue3242650, kFullStrength, kPartCount, a_queueValue, a_part, a_body, a_reference, a_size, BipedAnim::unk04, bhkNiCollisionObject::unk1C, bhkBlendCollisionObject::unk28, bhkBlendCollisionObject::unk2C, bhkBlendCollisionObject::unk30, bhkBlendCollisionObject::unk38, bhkBlendCollisionObject::unk40: GUESS(low)
 // TESForm, TESObjectREFR, Character, PlayerCharacter: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
-// bhkBlendCollisionObject: EXE_RTTI
+// bhkBlendCollisionObject, bhkCollisionObject: EXE_RTTI
 #pragma once
 
 #include <cstddef>
@@ -20,6 +20,7 @@ class TESModel;
 class TESObjectARMA;
 class BGSTextureSet;
 
+// Partial view: the two bases between it and NiObject are left out.
 class bhkWorldObject : public NiObject
 {
 };
@@ -35,8 +36,13 @@ public:
 };
 static_assert(sizeof(bhkNiCollisionObject) == 0x28, "bhkNiCollisionObject size");
 
+// Partial view: adds only slots.
+class bhkCollisionObject : public bhkNiCollisionObject
+{
+};
+
 // A collision object that blends the body's motion into the animation.
-class bhkBlendCollisionObject : public bhkNiCollisionObject
+class bhkBlendCollisionObject : public bhkCollisionObject
 {
 public:
     static constexpr float kFullStrength = 1.0f;

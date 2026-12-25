@@ -21,7 +21,7 @@ void QueuedReference::QueueModels()
 {
     AutoMemContext        memContext(uiMemoryContext);
     const ObjectRefHandle handle = hRef;
-    ReferencePtr          ref(handle);
+    ObjectRefHandlePtr    ref(handle);
     if (ref) {
         TESBoundObject* const baseObject = ref->data.objectReference;
         const TESModel* const model = ref->GetTESModel();

@@ -5,7 +5,7 @@
 // Adapted bodies: none; f4g_14068cf70.cpp:139 gives only the declarations of the pick
 // NiPick, NiPick::pickType, NiPick::sortType, NiPick::intersectType, NiPick::coordinateType, NiPick::frontOnly, NiPick::observeAppCullFlag, NiPick::returnNormal, NiPick::returnSmoothNormal, NiPick::returnTexture, NiPick::returnColor, NiPick::root, NiPick::pickResults, NiPick::origin, PickType, PickType::FIND_ALL, PickType::FIND_FIRST, SortType, SortType::SORT, SortType::NO_SORT: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPick::PickObjects, NiPick::Record, NiPick::Record::m_spObject, NiPick::Record::m_intersect, NiPick::Record::m_normal, NiPick::Record::m_fDistance, NiPick::Results, NiPick::Results::m_pBase, NiPick::Results::m_usMaxSize, NiPick::Results::m_usSize, NiPick::Results::m_usESize, NiPick::Results::m_usGrowBy, NiPick::Results::m_uiValidResults, kOrigin, kDir, bAppend, TESWorldSpace::GetMaxHeightAtPoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the second as in the merged unit skyrim_shared/world/TESWorldSpace_30de30.h
+// TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged unit skyrim_shared/world/TESWorldSpace_30de30.h
 // TESWorldSpace, NiUpdateData, NiUpdateData::time, NiUpdateData::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace::Function9976d0, a_world, a_height, a_point, a_resultCount, a_resultStep, g_unitZ20ced68, kStartHeight, kResultsGrowBy, unk4C: GUESS(low)
 // From the included headers, labelled there: NiAVObject, NiPoint3 (gamebryo/nimain/NiAVObject_fd90b0.h); BGSTerrainManager, BGSTerrainChunk (skyrim_shared/world/BGSTerrainManager_9976d0.h)

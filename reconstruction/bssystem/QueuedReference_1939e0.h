@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:394
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_3_o2.cpp:447
 // AutoMemContext, BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from the included headers, labelled there
-// QueueFiles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// QueueFiles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CrashLogger calls this function QueueStagePreloads
 // BGSDestructibleObjectForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
 // Function1aa120, g_tls_0x5d4, a_object: GUESS(low); names of merged units of this project
 // GetLODMult, kMarkerLODMult, a_parent, a_priority, a_reference: GUESS(low)
@@ -29,5 +29,3 @@ public:
 };
 
 std::uint32_t Function1aa120(TESBoundObject* a_object);  // callee at 0x1aa120; guess: the detail multiplier for the kind of object
-
-using ReferencePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;

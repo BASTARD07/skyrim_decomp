@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESNPCHelper, MergeHeadPartsFunctor, MergeHeadPartsFunctor::headParts, usedFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ForEach, a_functor, a_part, used, repeatable, mergeHeadParts, defaults, part, last: GUESS(low)
-// a_headParts, a_usedFlags: GUESS(low)
+// a_headParts, a_usedFlags, a_array: GUESS(low)
 // From the included headers, labelled there: BSTArray, BSScrapArray (bscore/BSTArray_3c39c0.h); TESNPC, TESRace, BGSHeadPart, BSContainer (skyrim_shared/actors/TESActorBase_3c2940.h)
 #pragma once
 

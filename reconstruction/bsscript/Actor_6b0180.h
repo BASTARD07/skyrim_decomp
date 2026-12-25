@@ -5,7 +5,7 @@
 // The lock and its guard come from the merged bscore/BSSpinLockGuard_199fa0.h, the table and its insert from the merged bscore/BSTScatterTable.h.
 // a_animGraphMgr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ResponseDefinitionMissPolicy, PreloadResponsesInitializationPolicy, BSTObjectDictionary, BSTObjectDictionary::definitionLock, BSTObjectDictionary::objectDefinitions, ResponseDictionary, ResponseDictionary::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectDefinitionTraits, ObjectDefinitionTable, ObjectDefinitionTable::GetAt, BSTObjectDictionary::GetObjectDefinition, BSTObjectDictionary::unk10, BSTObjectDictionary::unk18, ResponseDefinitionMissPolicy::Function7c7110, g_responseDictionary3243330, a_key, a_out, unk10, unk18: GUESS(low)
+// ObjectDefinitionTraits, KeyType, ValueType, EntryType, HashPolicy, StorageType, ObjectDefinitionTable, ObjectDefinitionTable::GetAt, BSTObjectDictionary::GetObjectDefinition, BSTObjectDictionary::unk10, BSTObjectDictionary::unk18, ResponseDefinitionMissPolicy::Function7c7110, g_responseDictionary3243330, a_key, a_out, unk10, unk18: GUESS(low)
 // TESObjectREFR, IAnimationGraphManagerHolder, AIProcess, Actor, AnimResponse: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 

@@ -7,7 +7,7 @@
 // flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetTasklet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LightningDataffe000, LightningCounts, object100, interpolators: GUESS(low); as in the matched BSProceduralLightningController.h
-// Functionffdd60, LightningShape, counts, shape, lightning, value0, value1, value2, value3, unk*, Slot01, a_group, a_task, a_data, a_unk3, a_counts, a_shape, a_tasklet, a_size: GUESS(low)
+// Functionffdd60, LightningShape, counts, shape, lightning, value0, value1, value2, value3, unk*, a_group, a_task, a_data, a_unk3, a_counts, a_shape, a_tasklet, a_size: GUESS(low)
 // NiObject, NiObjectNET: from gamebryo/nimain/NiAVObject_fd90b0.h, labelled there
 // BSTaskletGroup: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
@@ -150,11 +150,11 @@ public:
     static BSWin32TaskletManager* GetSingleton();  // callee at 0xec3870
 };
 
+// Partial view: its own slots, which follow those of NiObject, are left out.
 class NiTimeController : public NiObject
 {
 public:
     virtual ~NiTimeController();  // 00
-    virtual void Slot01();        // 01
 
     std::uint16_t     flags;             // 10
     float             frequency;         // 14
