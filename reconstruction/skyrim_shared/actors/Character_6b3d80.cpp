@@ -18,8 +18,8 @@ float Character::Function6b3d80(TESObjectREFR* a_reference)
         // NOTE: original: the cast accepts a missing reference, but from here on the reference is taken to exist.
         a_reference->GetDistance(this, false, false);
         if (BSPointerHandleLookup::IsValid(unk1F0)) {
-            a_reference->GetNiNode();
-            GetNiNode();
+            a_reference->TESObjectREFR::Get3D2();
+            TESObjectREFR::Get3D2();
         }
         RequestDetectionLevel(targetActor, DETECTION_PRIORITY::kNormal);
         a_reference->IsDead(false);

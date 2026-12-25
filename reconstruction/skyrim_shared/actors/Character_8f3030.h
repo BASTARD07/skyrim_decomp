@@ -4,11 +4,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141230000_e_f2.cpp:496
 // StackOffsetTable8102f0, StackOffsetEntry8102f0, CombatBehaviorStack: declared in skyrim/ai/combat/CombatBlackboard_8102f0.h
 // CombatAIFormulas, CombatAIFormulas::CalcAcquireObjectRanges, CombatUtilities, CombatUtilities::IsActorUsingUnarmed, IsRecentlyDisarmed, IsTargetUnreachable, IsUsingRangedWeapon, AITimeStamp::GetAge, GetValue, arKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// fCombatRangedDistance, fCombatAcquireObjectRangedDistanceMin, fCombatAcquireObjectRangedDistanceMax, fCombatAcquireObjectCloseDistanceMin, fCombatAcquireObjectCloseDistanceMax, fCombatAcquireObjectUnarmedDistanceMin, fCombatAcquireObjectUnarmedDistanceMax, fCombatAcquireObjectDisarmedDistanceMin, fCombatAcquireObjectDisarmedDistanceMax, fCombatAcquireObjectDisarmedTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); each stands here for the value inside the setting
+// fCombatRangedDistance, fCombatAcquireObjectRangedDistanceMin, fCombatAcquireObjectRangedDistanceMax, fCombatAcquireObjectCloseDistanceMin, fCombatAcquireObjectCloseDistanceMax, fCombatAcquireObjectUnarmedDistanceMin, fCombatAcquireObjectUnarmedDistanceMax, fCombatAcquireObjectDisarmedDistanceMin, fCombatAcquireObjectDisarmedDistanceMax, fCombatAcquireObjectDisarmedTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatController, blackboard, state, inventory, AITimeStamp, timeStamp: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // CombatBlackboardKeyBase, CombatBlackboardKey: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // arfMinimum, arfMaximum, Function86b240, FindValue, AITimeStamp::Never, a_value, a_controller, a_blackboard, g_clock324430c, kInvalidFloat_f63410, g_disarmedTimeKey20b9d48, g_unreachableDistanceKey20b9ff0, unk00: GUESS(low)
-// From the included headers, labelled there: Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h); CRC32Calculator (bscore/CRC32Calculator_8f3030.h)
+// From the included headers, labelled there: Setting (skyrim_shared/forms/Setting_692eb0.h); Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h); CRC32Calculator (bscore/CRC32Calculator_8f3030.h)
 #pragma once
 
 #include <cstddef>
@@ -16,22 +16,23 @@
 
 #include "bscore/CRC32Calculator_8f3030.h"
 #include "skyrim/ai/combat/CombatBlackboard_8102f0.h"
+#include "skyrim_shared/forms/Setting_692eb0.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
 extern float       g_clock324430c;        // rva: 0x324430c
 extern const float kInvalidFloat_f63410;  // rva: 0x17f4248; the lowest float
 
-// The values of the game settings.
-extern float fCombatRangedDistance;                    // rva: 0x20a1f48
-extern float fCombatAcquireObjectRangedDistanceMin;    // rva: 0x20a3f10
-extern float fCombatAcquireObjectRangedDistanceMax;    // rva: 0x20a3f28
-extern float fCombatAcquireObjectCloseDistanceMin;     // rva: 0x20a3f40
-extern float fCombatAcquireObjectCloseDistanceMax;     // rva: 0x20a3f58
-extern float fCombatAcquireObjectUnarmedDistanceMin;   // rva: 0x20a3f70
-extern float fCombatAcquireObjectUnarmedDistanceMax;   // rva: 0x20a3f88
-extern float fCombatAcquireObjectDisarmedDistanceMin;  // rva: 0x20a3fa0
-extern float fCombatAcquireObjectDisarmedDistanceMax;  // rva: 0x20a3fb8
-extern float fCombatAcquireObjectDisarmedTime;         // rva: 0x20a3fd0
+// The game settings the ranges come from.
+extern Setting fCombatRangedDistance;                  // rva: 0x20a1f40
+extern Setting fCombatAcquireObjectRangedDistanceMin;  // rva: 0x20a3f08
+extern Setting fCombatAcquireObjectRangedDistanceMax;  // rva: 0x20a3f20
+extern Setting fCombatAcquireObjectCloseDistanceMin;   // rva: 0x20a3f38
+extern Setting fCombatAcquireObjectCloseDistanceMax;   // rva: 0x20a3f50
+extern Setting fCombatAcquireObjectUnarmedDistanceMin; // rva: 0x20a3f68
+extern Setting fCombatAcquireObjectUnarmedDistanceMax; // rva: 0x20a3f80
+extern Setting fCombatAcquireObjectDisarmedDistanceMin; // rva: 0x20a3f98
+extern Setting fCombatAcquireObjectDisarmedDistanceMax; // rva: 0x20a3fb0
+extern Setting fCombatAcquireObjectDisarmedTime;       // rva: 0x20a3fc8
 
 // A point on the game's AI clock.
 struct AITimeStamp

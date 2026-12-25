@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; look-alike sibling sources named below and through bscore/AutoMemContext.h; the sources of the included shared headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; sibling sources through bscore/AutoMemContext.h; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AutoMemContext: declared in bscore/AutoMemContext.h. GMemoryHeap, g_globalHeap: declared in bsscaleform/GMemoryHeap.h

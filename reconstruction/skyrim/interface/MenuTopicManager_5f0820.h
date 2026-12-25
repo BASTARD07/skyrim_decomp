@@ -40,10 +40,9 @@ public:
 static_assert(offsetof(TESTopicInfo, data) == 0x3C, "TESTopicInfo::data offset");
 
 // Partial view: what a reference is saying at the moment.
-class ExtraSayToTopicInfo
+class ExtraSayToTopicInfo : public BSExtraData
 {
 public:
-    std::uint64_t unk00[2];     // 00
     TESTopic*     topic;        // 10
     bool          voicePaused;  // 18
 };

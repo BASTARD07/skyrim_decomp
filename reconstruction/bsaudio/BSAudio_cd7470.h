@@ -27,7 +27,7 @@ class BSIReverbType;
 class IXAudio2;
 class IXAudio2MasteringVoice;
 class IXAudio2SourceVoice;
-class IXAudio2VoiceCallback;
+struct IXAudio2VoiceCallback;
 struct MonitorRequests;
 
 namespace BSResource

@@ -7,5 +7,5 @@
 // 0x4f6550 BSTArray_4f6550<BSPathingGoal>::CopyTo
 #include "BSTArray_4f6550.h"
 
-// The instance that copies the goals of a hover request.
+// The instance for path goals.
 template class BSTArray_4f6550<BSPathingGoal>;

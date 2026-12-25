@@ -23,8 +23,13 @@ public:
     float CalculateCost(Actor* a_perkUser);                            // callee at 0x151780
 };
 
+// Partial view: the members are left out.
 class EnchantmentItem : public MagicItem {};
+
+// Partial view: the bases after the magic item (equip type, display object, description) and the members are left out.
 class SpellItem : public MagicItem {};
+
+// Partial view: the bases after the magic item (model, icons, weight, equip type, destruction and pickup sounds) and the members are left out.
 class AlchemyItem : public MagicItem {};
 
 // No data members: partial view.

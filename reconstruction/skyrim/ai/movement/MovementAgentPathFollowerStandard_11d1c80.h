@@ -25,15 +25,15 @@ struct PathFollowerActionPrepareData
     float normalizedSpeed;  // 0
 };
 
-// Something a path follower does at a node.
-class IPathFollowerAction
+// Something a path follower does at a node. The last slot is left out.
+struct IPathFollowerAction
 {
-public:
     virtual ~IPathFollowerAction();                                                                                        // 00
     virtual bool Init(const PathFollowerStateUpdateData& a_update, float a_parameter, float& a_actionParameter);           // 01
     virtual bool Prepare(const PathFollowerStateUpdateData& a_update, PathFollowerActionPrepareData& a_data);              // 02
 };
 
+// Moves an actor along a path. Partial view: its bases stand in the unnamed bytes.
 class MovementAgentPathFollowerStandard
 {
 public:

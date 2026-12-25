@@ -29,9 +29,8 @@ public:
     std::uint32_t     attachPoint;    // 18
 };
 
-class RefAttachTechniqueInput : public AttachTechniqueInput
+struct RefAttachTechniqueInput : public AttachTechniqueInput
 {
-public:
     void SetAttachRoot(NiAVObject* a_value);  // callee at 0x5c3130
     bool AttachNodes();                       // callee at 0x1f6170
 
@@ -83,6 +82,7 @@ public:
 };
 static_assert(sizeof(ReferenceEffect) == 0x48, "ReferenceEffect size");
 
+// Partial view: the two bases after the effect stand in the unnamed bytes.
 class ModelReferenceEffect : public ReferenceEffect
 {
 public:

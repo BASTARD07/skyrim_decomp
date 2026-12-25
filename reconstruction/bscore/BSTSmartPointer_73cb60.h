@@ -30,9 +30,8 @@
 #include <intrin.h>
 
 // Counts the owners of an object, none at first.
-class BSIntrusiveRefCounted
+struct BSIntrusiveRefCounted
 {
-public:
     std::uint32_t _refCount{ 0 };  // 00
 };
 static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size");

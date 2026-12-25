@@ -24,6 +24,7 @@ public:
 
 extern ProcessLists* g_processLists219e570;  // data at 0x219e570
 
+// What an actor is asked to do. Partial view: its base, the action data of the engine, and the members are left out; the slots count from the first one of the base.
 class TESActionData
 {
 public:

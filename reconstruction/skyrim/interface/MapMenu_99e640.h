@@ -74,7 +74,7 @@ public:
 };
 static_assert(sizeof(LocalMapMenu) == 0x30400, "LocalMapMenu size");
 
-// Partial view: the map menu.
+// The map menu. Partial view: the two bases after the menu stand among the unnamed words.
 class MapMenu : public IMenu
 {
 public:

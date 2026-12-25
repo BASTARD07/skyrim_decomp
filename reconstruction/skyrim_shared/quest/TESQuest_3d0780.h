@@ -73,6 +73,7 @@ struct QUEST_DATA
 };
 static_assert(sizeof(QUEST_DATA) == 0x8, "QUEST_DATA size");
 
+// A quest. Partial view: the name base after the tree form stands among the unnamed members.
 class TESQuest : public BGSStoryManagerTreeForm
 {
 public:

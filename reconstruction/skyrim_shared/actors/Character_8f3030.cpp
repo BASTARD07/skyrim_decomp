@@ -12,7 +12,7 @@ inline bool IsRecentlyDisarmed(const CombatController* a_controller)
 {
     bool disarmed = false;
     if (a_controller) {
-        disarmed = GetValue(*a_controller->blackboard, g_disarmedTimeKey20b9d48).GetAge() < fCombatAcquireObjectDisarmedTime;
+        disarmed = GetValue(*a_controller->blackboard, g_disarmedTimeKey20b9d48).GetAge() < fCombatAcquireObjectDisarmedTime.data.f;
     }
     return disarmed;
 }
@@ -30,7 +30,7 @@ inline bool IsTargetUnreachable(const Actor* apActor)
 // True when the actor's weapon reaches further than the setting for ranged weapons.
 inline bool IsUsingRangedWeapon(const Actor* apActor)
 {
-    const float rangedDistance = fCombatRangedDistance;
+    const float rangedDistance = fCombatRangedDistance.data.f;
     return Function86b240(apActor, nullptr) > rangedDistance;
 }
 
@@ -42,14 +42,14 @@ void CombatAIFormulas::CalcAcquireObjectRanges(Actor* apActor, float& arfMinimum
     arfMinimum = 0.0f;
     arfMaximum = 0.0f;
     if (IsRecentlyDisarmed(controller)) {
-        arfMinimum = fCombatAcquireObjectDisarmedDistanceMin;
-        arfMaximum = fCombatAcquireObjectDisarmedDistanceMax;
+        arfMinimum = fCombatAcquireObjectDisarmedDistanceMin.data.f;
+        arfMaximum = fCombatAcquireObjectDisarmedDistanceMax.data.f;
     } else if (IsTargetUnreachable(apActor) || IsUsingRangedWeapon(apActor)) {
-        arfMinimum = fCombatAcquireObjectRangedDistanceMin;
-        arfMaximum = fCombatAcquireObjectRangedDistanceMax;
+        arfMinimum = fCombatAcquireObjectRangedDistanceMin.data.f;
+        arfMaximum = fCombatAcquireObjectRangedDistanceMax.data.f;
     } else {
         const bool unarmed = CombatUtilities::IsActorUsingUnarmed(apActor);
-        arfMinimum = unarmed ? fCombatAcquireObjectUnarmedDistanceMin : fCombatAcquireObjectCloseDistanceMin;
-        arfMaximum = unarmed ? fCombatAcquireObjectUnarmedDistanceMax : fCombatAcquireObjectCloseDistanceMax;
+        arfMinimum = unarmed ? fCombatAcquireObjectUnarmedDistanceMin.data.f : fCombatAcquireObjectCloseDistanceMin.data.f;
+        arfMaximum = unarmed ? fCombatAcquireObjectUnarmedDistanceMax.data.f : fCombatAcquireObjectCloseDistanceMax.data.f;
     }
 }

@@ -6,7 +6,7 @@
 // BGSProjectile, BGSProjectile::data, BGSProjectileData, BGSProjectileData::gravity, BGSProjectileData::speed, BGSProjectileData::light, BGSProjectileData::explosionProximity: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // Projectile, Projectile::GetPowerSpeedMult, Projectile::GetWeaponSpeedMult, Projectile::AddImpact, Projectile::impacts, Projectile::velocity, Projectile::linearVelocity, Projectile::light, Projectile::actorCause, Projectile::shooter, Projectile::power, Projectile::speedMult, Projectile::range, Projectile::livingTime, Projectile::weaponDamage, Projectile::transparency, Projectile::explosionTimer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // a_ref, a_targetLoc, a_velocity, a_collidable, a_arg6, a_arg7, ActorCause, BSLight, ImpactData, TESObjectLIGH, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Projectile::Function7fe600, Projectile::GetShooter, Projectile::SlotA2 to Projectile::SlotC1, BGSProjectile::unk30, BGSProjectileData::unk00, BGSProjectileData::unk0C, BGSProjectileData::unk18, Projectile::unk0B0, Projectile::unk0F0, Projectile::unk118, Projectile::unk12C: GUESS(low)
+// Projectile::GetShooter, Projectile::SlotA2 to Projectile::SlotC1, BGSProjectile::unk30, BGSProjectileData::unk00, BGSProjectileData::unk0C, BGSProjectileData::unk18, Projectile::unk0B0, Projectile::unk0F0, Projectile::unk118, Projectile::unk12C: GUESS(low)
 // TESObjectREFR, TESBoundObject, ObjectRefHandle: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 
@@ -57,8 +57,6 @@ public:
     virtual void SlotB7(); virtual void SlotB8(); virtual void SlotB9(); virtual void SlotBA(); virtual void SlotBB(); virtual void SlotBC();
     virtual void AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::uint32_t a_arg6, bool a_arg7);  // BD; the community declaration has the sixth argument signed and the last one 32 bits wide; the image passes a byte last
     virtual void SlotBE(); virtual void SlotBF(); virtual void SlotC0(); virtual void SlotC1();
-
-    void Function7fe600();  // compared: 0x7fe600
 
     // The reference that fired the projectile.
     ObjectRefHandle GetShooter() const { return shooter; }

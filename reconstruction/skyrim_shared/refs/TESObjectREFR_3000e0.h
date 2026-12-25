@@ -22,6 +22,7 @@ struct OBJ_LIGH
     std::uint32_t radius;  // 04
 };
 
+// The base form of a light. Partial view: the bases after the first one (name, model, icons, weight, value, destruction, equip type) stand among the unnamed members.
 class TESObjectLIGH : public TESBoundAnimObject
 {
 public:

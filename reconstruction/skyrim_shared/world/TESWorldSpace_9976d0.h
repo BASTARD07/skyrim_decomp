@@ -8,13 +8,14 @@
 // TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged unit skyrim_shared/world/TESWorldSpace_30de30.h
 // TESWorldSpace, NiUpdateData, NiUpdateData::time, NiUpdateData::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace::Function9976d0, a_world, a_height, a_point, a_resultCount, a_resultStep, g_unitZ20ced68, kStartHeight, kResultsGrowBy, unk4C: GUESS(low)
-// From the included headers, labelled there: NiAVObject, NiPoint3 (gamebryo/nimain/NiAVObject_fd90b0.h); BGSTerrainManager, BGSTerrainChunk (skyrim_shared/world/BGSTerrainManager_9976d0.h)
+// From the included headers, labelled there: TESForm (skyrim_shared/refs/TESObjectREFR_6b2000.h); NiAVObject, NiPoint3 (gamebryo/nimain/NiAVObject_fd90b0.h); BGSTerrainManager, BGSTerrainChunk (skyrim_shared/world/BGSTerrainManager_9976d0.h)
 // a_x, a_y: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 #include "skyrim_shared/world/BGSTerrainManager_9976d0.h"
 
 extern const NiPoint3 g_unitZ20ced68;  // data at 0x20ced68, the upward direction
@@ -89,7 +90,8 @@ static_assert(offsetof(NiPick, observeAppCullFlag) == 0x11, "NiPick::observeAppC
 static_assert(offsetof(NiPick, root) == 0x18, "NiPick::root offset");
 static_assert(sizeof(NiPick) == 0x50, "NiPick size");
 
-class TESWorldSpace
+// Partial view: the bases after the form and the members are left out.
+class TESWorldSpace : public TESForm
 {
 public:
     static bool Function9976d0(TESWorldSpace* a_world, float a_x, float a_y, float& a_height);  // compared: 0x9976d0

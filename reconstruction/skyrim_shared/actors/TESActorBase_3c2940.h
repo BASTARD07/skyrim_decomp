@@ -7,14 +7,14 @@
 // The base form of an actor, its race and its head parts, declared once for the units that use them. Partial views: the bases after the first one stand as unnamed members, slots are left out.
 // Adapted bodies: none
 // TESActorBase, TESNPC, TESNPC::ChangeFlags, TESNPC::ChangeFlags::ChangeFlag, TESNPC::ChangeFlags::kFullName, TESNPC::race, TESNPC::headParts, TESNPC::numHeadParts, TESFullName, TESFullName::SetFullName, TESFullName::fullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// BGSHeadPart, BGSHeadPart::HeadPartType, HeadPartType::kHair, BGSHeadPart::type, BGSHeadPart::extraParts, BGSHeadPart::formEditorID, TESRace, TESRace::data, RACE_DATA, RACE_DATA::headObject, RACE_DATA::hairObject, BIPED_OBJECT, BIPED_OBJECT::kFX01, TESRace::FaceRelatedData, FaceRelatedData::headParts, TESRace::faceRelatedData, BGSSoundDescriptorForm, a_type, a_name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// BGSHeadPart, BGSHeadPart::HeadPartType, HeadPartType::kHair, BGSHeadPart::type, BGSHeadPart::extraParts, BGSHeadPart::formEditorID, TESRace, TESRace::data, RACE_DATA, RACE_DATA::headObject, RACE_DATA::hairObject, BIPED_OBJECT, BIPED_OBJECT::kFX01, TESRace::FaceRelatedData, FaceRelatedData::headParts, TESRace::faceRelatedData, a_type, a_name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // TESNPC::IsFemale: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESNPC::GetHeadPart, TESNPC::GenerateFlattenedHeadPartArray, TESNPCHelper, MergeHeadPartsFunctor, BSContainer, ForEachResult, Stop, Continue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSHeadPart::GetMustHeadPartBeUnique: SYMBOLS(tesv-2013-map)
 // TESRace::Function3e6620: GUESS(low); the name the merged TESRace_3e6620.h gives it
-// TESNPC::Function3c2940, TESNPC::Function3c62f0, TESNPC::Function3ca2e0, BGSHeadPart::Function3ca230, HeadPartVisitor3ca230, TESActorBase::fullNameForm, a_root, a_sex, a_visitor, a_functor, a_headParts, unk030, unk0E8, unk150, unk160, unk020, unk068, unk088, unk00, unk134: GUESS(low)
+// TESNPC::Function3c2940, TESNPC::Function3ca2e0, BGSHeadPart::Function3ca230, HeadPartVisitor3ca230, TESActorBase::fullNameForm, a_root, a_sex, a_visitor, a_functor, a_headParts, unk030, unk0E8, unk150, unk160, unk020, unk068, unk088, unk00, unk134: GUESS(low)
 // TESForm, TESBoundAnimObject: from skyrim_shared/refs/TESObjectREFR_6b2000.h; BSTArray, BSScrapArray: from bscore/BSTArray_3c39c0.h; BSFixedString: from bscore/BSFixedString.h; labelled there
-// a_ref, a_event, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_ref, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -24,7 +24,6 @@
 #include "bscore/BSFixedString.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
-class BGSSoundDescriptorForm;
 class TESRace;
 struct HeadPartVisitor3ca230;
 
@@ -64,7 +63,7 @@ public:
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
-// A piece of a face: a nose, an eyebrow, the hair.
+// A piece of a face: a nose, an eyebrow, the hair. Partial view: the bases for its name and its model stand among the unnamed members.
 class BGSHeadPart : public TESForm
 {
 public:
@@ -98,6 +97,7 @@ struct RACE_DATA
     BIPED_OBJECT  hairObject;  // 48
 };
 
+// The kind of being an actor is. Partial view: the seven bases after the form stand among the unnamed members.
 class TESRace : public TESForm
 {
 public:
@@ -120,6 +120,7 @@ public:
 static_assert(offsetof(TESRace, data) == 0xE8, "TESRace::data offset");
 static_assert(offsetof(TESRace, faceRelatedData) == 0x4A8, "TESRace::faceRelatedData offset");
 
+// What persons and creatures have in common. Partial view: of the bases after the first one only the name is given, as a member; the others stand among the unnamed members.
 class TESActorBase : public TESBoundAnimObject
 {
 public:
@@ -132,7 +133,7 @@ public:
 static_assert(offsetof(TESActorBase, fullNameForm) == 0xD8, "TESActorBase::fullNameForm offset");
 static_assert(sizeof(TESActorBase) == 0x150, "TESActorBase size");
 
-// The base form of a person or creature.
+// The base form of a person or creature. Partial view: the race form is given by its one member, and the package collection and the event sink stand among the unnamed members.
 class TESNPC : public TESActorBase
 {
 public:
@@ -150,7 +151,6 @@ public:
     void GenerateFlattenedHeadPartArray(BSScrapArray<BGSHeadPart*>& a_headParts);  // compared: 0x3c39c0
 
     std::int32_t            IsFemale();
-    BGSSoundDescriptorForm* Function3c62f0(const BSFixedString& a_event);  // callee at 0x3c62f0; the sound for an animation event
 
     // Hands the actor base's own head parts to the functor.
     BSContainer::ForEachResult Function3ca2e0(const TESNPCHelper::MergeHeadPartsFunctor& a_functor);

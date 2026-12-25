@@ -206,13 +206,14 @@ public:
 };
 static_assert(sizeof(FxResponseArgsList) == 0x20, "FxResponseArgsList size");
 
+// Hands calls between the game and a movie. Partial view: its base, the external interface of the movie library, and the members are left out.
 class FxDelegate
 {
 public:
     static void Invoke(GFxMovieView* a_movieView, const char* a_methodName, FxResponseArgsBase& a_args);  // callee at 0x117a9d0
 };
 
-// The base of what answers calls from a movie; its count is not used here.
+// The base of what answers calls from a movie. Partial view: its counting base is left out, and the count stands here without a name.
 class FxDelegateHandler
 {
 public:

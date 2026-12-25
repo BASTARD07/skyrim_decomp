@@ -49,7 +49,8 @@ public:
     ~BGSSaveFormBuffer() override;  // 00
 };
 
-class ExtraAttachedArrows3D
+// Partial view: its own members are left out.
+class ExtraAttachedArrows3D : public BSExtraData
 {
 public:
     // One arrow that sticks in the actor.

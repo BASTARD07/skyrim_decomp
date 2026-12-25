@@ -23,8 +23,8 @@ enum class DETECTION_PRIORITY : int
     kNormal = 3
 };
 
-// What one actor knows about another.
-class ActorKnowledge
+// What one actor knows about another. Partial view: the members are left out.
+class ActorKnowledge : public NiRefObject
 {
 public:
     void* sub_1407186C0(DETECTION_PRIORITY aePriority);  // callee at 0x7c3eb0

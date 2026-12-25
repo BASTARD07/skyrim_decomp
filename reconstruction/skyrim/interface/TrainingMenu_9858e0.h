@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; look-alike sibling sources named below; the image's run-time type information; the sources of the included shared headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the image's run-time type information; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESClass::Function3b2ae0: GUESS(low); as in that header
+// TESClass::Function3b2ae0: GUESS(low); as in the merged skyrim_shared/actors/TESClass.h
 // TESClass: STANDIN EXE_RTTI; partial view; skyrim_shared/actors/TESClass.h, where the class is merged, brings a TESForm of its own
 // TrainingMenu, trainer, skill, unk44, trainingMenuObj, skillName, skillMeter, trainerSkill, timesTrained, trainCost, currentGold, MenuOpenCloseEvent, BSTEventSource, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TrainingMenu::UpdateText_1408CEA30, TrainingMenu::SetSkillXpPercent_1408CEDF0: CRASHLOGGER_PDB(59818@2026.10.24)

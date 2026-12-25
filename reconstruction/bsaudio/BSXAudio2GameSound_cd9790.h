@@ -119,7 +119,7 @@ static_assert(sizeof(StreamPacket) == 0x10130, "StreamPacket size");
 
 struct StreamBase;
 
-// An open sound file: its format and, for a compressed one, its packet table.
+// An open sound file: its format and, for a compressed one, its packet table. Partial view: its template base is left out, and the count stands here as a member.
 class BSXAudio2DataSrc
 {
 public:
@@ -244,9 +244,8 @@ static_assert(offsetof(BSGameSound, durationMilliseconds) == 0x60, "BSGameSound:
 static_assert(sizeof(BSGameSound) == 0xC8, "BSGameSound size");
 
 // What the audio library calls while a voice plays.
-class IXAudio2VoiceCallback
+struct IXAudio2VoiceCallback
 {
-public:
     virtual void OnVoiceProcessingPassStart(std::uint32_t a_bytesRequired);  // 00
 };
 

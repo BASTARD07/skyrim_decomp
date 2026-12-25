@@ -35,8 +35,8 @@
 class Actor;
 class BSNavmeshInfo;
 class BSPathingCell;
-class IPathFollowerAction;
 class TESObjectREFR;
+struct IPathFollowerAction;
 
 // A place on a navigation mesh.
 class BSPathingLocation
@@ -200,7 +200,7 @@ public:
     ~PathingRequest() override;  // 00
 };
 
-// The navigation system.
+// The navigation system. Partial view: its five bases (pathing, cell manager, event sink, singleton, movement manager) and its members are left out.
 class Pathing
 {
 public:

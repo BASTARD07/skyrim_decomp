@@ -34,7 +34,7 @@ namespace ActionInput
     };
 }
 
-// Partial view: a button and how long it has been down.
+// Partial view: a button and how long it has been down. Its base stands in the unnamed bytes.
 class ButtonEvent
 {
 public:
@@ -55,10 +55,9 @@ class Setting;
 extern Setting          g_powerAttackInitialDelay20b8350;      // data at 0x20b8350
 extern Setting          g_powerAttackSubsequentDelay20b8368;  // data at 0x20b8368
 
-// Partial view: turns the attack buttons into attacks, blocks and spells.
-class AttackBlockHandler
+// Partial view: turns the attack buttons into attacks, blocks and spells. Its base stands in the unnamed bytes.
+struct AttackBlockHandler
 {
-public:
     // Which hand's button may turn into a power attack when it is held.
     enum POWER_ATTACK_STATE : std::uint32_t
     {

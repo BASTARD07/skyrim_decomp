@@ -90,6 +90,7 @@ static_assert(sizeof(BSTHashMap<void*, void*>) == 0x30, "BSTHashMap size");
 
 extern SpinLock6437f0 g_obstacleUpdateLock31ecc90;
 
+// Keeps the navigation meshes up to date with the obstacles on them. Partial view: its event sink and its singleton base stand among the unnamed members.
 class NavMeshObstacleManager
 {
 public:

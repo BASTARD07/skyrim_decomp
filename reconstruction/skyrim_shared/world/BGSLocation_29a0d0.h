@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_f_f4.cpp:198
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405d9b50.cpp:528
 // Adapted bodies: BGSLocation::LoadLocation, BGSLocation::HandleLocationLoad, QueuedPromoteLocationReferencesTask::operator new (operatornew in the origin check), QueuedPromoteLocationReferencesTask::IncRefCount, QueuedPromoteLocationReferencesTask::DecRefCount
-// BGSLocation::LoadLocation, BGSLocation::HandleLocationLoad, QueuedPromoteLocationReferencesTask::QueueMe, QueuedPromoteLocationReferencesTask::IncRefCount, QueuedPromoteLocationReferencesTask::DecRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there QueueMe belongs to the base class
+// BGSLocation::LoadLocation, BGSLocation::HandleLocationLoad, QueuedPromoteLocationReferencesTask::QueueMe, QueuedPromoteLocationReferencesTask::IncRefCount, QueuedPromoteLocationReferencesTask::DecRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there QueueMe belongs to the base class; the merged unmapped/support/QueuedPromoteQuestTask_204250.h guesses Finish for the same function
 // QueuedPromoteLocationReferencesTask: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLocation, BGSLocation::parentLoc, BGSLocation::promoteRefsTask, BGSLocation::loadedCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueuedPromoteLocationReferencesTask::location, a_location, unk20, unk50, unkB0, kLocationMemoryContext, a_size: GUESS(low)

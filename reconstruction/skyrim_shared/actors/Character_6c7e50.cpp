@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; look-alike sibling sources named below; the image's run-time type information; the sources of the included shared headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the image's run-time type information; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -12,7 +12,7 @@ std::uint32_t Character::Function6c7e50(bool a_queueValue, std::int32_t a_part)
     if (IsTaskPoolRequired()) {
         g_taskQueue3242650->Function668c80(this, a_queueValue);
     } else {
-        const NiAVObject* node = GetNiNode();
+        const NiAVObject* node = TESObjectREFR::Get3D2();
         const BSTSmartPointer<BipedAnim>& biped = this == g_actor31df300 ? g_player3230778->GetBiped1(false) : GetBiped2();
         if (node && biped && biped->objects[a_part].partClone) {
             bhkNiCollisionObject* collision = NiAVObject::FindCollisionObjectRecursive(biped->objects[a_part].partClone.get());

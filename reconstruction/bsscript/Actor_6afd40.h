@@ -40,8 +40,8 @@ inline void Attach(NiPointer<T>& a_pointer, T* a_object)
     a_pointer._ptr = a_object;
 }
 
-// The copy constructor that this image uses for a reference: it sets the pointer and then attaches it. The one of the merged
-// gamebryo/nimain/NiPointer.h stores the pointer once and does not match here.
+// The copy constructor that this image uses for a reference: it sets the pointer and then attaches it, as the pointer of the merged
+// bsscript/ScriptEventSourceHolder_409900.h does for the other events. The one of gamebryo/nimain/NiPointer.h leaves out the second step.
 template <>
 inline NiPointer<TESObjectREFR>::NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr)
 {

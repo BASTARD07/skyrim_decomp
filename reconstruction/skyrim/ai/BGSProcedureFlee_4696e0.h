@@ -5,10 +5,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_4_o2.cpp:625 (an unnamed function there)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_3_o2.cpp:1386 (the same step, unnamed there; read after the draft matched)
 // Adapted bodies: BGSProcessContext::GetDataList from f4blk_1406d0000_4_o2.cpp:444 (CC0-1.0)
-// BGSProcedureBase, BGSProcedureFlee, BGSProcedureFleeExecState, BGSProcedureTravelExecState, IProcedureTreeExecState, IAIWorldLocation, BGSPackageDataBool: EXE_RTTI
+// BGSProcedureBase, BGSProcedureFlee, BGSProcedureFleeExecState, BGSProcedureTravelExecState, IProcedureTreeExecState, IAIWorldLocation, IPackageData, BGSNamedPackageData, BGSTypedItem, BGSPackageDataBool: EXE_RTTI
 // BGSProcessContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSPackageDataList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSPackageDataBool::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from its base BGSNamedPackageData
+// BGSNamedPackageData::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSProcedureFlee::ProcessHigh, BGSProcedureFlee::UpdateExecState, BGSProcessContext::GetDataList, pData, pActor, pPackage, pDataList, pExecState, pFleeLocation, pTravelExecState, Params, pTypes, ParameterArray, ProcessContextData, IAIWorldLocation::IsAt, IAIWorldLocation::IsValid: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcedureTravelExecState::Init: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcedureTravelExecState::Process: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -16,7 +16,7 @@
 // ExecStateFactory, Create, ExecStateFactories, Get45adc0, Find45d070, a_kind: GUESS(low); as in the merged skyrim/ai/BGSProcedureSitSleepExecState_486bb0.h
 // g_unk31ec978: GUESS(low); as in the merged unmapped/support/Obj178ba50.h
 // Slot01 to Slot11: GUESS(low); named by slot
-// Function469c20, Function45c380, Function4965e0, GetBool, GetData, a_actor, a_destination, a_context, a_rideHorse, a_index, a_list, a_default, unk00, unk18: GUESS(low)
+// Function469c20, Function45c380, Function4965e0, GetBool, GetData, a_actor, a_destination, a_context, a_rideHorse, a_index, a_list, a_default, unk18: GUESS(low)
 // From the included headers, labelled there: Actor, AIProcess (skyrim_shared/refs/TESObjectREFR_6b2000.h); BSFixedString (bscore/BSFixedString.h)
 #pragma once
 
@@ -59,14 +59,20 @@ public:
     virtual ~IProcedureTreeExecState();  // 00
 };
 
-class BGSProcedureTravelExecState : public IProcedureTreeExecState
+// guess: ties an execution state to its kind.
+template <class Item, class Base>
+class BGSTypedItem : public Base
+{
+};
+
+class BGSProcedureTravelExecState : public BGSTypedItem<BGSProcedureTravelExecState, IProcedureTreeExecState>
 {
 public:
     void Init(IAIWorldLocation* a_destination);                    // callee at 0x4884f0
     void Process(BGSProcessContext& a_context, bool a_rideHorse);  // callee at 0x488530
 };
 
-class BGSProcedureFleeExecState : public IProcedureTreeExecState
+class BGSProcedureFleeExecState : public BGSTypedItem<BGSProcedureFleeExecState, IProcedureTreeExecState>
 {
 public:
     IAIWorldLocation*            pFleeLocation;     // 08
@@ -114,16 +120,28 @@ public:
     IProcedureTreeExecState* pExecState;  // 08
 };
 
+// One value in the data of a package. Partial view: the slots after the destructor are left out.
+class IPackageData
+{
+public:
+    virtual ~IPackageData();  // 00
+};
+
+template <class Base>
+class BGSNamedPackageData : public Base
+{
+public:
+    std::uint8_t data;  // 08
+};
+
 // A yes or no in the data of a package.
-class BGSPackageDataBool
+class BGSPackageDataBool : public BGSNamedPackageData<IPackageData>
 {
 public:
     // The value.
     bool GetData() const { return (data >> 1) & 1; }
-
-    void*        unk00;  // 00
-    std::uint8_t data;   // 08
 };
+static_assert(sizeof(BGSPackageDataBool) == 0x10, "BGSPackageDataBool size");
 
 // Where a procedure finds its values in the data list of a package.
 class ParameterArray
@@ -156,6 +174,7 @@ public:
 };
 static_assert(offsetof(BGSProcedureBase, Params) == 0x8, "Params offset");
 
+// The procedure of running away. Partial view: the template base between it and the procedure base, which names the types of its parameters, is left out.
 class BGSProcedureFlee : public BGSProcedureBase
 {
 public:

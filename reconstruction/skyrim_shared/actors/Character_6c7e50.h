@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; look-alike sibling sources named below; the image's run-time type information; the sources of the included shared headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the image's run-time type information; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkNiCollisionObject, bhkWorldObject, BipedAnim, BIPOBJECT, TESModel, TESObjectARMA, BGSTextureSet: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
