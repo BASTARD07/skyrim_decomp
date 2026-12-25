@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the array template and its members are those of the merged header bssystem/NiStream_ee3980.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTLargeArray, NiTNewInterface, BSFixedString: EXE_RTTI; the declarations are those of bssystem/NiStream_ee3980.h, labelled there
-// AllocateStrings_ee9880, a_count: GUESS(low) STANDIN; NiTNewInterface::NewArray of unmapped/leaves/NiTNewInterface.h, whose class cannot be declared beside the one of NiStream_ee3980.h
+// AllocateStrings_ee9880, a_count: GUESS(low) STANDIN; NiTNewInterface::NewArray of leaves/NiTNewInterface.h, whose class cannot be declared beside the one of NiStream_ee3980.h
 #pragma once
 
 #include "../../bssystem/NiStream_ee3980.h"

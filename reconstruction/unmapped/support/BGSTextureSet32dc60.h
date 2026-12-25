@@ -4,8 +4,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_4_f4.cpp:6
 // BGSTextureSet32dc60: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; a view of BGSTextureSet with its virtual functions, whose constructor is in unmapped/support/BGSTextureSet_32ce50.h
 // BGSTextureSet::CreateNullTextureSet, TESForm::SetFormID, TESForm::SetFormEditorID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESForm32dc60::sourceFiles, formFlags, formID, inGameFormFlags, formType, pad1B, pad1C, TESBoundObject32dc60, boundMin, boundMax, textures, decalData, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// TextureSetInterfaceBase, TextureSetSlot, TextureSetExtraBlock, unkCA, extraCC: GUESS(low); as in BGSTextureSet_32ce50.h, which declares the types
 // TESForm32dc60, TESDataHandler32dc60, a_id, a_updateFile, a_editorId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// TESForm32dc60::unk08, BGSTextureSet32dc60::unk20, TESDataHandler32dc60::Function1b6a70, a_form, a_size, g_nullTextureSet31dfaf0, g_dataHandler219ded8, g_editorId1836790, kFormContext32dc60, kNullTextureSetId, Slot00 to Slot37: GUESS(low) STANDIN
+// TESDataHandler32dc60::Function1b6a70, a_form, a_size, g_nullTextureSet31dfaf0, g_dataHandler219ded8, g_editorId1836790, kFormContext32dc60, kNullTextureSetId, Slot00 to Slot37: GUESS(low) STANDIN
 // AutoMemContext: declared in bscore/AutoMemContext.h
 // MemoryManager: declared in bscore/MemoryManager.h
 #pragma once
@@ -15,6 +17,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/MemoryManager.h"
+#include "BGSTextureSet_32ce50.h"
 
 // Partial view of a form.
 class TESForm32dc60
@@ -78,11 +81,28 @@ public:
     virtual void Slot37();  // 37
     virtual void SetFormID(std::uint32_t a_id, bool a_updateFile);  // 38
 
-    std::uint8_t unk08[0x20 - 0x08];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  pad1B;            // 1B
+    std::uint32_t pad1C;            // 1C
 };
+static_assert(offsetof(TESForm32dc60, formID) == 0x14, "TESForm32dc60::formID offset");
+static_assert(offsetof(TESForm32dc60, formType) == 0x1A, "TESForm32dc60::formType offset");
 static_assert(sizeof(TESForm32dc60) == 0x20, "TESForm32dc60 size");
 
-class BGSTextureSet32dc60 : public TESForm32dc60
+// The bounds of a form's model.
+class TESBoundObject32dc60 : public TESForm32dc60
+{
+public:
+    std::int16_t boundMin[3];  // 20
+    std::int16_t boundMax[3];  // 26
+};
+static_assert(sizeof(TESBoundObject32dc60) == 0x30, "TESBoundObject32dc60 size");
+
+class BGSTextureSet32dc60 : public TESBoundObject32dc60, public TextureSetInterfaceBase
 {
 public:
     BGSTextureSet32dc60();  // callee at 0x32ce50
@@ -91,8 +111,15 @@ public:
 
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    std::uint8_t unk20[0x130 - 0x20];  // 20
+    TextureSetSlot       textures[8];  // 40
+    void*                decalData;    // C0
+    std::uint16_t        flags;        // C8
+    std::uint16_t        unkCA;        // CA
+    TextureSetExtraBlock extraCC;      // CC
 };
+static_assert(offsetof(BGSTextureSet32dc60, textures) == 0x40, "textures offset");
+static_assert(offsetof(BGSTextureSet32dc60, decalData) == 0xC0, "decalData offset");
+static_assert(offsetof(BGSTextureSet32dc60, extraCC) == 0xCC, "extraCC offset");
 static_assert(sizeof(BGSTextureSet32dc60) == 0x130, "BGSTextureSet32dc60 size");
 
 class TESDataHandler32dc60

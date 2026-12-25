@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; locations in the FNV sibling and the FO3 sibling, reported by the origin check and not opened).
+// Source exposure: mixed (the pinned image listing; the public New Vegas and Fallout 3 sibling decompilations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // QuickSortRange, Item, a_items, a_first, a_last, a_isBefore: GUESS(low)
+// pivot: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); its 16-byte alignment, which the Fallout 3 sibling cited below has too
 // SortItemc03a10, SortItemc03a10::unk00, SortItemc03a10::unk08: GUESS(low) STANDIN; the record type is not identified
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp:70 resembles QuickSortRange (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp:61 resembles QuickSortRange (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp:70 resembles QuickSortRange (found by the origin check after drafting; read then for the alignment of the pivot; the rest is not adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp:61 resembles QuickSortRange (found by the origin check after drafting; read then for the alignment of the pivot; the rest is not adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -17,7 +18,7 @@ void QuickSortRange(Item* a_items, int a_first, int a_last, bool (*a_isBefore)(c
     for (;;) {
         int right = a_last;
         int left = a_first;
-        // The copy is 16-byte aligned in the listing; the item type alone does not ask for it.
+        // The library's sort keeps its pivot 16-byte aligned for every item type, as the sibling's sort of 32-bit numbers shows.
         alignas(16) const Item pivot = a_items[(a_first + a_last) >> 1];
         do {
             while (a_isBefore(a_items[left], pivot)) {

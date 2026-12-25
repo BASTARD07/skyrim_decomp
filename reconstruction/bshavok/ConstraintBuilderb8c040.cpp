@@ -29,10 +29,7 @@ std::int32_t ConstraintBuilderb8c040::AddShortObjectCommand(std::int32_t a_flag,
     a_object->AddReference();
     description->vectors.PushBack(objectIndex);
     description->objects.PushBack(a_object);
-    ConstraintDescriptionb8c040& sums = *description;
-    sums.sizeOfSchemas += kShortObjectSchemaSize;
-    ++sums.numSolverResults;
-    sums.numSolverElemTemps += kObjectElemTemps;
+    description->AddSizes(kShortObjectSchemaSize, kObjectElemTemps);
     return index;
 }
 
@@ -46,9 +43,6 @@ std::int32_t ConstraintBuilderb8c040::AddLongObjectCommand(std::int32_t a_flag, 
     a_object->AddReference();
     description->vectors.PushBack(objectIndex);
     description->objects.PushBack(a_object);
-    ConstraintDescriptionb8c040& sums = *description;
-    sums.sizeOfSchemas += kLongObjectSchemaSize;
-    ++sums.numSolverResults;
-    sums.numSolverElemTemps += kObjectElemTemps;
+    description->AddSizes(kLongObjectSchemaSize, kObjectElemTemps);
     return index;
 }

@@ -7,10 +7,10 @@
 // Adapted bodies: none
 #include "CombatBehaviorSpawnParallel_8709c0.h"
 
-// Writes the value before the threads, the threads, and the value after them.
+// Writes the flags, the threads and the number of a child.
 void CombatBehaviorSpawnParallel::SaveGame(BGSSaveGameBuffer* a_buffer)
 {
-    a_buffer->SaveValue(unk18);
+    a_buffer->SaveValue(flags);
     SaveThreads(a_buffer, &threads);
-    a_buffer->SaveValue(unk20);
+    a_buffer->SaveValue(child);
 }

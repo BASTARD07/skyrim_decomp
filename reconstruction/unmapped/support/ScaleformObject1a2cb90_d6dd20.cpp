@@ -14,7 +14,8 @@ ScaleformObject1a2cb90::ScaleformObject1a2cb90()
 {
 }
 
-// Calls every node of the list, then takes the nodes that are still in it out.
+// Calls every node of the list, then takes the nodes that are still in it out. Compared as a part of 0xd6df20.
+// NOTE: original quirk: the first node is tested for null, which a closed ring never has.
 ScaleformObject1a2cb90::~ScaleformObject1a2cb90()
 {
     ListNode1a2cb90* node = nodes.root.next;

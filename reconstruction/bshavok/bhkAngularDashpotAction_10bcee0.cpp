@@ -6,7 +6,7 @@
 // GetRotation, GetUnk50, GetUnk54: GUESS(low)
 // 0x10bcee0 bhkAngularDashpotAction::CopyCinfo
 // CI hash: 0x10bcee0 ?CopyCinfo@bhkAngularDashpotAction@@QEAAXPEAUbhkAngularDashpotActionCinfo@@@Z
-// Adapted bodies: none
+// Adapted bodies: CopyCinfo and its helpers, from the inline copy in reconstruction/bshavok/bhkAngularDashpotAction_10bca60.cpp
 #include "bhkAngularDashpotAction_10bcee0.h"
 
 // The rotation of the Havok dashpot, or the identity without one.

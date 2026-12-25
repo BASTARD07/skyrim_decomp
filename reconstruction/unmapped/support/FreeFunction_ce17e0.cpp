@@ -8,6 +8,7 @@
 #include "FreeFunction_ce17e0.h"
 
 // Fetches the logger and does nothing with the message.
+// NOTE: original quirk: neither the logger nor the message is used; guess: the output is compiled out of this build.
 void Functionce17e0(std::uint32_t, void*, const char* a_format, ...)
 {
     va_list arguments;

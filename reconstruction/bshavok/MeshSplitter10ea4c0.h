@@ -20,9 +20,9 @@ public:
     int GetSide(
         const float* a_first, const float* a_second, const float* a_third, float a_plane, int a_axis);  // compared: 0x10ea4c0
 
-private:
     float        unk00;              // 00
     float        unk04;              // 04
     std::uint8_t unk08[0x80];        // 08
     float        maxCrossingExtent;  // 88
 };
+static_assert(offsetof(MeshSplitter10ea4c0, maxCrossingExtent) == 0x88, "maxCrossingExtent offset");

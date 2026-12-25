@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "FreeFunction_7dc630.h"
 
-// Handles the actor now if an entry still waits for it, and empties that entry; false when none does.
+// Empties the actor's entry and passes the actor on; false when it has none. guess: the callee handles an actor that waited.
 bool Function7dc630(SmallArrayHolder7dbdc0* a_holder, Actor* a_actor)
 {
     const ActorHandle handle = a_actor->CreateHandle687400();

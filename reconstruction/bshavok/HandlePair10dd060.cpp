@@ -1,10 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the public New Vegas and Fallout 3 sibling decompilations, through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0x10dd060 QuickSortRange
 // CI hash: 0x10dd060 ??$QuickSortRange@UHandlePair10dd060@@@@YAXPEAUHandlePair10dd060@@HHP6A_NAEBU0@1@Z@Z
-// Adapted bodies: none
+// Adapted bodies: none; only the alignment of the pivot follows the siblings cited in SortItemc03a10.h
 #include "HandlePair10dd060.h"
 
 #include "SortItemc03a10.h"

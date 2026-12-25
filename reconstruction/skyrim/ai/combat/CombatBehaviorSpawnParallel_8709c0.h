@@ -5,7 +5,7 @@
 // CombatBehaviorSpawnParallel::SaveGame, CombatBehaviorThread: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveGameBuffer, BGSSaveGameBuffer::SaveValue, BGSSaveGameBuffer::SaveVariable: from the merged header BGSSaveGameBuffer.h, labelled there
 // BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SaveThread8732f0, SaveThreads, CombatBehaviorSpawnParallel::threads, CombatBehaviorSpawnParallel::unk18, CombatBehaviorSpawnParallel::unk1C, CombatBehaviorSpawnParallel::unk20, BSTArray::unk0C, BSTArray::unk14, a_buffer, a_thread, a_threads: GUESS(low)
+// SaveThread8732f0, SaveThreads, CombatBehaviorSpawnParallel::threads, CombatBehaviorSpawnParallel::flags, CombatBehaviorSpawnParallel::unk1C, CombatBehaviorSpawnParallel::child, BSTArray::unk0C, BSTArray::unk14, a_buffer, a_thread, a_threads: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -30,7 +30,8 @@ static_assert(offsetof(BSTArray<CombatBehaviorThread*>, size) == 0x10, "BSTArray
 // Writes one thread with its stack.
 void SaveThread8732f0(BGSSaveGameBuffer* a_buffer, CombatBehaviorThread* a_thread);  // callee at 0x8732f0
 
-// Writes the number of threads and then every thread; no array counts as an empty one.
+// Writes the number of threads and then every thread; no array counts as an empty one. guess: a general save helper,
+// which callers that hold the array through a pointer use too.
 inline void SaveThreads(BGSSaveGameBuffer* a_buffer, const BSTArray<CombatBehaviorThread*>* a_threads)
 {
     const std::uint32_t count = a_threads ? a_threads->size : 0;
@@ -47,9 +48,9 @@ public:
     void SaveGame(BGSSaveGameBuffer* a_buffer);  // compared: 0x8709c0
 
     BSTArray<CombatBehaviorThread*> threads;  // 00
-    std::uint32_t                   unk18;    // 18
+    std::uint32_t                   flags;    // 18
     std::uint32_t                   unk1C;    // 1C
-    std::uint32_t                   unk20;    // 20
+    std::uint32_t                   child;    // 20
 };
-static_assert(offsetof(CombatBehaviorSpawnParallel, unk18) == 0x18, "CombatBehaviorSpawnParallel::unk18 offset");
-static_assert(offsetof(CombatBehaviorSpawnParallel, unk20) == 0x20, "CombatBehaviorSpawnParallel::unk20 offset");
+static_assert(offsetof(CombatBehaviorSpawnParallel, flags) == 0x18, "CombatBehaviorSpawnParallel::flags offset");
+static_assert(offsetof(CombatBehaviorSpawnParallel, child) == 0x20, "CombatBehaviorSpawnParallel::child offset");

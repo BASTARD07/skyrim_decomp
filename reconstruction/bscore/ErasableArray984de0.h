@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // ErasableArray984de0: GUESS(low) STANDIN; the engine's growable array
 // ErasableArray984de0::Iterator, ErasableArray984de0::Iterator::Iterator, ErasableArray984de0::Iterator::~Iterator, ErasableArray984de0::Iterator::item: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; follows the iterator of ErasableArray190370.h, labelled there
-// ErasableArray984de0::IndexOf, ErasableArray984de0::Clear, ErasableArray984de0::Remove, ErasableArray984de0::Erase: GUESS(low)
+// ErasableArray984de0::IndexOf, ErasableArray984de0::Erase: SIBLING(fo4-private@1b765c70, author-permission); through ErasableArray190370.h, labelled there
+// ErasableArray984de0::Clear, ErasableArray984de0::Remove: GUESS(low)
 // a_item, a_other, a_where, a_index, a_count, elements, oldSize, removed, index: GUESS(low)
 #pragma once
 

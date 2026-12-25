@@ -14,7 +14,7 @@
 
 struct MemoryPage14a15a0;
 
-// Owns an object. The destructor is not part of this unit, so it is left out.
+// Owns an object and deletes it at the end.
 template <class T>
 class BSTAutoPointer14a15a0
 {
@@ -24,6 +24,7 @@ public:
     {
         a_other.object = nullptr;
     }
+    ~BSTAutoPointer14a15a0();
 
     T* object;  // 00
 };

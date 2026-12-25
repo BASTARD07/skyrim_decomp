@@ -77,7 +77,7 @@ static_assert(sizeof(MovementAgent1233870) == 0x18, "MovementAgent1233870 size")
 void SetMatrixFromAngles120e350(float a_angleZ, float a_angleX, float a_angleY, NiMatrix3* a_matrix);  // callee at 0x120e350
 
 // The speed of the movement state an agent wraps. Where an offset interface is available, the point it is given is taken off the
-// movement after the call. guess: the interface writes the offset into that point.
+// movement after the call. guess: the interface writes the offset into that point; the merged declaration, which takes the point as const, is inexact then.
 inline float GetSpeedLessOffset(const MovementAgent1233870& a_agent, MovementInterfaceProvider* a_provider)
 {
     MovementOffsetInterface* offsetInterface =

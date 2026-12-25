@@ -6,7 +6,7 @@
 // GetUnk40, GetUnk50, GetUnk54: GUESS(low)
 // 0x10bfdf0 bhkMotorAction::CopyCinfo
 // CI hash: 0x10bfdf0 ?CopyCinfo@bhkMotorAction@@QEAAXPEAUbhkMotorActionCinfo@@@Z
-// Adapted bodies: none
+// Adapted bodies: CopyCinfo and its helpers, from the inline copy in reconstruction/bshavok/bhkMotorAction_10bf990.cpp
 #include "bhkMotorAction_10bfdf0.h"
 
 // The vector at 40 of the Havok motor, or zero without one.

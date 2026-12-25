@@ -33,6 +33,14 @@ static_assert(sizeof(Vectorb8c040) == 0x10, "Vectorb8c040 size");
 // A constraint as a list of commands with the data that they use.
 struct ConstraintDescriptionb8c040
 {
+    // Counts the needs of one more command with a single result.
+    void AddSizes(std::int32_t a_schemaSize, std::int32_t a_elemTemps)
+    {
+        sizeOfSchemas += a_schemaSize;
+        ++numSolverResults;
+        numSolverElemTemps += a_elemTemps;
+    }
+
     std::int32_t                      maxSizeOfSchema;     // 00
     std::int32_t                      sizeOfSchemas;       // 04
     std::int32_t                      numSolverResults;    // 08

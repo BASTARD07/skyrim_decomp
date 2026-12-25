@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers (CommonLibSSE-NG), also through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GetCachedVariableInt, GetCachedVariableFloat, VariableCacheArraybec260, AnimationGraphPointerbec260, Add, FindGraphVariable, kNotFound, g_isVariableCacheEnabled, pointer, unk0C, unk14, a_cache, a_graph, a_lock, a_value, name, size, entries, index, found, entry, isFound, isGraphNeeded: GUESS(low) STANDIN
+// GetCachedVariableInt, GetCachedVariableFloat, VariableCacheArraybec260, AnimationGraphPointerbec260, Add, FindGraphVariable, kNotFound, g_isVariableCacheEnabled, pointer, unk0C, unk14, a_cache, a_graph, a_lock, a_value, name, size, entries, index, found, entry, lookup, VariableLookupbec260, isFound, isGraphNeeded, SetFound: GUESS(low) STANDIN
 // AnimVariableCacheInfo, variableName, variable, _data, _capacity, _size, GetGraphVariableInt, GetGraphVariableFloat: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the cache is the array at the start of BSAnimationGraphVariableCache
 // BShkbAnimationGraphbec260: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; BShkbAnimationGraph with the two methods used here, which the merged BShkbAnimationGraph_bd5830.h does not declare
 // hkbVariableValuebec260, a_variableName, a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
@@ -58,6 +58,20 @@ struct AnimationGraphPointerbec260
 };
 
 hkbVariableValuebec260* FindGraphVariable(const BSFixedString& a_variableName, const BShkbAnimationGraphbec260* a_graph);  // callee at 0xbec7e0, declared only
+
+// How far the search for a value has come: in the cache first, then in the graph.
+struct VariableLookupbec260
+{
+    // The value was read, so nothing else has to be asked.
+    void SetFound()
+    {
+        isFound = true;
+        isGraphNeeded = false;
+    }
+
+    bool isFound;
+    bool isGraphNeeded;
+};
 
 extern bool g_isVariableCacheEnabled;  // data at 0x20c5d30
 

@@ -32,17 +32,17 @@ namespace
             if (elements) {
                 DestroyRange_79b410(elements, a_array.size);
             }
-        } else if (a_size == a_array.size) {
-            // nothing to change
-        } else if (a_size > a_array.capacity) {
-            result = a_array.capacity == 0 ? a_array.Reserve(a_size, sizeof(BSTSmartPointer<T>)) : a_array.Grow(a_size, a_array.size, 0, 0, sizeof(BSTSmartPointer<T>));
-            if (result) {
+        } else if (a_size != a_array.size) {
+            if (a_size > a_array.capacity) {
+                result = a_array.capacity == 0 ? a_array.Reserve(a_size, sizeof(BSTSmartPointer<T>)) : a_array.Grow(a_size, a_array.size, 0, 0, sizeof(BSTSmartPointer<T>));
+                if (result) {
+                    Construct(a_array.Data() + a_array.size, a_size - a_array.size);
+                }
+            } else if (a_size < a_array.size) {
+                a_array.Destruct(a_size, a_array.size - a_size);  // callee at 0x79ac40 for the heap array, 0x11c6f70 for the scrap array
+            } else {
                 Construct(a_array.Data() + a_array.size, a_size - a_array.size);
             }
-        } else if (a_size < a_array.size) {
-            a_array.Destruct(a_size, a_array.size - a_size);  // callee at 0x79ac40 for the heap array, 0x11c6f70 for the scrap array
-        } else {
-            Construct(a_array.Data() + a_array.size, a_size - a_array.size);
         }
         if (result) {
             a_array.size = a_size;

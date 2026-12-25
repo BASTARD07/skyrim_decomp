@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a40000_o2.cpp:5022
+// kStringTableContext: GUESS(low)
 // 0xf1ab10 NiGlobalStringTable_f1ab10::InsertString
 // CI hash: 0xf1ab10 ?InsertString@NiGlobalStringTable_f1ab10@@QEAAXAEAPEADI@Z
 // 0xf1abe0 NiGlobalStringTable_f1ab10::RemoveString

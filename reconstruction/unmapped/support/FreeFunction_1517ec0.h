@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; the traversal is adapted from BSVisit::TraverseScenegraphGeometries of CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SetProjectedUV1517ec0, ProjectedUVData1517ec0, ProjectedUVProperty1517ec0, Vector1517ec0, HasProjectedUV1517ec0: GUESS(low) STANDIN
-// projectedUVParams, projectedUVColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// x, y, z, w, params, color, isSnow, kSnow1517ec0, SetupGeometry, Unk25, Unk26, unk40, a_geometry, a_property, a_object, a_data: GUESS(low) STANDIN
+// projectedUVParams, projectedUVColor, SetupGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// x, y, z, w, params, color, isSnow, kSnow1517ec0, Unk25, Unk26, unk40, a_geometry, a_property, a_object, a_data: GUESS(low) STANDIN
 // BSVisitControl, kProjectedUV, SetFlags, BSShaderProperty, BSLightingShaderProperty, BSGrassShaderProperty, BSGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 #pragma once
 
@@ -30,7 +30,7 @@ class ProjectedUVProperty1517ec0 : public BSShaderProperty
 public:
     virtual void Unk25();                              // 25
     virtual void Unk26();                              // 26
-    virtual void SetupGeometry(BSGeometry* a_geometry);  // 27
+    virtual bool SetupGeometry(BSGeometry* a_geometry);  // 27
 
     std::uint8_t  unk40[0x10C - 0x40];  // 040
     Vector1517ec0 projectedUVParams;    // 10C

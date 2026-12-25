@@ -47,7 +47,8 @@ void CopyProgramNameeac540(char* a_name, std::uint32_t a_nameSize, const char* a
         if (closingQuote > a_commandLine && closingQuote < end) {
             end = closingQuote;
         }
-        // NOTE: original quirk: without a folder or a quote in front, the first character of the name is skipped.
+        // NOTE: original quirk: without a folder or a quote in front, the first character of the name is skipped,
+        // and the first test below cannot fail, because the separator starts at the command line.
         const char* const name = separator + 1;
         if (name > a_commandLine && name < end) {
             const std::uint32_t nameLength = static_cast<std::uint32_t>(end - separator) - 1;

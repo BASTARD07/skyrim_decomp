@@ -5,6 +5,7 @@
 // BSTMessageQueue, BSTCommonLLMessageQueue, BSTSmartPointerIntrusiveRefCount, SkyrimScript: EXE_RTTI
 // BSTSmartPointer: EXE_RTTI STANDIN; with the second template parameter of the decorated name, which bscore/BSTSmartPointer.h leaves out
 // DelayFunctor: EXE_RTTI STANDIN; the merged SkyrimVM_9e7df0.h declares its other virtual functions
+// BSTCommonLLMessageQueue::~BSTCommonLLMessageQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTMessageQueue::Push, BSTMessageQueue::TryPush, BSTMessageQueue::Pop, BSTMessageQueue::TryPop: CRASHLOGGER_PDB(59818@2026.10.24); slots 01 to 04 of its table for another message type
 // BSTCommonMessageQueue, BSTFreeList, BSTFreeListElem, BSTCommonLLMessageQueue::freeList, BSTCommonLLMessageQueue::head, BSTCommonLLMessageQueue::tail: CRASHLOGGER_PDB(59818@2026.10.24)
 // DelayFunctor::refCount, BSTSmartPointer::result, DelayFunctorPtr, DelayFunctorQueue: GUESS(low); the names of the merged SkyrimVM_9e7df0.h
