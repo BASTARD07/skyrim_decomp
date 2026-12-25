@@ -4,7 +4,7 @@
 // BSPlatform::BSUserContentCollection: EXE_RTTI; the vtable its copy constructor stores
 // Value5f30a0, Value5f3150, Value5f3370, Value5f3420, Value5f34d0, Value5f3580, Value5f3b80: GUESS(low) STANDIN; what the replies carry is not known, only its copy constructor
 // ReplyText, ReplyText::Set, text, length: GUESS(low) STANDIN; the engine string
-// ReplyStatus, ContentReply, code, message, kind, unk20, detail, value, unk00: GUESS(low)
+// ReplyStatus, ContentReply, code, message, kind, unk20, detail, value, unk00, unk08: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -57,7 +57,10 @@ namespace BSPlatform
     {
         BSUserContentCollection(const BSUserContentCollection& a_other);  // callee at 0x5acdb0
         virtual ~BSUserContentCollection();
+
+        std::uint8_t unk08[0x190];  // 08
     };
+    static_assert(sizeof(BSUserContentCollection) == 0x198, "BSUserContentCollection size");
 }
 
 struct Value5f30a0

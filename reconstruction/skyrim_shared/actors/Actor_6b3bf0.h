@@ -1,10 +1,11 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_3_o2_mbstarray.cpp:143 (similar body: Actor::GetActorBase, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Actor, TESObjectREFR, TESForm, TESBoundObject, TESNPC, BipedAnim: EXE_RTTI
 // Actor::WornArmorChanged_14060CFD0: CRASHLOGGER_PDB(59818@2026.10.24); the name carries a stale address suffix that is not this build's address
-// GetBiped2, BSTSmartPointer, _ptr, OBJ_REFR, objectReference, data, GetActorBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESNPC::Function3c43b0, VirtualSlot01 to VirtualSlot7E, a_changedItem, unk008: GUESS(low)
+// GetBiped2, BSTSmartPointer, _ptr, OBJ_REFR, objectReference, data, GetActorBase, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESNPC::Function3c43b0, TESNPC::Function3c5590, DismemberedObjectArray, VirtualSlot01 to VirtualSlot7E, a_changedItem, a_context, a_objects, unk008, unk01B: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -12,6 +13,7 @@
 
 class Actor;
 class BipedAnim;
+class DismemberedObjectArray;
 class TESForm;
 
 template <class T>
@@ -32,6 +34,8 @@ class TESNPC : public TESBoundObject
 public:
     // Updates the actor's worn models after an armour change.
     void Function3c43b0(Actor* a_actor, const BSTSmartPointer<BipedAnim>& a_biped, TESForm* a_changedItem);
+    // Adds every bound object worn in the biped slots to a_objects, once each.
+    void Function3c5590(void* a_context, const BSTSmartPointer<BipedAnim>& a_biped, DismemberedObjectArray& a_objects);  // callee at 0x3c5590
 };
 
 struct OBJ_REFR
@@ -171,7 +175,9 @@ public:
     virtual void VirtualSlot7E();
     virtual const BSTSmartPointer<BipedAnim>& GetBiped2() const;  // 7F
 
-    std::uint8_t unk008[0x38];
+    std::uint8_t unk008[0x12];  // 08
+    std::uint8_t formType;      // 1A
+    std::uint8_t unk01B[0x25];  // 1B
     OBJ_REFR     data;  // 40
 };
 

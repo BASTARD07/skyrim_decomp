@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (pinned-image analysis, sibling source f3_decomp, and community boundary metadata).
+// Source exposure: mixed (pinned-image analysis, sibling source f3_decomp, and community boundary metadata; sibling symbol-file names through the included headers; CrashLogger PDB names through the included headers).
 // Code origin: adapted from the CC0-1.0 sibling RemoveAll loop cited below.
 // Callee targets, offsets, sizes and static addresses are observed in the pinned image.
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
