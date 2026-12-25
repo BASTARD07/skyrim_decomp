@@ -46,6 +46,10 @@ A large PR is reviewed in batches, one model call each: 40 functions with `codex
 batches have not been measured, and up to 120 in a desktop session.
 Every call pays again for the fixed instructions, so larger batches cost less per function, but one reviewer then
 judges more functions. To choose the number yourself, for any reviewer, set `SR_REVIEW_CHUNK = "40"` in `[extra_env]`; anything that is not a number from 1 up is ignored.
+When a batched review gives opposite answers on units with the same text apart from addresses, one approved and every
+refused function of them are reviewed again with the earlier answers shown. A refusal is lifted only by that function's
+own new approval. If the approved one is now refused too, the others like it are refused with it. Otherwise the first answers stand.
+Only plausibility and hygiene refusals of units with one function are settled this way.
 
 A bot takes one PR at a time and finishes it before the next one starts. If a PR fails on a fault of the bot or its
 machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
@@ -211,7 +215,9 @@ client error) and the shared backoff follows the cause: seconds for a blip, minu
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
 When Codex reports an account or capacity failure (out of credits, rate limit, expired login), or its binary is missing,
-its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. A timeout makes only
+its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. One review call may take
+10 minutes; then it is ended and tried again later, with a growing delay. After seven timeouts in a row the bot gives
+the PR back until a new push or a deploy. A timeout makes only
 that PR wait, and holds the next one up for at most an hour. The `agy` backend has no pause.
 
 ### One PR from a desktop session
@@ -297,6 +303,12 @@ that have been quiet for 3 hours or have lacked a `tools/` change for 12. It dro
 days, and deletes `/update` comments that are more than a day old; a bot's own comment names the last command it took
 and what came of it. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/bot_status.py check` prints the same report.
 
+When the poll loop starts no new turn, or a status update does not finish, for about 10 minutes beyond any wait the
+loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
+posts one line on the board issue; it stops and restarts nothing.
+The bot does nothing while its host sleeps, so keep the host awake (on macOS, for example with `caffeinate -i`); the
+watchdog only logs how long it slept, and only on macOS and Linux hosts.
+
 ### Merged functions without a record
 
 A merge and its records are two steps when the bot could not write both in one commit, and the second one can fail.
@@ -314,6 +326,9 @@ look there first. If nothing happens, the author of the functions offers them ag
 
 The records credit the author of that PR and whoever wrote the functions (`tools/original_authors.py`). Ask the
 contributor before you offer their functions.
+
+An accepted function is also recorded again when a PR changes a header its unit includes. The new record keeps everyone
+the old one credited. The PR's author is added only if the function's own code changed, or if the bot could not tell.
 
 The service logs to `.local/pr-bot/service.log`. The `status` command reports
 whether the service is loaded and running, the most recently recorded sticky
