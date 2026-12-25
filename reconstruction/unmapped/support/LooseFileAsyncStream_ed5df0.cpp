@@ -17,7 +17,7 @@ BSResource::ErrorCode BSResource::LooseFileAsyncStream::DoOpen()
     // Interlocked update: the count is changed atomically.
     if (_InterlockedIncrement(&openCount) == 1) {
         const std::uint32_t streamFlags = flags;
-        const std::int32_t status = Functioned6b20(streamFlags & kWritableFlag, true);
+        const std::int32_t status = Functioned6b20(streamFlags & kWritable, true);
 
         ErrorCode result = ErrorCode::kNotExist;
         switch (status) {

@@ -2,9 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource::LooseFileStream: EXE_RTTI; the merged headers LooseFileStream_ed55c0.h and LooseFileStream_ed5840.h have views without the stream slots and the members used here
+// kWritable, a_out, a_buffer, a_toRead, a_read, a_toWrite, a_written, a_toSeek, a_mode, a_sought, a_dst, a_info: declared and labelled in the included AsyncArchiveStream_eca6c0.h
 // LooseFileLocation: declared and labelled in the included CacheDrive_edaa90.h
-// LooseFileStream::DoCreateAsync, LooseFileStream::DoOpen, LooseFileStream::DoClose, LooseFileStream::DoGetInfo, LooseFileStream::DoClone, LooseFileStream::DoRead, LooseFileStream::DoWrite, LooseFileStream::DoSeek, LooseFileStream::DoSetEndOfStream, LooseFileStream::DoGetName, kWritable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); overrides of the stream slots, and the community name of the lowest stream flag
-// LooseFileStream::location, LooseFileStream::unk50, LooseFileStream::unk58, a_out, a_buffer, a_toRead, a_read, a_toWrite, a_written, a_toSeek, a_mode, a_sought, a_dst, a_info, a_stream, usedLocation, streamFlags: GUESS(low)
+// LooseFileStream::DoCreateAsync, LooseFileStream::DoOpen, LooseFileStream::DoClose, LooseFileStream::DoGetInfo, LooseFileStream::DoClone, LooseFileStream::DoRead, LooseFileStream::DoWrite, LooseFileStream::DoSeek, LooseFileStream::DoSetEndOfStream, LooseFileStream::DoGetName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); overrides of the stream slots of those names
+// LooseFileStream::location, LooseFileStream::unk50, LooseFileStream::unk58, a_stream, usedLocation, streamFlags: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -38,5 +39,3 @@ namespace BSResource
     static_assert(offsetof(LooseFileStream, location) == 0x48, "location offset");
     static_assert(sizeof(LooseFileStream) == 0x60, "LooseFileStream size");
 }
-
-constexpr long kWritable = 0x1;  // stream flag: the stream may be written to
