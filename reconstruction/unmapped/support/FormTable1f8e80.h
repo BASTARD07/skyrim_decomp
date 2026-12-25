@@ -38,7 +38,7 @@ struct Traits1f8e80
     typedef ScatterTableHeapStorage<EntryType> StorageType;
 };
 
-// The chained hash table with a lookup and an insert that the game inlines into its callers.
+// The chained hash table with a lookup and an insert.
 template <class K, class V>
 class ScatterTable1f8e80 : public BSTScatterTable<Traits1f8e80<K, V>>
 {

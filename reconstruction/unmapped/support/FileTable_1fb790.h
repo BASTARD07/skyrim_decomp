@@ -33,12 +33,13 @@ static_assert(sizeof(FileForms) == 0x48, "FileForms size");
 class FileTable : public FormTable1f8e80<TESFile*, FileForms*>
 {
 public:
-    // Each adds a form to the entry of a file, makes that entry first if there is none, and counts the form.
+    // Each finds the entry of a file, or makes it when there is none, adds a form to it and counts the form. Without a form or a
+    // file they do nothing.
     void Add(TESForm* a_form, std::uint32_t a_a);                                                                           // compared: 0x1fb790
     void AddTo(TESForm* a_form, std::uint32_t a_id, std::uint32_t a_a);                                                     // compared: 0x1fb910
     void AddAt(TESForm* a_form, std::uint32_t a_x, std::uint32_t a_y, std::uint32_t a_id, std::uint32_t a_a);  // compared: 0x1fba60
 
-    TESFile* FindFile(std::uint32_t a_id);  // callee at 0x1fc310, the file that a form ID belongs to
+    TESFile* FindFile(std::uint32_t a_id);  // callee at 0x1fc310; its name is a guess
 
     std::uint8_t  unk30[0x48];  // 30
     std::uint32_t count;        // 78

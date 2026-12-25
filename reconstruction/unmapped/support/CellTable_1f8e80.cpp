@@ -14,6 +14,7 @@ inline std::uint32_t CellKey(std::int16_t a_x, std::int16_t a_y)
     return (a_x << 16) | static_cast<std::uint16_t>(a_y);
 }
 
+// Finds or makes the entry of the cell. Another form than the cell is added to it; for the cell itself only flags are set.
 void CellTable::AddCell(TESObjectCELL* a_cell, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b)
 {
     std::uint32_t key;
@@ -32,7 +33,6 @@ void CellTable::AddCell(TESObjectCELL* a_cell, TESForm* a_form, std::uint32_t a_
         SetAt(key, cell);
     }
 
-    // The cell itself is not one of its forms, it only sets the flags.
     if (a_cell == a_form) {
         cell->flags |= a_b | 1;
     } else {
@@ -40,6 +40,7 @@ void CellTable::AddCell(TESObjectCELL* a_cell, TESForm* a_form, std::uint32_t a_
     }
 }
 
+// Finds or makes the entry of the exterior cell at the coordinates and adds the form to it. The first parameter is not used.
 void CellTable::AddAt(void*, std::int16_t a_x, std::int16_t a_y, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b)
 {
     CellForms* cell;

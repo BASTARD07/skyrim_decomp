@@ -13,6 +13,7 @@
 // The allocation context for the new objects.
 constexpr std::uint32_t kTableContext = 0x18;
 
+// Gives the object of the key in table00. If there is none, or only a null, a new one is made and stored.
 void Owner9b5c20::GetOrAdd9b5c20(std::uint32_t a_key, SharedPtr9b5c20<Value9b7860>& a_value)
 {
     if (!table00.GetAt(a_key, a_value) || !a_value) {
@@ -22,6 +23,7 @@ void Owner9b5c20::GetOrAdd9b5c20(std::uint32_t a_key, SharedPtr9b5c20<Value9b786
     }
 }
 
+// Does the same with table70.
 void Owner9b5c20::GetOrAdd9b5d90(std::uint32_t a_key, SharedPtr9b5c20<Value9b7a00>& a_value)
 {
     if (!table70.GetAt(a_key, a_value) || !a_value) {
@@ -31,6 +33,7 @@ void Owner9b5c20::GetOrAdd9b5d90(std::uint32_t a_key, SharedPtr9b5c20<Value9b7a0
     }
 }
 
+// Does the same with tableE0.
 void Owner9b5c20::GetOrAdd9b5ff0(std::uint32_t a_key, SharedPtr9b5c20<Value9b7790>& a_value)
 {
     if (!tableE0.GetAt(a_key, a_value) || !a_value) {

@@ -13,6 +13,7 @@
 // The allocation context for the entries that Add makes. The other two functions do not switch the context.
 constexpr std::uint32_t kFileContext = 0x59;
 
+// Adds the form to the entry of the last file that has it. A new entry is made under the context kFileContext.
 void FileTable::Add(TESForm* a_form, std::uint32_t a_a)
 {
     if (a_form) {
@@ -30,6 +31,7 @@ void FileTable::Add(TESForm* a_form, std::uint32_t a_a)
     }
 }
 
+// Adds the form to the entry of the file that FindFile gives for the ID.
 void FileTable::AddTo(TESForm* a_form, std::uint32_t a_id, std::uint32_t a_a)
 {
     if (a_form) {
@@ -46,6 +48,7 @@ void FileTable::AddTo(TESForm* a_form, std::uint32_t a_id, std::uint32_t a_a)
     }
 }
 
+// Like AddTo, with two more numbers for the entry.
 void FileTable::AddAt(TESForm* a_form, std::uint32_t a_x, std::uint32_t a_y, std::uint32_t a_id, std::uint32_t a_a)
 {
     if (a_form) {

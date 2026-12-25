@@ -29,7 +29,8 @@ static_assert(sizeof(CellForms) == 0x38, "CellForms size");
 class CellTable : public FormTable1f8e80<std::uint32_t, CellForms*>
 {
 public:
-    // Each adds a form to the entry of a cell and makes that entry first if there is none.
+    // Each finds the entry of a cell, or makes it when there is none, and adds a form to it. If the form is the cell itself,
+    // AddCell only sets the flags in a_b and the lowest flag of the entry.
     void AddCell(TESObjectCELL* a_cell, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b);                       // compared: 0x1f8e80
     void AddAt(void* a_unused, std::int16_t a_x, std::int16_t a_y, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b);  // compared: 0x1f8fe0
 };

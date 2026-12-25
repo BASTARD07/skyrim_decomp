@@ -30,7 +30,7 @@ static_assert(sizeof(WorldForms) == 0x40, "WorldForms size");
 class WorldTable : public FormTable1f8e80<std::uint32_t, WorldForms*>
 {
 public:
-    // Each adds a form to the entry of a world space and makes that entry first if there is none.
+    // Each finds the entry of a world space, or makes it when there is none, and adds a form to it.
     void AddCell(TESObjectCELL* a_cell, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b);                             // compared: 0x1f9cb0
     void Add(TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b, void* a_place, std::uint32_t a_c, std::uint32_t a_d);  // compared: 0x1f9df0
 };
