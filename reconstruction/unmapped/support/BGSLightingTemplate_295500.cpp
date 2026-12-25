@@ -1,0 +1,17 @@
+// Source exposure: mixed (community names; the pinned image listing and its run-time type information).
+// Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// Adapted bodies: none
+// 0x295500 BGSLightingTemplate::BGSLightingTemplate
+// CI hash: 0x295500 ??0BGSLightingTemplate@@QEAA@XZ
+#include "BGSLightingTemplate_295500.h"
+
+#include <cstring>
+
+BGSLightingTemplate::BGSLightingTemplate()
+{
+    formType = 0x6C;
+    std::memset(&data, 0, sizeof(data));
+    data.fogClamp = 1.0F;
+}

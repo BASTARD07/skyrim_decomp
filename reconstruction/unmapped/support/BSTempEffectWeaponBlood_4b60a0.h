@@ -1,0 +1,63 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// NiObject15153e0, BSTempEffect4a9910, BloodyWeapons20b2f60, BSTempEffectWeaponBlood_4b60a0: GUESS(low) STANDIN
+// Function15153e0, a_alpha, Function4a9910, a_time, unk08, age, unk14, unk18, lifetime, unk24, unk28, Function4b6800, a_weapon, unk00, g_bloodyWeapons20b2f60, g_fadeTime20b2fb0, g_unk20b2fc8, g_unk20b2fe0, Function1558820, a_unk1, a_unk2, Clamp01, a_value, positive, Update, weapon, alpha, done, left, newAlpha: GUESS(low)
+#pragma once
+
+#include "gamebryo/nimain/NiPointer.h"
+
+#include <cstdint>
+
+class NiObject15153e0 : public NiRefObject
+{
+public:
+    void Function15153e0(float a_alpha);
+};
+
+class BSTempEffect4a9910
+{
+public:
+    virtual ~BSTempEffect4a9910();  // 00
+
+    bool Function4a9910(float a_time);
+
+    std::uint64_t unk08;  // 08
+    float age;            // 10
+    std::uint32_t unk14;  // 14
+    std::uint64_t unk18;  // 18
+    float lifetime;       // 20
+    std::uint32_t unk24;  // 24
+    std::uint64_t unk28;  // 28
+};
+
+// guess: the weapons with blood on them.
+class BloodyWeapons20b2f60
+{
+public:
+    void Function4b6800(NiObject15153e0* const& a_weapon);
+
+    std::uint64_t unk00[7];  // 00
+};
+
+extern BloodyWeapons20b2f60 g_bloodyWeapons20b2f60;
+extern float g_fadeTime20b2fb0;
+extern float g_unk20b2fc8;
+extern float g_unk20b2fe0;
+
+void Function1558820(float a_unk1, float a_unk2);
+
+inline float Clamp01(float a_value)
+{
+    const float positive = a_value > 0.0F ? a_value : 0.0F;
+    return positive < 1.0F ? positive : 1.0F;
+}
+
+class BSTempEffectWeaponBlood_4b60a0 : public BSTempEffect4a9910
+{
+public:
+    bool Update(float a_time);
+
+    NiPointer<NiObject15153e0> weapon;  // 30
+    float alpha;                        // 38
+};
