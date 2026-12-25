@@ -1,9 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; two sibling projects, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSString::Set: GUESS(low); the name the merged header skyrim/interface/SendHUDMessage_936340.h gives the callee at 0x10d710
 // BSString, BSString::BSString, BSString::~BSString, data, size, capacity, a_text, a_length, TextPair_f6fd0, TextPair_f6fd0::first, TextPair_f6fd0::second, a_first, a_second, kText_18145f4, kText_1ae0590, kText_1ae05a0, kText_1ae05b0, kText_1ae05c0, kText_1ae05c8, kText_1ae05d0, kText_1ae05d8, kText_1ae05e8, kText_1ae05f0, kText_1ae0600, kText_1ae0610, kText_1ae061c, kText_1ae0628, kText_1816090, kText_1ae063c, kText_1ae0648, kText_1817288, kText_1ae0654, kText_1ae065c, kText_1ae0668, kText_1ae0678, kText_18172cc, kText_1ae0698, kText_1ae06a0, kText_1ae06b0, kText_1ae06c8, kText_18145b8, kText_1ae06d8, kText_1ae06e4, kText_1ae06f8, kText_1ae06f0, kText_1ae0708, kText_1ae0720, kText_1914400, kText_1ae0728, kText_1ae0738, kText_1ae0748, kText_1ae0768, kText_1ae0774, kText_1ae0780, kText_1905e0c: GUESS(low)
-// Adapted bodies: none known. The origin check reports BSString::BSString as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30144 and momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c30000_5_f4.cpp:253 (both CC0-1.0); neither file was opened while drafting and nothing was adapted from them.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30144 resembles BSString::BSString (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c30000_5_f4.cpp:253 resembles BSString::BSString (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports BSString::BSString as similar to these two files (CC0-1.0); neither was opened while drafting and nothing was adapted from them.
 #pragma once
 
 #include <cstdint>
