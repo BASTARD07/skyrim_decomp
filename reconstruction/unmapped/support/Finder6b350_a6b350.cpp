@@ -1,0 +1,23 @@
+// Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0xa6b350 Finder6b350::Find
+// CI hash: 0xa6b350 ?Find@Finder6b350@@QEAAPEAXAEBURequest6b350@@@Z
+// Adapted bodies: none
+#include "Finder6b350_a6b350.h"
+
+// The record comes first, if Function125b1d0 accepts it, then the two own keys.
+void* Finder6b350::Find(const Request6b350& a_request)
+{
+    if (Function125b1d0(a_request.record)) {
+        void* result = FindByRecord(a_request.record);
+        if (result) {
+            return result;
+        }
+    }
+    void* result = Lookup_a76e60(a_request.map, key10);
+    if (!result) {
+        result = Lookup_a76e60(a_request.map, key28);
+    }
+    return result;
+}
