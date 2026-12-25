@@ -34,6 +34,7 @@ public:
 };
 
 // What a running dialogue procedure remembers between steps.
+// Partial view: the polymorphic base class is left out; unk00 is its table.
 class BGSProcedureDialogueExecState
 {
 public:

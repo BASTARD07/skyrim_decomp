@@ -7,8 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_e_o2.cpp:788 resembles TESForm::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:630 resembles TESForm::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESForm::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESForm, TESObject, TESBoundObject, TESFullName, BGSKeywordForm, MagicTarget, ActorValueOwner, ActorState, IMovementState, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor: EXE_RTTI
-// InitializeData, ClearData, Load, LoadPartial, LoadEdit, CreateDuplicateForm, AddChange, RemoveChange, FindInFileFast, CheckSaveGame, SaveGame, LoadGame, InitLoadGame, FinishLoadGame, Revert, InitItemImpl, GetDescriptionOwnerFile, GetSavedFormType, GetFormDetailedString, GetKnown, GetRandomAnim, GetPlayable, IsHeadingMarker, GetDangerous, QHasCurrents, GetObstacle, QIsLODLandObject, GetOnLocalMap, GetMustUpdate, SetOnLocalMap, GetIgnoredBySandbox, SetDelete, SetAltered, SaveObjectBound, LoadObjectBound, IsBoundObject, IsObject, IsMagicItem, IsWater, AsReference1, AsReference2, GetRefCount, GetTextForParsedSubTag, Copy, BelongsInGroup, CreateGroupData, GetFormEditorID, SetFormEditorID, IsParentForm, IsParentFormTree, IsFormTypeChild, Activate, SetFormID, GetObjectTypeName, QAvailableInGame, IsBoundAnimObject, GetWaterType, IsAutoCalc, SetAutoCalc, Clone3D, UnClone3D, IsMarker, IsOcclusionMarker, ReplaceModel, IncRef, DecRef, LoadGraphics, SetObjectVoiceType, GetObjectVoiceType, GetFullNameLength, GetFullName, NotifyAnimationGraph, GetAnimationGraphManagerImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual functions, slot order as there
+// TESForm, TESObject, TESBoundObject, TESFullName, BGSKeywordForm, MagicTarget, ActorValueOwner, ActorState, IMovementState, IAnimationGraphManagerHolder, IMovementInterface, IPostAnimationChannelUpdateFunctor: EXE_RTTI
+// InitializeData, ClearData, Load, LoadPartial, LoadEdit, CreateDuplicateForm, AddChange, RemoveChange, FindInFileFast, CheckSaveGame, SaveGame, LoadGame, InitLoadGame, FinishLoadGame, Revert, InitItemImpl, GetDescriptionOwnerFile, GetSavedFormType, GetFormDetailedString, GetKnown, GetRandomAnim, GetPlayable, IsHeadingMarker, GetDangerous, QHasCurrents, GetObstacle, QIsLODLandObject, GetOnLocalMap, GetMustUpdate, SetOnLocalMap, GetIgnoredBySandbox, SetDelete, SetAltered, SaveObjectBound, LoadObjectBound, IsBoundObject, IsObject, IsMagicItem, IsWater, AsReference1, AsReference2, GetRefCount, GetTextForParsedSubTag, Copy, BelongsInGroup, CreateGroupData, GetFormEditorID, SetFormEditorID, IsParentForm, IsParentFormTree, IsFormTypeChild, Activate, SetFormID, GetObjectTypeName, QAvailableInGame, IsBoundAnimObject, GetWaterType, IsAutoCalc, SetAutoCalc, Clone3D, UnClone3D, IsMarker, IsOcclusionMarker, ReplaceModel, IncRef, DecRef, LoadGraphics, SetObjectVoiceType, GetObjectVoiceType, HasKeyword, GetDefaultKeyword, a_keyword, GetFullNameLength, GetFullName, NotifyAnimationGraph, GetAnimationGraphManagerImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual functions, slot order as there
 // a_mod, a_createEditorID, a_arg2, a_changeFlags, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, a_type, a_targetRef, a_activatorRef, a_arg3, a_object, a_targetCount, a_id, a_updateFile, a_autoCalc, a_ref, a_voiceType, a_eventName, a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType, kTemporary, FormID, TESForm::GetFormID, FormType, FormType::ActorCharacter, TESFileContainer, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNPShortPoint3, BOUND_DATA, boundMin, boundMax, boundData, x, y, z, fullName, keywords, numKeywords, BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -17,11 +17,11 @@
 // ACTOR_LIFE_STATE, kAlive, ActorState1, lifeState, WEAPON_STATE, kSheathed, kWantToDraw, kDrawing, kDrawn, kWantToSheathe, kSheathing, ActorState2, weaponState, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::IsTemporary: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// TESForm::IsTemporary: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the name comes through the merged unmapped/support/FreeFunction_7badc0.h
 // MagicTarget::Dispel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged skyrim_shared/magic/MagicTarget_5d1390.h calls it Function5d1390
 // TESFullName::SetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAnimationGraphManagerHolder::LoadAnimationGraphManager, IAnimationStreamRead, arReadFrom: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AsActor, a_immediate, Unk00 of IMovementState and IPostAnimationChannelUpdateFunctor, ActorState1::unk00, ActorState1::unk25, ActorState2::unk00, ActorState2::unk08, unk* and *::unk* fields: GUESS(low)
+// AsActor, a_immediate, ActorState1::unk00, ActorState1::unk25, ActorState2::unk00, ActorState2::unk08, unk* and *::unk* fields: GUESS(low)
 // Actor, BGSLoadFormBuffer, BGSSaveFormBuffer, BGSVoiceType, BSAnimationGraphManager, NiAVObject, TESFile, TESObjectREFR, TESWaterForm, FORM, FORM_GROUP, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 #pragma once
 
@@ -227,6 +227,8 @@ public:
     void InitializeDataComponent() override;                // 01
     void ClearDataComponent() override;                     // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
+    virtual bool HasKeyword(const BGSKeyword* a_keyword) const;  // 04
+    virtual BGSKeyword* GetDefaultKeyword() const;               // 05
 
     BGSKeyword**  keywords;     // 08
     std::uint32_t numKeywords;  // 10
@@ -234,7 +236,7 @@ public:
 };
 static_assert(sizeof(BGSKeywordForm) == 0x18, "BGSKeywordForm size");
 
-// The objects the game knows by number. Partial view: only the call the units make.
+// The objects the game knows by number. Partial view: only the call the units make, without the bases.
 class BGSDefaultObjectManager
 {
 public:
@@ -263,6 +265,7 @@ public:
 };
 static_assert(sizeof(IAnimationGraphManagerHolder) == 0x8, "IAnimationGraphManagerHolder size");
 
+// Partial view: the slots after the destructor are left out.
 class MagicTarget
 {
 public:
@@ -325,13 +328,17 @@ struct ActorState2
 };
 static_assert(sizeof(ActorState2) == 0x4, "ActorState2 size");
 
-// Partial view: only its table.
-class IMovementState
+struct IMovementInterface
 {
-public:
-    virtual void Unk00();  // 00
+    virtual ~IMovementInterface();  // 00
 };
 
+// Partial view: the pure slots after the destructor are left out.
+struct IMovementState : public IMovementInterface
+{
+};
+
+// Partial view: its own slots are left out.
 class ActorState : public IMovementState
 {
 public:
@@ -340,9 +347,9 @@ public:
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
 
-// Partial view: only its table.
+// Partial view: the pure slot after the destructor is left out.
 class IPostAnimationChannelUpdateFunctor
 {
 public:
-    virtual void Unk00();  // 00
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
 };

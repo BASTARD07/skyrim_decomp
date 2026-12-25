@@ -4,9 +4,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_7_f4.cpp:447
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142520000_7_o2.cpp:153 resembles BSPathingSolution::GetNode (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // MovementAgentPathFollowerStandard: EXE_RTTI; partial view
-// StartMovingTowardsHalfwayPoint, data, currentParameter, solution, activeState, actionParameter, actionNodeIndex, PATH_FOLLOWER_STATE, State::MovingTowardsHalfwayPoint (kMovingTowardsHalfwayPoint here), eState, followPath, halfwayEndCheck, endParameter, PathFollowerStateUpdateData, ICheckEndReachedFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// StartMovingTowardsHalfwayPoint, data, currentParameter, solution, activeState, actionParameter, actionNodeIndex, PATH_FOLLOWER_STATE, State::MovingTowardsHalfwayPoint (kMovingTowardsHalfwayPoint here), eState, followPath, halfwayEndCheck, PathFollowerStateUpdateData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ICheckEndReachedFunctor, CheckParameterReachedFunctor: EXE_RTTI
+// CheckParameterReachedFunctor::targetParam: GUESS(low); as in the merged unmapped/support/CheckParameterReachedFunctor_11cc740.h; that the follower holds this functor at 0C0 follows from the order of its functors in the cited sibling file
+// Slot01, Slot02, Slot03, a_context, a_stream: GUESS(low)
 // IPathFollowerAction, IPathFollowerAction::Init, nodeParameter, approachParameter, IsValidNodeIndex, GetNode, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// MovementAgentPathFollowerStandard::unk000, unk0A0, unk0CC, unk104, unk11C, unk130, unk150, unk158: GUESS(low)
+// MovementAgentPathFollowerStandard::unk000, unk0A0, unk0D0, unk104, unk11C, unk130, unk150, unk158: GUESS(low)
 // PathFollowerStateFollowPathToParameter, IPathFollowerState: EXE_RTTI
 // PathFollowerStateFollowPathToParameter::Init: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit skyrim_shared/pathfinding/PathFollowerStateFollowPathToParameter_1245e50.h calls it Function1245e50 and names its values first, second, third
 // first, second, third, endCheck, unk14: GUESS(low)
@@ -25,11 +28,12 @@
 struct PathFollowerStateUpdateData;
 
 // guess: what an actor can do at a node of its path, such as a jump.
-class IPathFollowerAction
+struct IPathFollowerAction
 {
-public:
     virtual ~IPathFollowerAction();                                                                                 // 00
-    virtual bool Init(const PathFollowerStateUpdateData& data, float nodeParameter, float& approachParameter) = 0;  // 01
+    virtual bool Init(const PathFollowerStateUpdateData& data, float nodeParameter, float& approachParameter);  // 01
+    virtual void Slot02() = 0;  // 02
+    virtual void Slot03() = 0;  // 03
 };
 
 class BSPathingSolution
@@ -46,21 +50,41 @@ public:
 static_assert(offsetof(BSPathingSolution, currentPathingNodes) == 0x90, "BSPathingSolution::currentPathingNodes offset");
 
 // Tells a state of the follower when it has gone far enough.
-class ICheckEndReachedFunctor
+struct ICheckEndReachedFunctor
 {
-public:
-    virtual ~ICheckEndReachedFunctor();  // 00
+    virtual ~ICheckEndReachedFunctor();                 // 00
+    virtual bool Slot01(const void* a_context) = 0;     // 01
+    virtual void Slot02(void* a_stream);                // 02
+    virtual void Slot03(void* a_stream);                // 03
 };
+
+// The state ends when the path parameter reaches the target.
+struct CheckParameterReachedFunctor : public ICheckEndReachedFunctor
+{
+    bool Slot01(const void* a_context) override;  // 01
+    void Slot02(void* a_stream) override;         // 02
+    void Slot03(void* a_stream) override;         // 03
+
+    float targetParam;  // 08
+};
+static_assert(sizeof(CheckParameterReachedFunctor) == 0x10, "CheckParameterReachedFunctor size");
 
 class IPathFollowerState
 {
 public:
     virtual ~IPathFollowerState();  // 00
+    virtual void Slot01() = 0;      // 01
+    virtual void Slot02() = 0;      // 02
+    virtual void Slot03() = 0;      // 03
 };
 
 class PathFollowerStateFollowPathToParameter : public IPathFollowerState
 {
 public:
+    void Slot01() override;  // 01
+    void Slot02() override;  // 02
+    void Slot03() override;  // 03
+
     void Init(const PathFollowerStateUpdateData& data, float first, float second, float third,
               const ICheckEndReachedFunctor& endCheck);  // callee at 0x1245e50, which keeps its last four values
 
@@ -73,6 +97,7 @@ public:
 static_assert(offsetof(PathFollowerStateFollowPathToParameter, endCheck) == 0x18, "PathFollowerStateFollowPathToParameter::endCheck offset");
 static_assert(sizeof(PathFollowerStateFollowPathToParameter) == 0x20, "PathFollowerStateFollowPathToParameter size");
 
+// Partial view: the base classes and the states before the one used are part of unk000.
 class MovementAgentPathFollowerStandard
 {
 public:
@@ -86,9 +111,8 @@ public:
     std::uint8_t                           unk000[0x80];      // 000
     PathFollowerStateFollowPathToParameter followPath;        // 080
     std::uint8_t                           unk0A0[0x20];      // 0A0
-    ICheckEndReachedFunctor                halfwayEndCheck;   // 0C0
-    float                                  endParameter;      // 0C8
-    std::uint8_t                           unk0CC[0x34];      // 0CC
+    CheckParameterReachedFunctor           halfwayEndCheck;   // 0C0
+    std::uint8_t                           unk0D0[0x30];      // 0D0
     float                                  currentParameter;  // 100
     std::uint8_t                           unk104[0x14];      // 104
     PATH_FOLLOWER_STATE                    eState;            // 118

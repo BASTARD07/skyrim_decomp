@@ -60,7 +60,7 @@ public:
     virtual void OnKill();                        // A8
     virtual void Process3D();                     // A9
     virtual void PostLoad3D(NiAVObject* a_root);  // AA
-    virtual void UpdateImpl(float a_delta);       // AB
+    virtual void UpdateImpl(float a_delta) = 0;   // AB
     virtual bool ProcessImpacts();                // AC, callee at 0x7fa910
 
     void Init3D();            // 0x7f9e80

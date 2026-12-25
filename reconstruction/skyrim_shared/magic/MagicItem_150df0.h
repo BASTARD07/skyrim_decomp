@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The base class lists of this file are those of the executable's run-time type information, except where a comment says partial view.
 // MagicItem, AlchemyItem: EXE_RTTI
-// MagicSystem, CastingType, kConstantEffect, kFireAndForget, Delivery, kSelf, kTouch, SetCastingType, SetDelivery, IsPoison, effects, hostileCount, avEffectSetting, preloadCount, preloadedItem, Effect, EffectSetting, QueuedFile, a_type, a_delivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicSystem, CastingType, kConstantEffect, kFireAndForget, Delivery, kSelf, kTouch, SpellType, GetSpellType, GetCastingType, GetDelivery, SetCastingType, SetDelivery, IsPoison, effects, hostileCount, avEffectSetting, preloadCount, preloadedItem, Effect, EffectSetting, QueuedFile, a_type, a_delivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem::Unload: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged skyrim_shared/actors/Actor_6d6520.h calls it SetSpellFlag
 // a_flag, unk* fields, Unk_*: GUESS(low)
 #pragma once
@@ -27,6 +27,8 @@ namespace MagicSystem
         kFireAndForget = 1
     };
 
+    enum class SpellType : std::int32_t;
+
     enum class Delivery : std::int32_t
     {
         kSelf = 0,
@@ -37,11 +39,11 @@ namespace MagicSystem
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm
 {
 public:
-    virtual void Unk_53();                                  // 53
+    virtual MagicSystem::SpellType GetSpellType() const = 0;  // 53
     virtual void SetCastingType(MagicSystem::CastingType a_type);  // 54
-    virtual void Unk_55();                                  // 55
+    virtual MagicSystem::CastingType GetCastingType() const = 0;  // 55
     virtual void SetDelivery(MagicSystem::Delivery a_delivery);  // 56
-    virtual void Unk_57();                                  // 57
+    virtual MagicSystem::Delivery GetDelivery() const = 0;  // 57
     virtual void Unk_58();                                  // 58
     virtual void Unk_59();                                  // 59
     virtual void Unk_5A();                                  // 5A
@@ -69,4 +71,8 @@ static_assert(sizeof(MagicItem) == 0x90, "MagicItem size");
 // Partial view: the base classes after the first are left out.
 class AlchemyItem : public MagicItem
 {
+public:
+    MagicSystem::SpellType   GetSpellType() const override;    // 53
+    MagicSystem::CastingType GetCastingType() const override;  // 55
+    MagicSystem::Delivery    GetDelivery() const override;     // 57
 };

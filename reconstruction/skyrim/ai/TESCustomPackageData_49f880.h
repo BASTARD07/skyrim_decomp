@@ -31,7 +31,7 @@ extern const BSFixedString g_floatTypeName;     // 0x31e9198
 extern const BSFixedString g_boolTypeName;      // 0x31e91a0
 extern const BSFixedString g_locationTypeName;  // 0x31e91b0
 
-// One value of a package.
+// One value of a package. Partial view: only the destructor; the templates between it and the value classes are left out.
 class IPackageData
 {
 public:
@@ -64,6 +64,7 @@ enum class PACK_LOC_TYPE : std::int32_t
     kNearPackageStartLocation = 2
 };
 
+// Partial view: only the destructor.
 class IAIWorldLocationHandle
 {
 public:
@@ -115,6 +116,7 @@ public:
 };
 static_assert(sizeof(BGSPackageDataList) == 0x18, "BGSPackageDataList size");
 
+// Partial view: only the destructor.
 class TESPackageData
 {
 public:

@@ -17,5 +17,6 @@
 class BarrierProjectile : public Projectile
 {
 public:
+    void UpdateImpl(float a_delta) override;  // AB
     bool ProcessImpacts() override;  // AC; compared: 0x7df5c0
 };

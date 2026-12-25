@@ -15,7 +15,7 @@
 #include "../../../bscore/BSTArray_ce0980.h"
 #include "../../../skyrim_shared/pathfinding/BSPathingLocation_11b6ab0.h"
 
-// The stream a message reads itself from.
+// The stream a message reads itself from. Partial view: the slots up to the one called.
 class MovementReadStream
 {
 public:
@@ -45,6 +45,10 @@ void MovementReadStream::ReadArray(BSTArray<T>& a_array)
 class MovementMessageWarpToLocation : public MovementMessage
 {
 public:
+    void Slot01() override;                            // 01
+    void Write(void* a_stream) override;               // 02
+    void Read(MovementReadStream* a_stream) override;  // 03
+
     BSPathingLocation Location;     // 10
     NiPoint3          EulerAngles;  // 40
     std::uint32_t     unk4C;        // 4C
@@ -55,6 +59,8 @@ static_assert(sizeof(MovementMessageWarpToLocation) == 0x50, "MovementMessageWar
 class MovementMessageWarpToMultiple : public MovementMessage
 {
 public:
+    void Slot01() override;                            // 01
+    void Write(void* a_stream) override;               // 02
     void Read(MovementReadStream* a_stream) override;  // 03, compared: 0x12181d0
 
     BSTArray<MovementMessageWarpToLocation> warpTargets;  // 10

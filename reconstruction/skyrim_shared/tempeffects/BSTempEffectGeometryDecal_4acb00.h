@@ -8,7 +8,7 @@
 // IOTask, BSTask, Run, Finish, Cancel, GetDescription, Process, PostProcess, GenerateKey, Requeue, refCount, unk0C, unk10, a_previousState, a_unk, a_dest, a_maxCount, a_newPriority: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // QueuedTempEffect, QueuedTempEffect::QueuedTempEffect: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_effect, a_priority, target: GUESS(low); as in the solved skyrim/magic/QueuedTempEffect_194b90.h
-// Unk09, g_queueSkinnedDecals20b2f00, kDecalContext, a_size, a_rhs, old: GUESS(low)
+// Unk09, Unk0A, g_queueSkinnedDecals20b2f00, kDecalContext, a_size, a_rhs, old: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -54,6 +54,7 @@ public:
     void Finish() override;                                             // 02
 
     virtual void Unk09();  // 09, guess: hands the task to its queue
+    virtual void Unk0A();  // 0A
 
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
 

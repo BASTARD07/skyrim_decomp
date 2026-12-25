@@ -115,6 +115,7 @@ private:
 };
 static_assert(sizeof(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>) == 0x40, "BSTObjectArena size");
 
+// Partial view: the base class is part of unk00.
 class TESClimate
 {
 public:
@@ -123,6 +124,7 @@ public:
 };
 static_assert(offsetof(TESClimate, moonPhaseLength) == 0x7D, "TESClimate::moonPhaseLength offset");
 
+// Partial view: its table is part of unk00.
 class Sky
 {
 public:
@@ -131,6 +133,7 @@ public:
 };
 static_assert(offsetof(Sky, currentClimate) == 0x40, "Sky::currentClimate offset");
 
+// Partial view: the base class is part of unk00.
 class Moon
 {
 public:

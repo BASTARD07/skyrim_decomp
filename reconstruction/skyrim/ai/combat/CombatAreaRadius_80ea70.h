@@ -2,12 +2,9 @@
 // Code origin: drafted from the pinned image listing before the cited siblings were read (nothing was taken from them), except the actor lock types, which follow the merged header skyrim/ai/combat/CombatActorRef.h of this project
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141040000_2_f5_mbsintrusiverefcounted-bsscraparray-bstarray.cpp:114 (CombatController::GetAttacker, the same step with other fields)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// CombatAreaRadius, CombatArea, CombatObject: EXE_RTTI
+// CombatAreaRadius, CombatArea: EXE_RTTI
 // CombatAreaRadius::Function80ea70 (declared in CombatArea, which adds the slot), a_request: GUESS(low)
-// CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_buffer, a_size: GUESS(low)
-// CombatArea::Slot05, CombatArea::Slot07, CombatArea::Slot08, CombatArea::Slot09, CombatArea::unk18, CombatAreaRadius::center, CombatAreaRadius::unk3C, CombatAreaRadius::radius: GUESS(low); center and radius as in the merged unit CombatAreaRadius_80e890.h
+// CombatArea::Slot05, CombatArea::Slot07, CombatArea::Slot08, CombatArea::Slot09, CombatArea::Slot0B, CombatArea::unk18, CombatAreaRadius::center, CombatAreaRadius::unk3C, CombatAreaRadius::radius: GUESS(low); center and radius as in the merged unit CombatAreaRadius_80e890.h
 // CombatArea::controller: GUESS(low); the owner, read here as a combat controller
 // CombatArea::CheckLocation, a_pos, a_radius: GUESS(low); the name the merged unit CombatController_562d30.h gives slot 06
 // CombatController::unk2C: GUESS(low)
@@ -22,10 +19,7 @@
 #include "../../../gamebryo/nimain/NiObject_eeae90.h"
 #include "../../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
 #include "../../../skyrim_shared/pathfinding/BSPathingRequest_46cf60.h"
-#include "../../../bscore/MemoryManager.h"
-
-class BGSSaveGameBuffer;
-class BGSLoadGameBuffer;
+#include "CombatObject_80ea70.h"
 
 // An actor named either by handle or, when the combat controller caches its actors, by pointer.
 struct CombatActorRef
@@ -84,19 +78,6 @@ static_assert(offsetof(CombatController, attackerHandle) == 0x28, "CombatControl
 static_assert(offsetof(CombatController, handleCount) == 0xC8, "CombatController::handleCount offset");
 static_assert(offsetof(CombatController, cachedAttacker) == 0xD0, "CombatController::cachedAttacker offset");
 
-// The base of the combat objects.
-class CombatObject : public NiRefObject
-{
-public:
-    virtual std::uint32_t GetObjectType();                        // 02
-    virtual void          SaveGame(BGSSaveGameBuffer* a_buffer);  // 03
-    virtual void          LoadGame(BGSLoadGameBuffer* a_buffer);  // 04
-
-    // The engine heap.
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-};
-static_assert(sizeof(CombatObject) == 0x10, "CombatObject size");
-
 class CombatArea : public CombatObject
 {
 public:
@@ -106,6 +87,7 @@ public:
     virtual void Slot08() = 0;                                                    // 08
     virtual void Slot09() = 0;                                                    // 09
     virtual void Function80ea70(BSPathingRequest* a_request) const = 0;           // 0A
+    virtual void Slot0B();                                                        // 0B
 
     CombatController* controller;   // 10
     std::uint8_t      unk18[0x18];  // 18
@@ -115,6 +97,12 @@ static_assert(sizeof(CombatArea) == 0x30, "CombatArea size");
 class CombatAreaRadius : public CombatArea
 {
 public:
+    std::uint32_t GetObjectType() override;                                // 02
+    void Slot05() override;                                                // 05
+    bool CheckLocation(const NiPoint3& a_pos, float a_radius) const override;  // 06
+    void Slot07() override;                                                // 07
+    void Slot08() override;                                                // 08
+    void Slot09() override;                                                // 09
     void Function80ea70(BSPathingRequest* a_request) const override;  // 0A; compared: 0x80ea70
 
     NiPoint3     center;      // 30

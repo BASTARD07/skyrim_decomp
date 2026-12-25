@@ -9,7 +9,7 @@
 // MenuTopicManager::Function5f0250: GUESS(low); named by address
 // g_storyTeller21a36e8, g_menuTopicManager31df408: GUESS(low); the names other merged units give these globals
 // g_dialogueValue20a0310: GUESS(low); a value filled at run time, probably of a game setting
-// kEndedSign, a_startTopic, a_reference, a_unk03, a_info, a_unk5, unk00: GUESS(low)
+// kEndedSign, a_startTopic, a_reference, a_unk03, a_info, a_unk5, unk20: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -24,20 +24,22 @@ enum DIALOGUE_TYPE : std::uint32_t
     DIALOGUE_TYPE_MISC = 7
 };
 
-class BGSDialogueBranch
+class BGSDialogueBranch : public TESForm
 {
 public:
-    std::uint8_t unk00[0x30];    // 00
-    TESTopic*    startingTopic;  // 30
+    std::uint64_t unk20[2];       // 20
+    TESTopic*     startingTopic;  // 30
 };
 static_assert(offsetof(BGSDialogueBranch, startingTopic) == 0x30, "BGSDialogueBranch::startingTopic offset");
 
+// Partial view: only the call the unit makes, without the bases.
 class BGSStoryTeller
 {
 public:
     TESTopicInfo* GetRunningQuestTopicInfo(DIALOGUE_TYPE a_type, DIALOGUE_DATA::Subtype a_subtype, TESObjectREFR* a_speaker, TESObjectREFR* a_target, TESTopic* a_startTopic, BGSDialogueBranch* a_branch);  // callee at 0x53bdd0
 };
 
+// Partial view: only the calls the unit makes, without the bases.
 class MenuTopicManager
 {
 public:

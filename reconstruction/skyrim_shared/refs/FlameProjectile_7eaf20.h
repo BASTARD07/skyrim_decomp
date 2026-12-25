@@ -17,6 +17,8 @@
 class FlameProjectile : public Projectile
 {
 public:
+    void UpdateImpl(float a_delta) override;  // AB
+
     void ResetExpirationTimer();  // compared: 0x7eaf20
 
     float expirationTimer;  // 1E0

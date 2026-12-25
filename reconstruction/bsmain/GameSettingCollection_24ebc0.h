@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/settings/xgamesetting.cpp:13
 // GameSettingCollection, SettingCollectionMap, SettingCollection, Setting: EXE_RTTI
 // GameSettingCollection::ReadSetting: CRASHLOGGER_PDB(59818@2026.10.24)
-// InsertSetting, RemoveSetting, WriteSetting, ReadSetting, OpenHandle, CloseHandle, Unk_07, WriteAllSettings, ReadAllSettings, a_setting, a_create, handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InsertSetting, RemoveSetting, WriteSetting, ReadSetting, OpenHandle, CloseHandle, Unk_07, Unk_0A, WriteAllSettings, ReadAllSettings, a_setting, a_create, handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting::Data, Data::f, Data::i, Data::s, Data::u, Setting::data, Setting::name, Setting::Unk_01: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile, SeekNextSubrecord, GetCurrentSubRecordType, ReadData, isBigEndian, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting::DataType, Setting::SetStringValue: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger puts SetStringValue in a template base of Setting
@@ -83,14 +83,15 @@ public:
 };
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
+template <class T>
 class SettingCollection
 {
 public:
     virtual ~SettingCollection();                      // 00
-    virtual void InsertSetting(Setting* a_setting) = 0;  // 01
-    virtual void RemoveSetting(Setting* a_setting) = 0;  // 02
-    virtual bool WriteSetting(Setting* a_setting) = 0;   // 03
-    virtual bool ReadSetting(Setting* a_setting) = 0;    // 04
+    virtual void InsertSetting(T* a_setting) = 0;  // 01
+    virtual void RemoveSetting(T* a_setting) = 0;  // 02
+    virtual bool WriteSetting(T* a_setting) = 0;   // 03
+    virtual bool ReadSetting(T* a_setting) = 0;    // 04
     virtual bool OpenHandle(bool a_create);            // 05
     virtual bool CloseHandle();                        // 06
     virtual void Unk_07();                             // 07
@@ -100,7 +101,7 @@ public:
     std::uint8_t unk08[0x108];  // 008
     void*        handle;        // 110
 };
-static_assert(offsetof(SettingCollection, handle) == 0x110, "SettingCollection::handle offset");
+static_assert(offsetof(SettingCollection<Setting>, handle) == 0x110, "SettingCollection::handle offset");
 
 template <class Key, class T>
 class NiTMapItem;
@@ -120,17 +121,23 @@ public:
 };
 static_assert(sizeof(BSTCaseInsensitiveStringMap<Setting*>) == 0x28, "BSTCaseInsensitiveStringMap size");
 
-class SettingCollectionMap : public SettingCollection
+template <class T>
+class SettingCollectionMap : public SettingCollection<T>
 {
 public:
-    BSTCaseInsensitiveStringMap<Setting*> settings;  // 118
-};
-static_assert(offsetof(SettingCollectionMap, settings) == 0x118, "SettingCollectionMap::settings offset");
-static_assert(sizeof(SettingCollectionMap) == 0x140, "SettingCollectionMap size");
+    void InsertSetting(T* a_setting) override;  // 01
+    void RemoveSetting(T* a_setting) override;  // 02
 
-class GameSettingCollection : public SettingCollectionMap
+    BSTCaseInsensitiveStringMap<T*> settings;  // 118
+};
+static_assert(offsetof(SettingCollectionMap<Setting>, settings) == 0x118, "SettingCollectionMap::settings offset");
+static_assert(sizeof(SettingCollectionMap<Setting>) == 0x140, "SettingCollectionMap size");
+
+class GameSettingCollection : public SettingCollectionMap<Setting>
 {
 public:
-    bool ReadSetting(Setting* a_setting) override;  // 04; compared: 0x24ebc0
+    bool WriteSetting(Setting* a_setting) override;  // 03
+    bool ReadSetting(Setting* a_setting) override;   // 04; compared: 0x24ebc0
+    virtual void Unk_0A();                           // 0A
 };
 static_assert(sizeof(GameSettingCollection) == 0x140, "GameSettingCollection size");

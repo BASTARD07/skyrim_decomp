@@ -20,14 +20,13 @@ class BSPathingCell;
 class IPathFollowerAction;
 class MovementReadStream;
 
-// Partial view: the slots up to the last one called.
 class MovementMessage : public BSIntrusiveRefCounted
 {
 public:
     virtual ~MovementMessage();                              // 00
-    virtual void                 Slot01();                   // 01
-    virtual void                 Write(void* a_stream);      // 02
-    virtual void                 Read(MovementReadStream* a_stream);  // 03
+    virtual void                 Slot01() = 0;               // 01
+    virtual void                 Write(void* a_stream) = 0;  // 02
+    virtual void                 Read(MovementReadStream* a_stream) = 0;  // 03
     virtual void                 Slot04();                   // 04
     virtual IPathFollowerAction* GetPathFollowerAction();    // 05
 

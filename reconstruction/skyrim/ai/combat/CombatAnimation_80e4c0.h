@@ -7,12 +7,12 @@
 // CombatAnimation, CombatAnimation::CombatAnimation, Execute, ConstructAndExecute, ANIM, STATE, kNoChange, actionData, clipData, state, a_actor, a_target, a_anim: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); RE/C/CombatAnimation.h, whose Execute body is used as it is; ANIM is signed here
 // Adapted bodies: CombatAnimation::CombatAnimation follows the cited sibling (CC0-1.0); CombatAnimation::Execute from powerof3/CommonLibSSE@654e55f include/RE/C/CombatAnimation.h:40 (GPL-3.0)
 // g_animDefaultObjects: GUESS(low)
-// BGSAction, ActionInput, ActionOutput, BGSActionData, TESActionData, BGSActionData::Process, source, target, action, unk20, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the action classes as in the merged unit bsscript/ConsoleFunctions_376450.h
+// BGSAction, BGSAction::index, BGSKeyword, BGSKeyword::formEditorID, ActionInput, ActionOutput, BGSActionData, TESActionData, BGSActionData::Process, source, target, action, unk20, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the action classes as in the merged unit bsscript/ConsoleFunctions_376450.h
 // ActionInput::ActionInput: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit skyrim/ai/AIProcess_6f0a20.h
 // ACTIONPRIORITY, ACTIONPRIORITY::ACTIONPRIORITY_2 (kPriority2 here), aePriority, apSource, apAction, apTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ActionName, text: STANDIN GUESS(low); a name type with its own constructor and an implicit destructor, as ActionHandle in the merged unit unmapped/support/CombatAnimation_80e320.h; CommonLibSSE-NG declares plain BSFixedString members, and the merged TESTexture_1f2a60.h reads 0x1f3330 as a function that returns a string
+// ActionName, text: STANDIN GUESS(low); a name type with its own constructor, like ActionHandle of the merged unmapped/support/CombatAnimation_80e320.h, which declares the destructor at 0x1c69f0 where this one has the implicit destructor; CommonLibSSE-NG declares plain BSFixedString members, and the merged TESTexture_1f2a60.h reads 0x1f3330 as a function that returns a string
 // UtilsClipData: CRASHLOGGER_PDB(59818@2026.10.24); only named here
-// Slot01, Slot02, Slot03, Slot04, unk14, unk24, unk2C, unk5C, unk84: GUESS(low)
+// Slot01, Slot02, Slot03, Slot04, unk14, unk24, unk2C, BGSAction::unk2C, unk5C, unk84: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -33,9 +33,20 @@ struct ActionName
 };
 static_assert(sizeof(ActionName) == 0x8, "ActionName size");
 
-class BGSAction : public TESForm
+class BGSKeyword : public TESForm
 {
+public:
+    BSFixedString formEditorID;  // 20
 };
+static_assert(sizeof(BGSKeyword) == 0x28, "BGSKeyword size");
+
+class BGSAction : public BGSKeyword
+{
+public:
+    std::uint32_t index;  // 28
+    std::uint32_t unk2C;  // 2C
+};
+static_assert(sizeof(BGSAction) == 0x30, "BGSAction size");
 
 // Only the priority used here.
 enum class ACTIONPRIORITY : std::uint32_t

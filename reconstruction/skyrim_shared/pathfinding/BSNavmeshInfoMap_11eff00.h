@@ -44,6 +44,7 @@ std::uint32_t Find(BSTArray<T, Allocator>& a_array, const T& a_item)
     return index;
 }
 
+// The base class that keeps the only instance has no data and is left out.
 class BSNavmeshInfoMap
 {
 public:

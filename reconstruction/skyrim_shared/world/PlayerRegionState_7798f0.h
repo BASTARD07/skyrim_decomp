@@ -7,8 +7,8 @@
 // Adapted bodies: RegionSetIntersectTester's call operator and TESRegion::IsDeleted from the cited siblings.
 // PlayerRegionState: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the PDB calls the two members regions and unk41
 // BorderRegions, bLastTestInBorderRegion, IsInsideRegion, IsDeleted, TESRegionPoint::TESRegionPoint, x, y, RegionSetIntersectTester, testPoint, bInsideARegion: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESRegion, formFlags, pointLists, TESRegionPointList, RE::TESRegionPoint: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members read here
-// Function7798f0, a_position, a_point, a_region, tester, kDeletedBit, unk00, unk14, unk40, unk42: GUESS(low)
+// TESRegion, Validate, pointLists, TESRegionPointList, RE::TESRegionPoint: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members read here
+// Function7798f0, a_position, a_point, a_region, tester, kDeletedBit, unk00, unk20, unk40, unk42: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -18,6 +18,7 @@
 #include "../../bscore/BSTArray_ce0980.h"
 #include "../../bscore/BSSimpleList_7f6c40.h"
 #include "../../gamebryo/nimain/NiPoint3_331c458.h"
+#include "../forms/TESForm_154440.h"
 
 struct TESRegionPoint
 {
@@ -34,7 +35,7 @@ public:
     bool IsInsideRegion(const TESRegionPoint* a_point) const;  // callee at 0x25ad80
 };
 
-class TESRegion
+class TESRegion : public TESForm
 {
 public:
     static constexpr std::uint32_t kDeletedBit = 5;
@@ -42,10 +43,10 @@ public:
     // Tells whether the region's record is marked as deleted.
     bool IsDeleted() const { return ((formFlags >> kDeletedBit) & 1) != 0; }
 
-    std::uint8_t                       unk00[0x10];  // 00
-    std::uint32_t                      formFlags;    // 10
-    std::uint8_t                       unk14[0x14];  // 14
-    BSSimpleList<TESRegionPointList*>* pointLists;   // 28
+    virtual bool Validate();  // 3B
+
+    std::uint64_t                      unk20;       // 20
+    BSSimpleList<TESRegionPointList*>* pointLists;  // 28
 };
 static_assert(offsetof(TESRegion, pointLists) == 0x28, "TESRegion::pointLists offset");
 
@@ -67,6 +68,7 @@ struct RegionSetIntersectTester
     bool                  bInsideARegion;  // 08
 };
 
+// Partial view: the base classes are part of unk00.
 class PlayerRegionState
 {
 public:

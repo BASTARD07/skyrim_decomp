@@ -17,6 +17,7 @@
 #include "../../gamebryo/nianimation/BSAnimationGraphManager_bbffd0.h"
 #include "Projectile_7fa910.h"
 
+// Partial view: only the static call, without the base.
 class NiTimeController
 {
 public:

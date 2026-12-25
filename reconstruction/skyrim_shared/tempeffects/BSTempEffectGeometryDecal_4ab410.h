@@ -12,7 +12,7 @@
 // DecalCleanupOwner::BGSDecalManager_UpdateDecalEmitters (BGSDecalManager::UpdateDecalEmitters here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // UpdateSimpleDecals, FinalizeGeometry: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BGSDecalEmitter::Update: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Function4ab410, Function4ad4b0 (that it belongs to this class is a guess too), kUnusedVertex, parameters, unk* fields not named above: GUESS(low)
+// Function4ab410, kUnusedVertex, parameters, unk* fields not named above: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -55,8 +55,6 @@ public:
     void Initialize() override;  // 25, 0x4acb00
     void Function4ab410();       // callee at 0x4ab410, guess: builds the decal at once
 
-    static void Function4ad4b0(const std::uint8_t* a_source, std::uint8_t* a_target, const NiPoint3* a_texCoords,
-        const std::uint16_t* a_newIndices, std::uint32_t a_vertexCount, std::uint64_t a_vertexDesc);  // 0x4ad4b0
 
     std::uint64_t                     unk30;                   // 30
     NiPointer<BSGeometry>             attachedGeometry;        // 38

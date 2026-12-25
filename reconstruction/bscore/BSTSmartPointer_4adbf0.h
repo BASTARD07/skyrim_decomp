@@ -14,9 +14,8 @@
 #include <intrin.h>
 
 // The reference count that shared engine objects carry as a base class.
-class BSIntrusiveRefCounted
+struct BSIntrusiveRefCounted
 {
-public:
     // Adds one reference; other threads may count at the same time.
     std::uint32_t IncRef() { return static_cast<std::uint32_t>(_InterlockedIncrement(&_refCount)); }
     // Drops one reference; other threads may count at the same time.

@@ -67,6 +67,7 @@ inline std::int32_t GetReasonId(std::int32_t& a_id, TextGetter* a_text)
     return a_id;
 }
 
+// Partial view: only the static check, without the bases.
 class EnhanceWeaponEffect
 {
 public:

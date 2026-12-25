@@ -45,11 +45,11 @@ public:
             const HandleEntry&  entry = g_handleTable[index];
             a_out = static_cast<T*>(entry.ptr);
             if ((entry.flags & kInUseBit) == 0 || (entry.flags & kAgeMask) != age ||
-                (static_cast<std::uint32_t>(a_out->refCount) >> kIndexShift) != index) {
-                a_out = static_cast<T*>(nullptr);
+                (static_cast<std::uint32_t>(a_out->_refCount) >> kIndexShift) != index) {
+                a_out.reset();
             }
         } else {
-            a_out = static_cast<T*>(nullptr);
+            a_out.reset();
         }
         return static_cast<bool>(a_out);
     }
@@ -72,7 +72,8 @@ inline void SetGamePosition(bhkRigidBody& a_body, const NiPoint3& a_position)
     a_body.SetPosition(scaled);
 }
 
-// Partial view: the slots after those of the form are left out, and the members after the data are not named.
+// Partial view: the slots after those of the form are left out, and the members after the data are not named. The full
+// view in TESObjectREFR_2f60c0.h needs array and pointer types that clash with those of bshavok/bhkRigidBody.h.
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:

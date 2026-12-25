@@ -12,11 +12,13 @@
 #include <intrin.h>
 
 #include "bscore/AutoMemContext.h"
+#include "../../gamebryo/nimain/NiObject_eeae90.h"
 #include "../../gamebryo/nimain/NiPointer_3bfd30.h"
 #include "../pathfinding/BSPathingRequest_46cf60.h"
 #include "../refs/BSHandleRefObject_21a4280.h"
 #include "../refs/TESObjectREFR_2f60c0.h"
 
+// Partial view: only the call the unit makes; its slots and members are left out.
 class ActorMover
 {
 public:

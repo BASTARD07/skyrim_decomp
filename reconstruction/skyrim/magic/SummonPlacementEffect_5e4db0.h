@@ -64,6 +64,7 @@ public:
     virtual void HandleEvent(const BSFixedString& a_event);  // 01
 };
 
+// Partial view: its own slots are left out.
 class ReferenceEffect : public BSTempEffect
 {
 public:
@@ -78,6 +79,7 @@ static_assert(sizeof(ReferenceEffect) == 0x48, "ReferenceEffect size");
 
 class SimpleAnimationGraphManagerLoadingTask;
 
+// Partial view: its own slot is left out.
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
 {
 public:

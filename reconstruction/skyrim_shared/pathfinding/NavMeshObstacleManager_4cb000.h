@@ -48,6 +48,7 @@ static_assert(offsetof(BSNavmeshReferenceObstacleArray, ObstacleA) == 0x18, "BSN
 // guess: takes the first equal element out of an array without keeping the order.
 bool RemoveFirstEqualFast(BSTArray<NiPointer<BSNavmeshObstacleData>>& a_array, const NiPointer<BSNavmeshObstacleData>& a_item);  // callee at 0x4d20b0
 
+// Partial view: the base classes are part of unk000.
 class NavMeshObstacleManager
 {
 public:

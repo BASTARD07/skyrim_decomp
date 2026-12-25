@@ -4,13 +4,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_4_o2.cpp:169 (the same checks; that copy has no real name)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_4_o2_mbstarrayheap.cpp:274 (PlayerControls::ShouldProcessPlayerInput, the name)
 // PlayerControls, PlayerControls::data, PlayerControlsData, PlayerControlsData::remapMode, UI, UI::numPausesGame, UI::GameIsPaused, UI::IsMenuOpen, a_menuName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// VATS, VATS::VATSMode, VATS_MODE, VATS_MODE::kNone, VATS_MODE::kKillCam: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PlayerControls::ShouldProcessPlayerInput: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there a protected member
 // RefrDispatcher, RefrDispatcher::Function5503f0, a_handle, g_refrDispatcher31df410, g_playerHandle3230774: GUESS(low); named as in BGSSaveLoadManager_6231f0.h
-// g_menuManager219e5c0, g_vats31a5720: GUESS(low); named as in HUDMenu_936410.h, ActorUpdater_7839c0.h and ReadyWeaponHandler_7b38d0.h
+// g_menuManager219e5c0: GUESS(low); named as in HUDMenu_936410.h
 // PlayerControls::actionInterestedActor, PlayerControls::actorArrayLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VATSLocation::VATS_GetTargetPercentagePos (VATS::GetTargetPercentagePos here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// PlayerControls::Function7af7b0, a_actor, a_percentage, PlayerControlsData::unk2D, PlayerControls::unk054, PlayerControls::unk000, PlayerControlsData::unk00, UI::unk000, VATS::unk00: GUESS(low)
+// PlayerControls::Function7af7b0, a_actor, PlayerControlsData::unk2D, PlayerControls::unk054, PlayerControls::unk000, PlayerControlsData::unk00, UI::unk000: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -21,6 +19,7 @@
 #include "../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
 #include "../../bscore/BSSpinLock.h"
 #include "../../bscore/BSTArray_ce0980.h"
+#include "../camera/VATS_808490.h"
 
 class UI
 {
@@ -34,26 +33,6 @@ public:
 };
 static_assert(offsetof(UI, numPausesGame) == 0x160, "UI::numPausesGame offset");
 extern UI* g_menuManager219e5c0;  // data at 0x219e5c0
-
-enum class VATS_MODE : std::uint32_t
-{
-    kNone = 0,
-    kKillCam = 4
-};
-
-// Partial view: only the mode and the call the units use are named.
-class VATS
-{
-public:
-    // The point at a percentage of the way between the two actors.
-    NiPoint3 GetTargetPercentagePos(float a_percentage);  // callee at 0x808490
-
-    std::uint8_t unk00[0x20];  // 00
-    VATS_MODE    VATSMode;     // 20
-};
-static_assert(offsetof(VATS, VATSMode) == 0x20, "VATS::VATSMode offset");
-
-extern VATS* g_vats31a5720;  // data at 0x31a5720
 
 extern ActorHandle g_playerHandle3230774;  // data at 0x3230774
 

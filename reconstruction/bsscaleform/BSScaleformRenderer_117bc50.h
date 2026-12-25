@@ -23,6 +23,7 @@
 #include "unmapped/support/FreeFunction_1010920.h"
 #include "GPtr_cf3250.h"
 
+// Partial view: the count sits in a base class of its own, which is written out here.
 class GRefCountImpl
 {
 public:
@@ -119,6 +120,7 @@ public:
 };
 extern GMemoryHeap* g_globalHeap3275ae0;  // rva: 0x3275ae0
 
+// The template between this class and GRefCountImpl is left out.
 class GFxState : public GRefCountImpl
 {
 public:

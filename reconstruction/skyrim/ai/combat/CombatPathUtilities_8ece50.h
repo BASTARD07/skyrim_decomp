@@ -2,30 +2,25 @@
 // Code origin: CombatPathUtilities::CreatePath is adapted from the cited sibling body and checked against the pinned image listing; the path classes follow the solved CombatPathT_8e8f40.h, with offsets from the listing; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1411f7bd0.cpp:274 (CombatPathUtilities::CreatePath, the overload for several locations)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Community source: BSTArray::~BSTArray resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 (named by the origin check after the code was written; MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 resembles BSTArray::~BSTArray (named by the origin check after the code was written; CC0-1.0)
-// Adapted bodies: CombatObject::operator new follows the solved CombatPathT_8e8f40.h; the constructor of CombatPathT, which that header does not have, was written for this unit.
-// MemoryManager: from bscore/MemoryManager.h, labelled there
+// Adapted bodies: the constructor of CombatPathT, which that header does not have, was written for this unit.
 // CombatPathUtilities, CreatePath, BSTTuple, First, Second, BGSWorldLocation, Point, pSpace, apActor (a_actor here), arDestination (a_destination here), afRadius (a_radius here), aParameters (a_parameters here), arLocationArray (a_locations here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPath, CombatPathT, CombatPathRequest, CombatPathRequestMultiGoal, CombatPathDestination, CombatPathDestinationLocations, CombatPathingRequestMultiGoal: EXE_RTTI; as in the solved CombatPathT_8e8f40.h
-// CombatObject, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // CombatPath::CombatPath: CRASHLOGGER_PDB(59818@2026.10.24)
 // AITimer, aiTimer, timer, STATE, actorhandle, state, last_state, speed, PathRetryTimer, speedcontroller: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows generated/crashlogger_pdb/types/CombatPath.h
-// Function8da190, Function8d95e0, Request, Destination, pathingRequest, DestinationArray, a_size, a_buffer, a_other: GUESS(low)
+// Function8da190, Function8d95e0, Request, Destination, pathingRequest, DestinationArray, Slot05 to Slot0C of CombatPath, a_other: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../bscore/MemoryManager.h"
 #include "../../../bscore/BSTSmartPointer_4adbf0.h"
 #include "../../../gamebryo/nimain/NiObject_eeae90.h"
 #include "../../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
+#include "CombatObject_80ea70.h"
 
-class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 class CombatPathingRequestMultiGoal;
 
 // A point and the cell or world it lies in.
@@ -56,24 +51,19 @@ static_assert(sizeof(AITimer) == 0x8, "AITimer size");
 
 enum class STATE : std::int32_t;
 
-// The base of the combat objects.
-class CombatObject : public NiRefObject
-{
-public:
-    virtual std::uint32_t GetObjectType();                        // 02
-    virtual void          SaveGame(BGSSaveGameBuffer* a_buffer);  // 03
-    virtual void          LoadGame(BGSLoadGameBuffer* a_buffer);  // 04
-
-    // The engine heap.
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-};
-static_assert(sizeof(CombatObject) == 0x10, "CombatObject size");
-
 class CombatPath : public CombatObject
 {
 public:
     explicit CombatPath(Actor* a_actor);  // callee at 0x8d8ba0
     ~CombatPath() override;               // 00
+    virtual void Slot05() = 0;           // 05
+    virtual void Slot06() = 0;           // 06
+    virtual void Slot07() = 0;           // 07
+    virtual void Slot08() = 0;           // 08
+    virtual void Slot09() = 0;           // 09
+    virtual void Slot0A() = 0;           // 0A
+    virtual void Slot0B() = 0;           // 0B
+    virtual void Slot0C() = 0;           // 0C
 
     void Function8da190();                            // callee at 0x8da190
     void Function8d95e0(std::uint32_t a_parameters);  // callee at 0x8d95e0
@@ -135,7 +125,16 @@ class CombatPathT : public CombatPath, public Request, public Destination
 {
 public:
     CombatPathT(Actor* a_actor, const Destination& a_destination) : CombatPath(a_actor), Destination(a_destination) {}
-    ~CombatPathT() override;  // 00
+    ~CombatPathT() override;                 // 00
+    std::uint32_t GetObjectType() override;  // 02
+    void Slot05() override;                 // 05
+    void Slot06() override;                 // 06
+    void Slot07() override;                 // 07
+    void Slot08() override;                 // 08
+    void Slot09() override;                 // 09
+    void Slot0A() override;                 // 0A
+    void Slot0B() override;                 // 0B
+    void Slot0C() override;                 // 0C
 };
 static_assert(sizeof(CombatPathT<CombatPathRequestMultiGoal, CombatPathDestinationLocations>) == 0x60, "the size the path is allocated with");
 

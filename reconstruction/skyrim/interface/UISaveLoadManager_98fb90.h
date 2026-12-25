@@ -84,6 +84,7 @@ public:
 
 class BGSSaveLoadFileEntry;
 
+// Partial view: only the call the unit makes, without the bases.
 class BGSSaveLoadManager
 {
 public:

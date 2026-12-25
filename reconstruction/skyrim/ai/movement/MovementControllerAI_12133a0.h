@@ -2,7 +2,7 @@
 // Code origin: the compared body and its types adapted from the cited sibling, with offsets, slots and calls corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_c_f4.cpp:320
-// MovementControllerAI, IMovementControllerRegisterInterface, MovementControllerAI::Unk_05, MovementControllerAI::Unk_06, MovementControllerAI::Unk_07: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, slot order as there (UpdateLargeDelta is Unk_08 there)
+// MovementControllerAI, IMovementControllerRegisterInterface, MovementControllerAI::Unk_05, MovementControllerAI::Unk_06, MovementControllerAI::Unk_07, MovementControllerAI::Unk_09: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, slot order as there (UpdateLargeDelta is Unk_08 there)
 // MovementControllerAI::UpdateLargeDelta, delta, output, MovementHandlerOutputDataLargeDelta, events, MovementUpdateDataLargeDelta, deltaTime, stepCount, stepDeltaTime, movement, MovementVector4, time, ActiveArbiterSmartPtr, IsActive, operator->, pointerAndActive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // arbiters, MovementArbiter, UpdateSmallDelta, MovementArbiter::UpdateLargeDelta: CRASHLOGGER_PDB(59818@2026.10.24); UpdateLargeDelta is slot 09 there
 // IMovementControllerRegisterInterface::Slot01 to IMovementControllerRegisterInterface::Slot04, MovementArbiter::Slot01 to MovementArbiter::Slot07: GUESS(low); slots this unit does not call
@@ -59,29 +59,30 @@ struct MovementUpdateDataLargeDelta
 static_assert(offsetof(MovementUpdateDataLargeDelta, output) == 0x20, "MovementUpdateDataLargeDelta::output offset");
 static_assert(sizeof(MovementUpdateDataLargeDelta) == 0x38, "MovementUpdateDataLargeDelta size");
 
+// Partial view: the slots after 09 are left out.
 class MovementArbiter : public BSIntrusiveRefCounted
 {
 public:
     virtual ~MovementArbiter();                                          // 00
-    virtual void Slot01();                                               // 01
-    virtual void Slot02();                                               // 02
-    virtual void Slot03();                                               // 03
+    virtual void Slot01() = 0;                                           // 01
+    virtual void Slot02() = 0;                                           // 02
+    virtual void Slot03() = 0;                                           // 03
     virtual void Slot04();                                               // 04
     virtual void Slot05();                                               // 05
     virtual void Slot06();                                               // 06
     virtual void Slot07();                                               // 07
-    virtual void UpdateSmallDelta(void* update);                         // 08
-    virtual void UpdateLargeDelta(MovementUpdateDataLargeDelta& update);  // 09
+    virtual void UpdateSmallDelta(void* update) = 0;                     // 08
+    virtual void UpdateLargeDelta(MovementUpdateDataLargeDelta& update) = 0;  // 09
 };
 
 class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();  // 00
-    virtual void Slot01();                            // 01
-    virtual void Slot02();                            // 02
-    virtual void Slot03();                            // 03
-    virtual void Slot04();                            // 04
+    virtual void Slot01() = 0;                        // 01
+    virtual void Slot02() = 0;                        // 02
+    virtual void Slot03() = 0;                        // 03
+    virtual void Slot04() = 0;                        // 04
 };
 
 class MovementControllerAI : public IMovementControllerRegisterInterface, public BSIntrusiveRefCounted
@@ -102,10 +103,15 @@ public:
         std::uintptr_t pointerAndActive;  // 00
     };
 
+    void Slot01() override;                                                                      // 01
+    void Slot02() override;                                                                      // 02
+    void Slot03() override;                                                                      // 03
+    void Slot04() override;                                                                      // 04
     virtual void Unk_05();                                                                       // 05
     virtual void Unk_06();                                                                       // 06
     virtual void Unk_07();                                                                       // 07
-    virtual void UpdateLargeDelta(float delta, MovementHandlerOutputDataLargeDelta& output);  // 08
+    virtual void UpdateLargeDelta(float delta, MovementHandlerOutputDataLargeDelta& output);     // 08
+    virtual void Unk_09();                                                                       // 09
 
     std::uint32_t                           unk00C;     // 0C
     BSTSmallArray<ActiveArbiterSmartPtr, 2> arbiters;   // 10

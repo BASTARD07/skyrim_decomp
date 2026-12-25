@@ -17,6 +17,7 @@
 class BGSSceneActionPackage : public BGSSceneAction
 {
 public:
+    void Unk07() override;                   // 07
     void Unk12(BGSScene* a_scene) override;  // 12; compared: 0x3ac440
 
     std::uint32_t         iCurrentPackIndex;  // 20

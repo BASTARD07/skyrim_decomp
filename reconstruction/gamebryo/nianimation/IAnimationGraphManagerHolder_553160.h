@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_o2.cpp:228
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_8_f4.cpp:392
 // IAnimationStreamRead, arReadFrom: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, a_flag: GUESS(low)
+// Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, a_flag: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -19,12 +19,12 @@
 class IAnimationStreamRead
 {
 public:
-    virtual void Unk_00();              // 00
-    virtual void Unk_01();              // 01
-    virtual void Unk_02();              // 02
-    virtual void Unk_03();              // 03
-    virtual void Unk_04();              // 04
-    virtual void Unk_05();              // 05
-    virtual void Unk_06();              // 06
-    virtual void Unk_07(bool& a_flag);  // 07
+    virtual ~IAnimationStreamRead();        // 00
+    virtual void Unk_01() = 0;              // 01
+    virtual void Unk_02() = 0;              // 02
+    virtual void Unk_03() = 0;              // 03
+    virtual void Unk_04() = 0;              // 04
+    virtual void Unk_05() = 0;              // 05
+    virtual void Unk_06() = 0;              // 06
+    virtual void Unk_07(bool& a_flag) = 0;  // 07
 };

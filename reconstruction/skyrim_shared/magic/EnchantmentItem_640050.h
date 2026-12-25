@@ -26,6 +26,7 @@ class BGSListForm;
 class TESDataHandler;
 class EnchantmentItem;
 
+// Partial view: the base classes after the name are left out.
 class EffectSetting : public TESForm, public TESFullName
 {
 };
@@ -54,6 +55,10 @@ class EnchantmentItem : public MagicItem
 {
 public:
     EnchantmentItem();  // callee at 0x14daa0
+
+    MagicSystem::SpellType   GetSpellType() const override;    // 53
+    MagicSystem::CastingType GetCastingType() const override;  // 55
+    MagicSystem::Delivery    GetDelivery() const override;     // 57
 
     // Takes the block from the process allocator.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }

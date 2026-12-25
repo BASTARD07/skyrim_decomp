@@ -33,7 +33,7 @@ public:
     virtual void Unk04();                           // 04
     virtual void Unk05();                           // 05
     virtual void Unk06();                           // 06
-    virtual void Unk07();                           // 07
+    virtual void Unk07() = 0;                       // 07
     virtual void Unk08();                           // 08
     virtual void Unk09();                           // 09
     virtual void Unk0A();                           // 0A

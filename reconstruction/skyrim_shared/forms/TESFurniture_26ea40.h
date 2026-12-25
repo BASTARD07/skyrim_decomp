@@ -28,6 +28,7 @@ struct FlagSource26ea40
 };
 static_assert(offsetof(FlagSource26ea40, flags) == 0x10, "FlagSource26ea40::flags offset");
 
+// Partial view: the base classes are part of unknown00.
 class TESFurniture
 {
 public:

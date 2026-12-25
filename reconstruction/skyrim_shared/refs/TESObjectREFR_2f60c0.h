@@ -299,7 +299,7 @@ public:
     virtual void SetRefraction();                                                 // C3
     virtual void Unk_C4();                                                        // C4
     virtual void Unk_C5();                                                        // C5
-    virtual void Unk_C6();                                                        // C6
+    virtual void Unk_C6() = 0;                                                    // C6
     virtual void GetAcrobatics();                                                 // C7
     virtual void Move();                                                          // C8
     virtual void Unk_C9();                                                        // C9
@@ -457,8 +457,11 @@ inline Actor* TESForm::AsActor()
     return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr;
 }
 
+// Partial view: its own slots are left out.
 class Character : public Actor
 {
+public:
+    void Unk_C6() override;  // C6
 };
 
 extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c; the handle that names no actor

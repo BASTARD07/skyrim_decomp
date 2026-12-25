@@ -22,7 +22,7 @@ void MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayPoint(const Pat
         }
     }
 
-    endParameter = halfwayParameter;
+    halfwayEndCheck.targetParam = halfwayParameter;
     followPath.Init(data, halfwayParameter, 0.0f, actionParameter, halfwayEndCheck);
     eState = PATH_FOLLOWER_STATE::kMovingTowardsHalfwayPoint;
     activeState = &followPath;
