@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xb6f210 Functionb6f210
 // Adapted bodies: none
-// Functionb6f210, AgentVtbl_b6f210, Agent_b6f210, Pair_b6f210, Config_b6f210, Dispatch_b6f210, Output_b6f210, g_flag_b6f210, Functionc05d80: GUESS(low) STANDIN
+// Functionb6f210, AgentVtbl_b6f210, Agent_b6f210, Pair_b6f210, Entry_b6f210, Config_b6f210, Dispatch_b6f210, Output_b6f210, g_flag_b6f210, Functionc05d80: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -36,14 +36,15 @@ struct Pair_b6f210
 struct Entry_b6f210
 {
 	std::uint32_t value00;
-	std::uint8_t unk04[0x3C];
+	std::uint8_t unk04[0x2C];
+	std::uint64_t table30;
+	std::uint8_t unk38[0x08];
 };
 
 struct Config_b6f210
 {
 	std::uint8_t unk00[0x2760];
-	Entry_b6f210 entries2760[1];
-	std::uint8_t unk27A0[0x10];
+	Entry_b6f210 entries2760[16];
 };
 
 struct Dispatch_b6f210
@@ -60,7 +61,7 @@ struct Output_b6f210
 	void* cursor00;
 	std::uint8_t unk08[0x08];
 	std::uint8_t buf10[0x3020];
-	std::uint32_t maxDist3030;
+	float maxDist3030;
 	std::uint8_t unk3034[0x5C];
 	std::uint64_t tail3090;
 };
