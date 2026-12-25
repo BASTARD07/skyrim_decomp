@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, on the declarations of the shared header of the script-command lists.
 // BSScript::IVirtualMachine: from bsscript/SkyrimVM_9d8e40.h; BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
-// Functiona300b0, Functiona300c0, Functiona300f0, Functiona300d0, mem_FormList_GetSize, BGSListForm, NativeFunction0, NativeFunction1, TESForm, kNativeRegistrationContext: from bsscript/FreeFunction_a300b0.h, bsscript/FreeFunction_a300c0.h, bsscript/FreeFunction_a300f0.h, unmapped/support/FreeFunction_a2f5d0.h, unmapped/support/FreeFunction_a300d0.h, unmapped/support/NativeFunctionBase_a30a20.h, labelled there
+// Functiona300b0, Functiona300c0, Functiona300f0, Functiona300d0, mem_FormList_GetSize, BGSListForm, NativeFunction0, NativeFunction1, TESForm, kNativeRegistrationContext, AutoMemContext, context: from bsscript/FreeFunction_a300b0.h, bsscript/FreeFunction_a300c0.h, bsscript/FreeFunction_a300f0.h, unmapped/support/FreeFunction_a2f5d0.h, unmapped/support/FreeFunction_a300d0.h, unmapped/support/NativeFunctionBase_a30a20.h, labelled there
 // RegisterFormListNatives, a_vm, kAddFormName_19a2500, kFindName_18c8868, kGetAtName_19a2508, kGetSizeName_19a2510, kHasFormName_19a2518, kRemoveAddedFormName_19a2520, kRevertName_19a2530: GUESS(low); after the script class and function names the registration passes
 // FormListFind_a2f580, FormListRevert_a30100: GUESS(low); after the script class and function name each is registered under
 // Data_1831cd8: GUESS(low); placeholder name from the included header, here a script class or function name
@@ -17,7 +17,7 @@
 #include "unmapped/support/FreeFunction_a2f5d0.h"
 #include "unmapped/support/FreeFunction_a300d0.h"
 
-// The names scripts know the class and its functions by.
+// The texts the class and its functions are registered under.
 extern const char kAddFormName_19a2500[];
 extern const char kFindName_18c8868[];
 extern const char kGetAtName_19a2508[];

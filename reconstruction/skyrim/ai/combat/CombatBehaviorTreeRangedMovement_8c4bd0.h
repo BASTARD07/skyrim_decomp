@@ -4,7 +4,7 @@
 // CombatBehaviorTreeRangedMovement, CombatBehaviorStrafe, CombatBehaviorChildSelector: EXE_RTTI
 // CombatBehaviorContextRangedMovement: STANDIN EXE_RTTI; the class of the tree's context, its members are not declared here
 // Function8c3e70, Function8f3650, RandomNode, a_actor, a_name, a_chance, a_node: GUESS(low)
-// CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
+// CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, GetNode, CombatBehaviorTreeNode, CreateLink, CreateContextNode, Func, MemberFunc: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // kText_1964258, kText_1964270, kText_1964288, kText_195a908, kText_195a9b8, kText_19642a8, kText_19642b8, kText_195b6e8, kText_195c0b8, kText_19642c8, kText_19642e0, kText_19642f0, kText_195aa04, kText_19642f8: GUESS(low)
 // CombatBehaviorTree, CombatBehaviorAttacker, Actor, CombatBehaviorFunc1, Function11d69f0, IMovementState, CombatBehaviorExpression: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
 // CombatBehaviorCircle, CombatBehaviorFallbackSelector, CombatBehaviorIdle, CombatBehaviorMaintainOptimalRange, CombatBehaviorRepeat, NextChildSelector, ConditionalChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there

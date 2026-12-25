@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, on the declarations of the shared header of the script-command lists.
 // BSScript::IVirtualMachine: from bsscript/SkyrimVM_9d8e40.h; BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
-// Functiona3ff80, Functiona3ff90, Functiona3ffb0, Ownera3ed30::Functiona3ed30, NativeFunction0, NativeFunction1, NativeFunction2, NativeFunction6, TESFaction, TESNPC, TESObjectCELL, kNativeRegistrationContext, Functiona3ff60, Functiona3ff70, Functiona3ffa0: from bsscript/FreeFunction_a3ff80.h, bsscript/FreeFunction_a3ff90.h, bsscript/FreeFunction_a3ffb0.h, leaves/Ownera3ed30.h, unmapped/support/NativeFunctionBase_a30a20.h, unmapped/wrappers/FreeFunction_a3ff60.h, unmapped/wrappers/FreeFunction_a3ff70.h, unmapped/wrappers/FreeFunction_a3ffa0.h, labelled there
+// Functiona3ff80, Functiona3ff90, Functiona3ffb0, Ownera3ed30::Functiona3ed30, NativeFunction0, NativeFunction1, NativeFunction2, NativeFunction6, TESFaction, TESNPC, TESObjectCELL, kNativeRegistrationContext, Functiona3ff60, Functiona3ff70, Functiona3ffa0, AutoMemContext, context: from bsscript/FreeFunction_a3ff80.h, bsscript/FreeFunction_a3ff90.h, bsscript/FreeFunction_a3ffb0.h, leaves/Ownera3ed30.h, unmapped/support/NativeFunctionBase_a30a20.h, unmapped/wrappers/FreeFunction_a3ff60.h, unmapped/wrappers/FreeFunction_a3ff70.h, unmapped/wrappers/FreeFunction_a3ffa0.h, labelled there
 // RegisterCellNatives, a_vm, kGetActorOwnerName_19a7ba0, kCellScriptName_18215a8, kGetFactionOwnerName_19a7bb0, kIsAttachedName_19a7bc0, kIsInteriorName_19a7bd0, kResetName_197fb20, kSetActorOwnerName_19a7be0, kSetFactionOwnerName_19a7bf0, kSetFogColorName_19a7c00, kSetFogPlanesName_19a7c10, kSetFogPowerName_19a7c20, kSetPublicName_19a7c30: GUESS(low); after the script class and function names the registration passes
 // CellGetFactionOwner_a3ed60, CellReset_a3ed90, CellSetFogColor_a3ee00, CellSetFogPlanes_a3eea0: GUESS(low); after the script class and function name each is registered under
 // Adapted bodies: none.
@@ -17,7 +17,7 @@
 #include "unmapped/wrappers/FreeFunction_a3ff70.h"
 #include "unmapped/wrappers/FreeFunction_a3ffa0.h"
 
-// The names scripts know the class and its functions by.
+// The texts the class and its functions are registered under.
 extern const char kGetActorOwnerName_19a7ba0[];
 extern const char kCellScriptName_18215a8[];
 extern const char kGetFactionOwnerName_19a7bb0[];
