@@ -23,15 +23,14 @@ class Actor;
 template <class Handler, class Parameter>
 class IHandlerFunctor;
 
-// The name a handler is registered under. It stands in for BSFixedStringCI, which the type information names as the key
-// of the manager. The merged BSFixedStringCI has another base; this one derives from the string class of the scatter
-// table, so that a name is a key of that table.
+// The name a handler is registered under: a string of the scatter table that may also be made from no text. The type
+// information calls the key of the manager BSFixedStringCI; the merged class of that name (FreeFunction_549640.h) has the
+// same two constructors on top of the other declaration of the pooled string, so it is no key of this table.
 class BSFixedStringCI_7c89f0 : public FixedString_7cfae0
 {
 public:
-    // Pools the text; no text gives the shared empty string. This is the constructor of the merged BSFixedStringCI, which
-    // serves callers with and without a text. The names of this unit are all given; the original has the case here too, as
-    // it releases the pooled name should Copy throw.
+    // Pools the text; no text gives the shared empty string. The constructor serves callers with and without a text, as the
+    // one of the merged BSFixedStringCI does; the callers of this unit all give one.
     BSFixedStringCI_7c89f0(const char* a_text) :
         FixedString_7cfae0(a_text)
     {
@@ -72,8 +71,8 @@ public:
 };
 
 // The makers of the actors' animation event handlers, by name. AutoRegisterFactory.h names this manager without its
-// storage. GetSingleton below is the function at 0x7d77b0; leaves/StaticZeroTable.h has it over a block without
-// members.
+// storage, and leaves/StaticZeroTable.h holds the accepted unit of its accessor, 0x7d77b0, over a block without members.
+// Nothing is taken from there: the accessor and the constructor below are written over the members of the table.
 template <>
 class BSTCreateFactoryManager<BSFixedStringCI, IHandlerFunctor<Actor, BSFixedStringCI>, 256>
 {

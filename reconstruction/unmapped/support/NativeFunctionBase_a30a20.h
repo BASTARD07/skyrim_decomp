@@ -7,6 +7,7 @@
 // ObjectTypeInfo, DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NativeFunctionBase_a30a20, ScriptType_a30a20, ScriptParameter_a30a20, ParameterTable_a30a20: STANDIN GUESS(low); views of BSScript::NF_util::NativeFunctionBase, TypeInfo and the parameter table; the merged header that has all of them cannot be included beside the declared script machine
 // returnType, isLatent, ScriptTypeID, ScriptTypeOf, IsStatic, Get, Entry, name, objectName, stateName, parameters, entries, paramCount, totalEntries, type, value, refCount, unk04, unk08, isStatic, isCallableFromTasklets, userFlags, docString, callback, context, scriptClass, kNativeRegistrationContext: GUESS(low)
+// AutoMemContext, ScriptRegistryContext, GetScriptObjectType2: from bsscript/SkyrimVM_9d8e40.h; IFunction: from bsscript/NativeFunctionBase_14aa340.h, labelled there
 // What the lists of native script commands share: the function classes with their constructors and the script types of their arguments.
 #pragma once
 
