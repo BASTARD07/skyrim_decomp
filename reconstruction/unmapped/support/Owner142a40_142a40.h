@@ -1,17 +1,28 @@
-// Source exposure: mixed (the pinned image listing; names from the included std/VectorElement11cb40.h, labelled there; the source is copied from unmapped/support/Owner1429b0_1429b0).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: twin of 0x1429b0 (unmapped/support/Owner1429b0_1429b0): source copied, names replaced by placeholders.
-// Owner142a40, Function142a40: GUESS(low) STANDIN; the function's own class and name are not known
-// a_first, a_second: GUESS(low)
-// VectorElement11cb40: from std/VectorElement11cb40.h, labelled there
+// Code origin: Stamped as a twin of 0x1429b0 (unmapped/support/Owner1429b0_1429b0): source copied, names replaced by placeholders.
+// Owner142a40, Owner142a40::Function142a40, Type142a40, Type142a40::Type142a40, Type142a40::operator=, Type142a40::~Type142a40, unk00: GUESS(low); placeholder names, no source for them
+// a_first, a_other, a_second, temp: GUESS(low) STANDIN; placeholder names
 #pragma once
 
-#include "../../std/VectorElement11cb40.h"
+#include <cstddef>
+#include <cstdint>
 
-// Holds the function that the unit compares. guess: in the game it may itself be an instance of the library's swap or iter_swap.
-class Owner142a40
-{
+// guess: a value type with a copy constructor, an assignment and a destructor that are not reconstructed here.
+// Only what the code uses is declared; the rest of the object is left as unknown words.
+class Type142a40 {
 public:
-    // Swaps the two elements through a copy.
-    static void Function142a40(VectorElement11cb40& a_first, VectorElement11cb40& a_second);  // compared: 0x142a40
+    Type142a40(const Type142a40& a_other);
+    Type142a40& operator=(const Type142a40& a_other);
+    ~Type142a40();
+
+    std::uint64_t unk00[46];
+};
+static_assert(sizeof(Type142a40) == 0x170, "Type142a40 size");
+
+// guess: a holder for one free function that exchanges two values of Type142a40 through a copy.
+class Owner142a40 {
+public:
+    // guess: swaps the two values: copies the first aside, assigns the second to the first, then the copy to the second.
+    static void Function142a40(Type142a40& a_first, Type142a40& a_second);
 };
