@@ -6699,10 +6699,10 @@ class Bot:
                     report_path = attempts[-1] / f'0x{rva:x}' / 'report.json'
                     report = json.loads(report_path.read_text())
                 except (IndexError, OSError, ValueError):
-                    out[rva] = 'fail'
-                    why[rva] = host_category(None)
-                    continue
-                out[rva] = 'pass' if report.get('result') == 'pass' else 'fail'
+                    raise HostFailure(f'verifier compare wrote no readable report ({tid_of(task)})') from None
+                if not isinstance(report, dict) or report.get('result') not in ('pass', 'fail'):
+                    raise HostFailure(f'verifier compare wrote no verdict ({tid_of(task)})')
+                out[rva] = report['result']
                 if out[rva] == 'fail':
                     why[rva] = host_category(report.get('reason') or 'differs')
                     retry = self.isolate_vftable_compare(task, info, fn, report)
