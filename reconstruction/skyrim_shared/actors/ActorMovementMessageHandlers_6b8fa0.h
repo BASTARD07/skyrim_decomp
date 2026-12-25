@@ -171,7 +171,7 @@ public:
     // Destroys nothing that the elements still hold.
     virtual ~BSTFreeList() {}
 
-    // Takes the lock of the list. The engine's locks put a full fence next to the exchange, see bsscript/Object_11754d0.cpp.
+    // Takes the lock of the list. A full fence stands next to the exchange, as in the other locks of the engine.
     void Lock()
     {
         while (_InterlockedCompareExchange(&lock, 1, 0) != 0) {  // spin until the lock word was free
