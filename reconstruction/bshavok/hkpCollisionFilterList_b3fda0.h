@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; sibling sources; CrashLogger PDB names; the pinned image listing)
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpFilterType, hkpCdBody, hkpBroadPhaseHandle, hkpTypedBroadPhaseHandle, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their virtual functions, parameters and members, except: the function Init of hkpCollisionFilter is not declared declared, and the functions declared bool there return hkBool here
+// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpFilterType, hkpCdBody, hkpBroadPhaseHandle, hkpTypedBroadPhaseHandle, hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their virtual functions, parameters and members, except: the function Init of hkpCollisionFilter is not declared, and the functions declared bool there return hkBool here
 // The order of the two IsCollisionEnabled overloads of hkpShapeCollectionFilter: OBSERVED; the listings show the one with two keys in slot 00; the community declaration numbers them 1 and 2
 // hkpCollisionFilterList: EXE_RTTI
 // filters, unk30, unk3C, GetOwnerCollidable, GetRootCollidable: GUESS(low)

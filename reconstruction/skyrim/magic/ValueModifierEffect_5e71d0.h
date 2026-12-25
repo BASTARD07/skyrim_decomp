@@ -7,7 +7,7 @@
 // The offsets of the members of TESObjectREFR are those of its CrashLogger layout.
 // GetMagnitude: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged unit skyrim/magic/ValueModifierEffect_5e7570.h binds the same callee
 // GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h uses the same name
-// SetActorValueModifiers: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetActorValueModifiers, ModBaseActorValue: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function2ffba0, Function6d8530, Function5e7ab0, a_restoredBy, unk members, Slot members of TESObjectREFR and Actor: GUESS(low)
 // RefrPointer: STANDIN GUESS(low); a local name for the shared smart pointer
 // The other actor value names are not needed here. BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -217,7 +217,7 @@ public:
     virtual float GetPermanentActorValue(ActorValue a_akValue);                                                       // 02
     virtual float GetBaseActorValue(ActorValue a_akValue);                                                            // 03
     virtual void SetBaseActorValue(ActorValue a_akValue, float a_value);                                              // 04
-    virtual void ModActorValue(ActorValue a_akValue, float a_value);                                                  // 05
+    virtual void ModBaseActorValue(ActorValue a_akValue, float a_value);                                              // 05
     virtual void RestoreActorValue(ACTOR_VALUE_MODIFIER a_modifier, ActorValue a_akValue, float a_value);             // 06
     virtual void SetActorValue(ActorValue a_akValue, float a_value);                                                  // 07
     virtual bool GetIsPlayerOwner() const;                                                                            // 08

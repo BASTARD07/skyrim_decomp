@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14203be90.cpp:78 (similar body: Locker::~Locker, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // GLock, GLock::Locker, GListNode, GList, GSysAllocBase, GSysAllocPaged, GMemoryHeap, GMemoryHeapPT, GHeapAllocEngine, GHeapDebugStorage, GAllocDebugInfo, GStatBag, GHeapMemVisitor, GHeapSegVisitor, GMemory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap, GMemoryHeapPT, GSysAllocPaged: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their nested types, virtual functions, parameters and members
-// AllocAligned (slot 0A), AllocAutoHeapAligned (slot 0E), a_info of slots 09, 0A, 0D and 0E: GUESS(low); the community declaration has the two as second overloads of Alloc and AllocAutoHeap and no a_info; slot 0D has it in the merged unit Array118f6a0_118f6a0.h and the other three follow that one
+// AllocAligned (slot 09), AllocAutoHeapAligned (slot 0D), a_info of slots 09, 0A, 0D and 0E: GUESS(low); the community declaration has the two as second overloads of Alloc and AllocAutoHeap and no a_info; the plain ones have it in slots 0A and 0E of the merged unit GArrayDataBase_e5f480.h and the other two follow them
 // AddRef, GetRootStats, DestroyItself: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: GLock::Lock, GLock::Unlock and the two GLock::Locker functions are those of CommonLibSSE-NG src/RE/G/GAtomic.cpp:8,14,29,34 (MIT)
 // HeapRoot: CRASHLOGGER_PDB(59818@2026.10.24); HeapGranulator, HeapStarter, granulator, starter, g_heapRoot333fdf0: as in the merged unit HeapRoot_117be40.h, which keeps them opaque
@@ -143,12 +143,12 @@ public:
     virtual void SetLimit(std::size_t a_newLimit) = 0;                                                                  // 06
     virtual void AddRef() = 0;                                                                                          // 07
     virtual void Release() = 0;                                                                                         // 08
-    virtual void* Alloc(std::size_t a_size, const GAllocDebugInfo* a_info) = 0;                                         // 09
-    virtual void* AllocAligned(std::size_t a_size, std::size_t a_align, const GAllocDebugInfo* a_info) = 0;             // 0A
+    virtual void* AllocAligned(std::size_t a_size, std::size_t a_align, const GAllocDebugInfo* a_info) = 0;             // 09
+    virtual void* Alloc(std::size_t a_size, const GAllocDebugInfo* a_info) = 0;                                         // 0A
     virtual void* Realloc(void* a_oldPtr, std::size_t a_newSize) = 0;                                                   // 0B
     virtual void Free(void* a_ptr) = 0;                                                                                 // 0C
-    virtual void* AllocAutoHeap(const void* a_this, std::size_t a_size, const GAllocDebugInfo* a_info) = 0;             // 0D
-    virtual void* AllocAutoHeapAligned(const void* a_this, std::size_t a_size, std::size_t a_align, const GAllocDebugInfo* a_info) = 0;  // 0E
+    virtual void* AllocAutoHeapAligned(const void* a_this, std::size_t a_size, std::size_t a_align, const GAllocDebugInfo* a_info) = 0;  // 0D
+    virtual void* AllocAutoHeap(const void* a_this, std::size_t a_size, const GAllocDebugInfo* a_info) = 0;             // 0E
     virtual GMemoryHeap* GetAllocHeap(const void* a_this) = 0;                                                          // 0F
     virtual std::size_t GetUsableSize(const void* a_ptr) = 0;                                                           // 10
     virtual void* AllocSysDirect(std::size_t a_size) = 0;                                                               // 11

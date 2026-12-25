@@ -5,6 +5,7 @@
 // HorseCameraState, ThirdPersonState, TESCameraState, PlayerInputHandler, NiPoint3, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with the virtual functions, parameters and members of the first three; the others are partial
 // mountCameraOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of TESRace::data, declared here without the structures around it
 // the members TESRace::unk000 and ThirdPersonState::unk30 and the later ones named unk are gaps, unread here
+// ProcessMotionGesture, ProcessSixaxis, MotionGestureEvent, SixaxisEvent: CRASHLOGGER_PDB(59818@2026.10.24); the slots of PlayerInputHandler follow it too
 // NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Adapted bodies: NiPoint3::operator= is the one of momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
@@ -16,9 +17,11 @@
 
 class ButtonEvent;
 class InputEvent;
+class MotionGestureEvent;
 class MouseMoveEvent;
 class NiQuaternion;
 class PlayerControlsData;
+class SixaxisEvent;
 class TESCamera;
 class TESCameraState;
 class ThumbstickEvent;
@@ -78,9 +81,11 @@ class PlayerInputHandler
 public:
     virtual ~PlayerInputHandler();                                                    // 00
     virtual bool CanProcess(InputEvent* a_event);                                     // 01
-    virtual void ProcessThumbstick(ThumbstickEvent* a_event, PlayerControlsData* a_data);  // 02
-    virtual void ProcessMouseMove(MouseMoveEvent* a_event, PlayerControlsData* a_data);    // 03
-    virtual void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data);  // 04
+    virtual void ProcessMotionGesture(MotionGestureEvent* a_event, PlayerControlsData* a_data);  // 02
+    virtual void ProcessSixaxis(SixaxisEvent* a_event, PlayerControlsData* a_data);  // 03
+    virtual void ProcessThumbstick(ThumbstickEvent* a_event, PlayerControlsData* a_data);  // 04
+    virtual void ProcessMouseMove(MouseMoveEvent* a_event, PlayerControlsData* a_data);  // 05
+    virtual void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data);  // 06
 
     bool inputEventHandlingEnabled;  // 08
     std::uint8_t pad09[7];           // 09
@@ -101,7 +106,7 @@ public:
     void Revert(BGSLoadFormBuffer* a_buf) override;                      // 08
 
     bool CanProcess(InputEvent* a_event) override;                                          // 01
-    void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data) override;  // 04
+    void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data) override;  // 06
 
     virtual void SetCameraHandle(std::uint32_t& a_handle);    // 09
     virtual void Unk_0A();                                    // 0A
