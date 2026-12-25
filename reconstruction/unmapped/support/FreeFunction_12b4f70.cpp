@@ -176,7 +176,7 @@ const char* FreeFunction12b4f70(ResultCode_12b6070 a_code)
         std::make_pair(static_cast<ResultCode_12b6070>(0xb8), kText_1adcbd0),
         std::make_pair(static_cast<ResultCode_12b6070>(0xbe), kText_1adcc40),
     };
-    static CodeNameMap_12b4f70 map;
+    static CodeNameMap_12b6070 map;
     static bool filled = false;
     if (!filled) {
         filled = true;

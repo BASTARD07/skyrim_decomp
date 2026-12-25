@@ -53,7 +53,7 @@ class TESFurniture : public TESForm
 // Prints into a buffer of the given size.
 int FormatString(char* a_buffer, std::size_t a_size, const char* a_format, ...);  // callee at 0x118990
 
-// Finds the category of a keyword by the keyword's form number.
+// Keeps the category of each keyword, keyed by the keyword's form number.
 class CategoryMap
 {
 public:

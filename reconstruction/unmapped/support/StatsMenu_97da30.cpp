@@ -17,12 +17,16 @@ void StatsMenu::Function97da30()
     if (uiMovie) {
         FxResponseArgs<13> arguments;
         arguments.Add(g_player3230778->GetReferenceName());
-        // The callee declares its first result as a word; what it writes there is this number.
-        float progress = 0.0f;
+        // The callee declares its first result as a word; what it writes there is a number with a fraction.
+        union
+        {
+            std::uint32_t word;
+            float         value;
+        } progress = {};
         float threshold = 0.0f;
-        Function78dc60(g_player3230778->GetSkills(), reinterpret_cast<std::uint32_t*>(&progress), &threshold);
+        Function78dc60(g_player3230778->GetSkills(), &progress.word, &threshold);
         arguments.Add(static_cast<double>(g_player3230778->GetLevel()));
-        arguments.Add(progress / threshold * 100.0f);
+        arguments.Add(progress.value / threshold * 100.0f);
         arguments.Add(g_player3230778->GetActorBase()->race->fullName.GetFullName());
         arguments.Add(std::floor(Greater(g_player3230778->GetActorValue(25), 0.0f)));
         arguments.Add(std::floor(g_player3230778->GetUndamagedActorValue(ActorValue::kMagicka)));

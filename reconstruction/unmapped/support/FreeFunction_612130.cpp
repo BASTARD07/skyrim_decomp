@@ -7,6 +7,34 @@
 // Adapted bodies: none.
 #include "FreeFunction_612130.h"
 
+// Name of a change flag of a reference that is no actor. A door has its teleport flag on top.
+// NOTE: original only calls this for references, projectiles and hazards, never with the door type, so the door
+// texts are not returned from there
+inline const char* ObjectFlagName(std::int32_t a_flag, std::uint32_t a_type, bool a_short)
+{
+    switch (a_flag) {
+    case 0x400:
+        return a_short ? kText_1907120 : kText_1907130;
+    case 0x800:
+        return a_short ? kText_1907150 : kText_1907160;
+    case 0x1000:
+        return a_short ? kText_1907180 : kText_1907190;
+    case 0x200000:
+        return a_short ? kText_18a7fa4 : kText_1907220;
+    case 0x400000:
+        return a_short ? kText_19071e0 : kText_19071f8;
+    case 0x800000:
+        return a_short ? kText_19071b0 : kText_19071c0;
+    }
+    if (a_type == FormTypes::Door) {
+        switch (a_flag) {
+        case 0x20000:
+            return a_short ? kText_1907238 : kText_1907248;
+        }
+    }
+    return kText_1907ad8;
+}
+
 // Returns the name of one change flag of a saved form, short or long. Only flag 1 means the same for every form;
 // what the others mean depends on the form type. A flag that is not known gives a fallback text.
 const char* FreeFunction_612130(std::int32_t a_flag, std::uint32_t a_type, bool a_short)
@@ -81,28 +109,7 @@ const char* FreeFunction_612130(std::int32_t a_flag, std::uint32_t a_type, bool 
             }
             break;
         default:
-            switch (a_flag) {
-            case 0x400:
-                return a_short ? kText_1907120 : kText_1907130;
-            case 0x800:
-                return a_short ? kText_1907150 : kText_1907160;
-            case 0x1000:
-                return a_short ? kText_1907180 : kText_1907190;
-            case 0x200000:
-                return a_short ? kText_18a7fa4 : kText_1907220;
-            case 0x400000:
-                return a_short ? kText_19071e0 : kText_19071f8;
-            case 0x800000:
-                return a_short ? kText_19071b0 : kText_19071c0;
-            }
-            // NOTE: original tests for a door here, a type that none of the cases above has, so the two texts are never returned
-            if (a_type == FormTypes::Door) {
-                switch (a_flag) {
-                case 0x20000:
-                    return a_short ? kText_1907238 : kText_1907248;
-                }
-            }
-            break;
+            return ObjectFlagName(a_flag, a_type, a_short);
         }
         break;
     case FormTypes::Quest:
