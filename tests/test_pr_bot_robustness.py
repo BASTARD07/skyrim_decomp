@@ -1398,9 +1398,50 @@ class PoolTests(WorkDir):
         self.assertEqual(delays[pr_bot.Waiting], 300)
         self.assertGreater(delays[pr_bot.ReviewTimeout], 300)
 
-    def test_prs_at_once_defaults_to_and_stops_at_the_pool_size(self):
-        got = [pr_bot.prs_at_once({'SR_PRS_AT_ONCE': v}) for v in ('', 'x', '0', '2', '99')]
-        self.assertEqual(got, [pr_bot.POOL_SIZE, pr_bot.POOL_SIZE, 1, 2, pr_bot.POOL_SIZE])
+    def test_prs_at_once_defaults_to_the_pool_size_and_a_machine_may_ask_for_more(self):
+        got = [pr_bot.prs_at_once({'SR_PRS_AT_ONCE': v}) for v in ('', 'x', '0', '2', '5', '99')]
+        self.assertEqual(got, [3, 3, 1, 2, 5, pr_bot.MAX_POOL_SIZE])
+
+    def test_the_claim_limit_follows_the_prs_at_once(self):
+        bot = pr_bot.Bot.__new__(pr_bot.Bot)
+        bot.login, bot.maintainers, bot.dry_run = 'boss', {'boss'}, False
+        bot.identify = bot.resolve_maintainers = lambda: None
+        for env, cap in (({}, 5), ({'SR_PRS_AT_ONCE': '1'}, 5), ({'SR_PRS_AT_ONCE': '5'}, 7),
+                         ({'SR_PRS_AT_ONCE': '5', 'SR_PR_CLAIM_LIMIT': '8'}, 8)):
+            with self.subTest(env=env), mock.patch.object(pr_bot, 'pin_git_credentials'), \
+                    mock.patch.object(pr_bot.pr_claims, 'Claims') as claims:
+                bot.github_env = env
+                bot.authenticate()
+                self.assertEqual(claims.call_args.kwargs['cap'], cap)
+
+    def test_five_prs_run_at_once_when_the_machine_has_room(self):
+        release, started = threading.Event(), []
+        self.addCleanup(release.set)
+
+        def arrived(pr, tree):
+            started.append((pr['number'], tree))
+            release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(*range(1, 8)), arrived)
+
+        def sleep(seconds):
+            for _ in range(500):  # a loaded machine may take seconds to start five threads
+                if len(started) >= 5:
+                    break
+                time.sleep(0.02)
+            release.set()
+        with mock.patch.object(pr_bot, 'slot_free', lambda running, workers: running < workers):
+            running = []
+            real = release.set
+            release.set = lambda: (running.append(len(started)), real())
+            pr_bot.poll(bot, 0, workers=5, at_once=5, sleep=sleep, rounds=4)
+        self.assertEqual(running[0], 5)
+        self.assertEqual(len({tree for _, tree in started[:5]}), 5)
+
+    def test_finished_compares_are_found_in_the_trees_of_the_added_slots(self):
+        bot = self.pool_bot(lambda *a: [], lambda pr, tree: None)
+        task = bot.work / 'tree-4/.local/tasks/prbot-7-aaaaaaaa-0'
+        task.mkdir(parents=True)
+        self.assertEqual(bot.task_slot(7, 'a' * 40).tree, bot.work / 'tree-4')
 
     def test_the_operators_own_prs_are_left_to_another_bot_by_default(self):
         prs = self.prs(1, 2)
@@ -1479,6 +1520,43 @@ class PoolTests(WorkDir):
 
     def test_a_busy_bot_that_ran_long_enough_restarts_onto_a_new_pin(self):
         self.assertEqual(self.pinned_while_busy(step=3600.0), [1])
+
+    def test_a_busy_bot_restarts_early_once_enough_updates_have_come(self):
+        marker = Path(tempfile.mkdtemp()) / 'pin'
+        marker.write_text('0')
+        release = threading.Event()
+        self.addCleanup(release.set)
+        bot = self.pool_bot(lambda *a: self.prs(1), lambda pr, tree: release.wait(10))
+        bot.work.mkdir(parents=True, exist_ok=True)
+        ticks, drained_at, looks, read = [], [], [], pr_bot.marker_text
+
+        def sometimes_unreadable(path):
+            looks.append(1)
+            return None if len(looks) % 3 == 0 else read(path)
+
+        def sleep(seconds):
+            ticks.append(1)
+            if 'taking no new work' in out.getvalue():
+                drained_at.append(int(marker.read_text()))
+                release.set()
+            elif len(ticks) % 2:  # a look without a new pin in between must not count
+                marker.write_text(str(int(marker.read_text()) + 1))
+            self.assertLess(len(ticks), 500)
+            time.sleep(0.02)
+        with contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(pr_bot, 'UPDATE_EVERY', 3600), \
+                mock.patch.object(pr_bot, 'marker_text', sometimes_unreadable):
+            self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=sleep, restart_on=marker, watcher=object(),
+                                         watch_every=10 ** 9, clock=lambda: 0.0), 0)
+        self.assertEqual(drained_at[0], 5)
+
+    def test_a_pin_that_cannot_be_read_for_a_moment_is_no_new_revision(self):
+        looks = iter(['old'])  # the start reads it, every later look fails
+        bot = self.pool_bot(lambda *a: [], lambda pr, tree: None)
+        bot.work.mkdir(parents=True, exist_ok=True)
+        with contextlib.redirect_stdout(io.StringIO()) as out, \
+                mock.patch.object(pr_bot, 'marker_text', lambda path: next(looks, None)):
+            pr_bot.poll(bot, 0, workers=1, sleep=lambda seconds: None, restart_on=Path('pin'), rounds=3)
+        self.assertNotIn('a new revision is pinned', out.getvalue())
 
     def test_a_pin_that_an_operator_wrote_does_not_wait_for_the_spacing(self):
         self.assertEqual(self.pinned_while_busy(watcher=None), [1])
