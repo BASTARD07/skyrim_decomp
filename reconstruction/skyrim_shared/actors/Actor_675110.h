@@ -213,13 +213,12 @@ public:
 };
 
 // Partial view: only the destructor is declared.
-class IMovementInterface
+struct IMovementInterface
 {
-public:
     virtual ~IMovementInterface();  // 00
 };
 
-class IMovementState : public IMovementInterface
+struct IMovementState : public IMovementInterface
 {
 };
 
@@ -311,6 +310,7 @@ class Character : public Actor
 {
 };
 
+// Partial view: the event source and event sink bases after the first and the members are left out.
 class PlayerCharacter : public Character
 {
 };

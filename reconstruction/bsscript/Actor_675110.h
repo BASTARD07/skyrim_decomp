@@ -27,6 +27,8 @@
 // BSTSingletonImplicit: EXE_RTTI
 // NiRefObject: STANDIN EXE_RTTI; partial view
 // NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InputEvent: EXE_RTTI; only named
+// MenuModeChangeEvent, MenuOpenCloseEvent, TESFurnitureEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 #pragma once
 
 #include <cstddef>
@@ -219,8 +221,17 @@ public:
 };
 static_assert(sizeof(ActionInput) == 0x28, "ActionInput size");
 
-// Partial view: its event sink bases and the empty singleton base are left out.
-class PlayerControls
+class InputEvent;
+class MenuModeChangeEvent;
+class MenuOpenCloseEvent;
+struct TESFurnitureEvent;
+
+// Partial view: the empty singleton base and the members are left out.
+class PlayerControls :
+    public BSTEventSink<InputEvent*>,          // 00
+    public BSTEventSink<MenuOpenCloseEvent>,   // 08
+    public BSTEventSink<MenuModeChangeEvent>,  // 10
+    public BSTEventSink<TESFurnitureEvent>     // 18
 {
 public:
     bool DoAction(DEFAULT_OBJECT a_action, ActionInput::ACTIONPRIORITY a_priority);  // callee at 0x7ae440
