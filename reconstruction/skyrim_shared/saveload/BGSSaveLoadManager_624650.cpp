@@ -51,7 +51,7 @@ template <class Key, class T>
 inline void BSTScatterTable<Key, T>::erase(const Key& a_key)
 {
     std::uint32_t hash;
-    ComputeHash64(&hash, a_key.AsOneValue());
+    CRC32Calculator::SizeOf64(hash, a_key.AsOneValue());
     if (_entries) {
         entry_type* entry = &_entries[hash & (_capacity - 1)];
         if (entry->next) {

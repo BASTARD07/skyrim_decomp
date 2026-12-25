@@ -24,7 +24,7 @@ inline bool Pathing::Function4d98d0(const NiPoint3& a_from, const NiPoint3& a_to
 {
     AutoMemContext context(kMemContext4E);
     TeleportDoorSearch search;
-    a_path.Function4e6c70();
+    a_path.Clear();
     a_path.spaces.Reserve(kReservedItems);
     a_path.teleportRefs.Reserve(kReservedItems);
     if (search.Function4e48b0(a_from, a_to, a_path, a_arg4, a_arg5, a_arg6, a_arg7)) {

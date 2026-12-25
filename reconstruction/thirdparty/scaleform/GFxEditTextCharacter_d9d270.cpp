@@ -7,14 +7,14 @@
 
 // Replaces the styled text with a new one from the global heap.
 // guess: the new one is then filled with everything the given styled text holds, from its start to its end.
-void Scaleform::GFx::Clipboard::Functiond9d270(const StyledText& other)
+void Scaleform::GFx::Clipboard::Functiond9d270(const Render::Text::StyledText& other)
 {
     if (styledText) {
         styledText->Release();
     }
     GMemoryHeap* heap = g_globalHeap3275ae0;
     SharedPartd8dbe0* part = new (heap) SharedPartd8dbe0(heap, true);
-    styledText = new (heap) StyledText(part);
+    styledText = new (heap) Render::Text::StyledText(part);
     other.Functione3dc20(styledText, 0, static_cast<std::size_t>(-1));
     if (part) {
         part->Release();

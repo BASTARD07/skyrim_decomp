@@ -6,7 +6,7 @@
 // Owner, guessed: the class is taken for Scaleform::GFx::Clipboard because ReleaseStyledText of that class (0xd98d90) releases a counted object at the same offset; the files keep the name they were filed under.
 // GRefCountNTSImpl, GRefCountNTSImpl::Release, GMemoryHeap, WStringBuffer, WStringBuffer::SetString, Scaleform::GFx::Clipboard: CRASHLOGGER_PDB(59818@2026.10.24)
 // GMemoryHeap::Alloc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Functiond9d270, Functiond9d5b0, SharedPartd8dbe0, StyledText, StyledText::Functione3dc20, Slot00 through Slot09, g_globalHeap3275ae0, kEmptyWideText1a273a8, unk*, heap, size, align, part, other, arg1, startPos, endPos, styledText, newText, newLength, sourceText, sourceLength, flag, OnTextChanged, GetText, GetLength, text, length, reservedText, reservedSize: GUESS(low)
+// Functiond9d270, Functiond9d5b0, SharedPartd8dbe0, Scaleform::Render::Text::StyledText, StyledText::Functione3dc20, ParagraphFormat, defaultParagraphFormat, Slot00 through Slot09, g_globalHeap3275ae0, kEmptyWideText1a273a8, unk*, heap, size, align, part, other, arg1, startPos, endPos, styledText, newText, newLength, sourceText, sourceLength, flag, OnTextChanged, plainText, GetText, GetLength, text, length, reservedText, reservedSize: GUESS(low)
 #pragma once
 
 #include "GFxEditTextCharacter_d90620.h"
@@ -63,60 +63,76 @@ public:
 };
 static_assert(sizeof(SharedPartd8dbe0) == 0x88, "size as requested from the heap");
 
-// Text with its formats. What it holds is not known.
-class StyledText : public GRefCountNTSImpl
+namespace Scaleform
 {
-public:
-    explicit StyledText(SharedPartd8dbe0* part);  // callee at 0xe3b120
+    namespace Render
+    {
+        namespace Text
+        {
+            class ParagraphFormat;
 
-    void Functione3dc20(StyledText* arg1, std::size_t startPos, std::size_t endPos) const;  // callee at 0xe3dc20
+            // Text with its formats. Of what it holds only one member is known.
+            class StyledText : public GRefCountNTSImpl
+            {
+            public:
+                explicit StyledText(SharedPartd8dbe0* part);  // callee at 0xe3b120
 
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
-    std::uint64_t unk20;  // 20
-    std::uint64_t unk28;  // 28
-    std::uint64_t unk30;  // 30
-    std::uint64_t unk38;  // 38
-    std::uint64_t unk40;  // 40
-};
-static_assert(sizeof(StyledText) == 0x48, "size as requested from the heap");
+                void Functione3dc20(StyledText* arg1, std::size_t startPos, std::size_t endPos) const;  // callee at 0xe3dc20
 
-class WStringBuffer
+                std::uint64_t unk10;  // 10
+                std::uint64_t unk18;  // 18
+                std::uint64_t unk20;  // 20
+                std::uint64_t unk28;  // 28
+                ParagraphFormat* defaultParagraphFormat;  // 30
+                std::uint64_t unk38;  // 38
+                std::uint64_t unk40;  // 40
+            };
+            static_assert(sizeof(StyledText) == 0x48, "size as requested from the heap");
+        }
+    }
+}
+
+namespace Scaleform
 {
-public:
-    void SetString(const wchar_t* sourceText, std::size_t sourceLength);  // callee at 0xe2e800
+    // A text of wide characters.
+    class WStringBuffer
+    {
+    public:
+        void SetString(const wchar_t* sourceText, std::size_t sourceLength);  // callee at 0xe2e800
 
-    // The text, or an empty one when there is none.
-    const wchar_t* GetText() const { return text ? text : kEmptyWideText1a273a8; }
-    // The length in characters.
-    std::size_t GetLength() const { return length; }
+        // The text, or an empty one when there is none.
+        const wchar_t* GetText() const { return text ? text : kEmptyWideText1a273a8; }
+        // The length in characters.
+        std::size_t GetLength() const { return length; }
 
-    wchar_t*    text;          // 00
-    std::size_t length;        // 08
-    wchar_t*    reservedText;  // 10
-    std::size_t reservedSize;  // 18
-};
-static_assert(sizeof(WStringBuffer) == 0x20, "wide buffer size");
+        wchar_t*    text;          // 00
+        std::size_t length;        // 08
+        wchar_t*    reservedText;  // 10
+        std::size_t reservedSize;  // 18
+    };
+    static_assert(sizeof(WStringBuffer) == 0x20, "wide buffer size");
+}
 
 namespace Scaleform
 {
     namespace GFx
     {
-        // The text that was cut or copied, plain and with its formats.
-        class Clipboard
+        // The text that was cut or copied, plain and with its formats. It is laid out as GFxTextClipboard in the solved unit
+        // GFxTextClipboard_d8eb20.h, base included, and may be the same class.
+        class Clipboard : public GFxState
         {
         public:
-            virtual void Slot00();
             virtual void OnTextChanged(const wchar_t* newText, std::size_t newLength);  // 01
 
-            void Functiond9d270(const StyledText& other);
-            void Functiond9d5b0(const wchar_t* newText, std::size_t newLength, const StyledText& other);
+            void Functiond9d270(const Render::Text::StyledText& other);
+            void Functiond9d5b0(const wchar_t* newText, std::size_t newLength, const Render::Text::StyledText& other);
 
-            std::uint64_t unk08;       // 08
-            std::uint64_t unk10;       // 10
-            WStringBuffer text;        // 18
-            StyledText*   styledText;  // 38
+            std::uint64_t             unk10;       // 10
+            WStringBuffer             plainText;   // 18
+            Render::Text::StyledText* styledText;  // 38
         };
+        static_assert(offsetof(Clipboard, plainText) == 0x18, "plain text sits at 0x18");
         static_assert(offsetof(Clipboard, styledText) == 0x38, "styled text pointer sits at 0x38");
+        static_assert(sizeof(Clipboard) == 0x40, "clipboard size");
     }
 }

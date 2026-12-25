@@ -21,7 +21,7 @@ void Pathing::Function11be520(const BSPathingRequest* a_request, BSPathingSoluti
         a_solution->currentPathingNodes.size() >= 2) {
         BSPathingNode* const first = a_solution->GetNode(0);
         const BSPathingNode* const second = a_solution->GetNode(1);
-        // NOTE: original: both pointers that GetNode hands out are tested
+        // NOTE: original: both pointers are tested although the size check has passed
         if (first && second) {
             const float dx = second->location.location.x - first->location.location.x;
             const float dy = second->location.location.y - first->location.location.y;

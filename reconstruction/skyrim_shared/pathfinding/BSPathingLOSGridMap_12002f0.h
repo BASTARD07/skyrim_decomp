@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names, here and through the included headers).
 // Code origin: original reconstruction from the pinned image listing, except the bodies named under Adapted bodies, which follow solved units of this project; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -6,13 +6,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_b_f4_mbstarray.cpp:92 resembles BSPathingLOSGrid::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_a_f4.cpp:79 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSPathingLOSGridMap, BSPathingLOSGrid: EXE_RTTI; the slots are those of the class tables
-// BSPathingLOSGridCell, BSPathingLOSMap: CRASHLOGGER_PDB(59818@2026.10.24); the cell is laid out as in the solved unit BSPathingLOSGridCell_1201e10.h
+// BSPathingLOSGridCell: EXE_RTTI; laid out as in the solved unit BSPathingLOSGridCell_1201e10.h
+// BSPathingLOSMap, allSeen, seenTriangles, navmeshInfo, gridCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by way of that unit
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:474 (those names, by way of that unit; the file itself was not used)
 // BSPathingLOSGrid::Func2_1410ED660: CRASHLOGGER_PDB(59818@2026.10.24)
-// CRC32Calculator, SizeOf32: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LOSGridTable, LOSGridTable::GridEntry: STANDIN GUESS(low); a hash table written out for this one use
-// LOSGridTable::Iterator, LOSGridTable::GridEntry::key, LOSGridTable::GridEntry::value, LOSGridTable::GridEntry::next, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries, cur, endPtr, begin, end, Get, GetValue, Find, DestroyEntry, Clear, Insert, LOSGridTable::Read, a_key, a_value, a_cur, a_end, a_crc, a_data, a_replaced: GUESS(low)
+// LOSGridTable::Iterator, LOSGridTable::GridEntry::key, LOSGridTable::GridEntry::value, LOSGridTable::GridEntry::next, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries, cur, endPtr, begin, end, Get, GetValue, Find, DestroyEntry, Clear, Insert, LOSGridTable::Read, a_key, a_value, a_cur, a_end, a_replaced: GUESS(low)
 // BSPathingLOSGrid::Read, Function12014f0, Function12022c0, Function12002f0, Function1200410, Function1200530, Function1200650, Function1200c70, Function1200e20, Function1200fc0, Function12010e0, Function1202030, Slot01, Slot02: GUESS(low)
-// grids, cells, BSPathingLOSGridMap::location, BSPathingLOSGridMap::radius, lock, refCount, navMeshInfo, unk08, unk10, unk30, unk38, unk3C, unk74, unk84, a_location, a_radius, a_stream, a_navMeshes, a_losMap, a_arg2, a_size: GUESS(low)
+// grids, cells, BSPathingLOSGridMap::location, BSPathingLOSGridMap::radius, lock, refCount, navMeshInfo, unk08, unk38, unk3C, unk74, unk84, a_location, a_radius, a_stream, a_navMeshes, a_losMap, a_arg2, a_size: GUESS(low)
 // result, found, hash, entry, remaining, replaced, count, navMeshID, grid, i, navMeshes: GUESS(low)
 #pragma once
 
@@ -31,10 +32,10 @@ public:
 
     bool Function1202030(const BSPathingLocation& a_location, bool a_arg2);  // callee at 0x1202030
 
-    bool                  unk08;        // 08
-    BSTArray<std::int8_t> unk10;        // 10
-    BSNavmeshInfo*        navMeshInfo;  // 28
-    std::uint32_t         unk30;        // 30
+    bool                  allSeen;        // 08
+    BSTArray<std::int8_t> seenTriangles;  // 10; one value for each triangle, empty when all are seen
+    BSNavmeshInfo*        navmeshInfo;    // 28
+    std::uint32_t         gridCell;       // 30
 };
 static_assert(sizeof(BSPathingLOSGridCell) == 0x38, "BSPathingLOSGridCell size");
 
@@ -61,12 +62,6 @@ public:
     BSNavmeshInfo*                  navMeshInfo;  // 20
 };
 static_assert(sizeof(BSPathingLOSGrid) == 0x28, "BSPathingLOSGrid size");
-
-struct CRC32Calculator
-{
-    // Hashes one 32 bit word.
-    static void SizeOf32(std::uint32_t& a_crc, std::uint32_t a_data);  // callee at 0xce2570
-};
 
 // A chained hash table from the ID of a navmesh to its grid. The last entry of a chain points at the sentinel.
 class LOSGridTable
@@ -174,7 +169,7 @@ public:
     }
 
     // guess: destroys the key and the value of a used slot.
-    // noexcept: the target's exception data has no entry at this call; the callee is empty in its solved unit unmapped/leaves/Leaf1202840, so it cannot throw.
+    // noexcept: the target's exception data has no entry at this call; the callee is empty in its solved unit unmapped/leaves/Leaf1202840, so it cannot throw. The merged bscore/BSTScrapHashMap_4030f0.h declares its entry callees the same way.
     static void DestroyEntry(const std::uint32_t& a_key, BSPathingLOSGrid* const& a_value) noexcept;  // callee at 0x1202840
 
     // Empties every used slot, then counts all slots as free again.

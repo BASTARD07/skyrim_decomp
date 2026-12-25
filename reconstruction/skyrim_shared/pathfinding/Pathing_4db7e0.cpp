@@ -23,7 +23,7 @@ namespace
 bool Pathing::GetPathingDoorFromCollision(const hkpCollidable& a_collidable, BSTSmartPointer<BSPathingDoor>& a_retDoor)
 {
     bool result = false;
-    const TESObjectREFR* ref = TESHavokUtilities::FindCollidableRef(a_collidable);
+    const TESObjectREFR* ref = TESHavokUtilities::FindCollidableRef(&a_collidable);
     if (IsDoorReference(ref)) {
         a_retDoor = new PathingDoor(ref->GetFormID());
         result = true;

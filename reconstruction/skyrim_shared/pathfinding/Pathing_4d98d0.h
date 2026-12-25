@@ -1,11 +1,14 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names, here and through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // TeleportDoorSearch, AStarSearch, ParentSpaceNode: EXE_RTTI; the bases and the slots are those of the type information, and the parts of AStarSearch lie as in the solved unit AStarSearch_4e5920.h
 // TeleportPath, TeleportLink, isWorldspace, worldspace, interiorCell, spaces, teleportRefs, start, end, ref, teleportLocation: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function4e48b0, Function4e6c70, Function4e6cb0, Slot01, Slot02, links, kMemContext4E, kReservedItems, a_from, a_to, a_path, a_arg4, a_arg5, a_arg6, a_arg7, search, unk008, unk14, unk048, unk148, unk168, unk198, unk1C0, unk1D8: GUESS(low)
+// TeleportPath::Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by way of the solved unit skyrim_shared/actors/PlayerCharacter_74cd90.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ea0000_7_o2.cpp:121 (the name TeleportPath::Clear, by way of that unit; the file itself was not used)
+// Function4e48b0, Function4e6cb0, Slot01, Slot02, links, kMemContext4E, kReservedItems, a_from, a_to, a_path, a_arg4, a_arg5, a_arg6, a_arg7, search, unk008, unk14, unk048, unk148, unk168, goalNode, unk1B0, unk1B4, unk1B8, unk1C0, unk1D8: GUESS(low)
+// The parts at 198 to 1B0 are those that IsGoalNode compares in the solved unit unmapped/support/TeleportDoorSearch_4e51f0.h
 #pragma once
 
 #include "Pathing.h"
@@ -41,8 +44,8 @@ public:
     // guess: gives the length of the way.
     float Function4e6cb0();  // callee at 0x4e6cb0
 
-    // guess: empties both arrays.
-    void Function4e6c70();  // callee at 0x4e6c70
+    // Empties both arrays.
+    void Clear();  // callee at 0x4e6c70
 
     BSTArray<ParentSpaceNode> spaces;        // 00
     BSTArray<TeleportLink>    teleportRefs;  // 18
@@ -84,7 +87,10 @@ public:
 
     std::uint64_t     unk148[4];  // 148
     BSPathingLocation unk168;     // 168; its destructor is the one that TeleportDoorSearch_4e4820.h calls there
-    std::uint64_t     unk198[5];  // 198
+    ParentSpaceNode   goalNode;   // 198; guess: the space to reach
+    std::uint32_t     unk1B0;     // 1B0; guess: how the goal is recognised
+    std::uint32_t     unk1B4;     // 1B4
+    std::uint64_t     unk1B8;     // 1B8
     BSTArray<void*>   unk1C0;     // 1C0
     std::uint64_t     unk1D8;     // 1D8
 };

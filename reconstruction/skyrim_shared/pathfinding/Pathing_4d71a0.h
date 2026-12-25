@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // result, pathingCell: GUESS(low)
+// Function4d71a0: GUESS(low); CrashLogger has the name BuildFollowPath for this address, but the function builds one location and no path
 #pragma once
 
 #include "Pathing.h"

@@ -28,6 +28,7 @@
 // BSIntrusiveRefCounted, _refCount, IncRef, DecRef, BSTSmartPointer, _ptr, get, operator->, operator[], a_rhs, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, ScrapHeap, _allocator, _data, _capacity, _size, size, empty, data, begin, end, front, back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmallArray, BSTSmallArrayHeapAllocator, heap, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSTSmallArray is an alias of BSTArray there
+// CRC32Calculator, SizeOf32, SizeOf64: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bscore/BSTScatterTable.h
 // BSScrapArray: STANDIN GUESS(low); CommonLibSSE-NG has the name as an alias of its BSTArray
 // IAllocatorFunctor, IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // atomic_ref, myRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the operators are written out here
@@ -35,7 +36,7 @@
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // Add, AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); by way of bscore/BSTArray_3aa130.h
-// BSTSmartPointer::operator=, Functionce0c10, Free, Clear, Reserve, ReserveMore, Resize, GetData, kNoRoom, storage, a_storage, _target, a_target, a_functor, a_capacity, a_wanted, a_room, a_items, a_item: GUESS(low)
+// a_crc, a_data, BSTSmartPointer::operator=, Functionce0c10, Free, Clear, Reserve, ReserveMore, Resize, GetData, kNoRoom, storage, a_storage, _target, a_target, a_functor, a_capacity, a_wanted, a_room, a_items, a_item: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -44,6 +45,14 @@
 #include <new>
 
 class ScrapHeap;
+
+// The checksum functions of the engine's hash tables. Each stores the checksum of the data in a_crc.
+class CRC32Calculator
+{
+public:
+    static void SizeOf32(std::uint32_t& a_crc, std::uint32_t a_data);  // callee at 0xce2570
+    static void SizeOf64(std::uint32_t& a_crc, std::uint64_t a_data);  // callee at 0xce25f0
+};
 
 // Counts up and down atomically on a number that lives elsewhere. Partial view.
 template <class T>
@@ -214,7 +223,9 @@ public:
 
     bool InitialReserve(IAllocatorFunctor& a_functor, std::uint32_t a_room, std::uint32_t a_elemSize);  // callee at 0xce09f0
     std::uint32_t AddUninitialized(const IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elemSize);  // callee at 0xce0a20
-    void Functionce0c10(IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_wanted, std::uint32_t a_elemSize);  // callee at 0xce0c10; guess: makes room for a number of elements
+    // Gives the array room for a number of elements, never less than it holds; false when there is no memory. The
+    // solved unit unmapped/support/FreeFunction_ce0c10.h calls it Reserve_ce0c10.
+    bool Functionce0c10(IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_wanted, std::uint32_t a_elemSize);  // callee at 0xce0c10
 
     // How many elements the array holds.
     std::uint32_t size() const { return _size; }

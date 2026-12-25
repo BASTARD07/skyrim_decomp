@@ -10,17 +10,17 @@
 // Writes the map to a stream: the number of grids, each navmesh ID with its grid, then the location and the three numbers.
 void BSPathingLOSGridMap::Function1200fc0(BSPathingStreamWrite* a_stream)
 {
-    a_stream->Slot04(grids.size());
+    a_stream->WriteUInt32(grids.size());
     for (LOSGridTable::Iterator it = grids.begin(); it != grids.end(); ++it) {
         std::uint32_t navMeshID;
         BSPathingLOSGrid* grid;
         it.Get(navMeshID, grid);
-        a_stream->Slot04(navMeshID);
+        a_stream->WriteUInt32(navMeshID);
         // NOTE: original: the grid is used without a null check
         grid->Func2_1410ED660(a_stream);
     }
-    a_stream->Slot01(unk38);
+    a_stream->WriteFloat(unk38);
     location.Write(*a_stream);
-    a_stream->Slot01(radius);
-    a_stream->Slot01(unk74);
+    a_stream->WriteFloat(radius);
+    a_stream->WriteFloat(unk74);
 }

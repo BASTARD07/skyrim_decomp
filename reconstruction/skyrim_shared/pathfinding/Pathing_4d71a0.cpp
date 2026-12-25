@@ -7,14 +7,15 @@
 // Adapted bodies: none from a community or sibling source; the shape follows the solved unit Pathing_4d7280
 #include "Pathing_4d71a0.h"
 
-// Returns the reference's own pathing location, or builds one from its position when it has none.
-BSPathingLocation Pathing::Function4d71a0(TESObjectREFR* a_ref)
+// Returns the actor's own pathing location, or builds one from its position when it has none. That the argument is an
+// actor follows from Function6a68f0, which reads the process an actor keeps at F8 (skyrim_shared/actors/Owner6a68f0.h).
+BSPathingLocation Pathing::Function4d71a0(Actor* a_actor)
 {
     BSPathingLocation result;
-    if (!a_ref->Function6a68f0(result)) {
+    if (!a_actor->Function6a68f0(result)) {
         BSTSmartPointer<BSPathingCell> pathingCell;
-        Function4dae30(a_ref, pathingCell);
-        result = BSPathingLocation(a_ref->data.location, pathingCell);
+        Function4dae30(a_actor, pathingCell);
+        result = BSPathingLocation(a_actor->data.location, pathingCell);
     }
     return result;
 }

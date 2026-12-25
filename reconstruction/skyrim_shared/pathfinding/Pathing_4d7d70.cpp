@@ -39,7 +39,7 @@ void Pathing::Function4d7d70(const BSTSmartPointer<Request4d7d70>& a_request, Ni
         // NOTE: original: the pathing cell is used without a check that there is one
         TESObjectCELL* cell = static_cast<PathingCell*>(a_request->start.location.Function11b7070().get())->GetCell();
         float height;
-        if (cell && cell->Function2bec10(a_pointOut, height)) {
+        if (cell && cell->GetLandHeight(a_pointOut, height)) {
             a_pointOut.z = height;
         }
     }

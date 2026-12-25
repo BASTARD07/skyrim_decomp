@@ -6,7 +6,8 @@
 // IPathSmootherRayCast, PathSmootherRayCastUsePreferredTris, ITrianglePathSplitter, TrianglePathWaterAndLedgeSplitter: EXE_RTTI; the bases and the slots are those of the type information
 // Member1241940: STANDIN GUESS(low); the class of the constructor in the solved unit unmapped/support/Obj1241940.cpp
 // SplitterItem11c4860: STANDIN GUESS(low); named after the destructor of the array that holds it
-// PathRequestSettings, requestID, exceedsThreshold, option5, option4, ReadSettings: GUESS(low); as in the solved unit PathingRequest_11cbea0.h
+// PathRequestSettings, exceedsThreshold, option5, option4, ReadSettings: GUESS(low); as in the solved unit PathingRequest_11cbea0.h
+// PathRequestSettings::preferredCostFactor: GUESS(low); named after the request field at B0, from which ReadSettings copies it. That unit calls both of them requestID
 // Slot01, Slot02, request, radius, unk00, unk04, unk08, unk0C, unk10, unk14, unk28, unk48, a_output, a_src, settings, rayCast, array, splitter: GUESS(low)
 #pragma once
 
@@ -14,10 +15,10 @@
 
 struct PathRequestSettings
 {
-    std::uint32_t requestID;         // 00
-    bool          exceedsThreshold;  // 04
-    bool          option5;           // 05
-    bool          option4;           // 06
+    float preferredCostFactor;  // 00
+    bool  exceedsThreshold;     // 04; whether the radius of the mover reaches a limit
+    bool  option5;              // 05
+    bool  option4;              // 06
 };
 static_assert(sizeof(PathRequestSettings) == 0x8, "PathRequestSettings size");
 

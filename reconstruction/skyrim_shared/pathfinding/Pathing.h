@@ -10,11 +10,12 @@
 // GetPathingDoorFromCollision, a_retDoor: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the first parameter is an NiAVObject there, but the listing hands it on as a collidable
 // hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Pathing::FunctionNN, EdgeFoundVisitor::Slot01, g_instance31ec8d8: GUESS(low); that the methods without a class table entry belong to Pathing is a guess too
-// a_info, a_gameCell, a_ref, a_formID, a_spaceOut, a_collidable, a_request, a_requestOut, a_solution, a_resultOut, a_results, a_navMesh, a_triangle, a_locationOut, a_heightOut, a_first, a_second, a_from, a_to, a_shared, a_rayCast, a_splitter, a_array, a_argN: GUESS(low)
+// a_info, a_gameCell, a_actor, a_ref, a_formID, a_spaceOut, a_collidable, a_request, a_requestOut, a_solution, a_resultOut, a_results, a_navMesh, a_triangle, a_locationOut, a_heightOut, a_first, a_second, a_from, a_to, a_shared, a_rayCast, a_splitter, a_array, a_argN: GUESS(low)
 #pragma once
 
 #include "BSPathingLocation.h"
 
+class Actor;
 class BGSWorldLocation;
 class IPathSmootherRayCast;
 class PathingSpace;
@@ -64,7 +65,7 @@ public:
     bool Function4db240(const PathingCellInfo& a_info, BSTSmartPointer<BSPathingCell>& a_cellOut);
     void Function4db5d0(std::uint32_t a_formID, BSTSmartPointer<PathingSpace>& a_spaceOut);
 
-    BSPathingLocation Function4d71a0(TESObjectREFR* a_ref);
+    BSPathingLocation Function4d71a0(Actor* a_actor);
     BSPathingLocation Function4d7300(const NiPoint3& a_location, TESObjectCELL* a_cell);
     BSPathingLocation Function4d7410(const NiPoint3& a_location, TESObjectREFR* a_ref);
     BSPathingLocation Function4d74c0(const NiPoint3& a_location, const TESWorldSpace* a_worldSpace);

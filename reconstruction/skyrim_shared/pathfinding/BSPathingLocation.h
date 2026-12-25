@@ -21,8 +21,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
 // NiPoint3, x, y, z, operator+, operator-, SqrLength, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// PathingRequest, BSPathingStreamWrite: EXE_RTTI
-// BSPathingStreamRead, BSPathingDoor: STANDIN EXE_RTTI; partial views, the slots after the last one shown are left out
+// PathingRequest: EXE_RTTI
+// BSPathingStreamRead, BSPathingStreamWrite, BSPathingDoor: STANDIN EXE_RTTI; partial views, the slots after the last one shown are left out
 // GetType, CopyTo, PrintDebugText, BSPathingRequest::Read, BSPathingRequest::Write, FixupNumericID, GetSpace, GetBhkWorld, QValid, QAttached, QLoaded, IsInSameSpace, BSPathingCell::Write, BSPathingCell::Read, a_dest, a_debugText, a_visitor, a_out, a_otherCell, a_stream: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSPathingAvoidNode, BSPathingNumericIDVisitor, BSPathingSpace, IDebugText, IMovementParameters, bhkWorld: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); declared only
 // BSPathingCell, PathingCell, PathingCell::GetCell, pathingCellInfo, PathingCellInfo, worldSpaceID, cellID: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -40,7 +40,8 @@
 // CheckValid: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSPathingCellManager, GetExteriorCellWidth, GetPathingCell, IsCloseTo, FindPotentialNavmeshesForLocation1, FindPotentialNavmeshesForLocation2, FindConnectedNavmeshesForLocation3, FindConnectedNavmeshesForLocation4, FindConnectedNavmeshesForLocation5, FindConnectedNavmeshesForLocation6, GetWaterHeight: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // a_location, a_radius, a_navMeshesOut, a_navMeshOut, a_hintCell, a_cell, a_worldSpace, a_cellOut, a_pointOut, a_loc1, a_cell1, a_loc2, a_cell2, a_tolerance: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// BSPathingStreamRead::Read, ReadUInt32, BSPathingLocation::Read, SetLocation, GetNode, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_triangleOut, a_cells, a_newLocation, a_index, a_size: GUESS(low)
+// ReadFloat, ReadUInt32, WriteFloat, WriteUInt32: GUESS(low); as in the solved units BSPathingAvoidNode_11fe7f0.h and unmapped/support/FreeFunction_11b8320.h, with the results of the classes that implement them
+// BSPathingLocation::Read, SetLocation, GetNode, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_triangleOut, a_cells, a_newLocation, a_index, a_size: GUESS(low)
 // unk04, unk0C, unk2C, unk34, unk44, unk4C, Slot00, Slot02, Slot03: GUESS(low)
 // BSNavmesh::Function11e2320, BSNavmesh::Function11e71f0, BSPathingLocation::Function11b6e50, BSPathingLocation::Function11b7070, BSPathingLocation::Function11b70b0: GUESS(low)
 #pragma once
@@ -52,7 +53,6 @@ class BSPathingAvoidNode;
 class BSPathingLockData;
 class BSPathingNumericIDVisitor;
 class BSPathingSpace;
-class BSPathingStreamWrite;
 class IDebugText;
 class IMovementParameters;
 class MovementMessage;
@@ -97,15 +97,27 @@ struct NiPoint3
 };
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-// Reads single values from a stored state. The slots after 04 are left out, the destructor in slot 10 among them.
+// Reads single values from a stored state; each operation says whether there was one left. The slots after 04 are left out, the destructor in slot 10 among them.
 class BSPathingStreamRead
 {
 public:
     virtual void Slot00();                            // 00
-    virtual bool Read(float& a_value);                // 01
+    virtual bool ReadFloat(float& a_value);           // 01
     virtual void Slot02();                            // 02
     virtual void Slot03();                            // 03
-    virtual void ReadUInt32(std::uint32_t& a_value);  // 04
+    virtual bool ReadUInt32(std::uint32_t& a_value);  // 04
+};
+
+// Writes single values; each operation says whether the value fitted. The slots after 04 are left out, the destructor in
+// slot 0F among them.
+class BSPathingStreamWrite
+{
+public:
+    virtual void Slot00();                            // 00
+    virtual bool WriteFloat(float a_value);           // 01
+    virtual void Slot02();                            // 02
+    virtual void Slot03();                            // 03
+    virtual bool WriteUInt32(std::uint32_t a_value);  // 04
 };
 
 // The part of the world a location belongs to.
@@ -258,8 +270,10 @@ static_assert(sizeof(BSVirtualPathingNode) == 0x38, "BSVirtualPathingNode size")
 class BSPathingSolution : public BSIntrusiveRefCounted
 {
 public:
+    ~BSPathingSolution();  // callee at 0x11d7300
+
     // guess: hands out a path node by its index, as a pointer like GetLastNode in BSPathingSolution_11c7090.h does.
-    // The index is not checked.
+    // The index is not checked: a check does not fit the compared code of 0x11be520.
     BSPathingNode* GetNode(std::uint32_t a_index) { return &currentPathingNodes[a_index]; }
 
     std::uint32_t                          unk04;                        // 04
@@ -306,7 +320,7 @@ static_assert(sizeof(BSPathingGoal) == 0x50, "BSPathingGoal size");
 // What a path has to keep away from and the area it has to stay in.
 struct BSPathingRestrictions
 {
-    BSTArray<BSPathingAvoidNode>* avoidNodeArray;  // 00; a counted pointer
+    BSTArray<BSPathingAvoidNode>* avoidNodeArray;  // 00; a counted pointer in the CrashLogger layout
     NiPoint3                      areaCenter;      // 08
     float                         areaRadius;      // 14
 };

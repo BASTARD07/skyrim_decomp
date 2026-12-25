@@ -14,7 +14,7 @@ namespace
 // guess: refreshes the save list when it is not ready, then takes the last entry's file name as the current name.
 void BGSSaveLoadManager::Function624b40()
 {
-    if (!unk118 || unk0E0 != 0) {
+    if (!unk118 || unk0E0.characterID != 0) {
         const CharacterKey key = { kNoId, 0 };
         Function6236e0(&key);
     }

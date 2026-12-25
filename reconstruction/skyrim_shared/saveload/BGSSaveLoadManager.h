@@ -4,7 +4,7 @@
 // The save manager and the classes it holds, for the units that work on it. Offsets are those of the CrashLogger layout where the listings use them.
 // Adapted bodies: BGSSaveLoadManager::Function6259e0 follows BGSSaveLoadManager_6259e0.cpp (MIT); the operator new bodies have the body of DualCastForm::operator new in skyrim_shared/forms/ConcreteFormFactory_BGSDualCastData_129__146a80.h (CC0-1.0); the FixedString260 constructor, destructor and c_str follow bshavok/bhkRigidBody_10572a0.h (MIT), the destructor without its null test
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_2_f4.cpp:35 resembles BGSSaveLoadFileEntry::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
-// BGSSaveLoadManager, playerIDNameMap, saveGameList, thread, unk0A0, unk0A8, unk0AC, unk0B0, unk0B4, unk0B8, unk0C0, unk0C8, unk0E8, unk118, unk120, unk130, unk250, unk258, unk260, unk2B2, unk2C0, unk2D8, unk2F0, unk370: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk370 keeps the offset that is written beside it there
+// BGSSaveLoadManager, playerIDNameMap, saveGameList, thread, unk0A0, unk0A8, unk0AC, unk0B0, unk0B4, unk0B8, unk0C0, unk0C8, unk0E0, unk0E8, unk118, unk120, unk130, unk250, unk258, unk260, unk2B2, unk2C0, unk2D8, unk2F0, unk370: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk0E0 is the first of two words there, and unk370 keeps the offset that is written beside it there
 // BSSaveDataEvent, BSSystemEvent, BGSSaveLoadManagerEvent, RaceSexMenuEvent, RaceSexMenuEvent::NameChangedEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // currentCharacterID, currentCharacterModded, displayCharacterID, displayCharacterModded, SaveEntry, loadedEntries, saveCount, tickCount, pendingSaveEntry, sub_140588F20: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadManager::Thread, isRunnning, isBusy, haveTask, asyncSaveLoadOperationQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled as there
@@ -51,7 +51,8 @@ public:
 };
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
-// A string held in its own fixed buffer.
+// A string held in its own fixed buffer. The solved units unmapped/support/BSStringT_19ebc0.h and BSStringT_1c9390.h
+// show it to be the engine's BSStringT with a storage policy that keeps 260 characters inline.
 struct FixedString260
 {
     // Starts without a text.
@@ -60,7 +61,7 @@ struct FixedString260
     // Forgets the text; the buffer goes with the object.
     ~FixedString260() { text = nullptr; }
 
-    void Format(const char* a_format, ...);                    // callee at 0x1c9390
+    int  Format(const char* a_format, ...);                    // callee at 0x1c9390
     bool Set(const char* a_text, std::uint32_t a_maxLength);  // callee at 0x19ebc0
 
     // The text, or an empty one when none was written.
@@ -318,13 +319,12 @@ public:
     std::uint32_t                                            currentCharacterModded;  // 0D4
     std::uint32_t                                            displayCharacterID;      // 0D8
     std::uint32_t                                            displayCharacterModded;  // 0DC
-    std::uint32_t                                            unk0E0;                  // 0E0
-    std::uint32_t                                            unk0E4;                  // 0E4
+    CharacterKey                                             unk0E0;                  // 0E0; guess: whose saves the list holds
     BSTArray<SaveEntry>                                      loadedEntries;           // 0E8
     BSTArray<BGSSaveLoadFileEntry*>                          saveGameList;            // 100
     std::uint8_t                                             unk118;                  // 118
     std::uint32_t                                            saveCount;               // 11C
-    std::uint8_t                                             unk120;                  // 120; guess: set while saves only count bytes
+    std::uint8_t                                             unk120;                  // 120; guess: set while saves only count bytes; skipPayload in the solved BGSSaveGameBuffer_639990.h
     std::uint64_t                                            tickCount;               // 128
     std::uint8_t                                             unk130;                  // 130
     FixedString260                                           lastFile;                // 138; the name of the save used last

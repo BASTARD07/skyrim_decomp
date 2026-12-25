@@ -7,14 +7,14 @@
 
 // Drops the styled text, stores the new plain text and reports the change through OnTextChanged.
 // guess: then takes over a copy of the given styled text.
-void Scaleform::GFx::Clipboard::Functiond9d5b0(const wchar_t* newText, std::size_t newLength, const StyledText& other)
+void Scaleform::GFx::Clipboard::Functiond9d5b0(const wchar_t* newText, std::size_t newLength, const Render::Text::StyledText& other)
 {
     if (styledText) {
         styledText->Release();
         styledText = nullptr;
     }
-    text.SetString(newText, newLength);
-    OnTextChanged(text.GetText(), text.GetLength());
+    plainText.SetString(newText, newLength);
+    OnTextChanged(plainText.GetText(), plainText.GetLength());
 
     Functiond9d270(other);
 }
