@@ -51,14 +51,15 @@ refused function of them are reviewed again with the earlier answers shown. A re
 own new approval. If the approved one is now refused too, the others like it are refused with it. Otherwise the first answers stand.
 Only plausibility and hygiene refusals of units with one function are settled this way.
 
-A bot takes one PR at a time and finishes it before the next one starts. If a PR fails on a fault of the bot or its
+A bot works on up to three PRs at a time. One that waits for an outside job, such as the hash run or a paused reviewer, gives its
+place to the next PR and is looked at again every one to five minutes. Two PRs may wait like this besides the three in
+work, so a bot has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
 machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
 ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
 and if other PRs are waiting it opens one issue that names the PR and the reason.
 An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
-A PR that waits for its author holds nothing up. One that waits for an outside job, such as the hash run, or whose review
-timed out, holds the next one up for at most an hour. To take more at once, set `SR_PRS_AT_ONCE` to `"2"` or `"3"` in `[extra_env]`. The third starts only while the machine has room: at most twice as much load as
+A PR that waits for its author holds nothing up. To work on fewer at once, set `SR_PRS_AT_ONCE` to `"1"` or `"2"` in `[extra_env]`. The third starts only while the machine has room: at most twice as much load as
 it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
 
 The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
@@ -218,7 +219,7 @@ When Codex reports an account or capacity failure (out of credits, rate limit, e
 its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. One review call may take
 10 minutes; then it is ended and tried again later, with a growing delay. After seven timeouts in a row the bot gives
 the PR back until a new push or a deploy. A timeout makes only
-that PR wait, and holds the next one up for at most an hour. The `agy` backend has no pause.
+that PR wait, while other PRs go on. The `agy` backend has no pause.
 
 ### One PR from a desktop session
 
@@ -242,18 +243,21 @@ answers are kept. It refuses to start while the service or another session uses 
 that failed on a fault it also refuses any other PR until that one gets past it, closes or gets a new head. `session` is not a
 backend for the polling bot.
 
-When the review or the precheck rejects functions, the run stops before the merge and prints `FIX OR LAND` with each reason,
+When the precheck rejects functions, the run stops before the review, so that one review also covers what is fixed. If approvals
+of an earlier head still carry over, that review comes first. A leak that only the review would find is therefore found
+after such a fix; the leak scan itself runs before it. When the review rejects functions, the run stops before the merge. Both print `FIX OR LAND` with each reason,
 the files that may be edited and a folder at the PR's head. Then run the same command again with one of these:
 
 - `--fix`, after small problems (a wrong comment, a missing label, a naming slip) were corrected in that folder, uncommitted. It
   compiles the edited units, pushes one commit to the contributor's branch and goes on with the new head: both hosts compare
-  everything again, and a fresh reviewer judges the changed units. The contributor stays the author; the squash commit
+  everything again, and a fresh reviewer judges every function that has no approval yet. The contributor stays the author; the squash commit
   names the operator as co-author and says which functions the fix was for, and the contributor keeps the credit for
   them. The leak scan reads the commit before it is pushed. When main's tools or workflows changed since the branch
-  started, main is merged into it right after the fix, so CI does not judge the fix by older rules.
-- `--land`, to leave the rejected functions out and merge the rest. Real rework belongs to the author.
+  started, main is merged into it right after the fix, so CI does not judge the fix by older rules. For the same reason
+  a hash run that failed without a result under older rules is not repeated, by the polling bot either: main is merged first.
+- `--land`, to leave the listed functions out and go on. If the review then rejects others, the run stops and offers again. Real rework belongs to the author.
 
-A PR gets one fix. A fix that would break a header rule is not pushed. One exception: a fix already pushed that broke a
+A PR gets one fix, before or after the review. A fix that would break a header rule is not pushed. One exception: a fix already pushed that broke a
 header rule is corrected once; `--fix` names the folder, and the next `--fix` pushes it. Whoever makes it never answers the review that follows. The approvals that carry over are limited by
 [verification.md](verification.md#small-fixes-from-a-session). Without maintainer edits on the branch nothing is offered.
 
