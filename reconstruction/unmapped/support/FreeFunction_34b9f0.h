@@ -7,14 +7,14 @@
 // ScriptLine_34b9f0, ScriptToken_34b9f0, CompileFunction_34b9f0: GUESS(low); the words are those of the f4_decomp file named in the .cpp, not known as names of the engine
 // ScriptCompiler_34b9f0, ScriptCompileData_34b9f0, ScriptFunction_34b9f0, ScriptParameter_34b9f0: GUESS(low); the words are those of the f4_decomp file named in the .cpp, not known as names of the engine
 // Function34bfd0, Function34a130, Function347400, g_table_208d130, g_table1_34b9f0, unk00, unk48, unk410, unk30, unk40, c, g_text1_34b9f0, g_text2_34b9f0, g_text3_34b9f0: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
-// isalpha: GUESS(low); the C runtime function, declared here because its header is not an allowed include
+// isalpha: OBSERVED; C runtime import
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
-// Tells whether a character is a letter. It is imported from the C runtime; its header is not an allowed include.
+// Tells whether a character is a letter. The C runtime's function; the runtime's own header declares it as imported, too.
 extern "C" __declspec(dllimport) int isalpha(int c);
 
 struct ScriptCompiler_34b9f0;

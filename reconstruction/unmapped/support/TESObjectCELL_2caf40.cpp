@@ -19,6 +19,7 @@ BSPortalGraph_2caf40* TESObjectCELL_2caf40::CreatePortalGraph()
             pLoadedData->spPortalGraph->uiWorldID = worldID;
         } else {
             pWorldSpace->CreatePortalGraph();
+            // NOTE: original: the cell's pointer is assigned null although it was null before the call. The pointer's own assignment compares again, so it releases a graph only if that call had set one.
             pLoadedData->spPortalGraph = nullptr;
         }
     }

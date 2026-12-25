@@ -34,16 +34,7 @@ struct NiQuaternion_f6e150
 // Partial view of NiAnimationKey: the unknown members only keep the places.
 struct NiAnimationKey_f6e150
 {
-    enum KeyType
-    {
-        NOINTERP = 0,
-        LINKEY = 1,
-        BEZKEY = 2,
-        TCBKEY = 3,
-        EULERKEY = 4,
-        STEPKEY = 5,
-        NUMKEYTYPES = 6
-    };
+    enum KeyType : std::int32_t;
 
     std::uint32_t unk00;  // 00
 };

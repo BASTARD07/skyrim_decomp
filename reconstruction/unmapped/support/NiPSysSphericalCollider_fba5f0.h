@@ -101,7 +101,7 @@ struct NiPSysData_fba5f0
 class NiPSysCollider_fba5f0 : public NiRefObject_fba5f0
 {
 public:
-    virtual NiPSysCollider_fba5f0* Resolve(float fInitialTime, float& fCollisionTime, NiPSysData_fba5f0* pkData, std::uint16_t usCurParticle, const NiPoint3_fba5f0& arPosition);  // 02
+    virtual NiPSysCollider_fba5f0* Resolve(float fInitialTime, float& fCollisionTime, NiPSysData_fba5f0* pkData, std::uint16_t usCurParticle, const NiPoint3_fba5f0& arPosition);  // 02, callee at 0xfc1ef0, declared only
 
     std::uint64_t   unk10[2];           // 10
     NiPoint3_fba5f0 m_kCollisionPoint;  // 20

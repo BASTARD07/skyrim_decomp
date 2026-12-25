@@ -82,8 +82,8 @@ constexpr float kStopDistance_11da7e0 = 10.0f;
 // How many steps the search inside one piece takes.
 constexpr std::uint32_t kSearchSteps_11da7e0 = 10;
 
-void Function190410(HermiteSegment_11da7e0&, const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);
-void Function11daaf0(const HermiteSegment_11da7e0*, CurveTest_11da7e0, void*, float, std::uint32_t, float&, NiPoint3&, float&);
+void Function190410(HermiteSegment_11da7e0&, const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);  // callee at 0x190410, declared only
+void Function11daaf0(const HermiteSegment_11da7e0*, CurveTest_11da7e0, void*, float, std::uint32_t, float&, NiPoint3&, float&);  // callee at 0x11daaf0, declared only
 
 // Searches the path from a starting parameter for the best parameter and point that the test accepts.
 void Function11da7e0(const CurvePath_11da7e0* path, CurveTest_11da7e0 test, NiPoint3& query, float start, float& parameter,

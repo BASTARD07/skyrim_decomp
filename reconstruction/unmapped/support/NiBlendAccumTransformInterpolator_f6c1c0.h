@@ -27,7 +27,7 @@ public:
     {
     }
 
-    // Tells whether no part of the transform has been set.
+    // Tells whether the transform is unset, judged by the scale and the first component of the rotation and of the translation.
     bool invalid() const { return scale == -FLT_MAX && rotate.x == -FLT_MAX && translate.x == -FLT_MAX; }
 
     // Writes the inverse of this transform.

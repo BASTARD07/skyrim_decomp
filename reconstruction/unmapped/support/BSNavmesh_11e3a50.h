@@ -65,7 +65,7 @@ struct BSNavmeshTriangle_11e3a50
 };
 static_assert(sizeof(BSNavmeshTriangle_11e3a50) == 0x10, "BSNavmeshTriangle_11e3a50 size");
 
-// Partial view of BSTArray: its two bases, storage and size.
+// Partial view of BSTArray: its two bases.
 struct BSTArray_11e3a50 : public BSTArrayHeapAllocator_11e3a50, public BSTArrayBase_11e3a50
 {
 };

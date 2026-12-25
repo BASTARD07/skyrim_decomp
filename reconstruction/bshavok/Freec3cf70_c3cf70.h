@@ -14,7 +14,7 @@
 #include "Owneraa5f90.h"
 #include "hkStaticClassNameRegistry_b323f0.h"
 
-// Returns the version text of the running program.
+// Returns a version text; a guess is that it is that of the running program.
 // NOTE: a merged header declares this address as a member function; the call here passes no object.
 const char* GetContentsVersion_b34220();
 

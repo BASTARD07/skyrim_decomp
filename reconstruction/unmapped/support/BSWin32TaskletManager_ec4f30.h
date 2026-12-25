@@ -67,8 +67,8 @@ struct BSWin32TaskletManager_ec4f30 : public BSTaskletManager_ec4f30
     // stopping at the first failure, and, when at least one was made, sets uiFlags and starts the init thread.
     BSWin32TaskletManager_ec4f30(std::uint32_t auiNumThreads);
     void Unk_00() override;  // 00
-    static unsigned long __stdcall ThreadProc(void* manager);      // 0xec59b0
-    static unsigned long __stdcall Functionec5980(void* manager);  // 0xec5980
+    static unsigned long __stdcall ThreadProc(void* manager);      // callee at 0xec59b0, declared only
+    static unsigned long __stdcall Functionec5980(void* manager);  // callee at 0xec5980, declared only
 
     void*         hInitThreadHandle;    // 20
     std::uint32_t uiNumThreads;         // 28

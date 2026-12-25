@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: Bounds_11ec460::Function11ec460, NiPoint3::operator=, NiPoint3::operator-, NiPoint3::squared.
+// Resemblance: the origin check reports NiPoint3::operator- as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 (MIT); that file was not opened while drafting and nothing was adapted from it.
 // Bounds_11ec460::Function11ec460: GUESS(low); the name is our own, the body is adapted from the f4_decomp file
 // Triangle, squared, x, y, z, index, nearest, distance, i, tri, corners, dz, height, j, candidate, next, d, result, p: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // low, high, triangles, vertices, count, point: GUESS(low); members and parameter of those of the f4_decomp file Bounds, spelled as there
@@ -75,6 +76,6 @@ extern NiPoint3       g_unsetPoint20ced88;    // start value of an edge's neares
 extern const NiPoint3 g_pointOrigin331c458;  // answer for a point inside the box
 
 // Says whether a point lies over a triangle within the given heights, and gives the height difference.
-bool Function11fa5f0(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, float&, float, float);
+bool Function11fa5f0(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, float&, float, float);  // callee at 0x11fa5f0, declared only
 // Gives the point of an edge that is nearest to a point.
-void Function11f8f00(const NiPoint3&, const NiPoint3&, const NiPoint3&, NiPoint3&);
+void Function11f8f00(const NiPoint3&, const NiPoint3&, const NiPoint3&, NiPoint3&);  // callee at 0x11f8f00, declared only

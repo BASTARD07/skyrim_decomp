@@ -61,7 +61,7 @@ public:
         }
     }
 
-    // volatile: a reference count that several threads change, declared volatile as the reference counts in the headers of main are.
+    // volatile: a reference count that several threads change, declared volatile as refCount in bscore/BSHandleRefObject.h of main is.
     volatile long m_uiRefCount;  // 08
 };
 
