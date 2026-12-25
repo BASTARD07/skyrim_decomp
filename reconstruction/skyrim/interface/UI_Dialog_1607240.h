@@ -16,7 +16,7 @@
 
 void Function1609bc0(UI_element* element);  // callee at 0x1609bc0, declared only
 
-// The input a menu page reads; only the buttons the dialog uses are named.
+// The input a menu page reads, as far as the dialog shows it: elements of 0x14 bytes with a flag at 10, read at the indexes named below. How many there are, and what stands before them, is a guess.
 struct InputState1607240
 {
     struct Button

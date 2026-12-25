@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and sizes; sibling sources; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and sizes; sibling sources; sibling symbol map; the pinned image listing).
 // Code origin: original, written from the listing, except the iterator, array and pointer helpers, which follow the sister and community sources cited below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTArrayIterator, from the first sister file cited below, without its const base class; the array and pointer accessors in the header, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h and BSTSmartPointer.h (MIT); shortened, without assertions. The lock guard and its Unlock body come from the included shared headers bscore/BSSpinLockGuard_199fa0.h and bscore/BSSpinLock.h.
