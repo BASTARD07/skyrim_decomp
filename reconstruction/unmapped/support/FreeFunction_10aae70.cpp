@@ -8,7 +8,8 @@
 
 namespace
 {
-    void WriteBlock_10aae70(Stream_10aae70* s, const void* data, std::int32_t bytes, std::int32_t elem_size)
+    // Writes a block to the stream and accumulates the returned byte count.
+    inline void WriteBlock_10aae70(Stream_10aae70* s, const void* data, std::int32_t bytes, std::int32_t elem_size)
     {
         s->written_08 += s->write_18(s, data, bytes, &elem_size, 1);
     }
