@@ -277,8 +277,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 117,
-      "matched_bytes": 11742
+      "verified_matches": 131,
+      "matched_bytes": 13983
     },
     "staff-member": {
       "handle": "staff-member",
@@ -331,8 +331,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3264,
-      "matched_bytes": 282675
+      "verified_matches": 3359,
+      "matched_bytes": 294646
     },
     "v-macrev": {
       "handle": "v-macrev",
