@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, community headers and sibling symbol-file names; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; sibling source f3_decomp and f4_decomp, not opened while drafting; through the included headers, community headers and sibling symbol-file names; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GetLocation4485f0, WorldPlace, position, space, WorldPlace::WorldPlace, a_position, a_space, a_other, a_place, reference, unk00, unk08, GetPlace2f0b70, g_noPoint20ced88: GUESS(low)
