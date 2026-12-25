@@ -23,7 +23,7 @@ extern std::uint8_t g_alloca6c5c0[];
 extern void InitAlloca6c5c0(void* alloc, std::int32_t* state);
 extern void* Alloca6c5c0(void* alloc, std::uint32_t size, std::uint32_t align, std::uint32_t flag);
 
-// noinline: the target calls this instance out of line
+// noinline: the compared Slot00 (0xa6c5c0) calls this instance of the copy constructor out of line
 extern template BSTArray<BSPlatform::TextPair, BSTArrayHeapAllocator>::BSTArray(const BSTArray<BSPlatform::TextPair, BSTArrayHeapAllocator>&);
 
 struct Callablea6c5c0 {

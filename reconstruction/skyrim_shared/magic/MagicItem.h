@@ -8,6 +8,8 @@
 // IsMagicItem: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetSpellType: CRASHLOGGER_PDB(59818@2026.10.24)
 // Unk_00..Unk_28, Unk_2A..Unk_52: GUESS(low); stand-in slots before the spell-type accessor
+// Unk_54..Unk_65: GUESS(low); stand-in slots between the spell-type accessor and the skill accessor
+// GetAssociatedSkill: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name of the SpellItem override at 0x155440
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // MagicTarget, GetActiveEffectList, ActiveEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552E80: CRASHLOGGER_PDB(59818@2026.10.24)

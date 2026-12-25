@@ -10,8 +10,7 @@
 // Plays this sound as a menu sound through the audio manager.
 void BGSSoundDescriptorForm::PlayMenuSound()
 {
-    // NOTE: original returns at once for a null this, although it is a member function; callers hold the descriptor
-    // in a pointer that may be empty, and the test was written here once instead of at each of them.
+    // NOTE: original returns at once for a null this, although it is a member function.
     if (!this) {
         return;
     }

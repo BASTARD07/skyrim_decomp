@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; CommonLibSSE-NG, MIT, a community library, for the script parameter names; the pinned image listing; skyrim/papyrus/Faction_a34b50.h and bsscript/ConsoleFunctions_353760.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; CommonLibSSE-NG, MIT, a community library, for the script parameter names; the pinned image listing; skyrim/papyrus/Faction_a34b50.h, skyrim_shared/actors/PlayerCharacter_74b6a0.h and bsscript/ConsoleFunctions_353760.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // targetActor, targetForm, selfActor, handle, foundActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
@@ -15,6 +15,7 @@
 
 #include "../../bsscript/ConsoleFunctions_353760.h"
 #include "../../skyrim/papyrus/Faction_a34b50.h"
+#include "../../skyrim_shared/actors/PlayerCharacter_74b6a0.h"
 
 // Reads an optional actor and faction and, only when the reference is an actor, raises the assault alarm against the player: with neither given, for the reference; else for the given actor when it is not the player; else, with a faction, for an actor found from it. Returns true in every case.
 bool Function356aa0(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj,

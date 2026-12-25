@@ -7,34 +7,19 @@
 #include "BeamProjectile_7e0970.h"
 
 // Recursively traverses a scene node hierarchy and registers the beam projectile on any procedural geometry event sources.
+// The walk can end early on kStop; this visitor always answers kContinue, so it sees every node.
 VisitControl BeamProjectile::RegisterProceduralGeomSinks(NiAVObject* a_object, BeamSinkContext* a_ctx)
 {
-    VisitControl result = VisitControl::kContinue;
-    if (a_object != nullptr)
-    {
-        NiNode* const node = a_object->AsNode();
-        if (node != nullptr)
+    const auto visit = [a_ctx](NiNode* a_node) {
+        BeamGeomExtraData* const extra = a_node->GetExtraData(g_proceduralGeomExtraName);
+        if (extra != nullptr)
         {
-            BeamGeomExtraData* const extra = node->GetExtraData(g_proceduralGeomExtraName);
-            if (extra != nullptr)
-            {
-                BeamProjectile* const beam = a_ctx->beam;
-                BeamEventSink* const  sink = (beam != nullptr) ? &beam->sink1E0 : nullptr;
-                extra->eventSource48.AddEventSink(sink);
-            }
-
-            const std::uint32_t count = node->childCount122;
-            // NOTE: original ends the walk on kStop, which this visitor never answers: it registers on every node.
-            // The test is the common shape of a scene graph visitor, whose other users can stop early.
-            for (std::uint32_t i = 0u; i < count && result != VisitControl::kStop; ++i)
-            {
-                NiAVObject* const child = node->children118[i];
-                if (child != nullptr)
-                {
-                    result = RegisterProceduralGeomSinks(child, a_ctx);
-                }
-            }
+            BeamProjectile* const beam = a_ctx->beam;
+            BeamEventSink* const  sink = (beam != nullptr) ? &beam->sink1E0 : nullptr;
+            extra->eventSource48.AddEventSink(sink);
         }
-    }
-    return result;
+        return VisitControl::kContinue;
+    };
+    const auto descend = [a_ctx](NiAVObject* a_child) { return RegisterProceduralGeomSinks(a_child, a_ctx); };
+    return TraverseScenegraphNodes(a_object, visit, descend);
 }

@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSWin32TaskletManager, BSTaskletManagerBase, BSTaskletManagerBase::~BSTaskletManagerBase, CloseHandle, DeleteCriticalSection, a_handle, a_criticalSection, BSWin32TaskletManager::unk08, BSWin32TaskletManager::criticalSection80, BSWin32TaskletManager::unk81, BSWin32TaskletManager::handle4A8, BSWin32TaskletManager::unk4B0: GUESS(low)
 // BSWin32TaskletManager::BSWin32TaskletManager, a_taskletCount: GUESS(low)
-// BSWin32TaskletManager::GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSWin32TaskletManager::GetSingleton: from bsinput/BSWin32TaskletManager_ec3870.h, labelled there
+// 0xec4f30, 0xAB0: OBSERVED; the constructor that GetSingleton at 0xec3870 calls, and the size the deleting destructor at 0xec59e0 frees
 // BSWin32TaskletManager::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 

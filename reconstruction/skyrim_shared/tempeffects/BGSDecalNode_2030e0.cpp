@@ -11,8 +11,7 @@
 BGSDecalNode::BGSDecalNode() :
     NiNode(0)
 {
-    // BUG: original reads isSkinned here although neither this constructor nor a base constructor has stored it, so the
-    // name depends on what the allocation held; a flag parameter or a member initialiser was probably forgotten.
+    // BUG: original reads isSkinned here before anything in this constructor has stored it, and picks the name from that value.
     if (isSkinned) {
         SetName(FixedStrings::GetSingleton()->skinnedDecalNode);
     } else {

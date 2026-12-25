@@ -7,6 +7,7 @@
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, visitor: GUESS(low) STANDIN; placeholder names
 // BSAnimationGraphEvent, BSTEventSink, IAnimationGraphManagerHolder, SimpleAnimationGraphManagerHolder: from gamebryo/nianimation/SimpleAnimationGraphManagerHolder.h, labelled there
 // ReferenceEffect: from skyrim_shared/tempeffects/ReferenceEffect_5dbae0.h, labelled there
+// BGSLoadGameBuffer: from skyrim_shared/tempeffects/BSTempEffect.h, labelled there
 #pragma once
 
 #include <cstddef>

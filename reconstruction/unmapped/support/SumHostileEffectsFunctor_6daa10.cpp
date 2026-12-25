@@ -13,7 +13,7 @@ std::uint32_t SumHostileEffectsFunctor::Func1_140635D60(HostileActiveEffect* a_e
     {
         HostileEffectSetting* base = a_effect->baseEffect;
         // BUG: original lets an effect without a base effect pass this test and then reads its conditions below.
-        // The test treats a missing base like a set actor value; an active effect is expected to always have one.
+        // The test treats a missing base like a set actor value.
         if (base == nullptr || base->actorValue != 0)
         {
             if (a_effect->GetCost(false) > 0.0f)

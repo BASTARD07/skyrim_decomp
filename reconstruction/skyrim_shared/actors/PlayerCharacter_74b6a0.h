@@ -1,17 +1,20 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; skyrim/papyrus/Faction_a34b50.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, Function74b6a0, BSSpinLockGuard, _lock, Lookup772010, unk3E8, unk5A8, a_key: GUESS(low); stand-in members and classes
+// PlayerCharacter, Actor: from skyrim/papyrus/Faction_a34b50.h, labelled there
+// Function74b6a0, BSSpinLockGuard, _lock, Lookup772010, unk3E8, unk5A8, a_key: GUESS(low); stand-in members and classes
 // Table74b6a0, Table74b6a0::Entry, unk00, capacity, freeCount, freeIndex, sentinel, unk20, entries, key, value, next: GUESS(low); the fields are the ones the callee at 0x772010 reads
 // BSSpinLock, Unlock, _owningThread, _lockCount, GetCurrentThreadId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none known. The origin check reports BSSpinLock::Unlock as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT) and powerof3/CommonLibSSE@654e55f src/RE/B/BSAtomic.cpp (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
 // a_lock, a_table: GUESS(low) STANDIN; placeholder names
-// guard, unk000, unk08, unk3F0: GUESS(low) STANDIN; placeholder names
+// guard, unk100, unk08, unk3F0: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "../../skyrim/papyrus/Faction_a34b50.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -79,12 +82,12 @@ static_assert(sizeof(Table74b6a0) == 0x30, "Table74b6a0 size");
 
 void Lookup772010(Table74b6a0* a_table, const std::uint64_t& a_key);
 
-class PlayerCharacter
+class PlayerCharacter : public Actor
 {
 public:
     void Function74b6a0(std::uint64_t a_key);  // compared: 0x74b6a0
 
-    std::uint8_t unk000[0x3E8];  // 000
+    std::uint8_t unk100[0x3E8 - 0x100];  // 100
     BSSpinLock unk3E8;           // 3E8
     std::uint8_t unk3F0[0x5A8 - 0x3F0];  // 3F0
     Table74b6a0 unk5A8;          // 5A8

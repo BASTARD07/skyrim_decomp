@@ -6,6 +6,9 @@
 // TESBoundObject::boundData, TESBoundObject::pad2C, TESLeveledList::entries, TESLeveledList::chanceNone, TESLeveledList::llFlags, TESLeveledList::numEntries, TESLeveledList::unk13, TESLeveledList::pad14, TESLeveledList::unk18, TESLeveledList::chanceGlobal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESLevSpell::SaveGame, TESLevSpell::LoadGame, TESLevSpell::Revert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESLeveledList::SaveGame, TESLeveledList::LoadGame, TESLeveledList::Revert: STANDIN GUESS(low)
+// TESLeveledList::GetChanceNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESLeveledList::GetCalcAllBelow, TESLeveledList::Unk_05, TESLeveledList::Unk_06, MagicSystem::School::kNone: GUESS(low); kNone is the only value declared, the set is not recovered
+// TESLevSpell::CalculateCurrentForm, MagicSystem::School: declared for unmapped/support/TESLevSpell_272fa0.h, labelled there
 #pragma once
 
 #include <cstdint>

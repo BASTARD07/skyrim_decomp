@@ -4,7 +4,8 @@
 // BeamProjectile, BeamProjectile::RegisterProceduralGeomSinks, NiAVObject, NiNode, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetExtraData, AsNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VisitControl, kContinue, kStop, BeamEventSink, BeamEventSource, BeamGeomExtraData, BeamSinkContext, g_proceduralGeomExtraName, AddEventSink, Slot00, Slot01, Slot02, eventSource48, children118, childCount122, beam, unk00, unk120, unk08, data: GUESS(low)
-// a_ctx, a_name, a_object, a_sink, child, count, extra, i, node, result, sink: GUESS(low) STANDIN; placeholder names
+// TraverseScenegraphNodes, Visitor, Descend: GUESS(low); the walk and its parameters are named here
+// a_ctx, a_name, a_object, a_sink, a_visitor, a_descend, a_node, a_child, visit, descend, child, count, extra, i, node, result, sink: GUESS(low) STANDIN; placeholder names
 // sink1E0: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -65,6 +66,32 @@ enum class VisitControl : std::uint32_t
     kContinue,
     kStop
 };
+
+// One level of a walk over the scene graph: calls the visitor on a node, then descends into each child until an answer
+// is kStop. The second argument is the call that walks a child, so that a recursive function can use this.
+template <class Visitor, class Descend>
+VisitControl TraverseScenegraphNodes(NiAVObject* a_object, Visitor a_visitor, Descend a_descend)
+{
+    VisitControl result = VisitControl::kContinue;
+    if (a_object != nullptr)
+    {
+        NiNode* const node = a_object->AsNode();
+        if (node != nullptr)
+        {
+            result = a_visitor(node);
+            const std::uint32_t count = node->childCount122;
+            for (std::uint32_t i = 0u; i < count && result != VisitControl::kStop; ++i)
+            {
+                NiAVObject* const child = node->children118[i];
+                if (child != nullptr)
+                {
+                    result = a_descend(child);
+                }
+            }
+        }
+    }
+    return result;
+}
 
 class BeamProjectile;
 
