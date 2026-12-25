@@ -14,6 +14,7 @@
 // A place in a list of records.
 struct RecordNode59b070
 {
+    // A node starts without a next one.
     explicit RecordNode59b070(const Content125ac80& a_record) : record(a_record), next(nullptr) {}
 
     // The nodes come from the engine's heap.

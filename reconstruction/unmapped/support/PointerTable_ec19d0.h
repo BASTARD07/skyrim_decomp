@@ -18,6 +18,7 @@ extern PointerTable* g_table3220a98;  // data at 0x3220a98
 class PointerTableBase
 {
 public:
+    // The table derives from this class and starts at the same address.
     PointerTableBase() { g_table3220a98 = reinterpret_cast<PointerTable*>(this); }
     ~PointerTableBase() { g_table3220a98 = nullptr; }
 };

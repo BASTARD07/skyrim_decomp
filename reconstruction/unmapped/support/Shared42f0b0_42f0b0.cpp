@@ -8,7 +8,7 @@
 
 #include <intrin.h>
 
-// Without an object it does nothing.
+// A null pointer is allowed.
 void Shared42f0b0::Release(Shared42f0b0* a_shared)
 {
     // Counts one owner less as one step, which is safe between threads.
