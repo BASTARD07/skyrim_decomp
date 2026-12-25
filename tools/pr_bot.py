@@ -3642,6 +3642,11 @@ class Bot:
         self.progress_cache_lock = threading.Lock()
         self.progress_cache = collections.OrderedDict()
         self.progress_tree_cache = {}
+        # Shared GitHub API read caches across slots (for_slot copies references).
+        self.gh_cache_lock = threading.Lock()
+        self.user_id_cache = {}
+        self.changed_files_cache = collections.OrderedDict()
+        self.self_review_cache = collections.OrderedDict()
 
     dry_folder = 'dry'  # where a dry run keeps its state; the early check has a folder of its own
 
@@ -4310,10 +4315,21 @@ class Bot:
             if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
                 self.run(['git', 'fetch', '--quiet', 'origin', head])
 
+    def user_id(self, login):
+        """Numeric GitHub user ID for `login`, cached permanently in memory across slots."""
+        key = str(login).casefold()
+        with self.gh_cache_lock:
+            if key in self.user_id_cache:
+                return self.user_id_cache[key]
+        uid = self.gh_json('api', f'users/{login}')['id']
+        with self.gh_cache_lock:
+            self.user_id_cache[key] = uid
+        return uid
+
     def changed_unit_texts(self, pr):
         """{unit: (head texts, merge-base texts)} of the PR's changed units, header and source in that order."""
         number, head = pr['number'], pr['headRefOid']
-        units = self_review.changed_units(self.changed_files(number))
+        units = self_review.changed_units(self.changed_files(number, head))
         if not units:
             return {}
         with self.root_lock:
@@ -4435,9 +4451,24 @@ class Bot:
         return True
 
     def self_review_rows(self, pr):
+        number, updated = pr['number'], pr.get('updatedAt')
+        cache, now = self.self_review_cache, self.clock()
+        if updated:
+            with self.gh_cache_lock:
+                hit = cache.get(number)
+                if hit is not None and hit[0] == updated and now - hit[1] < 300:
+                    cache.move_to_end(number)
+                    return list(hit[2])
         pages = self.gh_json('api', '--paginate', '--slurp',
-                             f'repos/{REPOSITORY}/issues/{pr["number"]}/comments?per_page=100', timeout=30)
-        return [row for page in pages for row in page]
+                             f'repos/{REPOSITORY}/issues/{number}/comments?per_page=100', timeout=30)
+        rows = [row for page in pages for row in page]
+        if updated:
+            with self.gh_cache_lock:
+                cache[number] = (updated, now, list(rows))
+                cache.move_to_end(number)
+                while len(cache) > 512:
+                    cache.popitem(last=False)
+        return rows
 
     def is_mechanical_fix(self, parent, commit):
         """True when `commit` is exactly the header trim or licence line this bot itself makes on `parent`.
@@ -4638,7 +4669,7 @@ class Bot:
                                  f'a small fix may only edit the offered files; also changed: {", ".join(wrong[:5])}')
         edits = {name: ((folder / name).read_bytes().decode('utf-8'), ['fix']) for _, name in rows}
         login = pr['author']['login']
-        uid = self.gh_json('api', f'users/{login}')['id']
+        uid = self.user_id(login)
         written = []
 
         def remember(sha):
@@ -4802,6 +4833,7 @@ class Bot:
         if len(linked_numbers) <= batch_claims.MAX_LINKED_CLAIMS:
             for linked in linked_numbers:
                 try:
+                    # Read fresh: an author who completes the claim after a hold leaves the PR itself unchanged.
                     issue = self.gh_json('api', f'repos/{REPOSITORY}/issues/{linked}')
                     # The timeline carries takeovers: a range someone else took over is no longer the author's.
                     batch_claims.activity(lambda path: self.gh_json('api', path), REPOSITORY, issue)
@@ -5370,6 +5402,8 @@ class Bot:
         else:
             return False
         if edited and not self.dry_run and self.github_env is not None:
+            with self.gh_cache_lock:
+                self.self_review_cache.pop(number, None)
             try:
                 write_json_atomic(self.work / 'last-sticky-edit.json', {'pr': number, 'time': stamp()})
             except OSError:
@@ -5398,10 +5432,23 @@ class Bot:
         return sizes
 
     # scope: the API, never the PR's own checks, because a fork can edit its workflows
-    def changed_files(self, number):
+    def changed_files(self, number, head=None):
+        """The PR's changed files as GitHub lists them now; with `head`, reused while that is still the head."""
+        cache = self.changed_files_cache
+        with self.gh_cache_lock:
+            if head and number in cache and cache[number][0] == head:
+                cache.move_to_end(number)
+                return list(cache[number][1])
         pages = json.loads(self.run(['gh', 'api', '--paginate', '--slurp',
-                                     f'repos/{REPOSITORY}/pulls/{number}/files']).stdout)
-        return [item for page in pages for item in page]
+                                     f'repos/{REPOSITORY}/pulls/{number}/files?per_page=100']).stdout)
+        files = [item for page in pages for item in page]
+        if head:
+            with self.gh_cache_lock:
+                cache[number] = (head, list(files))
+                cache.move_to_end(number)
+                while len(cache) > 512:
+                    cache.popitem(last=False)
+        return files
 
     CLEAN_DIRS = ('reconstruction', 'reports', 'data/target-hashes', 'docs/cookbook-notes', 'data/giveups',
                   'findings', giveup.DRAFT_DIR)
@@ -5669,7 +5716,7 @@ class Bot:
             return 'not-open'
         if self.history_problem(base, head):
             return 'history'
-        uid = self.gh_json('api', f'users/{login}')['id']
+        uid = self.user_id(login)
         message = (f'Merge contributor PR #{number} from {login}\n\n'
                    f'Everything in this PR had already landed through earlier PRs. This merge marks the PR '
                    f'merged and credits the author; the tree is unchanged.\n\n'
@@ -6981,7 +7028,7 @@ class Bot:
             return
         if self.latest_hash_run(head):
             return
-        if scope_problem(self.changed_files(number)):
+        if scope_problem(self.changed_files(number, head)):
             return
         self.probe_hash_run(number, head)
 
@@ -7667,7 +7714,7 @@ class Bot:
         if pr.get('mergeable') == 'CONFLICTING' and not state.get('merged'):
             return self.conflicting(pr, state)
         started = time.time()
-        files = state.once('scope', lambda: self.changed_files(number))
+        files = state.once('scope', lambda: self.changed_files(number, head))
         if any((f.get(field) or '').startswith(SCOPE_PREFIX)
                for f in files for field in ('filename', 'previous_filename')):
             self.check_self_review(pr, state, files=files)
@@ -8252,7 +8299,7 @@ class Bot:
                     if found:
                         raise Rejected('notes', notes_rejection(found))
                 login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
+                uid = self.user_id(login)
                 plural = 's' if len(files) != 1 else ''
                 only_lessons = all(NOTE_FILE.fullmatch(f['filename']) for f in files)
                 label = 'cookbook note' if only_lessons else 'near-miss file'
@@ -8353,7 +8400,7 @@ class Bot:
             refused = False
             with self.landing(number, head):
                 login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
+                uid = self.user_id(login)
                 plural = 's' if len(files) != 1 else ''
                 subject = f'Add {len(files)} finding{plural} (#{number})'
                 body = ('Findings only: static research prose; no function is claimed, compared or recorded by this '
@@ -8468,7 +8515,7 @@ class Bot:
             refused = False
             with self.landing(number, head):
                 login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
+                uid = self.user_id(login)
                 merged = self.merge_pr(number, head, *deletion_squash_message(number, login, uid, len(names)),
                                   judged=files, check=False)
                 if merged.returncode:
@@ -8636,7 +8683,7 @@ class Bot:
             refused = False
             with self.landing(number, head):
                 login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
+                uid = self.user_id(login)
                 plural = 's' if len(files) != 1 else ''
                 if lane == 'include':
                     subject = f'Respell includes in {len(files)} reconstruction file{plural} (#{number})'
@@ -8692,7 +8739,7 @@ class Bot:
             with self.landing(number, head):
                 if decision['merge'] and not state.get('merged'):
                     login = pr['author']['login']
-                    uid = self.gh_json('api', f'users/{login}')['id']
+                    uid = self.user_id(login)
                     merged = self.merge_pr(number, head, *carried_squash_message(number, login, uid, rvas),
                                       judged=files, check=False)
                     if merged.returncode:
@@ -8772,7 +8819,7 @@ class Bot:
             with self.landing(number, head):
                 if decision['merge'] and not state.get('merged'):
                     login = pr['author']['login']
-                    uid = self.gh_json('api', f'users/{login}')['id']
+                    uid = self.user_id(login)
                     merged = self.merge_pr(number, head, *mapping_squash_message(number, login, uid, count),
                                       judged=files, check=False)
                     if merged.returncode:
@@ -9334,9 +9381,9 @@ class Bot:
                     again = {int(r) for r in decision.get('companions') or ()}
                     matched = [int(r) for r, v in verdicts.items() if v == 'matched' and int(r) not in again]
                     login = pr['author']['login']
-                    uid = self.gh_json('api', f'users/{login}')['id']
+                    uid = self.user_id(login)
                     fix = self.applied_small_fix(number, head)
-                    fixer = ((fix['by'], self.gh_json('api', f'users/{fix["by"]}')['id'])
+                    fixer = ((fix['by'], self.user_id(fix['by']))
                              if fix and fix['by'].casefold() != login.casefold() else None)
                     subject, body = squash_message(number, login, uid, matched, again, fixer,
                                                    (fix or {}).get('functions', ()))
@@ -9628,7 +9675,7 @@ class Bot:
                 if not self.stage_duplicate_cleanup(scratch, main, head, git):
                     return None
                 login = info['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
+                uid = self.user_id(login)
                 subject = f'{message} and remove duplicate RVAs' if merging else 'Remove duplicate RVAs already on main'
                 message = f'{subject}\n\nCo-authored-by: {login} <{uid}+{login}@users.noreply.github.com>'
             if merging or dedupe:
@@ -9815,7 +9862,7 @@ class Bot:
             return False
         number, head = pr['number'], pr['headRefOid']
         login = pr['author']['login']
-        uid = self.gh_json('api', f'users/{login}')['id']
+        uid = self.user_id(login)
         def message(kept):
             lines = '\n'.join(f'- {name}: {", ".join(ks)}' for name, (_, ks) in sorted(kept.items()))
             return AUTOFIX_MESSAGE.format(lines=lines, login=login, uid=uid)
@@ -10710,7 +10757,7 @@ def mark_owner_reconstruction(bot, prs, known):
             continue
         key = (pr['number'], pr['headRefOid'])
         if key not in known:
-            known[key] = owner_pr_in_scope(bot.changed_files(pr['number']))
+            known[key] = owner_pr_in_scope(bot.changed_files(*key))
         if known[key]:
             pr['reconstruction_head'] = pr['headRefOid']
 
@@ -10850,7 +10897,7 @@ def current(slot, pr):
         # The tick's own listing carries the same fields and is seconds old: a second read would say the same.
         return pr if pollable([pr], slot.maintainers) else None
     live = slot.gh_json('pr', 'view', str(pr['number']), '-R', REPOSITORY, '--json',
-                        'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state')
+                        'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state,updatedAt')
     if live.pop('state', None) != 'OPEN':
         return None
     fresh = {**pr, **live}
