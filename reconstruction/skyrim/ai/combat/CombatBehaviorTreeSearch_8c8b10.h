@@ -4,7 +4,7 @@
 // CombatBehaviorTreeSearch, CombatBehaviorForceFail, CombatBehaviorSearchCenter, CombatBehaviorSearchWander: EXE_RTTI
 // CombatBehaviorTreeNodeUpdateFunction: EXE_RTTI STANDIN; a view of the node class of the same name, whose merged form derives from a base without a constructor
 // expression, CreateUpdateNode, a_expression, kSearchPriorityLow, kSearchPriorityHigh, g_setting20a3ae8, g_setting20a3c20, g_setting20a3c38, Function8ce1d0, a_setting, kText_1837640, kText_1965970, kText_1965980, kText_1965990, kText_19659a8, kText_19659b8, kText_19659c8, kText_19659d8, kText_19659e8, kText_1965a08, kText_1965a18, kText_1965a28, kText_1965a38, kText_1965a48, kText_1965a58, kText_1965a70, kText_1965a88, kText_1b58020, kText_1b59d38: GUESS(low)
-// CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ConditionalNode, MemberFunc, Func, GetNode, CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
+// CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ConditionalNode, MemberFunc, Func, GetNode, CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
 // CombatBehaviorContextSearch, CombatBehaviorSearch, CombatBehaviorSearchLocation, CombatBehaviorSearchInvestigateDoor, COMBAT_SEARCH_PRIORITY, Function8c67c0, Function8d0670: from skyrim/ai/combat/CombatBehaviorSearch.h, labelled there
 // CombatBehaviorFallbackSelector, CombatBehaviorIdle, CombatBehaviorParallel, CombatBehaviorRepeat, CombatBehaviorSequence, NextChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
