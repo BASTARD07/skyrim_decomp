@@ -2,6 +2,7 @@
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below.
 // Adapted bodies: BSMultiBoundOBB::WithinFrustum, with its flatness test in HasNoHeight, from the sibling file below (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_d_o2.cpp:64
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_c_o2.cpp:90 (the same test of the height in the WithinFrustum of the unturned box)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundOBB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSMultiBoundOBB::WithinFrustum: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -21,8 +22,7 @@ public:
 
     void Functionfcf840(NiPoint3* a_vertices) const;  // callee at 0xfcf840, declared only; works out the eight corners
 
-    // Tells whether the box is flat: all bits of the height are clear. The cited sibling copies the height into a whole number
-    // and tests that in the same way (line 72 of its file).
+    // Tells whether the box is flat. The test is on the stored bits, so only a positive zero counts and a negative zero does not.
     bool HasNoHeight() const
     {
         std::uint32_t heightBits;

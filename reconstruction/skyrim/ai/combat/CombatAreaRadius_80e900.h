@@ -8,7 +8,7 @@
 // CalculateIntersection, a_line, a_sphere, a_enter, a_leave: GUESS(low); the sibling reaches such a function through a table entry named pCalculateIntersection
 // g_value32049a0: GUESS(low); the name of the merged unit unmapped/support/ObjectRefHandle_20e10.h; guess: the number of the kind sphere
 // CombatAreaRadius::center, CombatAreaRadius::radius: GUESS(low); the names of the merged unit CombatAreaRadius_80e890.h
-// LineSegment::LineSegment, LineSegment::Set, a_start, a_vector, a_radius, Shape::kind, a_kind, CombatArea::unk*, CombatArea::Unk*, CombatAreaRadius::unk*: GUESS(low)
+// crossings, LineSegment::LineSegment, LineSegment::Set, a_start, a_vector, a_radius, Shape::kind, a_kind, CombatArea::unk*, CombatArea::Unk*, CombatAreaRadius::unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>

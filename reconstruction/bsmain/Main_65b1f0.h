@@ -7,7 +7,7 @@
 // BGSStoryEventManager, registeredEventIDs, events, eventArrayLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPortalGraph::FlushAlwaysRenderChildAdds: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPortalGraph: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, bases are left out
-// System3211948, g_system3211948, RefrDispatcher, g_refrDispatcher31df410, GrassManager, g_grassManager21a05f8, CombatManager, g_combatManager3254a78, g_secondsSinceLastFrame3275608, g_updateTime219e5f0, g_skipFlag32303b3: GUESS(low); names of merged units of this project
+// System3211948, g_system3211948, RefrDispatcher, g_refrDispatcher31df410, GrassManager, g_grassManager21a05f8, CombatManager, g_combatManager3254a78, g_skipFlag32303b3: GUESS(low); names of merged units of this project
 // StoryEventArray, StoryEventIdTable, StoryEventLock, data, size, unk08, capacity, freeCount, freeIndex, sentinel, unk20, entries, owningThread, lockCount: GUESS(low); the layout is the one of the merged unit skyrim_shared/quest/BGSStoryEventManager_532f90
 // System3211b68, g_system3211b68, g_lastUpdateTime21a3798, a_seconds, a_paused, unk00, unk0C, unk14: GUESS(low)
 // Main::Function658700, a_accumulate, singleton, Function65b1f0, Function5336e0, Function7e3880, Function54fe30, Function208b00, Function600d60, Function851a00, Function7c3f20, Function2d8c20: GUESS(low)
@@ -116,8 +116,6 @@ extern RefrDispatcher*     g_refrDispatcher31df410;
 extern GrassManager*       g_grassManager21a05f8;
 extern System3211b68*      g_system3211b68;
 extern CombatManager*      g_combatManager3254a78;
-extern float               g_secondsSinceLastFrame3275608;
-extern float               g_updateTime219e5f0;
 extern float               g_lastUpdateTime21a3798;
 extern std::uint8_t        g_skipFlag32303b3;
 

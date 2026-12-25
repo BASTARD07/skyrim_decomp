@@ -14,6 +14,7 @@ bool QueuedReference::BackgroundClone()
     const ObjectRefHandle handle = hRef;
     ReferencePtr          ref(handle);
     if (ref && ref->ShouldBackgroundClone()) {
+        // NOTE: original asks TESObjectREFR itself for the 3D, not the class of the object, as the cited sibling body does.
         if (g_tes32303b8->CanAttach3D(ref.get()) && !ref->TESObjectREFR::Get3D2()) {
             CreateAnimationGraph(ref);
             spCloned3D = ref->Load3D(true);

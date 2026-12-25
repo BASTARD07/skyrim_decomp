@@ -18,7 +18,7 @@ ObjectRefHandle Actor::GetHeadingTarget()
             return result;
         }
         if (GetPackageThatIsRunning() && this != g_player3230778) {
-            const ObjectRefHandle target = GetPackageTarget();
+            const ObjectRefHandle target = GetCurrentPackageTarget();
             const ObjectRefPtr    targetRef(target);
             if (targetRef) {
                 const float limit = GetMaxHeadTrackDistance();
@@ -27,7 +27,7 @@ ObjectRefHandle Actor::GetHeadingTarget()
                     // Too far away: the answer is the invalid handle, not the zero the process gave.
                     result = ObjectRefHandle{ g_invalidHandle219e55c };
                 } else {
-                    result = GetPackageTarget();
+                    result = GetCurrentPackageTarget();
                 }
             }
         }

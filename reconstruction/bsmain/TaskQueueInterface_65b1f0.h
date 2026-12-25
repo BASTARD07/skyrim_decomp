@@ -9,6 +9,7 @@
 // Function669410, a_object, a_argument: GUESS(low); as in the merged unit bscore/TaskQueueInterface_667b50.h
 // Function784ad0: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_379f60.h
 // g_taskQueue3242650, g_tes32303b8, g_processLists219e570: GUESS(low); the names of many merged units
+// g_secondsSinceLastFrame3275608, g_updateTime219e5f0: GUESS(low); as in the merged units skyrim/ai/DialoguePackage_7b91d0.h and gamebryo/nimain/NiAVObject_2d67d0.h
 // Function6670d0, Function667070, Function667130, Function77eb20, a_package, a_effect: GUESS(low)
 // BSTempEffect, Character, TESObjectREFR, TESPackage, TESWorldSpace, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
@@ -52,3 +53,7 @@ public:
 extern TaskQueueInterface* g_taskQueue3242650;     // data at 0x3242650
 extern TES*                g_tes32303b8;           // data at 0x32303b8
 extern ProcessLists*       g_processLists219e570;  // data at 0x219e570
+
+// The clock of the game. guess: the second is the current time, which ages are counted from.
+extern float g_secondsSinceLastFrame3275608;  // data at 0x3275608
+extern float g_updateTime219e5f0;             // data at 0x219e5f0

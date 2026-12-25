@@ -19,26 +19,26 @@ float TESNPC::Function3aff20(TESNPC* a_npc, TESForm* a_item)
 {
     float rating = 0.0f;
     if (a_item) {
-        // The kind of form as a plain number, as in the merged unit skyrim_shared/actors/Actor_69dce0.cpp.
-        switch (static_cast<std::uint32_t>(a_item->formType)) {
-        case static_cast<std::uint32_t>(FormType::Armor): {
+        switch (a_item->GetFormType()) {
+        case FORM_ARMO: {
             const TESObjectARMO* const armor = dynamic_cast<TESObjectARMO*>(a_item);
             if (armor) {
                 rating = armor->armorRating * kArmorRatingUnit;
             }
             break;
         }
-        case static_cast<std::uint32_t>(FormType::Light):
+        case FORM_LIGH:
             rating = kLightRating;
             break;
-        case static_cast<std::uint32_t>(FormType::Weapon): {
+        case FORM_WEAP: {
             TESObjectWEAP* const weapon = dynamic_cast<TESObjectWEAP*>(a_item);
             if (weapon) {
-                rating = static_cast<ActorValueOwner*>(a_npc)->Function41e980(weapon, kWholeRating, kWholeRating, false);
+                ActorValueOwner* const owner = a_npc;
+                rating = owner->Function41e980(weapon, kWholeRating, kWholeRating, false);
             }
             break;
         }
-        case static_cast<std::uint32_t>(FormType::Ammo):
+        case FORM_AMMO:
             if (dynamic_cast<TESAmmo*>(a_item)) {
                 rating = kWholeRating;
             }

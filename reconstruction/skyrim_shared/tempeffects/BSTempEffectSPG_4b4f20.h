@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling sources; community headers; sibling symbol data and 2013 map names; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; the table comes from bscore/BSTHashMap_3d90a0.h, which includes bscore/BSTScatterTable.h from main.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: FadeInSPG, StartFade, the constructor and BSTempEffectSPG::operator new (operatornew in the origin check), from the cited f4_decomp file (CC0-1.0); HashKey follows the merged overloads; the shared headers name theirs
+// Adapted bodies: FadeInSPG, StartFade, the constructor and BSTempEffectSPG::operator new (also written operatornew), from the cited f4_decomp file (CC0-1.0); HashKey follows the merged overloads; the shared headers name theirs
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_7_f4.cpp:366
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409e0000_b_f4_mbstarray.cpp:221 (GetValue)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d00000_f_o2.cpp:818 (the lookup loop)

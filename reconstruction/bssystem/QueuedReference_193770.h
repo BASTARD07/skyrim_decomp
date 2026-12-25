@@ -20,9 +20,8 @@
 #include "../bsmain/TaskQueueInterface_65b1f0.h"
 #include "BSQueuedResourceCollection_193770.h"
 
-// Takes the new object before it lets the old one go. The body at 0x19b940 is compared in a merged unit.
-template <>
-NiPointer<NiAVObject>& NiPointer<NiAVObject>::operator=(NiAVObject* a_rhs);  // callee at 0x19b940
+// noinline: own body at 0x19b940, compared in the merged unit unmapped/support/Obj19b940.cpp; the image calls it out of line from BackgroundClone
+extern template NiPointer<NiAVObject>& NiPointer<NiAVObject>::operator=(NiAVObject* a_rhs);  // callee at 0x19b940
 
 using ReferencePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 

@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources).
 // Code origin: the members follow the cited sibling bodies; one declaration for the units that share this class.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the node constructor and AddTail, from bssimplelist.cpp:38 (fnv_decomp) and f4blk_140160000_5_f4.cpp:91; BSSimpleList::operator new (BSSimpleList::operatornew in the origin check), from f4blk_140160000_5_f4.cpp:70; RemoveAll, from archive.cpp:5561 (f3_decomp); RemoveHead, from f3blk_00460000_o2.cpp:32965, with the deallocation parameters of f4g_140e605f0.cpp:161 (all CC0-1.0)
+// Adapted bodies: the node constructor and AddTail, from bssimplelist.cpp:38 (fnv_decomp) and f4blk_140160000_5_f4.cpp:91; BSSimpleList::operator new, from f4blk_140160000_5_f4.cpp:70; RemoveAll, from archive.cpp:5561 (f3_decomp); RemoveHead, from f3blk_00460000_o2.cpp:32965, with the deallocation parameters of f4g_140e605f0.cpp:161 (all CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_5_f4.cpp:91
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.cpp:38
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5561 (RemoveAll)

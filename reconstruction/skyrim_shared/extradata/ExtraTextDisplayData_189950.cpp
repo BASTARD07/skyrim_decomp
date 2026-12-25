@@ -23,6 +23,7 @@ void ExtraTextDisplayData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
         char buffer[kMaxNameLength];
         apLoadGameBuffer->LoadStringA(buffer);
         SetFixedString(&displayName, buffer, 0);
+        // NOTE: original: SetName stores the text once more and adds what belongs to a custom name.
         SetName(displayName.value);
     }
 }

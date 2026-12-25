@@ -9,7 +9,7 @@
 // FixedStrings, FixedStrings::tweenEntryDirection, FixedStrings::tweenPosition, FixedStrings::tweenRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // FixedStrings::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit skyrim/ai/AIProcess_7237c0.h
 // BSHandleRefObject: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
-// a_z, a_x, a_y, a_out, WrapAngle, a_angle, kTwoPi, unk000: GUESS(low)
+// directionName, positionName, rotationName, entryAngle, a_z, a_x, a_y, a_out, WrapAngle, a_angle, kTwoPi, unk000: GUESS(low)
 #pragma once
 
 #include <cmath>

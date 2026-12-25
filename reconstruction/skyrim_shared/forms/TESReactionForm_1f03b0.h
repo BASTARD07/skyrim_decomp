@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; community declarations; sibling symbol map through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies; offsets and calls follow the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: GROUP_REACTION::operator new (GROUP_REACTION::operatornew in the origin check) follows the cited sibling SetReaction unit (CC0-1.0); the shared headers name theirs
+// Adapted bodies: GROUP_REACTION::operator new (also written GROUP_REACTION::operatornew) follows the cited sibling SetReaction unit (CC0-1.0); the shared headers name theirs
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140165be0.cpp:78
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_5_f4.cpp:70
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_5_f4.cpp:91

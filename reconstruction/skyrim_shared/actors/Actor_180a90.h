@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers; sibling sources; sibling symbol map; CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: declarations, with short accessors named under Adapted bodies or written from the pinned image listing; one declaration for the units that share these classes.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Actor::GetEquippedObject and Actor::GetVendorFaction, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp (MIT); Actor::GetProcessLevel, from f4blk_140d80000_1_f4.cpp:379 (CC0-1.0); Actor::GetHandle follows the constructor of ObjectRefHandle in the merged unit skyrim_shared/actors/Character_69fea0.h
+// Adapted bodies: Actor::GetEquippedObject and Actor::GetVendorFaction, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp (MIT); Actor::GetProcessLevel, from f4blk_140d80000_1_f4.cpp:379 (CC0-1.0); Actor::GetCurrentPackageTarget, from the merged unit skyrim_shared/actors/Character_67f580.cpp; Actor::GetHandle follows the constructor of ObjectRefHandle in the merged unit skyrim_shared/actors/Character_69fea0.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_1_f4.cpp:379
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_1_o2.cpp:178
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_c_f4.cpp:698
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_e_o2.cpp:987
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_8_f4.cpp:538
@@ -10,7 +11,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140dc0000_4_f4.cpp:1147
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_b_f4.cpp:300 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The base lists are those of the image's run-time type information; a view that leaves out bases or members says so.
-// MagicTarget, postUpdateDispelList, MagicTarget::flags, a_spell, a_caster, a_effect, IMovementInterface, IMovementState, ActorState, actorState1, actorState2, GetFlyState, FLY_STATE, ATTACK_STATE_ENUM, kBowDraw, kBowAttached, kBowDrawn, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, IPostAnimationChannelUpdateFunctor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// MagicTarget, postUpdateDispelList, MagicTarget::flags, a_spell, a_caster, a_effect, IMovementInterface, IMovementState, ActorState, actorState1, actorState2, GetFlyState, FLY_STATE, ATTACK_STATE_ENUM, kBowDraw, kBowDrawn, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, IPostAnimationChannelUpdateFunctor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ActorState1, movingBack, movingForward, movingRight, movingLeft, ActorState1::unk04, walking, running, sprinting, sneaking, swimming, ActorState1::unk11, sitSleepState, flyState, lifeState, knockState, meleeAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::Dispel: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit unmapped/support/MagicTarget_5d0ed0; CommonLibSSE-NG calls it DispelEffect
 // MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h
@@ -33,7 +34,7 @@
 // g_player3230778: GUESS(low); the name of many merged units
 // CallPlayer748d10, a_flag: GUESS(low); as in the merged unit skyrim/camera/FirstPersonState_8f46d0.h
 // PlayerCharacter::Function776a80, GetSkills, GetHandWeapon, IsDrawingBow, handle: GUESS(low)
-// GetPackageTarget: GUESS(low); the step f4blk_140d90000_8_f4.cpp:538 takes twice, with the same test for an actor without a process
+// Actor::GetCurrentPackageTarget: CRASHLOGGER_PDB(59818@2026.10.24); body after the merged unit skyrim_shared/actors/Character_67f580.cpp, which writes the handle through a parameter; a similar accessor with the same test is in f4blk_140d80000_1_o2.cpp:178
 // ActorState::Unk14, IMovementState::Unk01 to IMovementState::Unk13, IPostAnimationChannelUpdateFunctor::Unk01, UnkA2 to UnkA5, UnkA7 to UnkB3, UnkB5 to UnkDE, unk00, unk000, MagicTarget::unk11, unk10, unk12, unk14, unk038, unk0E8, unk100, unk170, unk1E8, unk200, unk2B8, unk5A8: GUESS(low)
 // a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of TESObjectREFR::GetMagicCaster there
 // BGSInstancedQuestObjective, TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
@@ -89,7 +90,6 @@ static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 enum class ATTACK_STATE_ENUM : std::uint32_t
 {
     kBowDraw = 8,
-    kBowAttached = 9,
     kBowDrawn = 10
 };
 
@@ -362,8 +362,8 @@ public:
     // The package the actor's process runs, or null without a process.
     TESPackage* GetPackageThatIsRunning() const { return currentProcess ? currentProcess->GetPackageThatIsRunning() : nullptr; }
 
-    // What the running package is aimed at.
-    ObjectRefHandle GetPackageTarget() const
+    // What the running package is aimed at, or the empty handle without a process. The image also has the function by itself at 0x67f580.
+    ObjectRefHandle GetCurrentPackageTarget() const
     {
         ObjectRefHandle target{ g_invalidHandle219e55c };
         if (currentProcess) {

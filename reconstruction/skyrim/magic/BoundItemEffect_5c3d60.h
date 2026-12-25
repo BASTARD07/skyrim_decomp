@@ -31,7 +31,7 @@ class BGSDefaultObjectManager : public TESForm
 public:
     static BGSEquipSlot* GetLeftHandEquip();   // callee at 0x38fa30
     static BGSEquipSlot* GetRightHandEquip();  // callee at 0x38fa40
-    static TESForm*      Function38fa50();     // callee at 0x38fa50; guess: the slot for either hand
+    static TESForm*      Function38fa50();     // callee at 0x38fa50, a plain form as in the merged BGSDefaultObjectManager.h; guess: the slot for either hand
 };
 
 class ActorEquipManager

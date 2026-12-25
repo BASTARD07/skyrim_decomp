@@ -8,7 +8,7 @@
 // apTopic, GetDialogueType, arKey, arValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DialogueSubtypeInfo, eType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_dialogueSubtypeTable209ce50: GUESS(low); after the table name of the merged unit skyrim/interface/MenuTopicManager_5ee620.h, whose view starts eight bytes later
-// SetTopicArray, a_map, replaced: GUESS(low); the callee and parameter names of the merged unit gamebryo/nimain/Owner3dd510.h
+// SetTopicArray, a_map, replaced: GUESS(low); a name for the step the cited sibling body takes on its map; the callee is the one compared in the merged unit gamebryo/nimain/Owner3dd510.h
 // unk00, unk0C, unk10: GUESS(low)
 #pragma once
 
