@@ -1,0 +1,39 @@
+// Source exposure: mixed (the pinned image listing, its strings and its RTTI; declarations of unmapped/support/FreeFunction_1305bc0.h, unmapped/support/Option13115a0.h and unmapped/support/ServiceQueue_13485b0.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
+// Function12e3900, Response12dab80, Operation1360ce0, DownloadOptions1360ce0: GUESS(low) STANDIN
+// a_collectionId: GUESS(low)
+// Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
+#pragma once
+#include <cstddef>
+#include <cstdint>
+#include <memory>
+#include "FreeFunction_1305bc0.h"
+#include "Option13115a0.h"
+#include "ServiceQueue_13485b0.h"
+
+// The response of this request; its failure is reported by 0x12dab80.
+struct Response12dab80
+{
+    static ServiceResult Fail(ServiceError a_error, ServiceHolder<Response12dab80>&& a_response);  // 0x12dab80
+
+    std::uint8_t  unk000[0x4C0];  // 000
+    std::uint64_t sessionId;      // 4C0
+};
+static_assert(offsetof(Response12dab80, sessionId) == 0x4C0, "Response12dab80::sessionId offset");
+
+// The download options of this request; passed on unread.
+struct DownloadOptions1360ce0;
+
+// The queued operation of this request.
+class Operation1360ce0 : public ServiceOperation
+{
+public:
+    Operation1360ce0(std::shared_ptr<ServiceSession> a_session, const char* a_collectionId, const DownloadOptions1360ce0& a_options, ServiceHolder<Response12dab80>&& a_response);  // 0x1360ce0
+
+    static void Destroy(void* a_operation);  // 0x12d7440
+
+    std::uint8_t unk00008[0x23080];  // 00008
+};
+
+ServiceResult Function12e3900(std::uint64_t a_sessionId, const char* a_collectionId, const DownloadOptions1360ce0& a_options, ResponseFactory<Response12dab80>& a_factory);  // compared: 0x12e3900

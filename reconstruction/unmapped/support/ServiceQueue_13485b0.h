@@ -18,7 +18,8 @@ enum class ServiceError : std::uint64_t
 {
     kMissingArgument = 0x1000000000001,
     kNotReady = 0x1000000000006,
-    kNoSession = 0x3000000000000
+    kNoSession = 0x3000000000000,
+    kEmptyList = 0x2000000000005
 };
 
 // The session a request belongs to; only pointers to it are used here.
