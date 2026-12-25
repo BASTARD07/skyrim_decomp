@@ -16,7 +16,7 @@
 // Merge, SetCenterAndRadius, radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in reconstruction/gamebryo/nimain/NiNode_ee24d0.h
 // NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); as in the same header
 // a_center, a_radius: GUESS(low); as in the same header
-// Function1533780, bound, other, found, object, i, a_other, a_pos, kExtraRadius, Unk_01, Unk_02, unk00, unk08, unk0C: GUESS(low)
+// Function1533780, bound, other, found, object, i, a_other, a_pos, kExtraRadius, Unk_01, unk00, unk08, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,8 +24,9 @@
 
 // Partial view of the growable array.
 template <class T>
-struct BSTArray
+class BSTArray
 {
+public:
     // The first entry.
     T* data() { return _data; }
     // The number of entries.
@@ -39,8 +40,10 @@ struct BSTArray
     std::uint32_t _size;      // 10
 };
 
-struct NiPoint3
+class NiPoint3
 {
+
+public:
     // Copies the three coordinates.
     NiPoint3& operator=(const NiPoint3& a_other)
     {
@@ -77,8 +80,9 @@ struct NiBound
 static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 
 // Partial view of a scene object.
-struct NiAVObject
+class NiAVObject
 {
+public:
     std::uint32_t unk00[57];   // 00
     NiBound       worldBound;  // E4
 };

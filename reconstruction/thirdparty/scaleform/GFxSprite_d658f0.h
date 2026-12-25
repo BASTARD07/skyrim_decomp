@@ -4,23 +4,24 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142260000_d_o2.cpp:829 resembles Sprite::Restart (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GFxSprite, GFxASCharacter, GFxMovieRoot: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GFxSprite::movieRoot, GFxSprite::unk148, GFxSprite::currentFrame, GFxSprite::unk120: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxSprite::Functiond658f0, GFxSprite::Functiond5dff0, GFxSprite::children, GFxSprite::unk110, GFxSprite::gap150, GFxSprite::bit348_0, GFxSprite::bit348_1, GFxSprite::bits348_2, SpriteChildrend658f0, SpriteChildrend658f0::Functiond3aec0, SpriteChildrend658f0::Functiond3bd30, SpriteChildrend658f0::unk00, SpriteChildrend658f0::unk08, SpriteChildrend658f0::unk10, SpriteChildrend658f0::unk18, GFxASCharacter::unk08, GFxASCharacter::unkF1, GFxASCharacter::unkF2, GFxMovieRoot::unk0000, GFxMovieRoot::flags, a_arg: GUESS(low)
+// GFxSprite::Functiond658f0, GFxSprite::Functiond5dff0, GFxSprite::children, GFxSprite::unk110, GFxSprite::gap150, GFxSprite::bit348_0, GFxSprite::bit348_1, GFxSprite::bits348_2, SpriteChildrend658f0, SpriteChildrend658f0::Functiond3aec0, SpriteChildrend658f0::Functiond3bd30, SpriteChildrend658f0::unk10, GFxASCharacter::unk08, GFxASCharacter::unkF1, GFxASCharacter::unkF2, GFxMovieRoot::unk0000, GFxMovieRoot::flags, a_arg: GUESS(low)
+// SpriteChildrend658f0::entries, SpriteChildrend658f0::size, SpriteChildrend658f0::pending: GUESS(low); as in the merged unmapped/support/FreeFunction_d3bd30.h, which works on the same list
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// The list of child characters of a sprite.
+// The list of child characters of a sprite: an array and how many of its entries wait for removal.
 class SpriteChildrend658f0
 {
 public:
     void Functiond3aec0(std::uint32_t a_arg);
     void Functiond3bd30();
 
-    std::uint64_t unk00;  // 00
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
+    void**        entries;  // 00
+    std::uint64_t size;     // 08
+    std::uint64_t unk10;    // 10
+    std::uint64_t pending;  // 18
 };
 static_assert(sizeof(SpriteChildrend658f0) == 0x20, "child list size");
 

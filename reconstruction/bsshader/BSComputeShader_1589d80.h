@@ -10,7 +10,7 @@
 // Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // key, value, previousValue, capacity, freeCount, lastFree, sentinel, entries, Entry, table: GUESS(low); as in the merged bsscript/BSTScatterTableBase_9bad10.h and bsscript/SkyrimVM_9da5f0.h
 // ConstantPool3331f40, g_constantPool3331f40: GUESS(low); the names merged units such as bsshader/BSImagespaceShaderISMinifyContrast_158bfb0.h use. Here the same object makes a shader from a file, so it may be more than a pool
-// Function10102d0, Function1589d80, ShaderFile1589d80, unknown00, unk00, unk18, a_file, a_owner, a_shader, traits, count, i, shader: GUESS(low)
+// Function10102d0, Function1589d80, ShaderFile1589d80, unknown00, unk00, unk18, a_file, a_owner, traits, count, i, shader: GUESS(low)
 #pragma once
 
 #include <cstddef>

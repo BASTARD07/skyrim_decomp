@@ -9,11 +9,13 @@
 // BSHandleRefObject, NiPointer: declared and labelled in skyrim_shared/refs/BSPointerHandleLookup.h
 // Actor::Jump: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::GetControllingActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); other merged units call this callee GetMount, a name CrashLogger gives to 0x6d32c0
-// Actor, TESObjectREFR, TESObjectREFR::GetScale, TESForm, BGSAction, PlayerControls, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, GetObject, objects, objectInit, currentProcess, boolFlags, AIProcess, bhkCharacterController, context, hkpCharacterContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Actor, TESObjectREFR, TESObjectREFR::GetScale, TESForm, BGSAction, PlayerControls, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, GetObject, objects, objectInit, currentProcess, boolFlags, AIProcess, bhkCharacterController, context: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// hkReferencedObject, hkpCharacterContext, hkpCharacterStateManager, memSizeAndFlags, referenceCount, characterType, stateManager, currentState, previousState, filterEnable, maxLinearAcceleration, maxLinearVelocity, gain: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkReferencedObject::unk0C, hkpCharacterContext::unk014, hkpCharacterContext::unk29, hkpCharacterContext::unk2A: GUESS(low)
 // BSFixedString, ActionInput, ActionOutput, BGSActionData, TESActionData, Process, source, target, action, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit named above
 // AIProcess::GetCharacterController_14067BDF0: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkCharacterController::Jump, bhkCharacterController::GetState, canJump, height, baseHeight, controller: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// hkpCharacterContext::Functionb97880, PlayerControls::Function7ae440, TESForm::Slot00, ActionInput::Slot01, ActionInput::Slot02, ActionInput::Slot03, BGSActionData::Slot04, a_index, a_second, a_unk20, a_source, a_action, a_target, a_out, a_height, a_object, unk000, unk00, unk20, unk24, unk14, unk2C, unk5C, kObjectCount, kActionType2, kControlMode, kState5, jumper, actionData, TestBit, a_flags, a_bit: GUESS(low)
+// hkpCharacterContext::Functionb97880, PlayerControls::Function7ae440, ActionInput::Slot01, ActionInput::Slot02, ActionInput::Slot03, BGSActionData::Slot04, a_index, a_second, a_unk20, a_source, a_action, a_target, a_out, a_height, a_object, unk000, unk20, unk24, unk14, unk2C, unk5C, kObjectCount, kActionType2, kControlMode, kState5, jumper, actionData, TestBit, a_flags, a_bit: GUESS(low)
 // kActionJump, kGettingOnOffMountBit: GUESS(low); after the enumerators kActionJump and kGettingOnOffMount of CommonLibSSE-NG (MIT)
 // OBJ_REFR, objectReference, angle, location, BSReadWriteLock, _writerThread, BSReadWriteLock::_lock, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, BSExtraData, ExtraDataList, _extraData, ExtraDataList::_lock, IAnimationGraphManagerHolder, BSAnimationGraphEvent, LOADED_REF_DATA, TESObjectCELL, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members after the extra data list are 8 higher in this build
@@ -32,6 +34,7 @@
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class TESBoundObject;
+class hkpCharacterStateManager;
 class BSExtraData;
 class TESObjectCELL;
 struct BSAnimationGraphEvent;
@@ -64,8 +67,10 @@ class BGSAction : public TESForm
 {
 };
 
-struct NiPoint3
+class NiPoint3
 {
+
+public:
     float x;  // 00
     float y;  // 04
     float z;  // 08
@@ -135,11 +140,37 @@ public:
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-class hkpCharacterContext
+// Partial view: of the virtual functions only the destructor is declared.
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();  // 00
+
+    std::uint16_t memSizeAndFlags;  // 08
+    std::int16_t  referenceCount;   // 0A
+    std::uint32_t unk0C;            // 0C
+};
+static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
+
+// The state a character moves in; partial view.
+class hkpCharacterContext : public hkReferencedObject
 {
 public:
     std::int32_t Functionb97880() const;  // callee at 0xb97880
+
+    std::uint32_t                   characterType;          // 10
+    std::uint32_t                   unk014;                 // 14
+    const hkpCharacterStateManager* stateManager;           // 18
+    std::uint32_t                   currentState;           // 20
+    std::uint32_t                   previousState;          // 24
+    bool                            filterEnable;           // 28
+    std::uint8_t                    unk29;                  // 29
+    std::uint16_t                   unk2A;                  // 2A
+    float                           maxLinearAcceleration;  // 2C
+    float                           maxLinearVelocity;      // 30
+    float                           gain;                   // 34
 };
+static_assert(sizeof(hkpCharacterContext) == 0x38, "hkpCharacterContext size");
 
 // Moves a character through the physics world; partial view.
 class bhkCharacterController

@@ -6,12 +6,13 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdebris.cpp:112
 // TESForm, TESForm::~TESForm, TESForm::InitializeDataComponent, TESForm::ClearDataComponent, TESForm::CopyComponent, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, TESForm::RemoveChange, TESForm::FindInFileFast, TESForm::CheckSaveGame, TESForm::SaveGame, TESForm::LoadGame, TESForm::InitLoadGame, TESForm::FinishLoadGame, TESForm::Revert, TESForm::InitItemImpl, TESForm::GetDescriptionOwnerFile, TESForm::GetSavedFormType, TESForm::GetFormDetailedString, TESForm::GetKnown, TESForm::GetRandomAnim, TESForm::GetPlayable, TESForm::IsHeadingMarker, TESForm::GetDangerous, TESForm::QHasCurrents, TESForm::GetObstacle, TESForm::QIsLODLandObject, TESForm::GetOnLocalMap, TESForm::GetMustUpdate, TESForm::SetOnLocalMap, TESForm::GetIgnoredBySandbox, TESForm::SetDelete, TESForm::SetAltered, TESForm::SaveObjectBound, TESForm::LoadObjectBound, TESForm::IsBoundObject, TESForm::IsObject, TESForm::IsMagicItem, TESForm::IsWater, TESForm::AsReference1, TESForm::AsReference2, TESForm::GetRefCount, TESForm::GetTextForParsedSubTag, TESForm::Copy, TESForm::BelongsInGroup, TESForm::CreateGroupData, TESForm::GetFormEditorID, TESForm::SetFormEditorID, a_rhs, a_createEditorID, a_arg2, a_changeFlags, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, sourceFiles, formFlags, formID, inGameFormFlags, formType, FormType, BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, FORM, FORM_GROUP, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDebris, BGSDebris::ClearData, BGSDebris::Load, a_mod, BGSDebris::data, BGSPreloadable, BSSimpleList, BSSimpleList::item, BSSimpleList::next, BGSDebrisData, percentage, flags, fileName, textureIDs, addons, BSResource, BSResource::ID, file, ext, dir, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::GetFormType, MemoryManager, MemoryManager::Allocate, a_size, a_alignment, a_alignmentRequired: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::GetFormType, TESFile::actualChunkSize, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AutoMemContext: from bscore/AutoMemContext.h; MemoryManager: from bscore/MemoryManager.h; labelled there
 // AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSDebris::AddDebrisData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // modelName, lastData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm::PrepareLoad, TESForm::LoadScriptData, TESForm::SetInitialized, AutoScrapBuffer::QPtr, ptr_, chunkSize, g_memoryManager, g_memoryManagerState, EnsureInit, a_state, GetMemoryManager: GUESS(low); from the solved unit BGSMaterialObject_320fc0
-// BGSDebrisData::Function25ea10, BGSDebris::Function25fae0, Function1eaf40, kHeapReady, kDefaultPercentage, kEditorContext, kEditorIDSize, kChunkEDID, kChunkOBND, kChunkVMAD, kChunkDATA, kChunkMODT, context, scrap, buffer, size, position, end, debris, chunk, a_name, a_debris, a_textureIDs, a_addons, a_file, a_percentage, a_flags, unk000, unk0C, unk02, unk04, unk1B, unk1C, kFormTypeDebris: GUESS(low)
+// TESForm::PrepareLoad, TESForm::LoadScriptData, TESForm::SetInitialized, AutoScrapBuffer::QPtr, ptr_, a_alignment: GUESS(low); from the solved unit BGSMaterialObject_320fc0
+// BGSDebrisData::Function25ea10, BGSDebris::Function25fae0, Function1eaf40, kDefaultPercentage, kEditorContext, kEditorIDSize, kChunkEDID, kChunkOBND, kChunkVMAD, kChunkDATA, kChunkMODT, context, scrap, buffer, size, position, end, debris, chunk, a_name, a_debris, a_textureIDs, a_addons, a_file, a_percentage, a_flags, unk000, unk0C, unk02, unk04, unk1B, unk1C, kFormTypeDebris: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,6 +20,7 @@
 #include <cstring>
 
 #include "bscore/AutoMemContext.h"
+#include "bscore/MemoryManager.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -53,9 +55,9 @@ public:
     bool ReadData(void* a_buf, std::uint32_t a_size);
 
     std::uint64_t unk000[84];  // 000
-    std::uint32_t chunkSize;   // 2A0
+    std::uint32_t actualChunkSize;  // 2A0
 };
-static_assert(offsetof(TESFile, chunkSize) == 0x2A0, "TESFile::chunkSize offset");
+static_assert(offsetof(TESFile, actualChunkSize) == 0x2A0, "TESFile::actualChunkSize offset");
 
 // A scratch block that is given back at the end of its scope.
 class AutoScrapBuffer
@@ -70,27 +72,6 @@ public:
 private:
     void* ptr_;  // 00
 };
-
-// The state value of a heap that is set up.
-constexpr std::uint32_t kHeapReady = 2;
-
-class MemoryManager
-{
-public:
-    void EnsureInit(std::uint32_t* a_state);
-    void* Allocate(std::size_t a_size, std::int32_t a_alignment, bool a_alignmentRequired);
-};
-extern MemoryManager g_memoryManager;
-extern std::uint32_t g_memoryManagerState;
-
-// The game heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (g_memoryManagerState != kHeapReady) {
-        g_memoryManager.EnsureInit(&g_memoryManagerState);
-    }
-    return &g_memoryManager;
-}
 
 class BSTArrayHeapAllocator
 {
@@ -136,7 +117,7 @@ struct BGSDebrisData
     BGSDebrisData() : percentage(kDefaultPercentage), flags(0), fileName(nullptr) {}
 
     // Allocates from the game heap.
-    static void* operator new(std::size_t a_size) { return GetMemoryManager()->Allocate(a_size, 0, false); }
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     // Copies the model name.
     void Function25ea10(const char* a_name);
@@ -210,9 +191,9 @@ public:
     virtual const char*    GetFormEditorID() const;                            // 32
     virtual bool           SetFormEditorID(const char* a_str);                 // 33
 
-    bool PrepareLoad(TESFile& a_mod);
-    void LoadScriptData(TESFile* a_mod);
-    void SetInitialized(bool a_set);
+    bool PrepareLoad(TESFile& a_mod);     // callee at 0x1e6900
+    void LoadScriptData(TESFile* a_mod);  // callee at 0x1e6640
+    void SetInitialized(bool a_set);      // callee at 0x1e60b0
 
     void*         sourceFiles;      // 08
     std::uint32_t formFlags;        // 10

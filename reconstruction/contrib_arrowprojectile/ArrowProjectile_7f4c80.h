@@ -165,6 +165,7 @@ public:
     void MakeClutter(bhkRigidBody* a_body);
 };
 
+// The class the unit is named after; it inherits the function.
 class ArrowProjectile : public MissileProjectile
 {
 };

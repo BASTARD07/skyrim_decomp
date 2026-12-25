@@ -3,18 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420a0000_8_f4.cpp:1300 (GetMember for another script engine; only declarations and its signature were read, not the body; nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b50000_1_o2.cpp:27 resembles GFxValue::IsManagedValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::_movieRoot, GFxMovieRoot, GFxMovieRoot::timeline, GFxSprite, GFxSprite::GetEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetEnvironment is slot 0x1C as declared there
+// GFxValue::ObjectInterface::_movieRoot, GFxMovieRoot::timeline, GFxSprite::GetEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetEnvironment is slot 0x1C as declared there
 // GFxValue::ObjectInterface::GetMember, GASStringNode::ReleaseNode, GASValue::~GASValue: CRASHLOGGER_PDB(59818@2026.10.24)
-// GASObjectInterface, GASObjectInterface::~GASObjectInterface, GASObjectInterface::unk08, GASObjectInterface::__proto__, GASObjectInterface::GASObjectInterface_01 to GASObjectInterface::GASObjectInterface_04, a_data, a_name, a_val, a_isDObj, a_movieRoot, a_result: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASObjectInterface::~GASObjectInterface, GASObjectInterface::unk08, GASObjectInterface::__proto__, GASObjectInterface::GASObjectInterface_01 to GASObjectInterface::GASObjectInterface_04, a_data, a_name, a_val, a_isDObj, a_movieRoot, a_result: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue, GFxValue::ObjectInterface, GFxMovieRoot, GFxSprite, GASObjectInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // GASStringNode, GASString: STANDIN GUESS(low); NG calls the interned node GASString, here GASString is the counted handle and GASStringNode the node
 // GASStringNode::Release, GASStringNode::refCount, GASString::GASString, GASString::~GASString, GASString::node, a_created: GUESS(low)
 // GASValue: STANDIN GUESS(low); a type tag and three words of payload
 // GASStringManager::CreateStringNode: GUESS(low); the name the merged GFxMovieRoot_d4b510 unit gives this callee
-// GASObjectInterface::GetObjectType, GASObjectInterface::IsCharacter, GASObjectInterface::IsScriptObject, GASObjectInterface::ToCharacterd14730, GASObjectInterface::ToScriptObjectd14790, GASValue::ReadPropertyd0cfe0, GASValue::kProperty, GFxMovieRoot::ASValueToGFxValue, GFxValue::kManagedBitIndex, GFxValue::unk0C, GASRefCountBase::~GASRefCountBase, kFirstCharacterType, kLastCharacterType, kFirstScriptObjectType, kLastScriptObjectType, type, a_thisObject, a_source, GASStringBuiltinManager::CreateString, GASEnvironment::CreateString, GASValue::GASValue, GASValue::type, a_environment, a_out, object, thisObject, character, member, environment, GASValue::unk08, GASValue::unk10, GASValue::unk18, GFxCharacter::unk08, GFxMovieRoot::unk00, GFxMovieRoot::unk60: GUESS(low)
-// GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value, GFxValue::kUndefined, GFxValue::SetUndefined, GFxValue::IsManagedValue, GFxValue::ReleaseManagedValue, GASObject, GASRefCountBase, GASRefCountBase::unk08, GASRefCountBase::refCount, GASRefCountBase::unk18: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASObjectInterface::GetObjectType, GASObjectInterface::IsCharacter, GASObjectInterface::IsScriptObject, GASObjectInterface::ToCharacterd14730, GASObjectInterface::ToScriptObjectd14790, GASValue::ReadPropertyd0cfe0, GASValue::kProperty, GFxMovieRoot::ASValueToGFxValue, GFxValue::kManagedBitIndex, GFxValue::unk0C, GASRefCountBase::~GASRefCountBase, kFirstCharacterType, kLastCharacterType, kFirstScriptObjectType, kLastScriptObjectType, type, a_thisObject, a_source, GASStringBuiltinManager::CreateString, GASEnvironment::CreateString, GASValue::GASValue, GASValue::type, a_environment, a_out, object, thisObject, character, member, environment, GASValue::unk08, GASValue::unk10, GASValue::unk18, GFxCharacter::unk08, GFxMovieRoot::unk00: GUESS(low)
+// GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value, GFxValue::kUndefined, GFxValue::SetUndefined, GFxValue::IsManagedValue, GFxValue::ReleaseManagedValue, GASRefCountBase::unk08, GASRefCountBase::refCount, GASRefCountBase::unk18: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObject, GASRefCountBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GASRefCountBase is reduced to a virtual destructor and the members of its collector base
-// GASGlobalContext, GASStringBuiltinManager, GASStringBuiltinManager::unk000, GASStringBuiltinManager::stringManager, GRefCountBaseNTS, GASStringContext, GASStringContext::globalContext, GASStringContext::version, GASEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASStringBuiltinManager::unk000, GASStringBuiltinManager::stringManager, GASStringContext::globalContext, GASStringContext::version: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASGlobalContext, GASStringBuiltinManager, GRefCountBaseNTS, GASStringContext, GASEnvironment: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; GRefCountBaseNTS is a template there and is reduced to a virtual destructor and a count
 // GASEnvironment::stringContext: GUESS(low); NG lays the global context and version out flat at 0xF0, here they are grouped as the string context the callees take
 // GRefCountBaseNTS::~GRefCountBaseNTS, GRefCountBaseNTS::refCount, GASStringBuiltinManager::GetStringManager, GASStringManager, GASStringNode::unk00, GASStringNode::unk14, GASEnvironment::unk00, a_text: GUESS(low)
@@ -22,10 +22,9 @@
 // GFxResourceID, GFxResourceID::id, GFxLogBase, GFxLogBase::~GFxLogBase, GFxCharacter::createdFrame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); createdFrame is a 64-bit member there
 // GRefCountNTSImpl: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountNTSImpl::~GRefCountNTSImpl, GRefCountNTSImpl::unk0C, GFxCharacter::unk24, GFxCharacter::unk2C: GUESS(low)
-// GFxASCharacter, GFxCharacter, GFxCharacter::~GFxCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GFxASCharacter derives from GFxCharacter at 0x00 and GASObjectInterface at 0x98 there
-// GFxASCharacter, GFxCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// GFxValue::ObjectInterface::ResolveCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxValue::ObjectInterface::ResolveCharacter: GUESS(low); the static form and the parameter types are guesses: the merged GFxASCharacter_d37030 unit declares it as a member taking one pointer, but the call passes the value data first and the movie root second
+// GFxCharacter::~GFxCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxASCharacter, GFxCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GFxASCharacter derives from GFxCharacter at 0x00 and GASObjectInterface at 0x98 there
+// GFxValue::ObjectInterface::ResolveCharacter: CRASHLOGGER_PDB(59818@2026.10.24); the static form and the parameter types are guesses: the merged GFxASCharacter_d37030 unit declares it as a member taking one pointer, but the call passes the value data first and the movie root second
 // Slot01 to Slot1B: GUESS(low); virtual slots whose names are unknown
 #pragma once
 
@@ -292,6 +291,7 @@ class GFxASCharacter : public GFxCharacter, public GASObjectInterface
 };
 static_assert(sizeof(GFxCharacter) == 0x98, "the object part sits at 0x98");
 
+// Partial view: its base classes and members are not declared.
 class GFxSprite
 {
 public:
@@ -326,6 +326,7 @@ public:
     virtual GASEnvironment* GetEnvironment();  // 1C
 };
 
+// Partial view: the movie up to its main sprite.
 class GFxMovieRoot
 {
 public:
@@ -334,7 +335,6 @@ public:
 
     std::uint8_t unk00[0x58];  // 00
     GFxSprite*   timeline;     // 58
-    std::uint8_t unk60[0x8];   // 60
 };
 static_assert(offsetof(GFxMovieRoot, timeline) == 0x58, "the root timeline sits at 0x58");
 

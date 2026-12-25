@@ -8,10 +8,11 @@
 // BSFixedString, a_rhs, HasIDCode, QUserEvent, device, eventType, next, userEvent, idCode, value, heldDownSecs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CanProcess, ProcessThumbstick, ProcessMouseMove, ProcessButton, UpdateHeldStateActive, SetHeldStateActive, a_event, a_data, a_flag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the listing calls two of them two slots later than declared there
 // inputEventHandlingEnabled, heldStateActive, triggerReleaseEvent, ThumbstickEvent, MouseMoveEvent, PlayerControlsData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerControls, PlayerControls::data, handlers, unk070, UserEvents, forceRelease, BSTArray, begin, end, empty, size, _size, BSTArray::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// PlayerControls, PlayerControls::data, handlers, UserEvents, forceRelease, BSTArray, begin, end, empty, size, _size, BSTArray::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // moveInputVec, lookInputVec, prevMoveVec, prevLookVec, unk20, autoMove, NiPoint2, x, y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_userEvents32048d0: GUESS(low); the name of the merged unit skyrim/controls/ShoutHandler_7b50c0.h
-// Slot02, Slot03, kDeviceNone, kNoCode, text, BSTArray::_data, BSTArray::_capacity, unk000, unk020, unk25, unk28, UserEvents::unk00: GUESS(low)
+// ProcessMotionGesture, ProcessSixaxis, MotionGestureEvent, SixaxisEvent, heldStateHandlers: CRASHLOGGER_PDB(59818@2026.10.24)
+// kDeviceNone, kNoCode, text, BSTArray::_data, BSTArray::_capacity, BSTArray::unk0C, unk000, unk020, unk25, unk28, UserEvents::unk00: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_4_o2.cpp:1104 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_4_o2.cpp:1105 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // PlayerControls::ForceReleaseHeldStateHandlers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -86,6 +87,8 @@ static_assert(sizeof(ButtonEvent) == 0x30, "ButtonEvent size");
 
 class ThumbstickEvent;
 class MouseMoveEvent;
+struct MotionGestureEvent;
+struct SixaxisEvent;
 
 struct NiPoint2
 {
@@ -113,8 +116,8 @@ class PlayerInputHandler
 public:
     virtual ~PlayerInputHandler();                                                         // 00
     virtual bool CanProcess(InputEvent* a_event) = 0;                                      // 01
-    virtual void Slot02();                                                                 // 02
-    virtual void Slot03();                                                                 // 03
+    virtual void ProcessMotionGesture(MotionGestureEvent* a_event, PlayerControlsData* a_data);  // 02
+    virtual void ProcessSixaxis(SixaxisEvent* a_event, PlayerControlsData* a_data);        // 03
     virtual void ProcessThumbstick(ThumbstickEvent* a_event, PlayerControlsData* a_data);  // 04
     virtual void ProcessMouseMove(MouseMoveEvent* a_event, PlayerControlsData* a_data);    // 05
     virtual void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data);          // 06
@@ -147,7 +150,8 @@ public:
 
 private:
     T*            _data;      // 00
-    std::uint64_t _capacity;  // 08
+    std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
     std::uint32_t _size;      // 10
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
@@ -170,7 +174,7 @@ public:
     std::uint32_t                 unk020;     // 020
     PlayerControlsData            data;       // 024
     BSTArray<PlayerInputHandler*> handlers;   // 058
-    BSTArray<HeldStateHandler*>   unk070;     // 070
+    BSTArray<HeldStateHandler*>   heldStateHandlers;  // 070
 };
 static_assert(offsetof(PlayerControls, data) == 0x24, "PlayerControls::data offset");
-static_assert(offsetof(PlayerControls, unk070) == 0x70, "PlayerControls::unk070 offset");
+static_assert(offsetof(PlayerControls, heldStateHandlers) == 0x70, "PlayerControls::heldStateHandlers offset");

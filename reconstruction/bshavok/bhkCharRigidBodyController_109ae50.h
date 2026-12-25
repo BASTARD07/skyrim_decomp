@@ -20,7 +20,7 @@
 // bhkCharacterController::unk26C, ::unk270, ::unk278, ::unk290, ::unk298, ::unk2A0, ::unk2A8, ::unk2D0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::unk0C, BSTArray::unk14, BSTEventSource::unk51, ::unk52, ::unk54, hkReferencedObject::unk0C, hkpCharacterContext::unk014, ::unk29, ::unk2A, bhkCharacterController::unk068, ::unk120, ::unk198, ::unk2BC: GUESS(low)
 // BSTEventSink: declared and labelled in declarations/BSTEventSink.h; hkVector4: in bshavok/hkVector4.h
-// WorldLock, WorldLock::world, WorldLock::mode, WorldLockMode, kRead, kWrite, kReleased, a_mode, owner, bhkCharacterRigidBody::GetRigidBody, bhkCharacterController::GetWorld, hkpRigidBody::GetWorld, hkpCharacterRigidBody::Functionb98910, ahkpWorld::Functionb5b240, hkpMotion::Functionb4f5a0, g_flag20d24e8, g_vector19ba670, unk000, unk00, unk08, unk018, a_owner, a_time, a_out, turnedOffset, transform, body, worldLock, Slot02 to Slot26: GUESS(low)
+// WorldLock, WorldLock::world, WorldLock::mode, WorldLockMode, kRead, kWrite, kReleased, a_mode, owner, bhkCharacterRigidBody::GetRigidBody, bhkCharacterController::GetWorld, hkpRigidBody::GetWorld, hkpCharacterRigidBody::Functionb98910, ahkpWorld::Functionb5b240, hkpMotion::Functionb4f5a0, g_flag20d24e8, g_vector19ba670, unk000, unk00, unk08, unk018, bhkCharacterRigidBody::unk18, a_owner, a_time, a_out, turnedOffset, transform, body, worldLock, Slot02 to Slot26: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -167,6 +167,7 @@ public:
     hkpRigidBody* GetRigidBody() const { return referencedObject ? referencedObject->Functionb98910() : nullptr; }
 
     hkpCharacterRigidBody* referencedObject;  // 10
+    std::uint64_t          unk18;             // 18
 };
 
 class BSSpinLock

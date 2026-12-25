@@ -4,12 +4,12 @@
 // Adapted bodies: GMemoryHeap::GetLimit from the sibling file below; HeapLimit::Collect follows the merged unmapped/support/Objd45630.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420b0000_b_o2.cpp:204
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420b0000_b_o2.cpp:138
-// GMemoryHeap, GMemoryHeap::LimitHandler, GMemoryHeap::SetLimit, GMemoryHeap::GetFootprint, LimitHandler::OnFreeSegment, newLimit, a_heap, a_overLimit, a_freeingSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the other virtual functions are placeholders
-// GFxMovieDef, MemoryContextImpl, HeapLimit, HeapLimit::OnExceedLimit: CRASHLOGGER_PDB(59818@2026.10.24)
-// refCountCollector, stringManager, GASRefCountCollector, GASStringManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GMemoryHeap, GMemoryHeap::~GMemoryHeap, GMemoryHeap::LimitHandler, GMemoryHeap::SetLimit, GMemoryHeap::GetFootprint, LimitHandler::OnFreeSegment, newLimit, a_heap, a_overLimit, a_freeingSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the other virtual functions are placeholders
+// GFxMovieDef, MemoryContextImpl, MemoryContextImpl::heap, HeapLimit, HeapLimit::OnExceedLimit: CRASHLOGGER_PDB(59818@2026.10.24)
+// refCountCollector, stringManager, MemoryContextImpl::unk28, GASRefCountCollector, GASStringManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap::GetLimit, HeapLimit::Collect, used, growth, raisedLimit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MemContext, UserLevelLimit, LastCollectionFootprint, CurrentLimit, HeapLimitMultiplier: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); positions from the pinned image listing
-// GASRefCountCollector::Updated256f0, MemoryPart28::Functiondfe870, MemoryPart28::Functiondfe5b0, MemoryPart28, Slot00 to Slot13, unk00, unk08, unk28, limit, a_force: GUESS(low)
+// GASRefCountCollector::Updated256f0, MemoryPart28::Functiondfe870, MemoryPart28::Functiondfe5b0, MemoryPart28, Slot01 to Slot13, unk00, unk08, limit, a_force: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,7 +28,8 @@ public:
         virtual void OnFreeSegment(GMemoryHeap* a_heap, std::size_t a_freeingSize) = 0;     // 02
     };
 
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05();
+    virtual ~GMemoryHeap();  // 00
+    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05();
     virtual void SetLimit(std::size_t newLimit);  // 06
     virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();
     virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
@@ -58,9 +59,11 @@ public:
     void Functiondfe5b0(bool a_force);  // callee at 0xdfe5b0
 };
 
-namespace GFxMovieDef
+// Partial view: only what the movies of one heap share.
+class GFxMovieDef
 {
-    // What the movies of one heap share; partial view.
+public:
+    // Partial view: the heap limit after the last member is not declared here.
     class MemoryContextImpl
     {
     public:
@@ -89,9 +92,10 @@ namespace GFxMovieDef
         };
         static_assert(sizeof(HeapLimit) == 0x30, "HeapLimit size");
 
-        std::uint64_t         unk00[3];           // 00
+        std::uint64_t         unk00[2];           // 00
+        GMemoryHeap*          heap;               // 10
         GASRefCountCollector* refCountCollector;  // 18
         GASStringManager*     stringManager;      // 20
         MemoryPart28*         unk28;              // 28
     };
-}
+};

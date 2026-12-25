@@ -6,10 +6,10 @@
 // CombatAreaReference, CombatAreaRadius, CombatArea, CombatObject: EXE_RTTI
 // AITimer: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, NiPoint3, x, y, z, a_rhs, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatController, CombatController::attackerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// CombatController, CombatController::combatGroup, CombatController::attackerHandle, CombatGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // AreaLocation, position, space, location, radius, refCount, unk0C, controller, areaForm, unk20, unk28, unk2D, reference, unk54, GetAttackerHandle, g_clock324430c, kUpdateInterval: GUESS(low); the names of the merged units CombatAreaReference_80ee00.h and _80ef80.h, but for controller
 // GetReferencePositionInSpace, a_ref, a_out: GUESS(low); the name of the merged unit skyrim_shared/refs/TESObjectREFR_2f0b70.h
-// a_buffer, unk00, unk08, Slot05 to Slot0A: GUESS(low)
+// a_buffer, unk08, Slot05 to Slot0A: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatArea::Update: GUESS(low); the name of its override below
@@ -21,6 +21,8 @@
 
 #include "skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
 
+class CombatGroup;
+
 extern float g_clock324430c;
 
 struct AITimer
@@ -29,8 +31,10 @@ struct AITimer
     float timer;    // 04
 };
 
-struct NiPoint3
+class NiPoint3
 {
+
+public:
     float x;  // 00
     float y;  // 04
     float z;  // 08
@@ -62,8 +66,9 @@ public:
     // The handle of the actor this controller fights for.
     ActorHandle GetAttackerHandle() const { return attackerHandle; }
 
-    void*       unk00[5];        // 00
-    ActorHandle attackerHandle;  // 28
+    CombatGroup* combatGroup;     // 00
+    void*        unk08[4];        // 08
+    ActorHandle  attackerHandle;  // 28
 };
 static_assert(offsetof(CombatController, attackerHandle) == 0x28, "CombatController::attackerHandle offset");
 

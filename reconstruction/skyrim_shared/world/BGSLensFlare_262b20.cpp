@@ -11,8 +11,8 @@
 // Gives true only when the sprites were read.
 bool BGSLensFlare::Load(TESFile* a_mod)
 {
-    Function1e6900(a_mod);
-    SetFormFlag(false);
+    PrepareLoad(*a_mod);
+    SetInitialized(false);
     while (const std::int32_t chunkId = a_mod->GetCurrentSubRecordType()) {
         switch (chunkId) {
         case 'DNBO':  // the record tags are stored with their first letter in the low byte
@@ -27,7 +27,7 @@ bool BGSLensFlare::Load(TESFile* a_mod)
             break;
         }
         case 'DAMV':
-            Function1e6640(a_mod);
+            LoadScriptData(a_mod);
             break;
         case 'MANC':
             a_mod->ReadValue(colorInfluence);

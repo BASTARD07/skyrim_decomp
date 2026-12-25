@@ -10,7 +10,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm: from declarations/TESForm.h; AutoMemContext: from bscore/AutoMemContext.h; BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_3aa130.h; MemoryManager: from bscore/MemoryManager.h; labelled there
-// BGSLensFlare, BGSLensFlare::Load, BSLensFlareRenderData, BSLensFlareRenderData::fadeDistRadiusScale, ::colorInfluence, ::sprites, BSLensFlareSpriteRenderData, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLensFlare, BGSLensFlare::Load, BSLensFlareRenderData, BSLensFlareRenderData::fadeDistRadiusScale, ::colorInfluence, ::sprites, BSLensFlareSpriteRenderData, a_mod, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, ::IncRefCount, ::DecRefCount, ::_refCount, NiPointer, NiPointer::_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::actualChunkSize, TESFile::isBigEndian, a_buf, a_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BGSLensFlareSprite: EXE_RTTI
@@ -18,7 +18,7 @@
 // AutoScrapBuffer: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoScrapBuffer::QPtr: SYMBOLS(fo4-pdb)
 // AutoScrapBuffer::ptr_, a_alignment, context, buffer, text, chunkId, spriteCount, sprite, item, count, remaining, i, a_array, a_object, kTextContext, kScratchAlignment, kMaxEditorIDSize, ClearArray, SwapEndian, a_value, bits: GUESS(low)
-// NiRefObject::unk0C, TESFile::unk000, ::unk2A4, TESFile::ReadValue, BGSLensFlare::Function1e6900, ::Function1e6640, ::SetFormFlag, BGSLensFlareSprite::unk10, ::unk28, ::unk2C, ::unk30, ::unk38, ::unk40, ::unk48, ::unk50: GUESS(low); three TESForm helpers that the shared TESForm header lacks
+// NiRefObject::unk0C, TESFile::unk000, ::unk2A4, TESFile::ReadValue, BGSLensFlare::PrepareLoad, ::LoadScriptData, ::SetInitialized, BGSLensFlareSprite::unk10, ::unk28, ::unk2C, ::unk30, ::unk38, ::unk40, ::unk48, ::unk50: GUESS(low); PrepareLoad, LoadScriptData and SetInitialized are TESForm helpers that the shared TESForm header lacks, named as in the solved unit BGSMaterialObject_320fc0
 #pragma once
 
 #include <cstddef>
@@ -190,8 +190,8 @@ class BGSLensFlare : public TESForm, public BSLensFlareRenderData
 public:
     bool Load(TESFile* a_mod) override;  // 06, compared: 0x262b20
 
-    void Function1e6900(TESFile* a_mod);  // callee at 0x1e6900
-    void Function1e6640(TESFile* a_mod);  // callee at 0x1e6640
-    void SetFormFlag(bool a_value);        // callee at 0x1e60b0
+    bool PrepareLoad(TESFile& a_mod);     // callee at 0x1e6900
+    void LoadScriptData(TESFile* a_mod);  // callee at 0x1e6640
+    void SetInitialized(bool a_set);      // callee at 0x1e60b0
 };
 static_assert(sizeof(BGSLensFlare) == 0x40, "BGSLensFlare size");

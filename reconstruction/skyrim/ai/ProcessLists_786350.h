@@ -24,6 +24,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:486 resembles BSTArray::data (the accessor shape follows CommonLibSSE-NG through skyrim/ai/ProcessLists_7861a0.h; MIT)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 resembles BSTArray::operator[] (the accessor shape follows CommonLibSSE-NG through skyrim/ai/ProcessLists_7861a0.h; MIT)
+// NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -72,8 +73,10 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-struct NiPoint3
+class NiPoint3
 {
+
+public:
     float x;  // 00
     float y;  // 04
     float z;  // 08
@@ -166,7 +169,8 @@ using ActorHandle = BSPointerHandle<Actor>;
 class NiRefObject
 {
 public:
-    virtual ~NiRefObject();  // 00
+    virtual ~NiRefObject();     // 00
+    virtual void DeleteThis();  // 01
 
     std::uint32_t refCount;  // 08
     std::uint32_t unk0C;     // 0C

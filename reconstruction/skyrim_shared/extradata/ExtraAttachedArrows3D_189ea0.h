@@ -11,7 +11,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_c_f4.cpp:46 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140184800.cpp:169 resembles BSTArray::GetData (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14058c080.cpp:53 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// ExtraAttachedArrows3D, ExtraAttachedArrows3D::~ExtraAttachedArrows3D, DataItem, arrow3D, timeStamp, source, data, nextStorage, oldestStorage, BGSProjectile, BSExtraData, BSExtraData::next, GetType, IsNotEqual, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraAttachedArrows3D, DataItem, arrow3D, timeStamp, source, data, nextStorage, oldestStorage, BGSProjectile, BSExtraData, BSExtraData::next, GetType, IsNotEqual, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer, NiAVObject, NiAVObject::parent, NiNode, NiNode::DetachChild2, a_child, a_obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what is used here is declared
 // BSTArray, BSTArray::~BSTArray, BSTArrayHeapAllocator, BSTArrayBase, capacity, size, operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout and callees as in bscore/BSTArray.h
 // IsTaskPoolRequired, TaskQueueInterface, TaskQueueInterface::QueueNodeDetach: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -102,9 +102,6 @@ public:
     virtual void Slot32();                         // 32
     virtual void Slot33();                         // 33
     virtual void Slot34();                         // 34
-    virtual void Slot35();                         // 35
-    virtual void Slot36();                         // 36
-    virtual void Slot37();                         // 37
 
     std::uint64_t unk10[0x4];  // 10
     NiNode*       parent;      // 30
@@ -114,6 +111,9 @@ static_assert(offsetof(NiAVObject, parent) == 0x30, "parent offset");
 class NiNode : public NiAVObject
 {
 public:
+    virtual void Slot35();                          // 35
+    virtual void Slot36();                          // 36
+    virtual void Slot37();                          // 37
     virtual void DetachChild2(NiAVObject* a_child);  // 38
 };
 

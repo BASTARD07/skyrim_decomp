@@ -30,6 +30,7 @@ namespace BSScript
             tag = a_type;
         }
 
+        // The whole descriptor word, and the number of a basic type in its low half.
         union
         {
             std::uint64_t rawType;  // 00

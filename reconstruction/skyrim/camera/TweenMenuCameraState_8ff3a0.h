@@ -80,13 +80,17 @@ struct NiPoint2
     float y;  // 04
 };
 
-struct NiMatrix3
+class NiMatrix3
 {
+
+public:
     float entry[3][3];  // 00
 };
 
-struct NiPoint3
+class NiPoint3
 {
+
+public:
     float x;  // 00
     float y;  // 04
     float z;  // 08
@@ -99,8 +103,10 @@ struct NiTransform
     float     scale;      // 30
 };
 
-struct NiQuaternion
+class NiQuaternion
 {
+
+public:
     void ToRotation(NiMatrix3& a_matrix) const;  // callee: 0x2fbdf0
 
     float w;  // 00
@@ -109,8 +115,10 @@ struct NiQuaternion
     float z;  // 0C
 };
 
-struct NiUpdateData
+class NiUpdateData
 {
+
+public:
     // Starts at time zero with no flags.
     NiUpdateData() : time(0.0f), flags(0) {}
 

@@ -16,13 +16,13 @@ bool TESEyes::Load(TESFile* a_mod)
         return false;
     }
 
-    Function1e6900(a_mod);
+    PrepareLoad(*a_mod);
     for (std::int32_t chunk = a_mod->GetCurrentSubRecordType(); chunk != 0; chunk = a_mod->GetCurrentSubRecordType()) {
         switch (chunk) {
         case kEditorID:
         {
             AutoMemContext context(kFormLoadContext);
-            AutoScrapBuffer buffer(a_mod->chunkSize, 8);
+            AutoScrapBuffer buffer(a_mod->actualChunkSize, 8);
             char* editorID = static_cast<char*>(buffer.QPtr());
             a_mod->ReadData(editorID, kEditorIDReadLimit);  // NOTE: original; the limit is not the size of the buffer
             SetFormEditorID(editorID);
@@ -32,7 +32,7 @@ bool TESEyes::Load(TESFile* a_mod)
             LoadObjectBound(a_mod);
             break;
         case kScripts:
-            Function1e6640(a_mod);
+            LoadScriptData(a_mod);
             break;
         case kFullName:
             TESFullName::LoadFullNameChunk(this, a_mod);
@@ -49,6 +49,6 @@ bool TESEyes::Load(TESFile* a_mod)
         }
     }
 
-    FinishInitItem(true);
+    SetInitialized(true);
     return true;
 }

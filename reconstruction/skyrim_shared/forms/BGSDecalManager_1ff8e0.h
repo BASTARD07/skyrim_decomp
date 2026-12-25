@@ -1,13 +1,13 @@
 // Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; solved units; the executable's RTTI; the pinned image listing).
 // Code origin: original, from the pinned image listing, except NiRefObject::DecRefCount and the NiPointer members, which follow the cited declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_o2.cpp:15
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_a_f4.cpp:230
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_o2.cpp:15 (opened after the draft: the names TaskQueueInterface and QueueRemoveDecal; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_a_f4.cpp:230 (opened after the draft: the name RemoveDecal; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp:753 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BGSDecalManager, BGSDecalNode, BSTempEffect, BSTempEffectSimpleDecal, NiRefObject, NiObject: EXE_RTTI
+// BGSDecalManager, BGSDecalNode, NiNode, NiAVObject, NiObjectNET, BSTempEffect, BSTempEffectSimpleDecal, NiRefObject, NiObject: EXE_RTTI
 // NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer, NiPointer::get, _ptr, lifetime, cell, age, initialized, effectID, decalNode, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTempEffect::Function4a9be0, BSTempEffect::Function4a9c90, a_out, a_id: GUESS(low); from the solved units BSTempEffect_4a9be0 and BSTempEffect_4a9c90
@@ -90,7 +90,20 @@ static_assert(sizeof(BSTempEffect) == 0x30, "BSTempEffect size");
 
 class BSTempEffectSimpleDecal;
 
-class BGSDecalNode : public NiObject
+// Partial views: the classes between the general object and the decal node.
+class NiObjectNET : public NiObject
+{
+};
+
+class NiAVObject : public NiObjectNET
+{
+};
+
+class NiNode : public NiAVObject
+{
+};
+
+class BGSDecalNode : public NiNode
 {
 public:
     // guess: takes a decal off this node.

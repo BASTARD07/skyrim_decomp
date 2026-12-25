@@ -34,13 +34,17 @@ public:
 };
 static_assert(sizeof(GFxResourceID) == 0x4, "GFxResourceID size");
 
-struct GASStringNode
+class GASStringNode
 {
+
+public:
     const char* text;  // 00
 };
 
-struct GASString
+class GASString
 {
+
+public:
     // The characters.
     const char* c_str() const { return node->text; }
 

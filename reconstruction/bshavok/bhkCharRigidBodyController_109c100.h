@@ -315,10 +315,10 @@ public:
     virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
     virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C(); virtual void Slot0D();
     virtual void Slot0E();
-    virtual bhkWorld* GetWorldImpl() = 0;  // 0F
+    virtual bhkWorld* GetWorldImpl() const = 0;  // 0F
 
     // The world the character is in, or null.
-    bhkWorld* GetWorld() { return GetWorldImpl(); }
+    bhkWorld* GetWorld() const { return GetWorldImpl(); }
 
     std::uint64_t                  unk068;                     // 068
     hkVector4                      forwardVec;                 // 070
@@ -391,7 +391,7 @@ class bhkCharRigidBodyController : public bhkCharacterController, public hkpChar
 {
 public:
     ~bhkCharRigidBodyController() override;  // compared: 0x109c100
-    bhkWorld* GetWorldImpl() override;
+    bhkWorld* GetWorldImpl() const override;
 
     static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, true); }
 

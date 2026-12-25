@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_e_o2.cpp:270 (opened for this function; ImageSpaceEffect::Render there is another function, nothing was adapted from it; CC0-1.0)
 // BSImagespaceShader, BSShader, NiRefObject, ImageSpaceEffect, ImageSpaceEffect::Render, a_shape, a_param, ImageSpaceEffectParam, BSTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetupTechnique, RestoreTechnique, SetupMaterial, RestoreMaterial, SetupGeometry, RestoreGeometry, GetTechniqueName, ReloadShaders, BSImagespaceShader::Unk_0A, BSImagespaceShader::Unk_0B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots, the uncalled ones without parameters
+// Setup, ShutDown, BorrowTextures, ReturnTextures, IsActive, UpdateParams, SetRenderStates, RestoreRenderStates: CRASHLOGGER_PDB(59818@2026.10.24); slots, without parameters
 // active, effects, effectParams, effectTextures, effectInputs, unk70, unk88, ImageSpaceTexture, ImageSpaceManager, NiTPrimitiveArray, _data, _capacity, _freeIdx, _size, _growthSize, NiRect, left, right, top, bottom, NiColorA, red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBoneMatrixSetterI, BSReloadShaderI, Unk_00, shaderType, vertexShaders, pixelShaders, fxpFilename: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShaderTableLayout: declared and labelled in bsshader/ShaderTableLayout.h
@@ -63,7 +64,7 @@ class ImageSpaceTexture
 {
 public:
     // guess: the number of the render target behind the texture.
-    std::int32_t Function15550b0();
+    std::int32_t Function15550b0();  // callee at 0x15550b0
 };
 
 // Partial view of the engine's pointer array.
@@ -82,33 +83,33 @@ public:
 
 struct BSRenderPass
 {
-    static void ClearRenderPass(BSRenderPass* a_pass);
+    static void ClearRenderPass(BSRenderPass* a_pass);  // callee at 0x1555920
 };
 
 struct BSBatchRenderer
 {
-    static void SetupAndDrawPass(BSRenderPass* a_pass, std::uint32_t a_technique, bool a_alpha, std::uint32_t a_flags);
-    static void ClearBSShaders(bool a_clearAll);
+    static void SetupAndDrawPass(BSRenderPass* a_pass, std::uint32_t a_technique, bool a_alpha, std::uint32_t a_flags);  // callee at 0x1560340
+    static void ClearBSShaders(bool a_clearAll);  // callee at 0x15608d0
 };
 
 namespace BSGraphics
 {
-    BSSpinLock* GetThreadRenderContextLock();
+    BSSpinLock* GetThreadRenderContextLock();  // callee at 0x1555990
 
     class Renderer
     {
     public:
-        void SetClearColors(float a_red, float a_green, float a_blue, float a_alpha);
-        void RestoreClearColors();
-        void UpdateViewPort(std::uint32_t a_width, std::uint32_t a_height, bool a_fullResolution);
-        void SetScissorRect(std::int32_t a_left, std::int32_t a_top, std::int32_t a_width, std::int32_t a_height);
+        void SetClearColors(float a_red, float a_green, float a_blue, float a_alpha);  // callee at 0x100a3f0
+        void RestoreClearColors();  // callee at 0x100a460
+        void UpdateViewPort(std::uint32_t a_width, std::uint32_t a_height, bool a_fullResolution);  // callee at 0x1009960
+        void SetScissorRect(std::int32_t a_left, std::int32_t a_top, std::int32_t a_width, std::int32_t a_height);  // callee at 0x1010620
     };
 
     class RenderTargetManager
     {
     public:
-        void Function1015730(std::int32_t a_target, std::uint32_t a_mode, bool a_other);
-        void SetDepthStencilRenderTarget(std::int32_t a_target, std::uint32_t a_mode, std::uint32_t a_slice, bool a_flag);
+        void Function1015730(std::int32_t a_target, std::uint32_t a_mode, bool a_other);  // callee at 0x1015730
+        void SetDepthStencilRenderTarget(std::int32_t a_target, std::uint32_t a_mode, std::uint32_t a_slice, bool a_flag);  // callee at 0x1015670
     };
 
     // Partial view of the state that waits to be sent to the graphics device.
@@ -197,7 +198,7 @@ public:
     virtual void GetTechniqueName();  // 08
     virtual void ReloadShaders();     // 09
 
-    BSRenderPass* MakeRenderPass(void* a_prop, BSTriShape* a_shape, std::uint32_t a_passEnum, std::uint8_t a_numLights, void** a_lights);
+    BSRenderPass* MakeRenderPass(void* a_prop, BSTriShape* a_shape, std::uint32_t a_passEnum, std::uint8_t a_numLights, void** a_lights);  // callee at 0x1555820
 
     std::int32_t                       shaderType;     // 20
     std::uint32_t                      unk24;          // 24
@@ -212,6 +213,14 @@ class ImageSpaceEffect
 public:
     virtual ~ImageSpaceEffect();                                               // 00
     virtual void Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_param);  // 01
+    virtual void Setup();                                                      // 02
+    virtual void ShutDown();                                                   // 03
+    virtual void BorrowTextures();                                             // 04
+    virtual void ReturnTextures();                                             // 05
+    virtual bool IsActive();                                                   // 06
+    virtual bool UpdateParams();                                               // 07
+    virtual bool SetRenderStates();                                            // 08
+    virtual bool RestoreRenderStates();                                        // 09
 
     bool                                      active;          // 08
     bool                                      unk09;           // 09
@@ -224,6 +233,7 @@ public:
 };
 static_assert(sizeof(ImageSpaceEffect) == 0x90, "ImageSpaceEffect size");
 
+// Partial view: the slots after 0B are not declared.
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect
 {
 public:

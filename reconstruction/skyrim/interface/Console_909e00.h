@@ -6,8 +6,9 @@
 // Console, Console::ExecuteCommand, Script::MakeTemporary: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_params, FxDelegateArgs, FxDelegateHandler, GFxMovieView, _responseID, _handler, _movieView, _args, _numArgs, GFxValue, _type, _value, ValueUnion, string, managedString, kManagedBit, IsManagedValue, GetString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Script, parentQuest, TESQuest, SetCommand, a_command: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer, a_handle, a_out: STANDIN GUESS(low); as in the merged header BSPointerHandleLookup.h
-// ScriptTask909e00, ScriptQueue909e00, Function992740, Function9927c0, a_script, a_target, a_unk, a_task, a_size, unk00, unk08, unk0C, unk10, unk20, unk60, g_unk3255e38, g_quest3255e40, g_consoleTarget325606c: GUESS(low)
+// HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer, a_handle, a_out: STANDIN GUESS(low); as in the merged header BSPointerHandleLookup.h, which cannot be included here because its NiPointer has no copy constructor
+// ScriptTask909e00, ScriptQueue909e00, Function992740, Function9927c0, a_script, a_target, a_unk, a_task, a_size, unk00, unk0C, unk10, unk20, unk60, g_unk3255e38, g_quest3255e40, g_consoleTarget325606c: GUESS(low)
+// ScriptTask909e00::script, ScriptTask909e00::target: GUESS(low); what the constructor stores, as in the merged unmapped/support/FreeFunction_992640.cpp
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:736 resembles GFxValue::GetString (found by the origin check after drafting; not opened; nothing was copied from it; MIT)
 // NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, ObjectRefHandle, TESForm, TESObjectREFR: from skyrim/ai/combat/CombatGroup_81f390.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b50000_1_o2.cpp:27 resembles GFxValue::IsManagedValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -100,9 +101,9 @@ public:
     // The engine heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    void* unk00;  // 00
-    void* unk08;  // 08
-    void* unk10;  // 10
+    std::unique_ptr<Script>  script;  // 00
+    NiPointer<TESObjectREFR> target;  // 08
+    void*                    unk10;   // 10
 };
 static_assert(sizeof(ScriptTask909e00) == 0x18, "the allocation size");
 

@@ -9,8 +9,8 @@
 // NiTimeController, NiSingleInterpController, NiTransformController, NiInterpolator, NiObjectNET, NiAVObject, NiTransform, NiPoint3, NiMatrix3, NiQuaternion, NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Start, Stop, SetTarget, IsTransformController, IsVertexController, ComputeScaledTime, Update1, Update2, Update3, Update4, Update5, Update6, IsBoolValueSupported, IsFloatValueSupported, IsQuaternionValueSupported, IsPoint3ValueSupported, IsColorAValueSupported, IsTransformValueSupported, Collapse, GetActiveTimeRange, GuaranteeTimeRange, GetSequenceInterpolator, ResolveDependencies, SetUpDependencies, AlwaysUpdate, NiColorA, NiAVObjectPalette: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, _data, NiExtraData, name, controllers, extra, extraDataSize, maxSize, NiInterpolator::lastTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// flags, pad12, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, pad34, target, next, time, local, rotate, translate, scale, entry, x, y, z, w, kActive, kManagerControlled, kComputeScaledTime, kForceUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetBit, GetActive, GetComputeScaledTime, GetForceUpdate, SetCol, a_rotation, a_column, g_invalidTime, g_zeroPoint, g_identityQuaternion, g_invalidScale, unk14, unk2C, unk30, a_bit, computed: GUESS(low)
+// flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next, time, local, rotate, translate, scale, entry, x, y, z, w, kActive, kManagerControlled, kComputeScaledTime, kForceUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetBit, GetActive, GetComputeScaledTime, GetForceUpdate, SetCol, a_rotation, a_column, g_invalidTime, g_zeroPoint, g_identityQuaternion, g_invalidScale, unk12, unk14, unk34, unk2C, unk30, a_bit, computed: GUESS(low)
 // NiQuatTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // interpolator, a_data: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -240,7 +240,7 @@ public:
     }
 
     std::uint16_t     flags;             // 10
-    std::uint16_t     pad12;             // 12
+    std::uint16_t     unk12;             // 12
     float             frequency;         // 14
     float             phase;             // 18
     float             loKeyTime;         // 1C
@@ -249,7 +249,7 @@ public:
     float             lastTime;          // 28
     float             weightedLastTime;  // 2C
     float             scaledTime;        // 30
-    std::uint32_t     pad34;             // 34
+    std::uint32_t     unk34;             // 34
     NiObjectNET*      target;            // 38
     NiTimeController* next;              // 40
 };

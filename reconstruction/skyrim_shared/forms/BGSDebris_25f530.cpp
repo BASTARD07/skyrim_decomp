@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdebris.cpp:112
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x25f530 BGSDebris::Load
-// Adapted bodies: BGSDebris::Load from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_b_o2.cpp (CC0-1.0), with a similar Load in momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdebris.cpp; AddDebrisData matches the body in that second file (CC0-1.0); GetMemoryManager follows the solved unit BGSMaterialObject_320fc0
+// Adapted bodies: BGSDebris::Load from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_b_o2.cpp (CC0-1.0), with a similar Load in momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdebris.cpp; AddDebrisData matches the body in that second file (CC0-1.0)
 #include "BGSDebris_25f530.h"
 
 // Reads a debris record: its editor ID, bounds, scripts and the pieces with their models; false for another record type.
@@ -28,7 +28,7 @@ bool BGSDebris::Load(TESFile* a_mod)
             break;
         case kChunkEDID: {
             AutoMemContext context(kEditorContext);
-            AutoScrapBuffer scrap(a_mod->chunkSize, 8);
+            AutoScrapBuffer scrap(a_mod->actualChunkSize, 8);
             char* buffer = static_cast<char*>(scrap.QPtr());
             a_mod->ReadData(buffer, kEditorIDSize);
             SetFormEditorID(buffer);
@@ -38,7 +38,7 @@ bool BGSDebris::Load(TESFile* a_mod)
             LoadScriptData(a_mod);
             break;
         case kChunkDATA: {
-            const std::uint32_t size = a_mod->chunkSize;
+            const std::uint32_t size = a_mod->actualChunkSize;
             AutoScrapBuffer scrap(size, 8);
             const char* position = static_cast<const char*>(scrap.QPtr());
             a_mod->ReadData(scrap.QPtr(), size);

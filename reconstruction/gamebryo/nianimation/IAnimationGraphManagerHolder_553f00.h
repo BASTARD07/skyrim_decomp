@@ -2,10 +2,10 @@
 // Code origin: drafted from the pinned image listing; the time step overload has its name and same body from the sibling, the other bodies are named in the .cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IAnimationGraphManagerHolder, NotifyAnimationGraph, GetAnimationGraphManagerImpl, SetAnimationGraphManagerImpl, PopulateGraphNodesToTarget, ConstructAnimationGraph, Unk_06, Unk_07, SetupAnimEventSinks, Unk_09, CreateAnimationChannels, PostCreateAnimationGraphManager, Unk_0C, PostChangeAnimationManager, Unk_0E, a_eventName, a_out, a_in, a_nodes, a_animGraph, a_animGraphMgr, a_arg1, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Unk_0E answers with a bool here
-// BSAnimationUpdateData, deltaTime, pad04, unkFunctionPtr, refr, optionalEyePosition, updateFunctor, flags, unk2A, unk2B, unk2C, unk2D, unk2E, unk2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSAnimationUpdateData, deltaTime, unkFunctionPtr, refr, optionalEyePosition, updateFunctor, flags, unk2A, unk2B, unk2C, unk2D, unk2E, unk2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer, _ptr, BSIntrusiveRefCounted, _refCount, DecRef, BSScrapArray, BSAnimationGraphManager, BShkbAnimationGraph, BSAnimationGraphChannel, NiAVObject, NiPoint3, TESObjectREFR, IPostAnimationChannelUpdateFunctor, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // UpdateAnimationGraphManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the overload that takes update data is in the community header too
-// Update, updated, manager, counted, object, BSAnimationUpdateData::BSAnimationUpdateData, a_deltaTime, a_channels, a_data: GUESS(low)
+// Update, updated, manager, counted, object, BSAnimationUpdateData::BSAnimationUpdateData, a_deltaTime, a_channels, a_data, unk04: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14081ce90.cpp:124
@@ -82,7 +82,7 @@ struct BSAnimationUpdateData
     {}
 
     float                               deltaTime;            // 00
-    std::uint32_t                       pad04;                // 04
+    std::uint32_t                       unk04;                // 04
     void (*unkFunctionPtr)();                                 // 08; the parameters are not known
     TESObjectREFR*                      refr;                 // 10
     NiPoint3*                           optionalEyePosition;  // 18

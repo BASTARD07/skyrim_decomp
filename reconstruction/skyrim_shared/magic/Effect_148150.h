@@ -10,7 +10,7 @@
 // Effect, Effect::Effect, Effect::EffectItem, Effect::GetMagnitude, Effect::GetArea, Effect::GetDuration, effectItem, magnitude, area, duration, baseEffect, cost, conditions, TESCondition, TESCondition::TESCondition, TESCondition::~TESCondition, TESCondition::head, EffectSetting::data, EffectSettingData, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Effect::Copy, Effect::SetCost, Effect::SetMagnitude, Effect::SetDuration, TESCondition::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_src, a_owner: GUESS(low); from the solved unit TESCondition_4a6ab0
-// Effect::SetArea, Effect::SetBaseEffect, Effect::SetConditions, HasFlagBit, kIgnoresDuration, kIgnoresMagnitude, kIgnoresArea, EffectSetting::unk00, unk0C, unk1C, a_other, a_baseEffect, a_magnitude, a_area, a_duration, a_conditions, a_bit, empty: GUESS(low)
+// Effect::SetValues, Effect::SetArea, Effect::SetBaseEffect, Effect::SetConditions, HasFlagBit, kIgnoresDuration, kIgnoresMagnitude, kIgnoresArea, EffectSetting::unk00, unk0C, unk1C, a_other, a_baseEffect, a_magnitude, a_area, a_duration, a_conditions, a_bit, empty: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -60,6 +60,17 @@ public:
         std::uint32_t area = 0;      // 4
         std::uint32_t duration = 0;  // 8
     };
+
+    // guess: what the constructors share. Sets a base effect and three values, repricing after the base effect and after the values.
+    void SetValues(EffectSetting* a_baseEffect, float a_magnitude, std::uint32_t a_duration, std::uint32_t a_area)
+    {
+        baseEffect = a_baseEffect;
+        SetCost();
+        effectItem.area = a_area;
+        effectItem.duration = a_duration;
+        effectItem.magnitude = a_magnitude;
+        SetCost();
+    }
 
     Effect(const Effect& a_other);  // compared: 0x148150
 

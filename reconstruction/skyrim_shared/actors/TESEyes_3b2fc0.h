@@ -3,15 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405a0000_3_o2.cpp:1541
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/teseyes.cpp:183 (opened after the draft; the name ReadTextureData)
-// TESEyes, TESEyes::Load, TESEyes::flags, TESForm, TESForm::Load, TESForm::LoadObjectBound, TESForm::SetFormEditorID, TESFullName, TESTexture, TESFile, a_mod, a_str, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESEyes, TESEyes::flags, TESForm, TESForm::Load, TESForm::LoadObjectBound, TESForm::SetFormEditorID, TESFullName, TESTexture, TESFile, a_mod, a_str, a_set, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFile::GetFormType, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFile::GetFormType, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::actualChunkSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoScrapBuffer, TESFullName::LoadFullNameChunk: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoScrapBuffer::QPtr: SYMBOLS(fo4-pdb)
 // TESTexture::ReadTextureData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ChunkID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm::Function1e6900, TESForm::FinishInitItem, TESForm::Function1e6640, chunkSize: GUESS(low); named as in the solved unit TESImageSpace_2a62b0.h
-// kEyesFormType, kEditorIDReadLimit, kFormLoadContext, kBounds, kFlags, kScripts, kEditorID, kFullName, kIcon, a_alignment, a_initialized, a_fullName, a_texture, ptr_, Slot01 to Slot32, unk*: GUESS(low)
+// TESForm::PrepareLoad, TESForm::LoadScriptData, TESForm::SetInitialized: GUESS(low); named as in the solved unit BGSMaterialObject_320fc0
+// kEyesFormType, kEditorIDReadLimit, kFormLoadContext, kBounds, kFlags, kScripts, kEditorID, kFullName, kIcon, a_alignment, a_fullName, a_texture, ptr_, Slot01 to Slot32, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -55,9 +55,9 @@ public:
     bool          ReadData(void* a_buf, std::uint32_t a_size);  // callee at 0x1cdd10, declared only
 
     std::uint8_t  unk000[0x2A0];  // 000
-    std::uint32_t chunkSize;      // 2A0
+    std::uint32_t actualChunkSize;  // 2A0
 };
-static_assert(offsetof(TESFile, chunkSize) == 0x2A0, "chunkSize offset");
+static_assert(offsetof(TESFile, actualChunkSize) == 0x2A0, "actualChunkSize offset");
 
 class TESForm
 {
@@ -113,11 +113,11 @@ public:
     virtual void Slot30();                            // 30
     virtual void Slot31();                            // 31
     virtual void Slot32();                            // 32
-    virtual void SetFormEditorID(const char* a_str);  // 33
+    virtual bool SetFormEditorID(const char* a_str);  // 33
 
-    void Function1e6900(TESFile* a_mod);  // callee at 0x1e6900, declared only
-    void FinishInitItem(bool a_initialized);      // callee at 0x1e60b0, declared only
-    void Function1e6640(TESFile* a_mod);  // callee at 0x1e6640, declared only
+    bool PrepareLoad(TESFile& a_mod);     // callee at 0x1e6900, declared only
+    void SetInitialized(bool a_set);      // callee at 0x1e60b0, declared only
+    void LoadScriptData(TESFile* a_mod);  // callee at 0x1e6640, declared only
 
     void*         sourceFiles;      // 08
     std::uint32_t formFlags;        // 10

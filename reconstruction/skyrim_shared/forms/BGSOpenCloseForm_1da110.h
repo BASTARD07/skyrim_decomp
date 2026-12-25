@@ -12,7 +12,7 @@
 // NiControllerManager, GetSequenceByName, a_name, NiControllerSequence, AnimState, kAnimating, NiControllerSequence::state, NiControllerSequence::Animating, FixedStrings, FixedStrings::GetSingleton, open, close, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HasOpenCloseComponent: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESObjectREFR::HasAction, kActionOpen: GUESS(low); the first from the solved unit TESObjectREFRExtraPrefixLayout, the second after the sibling's open action
-// state, root, manager, openSequence, closeSequence, a_form, a_flags, a_object, GetControllerManager, result, Slot3B to Slot6F, BSFixedString::data, useCount, unk0C, unk10, unk20, unk2C, FixedStrings::unk000: GUESS(low)
+// state, root, manager, openSequence, closeSequence, a_form, a_flags, a_object, GetControllerManager, Slot3B to Slot6F, BSFixedString::data, useCount, unk0C, unk10, unk20, unk2C, FixedStrings::unk000: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -193,25 +193,22 @@ public:
     // Whether a form is of a type that opens and closes.
     static bool HasOpenCloseComponent(const TESForm* a_form)
     {
-        bool result = false;
         if (a_form) {
             switch (static_cast<std::uint32_t>(a_form->formType)) {
             case kFormTypeActivator:
             case kFormTypeContainer:
             case kFormTypeDoor:
-                result = true;
-                break;
+                return true;
             // Named in the original, though the answer is the same as for any other type.
             case kFormTypeTalkingActivator:
             case kFormTypeFlora:
             case kFormTypeFurniture:
-                result = false;
-                break;
+                return false;
             default:
                 break;
             }
         }
-        return result;
+        return false;
     }
 
     static OPEN_STATE GetOpenState(const TESObjectREFR* a_ref);  // compared: 0x1da110

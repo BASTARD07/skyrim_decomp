@@ -33,13 +33,17 @@ static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting g_setting20ba018;  // rva: 0x20ba018
 
-struct NiMatrix3
+class NiMatrix3
 {
+
+public:
     float entry[3][3];  // 00
 };
 
-struct NiPoint3
+class NiPoint3
 {
+
+public:
     NiPoint3() = default;
     // Sets the three coordinates.
     NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
@@ -65,8 +69,10 @@ struct NiTransform
     float     scale;      // 30
 };
 
-struct NiQuaternion
+class NiQuaternion
 {
+
+public:
     void ToRotation(NiMatrix3& a_matrix) const;  // callee: 0x2fbdf0
 
     float w;  // 00
@@ -75,8 +81,10 @@ struct NiQuaternion
     float z;  // 0C
 };
 
-struct NiUpdateData
+class NiUpdateData
 {
+
+public:
     float         time;   // 00
     std::uint32_t flags;  // 04
 };

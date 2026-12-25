@@ -19,8 +19,9 @@
 #include <cstdint>
 
 // Partial view of the shared text: a pointer to its characters.
-struct BSFixedString
+class BSFixedString
 {
+public:
     const char* _data;  // 00
 };
 
@@ -39,8 +40,9 @@ public:
 
 // Partial view of the reference-counted pointer: only the pointer itself is read here.
 template <class T>
-struct BSTSmartPointer
+class BSTSmartPointer
 {
+public:
     // The object pointed to.
     T* operator->() const { return _ptr; }
 
@@ -49,8 +51,9 @@ struct BSTSmartPointer
 
 // Partial view of the growable array.
 template <class T>
-struct BSTArray
+class BSTArray
 {
+public:
     // The first entry.
     T* data() { return _data; }
     // The number of entries.

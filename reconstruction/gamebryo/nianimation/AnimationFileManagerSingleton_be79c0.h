@@ -49,8 +49,9 @@ public:
 
 // Partial view of the growable array.
 template <class T>
-struct BSTArray
+class BSTArray
 {
+public:
     // The first entry.
     T* data() { return _data; }
     // The number of entries.

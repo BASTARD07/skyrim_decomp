@@ -12,7 +12,7 @@ void PlayerControls::ForceReleaseHeldStateHandlers()
 {
     ButtonEvent release;
     release.userEvent.Copy(g_userEvents32048d0->forceRelease);
-    for (HeldStateHandler** it = unk070.begin(); it != unk070.end(); ++it) {
+    for (HeldStateHandler** it = heldStateHandlers.begin(); it != heldStateHandlers.end(); ++it) {
         if ((*it)->triggerReleaseEvent) {
             (*it)->SetHeldStateActive(false);
             (*it)->triggerReleaseEvent = false;

@@ -32,8 +32,9 @@ class BSAnimationGraphChannel;
 
 // Partial view of the reference-counted pointer: only the pointer itself is read here.
 template <class T>
-struct BSTSmartPointer
+class BSTSmartPointer
 {
+public:
     // The object pointed to.
     T* operator->() const { return _ptr; }
     // True when there is an object.
@@ -44,8 +45,9 @@ struct BSTSmartPointer
 
 // Partial view of the growable array.
 template <class T>
-struct BSTArray
+class BSTArray
 {
+public:
     T*            _data;      // 00
     std::uint32_t _capacity;  // 08
     std::uint32_t unk0C;      // 0C
