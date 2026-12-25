@@ -5,8 +5,8 @@
 // Adapted bodies: none
 #include "FreeFunction_13aac90.h"
 
-// Sends a copy of the message over the channel of the sender.
-void Function13aac90(const Sender13aac90* a_sender, const Message13aac90& a_message)
+// Sends the message over the channel of the sender.
+void Function13aac90(const Sender13aac90* a_sender, Message13aac90&& a_message)
 {
-    a_sender->endpoint->Send(a_message, a_sender->channel);
+    a_sender->endpoint->Send(static_cast<Message13aac90&&>(a_message), a_sender->channel);
 }

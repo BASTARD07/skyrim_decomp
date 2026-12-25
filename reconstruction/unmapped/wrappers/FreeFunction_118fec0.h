@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The two rows of a flat transformation: x' = sx * x + shx * y + tx and y' = shy * x + sy * y + ty.
+// guess: the two rows of a flat transformation (scale, shear, shift). This function only copies the six numbers.
 struct Matrix2D118fec0
 {
     float sx;   // 00

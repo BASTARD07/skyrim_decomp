@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: adapted from the cited CommonLibSSE-NG body (ResizeNoConstruct); the rest is original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Functiondd6ee0, FillStyles_dd6ee0, FillStyle_dd6ee0, Transform_dd6ee0, Reserve, FillRange_d31650, UPInt, rows, type, unk02, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, transform: GUESS(low); the fields are those that the copy at 0xd31650 handles one by one
+// Functiondd6ee0, FillStyles_dd6ee0, FillStyle_dd6ee0, Transform_dd6ee0, Reserve, FillRange_d31650, UPInt, rows, type, unk02, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, transform, unk4C, unk6C, unk8C: GUESS(low); the fields are those that the copy at 0xd31650 handles one by one
 // ResizeNoConstruct, data, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there members of GArrayDataBase and its policy
 // Adapted bodies: ResizeNoConstruct follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 94 (MIT).
 #pragma once

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, ReferencePositionInSpace: declared and labelled in the included header
-// Function8ae790, FlightAction_8ae790, target, Function563180, FlightTarget_8ae790: GUESS(low)
+// Function8ae790, FlightAction_8ae790, target, Function563180, FlightTarget_8ae790, unk000: GUESS(low)
 #pragma once
 
 #include "../../skyrim_shared/refs/TESObjectREFR_2f0b70.h"

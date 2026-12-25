@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function13aac90, Text13aac90, Payload13aac90, Message13aac90, Sender13aac90, Endpoint13aac90, Send, key, flag, context, payload, tail, code, detail, first, second, unk00, length, text, endpoint, channel: GUESS(low); the payload fields are those that its copy at 0x12eea70 handles one by one
+// Function13aac90, Text13aac90, Payload13aac90, Message13aac90, Sender13aac90, Endpoint13aac90, Send, key, flag, context, payload, tail, code, detail, first, second, unk00, length, text, endpoint, channel: GUESS(low); the payload fields are those that its move at 0x12eea70 handles one by one
 #pragma once
 
 #include <cstddef>
@@ -17,7 +17,8 @@ static_assert(sizeof(Text13aac90) == 0x210, "Text13aac90 size");
 
 struct Payload13aac90
 {
-    Payload13aac90(const Payload13aac90& a_other);  // callee at 0x12eea70
+    // noexcept: the exception data of the image marks this function as one that cannot throw.
+    Payload13aac90(Payload13aac90&& a_other) noexcept;  // callee at 0x12eea70
 
     std::uint32_t code;    // 000
     std::uint32_t detail;  // 004
@@ -48,4 +49,4 @@ struct Sender13aac90
     std::uint32_t    channel;   // 10
 };
 
-void Function13aac90(const Sender13aac90* a_sender, const Message13aac90& a_message);  // compared: 0x13aac90
+void Function13aac90(const Sender13aac90* a_sender, Message13aac90&& a_message);  // compared: 0x13aac90

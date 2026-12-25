@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArrayHeapAllocator, BSTArrayBase, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function879d40, Stack879d40, Slot879d40, Weapon879d40, Weapons879d40, Frame879d40, Reserve, Push, weapons, current, unk00, unk08, unk10, unk14, unk18, unk1C, unk20, unk28, unk30, unk0C, frame, offset, Load876fc0, LoadBuffer879d40: GUESS(low); the function is in the table of the behaviour node CombatBehaviorFindWeapon
+// Function879d40, Stack879d40, Slot879d40, Weapon879d40, Weapons879d40, Frame879d40, Reserve, Push, weapons, current, unk00, unk08, unk10, unk14, unk18, unk1C, unk20, unk28, unk30, unk0C, frame, offset, Load876fc0, LoadBuffer879d40, unk008: GUESS(low); the function is in the table of the behaviour node CombatBehaviorFindWeapon
 #pragma once
 
 #include <cstddef>

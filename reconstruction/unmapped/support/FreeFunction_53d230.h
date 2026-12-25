@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The element count. The merged ArrayBase lacks the appending member.
+// The element count, as the merged bscore/BSTArrayAppendBase.h declares it for its own functor class.
 struct StoryEventCount53d230
 {
     // Makes room for one more element and returns its index, or -1 when there is no memory.

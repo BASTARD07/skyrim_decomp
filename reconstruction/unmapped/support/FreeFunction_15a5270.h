@@ -1,23 +1,15 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the 2013 linker map and CrashLogger PDB names through an included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSFixedString, ClassTypeLeaf17eed0, QClassType: declared and labelled in the included header
-// Function15a5270, UseCount15a5270, Entry15a5270, Entries15a5270, Table15a5270, First, name, data, capacity, size, entries, unk0C, unk00 to unk28: GUESS(low)
+// BSFixedString, ClassTypeLeaf17eed0, QClassType, CompactingStoreAccessor_ce4800: declared and labelled in the included headers
+// Function15a5270, Entry15a5270, Entries15a5270, Table15a5270, First, name, data, capacity, size, entries, unk0C, unk00 to unk28: GUESS(low)
 #pragma once
 
 #include "../leaves/ClassTypeLeaf17eed0.h"
+#include "../../skyrim_shared/facegen/FffTriFileDataS_15a4f50.h"
 
 #include <cstddef>
 #include <cstdint>
-
-// Starts empty. What it refers to while it lives gives back one use when it ends.
-struct UseCount15a5270
-{
-    UseCount15a5270();   // callee at 0xce4800
-    ~UseCount15a5270();  // callee at 0xce48c0
-
-    std::uint64_t unk00[3];  // 00
-};
 
 struct Entry15a5270
 {
@@ -32,8 +24,8 @@ static_assert(sizeof(Entry15a5270) == 0x30, "Entry15a5270 size");
 
 struct Entries15a5270
 {
-    // Returns the first entry, or null when there is none.
-    Entry15a5270* First() const
+    // Returns the first entry, or null when there is none. The accessor is not used.
+    Entry15a5270* First(const CompactingStoreAccessor_ce4800&) const
     {
         return size != 0 ? data : nullptr;
     }

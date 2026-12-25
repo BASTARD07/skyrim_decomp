@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function_10d6a0: declared and labelled in the included header
-// Function12f46f0, Record12f46f0, Text12f46f0, Items12f46f0, id, kind, unk10, unk18, flag, name, unk38, items, unk68, begin, end, capacity, length, Item12f46f0: GUESS(low); the fields are those that the copy at 0x12f3fa0 moves one by one
+// Function12f46f0, Record12f46f0, Text12f46f0, Items12f46f0, id, kind, unk10, unk18, flag, name, unk38, items, unk68, begin, end, capacity, length, Item12f46f0, unk70: GUESS(low); the fields are those that the copy at 0x12f3fa0 moves one by one
 #pragma once
 
 #include "Function_10d6a0.h"

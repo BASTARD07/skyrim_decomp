@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function13f25a0, Record13f25a0, Request13f25a0, Address13f25a0, List13f25a0, Text13f25a0, request, address, list5F50, listA350, unkAC70, name, host, begin, end, capacity, length, inlineText, count, inlineItems and the unk and text members, text058, text0B8, text4D8, text560, text5A0: GUESS(low)
+// Function13f25a0, Record13f25a0, Request13f25a0, Address13f25a0, List13f25a0, Text13f25a0, request, address, list5F50, listA350, unkAC70, name, host, begin, end, capacity, length, inlineText, count, inlineItems and the unk and text members, text058, text0B8, text4D8, text560, text5A0, unk0048, unk0050, unk0058, unk0060, unk0080, unk048, unk050, unk590, unk598: GUESS(low)
 #pragma once
 
 #include <cstddef>

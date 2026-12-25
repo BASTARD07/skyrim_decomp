@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function12f2640, Record12f2640, Records12f2640, Statistics12f2640, Text12f2640, Items12f2640, id, kind, unk10, unk18, flag, name, unk38, items, unk68, unk70, begin, end, capacity, records, counts, data, length, ConstructAt, InsertGrow, Append, Item12f2640: GUESS(low); the fields are those that the copy at 0x12f3fa0 moves one by one
+// Function12f2640, Record12f2640, Records12f2640, Statistics12f2640, Text12f2640, Items12f2640, id, kind, unk10, unk18, flag, name, unk38, items, unk68, unk70, begin, end, capacity, records, counts, data, length, ConstructAt, InsertGrow, Append, Item12f2640, unk000, unk110: GUESS(low); the fields are those that the copy at 0x12f3fa0 moves one by one
 #pragma once
 
 #include <cstddef>
@@ -44,17 +44,17 @@ static_assert(sizeof(Record12f2640) == 0x78, "Record12f2640 size");
 // A vector of records.
 struct Records12f2640
 {
-    void ConstructAt(Record12f2640* a_place, Record12f2640&& a_record);  // callee at 0x12f3fa0
-    void InsertGrow(Record12f2640* a_place, Record12f2640&& a_record);   // callee at 0x12f2c10
+    void ConstructAt(Record12f2640* a_place, const Record12f2640& a_record);  // callee at 0x12f3fa0
+    void InsertGrow(Record12f2640* a_place, const Record12f2640& a_record);   // callee at 0x12f2c10
 
     // Adds a record at the end.
-    void Append(Record12f2640&& a_record)
+    void Append(const Record12f2640& a_record)
     {
         if (capacity != end) {
-            ConstructAt(end, static_cast<Record12f2640&&>(a_record));
+            ConstructAt(end, a_record);
             ++end;
         } else {
-            InsertGrow(end, static_cast<Record12f2640&&>(a_record));
+            InsertGrow(end, a_record);
         }
     }
 
@@ -73,4 +73,4 @@ struct Statistics12f2640
 static_assert(offsetof(Statistics12f2640, records) == 0xF8, "Statistics12f2640::records offset");
 static_assert(offsetof(Statistics12f2640, counts) == 0x148, "Statistics12f2640::counts offset");
 
-void Function12f2640(Statistics12f2640* a_statistics, Record12f2640&& a_record);  // compared: 0x12f2640
+void Function12f2640(Statistics12f2640* a_statistics, const Record12f2640& a_record);  // compared: 0x12f2640
