@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FormQueryVisitor2974b0_2974b0.h"
 
-// An entry without a count is passed over. Entries that fit are counted.
+// An entry whose count did not change is passed over. Entries that fit are counted.
 bool FormQueryVisitor2974b0::Visit(InventoryEntryData* a_entry, FormQueryVisitor2974b0* a_query)
 {
     if (a_query->form) {

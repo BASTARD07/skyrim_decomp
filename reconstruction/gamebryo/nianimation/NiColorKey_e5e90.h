@@ -47,7 +47,7 @@ protected:
     static bool registered;  // 0x331ecf0
 };
 
-// The result of the registration; the start-up function of the library at 0xf67730 increments it.
+// The result of the registration.
 extern int NiColorKeyautoloaderresult;  // 0x331ecd8
 
 // Registers the loader while the program starts.

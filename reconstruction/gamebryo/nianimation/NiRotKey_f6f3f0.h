@@ -28,7 +28,7 @@ protected:
     static void FillDerivedVals(NiAnimationKey* keys, unsigned int count, unsigned char keySize);  // callee at 0xf6f670, declared only
 };
 
-// The result of the registration; the start-up function of the library at 0xf67730 increments it.
+// The result of the registration.
 extern int NiRotKeyautoloaderresult;  // 0x331ecf8
 
 // Registers the loader while the program starts.
