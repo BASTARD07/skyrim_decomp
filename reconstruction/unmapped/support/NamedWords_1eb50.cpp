@@ -8,7 +8,7 @@
 // Adapted bodies: none.
 #include "NamedWords_1eb50.h"
 
-// A table of 92 names, each with its block of words.
+// The 92 perk entry points, each with the words for its arguments.
 static NamedWords_1eb50 g_namedWords_20994f0[92] = {
     { kText_1853d40, g_words_2099430, 0 },
     { kText_1853d58, g_words_2099430, 0 },

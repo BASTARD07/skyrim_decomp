@@ -62,7 +62,7 @@ public:
         size(0),
         capacity(0)
     {
-        Set(a_text, 0);
+        Set(a_text, 0);  // 0: Set measures the text itself, as the listing of 0x10d710 shows
     }
     ~BSString();  // callee at 0x10d6a0
 
