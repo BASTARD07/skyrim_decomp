@@ -1,9 +1,9 @@
 // Source exposure: mixed (community-headers, binary-analysis of the pinned image).
 // Licence: the class chain and slot names derive from CharmedBaryon/CommonLibSSE-NG (MIT) and
 // powerof3/CommonLibSSE (GPL-3.0-or-later, docs/authorizations.md); this header is GPL-3.0-or-later as a result.
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted code: the NiBinaryStream WriteFn alias and the write and binary_write bodies are adapted from CharmedBaryon/CommonLibSSE-NG b93280e include/RE/N/NiBinaryStream.h and src/RE/N/NiBinaryStream.cpp under its MIT licence (assert dropped, binary_write defined inline). NG's licence notice is the SPDX line below, with its full text in licenses/CommonLibSSE-NG.txt.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTObjectArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream, NiBinaryStream, NiUpdateData, NiBound, NiTimeController, NiCullingProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -56,6 +56,32 @@ public:
 	float y;  // 4
 	float z;  // 8
 };
+
+// NiMatrix3, NiMatrix3::entry, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3::GetCol: from gamebryo/nimain/NiNode_ee1330.h, labelled there
+// a_col, result: GUESS(low)
+struct NiMatrix3
+{
+	// Returns one column of the matrix as a point.
+	NiPoint3 GetCol(std::uint32_t a_col) const
+	{
+		NiPoint3 result;
+		result.x = entry[0][a_col];
+		result.y = entry[1][a_col];
+		result.z = entry[2][a_col];
+		return result;
+	}
+
+	float entry[3][3];  // 00
+};
+
+struct NiTransform
+{
+	NiMatrix3 rotate;     // 00
+	NiPoint3  translate;  // 24
+	float     scale;      // 30
+};
+static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value. The image tests
 // node flags as a load, a shift by the bit index and a test of the low bit, which this recipe keeps
@@ -338,11 +364,9 @@ public:
 	std::uint32_t parentIndex;  // 38
 	// unk3C, unkB0: GUESS(low); members not recovered yet, sized so the static_assert holds
 	std::uint8_t unk3C[0x40];  // 3C
-	// worldRotate, worldTranslate, worldScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the three parts of NG's NiAVObject::world
-	float        worldRotate[3][3];  // 7C
-	NiPoint3     worldTranslate;     // A0
-	float        worldScale;         // AC
-	std::uint8_t unkB0[0x34];        // B0
+	// world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+	NiTransform  world;        // 7C
+	std::uint8_t unkB0[0x34];  // B0
 	// worldBound, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 	// kHidden, kAlwaysDraw, kFixedBound, kNoDismemberValidity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's NiAVObject::Flag enumerators at the same bits, declared here as one-bit fields
 	// unk1, unk12, unk14, unk22: GUESS(low); placeholders for bits no compared function uses; NG names them in NiAVObject::Flag

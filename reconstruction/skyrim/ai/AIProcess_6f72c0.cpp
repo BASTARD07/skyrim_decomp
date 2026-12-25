@@ -1,15 +1,15 @@
 // Source exposure: mixed (the pinned image listing; the sibling symbol map tesv-2013-map, a linker map; CrashLogger PDB names; CommonLibSSE-NG declarations; names of the sibling decompilation through the project's draft of AIProcess::LoadGame; what is labelled there in the included bscore/BSSpinLockGuard_199fa0.h, bscore/BSTArray_73c7e0.h, bscore/BSTSmartPointer.h, declarations/TESForm.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/saveload/BGSSaveGameBuffer.h and bscore/BSFixedString.h; declarations of skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h and skyrim_shared/saveload/HandleManager18ff80_442be0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; the member layout follows the CrashLogger PDB and the project's draft of AIProcess::LoadGame, whose sibling source is cited below
+// Code origin: original reconstruction from the pinned image listing, except the bodies named under Adapted bodies, which follow the cited siblings; the member layout follows the CrashLogger PDB and the project's draft of AIProcess::LoadGame, whose sibling source is cited below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_f_o2.cpp:10 (CC0-1.0; names of members only)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79 (CC0-1.0; GetArraySize)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14020fc00.cpp:550 resembles EmptyHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:220 resembles ItemArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14020fc00.cpp:550 (CC0-1.0; EmptyHandle)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:220 (CC0-1.0; ItemArray::operator[])
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x6f72c0 AIProcess::SaveGame
 // CI hash: 0x6f72c0 ?SaveGame@AIProcess@@QEAAXPEAVBGSSaveFormBuffer@@@Z
 // kPresent, kAbsent: GUESS(low)
-// Adapted bodies: GetArraySize (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79, CC0-1.0). The origin check reports EmptyHandle as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14020fc00.cpp:550 (CC0-1.0), ItemArray::operator[] as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:220 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
+// Adapted bodies: GetArraySize, EmptyHandle and ItemArray::operator[] are treated as adapted; the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0) have bodies of the same shape.
 #include "AIProcess_6f72c0.h"
 
 // The marks for a part that follows and for a part that is left out.
@@ -166,6 +166,8 @@ void AIProcess::SaveGame(BGSSaveFormBuffer* buffer)
         buffer->SaveDataEndian(&high->unk2C4, 4, 4, 0);
         buffer->SaveDataEndian(&high->unk2C8, 4, 4, 0);
         buffer->SaveDataEndian(&high->unk44F, 1, 1, 0);
+        // NOTE: original saves the byte unk44E here and twice more after voiceTimer; the load function (0x6f9370) reads it back
+        // at the same three places, so all three belong to the format of the save file.
         buffer->SaveDataEndian(&high->unk44E, 1, 1, 0);
         buffer->SaveDataEndian(&high->unk2CC, 4, 4, 0);
         buffer->SaveDataEndian(&high->voiceTimer, 4, 4, 0);
@@ -283,8 +285,9 @@ void AIProcess::SaveGame(BGSSaveFormBuffer* buffer)
             } else {
                 buffer->SaveDataEndian(&kAbsent, 1, 1, 0);
             }
-            // NOTE: original makes this list and lets it go again without filling it.
-            AnimationRequestList requests;
+            // NOTE: original constructs this list, never fills it and clears it at the end of the block; each set is saved with
+            // its own requests.
+            AnimationRequestList unusedRequests;
             for (std::uint32_t i = 3; i < middleHigh->animationSets._size; ++i) {
                 SaveAnimationSet7dab90(buffer, GetItem(middleHigh->animationSets, i).animations, GetItem(middleHigh->animationSets, i).requests, true);
             }

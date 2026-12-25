@@ -5,10 +5,10 @@
 // Classify, second, first, normal, distance, r, v, p, a, b, d: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // Object_f10460, Plane_f10460, Pair_f10460: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
 // Object_f10460::plane, Object_f10460::children: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
-// camera, culler: GUESS(low)
+// GetWorldDirection, camera, culler: GUESS(low)
 // unk00, unk110, unk120: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // NiCamera: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its base and size, the lens is left as bytes
-// Cull, NiAVObject, NiCullingProcess, NiPoint3, x, y, z, worldRotate, worldTranslate: from gamebryo/nimain/NiNode_ee1560.h, labelled there
+// Cull, NiAVObject, NiCullingProcess, NiPoint3, x, y, z, world, rotate, translate, GetCol: from gamebryo/nimain/NiNode_ee1560.h, labelled there
 #pragma once
 
 #include <cstdint>
@@ -21,7 +21,7 @@ struct Plane_f10460
     // Returns which side of the plane the point lies on: 1 in front, 2 behind, 0 on it.
     int Classify(const NiPoint3& v) const
     {
-        float d = normal.y * v.y + normal.x * v.x + normal.z * v.z - distance;
+        float d = normal.x * v.x + normal.y * v.y + normal.z * v.z - distance;
         if (d < 0) {
             return 2;
         }
@@ -40,6 +40,9 @@ static_assert(sizeof(Plane_f10460) == 0x10, "Plane_f10460 size");
 class NiCamera : public NiAVObject
 {
 public:
+    // The direction the camera looks: the first column of its rotation in the world.
+    NiPoint3 GetWorldDirection() const { return world.rotate.GetCol(0); }
+
     std::uint8_t unk110[0x188 - 0x110];  // 110
 };
 static_assert(sizeof(NiCamera) == 0x188, "NiCamera size");

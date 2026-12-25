@@ -46,10 +46,12 @@ bool ScriptRunner::EvaluateLine(Script3860e0* a_script, SCRIPT_OUTPUT a_expressi
         }
     } else if (!a_actionInit) {
         switch (a_expression) {
-        // NOTE: original has Begin among the cases here although the branch above always takes it, so this label is never
-        // used; presumably the switch names every keyword of a block.
+        // The keywords that need no work at this point.
+        // NOTE: original lists Begin with them, although a BEGIN line is handled above.
         case Begin:
         case End:
+        case Reference:
+        case ScriptName:
             break;
         case Set: {
             char                      type = ReadValue<char>(data, offset);
@@ -175,9 +177,6 @@ bool ScriptRunner::EvaluateLine(Script3860e0* a_script, SCRIPT_OUTPUT a_expressi
                 m_ifNested--;
             }
             break;
-        case Reference:
-        case ScriptName:
-            break;
         case Return:
             if (a_endian) {
                 break;
@@ -186,16 +185,18 @@ bool ScriptRunner::EvaluateLine(Script3860e0* a_script, SCRIPT_OUTPUT a_expressi
         default: {
             SCRIPT_FUNCTION3860e0* function = ScriptCompiler::GetFunctionDef(a_expression);
             if (!function) {
-                // NOTE: original formats an error text here and below and returns without using it; guess: it was meant
-                // for an error report or a log that this build leaves out.
+                // NOTE: original makes this error text and the one below and frees them unused; guess: the report that takes
+                // them is empty in the shipped game.
                 BSString message;
                 message.Function127190(kText_1844eb0, a_expression, a_script->GetFormEditorID());
+                ReportScriptError(message);
                 return false;
             }
             const SCRIPT_PARAMETER* params = function->params;
             if (function->referenceFunction && !a_owner && !a_endian) {
                 BSString message;
                 message.Function127190(kText_1844ef8, a_script->GetFormEditorID(), a_currentLine, function->name);
+                ReportScriptError(message);
                 return false;
             }
             if (a_endian) {

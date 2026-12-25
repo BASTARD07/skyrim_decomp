@@ -5,7 +5,7 @@
 // 0x386320 ScriptRunner::EvaluateLine
 // kScriptIfActiveFlag, kScriptIfConditionPassedFlag, kScriptErrorExpression, kScriptBlockCount, kChangeScriptVariables, IsTemporary: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESGlobal, TESGlobal::value, TESObjectCELL, TESObjectCELL::cellState, TESObjectCELL::kAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function3455a0, ReadValue, g_20985e0, kText_1844eb0, kText_1844ef8, kTemporaryBit, kSmallestTrueValue, a_form, a_data, a_offset, a_value, a_owner, a_container, a_script, a_locals, a_endian, unk20: GUESS(low)
+// Function3455a0, ReadValue, ReportScriptError, a_message, g_20985e0, kText_1844eb0, kText_1844ef8, kTemporaryBit, kSmallestTrueValue, a_form, a_data, a_offset, a_value, a_owner, a_container, a_script, a_locals, a_endian, unk20: GUESS(low)
 // referenceFunction, Script3860e0, ScriptCompiler, ScriptData, ScriptLocals, ScriptRunner, SetVariableValue, dataSize, executeFunction, form, invalidatesCellList, m_eExpressionError, name, CExpression, Execute3860e0, Function32e960, GetFunctionDef, GetReferencedObject, GetScriptData, ParseParameters, SCRIPT_FUNCTION3860e0, SCRIPT_OUTPUT, SCRIPT_PARAMETER, SCRIPT_REFERENCED_OBJECT, Script: from bsscript/ScriptRunner_3860e0.h, labelled there
 // BSString, Function127190: from bscore/BSString.h, labelled there
 // i, kAttached, value: GUESS(low)
@@ -66,6 +66,12 @@ T ReadValue(const char* a_data, std::uint32_t& a_offset)
     const T value = *reinterpret_cast<const T*>(a_data + a_offset);
     a_offset += sizeof(T);
     return value;
+}
+
+// Takes the text of an error in a running script.
+inline void ReportScriptError(const BSString& a_message)
+{
+    // NOTE: original does nothing with the text; guess: its output is left out of the shipped game.
 }
 
 // A temporary form is not saved.

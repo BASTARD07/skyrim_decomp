@@ -1,13 +1,15 @@
-// Source exposure: mixed (pinned-image observations; the sibling reconstruction named below; CommonLibSSE-NG names).
+// Source exposure: mixed (pinned-image observations; the sibling reconstruction named below; CommonLibSSE-NG names; the merged units skyrim_shared/forms/TESSpellList_1f2020.cpp and TESSpellList_1f2080.cpp, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling reconstruction, checked against the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140167660.cpp:1
+// Sibling source: fo4-private@1b765c70 src/Shared/FormComponents/TESSpellList.cpp:339 (HasLeveledSpell, through the merged unit)
 // 0x1f1740 TESSpellList::AddLevSpell
 // TESSpellList: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name as the sibling has it
 // TESSpellList::AddLevSpell, SpellData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESSpellList::HasLeveledSpell: SIBLING(fo4-private@1b765c70, author-permission)
 // SpellData::spells, SpellData::levSpells, SpellData::shouts, numSpells, numLevSpells, numShouts, spellData, SpellItem, TESLevSpell, TESShout, a_spell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerBaseHead1f1740, PlayerBase1f1740, PlayerActor1f1740, actorBase, g_player3230778, GameHeap1f1740, g_gameHeap369a810, g_gameHeapState369ac98, GameHeapEnsure_cde810, GameHeapFree_cde6a0, unk00, unk08, heap, state, memory, aligned, a_memory, size: GUESS(low)
-// Adapted bodies: AddLevSpell, from src/f4global/f4g_140167660.cpp (0x140167660) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// PlayerBaseHead1f1740, PlayerBase1f1740, PlayerActor1f1740, actorBase, g_player3230778, GameHeap1f1740, g_gameHeap369a810, g_gameHeapState369ac98, GameHeapEnsure_cde810, GameHeapFree_cde6a0, unk00, unk08, heap, state, memory, aligned, a_memory, size, found, data, i: GUESS(low)
+// Adapted bodies: AddLevSpell, from src/f4global/f4g_140167660.cpp (0x140167660) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; HasLeveledSpell, the loop of the merged skyrim_shared/forms/TESSpellList_1f2020.cpp and TESSpellList_1f2080.cpp, adapted there from fo4-private@1b765c70 src/Shared/FormComponents/TESSpellList.cpp, author-permission.
 #pragma once
 
 #include <cstddef>
@@ -56,6 +58,21 @@ public:
 
     virtual ~TESSpellList();
 
+    // Tells whether the leveled spell is in the list. The game also has it as a function of its own at 0x1f2080.
+    bool HasLeveledSpell(TESLevSpell* a_spell) const
+    {
+        bool found = false;
+        SpellData* data = spellData;
+        if (data) {
+            for (std::uint32_t i = 0; i < data->numLevSpells; ++i) {
+                if (data->levSpells[i] == a_spell) {
+                    found = true;
+                    i = data->numLevSpells;
+                }
+            }
+        }
+        return found;
+    }
     bool AddLevSpell(TESLevSpell* a_spell);
 
     SpellData* spellData;  // 08

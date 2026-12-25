@@ -11,15 +11,10 @@
 // Culls the two children, choosing their order by the side of the plane the camera is on.
 void Object_f10460::Functionf10460(NiCullingProcess& culler)
 {
-    NiCamera* camera = culler.camera;
-    int r = plane.Classify(camera->worldTranslate);
+    const NiCamera* camera = culler.camera;
+    int r = plane.Classify(camera->world.translate);
     if (r == 0) {
-        NiPoint3 v;
-        v.x = camera->worldRotate[0][0];
-        // NOTE: original takes the camera from the culler again here, although it already holds it.
-        v.y = culler.camera->worldRotate[1][0];
-        v.z = camera->worldRotate[2][0];
-        r = plane.Classify(v);
+        r = plane.Classify(camera->GetWorldDirection());
     }
     Pair_f10460* p = children;
     NiAVObject* a = p->first;

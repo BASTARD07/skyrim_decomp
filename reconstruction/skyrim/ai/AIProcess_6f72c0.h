@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; the sibling symbol map tesv-2013-map, a linker map; CrashLogger PDB names; CommonLibSSE-NG declarations; names of the sibling decompilation through the project's draft of AIProcess::LoadGame; what is labelled there in the included bscore/BSSpinLockGuard_199fa0.h, bscore/BSTArray_73c7e0.h, bscore/BSTSmartPointer.h, declarations/TESForm.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/saveload/BGSSaveGameBuffer.h and bscore/BSFixedString.h; declarations of skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h and skyrim_shared/saveload/HandleManager18ff80_442be0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; the member layout follows the CrashLogger PDB and the project's draft of AIProcess::LoadGame, whose sibling source is cited below
+// Code origin: original reconstruction from the pinned image listing, except the bodies named under Adapted bodies, which follow the cited siblings; the member layout follows the CrashLogger PDB and the project's draft of AIProcess::LoadGame, whose sibling source is cited below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_f_o2.cpp:10 (CC0-1.0; names of members only)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79 (CC0-1.0; GetArraySize)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14020fc00.cpp:550 resembles EmptyHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:220 resembles ItemArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14020fc00.cpp:550 (CC0-1.0; EmptyHandle)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:220 (CC0-1.0; ItemArray::operator[])
 // 0x6f72c0 AIProcess::SaveGame
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, BGSEquipSlot, BGSListForm, MagicItem, TESBoundObject, TESIdleForm, TESPackage, TESShout, TESTopic, TESTopicInfo, TESObjectREFR, Actor, Character, BGSSaveFormBuffer, BGSSaveFormBuffer::sub_14053F170, AITimeStamp, AITimer, CachedValues, ActorPackage, DialogueItem, ActorKnowledge, InventoryEntryData, EquippedObject, EquippedObject::object, EquippedObject::slot, Data208, Data208::unk00, Data208::next, DetectionEvent, QueuedDialogueType, BGSAttackData, MiddleLowProcessData, MiddleLowProcessData::hourPackageEvaluated, MiddleHighProcessData, MiddleHighProcessData::runOncePackage, MiddleHighProcessData::deadDetectList, MiddleHighProcessData::furniturePathPoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // MiddleHighProcessData::lastSeenPosition, MiddleHighProcessData::bleedoutAttacker, MiddleHighProcessData::wardState, MiddleHighProcessData::itemstoEquipUnequip, MiddleHighProcessData::activeEffects, MiddleHighProcessData::unk1F8, MiddleHighProcessData::unk1FA, MiddleHighProcessData::unk200, MiddleHighProcessData::occupiedFurniture, MiddleHighProcessData::unk20C, MiddleHighProcessData::unk210, MiddleHighProcessData::commandingActor, MiddleHighProcessData::furnitureIdle, MiddleHighProcessData::unk230, MiddleHighProcessData::currentPackageSpell, MiddleHighProcessData::unk248, MiddleHighProcessData::bothHands, MiddleHighProcessData::lastIdlePlayed, MiddleHighProcessData::unk290, MiddleHighProcessData::currentFurnitureSubgraphID: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -16,7 +16,7 @@
 // HighProcessData::unk3E8, HighProcessData::unk3F0, HighProcessData::unk3F8, HighProcessData::unk430, HighProcessData::unk448, HighProcessData::unk450, HighProcessData::unk451, HighProcessData::unk452, HighProcessData::greetingPlayer, HighProcessData::unk455, HighProcessData::unk456, HighProcessData::detectAlert, HighProcessData::inCommandState, HighProcessData::unk45A, HighProcessData::unk45B, HighProcessData::unk45C, HighProcessData::unk45D, HighProcessData::unk45E, HighProcessData::isDualCasting, HighProcessData::getPlantedExplosive, HighProcessData::approachingAutoTeleportDoor, HighProcessData::arrested, HighProcessData::unk463, HighProcessData::unk464, HighProcessData::unk465, HighProcessData::unk466, HighProcessData::unk467, HighProcessData::unk469: CRASHLOGGER_PDB(59818@2026.10.24)
 // HighProcessData::unk46A, HighProcessData::deathDialogue, HighProcessData::fistsDrawn, HighProcessData::unk46D, HighProcessData::unk46E, HighProcessData::allowRotation, HighProcessData::doorActivated, HighProcessData::unk471, HighProcessData::aggroRadiusStarted, AIProcess, AIProcess::SaveGame, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high, AIProcess::currentPackage, AIProcess::hourLastProcessed, AIProcess::dateLastProcessed, AIProcess::cachedValues, AIProcess::numberItemsActivate, AIProcess::genericLocations, AIProcess::essentialDownTimer, AIProcess::deathTime, AIProcess::trackedDamage, AIProcess::equippedForms, AIProcess::unk0B8, AIProcess::equippedObjects, AIProcess::unk100, AIProcess::unk108, AIProcess::unk120, AIProcess::unk128: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::unk130, AIProcess::unk134, AIProcess::lowProcessFlags, AIProcess::skippedTimeStampForPathing, AIProcess::ignoringCombat: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorPackage::packageLock, ActorPackage::package, ActorPackage::data, ActorPackage::target, ActorPackage::currentProcedureIndex, ActorPackage::packageStartTime, ActorPackage::modifiedPackageFlag, ActorPackage::modifiedInterruptFlag, ActorPackage::actorPackageFlags, ActorPackage::preferredSpeed, ActorPackage::pad2C, ActorPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorPackage::packageLock, ActorPackage::package, ActorPackage::data, ActorPackage::target, ActorPackage::currentProcedureIndex, ActorPackage::packageStartTime, ActorPackage::modifiedPackageFlag, ActorPackage::modifiedInterruptFlag, ActorPackage::actorPackageFlags, ActorPackage::preferredSpeed, ActorPackage::unk2C, ActorPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSAttackData::event, MiddleHighProcessData::unk000, MiddleHighProcessData::unk1D0, HighProcessData::headTrackTarget, HighProcessData::unk370, ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceList, ReferenceList::item, ReferenceList::next, DetectionEvent::level, DetectionEvent::position, DetectionEvent::time, DetectionEvent::actor, KnowledgeEntry, KnowledgeEntry::formID, KnowledgeEntry::knowledge, ReanimateData, ReanimateData::spell, HighProcessData::idleTarget, HighProcessData::lipSynchAnim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Data208::expiration, Data208::reference, AITimeStamp::value: GUESS(low); as in the draft of AIProcess::LoadGame
@@ -31,8 +31,8 @@
 // GetArraySize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size is a parameter of its own here
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80: STANDIN GUESS(low); the class is that of skyrim_shared/saveload/HandleManager18ff80_442be0.h
 // QueuedItem: CRASHLOGGER_PDB(59818@2026.10.24)
-// LipSynchAnim, SaveListNode, T, size, a_buffer, a_failed, a_flags, a_formID, a_handle, a_list, a_out, a_text, a_unusedMetaDataArg, actor, animations, array, attackEvent, avoidCount, avoidPlace, bothHandsValue, buffer, deadCount, entry, equippedCount, greeting, greetingCount, guard, handle, hasCachedValues, hasDetectionEvent, hasGreetings, hasRetiredPart, hasGreetTopic, hasLipSynch, i, index, items, knowledgeCount, locationCount, locationPlace, node, place, pointer, queuedCount, queuedPlace, requests, sizePlace, start, stored, stream, text, unknown, value_type: GUESS(low); own names of parameters and locals
-// Adapted bodies: GetArraySize (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79, CC0-1.0). The origin check reports EmptyHandle as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14020fc00.cpp:550 (CC0-1.0), ItemArray::operator[] as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:220 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
+// LipSynchAnim, SaveListNode, T, size, a_buffer, a_failed, a_flags, a_formID, a_handle, a_list, a_out, a_text, a_unusedMetaDataArg, actor, animations, array, attackEvent, avoidCount, avoidPlace, bothHandsValue, buffer, deadCount, entry, equippedCount, greeting, greetingCount, guard, handle, hasCachedValues, hasDetectionEvent, hasGreetings, hasRetiredPart, hasGreetTopic, hasLipSynch, i, index, items, knowledgeCount, locationCount, locationPlace, node, place, pointer, queuedCount, queuedPlace, requests, sizePlace, start, stored, stream, text, unknown, unusedRequests, value_type: GUESS(low); own names of parameters and locals
+// Adapted bodies: GetArraySize, EmptyHandle and ItemArray::operator[] are treated as adapted; the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0) have bodies of the same shape.
 // TESForm: from declarations/TESForm.h, labelled there
 #pragma once
 
@@ -104,8 +104,8 @@ class HandleManager18ff80
 public:
     using value_type = T;
 
-    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager. The body
-    // stays visible, as in main's header of this manager: the callers show that the output's address is not kept.
+    // The body stays visible, as in main's header of this manager: the callers show that the output's address is not kept.
+    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager.
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);
@@ -179,7 +179,7 @@ struct ActorPackage
     std::uint16_t   modifiedInterruptFlag;  // 28
     std::uint8_t    actorPackageFlags;      // 2A
     std::uint8_t    preferredSpeed;         // 2B
-    std::uint32_t   pad2C;                  // 2C
+    std::uint32_t   unk2C;                  // 2C
 };
 static_assert(sizeof(ActorPackage) == 0x30, "ActorPackage size");
 // A line that is being said.
@@ -246,12 +246,11 @@ inline const char* GetText(const BSFixedString& text)
     return text.value;
 }
 
-// How many elements a save writes for an array: none when there is no array. A caller may have no array: the save code
-// around 0x1753b5 reaches its array through a pointer that can be null. The size comes by reference, so that it is only
-// read from an array that exists.
+// How many elements a save writes for an array: none when there is no array.
 template <class T>
 inline std::uint32_t GetArraySize(const BSTArray<T>* array, const std::uint32_t& size)
 {
+    // NOTE: original tests the address of the array at each of the three calls in SaveGame, where it is a member and never null.
     return array ? size : 0;
 }
 

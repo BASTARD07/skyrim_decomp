@@ -20,7 +20,7 @@ constexpr unsigned kUpdateRequest = 4;
 constexpr unsigned kLoadRequest = 2;
 constexpr unsigned kTextRequest = 8;
 
-// guess: delivers the pending menu requests: download callback, refresh, load and pending text.
+// guess: delivers the pending menu requests: download callback, update, load and pending text.
 void Obj5b0f00::Function5b57a0()
 {
     if (ModManagerMenuQueue.ModManagerMenuHas(kDownloadRequest) && !ModManagerMenuQueue.ModManagerMenuHas(kRefreshBlocked) &&
