@@ -33,9 +33,11 @@ public:
     std::uint64_t unknown08;  // 08
 };
 
+// Partial view of bhkCharacterController: only its counted base. No data members: partial view of bhkCharacterController.
 class bhkCharacterController_1099760 : public NiRefObject_1099760 {
 };
 
+// Partial view of bhkCharProxyController: only its two bases. No data members: partial view of bhkCharProxyController.
 class bhkCharProxyController_1099760 : public CharacterProxyListener_1099760, public bhkCharacterController_1099760 {
 };
 

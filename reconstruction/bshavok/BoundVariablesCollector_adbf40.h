@@ -30,6 +30,7 @@ struct Binding_adbf40 {
     signed char flags;            // 24
 };
 
+// Partial view of hkbVariableBindingSet: its array of bindings; the real class goes on to 0x28.
 struct hkbVariableBindingSet_adbf40 {
     std::uint64_t unknown00[2];  // 00
     Binding_adbf40* bindings;    // 10
@@ -37,6 +38,7 @@ struct hkbVariableBindingSet_adbf40 {
     int capacityAndFlags;        // 1C
 };
 
+// Partial view of hkbBindable: its binding set; the real class goes on to 0x30.
 struct hkbBindable_adbf40 {
     std::uint64_t unknown00[2];                  // 00
     hkbVariableBindingSet_adbf40* bindingSet;    // 10

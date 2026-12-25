@@ -6,7 +6,6 @@
 // CI hash: 0xabe870 ??8ClassAlloc_abe870@@QEBA?AUhkBool@@AEBU0@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ac0000_3_o2.cpp:878
 // Adapted bodies: ClassAlloc_abe870::operator==.
-// CrashLogger lists 0xabe870 as a member of another class; nothing in this body confirms that class, so the class name here is made from the address.
 #include "ClassAlloc_abe870.h"
 
 // Returns whether both describe the same object: the same type name, size, place and flags.

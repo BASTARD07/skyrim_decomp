@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // hkCachedHashMap_abf970::ResizeTable, hkCachedHashMap_abf970, ResizeTable, Insert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// MapHeap_abf970, BlockAlloc, BlockFree, g_trackerHeap_abf970, FillMemory_abf970, Entry_abf970, hash, key, value, kEmptyHash, kEmptyByte, entries, entryCount, hashMod, a_size, a_block, a_target, a_value, a_key, a_capacity, heap, oldCapacity, oldEntries, i: GUESS(low); a hash table of text keys moved into a larger block
+// MapHeap_abf970, BlockAlloc, BlockFree, g_trackerHeap_abf970, FillMemory_abf970, Entry_abf970, hash, key, value, kEmptyHash, kEmptyByte, entries, entryCount, hashMod, a_size, a_block, a_target, a_value, a_key, a_capacity, heap, oldCapacity, oldEntries, i: GUESS(low); a hash table moved into a larger block
 #pragma once
 
 #include <cstdint>

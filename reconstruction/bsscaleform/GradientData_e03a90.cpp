@@ -6,7 +6,7 @@
 // CI hash: 0xe03a90 ??1GradientData_e03a90@@UEAA@XZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142360000_6_o2.cpp:684
 // Adapted bodies: GradientData_e03a90::~GradientData_e03a90.
-// CrashLogger lists 0xe03a90 under another name; nothing in this body confirms that one, so the name here says what the code does.
+// CrashLogger lists 0xe03a90 as the same member; its name there only adds a namespace or a suffix.
 #include "GradientData_e03a90.h"
 
 // Frees the buffer, then the counted base ends.

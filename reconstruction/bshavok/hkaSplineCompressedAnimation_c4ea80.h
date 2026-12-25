@@ -1,8 +1,9 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; CrashLogger PDB names).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // hkaSplineCompressedAnimation_c4ea80::hkaSplineCompressedAnimation_c4ea80, hkaSplineCompressedAnimation_c4ea80, hkaAnimation_c4ea80, hkaInterleavedUncompressedAnimation_c4ea80, TrackCompressionParams, AnimationCompressionParams, Initialize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // hkArray_c4ea80, kDontFree, data, size, capacityAndFlags, referenceData, type, duration, transformTrackCount, floatTrackCount, extractedMotion, annotationTracks, annotationTrackCount, annotationTrackCapacity, frameCount, blockCount, maxFramesPerBlock, maskAndQuantizationSize, blockDuration, blockInverseDuration, frameDuration, blockOffsets, floatBlockOffsets, transformOffsets, floatOffsets, compressedData, a_other, a_animation, a_trackParams, a_animationParams: GUESS(low); an animation compressed on construction
+// endian: CRASHLOGGER_PDB(59818@2026.10.24); the last field of the class
 #pragma once
 
 #include <cstdint>
@@ -69,4 +70,5 @@ public:
     hkArray_c4ea80 transformOffsets;       // 78
     hkArray_c4ea80 floatOffsets;           // 88
     hkArray_c4ea80 compressedData;         // 98
+    std::int32_t endian;                   // A8
 };

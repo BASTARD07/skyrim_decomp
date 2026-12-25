@@ -6,7 +6,7 @@
 // CI hash: 0xaa5c10 ?BeginsWith_aa5c10@@YA?AUhkBool@@PEBD0@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141650000_4_o2.cpp:830
 // Adapted bodies: BeginsWith_aa5c10.
-// CrashLogger lists 0xaa5c10 as a member of another class; nothing in this body confirms that class, so the class name here is made from the address.
+// CrashLogger lists 0xaa5c10 as a member of a class; nothing in this body confirms that class, so it is a free function here.
 #include "FreeFunction_aa5c10.h"
 
 // Returns whether the text begins with the prefix.

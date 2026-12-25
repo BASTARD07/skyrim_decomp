@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // CountBlockStatements_34b7f0, ScriptCompiler_34b7f0, ScriptBlock_34b7f0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // ScriptLine_34b7f0, ScriptLineNode_34b7f0, Opcode_34b7f0, kBegin, kEnd, kShort, kLong, kFloat, kUnknownOpcode, ReportError_34b7f0, number, text, opcode, line, next, unknown00, lines, a_compiler, a_format, a_block, a_beginLine, statementCount, foundEnd, node: GUESS(low); the count of the statements between a begin line and its end line
-// g_nestedBlockText_34b7f0, g_missingEndText_34b7f0, g_mismatchedBlockText_34b7f0: GUESS(low) STANDIN; text that is not recovered here
+// g_nestedBlockText_34b7f0, g_unknownOpcodeText_34b7f0, g_missingEndText_34b7f0: GUESS(low) STANDIN; text that is not recovered here
 #pragma once
 
 #include <cstdint>
@@ -38,8 +38,8 @@ enum Opcode_34b7f0 {
 };
 
 extern const char g_nestedBlockText_34b7f0[];      // data: 0x183b8a0
-extern const char g_missingEndText_34b7f0[];       // data: 0x183b928
-extern const char g_mismatchedBlockText_34b7f0[];  // data: 0x183b958
+extern const char g_unknownOpcodeText_34b7f0[];    // data: 0x183b928
+extern const char g_missingEndText_34b7f0[];       // data: 0x183b958
 
 void ReportError_34b7f0(ScriptCompiler_34b7f0* a_compiler, const char* a_format, ...);  // callee at 0x34a130
 

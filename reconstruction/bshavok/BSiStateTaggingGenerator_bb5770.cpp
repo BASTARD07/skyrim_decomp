@@ -6,7 +6,7 @@
 // CI hash: 0xbb5770 ?SetSlot@BSiStateTaggingGenerator_bb5770@@QEAAXPEAXPEAPEAX0@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141710000_c_o2.cpp:647
 // Adapted bodies: BSiStateTaggingGenerator_bb5770::SetSlot.
-// CrashLogger lists 0xbb5770 under another name; nothing in this body confirms that one, so the name here says what the code does.
+// CrashLogger lists 0xbb5770 under another name; nothing in this body confirms that one, so the name here is a guess.
 #include "BSiStateTaggingGenerator_bb5770.h"
 
 // Tells the old value about the new one when they differ; the slot itself is not written here.

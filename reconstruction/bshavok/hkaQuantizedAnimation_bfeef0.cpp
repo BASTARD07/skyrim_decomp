@@ -9,7 +9,7 @@
 // CrashLogger lists 0xbfeef0 under another name; nothing in this body confirms that one, so the name here says what the code does.
 #include "hkaQuantizedAnimation_bfeef0.h"
 
-// Swaps the first twenty values, then swaps back the two single bytes pairs.
+// Swaps the bytes of the first twenty values, then exchanges the first and second pair of single bytes.
 void hkaQuantizedAnimation_bfeef0::SwapHeaderEndian(QuantizedAnimationHeader_bfeef0* a_header)
 {
     SwizzleEndian16(a_header, 0x14);

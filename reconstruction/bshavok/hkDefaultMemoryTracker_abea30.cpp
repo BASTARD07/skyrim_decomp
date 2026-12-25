@@ -6,7 +6,7 @@
 // CI hash: 0xabea30 ?GetTypeDefinitions@hkDefaultMemoryTracker_abea30@@UEAA_KPEAPEBUTypeDefinition_abea30@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ac0000_3_o2.cpp:1061
 // Adapted bodies: hkDefaultMemoryTracker_abea30::GetTypeDefinitions.
-// CrashLogger lists 0xabea30 as a member of another class; nothing in this body confirms that class, so the class name here is made from the address.
+// CrashLogger lists 0xabea30 as the same member; its name there only adds a namespace or a suffix.
 #include "hkDefaultMemoryTracker_abea30.h"
 
 // Writes every definition when there is somewhere to write to, and returns how many there are.

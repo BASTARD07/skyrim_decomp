@@ -9,7 +9,7 @@
 #include "FreeFunction_90c300.h"
 
 // Halves the range until the value is found or the range is empty. Returns the index of the value or of the first greater one.
-__forceinline std::uint32_t FindFirstGreaterEqual_90c300(const SortedArray_90c300& a_array, const std::uint32_t& a_value, const NumberOrder_90c300& a_order, bool& a_foundExact)
+inline std::uint32_t FindFirstGreaterEqual_90c300(const SortedArray_90c300& a_array, const std::uint32_t& a_value, const NumberOrder_90c300& a_order, bool& a_foundExact)
 {
     int iFound = -1;
     int iLow = 0;

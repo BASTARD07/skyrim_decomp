@@ -29,6 +29,7 @@ public:
 };
 
 // The description of an enumeration: its name and its named values.
+// Partial view of hkClassEnum: the attributes and flags that end the real class at 0x28 are left out.
 class hkClassEnum_ab7660 {
 public:
     struct Item {

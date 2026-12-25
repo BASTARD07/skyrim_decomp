@@ -8,7 +8,7 @@
 // Adapted bodies: CountBlockStatements_34b7f0.
 #include "FreeFunction_34b7f0.h"
 
-// Variable declarations do not count; returns -1 after reporting a nested block or a missing end.
+// Variable declarations do not count; returns -1 after reporting a nested block, an unknown opcode or a missing end.
 int CountBlockStatements_34b7f0(ScriptBlock_34b7f0* a_block, ScriptCompiler_34b7f0* a_compiler, const std::uint32_t& a_beginLine)
 {
     int statementCount = 0;
@@ -31,7 +31,7 @@ int CountBlockStatements_34b7f0(ScriptBlock_34b7f0* a_block, ScriptCompiler_34b7
             case kFloat:
                 break;
             case kUnknownOpcode:
-                ReportError_34b7f0(a_compiler, g_missingEndText_34b7f0, a_beginLine);
+                ReportError_34b7f0(a_compiler, g_unknownOpcodeText_34b7f0, a_beginLine);
                 return -1;
             default:
                 ++statementCount;
@@ -42,6 +42,6 @@ int CountBlockStatements_34b7f0(ScriptBlock_34b7f0* a_block, ScriptCompiler_34b7
     if (foundEnd) {
         return statementCount;
     }
-    ReportError_34b7f0(a_compiler, g_mismatchedBlockText_34b7f0, a_beginLine);
+    ReportError_34b7f0(a_compiler, g_missingEndText_34b7f0, a_beginLine);
     return -1;
 }
