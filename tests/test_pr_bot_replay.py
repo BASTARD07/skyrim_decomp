@@ -1450,7 +1450,7 @@ class StaleRecordedHintTests(Replay):
 class ParallelCompareTests(Replay):
     """A PR near the function cap has hundreds of units; their attempts must overlap, and one failure ends the compare."""
 
-    def compare(self, count, attempt, workers=4):
+    def compare(self, count, attempt, workers=4, reuse=False):
         rvas = [0x1000 + 0x10 * i for i in range(count)]
         units = {unit_path(r): [r] for r in rvas}
         tag = '7-abcdef13'
@@ -1460,6 +1460,9 @@ class ParallelCompareTests(Replay):
             (self.bot.tree / cpp).parent.mkdir(parents=True, exist_ok=True)
             (self.bot.tree / cpp).write_text(unit(rs[0]))
         self.bot.config['compare_workers'] = workers
+        script = self.bot.tree / 'tools/verifier/attempt'
+        script.parent.mkdir(parents=True, exist_ok=True)
+        script.write_text('--reuse-local-object' if reuse else '--no-advisory')
 
         def run(argv, **kw):
             name = str(argv[1])
@@ -1475,6 +1478,7 @@ class ParallelCompareTests(Replay):
             if name.endswith('compare_batch.py'):
                 return subprocess.CompletedProcess(argv, 0, b'compare_batch: nothing prefetched\n', b'')
             if name.endswith('attempt'):
+                self.assertEqual('--reuse-local-object' in argv, reuse)
                 return attempt(Path(str(argv[2])))
             raise AssertionError(argv)
         with mock.patch.object(self.bot, 'run', run):
@@ -1490,7 +1494,7 @@ class ParallelCompareTests(Replay):
             seen.append(task.name)
             (report / 'report.json').write_text(json.dumps(dict(result='pass' if len(seen) % 2 else 'fail')))
             return subprocess.CompletedProcess([], 0, b'', b'')
-        result, rvas = self.compare(3, attempt, workers=3)
+        result, rvas = self.compare(3, attempt, workers=3, reuse=True)
         self.assertEqual(sorted(result), rvas)
         self.assertEqual(sorted(result.values()), ['fail', 'pass', 'pass'])
 
@@ -1499,6 +1503,12 @@ class ParallelCompareTests(Replay):
             return subprocess.CompletedProcess([], 5, b'', b'boom\n')
         with self.assertRaises(pr_bot.HostFailure):
             self.compare(6, attempt)
+
+    def test_a_lost_result_archive_is_not_a_mismatch(self):
+        def attempt(task):
+            return subprocess.CompletedProcess([], 1, b'', b'')
+        with self.assertRaises(pr_bot.HostFailure):
+            self.compare(1, attempt)
 
     def test_a_unit_whose_host_dropped_is_run_again_before_the_compare_gives_up(self):
         runs = {}
@@ -2335,6 +2345,14 @@ class IncludeRefusalTests(Replay):
         self.assertEqual(why, {0x1000: 'include'})
         decision = dict(verdicts={0x1000: 'fail:host2'}, host_why={0x1000: {'host2': 'include'}})
         self.assertIn('-root-includes', pr_bot.reason_text(decision, 0x1000, 'host2'))
+
+    def test_a_header_the_host_did_not_recognise_is_not_the_units_fault(self):
+        result, why = self.compare(pr_bot.REFUSED_INCLUDE_EXIT, status='include-outside')
+        self.assertEqual((result, why), ({0x1000: 'fail'}, {0x1000: 'host-include'}))
+        decision = dict(verdicts={0x1000: 'fail:host2'}, host_why={0x1000: {'host2': 'host-include'}})
+        text = pr_bot.reason_text(decision, 0x1000, 'host2')
+        self.assertIn('not your source', text)
+        self.assertNotIn('-root-includes', text)
 
     def test_a_failed_compile_is_not_reported_as_a_byte_difference(self):
         result, why = self.compare(pr_bot.COMPILE_FAILED_EXIT)
