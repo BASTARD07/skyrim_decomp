@@ -11,6 +11,7 @@ struct StrRef_12ccb50
 {
     inline const char* c_str() const
     {
+        // literal: OBSERVED; empty string
         return data != nullptr ? data : "";
     }
 

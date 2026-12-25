@@ -25,6 +25,7 @@ struct String_12761d0
 {
     String_12761d0(const String_12761d0& a_other) : data(nullptr), size(0), capacity(0)
     {
+        // literal: OBSERVED; empty string
         Set(a_other.data != nullptr ? a_other.data : "", 0);
     }
 

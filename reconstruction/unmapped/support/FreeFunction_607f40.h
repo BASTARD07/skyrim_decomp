@@ -14,6 +14,7 @@ struct BSString_607f40
 		size08(0u),
 		maxSize0A(0u)
 	{
+		// literal: OBSERVED; empty string
 		Set(a_other.data00 ? a_other.data00 : "", 0u);
 	}
 
