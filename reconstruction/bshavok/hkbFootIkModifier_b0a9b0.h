@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbFootIkModifier: EXE_RTTI
-// hkbFootIkGains, Leg, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk50, unk80, unk90, unk94, unk98, unk9C, unkA0, unkB0, unkC0, unkC4: GUESS(low)
+// hkbFootIkGains, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk50, unk80, unk90, unk94, unk98, unk9C, unkA0, unkB0, unkC0, unkC4: GUESS(low)
 // unkC8, unkCC, unkD0, unkD4, unkD8, unkE8, unkEC, unkED, unkF0: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once
 
@@ -46,8 +46,6 @@ struct hkbFootIkGains
 class hkbFootIkModifier : public hkbModifier
 {
 public:
-    struct Leg;
-
     hkbFootIkModifier();
     ~hkbFootIkModifier() override;
 

@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// hkbCharacter: EXE_RTTI
-// functionad7e30, functionad80f0, CharacterEvents, EventQueue, unk00, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, a_first, a_ptr, a_second, a_size: GUESS(low); members are named by their offset, which with the size is from the listing
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names through hkReferencedObject_af3a50.h).
+// Code origin: original reconstruction from the pinned image listing; the members of the character after CommonLibSSE-NG.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// hkbCharacter: EXE_RTTI STANDIN; two virtual functions are not declared
+// nearbyCharacters, currentLOD, numTracksInLOD, name, ragdollDriver, characterControllerDriver, footIkDriver, handIkDriver, setup, behaviorGraph, projectData, animationBindingSet, raycastInterface, world, eventQueue, worldFromModel, poseLocal, numPoseLocal, deleteWorldFromModel, deletePoseLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// functionad7e30, functionad80f0, CharacterEvents, EventQueue, unk00, unk18, unk20, a_first, a_ptr, a_second, a_size: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once
 
 #include <cstddef>
@@ -43,19 +44,25 @@ public:
     void functionad80f0();                             // callee at 0xad80f0
     void functionad7e30(void* a_first, int a_second);  // callee at 0xad7e30
 
-    hkArray<void*>               unk10;  // 10
-    std::uint64_t                unk20;  // 20
-    hkStringPtr                  unk28;  // 28
-    hkRefPtr<hkReferencedObject> unk30;  // 30
-    hkRefPtr<hkReferencedObject> unk38;  // 38
-    hkRefPtr<hkReferencedObject> unk40;  // 40
-    hkRefPtr<hkReferencedObject> unk48;  // 48
-    hkRefPtr<hkReferencedObject> unk50;  // 50
-    hkRefPtr<hkReferencedObject> unk58;  // 58
-    hkRefPtr<hkReferencedObject> unk60;  // 60
-    hkRefPtr<hkReferencedObject> unk68;  // 68
-    std::uint64_t                unk70;  // 70
-    std::uint64_t                unk78;  // 78
-    CharacterEvents*             unk80;  // 80
+    hkArray<hkbCharacter*>       nearbyCharacters;           // 10
+    std::int16_t                 currentLOD;                 // 20
+    std::int16_t                 numTracksInLOD;             // 22
+    hkStringPtr                  name;                       // 28
+    hkRefPtr<hkReferencedObject> ragdollDriver;              // 30
+    hkRefPtr<hkReferencedObject> characterControllerDriver;  // 38
+    hkRefPtr<hkReferencedObject> footIkDriver;               // 40
+    hkRefPtr<hkReferencedObject> handIkDriver;               // 48
+    hkRefPtr<hkReferencedObject> setup;                      // 50
+    hkRefPtr<hkReferencedObject> behaviorGraph;              // 58
+    hkRefPtr<hkReferencedObject> projectData;                // 60
+    hkRefPtr<hkReferencedObject> animationBindingSet;        // 68
+    void*                        raycastInterface;           // 70
+    void*                        world;                      // 78
+    CharacterEvents*             eventQueue;                 // 80
+    void*                        worldFromModel;             // 88
+    void*                        poseLocal;                  // 90
+    std::int32_t                 numPoseLocal;               // 98
+    hkBool                       deleteWorldFromModel;       // 9C
+    hkBool                       deletePoseLocal;            // 9D
 };
-static_assert(sizeof(hkbCharacter) == 0x88, "hkbCharacter size");
+static_assert(sizeof(hkbCharacter) == 0xA0, "hkbCharacter size");

@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; declarations after CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCollisionFilterList: EXE_RTTI
-// hkpCollisionFilter, hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpFilterType, kList, type, pad3C, pad40, pad44, a_bodyA, a_bodyB, a_container, a_input, a_key, a_keyA, a_keyB, a_shapeA, a_shapeB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// hkpCollisionFilter, hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpFilterType, kList, type, a_bodyA, a_bodyB, a_container, a_input, a_key, a_keyA, a_keyB, a_shapeA, a_shapeB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // isCollisionEnabled, isCollisionEnabled1, isCollisionEnabled2, numShapeKeyHitsLimitBreached, hkpCollisionInput, hkpShapeRayCastInput, hkpCdBody, hkpShapeContainer, hkpBvTreeShape, hkAabb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the functions start with a capital letter there
-// unk30, unk48, a_aabb, a_capacity, a_filters, a_shapeKeys: GUESS(low); members are named by their offset, which with the size is from the listing
+// unk30, unk3C, unk40, unk44, unk48, a_aabb, a_capacity, a_filters, a_shapeKeys: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once
 
 #include <cstddef>
@@ -64,9 +64,9 @@ public:
 
     std::uint64_t unk30;  // 30
     hkpFilterType type;   // 38
-    std::uint32_t pad3C;  // 3C
-    std::uint32_t pad40;  // 40
-    std::uint32_t pad44;  // 44
+    std::uint32_t unk3C;  // 3C
+    std::uint32_t unk40;  // 40
+    std::uint32_t unk44;  // 44
 };
 static_assert(sizeof(hkpCollisionFilter) == 0x48, "hkpCollisionFilter size");
 

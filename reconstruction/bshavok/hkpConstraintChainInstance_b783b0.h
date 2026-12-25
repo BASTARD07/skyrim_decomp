@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpConstraintChainInstance: EXE_RTTI
-// hkpConstraintChainInstanceAction, hkpConstraintChainData: EXE_RTTI
+// hkpConstraintChainInstanceAction: EXE_RTTI
 // a_data, a_instance, unk30, unk70, unk80: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once
 

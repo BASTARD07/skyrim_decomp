@@ -47,5 +47,5 @@ Copies of arrays:
 
 - An array of plain elements copies with a loop over whole elements after the block was replaced.
 - An array of elements with constructors assigns over the elements it has, destroys the ones it has too many and constructs
-  the ones it lacks. With this one member function in the array class, the copy constructors of four classes agreed.
+  the ones it lacks. With this one member function in the array class, the copy constructors of three classes agreed.
 - An append with a placement `new` has a null test for the new element, an append with `=` has none. The image has both.

@@ -4,7 +4,7 @@
 // hkTrackerScanSnapshot: EXE_RTTI
 // hkFreeList: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // elementSize, blockSize, alignment, elementsPerBlock, allocator: GUESS(medium); what the function behind the constructor (0xabc360) stores there
-// unk48, unk58, unk60, unk68, ThreadBuffer, a_allocator, a_elementSize, a_alignment, a_blockSize, kBlockSize, unk00, unk10, unk18, unk20, unk30, unk40, unk50, unk70, unkE0, unkE8, unkF8, unk108, a_other: GUESS(low); members are named by their offset, which with the size is from the listing
+// unk48, unk58, unk60, unk68, ThreadBuffer, a_allocator, a_elementSize, a_alignment, a_blockSize, kElementSize, kBlockSize, unk00, unk10, unk18, unk20, unk30, unk40, unk50, unk70, unkE0, unkE8, unkF8, unk108, a_other: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once
 
 #include <cstddef>
@@ -52,6 +52,7 @@ class hkTrackerScanSnapshot : public hkReferencedObject
 public:
     enum
     {
+        kElementSize = 0x30,
         kBlockSize = 0x1000
     };
 

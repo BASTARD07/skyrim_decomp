@@ -16,7 +16,7 @@ int hkBaseSystem::init(hkMemoryRouter* a_memoryRouter, ErrorReport a_report, voi
         replaceInstance(g_errorHandler, new hkDefaultError(a_report, a_reportArgument));
         initSingletons();
         g_registry->init();
-        replaceInstance(g_productFeatures, new ProductFeatures);
+        replaceInstance(g_productFeatures, new hkProductFeatures);
         g_isInitialized = true;
     }
     return 0;

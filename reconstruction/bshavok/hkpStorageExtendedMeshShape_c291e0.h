@@ -11,7 +11,7 @@
 
 #include "bshavok/hkpExtendedMeshShape_c56dc0.h"
 
-extern const char g_class3271810;  // 0x3271810, a descriptor that other code compares pointers with
+extern const hkClass g_class3271810;  // rva: 0x3271810
 
 // An extended mesh that keeps its own copy of the data.
 class hkpStorageExtendedMeshShape : public hkpExtendedMeshShape

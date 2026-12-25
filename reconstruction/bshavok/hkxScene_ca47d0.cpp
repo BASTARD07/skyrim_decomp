@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkxScene_ca47d0.h"
 
-// An empty scene in the coordinates of the game.
+// An empty scene; its transform is the identity.
 hkxScene::hkxScene() :
     unk20(0.0f),
     unkB0(hkMatrix3::getIdentity())

@@ -37,9 +37,7 @@ hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape(hkFinishLoadedObjectFla
     if (a_flag.finishing) {
         for (int i = 0; i < trianglesSubparts._size; ++i) {
             TrianglesSubpart& part = trianglesSubparts[i];
-            if (meshstorage[i]) {
-                new (meshstorage[i]) MeshSubpartStorage(a_flag);
-            }
+            new (meshstorage[i]) MeshSubpartStorage(a_flag);
             MeshSubpartStorage* storage = meshstorage[i];
             part.vertexBase = storage->vertices._data;
             if (part.stridingType == 1) {
@@ -60,9 +58,7 @@ hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape(hkFinishLoadedObjectFla
         }
         for (int i = 0; i < shapesSubparts._size; ++i) {
             ShapesSubpart& part = shapesSubparts[i];
-            if (shapestorage[i]) {
-                new (shapestorage[i]) ShapeSubpartStorage(a_flag);
-            }
+            new (shapestorage[i]) ShapeSubpartStorage(a_flag);
             ShapeSubpartStorage* storage = shapestorage[i];
             if (part.materialIndexStridingType == 1) {
                 part.materialIndexBase = storage->materialIndices._data;
@@ -84,5 +80,5 @@ hkpStorageExtendedMeshShape::~hkpStorageExtendedMeshShape()
     for (int i = 0; i < shapestorage._size; ++i) {
         shapestorage[i]->removeReference();
     }
-    materialClass = const_cast<char*>(&g_class3271810);
+    materialClass = &g_class3271810;
 }

@@ -4,13 +4,15 @@
 // hkpBallGun: EXE_RTTI
 // hkpFirstPersonGun: EXE_RTTI
 // data, capacity, head, tail, size: GUESS(medium); from their use in setCapacity (0xba7640), which moves the ring to a larger block
-// hkpBallQueue, setCapacity, a_maxBalls, a_capacity, unk10, unk18, unk20, unk28, unk38, unk3C, unk40, unk44, unk48, unk50, unk60, a_size: GUESS(low); members are named by their offset, which with the size is from the listing
+// g_ballGunName, hkpBallQueue, setCapacity, a_maxBalls, a_capacity, unk10, unk18, unk20, unk28, unk38, unk3C, unk40, unk44, unk48, unk50, unk60, a_size: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bshavok/hkReferencedObject_af3a50.h"
+
+extern const char g_ballGunName[];  // rva: 0x19fb2b0
 
 // A tool that acts on the bodies in front of the camera.
 class hkpFirstPersonGun : public hkReferencedObject
@@ -45,14 +47,14 @@ struct hkpBallQueue
 class hkpBallGun : public hkpFirstPersonGun
 {
 public:
-    hkpBallGun(int a_maxBalls);
+    hkpBallGun(std::uint32_t a_maxBalls);
     ~hkpBallGun() override;
 
     float         unk38;  // 38
     float         unk3C;  // 3C
     float         unk40;  // 40
     float         unk44;  // 44
-    std::int32_t  unk48;  // 48
+    std::uint32_t unk48;  // 48
     hkVector4     unk50;  // 50
     hkpBallQueue* unk60;  // 60
 };

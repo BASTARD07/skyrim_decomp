@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbBlenderGenerator: EXE_RTTI
 // hkbBlenderGeneratorChild, generator, boneWeights, weight, worldFromModelWeight, referencePoseWeightThreshold, blendParameter, minCyclicBlendParameter, maxCyclicBlendParameter, indexOfSyncMasterChild, flags, subtractLastChild, children, childrenInternalStates, sortedChildren, endIntervalWeight, numActiveChildren, beginIntervalIndex, endIntervalIndex, initSync, doSubtractiveBlend: OBSERVED; names, offsets and kinds as in the class descriptions in the image
-// ChildState, a_other: GUESS(low)
+// a_other: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,9 +28,6 @@ static_assert(sizeof(hkbBlenderGeneratorChild) == 0x50, "hkbBlenderGeneratorChil
 class hkbBlenderGenerator : public hkbGenerator
 {
 public:
-    // Working data for one child, built when the generator is activated.
-    struct ChildState;
-
     // hot path: Havok inlines the constructors of its node classes into every class derived from them
     __forceinline hkbBlenderGenerator() :
         referencePoseWeightThreshold(0.0f),

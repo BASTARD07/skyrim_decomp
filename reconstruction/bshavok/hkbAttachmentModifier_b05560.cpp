@@ -15,7 +15,9 @@ hkbAttachmentModifier::hkbAttachmentModifier(const hkbAttachmentModifier& a_othe
     oldFilterInfo(0),
     attachment(nullptr)
 {
-    hkString::memCpy(&sendToAttacherOnAttach, &a_other.sendToAttacherOnAttach, offsetof(hkbAttachmentModifier, unkAC) - offsetof(hkbAttachmentModifier, sendToAttacherOnAttach));
+    // NOTE: the block also holds the counted pointers to the setup and to the two handles. Their references are not counted here,
+    // so both modifiers release the same handles.
+    hkString::memCpy(&sendToAttacherOnAttach, &a_other.sendToAttacherOnAttach, offsetof(hkbAttachmentModifier, attacheeLayer) + sizeof(attacheeLayer) - offsetof(hkbAttachmentModifier, sendToAttacherOnAttach));
     if (a_other.attachmentSetup._ptr) {
         attachmentSetup.adopt(new hkbAttachmentSetup(*a_other.attachmentSetup._ptr));
     }

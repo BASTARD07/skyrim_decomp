@@ -10,6 +10,6 @@
 // Starts empty; its elements come from the calling thread's allocator.
 hkTrackerScanSnapshot::hkTrackerScanSnapshot() :
     unk50(hkMemoryRouter::getBlockAllocator()),
-    unk70(sizeof(hkPointerMap) * 3, alignof(void*), kBlockSize, nullptr, nullptr),
+    unk70(kElementSize, alignof(void*), kBlockSize, nullptr, nullptr),
     unkE0(nullptr)
 {}

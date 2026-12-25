@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbAttachmentModifier: EXE_RTTI
 // hkbAttachmentSetup, blendInTime, moveAttacherFraction, gain, extrapolationTimeStep, fixUpGain, maxLinearDistance, maxAngularDistance, attachmentType, sendToAttacherOnAttach, sendToAttacheeOnAttach, sendToAttacherOnDetach, sendToAttacheeOnDetach, attachmentSetup, attacherHandle, attacheeHandle, attacheeLayer, attacheeRB, oldMotionType, oldFilterInfo, attachment: OBSERVED; names, offsets and kinds as in the class descriptions in the image
-// unkAC, a_other: GUESS(low); members are named by their offset, which with the size is from the listing
+// a_other: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -43,7 +43,6 @@ public:
     hkRefPtr<hkReferencedObject> attacherHandle;          // 98
     hkRefPtr<hkReferencedObject> attacheeHandle;          // A0
     std::int32_t                 attacheeLayer;           // A8
-    std::int32_t                 unkAC;                   // AC
     hkReferencedObject*          attacheeRB;              // B0
     hkBool                       oldMotionType;           // B8
     std::int32_t                 oldFilterInfo;           // BC

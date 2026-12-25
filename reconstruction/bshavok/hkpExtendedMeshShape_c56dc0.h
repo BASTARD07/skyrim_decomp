@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpExtendedMeshShape: EXE_RTTI
+// hkClass: CRASHLOGGER_PDB(59818@2026.10.24)
 // type, materialIndexStridingType, materialStriding, materialIndexBase, materialIndexStriding, numMaterials, materialBase, userData, numTriangleShapes, vertexBase, numVertices, indexBase, vertexStriding, triangleOffset, indexStriding, stridingType, flipAlternateTriangles, extrusion, transform, childShapes, rotation, translation, embeddedTrianglesSubpart, padding: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // aabbHalfExtents, aabbCenter, materialClass, numBitsForSubpartIndex, trianglesSubparts, shapesSubparts, weldingInfo, weldingType, defaultCollisionFilterInfo, cachedNumChildShapes, triangleRadius: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // recalculateAabbExtents, Subpart, TrianglesSubpart, ShapesSubpart, a_radius, a_numBitsForSubpartIndex, a_flag: GUESS(low)
@@ -11,6 +12,8 @@
 #include <cstdint>
 
 #include "bshavok/hkpShape_c56dc0.h"
+
+class hkClass;
 
 // Triangles and shapes that keep their data elsewhere.
 class hkpExtendedMeshShape : public hkpShapeCollection
@@ -84,7 +87,7 @@ public:
     TrianglesSubpart          embeddedTrianglesSubpart;    // 30
     hkVector4                 aabbHalfExtents;             // D0
     hkVector4                 aabbCenter;                  // E0
-    void*                     materialClass;               // F0
+    const hkClass*            materialClass;               // F0
     std::int32_t              numBitsForSubpartIndex;      // F8
     hkArray<TrianglesSubpart> trianglesSubparts;           // 100
     hkArray<ShapesSubpart>    shapesSubparts;              // 110
