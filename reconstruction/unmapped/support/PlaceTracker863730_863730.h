@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlaceTracker863730, Update, Update863f50, Point863730, a_reference, angle, finished, handle, endTime, position, reference, unk00, unk30, x, y, z, g_clock324430c, unk18, TESForm, TESObjectREFR, ObjectRefHandle, RefPtr17ebe0, unk08: GUESS(low)
 // TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
