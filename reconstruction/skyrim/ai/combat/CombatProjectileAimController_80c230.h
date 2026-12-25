@@ -1,8 +1,9 @@
-// Source exposure: mixed (CrashLogger layout name; the pinned image listing; the FNV and Fallout 3 sibling lines below come from the origin check, their files were not opened).
+// Source exposure: mixed (CrashLogger layout names; community declaration of NiPoint3; the pinned image listing; the FNV and Fallout 3 sibling lines below come from the origin check, their files were not opened).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// CombatProjectileAimController: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function80c230, NiPoint3, AITimer, flags, point, delta, timer, gUnk324430c: GUESS(low); member roles inferred from the listing offsets
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// CombatProjectileAimController, AITimer, aiTimer, flags, timer: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unit-local copy, no body adapted
+// Function80c230, AimFlags_80c230, Set, bits, point, delta, gUnk324430c: GUESS(low); member roles inferred from the listing offsets
 // Adapted bodies: none known. The origin check reports NiPoint3::operator+ as similar to
 // CommonLibSSE-NG (b93280e, src/RE/N/NiPoint3.cpp:28, MIT); that file was not opened while
 // drafting and nothing was adapted from it.
@@ -45,6 +46,22 @@ struct AITimer
     float timer;
 };
 
+// The state bits of an aim controller.
+struct AimFlags_80c230
+{
+    // Switches the given bits on or off.
+    void Set(std::uint32_t a_flags, bool a_on)
+    {
+        if (a_on) {
+            bits |= a_flags;
+        } else {
+            bits &= ~a_flags;
+        }
+    }
+
+    std::uint32_t bits;  // 00
+};
+
 extern float gUnk324430c;  // global float read by the timer reset
 
 class CombatProjectileAimController
@@ -55,7 +72,7 @@ public:
     std::uint8_t unk00[0x18];     // 00
     NiPoint3 point;               // 18
     std::uint8_t unk24[0x18];     // 24
-    std::uint32_t flags;          // 3C
+    AimFlags_80c230 flags;        // 3C
     AITimer timer;                // 40
     std::uint8_t unk48[0x44];     // 48
     NiPoint3 delta;               // 8C
