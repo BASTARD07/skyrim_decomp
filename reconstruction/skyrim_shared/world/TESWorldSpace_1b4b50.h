@@ -1,11 +1,11 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling decompilation code and symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESWorldSpace, TESObjectCELL, TESWorldSpace::cellMap, TESObjectCELL::formFlags, a_x, a_y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESWorldSpace, TESObjectCELL, TESWorldSpace::cellMap, TESObjectCELL::formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace::Function1b4b50: GUESS(low); the name the merged header bsscript/ConsoleFunctions_371b90.h uses
 // g_suppressCellCreation_tls_0x5d8: GUESS(low); the name the merged header skyrim/controls/TESDataHandler_1bb4e0.h uses
 // BSReadLockGuard, BSReadWriteLock, g_lock31df4d0, BSTHashMap4b6800: from the included headers, labelled there
-// kFlag3, HasFlag3, unk00, key, cell, guard: GUESS(low)
+// a_x, a_y, kFlag3, HasFlag3, unk00, key, cell, guard: GUESS(low)
 #pragma once
 
 #include <cstddef>
