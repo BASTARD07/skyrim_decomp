@@ -1,6 +1,5 @@
 // Source exposure: mixed (the pinned image listing; public Fallout 3 and Fallout 4 siblings, named by the origin check only; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Menu9221c0, Text9221c0, TextFilter9221c0, InputManager9221c0, OnText, Set, Accepts, Function926150, Function928890, SetTextInput, a_allow, a_arg1, a_arg2, a_length, a_params, a_text, g_filter369b060, g_input31a5690, data, entered, menu, size, text, unk000, unk140, unk1A0: GUESS(low)
 // FxDelegateArgs, GFxValue, GFxValue::GetString, GFxValue::GetBool: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
