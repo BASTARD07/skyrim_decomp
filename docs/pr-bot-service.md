@@ -200,7 +200,9 @@ identical peer sticky in place instead of posting a duplicate and minimizing the
 The bot also logs `gh calls in N min: ...` every ten minutes: GitHub calls by kind, per tick, and failures by
 cause. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
-time for an exhausted quota. A held self-review is looked at again only when its PR changes.
+time for an exhausted quota. GitHub keeps more than one counter for an account and `gh api rate_limit` does not show
+them all, so when it shows quota left the bot asks the refused endpoint itself: its headers name the reset, and if it
+answers again the bot retries within seconds. Several calls refused at once count as one failure. A held self-review is looked at again only when its PR changes.
 
 When Codex reports an account or capacity failure (out of credits, rate limit, expired login), or its binary is missing,
 its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. One review call may take
