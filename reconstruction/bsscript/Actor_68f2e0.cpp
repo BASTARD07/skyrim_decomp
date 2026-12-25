@@ -4,10 +4,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1459
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:91296
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:511
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x68f2e0 Actor::MoveHavok
 // Adapted bodies: Actor::MoveHavok from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1459 (CC0-1.0)
 #include "Actor_68f2e0.h"
+
+#include <cmath>
 
 constexpr float kHavokScale = 0.0142875f;
 constexpr float kNegativeHalf = -0.5f;
@@ -25,7 +27,7 @@ void Actor::MoveHavok(bool a_forceRec)
     const std::uint32_t  sitSleepBits = GetSitSleepBits();
     TESObjectCELL* const cell = parentCell;
     bhkWorld* const      world = cell ? cell->GetbhkWorld() : nullptr;
-    bhkWorld* const      oldWorld = controller->Unk_0F();
+    bhkWorld* const      oldWorld = controller->GetWorldImpl();
     const bool           worldChanged = world != oldWorld;
     const std::uint32_t  group = controller->GetFilter().GetSystemGroup();
 
@@ -34,14 +36,9 @@ void Actor::MoveHavok(bool a_forceRec)
         const float waterHeight = cell ? cell->GetExteriorWaterHeight() : 0.0f;
         controller->waterHeight = waterHeight * kHavokScale;
 
-        // The helper takes the angle in the first number of a vector.
-        const __m128 halfAngle = _mm_set_ss(data.angle.z * kNegativeHalf);
-        // Both results come back in one vector.
-        const __m128 sineCosine = Function15a8050(halfAngle);
-        // The sine is the first number of it.
-        const float  sine = _mm_cvtss_f32(sineCosine);
-        // The cosine is the second number of it.
-        const float  cosine = _mm_cvtss_f32(_mm_shuffle_ps(sineCosine, sineCosine, 1));
+        const float  halfAngle = data.angle.z * kNegativeHalf;
+        const float  sine = std::sin(halfAngle);
+        const float  cosine = std::cos(halfAngle);
         hkQuaternion rotation;
         rotation.vec.quad[0] = 0.0f;
         rotation.vec.quad[1] = 0.0f;
@@ -54,9 +51,10 @@ void Actor::MoveHavok(bool a_forceRec)
         }
 
         if (sitSleepBits != 0) {
-            bhkSerializable* const havokObject = controller->Unk_10();
+            hkpWorldObject* const havokObject = controller->Unk_10();
             if (havokObject) {
-                bhkWorldObject* const worldObject = static_cast<bhkWorldObject*>(havokObject->serializable);
+                // The physics object keeps its engine wrapper as user data.
+                bhkWorldObject* const worldObject = reinterpret_cast<bhkWorldObject*>(havokObject->userData);
                 if (worldObject) {
                     CFilter filter = worldObject->GetCollisionFilter();
                     if (filter.GetLayer() == COL_LAYER::kCharController) {
@@ -85,7 +83,7 @@ void Actor::MoveHavok(bool a_forceRec)
     bhkWorld* const objectWorld = GetWorldOf(object3D);
     if (objectWorld != world) {
         if (objectWorld) {
-            object3D->MarkCollisionObjectsSyncOnUpdateRecursive(true, false);
+            NiAVObject::MarkCollisionObjectsSyncOnUpdateRecursive(object3D, true, false);
         }
         if (ragdoll || sitSleepBits != 0) {
             moveBodies = true;

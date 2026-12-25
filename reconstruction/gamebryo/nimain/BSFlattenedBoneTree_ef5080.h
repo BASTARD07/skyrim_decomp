@@ -6,16 +6,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_0_f4_mnirefobject.cpp:236
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141340000_2_f4.cpp:95
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141320000_1_o2.cpp:783
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_d_f4.cpp:1036 resembles BSTScatterTableIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_d_f4.cpp:1036 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142747490.cpp:430 resembles BSTScatterTableBase::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14110d190.cpp:39 resembles BSTScatterTableBase::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: BSTScatterTableBase::KillTable from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141340000_2_f4.cpp:95, without its freeing of the storage, the search and step of BSTScatterTableIterator from src/f4staging/f4blk_141320000_1_o2.cpp:783 there (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cc0000_9_f2.cpp:138 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:299 resembles BSTScatterTableBase::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: BSTScatterTableBase::KillTable from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141340000_2_f4.cpp:95, without its freeing of the storage, the search and step of Iterator from src/f4staging/f4blk_141320000_1_o2.cpp:783 there (CC0-1.0)
 // The map is the one a flattened bone tree keeps from the names of its bones to their places; f4blk_141ba0000_0_f4_mnirefobject.cpp shows the tree calling the copy on it.
 // BSTHashMapBase, BSTHashMapBase::CopyTo, arRhs (the parameter of CopyTo): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); written out for the map of a bone tree, from names to places
 // BSTScatterTableBase, BSTScatterTableBase::Clear, BSTScatterTableBase::KillTable, aFunctor, BSTScatterTableBase::NoOpFunctor, arKey, arValue, uiSize, uiFree, uiLastFree, pTerminator, pTable, Entry, Entry::key, Entry::value, BSTScatterTableEntry::pNext (Entry::pNext here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); written out for one key and value type
 // BSTScatterTableBase::SetAtImpl, arPreviousValue: SYMBOLS(fo4-pdb) STANDIN; as in the merged unit unmapped/support/ScatterTable_ef51b0.h
-// ScatterIterator::pCurrent, ScatterIterator::pEnd (both in BSTScatterTableIterator here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTScatterTableIterator, BSTScatterTableBase::begin, BSTScatterTableBase::end, BSTHashMapBase::unk00, BSTHashMapBase::table, a_table, a_size, a_rhs, unk00, unk18: GUESS(low)
+// ScatterIterator::pCurrent, ScatterIterator::pEnd (both in Iterator here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTScatterTableBase::Iterator, BSTScatterTableBase::begin, BSTScatterTableBase::end, BSTHashMapBase::unk00, BSTHashMapBase::table, a_table, a_size, a_rhs, unk00, unk18: GUESS(low)
 // BSFlattenedBoneTree: EXE_RTTI
 // BSFlattenedBoneTree::numBones, BSFlattenedBoneTree::numPopulatedBones, BSFlattenedBoneTree::boneEntries, BoneEntry: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFlattenedBoneTree::RecoverBoneIndex, apBoneWorldTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -33,58 +35,58 @@
 
 struct BoneEntry;
 
-// One slot of the table. The link is null while the slot is free.
-struct Entry
-{
-    BSFixedString key;    // 00
-    std::uint32_t value;  // 08
-    Entry*        pNext;  // 10
-};
-static_assert(sizeof(Entry) == 0x18, "Entry size");
-
-// Walks the used slots of a table.
-class BSTScatterTableIterator
-{
-public:
-    // Starts at the first used slot of a table, or nowhere without one.
-    BSTScatterTableIterator(Entry* a_table, std::uint32_t a_size) : pCurrent(nullptr), pEnd(nullptr)
-    {
-        if (a_table) {
-            bool   found = false;
-            Entry* current = a_table;
-            Entry* last = a_table + a_size;
-            while (!found && current < last) {
-                if (current->pNext) {
-                    found = true;
-                } else {
-                    ++current;
-                }
-            }
-            pCurrent = current;
-            pEnd = last;
-        }
-    }
-
-    Entry* operator->() const { return pCurrent; }
-    bool   operator!=(const Entry* a_rhs) const { return pCurrent != a_rhs; }
-
-    // Goes on to the next used slot.
-    BSTScatterTableIterator& operator++()
-    {
-        do {
-            ++pCurrent;
-        } while (pCurrent < pEnd && !pCurrent->pNext);
-        return *this;
-    }
-
-    Entry* pCurrent;  // 00
-    Entry* pEnd;      // 08
-};
-
 // A table of names and the places of their bones.
 class BSTScatterTableBase
 {
 public:
+    // One slot of the table. The link is null while the slot is free.
+    struct Entry
+    {
+        BSFixedString key;    // 00
+        std::uint32_t value;  // 08
+        Entry*        pNext;  // 10
+    };
+    static_assert(sizeof(Entry) == 0x18, "Entry size");
+
+    // Walks the used slots of a table.
+    class Iterator
+    {
+    public:
+        // Starts at the first used slot of a table, or nowhere without one.
+        Iterator(Entry* a_table, std::uint32_t a_size) : pCurrent(nullptr), pEnd(nullptr)
+        {
+            if (a_table) {
+                bool   found = false;
+                Entry* current = a_table;
+                Entry* last = a_table + a_size;
+                while (!found && current < last) {
+                    if (current->pNext) {
+                        found = true;
+                    } else {
+                        ++current;
+                    }
+                }
+                pCurrent = current;
+                pEnd = last;
+            }
+        }
+
+        Entry* operator->() const { return pCurrent; }
+        bool   operator!=(const Entry* a_rhs) const { return pCurrent != a_rhs; }
+
+        // Goes on to the next used slot.
+        Iterator& operator++()
+        {
+            do {
+                ++pCurrent;
+            } while (pCurrent < pEnd && !pCurrent->pNext);
+            return *this;
+        }
+
+        Entry* pCurrent;  // 00
+        Entry* pEnd;      // 08
+    };
+
     static void NoOpFunctor(const BSFixedString& arKey, const std::uint32_t& arValue);  // callee at 0xef5710
 
     // Stores a value under a key.
@@ -95,7 +97,7 @@ public:
     void Clear() { KillTable(NoOpFunctor); }
 
     // The first used slot.
-    BSTScatterTableIterator begin() const { return BSTScatterTableIterator(pTable, uiSize); }
+    Iterator begin() const { return Iterator(pTable, uiSize); }
     // One past the last slot, or null without a table.
     const Entry* end() const
     {

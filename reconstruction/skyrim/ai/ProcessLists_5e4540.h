@@ -10,7 +10,7 @@
 // a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessLists::Function786780, a_reference, unk000, unk128, g_processLists219e570: GUESS(low); the global as in the merged units skyrim/ai/ActorProcess_6f5820.h
 // BSSpinLockGuard (SpinLockGuard6437f0 here), BSSpinLockGuard::_lock, BSSpinLockGuard::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); another name than the merged guard, whose constructor is a call
-// SpinLock6437f0: from skyrim_shared/world/SpinLock6437f0.h; BSTArray: from bscore/BSTArray.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; ObjectRefHandle: from skyrim_shared/refs/BSPointerHandle_68acb0.h; labelled there
+// SpinLock6437f0: from skyrim_shared/world/SpinLock6437f0.h; BSTArray: from bscore/BSTArray.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; BSPointerHandle: from skyrim_shared/refs/BSPointerHandle_68acb0.h; labelled there
 #pragma once
 
 #include <cstddef>

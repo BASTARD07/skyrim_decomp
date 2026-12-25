@@ -106,7 +106,7 @@ class GFxResource
 public:
     virtual ~GFxResource();  // 00
 
-    void AddRef();   // callee at 0xd077d0
+    int  AddRef();   // callee at 0xd077d0
     void Release();  // callee at 0xd07fb0
 };
 

@@ -6,7 +6,6 @@
 // BipedAnim::RemoveBipedTorch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BipedAnim, BipedAnim::root, BipedAnim::objects, BipedAnim::bufferedObjects, BipedAnim::actorRef, BIPOBJECT, BIPOBJECT::item, BIPOBJECT::addon, BIPOBJECT::part, BIPOBJECT::skinTexture, BIPOBJECT::partClone, BIPOBJECT::weaponManager, BIPOBJECT::unk28 to BIPOBJECT::unk70, TESObjectARMA, BGSTextureSet, WeaponAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BipedAnim::RefreshPart, rebuild, owner, kBipedSlotCount, g_bipedRefreshBlocked31df320: GUESS(low); as in the merged unit skyrim_shared/actors/BipedAnim_217dd0.h
-// Function21fcf0: GUESS(low); as in the merged unit unmapped/support/FreeFunction_21fcf0.h
 // g_playerHandle3230774: GUESS(low); as in the merged unit skyrim_shared/saveload/BGSSaveLoadManager_6231f0.h
 // kHandToHandMelee: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BipedObjects.h
 // a_useShieldSlot, a_object, kNoSlot, reference, slot, scene, self, player, ReferencePtr, unk04, unk2774: GUESS(low)
@@ -65,15 +64,9 @@ public:
 static_assert(offsetof(BipedAnim, actorRef) == 0x2770, "BipedAnim::actorRef offset");
 static_assert(sizeof(BipedAnim) == 0x2778, "BipedAnim size");
 
-// Drops one reference and destroys the object with the last one; accepts null.
-void Function21fcf0(BipedAnim* a_object);  // callee at 0x21fcf0
-
-// A body goes through its own release function, which accepts null.
+// The image has the release of a body out of line.
 template <>
-inline BSTSmartPointer<BipedAnim>::~BSTSmartPointer()
-{
-    Function21fcf0(ptr);
-}
+void BSTSmartPointerIntrusiveRefCount<BipedAnim>::Release(BipedAnim* apObject);  // callee at 0x21fcf0
 
 extern const ObjectRefHandle g_playerHandle3230774;         // rva: 0x3230774
 extern bool                  g_bipedRefreshBlocked31df320;  // rva: 0x31df320

@@ -9,7 +9,7 @@
 // CombatMagicCasterWard::CheckForThreat: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit skyrim/ai/combat/CombatMagicCasterWard_8343c0.h
 // CombatMagicCasterWard::CheckForIncomingProjectile: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from src/f4staging/f4blk_141050000_5_f4.cpp:777
 // CombatMagicCasterWard::unk10, CombatMagicCasterWard::unk18, a_flag, a_actor, a_value: GUESS(low)
-// Function679a00: GUESS(low); the merged unit skyrim_shared/actors/Actor_679a00.h has it as a member of Actor, which the shared Actor of CombatActorLock.h does not declare
+// Function679a00: GUESS(low); the merged unit skyrim_shared/actors/Actor_679a00.h has it as a member of Actor, which the shared Actor of CombatActorLock.h does not declare; the merged unmapped/support/FreeFunction_330980.h has it as a free function too
 // kMagicka: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the value of that name in RE/A/ActorValues.h
 // g_minimumPercentage20a2cc8, g_stopDelay20a2c98: GUESS(low); two settings
 // CombatMagicCaster, CombatController, CombatActorLock, GetAttackerRef, Actor, AITimer, BGSSaveGameBuffer, BGSLoadGameBuffer: declared in or through CombatActorLock.h

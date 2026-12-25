@@ -16,7 +16,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c10000_1_f4.cpp:203 resembles BSTScatterTable::RemoveAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSTHashMap, _capacity, _free, _good, _sentinel, a_key, a_entry, a_value, BSTScatterTable::hash: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTScatterTable, BSTScatterTable::CalcHash, BSTScatterTable::RemoveAt, BSTScatterTableEntry, BSTScatterTableEntry::IsEmpty, first, second, next, iterator, iterator::entry, iterator::last, begin, end, GetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the table begins behind the first eight bytes of the map, where the callees at 0x4d1b00 and 0x4d1bf0 take it, so its offsets are eight less than in the community header
-// HashKeyce25f0: GUESS(low); as in the merged unit bsscript/TESQuest_3dacb0.h
+// HashKeyce25f0: GUESS(low); as in the merged unit bsscript/TESQuest_3dacb0.h; the merged bscore/BSTScatterTable.h calls it CRC32Calculator::SizeOf64 and has another table class of the name used here
 // DestructEntry: GUESS(low); as in the merged bscore/BSTHashMap4b6800.h
 // BSTScatterTable::UnloadEntry, BSTScatterTable::ClearEach, Unloader, _entries, table, a_out, a_unload, a_free, a_last, a_rhs, a_iter, previous, found, unk00, unk18: GUESS(low)
 #pragma once

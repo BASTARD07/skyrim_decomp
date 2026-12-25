@@ -7,12 +7,10 @@
 // Adapted bodies: GetCharControllerFilter from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1459 (CC0-1.0)
 // SetPhysicsWorldFunctor, RemoveAttachmentsFromWorldFunctor, GetCharControllerFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetCCWantState: GUESS(low); the name f4g_140d76e30.cpp gives in a comment to the callee at the same step
-// Function15a8050, g_footIkSingleton, BGSFootIkRaycastInterfaceDB: GUESS(low); the names the merged units for these addresses use
-// BGSFootIkRaycastInterfaceDB::Function54a560, GetWorldOf, IsImmobile, kHavokScale, kNegativeHalf, a_actor, a_object, a_angle, a_world, world, flag, collision, body, havokWorld, controller, ragdoll, sitSleepBits, cell, oldWorld, worldChanged, group, waterHeight, halfAngle, sineCosine, sine, cosine, rotation, havokObject, worldObject, filter, setWorldFunctor, moveBodies, sceneObject, object3D, objectWorld, lockCount, relock, removeFunctor, mount: GUESS(low)
+// g_footIkSingleton, BGSFootIkRaycastInterfaceDB: GUESS(low); the names the merged units for these addresses use
+// BGSFootIkRaycastInterfaceDB::Function54a560, GetWorldOf, IsImmobile, kHavokScale, kNegativeHalf, a_refr, a_object, a_world, world, flag, collision, body, havokWorld, controller, ragdoll, sitSleepBits, cell, oldWorld, worldChanged, group, waterHeight, halfAngle, sine, cosine, rotation, havokObject, worldObject, filter, setWorldFunctor, moveBodies, sceneObject, object3D, objectWorld, lockCount, relock, removeFunctor, mount: GUESS(low)
 // Actor: from skyrim_shared/refs/TESObjectREFR_69ff80.h; bhkCharacterController: from bshavok/bhkCharacterController_67f7b0.h; bhkWorld, bhkCollisionObject, CFilter: from bshavok/bhkWorld_bd3a00.h; NiAVObject: from gamebryo/nimain/NiAVObject_8fcd50.h; TESObjectCELL: from skyrim_shared/world/TESObjectCELL_68acb0.h; TESRace: from skyrim_shared/actors/TESRace_6f6240.h; labelled there
 #pragma once
-
-#include <intrin.h>
 
 #include "bshavok/bhkCharacterController_67f7b0.h"
 #include "bshavok/bhkWorld_bd3a00.h"
@@ -43,7 +41,7 @@ inline bhkWorld* GetWorldOf(NiAVObject* a_object)
 class BGSFootIkRaycastInterfaceDB
 {
 public:
-    void Function54a560(Actor* a_actor);  // callee at 0x54a560
+    void Function54a560(TESObjectREFR* a_refr);  // callee at 0x54a560
 };
 extern BGSFootIkRaycastInterfaceDB* g_footIkSingleton;  // rva: 0x31df418
 
@@ -87,6 +85,3 @@ inline hkpCharacterStateType GetCCWantState(const Actor& a_actor)
     }
     return hkpCharacterStateType::kOnGround;
 }
-
-// guess: the sine of an angle in the first lane and its cosine in the second; the angle comes in the first lane too
-extern "C" __m128 __vectorcall Function15a8050(__m128 a_angle);  // callee at 0x15a8050

@@ -22,7 +22,7 @@ void BookMenu::PreDisplay()
 
             g_rtManager3335600.SetRenderTarget(0, kBOOK_TEXT_0 + i, kTargetMode, true);
             g_rtManager3335600.SetDepthStencilRenderTarget(kBOOK_TEXT, 0, i, false);
-            g_renderer3331f40.Clear(0);
+            g_renderer3331f40.UpdateRenderTargetsAndStates(0);
             book->Display();
         }
     }

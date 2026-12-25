@@ -8,31 +8,22 @@
 // BGSExplosion, BGSProjectile: EXE_RTTI; partial views, BGSExplosion without its base classes behind the first one
 // HealthDamageFunctor, pCaster, pTarget, Result, kResult, fValue, pObject, HasAltTrigger: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HasExplosion: GUESS(low); a name for the flag test the sibling writes out
-// MagicItemTraversalFunctor, MagicItemTraversalFunctor::~MagicItemTraversalFunctor, MagicItemTraversalFunctor::operator(), BSContainer::ForEachResult, kStop, kContinue, a_effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/M/MagicItemTraversalFunctor.h
+// MagicItemTraversalFunctor, MagicItemTraversalFunctor::~MagicItemTraversalFunctor, MagicItemTraversalFunctor::operator(), a_effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/M/MagicItemTraversalFunctor.h
 // BGSProjectileData, flags, gravity, speed, range, light, muzzleFlashLight, tracerChance, explosionProximity, BGSProjectileData::explosionTimer, explosionType, activeSoundLoop, muzzleFlashDuration, fadeOutTime, force, countdownSound, deactivateSound, defaultWeaponSource, coneSpread, collisionRadius, kHitScan, kExplosion, kExplosionAltTrigger: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BGSProjectile.h
 // BGSExplosionData::damage (BGSExplosion::damage here): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BGSExplosion.h
 // kUnk0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the lowest of the projectile's flags
 // base, radius, damage, delay, explosion, functor, unk030, unk2C, unk4C: GUESS(low)
-// CombatThreatMap: from skyrim/ai/combat/CombatThreatMap_7f8e30.h; Projectile: from skyrim_shared/refs/Projectile_864600.h; MagicItem: from skyrim_shared/magic/MagicItem_6d63e0.h; labelled there
+// BSContainer::ForEachResult: from bscore/ForEachResult_864600.h; CombatThreatMap: from skyrim/ai/combat/CombatThreatMap_7f8e30.h; Projectile: from skyrim_shared/refs/Projectile_864600.h; MagicItem: from skyrim_shared/magic/MagicItem_6d63e0.h; labelled there
 #pragma once
 
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/ForEachResult_864600.h"
 #include "skyrim/ai/combat/CombatThreatMap_7f8e30.h"
 #include "skyrim_shared/magic/MagicItem_6d63e0.h"
 #include "skyrim_shared/refs/Projectile_864600.h"
-
-namespace BSContainer
-{
-    // What a step of a walk answers.
-    enum class ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
-}
 
 // Is shown the effects of a magic item one by one.
 class MagicItemTraversalFunctor

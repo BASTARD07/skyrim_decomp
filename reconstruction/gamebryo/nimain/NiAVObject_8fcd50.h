@@ -112,7 +112,7 @@ public:
     void UpdateObjectUpwards(NiUpdateData& a_data);                               // callee at 0xee0930
     void UpdateCollisionObject(bool a_arg1);                                      // callee at 0x106b550
     static bhkCollisionObject* FindCollisionObjectRecursive(NiAVObject* a_object);  // callee at 0x1052030
-    void MarkCollisionObjectsSyncOnUpdateRecursive(bool a_arg1, bool a_arg2);     // callee at 0x104ca70
+    static bool MarkCollisionObjectsSyncOnUpdateRecursive(NiAVObject* a_object, bool a_arg1, bool a_arg2);  // callee at 0x104ca70
     bool Function104cc30(bool a_arg1, bool a_arg2);                               // callee at 0x104cc30
     void SetCollisionLayerAndGroup(COL_LAYER a_collisionLayer, std::uint32_t a_group);  // callee at 0x10532a0
 

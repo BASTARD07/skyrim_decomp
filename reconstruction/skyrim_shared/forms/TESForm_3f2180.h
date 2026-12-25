@@ -13,8 +13,8 @@
 // fullName, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, keywords, numKeywords, menuDispObject, BGSDestructibleObjectForm::data, equipSlot, fileOffset, descriptionText, SpellData, spells, levSpells, shouts, numSpells, numlevSpells, numShouts, actorEffects, skin, BIPED_MODEL::bipedObjectSlots, BIPED_MODEL::armorType (both in BGSBipedObjectForm here), attackDataMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointers to tables are kept plain, SpellData is nested in TESSpellList there
 // SpellData::GetSpell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim_shared/forms/TESForm.h
-// TESForm::GetGoldValue, TESForm::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk1B, TESForm::unk1C, unk24, unk2C, unk34, unk14, a_index, Unk_04 to Unk_52: GUESS(low)
+// TESForm::GetFile, TESForm::AddCompileIndex, a_idx, a_file, TESObject::Unk_3B, TESForm::GetGoldValue, TESForm::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::unk1B, TESForm::unk1C, unk24, unk2C, unk34, unk14, a_index, Unk_3C to Unk_52: GUESS(low)
 // BaseFormComponent: from declarations/BaseFormComponent.h; BSFixedString: from bscore/BSFixedString.h; labelled there
 #pragma once
 
@@ -114,8 +114,10 @@ public:
     virtual const char* GetObjectTypeName() const;  // 39
     virtual bool QAvailableInGame() const;  // 3A
 
-    bool         IsTemporaryFormID() const;  // callee at 0x1e6010
-    std::int32_t GetGoldValue() const;       // callee at 0x1f3560
+    TESFile*     GetFile(std::int32_t a_idx) const;               // callee at 0x1e5ae0
+    static void  AddCompileIndex(FormID& a_id, TESFile* a_file);      // callee at 0x1e6d00
+    bool         IsTemporaryFormID() const;                         // callee at 0x1e6010
+    std::int32_t GetGoldValue() const;                              // callee at 0x1f3560
 
     // The form's type tag.
     FormType GetFormType() const { return formType; }

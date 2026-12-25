@@ -27,7 +27,7 @@
 // MagicTarget::Function5d2d40: GUESS(low); as in the merged unit skyrim_shared/magic/MagicTarget_5d2d40.h; f4_decomp calls the function of these steps FindEffect
 // ActorState1, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState, actorState1, actorState2, SIT_SLEEP_STATE, kNormal, kIsSitting, kIsSleeping: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::DoGetMoveModeBits: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::GetReferencePositionInSpace, a_out: GUESS(low); as in the merged unit skyrim_shared/refs/TESObjectREFR_2f0b70.h
+// TESObjectREFR::GetReferencePositionInSpace, a_out: GUESS(low); as in the merged unit skyrim_shared/refs/TESObjectREFR_2f0b70.h, which calls the result type ReferencePositionInSpace
 // ActorState1::movementBits: GUESS(low); movementBits stands for the single bits below the sitting state
 // ActorState::GetSitSleepBits, actorState1Word, kSitSleepBits, kMoveModeSwimming, a_flags: GUESS(low)
 // ActorState::IsSwimming: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -181,7 +181,7 @@ public:
     virtual void Unk_9F(); virtual void Unk_A0(); virtual void Unk_A1();
 
     ObjectRefHandle   CreateRefHandle();            // callee at 0x2f60c0
-    InventoryChanges* GetInventoryChanges() const;  // callee at 0x22b2c0
+    InventoryChanges* GetInventoryChanges() const;  // callee at 0x22b2c0; the merged body has a FormType parameter it does not use
     DoorTeleportData* GetTeleportData() const;      // callee at 0x301090
     std::int32_t      GetShieldObjectSlot();        // callee at 0x2e5ba0
     void              Function2e7570(NiLight* a_light);  // callee at 0x2e7570
@@ -298,10 +298,10 @@ public:
     void                    SetNumberItemsActivate(std::int32_t a_value);          // callee at 0x6e97e0
     void                    SetCurrentActionComplete(bool a_value);                // callee at 0x6e96b0
     void                    SetPlantedExplosiveFlag(bool a_set);                   // callee at 0x6f6360
-    void                    Function6e99e0(Actor* a_actor);                        // callee at 0x6e99e0
+    void                    Function6e99e0(Actor* a_actor);                        // callee at 0x6e99e0; the merged body has no parameter, but the caller passes the actor
     void                    Function6f2230(void* a_value);                         // callee at 0x6f2230
     void                    Function6f6240(const Obj243ed0* a_lipAnimation, Actor* a_actor);  // 0x6f6240
-    void                    Function6f6470();                                      // callee at 0x6f6470
+    std::int32_t            Function6f6470() const;                                // callee at 0x6f6470
     void                    Function6f64b0(std::int32_t a_arg1, void* a_arg2);     // callee at 0x6f64b0
     void                    Function701e60(Actor* a_actor);                        // callee at 0x701e60
     void                    Function721110(TESBoundObject* a_arg1, ExtraDataList* a_arg2);  // callee at 0x721110
@@ -462,7 +462,7 @@ public:
     bool Function7517d0() const;                                     // callee at 0x7517d0
     bool Function748cf0(const BSTSmartPointer<BipedAnim>& a_anim);   // callee at 0x748cf0
     void Function755000(BSLight* a_light, bool a_firstPerson);       // callee at 0x755000
-    void Function75dc90();                                           // callee at 0x75dc90
+    void Function75dc90();                                           // callee at 0x75dc90; a free function in the merged unit, which does not use its parameter
     bool Function75d8a0(TESObjectREFR* a_ref, NiPoint3 a_point);     // callee at 0x75d8a0, guess: whether the player sees the point
     void Function941130(InventoryChanges* a_changes);                // callee at 0x941130
 };

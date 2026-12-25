@@ -5,7 +5,6 @@
 // BGSOverridePackCollection, BGSListForm: EXE_RTTI; partial views, BGSOverridePackCollection only as the owner of the function
 // BGSListForm::forms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSOverridePackCollection::ValidPackListForQuestFilter, apForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetFormFile, AddFormCompileIndex, a_form, a_index, a_id, a_file: GUESS(low); as in the merged unit skyrim/camera/BGSCameraPath_316990.h
 // a_quest, kLastFile, list, valid, it, form, package, questID: GUESS(low)
 // TESForm, FormType, TESFile: from skyrim_shared/forms/TESForm_3f2180.h; TESPackage: from skyrim/ai/TESPackage_69ff80.h; TESQuest: from skyrim_shared/quest/TESQuest_1daec0.h; BSTArrayIterator: from bscore/BSTArrayIterator_1daec0.h; labelled there
 #pragma once
@@ -16,9 +15,6 @@
 #include "bscore/BSTArrayIterator_1daec0.h"
 #include "skyrim/ai/TESPackage_69ff80.h"
 #include "skyrim_shared/quest/TESQuest_1daec0.h"
-
-TESFile* GetFormFile(const TESForm* a_form, std::int32_t a_index);   // callee at 0x1e5ae0
-void     AddFormCompileIndex(std::uint32_t& a_id, TESFile* a_file);  // callee at 0x1e6d00
 
 // A negative index asks for the last file a form comes from.
 constexpr std::int32_t kLastFile = -1;

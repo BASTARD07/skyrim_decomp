@@ -5,14 +5,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:831
 // BSWin32TaskletManager: EXE_RTTI
 // BSWin32TaskletManager::GetSingleton, BSWin32TaskletManager::CloseTaskGroup: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSContainer::ForEachResult, kStop, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kObstacleMemContext, kTaskMemContext, BSWin32TaskletManager::Functionec3aa0, Function4cf1e0, a_group, a_mode, a_collisionObject, iter, last, result: GUESS(low)
-// NavMeshObstacleManager: from skyrim_shared/pathfinding/NavMeshObstacleManager_4c9450.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
+// NavMeshObstacleManager: from skyrim_shared/pathfinding/NavMeshObstacleManager_4c9450.h; AutoMemContext: from bscore/AutoMemContext.h; BSContainer::ForEachResult: from bscore/ForEachResult_864600.h; labelled there
 #pragma once
 
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
+#include "bscore/ForEachResult_864600.h"
 #include "skyrim_shared/pathfinding/NavMeshObstacleManager_4c9450.h"
 
 constexpr std::uint32_t kTaskMemContext = 0x38;
@@ -27,16 +27,6 @@ public:
     bool CloseTaskGroup(void* const* a_group);         // callee at 0xec3a80
     void Functionec3aa0(void** a_group, bool a_mode);  // callee at 0xec3aa0; guess: waits for the group to end
 };
-
-namespace BSContainer
-{
-    // What a step of a walk answers.
-    enum class ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
-}
 
 // The image has the destructor of this sink inline.
 template <>

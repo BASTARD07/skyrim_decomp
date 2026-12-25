@@ -50,7 +50,7 @@ Projectile::~Projectile()
     }
 
     if (light) {
-        g_shadowSceneNode20d68b0->RemoveLight(light.get());
+        g_shadowSceneNode20d68b0->RemoveLightByNode(light.get());
         light = nullptr;
     }
     RemoveImpacts();

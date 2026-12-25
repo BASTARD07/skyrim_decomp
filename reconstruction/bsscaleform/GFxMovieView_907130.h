@@ -135,7 +135,7 @@ public:
     virtual void Unk_3F(); virtual void Unk_40(); virtual void Unk_41(); virtual void Unk_42(); virtual void Unk_43(); virtual void Unk_44();
     virtual void Release();  // 45
 
-    void AddRef();                                                                                   // callee at 0xcf31e0
+    int  AddRef();                                                                                   // callee at 0xcf31e0
     void Functiond00200(const char* a_arg1, std::uint32_t a_arg2);                                   // callee at 0xd00200
     void InvokeNoReturn(const char* a_methodName, const GFxValue* a_args, std::uint32_t a_numArgs);  // callee at 0xd00380
 };

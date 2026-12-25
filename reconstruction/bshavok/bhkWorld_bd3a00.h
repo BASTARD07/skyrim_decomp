@@ -13,9 +13,10 @@
 // CFilter::GetLayer, CFilter::GetSystemGroup, CFilter::SetNoCollideWithCharController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // bhkWorld::LockForRead, bhkWorld::UnlockForRead, bhkWorld::LockForWrite, bhkWorld::UnlockForWrite: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkRigidBody.h
 // WorldLock, WorldLockMode, kRead, kWrite, kReleased, WorldLock::world, mode, owner, a_mode, bhkCinfo, bhkRigidBodyCinfo, HavokBodySettings, bhkRigidBodyCinfo::rigidBody, a_created: GUESS(low); as in the merged bshavok/bhkRigidBody.h
-// bhkSerializable::serializable, hkpWorldObject::collidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkSerializable::serializable, hkpWorldObject::collidable, bhkWorld::unk0020: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkWorldObject::GetCollidableRW, bhkWorldObject::UpdateCollisionFilter, bhkWorldObject::SetCollisionFilter, bhkWorldObject::GetHavokBody, bhkWorldObject::GetCollidable, bhkWorldObject::GetCollisionFilter, bhkWorld::Function104df50, bhkWorld::Function104df60: GUESS(low); the names the merged units for these addresses use
-// bhkSerializable::Function1048140, bhkWorld::lockCount, havokBody, a_world, a_object, a_filter, a_flag, a_arg1 to a_arg5, unk000 to unkC5FF, Unk_28 to Unk_3C: GUESS(low)
+// Function1048140, a_key: GUESS(low); as in the merged unit bshavok/FreeFunction_1048140.h
+// bhkWorld::lockCount, havokBody, a_world, a_object, a_filter, a_flag, a_arg1 to a_arg5, unk000 to unk1C, Unk_28 to Unk_3C: GUESS(low)
 // NiObject, NiCollisionObject: from gamebryo/nimain/NiAVObject_8fcd50.h; labelled there
 #pragma once
 
@@ -85,6 +86,9 @@ public:
 };
 static_assert(offsetof(hkpWorldObject, collidable) == 0x20, "hkpWorldObject::collidable offset");
 
+// The scene object a physics object belongs to.
+NiAVObject* Function1048140(const hkpWorldObject* a_object, std::uint32_t a_key);  // callee at 0x1048140
+
 class hkpEntity : public hkpWorldObject
 {
 };
@@ -129,8 +133,6 @@ public:
     virtual void Unk_2E();
     virtual bhkCinfo* Unk_2F(bool& a_created) = 0;  // 2F
     virtual void Unk_30(); virtual void Unk_31();
-
-    NiAVObject* Function1048140(std::uint32_t a_arg1);  // callee at 0x1048140, guess: the scene object the physics object belongs to
 
     bhkSerializable* serializable;  // 18
 };

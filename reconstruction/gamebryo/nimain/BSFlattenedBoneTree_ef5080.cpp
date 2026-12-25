@@ -13,8 +13,8 @@ void BSTHashMapBase::CopyTo(BSTHashMapBase& arRhs) const
 {
     if (this != &arRhs) {
         arRhs.table.Clear();
-        BSTScatterTableIterator it = table.begin();
-        const Entry*            last = table.end();
+        BSTScatterTableBase::Iterator     it = table.begin();
+        const BSTScatterTableBase::Entry* last = table.end();
         for (; it != last; ++it) {
             NoOpPreviousValueFunctor previousValue;
             arRhs.table.SetAtImpl(it->key, it->value, previousValue);

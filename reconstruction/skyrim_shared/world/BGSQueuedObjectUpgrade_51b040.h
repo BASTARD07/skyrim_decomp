@@ -11,7 +11,8 @@
 // BSResource, EntryBase, STATE_MASK, STATE_LOADED, STATE_READY, IsLoaded, uiCtrl, BtoEntry, pData, pEntry, BtoEntryDB, BtoHandle, Release, MoveTo, QEntry, EntryBucketQueue::Push, kReleaseQueues: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // apEntry, arTarget, auiIndex, pNew, pOld, pDB, pChild: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_queuedTaskManager31eeb80: GUESS(low); the name merged units give this global. It does not fit the type here, which follows the cited sibling, where the object is the database of the entries
-// ReleaseQueue_51b040, count, Function509820, a_order, kLastUse, kObjects, kChildCount, kObjectStateMask, kObjectState40, kObjectState80, ObjectState, SetObjectState, a_state, a_type, current, expected, done, unk00 to unk44, Unk_01 to Unk_05: GUESS(low)
+// ReleaseList_51b040, lock, head, tail: GUESS(low); as in the merged unit unmapped/support/Obj509820.h
+// ReleaseQueue_51b040, lists, Function509820, a_which, kLastUse, kObjects, kChildCount, kObjectStateMask, kObjectState40, kObjectState80, ObjectState, SetObjectState, a_state, a_type, current, expected, done, unk00 to unk44, Unk_01 to Unk_05: GUESS(low)
 // BGSQueuedTerrainUpdate::kind, BGSQueuedTerrainUpdate::cancelled: GUESS(low); as in the merged BGSQueuedObjectDowngrade_51b280.h
 #pragma once
 
@@ -59,16 +60,26 @@ struct BtoEntry : public BSResource::EntryBase
     BGSDistantObjectBlock* pData;        // 28
 };
 
-// The entries that wait to be released.
+// One list of entries that wait to be released, with its own lock.
+struct ReleaseList_51b040
+{
+    std::int32_t  lock;   // 00
+    std::uint32_t unk04;  // 04
+    BtoEntry*     head;   // 08
+    BtoEntry**    tail;   // 10
+};
+static_assert(sizeof(ReleaseList_51b040) == 0x18, "release list size");
+
+// The entries that wait to be released, in two lists.
 struct ReleaseQueue_51b040
 {
-    void Function509820(BtoEntry* apEntry, std::int32_t a_order);  // callee at 0x509820
+    void Function509820(BtoEntry* apEntry, std::int32_t a_which);  // callee at 0x509820; the low bit of a_which picks the list
 
-    // Queues an entry behind everything already counted.
-    void Push(BtoEntry* apEntry) { Function509820(apEntry, count + 1); }
+    // Puts an entry on the list that is not the current one.
+    void Push(BtoEntry* apEntry) { Function509820(apEntry, current + 1); }
 
-    std::uint8_t unk00[0x30];  // 00
-    std::int32_t count;        // 30
+    ReleaseList_51b040 lists[2];  // 00
+    std::int32_t       current;   // 30; guess: its low bit tells which list is being worked off
 };
 
 // The database of the object blocks, as far as this function uses it.

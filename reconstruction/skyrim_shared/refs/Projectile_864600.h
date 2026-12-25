@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e3d80.cpp:64 resembles QueuedFile::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Projectile, QueuedFile, bhkSimpleShapePhantom: EXE_RTTI; QueuedFile and bhkSimpleShapePhantom are partial views, only their count is used
 // Projectile::~Projectile, impacts, velocity, linearVelocity, light, actorCause, shooter, desiredTarget, sndHandle, sndCountdown, explosion, Projectile::spell, castingSource, avEffect, projectileDBFiles, muzzleFlashDBHandle, Projectile::flags, BSSoundHandle::IsValid, BSSoundHandle::Stop: CRASHLOGGER_PDB(59818@2026.10.24)
+// CrashLogger types light as a BSLight; the merged body at 0x150cff0, which the destructor hands it to, takes a NiLight.
 // weaponDamage, explosionTimer, unk1A4, BSSoundHandle, soundID, assumeSuccess, state, ActorCause, BGSProjectile, BGSExplosion, EffectSetting, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/Projectile.h, the members sit 8 bytes further on in this build
 // Projectile::RemoveImpacts, Projectile::GetProjectileBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QueuedFilePtr, file, held, remaining: GUESS(low); as in the merged bssystem/BSAutoQueuedResourceCollection_152470.h
@@ -146,7 +147,7 @@ public:
     BSSpinLock                       unk0F0;               // 0F0
     NiPoint3                         velocity;             // 0F8
     NiPoint3                         linearVelocity;       // 104
-    NiPointer<BSLight>               light;                // 110
+    NiPointer<NiLight>               light;                // 110
     NiPointer<NiRefObject>           unk118;               // 118
     NiPointer<ActorCause>            actorCause;           // 120
     ObjectRefHandle                  shooter;              // 128

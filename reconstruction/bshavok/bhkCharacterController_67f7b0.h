@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Source exposure: mixed (community declarations; sibling sources; sibling symbol map; the image's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: declarations, except the two small helpers, which are original
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1152 (names only; CC0-1.0)
@@ -6,8 +6,9 @@
 // bhkCharacterController::GetCollisionFilterInfo, bhkCharacterController::flags, CHARACTER_FLAGS, CHARACTER_FLAGS::kChaseBip, wantState, waterHeight, hkpCharacterStateType, hkpCharacterStateType::kOnGround, hkpCharacterStateType::kSwimming, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkQuaternion, vec: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCharacterController::SetWorld, bhkCharacterController::SetSceneObject, bhkCharacterController::SetPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named there at the same steps
+// bhkCharacterController::GetWorldImpl: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkCharacterController.h
 // bhkCharacterController::Function1066290, bhkCharacterController::GetSceneObject, bhkCharacterController::GetFilter, havokObject, filter, a_filter, a_position, a_world, a_object, a_arg1, unk068, unk220, Unk_02 to Unk_13: GUESS(low)
-// NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; BSTEventSource: from leaves/BSTEventSource.h; CFilter, bhkSerializable, bhkWorld: from bshavok/bhkWorld_bd3a00.h; hkVector4: from bshavok/hkVector4.h; labelled there
+// NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; BSTEventSource: from leaves/BSTEventSource.h; CFilter, hkpWorldObject, Function1048140, bhkWorld: from bshavok/bhkWorld_bd3a00.h; hkVector4: from bshavok/hkVector4.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -45,8 +46,8 @@ public:
     virtual void Unk_02(); virtual void Unk_03(); virtual void Unk_04(); virtual void Unk_05(); virtual void Unk_06(); virtual void Unk_07();
     virtual void GetCollisionFilterInfo(CFilter& a_filter) const;  // 08
     virtual void Unk_09(); virtual void Unk_0A(); virtual void Unk_0B(); virtual void Unk_0C(); virtual void Unk_0D(); virtual void Unk_0E();
-    virtual bhkWorld* Unk_0F() const;  // 0F
-    virtual bhkSerializable* Unk_10() const;  // 10
+    virtual bhkWorld* GetWorldImpl() const;  // 0F
+    virtual hkpWorldObject* Unk_10() const;  // 10, the object of the physics library the controller moves
     virtual void Unk_11(); virtual void Unk_12(); virtual void Unk_13();
 
     void Function1066290(const hkQuaternion& a_arg1);  // callee at 0x1066290
@@ -66,8 +67,8 @@ public:
     NiAVObject* GetSceneObject() const
     {
         // NOTE: original: no check that there is a physics object
-        bhkSerializable* const havokObject = Unk_10();
-        return havokObject->Function1048140(0);
+        hkpWorldObject* const havokObject = Unk_10();
+        return Function1048140(havokObject, 0);
     }
 
     std::uint64_t         unk068[54];   // 068
