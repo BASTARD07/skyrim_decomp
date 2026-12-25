@@ -1,4 +1,4 @@
-// Source exposure: mixed (community class declarations; the pinned image listing).
+// Source exposure: mixed (community class declarations; sibling decompilations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00440000_o2.cpp:3285 (similar body: NiObject::IsKindOf)

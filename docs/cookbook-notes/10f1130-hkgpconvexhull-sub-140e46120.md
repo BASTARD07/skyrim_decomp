@@ -25,11 +25,11 @@ Give the array its own block, so that it does not exist where the first branch r
 
 ```cpp
 if (aligned) {
-    return build(points, count, config);
+    return build(reinterpret_cast<const hkVector4*>(a_points.vertices), a_points.numVertices, a_config);
 } else {
     HeapArray<hkVector4> vertices;
     // fill the copy
-    return build(vertices.begin(), vertices.size(), config);
+    return build(vertices._size ? vertices._data : nullptr, vertices._size, a_config);
 }
 ```
 
