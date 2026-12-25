@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations; the sibling body of BSTArray::Add, fo4-private@1b765c70, by way of the merged 0x3aa130).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: mixed: the body named on the Adapted bodies line is treated as adapted; the copy constructor follows the pinned image listing.
+// Code origin: mixed: the body named on the Adapted bodies line is treated as adapted; the copy constructor follows the pinned image listing; AddUninitialized is declared only, and QBuffer follows the merged bscore/BSTArray_3aa130.h.
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a20000_b_f4.cpp:22 resembles BSTArray::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141200690.cpp:34 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -10,7 +10,7 @@
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); no merged array header has the copy constructor
 // BSTArrayAllocatorFunctor: EXE_RTTI STANDIN
 // A, T, a_allocator, a_arg, a_capacity, a_copyCount, a_copyFrom, a_count, a_from, a_functor, a_index, a_itemSize, a_newCount, a_oldCount, a_other, a_to, allocator, CopyItems, QSize, item, last, index: GUESS(low) STANDIN
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), by way of the merged 0x3aa130.
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), by way of the merged 0x3aa130. The MIT line covers the declarations labelled COMMUNITY, not this body; the merged header bscore/BSTArray_3aa130.h carries the same lines.
 #pragma once
 
 #include <cstdint>
