@@ -46,7 +46,7 @@ class MovementMessageWarpToMultiple;
 template <class M>
 struct MessageType
 {
-    // The number of one message class. Main has these functions as members of placeholder classes or of views of one class; the game calls them without an object.
+    // The number of a message class; all messages of the class share it.
     static std::uint32_t Id();
 };
 
@@ -148,7 +148,7 @@ struct BSTFreeListElem
 {
     // An element starts outside the chain.
     BSTFreeListElem() : next(nullptr) {}
-    // The item needs no clean-up.
+    // The elements live as long as the list, which is never destroyed (guess); an item is not cleaned up here.
     ~BSTFreeListElem() {}
 
     // The item of the element.

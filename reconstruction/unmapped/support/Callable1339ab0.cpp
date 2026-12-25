@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the declarations of bscore/BSStringT_10d660.h and unmapped/support/Obj130ef10.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the declarations of skyrim/interface/CreationsString.h, among them two bodies shaped like CommonLibSSE-NG's, and of unmapped/support/Obj130ef10.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x130e150 (unmapped/support/Callable130e150).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: adapted from this project's reconstruction of 0x130e150 (unmapped/support/Callable130e150).
