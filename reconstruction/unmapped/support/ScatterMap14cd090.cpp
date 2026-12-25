@@ -40,16 +40,13 @@ Iterator14cd090 ScatterMap14cd090::Erase(const Iterator14cd090& a_place)
             ++free;
         }
         bool found = false;
-        do {
-            if (entry >= a_place.end) {
-                break;
-            }
+        while (!found && entry < a_place.end) {
             if (entry->next) {
                 found = true;
             } else {
                 ++entry;
             }
-        } while (!found);
+        }
     }
     Iterator14cd090 result;
     result.entry = entry;

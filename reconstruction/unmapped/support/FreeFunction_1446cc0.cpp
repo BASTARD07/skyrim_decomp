@@ -7,40 +7,27 @@
 // CI hash: 0x1446cc0 ?Function1446cc0@@YAXPEAUHolder_1446cc0@@PEAUEntry_1446cc0@@@Z
 #include "FreeFunction_1446cc0.h"
 
-// guess: enqueues a_entry into the active slot of a_holder->queue50, or releases a_entry->ptr00 when queue50 is null.
+// guess: tells the holder about the item, then adds the item to the list that takes new ones, or lets go of it when there is no queue.
 void Function1446cc0(Holder_1446cc0* a_holder, Entry_1446cc0* a_entry)
 {
-    a_holder->unk38 = a_entry->ptr00->VFunc10();
-    if (a_entry->ptr00->VFunc10()) {
-        void* value = a_entry->ptr00->VFunc10();
+    a_holder->unk38 = a_entry->item->VFunc10();
+    if (a_entry->item->VFunc10()) {
+        void* const value = a_entry->item->VFunc10();
         a_holder->VFunc28(value);
     }
-    Queue_1446cc0* queue = a_holder->queue50;
+    Queue_1446cc0* const queue = a_holder->queue;
     if (queue) {
-        LockObj_1446cc0* lock0 = &queue->slots10[0].lock00;
-        Lock_1446cc0(lock0);
-        LockObj_1446cc0* lock1 = &queue->slots10[1].lock00;
-        Lock_1446cc0(lock1);
-
-        Slot_1446cc0* slot = &queue->slots10[queue->idx08];
-        Lock_1446cc0(&slot->lock00);
-
-        EntryVec_1446cc0* vec = &slot->vec28;
-        Entry_1446cc0* end = vec->end08;
-        if (vec->cap10 != end) {
-            end->ptr00 = a_entry->ptr00;
-            end->val08 = a_entry->val08;
-            a_entry->ptr00 = nullptr;
-            a_entry->val08 = 0u;
-            ++vec->end08;
-        } else {
-            EmplaceRealloc_1446cc0(vec, end, a_entry);
-        }
-
-        Unlock_1446cc0(&slot->lock00);
-        Unlock_1446cc0(lock1);
-        Unlock_1446cc0(lock0);
+        LockObj_1446cc0* const first = &queue->slots[0].lock;
+        Lock_1446cc0(first);
+        LockObj_1446cc0* const second = &queue->slots[1].lock;
+        Lock_1446cc0(second);
+        Slot_1446cc0& slot = queue->slots[queue->current];
+        Lock_1446cc0(&slot.lock);
+        slot.entries.push_back(std::move(*a_entry));
+        Unlock_1446cc0(&slot.lock);
+        Unlock_1446cc0(second);
+        Unlock_1446cc0(first);
     } else {
-        a_entry->ptr00->Release_1446cc0();
+        a_entry->item->Release_1446cc0();
     }
 }

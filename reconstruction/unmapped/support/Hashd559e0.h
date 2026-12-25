@@ -18,7 +18,7 @@ public:
     std::int32_t  unk10;     // 10
 };
 
-// guess: a counted pointer; the last use ends the object.
+// guess: a counted pointer; the last use ends the object. Only the destructor shows in the compared code; copies are not worked out.
 class Pointerd559e0
 {
 public:

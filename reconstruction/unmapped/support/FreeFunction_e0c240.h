@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Allocatore0c240, Streame0c240, ResourceIde0c240, Resourcee0c240, LoadDatae0c240, Loge0c240: GUESS(low) STANDIN
-// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Alloc, a_size, a_info, a_value, value, a_unk1, Release, Read, a_stream, a_id, a_allocator, unk00, id, unk1C, AddResource, a_resource, allocator, ReadU16, log, loadData, unk40, g_text1a3d130, LogMessaged2b8b0, a_log, a_format, Functione0c240, resource, a_other, Functiond7da90: GUESS(low)
+// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Alloc, a_size, a_info, a_value, value, a_unk1, Release, Read, a_stream, a_id, a_allocator, unk00, id, unk1C, AddResource, a_resource, allocator, ReadU16, log, loadData, unk40, g_text1a3d130, LogMessaged2b8b0, a_log, a_format, Functione0c240, resource, a_other, Functiond7da90, unk08, unk10: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -79,7 +79,9 @@ public:
 // guess: where the messages of a load go; its members are not worked out.
 struct Loge0c240
 {
-    std::uint64_t unk00[3];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
 };
 
 class Streame0c240

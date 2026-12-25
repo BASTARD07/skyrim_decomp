@@ -4,9 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_d_f4.cpp:148
 // Adapted bodies: SpellItem::SpellItem, from the cited sibling source (CC0-1.0)
 // SpellItemData, SpellFactory154d60: GUESS(low) STANDIN
-// Function154440, costOverride, flags, spellType, chargeTime, castingType, delivery, castDuration, range, castingPerk, a_size, MemoryManager, Instance, Allocate, InitializeData_1500b0, kSpellFormType, kEitherHandEquipIndex, equipType, Create: GUESS(low)
+// Function154440, descriptionText, costOverride, flags, spellType, chargeTime, castingType, delivery, castDuration, range, castingPerk, a_size, MemoryManager, Instance, Allocate, InitializeData_1500b0, kSpellFormType, kEitherHandEquipIndex, equipType, Create: GUESS(low)
 // SpellItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSEquipSlot, BGSPerk, BGSEquipType, BGSMenuDisplayObject, InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, GetEquipSlot, SetEquipSlot, a_slot, equipSlot, menuDispObject, fileOffset, descriptionText, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSEquipSlot, BGSPerk, BGSEquipType, BGSMenuDisplayObject, InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, GetEquipSlot, SetEquipSlot, a_slot, equipSlot, menuDispObject, fileOffset, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDescription154d60: GUESS(low) STANDIN; partial view of the type of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
 #pragma once
 
@@ -90,7 +90,7 @@ constexpr std::int32_t kEitherHandEquipIndex = 0x15;
 inline SpellItem::SpellItem()
 {
     formType = kSpellFormType;
-    // the target writes the cost twice: once when the data is made, and here with the other values
+    // the data comes with a default cost from its own constructor; a new spell sets every value of it, the cost too
     data.costOverride = -1;
     data.flags = 0;
     data.spellType = 0;

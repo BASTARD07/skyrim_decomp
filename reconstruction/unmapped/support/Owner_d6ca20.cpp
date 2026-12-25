@@ -10,17 +10,10 @@
 // guess: copies each value into a pool and keeps the copy instead.
 void Owner_d6ca20::Functiond6ca20(MemoryPoold6ca20* a_pool)
 {
-    const std::size_t size = count;
+    const std::size_t size = values.count;
     for (std::size_t i = 0; i < size; ++i) {
         if (values[i]) {
-            Valued6ca20* copy;
-            if (void* const memory = a_pool->Alloc(sizeof(Valued6ca20), 0)) {
-                const Valued6ca20* const original = values[i];
-                copy = new (memory) Valued6ca20(*original);
-            } else {
-                copy = nullptr;
-            }
-            values[i] = copy;
+            values[i] = new (a_pool) Valued6ca20(*values[i]);
         }
     }
 }
