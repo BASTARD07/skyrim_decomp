@@ -71,8 +71,8 @@ void QuestStop_a5fe30();  // Obja5fe30::Functiona5fe30, unmapped/support/Obja5fe
 // Not reconstructed here: builds the instance in the storage it is given and returns it.
 Singleton_32590b0* MakeInstance_9c6260(void* a_storage);
 
-// The storage of the one instance.
-extern std::uint8_t g_instanceStorage_325a2b0[];
+// The place of the one instance, made on the first registration.
+extern Singleton_32590b0 g_instanceStorage_325a2b0;
 
 // Gives the script machine the native functions of the quest script class.
 void RegisterQuestNatives(BSTSmartPointer<BSScript::IVirtualMachine>& a_vm);  // compared: 0xa5fec0

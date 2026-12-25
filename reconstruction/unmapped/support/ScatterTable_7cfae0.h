@@ -4,6 +4,7 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
 // BSTScatterTableKernel, GetNewEntry: SIBLING(fo4-private@1b765c70, author-permission) STANDIN
 // SetAtImpl, NoOpPreviousValueFunctor, GenerateCRC, CRC: SYMBOLS(fo4-pdb) STANDIN
+// apText, Copy: GUESS(low)
 // ScatterTable_7cfae0, ScatterTableTraits_7cfae0, Entry_7cfae0, NoOpPreviousValueFunctor_7cfae0, GenerateCRC_7cfae0, CRC_7cfae0, FixedString_7cfae0, Grow, pSentinel, unk18, pTable, Key, pNext, pData, Value: GUESS(low)
 #pragma once
 
@@ -16,7 +17,11 @@
 
 struct FixedString_7cfae0
 {
+    FixedString_7cfae0(const char* apText);  // callee at 0xeb0f90, declared only
     FixedString_7cfae0(const FixedString_7cfae0& arOther);
+    ~FixedString_7cfae0();  // callee at 0xeb1100, declared only
+
+    void Copy(const FixedString_7cfae0& arOther);  // callee at 0xeb11e0, declared only
 
     bool operator==(const FixedString_7cfae0& arOther) const
     {

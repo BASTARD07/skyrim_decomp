@@ -8,7 +8,7 @@
 
 #include "CombatBehaviorTree_8c4bd0.h"
 
-// Builds the tree: outside the range the actor closes in or takes cover, inside it the actor takes cover or strafes.
+// Builds the tree: outside the range the actor finds an attack location or takes cover, inside it the actor takes cover or strafes.
 void CombatBehaviorTreeRangedMovement::BuildTree()
 {
     CreateTree(

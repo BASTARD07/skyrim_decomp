@@ -14,7 +14,7 @@ void RegisterQuestNatives(BSTSmartPointer<BSScript::IVirtualMachine>& a_vm)
 
     AutoMemContext context(kNativeRegistrationContext);
     if (!g_instance32590b0) {
-        g_instance32590b0 = MakeInstance_9c6260(g_instanceStorage_325a2b0);
+        g_instance32590b0 = MakeInstance_9c6260(&g_instanceStorage_325a2b0);
     }
     a_vm.ptr->BindNativeMethod(new NativeFunction0<TESQuest, void>(kCompleteAllObjectivesName_184f860, kQuestScriptName_18454bc, reinterpret_cast<void*>(QuestCompleteAllObjectives_a62520), a_vm));
     a_vm.ptr->BindNativeMethod(new NativeFunction0<TESQuest, void>(kCompleteQuestName_184d508, kQuestScriptName_18454bc, reinterpret_cast<void*>(QuestCompleteQuest_a5f480), a_vm));
