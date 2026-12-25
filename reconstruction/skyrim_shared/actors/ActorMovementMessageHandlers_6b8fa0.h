@@ -6,13 +6,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_7_o2.cpp:453 resembles BSTSingletonExplicit::BSTSingletonExplicit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x6b8fa0 ActorMovementMessageHandlers::ActorMovementMessageHandlers
 // ActorMovementMessageMap, RawMessageHandlerWrapperType, IMessageHandlerWrapper, MessageHandlerWrapper, BSTFreeList, BSTStaticFreeList, MovementMessageWarpToLocation, MovementMessageActivateDoor, MovementMessageBlocked, MovementMessagePlayIdle, MovementMessageActorCollision, MovementMessageNewPath, MovementMessagePathComplete, MovementMessagePathFailed, MovementMessageFreezeDirection, MovementMessageSetStaticPath, MovementMessageMovementTypeChange, MovementMessageJump, MovementMessageApproachingDoor, MovementMessageWarpToMultiple: EXE_RTTI
-// ActorMovementMessageHandlers, BSTSingletonExplicit, s_singleton, BSTFreeListElem, MessageTable, Register, HashTextce2240: GUESS(low)
-// Lock, Unlock, Allocate, Free, freeList, handlers, handler, table, lock, free, next, item, items, unk00, a_item, a_found, a_handler, classTable, function, adjustment: GUESS(low)
-// kText_191c128, kText_191c140, kText_191c160, s_typeID_3242fc4, s_typeID_3242fc8, s_typeID_3242fcc, kEndMark_20b6e1c: GUESS(low)
+// ActorMovementMessageHandlers, BSTSingletonExplicit, s_singleton, BSTFreeListElem, Value, word, Register, HashTextce2240: GUESS(low)
+// Lock, Unlock, Allocate, Free, freeList, handlers, handler, lock, free, next, item, items, unk00, a_item, a_found, a_handler, classTable, function, adjustment: GUESS(low)
+// kText_191c128, kText_191c140, kText_191c160, s_typeID_3242fc4, s_typeID_3242fc8, s_typeID_3242fcc: GUESS(low)
 // MessageType, MessageHandler, Id, Pointer, M: GUESS(low)
 // a_actor, a_hash, a_message, a_seed, a_text, elem, found, i, old, raw, replaced, result, wrapper, Elem, Handle, Item, T: GUESS(low)
-// Function6c24d0, Table6c24d0: from unmapped/support/FreeFunction_6c24d0.h, labelled there
-// Entry6b8770, Function6b8770, Function_6b8770, capacity, entries, freeCount, lastFree, sentinel: from unmapped/support/Function_6b8770.h, labelled there
+// Function6c24d0, Table6c24d0, table: from unmapped/support/FreeFunction_6c24d0.h, labelled there
+// Function6b8770: from unmapped/support/Function_6b8770.h, labelled there
 // Actor, MovementMessageResult, Arg6a9600, Change6a95a0, Request6a9240, WarpEntry, WarpList, Function6a7fb0, Function6a81d0, Function6a8460, Function6a8490, Function6a8620, Function6a88b0, Function6a8d40, Function6a9240, Function6a92a0, Function6a95a0, Function6a9600, Function6a9700, OnSetStaticPath, OnWarpActorMultiple: from skyrim_shared/actors/Actor_6c4e20.h, labelled there
 // Adapted bodies: none
 #pragma once
@@ -27,8 +27,6 @@
 #include <new>
 
 void HashTextce2240(std::uint32_t* a_hash, const char* a_text, std::uint32_t a_seed);  // callee at 0xce2240
-// The end mark of every table of this kind.
-extern Entry6b8770 kEndMark_20b6e1c[];                                                 // 0x20b6e1c
 
 class MovementMessageWarpToLocation;
 class MovementMessageActivateDoor;
@@ -213,7 +211,7 @@ public:
     {
         Lock();
         Elem* const next = free;
-        Elem* const elem = reinterpret_cast<Elem*>(a_item);
+        Elem* const elem = reinterpret_cast<Elem*>(a_item);  // the item is the first member of its element
         elem->next = next;
         free = elem;
         Unlock();
@@ -227,6 +225,7 @@ template <class T, int N>
 class BSTStaticFreeList : public BSTFreeList<T>
 {
 public:
+    // Chains all items as free, under the lock like every other change of the chain.
     BSTStaticFreeList()
     {
         this->free = items;
@@ -242,23 +241,6 @@ public:
     BSTFreeListElem<T> items[N];  // 18
 };
 
-class MessageTable
-{
-public:
-    // An empty table with its end mark.
-    MessageTable() : table()
-    {
-        table.capacity = 0;
-        table.freeCount = 0;
-        table.lastFree = 0;
-        table.sentinel = kEndMark_20b6e1c;
-        table.entries = nullptr;
-    }
-
-    std::uint64_t unk00;     // 00
-    Function_6b8770 table;  // 08
-};
-
 template <int N>
 class ActorMovementMessageMap
 {
@@ -270,6 +252,13 @@ public:
         std::uint64_t classTable;  // 00
         std::uint64_t function;    // 08
         std::uint64_t adjustment;  // 10
+    };
+
+    // A value of the map: a wrapper, which the functions of the map take as a word.
+    union Value
+    {
+        RawMessageHandlerWrapperType* wrapper;
+        std::uint64_t                 word;
     };
 
     struct IMessageHandlerWrapper
@@ -290,24 +279,25 @@ public:
     template <class M>
     void Register(typename MessageHandler<M>::Pointer a_handler)
     {
-        RawMessageHandlerWrapperType* old = nullptr;
-        if (Function6c24d0(reinterpret_cast<Table6c24d0*>(&handlers), MessageType<M>::Id(), reinterpret_cast<std::uint64_t*>(&old))) {
-            freeList.Free(old);
+        Value old;
+        old.wrapper = nullptr;
+        if (Function6c24d0(&handlers, MessageType<M>::Id(), &old.word)) {
+            freeList.Free(old.wrapper);
         }
 
-        RawMessageHandlerWrapperType* item;
+        Value item;
         bool found;
-        RawMessageHandlerWrapperType* const raw = freeList.Allocate(item, found);
+        RawMessageHandlerWrapperType* const raw = freeList.Allocate(item.wrapper, found);
         if (found) {
             MessageHandlerWrapper<M>* const wrapper = new (raw) MessageHandlerWrapper<M>();
             wrapper->handler = a_handler;
             bool replaced;
-            handlers.table.Function6b8770(MessageType<M>::Id(), reinterpret_cast<const std::uint64_t&>(item), &replaced);
+            handlers.table.Function6b8770(MessageType<M>::Id(), item.word, &replaced);
         }
     }
 
     BSTStaticFreeList<RawMessageHandlerWrapperType, N> freeList;  // 000
-    MessageTable handlers;                                        // 218
+    Table6c24d0 handlers;                                         // 218
 };
 
 template <class T>

@@ -59,7 +59,8 @@ public:
     std::uint32_t iAllocSize;  // 10
 };
 
-// Holds one reference to a shared object.
+// A counted pointer as the array of channels keeps it: made from an object, it adds the one reference that the array holds
+// from then on. This unit only adds channels, so the step that gives a reference back is not declared here.
 template <class T>
 class BSTSmartPointer
 {
