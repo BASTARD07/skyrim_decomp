@@ -283,9 +283,16 @@ class Config(unittest.TestCase):
         steps=(ROOT/'.github/workflows/ci-confirm.yml').read_text()
         installed={toolset for toolset in client.toolsets.known(ROOT) if f"outputs.toolsets, '{toolset}')" in steps}
         self.assertEqual(set(client.WORKFLOW_TOOLSETS),installed|{client.toolsets.DEFAULT})
-        with patch.object(client.pipeline,'load_task',return_value=dict(task_id='u',toolset='19.00.23506')),\
+        # Each installed compiler reaches both compile commands, in this workflow and in the PR check.
+        for name in ('ci-confirm.yml','pr-check.yml'):
+            text=(ROOT/'.github/workflows'/name).read_text()
+            for toolset in installed:
+                self.assertIn(f'"{toolset}=$env:',text,name)
+                self.assertIn(f"contains(steps.{'needed' if name=='ci-confirm.yml' else 'prepare'}.outputs.toolsets, '{toolset}')",text,name)
+            self.assertIn('--toolset 19.00.23506 ',text,name)
+        with patch.object(client.pipeline,'load_task',return_value=dict(task_id='u',toolset='19.99.00000')),\
                 patch.object(client,'command') as command,patch.object(client,'submit') as submit:
-            with self.assertRaisesRegex(ValueError,'u: toolset 19.00.23506 not installed by the ci-confirm workflow'):
+            with self.assertRaisesRegex(ValueError,'u: toolset 19.99.00000 not installed by the ci-confirm workflow'):
                 client.run(ROOT,['u'])
         command.assert_not_called()
         submit.assert_not_called()

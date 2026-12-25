@@ -134,6 +134,16 @@ class AgyBackendTests(unittest.TestCase):
         with self.assertRaisesRegex(pr_bot.Stop, 'agy binary missing'):
             bot.run_model('prompt', self.out)
 
+    def test_agy_timeout_is_a_wait_and_not_a_bot_error(self):
+        bot = self.make_bot(review_backend='agy')
+
+        def slow(argv, **kw):
+            raise subprocess.TimeoutExpired(argv, kw['timeout'])
+
+        bot.run = slow
+        with self.assertRaisesRegex(pr_bot.ReviewTimeout, 'agy reviewer timed out'):
+            bot.run_model('prompt', self.out)
+
     def test_an_unknown_backend_raises(self):
         with self.assertRaises(ValueError):
             pr_bot.review_backend_name('unknown-cli')
