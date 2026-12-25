@@ -1500,6 +1500,12 @@ class ParallelCompareTests(Replay):
         with self.assertRaises(pr_bot.HostFailure):
             self.compare(6, attempt)
 
+    def test_a_lost_result_archive_is_not_a_mismatch(self):
+        def attempt(task):
+            return subprocess.CompletedProcess([], 1, b'', b'')
+        with self.assertRaises(pr_bot.HostFailure):
+            self.compare(1, attempt)
+
     def test_a_unit_whose_host_dropped_is_run_again_before_the_compare_gives_up(self):
         runs = {}
 
@@ -2335,6 +2341,14 @@ class IncludeRefusalTests(Replay):
         self.assertEqual(why, {0x1000: 'include'})
         decision = dict(verdicts={0x1000: 'fail:host2'}, host_why={0x1000: {'host2': 'include'}})
         self.assertIn('-root-includes', pr_bot.reason_text(decision, 0x1000, 'host2'))
+
+    def test_a_header_the_host_did_not_recognise_is_not_the_units_fault(self):
+        result, why = self.compare(pr_bot.REFUSED_INCLUDE_EXIT, status='include-outside')
+        self.assertEqual((result, why), ({0x1000: 'fail'}, {0x1000: 'host-include'}))
+        decision = dict(verdicts={0x1000: 'fail:host2'}, host_why={0x1000: {'host2': 'host-include'}})
+        text = pr_bot.reason_text(decision, 0x1000, 'host2')
+        self.assertIn('not your source', text)
+        self.assertNotIn('-root-includes', text)
 
     def test_a_failed_compile_is_not_reported_as_a_byte_difference(self):
         result, why = self.compare(pr_bot.COMPILE_FAILED_EXIT)
