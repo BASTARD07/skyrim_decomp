@@ -7,7 +7,8 @@
 // TESForm: from declarations/TESForm.h, labelled there; MemoryManager: from bscore/MemoryManager.h, labelled there
 // TESBoundObject, TESFullName, BGSKeywordForm, MagicItem, EnchantmentItem, Effect, EffectSetting, BSTArray, BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots by number except the ones used
 // MagicSystem, CastingType, kConstantEffect, kFireAndForget, Delivery, kSelf, kTouch, SetCastingType, SetDelivery, effects, baseEffect, GetFullNameLength, GetFullName, SetFullName, a_type, a_delivery, a_name, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FUN_140d14ea0 (a comment there names it BGSCreatedObjectManager::InitEnchantment; EnchantmentItem::InitEnchantment here), BGSCreatedObjectManager::SetEffectItemData, arEffectDataA (a_effectData here), abWeapon (a_weapon here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// EnchantmentItem::InitEnchantment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name stands only in a comment there, under BGSCreatedObjectManager
+// BGSCreatedObjectManager::SetEffectItemData, arEffectDataA (a_effectData here), abWeapon (a_weapon here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DEFAULT_OBJECT::kBaseWeaponEnchantment, DEFAULT_OBJECT::kBaseArmorEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers are one higher in this build
 // GetDefaultObject63f870: GUESS(low); named as in the merged unit skyrim_shared/magic/EnchantmentItem_63f870.h
 // AddFormToDataHandler, TESDataHandler, g_dataHandler219ded8, a_dataHandler, a_form: GUESS(low); as in merged units
