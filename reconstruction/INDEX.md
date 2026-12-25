@@ -35574,6 +35574,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_5c7680` | `Function5c7680` (GUESS) | `sse-steam-1-7-104` / `0x5c7680` / 155 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5c7680.json` | matched | full | - |
 | `unmapped/support/Obj5c79c0` | `Function5c79c0` (GUESS) | `sse-steam-1-7-104` / `0x5c79c0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5c79c0.json` | matched | full | - |
 | `skyrim/magic/GrabActorEffect_5c79d0` | `Function5c79d0` (GUESS) | `sse-steam-1-7-104` / `0x5c79d0` / 232 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5c79d0.json` | matched | full | - |
+| `skyrim/magic/VampireLordEffect_5c7ac0` | `Function5c7ac0` (GUESS) | `sse-steam-1-7-104` / `0x5c7ac0` / 224 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5c7ac0.json` | matched | full | - |
 | `skyrim/magic/VampireLordEffect_5c7ba0` | `Function5c7ba0` (GUESS) | `sse-steam-1-7-104` / `0x5c7ba0` / 138 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5c7ba0.json` | matched | full | - |
 | `unmapped/represented/F004Recovered5c7c30` | `F004Recovered5c7c30::~F004Recovered5c7c30` (GUESS) | `sse-steam-1-7-104` / `0x5c7c30` / 52 | `represented-magic-wrapper-o2` | `reports/sse-steam-1-7-104/0x5c7c30.json` | matched | full | open |
 | `skyrim/magic/VampireLordEffect_5c7c70` | `Function5c7c70` (GUESS) | `sse-steam-1-7-104` / `0x5c7c70` / 44 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5c7c70.json` | matched | full | - |
@@ -36170,6 +36171,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/magic/ValueModifierEffect_5e79e0` | `ValueModifierEffect::Function5e79e0` (GUESS) | `sse-steam-1-7-104` / `0x5e79e0` / 192 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x5e79e0.json` | matched | full | - |
 | `skyrim/magic/ValueModifierEffect_5e7ab0` | `ValueModifierEffect::Function5e7ab0` (GUESS) | `sse-steam-1-7-104` / `0x5e7ab0` / 139 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5e7ab0.json` | matched | full | - |
 | `unmapped/represented/F004Recovered5e7b40` | `F004Recovered5e7b40::~F004Recovered5e7b40` (GUESS) | `sse-steam-1-7-104` / `0x5e7b40` / 52 | `represented-magic-wrapper-o2` | `reports/sse-steam-1-7-104/0x5e7b40.json` | matched | full | open |
+| `skyrim/magic/WerewolfEffect_5e7b80` | `Function5e7b80` (GUESS) | `sse-steam-1-7-104` / `0x5e7b80` / 224 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5e7b80.json` | matched | full | - |
 | `skyrim/magic/WerewolfEffect_5e7c60` | `Function5e7c60` (GUESS) | `sse-steam-1-7-104` / `0x5e7c60` / 138 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5e7c60.json` | matched | full | - |
 | `unmapped/represented/F004Recovered5e7cf0` | `F004Recovered5e7cf0::~F004Recovered5e7cf0` (GUESS) | `sse-steam-1-7-104` / `0x5e7cf0` / 52 | `represented-magic-wrapper-o2` | `reports/sse-steam-1-7-104/0x5e7cf0.json` | matched | full | open |
 | `unmapped/support/Obj5e7d30` | `Function5e7d30` (GUESS) | `sse-steam-1-7-104` / `0x5e7d30` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5e7d30.json` | matched | full | - |
