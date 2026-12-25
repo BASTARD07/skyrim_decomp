@@ -11,7 +11,7 @@
 // Without an object it does nothing.
 void Shared42f0b0::Release(Shared42f0b0* a_shared)
 {
-    // The count is changed by several threads, so the decrement is one locked instruction.
+    // Counts one owner less as one step, which is safe between threads.
     if (a_shared && _InterlockedDecrement(&a_shared->refCount) == 0) {
         delete a_shared;
     }

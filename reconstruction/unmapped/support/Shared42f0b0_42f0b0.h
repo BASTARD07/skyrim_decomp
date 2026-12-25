@@ -21,12 +21,13 @@ struct Part42b2e0
 class Shared42f0b0
 {
 public:
+    // The original lets go of the object here already, so the member's own destructor always finds null.
     ~Shared42f0b0() { object = nullptr; }
 
     // Gives one reference back and deletes the object with the last one.
     static void Release(Shared42f0b0* a_shared);  // compared: 0x42f0b0
 
-    // volatile: changed by interlocked instructions of several threads
+    // volatile: the interlocked intrinsic takes a volatile long pointer
     volatile long          refCount;  // 00
     BSFixedString          name;      // 08
     Part42b2e0             part;      // 10

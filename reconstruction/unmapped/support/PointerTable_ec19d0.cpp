@@ -11,12 +11,7 @@ PointerTable::PointerTable(std::uint32_t a_count) :
     items(nullptr),
     count(a_count)
 {
-    if (a_count) {
-        const std::size_t size = sizeof(void*) * a_count;
-        items = static_cast<void**>(MemoryManager::Instance().Allocate(size, 0, false));
-    } else {
-        items = nullptr;
-    }
+    Allocate(a_count);
     for (std::uint32_t i = 0; i < count; ++i) {
         void*& item = items[i];
         item = nullptr;

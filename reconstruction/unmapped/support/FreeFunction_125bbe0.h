@@ -10,5 +10,4 @@ extern const char* g_prefix0_125bbe0;
 extern const char* g_prefix1_125bbe0;
 extern const char* g_prefix2_125bbe0;
 
-// noexcept: the exception table of the caller 0x125b430 does not cover its call.
-std::int32_t Function125bbe0(const char* text) noexcept;
+std::int32_t Function125bbe0(const char* text);

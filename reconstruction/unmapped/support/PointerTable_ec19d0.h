@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PointerTable, PointerTableBase, a_count, count, g_table3220a98, i, item, items, size, unk00: GUESS(low)
+// PointerTable, PointerTableBase, Allocate, a_count, count, g_table3220a98, i, item, items, size, unk00: GUESS(low)
 // MemoryManager: from MemoryManager.h, labelled there
 #pragma once
 
@@ -14,7 +14,7 @@ class PointerTable;
 
 extern PointerTable* g_table3220a98;  // data at 0x3220a98
 
-// Notes the only instance.
+// Keeps the address of the table that was made last.
 class PointerTableBase
 {
 public:
@@ -26,6 +26,17 @@ public:
 class PointerTable : public PointerTableBase
 {
 public:
+    // Gets room for a number of pointers. For none it keeps no memory.
+    void Allocate(std::uint32_t a_count)
+    {
+        if (a_count) {
+            const std::size_t size = sizeof(void*) * a_count;
+            items = static_cast<void**>(MemoryManager::Instance().Allocate(size, 0, false));
+        } else {
+            items = nullptr;
+        }
+    }
+
     explicit PointerTable(std::uint32_t a_count);  // compared: 0xec19d0
 
     std::uint64_t unk00;  // 00

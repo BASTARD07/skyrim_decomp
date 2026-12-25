@@ -13,7 +13,7 @@
 class NumberArray11eae60 : public ScrapStorage_79b410
 {
 public:
-    // New numbers keep what the memory holds.
+    // New numbers keep what the memory holds. The original tests for zero first, although zero is never above the capacity.
     bool Resize(std::uint32_t a_size)
     {
         bool result = true;
@@ -30,6 +30,7 @@ public:
 
     std::uint32_t size;  // 18
 };
+static_assert(sizeof(NumberArray11eae60) == 0x20, "NumberArray11eae60 size");
 
 class Stream11eae60
 {

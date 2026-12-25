@@ -6,18 +6,18 @@
 // Adapted bodies: none
 #include "Finder6b350_a6b350.h"
 
-// The record comes first, if Function125b1d0 accepts it, then the two own keys.
-void* Finder6b350::Find(const Request6b350& a_request)
+// The record comes first, if Function125b1d0 accepts it, then the name is looked up in the two arrays.
+NamedItem6b350* Finder6b350::Find(const Request6b350& a_request)
 {
     if (Function125b1d0(a_request.record)) {
-        void* result = FindByRecord(a_request.record);
+        NamedItem6b350* result = FindByRecord(a_request.record);
         if (result) {
             return result;
         }
     }
-    void* result = Lookup_a76e60(a_request.map, key10);
+    NamedItem6b350* result = Lookup_a76e60(a_request.name, first);
     if (!result) {
-        result = Lookup_a76e60(a_request.map, key28);
+        result = Lookup_a76e60(a_request.name, second);
     }
     return result;
 }
