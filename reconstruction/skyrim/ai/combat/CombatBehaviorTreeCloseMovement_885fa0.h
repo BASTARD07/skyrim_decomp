@@ -51,9 +51,11 @@ public:
     bool CheckShouldFallbackToRanged() const;  // callee at 0x882920
 };
 
-// These instances are called, not expanded.
+// These instances have bodies of their own in the image and are called there.
+// noinline: the target calls this instance out of line
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>();  // callee at 0x8879b0
+// noinline: the target calls this instance out of line
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorSurround>();  // callee at 0x887a40
 
@@ -63,7 +65,7 @@ class CombatBehaviorTreeCloseMovement : public CombatBehaviorTree_8c4bd0
 public:
     // Names a node that is entered with the given chance.
     template <class CHANCE>
-    // __forceinline: expanded at both of its uses, although it is larger than the makers that stay calls.
+    // __forceinline: a thin layer over the node classes; a tree is one long expression, and naming or wrapping a node should not cost a call of its own
     static __forceinline TreeBuilder RandomNode(const char* a_name, const CHANCE& a_chance, CombatBehaviorTreeNode* a_node)
     {
         return ConditionalNode(a_name, Func(Function4270d0, a_chance), a_node, true, kRandomNodeFormat_18ed420);

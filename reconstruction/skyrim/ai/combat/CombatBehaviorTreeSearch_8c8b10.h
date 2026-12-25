@@ -65,9 +65,11 @@ public:
     EXPRESSION expression;  // 28
 };
 
-// These instances are called, not expanded.
+// These instances have bodies of their own in the image and are called there.
+// noinline: the target calls this instance out of line
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorSequence>();  // callee at 0x878770
+// noinline: the target calls this instance out of line
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>();  // callee at 0x8879b0
 
@@ -77,7 +79,7 @@ class CombatBehaviorTreeSearch : public CombatBehaviorTree_8c4bd0
 public:
     // Makes a node that calls the given function at each update.
     template <class EXPRESSION>
-    // __forceinline: expanded in the tree, while the maker of a node without arguments stays a call.
+    // __forceinline: a thin layer over the node classes; a tree is one long expression, and naming or wrapping a node should not cost a call of its own
     static __forceinline CombatBehaviorTreeNode* CreateUpdateNode(EXPRESSION a_expression)
     {
         return new CombatBehaviorTreeNodeUpdateFunction<EXPRESSION>(a_expression);

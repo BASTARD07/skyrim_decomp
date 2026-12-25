@@ -170,7 +170,7 @@ public:
 
     // Makes a node whose behavior takes one argument.
     template <class T, class ARG0>
-    // __forceinline: expanded at each of its uses, while the maker without arguments stays a call.
+    // __forceinline: a thin layer over the node classes; a tree is one long expression, and naming or wrapping a node should not cost a call of its own
     static __forceinline CombatBehaviorTreeNode* CreateNode(const ARG0& a_arg0)
     {
         return new CombatBehaviorTreeNodeObject1<T, typename CombatBehaviorOperand<ARG0>::Type>(a_arg0);
@@ -185,7 +185,7 @@ public:
 
     // Names a node and wraps it in the node that holds its value.
     template <class T = std::uint32_t, class VALUE>
-    // __forceinline: expanded at each of its uses, although it is larger than the makers that stay calls.
+    // __forceinline: a thin layer over the node classes; a tree is one long expression, and naming or wrapping a node should not cost a call of its own
     static __forceinline TreeBuilder ValueNode(const char* a_name, const VALUE& a_value, CombatBehaviorTreeNode* a_node)
     {
         CombatBehaviorTreeNode* const valueNode = new CombatBehaviorTreeValueNodeT<T, typename CombatBehaviorOperand<VALUE>::Type>(a_node, a_value);
@@ -197,7 +197,7 @@ public:
 
     // Names a node and puts it under a node that enters it only when the condition holds.
     template <class E>
-    // __forceinline: expanded at each of its uses, although it is larger than the makers that stay calls.
+    // __forceinline: a thin layer over the node classes; a tree is one long expression, and naming or wrapping a node should not cost a call of its own
     static __forceinline TreeBuilder ConditionalNode(const char* a_name, const CombatBehaviorExpression<E>& a_condition, CombatBehaviorTreeNode* a_node, bool a_failOtherwise = true, const char* a_format = kConditionalNodeFormat_19582a8)
     {
         CombatBehaviorTreeHeapNode* const conditionalNode = new CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<E>>(a_condition, a_failOtherwise);
@@ -205,6 +205,7 @@ public:
         Function118990(text, sizeof(text), a_format, a_name);
         reinterpret_cast<BSFixedString&>(conditionalNode->name) = BSFixedString(text);
         conditionalNode->AddChild(a_node);
+        // NOTE: original hands on the inner node here, not the conditional node that was just put above it.
         return TreeBuilder(a_name, a_node);
     }
 
