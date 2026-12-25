@@ -1,25 +1,36 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, Actor, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, MagicTarget, ActorValueOwner, TESForm, TESForm::formType, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// TESActorBase, TESActorBase::GetCombatStyle, TESActorBase::skin, TESActorBase::keywords, TESActorBase::numKeywords, TESObjectARMO, BGSKeyword, TESNPC, TESRaceForm, TESRaceForm::race, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Character, Actor, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectCELL, LOADED_REF_DATA, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, MagicTarget, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorValueOwner, TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BaseFormComponent, BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent, a_rhs, ACTOR_BASE_DATA, actorBaseFlags, magickaOffset, staminaOffset, level, calcLevelMin, calcLevelMax, speedMult, baseDisposition, templateUseFlags, healthOffset, bleedoutOverride, TESActorBaseData, actorData, deathItem, voiceType, baseTemplateForm, templateForms, TESLevItem, BGSVoiceType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESContainer, containerObjects, numContainerObjects, allowStolenItems, ContainerObject, TESSpellList, actorEffects, SpellData, TESAIForm, aiData, AIDATA_GAME, aggroRadius, TESFullName, fullName, BGSDestructibleObjectForm, BGSDestructibleObjectForm::data, DestructibleObjectData, BGSSkinForm, BGSSkinForm::skin, BGSKeywordForm, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, BGSAttackDataForm, attackDataMap, BGSAttackDataMap, BGSPerkRankArray, perks, perkCount, PerkRankData, TESBoundAnimObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESActorBase, TESActorBase::GetCombatStyle, TESObjectARMO, BGSKeyword, TESNPC, TESRaceForm, TESRaceForm::race, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESObjectWEAP, TESObjectWEAP::flags2, TESObjectWEAP::animationType, kNotUsedInNormalCombat, kBoundWeapon, kHandToHandMelee, kBow, kCrossbow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // TESCombatStyle, TESCombatStyle::generalData, CombatStyleGeneralData, CombatStyleGeneralData::offensiveMult, CombatStyleGeneralData::defensiveMult, CombatStyleGeneralData::groupOffensiveMult, CombatStyleGeneralData::meleeScoreMult, CombatStyleGeneralData::magicScoreMult, CombatStyleGeneralData::rangedScoreMult, CombatStyleGeneralData::shoutScoreMult, CombatStyleGeneralData::unarmedScoreMult, CombatStyleGeneralData::staffScoreMult, CombatStyleGeneralData::avoidThreatChance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the form
 // TESRace::QCanUseMeleeWeapons, Character::GetCombatStyle: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectWEAP::Function28c260: GUESS(low); as in the merged unit skyrim_shared/forms/TESObjectWEAP.h
 // a_unk3: GUESS(low); an argument handed on as it came, its type is not known
 // Character::Function41edd0, a_fighter, a_weap, a_combatStyle, ActorValueOwner::Function41ec50, kNPCFormType, kThirdKind, kFourthKind, kThirdKindMult: GUESS(low); that this belongs to Character is not proven
-// g_unarmedScoreMult20a7100, g_boundWeaponBonus20a7c28, TESObjectWEAP::HasFlag, a_bit, TESObjectWEAP::IsHandToHand, TESObjectWEAP::IsBowOrCrossbow, TESActorBaseComponents: GUESS(low)
-// Slot01 to Slot53, unk00, unk000, unk08, unk1B, unk20, unk30, unk48, unk0F0, unk110, unk124, unk19A: GUESS(low); slots and regions no code here uses
+// g_unarmedScoreMult20a7100, g_boundWeaponBonus20a7c28, TESObjectWEAP::HasFlag, a_bit, TESObjectWEAP::IsHandToHand, TESObjectWEAP::IsBowOrCrossbow: GUESS(low)
+// Slot01 to Slot53, unk0, unkA, unkB, unk000, unk11, unk12, unk14, unk18, unk1B, unk1C, unk20, unk2C, unk30, unk38, unk40, unk70, unk94, unk98, unk19A: GUESS(low); slots and regions no code here uses
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+class BGSAttackDataMap;
 class BGSKeyword;
+class BGSVoiceType;
 class TESCombatStyle;
+class TESLevItem;
 class TESObjectARMO;
+class TESObjectCELL;
 class TESObjectWEAP;
+struct ContainerObject;
+struct DestructibleObjectData;
+struct LOADED_REF_DATA;
+struct PerkRankData;
+struct SpellData;
 
 extern float g_unarmedScoreMult20a7100;   // data at 0x20a7100
 extern float g_boundWeaponBonus20a7c28;  // data at 0x20a7c28
@@ -28,17 +39,6 @@ class TESForm
 {
 public:
     virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[0x05];  // 1B
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-
-class TESBoundObject : public TESForm
-{
-public:
     virtual void Slot01();  // 01
     virtual void Slot02();  // 02
     virtual void Slot03();  // 03
@@ -97,6 +97,35 @@ public:
     virtual void Slot38();  // 38
     virtual void Slot39();  // 39
     virtual void Slot3A();  // 3A
+
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
+
+// A point in whole numbers.
+struct NiNPShortPoint3
+{
+    std::int16_t x;  // 0
+    std::int16_t y;  // 2
+    std::int16_t z;  // 4
+};
+
+class TESBoundObject : public TESForm
+{
+public:
+    struct BOUND_DATA
+    {
+        NiNPShortPoint3 boundMin;  // 0
+        NiNPShortPoint3 boundMax;  // 6
+    };
+
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D
@@ -122,7 +151,8 @@ public:
     virtual void Slot51();  // 51
     virtual void Slot52();  // 52
 
-    std::uint8_t unk20[0x10];  // 20
+    BOUND_DATA    boundData;  // 20
+    std::uint32_t unk2C;      // 2C
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
@@ -132,6 +162,84 @@ public:
     bool QCanUseMeleeWeapons();  // compared callee: 0x3e8300
 };
 
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();                             // 00
+    virtual void InitializeDataComponent() = 0;               // 01
+    virtual void ClearDataComponent() = 0;                    // 02
+    virtual void CopyComponent(BaseFormComponent* a_rhs);     // 03
+};
+
+struct ACTOR_BASE_DATA
+{
+    std::uint32_t actorBaseFlags;    // 00
+    std::int16_t  magickaOffset;     // 04
+    std::int16_t  staminaOffset;     // 06
+    std::uint16_t level;             // 08
+    std::uint16_t calcLevelMin;      // 0A
+    std::uint16_t calcLevelMax;      // 0C
+    std::uint16_t speedMult;         // 0E
+    std::uint16_t baseDisposition;   // 10
+    std::uint16_t templateUseFlags;  // 12
+    std::int16_t  healthOffset;      // 14
+    std::int16_t  bleedoutOverride;  // 16
+};
+static_assert(sizeof(ACTOR_BASE_DATA) == 0x18, "ACTOR_BASE_DATA size");
+
+class TESActorBaseData : public BaseFormComponent
+{
+public:
+    ACTOR_BASE_DATA actorData;         // 08
+    TESLevItem*     deathItem;         // 20
+    BGSVoiceType*   voiceType;         // 28
+    TESForm*        baseTemplateForm;  // 30
+    TESForm**       templateForms;     // 38
+    std::uint64_t   unk40[3];          // 40, the list of factions
+};
+static_assert(sizeof(TESActorBaseData) == 0x58, "TESActorBaseData size");
+
+class TESContainer : public BaseFormComponent
+{
+public:
+    ContainerObject** containerObjects;     // 08
+    std::uint32_t     numContainerObjects;  // 10
+    bool              allowStolenItems;     // 14
+};
+static_assert(sizeof(TESContainer) == 0x18, "TESContainer size");
+
+class TESSpellList : public BaseFormComponent
+{
+public:
+    SpellData* actorEffects;  // 08
+};
+static_assert(sizeof(TESSpellList) == 0x10, "TESSpellList size");
+
+struct AIDATA_GAME
+{
+    std::uint32_t unk0;            // 0, the small fields of the behavior, a few bits each
+    std::uint16_t aggroRadius[3];  // 4
+    std::uint8_t  unkA;            // A
+    std::uint8_t  unkB;            // B
+};
+static_assert(sizeof(AIDATA_GAME) == 0x0C, "AIDATA_GAME size");
+
+class TESAIForm : public BaseFormComponent
+{
+public:
+    AIDATA_GAME   aiData;  // 08
+    std::uint64_t unk18;   // 18, the first entry of the list of packages
+    std::uint64_t unk20;   // 20
+};
+static_assert(sizeof(TESAIForm) == 0x28, "TESAIForm size");
+
+class TESFullName : public BaseFormComponent
+{
+public:
+    const char* fullName;  // 08
+};
+static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
+
 class ActorValueOwner
 {
 public:
@@ -140,50 +248,110 @@ public:
     float Function41ec50(TESObjectWEAP* a_weap, void* a_unk3);  // callee at 0x41ec50
 };
 
-// Stands for the component bases between the form and its actor values.
-class TESActorBaseComponents : public TESBoundObject
+class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
-    std::uint8_t unk30[0xB8];  // 030
+    DestructibleObjectData* data;  // 08
+};
+static_assert(sizeof(BGSDestructibleObjectForm) == 0x10, "BGSDestructibleObjectForm size");
+
+class BGSSkinForm : public BaseFormComponent
+{
+public:
+    TESObjectARMO* skin;  // 08
+};
+static_assert(sizeof(BGSSkinForm) == 0x10, "BGSSkinForm size");
+
+class BGSKeywordForm : public BaseFormComponent
+{
+public:
+    BGSKeyword**  keywords;     // 08
+    std::uint32_t numKeywords;  // 10
+    std::uint32_t unk14;        // 14
+};
+static_assert(sizeof(BGSKeywordForm) == 0x18, "BGSKeywordForm size");
+
+class BGSAttackDataForm : public BaseFormComponent
+{
+public:
+    BGSAttackDataMap* attackDataMap;  // 08
+};
+static_assert(sizeof(BGSAttackDataForm) == 0x10, "BGSAttackDataForm size");
+
+class BGSPerkRankArray : public BaseFormComponent
+{
+public:
+    PerkRankData* perks;      // 08
+    std::uint32_t perkCount;  // 10
+    std::uint32_t unk14;      // 14
+};
+static_assert(sizeof(BGSPerkRankArray) == 0x18, "BGSPerkRankArray size");
+
+class TESBoundAnimObject : public TESBoundObject
+{
 };
 
-class TESActorBase : public TESActorBaseComponents, public ActorValueOwner
+class TESActorBase :
+    public TESBoundAnimObject,         // 000
+    public TESActorBaseData,           // 030
+    public TESContainer,               // 088
+    public TESSpellList,               // 0A0
+    public TESAIForm,                  // 0B0
+    public TESFullName,                // 0D8
+    public ActorValueOwner,            // 0E8
+    public BGSDestructibleObjectForm,  // 0F0
+    public BGSSkinForm,                // 100
+    public BGSKeywordForm,             // 110
+    public BGSAttackDataForm,          // 128
+    public BGSPerkRankArray            // 138
 {
 public:
     virtual void            Slot53();          // 53
     virtual TESCombatStyle* GetCombatStyle();  // 54
-
-    std::uint8_t   unk0F0[0x18];  // 0F0
-    TESObjectARMO* skin;          // 108
-    std::uint8_t   unk110[0x08];  // 110
-    BGSKeyword**   keywords;      // 118
-    std::uint32_t  numKeywords;   // 120
-    std::uint8_t   unk124[0x2C];  // 124
 };
 static_assert(sizeof(TESActorBase) == 0x150, "TESActorBase size");
 
-class TESRaceForm
+class TESRaceForm : public BaseFormComponent
 {
 public:
-    std::uint8_t unk00[0x08];  // 00
-    TESRace*     race;         // 08
+    TESRace* race;  // 08
 };
+static_assert(sizeof(TESRaceForm) == 0x10, "TESRaceForm size");
 
 class TESNPC : public TESActorBase, public TESRaceForm
 {
 };
 
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
 struct OBJ_REFR
 {
     TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
 };
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm
 {
 public:
-    std::uint8_t unk20[0x20];  // 20
-    OBJ_REFR     data;         // 40
-    std::uint8_t unk48[0x58];  // 48
+    std::uint64_t    unk20[2];      // 20
+    std::uint64_t    unk30;         // 30
+    std::uint64_t    unk38;         // 38
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
@@ -193,7 +361,11 @@ class MagicTarget
 public:
     virtual ~MagicTarget();  // 00
 
-    std::uint8_t unk08[0x10];  // 08
+    void*         postUpdateDispelList;  // 08
+    std::uint8_t  flags;                 // 10
+    std::uint8_t  unk11;                 // 11
+    std::uint16_t unk12;                 // 12
+    std::uint32_t unk14;                 // 14
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 

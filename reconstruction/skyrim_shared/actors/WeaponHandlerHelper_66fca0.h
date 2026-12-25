@@ -5,13 +5,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_d_f4.cpp:231
 // WeaponHandlerHelper, WeaponHandlerHelper::WeaponSheatheHandler: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::ReparentWeapon, a_weaponToReparent, a_draw, a_isLeftHand, ActorState::SetWeaponMagicDrawn, PlayerCamera::IsCameraTarget: SYMBOLS(tesv-2013-map); as in the merged unit skyrim/controls/WeaponRightSwingHandler.h
-// TESForm, TESForm::formType, TESObjectREFR, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectCELL, MagicTarget, ActorValueOwner, ActorState, ActorState::actorState1, ActorState::actorState2, Actor, Actor::currentProcess, PlayerCharacter, Actor::IsOnMount, TESObjectREFR::GetHandle, Actor::GetEquippedObject, a_leftHand, ActorHandle, ObjectRefHandle, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectCELL, LOADED_REF_DATA, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, TESBoundObject, MagicTarget, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, ActorState::actorState1, ActorState::actorState2, Actor, Actor::currentProcess, PlayerCharacter, Actor::IsOnMount, TESObjectREFR::GetHandle, Actor::GetEquippedObject, a_leftHand, ActorHandle, ObjectRefHandle, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // AIProcess, AIProcess::GetEquippedLeftHand, AIProcess::GetEquippedRightHand, PlayerCamera, PlayerCamera::cameraTarget, PlayerCamera::UpdateThirdPerson, a_weaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // SendHUDMessage, SendHUDMessage::PopHUDMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // CreateRefHandle17e4b0, a_outHandle, a_ref, AIProcess::Function728500, g_playerCamera31a5478, g_actor31df300, g_player3230778, a_modeName: GUESS(low); as in the merged units that use those addresses
 // HandChange728500, HandChange728500::kind, HandChange728500::leftHand, a_change, kChangeKind, Actor::GetHandWeapon, a_actor, kWeaponFormType, g_hudMode191c180: GUESS(low)
 // g_invalidHandle219e55c: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_372630.h
-// Slot01 to SlotB3, unk000, unk08, unk1B, unk30, unk70, unk0D0: GUESS(low); slots and regions no code here uses
+// Slot01 to SlotB3, unk000, unk11, unk12, unk14, unk1B, unk1C, unk30, unk38, unk70, unk94, unk98, unk0D0: GUESS(low); slots and regions no code here uses
 // BSHandleRefObject, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -22,7 +22,9 @@
 
 class Actor;
 class TESObjectREFR;
+class TESBoundObject;
 class TESObjectCELL;
+struct LOADED_REF_DATA;
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
@@ -95,9 +97,13 @@ public:
     virtual void Slot39();  // 39
     virtual void Slot3A();  // 3A
 
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[0x05];  // 1B
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
@@ -122,6 +128,21 @@ public:
     TESForm* GetEquippedRightHand();                              // compared callee: 0x6eb4b0
     void     Function728500(const HandChange728500& a_change);  // compared callee: 0x728500
 };
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -241,10 +262,17 @@ public:
         return handle;
     }
 
-    std::uint8_t   unk30[0x30];  // 30
-    TESObjectCELL* parentCell;   // 60
-    void*          loadedData;   // 68
-    std::uint8_t   unk70[0x30];  // 70
+    std::uint64_t    unk30;         // 30
+    std::uint64_t    unk38;         // 38
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
@@ -253,7 +281,11 @@ class MagicTarget
 public:
     virtual ~MagicTarget();  // 00
 
-    std::uint8_t unk08[0x10];  // 08
+    void*         postUpdateDispelList;  // 08
+    std::uint8_t  flags;                 // 10
+    std::uint8_t  unk11;                 // 11
+    std::uint16_t unk12;                 // 12
+    std::uint32_t unk14;                 // 14
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 

@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor_magic.cpp:1449 (the shorter InitiateMovementBlockedPackage of an earlier game; read after drafting, nothing was taken from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_b_f4.cpp:300 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor::InitiateMovementBlockedPackage, Actor::StopMoving, afDelta, Actor::GetProcessLevel, TESPackage::CreatePackage, TESPackage::CalculateProcedureType, TESPackage::CopyAllFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, ActorState::actorState1, ActorState::actorState2, ActorState::GetFlyState, FLY_STATE, ATTACK_STATE_ENUM, Actor, Actor::currentProcess, Actor::PutCreatedPackage, a_package, a_tempPackage, a_createdPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectCELL, LOADED_REF_DATA, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, TESBoundObject, MagicTarget, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, ActorState::actorState1, ActorState::actorState2, ActorState::GetFlyState, FLY_STATE, ATTACK_STATE_ENUM, Actor, Actor::currentProcess, Actor::PutCreatedPackage, a_package, a_tempPackage, a_createdPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ActorState1, ActorState1::movingBack, ActorState1::movingForward, ActorState1::movingRight, ActorState1::movingLeft, ActorState1::unk04, ActorState1::walking, ActorState1::running, ActorState1::sprinting, ActorState1::sneaking, ActorState1::swimming, ActorState1::unk11, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess, AIProcess::currentPackage, AIProcess::processLevel, PROCESS_TYPE, ActorPackage, ActorPackage::package, TESPackage, TESPackage::packData, PACKAGE_DATA, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, PACKAGE_PROCEDURE_TYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // kNone, kPerching, kMiddleHigh, kMustComplete, kMovementBlocked, kSpectator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,7 +15,7 @@
 // Actor::IsDoingFavor, Actor::GetPackageThatIsRunning: GUESS(low); inline accessors with the null test, named after the functions of the process they call
 // The powerof3 CommonLibSSE source has a similar accessor Actor::IsDoingFavor; it was found after this one was written and was not used
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// kMemContextActor, kFullStop, a_other, a_owner, unk00, unk000, unk05, unk08, unk20, unk028, unk0D0, Slot01 to SlotDE: GUESS(low)
+// kMemContextActor, kFullStop, a_other, a_owner, unk00, unk000, unk05, MagicTarget::unk11, unk12, unk14, unk1B, unk1C, unk20, unk30, unk38, unk70, unk94, unk98, unk028, unk0D0, Slot01 to SlotDE: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,6 +24,9 @@
 #include "bscore/AutoMemContext.h"
 
 class Actor;
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
 
 class TESForm
 {
@@ -88,7 +91,13 @@ public:
     virtual void Slot39();  // 39
     virtual void Slot3A();  // 3A
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -147,6 +156,21 @@ public:
 };
 static_assert(offsetof(AIProcess, currentPackage) == 0x18, "AIProcess::currentPackage offset");
 static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm
 {
@@ -255,7 +279,18 @@ public:
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
 
-    std::uint8_t unk20[0x80];  // 20
+    std::uint64_t    unk20[2];      // 20
+    std::uint64_t    unk30;         // 30
+    std::uint64_t    unk38;         // 38
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
@@ -264,7 +299,11 @@ class MagicTarget
 public:
     virtual ~MagicTarget();  // 00
 
-    std::uint8_t unk08[0x10];  // 08
+    void*         postUpdateDispelList;  // 08
+    std::uint8_t  flags;                 // 10
+    std::uint8_t  unk11;                 // 11
+    std::uint16_t unk12;                 // 12
+    std::uint32_t unk14;                 // 14
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 

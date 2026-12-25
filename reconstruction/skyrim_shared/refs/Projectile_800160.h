@@ -14,16 +14,19 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Projectile::AimAtPoint, arTargetLocation, GetGravity, pt, fLength, fRecip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Projectile, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, objectReference, angle, location, TESBoundObject, BGSProjectile, BGSProjectileData, gravity, NiPoint3, x, y, z, a_x, a_y, a_z, Length, Unitize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Projectile, TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, TESObjectCELL, LOADED_REF_DATA, OBJ_REFR, objectReference, angle, location, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, NiNPShortPoint3, BGSProjectile, BGSProjectileData, gravity, NiPoint3, x, y, z, a_x, a_y, a_z, Length, Unitize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::SetRotationX, NiPoint3::GetPolarAngle: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::Function2f0e20: GUESS(low); called like SetRotationX for the Z axis
 // TestBit, a_flags, a_bit: GUESS(low); the name and form of the merged skyrim_shared/refs/Projectile.h
-// flagsAndTypes, kGrenadeBit, a_angle, a_value, unk00, unk08, unk30: GUESS(low); the flags word and the types word of the record, read as one number
+// flagsAndTypes, kGrenadeBit, a_angle, a_value, unk1B, unk1C, unk20, unk2C, unk30, unk38, unk70, unk94, unk98: GUESS(low); the flags word and the types word of the record, read as one number
 #pragma once
 
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+
+class TESObjectCELL;
+struct LOADED_REF_DATA;
 
 struct NiPoint3
 {
@@ -76,12 +79,40 @@ struct BGSProjectileData
     float         gravity;        // 04
 };
 
-class TESBoundObject
+class TESForm
 {
 public:
-    virtual ~TESBoundObject();  // 00
+    virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x28];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+// A point in whole numbers.
+struct NiNPShortPoint3
+{
+    std::int16_t x;  // 0
+    std::int16_t y;  // 2
+    std::int16_t z;  // 4
+};
+
+class TESBoundObject : public TESForm
+{
+public:
+    struct BOUND_DATA
+    {
+        NiNPShortPoint3 boundMin;  // 0
+        NiNPShortPoint3 boundMax;  // 6
+    };
+
+    BOUND_DATA    boundData;  // 20
+    std::uint32_t unk2C;      // 2C
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
@@ -109,16 +140,27 @@ struct OBJ_REFR
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 // Partial view of TESObjectREFR: the placement data; no virtual function is used here.
-class TESObjectREFR
+class TESObjectREFR : public TESForm
 {
 public:
     void SetRotationX(float a_angle);     // callee at 0x2f0d20
     void Function2f0e20(float a_value);   // callee at 0x2f0e20
 
-    std::uint8_t unk00[0x40];  // 00
-    OBJ_REFR     data;         // 40
+    std::uint64_t    unk20[2];      // 20
+    std::uint64_t    unk30;         // 30
+    std::uint64_t    unk38;         // 38
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "data offset");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Projectile : public TESObjectREFR
 {

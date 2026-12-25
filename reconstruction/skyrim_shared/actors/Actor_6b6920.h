@@ -6,14 +6,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_7_f2.cpp:67 resembles WrapAngle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor::SetupGraphTweener, arTargetLocation, arTargetOrient, MovementUtils, MovementUtils::ComputeRotationFromEulerAngles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IAnimationGraphManagerHolder::SetGraphVariable: CRASHLOGGER_PDB(59818@2026.10.24); the overloads for a point and a turn are named after the sibling body
-// TESForm, BSTEventSink, BSAnimationGraphEvent, Actor, Actor::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder, NiPoint3, NiMatrix3, NiMatrix3::entry, NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, BSTEventSink, BSAnimationGraphEvent, Actor, Actor::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder, NiPoint3, NiMatrix3, NiMatrix3::entry, NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // FixedStrings, FixedStrings::tweenEntryDirection, FixedStrings::tweenPosition, FixedStrings::tweenRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // FixedStrings::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit skyrim/ai/AIProcess_7237c0.h
 // NiQuaternion::FromRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); also the name in the merged unit unmapped/support/NiTransformController_f69a40.h
 // a_rot: GUESS(low)
 // a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// a_z, a_x, a_y, a_out, WrapAngle, a_angle, kTwoPi, unk08, unk000: GUESS(low)
+// a_z, a_x, a_y, a_out, WrapAngle, a_angle, kTwoPi, unk1B, unk1C, unk000: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -100,7 +100,13 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:23486 (GetHeadingTarget of an earlier game; read after drafting, nothing was taken from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140dc0000_2_o2.cpp:226
 // Actor::GetHeadingTarget, Actor::GetMaxHeadTrackDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESObjectREFR, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectCELL, Actor, Actor::currentProcess, Actor::race, ObjectRefHandle, TESPackage, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectCELL, LOADED_REF_DATA, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, TESBoundObject, Actor, Actor::currentProcess, Actor::race, ObjectRefHandle, TESPackage, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // AIProcess, AIProcess::GetHeadtrackTarget, AIProcess::currentPackage, ActorPackage, ActorPackage::target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESRace, TESRace::data, RACE_DATA, RACE_DATA::raceSize, RACE_SIZE, kExtraLarge: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // AIProcess::GetPackageThatIsRunning: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6f3370.h
@@ -14,7 +14,7 @@
 // a_from, a_skipDisabled, a_anyWorldspace, g_player3230778: GUESS(low); the last as in the merged unit skyrim/ai/AIProcess_6eca70.h
 // g_invalidHandle219e55c: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_372630.h
 // Actor::GetPackageThatIsRunning: GUESS(low); an inline accessor with the null test, named after the function of the process it calls
-// Actor::GetPackageTarget, ObjectRefPtr, g_maxHeadTrackDistance209ff20, g_maxHeadTrackDistanceLarge209ff50, unk00, unk000, unk08, unk20, unk30, unk70, unk0A0, unk100: GUESS(low)
+// Actor::GetPackageTarget, ObjectRefPtr, g_maxHeadTrackDistance209ff20, g_maxHeadTrackDistanceLarge209ff50, unk00, unk000, unk1B, unk1C, unk20, unk30, unk38, unk70, unk94, unk98, unk0A0, unk100: GUESS(low)
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -25,7 +25,9 @@
 
 class TESPackage;
 class TESObjectREFR;
+class TESBoundObject;
 class TESObjectCELL;
+struct LOADED_REF_DATA;
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
@@ -41,9 +43,30 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -51,10 +74,17 @@ public:
     float GetDistanceBetweenSquared(
         const TESObjectREFR* a_from, bool a_skipDisabled, bool a_anyWorldspace) const;  // compared callee: 0x2f41e0
 
-    std::uint8_t   unk30[0x30];  // 30
-    TESObjectCELL* parentCell;   // 60
-    void*          loadedData;   // 68
-    std::uint8_t   unk70[0x30];  // 70
+    std::uint64_t    unk30;         // 30
+    std::uint64_t    unk38;         // 38
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
