@@ -30,6 +30,7 @@ static_assert(offsetof(Target8db470, records) == 0x138, "Target8db470::records o
 class TargetPointer8db470
 {
 public:
+    // Shares the target, if there is one.
     explicit TargetPointer8db470(Target8db470* a_target) : ptr(a_target)
     {
         if (a_target) {
@@ -38,6 +39,7 @@ public:
         }
     }
     TargetPointer8db470(const TargetPointer8db470&) = delete;
+    // The last owner deletes the target.
     ~TargetPointer8db470()
     {
         // the count is shared across threads

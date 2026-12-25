@@ -9,6 +9,7 @@
 
 struct Vector4d0830
 {
+    // Gives the difference of each part.
     Vector4d0830 operator-(const Vector4d0830& a_other) const
     {
         Vector4d0830 result;

@@ -17,7 +17,7 @@ struct Triangle11e6780
 };
 static_assert(sizeof(Triangle11e6780) == 0x10, "Triangle11e6780 size");
 
-// The second kind of step has more than the triangle.
+// A step has more than the number of its triangle.
 struct Step11e6780
 {
     std::uint16_t triangle;    // 00

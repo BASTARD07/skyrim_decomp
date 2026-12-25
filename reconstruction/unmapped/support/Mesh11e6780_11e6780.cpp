@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Mesh11e6780_11e6780.h"
 
-// A path has two lists of triangles. An empty path gives zero.
+// Gives the highest level of the triangles in both lists of the path, or zero for an empty path.
 std::uint32_t Mesh11e6780::GetHighestLevel(const Path11e6780& a_path) const
 {
     std::uint32_t highest = 0;
