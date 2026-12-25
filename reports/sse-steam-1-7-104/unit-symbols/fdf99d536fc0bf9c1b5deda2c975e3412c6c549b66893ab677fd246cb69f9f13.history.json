@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fdf99d536fc0bf9c1b5deda2c975e3412c6c549b66893ab677fd246cb69f9f13.json",
+  "versions": [
+    {
+      "sha256": "fdf99d536fc0bf9c1b5deda2c975e3412c6c549b66893ab677fd246cb69f9f13",
+      "base": null,
+      "added": [
+        "?CreateRecord145a140@@YAPEAURecord145a140@@XZ",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "memset"
+      ]
+    }
+  ]
+}

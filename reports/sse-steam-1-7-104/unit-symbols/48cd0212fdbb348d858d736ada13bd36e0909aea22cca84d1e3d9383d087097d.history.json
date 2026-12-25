@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/48cd0212fdbb348d858d736ada13bd36e0909aea22cca84d1e3d9383d087097d.json",
+  "versions": [
+    {
+      "sha256": "48cd0212fdbb348d858d736ada13bd36e0909aea22cca84d1e3d9383d087097d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FindReference2db380@TESObjectCELL@@QEAAPEAVTESObjectREFR@@PEAVTESForm@@_N@Z",
+        "?EnterReferenceListLock@TESObjectCELL@@QEAAXXZ",
+        "?ExitReferenceListLock@TESObjectCELL@@QEAAXXZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "?Walk2dba60@ReferenceEntries@@QEBA?AW4ForEachResult@BSContainer@@AEBUFindVisitRef2db380@@@Z"
+      ]
+    }
+  ]
+}

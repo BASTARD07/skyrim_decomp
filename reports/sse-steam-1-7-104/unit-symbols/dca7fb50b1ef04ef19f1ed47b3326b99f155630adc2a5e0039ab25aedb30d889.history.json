@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dca7fb50b1ef04ef19f1ed47b3326b99f155630adc2a5e0039ab25aedb30d889.json",
+  "versions": [
+    {
+      "sha256": "dca7fb50b1ef04ef19f1ed47b3326b99f155630adc2a5e0039ab25aedb30d889",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?SetBitRange@Owner11854f0@@SAXPEAI_K1@Z",
+        "?g_leadMasks11854f0@@3QBIB",
+        "?g_trailMasks11854f0@@3QBIB"
+      ]
+    }
+  ]
+}
