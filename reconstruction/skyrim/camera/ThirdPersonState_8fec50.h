@@ -11,6 +11,6 @@
 class ThirdPersonState_8fec50 : public ThirdPersonState
 {
 public:
-    // Zooms and turns the camera by the input while one of two modes is on; the names of the modes are not known.
+    // Zooms and turns the camera by the input while the field of view slides or the animated camera is on.
     void ApplyZoomInput(const NiPoint2& a_input);  // compared: 0x8fec50
 };

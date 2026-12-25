@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xa6b350 Finder6b350::Find
-// CI hash: 0xa6b350 ?Find@Finder6b350@@QEAAPEAXAEBURequest6b350@@@Z
+// CI hash: 0xa6b350 ?Find@Finder6b350@@QEAAPEAUNamedItem6b350@@AEBURequest6b350@@@Z
 // Adapted bodies: none
 #include "Finder6b350_a6b350.h"
 
@@ -10,7 +10,7 @@
 NamedItem6b350* Finder6b350::Find(const Request6b350& a_request)
 {
     if (Function125b1d0(a_request.record)) {
-        NamedItem6b350* result = FindByRecord(a_request.record);
+        NamedItem6b350* result = FindByRecord(a_request.GetRecord());
         if (result) {
             return result;
         }

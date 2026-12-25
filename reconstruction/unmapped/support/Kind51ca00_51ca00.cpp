@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Kind51ca00_51ca00.h"
 
-// Everything else, also more than one bit at once, is in the first group.
+// The two highest bits are group 2 and kBit08 is group 1. Everything else, also more than one bit at once, is group 0.
 std::uint32_t Kind51ca00::GetGroup() const
 {
     switch (value) {

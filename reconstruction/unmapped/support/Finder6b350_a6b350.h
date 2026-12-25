@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Finder6b350, RecordKey6b350, Request6b350, NamedItem6b350, NamedItems6b350, Find, FindByRecord, a_items, a_key, a_name, a_record, a_request, capacity, first, items, name, record, result, second, size, unk00, unk08, unk0C, unk14: GUESS(low)
+// Finder6b350, Request6b350, NamedItem6b350, NamedItems6b350, Find, FindByRecord, GetRecord, a_items, a_name, a_record, a_request, capacity, first, items, name, record, result, second, size, unk00, unk08, unk0C, unk14: GUESS(low)
 // Function125b1d0: GUESS(low); the name in the merged FreeFunction_125b1d0.h, which declares it with its own type for the same record
 // Lookup_a76e60: GUESS(low); the name in the merged FreeFunction_a68cc0.h, which declares it with untyped arguments
 // Content125ac80: from Content125ac80.h, labelled there
@@ -33,22 +33,19 @@ NamedItem6b350* Lookup_a76e60(const char* a_name, const NamedItems6b350& a_items
 
 struct Request6b350
 {
+    // Gives a copy of the record.
+    Content125ac80 GetRecord() const { return record; }
+
     const char*    name;    // 00
     std::uint64_t  unk08;   // 08
     Content125ac80 record;  // 10
 };
 static_assert(offsetof(Request6b350, record) == 0x10, "Request6b350::record offset");
 
-// What FindByRecord takes. A record converts to it.
-struct RecordKey6b350 : public Content125ac80
-{
-    RecordKey6b350(const Content125ac80& a_record) : Content125ac80(a_record) {}
-};
-
 class Finder6b350
 {
 public:
-    NamedItem6b350* FindByRecord(RecordKey6b350 a_key);  // callee at 0xa6b3e0
+    NamedItem6b350* FindByRecord(Content125ac80 a_record);  // callee at 0xa6b3e0
 
     // Looks for the item that a request names, in up to three places.
     NamedItem6b350* Find(const Request6b350& a_request);  // compared: 0xa6b350

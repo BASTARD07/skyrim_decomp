@@ -14,7 +14,7 @@ class PointerTable;
 
 extern PointerTable* g_table3220a98;  // data at 0x3220a98
 
-// Keeps the address of the table that was made last.
+// Notes the address of a new table, and forgets it when a table goes away.
 class PointerTableBase
 {
 public:

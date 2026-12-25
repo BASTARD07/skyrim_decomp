@@ -13,11 +13,13 @@
 class NumberArray11eae60 : public ScrapStorage_79b410
 {
 public:
-    // New numbers keep what the memory holds. The original tests for zero first, although zero is never above the capacity.
+    // New numbers keep what the memory holds. For zero the array is emptied and keeps its memory.
     bool Resize(std::uint32_t a_size)
     {
         bool result = true;
-        if (a_size != 0 && a_size != size && a_size > capacity) {
+        if (a_size == 0) {
+            size = 0;
+        } else if (a_size != size && a_size > capacity) {
             result = capacity == 0 ? Reserve(a_size, sizeof(std::uint32_t)) : Grow(a_size, size, 0, 0, sizeof(std::uint32_t));
         }
         if (result) {
