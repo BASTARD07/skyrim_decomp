@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing and its run-time type information).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing and its run-time type information).
 // Code origin: declarations, with short accessors written from the pinned image listing; one declaration for the units that share these forms.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSKeywordForm::ForEachKeyword, from f4blk_1409d0000_a_o2.cpp:884 and f4blk_1402d0000_3_f2.cpp:69 (CC0-1.0)
