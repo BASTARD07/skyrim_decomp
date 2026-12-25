@@ -5,7 +5,7 @@
 // 0xa9d080 init_block
 // CI hash: 0xa9d080 ?init_block@@YAXPEAUinternal_state@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_b_o2.cpp:1705
-// Adapted bodies: init_block. CrashLogger lists this address under another name; the zlib name of the body is kept.
+// Adapted bodies: init_block.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp (CC0-1.0; resemblance: init_block, the same zlib function; nothing was adapted from that file)
 #include "FreeFunction_a9d080.h"
 
