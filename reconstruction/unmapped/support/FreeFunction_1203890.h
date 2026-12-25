@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function1203890, Vec3_1203890, Base1203890, Message1203890, SmartPtr1203890, Heap1203890, Object1203890, g_heapState1203890, g_heap1203890, InitHeap1203890, AllocHeap1203890, Attach1203890, x, y, z, refCount, unk00, unk04, unk08, unk10, unk2B, unk2C, pos, flags2B, msg, ptr, a_data, a_pos, a_arg2, a_self, a_rhs, a_ptr, a_size, a_memory: GUESS(low) STANDIN
+// Vec3_1203890, Base1203890, Message1203890, SmartPtr1203890, Heap1203890, Object1203890, g_heapState1203890, g_heap1203890, InitHeap1203890, AllocHeap1203890, Attach1203890, x, y, z, refCount, unk00, unk04, unk08, unk10, unk2B, unk2C, pos, flags2B, msg, ptr, a_data, a_pos, a_arg2, a_self, a_rhs, a_ptr, a_size, a_memory: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -86,7 +86,7 @@ struct SmartPtr1203890
 
 struct Object1203890 : Base1203890
 {
-    // Constructs the object with a door message, optional attachment, and position.
+    // Constructs the object with an allocated message, optional attachment, and position.
     Object1203890(void* a_arg2, const Vec3_1203890& a_pos, void* a_data);  // compared: 0x1203890
 
     SmartPtr1203890 msg;  // 30

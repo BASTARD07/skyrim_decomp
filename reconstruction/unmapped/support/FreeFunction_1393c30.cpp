@@ -12,7 +12,6 @@ void Function1393c30(Struct1393c30* a_this, Param1393c30 a_arg)
     const Arg1393c30 arg{ &a_arg, 1 };
     const SharedLockGuard13052c0 guard(&a_this->lock80);
     if (a_this->unk78) {
-        const Arg1393c30 argCopy = arg;
-        a_this->unk78->Call1421990(&argCopy);
+        a_this->unk78->Call1421990(arg);
     }
 }

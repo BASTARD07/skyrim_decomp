@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Inner1484160, BaseCallback1484160, DerivedCallback1484160, UniquePtr1484160, Release, Queue1484160, Base1484160, Obj1484160, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, IsReady_12ed8d0, Add_12dd9e0, data, release, unk00, error08, unk10, stopped, unk12, unk38, unk40, unk140, unk148, check218, callback240, queue250, T, U, a_other, a_check, a_queue, a_callback: GUESS(low)
+// Inner1484160, BaseCallback1484160, DerivedCallback1484160, UniquePtr1484160, Release, Queue1484160, Base1484160, Obj1484160, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, IsReady_12ed8d0, Add_12dd9e0, data, release, unk00, error08, unk10, stopped, unk12, unk38, unk40, unk140, unk148, check218, callback240, queue250, T, U, a_other, a_check, a_queue, a_callback: GUESS(low) STANDIN
 #pragma once
 
 #include <atomic>

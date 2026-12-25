@@ -31,7 +31,7 @@ struct Arg1393c30
 class Sink1393c30
 {
 public:
-    void Call1421990(const Arg1393c30* a_arg);  // callee at 0x1421990
+    void Call1421990(Arg1393c30 a_arg);  // callee at 0x1421990
 };
 
 // Holds the optional sink and its shared lock.
