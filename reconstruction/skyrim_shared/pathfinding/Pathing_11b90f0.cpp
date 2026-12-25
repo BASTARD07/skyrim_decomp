@@ -26,6 +26,7 @@ bool Pathing::BuildPath(const BSTSmartPointer<BSPathingRequest>& a_request, cons
             a_request->start.location.ClearTriangleData();
             a_request->goal.location.ClearTriangleData();
             result = factory->BuildPath(a_request, a_solution);
+            // NOTE: original also checks an incomplete path, although the check can only clear a result that is false already
             if (result || a_solution->incompletePath) {
                 if (!a_solution->IsValid()) {
                     result = false;

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // The classes that the pathing units share. Slot numbers come from each class's virtual table in the image; SlotNN is a slot whose purpose is not known.
-// Adapted bodies: the NiPoint3 component constructor, operator+, operator- and SqrLength follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h and src/RE/N/NiPoint3.cpp (MIT); the other two NiPoint3 constructors have the bodies of those in BSPathingLocation_11b66b0.h; NiPoint3::operator= is treated as adapted from momusdigital/f3_decomp (CC0-1.0), by way of the solved unit BSNavmesh_11e22c0.h; the PathingCellInfo constructor is that of PathingCell_4dfe60.h, and BSPathingRequest::operator new has the body of the one there
+// Adapted bodies: the NiPoint3 component constructor, operator+, operator- and SqrLength follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h and src/RE/N/NiPoint3.cpp (MIT); the NiPoint3 copy constructor has the body of the one in BSPathingLocation_11b66b0.h; the default constructor zeroes the components, as the avoid node made in 0x4db970 shows; NiPoint3::operator= is treated as adapted from momusdigital/f3_decomp (CC0-1.0), by way of the solved unit BSNavmesh_11e22c0.h; the PathingCellInfo constructor is that of PathingCell_4dfe60.h, and BSPathingRequest::operator new has the body of the one there
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator=, treated as adapted; the file itself was not used)
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementPlannerAgentWarp.cpp:110 (the name BSPathingLocation::Write, by way of the solved unit skyrim/ai/movement/MovementPlannerAgentWarp_7a9dd0.h; the file itself was not used)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_b_o2.cpp:73 (the name BSPathingLocation::Read, by way of the solved unit BSPathingLocation_11b81e0.h)
@@ -368,7 +368,7 @@ static_assert(sizeof(BSPathingActorAttributes) == 0x18, "BSPathingActorAttribute
 
 struct MovementActorAvoidanceParameters
 {
-    BSTSmallArray<std::uint32_t, 2> actors;  // 00; the first two are kept inline
+    BSTSmallArray<std::uint32_t, 1> actors;  // 00; the CrashLogger layout has inline room for one
     std::uint32_t                   flags;   // 18
 };
 static_assert(sizeof(MovementActorAvoidanceParameters) == 0x20, "MovementActorAvoidanceParameters size");

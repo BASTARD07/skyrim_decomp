@@ -5,10 +5,13 @@
 // TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declarations only
 // SaveFile639990, WriteFn, unk00, bytesWritten, unk0C, unk10, writeFn: GUESS(low) STANDIN; the view of BGSSaveGameBuffer_639990.h
 // BGSSaveGameBuffer::Function639a20, a_file: GUESS(low)
+// g_saveLoadManager3223e60: GUESS(low); the name the merged units use for this global
 // a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the size parameter of SaveDataEndian there
 #pragma once
 
 #include "BGSSaveLoadManager.h"
+
+extern BGSSaveLoadManager* g_saveLoadManager3223e60;  // rva: 0x3223e60
 
 class TESForm;
 class TESObjectREFR;

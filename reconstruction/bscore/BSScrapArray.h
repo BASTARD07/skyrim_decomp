@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The counted pointer and the arrays with their constructors and growth step. bscore/BSTArray.h and bscore/BSTSmartPointer.h
 // leave those out and have many users, so a file includes either them or this one.
-// Adapted bodies: BSIntrusiveRefCounted::IncRef and DecRef, with the atomic_ref they use (SKSE/Impl/PCH.h there), the BSTSmartPointer constructors, get, operator-> and operator bool, and BSTArrayBase::size and empty, BSTArray::data, begin, end, operator[] and back and BSTSmallArray::front follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h, BSTSmartPointer.h and BSTArray.h (MIT); the BSTSmartPointer and BSTArray destructors have the bodies of those in bscore/BSTSmartPointer.h and bscore/BSTArray.h; BSTSmartPointer::operator= follows NiPointer::operator= in bscore/BSPointerHandleManagerInterface.h; Add follows bscore/BSTArray_3aa130.h, which adapted it from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), here with constructor arguments taken by reference; BSScrapArray's sized constructor follows skyrim_shared/actors/Character_3b9a20.h; Reserve follows gamebryo/nimain/BSFurnitureMarkerArray29bc20_29bc20.cpp
+// Adapted bodies: BSIntrusiveRefCounted::IncRef and DecRef, with the atomic_ref they use (SKSE/Impl/PCH.h there), the BSTSmartPointer constructors, get, operator-> and operator bool, and BSTArrayBase::size and empty, BSTArray::data, begin, end, operator[] and back and BSTSmallArray::front follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h, BSTSmartPointer.h and BSTArray.h (MIT); the BSTSmartPointer destructor has the body of the one in bscore/BSTSmartPointer.h; the BSScrapArray destructor follows the one in bscore/BSTArray.h, but also destroys the elements; BSTSmartPointer::operator= follows NiPointer::operator= in bscore/BSPointerHandleManagerInterface.h; Add follows bscore/BSTArray_3aa130.h, which adapted it from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), here with constructor arguments taken by reference; BSScrapArray's sized constructor follows skyrim_shared/actors/Character_3b9a20.h; ReserveMore follows gamebryo/nimain/BSFurnitureMarkerArray29bc20_29bc20.cpp, and Reserve makes the same call without the test
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add, by way of the solved unit bscore/BSTArray_3aa130.h; the file itself was not used)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -260,9 +260,7 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     static constexpr std::uint32_t kNoRoom = 0xFFFFFFFF;
 
-    // Starts out empty.
-    BSTArray() {}
-    ~BSTArray();
+    ~BSTArray();  // declared only; no compared function that uses this file needs it
 
     bool Resize(std::uint32_t a_items);  // callee at 0x4f3df0 for BSPathingLocation
 

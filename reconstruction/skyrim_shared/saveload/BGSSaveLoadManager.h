@@ -20,7 +20,7 @@
 // BSTEventSource, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTScatterTable, BSTScatterTable::_capacity, _free, _good, _sentinel, _entries, entry_type, iterator, erase, value, next, Key, a_key, a_first: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); _entries is in the table's allocator there
 // FixedString260, buffer, text, length, capacity, Format, Set, c_str, a_format, a_text, a_maxLength: GUESS(low); a string in its own buffer, as in bshavok/bhkRigidBody_10572a0.h and gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h
-// CharacterKey, SaveFileReader6149f0, AsOneValue, Function632c40, key, table, current, previous, at_end, remove, a_table, a_other, g_saveLoadManager3223e60, kRequestArg2, SIZE, a_name, a_arg2, a_flags, a_value, a_request, a_entry, a_list, a_size, GetExperience, GetCharacterLevel, a_current, a_required: GUESS(low)
+// CharacterKey, SaveFileReader6149f0, AsOneValue, Function632c40, key, table, current, previous, at_end, remove, a_table, a_other, kRequestArg2, SIZE, a_name, a_arg2, a_flags, a_value, a_request, a_entry, a_list, a_size, GetExperience, GetCharacterLevel, a_current, a_required: GUESS(low)
 // Function623930, Function624650, Function624b40, Function6236e0, Function625850, Function6259e0, Function625a10, Function6273f0, lastFile, BSTScatterTable::unk00, BSTScatterTable::unk08, BSTScatterTable::unk20, unk74: GUESS(low)
 #pragma once
 
@@ -354,5 +354,3 @@ static_assert(offsetof(BGSSaveLoadManager, unk258) == 0x258, "BGSSaveLoadManager
 static_assert(offsetof(BGSSaveLoadManager, pendingSaveEntry) == 0x2B8, "BGSSaveLoadManager::pendingSaveEntry offset");
 static_assert(offsetof(BGSSaveLoadManager, thread) == 0x2F8, "BGSSaveLoadManager::thread offset");
 static_assert(sizeof(BGSSaveLoadManager) == 0x418, "BGSSaveLoadManager size");
-
-extern BGSSaveLoadManager* g_saveLoadManager3223e60;  // rva: 0x3223e60
