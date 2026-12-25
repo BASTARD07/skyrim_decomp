@@ -8,8 +8,10 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x97f40 (reconstruction/unmapped/support/IdTextPair_97f40.cpp).
 #include "IdTextPair_98150.h"
 
-// Makes a table of 190 pairs of an identifier and a numbered text at start-up. The name is the one the merged teardown
-// of this array uses; its entry class has no constructor, so the entries are built as IdTextPair, another view of it.
+// Makes a table of 190 pairs of an identifier and a numbered text at start-up. The accepted unit
+// unmapped/support/IdTextPair_97f40.cpp has the same form, a static table of the same entries. The array name is that
+// of the merged unit unmapped/support/TextEntry_1793500.h, whose entry type is only the view of the same entry in the
+// function that ends it.
 static IdTextPair g_textEntries3220e80[190] = {
     IdTextPair(4081273, IdText_97f40(5)),
     IdTextPair(4042550, IdText_97f40(2)),

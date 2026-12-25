@@ -4,6 +4,7 @@
 // Options: EXE_RTTI
 // Options::~Options, ::widget, ::unk60, ::entries, ::unk80, ::rows, ::unkC0: GUESS(low)
 // SideBarElementBase, SideBarWidget, ReleaseSideBarWidget: from unmapped/support/FilterSideBar_143470.h, labelled there
+// FilterSideBar, FilterSideBar::~FilterSideBar: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included unmapped/support/FilterSideBar_143470.h
 // Adapted bodies: adapted from this project's reconstruction of 0x143470 (reconstruction/unmapped/support/FilterSideBar_143470.cpp).
 #pragma once
 

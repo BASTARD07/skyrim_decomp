@@ -4,6 +4,8 @@
 // Record3444c0, Record3444c0::name, ::value, ::type, Text3444c0, a_other, a_from, a_to, a_owner, entry, Function3444c0, Owner3444c0: GUESS(low) STANDIN
 // BSStringT, BSStringT::Set, ::_data, ::_size, ::_capacity: from skyrim_shared/world/TESRegionDataLandscape.h, labelled there
 // BSSimpleList, head, link, IsBare, Append, HeapObject344620: from bsscript/Script_344620.h, labelled there
+// body: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted body provenance only: the cited sibling file was opened while drafting
+// MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24); used through HeapObject344620 of bsscript/Script_344620.h
 // Adapted bodies: Script::CopyVariableList
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesscript.cpp:1281 and :1599 (file opened while drafting, before this unit was written)
 #pragma once
@@ -49,6 +51,6 @@ inline Record3444c0::Record3444c0(const Record3444c0& a_other)
 class Owner3444c0
 {
 public:
-    // Appends a heap copy of every record in a_from to a_to.
+    // Appends a heap copy of each record in a_from to a_to, stopping at the first bare entry.
     static void Function3444c0(BSSimpleList<Record3444c0*>* a_from, BSSimpleList<Record3444c0*>* a_to, Owner3444c0* a_owner);  // compared: 0x3444c0
 };
