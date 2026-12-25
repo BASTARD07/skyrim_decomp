@@ -1,11 +1,10 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB layouts; sibling sources; the pinned image listing; the sources the included header names).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB layouts; the pinned image listing; the sources the included header names).
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESTopicInfo: EXE_RTTI
 // parentTopic, dataInfo, objConditions, infoIndex, saidOnce, favorLevel, TOPIC_INFO_DATA, TOPIC_INFO_DATA::flags, timeUntilReset, TESTopicInfo::data, fileOffset, TESTopic, TESTopicInfo::InitializeData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESTopicInfo::unk48: GUESS(low); the merged deleting destructor at 0x3f45f0 and the CrashLogger layout both give the class 0x50 bytes, eight more than the community header
-// TESTopicInfo::SetPrompt, apPrompt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the f4_decomp function of that name has the same two branches
-// TESTopicInfo::Function3f2f20, TESTopicInfo::Function3f4a40, TESTopicInfo::Function3f5a10, TESTopicInfo::Function3f5b80, InfoList, a_info, a_value, unk44: GUESS(low)
+// TESTopicInfo::Function3f2f20, TESTopicInfo::Function3f4a40, InfoList, a_info, unk44: GUESS(low)
 // TESForm: from skyrim_shared/forms/TESForm_3f2180.h; BSSimpleList: from bscore/BSSimpleList_3f31b0.h; labelled there
 #pragma once
 
@@ -35,13 +34,6 @@ public:
     void Function3f2f20(TESTopicInfo* a_info);  // 0x3f2f20
 
     InfoList* Function3f4a40() const;  // callee at 0x3f4a40, the list kept for this info, or null
-    // guess: stores a value for this info in a table of its own or, for zero, takes the info out of it.
-    void Function3f5a10(std::uint32_t a_value);  // callee at 0x3f5a10
-    // guess: the same for another table.
-    void Function3f5b80(std::uint32_t a_value);  // callee at 0x3f5b80
-
-    // Gives this info a prompt of its own; without a text it loses the one it had.
-    void SetPrompt(const char* apPrompt);
 
     TESTopic*       parentTopic;    // 20
     TESTopicInfo*   dataInfo;       // 28

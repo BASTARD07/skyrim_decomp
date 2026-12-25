@@ -118,7 +118,7 @@ class BSPointerHandleManagerInterface
 public:
     using value_type = T;
 
-    // noinline: own body at 0x17ed00 (TESObjectREFR) and 0x2676c0 (Actor); the image calls it out of line from every function that uses this header
+    // noinline: own body at 0x17ed00 (TESObjectREFR) and 0x2676c0 (Actor); the image calls it out of line from every function that uses this header; kept with its body as in the merged BSPointerHandleLookup.h
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);
@@ -132,7 +132,7 @@ class HandleManager17ebe0
 public:
     using value_type = T;
 
-    // noinline: own body at 0x17ebe0; the image calls it out of line from every function that uses this manager
+    // noinline: own body at 0x17ebe0; the image calls it out of line from every function that uses this manager; kept with its body as in the merged BSPointerHandleLookup.h
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);

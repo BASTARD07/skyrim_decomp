@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_f_f4.cpp:125
 // ExtraStartingPosition: EXE_RTTI
-// FILE_POS_ROT, pos, rot, startPosition, ExtraStartingPosition::location, ExtraStartingPosition::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FILE_POS_ROT, pos, rot, startPosition, ExtraStartingPosition::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // cell, world, position, startingPosition: GUESS(low)
-// TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_69ff80.h; TESObjectCELL: from skyrim_shared/world/TESObjectCELL_68acb0.h; TESWorldSpace: from skyrim_shared/world/TESWorldSpace_2f3bf0.h; ExtraDataList, BSExtraData: from skyrim_shared/extradata/ExtraDataList_2f3bf0.h; NiPoint3: from gamebryo/nimain/NiPoint3_8fcd50.h; labelled there
+// TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_69ff80.h; TESObjectCELL: from skyrim_shared/world/TESObjectCELL_68f2e0.h; TESWorldSpace: from skyrim_shared/world/TESWorldSpace_2f3bf0.h; ExtraDataList, BSExtraData: from skyrim_shared/extradata/ExtraDataList_2f3bf0.h; NiPoint3: from gamebryo/nimain/NiPoint3_8fcd50.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -13,7 +13,7 @@
 #include "gamebryo/nimain/NiPoint3_8fcd50.h"
 #include "skyrim_shared/extradata/ExtraDataList_2f3bf0.h"
 #include "skyrim_shared/refs/TESObjectREFR_69ff80.h"
-#include "skyrim_shared/world/TESObjectCELL_68acb0.h"
+#include "skyrim_shared/world/TESObjectCELL_68f2e0.h"
 #include "skyrim_shared/world/TESWorldSpace_2f3bf0.h"
 
 struct FILE_POS_ROT

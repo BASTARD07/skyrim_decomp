@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142890000_1_o2.cpp:216
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142890000_1_o2.cpp:311
-// BSReloadShaderI::ReloadShaders, BSShader::ReloadShaders, BSShader::Load, apStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); BSShader::Load does the work of the body at line 311 there, which reads five kinds of shader instead of two
+// BSReloadShaderI::ReloadShaders, BSShader::ReloadShaders, BSShader::Load, apStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CrashLogger names 0x1578e50 BSParticleShader::dtor, but the image has it as the only slot of BSReloadShaderI in the tables of BSShader and its derived classes; BSShader::Load does the work of the body at line 311 there, which reads five kinds of shader instead of two
 // NiBoneMatrixSetterI, BSReloadShaderI, BSShader: EXE_RTTI; BSShader is a partial view in its slots, 02 to 09 of its own table are left out
 // NiBoneMatrixSetterI::SetBoneMatrices: CRASHLOGGER_PDB(59818@2026.10.24); its parameters are not known
 // shaderType, vertexShaders, pixelShaders, fxpFilename, BSGraphics::VertexShader, BSGraphics::PixelShader, id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the two shader structures are partial views

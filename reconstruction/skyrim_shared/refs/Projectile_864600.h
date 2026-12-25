@@ -9,7 +9,7 @@
 // Projectile, QueuedFile, bhkSimpleShapePhantom: EXE_RTTI; QueuedFile and bhkSimpleShapePhantom are partial views, only their count is used
 // Projectile::~Projectile, impacts, velocity, linearVelocity, light, actorCause, shooter, desiredTarget, sndHandle, sndCountdown, explosion, Projectile::spell, castingSource, avEffect, projectileDBFiles, muzzleFlashDBHandle, Projectile::flags, BSSoundHandle::IsValid, BSSoundHandle::Stop: CRASHLOGGER_PDB(59818@2026.10.24)
 // CrashLogger types light as a BSLight; the merged body at 0x150cff0, which the destructor hands it to, takes a NiLight.
-// weaponDamage, explosionTimer, unk1A4, BSSoundHandle, soundID, assumeSuccess, state, ActorCause, BGSProjectile, BGSExplosion, EffectSetting, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/Projectile.h, the members sit 8 bytes further on in this build
+// weaponDamage, explosionTimer, unk1A4, BSSoundHandle, soundID, assumeSuccess, state, ActorCause, BGSProjectile, BGSExplosion, EffectSetting, InventoryEntryData, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/Projectile.h, the members sit 8 bytes further on in this build
 // Projectile::RemoveImpacts, Projectile::GetProjectileBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QueuedFilePtr, file, held, remaining: GUESS(low); as in the merged bssystem/BSAutoQueuedResourceCollection_152470.h
 // ActorCause::IncRefCount, ActorCause::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -29,6 +29,7 @@
 class BGSExplosion;
 class BGSProjectile;
 class EffectSetting;
+class InventoryEntryData;
 struct ImpactData;
 
 // Partial view: bhkShapePhantom, which stands between this class and NiRefObject, is left out.

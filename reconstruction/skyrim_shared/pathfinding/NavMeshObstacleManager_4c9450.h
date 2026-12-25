@@ -8,7 +8,7 @@
 // BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: EXE_RTTI; Buffer is a plain name, the classes under it are left out, a partial view
 // NavMeshObstacleManager::ClearAllObstacles, NavMeshObstacleManager::ProcessAllObstacles, NavMeshObstacleManager::UpdateObstacle, ObstacleA, FormIDMap, QueuedRefsToAddA, QueuedRefsToRemoveA, ObstaclesUpdateA, ObstaclesToAddToUpdateA, ObstaclesToRemoveFromUpdateA, ColObjToObstacleMap, QueuedClosedDoorA, QueuedOpenDoorA, QueuedRemovedDoorA, OpenDoorMap, ClosedDoorMap, CurrentNavMeshTaskMap, ProcessedTasks, BackgroundTasks, ObstacleTaskData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); matched to the members here by order
 // TESObjectREFR, bhkNiCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
-// g_unk21A05A8, ReferenceMap, ObstacleMap, TaskMap, ObstacleTask, taskGroup, flag09, formID, a_obstacle, unk08, unk0A, unk0C, unk14, unk190, unk198, unk208, unk210, unk228, unk240: GUESS(low)
+// g_obstacleManager21a05a8, ReferenceMap, ObstacleMap, TaskMap, ObstacleTask, taskGroup, flag09, formID, a_obstacle, unk08, unk0A, unk0C, unk14, unk190, unk198, unk208, unk210, unk228, unk240: GUESS(low)
 // BSTHashMap, BSTScatterTable: from bscore/BSTHashMap_3dad50.h; BSTArray: from bscore/BSTArray.h; BSTEventSink: from declarations/BSTEventSink.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; labelled there
 #pragma once
 
@@ -55,10 +55,10 @@ public:
     virtual ~ObstacleTask();  // 00
 };
 
-extern void* g_unk21A05A8;  // data at 0x21a05a8, cleared when the manager goes away
-
 class NavMeshObstacleManager;
 struct BSTSingletonSDMOpStaticBuffer;
+
+extern NavMeshObstacleManager* g_obstacleManager21a05a8;  // rva: 0x21a05a8
 
 // What makes a class have one instance; only the manager's is needed here.
 template <class T, class Buffer>
@@ -68,7 +68,7 @@ struct BSTSingletonSDM;
 template <>
 struct BSTSingletonSDM<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer>
 {
-    ~BSTSingletonSDM() { g_unk21A05A8 = nullptr; }
+    ~BSTSingletonSDM() { g_obstacleManager21a05a8 = nullptr; }
 };
 
 // Keeps the obstacles that placed objects make on the navmeshes.

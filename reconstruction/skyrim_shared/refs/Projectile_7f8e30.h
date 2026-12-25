@@ -14,7 +14,7 @@
 // Function17fcd0: GUESS(low); as in the merged TESObjectREFR_17fcd0.h, whose function is inlined here
 // TESDataHandler::Function1c2280, g_dataHandler219ded8: GUESS(low); named as in merged units
 // firstProjectile, lastProjectile, g_vats31a5720, a_projectile, a_lock, a_ref, a_object, a_queue3DTasks, tid, acquired, context, phantomContext, target, actor, unk00: GUESS(low)
-// Projectile: from skyrim_shared/refs/Projectile_864600.h; InventoryEntryData: from skyrim_shared/inventory/InventoryEntryData_68acb0.h; ShadowSceneNode, NiLight: from bsshader/ShadowSceneNode_7f8e30.h; CombatManager, CombatThreatMap: from skyrim/ai/combat/CombatThreatMap_7f8e30.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
+// Projectile: from skyrim_shared/refs/Projectile_864600.h; InventoryEntryData: from skyrim_shared/inventory/InventoryEntryData_9457b0.h; ShadowSceneNode, NiLight: from bsshader/ShadowSceneNode_7f8e30.h; CombatManager, CombatThreatMap: from skyrim/ai/combat/CombatThreatMap_7f8e30.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -24,7 +24,7 @@
 #include "bscore/AutoMemContext.h"
 #include "bsshader/ShadowSceneNode_7f8e30.h"
 #include "skyrim/ai/combat/CombatThreatMap_7f8e30.h"
-#include "skyrim_shared/inventory/InventoryEntryData_68acb0.h"
+#include "skyrim_shared/inventory/InventoryEntryData_9457b0.h"
 #include "skyrim_shared/refs/Projectile_864600.h"
 
 // Takes a recursive spin lock when that needs no waiting.

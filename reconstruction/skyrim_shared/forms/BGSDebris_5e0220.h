@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; the image's run-time type information; the pinned image listing; the sources the included headers name).
-// Code origin: declarations only
+// Code origin: declarations only, except the one-line accessor, which has its name from the sibling source
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006a0000_o2.cpp:60122 resembles BGSDebris::GetData (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSDebris: EXE_RTTI
@@ -14,7 +14,6 @@
 
 #include "bscore/BSSimpleList_3f31b0.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
-
 
 // One model of a kind of debris. The members after the file name are left out, a partial view.
 struct BGSDebrisData

@@ -6,7 +6,7 @@
 // SummonCreatureEffect::GetCommandedActor: GUESS(low); a name for reading the handle
 // ActorRefPtr: GUESS(low); a local name for the shared smart pointer
 // summoner, creature, unk90, unkBA, unkBB: GUESS(low)
-// ActiveEffect: from skyrim_shared/magic/ActiveEffect_5e4540.h; ReferenceEffect: from skyrim_shared/tempeffects/ReferenceEffect_784ad0.h; SimpleAnimationGraphManagerHolder: from gamebryo/nianimation/BSAnimationGraphManager_5567d0.h; ProcessLists: from skyrim/ai/ProcessLists_5e4540.h; Actor: from skyrim_shared/refs/TESObjectREFR_69ff80.h; GetHandle: from skyrim_shared/refs/BSPointerHandle_68acb0.h; labelled there
+// ActiveEffect: from skyrim_shared/magic/ActiveEffect_5e4540.h; ReferenceEffect: from skyrim_shared/tempeffects/ReferenceEffect_784ad0.h; SimpleAnimationGraphManagerHolder: from gamebryo/nianimation/BSAnimationGraphManager_5567d0.h; ProcessLists: from skyrim/ai/ProcessLists_5e4540.h; Actor: from skyrim_shared/refs/TESObjectREFR_69ff80.h; GetHandle: from skyrim_shared/refs/BSPointerHandle_5e4540.h; labelled there
 #pragma once
 
 #include <cstddef>

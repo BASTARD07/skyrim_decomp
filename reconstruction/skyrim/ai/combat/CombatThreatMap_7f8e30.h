@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations; sibling sources; the pinned image listing).
-// Code origin: declarations only
+// Code origin: declarations only, except the one-line accessor, which has its name from the cited fnv_decomp header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_o2.cpp:445 (names only; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fc9df0.cpp:975 (names only; CC0-1.0)

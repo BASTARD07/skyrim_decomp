@@ -8,8 +8,8 @@
 // SetPhysicsWorldFunctor, RemoveAttachmentsFromWorldFunctor, GetCharControllerFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetCCWantState: GUESS(low); the name f4g_140d76e30.cpp gives in a comment to the callee at the same step
 // g_footIkSingleton, BGSFootIkRaycastInterfaceDB: GUESS(low); the names the merged units for these addresses use
-// BGSFootIkRaycastInterfaceDB::Function54a560, GetWorldOf, IsImmobile, kHavokScale, kNegativeHalf, a_refr, a_object, a_world, world, flag, collision, body, havokWorld, controller, ragdoll, sitSleepBits, cell, oldWorld, worldChanged, group, waterHeight, halfAngle, sine, cosine, rotation, havokObject, worldObject, filter, setWorldFunctor, moveBodies, sceneObject, object3D, objectWorld, lockCount, relock, removeFunctor, mount: GUESS(low)
-// Actor: from skyrim_shared/refs/TESObjectREFR_69ff80.h; bhkCharacterController: from bshavok/bhkCharacterController_67f7b0.h; bhkWorld, bhkCollisionObject, CFilter: from bshavok/bhkWorld_bd3a00.h; NiAVObject: from gamebryo/nimain/NiAVObject_8fcd50.h; TESObjectCELL: from skyrim_shared/world/TESObjectCELL_68acb0.h; TESRace: from skyrim_shared/actors/TESRace_6f6240.h; labelled there
+// BGSFootIkRaycastInterfaceDB::Function54a560, GetWorldOf, IsImmobile, kHavokScale, kNegativeHalf, a_refr, a_object, a_world, world, flag, collision, body, havokWorld, controller, ragdoll, sitsOrSleeps, cell, oldWorld, worldChanged, group, waterHeight, halfAngle, sine, cosine, rotation, havokObject, worldObject, filter, setWorldFunctor, moveBodies, sceneObject, object3D, objectWorld, lockCount, releaseAttachments, removeFunctor, mount: GUESS(low)
+// Actor: from skyrim_shared/refs/TESObjectREFR_69ff80.h; bhkCharacterController: from bshavok/bhkCharacterController_67f7b0.h; bhkWorld, bhkCollisionObject, CFilter: from bshavok/bhkWorld_bd3a00.h; NiAVObject: from gamebryo/nimain/NiAVObject_8fcd50.h; TESObjectCELL: from skyrim_shared/world/TESObjectCELL_68f2e0.h; TESRace: from skyrim_shared/actors/TESRace_6f6240.h; labelled there
 #pragma once
 
 #include "bshavok/bhkCharacterController_67f7b0.h"
@@ -17,7 +17,7 @@
 #include "gamebryo/nimain/NiAVObject_8fcd50.h"
 #include "skyrim_shared/actors/TESRace_6f6240.h"
 #include "skyrim_shared/refs/TESObjectREFR_69ff80.h"
-#include "skyrim_shared/world/TESObjectCELL_68acb0.h"
+#include "skyrim_shared/world/TESObjectCELL_68f2e0.h"
 
 // The physics world the first collision object of a subtree is in, or nothing.
 inline bhkWorld* GetWorldOf(NiAVObject* a_object)

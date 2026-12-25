@@ -1,6 +1,6 @@
 // Source exposure: mixed (sibling sources; community declarations; the pinned image listing).
-// Code origin: the walk and the removal are adapted from the cited sibling bodies, corrected to the pinned image listing
-// Adapted bodies: BSTHashMap::iterator, BSTHashMap::begin, BSTHashMap::end and BSTHashMap::GetAt from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:800 and :831, BSTScatterTable::RemoveAt from src/f4staging/f4blk_1405d0000_f_o2.cpp:957 and src/f4staging/f4blk_140c30000_1_o2.cpp:630 there (CC0-1.0); DestructEntry from the merged bscore/BSTHashMap4b6800.h
+// Code origin: the walk and the removal are adapted from the cited sibling bodies, the search from a merged unit, corrected to the pinned image listing
+// Adapted bodies: BSTHashMap::iterator, BSTHashMap::begin, BSTHashMap::end and BSTHashMap::GetAt from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:800 and :831, BSTScatterTable::RemoveAt from src/f4staging/f4blk_1405d0000_f_o2.cpp:957 and src/f4staging/f4blk_140c30000_1_o2.cpp:630 there (CC0-1.0); DestructEntry from the merged bscore/BSTHashMap4b6800.h; BSTScatterTable::Find from VariableIndexTable::Find in the merged gamebryo/nianimation/BShkbAnimationGraph_bd5830.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_2_o2.cpp:766 (names only; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:162 resembles BSTScatterTableEntry::IsEmpty (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -18,7 +18,7 @@
 // BSTScatterTable, BSTScatterTable::CalcHash, BSTScatterTable::RemoveAt, BSTScatterTableEntry, BSTScatterTableEntry::IsEmpty, first, second, next, iterator, iterator::entry, iterator::last, begin, end, GetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the table begins behind the first eight bytes of the map, where the callees at 0x4d1b00 and 0x4d1bf0 take it, so its offsets are eight less than in the community header
 // HashKeyce25f0: GUESS(low); as in the merged unit bsscript/TESQuest_3dacb0.h; the merged bscore/BSTScatterTable.h calls it CRC32Calculator::SizeOf64 and has another table class of the name used here
 // DestructEntry: GUESS(low); as in the merged bscore/BSTHashMap4b6800.h
-// BSTScatterTable::UnloadEntry, BSTScatterTable::ClearEach, Unloader, _entries, table, a_out, a_unload, a_free, a_last, a_rhs, a_iter, previous, found, unk00, unk18: GUESS(low)
+// BSTScatterTable::Find, BSTScatterTable::UnloadEntry, BSTScatterTable::ClearEach, Unloader, _entries, table, a_out, a_unload, a_free, a_last, a_rhs, a_iter, previous, found, unk00, unk18: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -64,6 +64,24 @@ public:
     {
         a_entry->next = nullptr;
         a_entry->~Entry();
+    }
+
+    // The entry of a key, or null when the key is not in the table.
+    const Entry* Find(const K& a_key) const
+    {
+        const std::uint32_t hash = CalcHash(a_key);
+        if (_entries) {
+            const Entry* entry = &_entries[hash & (_capacity - 1)];
+            if (!entry->IsEmpty()) {
+                do {
+                    if (entry->first == a_key) {
+                        return entry;
+                    }
+                    entry = entry->next;
+                } while (entry != _sentinel);
+            }
+        }
+        return nullptr;
     }
 
     // Takes the key's entry out, keeps its chain whole and hands its value out. False when the key is not in the table.

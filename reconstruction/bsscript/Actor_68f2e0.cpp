@@ -24,7 +24,7 @@ void Actor::MoveHavok(bool a_forceRec)
     }
 
     const bool           ragdoll = IsInRagdollState();
-    const std::uint32_t  sitSleepBits = GetSitSleepBits();
+    const bool           sitsOrSleeps = GetSitSleepState() != SIT_SLEEP_STATE::kNormal;
     TESObjectCELL* const cell = parentCell;
     bhkWorld* const      world = cell ? cell->GetbhkWorld() : nullptr;
     bhkWorld* const      oldWorld = controller->GetWorldImpl();
@@ -50,7 +50,7 @@ void Actor::MoveHavok(bool a_forceRec)
             controller->SetWorld(world);
         }
 
-        if (sitSleepBits != 0) {
+        if (sitsOrSleeps) {
             hkpWorldObject* const havokObject = controller->Unk_10();
             if (havokObject) {
                 // The physics object keeps its engine wrapper as user data.
@@ -70,7 +70,7 @@ void Actor::MoveHavok(bool a_forceRec)
         }
     }
 
-    SetPhysicsWorldFunctor setWorldFunctor(sitSleepBits == 0 ? world : nullptr);
+    SetPhysicsWorldFunctor setWorldFunctor(!sitsOrSleeps ? world : nullptr);
     ForEachAnimationGraph(setWorldFunctor);
 
     bool              moveBodies = false;
@@ -85,7 +85,7 @@ void Actor::MoveHavok(bool a_forceRec)
         if (objectWorld) {
             NiAVObject::MarkCollisionObjectsSyncOnUpdateRecursive(object3D, true, false);
         }
-        if (ragdoll || sitSleepBits != 0) {
+        if (ragdoll || sitsOrSleeps) {
             moveBodies = true;
         }
     }
@@ -101,15 +101,16 @@ void Actor::MoveHavok(bool a_forceRec)
                 world->Function104df60(false);
             }
 
-            const bool relock = ragdoll && !IsDead(false);
-            if (relock) {
+            // A living ragdoll loses its attachments while no lock is held; a lock that was held before is taken again.
+            const bool releaseAttachments = ragdoll && !IsDead(false);
+            if (releaseAttachments) {
                 if (lockCount != 0) {
                     world->Function104df60(false);
                 }
                 RemoveAttachmentsFromWorldFunctor removeFunctor;
                 ForEachAnimationGraph(removeFunctor);
             }
-            if (lockCount != 0 && relock) {
+            if (lockCount != 0 && releaseAttachments) {
                 world->Function104df50();
             }
 

@@ -1,14 +1,14 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; sibling sources; the pinned image listing; the sources the included headers name).
-// Code origin: declarations only; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables.
+// Code origin: declarations only, except the constructor of NiUpdateData, which is written from the pinned image listing; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c11dc0.cpp:155 (names only; CC0-1.0)
 // NiObject, NiObjectNET, NiAVObject, NiNode, NiCollisionObject: EXE_RTTI
 // NiRTTI, NiObject::GetRTTI, NiObject::AsNode, NiObject::CreateClone, a_cloning, NiCloningProcess, NiObjectNET::name, controllers, extra, extraDataSize, maxSize, NiTimeController, NiExtraData, parent, parentIndex, unk03C, collisionObject, sceneObject, local, world, previousWorld, NiBound, center, radius, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A, NiNode::AttachChild, NiNode::DetachChild2, a_child, a_firstAvail, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/N/NiObject.h, RE/N/NiObjectNET.h, RE/N/NiAVObject.h and RE/N/NiNode.h
 // NiTObjectArray, _data, _capacity, _freeIdx, _size, _growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one class with the members of the community NiTArray
 // NiUpdateData, NiUpdateData::time, NiUpdateData::flags: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header gamebryo/nimain/NiAVObject.h
-// NiAVObject::UpdateObjectUpwards, NiAVObject::UpdateCollisionObject, NiAVObject::FindCollisionObjectRecursive, NiAVObject::MarkCollisionObjectsSyncOnUpdateRecursive: CRASHLOGGER_PDB(59818@2026.10.24); it lists UpdateCollisionObject under BSFadeNode
+// NiAVObject::UpdateObjectUpwards, NiAVObject::FindCollisionObjectRecursive, NiAVObject::MarkCollisionObjectsSyncOnUpdateRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject::SetCollisionLayerAndGroup, COL_LAYER, a_collisionLayer, a_group, a_data, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kWeapon, kBiped, kDebrisSmall, kDebrisLarge, kShellCasting, kCharController, kDeadBip, kBipedNoCC, kCollisionBox: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kCharController, kBipedNoCC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject::CopyMembers, pkDest, kCloning: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiObject::GetOrCreateClone: GUESS(low); as in the merged gamebryo/nimain/NiObject_edc970.h
 // NiAVObject::Function104cc30, unk2C, Unk_04 to Unk_3D, a_object, a_arg1: GUESS(low)
@@ -34,15 +34,8 @@ class bhkCollisionObject;
 
 enum class COL_LAYER
 {
-    kWeapon = 5,
-    kBiped = 8,
-    kDebrisSmall = 19,
-    kDebrisLarge = 20,
-    kShellCasting = 25,
     kCharController = 30,
-    kDeadBip = 32,
-    kBipedNoCC = 33,
-    kCollisionBox = 35
+    kBipedNoCC = 33
 };
 
 struct NiUpdateData
@@ -110,7 +103,6 @@ public:
     virtual void Unk_31(); virtual void Unk_32(); virtual void Unk_33(); virtual void Unk_34();
 
     void UpdateObjectUpwards(NiUpdateData& a_data);                               // callee at 0xee0930
-    void UpdateCollisionObject(bool a_arg1);                                      // callee at 0x106b550
     static bhkCollisionObject* FindCollisionObjectRecursive(NiAVObject* a_object);  // callee at 0x1052030
     static bool MarkCollisionObjectsSyncOnUpdateRecursive(NiAVObject* a_object, bool a_arg1, bool a_arg2);  // callee at 0x104ca70
     bool Function104cc30(bool a_arg1, bool a_arg2);                               // callee at 0x104cc30

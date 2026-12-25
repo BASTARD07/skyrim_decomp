@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffect: EXE_RTTI; the slot count is that of its virtual table
 // ActiveEffect::FinishLoadGame, a_buf, ActiveEffect::GetTargetActor, caster, sourceNode, ActiveEffect::spell, effect, target, source, hitEffects, displacementSpell, elapsedSeconds, duration, magnitude, ActiveEffect::flags, conditionStatus, usUniqueID, castingSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/A/ActiveEffect.h, which has the destructor in slot 13 too
-// ReferenceEffect, NiNode, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
+// NiNode, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // ActiveEffect::kFlag31, unk08, unk86, unk8C, Unk_00 to Unk_18: GUESS(low)
 // MagicTarget, ActorHandle: from skyrim_shared/refs/TESObjectREFR_69ff80.h; labelled there
 #pragma once
@@ -14,7 +14,6 @@
 #include "skyrim_shared/refs/TESObjectREFR_69ff80.h"
 
 class NiNode;
-class ReferenceEffect;
 
 // One magic effect that works on a target. The first slot is not the destructor, which stands in slot 13.
 class ActiveEffect

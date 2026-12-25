@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_004a0000_od.cpp:4038
 // node, leveledItem, extraList: GUESS(low)
-// InventoryEntryData: from skyrim_shared/inventory/InventoryEntryData_68acb0.h; ExtraDataList: from skyrim_shared/extradata/ExtraDataList_2f3bf0.h; BSSimpleList: from bscore/BSSimpleList_3f31b0.h; labelled there
+// InventoryEntryData: from skyrim_shared/inventory/InventoryEntryData_9457b0.h; ExtraDataList: from skyrim_shared/extradata/ExtraDataList_2f3bf0.h; BSSimpleList: from bscore/BSSimpleList_3f31b0.h; labelled there
 #pragma once
 
-#include "skyrim_shared/inventory/InventoryEntryData_68acb0.h"
+#include "skyrim_shared/inventory/InventoryEntryData_9457b0.h"

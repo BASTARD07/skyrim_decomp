@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources the included header names).
-// Code origin: declarations only
+// Code origin: declarations only, except the one-line accessor, which is written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_0_f4.cpp:16 (names only; CC0-1.0)
 // CombatController, CombatController::ActivatedReference: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; the image's run-time type information; CrashLogger PDB names; the pinned image listing; the sources the included headers name).
-// Code origin: declarations only; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
+// Code origin: declarations only, except the small count helper of BSTask, which is written from the pinned image listing; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_o2.cpp:88 (names only; CC0-1.0)
 // BSAnimationGraphManager, SimpleAnimationGraphManagerHolder, SimpleAnimationGraphManagerLoadingTask, IAnimationGraphManagerLoadingTask: EXE_RTTI; the loading tasks are partial views, the classes between them and BSTask are left out
@@ -7,7 +7,7 @@
 // BSAnimationGraphManager::Save, arWriteTo, abSaveClipInfo, IAnimationStreamWrite: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTask, BSTask::refCount: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bssystem/BSQueuedResourceCollectionBase_fc8490.h
 // SimpleAnimationGraphManagerLoadingTask::Function554b40, SimpleAnimationGraphManagerLoadingTask::state: GUESS(low); as in the merged unit SimpleAnimationGraphManagerLoadingTask_554b40.h
-// SimpleAnimationGraphManagerHolder::ClearLoadingTask, kFinished, kCancelled, BSTask::IncRef, BSTask::DecRef, unk0C, unk10, unk018, unk070, Unk_01 to Unk_04, Unk_13: GUESS(low)
+// SimpleAnimationGraphManagerHolder::ClearLoadingTask, kFinished, kCancelled, BSTask::DecRef, unk0C, unk10, unk018, unk070, Unk_01 to Unk_04, Unk_13: GUESS(low)
 // IAnimationGraphManagerHolder: from gamebryo/nianimation/IAnimationGraphManagerHolder_6f6240.h; BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_8f9eb0.h; BSTSmallArrayN: from bscore/BSTSmallArrayN_8f9eb0.h; BSTArray: from bscore/BSTArray.h; BSSpinLock: from bscore/BSSpinLock.h; BSTEventSink: from declarations/BSTEventSink.h; labelled there
 #pragma once
 
@@ -55,13 +55,6 @@ public:
     virtual void Unk_02() = 0;   // 02
     virtual void Unk_03();       // 03
     virtual void Unk_04();       // 04
-
-    // Counts one more holder.
-    std::uint32_t IncRef()
-    {
-        // the count is shared across threads
-        return static_cast<std::uint32_t>(_InterlockedIncrement(&refCount));
-    }
 
     // Counts one holder less and gives the number that is left.
     std::uint32_t DecRef()

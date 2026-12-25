@@ -12,8 +12,9 @@
 
 #include "skyrim/camera/TESCamera_8f54b0.h"
 
-// Pops the most recent saved camera state, or gives the first-person state when none is saved. The body stays visible here.
-// noinline: own body at 0x8fc8a0, compared in skyrim/camera/PlayerCamera_8fc8a0.cpp; the image calls it out of line
+// Pops the most recent saved camera state, or gives the first-person state when none is saved.
+// It is defined here, not only declared: the image's exception data counts the call in 0x8f9eb0 among those that cannot throw, so the caller was compiled with this body in sight.
+// noinline: own body at 0x8fc8a0, compared in skyrim/camera/PlayerCamera_8fc8a0.cpp, which the image calls from 0x8f9eb0
 __declspec(noinline) inline TESCameraState* PlayerCamera::PopParentCameraState()
 {
     if (!tempReturnStates.empty()) {

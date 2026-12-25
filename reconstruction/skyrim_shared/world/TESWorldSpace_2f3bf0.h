@@ -10,7 +10,7 @@
 // BSTScatterTableBase::KillTable (CellTable_30edc0::KillTable here), aFunctor, abFreeMemory, entry, remaining, storage, HashMapDeleter (and its template parameters Key and Value), value, TESWorldSpace::ClearCellMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESWorldSpace::GetLocationFromPosition: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim_shared/refs/TESObjectREFR.h
 // CellTable_30edc0, CellTableTraits_30edc0, CellEntry_30edc0, CellMap_30edc0, table, unk00, unk18, pSentinel, pTable, TESWorldSpace::IsTemporary, a_pos: GUESS(low)
-// TESForm, TESFullName, TESModel: from skyrim_shared/forms/TESForm_3f2180.h; TESObjectCELL: from skyrim_shared/world/TESObjectCELL_68acb0.h; NiPoint3: from gamebryo/nimain/NiPoint3_8fcd50.h; MemoryManager, MemoryManager::Instance: from bscore/MemoryManager.h; labelled there
+// TESForm, TESFullName, TESModel: from skyrim_shared/forms/TESForm_3f2180.h; TESObjectCELL: from skyrim_shared/world/TESObjectCELL_68f2e0.h; NiPoint3: from gamebryo/nimain/NiPoint3_8fcd50.h; MemoryManager, MemoryManager::Instance: from bscore/MemoryManager.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -20,7 +20,7 @@
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiPoint3_8fcd50.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
-#include "skyrim_shared/world/TESObjectCELL_68acb0.h"
+#include "skyrim_shared/world/TESObjectCELL_68f2e0.h"
 
 // The grid position of a cell.
 struct CellID

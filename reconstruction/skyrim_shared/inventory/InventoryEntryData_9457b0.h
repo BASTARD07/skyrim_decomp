@@ -4,8 +4,8 @@
 // InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, InventoryChanges, InventoryChanges::entryList, InventoryChanges::owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); InventoryChanges is a partial view
 // InventoryChanges::GetInventoryItemAt, a_entryIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // InventoryEntryData::RemoveLeveledItemExtra: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// InventoryEntryData::~InventoryEntryData, InventoryEntryData::Function22a560: GUESS(low); as in the merged units for these addresses
-// InventoryEntryData::Function228e80, a_arg1, unk14: GUESS(low)
+// InventoryEntryData::~InventoryEntryData: GUESS(low); as in the merged unit for this address
+// unk14: GUESS(low)
 // InventoryChanges::GetOwnerHandle: GUESS(low)
 // BSSimpleList: from bscore/BSSimpleList_3f31b0.h; ExtraDataList: from skyrim_shared/extradata/ExtraDataList_2f3bf0.h; labelled there
 #pragma once
@@ -23,10 +23,8 @@ class TESObjectREFR;
 class InventoryEntryData
 {
 public:
-    ~InventoryEntryData();                              // callee at 0x228110
-    std::int32_t Function228e80();                      // callee at 0x228e80
-    void         Function22a560(std::uint32_t a_arg1);  // callee at 0x22a560
-    BSExtraData* RemoveLeveledItemExtra();              // 0x228f10
+    ~InventoryEntryData();                  // callee at 0x228110
+    BSExtraData* RemoveLeveledItemExtra();  // 0x228f10
 
     TESBoundObject*               object;      // 00
     BSSimpleList<ExtraDataList*>* extraLists;  // 08

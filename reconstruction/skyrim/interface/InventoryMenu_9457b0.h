@@ -4,7 +4,7 @@
 // InventoryMenu: EXE_RTTI; partial view up to the item list
 // InventoryMenu::root, InventoryMenu::itemList, ItemList, ItemList::Item, obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); root is a script value there
 // InventoryMenu::Function9457b0, ItemList::Function904f70, ItemList::Function904df0, Function940d00, Function940e50, ReferencePtr, a_entry, a_ownerHandle, a_object, changes, list, ownerHandle, owner, actor, index, entry, item, unk00: GUESS(low)
-// PlayerCharacter, TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_69ff80.h; InventoryChanges, InventoryEntryData: from skyrim_shared/inventory/InventoryEntryData_68acb0.h; IMenu: from skyrim/interface/IMenu_99bbf0.h; GFxValue: from bsscaleform/GFxValue.h; labelled there
+// PlayerCharacter, TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_69ff80.h; InventoryChanges, InventoryEntryData: from skyrim_shared/inventory/InventoryEntryData_9457b0.h; IMenu: from skyrim/interface/IMenu_99bbf0.h; GFxValue: from bsscaleform/GFxValue.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -12,7 +12,7 @@
 
 #include "bsscaleform/GFxValue.h"
 #include "skyrim/interface/IMenu_99bbf0.h"
-#include "skyrim_shared/inventory/InventoryEntryData_68acb0.h"
+#include "skyrim_shared/inventory/InventoryEntryData_9457b0.h"
 #include "skyrim_shared/refs/TESObjectREFR_69ff80.h"
 
 using ReferencePtr = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; the image's run-time type information; sibling symbol map; the pinned image listing; the sources the included headers name).
-// Code origin: declarations only; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
+// Code origin: declarations only, except the one-line flag test, which is written from the pinned image listing; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_3_f4.cpp:338 (names only; CC0-1.0)
 // EffectSetting, MagicItem, SpellItem: EXE_RTTI

@@ -1,24 +1,28 @@
-// Source exposure: mixed (sibling sources; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (sibling sources; the executable's RTTI; the pinned image listing; the sources the included header names).
 // Code origin: adapted from the cited sibling bodies and corrected against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: BGSQueuedObjectUpgrade::Perform, EntryBase::IsLoaded, BGSTerrainNode::GetChild and BtoHandle, all from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_8_o2.cpp:926 (CC0-1.0); BtoHandle::Release follows the handle destructor of the merged BGSQueuedObjectDowngrade_51b280.h.
+// Adapted bodies: BGSQueuedObjectUpgrade::Perform, EntryBase::IsLoaded, BGSTerrainNode::GetChild, PushReleased and BtoHandle, all from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_8_o2.cpp:926 (CC0-1.0); BtoHandle::Release follows the handle destructor of the merged BGSQueuedObjectDowngrade_51b280.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_8_o2.cpp:926
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_e_o2.cpp:105 (the release of an entry, read for comparison)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_5_o2.cpp:72 resembles EntryBase::IsLoaded (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_5_f4.cpp:177 resembles BGSTerrainNode::GetChild (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSQueuedObjectUpgrade, BGSQueuedTerrainUpdate: EXE_RTTI
 // Perform, NewBlocks, bBlockExists, pNode, BGSDistantObjectBlock, Attach, BGSTerrainNode, GetChild, hObjects, pChildren, uiFlags, UnloadData, CONTENT_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSResource, EntryBase, STATE_MASK, STATE_LOADED, STATE_READY, IsLoaded, uiCtrl, BtoEntry, pData, pEntry, BtoEntryDB, BtoHandle, Release, MoveTo, QEntry, EntryBucketQueue::Push, kReleaseQueues: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSResource, EntryBase, STATE_MASK, STATE_LOADED, STATE_READY, IsLoaded, uiCtrl, BtoEntry, pData, pEntry, BtoHandle, Release, MoveTo, QEntry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PushReleased: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of its queue class there
 // apEntry, arTarget, auiIndex, pNew, pOld, pDB, pChild: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// g_queuedTaskManager31eeb80: GUESS(low); the name merged units give this global. It does not fit the type here, which follows the cited sibling, where the object is the database of the entries
-// ReleaseList_51b040, lock, head, tail: GUESS(low); as in the merged unit unmapped/support/Obj509820.h
-// ReleaseQueue_51b040, lists, Function509820, a_which, kLastUse, kObjects, kChildCount, kObjectStateMask, kObjectState40, kObjectState80, ObjectState, SetObjectState, a_state, a_type, current, expected, done, unk00 to unk44, Unk_01 to Unk_05: GUESS(low)
+// g_entryDB31eeb80: GUESS(low); the type follows the cited sibling, whose handle uses the database of the object blocks here; merged units call this global g_queuedTaskManager31eeb80 or g_subsystemB31eeb80
+// Function509820, a_queues, a_index: GUESS(low); Push of a stand-in class in the merged unit unmapped/support/Obj509820.h
+// BtoReleaseQueues, kLastUse, kObjects, kChildCount, kObjectStateMask, kObjectState40, kObjectState80, ObjectState, SetObjectState, a_state, a_type, current, expected, done, unk00 to unk44, Unk_01 to Unk_05: GUESS(low)
+// EntryDB, EntryQueueRing, EntryOf, BGSBtoDB::DBTraits: from bssystem/EntryDB_246390.h, labelled there
 // BGSQueuedTerrainUpdate::kind, BGSQueuedTerrainUpdate::cancelled: GUESS(low); as in the merged BGSQueuedObjectDowngrade_51b280.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "bssystem/EntryDB_246390.h"
 
 // A block of distant objects.
 class BGSDistantObjectBlock
@@ -60,36 +64,15 @@ struct BtoEntry : public BSResource::EntryBase
     BGSDistantObjectBlock* pData;        // 28
 };
 
-// One list of entries that wait to be released, with its own lock.
-struct ReleaseList_51b040
-{
-    std::int32_t  lock;   // 00
-    std::uint32_t unk04;  // 04
-    BtoEntry*     head;   // 08
-    BtoEntry**    tail;   // 10
-};
-static_assert(sizeof(ReleaseList_51b040) == 0x18, "release list size");
+// The release queues of the database of object blocks.
+using BtoReleaseQueues = BSResource::EntryQueueRing<BSResource::EntryOf<BGSBtoDB::DBTraits>, BGSBtoDB::DBTraits::kReleaseQueues>;
 
-// The entries that wait to be released, in two lists.
-struct ReleaseQueue_51b040
-{
-    void Function509820(BtoEntry* apEntry, std::int32_t a_which);  // callee at 0x509820; the low bit of a_which picks the list
+void Function509820(BtoReleaseQueues* a_queues, BtoEntry* apEntry, std::uint32_t a_index);  // callee at 0x509820; the low bit of a_index picks the queue
 
-    // Puts an entry on the list that is not the current one.
-    void Push(BtoEntry* apEntry) { Function509820(apEntry, current + 1); }
+// Puts a released entry on the queue behind the one whose turn it is.
+inline void PushReleased(BtoReleaseQueues& a_queues, BtoEntry* apEntry) { Function509820(&a_queues, apEntry, a_queues.uiTurn + 1); }
 
-    ReleaseList_51b040 lists[2];  // 00
-    std::int32_t       current;   // 30; guess: its low bit tells which list is being worked off
-};
-
-// The database of the object blocks, as far as this function uses it.
-struct BtoEntryDB
-{
-    std::uint8_t        unk000[0x1F8];   // 000
-    ReleaseQueue_51b040 kReleaseQueues;  // 1F8
-};
-
-extern BtoEntryDB* g_queuedTaskManager31eeb80;  // rva: 0x31eeb80
+extern BSResource::EntryDB<BGSBtoDB::DBTraits>* g_entryDB31eeb80;  // rva: 0x31eeb80
 
 // A counted reference to the database entry of an object block.
 class BtoHandle
@@ -98,7 +81,7 @@ public:
     // Gives up one use of an entry; the last one marks it as unused and puts it on the release queue.
     static void Release(BtoEntry* apEntry)
     {
-        BtoEntryDB* const pDB = g_queuedTaskManager31eeb80;
+        BSResource::EntryDB<BGSBtoDB::DBTraits>* const pDB = g_entryDB31eeb80;
         long current = apEntry->uiCtrl;
         bool done;
         do {
@@ -107,7 +90,7 @@ public:
                 // Interlocked update: the word is shared between threads.
                 current = _InterlockedCompareExchange(&apEntry->uiCtrl, BSResource::EntryBase::STATE_READY, expected);
                 if (current == expected) {
-                    pDB->kReleaseQueues.Push(apEntry);
+                    PushReleased(pDB->releaseQueues, apEntry);
                     return;
                 }
                 done = false;

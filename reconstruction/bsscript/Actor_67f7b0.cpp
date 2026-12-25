@@ -61,6 +61,7 @@ void Actor::EvaluatePackage(bool a_immediate, bool a_resetAI)
                 }
                 currentProcess->SetTargetActivated(false);
                 currentProcess->CheckforNewPackage(this, true);
+                // guess: the change of the package can give the actor another process, so the member is read again after it
                 ActorProcess* const process = currentProcess;
                 if (editorPackage && process->currentPackage.package != editorPackage) {
                     process->ChangePackage(this, editorPackage);

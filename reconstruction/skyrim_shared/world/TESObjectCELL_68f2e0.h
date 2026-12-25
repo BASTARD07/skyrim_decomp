@@ -7,13 +7,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e2d300.cpp:140 resembles TESObjectCELL::IsInterior (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_4_o2.cpp:1231 resembles TESObjectCELL::GetWorldSpace (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectCELL: EXE_RTTI; partial view up to the world space
-// TESObjectCELL::GetOwner, TESObjectCELL::GetLocation, TESObjectCELL::GetbhkWorld, grassCreateLock, grassTaskLock, cellFlags, cellGameFlags, worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::GetLocation, TESObjectCELL::GetbhkWorld, grassCreateLock, grassTaskLock, cellFlags, cellGameFlags, worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetExteriorWaterHeight: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::IsInterior, TESObjectCELL::GetWorldSpace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESObjectCELL::CreateLootBagAtRef: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the function is Actor_DropObject there
-// TESObjectCELL::FindReference2c4f50: GUESS(low); as in the merged unit for this address
 // BGSLocation, TESWorldSpace, bhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
-// kInteriorCell, a_ref, unk044: GUESS(low)
+// kInteriorCell, unk044: GUESS(low)
 // TESForm, TESFullName: from skyrim_shared/forms/TESForm_3f2180.h; BSSpinLock: from bscore/BSSpinLock.h; labelled there
 #pragma once
 
@@ -24,7 +22,6 @@
 #include "skyrim_shared/forms/TESForm_3f2180.h"
 
 class BGSLocation;
-class TESObjectREFR;
 class TESWorldSpace;
 class bhkWorld;
 
@@ -39,12 +36,9 @@ public:
 
     ~TESObjectCELL() override;  // 00
 
-    TESForm*       GetOwner();                               // callee at 0x2be530
     BGSLocation*   GetLocation() const;                      // callee at 0x2bb180
     bhkWorld*      GetbhkWorld() const;                      // callee at 0x2be9b0
     float          GetExteriorWaterHeight() const;           // callee at 0x2bee00
-    TESObjectREFR* FindReference2c4f50();                    // callee at 0x2c4f50
-    TESObjectREFR* CreateLootBagAtRef(TESObjectREFR* a_ref);  // callee at 0x2c4fe0
 
     // Whether the cell is an interior.
     bool IsInterior() const { return (cellFlags & kInteriorCell) != 0; }

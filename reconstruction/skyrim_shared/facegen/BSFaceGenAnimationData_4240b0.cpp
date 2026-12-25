@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing; the sources the included header names).
+// Source exposure: mixed (sibling sources; community headers; the image's run-time type information; the pinned image listing; the sources the included header names).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; names from it are labelled
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:153

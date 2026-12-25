@@ -13,7 +13,7 @@
 void CombatAreaHoldPosition::Update()
 {
     CombatAreaReference::Update();
-    if (pCombatController->IsFleeing() || g_minimumRange20a1f48 > pCombatController->inventory->maximumRange) {
+    if (pCombatController->IsFleeing() || g_fallbackDistance20a1f48 > pCombatController->inventory->maximumRange) {
         bActive = false;
     }
     UpdateTimer.Start(kUpdateInterval);

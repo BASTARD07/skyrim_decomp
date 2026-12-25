@@ -8,9 +8,11 @@
 // CombatAreaHoldPosition::Update, CombatAreaReference::Update, CombatArea::pCombatController, CombatAreaReference::UpdateTimer (a member of CombatArea here), CombatArea::bActive, CombatAreaReference::hRef, CombatAreaReference::UpdateRefTimer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the updates are slot 0B in the virtual tables of these classes
 // CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, AITimer, AITimer::aiTimer, AITimer::timer, BGSSaveGameBuffer, BGSLoadGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatArea::Update: GUESS(low); the slot under the name of its overrides
-// CombatArea::areaForm, CombatArea::unk28, CombatArea::unk2D, AreaLocation, AreaLocation::position, AreaLocation::space, CombatAreaRadius::location, CombatAreaRadius::radius, g_clock324430c: GUESS(low); as in the merged unit CombatAreaReference_80ee00.h
+// CombatArea::areaForm, CombatArea::unk28, CombatArea::unk2D, CombatAreaRadius::location, CombatAreaRadius::radius, g_clock324430c: GUESS(low); as in the merged unit CombatAreaReference_80ee00.h
+// ReferencePositionInSpace, ReferencePositionInSpace::position, ReferencePositionInSpace::space: GUESS(low); as in the merged unit skyrim_shared/refs/TESObjectREFR_2f0b70.h
 // AITimer::Start, AITimer::IsElapsed, a_time: GUESS(low); as in the merged header CombatBehaviorSavedData.h
-// RefPtr17ebe0, refr, current, g_minimumRange20a1f48, kUpdateInterval, kFollowInterval, a_buffer, Unk_05 to Unk_0A: GUESS(low)
+// g_fallbackDistance20a1f48: GUESS(low); as in the merged unit skyrim/ai/combat/CombatBehaviorContextCloseMovement_882920.h
+// RefPtr17ebe0, refr, current, kUpdateInterval, kFollowInterval, a_buffer, Unk_05 to Unk_0A: GUESS(low)
 // CombatController, CombatInventory: from skyrim/ai/combat/CombatController_6a77c0.h; TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_69ff80.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; labelled there
 #pragma once
 
@@ -25,7 +27,7 @@ class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 
 extern float g_clock324430c;         // rva: 0x324430c
-extern float g_minimumRange20a1f48;  // rva: 0x20a1f48
+extern float g_fallbackDistance20a1f48;  // rva: 0x20a1f48
 
 // Seconds between two updates of an area.
 constexpr float kUpdateInterval = 1.0f;
@@ -49,12 +51,12 @@ struct AITimer
 };
 
 // A position and the space that holds it.
-struct AreaLocation
+struct ReferencePositionInSpace
 {
     NiPoint3 position;  // 00
     TESForm* space;     // 10
 };
-static_assert(sizeof(AreaLocation) == 0x18, "AreaLocation size");
+static_assert(sizeof(ReferencePositionInSpace) == 0x18, "ReferencePositionInSpace size");
 
 using RefPtr17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
@@ -89,8 +91,8 @@ public:
 class CombatAreaRadius : public CombatArea
 {
 public:
-    AreaLocation location;  // 30
-    float        radius;    // 48
+    ReferencePositionInSpace location;  // 30
+    float                    radius;    // 48
 };
 static_assert(offsetof(CombatAreaRadius, radius) == 0x48, "CombatAreaRadius::radius offset");
 
@@ -107,7 +109,7 @@ public:
                 if (!refr) {
                     bActive = false;
                 } else if (!(hRef == pCombatController->GetAttackerHandle())) {
-                    AreaLocation current;
+                    ReferencePositionInSpace current;
                     location = TESObjectREFR::GetReferencePositionInSpace(*refr.get(), current);
                 }
             }

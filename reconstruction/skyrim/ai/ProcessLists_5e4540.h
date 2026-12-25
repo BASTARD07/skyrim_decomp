@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing; the sources the included headers name).
-// Code origin: declarations; the lock guard is adapted from the community body
-// Adapted bodies: the SpinLockGuard6437f0 constructor and destructor follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), with a pointer that is tested first as in bscore/BSSpinLockGuard_199fa0.h
+// Code origin: declarations; the lock guard is adapted from the community body, except its move assignment
+// Adapted bodies: the SpinLockGuard6437f0 constructor and destructor follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), with a pointer that is tested first as in bscore/BSSpinLockGuard_199fa0.h; the move assignment follows no source, it is written from the listing of 0x784b70
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_f4.cpp:893 (names only; CC0-1.0)
 // ProcessLists, globalTempEffects, globalEffectsLock, magicEffects, magicEffectsLock, TESObjectCELL, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/ProcessLists.h
@@ -8,16 +8,17 @@
 // ProcessLists::SuspendReferenceTempEffects, ahReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name stands only in a comment there
 // ProcessLists::AddEffect, a_effect, a_rhs, a_lock: GUESS(low); as in the merged unit skyrim_shared/tempeffects/BSTempEffectWeaponBlood_4b5aa0.h
 // a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ProcessLists::Function786780, a_reference, unk000, unk128, g_processLists219e570: GUESS(low); the global as in the merged units skyrim/ai/ActorProcess_6f5820.h
-// BSSpinLockGuard (SpinLockGuard6437f0 here), BSSpinLockGuard::_lock, BSSpinLockGuard::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); another name than the merged guard, whose constructor is a call
-// SpinLock6437f0: from skyrim_shared/world/SpinLock6437f0.h; BSTArray: from bscore/BSTArray.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; BSPointerHandle: from skyrim_shared/refs/BSPointerHandle_68acb0.h; labelled there
+// unk000, unk128, g_processLists219e570: GUESS(low); the global as in the merged units skyrim/ai/ActorProcess_6f5820.h
+// BSSpinLockGuard (SpinLockGuard6437f0 here), BSSpinLockGuard::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); another name than the merged guard, whose constructor is a call
+// SpinLockGuard6437f0::operator=: GUESS(low); the community class deletes this operator
+// SpinLock6437f0: from skyrim_shared/world/SpinLock6437f0.h; BSTArray: from bscore/BSTArray.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; BSPointerHandle: from skyrim_shared/refs/BSPointerHandle_5e4540.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSTArray.h"
-#include "skyrim_shared/refs/BSPointerHandle_68acb0.h"
+#include "skyrim_shared/refs/BSPointerHandle_5e4540.h"
 #include "skyrim_shared/world/SpinLock6437f0.h"
 #include "gamebryo/nimain/NiPointer_f54030.h"
 
@@ -66,7 +67,6 @@ public:
     void AddEffect(BSTempEffect* a_effect);                                  // callee at 0x784ad0
     void SuspendReferenceTempEffects(TESObjectREFR* a_ref);                  // 0x785130
     void SuspendReferenceTempEffects(BSPointerHandle<TESObjectREFR> ahReference);
-    void Function786780(TESObjectREFR* a_reference);                         // callee at 0x786780
 
 private:
     std::uint64_t   unk000[29];         // 000

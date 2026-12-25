@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; sibling sources; the pinned image listing; the sources the included headers name).
-// Code origin: declarations only, except two one-line tests; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
+// Code origin: declarations only, except the one-line SpellData::GetSpell; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_3_f4.cpp:153 (names only; CC0-1.0)
@@ -7,13 +7,13 @@
 // The merged skyrim_shared/forms/TESForm.h has the same form class, but next to an extra data list without members and a magic item without its base classes; the units that need those include this header.
 // TESForm, TESObject, TESBoundObject, TESBoundAnimObject, TESFullName, TESModel, TESModelTextureSwap, BGSKeywordForm, BGSMenuDisplayObject, BGSPreloadable, BGSDestructibleObjectForm, BGSEquipType, TESDescription, TESSpellList, BGSSkinForm, BGSBipedObjectForm, BGSAttackDataForm: EXE_RTTI
 // InitializeDataComponent, ClearDataComponent, CopyComponent, InitializeData, ClearData, Load, LoadPartial, LoadEdit, CreateDuplicateForm, AddChange, RemoveChange, FindInFileFast, CheckSaveGame, SaveGame, LoadGame, InitLoadGame, FinishLoadGame, Revert, InitItemImpl, GetDescriptionOwnerFile, GetSavedFormType, GetFormDetailedString, GetKnown, GetRandomAnim, GetPlayable, IsHeadingMarker, GetDangerous, QHasCurrents, GetObstacle, QIsLODLandObject, GetOnLocalMap, GetMustUpdate, SetOnLocalMap, GetIgnoredBySandbox, SetDelete, SetAltered, SaveObjectBound, LoadObjectBound, IsBoundObject, IsObject, IsMagicItem, IsWater, AsReference1, AsReference2, GetRefCount, GetTextForParsedSubTag, Copy, BelongsInGroup, CreateGroupData, GetFormEditorID, SetFormEditorID, IsParentForm, IsParentFormTree, IsFormTypeChild, Activate, SetFormID, GetObjectTypeName, QAvailableInGame, a_rhs, a_mod, a_createEditorID, a_arg2, a_changeFlags, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, a_type, a_targetRef, a_activatorRef, a_arg3, a_object, a_targetCount, a_id, a_updateFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/TESForm.h, as in the merged declarations/TESForm.h
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, FormType, Armor, Weapon, ActorCharacter, Info, Package, FormList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, FormType, ActorCharacter, Package, FormList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile, FORM, FORM_GROUP, BGSSaveFormBuffer, BGSLoadFormBuffer, TESObjectREFR, BGSKeyword, BGSEquipSlot, TESObjectARMO, BGSAttackDataMap, DestructibleObjectData, SpellItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // NiNPShortPoint3, x, y, z, BOUND_DATA, boundMin, boundMax, boundData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fullName, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, keywords, numKeywords, menuDispObject, BGSDestructibleObjectForm::data, equipSlot, fileOffset, descriptionText, SpellData, spells, levSpells, shouts, numSpells, numlevSpells, numShouts, actorEffects, skin, BIPED_MODEL::bipedObjectSlots, BIPED_MODEL::armorType (both in BGSBipedObjectForm here), attackDataMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointers to tables are kept plain, SpellData is nested in TESSpellList there
 // SpellData::GetSpell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim_shared/forms/TESForm.h
-// TESForm::GetFile, TESForm::AddCompileIndex, a_idx, a_file, TESObject::Unk_3B, TESForm::GetGoldValue, TESForm::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::GetFile, TESForm::AddCompileIndex, a_idx, a_file, TESObject::Unk_3B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unk1B, TESForm::unk1C, unk24, unk2C, unk34, unk14, a_index, Unk_3C to Unk_52: GUESS(low)
 // BaseFormComponent: from declarations/BaseFormComponent.h; BSFixedString: from bscore/BSFixedString.h; labelled there
 #pragma once
@@ -42,10 +42,7 @@ using FormID = std::uint32_t;
 
 enum class FormType : std::uint8_t
 {
-    Armor = 0x1A,
-    Weapon = 0x29,
     ActorCharacter = 0x3E,
-    Info = 0x4C,
     Package = 0x4F,
     FormList = 0x5B
 };
@@ -117,10 +114,6 @@ public:
     TESFile*     GetFile(std::int32_t a_idx) const;               // callee at 0x1e5ae0
     static void  AddCompileIndex(FormID& a_id, TESFile* a_file);      // callee at 0x1e6d00
     bool         IsTemporaryFormID() const;                         // callee at 0x1e6010
-    std::int32_t GetGoldValue() const;                              // callee at 0x1f3560
-
-    // The form's type tag.
-    FormType GetFormType() const { return formType; }
 
     void*         sourceFiles;      // 08
     std::uint32_t formFlags;        // 10

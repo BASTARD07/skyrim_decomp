@@ -5,14 +5,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_f_f4.cpp:92 (names only; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:40617 resembles ExtraDataList::IsEmpty (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSExtraData, BaseExtraList: EXE_RTTI
-// BSExtraData::GetType, BSExtraData::IsNotEqual, BSExtraData::next, a_rhs, BaseExtraList::data, BaseExtraList::presence, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, ExtraDataType, kStartingPosition, a_type, a_owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::GetExtraDataUnsafe, ExtraDataList::GetLocation, ExtraDataList::IsWorn, ExtraDataList::SetOwnerForm, ExtraDataList::RemoveExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList::GetOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSExtraData::GetType, BSExtraData::IsNotEqual, BSExtraData::next, a_rhs, BaseExtraList::data, BaseExtraList::presence, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, ExtraDataType, kStartingPosition, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList::GetExtraDataUnsafe, ExtraDataList::GetLocation, ExtraDataList::RemoveExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::GetEditorLocation, ExtraDataList::RemoveFollower: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ExtraDataList::RemoveExtra, ExtraDataList::IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// ExtraDataList::RemoveOwnership, ExtraDataList::GetLeveledItem: GUESS(low); the names the merged units for these addresses use
-// BGSLocation, TESForm, Actor, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
-// a_follower, a_extra, a_destroy, a_arg1, a_arg2, guard: GUESS(low)
+// ExtraDataList::GetLeveledItem: GUESS(low); the names the merged units for these addresses use
+// BGSLocation, Actor, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
+// a_follower, a_extra, a_destroy, guard: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
 #pragma once
 
@@ -23,7 +22,6 @@
 
 class Actor;
 class BGSLocation;
-class TESForm;
 template <class T>
 class BSPointerHandle;
 
@@ -62,10 +60,6 @@ public:
     BSExtraData* GetExtraDataUnsafe(ExtraDataType a_type) const;            // callee at 0x1571c0
     BGSLocation* GetEditorLocation() const;                                 // callee at 0x16a340
     BGSLocation* GetLocation() const;                                       // callee at 0x16a1f0
-    TESForm*     GetOwner();                                                // callee at 0x164570
-    void         SetOwnerForm(TESForm* a_owner);                            // callee at 0x15fda0
-    void         RemoveOwnership();                                         // callee at 0x16e800
-    bool         IsWorn(bool a_arg1, bool a_arg2);                          // callee at 0x164630
     void         RemoveFollower(const BSPointerHandle<Actor>& a_follower);  // callee at 0x162d80
     BSExtraData* GetLeveledItem() const;                                    // callee at 0x164830
     void         RemoveExtraDataUnsafe(BSExtraData* a_extra, bool a_destroy);  // callee at 0x156ea0; unlinks a record, the lock is held
