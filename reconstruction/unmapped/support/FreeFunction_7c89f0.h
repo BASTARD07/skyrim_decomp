@@ -24,8 +24,8 @@ template <class Handler, class Parameter>
 class IHandlerFunctor;
 
 // The name a handler is registered under: a string of the scatter table that may also be made from no text. The type
-// information calls the key of the manager BSFixedStringCI; the merged class of that name (FreeFunction_549640.h) has the
-// same two constructors on top of the other declaration of the pooled string, so it is no key of this table.
+// information calls the key of the manager BSFixedStringCI; the merged class of that name has
+// the same constructor on top of the other declaration of the pooled string, so it is no key of this table.
 class BSFixedStringCI_7c89f0 : public FixedString_7cfae0
 {
 public:
