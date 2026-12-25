@@ -8777,16 +8777,17 @@ class Bot:
         return summary
 
     def compact_records(self, number):
-        """Fold the loose records a carried PR just landed into their shards, in one follow-up commit on main.
+        """After a carried PR, fold the loose records into shards if record_store.FOLD_AT of them have piled up.
 
-        An owner PR carries one file per record; leaving them loose would regrow reports/ by the file.
+        An owner PR carries one file per record; the fold is one follow-up commit on main.
         Only files under reports/ may change, so a stray edit never rides along.
         """
         for attempt in range(3):
             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
             self.run(['git', 'checkout', '--quiet', '--force', '-B', 'compact', 'origin/main'], cwd=self.tree)
             self.run(['git', 'clean', '-fdq', 'reports'], cwd=self.tree, check=False)
-            self.run([sys.executable, 'tools/record_store.py', 'pack'], cwd=self.tree, timeout=1800)
+            self.run([sys.executable, 'tools/record_store.py', 'pack', '--at-least', str(record_store.FOLD_AT)],
+                     cwd=self.tree, timeout=1800)
             names = self.run(['git', 'status', '--porcelain', '--untracked-files=all'],
                              cwd=self.tree).stdout.decode().splitlines()
             changed = {line[3:] for line in names}
