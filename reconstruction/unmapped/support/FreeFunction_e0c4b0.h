@@ -1,9 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // StringDHcfcc30, StringDatacfcc30: declared and labelled in the included header
 // GMemoryHeap: EXE_RTTI
-// Functione0c4b0, LoadProcess_e0c4b0, Stream_e0c4b0, Name_e0c4b0, ReadString, AddName, target, mode, sprite, movie, otherStream, heap, g_heap3275ae0, position, dataSize, buffer, unk members and Slot members, Target_e0c4b0, Movie_e0c4b0, Sprite_e0c4b0, GMemoryHeap::Free, dataBits, frame, ownStream: GUESS(low); the function is in a table of tag loaders
+// GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Functione0c4b0, LoadProcess_e0c4b0, Stream_e0c4b0, Name_e0c4b0, ReadString, AddName, target, mode, sprite, movie, otherStream, heap, g_heap3275ae0, position, dataSize, buffer, unk members and Slot members, Target_e0c4b0, Movie_e0c4b0, Sprite_e0c4b0, dataBits, frame, ownStream: GUESS(low); the function is in a table of tag loaders
 #pragma once
 
 #include "StringDHcfcc30.h"
