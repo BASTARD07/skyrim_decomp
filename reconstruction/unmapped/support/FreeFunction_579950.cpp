@@ -13,8 +13,7 @@
 namespace StbImageC
 {
 // Decodes one symbol, from the fast table when the code is short.
-// stb declares it stbi_inline, which is forced inlining for Visual C++.
-__forceinline int stbi__zhuffman_decode(stbi__zbuf *a, stbi__zhuffman *z)
+inline int stbi__zhuffman_decode(stbi__zbuf *a, stbi__zhuffman *z)
 {
    int b,s;
    if (a->num_bits < 16) stbi__fill_bits(a);
