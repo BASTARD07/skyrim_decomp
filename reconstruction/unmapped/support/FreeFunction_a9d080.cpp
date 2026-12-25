@@ -2,11 +2,12 @@
 // Code origin: adapted from zlib 1.2.7 as copied in the sibling decompilation; adapted bodies: init_block. Changed: debug output and conditional blocks left out, names restored.
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// @CI
+// 0xa9d080 init_block
+// CI hash: 0xa9d080 ?init_block@@YAXPEAUinternal_state@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_b_o2.cpp:1705
-// Adapted bodies: init_block.
+// Adapted bodies: init_block. CrashLogger lists this address under another name; the zlib name of the body is kept.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp (CC0-1.0; resemblance: init_block, the same zlib function; nothing was adapted from that file)
-// CrashLogger lists 0xa9d080 under another name; the body here is the zlib function of this name, so that name is kept.\n#include "FreeFunction_a9d080.h"
+#include "FreeFunction_a9d080.h"
 
 // Clears the symbol counts for a new block.
 void init_block(deflate_state *s)
