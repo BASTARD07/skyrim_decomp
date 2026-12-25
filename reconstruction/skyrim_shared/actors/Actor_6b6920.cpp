@@ -12,7 +12,7 @@
 void Actor::SetupGraphTweener(const NiPoint3& arTargetLocation, const NiPoint3& arTargetOrient)
 {
     const float entryAngle = WrapAngle(WrapAngle(arTargetOrient.z) - WrapAngle(data.angle.z));
-    // NOTE: original looks the name up before it turns the angle into a part of a turn; it fetches the table of names anew each time
+    // The side from which the actor enters, as a part of a full turn.
     const BSFixedString& directionName = FixedStrings::GetSingleton()->tweenEntryDirection;
     SetGraphVariable(directionName, entryAngle / kTwoPi);
 

@@ -62,5 +62,5 @@ struct CullDescriptor
 static_assert(offsetof(CullDescriptor, sceneRoot) == 0x40, "CullDescriptor::sceneRoot offset");
 static_assert(sizeof(CullDescriptor) == 0x68, "CullDescriptor size");
 
-extern BSGeometryListCullingProcess* g_firstPersonCuller3436040;
-extern NiPointer<NiCamera>           g_camera3436220;
+extern BSGeometryListCullingProcess* g_firstPersonCuller3436040;  // data at 0x3436040
+extern NiPointer<NiCamera>           g_camera3436220;             // data at 0x3436220

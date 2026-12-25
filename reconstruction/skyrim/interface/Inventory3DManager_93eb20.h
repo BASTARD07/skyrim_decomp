@@ -42,7 +42,7 @@ static_assert(offsetof(TESObjectBOOK, inventoryModel) == 0x120, "book model offs
 class SpellItem
 {
 public:
-    static BGSMenuDisplayObject* GetMenuDisplayObject(TESForm* a_form);  // callee at 0x1d90d0
+    static BGSMenuDisplayObject* GetMenuDisplayObject(TESForm* a_form);  // callee at 0x1d90d0; a plain form, because a magic effect is no bound object
 };
 
 class UI3DSceneManager

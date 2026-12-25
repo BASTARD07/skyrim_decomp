@@ -6,7 +6,7 @@
 // DEFAULT_OBJECT::kActionLeftRelease, DEFAULT_OBJECT::kActionRightInterrupt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicSystem::CastingSource, MagicSystem::CastingSource::kLeftHand, MagicSystem::CastingSource::kRightHand, MagicSystem::CastingSource::kOther: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UI, UI::IsMenuOpen, a_menuName, InterfaceStrings, InterfaceStrings::dialogueMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerControls::Function7aea30, ActionInput::kPriority2, g_ui219e5c0, g_interfaceStrings21a05c8, g_inputDeviceManager3204b30, leftCaster, rightCaster, otherCaster: GUESS(low)
+// PlayerControls::Function7aea30, PlayerControls::Function7afb40, ActionInput::kPriority2, g_ui219e5c0, g_interfaceStrings21a05c8, g_inputDeviceManager3204b30, leftCaster, rightCaster, otherCaster: GUESS(low)
 // unk00: GUESS(low); neutral names
 #pragma once
 

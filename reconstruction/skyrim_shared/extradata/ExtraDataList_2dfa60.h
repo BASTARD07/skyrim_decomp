@@ -10,7 +10,7 @@
 // ExtraDataType, kStartingPosition, BSExtraData, BSExtraData::next, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList, _extraData, _lock, GetByType, a_type, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; this build has the later layout, whose list has a virtual destructor
 // GetRadius, GetLeveledItemBase, GetStartingWorldOrCell, GetActivateRefChildren: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetActivateChildrenTimer, SetActivateChildrenTimer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// GetReferenceHandle: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetReferenceHandle: CRASHLOGGER_PDB(59818@2026.10.24); the merged ExtraDataList_164c80.h writes the place of the returned handle as a parameter
 // DropTextDisplayFrom, message, quest, Function172a00: GUESS(low); the names of the merged units that compare these callees
 // a_alias, a_timer: GUESS(low)
 // BGSMessage, BGSRefAlias, TESForm, TESLevItem, TESObjectREFR, TESQuest, REF_ACTIVATE_DATA, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only

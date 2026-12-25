@@ -7,7 +7,7 @@
 // BGSSaveLoadGlobalData, BGSSaveLoadGlobalData::LoadEffects: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESImageSpaceModifier: EXE_RTTI
 // TESForm::LookupByID, ImageSpaceModifierInstance, ImageSpaceModifierInstanceForm, strength, target, age, flags, unk10, NiAVObject, a_strength, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESImageSpaceModifier::Apply: CRASHLOGGER_PDB(59818@2026.10.24)
+// Trigger, a_imod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit skyrim_shared/world/TESImageSpaceModifier_2a3940.h; the CrashLogger tables call it TESImageSpaceModifier::Apply
 // g_crossfadeInstance, g_nextCrossfadeInstance, g_crossfadeDuration, g_crossfadeElapsed: GUESS(low); the names the merged skyrim_shared/world/TESImageSpaceModifier_2a4100.h uses; that the time at 0x31a57d8 is the duration is a guess
 // apLoadGameBuffer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // kNextCrossfade, kCrossfade: GUESS(low)
@@ -40,14 +40,16 @@ public:
 static_assert(offsetof(ImageSpaceModifierInstance, age) == 0x20, "age offset");
 static_assert(sizeof(ImageSpaceModifierInstance) == 0x28, "ImageSpaceModifierInstance size");
 
-class ImageSpaceModifierInstanceForm : public ImageSpaceModifierInstance
+// The form of an image space effect. Partial view: the members are left out.
+class TESImageSpaceModifier : public TESForm
 {
 };
 
-class TESImageSpaceModifier : public TESForm
+// A running effect that was started from a form.
+class ImageSpaceModifierInstanceForm : public ImageSpaceModifierInstance
 {
 public:
-    ImageSpaceModifierInstanceForm* Apply(float a_strength, NiAVObject* a_target);  // callee at 0x2a3940
+    static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* a_imod, float a_strength, NiAVObject* a_target);  // callee at 0x2a3940
 };
 
 class BGSSaveLoadGlobalData

@@ -75,4 +75,4 @@ public:
 };
 static_assert(offsetof(FurnitureCameraState, bPathTo) == 0x3C, "FurnitureCameraState::bPathTo offset");
 
-extern std::uint32_t    gTargetHandle3230774;
+extern std::uint32_t gTargetHandle3230774;  // data at 0x3230774

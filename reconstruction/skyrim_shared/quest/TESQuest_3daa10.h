@@ -1,14 +1,13 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources; sibling symbol map; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: TESQuest::AddTopic, SetTopicArray and TESTopic::GetDialogueType from the cited sibling file (CC0-1.0); the shared headers name theirs
+// Adapted bodies: TESQuest::AddTopic and TESTopic::GetDialogueType from the cited sibling file (CC0-1.0); the shared headers name theirs
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:326
 // TESQuest, TESTopic, DIALOGUE_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // topicFlags, type, subtype, TESTopic::data, priorityAndJournalIndex, ownerBranch, ownerQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// apTopic, GetDialogueType, arKey, arValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// apTopic, GetDialogueType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DialogueSubtypeInfo, eType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_dialogueSubtypeTable209ce50: GUESS(low); after the table name of the merged unit skyrim/interface/MenuTopicManager_5ee620.h, whose view starts eight bytes later
-// SetTopicArray, a_map, replaced: GUESS(low); a name for the step the cited sibling body takes on its map; the callee is the one compared in the merged unit gamebryo/nimain/Owner3dd510.h
 // unk00, unk0C, unk10: GUESS(low)
 #pragma once
 
@@ -50,10 +49,3 @@ public:
     TESQuest*          ownerQuest;               // 40
 };
 static_assert(offsetof(TESTopic, ownerQuest) == 0x40, "TESTopic::ownerQuest offset");
-
-// Files a list of topics under a branch, or replaces the list the branch had.
-inline void SetTopicArray(BSTHashMap<BGSDialogueBranch*, BSTArray<TESTopic*>*>& a_map, BGSDialogueBranch* arKey, BSTArray<TESTopic*>* arValue)
-{
-    bool replaced;
-    a_map.table.Function3dd510(arKey, arValue, &replaced);
-}

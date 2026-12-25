@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_2_f4_mbsfixedstring-bsintrusiverefcounted.cpp:248
 // 0x7aea30 PlayerControls::Function7aea30
+// 0x7afb40 PlayerControls::Function7afb40
 // Adapted bodies: none
 #include "PlayerControls_7aea30.h"
 
@@ -39,4 +40,11 @@ void PlayerControls::Function7aea30()
     if (g_ui219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->dialogueMenu)) {
         notifyingHandlers = !g_inputDeviceManager3204b30->IsGamepadEnabled();
     }
+}
+
+// guess: marks a state of the player's input, then ends what the player holds on to with a button.
+void PlayerControls::Function7afb40()
+{
+    data.unk2A = 1;
+    Function7aea30();
 }

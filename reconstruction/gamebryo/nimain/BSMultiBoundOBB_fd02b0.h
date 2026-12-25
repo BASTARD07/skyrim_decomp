@@ -22,7 +22,7 @@ public:
 
     void Functionfcf840(NiPoint3* a_vertices) const;  // callee at 0xfcf840, declared only; works out the eight corners
 
-    // Tells whether the box is flat. The test is on the stored bits, so only a positive zero counts and a negative zero does not.
+    // Tells whether the box is flat. As in both cited sibling bodies, the stored bits of the height are tested, so a negative zero does not count.
     bool HasNoHeight() const
     {
         std::uint32_t heightBits;

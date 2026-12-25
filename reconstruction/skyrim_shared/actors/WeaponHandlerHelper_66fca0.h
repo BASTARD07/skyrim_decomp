@@ -20,7 +20,7 @@ extern const char          g_hudMode191c180[];   // rva: 0x191c180
 
 namespace SendHUDMessage
 {
-    void PopHUDMode(const char* a_modeName);  // compared callee: 0x9350a0
+    void PopHUDMode(const char* a_modeName);  // callee at 0x9350a0
 }
 
 extern Actor*        g_actor31df300;         // data at 0x31df300, presumably the player

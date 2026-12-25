@@ -156,7 +156,8 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     using Functor = BSTArrayAllocatorFunctor<Allocator>;
 
-    // A place in the array. The sibling file f4blk_1400c0000_c_f4.cpp:616 spells out the same copy constructor and empty destructor; its two iterator classes are one here.
+    // A place in the array. The copy constructor and the empty destructor are those of the array's two iterator classes in the sibling file
+    // f4blk_1400c0000_c_f4.cpp:616, joined into one class here.
     class iterator
     {
     public:

@@ -25,7 +25,7 @@ class EnchantmentItem : public MagicItem
 class ValueModifierEffect : public ActiveEffect
 {
 public:
-    void Finish() override;  // 15, compared callee: 0x5e7570
+    void Finish() override;  // 15, callee at 0x5e7570
 
     std::int32_t actorValue;  // 90
     float        value;       // 94

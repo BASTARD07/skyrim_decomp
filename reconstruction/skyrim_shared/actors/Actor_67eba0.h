@@ -23,7 +23,7 @@ class BGSListForm : public TESForm
 {
 };
 
-std::int32_t Function320140(BGSListForm* a_list, const BGSKeyword* a_form);  // compared callee: 0x320140
+std::int32_t Function320140(BGSListForm* a_list, const BGSKeyword* a_form);  // callee at 0x320140
 
 struct FACTION_VENDOR_DATA_VALUES
 {

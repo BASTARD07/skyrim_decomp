@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; sibling sources; Fallout 4 PDB names through a merged unit; CrashLogger PDB names through the shared headers).
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: InitScripts and IsDeleted from f4blk_1403f0000_d_f4.cpp:640 (CC0-1.0); GetContainer from the merged unit skyrim_shared/refs/TESObjectREFR.cpp; the shared headers name theirs

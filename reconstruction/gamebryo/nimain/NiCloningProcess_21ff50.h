@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; merged units; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; merged units; sibling symbol map and CrashLogger PDB names through the included table header; the pinned image listing).
 // Code origin: declarations follow CommonLibSSE-NG, reduced to what the compared function needs; the constructor is named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401b0000_e_f4_mbsfixedstring-bsintrusiverefcounted-nipoint3copy-nipoint3-nipoint4.cpp:275 resembles NiCloningProcess::NiCloningProcess (not opened while drafting; nothing was adapted from it; CC0-1.0)

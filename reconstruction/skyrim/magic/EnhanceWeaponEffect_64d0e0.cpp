@@ -12,7 +12,7 @@ namespace
     // The inventory entry of the weapon in one of the actor's hands, if any.
     inline InventoryEntryData* GetEquippedWeaponEntry(const Actor* a_actor, bool a_leftHand)
     {
-        return a_actor && a_actor->currentProcess ? a_actor->currentProcess->GetCurrentlyEquippedWeapon(a_leftHand) : nullptr;
+        return a_actor && a_actor->GetCurrentProcess() ? a_actor->GetCurrentProcess()->GetCurrentlyEquippedWeapon(a_leftHand) : nullptr;
     }
 
     // Takes the enchantment off each weapon in the target's hands that still carries it.

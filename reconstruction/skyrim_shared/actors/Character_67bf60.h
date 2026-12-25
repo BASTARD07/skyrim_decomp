@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Character::Function67c0d0, from the merged unit skyrim_shared/actors/Character_67c0d0.cpp; the shared headers name theirs
 // Character, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// InitHavok: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included refs/TESObjectREFR_180a90.h
 // IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::Function67c0d0: GUESS(low); as in the merged unit skyrim_shared/actors/Character_67c0d0.h
 // Character::Function67bf60: GUESS(low)
@@ -13,7 +14,7 @@
 #include "../world/TESObjectCELL_2dfa60.h"
 #include "../../bsmain/TaskQueueInterface_65b1f0.h"
 
-bool IsTaskPoolRequired();  // compared callee: 0x6e49e0
+bool IsTaskPoolRequired();  // callee at 0x6e49e0
 
 // guess: after a position test, brings the actor's physics in or out, queued when the task pool is required.
 inline void Character::Function67c0d0()

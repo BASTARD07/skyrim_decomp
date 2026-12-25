@@ -9,6 +9,7 @@
 // BGSStoryManagerTreeForm, lastVisitorID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, its virtual functions are placeholders
 // TESQuest, currentInstanceID, TESQuest::data, TESQuest::objectives, branchedDialogue, topics, QUEST_DATA, questDelayTime, QUEST_DATA::flags, priority, questType, kQuestFlags, DIALOGUE_TYPE, kBranchedTotal, kSceneDialogue, kTotal, TESQuestStage, BGSQuestObjective, TESTopic, BGSDialogueBranch: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // CalcKeepInstance, GetKeepInstance, SetKeepInstance, m_listStages, GetAllMatchingInfos, GetAllMatchingInfosFunctor, GetAllMatchingInfosFunctor::eType, pBranch, bDone, arMatcher, AddTopic, apTopic, GetTopicArray, aeType, apBranch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// AddChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included forms/TESForm_180a90.h
 // kKeepInstanceBit, Unk3B to Unk3E, unk00, unk08, unk18, unk20, unk24, unk2C, unk30, unk31, unk38, unk54, unk58, unkE0, unk108: GUESS(low)
 #pragma once
 

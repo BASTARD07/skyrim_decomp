@@ -78,7 +78,7 @@ struct HandleEntry
 };
 static_assert(sizeof(HandleEntry) == 16, "HandleEntry size");
 
-extern HandleEntry g_handleTable[];
+extern HandleEntry g_handleTable[];  // data at 0x21a4280
 
 // A smart pointer that holds one reference to its object. It takes the new reference before it drops the old one.
 template <class T>

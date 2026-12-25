@@ -62,7 +62,7 @@ public:
         return singleton;
     }
 
-    void Function5336e0();  // guess: hands the waiting events out
+    void Function5336e0();  // callee at 0x5336e0; guess: hands the waiting events out
 
     StoryEventArray   registeredEvents;    // 00
     StoryEventIdTable registeredEventIDs;  // 18
@@ -74,19 +74,19 @@ static_assert(sizeof(BGSStoryEventManager) == 0x68, "BGSStoryEventManager size")
 class System3211948
 {
 public:
-    void Function7e3880();
+    void Function7e3880();  // callee at 0x7e3880
 };
 
 class RefrDispatcher
 {
 public:
-    void Function54fe30();
+    void Function54fe30();  // callee at 0x54fe30
 };
 
 class GrassManager
 {
 public:
-    void Function208b00();
+    void Function208b00();  // callee at 0x208b00
 };
 
 // Partial view: the counted base and the members are left out.
@@ -99,25 +99,25 @@ public:
 class System3211b68
 {
 public:
-    void Function600d60(float a_seconds);
+    void Function600d60(float a_seconds);  // callee at 0x600d60
 };
 
 class CombatManager
 {
 public:
-    void Function851a00(bool a_paused);
+    void Function851a00(bool a_paused);  // callee at 0x851a00
 };
 
-void Function7c3f20();
-void Function2d8c20();
+void Function7c3f20();  // callee at 0x7c3f20
+void Function2d8c20();  // callee at 0x2d8c20
 
-extern System3211948*      g_system3211948;
-extern RefrDispatcher*     g_refrDispatcher31df410;
-extern GrassManager*       g_grassManager21a05f8;
-extern System3211b68*      g_system3211b68;
-extern CombatManager*      g_combatManager3254a78;
-extern float               g_lastUpdateTime21a3798;
-extern std::uint8_t        g_skipFlag32303b3;
+extern System3211948*      g_system3211948;         // data at 0x3211948
+extern RefrDispatcher*     g_refrDispatcher31df410;  // data at 0x31df410
+extern GrassManager*       g_grassManager21a05f8;   // data at 0x21a05f8
+extern System3211b68*      g_system3211b68;         // data at 0x3211b68
+extern CombatManager*      g_combatManager3254a78;  // data at 0x3254a78
+extern float               g_lastUpdateTime21a3798;  // data at 0x21a3798
+extern std::uint8_t        g_skipFlag32303b3;       // data at 0x32303b3
 
 struct BSGamerProfileEvent;
 struct PositionPlayerEvent;

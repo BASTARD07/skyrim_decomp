@@ -28,7 +28,7 @@ constexpr float kTwoPi = 6.2831855f;
 class FixedStrings
 {
 public:
-    static FixedStrings* GetSingleton();  // compared callee: 0x1544f0
+    static FixedStrings* GetSingleton();  // callee at 0x1544f0
 
     std::uint8_t  unk000[0x460];        // 000
     BSFixedString tweenEntryDirection;  // 460

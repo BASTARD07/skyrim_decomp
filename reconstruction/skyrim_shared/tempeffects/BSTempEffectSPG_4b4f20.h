@@ -9,6 +9,7 @@
 // BSTempEffectSPG, data, spg3D, BGSShaderParticleGeometryData, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AllEffectsMap, CreateGeometry: SYMBOLS(tesv-2013-map)
 // HashKey, a_crc, a_key: GUESS(low)
+// SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSTScatterTable.h
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228 (through the included table header)
 #pragma once
 

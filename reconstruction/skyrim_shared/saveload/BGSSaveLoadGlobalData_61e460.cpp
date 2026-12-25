@@ -24,7 +24,7 @@ void BGSSaveLoadGlobalData::LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
         apLoadGameBuffer->ReadFormID(formID);
         TESImageSpaceModifier* modifier = dynamic_cast<TESImageSpaceModifier*>(TESForm::LookupByID(formID));
         if (modifier) {
-            ImageSpaceModifierInstanceForm* instance = modifier->Apply(strength, nullptr);
+            ImageSpaceModifierInstanceForm* instance = ImageSpaceModifierInstanceForm::Trigger(modifier, strength, nullptr);
             if (instance) {
                 instance->age = g_updateTime219e5f0 - age;
                 instance->flags = flags;
