@@ -16,6 +16,7 @@
 // TESObject, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // TESBoundObject::unk2C: GUESS(low)
 // BSTArray, size, NiRefObject, NiObject, NiObjectNET, TESForm, BaseFormComponent: declared and labelled in the included headers
+// BSTSingletonImplicit: EXE_RTTI
 #pragma once
 
 #include <cstddef>
@@ -162,8 +163,14 @@ public:
     std::uint32_t numKeywords;  // 10
 };
 
-// Partial view: the empty singleton base and the members are left out.
-class BGSDefaultObjectManager : public TESForm
+// The base of a class that has one object; it has no data.
+template <class T>
+struct BSTSingletonImplicit
+{
+};
+
+// Partial view: the members are left out.
+class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager>
 {
 public:
     static TESForm* GetDefaultObject(std::uint32_t a_index);  // callee at 0x154440

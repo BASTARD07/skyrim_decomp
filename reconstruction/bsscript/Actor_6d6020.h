@@ -31,6 +31,7 @@
 // BSTEventSink, BSTEventSource, BSEventNotifyControl, BSFixedString, BSTArray, BSSimpleList: declared and labelled in the included headers
 // BaseExtraList::data, BaseExtraList::presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in the base of the list there
 // GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged forms/TESFurniture_26e950.h
+// BSTSingletonImplicit: EXE_RTTI
 #pragma once
 
 #include <cstddef>
@@ -446,8 +447,14 @@ enum DEFAULT_OBJECT : std::uint32_t
     kEveryActorAbility = 24
 };
 
-// Partial view: the empty singleton base and the members are left out.
-class BGSDefaultObjectManager : public TESForm
+// The base of a class that has one object; it has no data.
+template <class T>
+struct BSTSingletonImplicit
+{
+};
+
+// Partial view: the members are left out.
+class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager>
 {
 public:
     static TESForm* GetDefaultObject(std::uint32_t a_index);  // callee at 0x154440
