@@ -10,6 +10,7 @@
 
 void Functionce2570(std::uint32_t& a_hash, std::uint32_t a_value);
 
+// guess: the hash of a number.
 inline std::uint32_t HashOf(std::uint32_t a_value)
 {
     std::uint32_t hash;

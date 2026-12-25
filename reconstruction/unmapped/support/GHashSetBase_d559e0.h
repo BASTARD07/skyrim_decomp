@@ -5,8 +5,8 @@
 // GHashSetBase_d559e0, GHashsetCachedEntry_d559e0, GHashNode_d559e0, glog2f_d559e0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GlobalHashAllocator_d559e0, AutoHashAllocator_d559e0: STANDIN GUESS(low)
 // Add, CheckExpand, Clear, SetRawCapacity, TableType, entryCount, sizeMask, table, SPInt, IsEmpty, GetCachedHash, SetCachedHash, nextInChain, hashValue, value, NodeHashF, GetHash, first, second: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_key, a_next, a_entry, a_src, a_data, a_size, a_memAddr, a_hashValue, a_newSize, a_value, blankIndex, blankEntry, naturalEntry, collidedIndex, bits, newHash, index, a_index, Entry, HashF, Allocator, C, U, T, K: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ValueType, a_ptr, GetEntry, kUnusedEntry, kEndOfChain, kMinSize, kNaturalLog2, lastIndex, Alloc, Free, Ref, StatID, info, i, entry, log: GUESS(low)
+// a_key, a_next, a_entry, a_data, a_size, a_memAddr, a_hashValue, a_newSize, a_value, blankIndex, blankEntry, naturalEntry, collidedIndex, bits, newHash, index, a_index, Entry, HashF, Allocator, C, U, T, K: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ValueType, a_ptr, GetEntry, kUnusedEntry, kEndOfChain, kMinSize, kNaturalLog2, lastIndex, Alloc, Free, Ref, StatID, info, i, entry, log, placeCount, place: GUESS(low)
 // Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), under include/RE/G/: GHashSetBase.h:191 (destructor), :220 (Clear), :258 and :524 (Add), :375 (CheckExpand), :582 (SetRawCapacity); GHashsetCachedEntry.h:15 to :51; GHashNode.h:36 to :85 (the node, NodeHashF::operator()).
 #pragma once
 
@@ -20,8 +20,8 @@
 // its hash names. A key already there moves to a free place: it stays linked behind the new one when both share the hash,
 // otherwise it keeps its own chain. Only the members that these tables use are written out.
 //
-// Differences from the cited bodies: a cached entry leaves its hash unset until the insert is done, the loop that marks new entries as
-// unused counts with a signed index, and a node has a written copy constructor.
+// Differences from the cited bodies: a cached entry leaves its hash unset until the insert is done, and the loop that marks new entries as
+// unused counts with a signed index.
 using SPInt = std::int64_t;
 
 // guess: allocates from the global heap and books the memory under StatID.
@@ -111,13 +111,6 @@ struct GHashNode_d559e0
             return a_data.GetHash();
         }
     };
-
-    // guess: copies the key, then the value. The community header leaves this copy to the compiler, but a generated copy
-    // moves a node of plain numbers in one piece, and the image copies such nodes member by member.
-    GHashNode_d559e0(const GHashNode_d559e0& a_src) :
-        first(a_src.first),
-        second(a_src.second)
-    {}
 
     // guess: hashes the key.
     UPInt GetHash() const { return HashF()(first); }
@@ -263,9 +256,10 @@ public:
         newHash.table->entryCount = 0;
         newHash.table->sizeMask = a_newSize - 1;
 
-        // guess: the index is signed and tested for inequality; an unsigned index or an ordered test gives another loop than the image.
-        for (SPInt i = 0; i != static_cast<SPInt>(a_newSize); ++i) {
-            newHash.GetEntry(i).nextInChain = kUnusedEntry;
+        // guess: marks every place as unused. Places are numbered with SPInt here, as in the chains.
+        const SPInt placeCount = static_cast<SPInt>(a_newSize);
+        for (SPInt place = 0; place != placeCount; ++place) {
+            newHash.GetEntry(place).nextInChain = kUnusedEntry;
         }
 
         if (table) {

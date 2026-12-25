@@ -19,6 +19,7 @@ public:
 
 void Functionce25f0(std::uint32_t& a_hash, const void* a_value);
 
+// guess: the hash of a text, taken from its pointer.
 inline std::uint32_t HashOf(const BSFixedString9b22c0& a_text)
 {
     std::uint32_t hash;

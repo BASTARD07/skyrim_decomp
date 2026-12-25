@@ -4,7 +4,7 @@
 // GFxConstShapeWithStyles: CRASHLOGGER_PDB(59818@2026.10.24)
 // FillStylee256e0, LineStylee256e0, Registrye256e0, Paire256e0, ShapeBasee256e0: GUESS(low) STANDIN
 // g_globalHeapcff340: from unmapped/support/FreeFunction_cff340.h, labelled there
-// a_memory, unk00, unk08, Remove, a_shape, registry, unk30, unk28, unk38, i, fillStyleCount, fillStyles, lineStyleCount, lineStyles, unk60: GUESS(low)
+// a_memory, unk00, unk08, Remove, a_shape, registry, unk30, unk28, unk38, i, fillStyleCount, fillStyles, lineStyleCount, lineStyles, unk60, unk10, unk18, unk20: GUESS(low)
 #pragma once
 
 #include "unmapped/support/FreeFunction_cff340.h"
@@ -15,7 +15,13 @@ struct FillStylee256e0
 {
     ~FillStylee256e0();  // callee at 0xe03a50
 
-    std::uint64_t unk00[7];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
 };
 
 class LineStylee256e0
@@ -48,9 +54,7 @@ public:
             registry->Remove(this);
         }
         registry = nullptr;
-        if (unk30) {
-            delete unk30;
-        }
+        delete unk30;
         unk30 = nullptr;
     }
 

@@ -7,7 +7,7 @@
 // CI hash: 0x1291070 ?Function1291070@@YA_KPEAX@Z
 #include "FreeFunction_1291070.h"
 
-// guess: gives the number of the object that a key stands for; only the default object has one.
+// guess: works on the object that a key stands for and gives 0; for the default object it does nothing and gives another number, perhaps an error code.
 std::uint64_t Function1291070(void* a_key)
 {
     const std::shared_ptr<Object1306510> object = Function13050d0(a_key);

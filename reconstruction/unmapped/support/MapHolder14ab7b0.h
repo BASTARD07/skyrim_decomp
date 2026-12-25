@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // ScrapHeapcdf660, ScrapMapEntry, ScrapMapStorage, ScrapMap14ab7b0, MapHolder14ab7b0, MapOwner14ab7b0: GUESS(low) STANDIN
-// Functioncdf660, a_size, a_alignment, Functioncdfc60, a_memory, Functioncdd7e0, MemoryManager, a_manager, a_unk2, GetThreadScrapHeap, Instance, g_sentinel20d65e4, heap, entries, capacity, free, lastFree, sentinel, unk00, storage, memory, map, Function14ab7b0, holder, unique_ptr, reset, get: GUESS(low)
+// Functioncdf660, a_size, a_alignment, Functioncdfc60, a_memory, Functioncdd7e0, MemoryManager, a_manager, a_unk2, CurrentScrapHeap14ab7b0, Instance, g_sentinel20d65e4, heap, entries, capacity, free, lastFree, sentinel, unk00, storage, memory, map, Function14ab7b0, holder, unique_ptr, reset, get: GUESS(low)
 #pragma once
 
 #include "bscore/MemoryManager.h"
@@ -21,7 +21,7 @@ public:
 ScrapHeapcdf660* Functioncdd7e0(MemoryManager* a_manager, bool a_unk2);
 
 // guess: the scratch heap of this thread.
-inline ScrapHeapcdf660* GetThreadScrapHeap()
+inline ScrapHeapcdf660* CurrentScrapHeap14ab7b0()
 {
     return Functioncdd7e0(&MemoryManager::Instance(), false);
 }
@@ -35,7 +35,7 @@ class ScrapMapStorage
 {
 public:
     ScrapMapStorage() :
-        heap(GetThreadScrapHeap()),
+        heap(CurrentScrapHeap14ab7b0()),
         entries(nullptr)
     {
     }
@@ -74,7 +74,7 @@ public:
 
     static void* operator new(std::size_t a_size)
     {
-        ScrapHeapcdf660* const heap = GetThreadScrapHeap();
+        ScrapHeapcdf660* const heap = CurrentScrapHeap14ab7b0();
         std::uint8_t* memory = static_cast<std::uint8_t*>(heap->Functioncdf660(a_size + sizeof(heap), 8));
         if (memory) {
             *reinterpret_cast<ScrapHeapcdf660**>(memory) = heap;
