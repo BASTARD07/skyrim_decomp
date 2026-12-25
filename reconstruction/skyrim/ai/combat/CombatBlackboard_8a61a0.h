@@ -15,7 +15,7 @@ class TESObjectREFR;
 template <class First, class Second>
 struct BSTTuple
 {
-    BSTTuple() {}  // the default value clears first already
+    BSTTuple() {}  // leaves first alone; whoever wants it null clears the storage
     BSTTuple(const BSTTuple& a_other) : first(a_other.first), second(a_other.second) {}
 
     First  first;   // 00

@@ -32,6 +32,7 @@ public:
 class NiMorphData_f81c20
 {
 public:
+    // The first two members of a target; the merged NiMorphData shows the rest.
     struct MorphTarget
     {
         // Tells whether both targets have the same first a_vertexCount vertices and the same name.

@@ -17,5 +17,6 @@ std::uint32_t MeshShapec56530::GetCollisionFilterInfo(std::uint32_t a_key) const
         return 0;
     }
     const Materialc56530* material = reinterpret_cast<const Materialc56530*>(subparts[part].materials + subparts[part].materialStride * index);
+    // Null only for the first material of a part that has no materials.
     return material ? material->filterInfo : 0;
 }

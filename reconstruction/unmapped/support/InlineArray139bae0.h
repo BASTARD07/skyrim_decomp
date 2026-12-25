@@ -52,9 +52,8 @@ public:
             Item* const heapLast = heap.first + (a_last - Begin());
             Item* const heapFirst = heap.first + (a_first - Begin());
             Item* const erased = heap.Erase(heapFirst, heapLast);
-            Item* result = Begin();  // chosen before the count changes; the places inside the block stay the same
+            Item* const result = Begin() + (erased - heap.first);
             count = heap.last - heap.first;
-            result += erased - heap.first;
             return result;
         }
         Item* const items = inlineItems;

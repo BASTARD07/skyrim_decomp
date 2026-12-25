@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing and the texts it points to).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MarketingNames_13c4ed0, ItemList13c4ed0, Item13c4ed0, Create, createName, optInName, items, first, last, end, count, inlineItems, buffer: GUESS(low) STANDIN; the first two names follow the texts they point to

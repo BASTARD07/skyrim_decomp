@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included ServiceRequest_13b0ab0.h and what it includes; CrashLogger names through the included header).
+// Source exposure: mixed (the pinned image listing and the texts it points to; the included ServiceRequest_13b0ab0.h and what it includes; CrashLogger names through the included header).
 // Code origin: original reconstruction from the pinned image listing, after this project's unit unmapped/support/RefreshSessionRequest1413ff0; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // LoginRequest1437000, GameAccountLoginRequest14378b0: GUESS(low) STANDIN; named after the paths that they request

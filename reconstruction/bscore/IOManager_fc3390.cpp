@@ -20,7 +20,7 @@ bool IOManager_fc3390::SetTaskKey(IOTask_fc3390* a_task, std::uint64_t a_key)
             sub_140D29580(a_task);
             a_task->key = a_key;
             if (a_task->SwitchState(kLocked, kIdle)) {
-                AddTask(a_task);
+                ResubmitTask(a_task);
             }
             changed = true;
         }

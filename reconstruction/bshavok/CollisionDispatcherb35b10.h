@@ -9,7 +9,7 @@
 // CdBodyb35b10, Collidableb35b10, BroadPhaseHandleb35b10, CollisionInputb35b10: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); hkpCdBody, hkpCollidable, hkpTypedBroadPhaseHandle and hkpCollisionInput, whose merged declarations lack these members or constructors
 // shape, shapeKey, motion, parent, ownerOffset, forceCollideOntoPpu, shapeSizeOnSpu, broadPhaseHandle, allowedPenetrationDepth, id, type, objectQualityType, collisionFilterInfo: CRASHLOGGER_PDB(59818@2026.10.24)
 // dispatcher, weldClosestPoints, forceAcceptContactPoints, tolerance, filter, convexListFilter, createPredictiveAgents: CRASHLOGGER_PDB(59818@2026.10.24)
-// boundingVolumeData, SetOwner, kInvalidOwnerOffset, a_owner, a_shape, a_motion, unk2C: GUESS(low)
+// boundingVolumeData, SetOwner, kInitialPpuFlag, kInvalidOwnerOffset, a_owner, a_shape, a_motion, unk2C: GUESS(low)
 // hkpCollisionFilter, its bases and the virtual functions overridden here, hkpShape_c7b2b0, kInvalidShapeKey, hkpCollisionDispatcher_c7b510, TinyLeafObjb3b520, Functionb3b520: from the included headers, labelled there
 #pragma once
 
@@ -89,13 +89,16 @@ static_assert(sizeof(CdBodyb35b10) == 0x20, "CdBodyb35b10 size");
 
 struct Collidableb35b10 : public CdBodyb35b10
 {
+    // The flag every new collidable starts with. What it asks for is not known.
+    static constexpr std::uint8_t kInitialPpuFlag = 8;
+
     Collidableb35b10(const hkpShape_c7b2b0* a_shape, const void* a_motion) :
         CdBodyb35b10(a_shape, a_motion),
         ownerOffset(0)
     {
         Functionb3b520(&boundingVolumeData);
         allowedPenetrationDepth = -1.0f;
-        forceCollideOntoPpu = 8;
+        forceCollideOntoPpu = kInitialPpuFlag;
         shapeSizeOnSpu = 0;
         broadPhaseHandle.SetOwner(this);
     }

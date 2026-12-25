@@ -4,7 +4,8 @@
 // IOTask_fc3390: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IOManager_fc3390: GUESS(low) STANDIN; a partial view of IOManager with the slots up to the one used here
 // sub_140D29580: CRASHLOGGER_PDB(59818@2026.10.24); its merged declaration is in IOManager_fc2d40.h
-// SetTaskKey, AddTask, IOTask_fc3390::SwitchState, state, key, a_task, a_key, a_from, a_to: GUESS(low)
+// IOManager_fc3390::ResubmitTask: CRASHLOGGER_PDB(59818@2026.10.24); slot 0x11 of its IOManager table
+// SetTaskKey, IOTask_fc3390::SwitchState, state, key, a_task, a_key, a_from, a_to: GUESS(low)
 // TaskState_fc3390, kIdle, kLocked, kRunning: GUESS(low); only the values 0, 2 and 3 are seen here
 // Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10: GUESS(low); slots not used here
 // unk08: GUESS(low)
@@ -66,7 +67,7 @@ public:
     virtual void Unk_0E();
     virtual void Unk_0F();
     virtual void Unk_10();
-    virtual void AddTask(IOTask_fc3390* a_task);  // slot 0x11
+    virtual void ResubmitTask(IOTask_fc3390* a_task);  // slot 0x11
 
     // Changes the key of a task; false when the task could not be locked.
     bool SetTaskKey(IOTask_fc3390* a_task, std::uint64_t a_key);  // compared: 0xfc3390

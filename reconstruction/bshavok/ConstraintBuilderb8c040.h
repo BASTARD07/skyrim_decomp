@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Vectorb8c040, Vectorb8c040::quad, a_x, a_y, a_z, a_w, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the hkVector4 of hkVector4_b06940.h under its own name, because that header defines a second hkArray
 // Adapted bodies: the Vectorb8c040 constructor and operator= are similar to CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp (MIT).
-// ConstraintBuilderb8c040, ConstraintDescriptionb8c040, AddShortObjectCommand, AddLongObjectCommand, unk00, unk30, description, commands, vectors, objects, a_flag, a_object, objectIndex, index, kCommandShortObject, kCommandLongObject, kShortObjectSchemaSize, kLongObjectSchemaSize, kObjectElemTemps: GUESS(low) STANDIN; the two commands differ only in their number and schema size
+// ConstraintBuilderb8c040, ConstraintDescriptionb8c040, AddShortObjectCommand, AddLongObjectCommand, unk00, unk30, description, commands, vectors, objects, AddSizes, a_schemaSize, a_elemTemps, a_flag, a_object, objectIndex, index, kCommandShortObject, kCommandLongObject, kShortObjectSchemaSize, kLongObjectSchemaSize, kObjectElemTemps: GUESS(low) STANDIN; the two commands differ only in their number and schema size
 // maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps: CRASHLOGGER_PDB(59818@2026.10.24); the members of hkpConstraintInfo, which the counters here are taken to be
 // GrowingArray, hkReferencedObject: from the included headers, labelled there
 #pragma once

@@ -15,10 +15,10 @@
 // NOTE: original quirk: nothing is read while the cache is enabled but has no room at all.
 bool GetCachedVariableInt(const BSFixedString& a_variableName, std::int32_t& a_out, VariableCacheArraybec260& a_cache, const AnimationGraphPointerbec260& a_graph, BSSpinLock& a_lock)
 {
-    VariableLookupbec260 lookup = { false, false };
+    bool isFound = false;
     if (a_graph.pointer) {
-        lookup.isGraphNeeded = !g_isVariableCacheEnabled;
-        if (a_cache._capacity > 0 && !lookup.isGraphNeeded) {
+        bool isGraphNeeded = !g_isVariableCacheEnabled;
+        if (a_cache._capacity > 0 && !isGraphNeeded) {
             BSSpinLockGuard guard(a_lock);
             const char* name = a_variableName.value;
             std::uint32_t found = VariableCacheArraybec260::kNotFound;
@@ -32,26 +32,28 @@ bool GetCachedVariableInt(const BSFixedString& a_variableName, std::int32_t& a_o
                 const std::uint32_t index = a_cache.Add(a_variableName, FindGraphVariable(a_variableName, a_graph.pointer));
                 entry = &a_cache._data[index];
             }
-            lookup.isGraphNeeded = !entry;
+            isGraphNeeded = !entry;
             if (entry && entry->variable) {
                 a_out = entry->variable->i;
-                lookup.SetFound();
+                isFound = true;
+                // NOTE: original quirk: the flag is already clear here, because there is an entry.
+                isGraphNeeded = false;
             }
         }
-        if (lookup.isGraphNeeded) {
-            lookup.isFound = a_graph.pointer->GetGraphVariableInt(a_variableName, a_out);
+        if (isGraphNeeded) {
+            isFound = a_graph.pointer->GetGraphVariableInt(a_variableName, a_out);
         }
     }
-    return lookup.isFound;
+    return isFound;
 }
 
 // Reads a float variable in the same way.
 bool GetCachedVariableFloat(const BSFixedString& a_variableName, float& a_out, VariableCacheArraybec260& a_cache, const AnimationGraphPointerbec260& a_graph, BSSpinLock& a_lock)
 {
-    VariableLookupbec260 lookup = { false, false };
+    bool isFound = false;
     if (a_graph.pointer) {
-        lookup.isGraphNeeded = !g_isVariableCacheEnabled;
-        if (a_cache._capacity > 0 && !lookup.isGraphNeeded) {
+        bool isGraphNeeded = !g_isVariableCacheEnabled;
+        if (a_cache._capacity > 0 && !isGraphNeeded) {
             BSSpinLockGuard guard(a_lock);
             const char* name = a_variableName.value;
             std::uint32_t found = VariableCacheArraybec260::kNotFound;
@@ -65,15 +67,17 @@ bool GetCachedVariableFloat(const BSFixedString& a_variableName, float& a_out, V
                 const std::uint32_t index = a_cache.Add(a_variableName, FindGraphVariable(a_variableName, a_graph.pointer));
                 entry = &a_cache._data[index];
             }
-            lookup.isGraphNeeded = !entry;
+            isGraphNeeded = !entry;
             if (entry && entry->variable) {
                 a_out = entry->variable->f;
-                lookup.SetFound();
+                isFound = true;
+                // NOTE: original quirk: the flag is already clear here, because there is an entry.
+                isGraphNeeded = false;
             }
         }
-        if (lookup.isGraphNeeded) {
-            lookup.isFound = a_graph.pointer->GetGraphVariableFloat(a_variableName, a_out);
+        if (isGraphNeeded) {
+            isFound = a_graph.pointer->GetGraphVariableFloat(a_variableName, a_out);
         }
     }
-    return lookup.isFound;
+    return isFound;
 }

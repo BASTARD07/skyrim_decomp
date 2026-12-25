@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included ServiceRequest_13b0ab0.h and what it includes; CrashLogger names through the included header).
+// Source exposure: mixed (the pinned image listing and the texts it points to; the included ServiceRequest_13b0ab0.h and what it includes; CrashLogger names through the included header).
 // Code origin: original reconstruction from the pinned image listing, after this project's unit unmapped/support/RefreshSessionRequest1413ff0; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

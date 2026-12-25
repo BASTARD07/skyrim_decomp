@@ -34,7 +34,7 @@ void CopyProgramNameeac540(char* a_name, std::uint32_t a_nameSize, const char* a
         switch (c) {
         case '"':
             quoted = !quoted;
-            closingQuote = quoted ? closingQuote : end;  // only a quote that closes counts
+            closingQuote = quoted ? closingQuote : end;  // an opening quote leaves it as it was
             break;
         case kSlash:
         case kBackslash:

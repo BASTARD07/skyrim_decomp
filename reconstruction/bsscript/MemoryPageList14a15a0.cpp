@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; executable RTTI, community headers and sibling game-code names through the included header).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// Source exposure: mixed (the pinned image listing; executable RTTI, community headers and sibling game-code names and body, through the included header).
+// Code origin: the append is adapted from the sibling BSTArray::Add body as bscore/BSTArray_3aa130.h holds it; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x14a15a0 MemoryPageList14a15a0::Append
 // CI hash: 0x14a15a0 ?Append@MemoryPageList14a15a0@@QEAAI$$QEAUMemoryPageData14a15a0@@@Z
-// Adapted bodies: none.
+// Adapted bodies: MemoryPageList14a15a0::Append, from BSTArray::Add of bscore/BSTArray_3aa130.h (fo4-private@1b765c70, author-permission), without the test for a failed growth and with the element moved in.
 #include "MemoryPageList14a15a0.h"
 
 #include <new>

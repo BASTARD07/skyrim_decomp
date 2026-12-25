@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; executable RTTI, community headers and sibling game-code names through the included header).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (the pinned image listing; executable RTTI, community headers and sibling game-code names and body, through the included header).
+// Code origin: the append is adapted from the sibling BSTArray::Add body as bscore/BSTArray_3aa130.h holds it; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MemoryPageList14a15a0, MemoryPageList14a15a0::Append, MemoryPageData14a15a0, MemoryPageData14a15a0::MemoryPageData14a15a0, freeBytes, BSTAutoPointer14a15a0::object, a_page, a_other: GUESS(low) STANDIN; the page records of a script stack as in bsscript/BSScriptStack_149e860.h, which leaves the second field open
+// MemoryPageList14a15a0, MemoryPageData14a15a0, MemoryPageData14a15a0::MemoryPageData14a15a0, freeBytes, BSTAutoPointer14a15a0::object, a_page, a_other: GUESS(low) STANDIN; the page records of a script stack as in bsscript/BSScriptStack_149e860.h, which leaves the second field open
 // BSTAutoPointer14a15a0, MemoryPage14a15a0, MemoryPageData14a15a0::page: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; BSTAutoPointer, MemoryPage and MemoryPageData::page of bsscript/BSScriptStack_149e860.h
-// BSTArray, BSTArrayAllocatorFunctor, BSTSmallArrayHeapAllocator, AddUninitialized, QBuffer, QAllocSize: EXE_RTTI; declared and labelled in the included header
+// BSTArray, BSTArrayAllocatorFunctor, BSTSmallArrayHeapAllocator, BSTArrayBase: EXE_RTTI; declared and labelled in the included header
+// MemoryPageList14a15a0::Append, AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); Append follows BSTArray::Add of bscore/BSTArray_3aa130.h, labelled there
 #pragma once
 
 #include <cstddef>

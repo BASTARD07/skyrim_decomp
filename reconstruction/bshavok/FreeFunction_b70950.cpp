@@ -8,6 +8,7 @@
 #include "FreeFunction_b70950.h"
 
 // Takes the needs of an atom off the sums in a_info. Contact and bridge atoms are not part of the sums.
+// Always returns zero. guess: a result code.
 std::int32_t SubtractConstraintInfo(const hkpConstraintAtom* a_atom, ConstraintInfob70950& a_info)
 {
     std::int32_t size = 0;
