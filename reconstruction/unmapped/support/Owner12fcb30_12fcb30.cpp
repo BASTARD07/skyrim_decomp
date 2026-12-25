@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "Owner12fcb30_12fcb30.h"
 
+// Only looks the key up; the value is not read.
 bool Owner12fcb30::HasValue(int a_key) const
 {
     const auto value = values.find(a_key);

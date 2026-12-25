@@ -17,7 +17,7 @@ struct Entry3d0e70
 
 struct Node3d0e70
 {
-    // Tells whether an empty list or the end is reached.
+    // Tells whether the node has neither an item nor a next node, as in an empty list.
     bool IsEmpty() const { return !next && !item; }
 
     Entry3d0e70* item;  // 00

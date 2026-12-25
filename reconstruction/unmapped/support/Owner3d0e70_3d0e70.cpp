@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "Owner3d0e70_3d0e70.h"
 
+// Entries without the counted flag are left out. The kept level only rises.
 void Owner3d0e70::UpdateHighestLevel()
 {
     const Node3d0e70* node = &entries;

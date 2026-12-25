@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "Owner12fca20_12fca20.h"
 
+// A key that is not in the map gives the shared default value.
 const Value12fca20& Owner12fca20::GetValue(int a_key) const
 {
     const auto value = values.find(a_key);

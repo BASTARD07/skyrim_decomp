@@ -13,7 +13,7 @@ bool Place213ec0::IsInterior() const
     if (form) {
         switch (form->formType) {
         case Form213ec0::kCell:
-            if (form->cellFlags & Form213ec0::kInteriorBit) {
+            if (static_cast<const Cell213ec0*>(form)->cellFlags & Cell213ec0::kInteriorBit) {
                 isInterior = true;
             }
             break;
@@ -27,10 +27,13 @@ bool Place213ec0::IsInterior() const
         case Form213ec0::kReference44:
         case Form213ec0::kReference45:
         case Form213ec0::kReference46:
-            if (form->parentCell && (form->parentCell->cellFlags & Form213ec0::kInteriorBit)) {
-                isInterior = true;
+            {
+                const Reference213ec0* const reference = static_cast<const Reference213ec0*>(form);
+                if (reference->parentCell && (reference->parentCell->cellFlags & Cell213ec0::kInteriorBit)) {
+                    isInterior = true;
+                }
+                break;
             }
-            break;
         }
     }
     return isInterior;

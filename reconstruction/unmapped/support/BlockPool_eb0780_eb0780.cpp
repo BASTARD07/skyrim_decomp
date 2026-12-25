@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "BlockPool_eb0780_eb0780.h"
 
-// The count is stored in a byte.
+// Sets the item size, clears the four pointers and stores the number for a block in a byte.
 void BlockPool_eb0780::Initialize(std::size_t a_itemSize)
 {
     itemSize = a_itemSize;
@@ -18,7 +18,7 @@ void BlockPool_eb0780::Initialize(std::size_t a_itemSize)
     if (count > kMaximumItems) {
         count = kMaximumItems;
     } else if (count == 0) {
-        count = kItemsOfLargeBlock * a_itemSize;
+        count = kLargeItemFactor * a_itemSize;
     }
     itemsPerBlock = static_cast<std::uint8_t>(count);
 }
