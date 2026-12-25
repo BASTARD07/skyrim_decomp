@@ -5,12 +5,13 @@
 // CI hash: 0x13f2ba0 ?Function13f2ba0@@YAPEAUDerived13f2ba0@@PEAU1@0@Z
 // Adapted bodies: none
 #include "FreeFunction_13f2ba0.h"
+#include <new>
+#include <utility>
 
-// Move-construct Derived13f2ba0 by moving its base subobject and transferring vec ownership.
+// Move-construct Derived13f2ba0 by moving its base subobject and move-constructing vec in place.
 Derived13f2ba0* Function13f2ba0(Derived13f2ba0* self, Derived13f2ba0* other)
 {
     MoveBase13f2ba0(self, other);
-    self->vec.Reset();
-    self->vec.AssignFrom(other->vec);
+    ::new (&self->vec) std::vector<void*>(std::move(other->vec));
     return self;
 }
