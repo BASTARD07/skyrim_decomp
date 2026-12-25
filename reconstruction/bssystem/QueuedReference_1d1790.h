@@ -1,23 +1,20 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the pinned image listing; the sources of the included shared header).
-// Code origin: the string is adapted from the cited sibling; the members of the task come from the sources of the labels below and the pinned image listings of the including units
+// Code origin: the layout of the string is adapted from the cited sibling; the members of the task come from the sources of the labels below and the pinned image listings of the including units
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSStaticStringT (f4blk_1400e0000_2_f4.cpp:722); QueuedReference::QPriority (f4g_1400e1ac0.cpp:394)
+// Adapted bodies: QueuedReference::QPriority (f4g_1400e1ac0.cpp:394)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_2_f4.cpp:722
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:394
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:55 resembles BSStaticStringT::~BSStaticStringT (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b4f050.cpp:50 resembles BSStaticStringT::c_str (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24)
-// QueuedReference::PopulateProjectToLoadArray, QueuedReference::QueueModels, QueuedReference::QPriority, AddRequest, QueuedReference::iKey, QueuedReference::hRef, QueuedReference::ProjectToLoadA, arRefr, ap3D, IO_TASK_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSStaticStringT, BSStaticStringT::Set, BSStaticStringT::c_str, BSStaticStringT::GetLength, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// QueuedReference::QueueModels, QueuedReference::QPriority, AddRequest, QueuedReference::iKey, QueuedReference::hRef, QueuedReference::ProjectToLoadA, IO_TASK_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSStaticStringT, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // cBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h
 // BSModelDB, DBTraits, DBTraits::ArgsType, ArgsType::LODmult, ArgsType::texLoadLevel, ArgsType::unk8, ArgsType::unk9, ArgsType::unkA, ArgsType::postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QueuedReference::uiMemoryContext, QueuedReference::uiModelHandleIndex, QueuedReference::handleCount, QueuedReference::kProjectCount, kUnknownLength, a_text, a_maxLength, a_model, a_args, QueuedReference::Slot01 to QueuedReference::Slot12, unk008, unk01C, unk084, unk08C: GUESS(low); names of merged units of this project where one has them
+// QueuedReference::uiMemoryContext, QueuedReference::uiModelHandleIndex, QueuedReference::handleCount, QueuedReference::kProjectCount, a_model, a_args, QueuedReference::Slot01 to QueuedReference::Slot12, unk008, unk01C, unk084, unk08C: GUESS(low); names of merged units of this project where one has them
 // ObjectRefHandle, TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <cstring>
 
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
@@ -48,29 +45,6 @@ template <std::uint32_t N>
 class BSStaticStringT
 {
 public:
-    static constexpr std::uint16_t kUnknownLength = 0xFFFF;
-
-    // Owns nothing outside itself; only drops the pointer.
-    ~BSStaticStringT()
-    {
-        if (pString) {
-            pString = nullptr;
-        }
-    }
-
-    // noexcept: the target's exception data has no entry at this call although the array of projects is alive there; declared so in the merged gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h
-    bool Set(const char* a_text, std::uint32_t a_maxLength) noexcept;  // callee at 0x19ebc0
-
-    // The characters, or an empty text when there are none.
-    const char* c_str() const
-    {
-        // literal: OBSERVED; empty string
-        return pString ? pString : "";
-    }
-
-    // The number of characters; counted when it is not recorded.
-    std::uint32_t GetLength() const { return sLen == kUnknownLength ? static_cast<std::uint32_t>(std::strlen(pString)) : sLen; }
-
     char          cBuffer[N];  // 000
     char*         pString;     // 108
     std::uint16_t sLen;        // 110
@@ -91,8 +65,6 @@ public:
     virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
     virtual void QueueModels();  // 13; compared: 0x1939e0; asks for the model of the reference and the files of its destruction stages
 
-    // Fills in the animation projects of a reference that has no graphs yet; tells whether there are any.
-    bool PopulateProjectToLoadArray(const TESObjectREFR& arRefr, const NiAVObject* ap3D);  // compared: 0x1942d0
 
     // The priority kept in the task's sort key.
     IO_TASK_PRIORITY QPriority() const { return static_cast<IO_TASK_PRIORITY>(static_cast<std::uint8_t>(iKey >> 16)); }

@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing; the sources of the included shared header).
 // Code origin: declarations follow the community classes; the point has the members of the merged skyrim_shared/pathfinding/BSPathingNode.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPoint3::operator= and both forms of NiPoint3::operator- (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 and :53, MIT); NiPoint3::CloseEnoughXY (the cited Fallout 4 sibling)
+// Adapted bodies: NiPoint3::operator- (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:52, MIT); NiPoint3::CloseEnoughXY (the cited Fallout 4 sibling)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_7_o2.cpp:1290
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401f4e50.cpp:36
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsaudio/bsaudiomanager_ob1_variant.cpp:7 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -24,7 +24,7 @@
 
 #include "gamebryo/nimain/NiMatrix3_ede280.h"
 
-// A point or a direction, copied one coordinate at a time.
+// A point or a direction.
 class NiPoint3
 {
 public:
@@ -41,7 +41,6 @@ public:
     }
 
     NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& a_rhs) const { return NiPoint3(x - a_rhs.x, y - a_rhs.y, z - a_rhs.z); }
 
     // True when the two points lie less than the given length apart along x and along y.
     bool CloseEnoughXY(const NiPoint3& aptOther, float afDelta) const

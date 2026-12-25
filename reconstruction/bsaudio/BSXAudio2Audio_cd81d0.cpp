@@ -10,7 +10,7 @@
 // Gives a listener the amplitude of a monitor, or a stand-in when the monitor is not in use.
 BSAudioMonitor::Receiver BSXAudio2Audio::GetReceiver(std::uint32_t a_monitor)
 {
-    BSSpinLockGuard guard(g_monitorLock3273af8);
+    BSAutoLock<BSSpinLock> guard(g_monitorLock3273af8);
 
     const BSTSmallArray<XAudio2Monitor, 8>& slots = g_monitorSlots20cc7e0;
     if (a_monitor < slots._size && slots[a_monitor].monitorAPO && slots[a_monitor].submixVoice) {

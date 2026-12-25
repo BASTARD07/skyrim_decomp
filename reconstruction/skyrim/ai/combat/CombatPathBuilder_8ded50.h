@@ -71,7 +71,7 @@ public:
     virtual void Slot02() = 0;      // 02
     virtual void Advance() = 0;     // 03
 
-    void FinishPath();  // in line in the compared function
+    void FinishPath();  // what is left to do on a path that was found
 
     CombatPathingRequest* spRequest;    // 08
     BSPathingSolution*    spSolution;   // 10

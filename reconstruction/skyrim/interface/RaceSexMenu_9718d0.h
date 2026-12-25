@@ -6,8 +6,7 @@
 // RaceSexMenuEvent, NameChangedEvent: EXE_RTTI; that the event sent here is this one is a guess, from what it carries
 // GetEventSource: CRASHLOGGER_PDB(59818@2026.10.24)
 // RaceSexMenu::Function96b7d0, NameChangedEvent::name, g_setNameMethod197ee80, kNameContext, unk0E, unk19F: GUESS(low)
-// From the included headers, labelled there: TESForm, Actor, PlayerCharacter (skyrim_shared/refs/TESObjectREFR_6b2000.h); TESNPC, TESFullName (skyrim_shared/actors/TESActorBase_3c2940.h); BSTEventSource (bscore/BSTEventSource_6afd40.h); BSTArray (bscore/BSTArray_3c39c0.h); TESCamera (skyrim/camera/TESCamera_8f9fd0.h); IMenu, GFxValue, FxResponseArgsList, FxDelegate (skyrim/interface/IMenu_945050.h)
-// SetFixedString20d150, a_string, a_text: GUESS(low); the merged skyrim_shared/world/TESObjectCELL_2c80e0.h calls it BSFixedString::Set
+// From the included headers, labelled there: TESForm, Actor, PlayerCharacter (skyrim_shared/refs/TESObjectREFR_6b2000.h); TESNPC, TESFullName, BGSLocalizedString (skyrim_shared/actors/TESActorBase_3c2940.h); BSTEventSource (bscore/BSTEventSource_9718d0.h); BSTArray (bscore/BSTArray_3c39c0.h); TESCamera (skyrim/camera/TESCamera_8f9fd0.h); IMenu, GFxValue, FxResponseArgsList, FxDelegate (skyrim/interface/IMenu_945050.h)
 #pragma once
 
 #include <cstddef>
@@ -16,7 +15,7 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
 #include "bscore/BSTArray_3c39c0.h"
-#include "bscore/BSTEventSource_6afd40.h"
+#include "bscore/BSTEventSource_9718d0.h"
 #include "skyrim/camera/TESCamera_8f9fd0.h"
 #include "skyrim/interface/IMenu_945050.h"
 #include "skyrim_shared/actors/TESActorBase_3c2940.h"
@@ -25,14 +24,11 @@
 // The memory context that names are allocated in.
 constexpr std::uint32_t kNameContext = 0x65;
 
-// Gives the string a text of its own; a member of BSFixedString that the shared header does not declare, written as a free function.
-void SetFixedString20d150(BSFixedString& a_string, const char* a_text);  // callee at 0x20d150
-
 // Replaces the name.
 inline void TESFullName::SetFullName(const char* a_name)
 {
     AutoMemContext context(kNameContext);
-    SetFixedString20d150(fullName, a_name);
+    fullName.SetString(a_name);
 }
 
 namespace RaceSexMenuEvent

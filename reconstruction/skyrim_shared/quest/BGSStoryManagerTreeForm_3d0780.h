@@ -3,9 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSStoryManagerTreeForm, BGSStoryManagerTreeForm::QChildCount, BGSStoryManagerTreeForm::GetChild, BGSStoryManagerTreeForm::QConditions, BGSStoryManagerTreeForm::AcceptVisitor, BGSStoryManagerTreeForm::lastVisitorID, BGSStoryManagerTreeVisitor, BGSStoryManagerTreeVisitor::VisitControl, TESCondition, TESCondition::head, a_idx, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESCondition::InitItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESCondition::Compare: SIBLING(fo4-private@1b765c70, author-permission); as the merged skyrim_shared/conditions/TESCondition_4a6ba0.h names it
-// BGSStoryManagerTreeForm::unk24, a_owner, a_list: GUESS(low)
+// BGSStoryManagerTreeForm::unk24, a_list: GUESS(low)
 // TESForm: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 
@@ -25,7 +24,6 @@ public:
 class TESCondition
 {
 public:
-    void InitItem(TESForm* a_owner);  // callee at 0x4a6940
 
     // Whether the two lists differ.
     bool Compare(const TESCondition* a_list) const;  // callee at 0x4a6ba0

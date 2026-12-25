@@ -10,7 +10,7 @@
 void RaceSexMenu::ChangeName(const char* a_name)
 {
     if (a_name) {
-        g_player3230778->GetActorBase()->fullNameForm.SetFullName(a_name);
+        g_player3230778->GetActorBase()->SetFullName(a_name);
         unk1A1 = true;
         g_player3230778->GetActorBase()->AddChange(TESNPC::ChangeFlags::kFullName);
 

@@ -11,13 +11,13 @@
 // NiObject, NiObjectNET: from gamebryo/nimain/NiAVObject_fd90b0.h, labelled there
 // BSTaskletGroup: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSProceduralGeomEvent, BSDynamicTriShape, NiInterpolator: EXE_RTTI; used through pointers or as an event type only
-// BSTEventSource: from bscore/BSTEventSource_6afd40.h, labelled there
+// BSTEventSource: from bscore/BSTEventSource_9718d0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSTEventSource_6afd40.h"
+#include "bscore/BSTEventSource_9718d0.h"
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiAVObject_fd90b0.h"
 

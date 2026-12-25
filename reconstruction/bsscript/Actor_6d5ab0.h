@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the sources of the included shared headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: drafted from the pinned image listing, except FloorOf, whose body follows the merged bscore/BSTableCurve_1007700.h; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicItem, MagicCaster, TESBoundObject, EnchantmentItem, SpellItem, AlchemyItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // kApplyCombatHitSpell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

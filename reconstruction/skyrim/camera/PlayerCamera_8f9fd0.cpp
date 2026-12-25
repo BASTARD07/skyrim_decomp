@@ -24,7 +24,7 @@ void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool a
             ThirdPersonState* animated = static_cast<ThirdPersonState*>(cameraStates[kAnimated]._ptr);
             animated->SetAnimatedBone(bone, false);
             BSTSmartPointer<TESCameraState> target(animated);
-            transition->SetTargets(currentState, target, g_animatedTransitionTime20ba4c8, PlayerCameraTransitionState::kLinear);
+            transition->SetTargets(currentState, target, g_animatedTransitionTime20ba4c8, PlayerCameraTransitionState::InterpolationType::kLinear);
             transition->bUpdateStartState = false;
             transition->bUpdateEndState = true;
             animated->Begin();

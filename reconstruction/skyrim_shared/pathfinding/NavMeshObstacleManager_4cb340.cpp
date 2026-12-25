@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; merged units; the pinned image listing; CrashLogger PDB names; the sources of the included shared headers).
-// Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
+// Code origin: adapted from the cited sibling body and corrected to the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:682
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:640 (BSTHashMap::GetAtImpl and BSTHashMap::GetAt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14058c080.cpp:108 resembles BSTHashMap::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)

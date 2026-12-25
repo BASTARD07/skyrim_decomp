@@ -2,9 +2,9 @@
 // Code origin: adapted from the cited sibling body; offsets, sizes and order come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_b_f4.cpp:867
-// PlayerCamera::StartAnimatedMode, arAnimatedBone, abApplyOffsets, ThirdPersonState::SetAnimatedBone, apBone, bUpdateStartState, bUpdateEndState, PlayerCameraTransitionState::kLinear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PlayerCamera::StartAnimatedMode, arAnimatedBone, abApplyOffsets, ThirdPersonState::SetAnimatedBone, apBone, bUpdateStartState, bUpdateEndState, InterpolationType::kLinear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlayerCameraTransitionState::SetTargets, InterpolationType: SYMBOLS(tesv-2013-map)
-// PlayerCamera, PlayerCamera::cameraStates, PlayerCamera::allowAutoVanityMode, ThirdPersonState, PlayerCameraTransitionState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCamera, PlayerCamera::cameraStates, PlayerCamera::allowAutoVanityMode, ThirdPersonState, PlayerCameraTransitionState, PlayerCameraTransitionState::transitionFrom, PlayerCameraTransitionState::transitionTo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCamera::SetCameraState: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_animatedTransitionTime20ba4c8, PlayerCamera::IsInThirdPersonState, a_from, a_to, a_duration, a_type, a_id, unk*: GUESS(low)
 // From the included headers, labelled there: NiRefObject (gamebryo/nimain/NiPointer.h); PlayerCharacter (skyrim_shared/refs/TESObjectREFR_6b2000.h); NiAVObject (gamebryo/nimain/NiAVObject_fd90b0.h); BSTSmartPointer (bscore/BSTSmartPointer_73cb60.h); TESCamera, TESCameraState, CameraState (skyrim/camera/TESCamera_8f9fd0.h)
@@ -29,7 +29,7 @@ public:
 class PlayerCameraTransitionState : public TESCameraState
 {
 public:
-    enum InterpolationType : std::uint32_t
+    enum class InterpolationType : std::uint32_t
     {
         kLinear = 0
     };
@@ -37,13 +37,13 @@ public:
     void SetTargets(const BSTSmartPointer<TESCameraState>& a_from, const BSTSmartPointer<TESCameraState>& a_to,
         std::uint32_t a_duration, InterpolationType a_type);  // callee at 0x8fcb50
 
-    std::uint32_t   unk20;              // 20
-    std::uint32_t   unk24;              // 24
-    TESCameraState* unk28;              // 28
-    TESCameraState* unk30;              // 30
-    std::uint32_t   unk38;              // 38
-    bool            bUpdateStartState;  // 3C
-    bool            bUpdateEndState;    // 3D
+    std::uint32_t                   unk20;              // 20
+    std::uint32_t                   unk24;              // 24
+    BSTSmartPointer<TESCameraState> transitionFrom;     // 28
+    BSTSmartPointer<TESCameraState> transitionTo;       // 30
+    InterpolationType               unk38;              // 38
+    bool                            bUpdateStartState;  // 3C
+    bool                            bUpdateEndState;    // 3D
 };
 static_assert(offsetof(PlayerCameraTransitionState, bUpdateStartState) == 0x3C, "PlayerCameraTransitionState::bUpdateStartState offset");
 

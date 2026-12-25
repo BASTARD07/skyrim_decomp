@@ -289,7 +289,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 public:
     BSScrapArray() {}
-    explicit BSScrapArray(std::uint32_t a_capacity) : BSTArray<T, BSScrapArrayAllocator>(a_capacity) {}
 };
 static_assert(sizeof(BSScrapArray<void*>) == 0x20, "BSScrapArray size");
 

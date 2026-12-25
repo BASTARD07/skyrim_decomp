@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; sibling symbol map; merged units; the pinned image listing; the sources of the included shared headers).
-// Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
+// Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_9_o2.cpp:78
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_d_o2.cpp:234 (the merge step)
 // Adapted bodies: TESNPC::GenerateFlattenedHeadPartArray and MergeHeadPartsFunctor::operator(), after f4blk_1405b0000_9_o2.cpp:78 and f4blk_1405c0000_d_o2.cpp:234

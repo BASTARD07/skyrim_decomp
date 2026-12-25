@@ -12,9 +12,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:19 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_9_f4_mbstarray.cpp:35 resembles BSPointerHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The merged BSPointerHandleLookup.h leaves out that BSHandleRefObject derives from NiRefObject and brings a counted pointer of its own, so it cannot stand beside gamebryo/nimain/NiPointer.h. This header gives the same handle classes on top of the latter.
-// Adapted bodies: from skyrim_shared/refs/BSPointerHandleLookup.h; BSHandleRefObject::IncRefCount and DecRefCount also follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:14 (MIT), BSPointerHandle::operator= the merged skyrim/ai/combat/HitData_7f08a0.h and CommonLibSSE-NG include/RE/B/BSPointerHandle.h:146 (MIT) and BSPointerHandleLookup::IsValid the merged skyrim_shared/refs/BSPointerHandleSmartPointer.h
+// Adapted bodies: from skyrim_shared/refs/BSPointerHandleLookup.h; BSHandleRefObject::IncRefCount and DecRefCount also follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:14 (MIT), BSPointerHandle::operator= the merged skyrim/ai/combat/HitData_7f08a0.h and CommonLibSSE-NG include/RE/B/BSPointerHandle.h:146 (MIT)
 // BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandleSmartPointer, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, BSPointerHandleLookup::Reset, BSPointerHandleLookup::IsValid, kIndexMask, kAgeMask, kInUseBit, kIndexShift, a_out: STANDIN GUESS(low); the names of the merged header
+// BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, BSPointerHandleLookup::Reset, kIndexMask, kAgeMask, kInUseBit, kIndexShift, a_out: STANDIN GUESS(low); the names of the merged header
 // HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer, HandleManager18ff80, HandleManager18ff80::GetSmartPointer: STANDIN GUESS(low); two more copies of the lookup in the image, named as in the merged BSPointerHandleLookup.h and skyrim_shared/saveload/HandleManager18ff80_442be0.h
 // BSPointerHandle::operator!: GUESS(low)
 // NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
@@ -64,7 +64,6 @@ class BSPointerHandle
 {
 public:
     BSPointerHandle() : handle(0) {}
-    explicit BSPointerHandle(std::uint32_t a_handle) : handle(a_handle) {}
     BSPointerHandle(const BSPointerHandle& a_rhs) : handle(a_rhs.handle) {}
 
     BSPointerHandle& operator=(BSPointerHandle a_rhs)
@@ -80,7 +79,7 @@ public:
 };
 
 // Points the output at the object the handle names, or at nothing when the handle is empty or stale. The
-// body follows the listings of the lookups but is not compared itself; the callers below can see it.
+// lookups below all have this body.
 class BSPointerHandleLookup
 {
 public:
@@ -116,16 +115,6 @@ public:
             a_out._ptr = nullptr;
             old->DecRefCount();
         }
-    }
-
-    // True when the table entry of the handle is in use and still belongs to the same object.
-    template <class T>
-    static bool IsValid(const BSPointerHandle<T>& a_handle)
-    {
-        const std::uint32_t index = a_handle.handle & kIndexMask;
-        const std::uint32_t age = a_handle.handle & kAgeMask;
-        const HandleEntry&  entry = g_handleTable[index];
-        return (entry.flags & kInUseBit) != 0 && (entry.flags & kAgeMask) == age && (entry.ptr->_refCount >> kIndexShift) == index;
     }
 };
 

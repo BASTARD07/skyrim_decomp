@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; merged units; the pinned image listing; the sources of the included shared headers).
-// Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
+// Code origin: adapted from the cited sibling body and corrected to the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_1_o2.cpp:1028
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_1_o2.cpp:993 (DataItem::GetArrowIndex)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_1_o2.cpp:1013 (GetCurrent3D)

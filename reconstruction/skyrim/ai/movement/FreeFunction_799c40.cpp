@@ -9,7 +9,7 @@
 #include "FreeFunction_799c40.h"
 
 // Takes all waiting messages of one type out of the list and moves the positions the warp requests hold.
-// When the warp messages themselves go, the warp requests go too. Returns whether something was removed.
+// When the warp messages themselves go, the warp requests go too and the answer is always yes; otherwise it is whether something was removed.
 bool RemoveMessagesOfType(BSTArray<BSTSmartPointer<MovementMessage>, BSScrapArrayAllocator>& aspMessagesA,
     std::uint32_t auiMessageType, BSTArray<OptWarpToMessage, BSScrapArrayAllocator>& arWarpMessages)
 {

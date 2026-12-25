@@ -55,7 +55,7 @@ public:
     virtual float GetWeaponSpeedMult() const;  // B0
     virtual void SlotB1(); virtual void SlotB2(); virtual void SlotB3(); virtual void SlotB4(); virtual void SlotB5(); virtual void SlotB6();
     virtual void SlotB7(); virtual void SlotB8(); virtual void SlotB9(); virtual void SlotBA(); virtual void SlotBB(); virtual void SlotBC();
-    virtual void AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::uint32_t a_arg6, bool a_arg7);  // BD; the community declaration has the sixth argument signed and the last one 32 bits wide; the image passes a byte last
+    virtual void AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::uint32_t a_arg6, bool a_arg7);  // BD; the community declaration has the sixth argument signed and the last one as a 32-bit number
     virtual void SlotBE(); virtual void SlotBF(); virtual void SlotC0(); virtual void SlotC1();
 
     // The reference that fired the projectile.

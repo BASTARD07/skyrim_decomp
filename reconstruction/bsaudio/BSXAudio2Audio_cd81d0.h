@@ -2,15 +2,13 @@
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: BSSpinLock::Lock (the merged bscore/BSSpinLockGuard_199fa0.cpp, itself from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT); BSSpinLockGuard (the same community file)
+// Adapted bodies: BSSpinLock::Lock (the merged bscore/BSSpinLockGuard_199fa0.cpp, itself from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_1_f4.cpp:766 (BSXAudio2Audio::ReleaseMonitor makes the same tests under the same lock; read after the draft)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142731ec0.cpp:21 resembles BSSpinLock::Lock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // a_monitor: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// _lock, a_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLock::Lock, a_pauseAttempts, kFastSpinThreshold, Sleep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EffectSlot names, VoiceSlot names: GUESS(low)
-// g_monitorLock3273af8, g_silentReceiver20cc310, currentThread, sleeper, uiCounter, attempts, acquired: GUESS(low)
-// From the included headers, labelled there: BSTSmallArray (bscore/BSTArray_3c39c0.h); BSXAudio2Audio, IXAudio2Voice, XAudio2Monitor, BSAudioMonitor (bsaudio/BSAudio_cd7470.h); BSSpinLockGuard, BSSpinLock (bscore/BSSpinLockGuard_199fa0.h)
+// a_milliseconds, g_monitorLock3273af8, g_silentReceiver20cc310, currentThread, sleeper, uiCounter, attempts, acquired: GUESS(low)
+// From the included headers, labelled there: BSTSmallArray (bscore/BSTArray_3c39c0.h); BSXAudio2Audio, IXAudio2Voice, XAudio2Monitor, BSAudioMonitor (bsaudio/BSAudio_cd7470.h); BSAutoLock (bscore/BSAutoLock_4cb340.h); BSSpinLock (bscore/BSSpinLock.h)
 #pragma once
 
 #include <cstddef>
@@ -19,7 +17,10 @@
 #include <intrin.h>
 
 #include "bsaudio/BSAudio_cd7470.h"
-#include "bscore/BSSpinLockGuard_199fa0.h"
+#include "bscore/BSAutoLock_4cb340.h"
+#include "bscore/BSSpinLock.h"
+
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
 // Takes the lock: spins once, then sleeps between the tries, longer after many of them. The owner may take it again.
 inline void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
@@ -60,13 +61,6 @@ inline void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
     }
     owningThread = currentThread;
     _mm_sfence();  // store fence after the owner is written
-}
-
-// Takes the lock; the image does so in line here.
-inline BSSpinLockGuard::BSSpinLockGuard(BSSpinLock& a_lock) noexcept :
-    _lock(&a_lock)
-{
-    _lock->Lock();
 }
 
 extern BSSpinLock g_monitorLock3273af8;  // rva: 0x3273af8

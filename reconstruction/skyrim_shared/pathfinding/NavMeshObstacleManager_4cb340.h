@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; merged units; the pinned image listing; CrashLogger PDB names; the sources of the included shared headers).
-// Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
+// Code origin: adapted from the cited sibling body and corrected to the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:682
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:640 (BSTHashMap::GetAtImpl and BSTHashMap::GetAt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14058c080.cpp:108 resembles BSTHashMap::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -9,7 +9,7 @@
 // BSTHashMap, GetAt, GetAtImpl, BSTScatterTableEntry, Key, Value, pNext, uiSize, uiFree, uiLastFree, pTerminator, pTable, RemoveFirstEqualFast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SpinLock6437f0: declared and labelled in the included header
 // g_obstacleUpdateLock31ecc90, a_obstacle, entry, hash, Entry, unk20, unk00, unk08: GUESS(low)
-// From the included headers, labelled there: BSTArray (bscore/BSTArray_3c39c0.h); NiRefObject, NiPointer (gamebryo/nimain/NiPointer.h); BSAutoLock (bscore/BSAutoLock_4cb340.h); CRC32Calculator (bscore/CRC32Calculator_8f3030.h)
+// From the included headers, labelled there: BSTArray (bscore/BSTArray_3c39c0.h); NiRefObject, NiPointer (gamebryo/nimain/NiPointer.h); BSAutoLock (bscore/BSAutoLock_4cb340.h); CRC32Calculator (bscore/CRC32Calculator_4cb340.h)
 #pragma once
 
 #include <cstddef>
@@ -18,7 +18,7 @@
 
 #include "bscore/BSAutoLock_4cb340.h"
 #include "bscore/BSTArray_3c39c0.h"
-#include "bscore/CRC32Calculator_8f3030.h"
+#include "bscore/CRC32Calculator_4cb340.h"
 #include "gamebryo/nimain/NiPointer.h"
 #include "skyrim_shared/world/SpinLock6437f0.h"
 

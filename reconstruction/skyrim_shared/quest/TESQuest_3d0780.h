@@ -15,6 +15,7 @@
 #include "bscore/BSTArray_3c39c0.h"
 #include "skyrim_shared/quest/BGSStoryManagerTreeForm_3d0780.h"
 
+class TESFile;
 class TESQuest;
 
 enum class FILL_TYPE : std::uint16_t
