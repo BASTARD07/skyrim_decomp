@@ -33727,6 +33727,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_51c970` | `Function51c970` (GUESS) | `sse-steam-1-7-104` / `0x51c970` / 57 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x51c970.json` | matched | full | - |
 | `unmapped/support/FreeFunction_51c9b0` | `Function51c9b0` (GUESS) | `sse-steam-1-7-104` / `0x51c9b0` / 57 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x51c9b0.json` | matched | full | - |
 | `unmapped/leaves/LeafAddress51c9f0` | `LeafAddress51c9f0::Address` (GUESS) | `sse-steam-1-7-104` / `0x51c9f0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x51c9f0.json` | matched | family | open |
+| `unmapped/support/Kind51ca00_51ca00` | `Function51ca00` (GUESS) | `sse-steam-1-7-104` / `0x51ca00` / 100 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x51ca00.json` | matched | full | - |
 | `skyrim_shared/world/BGSTerrainUtils_51ca70` | `Function51ca70` (GUESS) | `sse-steam-1-7-104` / `0x51ca70` / 49 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x51ca70.json` | matched | full | - |
 | `unmapped/support/FreeFunction_51cab0` | `Function51cab0` (GUESS) | `sse-steam-1-7-104` / `0x51cab0` / 57 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x51cab0.json` | matched | full | - |
 | `unmapped/support/Obj51caf0` | `Function51caf0` (GUESS) | `sse-steam-1-7-104` / `0x51caf0` / 31 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x51caf0.json` | matched | full | - |
@@ -35300,6 +35301,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `leaves/MemberChain2Dtor` | `Function59af20` (GUESS) | `sse-steam-1-7-104` / `0x59af20` / 31 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x59af20.json` | matched | full | - |
 | `unmapped/storage/StorageInit59af40` | `StorageInit59af40::initialize` (GUESS) | `sse-steam-1-7-104` / `0x59af40` / 63 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x59af40.json` | matched | family | open |
 | `unmapped/support/ValueArray_59af80` | `Function59af80` (GUESS) | `sse-steam-1-7-104` / `0x59af80` / 229 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x59af80.json` | matched | full | - |
+| `unmapped/support/RecordNode59b070_59b070` | `Function59b070` (GUESS) | `sse-steam-1-7-104` / `0x59b070` / 174 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x59b070.json` | matched | full | - |
 | `unmapped/support/FreeFunction_59b5e0` | `Function59b5e0` (GUESS) | `sse-steam-1-7-104` / `0x59b5e0` / 92 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x59b5e0.json` | matched | full | - |
 | `unmapped/leaves/ReturnLeaf59c470` | `ReturnLeaf59c470::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x59c470` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x59c470.json` | matched | full | open |
 | `unmapped/support/Owner59c6d0_59c6d0` | `Function59c6d0` (GUESS) | `sse-steam-1-7-104` / `0x59c6d0` / 208 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x59c6d0.json` | matched | full | - |
@@ -50168,6 +50170,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/camera/ThirdPersonState_8fe720` | `ThirdPersonState::UpdateRotation` (COMMUNITY) | `sse-steam-1-7-104` / `0x8fe720` / 254 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8fe720.json` | matched | full | - |
 | - | `ThirdPersonState::UpdateDelayedParameters` (COMMUNITY) | `sse-steam-1-7-104` / `0x8fe830` / 699 | - | - | mapped | - | - |
 | - | `ThirdPersonState::HandleLookInput` (COMMUNITY) | `sse-steam-1-7-104` / `0x8feb00` / 327 | - | - | mapped | - | - |
+| `skyrim/camera/ThirdPersonState_8fec50` | `Function8fec50` (GUESS) | `sse-steam-1-7-104` / `0x8fec50` / 176 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x8fec50.json` | matched | full | - |
 | `skyrim/camera/TweenMenuCameraState_8ff2a0` | `Function8ff2a0` (GUESS) | `sse-steam-1-7-104` / `0x8ff2a0` / 104 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8ff2a0.json` | matched | full | - |
 | `skyrim/camera/TweenMenuCameraState_8ff310` | `TweenMenuCameraState::Begin` (COMMUNITY) | `sse-steam-1-7-104` / `0x8ff310` / 105 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8ff310.json` | matched | full | - |
 | `skyrim/camera/TweenMenuCameraState` | `TweenMenuCameraState::End` (GUESS) | `sse-steam-1-7-104` / `0x8ff380` / 14 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8ff380.json` | matched | full | open |
