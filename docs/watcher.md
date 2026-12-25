@@ -20,7 +20,8 @@ Run one bot process per GitHub login. The bot self-assigns when it starts work o
 For manual work, self-assign in GitHub before writing to the PR. After 6 hours without activity from you on the PR, that
 assignment is removed too; a comment keeps it.
 Only a maintainer assignment counts, and each bot skips PRs held by another maintainer.
-The bot takes one PR at a time ([service setup](pr-bot-service.md)). Separately, an operator holds at most 10 open
+The bot works on up to three PRs at a time, with two more waiting for CI or a review ([service setup](pr-bot-service.md)).
+Separately, an operator holds at most 5 open
 claims, those assigned by hand included. Set `SR_PR_CLAIM_LIMIT` to change that ceiling. The bot returns the
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
 Fix deadline: each poll, `close_overdue_prs` looks at every PR whose current head waits on its author with positive
@@ -173,7 +174,8 @@ three times backs that head off; read the bot's log before re-triggering.
 - Mechanical autofixes restore an accepted definition only when its surrounding base code is still
   present. Before committing, the bot compiles each repaired unit at the contributor's head with the
   pinned recipe. If the compile gate fails, the bot drops the unit's repairs and proceeds with the
-  repairs that pass.
+  repairs that pass. A header trim or licence line keeps the author's self-review valid; a restored
+  function changes code and needs a new one ([self-review](self-review.md)).
 - Fix the bot, not the PR: if a verdict is wrong, land a tooling PR; do not patch around it.
 - Post the author's self-review as its own comment. Use the bot's single sticky for intake status.
 - Never `--admin` merge a PR that touches `reconstruction/**`; only the bot merges those, because the
