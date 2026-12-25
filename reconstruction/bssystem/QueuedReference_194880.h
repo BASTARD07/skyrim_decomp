@@ -7,7 +7,8 @@
 // QueuedReference::CreateAnimationGraph, aspHolder, ProjectToLoadA, BSStaticStringT, QLength, HasAnimationGraphManager, LoadBipedAnimationGraphs, AttemptForceProcess, IO_TASK_PRIORITY, aspReference, apProjects, auiProjectCount, aePriority, spReference, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AnimationSystemUtils, QueuedReferenceAnimationTask, IAnimationGraphManagerLoadingTask, BSTask, IOTask, QueuedFile, PostFlushNotify, BSQueuedResourceCollectionBase, BSModelDB::QueuedHandles, TESModelDB::TESQueuedHandles, QueuedModel, BShkbHkxDB::QueuedHandles: EXE_RTTI; the bases as in the run-time type information of the image
 // pendingCount, needNotifyFlag: CRASHLOGGER_PDB(59818@2026.10.24)
-// projectFiles, loadingState, BSStaticStringT::buffer: GUESS(low); as the unit SimpleAnimationGraphManagerHolder_556360 names them
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:178 (the members of the loading task; names only)
+// projectFiles, loadingState, BSStaticStringT::buffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the unit SimpleAnimationGraphManagerHolder_556360
 // BSTask::refCount, taskData: GUESS(low); as in the merged bssystem/QueuedFile_fc7900.h
 // BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, GetBiped2, IAnimationGraphManagerHolder, BSTSmartPointer, BSTSmartPointer::operator=, a_rhs, BSTSmartPointerIntrusiveRefCount, Acquire, Release, BipedAnim, IncRef, DecRef, root, objects, bufferedObjects, actorRef, BIPOBJECT, item, addon, part, skinTexture, partClone, weaponManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views

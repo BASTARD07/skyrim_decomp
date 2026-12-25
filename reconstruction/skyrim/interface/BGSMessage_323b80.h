@@ -10,7 +10,7 @@
 // TESCondition::InitItem, a_owner: SIBLING(fo4-private@1b765c70, author-permission); the name of the merged unit skyrim_shared/conditions/TESCondition_4a6940.h
 // Sibling source: fo4-private@1b765c70 src/Shared/AI/TESCondition.cpp:172, through that merged unit
 // GetFormFile, AddFormCompileIndex, LookupFormByID, a_form, a_idx, a_id, a_file, a_formID: GUESS(low); the names of the merged unit skyrim/interface/BGSMenuDisplayObject_1d8ff0.h
-// SetFormInitialized, a_set, iconFormID, ownerQuestFormID, g_errorCount_tls_0x774, g_errorsOff332dedc, SetErrorsOff, a_off, kInitializedBit: GUESS(low)
+// SetFormInitialized, a_set, iconFormID, ownerQuestFormID, g_errorCount_tls_0x774, g_errorsOff332dedc, SetErrorsOff, a_off, SkipErrorReport, errorCount, kInitializedBit: GUESS(low)
 // TESForm, BaseFormComponent, TESFile: from the included header, labelled there
 #pragma once
 
@@ -143,6 +143,17 @@ inline void SetErrorsOff(bool a_off)
     if (g_errorsOff332dedc < 0) {
         g_errorsOff332dedc = 0;
     }
+}
+
+// guess: what is left of a step that reported errors. The thread's count is cleared while reports are off and put back,
+// so it is the same afterwards.
+inline void SkipErrorReport()
+{
+    const std::int32_t errorCount = g_errorCount_tls_0x774;
+    SetErrorsOff(true);
+    g_errorCount_tls_0x774 = 0;
+    SetErrorsOff(false);
+    g_errorCount_tls_0x774 = errorCount;
 }
 
 // True when the form was set up before.

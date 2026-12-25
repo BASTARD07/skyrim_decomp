@@ -22,6 +22,7 @@ void BSScript::Internal::IFuncCallQuery::PreSave(IVMSaveLoadInterface& saveLoad)
     }
     table->AddToStringTable(name);
     self.PreSave(saveLoad);
+    // NOTE: original: whether the call was known is asked again for every argument.
     for (std::uint32_t i = 0; i < args.size && known; ++i) {
         args[i].PreSave(saveLoad);
     }

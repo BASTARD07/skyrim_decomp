@@ -123,7 +123,7 @@ public:
     }
 
     std::uint8_t                       unk48[0x28];  // 48
-    std::uint64_t                      unk70;        // 70
+    std::uint64_t                      unk70;        // 70; the start of the map, which merged NiControllerManager_f4feb0.h names stringMap as a whole
     BSTScatterTable<SequenceMapTraits> stringMap;    // 78
 };
 static_assert(offsetof(NiControllerManager, stringMap) == 0x78, "NiControllerManager::stringMap offset");

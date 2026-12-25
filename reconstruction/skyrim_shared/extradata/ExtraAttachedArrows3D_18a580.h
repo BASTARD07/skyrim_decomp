@@ -14,7 +14,7 @@
 // a_num, a_oldSize, a_frontCount, a_shiftCount, a_elemSize: GUESS(low)
 // BSTArray, BSTArray::operator[], BSTArray::a_pos, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base
-// Function637e10, Function18ab60, a_buffer, kHalfWordEndian, unk04, unk0C, unk2C: GUESS(low)
+// Function637e10, Function18ab60, a_buffer, unk04, unk0C, unk2C: GUESS(low)
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the counted base
 #pragma once
 

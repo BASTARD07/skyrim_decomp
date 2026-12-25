@@ -11,14 +11,14 @@
 
 // Refreshes the lights of all geometry below an object; of a switch node only the child that is on. Reports whether
 // that worked for all of it.
-bool ShadowSceneNode::UpdateQueuedObjectLighting(NiAVObject* a_object, ShadowSceneNode* a_sceneNode, bool a_activeLightsOnly, const BSMultiBoundRoom* a_room, const BSPortalSharedNode* a_portal)
+bool ShadowSceneNode::UpdateQueuedObjectLighting(NiAVObject* a_root, ShadowSceneNode* a_scene, bool a_option, const BSMultiBoundRoom* a_roomNode, const BSPortalSharedNode* a_sharedNode)
 {
-    if (!a_object) {
+    if (!a_root) {
         return true;
     }
 
-    NiNode* node = a_object->AsNode();
-    if (!node || a_object->worldBound.radiusBits == 0 || (a_object->flags & kHidden)) {
+    NiNode* node = a_root->AsNode();
+    if (!node || a_root->worldBound.radiusBits == 0 || (a_root->flags & kHidden)) {
         return false;
     }
 
@@ -28,16 +28,16 @@ bool ShadowSceneNode::UpdateQueuedObjectLighting(NiAVObject* a_object, ShadowSce
     if (switchNode) {
         NiAVObject* child = switchNode->GetActiveChild();
         if (child) {
-            result &= UpdateQueuedObjectLighting(child, a_sceneNode, a_activeLightsOnly, a_room, a_portal);
+            result &= UpdateQueuedObjectLighting(child, a_scene, a_option, a_roomNode, a_sharedNode);
         }
     } else {
         for (; i < node->children._freeIdx; ++i) {
             NiAVObject* child = node->children.GetAt(i).get();
             if (child) {
                 if (child->AsGeometry()) {
-                    result &= BSGeometry::AttachNearbyLights(child, a_sceneNode, a_activeLightsOnly, a_room, a_portal);
+                    result &= BSGeometry::AttachNearbyLights(child, a_scene, a_option, a_roomNode, a_sharedNode);
                 } else {
-                    result &= UpdateQueuedObjectLighting(child, a_sceneNode, a_activeLightsOnly, a_room, a_portal);
+                    result &= UpdateQueuedObjectLighting(child, a_scene, a_option, a_roomNode, a_sharedNode);
                 }
             }
         }

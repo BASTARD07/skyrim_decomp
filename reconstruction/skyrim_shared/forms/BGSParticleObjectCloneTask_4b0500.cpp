@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; sibling sources; community headers and CrashLogger names).
 // Code origin: drafted from the pinned image listing; the class members follow the cited sibling declaration.
-// SPDX-License-Identifier: GPL-3.0-only (powerof3/CommonLibSSE declarations through the included header)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // kOwnUses: GUESS(low)
 // 0x4b0500 BGSParticleObjectCloneTask::Process

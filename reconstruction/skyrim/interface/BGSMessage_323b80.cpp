@@ -31,13 +31,8 @@ void BGSMessage::InitItemImpl()
         MESSAGEBOX_BUTTON* button = buttonList->GetItem();
         buttonList = buttonList->GetNext();
         button->conditions.InitItem(this);
-        // guess: forgets the errors of the conditions, so that they are not counted for the form.
-        // NOTE: original; the sibling reports them between the two switches, here only the resetting is left.
-        const std::int32_t errorCount = g_errorCount_tls_0x774;
-        SetErrorsOff(true);
-        g_errorCount_tls_0x774 = 0;
-        SetErrorsOff(false);
-        g_errorCount_tls_0x774 = errorCount;
+        // NOTE: original; the sibling reports the errors of the conditions at this point, here only the switching is left.
+        SkipErrorReport();
     }
 
     SetFormInitialized(this, true);

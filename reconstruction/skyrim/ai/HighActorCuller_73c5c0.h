@@ -26,7 +26,7 @@
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members
 // nVisFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function1514ce0: GUESS(low); at 0x1514ce0, guess: tells whether the bound can be seen from the point
-// NiCullingProcess::unk020, unk070, unk090, unk09C, unk0E8, unk10C, a_other, a_flag, a_point, a_process, a_bound: GUESS(low)
+// NiCullingProcess::unk020, Slot3B to Slot6F, unk070, unk090, unk09C, unk0E8, unk10C, a_other, a_flag, a_point, a_process, a_bound: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -236,8 +236,61 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
-    // The model of the reference. Slot 70 of the class table; the culler calls the function directly.
-    NiAVObject* Get3D2() const;  // callee at 0x2ebce0
+    virtual void Slot3B();  // 3B
+    virtual void Slot3C();  // 3C
+    virtual void Slot3D();  // 3D
+    virtual void Slot3E();  // 3E
+    virtual void Slot3F();  // 3F
+    virtual void Slot40();  // 40
+    virtual void Slot41();  // 41
+    virtual void Slot42();  // 42
+    virtual void Slot43();  // 43
+    virtual void Slot44();  // 44
+    virtual void Slot45();  // 45
+    virtual void Slot46();  // 46
+    virtual void Slot47();  // 47
+    virtual void Slot48();  // 48
+    virtual void Slot49();  // 49
+    virtual void Slot4A();  // 4A
+    virtual void Slot4B();  // 4B
+    virtual void Slot4C();  // 4C
+    virtual void Slot4D();  // 4D
+    virtual void Slot4E();  // 4E
+    virtual void Slot4F();  // 4F
+    virtual void Slot50();  // 50
+    virtual void Slot51();  // 51
+    virtual void Slot52();  // 52
+    virtual void Slot53();  // 53
+    virtual void Slot54();  // 54
+    virtual void Slot55();  // 55
+    virtual void Slot56();  // 56
+    virtual void Slot57();  // 57
+    virtual void Slot58();  // 58
+    virtual void Slot59();  // 59
+    virtual void Slot5A();  // 5A
+    virtual void Slot5B();  // 5B
+    virtual void Slot5C();  // 5C
+    virtual void Slot5D();  // 5D
+    virtual void Slot5E();  // 5E
+    virtual void Slot5F();  // 5F
+    virtual void Slot60();  // 60
+    virtual void Slot61();  // 61
+    virtual void Slot62();  // 62
+    virtual void Slot63();  // 63
+    virtual void Slot64();  // 64
+    virtual void Slot65();  // 65
+    virtual void Slot66();  // 66
+    virtual void Slot67();  // 67
+    virtual void Slot68();  // 68
+    virtual void Slot69();  // 69
+    virtual void Slot6A();  // 6A
+    virtual void Slot6B();  // 6B
+    virtual void Slot6C();  // 6C
+    virtual void Slot6D();  // 6D
+    virtual void Slot6E();  // 6E
+    virtual void Slot6F();  // 6F
+    // The model of the reference.
+    virtual NiAVObject* Get3D2() const;  // 70, callee at 0x2ebce0
 
     TESBoundObject*  objectReference;  // 040
     float            angle[3];         // 048

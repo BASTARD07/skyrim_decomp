@@ -16,6 +16,7 @@
 // BSIRagdollDriver, BSTEventSource, BSTEventSink, BSTransformDeltaEvent, BSAnimationGraphEvent: EXE_RTTI; partial views, the bases of the graph
 // sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lockOwner, lockCount: GUESS(low)
+// NiPointer, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSIntrusiveRefCounted: from the included header, labelled there
 // BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size, hkbCharacterSetup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -86,6 +87,14 @@ public:
     operator bool() const { return m_cBooleanValue != 0; }
 
     char m_cBooleanValue;  // 00
+};
+
+// Holds one reference to a scene object.
+template <class T>
+class NiPointer
+{
+public:
+    T* _ptr;  // 00
 };
 
 // A counted pointer to a Havok object.
@@ -292,7 +301,7 @@ public:
     ProjectDBData*      projectDBData;            // 200
     hkRefPtr<hkbBehaviorGraph> behaviorGraph;      // 208
     Actor*              holder;                   // 210
-    BSFadeNode*         rootNode;                 // 218
+    NiPointer<BSFadeNode> rootNode;               // 218
     hkbGeneratorOutput* generatorOutputs[2];      // 220
     float               interpolationAmounts[2];  // 230
     bhkWorld*           physicsWorld;             // 238

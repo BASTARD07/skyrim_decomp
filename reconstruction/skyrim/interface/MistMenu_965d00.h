@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:249 resembles SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager (not opened while drafting; its name comes through the unit of the callee; CC0-1.0)
 // NiPointer and NiRefObject: from gamebryo/nimain/NiPointer.h; NiQuaternion, NiMatrix3, ToRotation: from gamebryo/nimain/NiQuaternion_2fbdf0.h; MemoryManager: from bscore/MemoryManager.h, labelled there
 // MistMenu, IMenu, SimpleAnimationGraphManagerHolder, SimpleAnimationGraphManagerHolder::animationGraphManager, SimpleAnimationGraphManagerHolder::loadingTask, MenuEventHandler, MistMenu::ambientColors, MistMenu::mistModel, MistMenu::mistModelDBHandle, MistMenu::loadScreenDBHandle, MistMenu::cameraPath, MistMenu::cameraPathNode, MistMenu::cameraPathSequence, MistMenu::cameraPathController, MistMenu::logoShaderProperty, MistMenu::loadScreenModel, MistMenu::originalImageSpace, MistMenu::cameraFOV, MistMenu::angleZ, MistMenu::cameraRotate, MistMenu::showMist, MistMenu::showLoadScreen, MistMenu::unk0A0, MistMenu::unk0A4, MistMenu::unk0A8, MistMenu::unk108, MistMenu::unk10C, MistMenu::unk136, MistMenu::unk137, MistMenu::unk138, MistMenu::unk139: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); pointers to types not used here are kept bare
+// IAnimationGraphManagerHolder: EXE_RTTI
 // MistMenu::InitLoadScreen3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // ModelEntry, ModelEntry::ctrl, ModelEntry::next, ModelEntry::stream, ModelEntry::data, ModelHandle, ModelHandle::_entry: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); short names for the model database's entry and handle types
 // SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager, ar3DForInfo, aePriority, IO_TASK_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the declaration only, as in the unit of the callee, SimpleAnimationGraphManagerHolder_556360.h
@@ -256,10 +257,17 @@ public:
 };
 static_assert(sizeof(IMenu) == 0x30, "IMenu size");
 
-class SimpleAnimationGraphManagerHolder
+// Partial view: the slots after the destructor are left out.
+class IAnimationGraphManagerHolder
 {
 public:
-    virtual ~SimpleAnimationGraphManagerHolder();  // 00
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
+{
+public:
+    ~SimpleAnimationGraphManagerHolder() override;  // 00
 
     bool CreateBackgroundSimpleManager(std::uintptr_t a_unk, NiAVObject* ar3DForInfo, IO_TASK_PRIORITY aePriority);  // callee at 0x556360
 

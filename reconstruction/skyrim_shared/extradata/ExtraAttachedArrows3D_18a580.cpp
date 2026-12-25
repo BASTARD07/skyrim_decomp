@@ -7,9 +7,6 @@
 // Adapted bodies: none in this file; the array members in the header follow the sibling named there
 #include "ExtraAttachedArrows3D_18a580.h"
 
-// guess: the byte-order argument the loader passes for plain two-byte values.
-constexpr std::uint32_t kHalfWordEndian = 2;
-
 // Reads the attached arrows and the two ring positions from a save.
 void ExtraAttachedArrows3D::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
@@ -18,6 +15,6 @@ void ExtraAttachedArrows3D::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     for (std::uint32_t i = 0; i < count; ++i) {
         data[i].Function18ab60(apLoadGameBuffer);
     }
-    apLoadGameBuffer->LoadDataEndian(&nextStorage, sizeof(nextStorage), kHalfWordEndian);
-    apLoadGameBuffer->LoadDataEndian(&oldestStorage, sizeof(oldestStorage), kHalfWordEndian);
+    apLoadGameBuffer->LoadDataEndian(&nextStorage, sizeof(nextStorage), sizeof(nextStorage));
+    apLoadGameBuffer->LoadDataEndian(&oldestStorage, sizeof(oldestStorage), sizeof(oldestStorage));
 }

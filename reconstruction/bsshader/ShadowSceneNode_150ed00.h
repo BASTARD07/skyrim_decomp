@@ -7,11 +7,11 @@
 // ShadowSceneNode, NiSwitchNode, NiNode, NiAVObject: EXE_RTTI
 // ShadowSceneNode_UpdateQueuedObjectLighting, NiSwitchNode_GetActiveChild: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); written UpdateQueuedObjectLighting and GetActiveChild here
 // BSMultiBoundRoom, BSPortalSharedNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only their names are used
-// a_object, a_sceneNode, a_activeLightsOnly, a_room, a_portal: GUESS(low); respelled from the parameter names a comment of fnv_decomp src/bsshader/shadowscenenode.cpp lists
+// a_root, a_scene, a_option, a_roomNode, a_sharedNode: GUESS(low)
 // BSGeometry::AttachNearbyLights: CRASHLOGGER_PDB(59818@2026.10.24); at 0x150ee90
 // NiObjectNET, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local views, the overrides are left out
 // UpdateControllers, PerformOp, AttachProperty, SetMaterialNeedsUpdate, SetDefaultMaterialNeedsUpdateFlag, GetObjectByName, SetSelectiveUpdateFlags, UpdateDownwardPass, UpdateSelectedDownwardPass, UpdateRigidDownwardPass, UpdateWorldBound, UpdateWorldData, UpdateTransformAndBounds, PreAttachUpdate, PostAttachUpdate, OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_data, a_func, a_property, a_needsUpdate, a_name, a_selectiveUpdate, a_selectiveUpdateTransforms, a_rigid, a_arg2, a_parent, a_process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_data, a_func, a_property, a_needsUpdate, a_name, a_selectiveUpdate, a_selectiveUpdateTransforms, a_rigid, a_arg2, a_flag, a_parent, a_process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // name, controllers, extra, extraDataSize, parent, parentIndex, unk03C, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, _data, NiPoint3, NiMatrix3, NiTransform, NiBound, x, y, z, entry, rotate, translate, scale, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBound::radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the merged unit NiNode_ee1330 uses the same name
@@ -196,11 +196,11 @@ static_assert(offsetof(NiSwitchNode, index) == 0x12C, "NiSwitchNode::index offse
 class BSGeometry : public NiAVObject
 {
 public:
-    static bool AttachNearbyLights(NiAVObject* a_object, ShadowSceneNode* a_sceneNode, bool a_activeLightsOnly, const BSMultiBoundRoom* a_room, const BSPortalSharedNode* a_portal);  // 0x150ee90
+    static bool AttachNearbyLights(NiAVObject* a_root, ShadowSceneNode* a_scene, bool a_option, const BSMultiBoundRoom* a_roomNode, const BSPortalSharedNode* a_sharedNode);  // 0x150ee90
 };
 
 class ShadowSceneNode : public NiNode
 {
 public:
-    static bool UpdateQueuedObjectLighting(NiAVObject* a_object, ShadowSceneNode* a_sceneNode, bool a_activeLightsOnly, const BSMultiBoundRoom* a_room, const BSPortalSharedNode* a_portal);  // compared: 0x150ed00
+    static bool UpdateQueuedObjectLighting(NiAVObject* a_root, ShadowSceneNode* a_scene, bool a_option, const BSMultiBoundRoom* a_roomNode, const BSPortalSharedNode* a_sharedNode);  // compared: 0x150ed00
 };

@@ -218,13 +218,13 @@ public:
         BSSimpleList<DialogueResponse*>  responses;        // 18
         TESQuest*                        parentQuest;      // 28
         TESTopicInfo*                    parentTopicInfo;  // 30
-        TESTopic*                        parentTopic;      // 38
+        TESTopic*                        parentTopic;      // 38; merged MenuTopicManager_5ee620.h and _5f0ec0.h give this name to the pointer at 50
         BSSimpleList<DialogueResponse*>* currentResponse;  // 40
         bool                             unk48;            // 48
         bool                             neverSaid;        // 49
         std::uint16_t                    unk4A;            // 4A
         std::uint32_t                    unk4C;            // 4C
-        TESTopic*                        unk50;            // 50
+        TESTopic*                        unk50;            // 50; the topic pointer those two units read
     };
     static_assert(sizeof(Dialogue) == 0x58, "Dialogue size");
 

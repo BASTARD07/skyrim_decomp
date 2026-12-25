@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; sibling sources; community headers and CrashLogger names).
 // Code origin: drafted from the pinned image listing; the class members follow the cited sibling declaration.
-// SPDX-License-Identifier: GPL-3.0-only (powerof3/CommonLibSSE declarations through the included header)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: NiPointer4b0500 follows NiPointer of the merged gamebryo/nimain/NiAVObject_ee09b0.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_6_f4.cpp:195
 // BGSParticleObjectCloneTask, IOTask, BSTask, TES: EXE_RTTI; the class table of the image has the compared function in slot 05

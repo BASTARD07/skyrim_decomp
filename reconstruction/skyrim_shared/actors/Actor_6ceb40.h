@@ -8,7 +8,7 @@
 // HitData::percentBlocked, HitData::resistedPhysicalDamage, HitData::resistedTypedDamage, HitData::stagger, HitData::sneakAttackBonus, HitData::bonusHealthDamageMult, HitData::pushBack, HitData::reflectedDamage, HitData::criticalDamageMult, HitData::flags, HitData::equipIndex, HitData::skill, HitData::damageLimb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::a_rhs, Actor, TESObjectREFR, TESObjectREFR::AsProjectile, Projectile, BGSAttackData, TESObjectWEAP, MagicItem, SpellItem, VATSCommand: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Slot3B to Slot8E: GUESS(low); placeholders that keep AsProjectile at slot 8F
-// HitData::GetHitPosition, HitData::GetHitDirection: GUESS(low); the image hands the call copies of both vectors, so the getters return by value
+// HitData::GetHitPosition, HitData::GetHitDirection: GUESS(low); both return by value
 // ActorPtr, ObjectRefPtr, kFullForceScale, unk24: GUESS(low)
 #pragma once
 

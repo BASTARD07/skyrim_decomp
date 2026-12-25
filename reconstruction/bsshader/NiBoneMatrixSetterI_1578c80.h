@@ -75,7 +75,7 @@ static_assert(offsetof(NiSkinInstance, boneMatrices) == 0x48, "boneMatrices offs
 
 struct ConstantPool3331f40
 {
-    // Gives the shader constant buffer with room for a number of rows, open for writing at slotData.
+    // Gives the shader constant buffer with room for a number of rows, open for writing at outBuffer.
     ID3D11Buffer** Function10104f0(std::uint32_t slotSize, void** outBuffer, std::uint32_t slot);  // callee at 0x10104f0
 };
 

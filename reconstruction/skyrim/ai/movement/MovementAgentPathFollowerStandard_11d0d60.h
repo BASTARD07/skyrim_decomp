@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_9_f2.cpp:195
 // MovementAgent, IPipelineStageInterface, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent, MovementAgentPathFollowerStandard, IMovementControllerRegisterInterface, IMovementSelectIdle: EXE_RTTI; partial views, the bases as in the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h
 // IMovementInterface, IMovementState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MovementAgent::movementState: GUESS(low); the name of that unit
+// MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24)
 // RegisterInterface, UnregisterInterface, a_key, a_handler: GUESS(low); the names and slots of that unit
 // MovementAgentPathFollowerStandard::PickPathStartIdle, pRegisterInterface, spStoredIdle, IMovementControllerRegisterInterface::GetInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IdleResultMovementData, DynamicAnimationFilename, MovementCorrection, eCorrectionType, PathIdleData, refCount, Correction, IdleData, MovementSelectIdleUtils: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views, the sizes are those of the listing

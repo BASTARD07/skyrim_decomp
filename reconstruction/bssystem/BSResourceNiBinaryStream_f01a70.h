@@ -90,7 +90,7 @@ public:
     // Writes bytes whose components are stored in the other byte order; without component sizes the bytes go out unchanged.
     std::uint32_t Functionf01a70(const void* a_buffer, std::uint32_t a_bytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);  // compared: 0xf01a70
 
-    std::uint32_t Functionf018a0(const void* a_buffer, std::uint32_t a_bytes);  // callee at 0xf018a0; writes the bytes as they are. Its merged unit declares no result; this caller keeps one across a later call and returns it
+    std::uint32_t Functionf018a0(const void* a_buffer, std::uint32_t a_bytes);  // callee at 0xf018a0; writes the bytes as they are; guess: gives the number of bytes written, although its merged unit declares no result
 
     BSResource::Stream* stream;     // 20
     BufferType*         buffer;     // 28
