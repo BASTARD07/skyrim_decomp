@@ -81,6 +81,8 @@ struct BSTSmallArray
     std::uint32_t size() const { return _size; }
     // True when there is no entry.
     bool empty() const { return size() == 0; }
+    // NOTE: begin and end give an iterator here and a plain pointer in BSAnimationGraphManager_bc1a80.h. Each unit matches
+    // only with its own form; why the original differed is not known.
     // The first entry, or null when there is none.
     BSTArrayIterator<T> begin() { return empty() ? nullptr : data(); }
     // One past the last entry, or null when there is none.

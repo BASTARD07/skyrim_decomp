@@ -2,20 +2,24 @@
 // Code origin: drafted from the pinned image listing, then aligned with the sibling body named in the .cpp; other followed bodies are named there too
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IAnimationGraphManagerHolder, NotifyAnimationGraph, GetAnimationGraphManagerImpl, SetAnimationGraphManagerImpl, PopulateGraphNodesToTarget, ConstructAnimationGraph, Unk_06, Unk_07, SetupAnimEventSinks, Unk_09, CreateAnimationChannels, PostCreateAnimationGraphManager, Unk_0C, a_eventName, a_out, a_in, a_nodes, a_animGraph, a_animGraphMgr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSmartPointer, _ptr, BSIntrusiveRefCounted, _refCount, DecRef, BSAnimationGraphManager, BShkbAnimationGraph, BSAnimationGraphChannel, NiAVObject, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSTSmartPointer, _ptr, BSIntrusiveRefCounted, _refCount, DecRef, BSAnimationGraphManager, BShkbAnimationGraph, BSAnimationGraphChannel, BSAnimationGraphEvent, NiAVObject, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, _allocator, _data, _capacity, _size, ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSScrapArray is an alias there
 // Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function553bc0, Functionbc0560, counted, object, a_channels, nodes, manager, set, result: GUESS(low)
+// Function553bc0, Functionbc0560, object, a_channels, nodes, manager, set, result: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:37 resembles BSScrapArray::~BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_o2.cpp:890
+// BSTEventSink: declared and labelled in declarations/BSTEventSink.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
+#include "declarations/BSTEventSink.h"
+
+struct BSAnimationGraphEvent;
 class BSAnimationGraphChannel;
 class BSFixedString;
 class BShkbAnimationGraph;
@@ -99,17 +103,15 @@ public:
 };
 static_assert(sizeof(BSScrapArray<NiAVObject*>) == 0x20, "BSScrapArray size");
 
-class BSAnimationGraphManager
+// Partial view: the members after the count are not declared.
+class BSAnimationGraphManager :
+    public BSTEventSink<BSAnimationGraphEvent>,  // 00
+    public BSIntrusiveRefCounted                 // 08
 {
 public:
-    virtual ~BSAnimationGraphManager();  // 00
-
-    // Gives up one reference and returns how many are left.
-    std::uint32_t DecRef() const { return counted.DecRef(); }
+    ~BSAnimationGraphManager() override;  // 00
 
     bool Functionbc0560(BSScrapArray<NiAVObject*>& a_nodes);
-
-    BSIntrusiveRefCounted counted;  // 08
 };
 
 class IAnimationGraphManagerHolder

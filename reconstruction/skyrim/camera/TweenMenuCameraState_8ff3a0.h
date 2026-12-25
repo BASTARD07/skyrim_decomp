@@ -12,7 +12,8 @@
 // BSTSmartPointer, NiPointer, NiNode, NiAVObject, NiRefObject, DeleteThis, local, NiTransform, rotate, translate, scale, NiMatrix3, entry, NiPoint3, NiQuaternion, w, x, y, z, NiUpdateData, time, flags, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting, Setting::data, Setting::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first member stands for the virtual table
 // TESCamera, TESCamera::GetNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged header skyrim/camera/TESCamera.h
-// NiAVObject::Functionee0930, a_out, object, remaining, a_matrix, refCount, ptr, unk00, unk000, unk08, unk0C, unk10, unk138, unk1C: GUESS(low)
+// NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_out, object, remaining, a_matrix, refCount, ptr, unk00, unk000, unk08, unk0C, unk10, unk138, unk1C: GUESS(low)
 // g_setting20ba748, g_setting20ba730, g_setting20ba778, g_unk327560c: GUESS(low); guess: two turning speeds, the zoom speed and the seconds since the last frame
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowlightshader.cpp:4116 resembles NiPoint2::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:23781 resembles NiPoint2::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -140,7 +141,7 @@ public:
 class NiAVObject : public NiRefObject
 {
 public:
-    void Functionee0930(NiUpdateData& a_data);  // callee: 0xee0930
+    void UpdateObjectUpwards(NiUpdateData& a_data);  // callee: 0xee0930
 
     std::uint64_t unk10[7];  // 10
     NiTransform   local;     // 48

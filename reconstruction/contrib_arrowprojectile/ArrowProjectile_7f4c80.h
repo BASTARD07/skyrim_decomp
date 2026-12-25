@@ -6,7 +6,7 @@
 // ArrowProjectile, TESObjectREFR, TESObjectREFR::~TESObjectREFR, Get3D2, parentCell, TESObjectCELL, GetbhkWorld, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCollisionObject, bhkCollisionObject, GetRigidBody: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkRigidBody, bhkWorldObject, bhkWorld, CFilter, GetCollisionFilter, SetCollisionFilter, MoveToWorld: from bshavok/bhkRigidBody.h, labelled there
-// MissileProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner follows the sister function and the CrashLogger names of the functions around it
+// Projectile, MissileProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner follows the sister function and the CrashLogger names of the functions around it
 // MakeClutter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kClutter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kLayerMask, a_body, collision, filter, world, unk08, Unk_01 to Unk_6F: GUESS(low)
@@ -158,7 +158,12 @@ public:
 };
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR parentCell offset");
 
-class MissileProjectile : public TESObjectREFR
+// Partial view: the members are not declared.
+class Projectile : public TESObjectREFR
+{
+};
+
+class MissileProjectile : public Projectile
 {
 public:
     // Turns the body into clutter: gives it the clutter layer and puts it into the world of the projectile's cell.

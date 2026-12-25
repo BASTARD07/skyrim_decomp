@@ -26,7 +26,7 @@ void AutoVanityState::Update(BSTSmartPointer<TESCameraState>&)
         cameraRoot->local.rotate = newMatrix;
         cameraRoot->local.translate = newPosition;
         NiUpdateData update{};
-        cameraRoot->Functionee0930(update);
+        cameraRoot->UpdateObjectUpwards(update);
     }
 
     rotation -= g_setting20ba018.data;

@@ -27,5 +27,5 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
     // NOTE: original; the node is used here even when the camera gave none
     cameraRoot->local.translate = translation;
     NiUpdateData update{};
-    cameraRoot->Functionee0930(update);
+    cameraRoot->UpdateObjectUpwards(update);
 }

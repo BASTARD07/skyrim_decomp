@@ -24,7 +24,7 @@ void TweenMenuCameraState::Update(BSTSmartPointer<TESCameraState>&)
         newRotation.ToRotation(newMatrix);
         cameraRoot->local.rotate = newMatrix;
         NiUpdateData update;
-        cameraRoot->Functionee0930(update);
+        cameraRoot->UpdateObjectUpwards(update);
     }
 
     if (endingState && currentAddedFOV == targetAddedFOV) {
