@@ -165,11 +165,12 @@ namespace BSGraphics
     {
         RendererData();  // compared: 0x1013cf0
 
-        // Empties every table of render targets and sets the clear colour to zero. The tables may hold anything, so it
-        // does not rely on what the constructors of their entries do.
+        // Empties every table of render targets and sets the clear colour to zero.
         void ClearTables()
         {
             std::memset(renderTargets, 0, sizeof(renderTargets));
+            // NOTE: original clears the depth tables twice when the renderer is made: every entry clears itself first, and
+            // then all tables are cleared here together.
             std::memset(depthStencils, 0, sizeof(depthStencils));
             std::memset(cubemapRenderTargets, 0, sizeof(cubemapRenderTargets));
             std::memset(texture3DRenderTargets, 0, sizeof(texture3DRenderTargets));

@@ -279,8 +279,7 @@ public:
     template <class M>
     void Register(typename MessageHandler<M>::Pointer a_handler)
     {
-        Value old;
-        old.wrapper = nullptr;
+        Value old = { nullptr };
         if (Function6c24d0(&handlers, MessageType<M>::Id(), &old.word)) {
             freeList.Free(old.wrapper);
         }

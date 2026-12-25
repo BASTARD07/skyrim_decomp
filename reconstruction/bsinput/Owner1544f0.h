@@ -1,5 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below. Stamped as a twin of matched 0x1598ef0 (bsinput/BSWin32SystemUtility_1598ef0): source copied, names replaced by placeholders.
+// Code origin: adapted from this project's reconstruction of 0x1598ef0 (bsinput/BSWin32SystemUtility_1598ef0); names as labelled below.
+// Adapted bodies: only in the .cpp; this header defines no compared function.
 // SPDX-License-Identifier: CC0-1.0
 // Function1544f0, Owner1544f0: GUESS(low) STANDIN
 // BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
