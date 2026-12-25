@@ -273,7 +273,12 @@ self-review, files out of scope, functions already on main, the limits per PR, a
 without a finding is left alone and waits for its slot. On a finding the bot takes the claim, repairs the PR or posts its
 usual comment, and gives the claim back. The comment is the ordinary status comment, so the other bots read it too and do
 not repeat the check. It does not look at failed CI jobs, nor at the source of a PR whose target rows the bot still has to
-publish; a normal slot does.
+publish; a normal slot does. A PR first held for its self-review is not looked at again when the review arrives: its
+source problems wait for a normal slot, unless the author pushes. A repair here may compile, beside the normal workers.
+
+An early comment is an ordinary hold or rejection, so the 24 hours to fix it start then, also when no slot would have
+reached the PR for hours. While a fault keeps other PRs from starting, no early check starts either. A GitHub failure in
+an early check backs off the whole bot, as in any slot.
 
 ### Status board
 
