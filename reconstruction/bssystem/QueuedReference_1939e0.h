@@ -6,9 +6,9 @@
 // AutoMemContext, BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from the included headers, labelled there
 // QueuedReference, TESBoundObject::GetDestructibleForm: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueueModels, QPriority, iKey, hRef, QueueChildData, AddRequest, QueueFiles, GetTESModel, GetVisibleDistant, IO_TASK_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObject, IsMarker, TESBoundObject, TESModel, GetModel, BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, BGSDestructibleObjectForm, TESObjectREFR, OBJ_REFR, objectReference, data, ObjectRefHandle, BSModelDB, DBTraits, ArgsType, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
+// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObject, IsMarker, TESBoundObject, TESModel, GetModel, BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, BGSDestructibleObjectForm, TESObjectREFR, OBJ_REFR, objectReference, data, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, ObjectRefHandle, BSModelDB, DBTraits, ArgsType, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
 // Function19ce40, Function1aa120, g_tls_0x5d4, uiMemoryContext, uiModelHandleIndex, a_object: GUESS(low); names of merged units of this project
-// AnimationEventSink, AnimationGraphHolder, GetLODMult, kMarkerLODMult, handleCount, a_model, a_args, a_parent, a_loadLevel, a_priority, a_reference, Unk_*, unk*: GUESS(low)
+// GetLODMult, kMarkerLODMult, handleCount, a_model, a_args, a_parent, a_loadLevel, a_priority, a_reference, Unk_*, unk*: GUESS(low)
 // Adapted bodies: QueuedReference::QueueModels and QueuedReference::QPriority follow f4g_1400e1ac0.cpp:394, GetLODMult f4blk_1400e0000_3_o2.cpp:447
 #pragma once
 
@@ -165,18 +165,21 @@ public:
 
 std::uint32_t Function1aa120(TESBoundObject* a_object);  // callee at 0x1aa120; guess: the detail multiplier for the kind of object
 
-// The base at 30 that receives animation events.
-class AnimationEventSink
+struct BSAnimationGraphEvent;
+
+// The base at 30, which receives animation events here.
+template <class Event>
+class BSTEventSink
 {
 public:
-    virtual ~AnimationEventSink();  // 00
+    virtual ~BSTEventSink();  // 00
 };
 
 // The base at 38 that holds the animation graphs.
-class AnimationGraphHolder
+class IAnimationGraphManagerHolder
 {
 public:
-    virtual ~AnimationGraphHolder();  // 00
+    virtual ~IAnimationGraphManagerHolder();  // 00
 };
 
 // What a reference places in the world. Partial view.
@@ -186,7 +189,7 @@ struct OBJ_REFR
 };
 
 // Partial view: the members after the base object are left out.
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public AnimationEventSink, public AnimationGraphHolder
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     TESModel* GetTESModel() const;        // callee at 0x2eebe0

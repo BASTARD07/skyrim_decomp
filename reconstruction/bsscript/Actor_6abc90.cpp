@@ -15,10 +15,10 @@ void Actor::FindHorsetoRideOnLoad()
     }
 
     Actor* horse = nullptr;
-    ObjectRefHandlePtr reference(extraList.GetHorse());
+    ObjectRefHandlePtr        ownHorse(extraList.GetHorse());
+    NiPointer<TESObjectREFR>& reference = ownHorse;
     if (!reference) {
-        // the assignment belongs to the base; the handle's pointer has none of its own
-        reference.NiPointer<TESObjectREFR>::operator=(Function6b5f30(false));
+        reference = Function6b5f30(false);
     }
     if (reference) {
         horse = reference->AsActor();

@@ -12,7 +12,7 @@
 // ActorState, ActorState::ActorState1, ActorState::ActorState2, ActorState::actorState1, ActorState::actorState2, ActorState1::sitSleepState, ActorState1::flyState, ActorState2::weaponState, ActorState::GetSitSleepState, ActorState::GetFlyState, ActorState::GetWeaponState, ActorState::IsFlying, ActorState::IsWeaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SIT_SLEEP_STATE, SIT_SLEEP_STATE::kNormal, SIT_SLEEP_STATE::kWantToStand, FLY_STATE, FLY_STATE::kNone, FLY_STATE::kPerching, WEAPON_STATE, WEAPON_STATE::kDrawn, WEAPON_STATE::kSheathing, Setting, Setting::~Setting, Setting::Data, Setting::data, Setting::name, b, i, u, f, s: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fMountedMaxLookingDown, fHorseMaxUpwardPitch, fSittingMaxLookingDown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); guess: that these are the same settings, matched by their use only
-// WEAPON_STATE::WEAPON_STATE_COUNT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from src/f4staging/f4blk_140ab0000_c_o2.cpp:1296, read in review
+// WEAPON_STATE::WEAPON_STATE_COUNT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from src/f4staging/f4blk_140ab0000_c_o2.cpp:1296; read after the match
 // maxAngle, minAngle, rider, ActorState::IsSittingDownOrUp, ActorProcess, ActorProcess::Function723430, a_value, g_actor31df300, g_player3230778, g_setting20a0470, g_setting20b3ec8, kDegreesToRadians, kQuarterTurn: GUESS(low)
 // unk00, unk08, unk10, unk18, unk21, unk30, unk38, unk68, unkD0: GUESS(low)
 #pragma once
@@ -152,7 +152,7 @@ public:
     void SetRotationX(float a_angle);  // compared: 0x692eb0
 
     bool GetMountedBy(NiPointer<Actor>& a_outRider);  // callee at 0x6d33d0
-    bool IsOnFlyingMount();                           // callee at 0x6abb10
+    bool IsOnFlyingMount() const;                     // callee at 0x6abb10
 
     std::uint64_t unkD0[5];        // D0
     ActorProcess* currentProcess;  // F8

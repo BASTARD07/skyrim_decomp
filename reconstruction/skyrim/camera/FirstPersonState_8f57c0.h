@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; the executable's RTTI through the included header).
+// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; the executable's run-time type information).
 // Code origin: adapted from the cited sibling body; offsets, sizes and order come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_4_f2.cpp:119
@@ -13,12 +13,62 @@
 // g_player3230778, g_controlMap31a5690, g_playerControls31a5698, g_secondsSinceLastFrame3275608: GUESS(low)
 // Adapted bodies: BSClamp, after the cited sibling body.
 // g_sittingReturnSpeed20ba048, g_sittingTurnSpeed20ba060, g_sittingMaxRotation20ba078, unk00, unk18, unk20, unk28, unk30: GUESS(low)
+// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// BGSDefaultObjectManager, BSTSingletonImplicit: EXE_RTTI; the class as in the merged skyrim_shared/forms/BGSApparatus_286e20.h
+// BGSDefaultObjectManager::objects, BGSDefaultObjectManager::objectInit, BGSDefaultObjectManager::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDefaultObjectManager::ObjectIfReady, kDefaultObjectSlots, slot, singleton: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "skyrim_shared/forms/BGSApparatus_286e20.h"
+// Partial view: the slots after the destructor are left out.
+class TESForm
+{
+public:
+    virtual ~TESForm();  // 00
+
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+template <class T>
+struct BSTSingletonImplicit
+{
+};
+
+class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager>
+{
+public:
+    // The number of default object slots in this build.
+    static constexpr std::uint32_t kDefaultObjectSlots = 0x174;
+
+    BGSDefaultObjectManager();
+    ~BGSDefaultObjectManager() override;
+
+    // The manager is built the first time any thread asks for it.
+    static BGSDefaultObjectManager* GetSingleton()
+    {
+        static BGSDefaultObjectManager singleton;
+        return &singleton;
+    }
+
+    // A slot's object once the data files have filled it; nothing before.
+    TESForm* ObjectIfReady(std::uint32_t slot) const { return objectInit[slot] ? objects[slot] : nullptr; }
+
+    // 020
+    TESForm* objects[kDefaultObjectSlots];
+    // BC0
+    bool objectInit[kDefaultObjectSlots];
+};
+static_assert(0xD38 == sizeof(BGSDefaultObjectManager), "size of the default object manager in the CrashLogger layout");
 
 // Keeps a value between two bounds.
 template <class T>

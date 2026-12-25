@@ -88,7 +88,7 @@ namespace BSGraphics
         Texture() : texture(nullptr), UAV(nullptr), resourceView(nullptr), height(0), width(0), unk1C(0), refCount(0) {}
 
         // Textures come from the engine heap.
-        static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+        static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         ID3D11Resource*            texture;       // 00
         ID3D11UnorderedAccessView* UAV;           // 08

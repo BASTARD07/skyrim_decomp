@@ -17,12 +17,14 @@
 // BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, NiPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // the callback of RemoveAll follows the merged unmapped/support/FreeFunction_17f6b0.cpp
 // ObjectRefHandle, BSSimpleList::item, BSSimpleList::next, AIProcess::unk18: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk18 runs up to the next member used
-// ObjectRefHandlePtr, ObjectRefHandleList, TESForm::kDisabledBit, TESObjectREFR::AsActor, BSSimpleList::DestroyCallback, a_destroy, a_context, a_level, a_size, unk08, unk14, unk18, unk1B, unk30, unk5C, unk71, unkA0, unk138: GUESS(low)
+// ExtraDataList::~ExtraDataList, BSExtraData, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of BaseExtraList stand in ExtraDataList itself here; BSReadWriteLock: from bscore/BSReadWriteLock.h, labelled there
+// ObjectRefHandlePtr, ObjectRefHandleList, TESForm::kDisabledBit, TESObjectREFR::AsActor, BSSimpleList::DestroyCallback, a_destroy, a_context, a_level, a_size, unk08, unk14, unk18, unk1B, unk30, unk5C, unk90, unkA0, unk138: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSReadWriteLock.h"
 #include "bscore/MemoryManager.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
@@ -75,6 +77,8 @@ using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInt
 using ObjectRefHandleList = BSSimpleList<ObjectRefHandle>;
 static_assert(sizeof(ObjectRefHandleList) == 0x10, "ObjectRefHandleList size");
 
+class BSExtraData;
+
 class ExtraDataList
 {
 public:
@@ -82,7 +86,14 @@ public:
     ObjectRefHandleList* Function165910();  // callee at 0x165910
     // guess: tells whether the reference takes the opposite state of its parent.
     std::uint8_t Function165790();  // callee at 0x165790
+
+    virtual ~ExtraDataList();  // 00
+
+    BSExtraData*    data;      // 08
+    void*           presence;  // 10
+    BSReadWriteLock _lock;     // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 enum class FormType : std::uint8_t
 {
@@ -122,7 +133,7 @@ public:
 
     std::uint8_t  unk30[0x40];  // 30
     ExtraDataList extraList;    // 70
-    std::uint8_t  unk71[0x2F];  // 71
+    std::uint64_t unk90[2];     // 90
 };
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");

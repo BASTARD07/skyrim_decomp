@@ -30,9 +30,7 @@ void TESNPC::GenerateFlattenedHeadPartArray(BSScrapArray<BGSHeadPart*>& a_headPa
                 BGSHeadPart**                             part = defaults->begin();
                 BGSHeadPart** const                       last = defaults->end();
                 for (; part != last; ++part) {
-                    if (mergeHeadParts(*part) != BSContainer::Continue) {
-                        break;
-                    }
+                    mergeHeadParts(*part);
                 }
             }
         }

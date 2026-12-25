@@ -2,7 +2,9 @@
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_7_f2.cpp:210
-// NiInterpolator, NiMatrix3: from the included headers, labelled there
+// NiMatrix3, NiRefObject: from the included headers, labelled there
+// NiObject, NiInterpolator, NiInterpolator::lastTime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiInterpolator::unk14, Slot02 to Slot38: GUESS(low)
 // NiBlendAccumTransformInterpolator, NiBlendInterpolator: EXE_RTTI
 // AddInterpInfo, pkInterpolator, fWeight, cPriority, fEaseSpinner, NiQuatTransform, HierApply, kAccum, IsTranslateValid, IsRotateValid, IsScaleValid, IsTransformInvalid, AccumArrayItem, ClearValues, m_fLastTime, m_kAccumTransform, m_kAccumulatedTransformValue, m_pkAccumArray, m_bReset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, NiQuaternion, x, y, z, w: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -18,8 +20,8 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "gamebryo/nianimation/NiInterpolator.h"
 #include "gamebryo/nimain/NiMatrix3_ede280.h"
+#include "gamebryo/nimain/NiPointer.h"
 
 extern const NiMatrix3    g_identityRotation20ced98;  // rva: 0x20ced98
 extern const std::uint8_t g_noIndex1a52960;           // rva: 0x1a52960; the index that stands for no entry
@@ -75,6 +77,76 @@ public:
     float        scale;      // 1C
 };
 static_assert(sizeof(NiQuatTransform) == 0x20, "NiQuatTransform size");
+
+// Partial view: the slots are named by number.
+class NiObject : public NiRefObject
+{
+public:
+    virtual void Slot02();  // 02
+    virtual void Slot03();  // 03
+    virtual void Slot04();  // 04
+    virtual void Slot05();  // 05
+    virtual void Slot06();  // 06
+    virtual void Slot07();  // 07
+    virtual void Slot08();  // 08
+    virtual void Slot09();  // 09
+    virtual void Slot0A();  // 0A
+    virtual void Slot0B();  // 0B
+    virtual void Slot0C();  // 0C
+    virtual void Slot0D();  // 0D
+    virtual void Slot0E();  // 0E
+    virtual void Slot0F();  // 0F
+    virtual void Slot10();  // 10
+    virtual void Slot11();  // 11
+    virtual void Slot12();  // 12
+    virtual void Slot13();  // 13
+    virtual void Slot14();  // 14
+    virtual void Slot15();  // 15
+    virtual void Slot16();  // 16
+    virtual void Slot17();  // 17
+    virtual void Slot18();  // 18
+    virtual void Slot19();  // 19
+    virtual void Slot1A();  // 1A
+    virtual void Slot1B();  // 1B
+    virtual void Slot1C();  // 1C
+    virtual void Slot1D();  // 1D
+    virtual void Slot1E();  // 1E
+    virtual void Slot1F();  // 1F
+    virtual void Slot20();  // 20
+    virtual void Slot21();  // 21
+    virtual void Slot22();  // 22
+    virtual void Slot23();  // 23
+    virtual void Slot24();  // 24
+};
+
+class NiInterpolator : public NiObject
+{
+public:
+    virtual void Slot25();  // 25
+    virtual void Slot26();  // 26
+    virtual void Slot27();  // 27
+    virtual void Slot28();  // 28
+    virtual void Slot29();  // 29
+    virtual void Slot2A();  // 2A
+    virtual void Slot2B();  // 2B
+    virtual void Slot2C();  // 2C
+    virtual void Slot2D();  // 2D
+    virtual void Slot2E();  // 2E
+    virtual void Slot2F();  // 2F
+    virtual void Slot30();  // 30
+    virtual void Slot31();  // 31
+    virtual void Slot32();  // 32
+    virtual void Slot33();  // 33
+    virtual void Slot34();  // 34
+    virtual void Slot35();  // 35
+    virtual void Slot36();  // 36
+    virtual void Slot37();  // 37
+    virtual void Slot38();  // 38
+
+    float         lastTime;  // 10
+    std::uint32_t unk14;     // 14
+};
+static_assert(sizeof(NiInterpolator) == 0x18, "NiInterpolator size");
 
 struct InterpArrayItem;
 

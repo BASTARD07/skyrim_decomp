@@ -48,6 +48,7 @@ void BGSStoryManagerNodeBase::InitItemImpl()
             } else if (siblingID == 0) {
                 index = BGSStoryManagerBranchNode::kFirst;
             }
+            // NOTE: original keeps two calls, one for a node without a known place and one for an index
             if (index == BGSStoryManagerBranchNode::kLast) {
                 parentNode->Append(this);
             } else {

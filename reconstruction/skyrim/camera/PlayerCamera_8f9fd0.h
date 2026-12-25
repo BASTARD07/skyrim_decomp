@@ -10,6 +10,10 @@
 // PlayerCamera::SetCameraState: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter, PlayerCharacter::Get3D1, a_firstPerson: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_player3230778, g_animatedTransitionTime20ba4c8, PlayerCamera::IsInThirdPersonState, refCount, ptr, held, a_object, a_from, a_to, a_duration, a_type, a_id, unk*, Slot*: GUESS(low)
+// NiObject, NiAVObject, NiAVObject::name, NiAVObject::controllers, NiAVObject::extra, NiAVObject::extraDataSize, NiAVObject::maxSize, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::collisionObject, NiAVObject::local, NiAVObject::world, NiAVObject::previousWorld, NiAVObject::worldBound, NiAVObject::flags, NiAVObject::userData, NiAVObject::fadeAmount, NiAVObject::lastUpdatedFrameCounter, NiAVObject::unk108, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiMatrix3, NiMatrix3::entry, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiBound, NiBound::center, NiBound::radius: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first five members lie in its base class there
+// NiAVObject::unk2C, NiAVObject::unk3C, Slot02 to Slot34: GUESS(low)
+// NiAVObject::GetObjectByName, a_name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -17,7 +21,118 @@
 #include <intrin.h>
 
 #include "bscore/BSFixedString.h"
-#include "declarations/NiAVObject.h"
+#include "gamebryo/nimain/NiPointer.h"
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+struct NiMatrix3
+{
+    float entry[3][3];  // 00
+};
+
+struct NiTransform
+{
+    NiMatrix3 rotate;     // 00
+    NiPoint3  translate;  // 24
+    float     scale;      // 30
+};
+
+struct NiBound
+{
+    NiPoint3 center;  // 00
+    float    radius;  // 0C
+};
+
+class NiNode;
+
+// The slots that are not used here are named by number.
+class NiObject : public NiRefObject
+{
+public:
+    virtual void Slot02();  // 02
+    virtual void Slot03();  // 03
+    virtual void Slot04();  // 04
+    virtual void Slot05();  // 05
+    virtual void Slot06();  // 06
+    virtual void Slot07();  // 07
+    virtual void Slot08();  // 08
+    virtual void Slot09();  // 09
+    virtual void Slot0A();  // 0A
+    virtual void Slot0B();  // 0B
+    virtual void Slot0C();  // 0C
+    virtual void Slot0D();  // 0D
+    virtual void Slot0E();  // 0E
+    virtual void Slot0F();  // 0F
+    virtual void Slot10();  // 10
+    virtual void Slot11();  // 11
+    virtual void Slot12();  // 12
+    virtual void Slot13();  // 13
+    virtual void Slot14();  // 14
+    virtual void Slot15();  // 15
+    virtual void Slot16();  // 16
+    virtual void Slot17();  // 17
+    virtual void Slot18();  // 18
+    virtual void Slot19();  // 19
+    virtual void Slot1A();  // 1A
+    virtual void Slot1B();  // 1B
+    virtual void Slot1C();  // 1C
+    virtual void Slot1D();  // 1D
+    virtual void Slot1E();  // 1E
+    virtual void Slot1F();  // 1F
+    virtual void Slot20();  // 20
+    virtual void Slot21();  // 21
+    virtual void Slot22();  // 22
+    virtual void Slot23();  // 23
+    virtual void Slot24();  // 24
+};
+
+class NiAVObject : public NiObject
+{
+public:
+    virtual void Slot25();  // 25
+    virtual void Slot26();  // 26
+    virtual void Slot27();  // 27
+    virtual void Slot28();  // 28
+    virtual void Slot29();  // 29
+    virtual NiAVObject* GetObjectByName(const BSFixedString& a_name);  // 2A
+    virtual void Slot2B();  // 2B
+    virtual void Slot2C();  // 2C
+    virtual void Slot2D();  // 2D
+    virtual void Slot2E();  // 2E
+    virtual void Slot2F();  // 2F
+    virtual void Slot30();  // 30
+    virtual void Slot31();  // 31
+    virtual void Slot32();  // 32
+    virtual void Slot33();  // 33
+    virtual void Slot34();  // 34
+
+    const char*   name;                     // 010
+    void*         controllers;              // 018
+    void*         extra;                    // 020
+    std::uint16_t extraDataSize;            // 028
+    std::uint16_t maxSize;                  // 02A
+    std::uint32_t unk2C;                    // 02C
+    NiNode*       parent;                   // 030
+    std::uint32_t parentIndex;              // 038
+    std::uint32_t unk3C;                    // 03C
+    void*         collisionObject;          // 040
+    NiTransform   local;                    // 048
+    NiTransform   world;                    // 07C
+    NiTransform   previousWorld;            // 0B0
+    NiBound       worldBound;               // 0E4
+    std::uint32_t flags;                    // 0F4
+    void*         userData;                 // 0F8
+    float         fadeAmount;               // 100
+    std::uint32_t lastUpdatedFrameCounter;  // 104
+    std::uint64_t unk108;                   // 108
+};
+static_assert(offsetof(NiAVObject, worldBound) == 0xE4, "NiAVObject::worldBound offset");
+static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
 enum CameraState : std::uint32_t
 {

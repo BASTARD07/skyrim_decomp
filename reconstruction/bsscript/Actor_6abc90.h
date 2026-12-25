@@ -10,8 +10,8 @@
 // TESForm, TESForm::~TESForm, TESForm::formFlags, TESForm::formID, TESForm::formType, TESForm::Is, FormType, FormType::ActorCharacter, TESObjectREFR, TESObjectREFR::parentCell, a_type, TESObjectREFR::extraList, ObjectRefHandle, ExtraDataList, Actor, Actor::IsOnMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSTSmartPointer, BSTSmartPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::FindHorsetoRideOnLoad, ExtraDataList::GetHorse: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ObjectRefHandlePtr, TESObjectREFR::AsActor, Actor::Function6b5f30, Actor::Function6d3720, Function78cf30, a_ignoreOwnership, a_horse, a_rider, a_interaction, kInteractionContext, held: GUESS(low)
-// RefrInteraction, MountInteraction: EXE_RTTI; guess: that the object made here is a MountInteraction. It is made from a rider and a horse, its constructor lies right before the functions of that class's table, and the sibling makes a RefrInteraction here
+// ObjectRefHandlePtr, TESObjectREFR::AsActor, Actor::Function6b5f30, Actor::Function6d3720, Function78cf30, a_ignoreOwnership, a_horse, a_rider, a_interaction, ownHorse, reference, kInteractionContext, held: GUESS(low)
+// RefrInteraction, MountInteraction: EXE_RTTI; the constructor called here sets the table that the run-time type information gives to MountInteraction
 // RefrInteraction::actor, RefrInteraction::targetRefr, RefrInteraction::synced: CRASHLOGGER_PDB(59818@2026.10.24); the image keeps the rider at 14 and the mount at 10
 // ExtraDataList::unk00, ExtraDataList::unk08, ExtraDataList::unk18, refCount, unk08, unk0C, unk10, unk18, unk20, unk28, unk30, unk68, unk90, unk98: GUESS(low)
 #pragma once

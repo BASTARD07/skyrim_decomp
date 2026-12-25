@@ -11,7 +11,7 @@
 // NiAVObject, NiAVObject::parentIndex, NiNode, NiNode::children, NiTArray, NiTObjectArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSResource, BSResource::IEntryDB, BSResource::EntryDB, BGSBtrDB, BGSBtoDB, BGSBttDB, DBTraits: EXE_RTTI; as in the merged unit bssystem/EntryDB_246390.h
 // BSResource::IEntryDB::Reset: GUESS(low); the sibling body calls such a method of its block caches at the same place
-// ReleaseEntries, a_all, g_queuedTaskManager31fd0e8, g_queuedTaskManager31eeb80, g_subsystemC31f4e38, g_object3203520, g_updateManager3203350, a_flags, a_shutdownStatic, kEverythingButMapData, kEverything, unk10, unk3C: GUESS(low)
+// ReleaseEntries, a_all, g_queuedTaskManager31fd0e8, g_queuedTaskManager31eeb80, g_subsystemC31f4e38, g_object3203520, g_updateManager3203350, a_flags, a_shutdownStatic, kEverythingButMapData, kEverything, unk10, unk3C: GUESS(low); the globals as other merged units name them
 #pragma once
 
 #include <cstddef>

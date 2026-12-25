@@ -4,7 +4,7 @@
 // Projectile, Projectile::impacts, Projectile::velocity, Projectile::linearVelocity, Projectile::light, Projectile::actorCause, Projectile::shooter, Projectile::power, Projectile::speedMult, Projectile::GetPowerSpeedMult, Projectile::GetWeaponSpeedMult, TESObjectREFR::GetLinearVelocity, a_velocity, BGSProjectile, BGSProjectile::data, BGSProjectileData, BGSProjectileData::gravity, BGSProjectileData::speed, VATS, VATS_MODE, VATS_MODE::kKillCam, PlayerCharacter, Actor, BSSimpleList, BSSimpleList::item, BSSimpleList::next, ImpactData, BSLight, ActorCause, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the members at the offsets of the listing
 // TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, TESBoundObject, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectCELL, LOADED_REF_DATA, BSExtraData, ExtraDataList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // VATS::VATSMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Projectile::Function7fe600, Projectile::GetShooter, Function15a8050, a_angle, g_vats31a5720, g_actor31df300, g_player3230778, TESForm::SlotNN, TESObjectREFR::SlotNN, Projectile::SlotNN, TESForm::unk1B, TESBoundObject::unk2C, TESObjectREFR::unk30, TESObjectREFR::unk90, ExtraDataList::unk00, BGSProjectile::unk30, BGSProjectileData::unk00, VATS::unk00, Projectile::unk0B0, Projectile::unk0F0, Projectile::unk118, Projectile::unk12C: GUESS(low); the globals and the angle helper as other merged units name them
+// Projectile::Function7fe600, Projectile::GetShooter, Function15a8050, SineOf, CosineOf, a_angle, a_sineCosine, g_vats31a5720, g_actor31df300, g_player3230778, TESForm::SlotNN, TESObjectREFR::SlotNN, Projectile::SlotNN, TESForm::unk1B, TESBoundObject::unk2C, TESObjectREFR::unk30, TESObjectREFR::unk90, ExtraDataList::unk00, BGSProjectile::unk30, BGSProjectileData::unk00, VATS::unk00, Projectile::unk0B0, Projectile::unk0F0, Projectile::unk118, Projectile::unk12C: GUESS(low); the globals and the angle helper as other merged units name them, the helper with vector types here
 // NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there; BSReadWriteLock: from bscore/BSReadWriteLock.h, labelled there
 // NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -177,8 +177,14 @@ static_assert(offsetof(VATS, VATSMode) == 0x20, "VATS::VATSMode offset");
 
 extern VATS* g_vats31a5720;  // data at 0x31a5720
 
-// guess: the sine of an angle in the first lane and its cosine in the second.
-__m128 Function15a8050(float a_angle);  // callee at 0x15a8050, declared only
+// guess: the sine of an angle in the first lane and its cosine in the second. The angle and the result are passed as vectors.
+__m128 __vectorcall Function15a8050(__m128 a_angle);  // callee at 0x15a8050, declared only
+
+// The sine in a result of Function15a8050.
+inline float SineOf(__m128 a_sineCosine) { return _mm_cvtss_f32(a_sineCosine); }
+
+// The cosine in a result of Function15a8050.
+inline float CosineOf(__m128 a_sineCosine) { return _mm_cvtss_f32(_mm_shuffle_ps(a_sineCosine, a_sineCosine, 1)); }
 
 template <class T>
 class BSSimpleList

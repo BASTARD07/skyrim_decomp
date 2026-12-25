@@ -13,7 +13,7 @@
 // NavmeshSearchAvoidNodeFilter, spAvoidNodes, NavmeshSearchEdgeLengthFilter, fMaxEdgeLength, BSPathingLockData, BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HighLevelSolutionFilter, LedgeFilter, DistFromCenterFilter, DoorFilter, BadNodeFilter, TriangleFlagsFilter, AvoidNodeFilter, EdgeLengthFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NavMeshSearchSLPoint::Function4f1250, BSNavmeshSearch::Function11ff790, BSScrapArray4f1250, ScrapStorage4f1250, a_start, a_goal, a_nodes, a_links, a_filters, a_count, functor, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1A0, unk1A8: GUESS(low)
+// NavMeshSearchSLPoint::Function4f1250, BSNavmeshSearch::Function11ff790, BSScrapArray4f1250, ScrapStorage4f1250, a_start, a_goal, a_nodes, a_links, a_filters, a_count, functor, NavmeshSearchLedgeFilter::unk00, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1A0, unk1A8: GUESS(low)
 // BSScrapArray4f1250::InitialReserve: SYMBOLS(tesv-2013-map) STANDIN; as in the merged bscore/BSTArray_11fc30.h
 // AStarSearch, InlineArray, BSNavmeshInfo, BSScrapArrayAllocator, BSTArrayBase_930d0, array_reserve: declared and labelled in the included headers
 #pragma once
@@ -114,10 +114,12 @@ struct NavmeshSearchHighLevelSolutionFilter
 };
 static_assert(sizeof(NavmeshSearchHighLevelSolutionFilter) == 0x118, "NavmeshSearchHighLevelSolutionFilter size");
 
-// guess: keeps the search from climbing ledges; it has no data of its own.
+// guess: keeps the search from climbing ledges. The sister game keeps one byte here without a name.
 struct NavmeshSearchLedgeFilter
 {
+    std::uint8_t unk00;  // 00
 };
+static_assert(sizeof(NavmeshSearchLedgeFilter) == 1, "NavmeshSearchLedgeFilter size");
 
 // guess: keeps the search within a distance of a point.
 struct NavmeshSearchDistFromCenterFilter

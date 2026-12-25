@@ -9,12 +9,14 @@
 // BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, NiPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // BSSimpleList, BSSimpleList::item, BSSimpleList::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList::GetNext: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// ExtraDataList::~ExtraDataList, BSExtraData, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of BaseExtraList stand in ExtraDataList itself here; BSReadWriteLock: from bscore/BSReadWriteLock.h, labelled there
 // SpeakerPointer, ExtraDataList::Function1692e0, Character::Function6754b0, MenuTopicManager::Function5f04b0, Function98e4e0, Function98e5a0, a_skipRest, a_show, TESTopicInfo::EndsRunningScene, Unk_*, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSReadWriteLock.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class DialogueResponse;
@@ -85,11 +87,20 @@ public:
 };
 static_assert(offsetof(ExtraSayToTopicInfo, voicePaused) == 0x18, "ExtraSayToTopicInfo::voicePaused offset");
 
+class BSExtraData;
+
 class ExtraDataList
 {
 public:
     ExtraSayToTopicInfo* Function1692e0();  // callee at 0x1692e0; finds the record of type 0x71
+
+    virtual ~ExtraDataList();  // 00
+
+    BSExtraData*    data;      // 08
+    void*           presence;  // 10
+    BSReadWriteLock _lock;     // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -103,8 +114,10 @@ public:
 
     std::uint64_t unk30[8];   // 30
     ExtraDataList extraList;  // 70
+    std::uint64_t unk90[2];   // 90
 };
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Character : public TESObjectREFR
 {

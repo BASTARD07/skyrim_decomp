@@ -9,6 +9,10 @@
 // UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, kShow, IUIMessageData, a_menuName, a_type, a_data, InterfaceStrings, InterfaceStrings::cursorMenu, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectRelease, GFxValue::ObjectInterface::Invoke, GFxValue::ValueType, kBoolean, kObject, kArray, kDisplayObject, kTypeMask, GFxValue::ValueUnion, obj, boolean, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value, GFxValue::GetType, GFxValue::IsObject, GFxValue::IsDisplayObject, GFxValue::Invoke, a_value, a_result, a_name, a_args, a_numArgs, a_isDObj, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // localMapMenu, unk30540: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the menu's runtime data there
+// LocalMapMenu::mapMarkers, MapMenuMarker: CRASHLOGGER_PDB(59818@2026.10.24)
+// LocalMapMenu::unk00018, unk00030, unk00034, unk00038, unk0003C, unk303A0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the size is the one there, unk303A0 is a plain region here
+// LocalMapMenu::unk00040: GUESS(low); the region of localCullingProcess in the community header
+// MapMarkerArray, MapMarkerArray::data, MapMarkerArray::capacity, MapMarkerArray::size: STANDIN GUESS(low); the engine's BSTArray
 // AutoMemContext: from bscore/AutoMemContext.h; TimeManager: from unmapped/support/TimeManager_ce3a50.h, labelled there
 // MapMenu::Function99e640, a_showLocalMap, LocalMapMenu::Function9933a0, a_show, a_object, a_unk1, a_unk2, GFxValue::IsManaged, kManagedShift, kMenuContext, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_timer_3258d50, g_methodName1987380, Slot00 to Slot37, unk*: GUESS(low)
 #pragma once
@@ -167,11 +171,34 @@ public:
 };
 static_assert(sizeof(IMenu) == 0x30, "IMenu size");
 
+class MapMenuMarker;
+
+// The markers of the map, in the engine's array.
+struct MapMarkerArray
+{
+    MapMenuMarker* data;      // 00
+    std::uint32_t  capacity;  // 08
+    std::uint32_t  unk0C;     // 0C
+    std::uint32_t  size;      // 10
+    std::uint32_t  unk14;     // 14
+};
+
+// The local map inside the map menu.
 class LocalMapMenu
 {
 public:
     void Function9933a0(bool a_show);  // callee at 0x9933a0
+
+    MapMarkerArray mapMarkers;         // 00000
+    GFxValue       unk00018;           // 00018
+    float          unk00030;           // 00030
+    float          unk00034;           // 00034
+    float          unk00038;           // 00038
+    float          unk0003C;           // 0003C
+    std::uint8_t   unk00040[0x30360];  // 00040; the culling process of the map picture, not used here
+    std::uint8_t   unk303A0[0x60];     // 303A0; the picture, two movie values and the input handler, not used here
 };
+static_assert(sizeof(LocalMapMenu) == 0x30400, "LocalMapMenu size");
 
 // Partial view: the map menu.
 class MapMenu : public IMenu
@@ -186,7 +213,7 @@ public:
 
     std::uint64_t unk30[6];                // 00030
     LocalMapMenu  localMapMenu;            // 00060
-    std::uint8_t  unk61[0x304DF];          // 00061
+    std::uint8_t  unk30460[0xE0];          // 30460
     GFxValue      unk30540;                // 30540
     std::uint8_t  unk30558[0x34];          // 30558
     bool          controlsReady;           // 3058C

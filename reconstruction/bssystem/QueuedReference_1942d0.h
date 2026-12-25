@@ -5,8 +5,8 @@
 // BSTArrayBase, BSTArrayAllocatorFunctor: from the included header, labelled there
 // QueuedReference, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // PopulateProjectToLoadArray, arRefr, ap3D, ProjectToLoadA, BSStaticStringT, BSStringT::Set, BSStringT::c_str, BSStringT::GetLength, pString, sLen, sMaxLen, HasAnimationGraphManager, arProjectFilenameA, BSScrapArray, reserve, DestructItems, auiStart, auiCount, first: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR, PopulateGraphProjectsToLoad, NiAVObject, IAnimationGraphManagerHolder, BSHandleRefObject, ScrapHeap, BSScrapArrayAllocator, _allocator, _data, _capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
-// AnimationEventSink, cBuffer, kUnknownLength, kProjectCount, a_text, a_maxLength, a_index, Unk_*, unk*: GUESS(low)
+// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR, PopulateGraphProjectsToLoad, NiAVObject, IAnimationGraphManagerHolder, BSTEventSink, BSAnimationGraphEvent, BSHandleRefObject, ScrapHeap, BSScrapArrayAllocator, _allocator, _data, _capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
+// cBuffer, kUnknownLength, kProjectCount, a_text, a_maxLength, a_index, Unk_*, unk*: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:55 resembles BSStaticStringT::~BSStaticStringT (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b4f050.cpp:50 resembles BSStaticStringT::c_str (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_e_f4_mbsscraparray-bstarray.cpp:43 resembles BSScrapArray::BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -37,7 +37,7 @@ public:
         }
     }
 
-    // noexcept: declared as in the merged gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h; the exception data here has no entry at the call either
+    // noexcept: the target's exception data has no entry at this call although the array of projects is alive there; declared so in the merged gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h
     bool Set(const char* a_text, std::uint32_t a_maxLength) noexcept;  // callee at 0x19ebc0
 
     // The characters, or an empty text when there are none.
@@ -190,11 +190,14 @@ public:
     std::uint32_t unk08;  // 08
 };
 
-// The base at 30 that receives animation events.
-class AnimationEventSink
+struct BSAnimationGraphEvent;
+
+// The base at 30, which receives animation events here.
+template <class Event>
+class BSTEventSink
 {
 public:
-    virtual ~AnimationEventSink();  // 00
+    virtual ~BSTEventSink();  // 00
 };
 
 class IAnimationGraphManagerHolder
@@ -206,7 +209,7 @@ public:
 };
 
 // Partial view: the bases and the virtual functions up to the one called here; the members after them are left out.
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public AnimationEventSink, public IAnimationGraphManagerHolder
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_3B();  // 3B

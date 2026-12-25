@@ -22,6 +22,7 @@ bool Actor::PutActorInChairBedQuick(TESObjectREFR* apFurniture, std::uint32_t au
                 }
             }
 
+            // NOTE: original asks for the manager twice, here and inside GetKeyword
             const NiAVObject* root = Get3D2();
             if (root && apFurniture->HasKeywordHelper(BGSDefaultObjectManager::QInstance().GetKeyword(BGSDefaultObjectManager::kFurnitureScaleKeyword))) {
                 const float scale = GetScale() / root->local.scale;

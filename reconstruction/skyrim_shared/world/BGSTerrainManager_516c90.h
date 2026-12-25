@@ -6,6 +6,7 @@
 // BGSTerrainManager::KillSDM, BGSTerrainChunk::DeallocateStaticData, BGSDistantTreeBlock::DeallocateStaticData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSTerrainManager, BGSTerrainUpdateManager: CRASHLOGGER_PDB(59818@2026.10.24); BGSTerrainManager is only a scope here
 // g_object3203520, g_object3203528, g_object3203538, g_object3203540, g_object3203530, g_updateManager3203350, a_shutdownStatic: GUESS(low)
+// spLODLandRootPerLevel, NiNode: from gamebryo/nimain/NiNode_8ab10.h; BSTArray: from bscore/BSTArray.h; NiPointer: from gamebryo/nimain/NiPointer.h; labelled there
 // BGSTerrainUpdate, BGSTerrainUpdateManager::updates: GUESS(low); as in the merged unit skyrim_shared/forms/BGSTerrainUpdateManager_51c0d0.h
 #pragma once
 

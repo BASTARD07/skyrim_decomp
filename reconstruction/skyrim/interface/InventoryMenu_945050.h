@@ -1,14 +1,14 @@
 // Source exposure: mixed (sibling sources, named by the origin check only; community headers; the pinned image listing).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the GFxValue constructors, after CommonLibSSE-NG (MIT) src/RE/G/GFxValue.cpp:462; GFxValue::~GFxValue and GFxValue::IsManaged, after the merged bsscaleform/GFxValue.h; the GArray and FxResponseArgsList helpers, after the project unit RaceSexMenu_96af50.h (not on main yet)
+// Adapted bodies: the GFxValue constructors, after CommonLibSSE-NG (MIT) src/RE/G/GFxValue.cpp:462; GFxValue::~GFxValue and GFxValue::IsManaged, after the merged bsscaleform/GFxValue.h; the GArray and FxResponseArgsList helpers, after RaceSexMenu_96af50.h of this project, which is not on main; the constructor is also the one of the merged unmapped/support/Owner9725e0.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:196 resembles GFxValue::GFxValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GMemoryHeap, g_globalHeap: from bsscaleform/GMemoryHeap.h, labelled there
 // InventoryMenu, IMenu, IMenu::uiMovie, GFxMovieView, FxDelegate, FxDelegate::Invoke, a_movieView, a_methodName, a_args, FxResponseArgsBase, FxResponseArgsBase::GetValues, a_params, FxResponseArgsList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectRelease, a_value, GFxValue::ValueType, kNull, kBoolean, kNumber, kString, GFxValue::ValueUnion, obj, number, boolean, string, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting, Setting::Data, Setting::Data::s, Setting::data, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GArray, GArrayDataBase::data, GArrayDataBase::size, GArrayDataBase::policy: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one class here, several layers there
-// InventoryMenu::Function945050, GArray::Function905790, DestroyItems_905220, Function9404e0, FxResponseArgsList::values, FxResponseArgsList::Add, GFxValue::IsManaged, kManagedShift, a_object, a_data, a_count, a_unk1, a_unk2, g_textSetting20ad758, g_methodName196f5b8, unk*: GUESS(low)
+// GArray, GArrayDataBase::data, GArrayDataBase::size, GArray::PushBack: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one class here, several layers there
+// InventoryMenu::Function945050, DestructItems, a_items, GArray::capacity, Function9404e0, FxResponseArgsList::values, FxResponseArgsList::Add, GFxValue::IsManaged, kManagedShift, a_object, a_data, a_count, a_unk1, a_unk2, g_textSetting20ad758, g_methodName196f5b8, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -73,7 +73,9 @@ public:
 };
 static_assert(sizeof(GFxValue) == 0x18, "GFxValue size");
 
-void DestroyItems_905220(GFxValue* a_data, std::uint64_t a_count);  // callee at 0x905220
+// Ends the life of the items in a block (callee at 0x905220).
+template <class T>
+void DestructItems(T* a_items, std::uint64_t a_count);
 
 // A growing array on the Scaleform heap.
 template <class T>
@@ -81,19 +83,19 @@ class GArray
 {
 public:
     // Starts empty.
-    GArray() : data(nullptr), size(0), policy(0) {}
+    GArray() : data(nullptr), size(0), capacity(0) {}
     // Destroys the elements and frees the storage.
     ~GArray()
     {
-        DestroyItems_905220(data, size);
+        DestructItems(data, size);
         g_globalHeap->Free(data);
     }
 
-    void Function905790(const T& a_value);  // callee at 0x905790; guess: appends a copy
+    void PushBack(const T& a_value);  // callee at 0x905790; guess: appends a copy
 
-    T*            data;    // 00
-    std::uint64_t size;    // 08
-    std::uint64_t policy;  // 10
+    T*            data;      // 00
+    std::uint64_t size;      // 08
+    std::uint64_t capacity;  // 10
 };
 static_assert(sizeof(GArray<GFxValue>) == 0x18, "GArray size");
 
@@ -115,7 +117,7 @@ public:
     std::uint32_t GetValues(GFxValue** a_params) override;  // 01
 
     // Appends a value.
-    void Add(const GFxValue& a_value) { values.Function905790(a_value); }
+    void Add(const GFxValue& a_value) { values.PushBack(a_value); }
 
     GArray<GFxValue> values;  // 08
 };

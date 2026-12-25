@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_a_f4.cpp:290
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_a_o2.cpp:261
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406dbfd0.cpp:1697 (the step from the asked speed to the real one, with the same getter; read in review)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406dbfd0.cpp:1697 (the step from the asked speed to the real one, with the same getter; read after the match)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420c0000_4_f4.cpp:156 resembles NodeArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSPathingSolution::GetLastNode, MovementAgentPathFollowerStandard::IsUsingDetailedPath, MovementAgentPathFollowerStandard::GetSpeedAtGoal from the cited siblings (CC0-1.0); the last one as matched in reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d1bb0.cpp
 // MovementAgentPathFollowerStandard, MovementMessage, ActorState: EXE_RTTI

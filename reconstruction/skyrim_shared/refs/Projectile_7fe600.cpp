@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none; the angle helper is used as in the merged skyrim/camera/Exit_998970.cpp
+// Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7fe600 Projectile::Function7fe600
 #include "Projectile_7fe600.h"
@@ -12,31 +12,23 @@ void Projectile::Function7fe600()
     const float baseSpeed = static_cast<BGSProjectile*>(data.objectReference)->data.speed;
     const float speed = baseSpeed * GetPowerSpeedMult() * GetWeaponSpeedMult() * speedMult;
 
-    // The pitch, up being negative; the helper is used as in the merged PickPosition_94e3d0.cpp.
-    const __m128 pitch = _mm_set_ss(-data.angle.x);
-    // guess: both results, the sine and the cosine, come back in one vector.
-    const __m128 pitchSinCos = Function15a8050(_mm_cvtss_f32(pitch));
-    // The sine is the first number of it.
-    const float pitchSin = _mm_cvtss_f32(pitchSinCos);
-    // The cosine is the second number of it.
-    const float pitchCos = _mm_cvtss_f32(_mm_shuffle_ps(pitchSinCos, pitchSinCos, 1));
+    // The pitch, up being negative; the helper takes the angle as a vector.
+    const __m128 pitch = Function15a8050(_mm_set_ss(-data.angle.x));
+    const float  pitchSine = SineOf(pitch);
+    const float  pitchCosine = CosineOf(pitch);
 
-    // How far the shot moves along the ground, for both directions, and upwards.
+    // How far the shot moves: the ground part, which the heading shares out below, for both directions, and the height.
     NiPoint3 length;
-    length.x = pitchCos * speed;
-    length.y = pitchCos * speed;
-    length.z = pitchSin * speed;
+    length.x = pitchCosine * speed;
+    length.y = pitchCosine * speed;
+    length.z = pitchSine * speed;
 
-    // The heading, in the same way.
-    const __m128 heading = _mm_set_ss(data.angle.z);
-    // guess: its sine and its cosine in one vector again.
-    const __m128 headingSinCos = Function15a8050(_mm_cvtss_f32(heading));
-    // The first number, the sine.
-    const float headingSin = _mm_cvtss_f32(headingSinCos);
-    // The second number, the cosine.
-    const float headingCos = _mm_cvtss_f32(_mm_shuffle_ps(headingSinCos, headingSinCos, 1));
-    linearVelocity.x = length.x * headingSin;
-    linearVelocity.y = length.y * headingCos;
+    // The heading; the helper takes the angle as a vector.
+    const __m128 heading = Function15a8050(_mm_set_ss(data.angle.z));
+    const float  headingSine = SineOf(heading);
+    const float  headingCosine = CosineOf(heading);
+    linearVelocity.x = length.x * headingSine;
+    linearVelocity.y = length.y * headingCosine;
     linearVelocity.z = length.z;
 
     const ObjectRefHandlePtr owner(GetShooter());

@@ -4,12 +4,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_d_o2.cpp:1208
 // TESPackage, TESObjectREFR, Actor, BGSKeyword: EXE_RTTI
 // ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList::~ExtraDataList, BSExtraData, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of BaseExtraList stand in ExtraDataList itself here; BSReadWriteLock: from bscore/BSReadWriteLock.h, labelled there
 // TESPackage::InitializeChosenPackage, TESPackage::CalculateProcedureType, TESObjectREFR::GetLinkedRef, Actor::GetCurrentPackage, Actor::GetActorHandle, ExtraDataList::RemoveFollower, AIProcess::ChangePackage, AIProcess::SetPackageDoneOnce: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AIProcess::GetTarget: GUESS(low); the name in the merged skyrim/ai/ActorProcess_6e9330.cpp
 // PACKAGE_DATA, packFlags, packType, interruptOverrideType, maxSpeed, foBehaviorFlags, packageSpecificFlags, PACKAGE_PROCEDURE_TYPE, kNone, kFind, kFollow, TESPackage::packData, TESPackage::procedureType, TESPackage::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorPackage, ActorPackage::packageLock, ActorPackage::package, AIProcess, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high, AIProcess::currentPackage, TESObjectREFR::extraList, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorHandle, ObjectRefHandle, a_actor, a_keyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectRefHandlePtr, a_ref, a_follower, a_package, a_done, unk1B, unk1C, unk2C, unk7, unk30, unk78: GUESS(low)
+// ObjectRefHandlePtr, a_ref, a_follower, a_package, a_done, unk1B, unk1C, unk2C, unk7, unk30, unk90, unkA0: GUESS(low)
 // TESForm, FormType, None, ActorCharacter, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sourceFiles is a plain pointer here
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: declared in skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
@@ -17,6 +18,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSReadWriteLock.h"
 #include "bscore/BSSpinLock.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
@@ -84,11 +86,20 @@ public:
 };
 static_assert(sizeof(TESPackage) == 0xE0, "TESPackage size");
 
+class BSExtraData;
+
 class ExtraDataList
 {
 public:
     void RemoveFollower(const ActorHandle& a_follower);  // callee at 0x162d80
+
+    virtual ~ExtraDataList();  // 00
+
+    BSExtraData*    data;      // 08
+    void*           presence;  // 10
+    BSReadWriteLock _lock;     // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 // Partial view: the reference's own virtual functions and the bases after the handle count are left out.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -98,8 +109,10 @@ public:
 
     std::uint8_t  unk30[0x40];  // 30
     ExtraDataList extraList;    // 70
+    std::uint64_t unk90[2];     // 90
 };
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "extraList offset");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 // Partial view: the lock and the package it protects.
 struct ActorPackage
@@ -128,7 +141,7 @@ public:
     TESPackage* GetCurrentPackage() const;  // callee at 0x6a15c0
     ActorHandle GetActorHandle();           // callee at 0x687400
 
-    std::uint8_t unk78[0x80];     // 78
+    std::uint8_t unkA0[0x58];     // A0
     AIProcess*   currentProcess;  // F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");

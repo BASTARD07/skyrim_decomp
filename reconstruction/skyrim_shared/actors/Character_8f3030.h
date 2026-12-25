@@ -93,6 +93,7 @@ T GetValue(const CombatBlackboard& a_blackboard, const CombatBlackboardKey<T>& a
 template <>
 inline AITimeStamp GetValue<AITimeStamp>(const CombatBlackboard& a_blackboard, const CombatBlackboardKey<AITimeStamp>& arKey)
 {
+    // NOTE: original clears the stamp before the lookup, also when the blackboard has one
     AITimeStamp        fallback{};
     const AITimeStamp* value;
     if (!FindValue(a_blackboard, arKey, value)) {
