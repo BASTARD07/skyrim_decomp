@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image's RTTI and listing; MagicCaster declarations of MagicCaster.h; the public Fallout 4 sibling, named by the origin check only).
-// Code origin: the constructor is written from the pinned image listing.
+// Source exposure: mixed (the pinned image's RTTI and listing; community headers; the sibling source, through the included NiPointer.h; the public Fallout 4 sibling, named by the origin check only).
+// Code origin: the constructor is written from the pinned image listing; the method name comes from a community header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5cfc30 MagicCaster::PostCreationCallback::PostCreationCallback
 // CI hash: 0x5cfc30 ??0PostCreationCallback@MagicCaster@@QEAA@PEAV1@_NPEAX2M1122@Z
@@ -9,7 +9,7 @@
 
 // Stores the arguments, then asks the caster for its actor and stores that too.
 MagicCaster::PostCreationCallback::PostCreationCallback(MagicCaster* a_caster, bool a_arg2, void* a_arg3, void* a_arg4, float a_arg5, bool a_arg6,
-    bool a_arg7, void* a_arg8, void* a_arg9) :
+    bool a_arg7, const NiPoint3* a_arg8, Owner5cfcc0* a_arg9) :
     caster(a_caster),
     unk10(a_arg3),
     unk18(a_arg4),

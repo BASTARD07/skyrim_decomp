@@ -16,9 +16,9 @@
 #include <cstdint>
 #include <intrin.h>
 
+#include "../gamebryo/nimain/NiPointer.h"
+
 class AIProcess;
-template <class T>
-class NiPointer;
 
 class NiPoint3 {
 public:
@@ -69,30 +69,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     std::uint8_t unk30[0x10];  // 0x30
     OBJ_REFR     data;         // 0x40
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* a_rhs)
-    {
-        if (_ptr != a_rhs) {
-            T* old = _ptr;
-            if (a_rhs) {
-                a_rhs->IncRefCount();
-            }
-            _ptr = a_rhs;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    explicit operator bool() const noexcept { return _ptr != nullptr; }
-    T* operator->() const noexcept { return _ptr; }
-
-    T* _ptr{ nullptr };
 };
 
 struct HandleEntry {
