@@ -12,6 +12,7 @@
 // IsSkyCell, GetWorldSpace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function2c4b80, a_point: GUESS(low); as in the merged unit unmapped/support/Obj2c4b80.h
 // kSkyCellBit, unk30, unk42: GUESS(low)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>

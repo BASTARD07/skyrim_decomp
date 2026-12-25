@@ -24,7 +24,7 @@ bool TESObjectREFR::UpdateChildActivates()
         REF_ACTIVATE_DATA* entry = node->item;
         if (entry->fDelay > before) {
             if (entry->fDelay <= after) {
-                ObjectRefHandlePtr child(entry->hRef);
+                RefrPointer17ebe0 child(entry->hRef);
                 if (child) {
                     child->ActivateRef(this, 0, nullptr, 1, false);
                 }

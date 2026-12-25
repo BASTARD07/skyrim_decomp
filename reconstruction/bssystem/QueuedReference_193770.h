@@ -9,7 +9,7 @@
 // hRef, spCloned3D, uiModelHandleIndex, HandleA, aspHolder, arRef, apObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QueuedHandle, QueuedHandleArray, entry, inlineCapacity, heapItems, inlineItems, count: GUESS(low); names of merged units of this project
 // memoryContext: GUESS(low)
-// IsReady, kNoModel, ReferencePtr, Unk01 to Unk19, unk00, unk04, unk08, unk10, unk1C, unk8C, unk90, unk2C4, unk2D0, unk2D8: GUESS(low)
+// kNoModel, ReferencePtr, Unk01 to Unk19, unk04, unk08, unk10, unk1C, unk8C, unk90, unk2C4, unk2D0, unk2D8: GUESS(low)
 #pragma once
 
 #include <cstddef>

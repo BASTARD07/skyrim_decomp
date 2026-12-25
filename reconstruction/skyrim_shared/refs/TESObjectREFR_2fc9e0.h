@@ -11,8 +11,8 @@
 // AnimationSystemUtils, RetrieveBehaviorGraphDataFrom3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStaticStringT::Set: SYMBOLS(tesv-2013-map); as in the merged unit unmapped/support/BSStringT_19ebc0.h
 // CopyFrom, sourceLength, copied, a_maxLength, a_length: GUESS(low); the names of the merged unit unmapped/support/BSStringT_19ebc0.h
-// Function2fd880, searchable, name, result, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
-// a_object, a_modelName, a_outGraphPath, GetText, a_text, a_other, base: GUESS(low)
+// Function2fd880, Function2eeb70, searchable, name, result, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
+// size, a_object, a_modelName, a_outGraphPath, GetText, a_text, a_other, base: GUESS(low)
 #pragma once
 
 #include <algorithm>

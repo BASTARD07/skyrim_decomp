@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: declarations; one declaration for the units that share this class.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLight, NiLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShadowSceneNode, portalGraph, BSPortalGraph: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // FindQueuedAddLight, a_niLight, g_shadowSceneNode20d68b0: GUESS(low); the names merged units give this callee and this global
 // unk128: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -13,6 +13,7 @@
 // GetReferenceHandle: CRASHLOGGER_PDB(59818@2026.10.24)
 // DropTextDisplayFrom, message, quest, Function172a00: GUESS(low); the names of the merged units that compare these callees
 // a_alias, a_timer: GUESS(low)
+// BGSMessage, BGSRefAlias, TESForm, TESLevItem, TESObjectREFR, TESQuest, REF_ACTIVATE_DATA, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>

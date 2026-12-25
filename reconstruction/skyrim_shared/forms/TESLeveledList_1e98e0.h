@@ -7,7 +7,12 @@
 // TESLeveledList::AddCalcedObject, arCont, apObject, aiCount, apExtra: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ContainerItemExtra::IsDefault, Compare, Copy, apOther: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ContainerItemExtra::ContainerItemExtra: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk0C: GUESS(low)
+// unk0C, unk14: GUESS(low)
+// entries, chanceNone, llFlags, numEntries, unk13, unk18, chanceGlobal, InitializeDataComponent, ClearDataComponent, CopyComponent, GetChanceNone, GetMultCalc, GetLevDifferenceMax, GetCanContainFormsOfType, a_rhs, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); entries is kept as a bare pointer
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140480260.cpp:362 (the declarations of the next line)
+// CalculateCurrentFormListForRef, AddToExtraDataList, extraList, list, object: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_ref: GUESS(low)
+// ExtraDataList, TESGlobal, LEVELED_OBJECT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstdint>

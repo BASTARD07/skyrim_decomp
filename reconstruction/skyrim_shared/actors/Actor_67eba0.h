@@ -10,7 +10,7 @@
 // TESFaction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
 // BSContainer, BSContainer::ForEachResult, a_keyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function320140, a_list, a_form: GUESS(low); as in the merged unit skyrim_shared/conditions/ConditionFunctions_338d20.h, an index that is negative when the form is absent
-// VendorKeywordVisitor::list, unk0B, unk0C, unk10: GUESS(low)
+// VendorKeywordVisitor::list, unk0B, unk0C, unk10, unk30: GUESS(low)
 #pragma once
 
 #include <cstddef>

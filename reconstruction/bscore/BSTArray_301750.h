@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources; sibling symbol map; CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: declarations follow CommonLibSSE-NG; one declaration of the array classes for the units that share them. The merged bscore/BSTArray_ce0a20.h has the same classes without the inline release of a scratch array.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the capacity constructor, the destructor and operator[], from f4g_1400fc840.cpp:33 and f4g_140ea4240.cpp:119; PushBack, from f4blk_140810000_d_f4.cpp:260; Find, from f4blk_1405d0000_6_f4.cpp:102; ReserveMore, from f4blk_1407f0000_b_o2.cpp:412 (all CC0-1.0); Add, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) through the merged bscore/BSTArray_3aa130.h, with the same steps in the sibling file f4blk_140810000_d_f4.cpp:50
+// Adapted bodies: the capacity constructor, the destructor and operator[], from f4g_1400fc840.cpp:33 and f4g_140ea4240.cpp:119; PushBack, from f4blk_140810000_d_f4.cpp:260; Find, from f4blk_1405d0000_6_f4.cpp:102; ReserveMore, from f4blk_1407f0000_b_o2.cpp:412 (all CC0-1.0); Add, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) by way of the merged bscore/BSTArray_3aa130.h, with the same steps in the sibling file f4blk_140810000_d_f4.cpp:50
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea4240.cpp:119
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:260
@@ -24,13 +24,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_3_f5_mbstarray.cpp:64 resembles BSTArray::Add (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14057b9d0.cpp:49 resembles BSTArray::PushBack (named by the origin check after the code was written; CC0-1.0)
 // a_elementSize: GUESS(low)
-// BSTArray, BSScrapArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTSmallArrayHeapAllocator, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _allocator, _data, _capacity, _size, _local, heap, local, size, capacity, data, operator[], a_num, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray, BSScrapArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTSmallArrayHeapAllocator, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSTSmallArrayHeapAllocator::Data, _allocator, _data, _capacity, _size, _local, heap, local, size, capacity, data, operator[], a_num, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // AddUninitialized, SetAllocSize: SYMBOLS(tesv-2013-map); as in the merged unit bsscript/TESNPC_3c5590.h
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bscore/BSTArray_ce0a20.h
-// BSTArray::PushBack, BSTArray::Add, BSTArray::Find, BSTArray::ForEach, arItem, arFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTArray::PushBack, BSTArray::Add, BSTArray::Find, BSTArray::ForEach, arItem, arFunctor, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_capacity, a_count, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// allocator, ReserveMore, a_allocator, a_allocSize, a_newSize, a_index, kNoIndex: GUESS(low)
+// Functor, found, allocator, ReserveMore, a_allocator, a_allocSize, a_newSize, a_index, kNoIndex: GUESS(low)
+// ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>
@@ -78,6 +79,9 @@ public:
 class BSTArrayHeapAllocator
 {
 public:
+    // Gives the block back.
+    void Deallocate();
+
     // How many elements the block has room for.
     std::uint32_t capacity() const { return _capacity; }
     // The elements.

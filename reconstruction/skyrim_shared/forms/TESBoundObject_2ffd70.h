@@ -18,7 +18,10 @@
 // TESModel::Request, a_handle, a_file, a_args: GUESS(low)
 // TESObjectWEAP::Function28c260: GUESS(low); as in the merged unit skyrim_shared/forms/TESObjectWEAP.h
 // HasFlag, IsHandToHand, IsBowOrCrossbow, a_bit, a_reference, a_node, a_dynamic, a_useRadius, a_affectOwnerOnly, index, defaultKeyword: GUESS(low)
-// Unk3B to Unk40, Unk42 to Unk52, unk14, unk20, unk24, unk2C, unk30, unk34, unk19A, unk19E: GUESS(low)
+// Unk3B to Unk40, Unk42 to Unk52, unk14, unk24, unk2C, unk30, unk34, unk19A, unk19E: GUESS(low)
+// Actor, NiLight, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// QueuedFile: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
+// ModelHandle: GUESS(low); forward-declared only
 #pragma once
 
 #include <cstddef>

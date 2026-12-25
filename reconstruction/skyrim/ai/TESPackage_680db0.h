@@ -8,6 +8,7 @@
 // PackageTarget::~PackageTarget, PackageSchedule::~PackageSchedule, TESCondition::~TESCondition, PackageEventAction::~PackageEventAction, ClearAllConditions: GUESS(low); the destructors the function at 0x496dd0 calls on these members, and the name the merged unmapped/support/TESCondition4a6d90.h gives the last one
 // CreatePackage, CalculateProcedureType, CopyAllFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_packageType, a_owner, a_other, unk01, unk02, unk04, unk07, unk0C, unk14, unk2C, unk5C: GUESS(low)
+// Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>

@@ -4,6 +4,7 @@
 // InventoryEntryData, object, extraLists, countDelta, InventoryChanges, InitScripts: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Function22a220, a_enchant, a_removeOnUnequip: GUESS(low); as in the merged unit skyrim_shared/inventory/InventoryEntryData_22a220.h
 // Function234120, a_item, a_flag2, a_flag3, unk14: GUESS(low)
+// EnchantmentItem, ExtraDataList, TESBoundObject, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstdint>

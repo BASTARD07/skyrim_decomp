@@ -8,7 +8,7 @@
 // TESObjectREFR, REF_ACTIVATE_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // hRef, fDelay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_secondsSinceLastFrame3275608: GUESS(low); the name of the merged unit skyrim/ai/DialoguePackage_7b91d0.h
-// ObjectRefHandlePtr: GUESS(low)
+// RefrPointer17ebe0: GUESS(low); the name of the merged skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h
 #pragma once
 
 #include <cstddef>
@@ -18,7 +18,7 @@
 #include "TESObjectREFR_180a90.h"
 #include "../../bscore/BSSimpleList_2e6870.h"
 
-using ObjectRefHandlePtr = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
+using RefrPointer17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
 extern float g_secondsSinceLastFrame3275608;  // data at 0x3275608
 

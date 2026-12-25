@@ -10,6 +10,7 @@
 // g_playerCamera31a5478: GUESS(low); the name of several merged units
 // a_actor, a_furniture, a_id, Unk01, Unk02, unk08, unk10, unk1C, unk30, unk38, unk40, unk120: GUESS(low)
 // BSIntrusiveRefCounted: from bscore/BSTSmartPointer.h, labelled there
+// TESFurniture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>

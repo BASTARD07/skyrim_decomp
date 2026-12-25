@@ -33,6 +33,8 @@
 // CallPlayer748d10, a_flag: GUESS(low); as in the merged unit skyrim/camera/FirstPersonState_8f46d0.h
 // PlayerCharacter::Function776a80, GetSkills, GetHandWeapon, GetPackageTarget, IsDrawingBow, handle: GUESS(low)
 // ActorState::Unk14, IMovementState::Unk01 to IMovementState::Unk13, IPostAnimationChannelUpdateFunctor::Unk01, UnkA2 to UnkA5, UnkA7 to UnkB3, UnkB5 to UnkDE, unk00, unk000, MagicTarget::unk11, unk10, unk12, unk14, unk038, unk0E8, unk100, unk170, unk1E8, unk200, unk2B8, unk5A8: GUESS(low)
+// a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of TESObjectREFR::GetMagicCaster there
+// BGSInstancedQuestObjective, TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>

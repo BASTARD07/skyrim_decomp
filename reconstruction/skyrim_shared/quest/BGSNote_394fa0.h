@@ -5,10 +5,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140560000_e_o2.cpp:317
 // BGSNote, TESTexture, TESIcon, BGSPickupPutdownSounds, pickupSound, putdownSound, BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSNote::SetNoteType, NOTE_TYPE, aeVal, cType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// textureName, TESDescription, descriptionText: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InitializeDataComponent, ClearDataComponent, textureName, TESDescription, descriptionText: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fileOffset: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged TESDescription_1e1200.h
 // TESTexture::TESTexture: GUESS(low); as in the merged BGSMenuIcon_3230f0.h
-// text, picture, kText, kPicture, a_size, unkB1: GUESS(low)
+// text, picture, kText, kPicture, a_size, kMemContextForms, unkB1: GUESS(low)
 // unk98, unkA0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext: from bscore/AutoMemContext.h; MemoryManager: from bscore/MemoryManager.h; labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_c_f4.cpp:113 resembles TESTexture::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)

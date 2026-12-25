@@ -8,6 +8,7 @@
 // BSAnimationGraphManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // arNodeToAnimate, BSAnimationGraphManager::SetTargets, arTargets, kTargets, spManager, bResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // context: GUESS(low); the array parts as in the merged IAnimationGraphManagerHolder_553620.h
+// BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>

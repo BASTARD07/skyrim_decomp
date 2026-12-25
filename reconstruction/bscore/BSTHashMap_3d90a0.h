@@ -15,7 +15,7 @@
 // BSTScatterTableBase::GetAt, BSTScatterTableBase::GetValue, BSTScatterTableBase::FindImpl, BSTScatterTableBase::ForEachImpl, BSTScatterTableBase::aFunctor, BSTScatterTableBase::kKey, BSTScatterTableBase::rValue, BSTScatterTableBase::uiHash, BSTScatterTableBase::pEntry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of the base class of the table there
 // BSTScatterTable::SetAt, BSTScatterTable::kValue, BSTScatterTable::kFunctor, const_iterator, pCur, pEnd, apStart, apEnd, arOther, arKey, arValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // EntryType: SIBLING(fo4-private@1b765c70, author-permission)
-// Function3dd510, a_key, a_value, a_replaced, replaced: GUESS(low); the callee and parameter names of the merged unit gamebryo/nimain/Owner3dd510.h
+// Function3dd510, a_key, a_value, a_replaced: GUESS(low); the callee and parameter names of the merged unit gamebryo/nimain/Owner3dd510.h
 // FirstUsedEntry, found, a_start, a_end: GUESS(low); after the merged unit bscore/BSTScatterTable436e90.h
 // PointerMapTraits, PointerMapTable, KeyType, ValueType, HashPolicy, StorageType, table, it, last, K, V, unk00: GUESS(low)
 #pragma once

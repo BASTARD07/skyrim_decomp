@@ -5,6 +5,7 @@
 // TESForm, TESForm::LookupByID, BGSMessage, BSExtraData, ExtraTextDisplayData, ExtraTextDisplayData::SetName, a_name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // displayName, displayNameText, ownerQuest, ownerInstance, temperFactor, customNameLength, kCustomName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraTextDisplayData::LoadGame, apLoadGameBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SetFixedString, a_string: GUESS(low); a member named Set in the merged unmapped/support/ExtraTextDisplayData_189740.h
 // a_str, a_flags: GUESS(low); as in the merged unmapped/support/ExtraTextDisplayData_189740.h
 // kMaxNameLength, CanHaveCustomName, kNoTemperFactor, buffer, formID: GUESS(low)
 // Adapted bodies: ExtraTextDisplayData::SetName is the inner step of the cited sibling body, named after the community method, whose body CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/E/ExtraTextDisplayData.cpp:66 (MIT) sets the same members.
@@ -24,10 +25,10 @@ class BGSMessage : public TESForm, public TESFullName
 {
 };
 
-// The name shown for an object that has one of its own.
-// guess: a_flags chooses how the string is pooled.
+// Makes the string hold the text. guess: a_flags chooses how the string is pooled.
 void SetFixedString(BSFixedString* a_string, const char* a_str, std::uint32_t a_flags);  // callee at 0xeb1430
 
+// The name shown for an object that has one of its own.
 class ExtraTextDisplayData : public BSExtraData
 {
 public:

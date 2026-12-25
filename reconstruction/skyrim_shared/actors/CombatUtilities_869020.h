@@ -6,12 +6,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_6_f2.cpp:163
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_4_o2.cpp:155 (the declaration of CheckStraightPathNavmesh and a use of it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_8_o2.cpp:645
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_d_o2.cpp:602 (CalculateItemMaxRange)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_d_o2.cpp:602 (CalculateItemMaxRange, and the declarations of CalculateItemRanges and IsOffensiveItem)
 // CombatUtilities, CombatUtilities::CalculateAnticipatedLocation, CombatUtilities::CalculateAnticipatedLocationSimple, CombatUtilities::CheckStraightPathNavmesh, apRef, apActor, afTime, arLocation, arStartLocation, arEndLocation, afMinDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementControllerNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
 // MovementInterfaceKey, MovementControllerNPC::QueryInterface, a_key: GUESS(low); as in the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11d16a0.h
 // CombatUtilities::LocationAlongPath, PathInterface3350950, PathInterface3350950::GetLocationAfter, g_movementInterfaceKey3350950, g_minAnticipatedMove20a1690, a_time, a_location: GUESS(low)
 // Slot00 to Slot08: GUESS(low)
+// CalculateDesiredAttackRange, CalculateItemMaxRange, CalculateItemRanges, IsOffensiveItem, GetAttackerTargetExtents, apAttacker, apTarget, apAmmo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged skyrim_shared/refs/TESObjectREFR_86b1b0.h has the callee at 0x86b1b0 as a member of the form, under a guessed name
+// a_item, a_minRange, a_maxRange, minRange, maxRange, velocity, move, controller, path: GUESS(low)
 #pragma once
 
 #include <cstddef>

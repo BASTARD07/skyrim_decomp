@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/magic/bounditemeffect.cpp:2512
 // ActiveEffect, BoundItemEffect, BoundItemEffect::spells, BoundItemEffect::unkB0, BoundItemEffect::unkB1, BoundItemEffect::unkB2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSink, SpellItem, CastingSource::kLeftHand, CastingSource::kRightHand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, BGSEquipSlot, SpellItem, CastingSource::kLeftHand, CastingSource::kRightHand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorEquipManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the members are left out
 // BGSDefaultObjectManager::GetLeftHandEquip, BGSDefaultObjectManager::GetRightHandEquip: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged unit skyrim_shared/world/BGSDefaultObjectManager.h labels them
 // a_actor, a_slot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BoundItemEffect::Function5c3d60, BoundItemEffect::Function5c3eb0, ActorEquipManager::Function6dc610, BGSDefaultObjectManager::Function38fa50: GUESS(low); neutral names for callees
+// BoundItemEffect::Function5c3d60, BoundItemEffect::Function5c3eb0, ActorEquipManager::Function6dc610, BGSDefaultObjectManager::Function38fa50: GUESS(low); neutral names for callees; the merged skyrim/magic/ValueModifierEffect_5c3eb0.h has Function5c3eb0 in another class and notes that its members are those of this one
 // g_actorEquipManager31a42f8, a_weapon, a_spells, weapon, process, slot, handle: GUESS(low)
 // BSPointerHandle: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
 #pragma once

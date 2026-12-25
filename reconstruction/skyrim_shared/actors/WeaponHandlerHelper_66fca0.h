@@ -7,7 +7,7 @@
 // Actor, a_leftHand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // SendHUDMessage, SendHUDMessage::PopHUDMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_actor31df300, a_modeName: GUESS(low); as in the merged units that use those addresses
-// kChangeKind, Actor::GetHandWeapon, a_actor, g_hudMode191c180: GUESS(low)
+// kChangeKind, Actor::GetHandWeapon, a_actor, object, g_hudMode191c180: GUESS(low)
 // BSHandleRefObject, BSPointerHandle: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
 #pragma once
 

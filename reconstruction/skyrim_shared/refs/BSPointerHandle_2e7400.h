@@ -33,7 +33,7 @@
 // BSHandleRefObject::refCount, BSHandleRefObject::unk0C, NiPointer::ptr, BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, a_out: GUESS(low); the names of the merged header
 // HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer: GUESS(low); the image looks some handles up through 0x17ebe0, a second copy of the lookup; the name of the merged header
 // value_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_object, held, old: GUESS(low)
+// a_object, held, old, index, age, entry: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -41,6 +41,8 @@
 
 #include <intrin.h>
 
+// An object that handles can name. The image gives it the base NiRefObject; as in the merged header, that base is left out and its
+// virtual functions and its count are written out here.
 class BSHandleRefObject
 {
 public:

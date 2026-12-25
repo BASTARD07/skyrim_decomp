@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:925
 // The base lists are those of the image's run-time type information.
-// EffectSetting, EffectSettingData, associatedForm, EffectSettingData::light, EffectSetting::data, MagicItem, GetAVEffect, ActiveEffect, Finish, caster, spell, ActiveEffect::target, ActiveEffect::castingSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// EffectSetting, EffectSettingData, associatedForm, EffectSettingData::light, EffectSetting::data, MagicItem, ActiveEffect, Finish, caster, spell, ActiveEffect::target, ActiveEffect::castingSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetLight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// MagicItem::GetAVEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name the merged skyrim/magic/MagicCaster_5cd990.h gives this callee; the merged unit unmapped/support/MagicItem_150aa0 names it after the CrashLogger tables
 // ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit skyrim/magic/ActiveEffect_5bb090.h
 // Unk00 to Unk12, Unk14, unk00, unk08, unk10, unk38, unk48, unk58, unk8C: GUESS(low)
 #pragma once

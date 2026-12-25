@@ -12,12 +12,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_3_o2.cpp:66
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_9_f4.cpp:1171
 // The base list is that of the image's run-time type information.
-// TESObjectREFR, OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, currentWaterType, relevantWaterHeight, cachedRadius, LOADED_REF_DATA::flags, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, TESWaterForm, BSAnimationGraphEvent, MagicCaster, MagicSystem, CastingSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR, OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, currentWaterType, relevantWaterHeight, cachedRadius, LOADED_REF_DATA::flags, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, TESWaterForm, BSAnimationGraphEvent, MagicCaster, MagicSystem, CastingSource, kLeftHand, kRightHand, kOther: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetEditorLocation2, a_outPos, a_outRot, a_outWorldOrCell, a_fallback, AddObjectToContainer, a_object, a_extraList, a_count, a_fromRefr, GetMagicCaster, a_source, InitHavok, Load3D, a_backgroundLoading, ShouldBackgroundClone, Get3D1, a_firstPerson, Get3D2, SetObjectReference, GetLinearVelocity, a_velocity, GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_fallback is a cell there, but the function at 0x2dfa60 tests its form type, so it is declared as any form
 // PopulateGraphProjectsToLoad, apRoot3D, arProjects, BSStaticStringT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class table of the image has the function in slot 72, where CommonLibSSE-NG lists that name
 // CanBeMoved, ActivateRef, a_activator, a_arg2, a_defaultProcessingOnly, GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetInventoryChanges, GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// SetPositionBase, a_newPosition, a_from, a_skipDisabled, a_anyWorldspace: GUESS(low); the first as the merged units name it
+// SetPositionBase: GUESS(low); the name the merged units give this callee
+// a_newPosition, a_from, a_skipDisabled, a_anyWorldspace: GUESS(low)
 // GetVisibleDistant, InitFromLeveledItemBase, InitScripts, GetRadius, HasRadiusOverride, IsDeleted, GetHandle, UpdateChildActivates, HasHavok: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetContainer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged header skyrim_shared/refs/TESObjectREFR.h gives it
@@ -26,7 +27,8 @@
 // g_invalidHandle219e55c: GUESS(low); it has the name and type of many merged units, such as bsscript/GameFunctions_356ff0.h
 // HasSearchableBase, Function2eeb70, Function2fd880, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
 // Function2e6870, a_alias, a_reference, a_axis, a_coordinate, kHavokReady, kRadiusOverrideBit, handle: GUESS(low)
-// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk71, Unk73 to Unk83, Unk85, Unk87 to Unk96, Unk98 to UnkA1, unk00, unk2A, unk90, unk9C: GUESS(low)
+// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk71, Unk73 to Unk83, Unk85, Unk87 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
+// BGSRefAlias, InventoryChanges, NiAVObject, TESContainer, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>

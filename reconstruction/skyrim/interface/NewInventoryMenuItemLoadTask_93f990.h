@@ -15,7 +15,7 @@
 // a_rhs: GUESS(low)
 // ModelHandle, ModelHandle::entry, a_handle, a_bound, a_ref, a_name, kMenuTextureLevel: GUESS(low)
 // BSQueuedResourceCollection::DoRequestHandles: GUESS(low); the slot the compared function overrides, under its name
-// QueuedResourceEntry::handle, QueuedResourceEntry::name, info, model, args, pending, unk00, unk08, PostFlushNotify::unk0C, unk1C, unk34, unk78, Unk01 to Unk12: GUESS(low)
+// QueuedResourceEntry::handle, QueuedResourceEntry::name, info, model, args, pending, PostFlushNotify::unk0C, unk1C, unk34, unk78, Unk01 to Unk12: GUESS(low)
 #pragma once
 
 #include <cstddef>

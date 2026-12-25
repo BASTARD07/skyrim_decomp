@@ -4,6 +4,7 @@
 // ActorValue, ActorValueOwner, GetActorValue, a_akValue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the slots after the last one used are left out
 // Function41e980, a_2, a_3, a_4, a_5: GUESS(low); as in the merged unit skyrim_shared/inventory/InventoryEntryData_229570.h
 // CalculateValue, a_owner, a_weapon, a_ammo: GUESS(low); as in the merged unit unmapped/support/FreeFunction_41ec50.h
+// TESBoundObject, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstdint>

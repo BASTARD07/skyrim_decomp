@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:260
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140dc0000_4_f4.cpp:1147
 // IAnimationGraphManagerHolder, NotifyAnimationGraph, GetAnimationGraphManagerImpl, SetAnimationGraphManagerImpl, PopulateGraphNodesToTarget, ConstructAnimationGraph, SetupAnimEventSinks, CreateAnimationChannels, PostCreateAnimationGraphManager, a_eventName, a_out, a_in, a_nodes, a_animGraph, animGraphChannels, a_animGraphMgr, a_variableName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the slots after the last one used are left out
-// BSAnimationGraphManager, BSAnimationGraphChannel, BShkbAnimationGraph, BSFixedString, NiAVObject, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSAnimationGraphManager, BSAnimationGraphChannel, BShkbAnimationGraph, BSFixedString, NiAVObject, BSTSmartPointer, NiPoint3, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetGraphVariable: CRASHLOGGER_PDB(59818@2026.10.24); the overloads for a point and a turn are named after the body in f4blk_140dc0000_4_f4.cpp:1147
 // SetAnimationGraphTargets, arNodeToAnimate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kMemoryContext3A, Unk06, Unk07, Unk09, Unk0C: GUESS(low)

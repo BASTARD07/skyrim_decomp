@@ -6,10 +6,11 @@
 // ExtraFollower, ExtraFollower::actorFollowers, ExtraFollower::FollowerInfo, FollowerInfo::actor, FollowerInfo::intendedFollowDistance, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ExtraFollower::RemoveNonFollowers: SYMBOLS(tesv-2013-map)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, a_handle, a_out, ActorPointer18ff80: STANDIN GUESS(low); as in the merged skyrim/magic/CommandEffect_5c4d80.h
-// ArraySize180a90, Move, count, a_items, a_to, a_from, a_count, a_itemSize, FollowerArray, Iterator, item, a_item, a_other, items, capacity, unk0C, sizeInfo, IndexOf, Clear, Erase, a_where, index, Begin, End: GUESS(low) STANDIN; mostly as in the merged bscore/ErasableArray190370.h
+// ArraySize180a90, Move, count, a_items, a_to, a_from, a_count, a_itemSize, FollowerArray, Iterator, item, a_item, a_other, items, capacity, unk0C, sizeInfo, IndexOf, Clear, Erase, a_where, index, Begin, End, data, size: GUESS(low) STANDIN; mostly as in the merged bscore/ErasableArray190370.h
 // unk14, kFollowerContext, a_leader, it, last, follower: GUESS(low)
 // Adapted bodies: FollowerArray follows the merged bscore/ErasableArray190370.h (the cited sibling file has begin, end and Erase of the same form); HandleManager18ff80 follows the merged skyrim/magic/CommandEffect_5c4d80.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140604520.cpp:43 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// value_type: the name BSPointerHandleManagerInterface has in the shared skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
 #pragma once
 
 #include <cstddef>

@@ -11,7 +11,7 @@
 // g_crossfadeInstance, g_nextCrossfadeInstance, g_crossfadeDuration, g_crossfadeElapsed: GUESS(low); the names the merged skyrim_shared/world/TESImageSpaceModifier_2a4100.h uses; that the time at 0x31a57d8 is the duration is a guess
 // apLoadGameBuffer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // g_updateTime219e5f0: GUESS(low); as in the merged unit gamebryo/nimain/NiAVObject_2d67d0.h
-// kNextCrossfade, kCrossfade, unk0C: GUESS(low)
+// kNextCrossfade, kCrossfade: GUESS(low)
 #pragma once
 
 #include <cstddef>

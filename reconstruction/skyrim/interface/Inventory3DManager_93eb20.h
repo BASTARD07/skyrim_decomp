@@ -15,7 +15,7 @@
 // UI3DSceneManager::DetachChildFrom, a_child, a_slot, g_uiSceneManager3230a00: GUESS(low)
 // type, a_loadedModel, a_itemBase, display: GUESS(low); local values
 // a_form: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, unk1C: GUESS(low); neutral names
+// unk00, unk1C, unk30: GUESS(low); neutral names
 #pragma once
 
 #include <cstddef>

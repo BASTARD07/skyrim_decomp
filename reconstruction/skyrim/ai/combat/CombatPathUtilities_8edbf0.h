@@ -10,6 +10,8 @@
 // AITimer, aiTimer, timer, STATE, actorhandle, last_state, PathRetryTimer, speedcontroller: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged CombatPathT_8e8f40.h
 // CombatPathRequest, pathingRequest, unk08: GUESS(low); as in the merged CombatPathT_8e8f40.h
 // CombatPath::Function8da190, CombatPath::Function8d95e0, a_flags, a_actor, a_request, a_size, pathState, pathSpeed, pathTimer, T, Adapted, Request, Destination: GUESS(low)
+// CombatObject::GetObjectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included CombatObject.h, overridden here
+// Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>

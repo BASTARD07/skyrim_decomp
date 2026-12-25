@@ -15,7 +15,7 @@
 // BShkbAnimationGraph::SetGraphVariableBool: CRASHLOGGER_PDB(59818@2026.10.24); it names 0xbd3040 so, and the merged gamebryo/nianimation/BShkbAnimationGraph_bd6c20.cpp has the same body at another address
 // a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BShkbAnimationGraph: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
-// g_entryPointGraphVariableArgCount, kFunctionSetGraphVariable, unk10: GUESS(low)
+// g_entryPointGraphVariableArgCount, kFunctionSetGraphVariable, empty, unk10: GUESS(low)
 #pragma once
 
 #include <cstdint>

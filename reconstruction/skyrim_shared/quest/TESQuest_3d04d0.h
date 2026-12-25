@@ -4,7 +4,7 @@
 // Partial views: only the members the compared function needs are named.
 // Adapted bodies: none; the shared headers name theirs
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_6_f4.cpp:102
-// TESQuest, data, objectives: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESForm through declarations/TESForm.h
+// TESQuest, data, objectives: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuestStage, TESQuestStage::data, QUEST_STAGE_DATA, QUEST_STAGE_DATA::index, QUEST_STAGE_DATA::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::CalcKeepInstance, m_listStages: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSInstancedQuestObjective: CRASHLOGGER_PDB(59818@2026.10.24); its constructor is declared in skyrim_shared/forms/BGSInstancedQuestObjective_391b90.h, labelled there

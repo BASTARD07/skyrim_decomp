@@ -9,7 +9,7 @@
 // UI, UI::IsMenuOpen, a_menuName, InterfaceStrings, InterfaceStrings::dialogueMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerControls::Function7aea30, ActionInput::kPriority2, g_ui219e5c0, g_interfaceStrings21a05c8, g_inputDeviceManager3204b30, leftCaster, rightCaster, otherCaster: GUESS(low)
 // MagicCaster::HasSpell: GUESS(low)
-// unk00: GUESS(low); neutral names
+// unk00, unk008: GUESS(low); neutral names
 #pragma once
 
 #include <cstddef>
@@ -20,16 +20,18 @@
 #include "PlayerControls_8f95b0.h"
 #include "../../bscore/BSFixedString.h"
 
-// Partial view: the spell being cast.
+// Partial view: the spell being cast; the virtual functions after the destructor are left out.
 class MagicCaster
 {
 public:
+    virtual ~MagicCaster();  // 00
+
     void InterruptCast(bool a_refund);  // callee at 0x5caae0
 
     // True while a spell is set.
     bool HasSpell() const { return currentSpell != nullptr; }
 
-    std::uint8_t unk00[0x28];   // 00
+    std::uint8_t unk008[0x20];  // 08
     MagicItem*   currentSpell;  // 28
 };
 static_assert(offsetof(MagicCaster, currentSpell) == 0x28, "current spell offset");

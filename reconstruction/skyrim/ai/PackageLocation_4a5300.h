@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_6_o2.cpp:366
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_6_o2.cpp:1058
 // PackageLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PackageLocation::GetLocRefHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the first three are members of the unnamed union of the class there
+// PackageLocation::GetLocRefHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PackageLocation::SaveGame: GUESS(low); a description of what the listing shows
 // a_buffer: GUESS(low)
 // BGSSaveGameBuffer, TESForm, TESObjectREFR, ObjectRefHandle, RefrPointer17ebe0: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there

@@ -10,6 +10,7 @@
 // Function784ad0: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_379f60.h
 // g_taskQueue3242650, g_tes32303b8, g_processLists219e570: GUESS(low); the names of many merged units
 // Function6670d0, Function667070, Function667130, Function77eb20, a_package, a_effect: GUESS(low)
+// BSTempEffect, Character, TESObjectREFR, TESPackage, TESWorldSpace, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 class BSTempEffect;
