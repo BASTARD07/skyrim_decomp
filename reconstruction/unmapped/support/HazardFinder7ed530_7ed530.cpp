@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "HazardFinder7ed530_7ed530.h"
 
-// Hazards without a limit and those of other actors are left alone.
+// Nothing happens without a limit or for another actor.
 void HazardFinder7ed530::Update(const HazardQuery7ed530* a_query)
 {
     if (a_query->data->limit != 0 && a_query->target) {

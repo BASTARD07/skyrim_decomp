@@ -45,7 +45,7 @@ extern float g_clock324430c;  // data at 0x324430c
 class PlaceTracker863730
 {
 public:
-    // Takes over the place of the reference; true when there is nothing left to follow.
+    // Takes over the place of the reference; true when there is no reference or endTime has passed.
     bool Update();  // compared: 0x863730
 
     void Update863f50(TESObjectREFR* a_reference);  // callee at 0x863f50, declared only

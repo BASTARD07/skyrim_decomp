@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PackageHolder6e0210, Reset, SetData6e0f50, Notify6e0e60, Package6e0210, PackageEvent6e0210, Unk02, Unk03, Unk04, a_data, a_event, a_source, event, guard, holder, lock, package, source, unk08, unk18, unk1C, unk20, unk24, unk28, a_result: GUESS(low)
+// PackageHolder6e0210, Reset, SetData6e0f50, Notify6e0e60, Package6e0210, PackageEvent6e0210, Unk01, Unk02, Unk03, Unk04, a_data, a_event, a_source, event, guard, holder, lock, package, source, unk08, unk18, unk1C, unk20, unk24, unk28, a_result: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -30,7 +30,7 @@ struct PackageEvent6e0210
 class PackageHolder6e0210
 {
 public:
-    // Tells about the end of the package, then puts the holder back in its first state.
+    // Makes the calls to the package and the holder, then sets the five members from unk18 on.
     void Reset(void* a_source);  // compared: 0x6e0210
 
     void Notify6e0e60(void* a_result, PackageEvent6e0210* a_event);  // callee at 0x6e0e60, declared only

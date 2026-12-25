@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// HazardFinder7ed530, Update, HazardData7ed530, HazardQuery7ed530, HazardSearch7ed530, Visit7eefd0, Function7edef0, a_query, a_search, actor, count, data, found, g_player31df300, handle, limit, query, search, target, unk00, unk08, Hazard, ActorHandle, ActorPointer2676c0: GUESS(low)
+// HazardFinder7ed530, Update, HazardData7ed530, HazardQuery7ed530, HazardSearch7ed530, Visit7eefd0, Function7edef0, a_query, a_search, actor, count, data, found, g_player31df300, handle, limit, query, search, target, unk00, unk08, Hazard, TESForm, Actor, ActorHandle, ActorPointer2676c0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -48,7 +48,7 @@ struct HazardQuery7ed530
 };
 static_assert(offsetof(HazardQuery7ed530, target) == 0x38, "HazardQuery7ed530::target offset");
 
-// What a walk over the hazards looks for and what it finds.
+// What the walk at 0x7eefd0 gets and fills in.
 struct HazardSearch7ed530
 {
     const HazardQuery7ed530* query;  // 00
@@ -59,7 +59,7 @@ struct HazardSearch7ed530
 class HazardFinder7ed530
 {
 public:
-    // Makes room for another hazard of the player when there are as many as the limit allows.
+    // For the player: walks with a search, and calls 0x7edef0 on what it gives when its count has reached the limit.
     void Update(const HazardQuery7ed530* a_query);  // compared: 0x7ed530
 
     void Visit7eefd0(HazardSearch7ed530* a_search);  // callee at 0x7eefd0, declared only
