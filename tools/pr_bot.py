@@ -5398,6 +5398,12 @@ class Bot:
         kind = meta.get('kind')
         peer_code = meta.get('code') or ''
         answered = comment_time(last)
+        # A successful recheck clears the hold's summary but leaves the notice. Adopting that same
+        # notice again would alternate between hold and ready forever. The worker still checks the
+        # claim and the live self-review before doing any review work.
+        if (kind == 'self-review' and answered is not None and answered == state.get('answered_at')
+                and not state.get('summary') and state.get('self_review_said') == sticky_text(last['body'])):
+            return False
         state.set('answered_at', answered)
         for key in ('told', 'blocked_told'):  # the peer's status is the newer one
             state.drop(key)
