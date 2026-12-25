@@ -46,6 +46,10 @@ A large PR is reviewed in batches, one model call each: 40 functions with `codex
 batches have not been measured, and up to 120 in a desktop session.
 Every call pays again for the fixed instructions, so larger batches cost less per function, but one reviewer then
 judges more functions. To choose the number yourself, for any reviewer, set `SR_REVIEW_CHUNK = "40"` in `[extra_env]`; anything that is not a number from 1 up is ignored.
+When a batched review gives opposite answers on units with the same text apart from addresses, one approved and every
+refused function of them are reviewed again with the earlier answers shown. A refusal is lifted only by that function's
+own new approval. If the approved one is now refused too, the others like it are refused with it. Otherwise the first answers stand.
+Only plausibility and hygiene refusals of units with one function are settled this way.
 
 A bot takes one PR at a time and finishes it before the next one starts. If a PR fails on a fault of the bot or its
 machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
@@ -322,6 +326,9 @@ look there first. If nothing happens, the author of the functions offers them ag
 
 The records credit the author of that PR and whoever wrote the functions (`tools/original_authors.py`). Ask the
 contributor before you offer their functions.
+
+An accepted function is also recorded again when a PR changes a header its unit includes. The new record keeps everyone
+the old one credited. The PR's author is added only if the function's own code changed, or if the bot could not tell.
 
 The service logs to `.local/pr-bot/service.log`. The `status` command reports
 whether the service is loaded and running, the most recently recorded sticky
