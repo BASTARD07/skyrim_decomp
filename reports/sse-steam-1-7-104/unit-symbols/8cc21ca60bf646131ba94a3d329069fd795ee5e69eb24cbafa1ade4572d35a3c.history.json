@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8cc21ca60bf646131ba94a3d329069fd795ee5e69eb24cbafa1ade4572d35a3c.json",
+  "versions": [
+    {
+      "sha256": "8cc21ca60bf646131ba94a3d329069fd795ee5e69eb24cbafa1ade4572d35a3c",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__imp_SetThreadPriority",
+        "?Functioneaedf0@Ownereaedf0@@QEAA_NH@Z"
+      ]
+    }
+  ]
+}
