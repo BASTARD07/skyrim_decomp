@@ -6,7 +6,7 @@
 // SkyrimVM: EXE_RTTI
 // BSSpinLock, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock::Lock, BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkyrimVM::QueueWait, g_memoryContext_tls_0x768, AutoMemContext::previous, ScriptRegistryContext, ScopedSpinLock, unknown layout padding: GUESS(low)
+// SkyrimVM::QueueWait, GetMemoryContext, g_memoryContext_tls_0x768, AutoMemContext::previous, ScriptRegistryContext, ScopedSpinLock, unknown layout padding: GUESS(low)
 // GetCurrentThreadId: OBSERVED
 // SkyrimVM::queuedWaitEventLock, SkyrimVM::queuedWaitCalls: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock::owningThread, BSSpinLock::lockCount, WaitCall and its fields, BSScript::IVirtualMachine and its virtual declarations, BSJobs::JobList, VMHandle, VMTypeID, VMStackID, BSFixedString, BSScrapArray, BSTSmartPointer, script types in the virtual declarations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -21,11 +21,14 @@ extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
 
 enum : std::uint32_t { ScriptRegistryContext = 20 };
 
+// The memory context the calling thread works in at present.
+inline std::uint32_t GetMemoryContext() { return g_memoryContext_tls_0x768; }
+
 class AutoMemContext
 {
 public:
     explicit AutoMemContext(std::uint32_t context) :
-        previous(g_memoryContext_tls_0x768)
+        previous(GetMemoryContext())
     {
         g_memoryContext_tls_0x768 = context;
     }

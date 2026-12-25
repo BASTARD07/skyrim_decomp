@@ -1,0 +1,339 @@
+// Source exposure: mixed (the image's run-time type information; the listing of the pinned image; community declarations; sibling game-code names through ScatterTable_456560.h, ScatterTable_456710.h and ScatterTable_4568c0.h; what is labelled there in the included bscore/BSFixedString.h, bssystem/AutoRegisterFactory.h, leaves/StaticRegSingleton1.h, leaves/StaticRegSingleton2.h, leaves/StaticZeroTable.h, skyrim_shared/world/TESObjectCELL_4494c0.h, unmapped/support/FreeFunction_46d710.h, unmapped/support/FreeFunction_474c00.h, unmapped/support/ScatterTable_456560.h, unmapped/support/ScatterTable_456710.h, unmapped/support/ScatterTable_4568c0.h, unmapped/support/Obj178af40.h, unmapped/support/Obj178af50.h, unmapped/support/Obj178af60.h, unmapped/support/Obj178b3d0.h, unmapped/support/Obj178b410.h, unmapped/support/Obj178b480.h, unmapped/support/Obj178b4b0.h, unmapped/support/Obj178b4f0.h, unmapped/support/Obj178b540.h, unmapped/support/Obj178b580.h, unmapped/support/Obj178b5d0.h, unmapped/support/Obj178b610.h, unmapped/support/Obj178b680.h, unmapped/support/Obj178b6c0.h, unmapped/support/Obj178b730.h, unmapped/support/Obj178b760.h, unmapped/support/Obj178b790.h, unmapped/support/Obj178b7c0.h, unmapped/support/Obj178b800.h, unmapped/support/Obj178b840.h, unmapped/support/Obj178b910.h, unmapped/support/Obj178b960.h, unmapped/support/Obj178b990.h, unmapped/support/Obj178b9c0.h, unmapped/support/Obj178ba10.h, unmapped/support/Obj178ba50.h, unmapped/support/Obj178ba70.h, unmapped/support/Obj178ba80.h, unmapped/support/Obj178ba90.h, unmapped/support/Obj178baa0.h, unmapped/support/Obj178bab0.h, unmapped/support/Obj178bac0.h, unmapped/support/Obj178bad0.h, unmapped/support/Obj178bae0.h, unmapped/support/Obj178baf0.h, unmapped/support/Obj178bb10.h, unmapped/support/Obj178bb40.h, unmapped/support/Obj178bb80.h, unmapped/support/Obj178bbb0.h and unmapped/support/Obj178bbe0.h).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from this project's reconstruction of 0x46d710 (reconstruction/unmapped/support/FreeFunction_46d710.h)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
+// AutoRegisterFactory, BSTCreateFactoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// uiSize, uiFree, uiLastFree: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; through the included ScatterTable_456560.h
+// AutoRegisterCreator, BGSAIWorldLocationFactory, BGSProcedureTreeExecStateFactory, IAIWorldLocation, IProcedureTreeExecState, IProcedureTreeItem, BGSAIWorldLocationInteriorCell, BGSAIWorldLocationPointRadius, BGSAIWorldLocationRefRadius, BGSProcedureAcquireExecState, BGSProcedureActivateExecState, BGSProcedureDialogueActivateExecState, BGSProcedureDialogueExecState, BGSProcedureDoneExecState, BGSProcedureEatExecState, BGSProcedureEscortExecState, BGSProcedureFindExecState, BGSProcedureFleeExecState, BGSProcedureFlightGrabExecState, BGSProcedureFollowExecState, BGSProcedureGuardExecState, BGSProcedureHoldPositionExecState, BGSProcedureHoverExecState, BGSProcedureKeepAnEyeOnExecState, BGSProcedureLockUnlockExecState, BGSProcedureOrbitExecState, BGSProcedurePatrolExecState: EXE_RTTI
+// BGSProcedureSandboxExecState, BGSProcedureSayExecState, BGSProcedureShoutExecState, BGSProcedureSitSleepExecState, BGSProcedureTravelExecState, BGSProcedureTreeProcedure, BGSProcedureTreeRandom, BGSProcedureTreeRandomExecState, BGSProcedureTreeSequence, BGSProcedureTreeSequenceExecState, BGSProcedureTreeSimultaneous, BGSProcedureTreeSimultaneousExecState, BGSProcedureTreeStacked, BGSProcedureTreeStackedExecState, BGSProcedureUseIdleMarkerExecState, BGSProcedureUseMagicExecState, BGSProcedureUseWeaponExecState, BGSProcedureWaitExecState, BGSProcedureWanderExecState: EXE_RTTI
+// BSFixedString, BSTDerivedCreator, IBSTCreator, Sentinel_20b0f08, Sentinel_20b10a8, Sentinel_20b10ac, ScatterTable_456560, ScatterTable_456710, ScatterTable_4568c0, Entry_456560, Entry_456710, Entry_4568c0, FixedString_456560, FixedString_456710, FixedString_4568c0, NoOpPreviousValueFunctor_456560, NoOpPreviousValueFunctor_456710, NoOpPreviousValueFunctor_4568c0, pSentinel, pTable, RegisterBGSProcedureHover_474c00, g_cellInfoNodeManager31e7780: from the included headers, labelled there
+// RegisterPackageFactories_454a40, RegisterBGSProcedureOrbit_478010, RegisterBGSProcedurePatrol_479880, ProcedureTreeItemFactory_454a40, g_refRadiusCreator_31e7770, g_pointRadiusCreator_31e7778, GetSingleton, InterfaceType, unk00, table, a_name, creator, factory, instance, previousValue, Parent, T: GUESS(low) STANDIN
+// kText_1845408, kText_184cf48, kText_184e274, kText_184f5d0, kText_1862784, kText_1862ab0, kText_18c87d8, kText_18c87e0, kText_18c87e8, kText_18c87f0, kText_18c8800, kText_18c8810, kText_18c8818, kText_18c8828, kText_18c8830, kText_18c8838, kText_18c8850, kText_18c885c, kText_18c8860, kText_18c8868, kText_18c8870, kText_18c887c, kText_18c8888, kText_18c8898, kText_18c88a0, kText_18c88b0, kText_18c88bc, kText_18c88c4, kText_18c88d0, kText_18c88d8, kText_18c88e8, kText_18c88f8, kText_18c8904, kText_1b544b0, kText_1b54550, kText_1b58de4: GUESS(low)
+// Adapted bodies: the factories' GetSingleton and constructors and the constructor of AutoRegisterFactory, from FreeFunction_46d710.h and FreeFunction_46d710.cpp.
+#pragma once
+
+#include "../../bscore/BSFixedString.h"
+#include "../../bssystem/AutoRegisterFactory.h"
+#include "../../leaves/StaticRegSingleton1.h"
+#include "../../leaves/StaticRegSingleton2.h"
+#include "../../leaves/StaticZeroTable.h"
+#include "../../skyrim_shared/world/TESObjectCELL_4494c0.h"
+#include "FreeFunction_474c00.h"
+#include "Obj178af40.h"
+#include "Obj178af50.h"
+#include "Obj178af60.h"
+#include "Obj178b3d0.h"
+#include "Obj178b410.h"
+#include "Obj178b480.h"
+#include "Obj178b4b0.h"
+#include "Obj178b4f0.h"
+#include "Obj178b540.h"
+#include "Obj178b580.h"
+#include "Obj178b5d0.h"
+#include "Obj178b610.h"
+#include "Obj178b680.h"
+#include "Obj178b6c0.h"
+#include "Obj178b730.h"
+#include "Obj178b760.h"
+#include "Obj178b790.h"
+#include "Obj178b7c0.h"
+#include "Obj178b800.h"
+#include "Obj178b840.h"
+#include "Obj178b910.h"
+#include "Obj178b960.h"
+#include "Obj178b990.h"
+#include "Obj178b9c0.h"
+#include "Obj178ba10.h"
+#include "Obj178ba50.h"
+#include "Obj178ba70.h"
+#include "Obj178ba80.h"
+#include "Obj178ba90.h"
+#include "Obj178baa0.h"
+#include "Obj178bab0.h"
+#include "Obj178bac0.h"
+#include "Obj178bad0.h"
+#include "Obj178bae0.h"
+#include "Obj178baf0.h"
+#include "Obj178bb10.h"
+#include "Obj178bb40.h"
+#include "Obj178bb80.h"
+#include "Obj178bbb0.h"
+#include "Obj178bbe0.h"
+#include "ScatterTable_456560.h"
+#include "ScatterTable_456710.h"
+#include "ScatterTable_4568c0.h"
+
+#include <cstddef>
+#include <cstdint>
+
+class IAIWorldLocation;
+class IProcedureTreeExecState;
+class IProcedureTreeItem;
+
+// What is registered, declared only: a registration names its product.
+class BGSAIWorldLocationInteriorCell;
+class BGSAIWorldLocationPointRadius;
+class BGSAIWorldLocationRefRadius;
+class BGSProcedureAcquireExecState;
+class BGSProcedureActivateExecState;
+class BGSProcedureDialogueActivateExecState;
+class BGSProcedureDialogueExecState;
+class BGSProcedureDoneExecState;
+class BGSProcedureEatExecState;
+class BGSProcedureEscortExecState;
+class BGSProcedureFindExecState;
+class BGSProcedureFleeExecState;
+class BGSProcedureFlightGrabExecState;
+class BGSProcedureFollowExecState;
+class BGSProcedureGuardExecState;
+class BGSProcedureHoldPositionExecState;
+class BGSProcedureHoverExecState;
+class BGSProcedureKeepAnEyeOnExecState;
+class BGSProcedureLockUnlockExecState;
+class BGSProcedureOrbitExecState;
+class BGSProcedurePatrolExecState;
+class BGSProcedureSandboxExecState;
+class BGSProcedureSayExecState;
+class BGSProcedureShoutExecState;
+class BGSProcedureSitSleepExecState;
+class BGSProcedureTravelExecState;
+class BGSProcedureTreeProcedure;
+class BGSProcedureTreeRandom;
+class BGSProcedureTreeRandomExecState;
+class BGSProcedureTreeSequence;
+class BGSProcedureTreeSequenceExecState;
+class BGSProcedureTreeSimultaneous;
+class BGSProcedureTreeSimultaneousExecState;
+class BGSProcedureTreeStacked;
+class BGSProcedureTreeStackedExecState;
+class BGSProcedureUseIdleMarkerExecState;
+class BGSProcedureUseMagicExecState;
+class BGSProcedureUseWeaponExecState;
+class BGSProcedureWaitExecState;
+class BGSProcedureWanderExecState;
+
+// The names the package locations, the tree items and the procedures are registered under.
+extern const char kText_1845408[];  // 0x1845408
+extern const char kText_184cf48[];  // 0x184cf48
+extern const char kText_184e274[];  // 0x184e274
+extern const char kText_184f5d0[];  // 0x184f5d0
+extern const char kText_1862784[];  // 0x1862784
+extern const char kText_1862ab0[];  // 0x1862ab0
+extern const char kText_18c87d8[];  // 0x18c87d8
+extern const char kText_18c87e0[];  // 0x18c87e0
+extern const char kText_18c87e8[];  // 0x18c87e8
+extern const char kText_18c87f0[];  // 0x18c87f0
+extern const char kText_18c8800[];  // 0x18c8800
+extern const char kText_18c8810[];  // 0x18c8810
+extern const char kText_18c8818[];  // 0x18c8818
+extern const char kText_18c8828[];  // 0x18c8828
+extern const char kText_18c8830[];  // 0x18c8830
+extern const char kText_18c8838[];  // 0x18c8838
+extern const char kText_18c8850[];  // 0x18c8850
+extern const char kText_18c885c[];  // 0x18c885c
+extern const char kText_18c8860[];  // 0x18c8860
+extern const char kText_18c8868[];  // 0x18c8868
+extern const char kText_18c8870[];  // 0x18c8870
+extern const char kText_18c887c[];  // 0x18c887c
+extern const char kText_18c8888[];  // 0x18c8888
+extern const char kText_18c8898[];  // 0x18c8898
+extern const char kText_18c88a0[];  // 0x18c88a0
+extern const char kText_18c88b0[];  // 0x18c88b0
+extern const char kText_18c88bc[];  // 0x18c88bc
+extern const char kText_18c88c4[];  // 0x18c88c4
+extern const char kText_18c88d0[];  // 0x18c88d0
+extern const char kText_18c88d8[];  // 0x18c88d8
+extern const char kText_18c88e8[];  // 0x18c88e8
+extern const char kText_18c88f8[];  // 0x18c88f8
+extern const char kText_18c8904[];  // 0x18c8904
+extern const char kText_1b544b0[];  // 0x1b544b0
+extern const char kText_1b54550[];  // 0x1b54550
+extern const char kText_1b58de4[];  // 0x1b58de4
+
+// The makers of the package locations, by name.
+class BGSAIWorldLocationFactory
+{
+public:
+    typedef IAIWorldLocation InterfaceType;
+
+    // The one factory, made on first use.
+    static BGSAIWorldLocationFactory& GetSingleton()
+    {
+        static BGSAIWorldLocationFactory instance;
+        return instance;
+    }
+
+    // Starts with an empty table.
+    BGSAIWorldLocationFactory() :
+        table()
+    {
+        table.uiSize = 0;
+        table.uiFree = 0;
+        table.uiLastFree = 0;
+        table.pSentinel = reinterpret_cast<Entry_456560*>(Sentinel_20b0f08);
+        table.pTable = nullptr;
+    }
+    ~BGSAIWorldLocationFactory();
+
+    std::uint64_t unk00;        // 0000
+    ScatterTable_456560 table;  // 0008
+};
+static_assert(offsetof(BGSAIWorldLocationFactory, table) == 0x8, "table offset");
+static_assert(sizeof(BGSAIWorldLocationFactory) == 0x1A8, "factory size");
+
+// The makers of the items of a procedure tree, by name.
+template <>
+class BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>
+{
+public:
+    typedef IProcedureTreeItem InterfaceType;
+
+    // The one factory, made on first use.
+    static BSTCreateFactoryManager& GetSingleton()
+    {
+        static BSTCreateFactoryManager instance;
+        return instance;
+    }
+
+    // Starts with an empty table.
+    BSTCreateFactoryManager() :
+        table()
+    {
+        table.uiSize = 0;
+        table.uiFree = 0;
+        table.uiLastFree = 0;
+        table.pSentinel = reinterpret_cast<Entry_4568c0*>(Sentinel_20b10ac);
+        table.pTable = nullptr;
+    }
+    ~BSTCreateFactoryManager();
+
+    std::uint64_t unk00;        // 0000
+    ScatterTable_4568c0 table;  // 0008
+};
+typedef BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32> ProcedureTreeItemFactory_454a40;
+static_assert(offsetof(ProcedureTreeItemFactory_454a40, table) == 0x8, "table offset");
+static_assert(sizeof(ProcedureTreeItemFactory_454a40) == 0x328, "factory size");
+
+// The makers of the running states of the procedures, by name.
+class BGSProcedureTreeExecStateFactory
+{
+public:
+    typedef IProcedureTreeExecState InterfaceType;
+
+    // The one factory, made on first use.
+    static BGSProcedureTreeExecStateFactory& GetSingleton()
+    {
+        static BGSProcedureTreeExecStateFactory instance;
+        return instance;
+    }
+
+    // Starts with an empty table.
+    BGSProcedureTreeExecStateFactory() :
+        table()
+    {
+        table.uiSize = 0;
+        table.uiFree = 0;
+        table.uiLastFree = 0;
+        table.pSentinel = reinterpret_cast<Entry_456710*>(Sentinel_20b10a8);
+        table.pTable = nullptr;
+    }
+    ~BGSProcedureTreeExecStateFactory();
+
+    std::uint64_t unk00;        // 0000
+    ScatterTable_456710 table;  // 0008
+};
+static_assert(offsetof(BGSProcedureTreeExecStateFactory, table) == 0x8, "table offset");
+static_assert(sizeof(BGSProcedureTreeExecStateFactory) == 0x1828, "factory size");
+
+// Registers its object with BGSAIWorldLocationFactory when it is made.
+template <class Parent>
+class AutoRegisterFactory<Parent, BGSAIWorldLocationFactory> : public Parent
+{
+public:
+    // Adds the object to the factory under a_name. The table's key is a one-pointer string type of its own header.
+    explicit AutoRegisterFactory(const BSFixedString& a_name)
+    {
+        void* const creator = this;
+        BGSAIWorldLocationFactory& factory = BGSAIWorldLocationFactory::GetSingleton();
+        NoOpPreviousValueFunctor_456560 previousValue;
+        factory.table.SetAtImpl(reinterpret_cast<const FixedString_456560&>(a_name), creator, previousValue);
+    }
+};
+
+// The maker of T, registered with BGSAIWorldLocationFactory.
+template <class T>
+struct AutoRegisterCreator<T, BGSAIWorldLocationFactory> :
+    public AutoRegisterFactory<BSTDerivedCreator<T, IAIWorldLocation>, BGSAIWorldLocationFactory>
+{
+    // Hands the name to the base, which does the registration.
+    explicit AutoRegisterCreator(const BSFixedString& a_name) :
+        AutoRegisterFactory<BSTDerivedCreator<T, IAIWorldLocation>, BGSAIWorldLocationFactory>(a_name)
+    {
+    }
+};
+
+// Registers its object with ProcedureTreeItemFactory_454a40 when it is made.
+template <class Parent>
+class AutoRegisterFactory<Parent, ProcedureTreeItemFactory_454a40> : public Parent
+{
+public:
+    // Adds the object to the factory under a_name. The table's key is a one-pointer string type of its own header.
+    explicit AutoRegisterFactory(const BSFixedString& a_name)
+    {
+        void* const creator = this;
+        ProcedureTreeItemFactory_454a40& factory = ProcedureTreeItemFactory_454a40::GetSingleton();
+        NoOpPreviousValueFunctor_4568c0 previousValue;
+        factory.table.SetAtImpl(reinterpret_cast<const FixedString_4568c0&>(a_name), creator, previousValue);
+    }
+};
+
+// The maker of T, registered with ProcedureTreeItemFactory_454a40.
+template <class T>
+struct AutoRegisterCreator<T, ProcedureTreeItemFactory_454a40> :
+    public AutoRegisterFactory<BSTDerivedCreator<T, IProcedureTreeItem>, ProcedureTreeItemFactory_454a40>
+{
+    // Hands the name to the base, which does the registration.
+    explicit AutoRegisterCreator(const BSFixedString& a_name) :
+        AutoRegisterFactory<BSTDerivedCreator<T, IProcedureTreeItem>, ProcedureTreeItemFactory_454a40>(a_name)
+    {
+    }
+};
+
+// Registers its object with BGSProcedureTreeExecStateFactory when it is made.
+template <class Parent>
+class AutoRegisterFactory<Parent, BGSProcedureTreeExecStateFactory> : public Parent
+{
+public:
+    // Adds the object to the factory under a_name. The table's key is a one-pointer string type of its own header.
+    explicit AutoRegisterFactory(const BSFixedString& a_name)
+    {
+        void* const creator = this;
+        BGSProcedureTreeExecStateFactory& factory = BGSProcedureTreeExecStateFactory::GetSingleton();
+        NoOpPreviousValueFunctor_456710 previousValue;
+        factory.table.SetAtImpl(reinterpret_cast<const FixedString_456710&>(a_name), creator, previousValue);
+    }
+};
+
+// The maker of T, registered with BGSProcedureTreeExecStateFactory.
+template <class T>
+struct AutoRegisterCreator<T, BGSProcedureTreeExecStateFactory> :
+    public AutoRegisterFactory<BSTDerivedCreator<T, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
+{
+    // Hands the name to the base, which does the registration.
+    explicit AutoRegisterCreator(const BSFixedString& a_name) :
+        AutoRegisterFactory<BSTDerivedCreator<T, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>(a_name)
+    {
+    }
+};
+
+// The makers of the locations given by a reference with a radius and by a point with a radius. The third pointer after
+// them, that of the interior cell location, is the merged g_cellInfoNodeManager31e7780.
+extern IBSTCreator<IAIWorldLocation>* g_refRadiusCreator_31e7770;
+extern IBSTCreator<IAIWorldLocation>* g_pointRadiusCreator_31e7778;
+
+// Register the orbit and the patrol procedure, as RegisterBGSProcedureHover_474c00 does for its own.
+void RegisterBGSProcedureOrbit_478010();
+void RegisterBGSProcedurePatrol_479880();
+
+// Registers the makers of the package locations, tree items and procedure states, once.
+void RegisterPackageFactories_454a40();  // compared: 0x454a40
