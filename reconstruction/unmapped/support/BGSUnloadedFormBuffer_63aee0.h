@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d0ad50.cpp:177
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d09340.cpp:51
-// Adapted bodies: BGSUnloadedFormBuffer::Initialize, ScrapBuffer::ScrapBuffer, ScrapBuffer::~ScrapBuffer and SetSizeType, from the cited sources (CC0-1.0)
+// Adapted bodies: BGSUnloadedFormBuffer::Initialize, ScrapBuffer::ScrapBuffer, ScrapBuffer::~ScrapBuffer, SetSizeType and MemoryManager::Instance, from the cited sources (CC0-1.0)
 // SavedFormHeader63aee0, LoadBuffer63aee0: GUESS(low) STANDIN
 // a_size, a_sizeType, a_buffer, a_alignment, a_block, SetUpOnce, a_state, a_reserved, g_memoryManager63aee0, g_memoryManagerState63aee0, a_input, a_inputSize, a_output, a_outputSize, a_formType, GetFormType, info, version, unk00, data, unk10, size, unk18, unk1C, a_unk1, buffer, bufferSize, sizeType, sizeBytes, compressed, compressedSize, dataSize, cursor, header: GUESS(low)
 // Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

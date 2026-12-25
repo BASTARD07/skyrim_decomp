@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d0ad50.cpp:177
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d09340.cpp:51
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: BGSUnloadedFormBuffer::Initialize, ScrapBuffer::ScrapBuffer, ScrapBuffer::~ScrapBuffer and SetSizeType, from the cited sources (CC0-1.0)
+// Adapted bodies: BGSUnloadedFormBuffer::Initialize, ScrapBuffer::ScrapBuffer, ScrapBuffer::~ScrapBuffer, SetSizeType and MemoryManager::Instance, from the cited sources (CC0-1.0)
 // 0x63aee0 BGSUnloadedFormBuffer::Initialize
 // CI hash: 0x63aee0 ?Initialize@BGSUnloadedFormBuffer@@QEAAXPEBULoadBuffer63aee0@@@Z
 #include "BGSUnloadedFormBuffer_63aee0.h"

@@ -1,6 +1,7 @@
-// Source exposure: mixed (this project's unit for 0xd10b50; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers; this project's unit for 0xd10b50; the pinned image listing).
+// Code origin: the lookup is adapted from the cited community body; the strings and their comparison are original, from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: HashTabled1be50::Find and the lookup around it, from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT) include/RE/G/GHashSetBase.h (FindIndexCore, FindIndexAlt), by way of that unit
 // StringNoded1be50, Stringd1be50, StringKeyd1be50, HashEntryd1be50, HashBlockd1be50, HashTabled1be50: GUESS(low) STANDIN
 // unk00, lower, unk10, hash, Functiond0aa20, a_node, EqualsNoCase, a_other, node, string, next, key, count, mask, entries, Functiond1be50, a_key, Find, a_hash, index, entry, block: GUESS(low)
 #pragma once
