@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SpinLock14889d0, SpinLockGuard14889d0, Host14889d0, SubObj14889d0, InnerObj14889d0, Table14889d0, Obj14889d0, Free630200, GetCurrentThreadId: GUESS(low) STANDIN
+// SpinLock14889d0, SpinLockGuard14889d0, Host14889d0, SubObj14889d0, InnerObj14889d0, Table14889d0, Obj14889d0, Free630200, Lookup148d460, Function14889d0: GUESS(low) STANDIN
+// GetCurrentThreadId: Windows API name
 #pragma once
 
 #include <cstddef>
