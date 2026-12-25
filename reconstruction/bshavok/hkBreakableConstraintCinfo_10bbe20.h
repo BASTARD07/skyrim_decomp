@@ -6,7 +6,7 @@
 // hkBreakableConstraintCinfo, hkConstraintCinfo, hkpBreakableConstraintData, ahkpBreakableConstraintData, hkpConstraintData, hkReferencedObject: EXE_RTTI
 // memSizeAndFlags, referenceCount, userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkMemoryRouter, hkMemoryRouter::heap: CRASHLOGGER_PDB(59818@2026.10.24); partial view
-// hkpConstraintData::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
+// hkReferencedObject::removeReference: SYMBOLS(tesv-2013-map)
 // CloneConstraintData, constraintData, kConstraintMemoryContext, AllocateHavokObject, FreeHavokObject, g_hkMemoryRouterTlsSlot, a_data, a_cloning, a_object, a_size, a_index: GUESS(low); as in bshavok/hkConstraintCinfo.h and bshavok/CinfoTransform.h, whose hkpConstraintData has no constructor
 // BridgeAtom, atomType, atoms, breakThreshold, removeOnBreak, restoreVelocity, unk38: GUESS(low); as in bshavok/hkBreakableConstraintCinfo_10bc090.h
 // GetBreakThreshold, GetRemoveOnBreak: GUESS(low)

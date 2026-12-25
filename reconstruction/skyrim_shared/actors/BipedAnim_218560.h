@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTListItem, NiTListItem::next, NiTListItem::prev, NiTListItem::element, NiTPointerList, NiTPointerList::head, NiTPointerList::tail: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiIntegerExtraData, NiIntegerExtraData::value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSDecalPlacementVectorExtraData: CRASHLOGGER_PDB(59818@2026.10.24); its base class NiIntegerExtraData: EXE_RTTI, the executable's run-time type information names it
+// BSDecalPlacementVectorExtraData: CRASHLOGGER_PDB(59818@2026.10.24); its base class is the one in the executable's run-time type information
 // NiTPointerList::Find: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the call in the cited body, the body here is from the listing
 // NiTPointerList::GetNext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); through bsshader/ShadowSceneNode_1539b10.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_004a0000_od.cpp:3984
