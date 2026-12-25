@@ -25,7 +25,9 @@ struct Lock117e160
 {
     struct Locker117e160
     {
+        // Acquires the lock's critical section on construction.
         explicit Locker117e160(Lock117e160* a_lock) : lock(a_lock) { EnterCriticalSection(&lock->cs); }
+        // Releases the lock's critical section on destruction.
         ~Locker117e160() { LeaveCriticalSection(&lock->cs); }
 
         Lock117e160* lock;
@@ -45,6 +47,7 @@ struct Node117e160
 
 struct List117e160
 {
+    // Returns the first element in the intrusive list.
     Obj117e160* GetFirst() const { return root.next; }
     bool IsNull(const Obj117e160* a_node) const;
 
@@ -101,6 +104,7 @@ static_assert(offsetof(Obj117e160, childHeaps) == 0x88, "Obj117e160::childHeaps"
 static_assert(offsetof(Obj117e160, heapLock) == 0x98, "Obj117e160::heapLock");
 static_assert(offsetof(Obj117e160, engine) == 0xC8, "Obj117e160::engine");
 
+// Returns true when a_node points to the list sentinel root.
 inline bool List117e160::IsNull(const Obj117e160* a_node) const
 {
     return a_node == static_cast<const Obj117e160*>(&root);

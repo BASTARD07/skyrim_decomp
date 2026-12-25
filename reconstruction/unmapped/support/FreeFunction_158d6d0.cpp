@@ -5,7 +5,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_158d6d0.h"
 
-// Returns 1 for values 0 through 12 and 0 for all other values.
+// Returns 1 for values 0 through 12 and 0 for values 13 through 17 (guess: distinct enum values) and default.
 std::uint32_t Function158d6d0(std::uint32_t a_value)
 {
     switch (a_value)
