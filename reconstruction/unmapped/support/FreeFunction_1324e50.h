@@ -4,6 +4,11 @@
 // Function1324e50, Response131f790, Operation13bc1a0: GUESS(low) STANDIN
 // a_sessionToken, g_noSession3358f98: GUESS(low)
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
+// CreateForSession13115a0: from unmapped/support/Option13115a0.h, labelled there
+// kNoSession, kNotReady, queue, Create, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult: from unmapped/support/ServiceQueue_13485b0.h, labelled there
+// ServiceSession: from unmapped/support/ServiceSession.h, labelled there
+// unk000, sessionId, unk00008, a_error, a_response, a_operation, a_sessionId, a_factory: GUESS(low)
+// token: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>

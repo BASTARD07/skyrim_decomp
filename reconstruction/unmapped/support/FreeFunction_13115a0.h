@@ -5,6 +5,9 @@
 // items, count, a_currencyExternalIds: GUESS(low); after the field name that the constructor at 0x139f2e0 writes it under
 // g_noSession3358030: GUESS(low)
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
+// CreateForSession13115a0, Option13115a0: from unmapped/support/Option13115a0.h, labelled there
+// kEmptyList, kNoSession, kNotReady, queue, Create, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, ServiceSession: from unmapped/support/ServiceQueue_13485b0.h, labelled there
+// unk000, sessionId, unk00008, a_error, a_response, a_session, a_option, a_operation, a_sessionId, a_factory: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>

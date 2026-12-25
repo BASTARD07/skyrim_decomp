@@ -4,7 +4,7 @@
 // CRIME_TYPE, CRIME_NONE, CRIME_STEAL, CRIME_PICKPOCKET, CRIME_TRESPASS, CRIME_ATTACK, CRIME_MURDER, CRIME_ESCAPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor_69dab0, Actor_69dab0::CalculateCrimeGold, CRIME_WEREWOLF: GUESS(low)
 // eCrimeType, fGold, fMult, pCrimeFaction, pFaction, uiValue, usGold, values: GUESS(low) STANDIN; placeholder names
-// Character, TESFaction, GetCrimeFaction_1405DA660: from bsscript/GameFunctions_367d40.h, labelled there
+// CrimeValues, Character, TESFaction, GetCrimeFaction_1405DA660: from bsscript/GameFunctions_367d40.h, labelled there
 // FACTION_CRIME_DATA_VALUES: from unmapped/support/FACTION_CRIME_DATA_VALUES_69dab0.h, labelled there
 #pragma once
 

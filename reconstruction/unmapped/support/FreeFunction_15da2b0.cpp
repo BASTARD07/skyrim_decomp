@@ -1,7 +1,6 @@
 // Source exposure: mixed (community library source: nothings/stb@21866938, MIT option, also through FreeFunction_15da2b0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // Code origin: adapted from the image loader of nothings/stb; asserts and STBI_NOTUSED are left out.
-// Labels: FreeFunction_15da2b0.h.
 // Adapted bodies: StbImageB::stbi__resample_row_v_2, nothings/stb at 21866938, MIT
 // 0x15da2b0 StbImageB::stbi__resample_row_v_2
 // CI hash: 0x15da2b0 ?stbi__resample_row_v_2@StbImageB@@YAPEAEPEAE00HH@Z

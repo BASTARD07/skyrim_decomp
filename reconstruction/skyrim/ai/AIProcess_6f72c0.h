@@ -33,6 +33,7 @@
 // QueuedItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // LipSynchAnim, SaveListNode, T, size, a_buffer, a_failed, a_flags, a_formID, a_handle, a_list, a_out, a_text, a_unusedMetaDataArg, actor, animations, array, attackEvent, avoidCount, avoidPlace, bothHandsValue, buffer, deadCount, entry, equippedCount, greeting, greetingCount, guard, handle, hasCachedValues, hasDetectionEvent, hasGreetings, hasRetiredPart, hasGreetTopic, hasLipSynch, i, index, items, knowledgeCount, locationCount, locationPlace, node, place, pointer, queuedCount, queuedPlace, requests, sizePlace, start, stored, stream, unknown, value_type: GUESS(low); own names of parameters and locals
 // Adapted bodies: GetArraySize (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79, CC0-1.0). The origin check reports BSFixedString::c_str as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h:123 (MIT), EmptyHandle as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14020fc00.cpp:550 (CC0-1.0), ItemArray::operator[] as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:220 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
+// TESForm: from declarations/TESForm.h, labelled there
 #pragma once
 
 #include <cstddef>

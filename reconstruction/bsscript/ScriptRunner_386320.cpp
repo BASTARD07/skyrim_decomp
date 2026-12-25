@@ -5,8 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140550000_6_f5.cpp:260
 // 0x386320 ScriptRunner::EvaluateLine
 // CI hash: 0x386320 ?EvaluateLine@ScriptRunner@@QEAA_NPEAVScript3860e0@@W4SCRIPT_OUTPUT@@PEAVTESObjectREFR@@AEAHIAEAII_N5@Z
-// Labels: bsscript/ScriptRunner_386320.h.
 // Adapted bodies: ScriptRunner::EvaluateLine follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// a_expression, a_lineSize, a_skipLines, a_currentLine, a_actionInit, offset, data, scriptData, index, length, params, execute, result, type, variable, locals, object, refIndex, expression, ref, cell, skip, error, function, message, count, out: GUESS(low)
 #include "ScriptRunner_386320.h"
 
 #include <cmath>

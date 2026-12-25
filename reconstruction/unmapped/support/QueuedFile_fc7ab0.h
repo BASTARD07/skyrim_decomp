@@ -7,6 +7,7 @@
 // NiPointer_fc7ab0: STANDIN GUESS(low); partial view of NiPointer: what the code uses
 // QueuedFile_fc7ab0: STANDIN GUESS(low); partial view of QueuedFile: what the code uses
 // QueuedChildren_fc7ab0: GUESS(low); a name chosen here, not known as a class of the engine
+// p: GUESS(low)
 #pragma once
 
 #include <cstdint>

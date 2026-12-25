@@ -26,7 +26,7 @@ void GameHeapEnsure_cde810(GameHeap1f1740* heap, std::uint32_t* state);  // 0xcd
 void GameHeapFree_cde6a0(GameHeap1f1740* heap, void* memory, bool aligned);  // 0xcde6a0
 
 // The game replaces the array delete: a block goes back to its own heap, set up on first use.
-inline void operator delete[](void* a_memory) noexcept
+inline void operator delete[](void* a_memory)
 {
     if (g_gameHeapState369ac98 != 2) {
         GameHeapEnsure_cde810(&g_gameHeap369a810, &g_gameHeapState369ac98);
