@@ -143,7 +143,12 @@ public:
     bool HasShout(TESShout* a_shout) const;
 };
 
+class TESRace;
+
 class TESNPC : public TESBoundObject, public TESActorBaseData, public TESContainer, public TESSpellList {
+public:
+    std::uint8_t unkB0[0xA8];
+    TESRace*     race;  // 0x158
 };
 
 class AIProcess {

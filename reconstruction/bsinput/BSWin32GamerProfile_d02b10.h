@@ -9,7 +9,10 @@
 #include <cstddef>
 #include <cstdint>
 
-class BSWin32SystemUtility
+#include "../unmapped/leaves/ReturnLeaf1599440.h"
+
+// The leaf it derives from answers a question the game asks of this object.
+class BSWin32SystemUtility : public ReturnLeaf1599440
 {
 public:
     static BSWin32SystemUtility* Function1598ef0();
