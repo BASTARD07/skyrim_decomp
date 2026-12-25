@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:903
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142810dd0.cpp:159
 // 0x150ed00 ShadowSceneNode::UpdateQueuedObjectLighting
-// Adapted bodies: ShadowSceneNode::UpdateQueuedObjectLighting (fnv_decomp); NiTArray::GetAt in the header, from the merged unit NiNode_ee1330.
+// Adapted bodies: ShadowSceneNode::UpdateQueuedObjectLighting (fnv_decomp); NiSwitchNode::GetActiveChild in the header, from the same file.
 #include "ShadowSceneNode_150ed00.h"
 
 // Refreshes the lights of all geometry below an object; of a switch node only the child that is on. Reports whether
@@ -23,7 +23,7 @@ bool ShadowSceneNode::UpdateQueuedObjectLighting(NiAVObject* a_root, ShadowScene
     }
 
     bool          result = true;
-    std::uint32_t i = 0;
+    std::uint32_t i = 0;  // set here as in the cited sibling body
     NiSwitchNode* switchNode = node->AsSwitchNode();
     if (switchNode) {
         NiAVObject* child = switchNode->GetActiveChild();

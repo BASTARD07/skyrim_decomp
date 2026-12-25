@@ -17,7 +17,7 @@ void Actor::DoWeaponKillForce(const HitData& arData, bool abRanged)
     ActorPtr target(targetHandle);
     if (target) {
         const BSPointerHandle<TESObjectREFR> sourceHandle = arData.sourceRef;
-        ObjectRefPtr source(sourceHandle);
+        ObjectRefHandlePtr source(sourceHandle);
         target->DoWeaponKillForce(this, arData.totalDamage, kFullForceScale, arData.GetHitDirection(), arData.GetHitPosition(),
             (source && source->AsProjectile()) || abRanged, &arData);
     }

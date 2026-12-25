@@ -5,8 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d40000_3_f2.cpp:51
 // AutoMemContext, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: from the included headers, labelled there
 // PositionPlayerEvent, BSGamerProfileEvent: EXE_RTTI; the two event sinks are the bases of Main in the run-time type information of the image
-// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Main, Actor, ActorHandle, ProcessLists, highActorHandles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
+// Main, ActorHandle, ProcessLists, highActorHandles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
 // Main::OnIdle_UpdateHighActorsArraySorted, fMaxDistance, HighActorSortLambda, pfSqMaxDist, BSTTuple, first, second, TupleUtils, FirstObjectSortingFunctor, ArraySort, ArrayPartitionRecursive, ArrayQuickSortRecursive, arArray, arFunctor, aiLowIndex, aiHighIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArrayInternal, SwapItems, SwapItems::Swap, Swap: SYMBOLS(tesv-2013-map); as in the merged unit named above
 // ActorHandle::iBits, ArrayQuickSortRound, SwapItems::Size, SwapItems::Swap parameters and locals, ForEach, a_functor, ActorEntry, ActorOrder, g_array32307a0, g_processLists219e570, At, a_array, a_index, a_left, a_right, value, pivot, unk*, k*: GUESS(low)
@@ -22,12 +21,10 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSTArray.h"
+#include "bscore/BSTEventSink.h"
 
-class Actor;
 struct BSGamerProfileEvent;
 struct PositionPlayerEvent;
-template <class Event>
-class BSTEventSource;
 
 struct ActorHandle
 {
@@ -159,20 +156,6 @@ static_assert(offsetof(ProcessLists, highActorHandles) == 0x30, "highActorHandle
 
 extern ProcessLists*        g_processLists219e570;  // data at 0x219e570
 extern BSTArray<ActorEntry> g_array32307a0;         // data at 0x32307a0; the actors in order
-
-enum class BSEventNotifyControl : std::int32_t
-{
-    kContinue = 0
-};
-
-// Receives events of one kind.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();                                                                                    // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
 
 // Partial view: its members are left out.
 class Main :

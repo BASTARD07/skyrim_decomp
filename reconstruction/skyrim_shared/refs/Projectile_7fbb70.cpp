@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: ImpactData::FinishLoadGame, with its last part as ImpactData::RestoreWorldObject, and Projectile::FinishLoadGame from the cited fnv_decomp file (CC0-1.0); the f4_decomp one was read after the match and gives two member names.
+// Adapted bodies: ImpactData::FinishLoadGame and Projectile::FinishLoadGame from the cited fnv_decomp file (CC0-1.0); the f4_decomp one was read after the match and gives two member names.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/combat/projectile.cpp:673
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/combat/projectile.cpp:1019
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_8_f4.cpp:253
@@ -12,17 +12,6 @@
 
 constexpr std::int16_t kNoWorldObject = -1;
 
-// Takes the body that was hit from a reference, if the impact names one.
-inline void ImpactData::RestoreWorldObject(const TESObjectREFR& a_reference)
-{
-    if (sTargetWorldObjectIndex != kNoWorldObject) {
-        colObj = static_cast<BSFadeNode*>(a_reference.Get3D2())->GetRigidBodyAtIndex(sTargetWorldObjectIndex);
-        if (colObj) {
-            colObj->AddReference();
-        }
-    }
-}
-
 // Finds the body that was hit again, if the object that was hit still has as many bodies as before.
 inline void ImpactData::FinishLoadGame()
 {
@@ -32,9 +21,12 @@ inline void ImpactData::FinishLoadGame()
             const std::int16_t count = static_cast<std::int16_t>(static_cast<BSFadeNode*>(reference->Get3D2())->CountRigidBodies());
             if (sTargetWorldObjectCount != count) {
                 LogLoadGameError(g_worldObjectCountChanged1943120, reference->GetFormEditorID(), reference->GetFormID(), sTargetWorldObjectCount, count);
-            } else {
-                // NOTE: original: the index is tested once more in here, after calls that could have changed it.
-                RestoreWorldObject(*reference.get());
+            } else if (sTargetWorldObjectIndex != kNoWorldObject) {
+                // NOTE: original: the index is tested again, after calls that could have changed it; the cited fnv_decomp body does so too.
+                colObj = static_cast<BSFadeNode*>(reference->Get3D2())->GetRigidBodyAtIndex(sTargetWorldObjectIndex);
+                if (colObj) {
+                    colObj->AddReference();
+                }
             }
         }
     }
@@ -44,9 +36,9 @@ inline void ImpactData::FinishLoadGame()
 void Projectile::FinishLoadGame(BGSLoadFormBuffer* a_buf)
 {
     TESObjectREFR::FinishLoadGame(a_buf);
-    for (BSSimpleList<ImpactData*>::Node* node = impacts.GetHead(); node; node = node->next) {
-        if (node->item) {
-            node->item->FinishLoadGame();
+    for (BSSimpleList<ImpactData*>* node = &impacts; node; node = node->GetNext()) {
+        if (node->GetItem()) {
+            node->GetItem()->FinishLoadGame();
         }
     }
     if (!Get3D2()) {

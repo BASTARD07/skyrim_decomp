@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; the executable's RTTI; names and one body from the sibling fo4-private, and 2013 linker map names, through the included headers; the pinned image listing).
-// Code origin: adapted from the cited sibling body; the table and its iteration follow the merged bscore/BSTScatterTable436e90.h; checked against the pinned image listing.
+// Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_a_o2.cpp:226
@@ -15,9 +15,11 @@ bool BSNavmeshSearch::GetSearchedTriangles(BSScrapArray<BSFastNavmeshTriHandle>&
     if (previous + extra > a_triangles.QAllocSize()) {
         a_triangles.SetAllocSize(previous + extra);
     }
-    for (SearchNodeMap::Iterator it = GetNodeMap().begin(); it != GetNodeMap().end(); ++it) {
+    for (SearchNodeMap::ConstIterator it = GetNodeMap().BeginImpl(); it != GetNodeMap().EndImpl(); ++it) {
+        SearchNode* node = nullptr;
+        it.GetValue(node);
         // NOTE: original; the node is used without a test.
-        a_triangles.Add((*it)->handle);
+        a_triangles.Add(node->handle);
     }
     return true;
 }

@@ -22,8 +22,8 @@ bool MovementAgentPathFollowerStandard::Function11cee90(float& arfRetDistance)
         float distance = spPath->ComputeDistanceBetweenParameters(fLastParameter, static_cast<float>(spPath->GetNumNodes() - 1));
         if (!spPath->bIncompletePath && !spPath->bRequestGoalUnused &&
             spPath->iLastLoadedVirtualNodeIndex == spPath->VirtualPathingNodes.size - 1) {
-            const NiPoint3 delta = spPath->GetLastNode()->Location - spRequest->GoalLocation;
-            if (std::fabs(delta.z) < spRequest->fGoalHalfHeight) {
+            const NiPoint3 delta = spPath->GetLastNode()->Location - spRequest->goal.location.point;
+            if (std::fabs(delta.z) < spRequest->goal.zDelta) {
                 distance += std::sqrt(delta.x * delta.x + delta.y * delta.y);
             } else {
                 distance += std::sqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);

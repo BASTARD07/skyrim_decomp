@@ -13,7 +13,7 @@
 // g_rtti331dd58: GUESS(low); named as in the merged unit bsscript/GameFunctions_350bc0.h
 // SequenceMapTraits, IsKindOf, ToControllerManager, a_type, a_object, key, hash, entry, sequence, unk*: GUESS(low)
 // NiObject: from declarations/NiObject.h, labelled there
-// KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
+// BSTScatterTable, EntryType, HashPolicy, KeyType, StorageType, ValueType: from the included headers, labelled there
 #pragma once
 
 #include "../../bscore/BSTScatterTable.h"
@@ -156,10 +156,28 @@ public:
     T* _ptr;  // 00
 };
 
-// Partial view: the virtual functions are not declared.
+// Partial view.
 class BSTempEffect : public NiObject
 {
 public:
+    virtual void Slot25();  // 25
+    virtual void Slot26();  // 26
+    virtual void Slot27();  // 27
+    virtual void Slot28();  // 28
+    virtual void Slot29();  // 29
+    virtual void Slot2A();  // 2A
+    virtual void Slot2B();  // 2B
+    virtual void Slot2C();  // 2C
+    virtual void Slot2D();  // 2D
+    virtual void Slot2E();  // 2E
+    virtual void Slot2F();  // 2F
+    virtual void Slot30();  // 30
+    virtual void Slot31();  // 31
+    virtual void Slot32();  // 32
+    virtual void Slot33();  // 33
+    virtual void Slot34();  // 34
+    virtual void Slot35();  // 35
+
     float          lifetime;     // 10
     std::uint32_t  unk14;        // 14
     TESObjectCELL* cell;         // 18

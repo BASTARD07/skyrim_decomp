@@ -4,12 +4,13 @@
 // Adapted bodies: the GFxValue constructors and FxResponseArgs::FxResponseArgs, after CommonLibSSE-NG (MIT) src/RE/G/GFxValue.cpp and include/RE/F/FxResponseArgs.h; GFxValue::~GFxValue and GFxValue::IsManaged, after the merged bsscaleform/GFxValue.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:196 resembles GFxValue::GFxValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GMemoryHeap and g_globalHeap: from bsscaleform/GMemoryHeap.h; BSWin32SystemUtility: from bsinput/BSWin32SystemUtility_1598ef0.h, labelled there
-// RaceSexMenu, IMenu, MenuEventHandler, IMenu::uiMovie, GFxMovieView, FxDelegate, FxDelegate::Invoke, FxDelegate::a_movieView, FxDelegate::a_methodName, FxDelegate::a_args, FxResponseArgsBase, FxResponseArgsBase::GetValues, a_params, FxResponseArgs, FxResponseArgs::_values, FxResponseArgs::_index, FxResponseArgsList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// RaceSexMenu, IMenu, MenuEventHandler, FxDelegate, FxDelegate::Invoke, FxDelegate::a_movieView, FxDelegate::a_methodName, FxDelegate::a_args, FxResponseArgsBase, FxResponseArgsBase::GetValues, a_params, FxResponseArgs, FxResponseArgs::_values, FxResponseArgs::_index, FxResponseArgsList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectRelease, GFxValue::ValueType, GFxValue::ValueType::kUndefined, GFxValue::ValueType::kNull, GFxValue::ValueType::kBoolean, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value, GFxValue::a_rhs, GFxValue::a_value, GFxValue::ValueUnion, GFxValue::ValueUnion::obj, GFxValue::ValueUnion::number, GFxValue::ValueUnion::boolean: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GArray, GArrayDataBase::data, GArrayDataBase::size, GArrayDataBase::policy: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one class here, several layers there
 // RaceSexMenu::Function96af50, GArray::Function905790, DestroyItems_905220, FxResponseArgsList::values, FxResponseArgsList::Add, GFxValue::IsManaged, a_object, a_data, a_count, kManagedShift, g_methodName197f0d0, g_methodName197f0e0: GUESS(low)
-// unk08, unk0C, unk18, unk24: GUESS(low)
+// unk0C, unk24: GUESS(low)
 // BSIntrusiveRefCounted: from bscore/BSIntrusiveRefCounted.h, labelled there
+// IMenu, MenuEventHandler: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -18,8 +19,7 @@
 #include "bscore/BSIntrusiveRefCounted.h"
 #include "bsinput/BSWin32SystemUtility_1598ef0.h"
 #include "bsscaleform/GMemoryHeap.h"
-
-class GFxMovieView;
+#include "skyrim/interface/IMenu_965d00.h"
 
 // A script value; a managed one holds a reference that its object interface gives back.
 class GFxValue
@@ -146,29 +146,6 @@ public:
 // The movie functions this menu calls.
 extern const char g_methodName197f0d0[];  // rva: 0x197f0d0
 extern const char g_methodName197f0e0[];  // rva: 0x197f0e0
-
-// A menu. Partial view: its base and the slots after the destructor are left out.
-class IMenu
-{
-public:
-    virtual ~IMenu();  // 00
-
-    std::uint64_t unk08;     // 08
-    GFxMovieView* uiMovie;   // 10
-    std::uint64_t unk18[3];  // 18
-};
-static_assert(offsetof(IMenu, uiMovie) == 0x10, "IMenu::uiMovie offset");
-static_assert(sizeof(IMenu) == 0x30, "IMenu size");
-
-// Handles one kind of input. Partial view: the slots after the destructor are left out. The count of the base is at 08.
-class MenuEventHandler : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~MenuEventHandler();  // 00
-
-    std::uint32_t unk0C;  // 0C
-};
-static_assert(sizeof(MenuEventHandler) == 0x10, "MenuEventHandler size");
 
 // Partial view: its members are left out.
 class RaceSexMenu :

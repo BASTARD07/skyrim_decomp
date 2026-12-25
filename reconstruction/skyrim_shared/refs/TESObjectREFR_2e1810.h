@@ -5,35 +5,37 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_0_f4_mhkmasktocmpfdat142c87890.cpp:217
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_2_f2.cpp:247 resembles TESObjectREFR::Get3D (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESObjectREFR, Actor, NiAVObject, BGSSaveGameBuffer, BGSSaveFormBuffer, bhkCharacterController, LOADED_REF_DATA, FormType, ActorCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// TESForm, BSHandleRefObject, DeleteThis, BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size, sinks, pendingRegisters, pendingUnregisters, notifying, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// SaveDataEndian, a_data, a_size, formFlags, formID, inGameFormFlags, formType, data3D, pitchAngle, rollAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, Actor, NiAVObject, BGSSaveGameBuffer, BGSSaveFormBuffer, bhkCharacterController, LOADED_REF_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm, BSHandleRefObject, DeleteThis, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// SaveDataEndian, a_data, a_size, data3D, pitchAngle, rollAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VisitCollisionObjectTree, object: CRASHLOGGER_PDB(59818@2026.10.24)
 // CollisionVisitorData, VisitCallback, recurse, skipFlagUpdate, callback, a_elemSize, a_flags: GUESS(low); the names of the merged units gamebryo/nimain/NiAVObject_104d720.h and skyrim_shared/saveload/BGSSaveGameBuffer_639f00.h
 // g_clonedReference_tls_0x5f8, g_cloned3D_tls_0x5f0: GUESS(low); the names of the merged unit bssystem/QueuedCharacter_198ac0.h
 // Function675310: GUESS(low); the name of the merged unit skyrim_shared/actors/Actor_674b70.h
 // SaveHavokData, Get3D, SaveVariableSizedValue, aiVariableValue, SaveData, apData, auiSize, apSaveGameBuffer, BGSHavokSaveData, cFlags, uiFirst, uiSecond, uiThird, pFirstRoot, pSecondRoot, pRootObject, pSaveBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GatherHavokSaveData, SaveHavokDataForCollisionObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); prefixed with the class name there
-// pOwner, a_saveData, AsActor, Flags, kCharacterAngles, a_worldObject, a_visitorData, lockOwner, lockCount, unk*: GUESS(low)
-// NiRefObject, BSTEventSource, bhkCharacterMoveFinishEvent: EXE_RTTI; the bases of the character controller
-// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
-// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
-// BaseFormComponent: EXE_RTTI; partial view, the base of a form
-// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
+// pOwner, a_saveData, AsActor, Flags, kCharacterAngles, a_worldObject, a_visitorData, unk*: GUESS(low)
+// NiRefObject, bhkCharacterMoveFinishEvent: EXE_RTTI; the bases of the character controller
+// IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
+// parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
 // NiObject, NiObjectNET: EXE_RTTI STANDIN; partial views, only the bases
-// MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
-// postUpdateDispelList, SpellDispelData, MagicTarget::flags, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
 // SaveVariableSizedValue is SaveVariable in the merged skyrim_shared/saveload/BGSSaveGameBuffer.h
+// ActorState, ActorValueOwner, BSTEventSource, FormType, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, MagicTarget, OBJ_REFR, TESForm: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSTEventSource_2e1810.h"
+#include "gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "skyrim_shared/actors/ActorState_73c5c0.h"
+#include "skyrim_shared/forms/TESForm_2e1810.h"
+#include "skyrim_shared/refs/OBJ_REFR_2e1810.h"
+
 struct LOADED_REF_DATA;
-class SpellDispelData;
 
 class bhkWorldObject;
-class TESBoundObject;
 class TESObjectCELL;
 class TESObjectREFR;
 
@@ -116,51 +118,6 @@ struct BGSHavokSaveData
 };
 static_assert(sizeof(BGSHavokSaveData) == 0x30, "BGSHavokSaveData size");
 
-struct BSAnimationGraphEvent;
-
-// Hears events of one kind. Partial view: the slot after the destructor is left out.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
-
-// The storage of an array.
-class BSTArrayHeapAllocator
-{
-public:
-    void*         data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-};
-
-// The element count of an array.
-class BSTArrayBase
-{
-public:
-    std::uint32_t size;   // 00
-    std::uint32_t unk04;  // 04
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
-
-// Sends events of one kind to those who asked for them.
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> sinks;                // 00
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;     // 18
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;   // 30
-    std::uint32_t                  lockOwner;            // 48
-    std::uint32_t                  lockCount;            // 4C
-    bool                           notifying;            // 50
-};
-
 class bhkCharacterMoveFinishEvent;
 
 // Partial view of a character's body in the Havok world.
@@ -187,47 +144,13 @@ static_assert(offsetof(LOADED_REF_DATA, data3D) == 0x68, "LOADED_REF_DATA::data3
 extern __declspec(thread) TESObjectREFR* g_clonedReference_tls_0x5f8;
 extern __declspec(thread) NiAVObject*    g_cloned3D_tls_0x5f0;
 
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E
-};
-
 class Actor;
-
-// The base of the forms and of their parts. Partial view: the slots after the destructor are left out.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();  // 00
-};
-
-// Partial view: the slots after the destructor are left out.
-class TESForm : public BaseFormComponent
-{
-public:
-    ~TESForm() override;  // 00
-
-    std::uint64_t unk08;            // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    FormType      formType;         // 1A
-    std::uint8_t  unk1B[5];         // 1B
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // The count of a reference and the flags in its low bits.
 class BSHandleRefObject : public NiRefObject
 {
 };
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
-
-// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
 
 // Partial view of a placed reference: the slots the class adds are left out.
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
@@ -253,65 +176,21 @@ public:
     // The reference as an actor, if it is one.
     Actor* AsActor();
 
-    TESBoundObject*  objectReference;  // 40
-    float            angle[3];         // 48
-    float            location[3];      // 54
-    TESObjectCELL*   parentCell;       // 60
-    LOADED_REF_DATA* loadedData;       // 68
-    std::uint64_t    unk70[5];         // 70
-    std::uint16_t    refScale;         // 98
-    std::int8_t      modelState;       // 9A
-    bool             preDestroyed;     // 9B
-    std::uint32_t    unk9C;            // 9C
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70, the extra data list
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, loadedData) == 0x68, "TESObjectREFR::loadedData offset");
 
-// The effects of magic on an object. Partial view: the slots after the destructor are left out.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    SpellDispelData* postUpdateDispelList;  // 08
-    std::uint8_t     flags;                 // 10
-};
-static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-// Partial view: the slots after the destructor are left out.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
-
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();  // 00
-};
-
-class IMovementState : public IMovementInterface
-{
-};
-
-// What an actor is doing, in two words of bits.
-class ActorState : public IMovementState
-{
-public:
-    std::uint32_t actorState1;  // 08
-    std::uint32_t actorState2;  // 0C
-};
-static_assert(sizeof(ActorState) == 0x10, "ActorState size");
-
 class BSTransformDeltaEvent;
 class bhkCharacterMoveFinishEvent;
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
-};
 
 // An actor. Partial view: its members are left out.
 class Actor :

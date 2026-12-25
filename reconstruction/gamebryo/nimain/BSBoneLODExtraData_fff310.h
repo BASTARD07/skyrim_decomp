@@ -6,12 +6,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b30000_a_o2.cpp:61
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140375120.cpp:301 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSBoneLODExtraData, NiExtraData, BSTArray, BSTArrayBase, BSTArrayBase::IAllocatorFunctor, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator: EXE_RTTI
-// IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, IAllocatorFunctor::~IAllocatorFunctor, NiExtraData::name, BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, IAllocatorFunctor::~IAllocatorFunctor, NiExtraData::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiExtraData::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSBoneLODExtraData::CopyMembers, a_dest: GUESS(low); named after the base routine it calls first
 // BoneLODEntry, key, lodName, a_left, a_right, InsertSlotce0ab0, owner, lods, order, found, total, low, high, middle, entry, grower, opened, slot: GUESS(low)
 // Compare, GetSortedIndex, InsertSorted, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_item, a_other, a_count, a_elementBytes, a_minimum, a_frontCopy, a_shift, a_backCopy, a_grower, a_block, a_room, a_index, a_target: GUESS(low)
+// a_item, a_count, a_elementBytes, a_minimum, a_frontCopy, a_shift, a_backCopy, a_grower, a_block, a_room, a_index, a_target: GUESS(low)
 // BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged unit named above calls them block, room and count
 // unk0C, unk04: GUESS(low)
 #pragma once
@@ -20,17 +20,8 @@
 #include <cstdint>
 #include <new>
 
+#include "bscore/BSFixedString.h"
 #include "declarations/NiObject.h"
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_other);  // callee at 0xeb1040
-    ~BSFixedString();                             // callee at 0xeb1100
-
-    const char* _data;  // 00
-};
-static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 // One element of the sorted array: a 32 bit key and a string.
 struct BoneLODEntry

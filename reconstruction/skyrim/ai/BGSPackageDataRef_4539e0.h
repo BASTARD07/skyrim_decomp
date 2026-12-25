@@ -63,7 +63,6 @@ public:
 
     explicit operator bool() const { return m_pObject != nullptr; }
     T* operator->() const { return m_pObject; }
-    T* get() const { return m_pObject; }
 
 private:
     T* m_pObject;  // 00

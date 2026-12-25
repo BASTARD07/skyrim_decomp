@@ -26,10 +26,10 @@ void BGSProcedureSit::InitActorLocation(BGSProcessContext& arContext, BGSVisitPr
     if (actor->Function673b40()) {
         const AITargetContext      targetContext(*actor, arContext.rParams.pQuest);
         ObjectRefHandle            occupiedHandle;
-        const OccupiedFurniturePtr occupied(actor->currentProcess->Function725300(occupiedHandle));
+        const ObjectRefHandlePtr occupied(actor->currentProcess->Function725300(occupiedHandle));
         if (!occupied || !target->IsAtTarget(targetContext, occupied.get())) {
             const ObjectRefHandle    handle = target->GetTargetHandle(targetContext);
-            const TargetFurniturePtr furniture(handle);
+            const RefPtr17ebe0 furniture(handle);
             if (furniture && furniture->Function2ffa60()) {
                 actor->SetFlyState(FLY_STATE::kPerching);
             }

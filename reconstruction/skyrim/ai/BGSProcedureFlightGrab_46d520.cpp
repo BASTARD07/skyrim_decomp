@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:158
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141260000_d_f4.cpp:323 resembles BSTSmartPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x46d520 BGSProcedureFlightGrab::InitActorLocation
-// Adapted bodies: BGSProcedureFlightGrab::InitActorLocation, BSTSmartPointer::reset (the orbit and hover procedures of f4_decomp).
+// Adapted bodies: BGSProcedureFlightGrab::InitActorLocation (the orbit and hover procedures of f4_decomp).
 #include "BGSProcedureFlightGrab_46d520.h"
 
 namespace
@@ -26,7 +26,7 @@ void BGSProcedureFlightGrab::InitActorLocation(BGSProcessContext& arContext, BGS
 
     BGSProcedureFlightGrabExecState& state = static_cast<BGSProcedureFlightGrabExecState&>(arContext.rExecState);
     UpdateExecState(arContext);
-    const TargetPtr target(state.hTarget);
+    const RefPtr17ebe0 target(state.hTarget);
     if (target) {
         Actor*   actor = arContext.rParams.pActor;
         NiPoint3 position = target->data.location;

@@ -17,7 +17,7 @@ void Projectile::GetRotation(NiMatrix3& arRotation, NiAVObject* apFireNode)
     if (GetDesiredTarget().handle != g_invalidHandle219e55c && ShouldUseDesiredTarget()) {
         const ObjectRefHandle    handle = GetDesiredTarget();
         const ObjectRefHandlePtr sptarget(handle);
-        const NiPoint3 angles = GetAngleToProjectedTarget(location, sptarget.get(), Function7fbfa0(), GetGravity(), LOS_LOCATION_FEET);
+        const NiPoint3 angles = GetAngleToProjectedTarget(data.location, sptarget.get(), Function7fbfa0(), GetGravity(), LOS_LOCATION_FEET);
         arRotation.SetEulerAnglesZXY(angles.z, angles.x, angles.y);
     } else {
         if (!apFireNode) {

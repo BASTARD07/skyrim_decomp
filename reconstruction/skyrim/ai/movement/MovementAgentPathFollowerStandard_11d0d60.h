@@ -1,20 +1,16 @@
 // Source exposure: mixed (sibling sources; community declarations, CrashLogger PDB names and symbol names through merged units; the pinned image listing; the executable's run-time type information).
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none in this file
+// Adapted bodies: PathIdleData::operator new, written as merged units write it for objects on the game heap, for example skyrim/ai/combat/CombatBehaviorThread.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_9_f2.cpp:195
-// MovementAgent, IPipelineStageInterface, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent, MovementAgentPathFollowerStandard, IMovementControllerRegisterInterface, IMovementSelectIdle: EXE_RTTI; partial views, the bases as in the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h
-// IMovementInterface, IMovementState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24)
+// IMovementControllerRegisterInterface, IMovementSelectIdle: EXE_RTTI; partial views, the bases as in the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h
 // RegisterInterface, UnregisterInterface, a_key, a_handler: GUESS(low); the names and slots of that unit
-// MovementAgentPathFollowerStandard::PickPathStartIdle, pRegisterInterface, spStoredIdle, IMovementControllerRegisterInterface::GetInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IMovementControllerRegisterInterface::GetInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IdleResultMovementData, DynamicAnimationFilename, MovementCorrection, eCorrectionType, PathIdleData, refCount, Correction, IdleData, MovementSelectIdleUtils: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views, the sizes are those of the listing
 // GetInterface is in slot 03: CrashLogger PDB 59818@2026.10.24 has two functions of that name there, in slots 02 and 03
 // MovementSelectIdleUtils::PickPathStartIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); guess: that the callee, which takes fewer parameters, is this function
-// BSTSmartPointer, BSTSmartPointer::operator->, BSTSmartPointer::operator=, BSTSmartPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // g_selectIdleName3350a30, g_stateName3350a10, a_name, a_state, a_selectIdle, a_query, a_idle, a_correction, a_other, a_size, movementValues, parameters, times, unk*, Slot*: GUESS(low)
-// BSFixedString, BSIntrusiveRefCounted, MemoryManager: from the included headers, labelled there
-// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess, as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
+// BSFixedString, IMovementInterface, IMovementQueryPathFollowing, IMovementState, MemoryManager, MovementAgentPathFollowerStandard: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -23,10 +19,9 @@
 #include "bscore/BSFixedString.h"
 #include "bscore/BSIntrusiveRefCounted.h"
 #include "bscore/MemoryManager.h"
+#include "skyrim/ai/movement/MovementAgent_11cee90.h"
 
-class IMovementInterface;
 class IMovementSelectIdle;
-class IMovementState;
 
 // The names two parts of a movement controller are asked for by.
 extern const BSFixedString g_selectIdleName3350a30;  // data at 0x3350a30
@@ -87,78 +82,8 @@ static_assert(offsetof(PathIdleData, Correction) == 0x4, "PathIdleData::Correcti
 static_assert(offsetof(PathIdleData, IdleData) == 0x90, "PathIdleData::IdleData offset");
 static_assert(sizeof(PathIdleData) == 0xF8, "PathIdleData size");
 
-// How a smart pointer counts its object. It has no data; the pointer class derives from it, as in the merged combat path
-// unit CombatPathT_8e8f40.h.
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
-{
-};
-
-template <class T>
-class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
-{
-public:
-    BSTSmartPointer& operator=(T* a_rhs);  // callee at 0x11d28e0 for PathIdleData
-    T*               operator->() const { return _ptr; }
-
-    T* _ptr;  // 00
-};
-
-// Partial view: the slots after the destructor are left out. The count of the base is at 08.
-class MovementAgent : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~MovementAgent();  // 00
-
-    IMovementState* movementState;  // 10
-};
-
-class IPipelineStageInterface
-{
-public:
-    virtual ~IPipelineStageInterface();  // 00
-};
-
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();  // 00
-};
-
-class IMovementPlannerAgent : public IPipelineStageInterface {};
-class IMovementPathManagerAgent : public IPipelineStageInterface {};
-class IMovementQueryPathFollowing : public IMovementInterface {};
-class IMovementSetPathFollowing : public IMovementInterface {};
-class IMovementHandlerAgent : public IPipelineStageInterface {};
-
-class IMovementPlayIdleResult
-{
-public:
-    virtual ~IMovementPlayIdleResult();  // 00
-};
-
 namespace MovementSelectIdleUtils
 {
     bool PickPathStartIdle(const IMovementState& a_state, IMovementSelectIdle& a_selectIdle, const IMovementQueryPathFollowing& a_query,
         IdleResultMovementData& a_idle, MovementCorrection& a_correction);  // callee at 0x1234bd0
 }
-
-class MovementAgentPathFollowerStandard :
-    public MovementAgent,                // 000
-    public IMovementPlannerAgent,        // 018
-    public IMovementPathManagerAgent,    // 020
-    public IMovementQueryPathFollowing,  // 028
-    public IMovementSetPathFollowing,    // 030
-    public IMovementPlayIdleResult,      // 038
-    public IMovementHandlerAgent         // 040
-{
-public:
-    bool PickPathStartIdle();  // compared: 0x11d0d60
-
-    std::uint64_t                         unk048[0x18];        // 048
-    IMovementControllerRegisterInterface* pRegisterInterface;  // 108
-    std::uint64_t                         unk110[4];           // 110
-    BSTSmartPointer<PathIdleData>         spStoredIdle;        // 130
-};
-static_assert(offsetof(MovementAgentPathFollowerStandard, pRegisterInterface) == 0x108, "MovementAgentPathFollowerStandard::pRegisterInterface offset");
-static_assert(offsetof(MovementAgentPathFollowerStandard, spStoredIdle) == 0x130, "MovementAgentPathFollowerStandard::spStoredIdle offset");

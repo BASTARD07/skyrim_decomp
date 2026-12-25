@@ -18,14 +18,12 @@
 // NiRefObject, NiRefObject::~NiRefObject, DeleteThis, DecRefCount, _refCount, NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // count: GUESS(low); as in the merged gamebryo/nimain/NiPointer.h
-// Setting450e00: declared in the included header
+// ActorState, ActorValueOwner, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, MagicTarget, OBJ_REFR, Setting450e00, TESForm: from the included headers, labelled there
 // NiObject, NiObjectNET, NiAVObject: EXE_RTTI STANDIN; partial views, only the bases
-// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
-// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
-// MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
-// postUpdateDispelList, SpellDispelData, MagicTarget::flags, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
+// parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
+// MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
 // BSHandleRefObject, TESObjectREFR: EXE_RTTI; partial views
-// TESForm: from the included header, labelled there
 // unk70, unk9C: GUESS(low)
 #pragma once
 
@@ -33,13 +31,15 @@
 #include <cstdint>
 #include <intrin.h>
 
+#include "bscore/BSTEventSink.h"
 #include "bsmain/Setting450e00.h"
+#include "gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "skyrim_shared/actors/ActorState_73c5c0.h"
 #include "skyrim_shared/forms/TESForm.h"
+#include "skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
-class TESBoundObject;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
-class SpellDispelData;
 
 // A counted scene object; the last holder deletes it.
 class NiRefObject
@@ -108,85 +108,24 @@ class BSHandleRefObject : public NiRefObject
 {
 };
 
-struct BSAnimationGraphEvent;
-
-// Hears events of one kind. Partial view: the slot after the destructor is left out.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
-
-// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
-
 // Partial view of a placed reference: the slots the class adds are left out.
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
-    TESBoundObject*  objectReference;  // 40
-    float            angle[3];         // 48
-    float            location[3];      // 54
-    TESObjectCELL*   parentCell;       // 60
-    LOADED_REF_DATA* loadedData;       // 68
-    std::uint64_t    unk70[5];         // 70
-    std::uint16_t    refScale;         // 98
-    std::int8_t      modelState;       // 9A
-    bool             preDestroyed;     // 9B
-    std::uint32_t    unk9C;            // 9C
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70, the extra data list
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-// The effects of magic on an object. Partial view: the slots after the destructor are left out.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    SpellDispelData* postUpdateDispelList;  // 08
-    std::uint8_t     flags;                 // 10
-};
-static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-// Partial view: the slots after the destructor are left out.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
-
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();  // 00
-};
-
-class IMovementState : public IMovementInterface
-{
-};
-
-// What an actor is doing, in two words of bits.
-class ActorState : public IMovementState
-{
-public:
-    std::uint32_t actorState1;  // 08
-    std::uint32_t actorState2;  // 0C
-};
-static_assert(sizeof(ActorState) == 0x10, "ActorState size");
-
 class BSTransformDeltaEvent;
 class bhkCharacterMoveFinishEvent;
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
-};
 
 // An actor. Partial view: only these two callees; its members are left out.
 class Actor :

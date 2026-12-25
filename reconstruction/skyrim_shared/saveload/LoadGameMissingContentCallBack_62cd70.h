@@ -1,28 +1,21 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; merged units of this project; the pinned image listing; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies in the .cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// LoadGameMissingContentCallBack, LoadGameMissingContentCallBack::Run, UIMessageQueue, UIMessageQueue::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24)
-// UI, UI::IsMenuOpen: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger names call the class MenuManager
+// LoadGameMissingContentCallBack, LoadGameMissingContentCallBack::Run: CRASHLOGGER_PDB(59818@2026.10.24)
 // IMessageBoxCallback, IMessageBoxCallback::~IMessageBoxCallback, IMessageBoxCallback::Run, IMessageBoxCallback::Message, IMessageBoxCallback::unk0C, a_msg, kUnk1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the message is one byte wide here
 // BGSSaveLoadManager, BGSSaveLoadManager::Thread, BGSSaveLoadManager::Thread::isRunnning, BGSSaveLoadManager::Thread::isBusy, BGSSaveLoadManager::Thread::haveTask, BGSSaveLoadManager::Thread::asyncSaveLoadOperationQueue, BGSSaveLoadManager::thread, BGSSaveLoadManager::unk370: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSThread, BSThread::lock, BSThread::thread, ownerThread, threadID, ownerThreadID, initialized, BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size, sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSTEventSink, BSTEventSource, BSSaveDataEvent, NameChangedEvent, BSSystemEvent, BGSSaveLoadManagerEvent: EXE_RTTI; partial views, the bases of the manager
-// RTL_CRITICAL_SECTION and its members, lockOwner, BSTEventSource::lockCount: GUESS(low)
-// Request, Request::~Request, Request::unk0C, Request::unk10, BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount, BSTSmartPointer, BSTSmartPointer::_ptr, a_rhs, BSTMessageQueue, BSTMessageQueue::Push, BSTMessageQueue::TryPush, BSTMessageQueue::Pop, BSTMessageQueue::TryPop, a_obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header has the count as a volatile unsigned word
+// BSThread, BSThread::lock, BSThread::thread, ownerThread, threadID, ownerThreadID, initialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSSaveDataEvent, NameChangedEvent, BSSystemEvent, BGSSaveLoadManagerEvent: EXE_RTTI; partial views, the bases of the manager
+// RTL_CRITICAL_SECTION and its members: GUESS(low)
+// Request, Request::~Request, Request::unk0C, Request::unk10, BSIntrusiveRefCounted, BSTMessageQueue, BSTMessageQueue::Push, BSTMessageQueue::TryPush, BSTMessageQueue::Pop, BSTMessageQueue::TryPop, a_obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header has the count as a volatile unsigned word
 // IUIMessageData, IUIMessageData::~IUIMessageData, IUIMessageData::unk08, BSUIMessageData, BSUIMessageData::~BSUIMessageData, BSUIMessageData::Data, BSUIMessageData::str, BSUIMessageData::fixedStr, BSUIMessageData::data, b, u, f, p, BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InterfaceStrings, InterfaceStrings::bsUIMessageData, InterfaceStrings::mainMenu, InterfaceStrings::journalMenu, UI_MESSAGE_TYPE, kUpdate, a_menuName, a_type, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InterfaceStrings::unk258: GUESS(low); CommonLibSSE-NG has menuTextureDegradeEvent here, but whether its order still holds at this offset is not known
 // BGSSaveLoadManager::Thread::sub_14058C2E0: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadManager::Function6259e0: GUESS(low); named as in the merged unit BGSSaveLoadManager_6259e0.h
 // Request_62b950, Request_62b950::payload, Request_62b950::id, Request_62b950::active, Request_62b950::urgent, source: GUESS(low); named as in the merged unit FreeFunction_62b950.h
 // ShownProgress20baf10, ShownProgress20baf10::level, ShownProgress20baf10::experience, ShownProgress20baf10::nextExperience, g_shownProgress20baf10: GUESS(low); named as in BGSSaveLoadManager_625850.h
 // g_saveLoadManager3223e60, g_ui219e5c0, g_interfaceStrings21a05c8, g_uiMessageQueue21a05c0: GUESS(low); named as in other merged units
-// Function62e6a0, Function9a77c0, a_name, a_request, a_size, held, Request::operator new, unk000, unk00, unk50, unk52, unk54, unk68, unkB0, unk150, LoadGameMissingContentCallBack::payload, LoadGameMissingContentCallBack::id: GUESS(low)
-// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
-// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess, as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
+// Function62e6a0, Function9a77c0, a_name, a_request, a_size, Request::operator new, unk52, unk54, unk68, LoadGameMissingContentCallBack::payload, LoadGameMissingContentCallBack::id: GUESS(low)
+// BSTEventSource, BSTSmartPointer, InterfaceStrings, UI, UI_MESSAGE_TYPE, UIMessageQueue: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -31,28 +24,12 @@
 
 #include "../../bscore/BSFixedString.h"
 #include "../../bscore/MemoryManager.h"
+#include "../../bscore/BSIntrusiveRefCounted.h"
+#include "../../bscore/BSTEventSource_2e1810.h"
+#include "../../bscore/BSTSmartPointer_194880.h"
+#include "../../skyrim/interface/UI_62cd70.h"
 
 class BSString;
-
-// The count of holders that shared objects carry.
-struct BSIntrusiveRefCounted
-{
-    // Adds one holder.
-    std::uint32_t IncRef()
-    {
-        // Counts are updated atomically across engine threads.
-        return static_cast<std::uint32_t>(_InterlockedIncrement(&_refCount));
-    }
-
-    // Drops one holder and returns how many are left.
-    std::uint32_t DecRef()
-    {
-        // Counts are updated atomically across engine threads.
-        return static_cast<std::uint32_t>(_InterlockedDecrement(&_refCount));
-    }
-
-    long _refCount;  // 00
-};
 
 // A queued save or load job. The count sits behind the virtual table pointer.
 class Request : public BSIntrusiveRefCounted
@@ -67,41 +44,6 @@ public:
     std::uint32_t unk10;  // 10
 };
 static_assert(sizeof(Request) == 0x18, "Request size");
-
-// How a smart pointer counts its object. It has no data; the pointer class derives from it, as in the merged combat path
-// unit CombatPathT_8e8f40.h.
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
-{
-};
-
-// Holds one reference to a shared object.
-template <class T>
-class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
-{
-public:
-    // Takes a reference to the object.
-    explicit BSTSmartPointer(T* a_rhs) : _ptr(a_rhs)
-    {
-        if (_ptr) {
-            _ptr->IncRef();
-        }
-    }
-
-    // Gives the reference back; the last holder deletes the object.
-    ~BSTSmartPointer()
-    {
-        T* held = _ptr;
-        if (held && held->DecRef() == 0) {
-            delete held;
-        }
-    }
-
-    // Reaches a member of the held object.
-    T* operator->() const { return _ptr; }
-
-    T* _ptr;  // 00
-};
 
 // Partial view: the virtual functions only.
 template <class T>
@@ -154,49 +96,6 @@ public:
     bool                 initialized;    // 48
 };
 static_assert(sizeof(BSThread) == 0x50, "BSThread size");
-
-// The storage of an array.
-class BSTArrayHeapAllocator
-{
-public:
-    void*         data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-};
-
-// The element count of an array.
-class BSTArrayBase
-{
-public:
-    std::uint32_t size;   // 00
-    std::uint32_t unk04;  // 04
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
-
-// Hears events of one kind. Partial view: the slot after the destructor is left out.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
-
-// Sends events of one kind to those who asked for them.
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> sinks;                // 00
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;     // 18
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;   // 30
-    std::uint32_t                  lockOwner;            // 48
-    std::uint32_t                  lockCount;            // 4C
-    bool                           notifying;            // 50
-};
 
 class BSSaveDataEvent;
 class BSSystemEvent;
@@ -287,42 +186,6 @@ public:
 };
 static_assert(sizeof(BSUIMessageData) == 0x28, "BSUIMessageData size");
 
-enum class UI_MESSAGE_TYPE : std::uint32_t
-{
-    kUpdate = 0,
-};
-
-class UIMessageQueue
-{
-public:
-    void AddMessage(const BSFixedString& a_menuName, UI_MESSAGE_TYPE a_type, IUIMessageData* a_data);  // callee at 0x1b47f0
-};
-
-// The open menus.
-class UI
-{
-public:
-    bool IsMenuOpen(const BSFixedString& a_menuName) const;  // callee at 0x1169530
-};
-
-// Partial view of the interface's fixed names.
-class InterfaceStrings
-{
-public:
-    std::uint8_t  unk00[0x48];      // 000
-    BSFixedString bsUIMessageData;  // 048
-    std::uint8_t  unk50[0x58];      // 050
-    BSFixedString mainMenu;         // 0A8
-    std::uint8_t  unkB0[0x98];      // 0B0
-    BSFixedString journalMenu;      // 148
-    std::uint8_t  unk150[0x108];    // 150
-    BSFixedString unk258;           // 258
-};
-static_assert(offsetof(InterfaceStrings, bsUIMessageData) == 0x48, "bsUIMessageData offset");
-static_assert(offsetof(InterfaceStrings, mainMenu) == 0xA8, "mainMenu offset");
-static_assert(offsetof(InterfaceStrings, journalMenu) == 0x148, "journalMenu offset");
-static_assert(offsetof(InterfaceStrings, unk258) == 0x258, "unk258 offset");
-
 extern BGSSaveLoadManager*  g_saveLoadManager3223e60;   // data at 0x3223e60
 extern UI*                  g_ui219e5c0;                // data at 0x219e5c0
 extern InterfaceStrings*    g_interfaceStrings21a05c8;  // data at 0x21a05c8
@@ -352,7 +215,7 @@ public:
 static_assert(sizeof(IMessageBoxCallback) == 0x10, "IMessageBoxCallback size");
 
 // guess: the answer to the question whether a save with missing content should be loaded.
-class LoadGameMissingContentCallBack : public IMessageBoxCallback
+struct LoadGameMissingContentCallBack : public IMessageBoxCallback
 {
 public:
     void Run(Message a_msg) override;  // 01, compared: 0x62cd70

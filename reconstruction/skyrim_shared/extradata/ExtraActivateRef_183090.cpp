@@ -18,13 +18,13 @@ bool ExtraActivateRef::IsNotEqual(const BSExtraData* a_rhs) const
         different = true;
     } else {
         different = false;
-        const BSSimpleList<REF_ACTIVATE_DATA*>::Node* node = &parents._listHead;
-        while (node && (node->next || node->item) && !different) {
-            const REF_ACTIVATE_DATA* data = node->item;
+        const BSSimpleList<REF_ACTIVATE_DATA*>* node = &parents;
+        while (node && !node->IsEmpty() && !different) {
+            const REF_ACTIVATE_DATA* data = node->GetItem();
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> parent(data->hActivateRef);
             const REF_ACTIVATE_DATA* found = rhs->GetData(parent.get());
             if (found && !std::memcmp(found, data, sizeof(REF_ACTIVATE_DATA))) {
-                node = node->next;
+                node = node->GetNext();
             } else {
                 different = true;
             }

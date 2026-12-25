@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::CreateAnimNoteReceiver from the cited sibling file (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:9018
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operator new (operatornew in the origin check) (named by the origin check after the code was written; CC0-1.0)
 // pextraReceiver: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // receiver: GUESS(low); other names are labelled in the header
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

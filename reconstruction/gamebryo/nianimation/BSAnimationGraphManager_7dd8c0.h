@@ -1,22 +1,17 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing; through bscore/AutoMemContext.h, sibling symbol-file names; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTSmallArray and BSTSmartPointer accessors from the sibling file below (CC0-1.0); BSSpinLock::Lock from the merged bscore/BSSpinLockGuard_199fa0.cpp; BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), as in the merged PlayerCharacter_75b510.h; BSTSmartPointer::operator* has the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:198 (MIT).
+// Adapted bodies: the BSTSmallArray accessors from the sibling file below (CC0-1.0); BSSpinLock::Lock from the merged bscore/BSSpinLockGuard_199fa0.cpp; BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), as in the merged PlayerCharacter_75b510.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f90000_6_f4.cpp:186
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f90000_6_f4.cpp:132 (BSTSmallArray::data)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:164 resembles BSTSmartPointer::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140bd6ed0.cpp:246 resembles BSTSmallArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSAnimationGraphManager, BSAnimationGraphVariableCache, AnimVariableCacheInfo, BSAnimationGraphChannel, BShkbAnimationGraph, BSFixedString, BSAnimationGraphEvent, BSTEventSink, BSTArray, BSTSmallArray, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSAnimationGraphManager, BSAnimationGraphVariableCache, AnimVariableCacheInfo, BSAnimationGraphChannel, BSTSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // boundChannels, bumpedChannels, graphs, subManagers, variableCache, animationGraph, updateLock, dependentManagerLock, activeGraph, generateDepth, BSSpinLockGuard, _lock, a_lock, a_pauseAttempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VisitActiveGraph, arFunctorC, AnimationSystemUtils::VisithkbGraphFunctor, pFunctor, pPtr, auiIndex, uiCapacity, pHeap, uiSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// VisitActiveGraph, arFunctorC, AnimationSystemUtils::VisithkbGraphFunctor, pFunctor, auiIndex, uiCapacity, pHeap, uiSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_unk326fb50, Obj17b0700: declared in unmapped/support/Obj17b0700.h
-// BSIntrusiveRefCounted: from the included header, labelled there
-// GetSharedNamebd2ff0, VisitGraph7dda40, Visitor7dda40, a_visitor, a_graph, graphLock, kMemoryContext3A, currentThread, sleeper, uiCounter, attempts, acquired, kFastSpinThreshold, a_milliseconds: GUESS(low)
-// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
-// BSIRagdollDriver, BSTEventSource, BSTransformDeltaEvent: EXE_RTTI; partial views, the bases of the graph
-// sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// lockOwner, lockCount: GUESS(low)
-// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess, as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
+// BShkbAnimationGraph, BSIntrusiveRefCounted, BSTArray, BSTSmartPointer: from the included headers, labelled there
+// VisitGraph7dda40, Visitor7dda40, a_visitor, a_graph, graphLock, kMemoryContext3A, currentThread, sleeper, uiCounter, attempts, acquired, kFastSpinThreshold, a_milliseconds: GUESS(low)
+// lockCount: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -26,13 +21,14 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSIntrusiveRefCounted.h"
 #include "bscore/BSSpinLock.h"
+#include "bscore/BSTEventSource_2e1810.h"
+#include "bscore/BSTSmartPointer_194880.h"
+#include "gamebryo/nianimation/BShkbAnimationGraph_7dd8c0.h"
 #include "unmapped/support/Obj17b0700.h"
 
 class BSAnimationGraphChannel;
 class BSAnimationGraphManager;
-class BShkbAnimationGraph;
 struct AnimVariableCacheInfo;
-struct BSAnimationGraphEvent;
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
@@ -86,89 +82,6 @@ public:
 
 private:
     BSSpinLock& _lock;  // 00
-};
-
-// How a smart pointer counts its object. It has no data; the pointer class derives from it, as in the merged combat path
-// unit CombatPathT_8e8f40.h.
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
-{
-};
-
-template <class T>
-class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
-{
-public:
-    explicit operator bool() const { return pPtr != nullptr; }
-    T& operator*() const { return *pPtr; }
-    T* operator->() const { return pPtr; }
-
-    T* pPtr;  // 00
-};
-
-// The storage of an array.
-class BSTArrayHeapAllocator
-{
-public:
-    void*         data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-};
-
-// The element count of an array.
-class BSTArrayBase
-{
-public:
-    std::uint32_t size;   // 00
-    std::uint32_t unk04;  // 04
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
-static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
-
-// Hears events of one kind. Partial view: the slot after the destructor is left out.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
-
-// Sends events of one kind to those who asked for them.
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> sinks;                // 00
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;     // 18
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;   // 30
-    std::uint32_t                  lockOwner;            // 48
-    std::uint32_t                  lockCount;            // 4C
-    bool                           notifying;            // 50
-};
-
-// Partial view: the slots after the destructor are left out.
-class BSIRagdollDriver
-{
-public:
-    virtual ~BSIRagdollDriver();  // 00
-};
-
-class BSTransformDeltaEvent;
-
-// Partial view: only the getter used here; its members are left out.
-class BShkbAnimationGraph :
-    public BSIRagdollDriver,                       // 000
-    public BSIntrusiveRefCounted,                  // 008
-    public BSTEventSource<BSTransformDeltaEvent>,  // 010
-    public BSTEventSource<BSAnimationGraphEvent>   // 068
-{
-public:
-    // guess: a name every graph shares; the callee returns the address of a global.
-    const BSFixedString& GetSharedNamebd2ff0() const;  // callee at 0xbd2ff0
 };
 
 // An array with room for one element of its own; the sign bit of the capacity tells that it is used.

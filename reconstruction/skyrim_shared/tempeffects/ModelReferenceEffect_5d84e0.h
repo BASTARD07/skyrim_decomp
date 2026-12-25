@@ -4,23 +4,21 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_5_f5.cpp:356
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d077f0.cpp:37
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/magic/magicmodelhiteffect.cpp:849
-// ModelReferenceEffect, ReferenceEffect, SimpleAnimationGraphManagerHolder, IAnimationGraphManagerHolder, RefAttachTechniqueInput, BGSLoadGameSubBuffer, BGSArtObject, BGSArtObjectCloneTask, TESObjectREFR, TESRace, bhkWorld, NiNode, TESObjectCELL, ReferenceEffectController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ModelReferenceEffect, ReferenceEffect, SimpleAnimationGraphManagerHolder, RefAttachTechniqueInput, BGSLoadGameSubBuffer, BGSArtObject, BGSArtObjectCloneTask, TESRace, bhkWorld, TESObjectCELL, ReferenceEffectController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ModelReferenceEffect::hitEffectArtData, ModelReferenceEffect::loadGameSubBuffer, ModelReferenceEffect::artObject, ModelReferenceEffect::cloneTask, ModelReferenceEffect::artObject3D, ModelReferenceEffect::flags, kAttached, ReferenceEffect::UpdatePosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffect::lifetime, BSTempEffect::cell, BSTempEffect::age, BSTempEffect::initialized, BSTempEffect::effectID, ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController, BSTempEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SimpleAnimationGraphManagerHolder::animationGraphManager, SimpleAnimationGraphManagerHolder::loadingTask, BSAnimationGraphManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer, BGSLoadGameBuffer::buffer, BGSLoadGameBuffer::unk10, BGSLoadGameBuffer::unk18, BGSLoadGameBuffer::unk1C, BGSLoadGameBuffer::unk20, BGSLoadGameBuffer::bufferPosition, BGSLoadGameBuffer::GetVersion, BGSLoadFormBuffer, BGSLoadFormData, formID, size, uncompressedSize, form, changeFlags, oldChangeFlags, version, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadBuffer, BGSSaveLoadBuffer::buffer, BGSLoadGameSubBuffer::buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiObjectNET, NiObjectNET::controllers, NiAVObject, NiTimeController, NiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// AnimationStreamLoadGame, IAnimationStreamRead, BSTEventSink, BSAnimationGraphEvent: EXE_RTTI
-// NiObject: from the included header, labelled there
+// NiTimeController, NiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// AnimationStreamLoadGame, IAnimationStreamRead: EXE_RTTI
+// NiAVObject, NiNode, NiObject, SimpleAnimationGraphManagerHolder, TESObjectREFR: from the included headers, labelled there
 // ModelReferenceEffect::FinishArtReady, ModelReferenceEffect::AttachHitEffectArt, BGSLoadGameSubBuffer::CreateLoadFormData, arBuffer, apForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ModelReferenceEffect::kArtReady: GUESS(low); after a local variable of the cited CheckArtReady
 // SetAttached, IsAttached, a_attached: GUESS(low)
 // BSFree: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the exception data shows a boundary there, that it is this function is a guess
 // BGSSaveLoadBuffer::Free, apMemory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LoadControllerManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); TESObjectREFR_LoadControllerManager there
-// SimpleAnimationGraphManagerHolder::Function556500: GUESS(low); named as in the merged unit SimpleAnimationGraphManagerHolder_556500.h
-// IAnimationGraphManagerHolder::Function553160, AnimationStreamLoadGame::AnimationStreamLoadGame, AnimationStreamLoadGame::loadBuffer, a_loadBuffer, a_stream, a_manager, a_time, unkFlags, unk*, BSTempEffect::Slot25 to BSTempEffect::Slot35, ReferenceEffect::Slot36 to ReferenceEffect::Slot3E: GUESS(low); the Slot names are virtual slots that are not used here
+// AnimationStreamLoadGame::AnimationStreamLoadGame, AnimationStreamLoadGame::loadBuffer, a_loadBuffer, a_manager, a_time, unkFlags, unk*, BSTempEffect::Slot25 to BSTempEffect::Slot35, ReferenceEffect::Slot36 to ReferenceEffect::Slot3E: GUESS(low); the Slot names are virtual slots that are not used here
 // BSAttachTechniques, AttachTechniqueInput, current3DRoot, attachedArt, attachPoint, Clear, actor, actorRace, physicsWorld, collisionFilter, nodeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the two objects are counted pointers in merged AttachTechniqueInput_fe01e0.h
 #pragma once
 
@@ -28,35 +26,21 @@
 #include <cstdint>
 
 #include "../../bscore/MemoryManager.h"
-#include "../../declarations/NiObject.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../gamebryo/nianimation/SimpleAnimationGraphManagerHolder_965d00.h"
+#include "../../gamebryo/nimain/NiAVObject_150ed00.h"
 
 class BGSArtObject;
 class BGSArtObjectCloneTask;
 class BGSLoadFormBuffer;
-class BSAnimationGraphManager;
 class ReferenceEffectController;
-class SimpleAnimationGraphManagerLoadingTask;
 class TESForm;
 class TESObjectCELL;
-class TESObjectREFR;
 class TESRace;
 class bhkWorld;
 
 // Partial view: only what gives the controller manager of an object.
 class NiTimeController : public NiObject
-{
-};
-
-// Partial view: the name in front of the controllers is not used here.
-class NiObjectNET : public NiObject
-{
-public:
-    std::uint64_t     unk10;        // 10
-    NiTimeController* controllers;  // 18
-};
-static_assert(offsetof(NiObjectNET, controllers) == 0x18, "NiObjectNET::controllers offset");
-
-class NiAVObject : public NiObjectNET
 {
 };
 
@@ -146,25 +130,6 @@ public:
 };
 static_assert(sizeof(AnimationStreamLoadGame) == 0x10, "AnimationStreamLoadGame size");
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-
-    // guess: reads the state of the animation graphs; false when there are none.
-    bool Function553160(IAnimationStreamRead& a_stream);  // callee at 0x553160
-};
-
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
-{
-public:
-    void Function556500();  // callee at 0x556500
-
-    BSAnimationGraphManager*                animationGraphManager;  // 08
-    SimpleAnimationGraphManagerLoadingTask* loadingTask;            // 10
-};
-static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18, "SimpleAnimationGraphManagerHolder size");
-
 namespace BSAttachTechniques
 {
     // What two scene objects are attached with.
@@ -182,7 +147,7 @@ namespace BSAttachTechniques
 }
 
 // The object an effect is attached with.
-class RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput
+struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput
 {
 public:
     ~RefAttachTechniqueInput() override;  // 00
@@ -253,16 +218,6 @@ public:
     std::uint32_t              unk44;          // 44
 };
 static_assert(sizeof(ReferenceEffect) == 0x48, "ReferenceEffect size");
-
-struct BSAnimationGraphEvent;
-
-// Hears events of one kind. Partial view: the slot after the destructor is left out.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
 
 // Partial view.
 class ModelReferenceEffect :

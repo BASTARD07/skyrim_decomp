@@ -15,7 +15,7 @@ bool BShkbAnimationGraph::NotifyAnimationGraph(const BSFixedString& arRequest)
     if (behaviorGraph && behaviorGraph->isActive) {
         if (projectDBData->pCharacterData) {
             std::int32_t iEventID;
-            if (projectDBData->EventIDMap.Find(arRequest, iEventID)) {
+            if (projectDBData->EventIDMap.table.Find(arRequest, iEventID)) {
                 hkbContext context(&characterInstance, physicsWorld ? physicsWorld->GetWorld2() : nullptr, nullptr, nullptr);
                 behaviorGraph->handleEvent(context, hkbEvent(iEventID));
                 bHandled = context.eventTriggeredTransition;

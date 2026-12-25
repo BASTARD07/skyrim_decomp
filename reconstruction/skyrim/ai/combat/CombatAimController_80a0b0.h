@@ -1,4 +1,5 @@
 // Source exposure: mixed (sibling sources; CrashLogger PDB names; community declarations through merged units; merged units of this project; the pinned image listing; the executable's run-time type information).
+// CrashLogger calls the callee at 0x6add10 Character::GetHeading and the one at 0xedbe70 NiPoint3AngleFromXAxis; the names here are those of their merged units
 // Code origin: CheckAim was drafted from the pinned image listing before the cited sibling body was read, then given its names; CombatController, CombatActorRef and CombatActorLock follow the merged unit skyrim/ai/combat/CombatActorRef.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CombatController::GetAttackerRef and CombatActorLock::CombatActorLock from skyrim/ai/combat/CombatActorRef.h; CombatAimController::GetAttacker from f4_decomp src/f4staging/f4blk_140fe0000_f_f5.cpp:378
@@ -17,8 +18,7 @@
 // g_clock324430c: GUESS(low); the name most merged units use for this global
 // a_vector: GUESS(low)
 // Functionedbe70: GUESS(low); the name of the merged unit unmapped/support/FreeFunction_edbe70.h, which takes a view of the first two numbers
-// NiRefObject::refCount: GUESS(low)
-// Actor, NiPoint3, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, unk00, unk30: from the included headers, labelled there
+// Actor, BSPointerHandle, BSPointerHandleManagerInterface, NiPoint3, NiPointer, unk30: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -26,8 +26,6 @@
 
 #include "skyrim_shared/refs/HeldReference.h"
 
-class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 class MagicCaster;
 
 // The direction of a vector in the ground plane, in radians.
@@ -109,7 +107,7 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
-    std::uint32_t refCount;  // 08
+    std::uint32_t _refCount;  // 08
 };
 
 class CombatObject : public NiRefObject

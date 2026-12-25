@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_2_o2.cpp:802
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/highactorculler.cpp:31
 // 0x73c5c0 HighActorCuller::Operate
-// Adapted bodies: HighActorCuller::Operate, NiAVObject::HasFlag, NiPoint3::NiPoint3 (all from the f4_decomp file).
+// Adapted bodies: HighActorCuller::Operate, NiAVObject::HasFlag (both from the f4_decomp file).
 // kVisProcessed, kVisFaded, kVisBounded, kMinFade: GUESS(low); names for the values the listing shows
 #include "HighActorCuller_73c5c0.h"
 

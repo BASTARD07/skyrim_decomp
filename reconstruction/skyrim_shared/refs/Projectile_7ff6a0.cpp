@@ -18,13 +18,13 @@ constexpr std::uint32_t kHavokShapeContext = 0x35;
 bhkShape* Projectile::GetCollisionShape()
 {
     const float fCollisionRadius = GetBaseProjectile()->data.collisionRadius;
-    if (fCollisionRadius == fMostCommonRadius1S.data) {
+    if (fCollisionRadius == fMostCommonRadius1S.settingValue.f) {
         return spPreCachedShape1S.get();
     }
-    if (fCollisionRadius == fMostCommonRadius2S.data) {
+    if (fCollisionRadius == fMostCommonRadius2S.settingValue.f) {
         return spPreCachedShape2S.get();
     }
-    if (fCollisionRadius == fMostCommonRadius3S.data) {
+    if (fCollisionRadius == fMostCommonRadius3S.settingValue.f) {
         return spPreCachedShape3S.get();
     }
     if (!spAtLargeCachedShapeS || spAtLargeCachedShapeS->GetRadius() != fCollisionRadius * kHavokScale) {

@@ -6,23 +6,25 @@
 // PackageLocation::LoadGame, apLoadGameBuffer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // PackageLocation, PackageLocation::~PackageLocation, AllocateLocation, GetAsPackageLocation, IsRefAtLocation, a_context, a_ref, PackageLocation::Type, kNearReference, kInCell, kNearPackageStartLocation, kNearEditorLocation, kObjectID, kObjectType, kAlias_Reference, kAlias_Location, locType, rad, PackageLocation::data, PackageLocation::Data, object, refHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAIWorldLocationHandle: EXE_RTTI; the base of the location
-// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
+// IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
 // IAIWorldLocation, AIWorldLocationContext, TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // eObjType, uiAliasID, uiPackDataUID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of the union of the class there
 // ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one handle word
-// BGSLoadGameBuffer, LoadDataEndian, TESForm::LookupByID, a_data, a_size, a_formID, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadGameBuffer, LoadDataEndian, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged unit uses
 // CreateRefHandle17e640, a_out: GUESS(low); the name of the merged unit bsscript/GameFunctions_35cfa0
 // g_invalidHandle219e55c: GUESS(low); the name most merged units give it
 // MakeRefHandle, kLiveCountMask: GUESS(low); after the merged unit skyrim/ai/PackageLocation_4a36b0
-// LoadValue, a_value, a_swapSize, Unk10, Unk11, unk09, unk0A, handle, _handle: GUESS(low)
-// BSHandleRefObject, refCount: declared in the included header
-// BaseFormComponent: EXE_RTTI; partial view, the base of a form
+// LoadValue, a_formID, a_value, a_swapSize, Unk10, Unk11, unk09, unk0A, handle: GUESS(low)
+// BSHandleRefObject, IAnimationGraphManagerHolder, refCount, TESForm: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSTEventSink.h"
+#include "gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "skyrim_shared/forms/TESForm_2e1810.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class IAIWorldLocation;
@@ -43,53 +45,6 @@ public:
     }
 };
 
-// The base of the forms and of their parts. Partial view: the slots after the destructor are left out.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();  // 00
-};
-
-class TESForm : public BaseFormComponent
-{
-public:
-    ~TESForm() override;  // 00
-
-    static TESForm* LookupByID(std::uint32_t a_formID);  // callee at 0x1e5860
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-struct BSAnimationGraphEvent;
-template <class Event>
-class BSTEventSource;
-
-enum class BSEventNotifyControl : std::int32_t
-{
-    kContinue = 0
-};
-
-// Receives events of one kind.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();                                                                                    // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
-
-// The base that keeps the animation graphs of an object; only its destructor is declared.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
-
 // Partial view: the bases only.
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
@@ -98,10 +53,7 @@ public:
     static constexpr std::uint32_t kLiveCountMask = 0x3FF;
 };
 
-struct ObjectRefHandle
-{
-    std::uint32_t _handle;  // 00
-};
+using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
 extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c
 
@@ -112,7 +64,7 @@ inline ObjectRefHandle MakeRefHandle(TESObjectREFR* a_ref)
 {
     ObjectRefHandle handle;
     if (a_ref && (a_ref->refCount & TESObjectREFR::kLiveCountMask) == 0) {
-        handle._handle = g_invalidHandle219e55c;
+        handle.handle = g_invalidHandle219e55c;
     } else {
         CreateRefHandle17e640(handle, a_ref);
     }

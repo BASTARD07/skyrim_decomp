@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x62cd70 LoadGameMissingContentCallBack::Run
 // kNoLevel, kNoExperience, request, messageData: GUESS(low)
-// Adapted bodies: BSTSmartPointer constructor, destructor and operator->, BSIntrusiveRefCounted::IncRef and DecRef (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h and BSIntrusiveRefCounted.h, MIT; the destructor as in reconstruction/bscore/BSTSmartPointer.h); Function6259e0 (reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_6259e0.cpp, MIT); Request::operator new (DualCastForm::operator new in reconstruction/skyrim_shared/forms/ConcreteFormFactory_BGSDualCastData_129__146a80.h, CC0-1.0, with its set-up step taken from bscore/MemoryManager.h)
+// Adapted bodies: Function6259e0 (reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_6259e0.cpp, MIT); Request::operator new (DualCastForm::operator new in reconstruction/skyrim_shared/forms/ConcreteFormFactory_BGSDualCastData_129__146a80.h, CC0-1.0, with its set-up step taken from bscore/MemoryManager.h)
 #include "LoadGameMissingContentCallBack_62cd70.h"
 
 #include <cfloat>

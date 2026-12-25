@@ -4,20 +4,18 @@
 // TESForm: from skyrim_shared/forms/TESForm.h, labelled there
 // ActorEquipManager, ActorEquipManager::UnequipObject, a_actor, a_object, a_extraData, a_count, a_slot, a_queueEquip, a_forceEquip, a_playSounds, a_applyNow, a_slotToReplace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorEquipManager::Function6dc980, a_entry: GUESS(low); unequips what an inventory entry has in the hands
-// BGSDefaultObjectManager::GetLeftHandEquip, BGSDefaultObjectManager::GetRightHandEquip: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged skyrim_shared/world/BGSDefaultObjectManager.h declares them
-// BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, ExtraDataList, TESBoundObject, boundData, Actor, BGSEquipSlot, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, TESBoundObject, boundData, Actor, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData::GetWornExtraDataList: CRASHLOGGER_PDB(59818@2026.10.24)
 // InventoryEntryData::Function228e80, a_leftHand, unk14, unk2C: GUESS(low); the callee returns countDelta
 // TESObject: EXE_RTTI; partial view
+// Actor, BGSDefaultObjectManager, ExtraDataList, FormType, TESForm: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "skyrim_shared/forms/BGSDefaultObjectManager_6812a0.h"
 #include "skyrim_shared/forms/TESForm.h"
-
-class BGSEquipSlot;
 
 template <class T>
 class BSSimpleList;
@@ -47,14 +45,6 @@ public:
     std::uint32_t unk14;                       // 14
 };
 static_assert(sizeof(InventoryEntryData) == 0x18, "InventoryEntryData size");
-
-// Partial view: the empty singleton base and the table of the default objects are left out.
-class BGSDefaultObjectManager : public TESForm
-{
-public:
-    static BGSEquipSlot* GetLeftHandEquip();   // callee at 0x38fa30
-    static BGSEquipSlot* GetRightHandEquip();  // callee at 0x38fa40
-};
 
 class ActorEquipManager
 {

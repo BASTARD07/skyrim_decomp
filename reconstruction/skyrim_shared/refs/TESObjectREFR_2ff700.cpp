@@ -17,9 +17,9 @@ std::uint32_t TESObjectREFR::Function2ff700(const Actor* apActorC, bool abIgnore
     const BSReadLockGuard locker(extraList._lock);
     std::uint32_t          uiMarkerid = kNoMarker;
     ExtraReservedMarkers* pReservedMarkers = extraList.GetByType<ExtraReservedMarkers>(ExtraDataType::kReservedMarkers);
-    if (objectReference->formType == FormType::Furniture) {
+    if (data.objectReference->formType == FormType::Furniture) {
         CalculateFirstFreeMarkerFunctor functor = { apActorC, this, uiMarkerid, !abIgnoreReservations ? pReservedMarkers : nullptr };
-        static_cast<TESFurniture*>(objectReference)->ForEachEnabledMarkerIndex(functor);
+        static_cast<TESFurniture*>(data.objectReference)->ForEachEnabledMarkerIndex(functor);
         uiMarkerid = functor.uiMarkerid;
     } else {
         ExtraUsedMarkers* pUsedMarkers = static_cast<ExtraUsedMarkers*>(extraList.GetByType(ExtraDataType::kUsedMarkers));

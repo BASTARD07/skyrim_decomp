@@ -13,12 +13,11 @@
 // BGSPreloadable, BSModelDB, DBTraits, DBTraits::ArgsType, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // boundData, TESFullName::GetFullNameLength, TESFullName::GetFullName, fullName, TESModel::GetModel, TESModel::SetModel, TESModel::GetAsModelTextureSwap, TESModel::model, textures, addons, numTextures, numAddons, TESModelTextureSwap, a_model: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSHazardData, BGSHazard::data, limit, radius, lifetime, imageSpaceRadius, targetInterval, BGSHazardData::flags, spell, light, impactDataSet, sound, imageSpaceModifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString, BSFixedString::_data, SpellItem, TESObjectLIGH, BGSSoundDescriptorForm, TESImageSpaceModifier, BSResource, BSResource::ID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::HasValue: CRASHLOGGER_PDB(59818@2026.10.24)
+// SpellItem, TESObjectLIGH, BGSSoundDescriptorForm, TESImageSpaceModifier, BSResource, BSResource::ID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmallArrayHeapAllocator262530, BSTArray262530, QueuedResourceEntryArray, T, A, N: GUESS(low) STANDIN; the small array CrashLogger records for the queue; the merged bscore/BSTArray.h has the plain names, with less room and no constructor
 // QueuedResourceEntry: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSPreloadable::QueueModelsImpl, capacity, isLocal, heap, local, unk2C, a_priority, a_parent, a_LODmult, a_size: GUESS(low)
-// TESForm, BaseFormComponent, BSAutoQueuedResourceCollection, PostFlushNotify152160, named PostFlushNotify here, QueuedFile, BSTArrayBase_ce0970, MemoryManager, BSTArray: declared and labelled in the included headers
+// BaseFormComponent, BSAutoQueuedResourceCollection, BSTArray, BSTArrayBase_ce0970, MemoryManager, PostFlushNotify152160, QueuedFile, TESForm: from the included headers, labelled there
 // BSResource::EntryDB: EXE_RTTI; only its name is used
 // Database, Traits, Count: GUESS(low)
 // BSTEventSink, BSTEventSource, ICellAttachDetachEventSource, BSTSingletonExplicit, CellAttachDetachEvent, PositionPlayerEvent, ArchiveStreamOpenedEvent: EXE_RTTI; partial views, the bases of TES
@@ -30,6 +29,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSFixedString.h"
 #include "bscore/BSTArray_ce0cb0.h"
 #include "bscore/MemoryManager.h"
 #include "bssystem/BSAutoQueuedResourceCollection_152160.h"
@@ -166,14 +166,6 @@ public:
 
     // Adds the models of the form to a collection of queued models.
     virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>& arQueued, std::uint32_t aePriority, QueuedFile* apParent) = 0;  // 04
-};
-
-class BSFixedString
-{
-public:
-    std::uint32_t HasValue() const;  // callee at 0xeb1380
-
-    const char* _data;  // 00
 };
 
 // Partial view: the slots the class adds are left out.

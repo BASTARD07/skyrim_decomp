@@ -16,7 +16,7 @@ bool SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager(std::uintp
     bool           result = false;
     BSFixedString  strPath;
     if (AnimationSystemUtils::RetrieveBehaviorGraphDataFrom3D(ar3DForInfo, a_unk, strPath)) {
-        loadingTask = new SimpleAnimationGraphManagerLoadingTask(strPath.text, aePriority, this);
+        loadingTask = new SimpleAnimationGraphManagerLoadingTask(strPath.value, aePriority, this);
         if (loadingTask) {
             loadingTask->BeginProcessing();
             result = loadingTask->eState != 0;

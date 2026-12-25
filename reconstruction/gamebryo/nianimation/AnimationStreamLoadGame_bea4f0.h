@@ -1,22 +1,19 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing and its run-time type information; through the merged units, sibling symbol map).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSScrapArray::Add and BSScrapArray::SetAllocSize from IAnimationGraphManagerHolder_553620.h and bscore/BSTArray2d3e00.h; ID::ID(const ID&) and ID::FileKey from bssystem/EntryDBBase_20bd20.h.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142522880.cpp:29 resembles BSScrapArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140242360.cpp:91 (BSScrapArray::Add; read after the array bodies were drafted)
+// Adapted bodies: ID::ID(const ID&) and ID::FileKey from bssystem/EntryDBBase_20bd20.h.
 // AnimationStreamLoadGame, IAnimationStreamRead: EXE_RTTI
-// BGSLoadGameBuffer, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, data, capacity, size, BSResource::ID, file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SetAllocSize_ce0c10: SYMBOLS(tesv-2013-map); the name of the merged unit bscore/BSTArray2d3e00.h
-// array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: declared in unmapped/represented/BSTArrayReserve.h
-// Functionbea4f0, ReadFlag, GetVersion, ReadID, ReadCount, loadBuffer, Slot02, Slot03, Slot04, Slot06, Slot08, Slot09, Slot0A, kFirstVersionWithFlag, FileKey, IsEmpty, SetAllocSize, ScrapFunctor, allocator: GUESS(low)
-// Add, AddUninitialized, Clear, QBuffer, QAllocSize, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_files, a_flag, a_value, a_item, a_newSize, a_functor, a_capacity, a_itemSize, a_array, a_allocator, a_allocSize, a_other: GUESS(low)
+// BGSLoadGameBuffer, BSResource::ID, file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Functionbea4f0, ReadFlag, GetVersion, ReadID, ReadCount, loadBuffer, Slot02, Slot03, Slot04, Slot06, Slot08, Slot09, Slot0A, kFirstVersionWithFlag, FileKey, IsEmpty: GUESS(low)
+// a_files, a_flag, a_value, a_other: GUESS(low)
+// BSScrapArray, BSTArrayBase: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <new>
 
+#include "bscore/BSScrapArray_bea4f0.h"
 #include "unmapped/represented/BSTArrayReserve.h"
 
 namespace BSResource
@@ -41,68 +38,6 @@ namespace BSResource
 }
 
 class BGSLoadGameBuffer;
-
-// The storage of a scratch array, which keeps the heap it came from.
-class BSScrapArrayAllocator
-{
-public:
-    void* QBuffer() const { return data; }
-    std::uint32_t QAllocSize() const { return capacity; }
-
-    void*         allocator;  // 00
-    void*         data;       // 08
-    std::uint32_t capacity;   // 10
-};
-static_assert(sizeof(BSScrapArrayAllocator) == 0x18, "BSScrapArrayAllocator size");
-
-using ScrapFunctor = array_reserve::BSTArrayAllocatorFunctor<BSScrapArrayAllocator>;
-
-// The element count of an array.
-class BSTArrayBase
-{
-public:
-    std::uint32_t AddUninitialized(const array_reserve::IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_itemSize);  // callee at 0xce0a20
-
-    std::uint32_t size;  // 00
-};
-
-// Gives an array room for more elements; false when there is no memory.
-bool SetAllocSize_ce0c10(BSTArrayBase* a_array, const array_reserve::IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_newSize, std::uint32_t a_itemSize);  // callee at 0xce0c10
-
-// A scratch array whose elements need no destructor.
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
-{
-public:
-    // Forgets the elements and keeps the storage.
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    // Gets room for a number of elements.
-    bool SetAllocSize(std::uint32_t a_newSize)
-    {
-        ScrapFunctor functor(*this);
-        return SetAllocSize_ce0c10(this, functor, QAllocSize(), a_newSize, sizeof(T));
-    }
-
-    // Appends a copy; an array that cannot grow stays as it is.
-    void Add(const T& a_item)
-    {
-        std::uint32_t index;
-        {
-            ScrapFunctor functor(*this);
-            index = AddUninitialized(functor, QAllocSize(), sizeof(T));
-        }
-        if (index != static_cast<std::uint32_t>(-1)) {
-            new (static_cast<T*>(QBuffer()) + index) T(a_item);
-        }
-    }
-};
-static_assert(sizeof(BSScrapArray<void*>) == 0x20, "BSScrapArray size");
 
 // Partial view: the slots after the last one used are left out.
 class IAnimationStreamRead

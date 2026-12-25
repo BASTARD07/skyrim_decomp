@@ -1,41 +1,40 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names; the executable's run-time type information).
+// CrashLogger gives this address the name of an unrelated function, hkbGenerator::GetClassType; class and slot here come from the run-time type information
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ExtraAnimNoteReceiver's constructor from the cited sibling file (CC0-1.0); the array constructor from the merged unit skyrim_shared/forms/TESImagespaceManager_14ed370.h and the handle constructor from bsscript/GameFunctions_35cfa0.h.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:5169
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_5_o2.cpp:775 resembles ObjectRefHandle::ObjectRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESObjectREFR, ExtraDataType, kAnimNoteReceiver, NiTArray, NiTPrimitiveArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// CreateAnimNoteReceiver, ExtraAnimNoteReceiver, BSExtraData, GetType, next, BaseExtraList, ExtraDataList::_extraData, BaseExtraList::data, presence, ExtraDataList, _lock, GetByType, Add, a_type, kRefCountMask, a_maxSize, a_growBy, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, NiTArray, NiTPrimitiveArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// CreateAnimNoteReceiver, ExtraAnimNoteReceiver, BSExtraData, GetType, kRefCountMask, a_maxSize, a_growBy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pReceiver: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // BSAnimNoteReceiver, IBSAnimNoteReceiver, BSAnimReceiverType, BSAnimNote, _data, _capacity, _freeIdx, _size, _growthSize: CRASHLOGGER_PDB(59818@2026.10.24)
 // native, g_invalidHandle219e55c, CreateRefHandle17e640, ObjectRefHandle: GUESS(low); the names of the merged unit bsscript/GameFunctions_35cfa0.h
 // Function2212d0, owner, receivers, a_note: GUESS(low); the names of the merged unit gamebryo/nianimation/BSAnimNoteReceiver_2212d0.h
 // NiAllocRaw, a_bytes: GUESS(low); the names of the merged unit skyrim_shared/forms/TESImagespaceManager_14ed370.h
-// a_out, a_ref, a_extra, a_receiver, unk*: GUESS(low)
-// TESForm, formFlags, formID, inGameFormFlags, formType, BSHandleRefObject, DeleteThis, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
-// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
+// a_out, a_ref, a_receiver, unk*: GUESS(low)
+// TESForm, BSHandleRefObject, DeleteThis, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
+// parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
 // Get3D2, GetFireNode, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// vslot3B..vslot99: GUESS(low)
-// BaseExtraList::~BaseExtraList: EXE_RTTI; the class table of the image has this one function
-// BaseFormComponent: EXE_RTTI; partial view, the base of a form
 // NiRefObject: EXE_RTTI; partial view
+// BSExtraData, ExtraDataList, ExtraDataType, IAnimationGraphManagerHolder, OBJ_REFR, TESForm: from the included headers, labelled there
+// BSAnimNoteReceiver::a_size: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSTEventSink.h"
 #include "bscore/MemoryManager.h"
-
-enum class ExtraDataType
-{
-    kAnimNoteReceiver = 0x69
-};
+#include "gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "skyrim_shared/extradata/ExtraDataList_2ff700.h"
+#include "skyrim_shared/forms/TESForm_2e1810.h"
+#include "skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 class NiAVObject;
-class TESBoundObject;
 class TESObjectCELL;
 class TESObjectREFR;
 struct LOADED_REF_DATA;
@@ -56,42 +55,8 @@ extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c
 
 void CreateRefHandle17e640(ObjectRefHandle& a_out, TESObjectREFR* a_ref);  // callee at 0x17e640
 
-class BSExtraData
-{
-public:
-    // Extra data lives on the game heap.
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
-    // Belongs to no list yet.
-    BSExtraData() : next(nullptr) {}
-    virtual ~BSExtraData();                 // 00
-    virtual ExtraDataType GetType() const;  // 01
-
-    BSExtraData* next;  // 08
-};
-
-// The records of a list and the bits that tell which types it has.
-class BaseExtraList
-{
-public:
-    virtual ~BaseExtraList();  // 00
-
-    BSExtraData*  data;      // 08
-    std::uint8_t* presence;  // 10
-};
-
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
-    BSExtraData* Add(BSExtraData* a_extra);              // callee at 0x17e0e0
-
-    BaseExtraList _extraData;  // 00
-    std::uint64_t _lock;       // 18
-};
-
 struct BSAnimReceiverType;
-struct BSAnimNote;
+class BSAnimNote;
 
 void* NiAllocRaw(std::size_t a_bytes);
 
@@ -161,28 +126,6 @@ public:
 };
 static_assert(sizeof(ExtraAnimNoteReceiver) == 0x18, "ExtraAnimNoteReceiver size");
 
-// The base of the forms and of their parts. Partial view: the slots after the destructor are left out.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();  // 00
-};
-
-// Partial view: the slots after the destructor are left out.
-class TESForm : public BaseFormComponent
-{
-public:
-    ~TESForm() override;  // 00
-
-    std::uint64_t unk08;            // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B[5];         // 1B
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
 // The base of the counted objects.
 class NiRefObject
 {
@@ -202,136 +145,117 @@ public:
 };
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
-struct BSAnimationGraphEvent;
-
-// Hears events of one kind. Partial view: the slot after the destructor is left out.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
-
-// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
-
 // Partial view of a placed reference: the slots up to the one compared here.
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
     // add
-    virtual void vslot3B();  // 3B
-    virtual void vslot3C();  // 3C
-    virtual void vslot3D();  // 3D
-    virtual void vslot3E();  // 3E
-    virtual void vslot3F();  // 3F
-    virtual void vslot40();  // 40
-    virtual void vslot41();  // 41
-    virtual void vslot42();  // 42
-    virtual void vslot43();  // 43
-    virtual void vslot44();  // 44
-    virtual void vslot45();  // 45
-    virtual void vslot46();  // 46
-    virtual void vslot47();  // 47
-    virtual void vslot48();  // 48
-    virtual void vslot49();  // 49
-    virtual void vslot4A();  // 4A
-    virtual void vslot4B();  // 4B
-    virtual void vslot4C();  // 4C
-    virtual void vslot4D();  // 4D
-    virtual void vslot4E();  // 4E
-    virtual void vslot4F();  // 4F
-    virtual void vslot50();  // 50
-    virtual void vslot51();  // 51
-    virtual void vslot52();  // 52
-    virtual void vslot53();  // 53
-    virtual void vslot54();  // 54
-    virtual void vslot55();  // 55
-    virtual void vslot56();  // 56
-    virtual void vslot57();  // 57
-    virtual void vslot58();  // 58
-    virtual void vslot59();  // 59
-    virtual void vslot5A();  // 5A
-    virtual void vslot5B();  // 5B
-    virtual void vslot5C();  // 5C
-    virtual void vslot5D();  // 5D
-    virtual void vslot5E();  // 5E
-    virtual void vslot5F();  // 5F
-    virtual void vslot60();  // 60
-    virtual void vslot61();  // 61
-    virtual void vslot62();  // 62
-    virtual void vslot63();  // 63
-    virtual void vslot64();  // 64
-    virtual void vslot65();  // 65
-    virtual void vslot66();  // 66
-    virtual void vslot67();  // 67
-    virtual void vslot68();  // 68
-    virtual void vslot69();  // 69
-    virtual void vslot6A();  // 6A
-    virtual void vslot6B();  // 6B
-    virtual void vslot6C();  // 6C
-    virtual void vslot6D();  // 6D
-    virtual void vslot6E();  // 6E
-    virtual void vslot6F();  // 6F
+    virtual void Slot3B();  // 3B
+    virtual void Slot3C();  // 3C
+    virtual void Slot3D();  // 3D
+    virtual void Slot3E();  // 3E
+    virtual void Slot3F();  // 3F
+    virtual void Slot40();  // 40
+    virtual void Slot41();  // 41
+    virtual void Slot42();  // 42
+    virtual void Slot43();  // 43
+    virtual void Slot44();  // 44
+    virtual void Slot45();  // 45
+    virtual void Slot46();  // 46
+    virtual void Slot47();  // 47
+    virtual void Slot48();  // 48
+    virtual void Slot49();  // 49
+    virtual void Slot4A();  // 4A
+    virtual void Slot4B();  // 4B
+    virtual void Slot4C();  // 4C
+    virtual void Slot4D();  // 4D
+    virtual void Slot4E();  // 4E
+    virtual void Slot4F();  // 4F
+    virtual void Slot50();  // 50
+    virtual void Slot51();  // 51
+    virtual void Slot52();  // 52
+    virtual void Slot53();  // 53
+    virtual void Slot54();  // 54
+    virtual void Slot55();  // 55
+    virtual void Slot56();  // 56
+    virtual void Slot57();  // 57
+    virtual void Slot58();  // 58
+    virtual void Slot59();  // 59
+    virtual void Slot5A();  // 5A
+    virtual void Slot5B();  // 5B
+    virtual void Slot5C();  // 5C
+    virtual void Slot5D();  // 5D
+    virtual void Slot5E();  // 5E
+    virtual void Slot5F();  // 5F
+    virtual void Slot60();  // 60
+    virtual void Slot61();  // 61
+    virtual void Slot62();  // 62
+    virtual void Slot63();  // 63
+    virtual void Slot64();  // 64
+    virtual void Slot65();  // 65
+    virtual void Slot66();  // 66
+    virtual void Slot67();  // 67
+    virtual void Slot68();  // 68
+    virtual void Slot69();  // 69
+    virtual void Slot6A();  // 6A
+    virtual void Slot6B();  // 6B
+    virtual void Slot6C();  // 6C
+    virtual void Slot6D();  // 6D
+    virtual void Slot6E();  // 6E
+    virtual void Slot6F();  // 6F
     virtual NiAVObject* Get3D2() const;  // 70
-    virtual void vslot71();  // 71
-    virtual void vslot72();  // 72
-    virtual void vslot73();  // 73
-    virtual void vslot74();  // 74
-    virtual void vslot75();  // 75
-    virtual void vslot76();  // 76
-    virtual void vslot77();  // 77
-    virtual void vslot78();  // 78
-    virtual void vslot79();  // 79
-    virtual void vslot7A();  // 7A
-    virtual void vslot7B();  // 7B
-    virtual void vslot7C();  // 7C
-    virtual void vslot7D();  // 7D
-    virtual void vslot7E();  // 7E
-    virtual void vslot7F();  // 7F
-    virtual void vslot80();  // 80
-    virtual void vslot81();  // 81
-    virtual void vslot82();  // 82
-    virtual void vslot83();  // 83
-    virtual void vslot84();  // 84
-    virtual void vslot85();  // 85
-    virtual void vslot86();  // 86
-    virtual void vslot87();  // 87
-    virtual void vslot88();  // 88
-    virtual void vslot89();  // 89
-    virtual void vslot8A();  // 8A
+    virtual void Slot71();  // 71
+    virtual void Slot72();  // 72
+    virtual void Slot73();  // 73
+    virtual void Slot74();  // 74
+    virtual void Slot75();  // 75
+    virtual void Slot76();  // 76
+    virtual void Slot77();  // 77
+    virtual void Slot78();  // 78
+    virtual void Slot79();  // 79
+    virtual void Slot7A();  // 7A
+    virtual void Slot7B();  // 7B
+    virtual void Slot7C();  // 7C
+    virtual void Slot7D();  // 7D
+    virtual void Slot7E();  // 7E
+    virtual void Slot7F();  // 7F
+    virtual void Slot80();  // 80
+    virtual void Slot81();  // 81
+    virtual void Slot82();  // 82
+    virtual void Slot83();  // 83
+    virtual void Slot84();  // 84
+    virtual void Slot85();  // 85
+    virtual void Slot86();  // 86
+    virtual void Slot87();  // 87
+    virtual void Slot88();  // 88
+    virtual void Slot89();  // 89
+    virtual void Slot8A();  // 8A
     virtual NiAVObject* GetFireNode();  // 8B
-    virtual void vslot8C();  // 8C
-    virtual void vslot8D();  // 8D
-    virtual void vslot8E();  // 8E
-    virtual void vslot8F();  // 8F
-    virtual void vslot90();  // 90
-    virtual void vslot91();  // 91
-    virtual void vslot92();  // 92
-    virtual void vslot93();  // 93
-    virtual void vslot94();  // 94
-    virtual void vslot95();  // 95
-    virtual void vslot96();  // 96
-    virtual void vslot97();  // 97
-    virtual void vslot98();  // 98
-    virtual void vslot99();  // 99
+    virtual void Slot8C();  // 8C
+    virtual void Slot8D();  // 8D
+    virtual void Slot8E();  // 8E
+    virtual void Slot8F();  // 8F
+    virtual void Slot90();  // 90
+    virtual void Slot91();  // 91
+    virtual void Slot92();  // 92
+    virtual void Slot93();  // 93
+    virtual void Slot94();  // 94
+    virtual void Slot95();  // 95
+    virtual void Slot96();  // 96
+    virtual void Slot97();  // 97
+    virtual void Slot98();  // 98
+    virtual void Slot99();  // 99
     virtual BSAnimNoteReceiver* CreateAnimNoteReceiver();  // 9A, compared: 0x2f5520
 
-    TESBoundObject*  objectReference;  // 40
-    float            angle[3];         // 48
-    float            location[3];      // 54
-    TESObjectCELL*   parentCell;       // 60
-    LOADED_REF_DATA* loadedData;       // 68
-    ExtraDataList    extraList;        // 70
-    std::uint64_t    unk90;            // 90
-    std::uint16_t    refScale;         // 98
-    std::int8_t      modelState;       // 9A
-    bool             preDestroyed;     // 9B
-    std::uint32_t    unk9C;            // 9C
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    ExtraDataList    extraList;     // 70
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");

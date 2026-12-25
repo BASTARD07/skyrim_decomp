@@ -4,24 +4,20 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:32 resembles NiNode::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:249 resembles SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager (only the declaration is used here; that body is adapted in the unit of the callee, SimpleAnimationGraphManagerHolder_556360; CC0-1.0)
 // NiPointer and NiRefObject: from gamebryo/nimain/NiPointer.h; NiQuaternion, NiMatrix3, ToRotation: from gamebryo/nimain/NiQuaternion_2fbdf0.h; MemoryManager: from bscore/MemoryManager.h, labelled there
-// MistMenu, IMenu, SimpleAnimationGraphManagerHolder, SimpleAnimationGraphManagerHolder::animationGraphManager, SimpleAnimationGraphManagerHolder::loadingTask, MenuEventHandler, MistMenu::ambientColors, MistMenu::mistModel, MistMenu::mistModelDBHandle, MistMenu::loadScreenDBHandle, MistMenu::cameraPath, MistMenu::cameraPathNode, MistMenu::cameraPathSequence, MistMenu::cameraPathController, MistMenu::logoShaderProperty, MistMenu::loadScreenModel, MistMenu::originalImageSpace, MistMenu::cameraFOV, MistMenu::angleZ, MistMenu::cameraRotate, MistMenu::showMist, MistMenu::showLoadScreen, MistMenu::unk0A0, MistMenu::unk0A4, MistMenu::unk0A8, MistMenu::unk108, MistMenu::unk10C, MistMenu::unk136, MistMenu::unk137, MistMenu::unk138, MistMenu::unk139: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); pointers to types not used here are kept bare
-// IAnimationGraphManagerHolder: EXE_RTTI
+// MistMenu, IMenu, SimpleAnimationGraphManagerHolder, MenuEventHandler, MistMenu::ambientColors, MistMenu::mistModel, MistMenu::mistModelDBHandle, MistMenu::loadScreenDBHandle, MistMenu::cameraPath, MistMenu::cameraPathNode, MistMenu::cameraPathSequence, MistMenu::cameraPathController, MistMenu::logoShaderProperty, MistMenu::loadScreenModel, MistMenu::originalImageSpace, MistMenu::cameraFOV, MistMenu::angleZ, MistMenu::cameraRotate, MistMenu::showMist, MistMenu::showLoadScreen, MistMenu::unk0A0, MistMenu::unk0A4, MistMenu::unk0A8, MistMenu::unk108, MistMenu::unk10C, MistMenu::unk136, MistMenu::unk137, MistMenu::unk138, MistMenu::unk139: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); pointers to types not used here are kept bare
 // MistMenu::InitLoadScreen3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // ModelEntry, ModelEntry::ctrl, ModelEntry::next, ModelEntry::stream, ModelEntry::data, ModelHandle, ModelHandle::_entry: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); short names for the model database's entry and handle types
-// SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager, ar3DForInfo, aePriority, IO_TASK_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the declaration only, as in the unit of the callee, SimpleAnimationGraphManagerHolder_556360.h
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, a_x, a_y, a_z, a_rhs, a_size, NiColor, NiColor::red, NiColor::green, NiColor::blue, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiObject, NiObjectNET, NiObjectNET::name, NiAVObject, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::unk03C, NiAVObject::collisionObject, NiAVObject::local, NiObject::AsNode, NiAVObject::Update, a_data, NiNode, NiNode::AttachChild, NiNode::children, a_child, a_firstAvail, a_arrBufLen, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiTObjectArray, NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::NiNode: CRASHLOGGER_PDB(59818@2026.10.24)
-// Setting, SettingT, INISettingCollection: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit skyrim/interface/MistMenu_966890.h
 // UI3DSceneManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // UI3DSceneManager::AttachChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_uiSceneManager3230a00, g_emptyString, Setting::settingValue, Setting::settingName, SettingValue: GUESS(low); as the merged units name them
-// MistMenu::Function965d00, Functionef9110, a_out, a_unk, a_model, kAnimationLoadPriority, g_mistModelXSetting20bb428, g_mistModelYSetting20bb440, g_mistModelZSetting20bb458, g_mistModelAngleSetting20bb470: GUESS(low)
-// SlotXX: GUESS(low); placeholders that keep the named virtual functions at their recorded slots
-// unk00, unk08, unk0C, unk10, unk18, unk20, unk28, unk7C, unk13A, unk13C: GUESS(low)
+// g_uiSceneManager3230a00, g_emptyString: GUESS(low); as the merged units name them
+// MistMenu::Function965d00, Functionef9110, a_out, a_model, kAnimationLoadPriority, g_mistModelXSetting20bb428, g_mistModelYSetting20bb440, g_mistModelZSetting20bb458, g_mistModelAngleSetting20bb470: GUESS(low)
+// unk00, unk0C, unk10, unk13A, unk13C: GUESS(low)
 // BSIntrusiveRefCounted: from bscore/BSIntrusiveRefCounted.h, labelled there
 // NiAVObject::Update is UpdateObjectUpwards in the merged NiAVObject.h, the CrashLogger name
+// IMenu, IO_TASK_PRIORITY, MenuEventHandler, NiPointer, SettingT, SimpleAnimationGraphManagerHolder: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -29,11 +25,16 @@
 
 #include "bscore/BSIntrusiveRefCounted.h"
 #include "bscore/MemoryManager.h"
+#include "bsmain/Setting_965d00.h"
+#include "gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "gamebryo/nianimation/SimpleAnimationGraphManagerHolder_965d00.h"
 #include "gamebryo/nimain/NiPointer.h"
 #include "gamebryo/nimain/NiQuaternion_2fbdf0.h"
+#include "skyrim/interface/IMenu_965d00.h"
 
+class NiExtraData;
 class NiNode;
-enum IO_TASK_PRIORITY : std::uint32_t;
+class NiTimeController;
 
 using NiMatrix3 = f3m_008e2480::NiMatrix3;
 using NiQuaternion = f3m_008e2480::NiQuaternion;
@@ -41,8 +42,9 @@ using NiQuaternion = f3m_008e2480::NiQuaternion;
 // Fills a rotation from the angles about the three axes, in radians.
 void Functionef9110(NiQuaternion* a_out, float a_x, float a_y, float a_z);  // callee at 0xef9110
 
-struct NiPoint3
+class NiPoint3
 {
+public:
     // Sets the three coordinates.
     NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
     // Copies the coordinates one by one.
@@ -67,8 +69,9 @@ struct NiColor
     float blue;   // 8
 };
 
-struct NiTransform
+class NiTransform
 {
+public:
     NiMatrix3 rotate;    // 00
     NiPoint3 translate;  // 24
     float scale;         // 30
@@ -125,10 +128,10 @@ public:
 class NiObjectNET : public NiObject
 {
 public:
-    const char*   name;   // 10
-    void*         unk18;  // 18
-    void*         unk20;  // 20
-    std::uint64_t unk28;  // 28
+    const char*       name;           // 10; the pooled string
+    NiTimeController* controllers;    // 18
+    NiExtraData**     extra;          // 20
+    std::uint16_t     extraDataSize;  // 28
 };
 static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
@@ -160,7 +163,8 @@ public:
     std::uint32_t unk03C;         // 03C
     void* collisionObject;        // 040
     NiTransform local;            // 048
-    std::uint32_t unk7C[0x25];    // 07C
+    NiTransform world;            // 07C
+    std::uint32_t unk0B0[0x18];   // 0B0
 };
 static_assert(offsetof(NiAVObject, local) == 0x48, "NiAVObject::local offset");
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
@@ -228,29 +232,6 @@ struct ModelHandle
     ModelEntry* _entry;  // 0
 };
 
-class Setting
-{
-public:
-    virtual ~Setting();  // 00
-
-    union SettingValue
-    {
-        bool b;
-        float f;
-    };
-
-    SettingValue settingValue;  // 08
-    const char* settingName;    // 10
-};
-static_assert(sizeof(Setting) == 0x18, "Setting size");
-
-class INISettingCollection;
-
-template <class Collection>
-class SettingT : public Setting
-{
-};
-
 // Where the mist model stands and how far it is turned, in degrees.
 extern SettingT<INISettingCollection> g_mistModelXSetting20bb428;      // rva: 0x20bb428
 extern SettingT<INISettingCollection> g_mistModelYSetting20bb440;      // rva: 0x20bb440
@@ -265,49 +246,6 @@ public:
 
 extern UI3DSceneManager* g_uiSceneManager3230a00;  // rva: 0x3230a00
 extern const char g_emptyString[];                 // rva: 0x1b58020
-
-// A menu. Partial view: its base, the slots after the destructor and the members are left out or named by their place.
-class IMenu
-{
-public:
-    virtual ~IMenu();  // 00
-
-    std::uint64_t unk08;     // 08
-    std::uint64_t unk10;     // 10
-    std::uint64_t unk18;     // 18
-    std::uint64_t unk20;     // 20
-    std::uint64_t unk28;     // 28
-};
-static_assert(sizeof(IMenu) == 0x30, "IMenu size");
-
-// Partial view: the slots after the destructor are left out.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
-
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
-{
-public:
-    ~SimpleAnimationGraphManagerHolder() override;  // 00
-
-    bool CreateBackgroundSimpleManager(std::uintptr_t a_unk, NiAVObject* ar3DForInfo, IO_TASK_PRIORITY aePriority);  // callee at 0x556360
-
-    void* animationGraphManager;  // 08
-    void* loadingTask;            // 10
-};
-static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18, "SimpleAnimationGraphManagerHolder size");
-
-// Handles one kind of input. Partial view: the slots after the destructor are left out. The count of the base is at 08.
-class MenuEventHandler : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~MenuEventHandler();  // 00
-
-    std::uint32_t unk0C;  // 0C
-};
-static_assert(sizeof(MenuEventHandler) == 0x10, "MenuEventHandler size");
 
 class MistMenu : public IMenu, public SimpleAnimationGraphManagerHolder, public MenuEventHandler
 {

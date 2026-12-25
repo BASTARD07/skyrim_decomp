@@ -17,8 +17,8 @@ void BSScript::Internal::IFuncCallQuery::PreSave(IVMSaveLoadInterface& saveLoad)
     BSScrapArray<Variable>          args;
     WritableStringTable*            table = saveLoad.GetWritableStringTable2();
     const bool                      known = GetFunctionCallInfo(callType, objectType, name, self, args);
-    if (objectType.object) {
-        table->AddToStringTable(objectType.object->name);
+    if (objectType) {
+        table->AddToStringTable(objectType->name);
     }
     table->AddToStringTable(name);
     self.PreSave(saveLoad);
