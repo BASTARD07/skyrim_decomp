@@ -198,7 +198,9 @@ replacing the comment. An older bot revision never overwrites a newer peer's sti
 identical peer sticky in place instead of posting a duplicate and minimizing the previous one.
 
 The bot also logs `gh calls in N min: ...` every ten minutes: GitHub calls by kind, per tick, and failures by
-cause. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
+cause. Reads through `gh api` name the ETag of their previous answer (`tools/gh_reads.py`, shared with `tools/claims.py`
+and `tools/contrib.py`); the ones listed as unchanged do not count toward the 5,000 an hour of the account. The kept
+answers are in `gh-reads/` of the work folder and can be deleted at any time. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. GitHub keeps more than one counter for an account and `gh api rate_limit` does not show
 them all, so when it shows quota left the bot asks the refused endpoint itself: its headers name the reset, and if it

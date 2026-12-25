@@ -86,6 +86,7 @@ import bot_stall  # noqa: E402
 import bot_status  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
+import gh_reads  # noqa: E402
 import record_store  # noqa: E402
 import symbol_map  # noqa: E402
 import target_hash_store  # noqa: E402
@@ -1483,6 +1484,7 @@ class GhMeter:
     def __init__(self, clock=time.time):
         self.clock, self.lock = clock, threading.Lock()
         self.since, self.calls, self.failures = clock(), collections.Counter(), collections.Counter()
+        self.free = 0
 
     @staticmethod
     def label(argv):
@@ -1496,6 +1498,10 @@ class GhMeter:
         with self.lock:
             self.calls[self.label(argv)] += 1
 
+    def unchanged(self):
+        with self.lock:
+            self.free += 1
+
     def failed(self, kind):
         with self.lock:
             self.failures[kind] += 1
@@ -1508,8 +1514,10 @@ class GhMeter:
             top = ', '.join(f'{name} {n}' for name, n in self.calls.most_common(5))
             lost = ', '.join(f'{kind} {n}' for kind, n in sorted(self.failures.items())) or 'none'
             line = (f'gh calls in {minutes:.0f} min: {total} ({total / max(ticks, 1):.1f} per tick, '
-                    f'{total / minutes:.1f} per min; {top or "none"}); failures: {lost}')
+                    f'{total / minutes:.1f} per min; {top or "none"}); unchanged, not counted by GitHub: {self.free}; '
+                    f'failures: {lost}')
             self.since, self.calls, self.failures = self.clock(), collections.Counter(), collections.Counter()
+            self.free = 0
             return line
 
 
@@ -3591,6 +3599,7 @@ class Bot:
     def __init__(self, root=ROOT, work=None, dry_run=False, host1='check-run', config=None):
         self.root = Path(root)
         self.work = Path(work or self.root / '.local/pr-bot')
+        self.gh_reads = gh_reads.Store(self.work / 'gh-reads', METER.unchanged)
         self.dry_run = dry_run
         self.host1_mode = host1
         self.login = None
@@ -3908,6 +3917,11 @@ class Bot:
         if os.name == 'nt' and name in ('codex', 'agy'):
             argv = [shutil.which(name) or name, *argv[1:]]
         env = None
+        if name == 'gh' and input is None and gh_reads.path_of(argv):
+            result = gh_reads.read(argv, lambda page: self.run(page, cwd=cwd, timeout=timeout, check=False), self.gh_reads)
+            if check and result.returncode:
+                raise self.gh_failure(result, getattr(self, 'github_env', None))
+            return result
         if name == 'gh':
             METER.call(argv)
             if input is None:
@@ -8763,16 +8777,17 @@ class Bot:
         return summary
 
     def compact_records(self, number):
-        """Fold the loose records a carried PR just landed into their shards, in one follow-up commit on main.
+        """After a carried PR, fold the loose records into shards if record_store.FOLD_AT of them have piled up.
 
-        An owner PR carries one file per record; leaving them loose would regrow reports/ by the file.
+        An owner PR carries one file per record; the fold is one follow-up commit on main.
         Only files under reports/ may change, so a stray edit never rides along.
         """
         for attempt in range(3):
             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
             self.run(['git', 'checkout', '--quiet', '--force', '-B', 'compact', 'origin/main'], cwd=self.tree)
             self.run(['git', 'clean', '-fdq', 'reports'], cwd=self.tree, check=False)
-            self.run([sys.executable, 'tools/record_store.py', 'pack'], cwd=self.tree, timeout=1800)
+            self.run([sys.executable, 'tools/record_store.py', 'pack', '--at-least', str(record_store.FOLD_AT)],
+                     cwd=self.tree, timeout=1800)
             names = self.run(['git', 'status', '--porcelain', '--untracked-files=all'],
                              cwd=self.tree).stdout.decode().splitlines()
             changed = {line[3:] for line in names}
@@ -9155,7 +9170,7 @@ class Bot:
             except subprocess.TimeoutExpired as exc:
                 raise GhFailure('gh timed out', 'timeout') from exc
 
-        return claims.GitHub(self.tree, runner=run)
+        return claims.GitHub(self.tree, runner=run, reads=self.gh_reads)
 
     def close_done_claims(self):
         """Close claim issues that are fully matched on origin/main or have lapsed. Returns (matched, lapsed)."""
