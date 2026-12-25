@@ -48,6 +48,7 @@ static_assert(sizeof(Request_13a4ac0) == 0x170, "Request_13a4ac0 size");
 class PendingRequest1319d50
 {
 public:
+    // Holds the request together with the function that releases it.
     PendingRequest1319d50(Request_13a4ac0* a_request, void (*a_release)(Request_13a4ac0*)) :
         request(a_request),
         release(a_release)

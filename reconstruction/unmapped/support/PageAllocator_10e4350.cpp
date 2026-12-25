@@ -33,7 +33,7 @@ PageDescriptor_10e4350* PageAllocator_10e4350::Function10e4350(void** page, bool
     } else if (grow) {
         PageBlock_10e4350* const newBlock = top - 1;
         if (newBlock >= bottom) {
-            if (VirtualAlloc(newBlock, sizeof(PageBlock_10e4350), 0x1000, 4)) {
+            if (VirtualAlloc(newBlock, sizeof(PageBlock_10e4350), kMemCommit, kPageReadWrite)) {
                 block = newBlock;
                 top = block;
                 if (blocks) {

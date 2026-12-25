@@ -42,5 +42,5 @@ InventoryMenu::InventoryMenu() :
     InventoryMenuRefresh();
 }
 
-// Makes the inventory menu; the interface calls it when the menu is opened.
+// Makes the inventory menu.
 template InventoryMenu* CreateMenu<InventoryMenu>();

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; type information of the image; declarations of bscore/AutoMemContext.h, labelled there; CrashLogger PDB names; community headers).
+// Source exposure: mixed (the pinned image listing; type information of the image; declarations of bscore/BSTArray.h and skyrim/ai/CustomActorPackageData_7b8cb0.h, labelled there; CrashLogger PDB names; community headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -32,8 +32,10 @@ ActorPackageData* Function6e1210(PackageType6e1210 a_type)
         data = new CustomActorPackageData(nullptr);
         break;
     case PackageType6e1210::kNone:
-    case PackageType6e1210::kTypeCount:
-        data = nullptr;  // NOTE: original lists the two values that are no type and sets the empty pointer for them once more
+    case PackageType6e1210::kUnk44:
+        // NOTE: original quirk: the list of cases names -1 (kNone) and 44 (kUnk44) and sets the pointer, which is still
+        // empty, once more for them; a programmer may have listed values without data to show they were considered.
+        data = nullptr;
         break;
     }
     return data;

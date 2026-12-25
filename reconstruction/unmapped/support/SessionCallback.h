@@ -52,10 +52,12 @@ template <class T>
 class RequestOptional
 {
 public:
+    // An optional with no value.
     RequestOptional() :
         engaged(false)
     {}
 
+    // Copies the value if the other one holds one.
     RequestOptional(const RequestOptional& a_other) :
         engaged(false)
     {

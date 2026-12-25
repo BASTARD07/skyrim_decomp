@@ -67,6 +67,8 @@ Corner_e08970 ClosestPointOnRectangle(const RectF_e08970& rect, const ItemQueryD
     }
     case Right | Bottom:
         return Corner_e08970(right, bottom);
+    // NOTE: original quirk: the default returns a point of FLT_MAX, FLT_MAX. None of the nine regions leads there;
+    // a function that returns a value needs one on every path.
     default:
         return Corner_e08970(FLT_MAX, FLT_MAX);
     }

@@ -4,6 +4,7 @@
 // PooledState45d070, PooledState45d070::GetKind, PooledState45d070::Slot00, PooledState45d070::Slot01, PooledState45d070::Slot02, PooledState45d070::Slot03, PooledState45d070::Slot04, StatePool45d070, StatePool45d070::Slot00, StatePool45d070::Slot01, StatePool45d070::Give, StatePools45d070, StatePools45d070::Get45adc0, StatePools45d070::Find45d070, Part44b580, Part44b580::unk00: GUESS(low) STANDIN
 // ActorPackageData, CustomActorPackageData: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // CustomActorPackageData::unk08, CustomActorPackageData::unk10, CustomActorPackageData::unk20: GUESS(low); offsets from the image, purposes unknown
+// TESPackage, a_package: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -46,6 +47,8 @@ public:
     std::uint64_t unk00;  // 00
 };
 
+class TESPackage;
+
 class ActorPackageData
 {
 public:
@@ -55,6 +58,7 @@ public:
 class CustomActorPackageData : public ActorPackageData
 {
 public:
+    explicit CustomActorPackageData(TESPackage* a_package);  // callee at 0x7b8810
     virtual ~CustomActorPackageData();
 
     Part44b580 unk08;  // 08

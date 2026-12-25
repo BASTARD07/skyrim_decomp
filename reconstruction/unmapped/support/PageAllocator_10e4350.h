@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// VirtualAlloc, data18, bytes, pages, descriptors, prev, freeDescriptors, freePages, usedPages, locked, bottom, top, reservedSize, blocks, current, blockCount, reservedPages, committedBytes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// VirtualAlloc: OBSERVED; a Win32 kernel32 import called by the compared function
+// kMemCommit, kPageReadWrite: GUESS(high); the Windows values MEM_COMMIT and PAGE_READWRITE
+// data18, bytes, pages, descriptors, prev, freeDescriptors, freePages, usedPages, locked, bottom, top, reservedSize, blocks, current, blockCount, reservedPages, committedBytes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // data10, next, owner, grow, page, Function10e4350, Page_10e4350, PageBlock_10e4350, PageDescriptor_10e4350, PageAllocator_10e4350, unk00, kPagesPerBlock, result, block, head, candidate, count, best, newBlock, descriptor, offset, address, size, allocationType, protect: GUESS(low)
 #pragma once
 
@@ -9,6 +11,9 @@
 #include <cstdint>
 
 extern "C" __declspec(dllimport) void* VirtualAlloc(void* address, std::size_t size, unsigned long allocationType, unsigned long protect);  // imported from Windows
+
+constexpr unsigned long kMemCommit = 0x1000;     // allocation type: commit the pages
+constexpr unsigned long kPageReadWrite = 0x04;  // protection: read and write
 
 // Bookkeeping record of one page; a free record links to the next one.
 struct PageDescriptor_10e4350

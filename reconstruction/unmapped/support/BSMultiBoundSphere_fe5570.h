@@ -5,8 +5,9 @@
 // BSMultiBound, BSMultiBoundShape, data: from gamebryo/nimain/BSMultiBound_fcdb70.h, labelled there
 // NiPoint3, Length, SqrLength: from gamebryo/nimain/NiNode_ee1330.h, labelled there
 // BSMultiBoundSphere_fe5570: STANDIN EXE_RTTI; partial view of BSMultiBoundSphere (gamebryo/nimain/BSMultiBoundSphere_fe5410.h), which lacks CheckBound
-// BSMultiBoundOBB_fe5570, Functionfcf840, unk40, unk64, center, radius: GUESS(low)
-// a_targetBound, a_vertices, box, distance, i, sphere, squared, type, vertices: GUESS(low) STANDIN; placeholder names
+// center, radius, box, vertices, squared, i, type, sphere, distance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// BSMultiBoundOBB_fe5570, Functionfcf840, unk40, unk64: GUESS(low)
+// a_targetBound, a_vertices: GUESS(low) STANDIN; placeholder names
 // IsBoxShape: GUESS(low)
 #pragma once
 
