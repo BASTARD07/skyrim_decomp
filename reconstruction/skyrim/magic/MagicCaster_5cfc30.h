@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image's RTTI and listing; community headers; the sibling source, through the included NiPointer.h; the public Fallout 4 sibling, named by the origin check only).
-// Code origin: the constructor is written from the pinned image listing; the method name comes from a community header.
+// Code origin: the constructor is written from the pinned image listing; the name of the class's virtual method comes from a community header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // MagicTarget: STANDIN EXE_RTTI; only its nested interface is declared

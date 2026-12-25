@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image's RTTI and listing; community headers; the sibling source, through the included NiPointer.h; the public Fallout 4 sibling, named by the origin check only).
-// Code origin: the constructor is written from the pinned image listing; the method name comes from a community header.
+// Code origin: the constructor is written from the pinned image listing; the name of the class's virtual method comes from a community header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0x5cfc30 MagicCaster::PostCreationCallback::PostCreationCallback
-// CI hash: 0x5cfc30 ??0PostCreationCallback@MagicCaster@@QEAA@PEAV1@_NPEAX2M1122@Z
+// CI hash: 0x5cfc30 ??0PostCreationCallback@MagicCaster@@QEAA@PEAV1@_NPEAX2M11PEBVNiPoint3@@PEAUOwner5cfcc0@@@Z
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c63ac0.cpp:1256 resembles PostCreationCallback::PostCreationCallback (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "MagicCaster_5cfc30.h"

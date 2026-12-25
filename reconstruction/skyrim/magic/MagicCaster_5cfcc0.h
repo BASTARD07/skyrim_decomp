@@ -65,7 +65,7 @@ public:
 static_assert(offsetof(ActiveEffect, sourceNode) == 0x38, "ActiveEffect::sourceNode offset");
 static_assert(offsetof(ActiveEffect, flags) == 0x7C, "ActiveEffect::flags offset");
 
-// The object that, when present, decides the dual casting flag from its own flags.
+// The object that, when present, decides the dual casting flag from its own flags. The effect then keeps its magnitude and source node.
 struct Owner5cfcc0
 {
     static constexpr std::uint32_t kDualCast = 1 << 28;
