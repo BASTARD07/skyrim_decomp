@@ -3,12 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Parameter_a1a0f0, NativeFunctionBase_a1a0f0, NativeFunction9_a1a0f0, NativeLatentFunction9_a1a0f0, NativeFunction4_a1a0f0, NativeFunction1_a1a0f0: STANDIN GUESS(low); views of the script library's function classes with their constructors
 // RegisterMessageNatives, kShowName_1845cc4, kShowAsHelpMessageName_199bab0, kResetHelpMessageName_199bac8, Function_a19850, Function_a19ff0, name, type, stub, Parameters, isLatent: GUESS(low); after the script names the registration passes
-// ScriptTypeValue_a135b0: from unmapped/support/FreeFunction_a135b0.h, labelled there
-// TypeInfo: from unmapped/support/FreeFunction_a135b0.h, labelled there
+// ScriptTypeValue_a135b0, TypeInfo, NativeFunctionBase_14aa0f0, kNativeRegistrationContext: from unmapped/support/FreeFunction_a135b0.h, labelled there
 // Allocate, context: GUESS(low)
 // Data_1833070: from leaves/VPtrDispatch1.h, labelled there
 // Functiona1b010: from unmapped/wrappers/FreeFunction_a1b010.h, labelled there
-// NativeFunctionBase_14aa0f0, kNativeRegistrationContext: from unmapped/support/FreeFunction_a135b0.h, labelled there
 // a_className, a_isStatic, a_name, a_paramCount, a_size, a_stub, a_vm: GUESS(low) STANDIN; placeholder names
 #pragma once
 
