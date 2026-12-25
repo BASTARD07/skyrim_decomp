@@ -1,4 +1,4 @@
-// Source exposure: mixed (the listing of the pinned image; what is labelled there in the included unmapped/support/FreeFunction_12b6070.h and, through it, bscore/ModelLoader_196d50.h).
+// Source exposure: mixed (the listing of the pinned image; what is labelled there in the included unmapped/support/FreeFunction_12b6070.h and, through it, bscore/ModelLoader_196d50.h and bscore/BSTScatterTable.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -182,8 +182,7 @@ const char* FreeFunction12b4f70(ResultCode_12b6070 a_code)
     if (!filled) {
         filled = true;
         for (std::size_t i = 0; i < 164; ++i) {
-            NoOpFunctor_12b6070 functor;
-            map.table.SetAtImpl(names[i].first, names[i].second, functor);
+            map.table.SetAt(names[i].first, names[i].second);
         }
     }
     return map.Get(a_code, g_emptyText1b58020);
