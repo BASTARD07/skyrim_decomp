@@ -1,17 +1,15 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; sibling sources; the pinned image listing).
 // Code origin: shared declarations of the units that include this file; the layout is that of the merged gamebryo/nianimation/AnimationStreamLoadGame_553230.h; names as labelled below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14160b530.cpp:52 (ResetChannelArray)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_8_f4.cpp:392 (Load)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The base class lists of this file are those of the executable's run-time type information, except where a comment says partial view.
 // BSAnimationGraphManager, BShkbAnimationGraph (only named here): EXE_RTTI
 // BSAnimationGraphChannel, PollChannelUpdateImpl, ResetImpl, a_arg1, boundChannels, bumpedChannels, graphs, subManagers, variableCache, updateLock, dependentManagerLock, activeGraph, generateDepth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSAnimationGraphManager::BSAnimationGraphManager: CRASHLOGGER_PDB(59818@2026.10.24)
-// ResetChannelArray, Load, arReadFrom, IAnimationStreamRead: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ResetChannelArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSAnimationGraphVariableCache, animationGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AnimVariableCacheInfo: GUESS(low); as in the merged AnimationStreamLoadGame_553230.h
 // Functionbc0b20, Functionbc22d0, a_channels, a_input, a_flag, unk* fields: GUESS(low)
-// NiAVObject, BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
+// BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 #pragma once
 
 #include <cstddef>
@@ -23,8 +21,6 @@
 #include "../../declarations/BSTEventSink.h"
 
 class BShkbAnimationGraph;
-class IAnimationStreamRead;
-class NiAVObject;
 struct AnimVariableCacheInfo;
 struct BSAnimationGraphEvent;
 
@@ -48,11 +44,9 @@ static_assert(sizeof(BSAnimationGraphVariableCache) == 0x30, "BSAnimationGraphVa
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted
 {
 public:
-    BSAnimationGraphManager();                                                                                          // callee at 0xbbffd0
-    ~BSAnimationGraphManager() override;                                                                                // 00, callee at 0xbc0280
+    ~BSAnimationGraphManager() override;  // 00
     BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_eventSource) override;  // 01
 
-    void Load(IAnimationStreamRead& arReadFrom);                             // callee at 0xbc1230
     bool Functionbc0b20(void* a_input);                                      // 0xbc0b20
     bool Functionbc22d0(void* a_input, bool a_flag);                         // callee at 0xbc22d0
     void ResetChannelArray(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>& a_channels);  // inlined in the image

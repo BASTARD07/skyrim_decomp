@@ -13,7 +13,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "BSPathingLocation_11b6ab0.h"
+#include "BSPathingLocation_12181d0.h"
 
 struct BSPathingAvoidNode;
 

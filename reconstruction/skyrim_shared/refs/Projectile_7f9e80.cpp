@@ -26,7 +26,7 @@ void Projectile::Init3D()
         }
 
         object->SetSelectiveUpdate(false);
-        if (object->AsNode() && static_cast<BSFadeNode*>(object->AsNode())->HasAddonMarkerFlag()) {
+        if (object->AsNode() && BSFadeNode::HasAddonMarkerFlag(object->AsNode())) {
             AddMasterParticleAddonNodes(object->AsNode());
         }
 

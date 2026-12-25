@@ -12,7 +12,7 @@
 // DecalCleanupOwner::BGSDecalManager_UpdateDecalEmitters (BGSDecalManager::UpdateDecalEmitters here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // UpdateSimpleDecals, FinalizeGeometry: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BGSDecalEmitter::Update: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Function4ab410, kUnusedVertex, unk* fields not named above: GUESS(low)
+// Function4ab410, unk* fields not named above: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -50,11 +50,8 @@ static_assert(offsetof(BSTempEffectSimpleDecal, unk55) == 0x55, "BSTempEffectSim
 class BSTempEffectGeometryDecal : public BSTempEffect
 {
 public:
-    static constexpr std::uint16_t kUnusedVertex = 0xFFFF;
-
     void Initialize() override;  // 25, 0x4acb00
     void Function4ab410();       // callee at 0x4ab410, guess: builds the decal at once
-
 
     std::uint64_t                     unk30;                   // 30
     NiPointer<BSGeometry>             attachedGeometry;        // 38

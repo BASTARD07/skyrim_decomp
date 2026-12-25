@@ -38,8 +38,6 @@ static_assert(sizeof(MovementMessage) == 0x10, "MovementMessage size");
 class BSPathingLocation
 {
 public:
-    ~BSPathingLocation();  // callee at 0x11b6ab0
-
     NiPoint3                       location;          // 00
     std::uint32_t                  unk0C;             // 0C
     void*                          navMeshInfo;       // 10

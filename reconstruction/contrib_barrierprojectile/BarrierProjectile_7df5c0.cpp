@@ -12,8 +12,7 @@ bool BarrierProjectile::ProcessImpacts()
 {
     const bool result = Projectile::ProcessImpacts();
     while (!impacts.IsEmpty()) {
-        ImpactData* impact = impacts.GetHead();
-        delete impact;
+        delete impacts.GetHead();
         impacts.RemoveHead(nullptr, nullptr);
     }
     flags &= ~kProcessedImpacts;

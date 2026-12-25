@@ -23,7 +23,7 @@
 #include <cstdint>
 
 #include "../../../bscore/BSTArray_ce0980.h"
-#include "../../../skyrim_shared/pathfinding/BSPathingLocation_11b6ab0.h"
+#include "../../../skyrim_shared/pathfinding/BSPathingLocation_12181d0.h"
 
 struct PathFollowerStateUpdateData;
 

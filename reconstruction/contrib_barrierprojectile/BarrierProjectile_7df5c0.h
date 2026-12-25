@@ -4,7 +4,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_3_o2.cpp:317
 // BarrierProjectile: EXE_RTTI
 // BarrierProjectile::ProcessImpacts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// impact: GUESS(low)
 // result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // The types of the included headers are declared and labelled there
 #pragma once

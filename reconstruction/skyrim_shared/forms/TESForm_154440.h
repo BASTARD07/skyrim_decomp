@@ -1,6 +1,5 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; sibling sources; CrashLogger PDB names; the pinned image listing).
 // Code origin: shared declarations of the units that include this file; names as labelled below
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_o2.cpp:228 (IAnimationGraphManagerHolder::LoadAnimationGraphManager)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The base class lists of this file are those of the executable's run-time type information, except where a comment says partial view.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00440000_o2.cpp:43159 resembles TESForm::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -20,7 +19,6 @@
 // TESForm::IsTemporary: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the name comes through the merged unmapped/support/FreeFunction_7badc0.h
 // MagicTarget::Dispel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged skyrim_shared/magic/MagicTarget_5d1390.h calls it Function5d1390
 // TESFullName::SetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IAnimationGraphManagerHolder::LoadAnimationGraphManager, IAnimationStreamRead, arReadFrom: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AsActor, a_immediate, ActorState1::unk00, ActorState1::unk25, ActorState2::unk00, ActorState2::unk08, unk* and *::unk* fields: GUESS(low)
 // Actor, BGSLoadFormBuffer, BGSSaveFormBuffer, BGSVoiceType, BSAnimationGraphManager, NiAVObject, TESFile, TESObjectREFR, TESWaterForm, FORM, FORM_GROUP, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 #pragma once
@@ -39,7 +37,6 @@ class BGSSaveFormBuffer;
 class BGSVoiceType;
 class BSAnimationGraphManager;
 class BSFixedString;
-class IAnimationStreamRead;
 class NiAVObject;
 class TESBoundObject;
 class TESFile;
@@ -259,9 +256,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();                                                             // 00
     virtual bool NotifyAnimationGraph(const BSFixedString& a_eventName);                                 // 01
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_out) const = 0;  // 02
-
-    // Reads the saved graph manager.
-    bool LoadAnimationGraphManager(IAnimationStreamRead& arReadFrom) const;  // 0x553160
 };
 static_assert(sizeof(IAnimationGraphManagerHolder) == 0x8, "IAnimationGraphManagerHolder size");
 

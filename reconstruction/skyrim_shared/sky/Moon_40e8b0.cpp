@@ -1,6 +1,5 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing; solved units of this project).
-// Code origin: the moon phase arithmetic is adapted from the solved Sky::Function40d370, the arena and text bodies of the header follow the sources named there, the rest is from the pinned image listing; names are labelled in the header; drafted before the cited sibling bodies were read.
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Code origin: the moon phase arithmetic is adapted from the solved Sky::Function40d370, the arena and text bodies of the header follow the sources named there, the rest is from the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x40e8b0 Moon::Function40e8b0
@@ -22,6 +21,6 @@ void Moon::Function40e8b0(const Sky* a_sky, BSTObjectArena<BSFixedString, BSTObj
     if (climate && (climate->moonPhaseLength & kPhaseLengthMask)) {
         const std::uint32_t length = climate->moonPhaseLength & kPhaseLengthMask;
         const std::int32_t  phase = g_calendar21a05d0->GetDaysPassed() % (length * kPhaseCount) / length;
-        a_textures.emplace_back(stateTextures[phase].c_str());
+        a_textures.Add(stateTextures[phase].c_str());
     }
 }

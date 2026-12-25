@@ -388,7 +388,6 @@ class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public B
 public:
     // The element at a position; the index is not checked.
     T& operator[](std::uint32_t a_pos) { return static_cast<T*>(this->data())[a_pos]; }
-    const T& operator[](std::uint32_t a_pos) const { return static_cast<const T*>(this->data())[a_pos]; }
 
     // A walk over the elements; an empty array starts and ends at nothing.
     BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(empty() ? nullptr : static_cast<const T*>(this->data())); }

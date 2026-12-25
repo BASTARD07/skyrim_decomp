@@ -1,15 +1,14 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing; solved units of this project).
-// Code origin: the moon phase arithmetic is adapted from the solved Sky::Function40d370, the arena and text bodies of the header follow the sources named there, the rest is from the pinned image listing; names are labelled below; drafted before the cited sibling bodies were read.
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Code origin: the moon phase arithmetic is adapted from the solved Sky::Function40d370, the arena and text bodies of the header follow the sources named there, the rest is from the pinned image listing; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTObjectArena::emplace_back and allocate_buffer from powerof3/CommonLibSSE@654e55f include/RE/B/BSTObjectArena.h:256 to 296 (GPL-3.0; without its null test of a new page); PageList::Append from the solved unmapped/support/FreeFunction_419f10.h; BSStringT::c_str from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h (MIT).
+// Adapted bodies: BSTObjectArena::AllocateEntry and PageList::Append from the solved unmapped/support/FreeFunction_419f10.h and .cpp (CC0-1.0), with the names of the cited sibling body; BSTObjectArena::Add shaped like the Add beside that sibling body; BSStringT::c_str from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h (MIT).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d3dc10.cpp:498 (BSTObjectArena::AllocateEntry)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141620000_2_f4_mbsfixedstring-hkvolatile.cpp:142 (BSTObjectArena::Reserve)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_3_f4.cpp:494 resembles BSTObjectArena::Add (named by the origin check after the code was written; not opened; CC0-1.0)
 // Moon, stateTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of NG's Moon
 // Sky, currentClimate, TESClimate, moonPhaseLength: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members read here
 // BSStringT, BSStringT::EMPTY, BSStringT::c_str, _data, _size, _capacity: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTObjectArena, RE::BSTObjectArenaScrapAlloc, BSTObjectArenaScrapAllocBase::scrapHeap, allocate_bytes, a_bytes, T, Allocator, N, Page, next, cend, emplace_back, allocate_buffer, _head, _next, _tail, _free, _end, _begin, page, buf, a_args, Args: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// PageList, PageList::Append, pages, Append::a_page, items: GUESS(low); the list of filled pages, shaped like the solved unit of 0x419f10
+// BSTObjectArena, BSTObjectArenaScrapAlloc, pScrapHeap, Allocate, auiSize, T, Allocator, N, Page, Buffer, pNext, AllocateEntry, Add, pHead, ppTail, pCurrentPage, pFreePages, pWrite, pRead, uiSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PageList, PageList::Append, pages, Append::a_page, Source, a_source, newPage: GUESS(low); the list of filled pages is that of the solved unit of 0x419f10
 // Moon::Function40e8b0, Function40e8b0::a_sky, a_textures, kPhaseLengthMask, kPhaseCount, unk00, unk0C: GUESS(low)
 #pragma once
 
@@ -40,78 +39,71 @@ static_assert(sizeof(BSStringT) == 0x10, "BSStringT size");
 class BSTObjectArenaScrapAlloc
 {
 public:
-    void* allocate_bytes(std::size_t a_bytes);  // callee at 0xce3f70
+    void* Allocate(std::size_t auiSize);  // callee at 0xce3f70
 
-    void* scrapHeap;  // 00
+    void* pScrapHeap;  // 00
 };
 
 // A queue that keeps its elements in linked pages.
 template <class T, class Allocator, std::uint32_t N>
-class BSTObjectArena : private Allocator
+class BSTObjectArena : public Allocator
 {
 public:
-    // Builds one element at the end from the given arguments.
-    template <class... Args>
-    void emplace_back(Args... a_args)
-    {
-        T* buf = allocate_buffer();
-        new (buf) T(a_args...);
-    }
-
-private:
     struct Page
     {
-        // The place behind the last element.
-        T* cend() { return items + N; }
-
-        T     items[N];  // 00
-        Page* next;      // behind the elements
+        T     Buffer[N];  // 00
+        Page* pNext;      // behind the elements
     };
 
     // The filled pages in order.
     struct PageList
     {
-        // Links an empty page behind the others.
+        // Links a page behind the others.
         void Append(Page* a_page)
         {
-            a_page->next = nullptr;
-            *_next = a_page;
-            _next = &a_page->next;
+            a_page->pNext = nullptr;
+            *ppTail = a_page;
+            ppTail = &a_page->pNext;
         }
 
-        Page*  _head;  // 00
-        Page** _next;  // 08, where the next page is linked
+        Page*  pHead;   // 00
+        Page** ppTail;  // 08, where the next page is linked
     };
 
     // Takes the place for one more element, with a new page when the last one is full.
-    T* allocate_buffer()
+    T* AllocateEntry()
     {
-        if (!_tail || _end == _tail->cend()) {
-            Page* page = _free;
-            if (page) {
-                _free = page->next;
+        if (!pCurrentPage || pWrite == pCurrentPage->Buffer + N) {
+            Page* newPage = pFreePages;
+            if (newPage) {
+                pFreePages = newPage->pNext;
             } else {
-                page = static_cast<Page*>(Allocator::allocate_bytes(sizeof(Page)));
+                newPage = static_cast<Page*>(Allocator::Allocate(sizeof(Page)));
             }
-            pages.Append(page);
-            _tail = page;
-            _end = page->items;
-            if (!_begin) {
-                _begin = _end;
+            pages.Append(newPage);
+            pCurrentPage = newPage;
+            pWrite = newPage->Buffer;
+            if (!pRead) {
+                pRead = pWrite;
             }
         }
-        ++_size;
-        T* buf = _end;
-        _end = buf + 1;
-        return buf;
+        ++uiSize;
+        return pWrite++;
     }
 
-    PageList      pages;   // 08
-    Page*         _tail;   // 18
-    Page*         _free;   // 20
-    T*            _end;    // 28
-    T*            _begin;  // 30
-    std::uint32_t _size;   // 38
+    // Builds one element at the end from a value that T can be made of.
+    template <class Source>
+    void Add(Source a_source)
+    {
+        new (AllocateEntry()) T(a_source);
+    }
+
+    PageList      pages;         // 08
+    Page*         pCurrentPage;  // 18
+    Page*         pFreePages;    // 20, emptied pages kept for reuse
+    T*            pWrite;        // 28
+    T*            pRead;         // 30
+    std::uint32_t uiSize;        // 38
 };
 static_assert(sizeof(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>) == 0x40, "BSTObjectArena size");
 

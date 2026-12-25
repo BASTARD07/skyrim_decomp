@@ -101,6 +101,9 @@ public:
         }
     }
 
+    void      Unk_2E(bhkCinfo* a_cinfo) override;  // 2E
+    bhkCinfo* Unk_2F(bool& a_created) override;    // 2F
+
     bhkCharacterPointCollector ignoredCollisionStartCollector;  // 020
 };
 static_assert(sizeof(bhkCharacterProxy) == 0x260, "bhkCharacterProxy size");

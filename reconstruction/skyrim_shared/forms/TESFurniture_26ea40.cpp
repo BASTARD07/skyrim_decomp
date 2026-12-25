@@ -16,11 +16,11 @@ namespace
     constexpr std::uint32_t kMemContext65 = 0x65;
 }
 
-// Sets or clears one flag of an entry point when the given record carries that flag.
-void TESFurniture::Function26ea40(const FlagSource26ea40& a_source, std::uint32_t a_entryPoint, const std::uint32_t& a_flag, bool a_clear)
+// Sets or clears one flag that is kept for an entry point, provided that the marker has that flag at all.
+void TESFurniture::Function26ea40(const BSFurnitureMarker& a_marker, std::uint32_t a_entryPoint, const std::uint32_t& a_flag, bool a_clear)
 {
     AutoMemContext context(kMemContext65);
-    if (a_source.flags & a_flag) {
+    if (a_marker.uiFlags & a_flag) {
         std::uint32_t flags = GetEntryPointFlags(a_entryPoint);
         if (a_clear) {
             flags &= ~a_flag;

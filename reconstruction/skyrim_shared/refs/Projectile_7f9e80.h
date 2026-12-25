@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFadeNode: EXE_RTTI
 // BSFadeNode::HasAddonMarkerFlag, NiTimeController, NiTimeController::StartAnimations: CRASHLOGGER_PDB(59818@2026.10.24); the names of the merged units
-// StartAnimations::a_object: GUESS(low)
+// StartAnimations::a_object, HasAddonMarkerFlag::a_node: GUESS(low); the merged unit has a member function without a parameter, the cited Fallout 4 body a static one that is given the node
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -15,15 +15,14 @@
 #include <intrin.h>
 
 #include "../../gamebryo/nimain/NiObject_eeae90.h"
-#include "../../gamebryo/nianimation/BSAnimationGraphManager_bbffd0.h"
+#include "../../gamebryo/nianimation/BSAnimationGraphManager_7f9e80.h"
 #include "Projectile_7fa910.h"
 
-// Partial view: only the call used here. The executable's type information derives it from NiNode; whether every node
-// that is asked for the flag is one of these is not shown.
+// Partial view: only the call used here, which takes a node of any kind.
 class BSFadeNode : public NiNode
 {
 public:
-    bool HasAddonMarkerFlag();  // callee at 0x2e63b0
+    static bool HasAddonMarkerFlag(NiNode* a_node);  // callee at 0x2e63b0
 };
 
 // Partial view: only the static call, without the base.

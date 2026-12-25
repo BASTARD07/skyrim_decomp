@@ -7,7 +7,7 @@
 // BGSProcedureDialogueExecState: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSProcedureActivateExecState::Process (BGSProcedureDialogueExecState::Process here), ProcessHigh, ProcessLow, arContext, BGSProcessContext, BGSProcessParams, rParams, rProcessingActor, GetActor, fEventWaitTimer, hInitiatingActor, hTargetActor, bCompleted: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcessContext::Function4965e0: GUESS(low); as in the merged unit skyrim/ai/BGSProcedureDialogueExecState_462340.h
-// BGSProcedureDialogueExecState::unk00, unk14, initiatingActor, targetActor: GUESS(low)
+// unk14, initiatingActor, targetActor: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -15,6 +15,7 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
+#include "IProcedureTreeExecState.h"
 
 struct BGSProcessParams
 {
@@ -34,8 +35,8 @@ public:
 };
 
 // What a running dialogue procedure remembers between steps.
-// Partial view: the polymorphic base class is left out; unk00 is its table.
-class BGSProcedureDialogueExecState
+// Partial view: the class template between this class and its base is left out.
+class BGSProcedureDialogueExecState : public IProcedureTreeExecState
 {
 public:
     void Process(BGSProcessContext& arContext);      // compared: 0x461e60
@@ -60,7 +61,6 @@ public:
         }
     }
 
-    std::uint64_t unk00;             // 00
     float         fEventWaitTimer;   // 08
     ActorHandle   hInitiatingActor;  // 0C
     ActorHandle   hTargetActor;      // 10

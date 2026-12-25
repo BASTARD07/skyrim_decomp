@@ -8,7 +8,8 @@
 // EntryPointData::disabledEntryPoints: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one word here, two halves there
 // TESFurniture::GetEntryPointFlags: SIBLING(fo4-private@1b765c70, author-permission)
 // TESFurniture::SetEntryPointFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESFurniture::Function26ea40, FlagSource26ea40, FlagSource26ea40::unk00, FlagSource26ea40::flags, a_source, a_entryPoint, a_flag, a_flags, a_clear, unknown00: GUESS(low)
+// TESFurniture::Function26ea40, a_entryPoint, a_flag, a_flags, a_clear, unknown00: GUESS(low)
+// a_marker: GUESS(low); so is its type: the word read there lies where BSFurnitureMarker has uiFlags, whose bits this class keeps per entry point
 // Adapted bodies: TESFurniture::GetEntryPointFlags from fo4-private@1b765c70, author-permission, through the merged unit
 // The types of the included headers are declared and labelled there
 #pragma once
@@ -17,16 +18,9 @@
 #include <cstdint>
 
 #include "../../bscore/BSTArray_ce0980.h"
+#include "../../gamebryo/nimain/BSFurnitureMarkerNode_ff0ec0.h"
 
 class BGSKeyword;
-
-// guess: the record whose flag word says which entry points it concerns
-struct FlagSource26ea40
-{
-    std::uint64_t unk00[2];  // 00
-    std::uint32_t flags;     // 10
-};
-static_assert(offsetof(FlagSource26ea40, flags) == 0x10, "FlagSource26ea40::flags offset");
 
 // Partial view: the base classes are part of unknown00.
 class TESFurniture
@@ -56,7 +50,7 @@ public:
 
     void SetEntryPointFlags(std::uint32_t a_entryPoint, std::uint32_t a_flags);  // callee at 0x26efc0
 
-    void Function26ea40(const FlagSource26ea40& a_source, std::uint32_t a_entryPoint, const std::uint32_t& a_flag, bool a_clear);  // compared: 0x26ea40
+    void Function26ea40(const BSFurnitureMarker& a_marker, std::uint32_t a_entryPoint, const std::uint32_t& a_flag, bool a_clear);  // compared: 0x26ea40
 
     std::uint8_t    unknown00[0xC8];      // 00
     BSTArray<EntryPointData> entryPointDataArray;  // C8

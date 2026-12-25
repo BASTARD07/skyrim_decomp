@@ -13,7 +13,7 @@
 #include <cstdint>
 
 #include "bscore/BSSpinLockGuard_199fa0.h"
-#include "BSAnimationGraphManager_bbffd0.h"
+#include "BSAnimationGraphManager_7f9e80.h"
 
 // Resets every channel of the array.
 inline void BSAnimationGraphManager::ResetChannelArray(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>& a_channels)
