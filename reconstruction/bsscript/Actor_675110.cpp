@@ -25,11 +25,11 @@ void Actor::Jump()
             TESActionData actionData(ActionInput::ACTIONPRIORITY_2, jumper.get(), action, nullptr);
             canJump = actionData.Process();
         }
-        if (!g_jumpsBlocked20b6898 && canJump && jumper.get() == this) {
-            const float baseHeight = g_jumpHeight20a8960;
+        if (!g_setting20b6890.data.b && canJump && jumper.get() == this) {
+            const float baseHeight = g_setting20a8958.data.f;
             float       height = GetScale() * baseHeight;
             if (controller->GetState() == kSwimming) {
-                height *= g_swimJumpFactor20a8978;
+                height *= g_setting20a8970.data.f;
             }
             controller->Jump(height);
         }

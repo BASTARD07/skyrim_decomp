@@ -1,23 +1,19 @@
 // Source exposure: mixed (sibling sources; the image's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the lock header).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; ClearPath and TakeResult resemble the sibling bodies cited below, which were read only after these were written and gave names, no code
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTSmartPointer from skyrim/ai/movement/MovementPathManagerAgentAvoidBox_122f5f0.h and unmapped/support/Obj1230670.h; MovementAvoidBoxResultSignal::TakeResult from unmapped/support/Obj1230670.cpp; BSWriteLockGuard, through bscore/BSReadWriteLock.h
+// Adapted bodies: MovementAvoidBoxResultSignal::TakeResult from unmapped/support/Obj1230670.cpp; BSWriteLockGuard, through bscore/BSReadWriteLock.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_b_f4.cpp:333
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_b_f4.cpp:254
-// MovementPathManagerAgentAvoidBox, MovementPathManagerAgent, MovementAgent, BSIntrusiveRefCounted, IMovementPathManagerAgent, IPipelineStageInterface, BSPathingStreamRead: EXE_RTTI; the bases as in the merged unit MovementPathManagerAgentAvoidBox_122fac0.h; ClearPath stands in slot 6 of the interface in the table of the image, where that unit has LoadPathManagerState with a stream, which this function does not read
+// MovementPathManagerAgentAvoidBox, MovementPathManagerAgent, MovementAgent, IMovementPathManagerAgent, IPipelineStageInterface, BSPathingStreamRead: EXE_RTTI; the bases as in the merged unit MovementPathManagerAgentAvoidBox_122fac0.h; ClearPath stands in slot 6 of the interface in the table of the image. That unit calls the slot LoadPathManagerState and gives it a stream; the image shows no such argument: this body reads none, and the load function there only leaves its own argument where it received it
 // MovementAgent::LoadGame, MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTSmartPointer, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSmartPointer::ptr, BSTSmartPointer::operator=: GUESS(low)
-// AvoidBoxData, AvoidBoxData::IncRef, AvoidBoxData::DecRef, AvoidBoxData::refCount, AvoidBoxData::unk0C, data, avoidState, avoidRadius, refCount, stream: GUESS(low); the names of the merged units MovementPathManagerAgentAvoidBox_122f5f0.h and _122fac0.h
+// AvoidBoxData, AvoidBoxData::unk0C, data, avoidState, avoidRadius, stream: GUESS(low); the names of the merged units MovementPathManagerAgentAvoidBox_122f5f0.h and _122fac0.h
 // AvoidBoxResult, AvoidBoxResult::value, AvoidBoxResult::object, MovementAvoidBoxResultSignal::result, MovementAvoidBoxResultSignal::state, kStateEmpty, kStateReady, kStateTaken, a_out: GUESS(low); after the merged unit unmapped/support/Obj1230670.h
 // AvoidBoxManager_650910, g_avoidBoxManager_650910: GUESS(low); the names of the merged unit unmapped/support/MovementAvoidBoxEventAdapter_650910.h
 // MovementPathManagerAgentAvoidBox::ClearPath, IMovementPathManagerAgent::ClearPath, MovementAvoidBoxResultSignal, MovementAvoidBoxResultSignal::TakeResult, RemoveOperation, agentId, resultSignal, pathLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit MovementPathManagerAgentAvoidBox_122f5f0.h calls the field at 0x20 sourceVersion
-// _InterlockedExchange, _InterlockedCompareExchange, _InterlockedIncrement, _InterlockedDecrement: OBSERVED; compiler intrinsics
 // a_agentId, unk0C, unk24, unk38, Slot01 to Slot0B, kStateIdle, kStatePending: GUESS(low)
-// BoolSetting, BoolSetting::unk00, BoolSetting::value, BoolSetting::name, g_setting20d49c0: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_9_f4.cpp:466 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_9_o2.cpp:1146 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141260000_b_f4.cpp:283 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// g_setting20d49c0: GUESS(low)
+// ready: GUESS(low)
+// Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include <cstddef>
@@ -25,75 +21,15 @@
 #include <intrin.h>
 
 #include "bscore/BSReadWriteLock.h"
+#include "bscore/BSTSmartPointer_122f8f0.h"
+#include "bsmain/Setting_675110.h"
 
-class AvoidBoxData
+class AvoidBoxData : public BSIntrusiveRefCounted
 {
 public:
     virtual ~AvoidBoxData();  // 00
 
-    // Adds one reference.
-    void IncRef()
-    {
-        // the reference count is shared between threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    // Drops one reference and deletes the object with the last one.
-    void DecRef()
-    {
-        // the reference count is shared between threads
-        if (_InterlockedDecrement(&refCount) == 0) {
-            delete this;
-        }
-    }
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
-
-// Owns one reference to a counted object.
-template <class T>
-class BSTSmartPointer
-{
-public:
-    // Starts without an object.
-    BSTSmartPointer() : ptr(nullptr) {}
-    ~BSTSmartPointer()
-    {
-        if (ptr) {
-            ptr->DecRef();
-        }
-    }
-
-    // Takes a reference to the other pointer's object and drops the old one.
-    BSTSmartPointer& operator=(const BSTSmartPointer& a_rhs)
-    {
-        T* const incoming = a_rhs.ptr;
-        T* const old = ptr;
-        if (incoming != old) {
-            if (incoming) {
-                incoming->IncRef();
-            }
-            ptr = incoming;
-            if (old) {
-                old->DecRef();
-            }
-        }
-        return *this;
-    }
-
-    // Lets go of the object.
-    BSTSmartPointer& operator=(std::nullptr_t)
-    {
-        T* const old = ptr;
-        if (old) {
-            ptr = nullptr;
-            old->DecRef();
-        }
-        return *this;
-    }
-
-    T* ptr;  // 00
+    std::uint32_t unk0C;  // 0C
 };
 
 // What a finished query hands over: a value and its data.
@@ -141,22 +77,9 @@ struct AvoidBoxManager_650910
 
 extern AvoidBoxManager_650910* g_avoidBoxManager_650910;  // rva: 0x3230010
 
-// A named switch the game can read from its settings.
-struct BoolSetting
-{
-    void*       unk00;  // 00
-    bool        value;  // 08
-    const char* name;   // 10
-};
-
-extern BoolSetting g_setting20d49c0;  // rva: 0x20d49c0
+extern Setting g_setting20d49c0;  // rva: 0x20d49c0
 
 class BSPathingStreamRead;
-
-struct BSIntrusiveRefCounted
-{
-    std::uint32_t refCount;  // 00
-};
 
 class MovementAgent : public BSIntrusiveRefCounted
 {

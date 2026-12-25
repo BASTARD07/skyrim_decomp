@@ -3,34 +3,38 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TestBit from the merged skyrim_shared/refs/TESObjectREFR.h; the flag tests of Actor are single calls of it
-// TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, Character: STANDIN EXE_RTTI; partial views with their full base lists
+// TESObjectREFR::GetReferencePositionInSpace, ReferencePositionInSpace, position, space, a_ref: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h, which defines the function
+// TESObjectREFR, Actor, MagicTarget, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, Character: STANDIN EXE_RTTI; partial views with their full base lists
 // PlayerCharacter: STANDIN EXE_RTTI; partial view, only its first base is declared
-// BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent, BSTEventSink: from declarations/BaseFormComponent.h and declarations/BSTEventSink.h; BSHandleRefObject, BSPointerHandle, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; labelled there
-// TESForm::AsReference1, FormType, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR, objectReference, angle, location, BSReadWriteLock, _writerThread, BSReadWriteLock::_lock, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, ExtraDataList, _extraData, ExtraDataList::_lock, BSAnimationGraphEvent, LOADED_REF_DATA, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, objectReference, angle, location, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, ExtraDataList, _extraData, ExtraDataList::_lock, BSAnimationGraphEvent, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, Get3D2, IsDead, GetScale, GetParentCell, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members after the extra data list are 8 higher in this build
 // SpellDispelData, postUpdateDispelList, MagicTarget::flags, actorState1, actorState2, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, boolBits, updateTargetTimer, criticalStage, currentProcess, boolFlags, AIProcess, ActorHandle, DetectionState, a_target, a_priority: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorState2, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, ActorState2::unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState2, ActorState2::unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kProcessMe, kInTempChangeList, kPlayerTeammate, kIsCommandedActor, kDoNotShowOnStealthMeter, IsPlayerTeammate, IsCommandedActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::GetTargetAsActor: CRASHLOGGER_PDB(59818@2026.10.24); the merged skyrim_shared/magic/MagicTarget_5d26e0.h calls it GetOwnerActor
 // Actor::GetHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); matched to its callee by behaviour
 // Actor::Jump, DETECTION_PRIORITY, kDetectionPriorityHighest, Actor::RequestDetectionState, Actor::GetCommandingActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::GetControllingActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); other merged units call this callee GetMount, a name CrashLogger gives to 0x6d32c0
 // kGettingOnOffMountBit: GUESS(low); after the enumerator kGettingOnOffMount of CommonLibSSE-NG (MIT)
-// TestBit, a_flags, a_bit, IsInTempChangeList, IsProcessed, IsHiddenFromStealthMeter, kFormBit21, Slot04 to Slot98: GUESS(low)
-// TESForm::unk1B, TESForm::unk1C, TESObjectREFR::unk90, TESObjectREFR::unk9C, MagicTarget::unk11, MagicTarget::unk12, MagicTarget::unk14, Actor::unk0F4, Actor::unk100: GUESS(low)
+// TestBit, a_flags, a_bit, IsInTempChangeList, IsProcessed, IsHiddenFromStealthMeter, Slot04 to Slot98: GUESS(low)
+// TESObjectREFR::unk90, TESObjectREFR::unk9C, MagicTarget::unk11, MagicTarget::unk12, MagicTarget::unk14, Actor::unk0F4, Actor::unk100: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSExtraData, TESBoundObject, TESObjectCELL: EXE_RTTI
 // a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::IsStaggered: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSReadWriteLock.h"
 #include "declarations/BSTEventSink.h"
-#include "declarations/BaseFormComponent.h"
+#include "gamebryo/nianimation/IAnimationGraphManagerHolder_675110.h"
+#include "gamebryo/nimain/NiPoint3_675110.h"
+#include "skyrim_shared/actors/ActorValueOwner_675110.h"
+#include "skyrim_shared/forms/TESForm_262b20.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class AIProcess;
@@ -41,12 +45,10 @@ class NiAVObject;
 class TESBoundObject;
 class TESObjectCELL;
 class TESObjectREFR;
-class bhkCharacterController;
 struct BSAnimationGraphEvent;
 struct BSTransformDeltaEvent;
 struct LOADED_REF_DATA;
 struct bhkCharacterMoveFinishEvent;
-enum class FormType : std::uint8_t;
 
 using ActorHandle = BSPointerHandle<Actor>;
 
@@ -55,46 +57,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
-
-class TESForm : public BaseFormComponent
-{
-public:
-    // guess: a disabled or otherwise unusable form.
-    static constexpr std::uint32_t kFormBit21 = 21;
-
-    ~TESForm() override;                                    // 00
-    void InitializeDataComponent() override;                // 01
-    void ClearDataComponent() override;                     // 02
-    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07(); virtual void Slot08(); virtual void Slot09();
-    virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C(); virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F();
-    virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
-    virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B();
-    virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E(); virtual void Slot1F(); virtual void Slot20(); virtual void Slot21();
-    virtual void Slot22(); virtual void Slot23(); virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27();
-    virtual void Slot28(); virtual void Slot29(); virtual void Slot2A();
-    virtual TESObjectREFR* AsReference1();  // 2B
-    virtual void Slot2C(); virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30(); virtual void Slot31();
-    virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36(); virtual void Slot37();
-    virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    FormType      formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // What a reference places, and where.
 struct OBJ_REFR
@@ -105,12 +67,13 @@ struct OBJ_REFR
 };
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
-class BSReadWriteLock
+// A position and the space that holds it.
+struct ReferencePositionInSpace
 {
-public:
-    std::uint32_t _writerThread;  // 00
-    std::uint32_t _lock;          // 04
+    NiPoint3 position;  // 00
+    TESForm* space;     // 10
 };
+static_assert(sizeof(ReferencePositionInSpace) == 0x18, "ReferencePositionInSpace size");
 
 class BaseExtraList
 {
@@ -130,13 +93,6 @@ public:
     BSReadWriteLock _lock;       // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
-
-// Partial view: only the destructor is declared.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
 
 // A placed reference.
 class TESObjectREFR :
@@ -166,6 +122,7 @@ public:
     virtual bool IsDead(bool a_notEssential) const;  // 99
 
     float GetScale() const;  // callee at 0x2e6f30
+    static ReferencePositionInSpace& GetReferencePositionInSpace(const TESObjectREFR& a_ref, ReferencePositionInSpace& a_out);  // callee at 0x2f0b70
 
     // The cell the reference is in, or null.
     TESObjectCELL* GetParentCell() const { return parentCell; }
@@ -204,13 +161,6 @@ public:
     std::uint32_t    unk14;                 // 14
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-// Partial view: only the destructor is declared.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 // Partial view: only the destructor is declared.
 struct IMovementInterface

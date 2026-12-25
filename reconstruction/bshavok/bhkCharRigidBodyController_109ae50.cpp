@@ -17,7 +17,7 @@ void bhkCharRigidBodyController::GetPositionImpl(TransformData::Vector& a_pos, b
         TransformData::Frame  transform;
         {
             WorldLock worldLock(GetWorld(), WorldLockMode::kRead);
-            if (g_flag20d24e8 && charRigidBody.GetRigidBody()->GetWorld() && !charRigidBody.GetRigidBody()->GetWorld()->Functionb5b240()) {
+            if (g_setting20d24e0.data.b && charRigidBody.GetRigidBody()->GetWorld() && !charRigidBody.GetRigidBody()->GetWorld()->Functionb5b240()) {
                 const hkpRigidBody* body = charRigidBody.GetRigidBody();
                 body->motion.Functionb4f5a0(body->GetWorld()->sub_140A7CAF0(), transform);
             } else {

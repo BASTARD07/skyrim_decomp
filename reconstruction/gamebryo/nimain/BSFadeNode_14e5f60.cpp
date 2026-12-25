@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427d0000_0_f2.cpp:172
 // 0x14e5f60 BSFadeNode::OnVisible
-// Adapted bodies: BSFadeNode::OnVisible, FadeUpdateData, GetWorldLocation, GetLODAdjust, Has, Set (f4_decomp)
+// Adapted bodies: BSFadeNode::OnVisible, FadeUpdateData, GetWorldLocation, GetLODAdjust (f4_decomp)
 #include "BSFadeNode_14e5f60.h"
 
 // Brings the fade of the node up to date for the camera, then draws the node unless it has faded out.

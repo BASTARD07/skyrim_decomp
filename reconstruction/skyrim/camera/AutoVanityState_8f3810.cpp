@@ -21,15 +21,15 @@ void AutoVanityState::Update(BSTSmartPointer<TESCameraState>&)
     newRotation.ToRotation(newMatrix);
     GetTranslation(newPosition, newMatrix);
 
-    NiPointer<NiNode> cameraRoot{ nullptr };
+    NiPointer<NiNode> cameraRoot;
     if (camera->GetNode(cameraRoot)) {
         cameraRoot->local.rotate = newMatrix;
         cameraRoot->local.translate = newPosition;
-        NiUpdateData update{};
+        NiUpdateData update;
         cameraRoot->UpdateObjectUpwards(update);
     }
 
-    autoVanityRot -= g_setting20ba018.data;
+    autoVanityRot -= g_setting20ba018.data.f;
     if (autoVanityRot > kFullTurn) {
         autoVanityRot = std::fmod(autoVanityRot, kFullTurn);
     } else if (autoVanityRot < 0.0f) {

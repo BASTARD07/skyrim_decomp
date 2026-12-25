@@ -5,15 +5,16 @@
 // NiBackToFrontAccumulator, NiAccumulator, itemsList, numItems, maxItems, items, depths, currItem, camera: CRASHLOGGER_PDB(59818@2026.10.24)
 // StartAccumulating, FinishAccumulating, a_camera, RegisterObjectArray, NiVisibleArray, array, currentSize, allocatedSize, a_visibleArray, NiCamera: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); slot 27 there and in the class table of the image
 // NiTPointerList, NiTListItem, next, prev, element, head, tail, AntiBloatAllocator, allocator, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddTail, a_size, a_element, item, count, i: GUESS(low)
+// AddTail, AntiBloatAllocator::Allocate, a_size, a_element, item, count, i: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_a_o2.cpp:840
+// BSGeometry: EXE_RTTI
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "gamebryo/nimain/NiAVObject_675110.h"
 
 class BSGeometry;
 class NiCamera;
@@ -47,11 +48,20 @@ template <class T>
 class NiTPointerList
 {
 public:
+    // Hands out the items of the list and holds their number.
+    struct AntiBloatAllocator
+    {
+        // A new item, or null without memory.
+        NiTListItem<T>* Allocate() { return new NiTListItem<T>; }
+
+        std::uint32_t size;  // 00
+    };
+
     // Appends one element.
     void AddTail(T a_element)
     {
         // NOTE: original; a failed allocation is written to all the same.
-        NiTListItem<T>* item = new NiTListItem<T>;
+        NiTListItem<T>* item = allocator.Allocate();
         item->element = a_element;
         item->next = nullptr;
         item->prev = tail;
@@ -66,10 +76,6 @@ public:
 
     NiTListItem<T>* head;  // 00
     NiTListItem<T>* tail;  // 08
-    struct AntiBloatAllocator
-    {
-        std::uint32_t size;  // 00
-    };
     AntiBloatAllocator allocator;  // 10
 };
 static_assert(sizeof(NiTPointerList<BSGeometry*>) == 0x18, "NiTPointerList size");

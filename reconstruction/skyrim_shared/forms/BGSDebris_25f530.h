@@ -4,19 +4,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_b_o2.cpp:376
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdebris.cpp:90
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdebris.cpp:112
-// TESForm::~TESForm, TESForm::InitializeDataComponent, TESForm::ClearDataComponent, TESForm::CopyComponent, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, TESForm::RemoveChange, TESForm::FindInFileFast, TESForm::CheckSaveGame, TESForm::SaveGame, TESForm::LoadGame, TESForm::InitLoadGame, TESForm::FinishLoadGame, TESForm::Revert, TESForm::InitItemImpl, TESForm::GetDescriptionOwnerFile, TESForm::GetSavedFormType, TESForm::GetFormDetailedString, TESForm::GetKnown, TESForm::GetRandomAnim, TESForm::GetPlayable, TESForm::IsHeadingMarker, TESForm::GetDangerous, TESForm::QHasCurrents, TESForm::GetObstacle, TESForm::QIsLODLandObject, TESForm::GetOnLocalMap, TESForm::GetMustUpdate, TESForm::SetOnLocalMap, TESForm::GetIgnoredBySandbox, TESForm::SetDelete, TESForm::SetAltered, TESForm::SaveObjectBound, TESForm::LoadObjectBound, TESForm::IsBoundObject, TESForm::IsObject, TESForm::IsMagicItem, TESForm::IsWater, TESForm::AsReference1, TESForm::AsReference2, TESForm::GetRefCount, TESForm::GetTextForParsedSubTag, TESForm::Copy, TESForm::BelongsInGroup, TESForm::CreateGroupData, TESForm::GetFormEditorID, TESForm::SetFormEditorID, a_createEditorID, a_arg2, a_changeFlags, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, sourceFiles, formFlags, formID, inGameFormFlags, formType, FormType, BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, FORM, FORM_GROUP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSDebris::ClearData, BGSDebris::Load, a_mod, BGSDebris::data, BSSimpleList, BSSimpleList::item, BSSimpleList::next, BGSDebrisData, percentage, flags, fileName, textureIDs, addons, BSResource, BSResource::ID, file, ext, dir, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::GetFormType, TESFile::actualChunkSize, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormType gives the enumeration there, a plain number here
-// AutoMemContext: from bscore/AutoMemContext.h; MemoryManager: from bscore/MemoryManager.h; labelled there
-// AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSDebris::ClearData, BGSDebris::Load, a_mod, BGSDebris::data, BGSDebrisData, percentage, flags, fileName, textureIDs, addons, BSResource, BSResource::ID, file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDebris::AddDebrisData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // modelName, lastData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm::PrepareLoad, TESForm::LoadScriptData, TESForm::SetInitialized, ptr_, a_alignment: GUESS(low); from the solved unit BGSMaterialObject_320fc0
-// BGSDebrisData::Function25ea10, BGSDebris::Function25fae0, Function1eaf40, kDefaultPercentage, kEditorContext, kEditorIDSize, kChunkEDID, kChunkOBND, kChunkVMAD, kChunkDATA, kChunkMODT, context, scrap, buffer, size, position, end, debris, chunk, a_name, a_debris, a_textureIDs, a_addons, a_file, a_percentage, a_flags, unk000, unk0C, unk02, unk04, unk1B, unk1C, kFormTypeDebris: GUESS(low)
-// BGSDebris, TESForm, BGSPreloadable: STANDIN EXE_RTTI; partial views with their full base lists
-// BaseFormComponent: declared and labelled in declarations/BaseFormComponent.h
-// TESObjectREFR: EXE_RTTI
-// AutoScrapBuffer::QPtr: SYMBOLS(fo4-pdb)
+// BGSDebrisData::Function25ea10, BGSDebris::Function25fae0, Function1eaf40, kDefaultPercentage, kEditorContext, kEditorIDSize, kChunkEDID, kChunkOBND, kChunkVMAD, kChunkDATA, kChunkMODT, context, scrap, buffer, size, position, end, debris, chunk, a_name, a_debris, a_addons, a_file, a_percentage, a_flags, unk02, unk04, kFormTypeDebris: GUESS(low)
+// BGSDebris, BGSPreloadable: STANDIN EXE_RTTI; partial views with their full base lists
+// Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include <cstddef>
@@ -24,17 +17,13 @@
 #include <cstring>
 
 #include "bscore/AutoMemContext.h"
+#include "bscore/AutoScrapBuffer_117f070.h"
+#include "bscore/BSSimpleList_1872d0.h"
+#include "bscore/BSTArray_675110.h"
 #include "bscore/MemoryManager.h"
-#include "declarations/BaseFormComponent.h"
+#include "skyrim_shared/forms/TESFile_262b20.h"
+#include "skyrim_shared/forms/TESForm_262b20.h"
 
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
-class BSFixedString;
-struct FORM;
-struct FORM_GROUP;
-class TESObjectREFR;
-
-enum class FormType : std::uint8_t;
 constexpr FormType kFormTypeDebris = static_cast<FormType>(0x58);
 
 // guess: the allocation context of editor text.
@@ -49,59 +38,6 @@ constexpr std::int32_t kChunkVMAD = 0x44414D56;
 constexpr std::int32_t kChunkEDID = 0x44494445;
 constexpr std::int32_t kChunkOBND = 0x444E424F;
 constexpr std::int32_t kChunkMODT = 0x54444F4D;
-
-// Partial view: only the size of the current chunk is named.
-class TESFile
-{
-public:
-    std::uint32_t GetFormType();  // the number of a FormType
-    std::int32_t GetCurrentSubRecordType();
-    bool SeekNextSubrecord();
-    bool ReadData(void* a_buf, std::uint32_t a_size);
-
-    std::uint64_t unk000[84];  // 000
-    std::uint32_t actualChunkSize;  // 2A0
-};
-static_assert(offsetof(TESFile, actualChunkSize) == 0x2A0, "TESFile::actualChunkSize offset");
-
-// A scratch block that is given back at the end of its scope.
-class AutoScrapBuffer
-{
-public:
-    AutoScrapBuffer(std::size_t a_size, std::uint32_t a_alignment);
-    ~AutoScrapBuffer();
-
-    // The block.
-    void* QPtr() const { return ptr_; }
-
-private:
-    void* ptr_;  // 00
-};
-
-class BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator();
-    ~BSTArrayHeapAllocator();
-
-    void* _data;              // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-};
-
-class BSTArrayBase
-{
-public:
-    BSTArrayBase();
-    ~BSTArrayBase();
-
-    std::uint32_t _size;  // 00
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
 
 namespace BSResource
 {
@@ -140,88 +76,10 @@ static_assert(sizeof(BGSDebrisData) == 0x40, "BGSDebrisData size");
 // Reads the texture IDs and the addon numbers of a model from the current chunk.
 void Function1eaf40(BSTArray<BSResource::ID>& a_textureIDs, BSTArray<std::uint32_t>& a_addons, TESFile* a_file);
 
-class TESForm : public BaseFormComponent
-{
-public:
-    ~TESForm() override;                                                       // 00
-    void                   InitializeDataComponent() override;                 // 01
-    void                   ClearDataComponent() override;                      // 02
-    void                   CopyComponent(BaseFormComponent* a_rhs) override;             // 03
-    virtual void           InitializeData();                                   // 04
-    virtual void           ClearData();                                        // 05
-    virtual bool           Load(TESFile* a_mod);                               // 06
-    virtual bool           LoadPartial(TESFile* a_mod);                        // 07
-    virtual bool           LoadEdit(TESFile* a_mod);                           // 08
-    virtual TESForm*       CreateDuplicateForm(bool a_createEditorID, void* a_arg2);  // 09
-    virtual bool           AddChange(std::uint32_t a_changeFlags);             // 0A
-    virtual void           RemoveChange(std::uint32_t a_changeFlags);          // 0B
-    virtual bool           FindInFileFast(TESFile* a_mod);                     // 0C
-    virtual bool           CheckSaveGame(BGSSaveFormBuffer* a_buf);            // 0D
-    virtual void           SaveGame(BGSSaveFormBuffer* a_buf);                 // 0E
-    virtual void           LoadGame(BGSLoadFormBuffer* a_buf);                 // 0F
-    virtual void           InitLoadGame(BGSLoadFormBuffer* a_buf);             // 10
-    virtual void           FinishLoadGame(BGSLoadFormBuffer* a_buf);           // 11
-    virtual void           Revert(BGSLoadFormBuffer* a_buf);                   // 12
-    virtual void           InitItemImpl();                                     // 13
-    virtual TESFile*       GetDescriptionOwnerFile() const;                    // 14
-    virtual FormType       GetSavedFormType() const;                           // 15
-    virtual void           GetFormDetailedString(char* a_buf, std::uint32_t a_bufLen);  // 16
-    virtual bool           GetKnown() const;                                   // 17
-    virtual bool           GetRandomAnim() const;                              // 18
-    virtual bool           GetPlayable() const;                                // 19
-    virtual bool           IsHeadingMarker() const;                            // 1A
-    virtual bool           GetDangerous() const;                               // 1B
-    virtual bool           QHasCurrents() const;                               // 1C
-    virtual bool           GetObstacle() const;                                // 1D
-    virtual bool           QIsLODLandObject() const;                           // 1E
-    virtual bool           GetOnLocalMap() const;                              // 1F
-    virtual bool           GetMustUpdate() const;                              // 20
-    virtual void           SetOnLocalMap(bool a_set);                          // 21
-    virtual bool           GetIgnoredBySandbox() const;                        // 22
-    virtual void           SetDelete(bool a_set);                              // 23
-    virtual void           SetAltered(bool a_set);                             // 24
-    virtual void           SaveObjectBound();                                  // 25
-    virtual void           LoadObjectBound(TESFile* a_mod);                    // 26
-    virtual bool           IsBoundObject() const;                              // 27
-    virtual bool           IsObject() const;                                   // 28
-    virtual bool           IsMagicItem() const;                                // 29
-    virtual bool           IsWater() const;                                    // 2A
-    virtual TESObjectREFR* AsReference1();                                     // 2B
-    virtual const TESObjectREFR* AsReference2() const;                         // 2C
-    virtual std::uint32_t  GetRefCount() const;                                // 2D
-    virtual const char*    GetTextForParsedSubTag(const BSFixedString& a_tag) const;  // 2E
-    virtual void           Copy(TESForm* a_srcForm);                           // 2F
-    virtual bool           BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly);  // 30
-    virtual void           CreateGroupData(FORM* a_form, FORM_GROUP* a_group); // 31
-    virtual const char*    GetFormEditorID() const;                            // 32
-    virtual bool           SetFormEditorID(const char* a_str);                 // 33
-
-    bool PrepareLoad(TESFile& a_mod);     // callee at 0x1e6900
-    void LoadScriptData(TESFile* a_mod);  // callee at 0x1e6640
-    void SetInitialized(bool a_set);      // callee at 0x1e60b0
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
 class BGSPreloadable : public BaseFormComponent
 {
 public:
     ~BGSPreloadable() override;
-};
-
-template <class T>
-class BSSimpleList
-{
-public:
-    T item;              // 00
-    BSSimpleList* next;  // 08
 };
 
 class BGSDebris :

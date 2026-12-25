@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; solved units; the executable's RTTI; the pinned image listing).
-// Code origin: adapted from the sibling destructor named below; base declarations follow the solved unit BGSApparatus_25c550
+// Code origin: adapted from the sibling destructor named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectbook.cpp:344
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

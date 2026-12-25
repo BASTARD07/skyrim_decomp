@@ -16,9 +16,9 @@ ActorHandle CombatTargetSelectorStandard::SelectTarget()
         float             interval;
         if (picked.handle != target.handle) {
             target = picked;
-            interval = fCombatTargetSelectorSwitchedUpdateTime.data;
+            interval = fCombatTargetSelectorSwitchedUpdateTime.data.f;
         } else {
-            interval = fCombatTargetSelectorUpdateTime.data;
+            interval = fCombatTargetSelectorUpdateTime.data.f;
         }
         unk28.Start(g_clock324430c, interval);
     }

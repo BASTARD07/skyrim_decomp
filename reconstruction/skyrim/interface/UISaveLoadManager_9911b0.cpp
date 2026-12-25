@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; solved units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except the entry list and batch size step, which follows the solved unit UISaveLoadManager_990d80.cpp; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9911b0 UISaveLoadManager::Function9911b0
 // Adapted bodies: in UISaveLoadManager::Function9911b0 the entry list and batch size step, after UISaveLoadManager::SetEntryList in the solved unit skyrim/interface/UISaveLoadManager_990d80.cpp
 #include "UISaveLoadManager_9911b0.h"

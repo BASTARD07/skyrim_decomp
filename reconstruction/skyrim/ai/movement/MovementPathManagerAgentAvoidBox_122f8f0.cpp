@@ -10,13 +10,13 @@
 // Forgets the path around the box. A pending query is withdrawn; if the manager no longer has it, its result is taken and dropped.
 void MovementPathManagerAgentAvoidBox::ClearPath()
 {
-    if (g_setting20d49c0.value) {
+    if (g_setting20d49c0.data.b) {
         BSWriteLockGuard guard(pathLock);
         if (avoidState == kStatePending && g_avoidBoxManager_650910 && !g_avoidBoxManager_650910->RemoveOperation(agentId)) {
             AvoidBoxResult dropped;
             resultSignal.TakeResult(dropped);
         }
         avoidState = kStateIdle;
-        data = nullptr;
+        data.reset();
     }
 }

@@ -3,36 +3,40 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the GFxResourceID copy constructor and GetIDIndex, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxResourceID.cpp (MIT); the GMatrix2D constructors and SetMatrix, from its include/RE/G/GMatrix2D.h (MIT)
 // GFxSprite, GFxASCharacter, GFxCharacter, GASObjectInterface, GFxMovieRoot: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; GFxASCharacter derives from GFxCharacter at 0x00 and GASObjectInterface at 0x98 there
-// GFxCharacter::~GFxCharacter, resourceID, createdFrame, parentClip, colorTransform, GFxCharacter::matrix, GFxCharacter::unk70, ::unk78, ::unk80, ::unk88, ::unk8C, ::unk90, ::unk94, ::unk96, GFxASCharacter::movieDef, GFxMovieDef, GFxLogBase, GFxLogBase::~GFxLogBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxResourceID, GFxResourceID::GFxResourceID, GetIDIndex, kIndexMask, GFxResourceID::id, a_rhs, GRefCountNTSImpl::_refCount, GRefCountWeakSupportImpl, GWeakPtrProxy, weakProxy, Cxform, Cxform::matrix: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxCharacter::~GFxCharacter, resourceID, createdFrame, parentClip, colorTransform, GFxCharacter::matrix, GFxCharacter::unk70, GFxCharacter::unk78, GFxCharacter::unk80, GFxCharacter::unk88, GFxCharacter::unk8C, GFxCharacter::unk90, GFxCharacter::unk94, GFxCharacter::unk96, GFxASCharacter::movieDef, GFxMovieDef, GFxLogBase, GFxLogBase::~GFxLogBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxResourceID, GFxResourceID::GFxResourceID, GetIDIndex, kIndexMask, GFxResourceID::id, a_rhs, GRefCountWeakSupportImpl, GWeakPtrProxy, weakProxy, Cxform, Cxform::matrix: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMatrix2D, GMatrix2D::GMatrix2D, GMatrix2D::SetIdentity, GMatrix2D::SetMatrix, GMatrix2D::data, a_matrix: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObjectInterface::~GASObjectInterface, GASObjectInterface::unk08, __proto__, GASObjectInterface::GASObjectInterface_01 to GASObjectInterface::GASObjectInterface_04: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxSprite::GetEnvironment, GFxSprite::unk120, GFxSprite::unk148, GFxSprite::currentFrame, GFxSprite::movieRoot, GFxMovieRoot::timeline, GFxMovieRoot::flags, GFxSprite::unk150, a_result: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetEnvironment is slot 0x1C as declared there
-// GRefCountNTSImpl, GRefCountNTSImpl::Release, GFxCharacterHandle, GFxASCharacter::GetCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24); GetCharacterHandle is a member of DisplayObjectBase there
+// GFxSprite::GetEnvironment, GFxSprite::unk120, GFxSprite::unk148, GFxSprite::currentFrame, GFxSprite::movieRoot, GFxMovieRoot::timeline, GFxMovieRoot::flags, GFxSprite::unk150: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetEnvironment is slot 0x1C as declared there
+// GFxCharacterHandle, GFxASCharacter::GetCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24); GetCharacterHandle is a member of DisplayObjectBase there
 // IsValid: GUESS(low); after IsValid in the sibling source that ObjectInterface_cf7f70.h cites
-// GRefCountNTSImpl::~GRefCountNTSImpl, GRefCountNTSImpl::unk0C, GFxCharacter::unk24, GFxCharacter::unk2C, GFxASCharacter::handle, GFxASCharacter::unkB0, ::unkD8, ::unkF0, ::unkF1, ::unkF2, ::unkF8, EnsureCharacterHandle, GetGeometryd33ab0, StoreGeometryd375c0, a_geometry: GUESS(low)
+// GFxCharacter::unk24, GFxCharacter::unk2C, GFxASCharacter::handle, GFxASCharacter::unkB0, GFxASCharacter::unkD8, GFxASCharacter::unkF0, GFxASCharacter::unkF1, GFxASCharacter::unkF2, GFxASCharacter::unkF8, EnsureCharacterHandle, GetGeometryd33ab0, StoreGeometryd375c0, a_geometry: GUESS(low)
 // GFxLogBase::Functiond63420, a_format, GetRotationd038e0, GetXd03900, GetXScaled03910, GetYd03930, GetYScaled03940: GUESS(low)
-// GASObjectInterface::GetObjectType, IsCharacter, IsScriptObject, ToCharacterd14730, ToScriptObjectd14790, kFirstCharacterType, kLastCharacterType, kFirstScriptObjectType, kLastScriptObjectType, type, a_environment, a_name, a_out: GUESS(low)
-// GFxSprite::Functiond651f0, ::Functiond652c0, ::Functiond658f0, ::Functiond5dff0, ::unk110, ::children, ::bit348_0, ::bit348_1, ::bits348_2, a_record, a_character, a_extra, a_arg, DisplayRecordd651f0, Slot01 to Slot1B, ASValueToGFxValue, a_source: GUESS(low)
+// GASObjectInterface::GetObjectType, a_environment, a_name, a_out: GUESS(low)
+// GFxSprite::Functiond651f0, GFxSprite::Functiond652c0, GFxSprite::Functiond658f0, GFxSprite::Functiond5dff0, GFxSprite::unk110, GFxSprite::children, a_record, a_character, a_extra, a_arg, DisplayRecordd651f0, Slot01 to Slot1B: GUESS(low)
 // GFxDisplayList: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxDisplayList::MarkCharactersCreatedAfter, ::entries, ::size, ::capacity, a_frame: GUESS(low); as in the merged thirdparty/scaleform/GFxDisplayList_d3aec0.h
-// GFxDisplayList::Functiond3bd30, ::pending: GUESS(low); as in the merged unmapped/support/FreeFunction_d3bd30.h, which works on the same list
+// GFxDisplayList::MarkCharactersCreatedAfter, GFxDisplayList::entries, GFxDisplayList::size, GFxDisplayList::capacity, a_frame: GUESS(low); as in the merged thirdparty/scaleform/GFxDisplayList_d3aec0.h
+// GFxDisplayList::Functiond3bd30, GFxDisplayList::pending: GUESS(low); as in the merged unmapped/support/FreeFunction_d3bd30.h, which works on the same list
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142260000_d_o2.cpp:829 resembles Sprite::Restart (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GFxMovieRoot::unk0000, GFxMovieRoot::unk0060: GUESS(low)
+// GASEnvironment, GASString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASValue: GUESS(low)
+// GeometryRecord: GUESS(low)
+// Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "GRefCountNTSImpl.h"
+
 class GASEnvironment;
-class GASObject;
 class GASString;
 class GASValue;
 class GFxASCharacter;
 class GFxCharacterHandle;
 class GFxMovieDef;
 class GFxSprite;
-class GFxValue;
 class GWeakPtrProxy;
 struct DisplayRecordd651f0;
 struct GeometryRecord;
@@ -52,18 +56,6 @@ public:
     std::uint32_t id;  // 00
 };
 static_assert(sizeof(GFxResourceID) == 0x4, "GFxResourceID size");
-
-// The counted head of a character; the proxy serves weak references.
-class GRefCountNTSImpl
-{
-public:
-    virtual ~GRefCountNTSImpl();  // 00
-    void Release();
-
-    std::uint32_t _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
-static_assert(sizeof(GRefCountNTSImpl) == 0x10, "GRefCountNTSImpl size");
 
 class GRefCountWeakSupportImpl : public GRefCountNTSImpl
 {
@@ -177,34 +169,11 @@ static_assert(offsetof(GFxCharacter, createdFrame) == 0x28, "created frame offse
 class GASObjectInterface
 {
 public:
-    // Object kinds: characters and script objects each fill one range (a guess from the callees' own tests).
-    static constexpr std::int32_t kFirstCharacterType = 2;
-    static constexpr std::int32_t kLastCharacterType = 5;
-    static constexpr std::int32_t kFirstScriptObjectType = 6;
-    static constexpr std::int32_t kLastScriptObjectType = 44;
-
     virtual ~GASObjectInterface();                                                                  // 00
     virtual void GASObjectInterface_01();                                                           // 01
     virtual std::int32_t GetObjectType() const;                                                     // 02
     virtual void GASObjectInterface_03();                                                           // 03
     virtual bool GASObjectInterface_04(GASEnvironment* a_environment, const GASString& a_name, GASValue* a_out);  // 04
-
-    // Whether this is the object part of a display character.
-    bool IsCharacter() const
-    {
-        const std::int32_t type = GetObjectType();
-        return type >= kFirstCharacterType && type <= kLastCharacterType;
-    }
-
-    // Whether this is the object part of a script object.
-    bool IsScriptObject() const
-    {
-        const std::int32_t type = GetObjectType();
-        return type >= kFirstScriptObjectType && type <= kLastScriptObjectType;
-    }
-
-    GFxASCharacter* ToCharacterd14730();
-    GASObject*      ToScriptObjectd14790();
 
     std::uint64_t unk08;      // 08
     void*         __proto__;  // 10
@@ -252,9 +221,6 @@ static_assert(sizeof(GFxDisplayList) == 0x20, "child list size");
 class GFxMovieRoot
 {
 public:
-    // Presumably converts a script value into the GFxValue form (a guess from the call shape).
-    void ASValueToGFxValue(GASEnvironment* a_environment, const GASValue& a_source, GFxValue* a_result) const;
-
     std::uint64_t unk0000[0xB];    // 0000
     GFxSprite*    timeline;        // 0058
     std::uint64_t unk0060[0x4B0];  // 0060

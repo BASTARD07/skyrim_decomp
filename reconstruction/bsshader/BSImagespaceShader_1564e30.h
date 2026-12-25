@@ -9,38 +9,37 @@
 // BSImagespaceShader, BSShader, ImageSpaceEffect, ImageSpaceEffect::Render, a_shape, a_param, ImageSpaceEffectParam: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger names the compared address ImageSpaceEffect::Render, the slot this class overrides
 // SetupTechnique, RestoreTechnique, SetupMaterial, RestoreMaterial, SetupGeometry, RestoreGeometry, GetTechniqueName, ReloadShaders, BSImagespaceShader::Unk_0A, BSImagespaceShader::Unk_0B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots, the uncalled ones without parameters
 // Setup, ShutDown, BorrowTextures, ReturnTextures, IsActive, UpdateParams, SetRenderStates, RestoreRenderStates: CRASHLOGGER_PDB(59818@2026.10.24); slots, without parameters
-// active, effects, effectParams, effectTextures, effectInputs, unk70, unk88, ImageSpaceTexture, ImageSpaceManager, _data, _capacity, _freeIdx, _size, _growthSize, NiRect, left, right, top, bottom, NiColorA, red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiBoneMatrixSetterI, Unk_00, shaderType, vertexShaders, pixelShaders, fxpFilename: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ShaderTableLayout: declared and labelled in bsshader/ShaderTableLayout.h
+// active, effects, effectParams, effectTextures, effectInputs, unk70, unk88, ImageSpaceTexture, ImageSpaceManager, NiRect, left, right, top, bottom, NiColorA, red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBoneMatrixSetterI, shaderType, vertexShaders, pixelShaders, fxpFilename: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetWidth, GetHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community getters take the absolute distance, plain differences here
-// BSRenderPass, BSBatchRenderer, SetupAndDrawPass, ClearBSShaders, GetThreadRenderContextLock, Renderer, SetScissorRect, UpdateViewPort, RenderTargetManager, SetDepthStencilRenderTarget: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSRenderPass, BSBatchRenderer, SetupAndDrawPass, ClearBSShaders, GetThreadRenderContextLock, RenderTargetManager, SetDepthStencilRenderTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSShader::MakeRenderPass: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_property, a_geometry, a_numLights, a_lights: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the parameter types are those of the merged bsshader/BSShader_1555820.h too, which defines MakeRenderPass
 // a_passEnum: GUESS(low); as in that merged header
 // BSLight, BSShaderProperty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiObject, NiObjectNET, NiAVObject, BSGeometry, BSTriShape: STANDIN EXE_RTTI; partial views with their full base lists
 // ClearRenderPass: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as in the solved BSImagespaceShader_1565090.h
 // a_pass, a_technique, a_alpha, a_flags: GUESS(low)
 // a_clearAll, a_flag: GUESS(low); the merged definitions BSBatchRenderer_15608d0.h and RenderTargetManager_1015670.h read no such argument and leave it out, but callers pass one, as in the merged BSImagespaceShader_1565090.h and BSCubeMapCamera_1559ea0.h
-// SetClearColors, SetClearColorFromArray: GUESS(low); after the CrashLogger names at 0x100a3f0 and 0x100a460, which are free functions of a renderer there
-// BSSpinLockGuard, BSSpinLock: from bscore/BSSpinLockGuard_199fa0.h, labelled there
 // ImageSpaceShaderParam: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // useClearColor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the community header calls the byte here SLIMode, the listing only shows that it decides about the clear colour
 // clearColor: GUESS(low); the sister class has four floats here, the community header two unnamed words
 // SetRenderTarget: GUESS(low); the name of the merged skyrim_shared/forms/TESImagespaceManager_14edbf0.h
-// NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function15550b0, scissorRect, HasScissor, SetScissorMode, RendererShadowState, dirtyFlags, scissorMode: GUESS(low)
-// g_shaderParam3698a80, g_defaultShaderParam3698ab0, g_clearMainTarget3336401, g_renderer3331f40, g_renderTargetManager3335600, g_imageSpaceManager33d40a0, g_shadowState20cfc00: GUESS(low)
-// target, clear, color, scissor, pass, guard, kTechnique, kClearMode, kNoTarget, kScissorDirtyBit, unk08, unk0C, unk00, unk04, unk09, unk24, a_target, a_mode, a_slice, a_other: GUESS(low)
-// NiTArray, NiTPrimitiveArray, NiTMallocInterface: EXE_RTTI
-// BSReloadShaderI, NiRefObject: STANDIN EXE_RTTI; partial views
+// g_shaderParam3698a80, g_defaultShaderParam3698ab0, g_clearMainTarget3336401, g_renderTargetManager3335600, g_imageSpaceManager33d40a0, g_shadowState20cfc00: GUESS(low)
+// target, clear, color, scissor, pass, guard, kTechnique, kClearMode, kNoTarget, kScissorDirtyBit, unk04, unk24, a_target, a_other: GUESS(low)
+// ImageSpaceShaderParam::unk08, ImageSpaceManager::unk00, ImageSpaceEffect::unk09: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_mode, a_slice: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSSpinLockGuard_199fa0.h"
+#include "bsshader/Renderer_1564e30.h"
 #include "bsshader/ShaderTableLayout.h"
+#include "gamebryo/nimain/BSGeometry_1533780.h"
+#include "gamebryo/nimain/NiTArray_3fa4e0.h"
 
 class BSLight;
 class BSShaderProperty;
@@ -78,29 +77,6 @@ public:
     std::int32_t Function15550b0();  // callee at 0x15550b0
 };
 
-// Takes an array's storage from the engine heap; only the name is used here.
-template <class T>
-class NiTMallocInterface;
-
-// Partial views of the engine's arrays.
-template <class T, class Interface>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();  // 00
-
-    T*            _data;        // 08
-    std::uint16_t _capacity;    // 10
-    std::uint16_t _freeIdx;     // 12
-    std::uint16_t _size;        // 14
-    std::uint16_t _growthSize;  // 16
-};
-
-template <class T>
-class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T>>
-{
-};
-
 struct BSRenderPass
 {
     static void ClearRenderPass(BSRenderPass* a_pass);  // callee at 0x1555920
@@ -116,15 +92,6 @@ public:
 namespace BSGraphics
 {
     BSSpinLock* GetThreadRenderContextLock();  // callee at 0x1555990
-
-    class Renderer
-    {
-    public:
-        void SetClearColors(float a_red, float a_green, float a_blue, float a_alpha);  // callee at 0x100a3f0
-        void SetClearColorFromArray();  // callee at 0x100a460
-        void UpdateViewPort(std::uint32_t a_width, std::uint32_t a_height, bool a_fullResolution);  // callee at 0x1009960
-        void SetScissorRect(std::int32_t a_left, std::int32_t a_top, std::int32_t a_width, std::int32_t a_height);  // callee at 0x1010620
-    };
 
     class RenderTargetManager
     {
@@ -181,48 +148,11 @@ public:
     NiRect<std::int32_t> scissorRect;  // 10
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
-
-// Partial views: only the base lists are declared.
-class NiObject : public NiRefObject
-{
-};
-
-class NiObjectNET : public NiObject
-{
-};
-
-class NiAVObject : public NiObjectNET
-{
-};
-
-class BSGeometry : public NiAVObject
-{
-};
-
-class BSTriShape : public BSGeometry
-{
-};
-
 // Partial view: only the destructor is declared.
 class NiBoneMatrixSetterI
 {
 public:
     virtual ~NiBoneMatrixSetterI();  // 00
-};
-
-class BSReloadShaderI
-{
-public:
-    virtual void Unk_00() = 0;  // 00
 };
 
 class BSShader :
@@ -288,7 +218,6 @@ public:
 extern ImageSpaceShaderParam*           g_shaderParam3698a80;            // rva: 0x3698a80
 extern ImageSpaceShaderParam            g_defaultShaderParam3698ab0;     // rva: 0x3698ab0
 extern bool                            g_clearMainTarget3336401;       // rva: 0x3336401
-extern BSGraphics::Renderer            g_renderer3331f40;              // rva: 0x3331f40
 extern BSGraphics::RenderTargetManager g_renderTargetManager3335600;   // rva: 0x3335600
 extern BSGraphics::RendererShadowState g_shadowState20cfc00;           // rva: 0x20cfc00
 extern ImageSpaceManager*              g_imageSpaceManager33d40a0;     // rva: 0x33d40a0

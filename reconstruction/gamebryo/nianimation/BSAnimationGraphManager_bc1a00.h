@@ -3,9 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSAnimationGraphManager::UpdateChannels corresponds to the sister body cited below; the shared header names its own
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_9_o2.cpp:399
-// BSAnimationGraphManager, BShkbAnimationGraph, BSAnimationGraphChannel, the arrays and the smart pointer: declared and labelled in gamebryo/nianimation/BSAnimationGraphManager_bc0480.h
 // ChannelNameCompare, Functionbc21e0, a_channels, a_name, a_start, a_compare, kNotFound, channel, index: GUESS(low)
-// UpdateChannels: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sister function walks the same two channel lists, that both are the same function is a guess
+// Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include "gamebryo/nianimation/BSAnimationGraphManager_bc0480.h"

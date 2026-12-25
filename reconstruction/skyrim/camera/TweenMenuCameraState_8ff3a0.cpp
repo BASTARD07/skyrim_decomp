@@ -18,7 +18,7 @@ void TweenMenuCameraState::Update(BSTSmartPointer<TESCameraState>&)
     NiQuaternion newRotation;
     GetRotation(newRotation);
 
-    NiPointer<NiNode> cameraRoot{ nullptr };
+    NiPointer<NiNode> cameraRoot;
     if (camera->GetNode(cameraRoot)) {
         NiMatrix3 newMatrix;
         newRotation.ToRotation(newMatrix);

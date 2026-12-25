@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; merged units; sibling sources).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies in the header; the sibling destructor cited below was opened, is a different body, and nothing was adapted from it.
+// Code origin: drafted from the pinned image listing; the sibling destructor cited below was opened, is a different body, and nothing was adapted from it.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -9,18 +9,10 @@
 // CI hash: 0x109c100 ??_GbhkCharRigidBodyController@@UEAAPEAXI@Z
 #include "bhkCharRigidBodyController_109c100.h"
 
-// While the controller is in a world, takes the listener off its body under the world's write lock.
+// While the controller is in a world, takes the listener off its body.
 bhkCharRigidBodyController::~bhkCharRigidBodyController()
 {
     if (GetWorld()) {
-        bhkCharacterRigidBody& wrapper = charRigidBody;
-        hkpCharacterRigidBody* body = wrapper.GetCharacterBody();
-        if (body) {
-            ahkpWorld* physics = wrapper.GetWorld1();
-            WorldLock  worldLock(physics ? physics->userData : nullptr, WorldLockMode::kWrite);
-            if (body->listener) {
-                body->sub_140ABA2D0();
-            }
-        }
+        charRigidBody.RemoveListener();
     }
 }

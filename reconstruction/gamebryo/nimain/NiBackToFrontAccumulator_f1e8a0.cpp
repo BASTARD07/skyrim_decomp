@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_a_o2.cpp:840
 // 0xf1e8a0 NiBackToFrontAccumulator::RegisterObjectArray
-// Adapted bodies: RegisterObjectArray and NiTPointerList::AddTail have the steps of the cited f4_decomp body
+// Adapted bodies: RegisterObjectArray, NiTPointerList::AddTail and the allocator step have the steps of the cited f4_decomp body
 #include "NiBackToFrontAccumulator_f1e8a0.h"
 
 // Queues every visible shape, in order, at the end of the list that is later sorted and drawn.

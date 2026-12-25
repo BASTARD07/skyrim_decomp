@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_o2.cpp:890
 // 0x553bc0 IAnimationGraphManagerHolder::Function553bc0
-// Adapted bodies: Function553bc0 follows the cited f4_decomp body, without its context guard and flag and with the extra holder call the listing shows; BSIntrusiveRefCounted::DecRef and the release in BSTSmartPointer follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h and BSTSmartPointer.h (MIT); the scratch array follows skyrim_shared/pathfinding/Pathing_4dac70.h
+// Adapted bodies: Function553bc0 follows the cited f4_decomp body, without its context guard and flag and with the extra holder call the listing shows; the scratch array follows skyrim_shared/pathfinding/Pathing_4dac70.h
 #include "IAnimationGraphManagerHolder_553bc0.h"
 
 // Collects the nodes the graphs should drive, gives them to the graph manager and, when it accepts them, tells the holder.

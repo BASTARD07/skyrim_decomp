@@ -4,13 +4,14 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbc1a80 BSAnimationGraphManager::Functionbc1a80
 // Adapted bodies: none here; the shared header names its own
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_b_o2.cpp:59 resembles the compared loop: BSAnimationGraphManager::ResetChannelArray (opened after the draft matched; nothing was adapted from it; CC0-1.0)
 #include "BSAnimationGraphManager_bc1a80.h"
 
 // Hands the manager's bound channels to every graph it holds.
 void BSAnimationGraphManager::Functionbc1a80()
 {
-    for (auto *graph = graphs.begin(), *last = graphs.end(); graph != last; ++graph) {
+    const auto first = graphs.begin();
+    const auto last = graphs.end();
+    for (auto graph = first; graph != last; ++graph) {
         (*graph)->sub_140AEFD90(boundChannels);
     }
 }

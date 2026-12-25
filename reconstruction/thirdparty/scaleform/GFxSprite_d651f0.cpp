@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142200000_8_f4.cpp:1077 resembles DisplayObjContainer::CreateAndReplaceDisplayObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd651f0 GFxSprite::Functiond651f0
-// Adapted bodies: the header's GPtr members, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h (MIT); GPtr::Adopt is written for this unit
+// Adapted bodies: the header's GPtr members, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h (MIT); the constructor takes over a reference where the community one adds one
 // source, character: GUESS(low)
 #include "GFxSprite_d651f0.h"
 
@@ -17,8 +17,7 @@ void GFxSprite::Functiond651f0(const DisplayRecordd651f0& a_record, void* a_extr
         Functiond63420(g_format1a2c3f0, EnsureCharacterHandle()->name.c_str(), a_record.characterId.GetIDIndex());
         return;
     }
-    GPtr<GFxASCharacter> character;
-    character.Adopt(source.definition->CreateCharacter(this, a_record.characterId, source.binding));
+    const GPtr<GFxASCharacter> character(source.definition->CreateCharacter(this, a_record.characterId, source.binding));
     Functiond652c0(a_record, character.get(), a_extra);
     character->createdFrame = currentFrame;
 }

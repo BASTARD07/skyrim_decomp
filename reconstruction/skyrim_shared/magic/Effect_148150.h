@@ -1,15 +1,18 @@
 // Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; solved units; the pinned image listing; the executable's RTTI).
-// Code origin: drafted from the pinned image listing; Effect::Copy corresponds to the sibling body named below, the small inline members follow the solved units and declarations named in the .cpp
+// Code origin: drafted from the pinned image listing; the copy constructor and Effect::Copy correspond to the sibling bodies named below, the small inline members follow the solved units and declarations named in the .cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00400000_o2.cpp:1523 (through the solved unit Effect_148ad0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_c_f4.cpp:167
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/magic/effectitem.cpp:736
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/magic/effectitemlist.cpp:266
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_d_o2.cpp:148 resembles Effect::SetMagnitude (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_d_o2.cpp:209 resembles Effect::SetArea (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_d_o2.cpp:270 resembles Effect::SetDuration (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Effect, Effect::Effect, Effect::EffectItem, Effect::GetMagnitude, Effect::GetArea, Effect::GetDuration, effectItem, magnitude, area, duration, baseEffect, cost, conditions, TESCondition, TESCondition::TESCondition, TESCondition::~TESCondition, TESCondition::head, EffectSetting::data, EffectSettingData, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Effect::Copy, Effect::SetCost, Effect::SetMagnitude, Effect::SetDuration, TESCondition::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_src, a_owner: GUESS(low); from the solved unit TESCondition_4a6ab0
-// Effect::SetValues, Effect::SetArea, Effect::SetBaseEffect, Effect::SetConditions, HasFlagBit, kIgnoresDuration, kIgnoresMagnitude, kIgnoresArea, EffectSetting::unk00, unk0C, unk1C, a_other, a_baseEffect, a_magnitude, a_area, a_duration, a_conditions, a_bit, empty: GUESS(low)
+// Initialize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); a member of EffectItem there, the step the copy constructor there makes before it copies
+// Effect::SetArea, Effect::SetBaseEffect, Effect::SetConditions, HasFlagBit, kIgnoresDuration, kIgnoresMagnitude, kIgnoresArea, EffectSetting::unk00, unk0C, unk1C, a_other, a_baseEffect, a_magnitude, a_area, a_duration, a_conditions, a_bit, empty: GUESS(low)
 // EffectSetting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view without its bases
 #pragma once
 
@@ -61,14 +64,14 @@ public:
         std::uint32_t duration = 0;  // 8
     };
 
-    // guess: what the constructors share. Sets a base effect and three values, repricing after the base effect and after the values.
-    void SetValues(EffectSetting* a_baseEffect, float a_magnitude, std::uint32_t a_duration, std::uint32_t a_area)
+    // Sets the base effect and zero values, pricing the effect after each step.
+    void Initialize(EffectSetting* a_baseEffect)
     {
         baseEffect = a_baseEffect;
         SetCost();
-        effectItem.area = a_area;
-        effectItem.duration = a_duration;
-        effectItem.magnitude = a_magnitude;
+        effectItem.area = 0;
+        effectItem.duration = 0;
+        effectItem.magnitude = 0.0f;
         SetCost();
     }
 

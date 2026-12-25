@@ -1,44 +1,33 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; PlayerControls::ForceReleaseHeldStateHandlers resembles the sibling body cited below, which was read only after this one was written and gave names, no code
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the start values of the events from bsinput/ButtonEvent_cfafe0.h; BSTArray::begin and end from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT)
+// Adapted bodies: the start values of the events from bsinput/ButtonEvent_cfafe0.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_3_f4.cpp:153
 // InputEvent, IDEvent, ButtonEvent, PlayerInputHandler, HeldStateHandler: EXE_RTTI
-// BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, a_rhs, HasIDCode, QUserEvent, device, eventType, next, userEvent, idCode, value, heldDownSecs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HasIDCode, QUserEvent, device, eventType, next, userEvent, idCode, value, heldDownSecs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CanProcess, ProcessThumbstick, ProcessMouseMove, ProcessButton, UpdateHeldStateActive, SetHeldStateActive, a_event, a_data, a_flag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the listing calls two of them two slots later than declared there
 // inputEventHandlingEnabled, heldStateActive, triggerReleaseEvent, ThumbstickEvent, MouseMoveEvent, PlayerControlsData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerControls::data, handlers, UserEvents, forceRelease, BSTArray, begin, end, empty, size, _size, BSTArray::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// moveInputVec, lookInputVec, prevMoveVec, prevLookVec, unk20, autoMove, NiPoint2, x, y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerControls::data, handlers, UserEvents, forceRelease: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// moveInputVec, lookInputVec, prevMoveVec, prevLookVec, unk20, autoMove: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_userEvents32048d0: GUESS(low); the name of the merged unit skyrim/controls/ShoutHandler_7b50c0.h
 // ProcessMotionGesture, ProcessSixaxis, MotionGestureEvent, SixaxisEvent, heldStateHandlers: CRASHLOGGER_PDB(59818@2026.10.24)
-// kDeviceNone, kNoCode, text, unk020, unk25, unk28, UserEvents::unk00: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_4_o2.cpp:1104 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_4_o2.cpp:1105 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// kDeviceNone, kNoCode, unk020, unk25, unk28, UserEvents::unk00: GUESS(low)
 // PlayerControls::ForceReleaseHeldStateHandlers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerControls: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // MenuOpenCloseEvent, MenuModeChangeEvent, TESFurnitureEvent, PlayerControls::ProcessEvent, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in declarations/BSTEventSink.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// PlayerControls::DoAction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/controls/AttackBlockHandler_7b41f0.h
+// a_action, a_priority: GUESS(low)
+// Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSFixedString.h"
+#include "bscore/BSTArray_675110.h"
 #include "declarations/BSTEventSink.h"
-
-class BSFixedString
-{
-public:
-    // Starts empty.
-    BSFixedString() : text(nullptr) {}
-    ~BSFixedString();  // callee: 0xeb1100
-
-    BSFixedString& Copy(const BSFixedString& a_rhs);  // callee: 0xeb11e0
-
-    const char* text;  // 00
-};
+#include "gamebryo/nimain/NiPoint3_675110.h"
+#include "skyrim_shared/actors/ActionInput_675110.h"
 
 class InputEvent
 {
@@ -100,12 +89,6 @@ class MouseMoveEvent;
 class MotionGestureEvent;
 class SixaxisEvent;
 
-struct NiPoint2
-{
-    float x;  // 00
-    float y;  // 04
-};
-
 // Partial view: the members up to the auto-move switch.
 class PlayerControlsData
 {
@@ -147,34 +130,6 @@ public:
 };
 static_assert(offsetof(HeldStateHandler, triggerReleaseEvent) == 0x11, "HeldStateHandler::triggerReleaseEvent offset");
 
-// The storage and the element count of an engine array.
-class BSTArrayHeapAllocator
-{
-public:
-    void*         _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-};
-
-class BSTArrayBase
-{
-public:
-    std::uint32_t _size;  // 00
-};
-
-// A growing array; only what a loop over it needs.
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    bool          empty() const { return _size == 0; }
-    std::uint32_t size() const { return _size; }
-    T*            data() { return static_cast<T*>(_data); }
-    T*            begin() { return empty() ? nullptr : data(); }
-    T*            end() { return empty() ? nullptr : data() + size(); }
-};
-static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
-
 struct UserEvents
 {
     BSFixedString unk00[11];     // 00
@@ -198,7 +153,8 @@ public:
     BSEventNotifyControl ProcessEvent(const MenuModeChangeEvent* a_event, BSTEventSource<MenuModeChangeEvent>* a_eventSource) override;
     BSEventNotifyControl ProcessEvent(const TESFurnitureEvent* a_event, BSTEventSource<TESFurnitureEvent>* a_eventSource) override;
 
-    void ForceReleaseHeldStateHandlers();  // compared: 0x7ae910
+    bool DoAction(DEFAULT_OBJECT a_action, ActionInput::ACTIONPRIORITY a_priority);  // callee at 0x7ae440
+    void ForceReleaseHeldStateHandlers();                                            // compared: 0x7ae910
 
     std::uint32_t                 unk020;     // 020
     PlayerControlsData            data;       // 024

@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7f4c80 MissileProjectile::MakeClutter
-// Adapted bodies: MissileProjectile::MakeClutter corresponds to the sister body cited below, which also removes the body from the world first and sets a new system group; the filter helpers come from the included shared header bshavok/bhkRigidBody.h.
+// Adapted bodies: MissileProjectile::MakeClutter corresponds to the sister body cited below, which also removes the body from the world first and sets a new system group; the filter helpers come from the included shared header bshavok/bhkWorld_109ae50.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_4_f4.cpp:421
-#include "ArrowProjectile_7f4c80.h"
+#include "MissileProjectile_7f4c80.h"
 
 // Gives the body, or without one the body of the projectile's own model, the clutter layer and then puts it into the
 // physics world of the projectile's cell.

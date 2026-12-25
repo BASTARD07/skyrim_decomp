@@ -5,16 +5,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_f_o2.cpp:365
 // TESObjectLIGH::data, TESObjectLIGH::CanBeCarried, OBJ_LIGH, time, radius, color, flags, TES_LIGHT_FLAGS, kCanCarry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kFormTypeScroll, kFormTypeArmor, kFormTypeBook, kFormTypeIngredient, kFormTypeLight, kFormTypeMisc, kFormTypeApparatus, kFormTypeWeapon, kFormTypeAmmo, kFormTypeKeyMaster, kFormTypeAlchemyItem, kFormTypeNote, kFormTypeConstructibleObject, kFormTypeSoulGem, kFormTypeLeveledItem: GUESS(low); the values and type names are those of the FormType list in CommonLibSSE-NG
-// TESContainer::ContainerCanHoldForm, TESContainer::ContainerCanHoldType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_form, a_type, reference, canHold, TESObjectLIGH::unk20: GUESS(low)
-// TESContainer, TESBoundObject, TESBoundAnimObject, TESObject, TESObjectLIGH: STANDIN EXE_RTTI; partial views
-// TESForm, TESObjectREFR and their bases, FormType: declared and labelled in skyrim_shared/actors/Actor_675110.h and the headers it includes
+// a_form, a_type, reference, canHold: GUESS(low)
+// TESObjectLIGH: STANDIN EXE_RTTI; partial views
+// TESObjectLIGH::unk30: GUESS(low)
+// Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/actors/Actor_675110.h"
+#include "skyrim_shared/forms/TESBoundObject_3c8410.h"
+#include "skyrim_shared/forms/TESFullName_3c8410.h"
 
 constexpr FormType kFormTypeScroll = static_cast<FormType>(0x17);
 constexpr FormType kFormTypeArmor = static_cast<FormType>(0x1A);
@@ -31,19 +33,6 @@ constexpr FormType kFormTypeNote = static_cast<FormType>(0x30);
 constexpr FormType kFormTypeConstructibleObject = static_cast<FormType>(0x31);
 constexpr FormType kFormTypeSoulGem = static_cast<FormType>(0x34);
 constexpr FormType kFormTypeLeveledItem = static_cast<FormType>(0x35);
-
-// Partial views: only the bases are declared.
-class TESObject : public TESForm
-{
-};
-
-class TESBoundObject : public TESObject
-{
-};
-
-class TESBoundAnimObject : public TESBoundObject
-{
-};
 
 enum TES_LIGHT_FLAGS : std::uint32_t
 {
@@ -65,39 +54,32 @@ public:
     // Whether the light can be picked up.
     bool CanBeCarried() const { return (data.flags & TES_LIGHT_FLAGS::kCanCarry) != 0; }
 
-    std::uint64_t unk20[24];  // 20
+    std::uint64_t unk30[22];  // 30
     OBJ_LIGH data;            // E0
 };
 static_assert(offsetof(TESObjectLIGH, data) == 0xE0, "TESObjectLIGH::data offset");
 
-class TESContainer : public BaseFormComponent
+// Whether a container can hold forms of a type at all; lights have a test of their own before this one.
+inline bool TESContainer::ContainerCanHoldType(FormType a_type)
 {
-public:
-    // Whether a container can hold forms of a type at all; lights have a test of their own before this one.
-    static bool ContainerCanHoldType(FormType a_type)
-    {
-        switch (a_type) {
-        case kFormTypeScroll:
-        case kFormTypeArmor:
-        case kFormTypeBook:
-        case kFormTypeIngredient:
-        case kFormTypeLight:
-        case kFormTypeMisc:
-        case kFormTypeApparatus:
-        case kFormTypeWeapon:
-        case kFormTypeAmmo:
-        case kFormTypeKeyMaster:
-        case kFormTypeAlchemyItem:
-        case kFormTypeNote:
-        case kFormTypeConstructibleObject:
-        case kFormTypeSoulGem:
-        case kFormTypeLeveledItem:
-            return true;
-        default:
-            return false;
-        }
+    switch (a_type) {
+    case kFormTypeScroll:
+    case kFormTypeArmor:
+    case kFormTypeBook:
+    case kFormTypeIngredient:
+    case kFormTypeLight:
+    case kFormTypeMisc:
+    case kFormTypeApparatus:
+    case kFormTypeWeapon:
+    case kFormTypeAmmo:
+    case kFormTypeKeyMaster:
+    case kFormTypeAlchemyItem:
+    case kFormTypeNote:
+    case kFormTypeConstructibleObject:
+    case kFormTypeSoulGem:
+    case kFormTypeLeveledItem:
+        return true;
+    default:
+        return false;
     }
-
-    // Whether a container can hold a form, or the object a reference places.
-    static bool ContainerCanHoldForm(TESForm* a_form);  // compared: 0x1e0c50
-};
+}

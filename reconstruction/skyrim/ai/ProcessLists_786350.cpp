@@ -19,7 +19,7 @@ std::int32_t ProcessLists::RequestHighestDetectionLevelAgainstActor(Actor* a_act
         const ActorPointer18ff80 actor(highActorHandles[i]);
         Actor* const             candidate = actor.get();
         if (candidate && !candidate->IsDead(false) && !candidate->IsInTempChangeList() &&
-            !TestBit(candidate->formFlags, TESForm::kFormBit21) && candidate->IsProcessed() && candidate->currentProcess) {
+            !TestBit(candidate->formFlags, kFormBit21) && candidate->IsProcessed() && candidate->currentProcess) {
             // The player's own followers and summons do not count against the player.
             if (a_actor != g_actor31df300 ||
                 (!candidate->IsHiddenFromStealthMeter() && !candidate->IsPlayerTeammate() &&

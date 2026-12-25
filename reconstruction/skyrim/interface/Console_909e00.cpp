@@ -11,7 +11,7 @@ void Console::ExecuteCommand(const FxDelegateArgs& a_params)
 {
     void* const              taskArgument = g_unk3255e38;
     NiPointer<TESObjectREFR> target;
-    HandleManager17ebe0<TESObjectREFR>::GetSmartPointer(g_consoleTarget325606c, target);
+    HandleManager17ebe0<TESObjectREFR>::GetSmartPointer(g_handle325606c, target);
 
     std::unique_ptr<Script> script(new Script);
     script->MakeTemporary();

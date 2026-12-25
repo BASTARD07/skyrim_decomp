@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14081ce90.cpp:124
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14081ce90.cpp:139
 // 0x553f00 IAnimationGraphManagerHolder::UpdateAnimationGraphManager
-// Adapted bodies: BSIntrusiveRefCounted::DecRef and the release in BSTSmartPointer follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h and BSTSmartPointer.h (MIT); UpdateAnimationGraphManager(float) has the body of the cited sibling (:139); the overload taking update data follows gamebryo/nianimation/IAnimationGraphManagerHolder_553fc0.cpp and resembles the sibling (:124)
+// Adapted bodies: UpdateAnimationGraphManager(float) has the body of the cited sibling (:139); the overload taking update data follows gamebryo/nianimation/IAnimationGraphManagerHolder_553fc0.cpp and resembles the sibling (:124)
 #include "IAnimationGraphManagerHolder_553f00.h"
 
 // Builds plain update data for the time step and runs the general update with it.

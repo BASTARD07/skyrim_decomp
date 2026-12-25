@@ -1,14 +1,12 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the merged headers included below).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// AutoMemContext: declared and labelled in bscore/AutoMemContext.h
 // unk1D8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // Main::sub_1405B1650, Main::sub_1405B1710: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_player3230778, g_flag32303b2, unk010, a_mode, context, done, kMemoryContext, kMode: GUESS(low)
-// PlayerCharacter, TESObjectREFR and their bases: declared and labelled in skyrim_shared/actors/Actor_675110.h and the headers it includes
 // Main: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // PositionPlayerEvent, BSGamerProfileEvent, Main::ProcessEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in declarations/BSTEventSink.h
+// Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include <cstddef>

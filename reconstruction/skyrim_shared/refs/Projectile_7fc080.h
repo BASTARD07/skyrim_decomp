@@ -1,18 +1,16 @@
 // Source exposure: mixed (community declarations; solved units of this project; the image's run-time type information; the pinned image listing).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
+// Code origin: drafted from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSHandleRefObject, NiPointer, BSPointerHandle, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Projectile::impacts, ImpactData, ImpactData::desiredTargetLoc, ImpactData::negativeVelocity, ImpactData::collidee: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the community header puts the impact list at 0xA0 for this version
-// BSSimpleList, BSSimpleList::Node, BSSimpleList::_listHead, BSSimpleList::const_iterator, _cur, a_node, begin, item, next, empty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); here the test for an empty list is a member of the node
-// Projectile::Function7fc080, at_end, a_collidee, impact, it, result, hitRef, ImpactRefPointer: GUESS(low)
-// Adapted bodies: BSSimpleList::const_iterator and BSSimpleList::Node::empty follow the CommonLibSSE-NG list declarations (include/RE/B/BSTList.h, b93280e, MIT); const_iterator::operator++ also resembles powerof3/CommonLibSSE@654e55f include/RE/B/BSTList.h:96 (GPL-3.0; not opened while drafting; nothing was adapted from it)
-// TESForm, TESObjectREFR and their bases, NiPoint3: declared and labelled in skyrim_shared/actors/Actor_675110.h and the headers it includes
+// Projectile::Function7fc080, a_collidee, impact, it, result, hitRef, ImpactRefPointer: GUESS(low)
+// Adapted bodies: none here; the list comes from bscore/BSSimpleList_1872d0.h
 // Projectile: STANDIN EXE_RTTI; partial view
+// Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
 
+#include "bscore/BSSimpleList_1872d0.h"
 #include "skyrim_shared/actors/Actor_675110.h"
 
 // Partial view: the later members are not used here.
@@ -23,49 +21,6 @@ struct ImpactData
     BSPointerHandle<TESObjectREFR> collidee;          // 18
 };
 static_assert(offsetof(ImpactData, collidee) == 0x18, "ImpactData::collidee offset");
-
-template <class T>
-class BSSimpleList
-{
-public:
-    struct Node
-    {
-        // A list without items still has its head node, with both members null.
-        bool empty() const { return !next && !item; }
-
-        T     item;  // 00
-        Node* next;  // 08
-    };
-
-    // Steps through the items; it is at the end after the last node, or on the head node of an empty list.
-    class const_iterator
-    {
-    public:
-        // Starts at the given node.
-        explicit const_iterator(const Node* a_node) : _cur(a_node) {}
-
-        // True when no item is left.
-        bool at_end() const { return !_cur || _cur->empty(); }
-
-        // Gives the current item.
-        const T& operator*() const { return _cur->item; }
-
-        // Moves to the next node.
-        const_iterator& operator++()
-        {
-            _cur = _cur->next;
-            return *this;
-        }
-
-    private:
-        const Node* _cur;  // 00
-    };
-
-    // Starts at the head node, which an empty list has too.
-    const_iterator begin() const { return const_iterator(&_listHead); }
-
-    Node _listHead;  // 00
-};
 
 using ImpactRefPointer = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 

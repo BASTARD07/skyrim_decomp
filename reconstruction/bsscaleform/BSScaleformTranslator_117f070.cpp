@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; merged units; sibling sources).
 // Code origin: adapted from the sibling body cited below and corrected to the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: BSScaleformTranslator::Translate, from the sibling line below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422e0000_7_f4.cpp:74
 // 0x117f070 BSScaleformTranslator::Translate

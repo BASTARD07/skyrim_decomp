@@ -1,15 +1,20 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; merged units; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; merged units; the image's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GRefCountImplCore, GRefCountImplCore::~GRefCountImplCore, GRefCountImplCore::_refCount, GMemoryHeap, GMemoryHeap::Alloc, GLock, GLock::GLock, GLock::cs, a_spinCount, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; that the lock member is a GLock is a guess from its size and argument
-// CountedBased74900, a_flag: GUESS(low); the CrashLogger names call this address GRefCountImplCore::sub_140F6D590; the merged GRefCountImplCore_d747d0.h calls this class RefCountImplBase0 and gives the name GRefCountImplCore to a class derived from it; here GRefCountImplCore is the 0x10-byte class with a count at 8 of the CrashLogger PDB
-// GRefCountImplCore::GRefCountImplCore, CountedBased74900::CountedBased74900, CountedBased74900::~CountedBased74900, shared, SharedBlockd74900, SharedBlockd74900::SharedBlockd74900, SharedBlockd74900::refCount, SharedBlockd74900::lock, g_globalHeap3275ae0, a_info: GUESS(low)
+// GMemoryHeap, GMemoryHeap::Alloc, GLock, GLock::GLock, GLock::cs, a_spinCount, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; that the lock member is a GLock is a guess from its size and argument
+// RefCountImplBase0, a_flag: GUESS(low); the name the merged GRefCountImplCore_d747d0.h gives this class and its constructor; the CrashLogger names call the address GRefCountImplCore::sub_140F6D590
+// GRefCountImplCore is the base here because the run-time type information of the image gives that name to the virtual table the constructor sets up first; the merged header uses it for a class above this one
+// RefCountImplBase0::RefCountImplBase0, RefCountImplBase0::~RefCountImplBase0, shared, SharedBlockd74900, SharedBlockd74900::SharedBlockd74900, SharedBlockd74900::refCount, SharedBlockd74900::lock, g_globalHeap3275ae0: GUESS(low)
+// a_info: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low); as in the solved unit LoadTaskData_d82850
 // GMemoryHeap::Slot01 to GMemoryHeap::Slot09, SharedBlockd74900::unk08, SharedBlockd74900::unk10, SharedBlockd74900::unk18: GUESS(low)
+// Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "GRefCountImplCore_117f070.h"
 
 class GMemoryHeap
 {
@@ -63,7 +68,7 @@ struct SharedBlockd74900
         refCount = 1;
     }
 
-    // noexcept: the heap returns null when it has no room, so the result is checked before construction.
+    // noexcept: the image tests the block before it constructs it, as for an allocation that answers null instead of throwing.
     static void* operator new(std::size_t a_size) noexcept { return g_globalHeap3275ae0->Alloc(a_size, nullptr); }
 
     std::int32_t  refCount;  // 00
@@ -74,24 +79,12 @@ struct SharedBlockd74900
 };
 static_assert(sizeof(SharedBlockd74900) == 0x48, "shared block size");
 
-class GRefCountImplCore
+class RefCountImplBase0 : public GRefCountImplCore
 {
 public:
-    // Starts with one reference.
-    GRefCountImplCore() : _refCount(1) {}
-    virtual ~GRefCountImplCore();  // 00
-
-    // volatile: CommonLibSSE-NG (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) declares GRefCountImplCore::_refCount volatile, starting at 1
-    volatile std::uint32_t _refCount;  // 08
-};
-static_assert(sizeof(GRefCountImplCore) == 0x10, "GRefCountImplCore size");
-
-class CountedBased74900 : public GRefCountImplCore
-{
-public:
-    explicit CountedBased74900(bool a_flag);  // compared: 0xd74900
-    ~CountedBased74900() override;
+    explicit RefCountImplBase0(bool a_flag);  // compared: 0xd74900
+    ~RefCountImplBase0() override;
 
     SharedBlockd74900* shared;  // 10
 };
-static_assert(sizeof(CountedBased74900) == 0x18, "CountedBased74900 size");
+static_assert(sizeof(RefCountImplBase0) == 0x18, "RefCountImplBase0 size");

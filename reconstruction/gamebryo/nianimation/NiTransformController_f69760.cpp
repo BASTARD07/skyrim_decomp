@@ -3,9 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_6_f2.cpp:182
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:21760
 // 0xf69760 NiTransformController::Update
-// Adapted bodies: NiTransformController::Update and the NiQuatTransform helpers from f4_decomp; NiQuaternion::ToRotation from f3_decomp through nimain/NiQuaternion_2fbdf0.cpp; DontDoUpdate follows nianimation/BSNiAlphaPropertyTestRefController_157ca50.h
+// Adapted bodies: NiTransformController::Update and the NiQuatTransform helpers from f4_decomp; DontDoUpdate follows nianimation/BSNiAlphaPropertyTestRefController_157ca50.h
 #include "NiTransformController_f69760.h"
 
 #include <cmath>

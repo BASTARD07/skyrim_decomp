@@ -16,7 +16,7 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
     NiQuaternion newRotation;
     GetRotation(newRotation);
 
-    NiPointer<NiNode> cameraRoot{ nullptr };
+    NiPointer<NiNode> cameraRoot;
     if (camera->GetNode(cameraRoot)) {
         NiMatrix3 newMatrix;
         newRotation.ToRotation(newMatrix);
@@ -26,6 +26,6 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
 
     // NOTE: original; the node is used here even when the camera gave none
     cameraRoot->local.translate = translation;
-    NiUpdateData update{};
+    NiUpdateData update;
     cameraRoot->UpdateObjectUpwards(update);
 }
