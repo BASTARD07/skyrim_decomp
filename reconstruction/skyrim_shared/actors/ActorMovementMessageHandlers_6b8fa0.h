@@ -7,7 +7,7 @@
 // 0x6b8fa0 ActorMovementMessageHandlers::ActorMovementMessageHandlers
 // ActorMovementMessageMap, RawMessageHandlerWrapperType, IMessageHandlerWrapper, MessageHandlerWrapper, BSTFreeList, BSTStaticFreeList, MovementMessageWarpToLocation, MovementMessageActivateDoor, MovementMessageBlocked, MovementMessagePlayIdle, MovementMessageActorCollision, MovementMessageNewPath, MovementMessagePathComplete, MovementMessagePathFailed, MovementMessageFreezeDirection, MovementMessageSetStaticPath, MovementMessageMovementTypeChange, MovementMessageJump, MovementMessageApproachingDoor, MovementMessageWarpToMultiple: EXE_RTTI
 // ActorMovementMessageHandlers, BSTSingletonExplicit, s_singleton, BSTFreeListElem, MessageTable, Register, HashTextce2240: GUESS(low)
-// Lock, Unlock, Allocate, Free, freeList, handlers, handler, table, lock, free, next, item, items, unk00, a_item, a_found, a_handler: GUESS(low)
+// Lock, Unlock, Allocate, Free, freeList, handlers, handler, table, lock, free, next, item, items, unk00, a_item, a_found, a_handler, classTable, function, adjustment: GUESS(low)
 // kText_191c128, kText_191c140, kText_191c160, s_typeID_3242fc4, s_typeID_3242fc8, s_typeID_3242fcc, kEndMark_20b6e1c: GUESS(low)
 // MessageType, MessageHandler, Id, Pointer, M: GUESS(low)
 // a_actor, a_hash, a_message, a_seed, a_text, elem, found, i, old, raw, replaced, result, wrapper, Elem, Handle, Item, T: GUESS(low)
@@ -150,13 +150,13 @@ struct BSTFreeListElem
 {
     // An element starts outside the chain.
     BSTFreeListElem() : next(nullptr) {}
-    // Leaves the raw bytes of the item alone.
+    // The item needs no clean-up.
     ~BSTFreeListElem() {}
 
-    // The room of the item, seen as its type.
-    T* Item() { return reinterpret_cast<T*>(item); }
+    // The item of the element.
+    T* Item() { return &item; }
 
-    std::uint64_t item[3];  // 00
+    T item;                 // 00
     BSTFreeListElem* next;  // 18
 };
 
@@ -208,7 +208,7 @@ public:
         return result;
     }
 
-    // Puts an item back and clears the pointer.
+    // Puts an item back at the head of the list.
     void Free(T*& a_item)
     {
         Lock();
@@ -263,10 +263,13 @@ template <int N>
 class ActorMovementMessageMap
 {
 public:
+    // The room of a wrapper of any kind of message: its class table and its handler, a member function pointer.
     class RawMessageHandlerWrapperType
     {
     public:
-        std::uint64_t unk00[3];  // 00
+        std::uint64_t classTable;  // 00
+        std::uint64_t function;    // 08
+        std::uint64_t adjustment;  // 10
     };
 
     struct IMessageHandlerWrapper

@@ -19,9 +19,7 @@ struct Resource10149a0 {
 inline void Release10149a0(Resource10149a0* item);
 
 struct Group10149a0 {
-    // main has the same code as the free function Function10147d0 (unmapped/wrappers/FreeFunction_10147d0.h); the
-    // original passes its address as the element constructor of an array of this group.
-    Group10149a0();   // callee at 0x10147d0, declared only
+    Group10149a0();   // callee at 0x10147d0, declared only; Function10147d0 is the free function of that address
     ~Group10149a0();  // compared: 0x10149a0
 
     Resource10149a0* items[3];
