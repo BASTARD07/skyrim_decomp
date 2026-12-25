@@ -4,7 +4,7 @@
 // TESForm: EXE_RTTI
 // a_cell: GUESS(low)
 // Function188fd0, Owner188fd0: GUESS(low) STANDIN
-// ownerCells: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as the unit of 0x17fb50 labels it
+// ownerCells: GUESS(low)
 // vtable, next: GUESS(low) STANDIN
 // kContext: GUESS(low)
 // BSSpinLockGuard, Find, data, g_ownerCellLock219e580, OwnerCellArray: from skyrim_shared/extradata/ExtraLargeRefOwnerCells_17fb50.h, labelled there
