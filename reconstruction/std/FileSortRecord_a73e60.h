@@ -1,7 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations; the sibling body of BSTArray::Add, fo4-private@1b765c70, by way of the merged 0x3aa130; what is labelled there in the included bscore/BSTArray_a73e60.h, bscore/BSFixedString_eb1040.h and unmapped/support/FreeFunction_a6e040.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; what is labelled there in the included bscore/BSTArray_a73e60.h, among it CrashLogger PDB names, community declarations and the sibling body of BSTArray::Add, fo4-private@1b765c70, by way of the merged 0x3aa130; what is labelled there in the included bscore/BSFixedString_eb1040.h and unmapped/support/FreeFunction_a6e040.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: mixed: the bodies named on the Adapted bodies line are treated as adapted, the release follows the pinned image listing; explicit instantiation of the compiler's standard sort for an element and an order written from the listing.
-// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_a73e60.h; BSFixedString, entry: from bscore/BSFixedString_eb1040.h; Accepts_a6e040: from unmapped/support/FreeFunction_a6e040.h, labelled there
+// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_a73e60.h, labelled there
+// BSFixedString, entry: from bscore/BSFixedString_eb1040.h, labelled there
+// Accepts_a6e040: from unmapped/support/FreeFunction_a6e040.h, labelled there
 // FileSortRecord, SortHead_a73e60, SortNumber_a73e60, SortText_a73e60, SortByFile_a73e60, GetFile, Set, QString, swap, SortText_a73e60::data, SortText_a73e60::capacity, length, number, text, head, name, files, saved, unk00, unk04, unk08, unk18, unk68, unk70, unk78, A, a_left, a_length, a_other, a_right, a_text: GUESS(low) STANDIN
 // Adapted bodies: none here; the included bscore/BSTArray_a73e60.h has one and names it.
 #pragma once

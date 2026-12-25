@@ -327,7 +327,7 @@ struct AutoRegisterCreator<T, BGSProcedureTreeExecStateFactory> :
 };
 
 // The makers of the locations given by a reference with a radius and by a point with a radius. The third pointer after
-// them, that of the interior cell location, is g_interiorCellCreator_31e7780 in the included TESObjectCELL_4494c0.h.
+// them, that of the interior cell location, is g_interiorCellCreator_31e7780, which the included header of the cell declares.
 extern IBSTCreator<IAIWorldLocation>* g_refRadiusCreator_31e7770;
 extern IBSTCreator<IAIWorldLocation>* g_pointRadiusCreator_31e7778;
 

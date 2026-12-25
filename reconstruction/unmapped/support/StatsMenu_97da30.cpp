@@ -4,7 +4,7 @@
 // 0x97da30 StatsMenu::Function97da30
 // CI hash: 0x97da30 ?Function97da30@StatsMenu@@QEAAXXZ
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// arguments, progress, threshold, color: GUESS(low)
+// arguments, progress, word, threshold, color: GUESS(low)
 // Adapted bodies: none
 #include "StatsMenu_97da30.h"
 
