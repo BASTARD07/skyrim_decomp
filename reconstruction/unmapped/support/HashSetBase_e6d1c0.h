@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // HashSetBase_e6d1c0::add, HashSetBase_e6d1c0, E, SetValue, pTable, EntryCount, SizeMask, NextInChain, HashValue, Value, pmemAddr, newSize, key, hashValue, pe, blankIndex, pblank, naturalIndex, pprev, index, o: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // TableType_e6d1c0, Entry_e6d1c0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
-// Functione73250, a_object, kMinSize, Hash: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
+// Functione73250, a_object, kMinSize, kEmptySlot, kEndOfChain, Hash: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 
 #include <cstddef>
@@ -45,6 +45,9 @@ struct HashSetBase_e6d1c0
         return reinterpret_cast<Entry_e6d1c0*>(pTable + 1)[index];
     }
     static constexpr std::size_t kMinSize = 8;
+    // Link values of a slot: nothing stored in it, and no further entry in the chain.
+    static constexpr std::intptr_t kEmptySlot = -2;
+    static constexpr std::intptr_t kEndOfChain = -1;
 
     // Folds the key bits above the sixth into the low ones.
     static std::size_t Hash(const std::uint64_t& key)

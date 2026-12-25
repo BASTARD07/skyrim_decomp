@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Functionea88b0.
 // handle, data, count, length, preparsed, caps, featureLength, size, buffer, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Functionea88b0, HidPreparsedData_ea88b0, HidCapsHead_ea88b0, HidCaps_ea88b0, head, inputReportByteLength, outputReportByteLength, featureReportByteLength, usage, usagePage, unk0A, ReportStatus_ea88b0, reportOk_ea88b0, reportFailed_ea88b0, lengthExceeded_ea88b0, insufficientMemory_ea88b0, kCapsOk_ea88b0, kLongReport_ea88b0, kShortReportLength_ea88b0, kShortReportId_ea88b0, kReportId_ea88b0, HidD_GetPreparsedData, HidP_GetCaps, HidD_FreePreparsedData, HidD_GetFeature, GetLastError: GUESS(low); the imports carry the Windows names, the others are chosen here
+// Functionea88b0, HidPreparsedData_ea88b0, HidCapsHead_ea88b0, HidCaps_ea88b0, head, inputReportByteLength, outputReportByteLength, featureReportByteLength, usage, usagePage, unk0A, ReportStatus_ea88b0, reportOk_ea88b0, reportFailed_ea88b0, lengthExceeded_ea88b0, insufficientMemory_ea88b0, kCapsOk_ea88b0, kLongReport_ea88b0, kShortReportLength_ea88b0, kShortReportId_ea88b0, kReportId_ea88b0, kNoReport_ea88b0, kLastReportByte_ea88b0, HidD_GetPreparsedData, HidP_GetCaps, HidD_FreePreparsedData, HidD_GetFeature, GetLastError: GUESS(low); the imports carry the Windows names, the others are chosen here
 // free, gCustomFreeFn: from unmapped/support/FreeFunction_ea5b60.h, labelled there
 // g_malloc3280d98, malloc: from unmapped/support/FreeFunction_ea9b00.h, labelled there
 #pragma once
@@ -44,8 +44,12 @@ enum ReportStatus_ea88b0 : std::uint32_t
 
 // What a successful capability query returns.
 constexpr long kCapsOk_ea88b0 = 0x110000;
-// Input reports longer than this are answered with a marker byte only.
+// A device with input reports longer than this is not asked; the answer is the marker byte below.
 constexpr std::uint16_t kLongReport_ea88b0 = 64;
+// The marker byte that stands for a report that was not read.
+constexpr std::uint8_t kNoReport_ea88b0 = 0xff;
+// The place of the report byte that goes out first.
+constexpr int kLastReportByte_ea88b0 = 6;
 // The request length that selects the second report number.
 constexpr std::uint16_t kShortReportLength_ea88b0 = 7;
 // The report number asked for with that length.

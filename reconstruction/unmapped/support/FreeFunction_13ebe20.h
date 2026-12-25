@@ -1,12 +1,13 @@
 // Source exposure: mixed (this project's unit unmapped/support/FreeFunction_13e9ed0; the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; declarations from reconstruction/unmapped/support/FreeFunction_14261c0.h, reconstruction/unmapped/support/ServiceRequest.h, reconstruction/unmapped/wrappers/JsonFieldExtractors1.h, labelled there).
-// Code origin: written from the pinned image listing; the error reporting is adapted from this project's own reconstruction of 0x13e8e70 (unmapped/support/FreeFunction_13e8e70), which was not merged when this was written. The body is copied from this project's unit unmapped/support/FreeFunction_13e9ed0 (0x13e9ed0); changed: placeholder names and a record of 0xED0 bytes with a uint8_t member.
-// Adapted bodies: the error reporting, from unmapped/support/FreeFunction_13e8e70.cpp (this project, CC0-1.0)
+// Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
+// Code origin: the body adapted from 0x13e9ed0 (this project's unit unmapped/support/FreeFunction_13e9ed0); changed: placeholder names and a record of 0xED0 bytes with a uint8_t member. The error reporting is adapted from this project's own reconstruction of 0x13e8e70 (unmapped/support/FreeFunction_13e8e70), which was not merged when this was written; the rest is written from the pinned image listing.
+// Adapted bodies: the body, from unmapped/support/FreeFunction_13e9ed0.cpp, and the error reporting, from unmapped/support/FreeFunction_13e8e70.cpp (both this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Function13ebe20, Records13ebe20, Items13ebe20, HookAllocator13ebe20, Convert13ebe20, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record13ebe20, Fields13ebe20, Block13ebe20, fields: GUESS(low) STANDIN; the members are those the constructor sets
 // unk00, unk000, unk028, unk050, unk058, unk059, unk08, unk10, unk158, unk18, unk180, unk1B8, unk1E0, unk20, unk2D8, unk300, unk3F8, unk420, unk518, unk520, unk524, unk526, unk527, unk528, unk550, unk570, unk598, unk5D0, unk5F8, unk660, unk661, unk6B0, unk6B1, unk6B8, unk6C0, unk6C8, unk6D0, unk6D1, unk6E0, unk6E1, unk6E8, unk6F0, unk6F8, unk700, unk708, unk888, unk890, unk898, unk8A0, unk8A8, unkE98, unkEA0, unkEA8, unkEB0, unkEB8, unkEC0, unkEC8: GUESS(low)
 // JsonReadArray_13f1f30, Reallocate_1403b40, Grow_13f6410, LengthError_1404320: GUESS(low)
-// HeapBlock, gGlobalAllocFn, gGlobalFreeFn, Size, capacityEnd, end, text, JsonFieldExtractors1JsonErrorBuf, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonReader, JsonFormatErr_13a06d0, LogConsoleEn_128c380, LogConsole_12d7c70, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12d7cb0, LogVerbosity_128c340, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780, code, doc, errBuf, errState, gLogChannel_20d5040, name: from the 5 headers that the exposure line names, labelled there
+// HeapBlock, gGlobalAllocFn, gGlobalFreeFn, Size, capacityEnd, end, text, JsonFieldExtractors1JsonErrorBuf, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonReader, JsonFormatErr_13a06d0, LogConsoleEn_128c380, LogConsole_12d7c70, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12d7cb0, LogVerbosity_128c340, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780, code, doc, errBuf, errState, gLogChannel_20d5040, name: from the 3 headers that the exposure line names, labelled there
 // rebind, a_count, a_memory, a_records, a_where, a_doc, a_key, a_items, a_reader, a_convert, a_out, a_quietMissing, a_quietType, items, item: GUESS(low); names chosen here
 // a_item, a_message, a_state, result: GUESS(low); names chosen here
 #pragma once
@@ -164,6 +165,8 @@ struct HookAllocator13ebe20 : std::allocator<T>
     {}
 
     // Frees a block through the global hooks.
+    // NOTE: original frees only when both the allocation and the free hook are set, so a block stays allocated when
+    // either is missing; the two are a pair, which is the likely reason.
     inline void deallocate(T* a_memory, std::size_t)
     {
         if (gGlobalAllocFn && gGlobalFreeFn) {

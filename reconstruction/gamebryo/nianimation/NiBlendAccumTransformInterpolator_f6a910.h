@@ -51,6 +51,7 @@ public:
         NiQuatTransform deltaTransform;  // 24
         AccumMatrix     deltaRotation;   // 44
     };
+    static_assert(sizeof(AccumItem) == 0x68, "AccumItem size");
 
     static void* operator new(std::size_t a_size)
     {

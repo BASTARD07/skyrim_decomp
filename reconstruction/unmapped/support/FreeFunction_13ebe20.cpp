@@ -1,6 +1,7 @@
 // Source exposure: mixed (this project's unit unmapped/support/FreeFunction_13e9ed0; the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; declarations from reconstruction/unmapped/support/FreeFunction_14261c0.h, reconstruction/unmapped/support/ServiceRequest.h, reconstruction/unmapped/wrappers/JsonFieldExtractors1.h, labelled there).
-// Code origin: written from the pinned image listing; the error reporting is adapted from this project's own reconstruction of 0x13e8e70 (unmapped/support/FreeFunction_13e8e70), which was not merged when this was written. The body is copied from this project's unit unmapped/support/FreeFunction_13e9ed0 (0x13e9ed0); changed: placeholder names and a record of 0xED0 bytes with a uint8_t member.
-// Adapted bodies: the error reporting, from unmapped/support/FreeFunction_13e8e70.cpp (this project, CC0-1.0)
+// Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
+// Code origin: the body adapted from 0x13e9ed0 (this project's unit unmapped/support/FreeFunction_13e9ed0); changed: placeholder names and a record of 0xED0 bytes with a uint8_t member. The error reporting is adapted from this project's own reconstruction of 0x13e8e70 (unmapped/support/FreeFunction_13e8e70), which was not merged when this was written; the rest is written from the pinned image listing.
+// Adapted bodies: the body, from unmapped/support/FreeFunction_13e9ed0.cpp, and the error reporting, from unmapped/support/FreeFunction_13e8e70.cpp (both this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // 0x13ebe20 Function13ebe20
 // CI hash: 0x13ebe20 ?Function13ebe20@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAURecord13ebe20@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAURecords13ebe20@@_N8@Z

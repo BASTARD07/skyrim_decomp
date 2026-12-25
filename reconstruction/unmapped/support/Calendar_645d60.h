@@ -26,7 +26,7 @@ struct Event_646e80
 template <class Event>
 BSTEventSource<Event>* GetEventSource();
 
-// The number of days of a month; the month number is a signed byte.
+// guess: the number of days of a month; the month number is passed on as a signed byte.
 inline std::uint16_t DaysInMonth(std::int8_t month)
 {
     return static_cast<std::uint16_t>(Function223420(month));

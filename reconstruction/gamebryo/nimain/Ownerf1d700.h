@@ -1,36 +1,26 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing); bscore/AutoMemContext.h, labelled there.
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing); bscore/AutoMemContext.h, bscore/MemoryManager.h, labelled there.
 // Code origin: original reconstruction from pinned-image observations, in the form of the matched unit gamebryo/nimain/BSSubIndexTriShape_ff5d10, with the member copy as a function of its own as in gamebryo/nimain/BSMultiIndexTriShape_1574e40.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject, NiCloningProcess, CreateClone, Deallocate, a_size, a_alignment, a_alignmentRequired, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, NiCloningProcess, CreateClone, a_size, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Ownerf1d700: STANDIN GUESS(low); a view of BSSegmentedTriShape
-// NiTriShape, BSSegmentedTriShape: EXE_RTTI
+// NiTriShape: EXE_RTTI
 // name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, userData, fadeAmount, lastUpdatedFrameCounter, propertyState, effectState, skinInstance, modelData: GUESS(low); as gamebryo/nimain/NiTriBasedGeom.h names them
 // objectFlags, unk2C, unk3C, unk108, unk10C, unk130: GUESS(low)
-// MemoryManager::Allocate, MemoryManager::EnsureInit, SegmentData, index, unkTriCount, unkFlags, numTris, flags: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryManager, CopyMembers, g_memoryManager, g_memoryManagerGuard, kCloneContext: GUESS(low)
-// a_guard, a_memory, a_ptr, a_dest, context, clone, i: GUESS(low)
+// SegmentData, index, unkTriCount, unkFlags, numTris, flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// CopyMembers, kCloneContext: GUESS(low)
+// a_ptr, a_dest, context, clone, i: GUESS(low)
 // unknown08, unknown09, unknown11: GUESS(low)
 // segmentData, numSegments, unk144, unk148, unk149, unk14A: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// MemoryManager, Instance, Allocate, Deallocate: from bscore/MemoryManager.h, labelled there
 #pragma once
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
+#include "bscore/MemoryManager.h"
 
 class NiCloningProcess;
-
-// The engine's memory manager.
-class MemoryManager
-{
-public:
-    void  EnsureInit(std::int32_t* a_guard);
-    void* Allocate(std::size_t a_size, std::int32_t a_alignment, bool a_alignmentRequired);
-    void  Deallocate(void* a_memory, bool a_alignmentRequired);
-};
-
-extern MemoryManager g_memoryManager;
-extern std::int32_t  g_memoryManagerGuard;
 
 // One entry of the shape's table of segments.
 struct SegmentData
@@ -38,19 +28,13 @@ struct SegmentData
     // Gets the table from the memory manager.
     static void* operator new[](std::size_t a_size)
     {
-        if (g_memoryManagerGuard != 2) {
-            g_memoryManager.EnsureInit(&g_memoryManagerGuard);
-        }
-        return g_memoryManager.Allocate(a_size, 0, false);
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
     // Gives the table back to the memory manager.
     static void operator delete[](void* a_ptr)
     {
-        if (g_memoryManagerGuard != 2) {
-            g_memoryManager.EnsureInit(&g_memoryManagerGuard);
-        }
-        g_memoryManager.Deallocate(a_ptr, false);
+        MemoryManager::Instance().Deallocate(a_ptr, false);
     }
 
     std::uint32_t index;         // 00
@@ -120,10 +104,7 @@ public:
     // Gets the object from the memory manager.
     static void* operator new(std::size_t a_size)
     {
-        if (g_memoryManagerGuard != 2) {
-            g_memoryManager.EnsureInit(&g_memoryManagerGuard);
-        }
-        return g_memoryManager.Allocate(a_size, 0, false);
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
     // Starts with an empty segment table.

@@ -1,8 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/ai/ActorProcess.h, unmapped/leaves/StaticDataReaders.h, bsscript/GameFunctions_355770.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there, declarations of bsscript/Actor_6abc00.h and bsscript/ConsoleFunctions_3663b0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Cmd_SetActorRefraction_Execute_35f470, log: GUESS(low); names chosen here
-// paramInfo, scriptData, thisObj, containingObj, scriptObj, locals, result, opcodeOffset, capped, actor, chameleon, floored, high, low: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// log: GUESS(low); name chosen here
+// Cmd_SetActorRefraction_Execute_35f470, paramInfo, scriptData, thisObj, containingObj, scriptObj, locals, result, opcodeOffset, capped, actor, chameleon, floored, high, low: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // refraction: GUESS(low); the body is adapted from the file named in the .cpp
 // kMaxRefraction, kChameleonValue: GUESS(low)
 // g_player3230778, g_31dfb70, g_flag_tls_0x600, g_text183e8a0: GUESS(low); the first two are named as bsscript/Actor_6abc00.h and bsscript/ConsoleFunctions_3663b0.h name them

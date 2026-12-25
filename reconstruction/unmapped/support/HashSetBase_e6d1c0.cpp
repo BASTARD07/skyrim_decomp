@@ -20,29 +20,29 @@ void HashSetBase_e6d1c0::add(void* pmemAddr, const std::uint64_t& key)
     hashValue &= pTable->SizeMask;
     pTable->EntryCount++;
     Entry_e6d1c0* pe = &E(hashValue);
-    if (pe->NextInChain == -2) {
-        pe->NextInChain = -1;
+    if (pe->NextInChain == kEmptySlot) {
+        pe->NextInChain = kEndOfChain;
         pe->SetValue(key);
     } else {
         std::size_t blankIndex = hashValue;
         do {
             blankIndex = (blankIndex + 1) & pTable->SizeMask;
-        } while (E(blankIndex).NextInChain != -2);
+        } while (E(blankIndex).NextInChain != kEmptySlot);
         Entry_e6d1c0* pblank = &E(blankIndex);
         std::size_t naturalIndex = pe->HashValue;
         if (naturalIndex == hashValue) {
             new (pblank) Entry_e6d1c0(*pe);
             pe->SetValue(key);
-            pe->NextInChain = (std::intptr_t)blankIndex;
+            pe->NextInChain = static_cast<std::intptr_t>(blankIndex);
         } else {
             Entry_e6d1c0* pprev = &E(naturalIndex);
-            while (pprev->NextInChain != (std::intptr_t)hashValue) {
+            while (pprev->NextInChain != static_cast<std::intptr_t>(hashValue)) {
                 pprev = &E(pprev->NextInChain);
             }
             new (pblank) Entry_e6d1c0(*pe);
-            pprev->NextInChain = (std::intptr_t)blankIndex;
+            pprev->NextInChain = static_cast<std::intptr_t>(blankIndex);
             pe->SetValue(key);
-            pe->NextInChain = -1;
+            pe->NextInChain = kEndOfChain;
         }
     }
     pe->HashValue = hashValue;

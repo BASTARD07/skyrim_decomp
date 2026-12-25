@@ -28,19 +28,18 @@ std::uint32_t Functionea88b0(void* handle, std::uint8_t* data, std::uint8_t coun
             const std::size_t size = featureLength;
             std::uint8_t* buffer = static_cast<std::uint8_t*>(g_malloc3280d98 ? g_malloc3280d98(featureLength) : malloc(featureLength));
             if (buffer) {
-                // NOTE: original returns here without freeing the buffer or the preparsed data, after marking only the first output byte.
                 const HidCapsHead_ea88b0 head = caps.head;
-                if (head.inputReportByteLength > kLongReport_ea88b0) {
-                    for (int i = 0; i < count; ++i) {
-                        data[i] = 0xff;
-                        return reportOk_ea88b0;
-                    }
+                if (head.inputReportByteLength > kLongReport_ea88b0 && count > 0) {
+                    // BUG: original returns here without freeing the buffer or the preparsed data.
+                    data[0] = kNoReport_ea88b0;
+                    return reportOk_ea88b0;
                 }
                 std::memset(buffer, 0, size);
                 buffer[0] = length == kShortReportLength_ea88b0 ? kShortReportId_ea88b0 : kReportId_ea88b0;
                 if (HidD_GetFeature(handle, buffer, length)) {
+                    // BUG: original reads before the start of the buffer when more than seven bytes are asked for.
                     for (int i = 0; i < count; ++i) {
-                        data[i] = buffer[6 - i];
+                        data[i] = buffer[kLastReportByte_ea88b0 - i];
                     }
                     if (gCustomFreeFn) {
                         gCustomFreeFn(buffer);
@@ -54,6 +53,7 @@ std::uint32_t Functionea88b0(void* handle, std::uint8_t* data, std::uint8_t coun
                     } else {
                         free(buffer);
                     }
+                    // NOTE: original asks for the error code and does nothing with it; guess: a log line of other builds used it.
                     GetLastError();
                     HidD_FreePreparsedData(preparsed);
                     return reportFailed_ea88b0;

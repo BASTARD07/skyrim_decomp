@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: ExtraDataList::Function173800.
 // ExtraDataList, Function173800, BSTSmartPointer, ptr, AddCellGrassTask, refCount: from bsmain/AddCellGrassTask_19edb0.h, labelled there
+// Owner173800: GUESS(low) STANDIN
 // old: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Owner173800: GUESS(low) STANDIN; empty on purpose, the compared function belongs to ExtraDataList
 // ExtraTask173800, TaskRef173800, AssignTask, kTaskExtraType, unk00, task, a_out, a_task, a_dst, a_src, record, remaining: GUESS(low)
 #pragma once
 
@@ -16,7 +16,7 @@
 // The record type this function asks the list for.
 constexpr std::uint32_t kTaskExtraType = 0xA7;
 
-// Empty: the compared function belongs to ExtraDataList, so the class the unit is named after stays empty.
+// The class the unit is named after; empty, as the compared function belongs to ExtraDataList.
 class Owner173800
 {
 };
@@ -32,9 +32,6 @@ static_assert(offsetof(ExtraTask173800, task) == 0x28, "task");
 // A counted reference to a task, held for the length of one statement.
 struct TaskRef173800
 {
-    // Holds no task.
-    TaskRef173800() : task(nullptr) {}
-
     // Takes a reference to the task when there is one.
     explicit TaskRef173800(AddCellGrassTask* a_task)
     {

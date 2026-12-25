@@ -7,8 +7,7 @@
 // Functiona13870: labelled in unmapped/wrappers/FreeFunction_a13870.h; reports whether the potion is hostile
 // NativeFunctionBase_14aa0f0: STANDIN GUESS(low); a view of BSScript::NF_util::NativeFunctionBase with the constructor and return type the shared headers do not declare
 // NativeFunction0_a135b0: STANDIN GUESS(low); a view of BSScript::NativeFunction0 with its constructor
-// name, objectName, stateName, returnType, returnValue, ScriptTypeValue_a135b0, type, raw, a_type, a_other, parameters, unk38, isLatent, unk43, stub, Stub, ReturnTypeId, kNativeRegistrationContext: GUESS(low)
-// Parameter_a1a0f0: from unmapped/support/FreeFunction_a1a0f0.h, labelled there
+// name, objectName, stateName, returnType, unk30, stub, Stub, ReturnTypeId, kNativeRegistrationContext: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,8 +20,6 @@
 #include "bsscript/SkyrimVM_9d8e40.h"
 #include "leaves/VPtrDispatch1.h"
 #include "unmapped/wrappers/FreeFunction_a13870.h"
-
-struct Parameter_a1a0f0;  // defined in unmapped/support/FreeFunction_a1a0f0.h
 
 // The allocation context the registration of script functions runs in.
 constexpr std::uint32_t kNativeRegistrationContext = 25;
@@ -43,28 +40,6 @@ struct ReturnTypeId<float>
     static constexpr BSScript::TypeInfo::RawType value = BSScript::TypeInfo::kFloat;
 };
 
-// A script type held as one value: assigning it takes over all eight bytes.
-struct ScriptTypeValue_a135b0
-{
-    ScriptTypeValue_a135b0(BSScript::TypeInfo::RawType a_type)
-    {
-        raw = 0;
-        type = a_type;
-    }
-
-    ScriptTypeValue_a135b0& operator=(const ScriptTypeValue_a135b0& a_other)
-    {
-        raw = a_other.raw;
-        return *this;
-    }
-
-    union
-    {
-        BSScript::TypeInfo::RawType type;
-        std::uint64_t               raw;
-    };
-};
-
 // What every native function carries: its names, its return type and its parameters.
 class NativeFunctionBase_14aa0f0 : public BSScript::IFunction
 {
@@ -75,17 +50,8 @@ public:
     BSFixedString      name;         // 10
     BSFixedString      objectName;   // 18
     BSFixedString      stateName;    // 20
-    // Two views of the return type: TypeInfo for the constructors that pass it in, and one eight-byte value for
-    // the registrations that replace it whole after the base constructor has run.
-    union
-    {
-        BSScript::TypeInfo     returnType;   // 28
-        ScriptTypeValue_a135b0 returnValue;  // 28
-    };
-    Parameter_a1a0f0*  parameters;   // 30
-    std::uint8_t       unk38[0x0A];  // 38
-    bool               isLatent;     // 42
-    std::uint8_t       unk43[0x0D];  // 43
+    BSScript::TypeInfo returnType;   // 28
+    std::uint8_t       unk30[0x20];  // 30
 };
 static_assert(offsetof(NativeFunctionBase_14aa0f0, returnType) == 0x28, "the return type follows the three names");
 static_assert(sizeof(NativeFunctionBase_14aa0f0) == 0x50, "the native callback follows the base");
