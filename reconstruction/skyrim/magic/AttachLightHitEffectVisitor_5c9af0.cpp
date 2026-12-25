@@ -6,7 +6,9 @@
 // Adapted bodies: none
 #include "AttachLightHitEffectVisitor_5c9af0.h"
 
-// Takes the node of the first attached effect that has one other than the excluded node.
+// Keeps the node of an attached effect: the child with the name unk130 of the string table, or the effect's root when there
+// is no such child. The excluded node is not kept. Stops once a node is kept. An effect that is not attached clears unk18.
+// NOTE: the original looks for the child before it tests the root for null.
 BSContainer::ForEachResult AttachLightHitEffectVisitor::Accept(ReferenceEffect* a_effect)
 {
     BSContainer::ForEachResult result = BSContainer::ForEachResult::kContinue;

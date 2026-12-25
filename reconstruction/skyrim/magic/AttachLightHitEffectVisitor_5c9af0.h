@@ -11,7 +11,6 @@
 #include <cstddef>
 #include <cstdint>
 
-
 class BSFixedString
 {
 public:
@@ -159,6 +158,7 @@ namespace BSContainer
     };
 }
 
+// Looks through the effects of a reference for a node to put a light on.
 class AttachLightHitEffectVisitor
 {
 public:

@@ -6,9 +6,11 @@
 // Adapted bodies: none
 #include "BGSQueuedTerrainUpgrade_51a840.h"
 
+// The type number that the constructor stores.
 constexpr std::uint32_t kTerrainUpgrade = 1;
 
 // Requests the terrain of the four children.
+// NOTE: the original reads the child without a null test, although it takes a node without children into account.
 BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade(BGSTerrainNode* a_node)
 {
     type = kTerrainUpgrade;
