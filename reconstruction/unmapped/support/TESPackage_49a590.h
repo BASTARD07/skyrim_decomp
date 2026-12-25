@@ -1,0 +1,8 @@
+// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; TESPackage_499cf0.h; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: the declarations are in TESPackage_499cf0.h.
+// TESPackage::GetLocationReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in TESPackage_499cf0.h
+// a_actor, aliasLocation, location, marker, quest, reference, target: GUESS(low) STANDIN; placeholder names
+#pragma once
+
+#include "TESPackage_499cf0.h"

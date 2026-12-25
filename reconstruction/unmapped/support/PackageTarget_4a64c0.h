@@ -1,0 +1,60 @@
+// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; PackageTarget_4a5840.h, PackageLocation_4a4c30.h and the merged units skyrim/magic/CommandEffect_5c4b10.h and bsscript/GameFunctions_35cfa0.h; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: declarations as labelled below.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:814 resembles GetRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian, a_data, a_size, BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// a_outFormID, a_swapSize, CreateRefHandle17e640: GUESS(low); named as in the merged units
+// GetRefHandle, BGSLoadGameBuffer::ReadRefHandle, BGSLoadGameBuffer::ReadForm, a_out, a_ref: GUESS(low)
+// PackageTarget::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in PackageTarget_4a5840.h
+// a_buffer, formID, handle: GUESS(low) STANDIN; placeholder names
+// aliasID, object: from unmapped/support/PackageTarget_4a5840.h, labelled there
+#pragma once
+
+#include <cstdint>
+
+#include "PackageTarget_4a5840.h"
+
+// Makes a handle that names a reference.
+void CreateRefHandle17e640(ObjectRefHandle& a_out, TESObjectREFR* a_ref);
+
+// Gives back a handle of a reference, or the empty handle for a reference that nothing holds.
+inline ObjectRefHandle GetRefHandle(TESObjectREFR* a_ref)
+{
+    ObjectRefHandle handle;
+    if (a_ref && (a_ref->refCount & 0x3FF) == 0) {
+        handle = kNullHandle;
+    } else {
+        CreateRefHandle17e640(handle, a_ref);
+    }
+    return handle;
+}
+
+// The data of a saved game while it is read.
+class BGSLoadGameBuffer
+{
+public:
+    void LoadDataEndian(void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize);
+    bool ReadFormID(std::uint32_t& a_outFormID);
+
+    // Reads a saved form number and gives back a handle of the reference it names now.
+    ObjectRefHandle ReadRefHandle()
+    {
+        std::uint32_t formID = 0;
+        ReadFormID(formID);
+        return GetRefHandle(dynamic_cast<TESObjectREFR*>(TESForm::LookupByID(formID)));
+    }
+
+    // Reads a saved form number and gives back the form it names now.
+    TESForm* ReadForm()
+    {
+        std::uint32_t formID = 0;
+        ReadFormID(formID);
+        return TESForm::LookupByID(formID);
+    }
+};
+
+// The part of a saved game that belongs to one form.
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+};
