@@ -39,11 +39,11 @@ struct Nodesa6b4e0
     std::uint32_t count;  // 10
 };
 
-void Functiona76bb0(Nodea6b4e0* a_node, const Nodesa6b4e0& a_nodes, bool a_flag);  // callee at 0xa76bb0; it takes a node out of the list
+void Functiona76bb0(Nodea6b4e0* a_node, Nodesa6b4e0& a_nodes, bool a_flag);  // callee at 0xa76bb0; it takes a node out of the list
 
 class NodeRemover
 {
 public:
-    // Refreshes the content of every node with the name and passes the node on.
-    void Remove(const Texta6b4e0& a_name, const Nodesa6b4e0& a_nodes);  // compared: 0xa6b4e0
+    // Takes nodes with the name out of the list and refreshes their content.
+    void Remove(const Texta6b4e0& a_name, Nodesa6b4e0& a_nodes);  // compared: 0xa6b4e0
 };

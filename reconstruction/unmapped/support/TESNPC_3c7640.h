@@ -62,7 +62,7 @@ extern std::int32_t g_maximumSkill209ca2c;  // data at 0x209ca2c
 
 struct TESNPC
 {
-    // Numbers of the actor values that this record stores itself.
+    // Numbers of the actor values that AddToBaseValue changes.
     static constexpr std::int32_t kFirstSkill = 6;
     static constexpr std::int32_t kLastSkill = 23;
     static constexpr std::int32_t kHealth = 24;
