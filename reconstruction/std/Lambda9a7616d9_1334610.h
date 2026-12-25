@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; the compiler's standard <functional>; through MemoryManager.h, community headers and sibling symbol-file names; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: explicit instantiation of the compiler's std::_Global_new.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // std::_Global_new, std::_Func_impl_no_alloc: the toolchain's own <functional>
 // Lambda9a7616d9: from unmapped/support/Lambda9a7616d9_133bd30.h, labelled there
 // Wrapper1334610: GUESS(low); a short name for the instantiation
@@ -15,7 +15,7 @@
 #include "../bscore/MemoryManager.h"
 #include "../unmapped/support/Lambda9a7616d9_133bd30.h"
 
-// The game's own allocation function, which takes the memory from the process allocator.
+// Inferred: the game replaces the global allocation function, so that the standard library takes its memory from here.
 inline void* operator new(std::size_t a_size)
 {
     return MemoryManager::Instance().Allocate(a_size, 0, false);
