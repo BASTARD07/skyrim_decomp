@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SetCameraRoot: CRASHLOGGER_PDB(59818@2026.10.24)
 // Point9677d0, Matrix9677d0, Quaternionef9250, NiNode9677d0, RaceSexCamera_9677d0: GUESS(low) STANDIN
-// a_x, a_y, a_z, x, y, z, a_other, entry, Functionef9250, a_rotation, w, unk10, localRotation, localTranslate, unk78, worldTranslate, a_root, unk00, root, unk28, context, node: GUESS(low)
+// a_x, a_y, a_z, x, y, z, a_other, entry, Functionef9250, a_rotation, w, unk10, localRotation, localTranslate, unk78, worldTranslate, a_root, unk00, root, unk28, context: GUESS(low)
 // rotation, translation: GUESS(low); named after the members of RaceSexCamera in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 #pragma once
 
@@ -12,7 +12,7 @@
 
 #include <cstdint>
 
-// guess: the point class of the engine; its assignment copies the parts one by one, as in the merged copies of it.
+// guess: the point class of the engine.
 class Point9677d0
 {
 public:

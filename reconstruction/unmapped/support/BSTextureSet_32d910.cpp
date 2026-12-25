@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0x32d910 BSTextureSet_32d910::SetTexture
-// CI hash: 0x32d910 ?SetTexture@BSTextureSet_32d910@@QEAAXIAEAV?$NiPointer@VNiTexture32d910@@@@@Z
+// CI hash: 0x32d910 ?SetTexture@BSTextureSet_32d910@@UEAAXIAEAV?$NiPointer@VNiTexture32d910@@@@@Z
 #include "BSTextureSet_32d910.h"
 
 #include <cstring>

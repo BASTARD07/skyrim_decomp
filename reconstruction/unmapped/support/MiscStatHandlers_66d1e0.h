@@ -1,10 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: original, from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Item66d1e0, ActorItemEquippedEvent66d1e0, ItemEquippedSink66d1e0, MiscStatHandlers_66d1e0: GUESS(low) STANDIN
-// Unk_00, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30, Unk_31, Unk_32, Unk_33, Unk_34, Unk_35, Unk_36, Unk_37, Unk_38, Unk_39, Unk_3A, Unk_3B, Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41, Unk_42, Unk_43, Unk_44, Unk_45, Unk_46, Unk_47, Unk_48, Unk_49, Unk_4A, Unk_4B, Unk_4C, Unk_4D, Unk_4E, Unk_4F, Unk_50, Unk_51, Unk_52, Unk_53, Unk_54, Unk_55, Unk_56, Unk_57, Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C, Unk_5D, Unk_5E, Unk_5F, Unk_60, Unk_61, item, actor, g_stat31a5068, g_stat31a5258, g_stat31a5278, ProcessEvent, a_source, a_event, sourceFiles, unk1B, unk1C, kIngredient, kAlchemyItem: GUESS(low)
-// formType: GUESS(low); named after the members of TESForm in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
-// formFlags, formID, gameFlags: CRASHLOGGER_PDB(59818@2026.10.24)
+// Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30, Unk_31, Unk_32, Unk_33, Unk_34, Unk_35, Unk_36, Unk_37, Unk_38, Unk_39, Unk_3A, Unk_3B, Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41, Unk_42, Unk_43, Unk_44, Unk_45, Unk_46, Unk_47, Unk_48, Unk_49, Unk_4A, Unk_4B, Unk_4C, Unk_4D, Unk_4E, Unk_4F, Unk_50, Unk_51, Unk_52, Unk_53, Unk_54, Unk_55, Unk_56, Unk_57, Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C, Unk_5D, Unk_5E, Unk_5F, Unk_60, Unk_61, item, actor, g_stat31a5068, g_stat31a5258, g_stat31a5278, ProcessEvent, a_source, a_event, sourceFiles, unk1B, unk1C, kIngredient, kAlchemyItem: GUESS(low)
+// formFlags, formID, inGameFormFlags, formType: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "unmapped/support/MiscStat24a2a0.h"
@@ -116,13 +115,13 @@ public:
     virtual void Unk_60();  // 60
     virtual bool Unk_61();  // 61
 
-    void* sourceFiles;        // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;     // 14
-    std::uint16_t gameFlags;  // 18
-    std::uint8_t formType;    // 1A
-    std::uint8_t unk1B;       // 1B
-    std::uint32_t unk1C;      // 1C
+    void* sourceFiles;              // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t formType;          // 1A
+    std::uint8_t unk1B;             // 1B
+    std::uint32_t unk1C;            // 1C
 };
 
 struct ActorItemEquippedEvent66d1e0

@@ -7,7 +7,7 @@
 
 #include <cstdint>
 
-// guess: holds one use of the text of a string.
+// guess: holds one use of a text that all equal strings share.
 class StringEntryeb1100
 {
 public:
@@ -17,6 +17,7 @@ public:
     const char* data;  // 00
 };
 
+// guess: the string class proper; its copy and its end are those of the entry.
 class BSFixedString24a2a0
 {
 public:

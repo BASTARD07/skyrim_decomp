@@ -4,7 +4,7 @@
 // NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm2dd7d0, BSHandleRefObject2dd7d0, AnimationEventSink2dd7d0, AnimationGraphHolder2dd7d0, TESObjectREFR2dd7d0: GUESS(low) STANDIN
 // sourceFiles, unk1B, unk1C, refCount, unk0C, Function2e9340, Function2f0c00, a_object, Function2f0ef0, a_position, unk88, unk94, unk98: GUESS(low)
-// formFlags, gameFlags, objectReference, rotation, position, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, formID, formType: CRASHLOGGER_PDB(59818@2026.10.24)
+// formFlags, inGameFormFlags, objectReference, rotation, position, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, formID, formType: CRASHLOGGER_PDB(59818@2026.10.24)
 // x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -15,13 +15,13 @@ class TESForm2dd7d0
 public:
     virtual ~TESForm2dd7d0();  // 00
 
-    void* sourceFiles;        // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;     // 14
-    std::uint16_t gameFlags;  // 18
-    std::uint8_t formType;    // 1A
-    std::uint8_t unk1B;       // 1B
-    std::uint32_t unk1C;      // 1C
+    void* sourceFiles;              // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t formType;          // 1A
+    std::uint8_t unk1B;             // 1B
+    std::uint32_t unk1C;            // 1C
 };
 
 class BSHandleRefObject2dd7d0

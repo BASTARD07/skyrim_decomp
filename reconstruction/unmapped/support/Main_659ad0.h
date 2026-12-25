@@ -63,7 +63,7 @@ extern ShadowSceneNode1510b60* g_shadowScene20d68b0;
 extern CullingProcess659ad0* g_process3436048;
 extern bool g_updating332e470;
 
-// guess: marks the time of the update.
+// guess: marks the time of the update; the mark is also taken away when an exception leaves the scope.
 class UpdateScope659ad0
 {
 public:

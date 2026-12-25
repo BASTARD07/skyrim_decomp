@@ -8,6 +8,7 @@
 #include "bhkOnExitCallback_10487f0.h"
 
 // guess: gives the memory of the thread that ends back.
+// NOTE: original leaves the thread and the deleted memory in the table, and does not lower the count.
 void bhkOnExitCallback_10487f0::Run()
 {
     const CriticalSectionGuard3336550 guard(g_threadMemoryLock3336550);

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SkillIncreaseEvent66d520, SkillIncreaseSink66d520, SkillIncreaseToMiscStatHandler_66d520: GUESS(low) STANDIN

@@ -74,6 +74,7 @@ public:
     bool ProcessThumbstick(ThumbstickEvent5b1170* a_event) override;
 };
 
+// guess: puts a number in a value of the menu; what it held before is given back first.
 inline void SetNumber(GFxValue& a_value, float a_number)
 {
     if (a_value.IsManaged()) {

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-root-includes.json
 // Adapted bodies: none
 // 0xe739f0 GFxLog_e739f0::LogMessageVarg
-// CI hash: 0xe739f0 ?LogMessageVarg@GFxLog_e739f0@@QEAAXIPEBDPEAD@Z
+// CI hash: 0xe739f0 ?LogMessageVarg@GFxLog_e739f0@@UEAAXIPEBDPEAD@Z
 #include "GFxLog_e739f0.h"
 
 // guess: writes a message to the output of the debugger; a longer one is cut.

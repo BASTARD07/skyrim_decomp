@@ -32,10 +32,10 @@ public:
 
     static T* g_instance31e0140;
 
-    std::uint8_t unk00;  // 00; the place that the base takes in the manager
+    std::uint8_t unk00;  // 00 in the base; its place in the manager is behind the two others
 };
 
-// guess: BSScaleformExternalTexture; the code after this constructor is of that class.
+// guess: BSScaleformExternalTexture; a picture that the menu can show.
 class ExternalTexture116f410
 {
 public:
@@ -93,12 +93,12 @@ public:
 
     int ProcessEvent(SaveLoadEvent98ee80* a_event) override;
 
-    ExternalTexture116f410 unk18;    // 18
-    SaveEntries98ee80 unk30;  // 30
-    std::uint64_t unk40;      // 40
-    Stringeb0f90 unk48;       // 48
-    void* unk50;              // 50
-    void* unk58;              // 58
-    bool unk60;               // 60
-    bool unk61;               // 61
+    ExternalTexture116f410 unk18;  // 18
+    SaveEntries98ee80 unk30;       // 30
+    std::uint64_t unk40;           // 40
+    Stringeb0f90 unk48;            // 48
+    void* unk50;                   // 50
+    void* unk58;                   // 58
+    bool unk60;                    // 60
+    bool unk61;                    // 61
 };

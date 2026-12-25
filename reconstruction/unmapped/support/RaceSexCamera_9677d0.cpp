@@ -7,14 +7,14 @@
 // CI hash: 0x9677d0 ?SetCameraRoot@RaceSexCamera_9677d0@@QEAAXPEAVNiNode9677d0@@@Z
 #include "RaceSexCamera_9677d0.h"
 
-// guess: starts from where the node is, a little back from it.
+// guess: puts the camera where the node is and turns it the same way; then moves the node 75 units back in its own place.
 void RaceSexCamera_9677d0::SetCameraRoot(NiNode9677d0* a_root)
 {
     const AutoMemContext context(0x46);
     root = a_root;
-    if (NiNode9677d0* const node = root) {
-        translation = node->worldTranslate;
-        rotation.Functionef9250(node->localRotation);
+    if (root.get()) {
+        translation = root->worldTranslate;
+        rotation.Functionef9250(root->localRotation);
         root->localTranslate = Point9677d0(translation.x, translation.y - 75.0F, translation.z);
     }
 }

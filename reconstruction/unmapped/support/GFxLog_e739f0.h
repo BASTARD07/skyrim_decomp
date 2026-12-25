@@ -16,9 +16,8 @@
 class GFxLog_e739f0
 {
 public:
-    virtual ~GFxLog_e739f0();  // 00
-
-    void LogMessageVarg(std::uint32_t a_type, const char* a_format, std::va_list a_arguments);
+    virtual ~GFxLog_e739f0();                                                                           // 00
+    virtual void LogMessageVarg(std::uint32_t a_type, const char* a_format, std::va_list a_arguments);  // 01
 };
 
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* a_text);

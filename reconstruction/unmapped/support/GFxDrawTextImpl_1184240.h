@@ -42,7 +42,7 @@ class GStringcfeb40
 public:
     std::size_t Functioncfeb40() const;
 
-    // The two lowest bits tell which heap the text is in.
+    // guess: the two lowest bits tell which heap the text is in.
     const char* ToCStr() const { return reinterpret_cast<const StringDatacfeb40*>(bits & ~static_cast<std::uintptr_t>(3))->text; }
 
     std::uintptr_t bits;  // 00

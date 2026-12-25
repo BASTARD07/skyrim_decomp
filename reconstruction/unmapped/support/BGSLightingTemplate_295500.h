@@ -2,13 +2,12 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSLightingTemplate: EXE_RTTI STANDIN
-// INTERIOR_DATA: CRASHLOGGER_PDB(59818@2026.10.24)
+// INTERIOR_DATA, formType: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm1e3020, BGSDirectionalAmbientLightingColors203e90: GUESS(low) STANDIN
-// unk08, unk1B, colors, clipDistance, inheritFlags, directionalAmbientColors, sourceFiles, unk1C, kLightingTemplate: GUESS(low)
+// unk1B, colors, clipDistance, inheritFlags, directionalAmbientColors, sourceFiles, unk1C, kLightingTemplate: GUESS(low)
 // ambient, directional, fogColorNear, fogNear, fogFar, directionalXY, directionalZ, directionalFade, fogPower, fogColorFar, fogClamp, lightFadeStart, unk5C, lightFadeEnd, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// formType: GUESS(low); named after the members of TESForm in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 // fresnelPower: GUESS(low); named after the members of BGSDirectionalAmbientLightingColors in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
-// formFlags, formID, gameFlags: CRASHLOGGER_PDB(59818@2026.10.24)
+// formFlags, formID, inGameFormFlags: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>
@@ -19,13 +18,13 @@ public:
     TESForm1e3020();
     virtual ~TESForm1e3020();  // 00
 
-    void* sourceFiles;        // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;     // 14
-    std::uint16_t gameFlags;  // 18
-    std::uint8_t formType;    // 1A
-    std::uint8_t unk1B;       // 1B
-    std::uint32_t unk1C;      // 1C
+    void* sourceFiles;              // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t formType;          // 1A
+    std::uint8_t unk1B;             // 1B
+    std::uint32_t unk1C;            // 1C
 };
 
 class BGSDirectionalAmbientLightingColors203e90

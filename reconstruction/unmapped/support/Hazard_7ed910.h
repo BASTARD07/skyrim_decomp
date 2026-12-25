@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Hazard: EXE_RTTI STANDIN
 // BGSHazard7ed910, TESObjectCELL2d6f80, Handle19adc0, Pointer2f8070, BSSoundHandle7ed910: GUESS(low) STANDIN
-// unk20, Function2d6f80, a_reference, a_unk2, g_null219e55c, entry, object, soundID, assumeSuccess, state, a_ownerHandle, Function300c90, model, ownerHandle, kPlacedHazard: GUESS(low)
-// age, lifetime, radius, magnitude, hazard, sound, flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk20, Function2d6f80, a_reference, a_unk2, g_null219e55c, entry, object, a_ownerHandle, Function300c90, model, ownerHandle, kPlacedHazard: GUESS(low)
+// age, lifetime, radius, magnitude, hazard, sound, flags, soundID, assumeSuccess, state: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_cell, a_object, a_position, targetTimer, light: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

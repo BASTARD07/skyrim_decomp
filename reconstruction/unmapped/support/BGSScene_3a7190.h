@@ -54,7 +54,7 @@ public:
 class BGSScene_3a7190
 {
 public:
-    void ClearData();
+    void ClearData();  // virtual in the game, slot 05; the slots before it are not modelled here
 
     std::uint8_t unk00[0x20];                      // 00
     SceneArray3a7190<Phase3adb90*> phases;         // 20

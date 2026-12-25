@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // LoadBuffer8e5be0, PathingStreamLoad7abae0, PathingLocation11b81e0, Goal8e5be0, GoalArray8e8a90, BSPathingRequest8e5be0, PathingRequest8e51e0, CombatPathingRequestMultiGoal_8e5be0: GUESS(low) STANDIN
-// Function637e10, Function637e70, a_data, a_size, a_swapSize, Load, a_value, a_buffer, buffer, unk00, Function11b81e0, a_stream, location, unk30, unk34, unk38, unk3C, Function8e8a90, data, capacity, unk0C, size, unk14, Function8e51e0, unk10, refCount, targetHandle, unk104, unk108, unk10C, unk110, x, y, z, navmeshInfo, navmeshInfos, locationFlags, unk2C, LoadGame, goals, unk130, unk148, stream, count, i, goal: GUESS(low)
+// Function637e10, Function637e70, a_data, a_size, a_swapSize, Load, a_value, a_buffer, buffer, Function11b81e0, a_stream, location, unk30, unk34, unk38, unk3C, Function8e8a90, data, capacity, unk0C, size, unk14, Function8e51e0, unk10, refCount, targetHandle, unk104, unk108, unk10C, unk110, x, y, z, navmeshInfo, navmeshInfos, locationFlags, unk2C, LoadGame, goals, unk130, unk148, stream, count, i, goal: GUESS(low)
 // pathingCell, triangle, clientData: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -95,7 +95,7 @@ public:
 class CombatPathingRequestMultiGoal_8e5be0 : public PathingRequest8e51e0
 {
 public:
-    void LoadGame(LoadBuffer8e5be0* a_buffer);
+    void LoadGame(LoadBuffer8e5be0* a_buffer);  // virtual in the game, slot 0C; the slots before it are not modelled here
 
     GoalArray8e8a90 goals;      // 118
     std::uint8_t unk130[0x18];  // 130

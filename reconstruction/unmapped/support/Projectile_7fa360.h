@@ -1,4 +1,4 @@
-// Source exposure: mixed (community names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // DetachHavok: CRASHLOGGER_PDB(59818@2026.10.24)

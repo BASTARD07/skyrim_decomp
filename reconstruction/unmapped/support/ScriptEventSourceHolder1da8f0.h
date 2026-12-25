@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TrackedStatsEvent24aa30, WaitStartEvent76e430, EventSource1da8f0, TrackedStatsSource24aa30, WaitStartSource76e430, ScriptEventSourceHolder1da8f0: GUESS(low) STANDIN
-// BSFixedString24a2a0, a_stat, a_value, stat, value, start, desiredEnd, BSTArray, sinks, pendingRegisters, pendingUnregisters, lock, notifying, Function24aa30, a_event, Function76e430, Function1da8f0, unk0000, trackedStats, unk0F78, waitStart: GUESS(low)
+// BSFixedString24a2a0, a_stat, a_value, stat, value, start, desiredEnd, BSTArray, Function24aa30, a_event, Function76e430, Function1da8f0, unk0000, trackedStats, unk0F78, waitStart: GUESS(low)
+// sinks, pendingRegisters, pendingUnregisters, lock, notifying: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "bscore/BSSpinLock.h"

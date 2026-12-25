@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // ClearHeadtrackTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm71dcf0, TESObjectREFR71dcf0, HighProcessData_71dcf0: GUESS(low) STANDIN
-// unk08, g_null219e55c, a_type, a_setDefault, Function71fa50, a_target, Function71ea00, unk000, headTrackTargets, headTracked, target, handle, sourceFiles, unk1B, unk1C: GUESS(low)
-// formFlags, formID, gameFlags, formType: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_null219e55c, a_type, a_setDefault, Function71fa50, a_target, Function71ea00, unk000, headTrackTargets, headTracked, target, handle, sourceFiles, unk1B, unk1C: GUESS(low)
+// formFlags, formID, inGameFormFlags, formType: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
@@ -16,13 +16,13 @@ class TESForm71dcf0
 public:
     virtual ~TESForm71dcf0();  // 00
 
-    void* sourceFiles;        // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;     // 14
-    std::uint16_t gameFlags;  // 18
-    std::uint8_t formType;    // 1A
-    std::uint8_t unk1B;       // 1B
-    std::uint32_t unk1C;      // 1C
+    void* sourceFiles;              // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t formType;          // 1A
+    std::uint8_t unk1B;             // 1B
+    std::uint32_t unk1C;            // 1C
 };
 
 class TESObjectREFR71dcf0 : public TESForm71dcf0, public BSHandleRefObject

@@ -22,7 +22,7 @@ class BSTempEffect4a9910
 public:
     virtual ~BSTempEffect4a9910();  // 00
 
-    // Adds the time to the age; tells whether the effect is still within its lifetime.
+    // guess: adds the time to the age; tells whether the effect is still within its lifetime.
     bool Function4a9910(float a_time);
 
     std::uint64_t unk08;     // 08
@@ -58,6 +58,7 @@ extern float g_unk20b2fe0;
 
 void Function1558820(float a_unk1, float a_unk2);
 
+// guess: keeps a number between 0 and 1.
 inline float Clamp01(float a_value)
 {
     const float positive = a_value > 0.0F ? a_value : 0.0F;
@@ -67,7 +68,7 @@ inline float Clamp01(float a_value)
 class BSTempEffectWeaponBlood_4b60a0 : public BSTempEffect4a9910
 {
 public:
-    bool Update(float a_time);
+    bool Update(float a_time);  // virtual in the game, slot 28; the slots before it are not modelled here
 
     NiPointer<NiObject15153e0> weapon;  // 30
     float alpha;                        // 38

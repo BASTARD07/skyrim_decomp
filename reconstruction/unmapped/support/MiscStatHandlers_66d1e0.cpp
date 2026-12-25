@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -7,7 +7,8 @@
 // CI hash: 0x66d1e0 ?ProcessEvent@MiscStatHandlers_66d1e0@@UEAAHPEBUActorItemEquippedEvent66d1e0@@PEAX@Z
 #include "MiscStatHandlers_66d1e0.h"
 
-// guess: counts the potions, poisons and ingredients of the player.
+// guess: counts what the player eats and drinks: poisons in one number, other potions and ingredients in one each.
+// Food is an alchemy item too, but is not counted.
 int MiscStatHandlers_66d1e0::ProcessEvent(const ActorItemEquippedEvent66d1e0* a_event, void*)
 {
     Item66d1e0* const item = a_event->item;
