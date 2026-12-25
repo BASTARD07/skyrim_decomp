@@ -1,21 +1,15 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names are labelled in the header
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names are labelled in the headers
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4f2aa0 PathingRequestClosestGoal::Function4f2aa0
-// Adapted bodies: none
+// Adapted bodies: none in this file; the headers name their own
 #include "PathingRequestClosestGoal_4f2aa0.h"
 
-// guess: reads the request back from a stream: the base part, the goals with their count, then the chosen goal's index.
-void PathingRequestClosestGoal::Function4f2aa0(Stream4f2aa0& a_stream)
+// guess: reads the request back from a stream: the base part, the goals, then the chosen goal's index.
+void PathingRequestClosestGoal::Function4f2aa0(BSPathingStreamRead* a_stream)
 {
     PathingRequest::Function4e3390(a_stream);
-    {
-        std::uint32_t count;
-        a_stream.Read(count);
-        goals.Resize(count);
-        for (std::uint32_t i = 0; i < count; ++i) {
-            goals[i].Function11b81e0(a_stream);
-        }
-    }
-    a_stream.Read(closestGoalIndex);
+    ReadGoals(a_stream);
+    a_stream->ReadUInt32(closestGoalIndex);
 }

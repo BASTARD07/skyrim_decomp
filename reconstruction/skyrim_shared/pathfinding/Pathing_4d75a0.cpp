@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4d75a0 Pathing::Function4d75a0
-// Adapted bodies: none
+// Adapted bodies: none from a community or sibling source; the shape and the pointer release follow the solved unit Pathing_4d7280
 #include "Pathing_4d75a0.h"
 
 // Builds a pathing location for a point from the pathing cell found for its cell and world space.

@@ -2,9 +2,10 @@
 // Code origin: original, from the pinned image listing; declarations from CommonLibSSE-NG, names from the CrashLogger PDB and from solved units of this repository, as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_a_o2.cpp:887 resembles DisplayInfo::IsFlagSet (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_8_f4.cpp:79 resembles PointF::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GMatrix2D, Scaleform::Render::Text::DocView, Scaleform::Render::Text::DocView::GetViewRect: CRASHLOGGER_PDB(59818@2026.10.24)
 // DisplayInfo, DisplayInfo::Flag, DisplayInfo::kX, DisplayInfo::kY, DisplayInfo::GetX, DisplayInfo::GetY, DisplayInfo::IsFlagSet, GMatrix2D::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxEditTextCharacter, Functiond9df60, PointF, RectF, left, top, right, bottom, GeometryRecord, newX, newY, result, point, info, flag, kTwipsPerPixel, kTwipsPerPixelF, position, returned, corner, viewRect, Functiond03ee0, Functiond03e90, varsSet, matrix, geometry, document, x, y, unk10, unk000, unk070, unk0E0: GUESS(low)
+// GFxEditTextCharacter, Functiond9df60, PointF, PointF::operator=, PointF::operator-=, RectF, GetTopLeft, other, offset, left, top, right, bottom, GeometryRecord, newX, newY, result, point, info, flag, kTwipsPerPixel, kTwipsPerPixelF, position, returned, ownMatrix, Functiond03ee0, Functiond03e90, varsSet, matrix, geometry, document, x, y, unk10, unk000, unk070, unk0E0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,6 +18,22 @@ struct PointF
     // A point at the given coordinates.
     PointF(float newX, float newY) : x(newX), y(newY) {}
 
+    // Copies both coordinates.
+    PointF& operator=(const PointF& other)
+    {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
+
+    // Moves the point back by the given offset.
+    PointF& operator-=(const PointF& offset)
+    {
+        x -= offset.x;
+        y -= offset.y;
+        return *this;
+    }
+
     // 00
     float x;
     // 04
@@ -25,6 +42,9 @@ struct PointF
 
 struct RectF
 {
+    // The corner at the left and top edges.
+    PointF GetTopLeft() const { return PointF(left, top); }
+
     // 00
     float left;
     // 04

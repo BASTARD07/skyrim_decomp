@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11bc210 Pathing::Function11bc210
-// Adapted bodies: BSTSmartPointer release follows the solved unit skyrim_shared/pathfinding/Pathing_4d7280 and the unit skyrim_shared/pathfinding/Pathing_4d71a0 (pull request 3944, not yet on main); NiPoint3::operator= is treated as adapted from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0), as the header says
+// Adapted bodies: BSTSmartPointer release follows the solved unit skyrim_shared/pathfinding/Pathing_4d7280 and the unit skyrim_shared/pathfinding/Pathing_4d71a0; NiPoint3::operator= is treated as adapted from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0), as the header says
 #include "Pathing_11bc210.h"
 
 // guess: gives a point for the navmesh triangle a location stands on; false when it is not on one.

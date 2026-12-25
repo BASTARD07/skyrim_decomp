@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: Function12002f0, repeated from BSPathingLOSGridMap_12002f0.cpp
-// Function12002f0, navMeshes: GUESS(low)
+// navMeshes: GUESS(low)
 #pragma once
 
+#include "BSPathingLOSGridMap.h"
 #include "BSPathingLOSGridMap_12002f0.h"
 
 // The body of 0x12002f0, repeated here because the image holds an inlined copy of it in 0x1200530.

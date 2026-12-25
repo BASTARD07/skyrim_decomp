@@ -13,10 +13,10 @@
 // _allocator, _data, _capacity, _size, size, capacity, empty, clear: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAllocatorFunctor, IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor: EXE_RTTI
-// Location1abca28, Hit1abca28, Result1abca28: STANDIN GUESS(low); named as in Pathing_11b9c10.h, whose walk uses the same callback; that the items here are of that type is a guess from their size
+// Result1abca28: STANDIN GUESS(low); named as in Pathing_11b9c10.h, whose walk uses the same callback; that the items here are of that type is a guess from their size
 // BSPathing::EdgeFoundVisitor, SortIntersectingEdgesFunctor: EXE_RTTI; named as in SortIntersectingEdgesFunctor_11c4c80.h, whose destructor the target runs on this object
 // ReserveMore, Function11b9d40, Function11c4560, Function11c6fd0, Functionce0c10, kPathingMemContext, kReservedItems, kReservedResults, a_callback, a_visitor, a_arg1, a_arg5, a_arg6, a_results, a_functor, a_allocator, a_capacity, a_wanted, allocator: GUESS(low)
-// unk00, unk08, unk10, unk18, unk3C, unk40, results, location, radiusSquared: GUESS(low)
+// unk00, unk08, unk0C, unk10, unk14, unk18, unk3C, unk40, results, location, radiusSquared: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -32,25 +32,15 @@ struct NiPoint3
     float z;  // 08
 };
 
-// guess: where the walk found something; its parts nest, and the gaps at 0A and 14 are only padding.
-struct Location1abca28
+// guess: what the walk found; nothing here reads or copies what lies at 0C and 14.
+struct Result1abca28
 {
     void* unk00;          // 00
     std::uint16_t unk08;  // 08
-};
-
-// guess: that place and one more value found with it.
-struct Hit1abca28
-{
-    Location1abca28 unk00;  // 00
-    std::uint32_t unk10;    // 10
-};
-
-// guess: what the walk found.
-struct Result1abca28
-{
-    Hit1abca28 unk00;  // 00
-    NiPoint3 unk18;    // 18
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
+    NiPoint3 unk18;       // 18
 };
 static_assert(sizeof(Result1abca28) == 0x28, "Result1abca28 size");
 

@@ -10,7 +10,7 @@
 // BSScrapArray: STANDIN GUESS(low); CommonLibSSE-NG has the name as an alias of its BSTArray
 // _allocator, _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function11bef90, Function11bf0c0, Member1241940, ElementUnk28, ElementUnk48, Element11bf0c0, TrianglePathWaterAndLedgeSplitter::request, TrianglePathWaterAndLedgeSplitter::radius, unk00, unk14, unk28, unk48, a_request, a_arg2, a_rayCast, a_splitter, a_arg5, a_arg6, a_array, a_arg8, a_arg9: GUESS(low)
+// Function11bef90, Function11bf0c0, Member1241940, ElementUnk28, ElementUnk48, Element11bf0c0, TrianglePathWaterAndLedgeSplitter::request, TrianglePathWaterAndLedgeSplitter::radius, unk00, unk04, unk08, unk0C, unk10, unk14, unk28, unk48, a_request, a_arg2, a_rayCast, a_splitter, a_arg5, a_arg6, a_array, a_arg8, a_arg9: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -72,21 +72,27 @@ static_assert(offsetof(BSPathingRequest, radius) == 0xC0, "BSPathingRequest::rad
 
 class IPathSmootherRayCast;
 
-// Part of the splitter whose constructor is out of line; its size is the gap it fills.
+// guess: part of the splitter with a constructor of its own; its size is the gap it fills and its fields are not known.
 class Member1241940
 {
 public:
     Member1241940();  // callee at 0x1241940
 
-    std::uint32_t unk00[5];  // 00
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
 };
+static_assert(sizeof(Member1241940) == 0x14, "Member1241940 size");
 
 // Element types of the arrays are not known.
 struct ElementUnk28;
 struct ElementUnk48;
 struct Element11bf0c0;
 
-// guess: the base of the splitter below, going by the two names and by the unwind data the pair needs.
+// guess: the base of the splitter below, going by the two names. It is a class with a destructor of its own: the
+// CrashLogger names list has ITrianglePathSplitter::dtor at 0x11c5430.
 class ITrianglePathSplitter
 {
 public:

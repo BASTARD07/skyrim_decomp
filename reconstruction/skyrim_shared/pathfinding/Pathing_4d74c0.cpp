@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4d74c0 Pathing::Function4d74c0
-// Adapted bodies: none
+// Adapted bodies: none from a community or sibling source; the shape and the pointer release follow the solved unit Pathing_4d7280
 #include "Pathing_4d74c0.h"
 
 namespace

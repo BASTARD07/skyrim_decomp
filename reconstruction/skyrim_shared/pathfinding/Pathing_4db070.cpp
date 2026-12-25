@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4db070 Pathing::GetPathingCell
-// Adapted bodies: GetFormID in the header is the accessor of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESForm.h:288 (MIT); the cell branch packs coordinates as the unit skyrim_shared/pathfinding/Pathing_4daf00 (pull request 3944, not yet on main) does; IsInteriorCell in the header makes the same flag test as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TESObjectCELL.cpp:140
+// Adapted bodies: GetFormID in the header is the accessor of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESForm.h:288 (MIT); the cell branch packs coordinates as the unit skyrim_shared/pathfinding/Pathing_4daf00 does; IsInteriorCell in the header makes the same flag test as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TESObjectCELL.cpp:140
 #include "Pathing_4db070.h"
 
 namespace

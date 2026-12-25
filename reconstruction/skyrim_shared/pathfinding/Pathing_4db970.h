@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; names and one body from the sibling fo4-private, through a solved unit).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; names and one body from the sibling fo4-private, through a solved unit; other sibling decompilations, only as names and places the origin check reports).
 // Code origin: original reconstruction from the pinned image listing; the array append, one point constructor and two point operations are adapted (see below); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -11,11 +11,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140848730.cpp:147 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400b3df0.cpp:27 resembles BSTArrayAllocatorFunctor::Reallocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427448a0.cpp:212 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: BSTArray::Add and the allocator functor follow the solved unit bscore/BSTArray_3aa130.h, which adapted Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission); the NiPoint3 component constructor, NiPoint3::operator- and NiPoint3::SqrLength from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h:13 and src/RE/N/NiPoint3.cpp:33 and :134 (MIT); the default and copy constructors of NiPoint3 have the bodies of those in the solved units bshavok/bhkLiquidAction_10bf080.h and skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
+// Adapted bodies: BSTArray::Add and the allocator functor follow the solved unit bscore/BSTArray_3aa130.h, which adapted Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission); here Add takes any number of constructor arguments by reference, where that one takes a single argument by value; the NiPoint3 component constructor, NiPoint3::operator- and NiPoint3::SqrLength from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h:13 and src/RE/N/NiPoint3.cpp:33 and :134 (MIT); the default and copy constructors of NiPoint3 have the bodies of those in the solved units bshavok/bhkLiquidAction_10bf080.h and skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
 // Pathing: STANDIN EXE_RTTI
 // ActorCollector4db970, Function4db970, a_handle, center, ActorCollector4db970::unk0C, nodes, skippedActor, extraRadius, extraReach: GUESS(low); a small object whose layout the listing shows
 // BSPathingAvoidNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // point1, point2, BSPathingAvoidNode::radius, cost: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// Args, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names as in BSTArray::emplace_back
 // nodeType, a_point, a_nodeRadius, a_cost: GUESS(low); nodeType as in the solved unit BSPathingAvoidNode_11fe7f0.h
 // NiPoint3, x, y, z, TESForm, TESObjectREFR, Actor, ActorState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, IMovementState folded into ActorState
 // NiPoint3::operator-, NiPoint3::SqrLength, a_x, a_y, a_z, a_rhs, ActorState::Unk_01, ActorState::Unk_02, ActorState::Unk_03, ActorState::Unk_04, ActorState::Unk_07, ActorState::Unk_08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -201,12 +202,13 @@ template <class T, class A>
 class BSTArray : public A, public BSTArrayBase
 {
 public:
-    // Appends an element built from the arguments; returns its index, or 0xFFFFFFFF when there is no room.
-    std::uint32_t Add(const NiPoint3& a_point, float a_nodeRadius, float a_cost)
+    // Appends an element built in place from the arguments; returns its index, or 0xFFFFFFFF when there is no room.
+    template <class... Args>
+    std::uint32_t Add(const Args&... a_args)
     {
         std::uint32_t index = BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<A>(this), A::QAllocSize(), sizeof(T));
         if (index != 0xFFFFFFFF) {
-            new (static_cast<T*>(A::QBuffer()) + index) T(a_point, a_nodeRadius, a_cost);
+            new (static_cast<T*>(A::QBuffer()) + index) T(a_args...);
         }
         return index;
     }

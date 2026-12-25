@@ -19,9 +19,9 @@ void Pathing::Function11be520(const BSPathingRequest* a_request, BSPathingSoluti
 {
     if (a_request->start.location.clientData == kClientData1 && a_solution->firstLoadedVirtualNodeIndex == 0 &&
         a_solution->currentPathingNodes._size >= 2) {
-        BSPathingNode* const first = &a_solution->currentPathingNodes._data[0];
-        const BSPathingNode* const second = &a_solution->currentPathingNodes._data[1];
-        // NOTE: original: the addresses of both elements are checked for null although the size check has passed
+        BSPathingNode* const first = a_solution->GetNode(0);
+        const BSPathingNode* const second = a_solution->GetNode(1);
+        // NOTE: original: both nodes are checked for null although the size check has passed
         if (first && second) {
             const float dx = second->location.location.x - first->location.location.x;
             const float dy = second->location.location.y - first->location.location.y;

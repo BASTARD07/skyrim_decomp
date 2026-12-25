@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the smart pointer, the scratch array and the key lookup, which follow solved units; names as labelled in the header
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none in this file; the header names its own
+// Adapted bodies: none in this file; the headers name their own
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1200c70 BSPathingLOSGridMap::Function1200c70
 #include "BSPathingLOSGridMap_1200c70.h"

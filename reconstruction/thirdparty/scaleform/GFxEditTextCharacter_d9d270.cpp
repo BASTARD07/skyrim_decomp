@@ -5,8 +5,8 @@
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d9d270.h"
 
-// Releases the styled text, builds a new one on the global heap and passes it, with
-// the positions 0 and -1, to 0xe3dc20 on the given styled text.
+// Replaces the styled text with a new one from the global heap.
+// guess: the new one is then filled with everything the given styled text holds, from its start to its end.
 void GFxEditTextCharacter::Functiond9d270(const StyledText& other)
 {
     if (styledText) {

@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing; a name from the sibling fo4-private, through a solved unit).
-// Code origin: original reconstruction from the pinned image listing, except the smart pointer, the scratch array and the table iterator, which follow solved units; names as labelled in the header
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none in this file; the header names its own
+// Adapted bodies: none in this file; the headers name their own
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1200650 BSPathingLOSGridMap::Function1200650
 #include "BSPathingLOSGridMap_1200650.h"
@@ -11,7 +11,8 @@ bool BSPathingLOSGridMap::Function1200650(const BSTSmartPointer<BSPathingLOSMap>
 {
     lock.LockForRead();
     BSScrapArray<BSTSmartPointer<BSNavmesh>> navMeshes(grids.size());
-    for (LOSGridTable::Iterator it = grids.begin(); it != grids.end();) {
+    LOSGridTable::Iterator it = grids.begin();
+    while (it != grids.end()) {
         BSPathingLOSGrid* grid = it.GetValue();
         BSTSmartPointer<BSNavmesh> navMesh;
         if (grid->navMeshInfo && grid->navMeshInfo->GetNavMesh(navMesh)) {
@@ -21,7 +22,8 @@ bool BSPathingLOSGridMap::Function1200650(const BSTSmartPointer<BSPathingLOSMap>
     }
     a_losMap->Function1202cb0(navMeshes);
 
-    for (LOSGridTable::Iterator it = grids.begin(); it != grids.end();) {
+    it = grids.begin();
+    while (it != grids.end()) {
         BSPathingLOSGrid* grid = it.GetValue();
         BSTSmartPointer<BSNavmesh> navMesh;
         if (grid->navMeshInfo && grid->navMeshInfo->GetNavMesh(navMesh)) {

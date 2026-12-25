@@ -6,7 +6,7 @@
 // Owner, guessed: a counted object at 0x38 is also what Scaleform::GFx::Clipboard::ReleaseStyledText (0xd98d90) releases, so the class may be that clipboard and not the edit text character.
 // GRefCountNTSImpl, GRefCountNTSImpl::Release, GMemoryHeap, WStringBuffer, WStringBuffer::SetString: CRASHLOGGER_PDB(59818@2026.10.24)
 // GMemoryHeap::Alloc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxEditTextCharacter, Functiond9d5b0, SharedPartd8dbe0, StyledText, StyledText::Functione3dc20, Slot00 through Slot09, g_globalHeap3275ae0, unk10, unk08, heap, size, align, part, other, arg1, startPos, endPos, styledText, newText, newLength, sourceText, sourceLength, flag, OnTextChanged, GetText, GetLength, kEmptyWideText1a273a8, text, length, reservedText, reservedSize: GUESS(low)
+// GFxEditTextCharacter, Functiond9d5b0, Functiond9d270, SharedPartd8dbe0, StyledText, StyledText::Functione3dc20, Slot00 through Slot09, g_globalHeap3275ae0, unk10, unk08, heap, size, align, part, other, arg1, startPos, endPos, styledText, newText, newLength, sourceText, sourceLength, flag, OnTextChanged, GetText, GetLength, kEmptyWideText1a273a8, text, length, reservedText, reservedSize: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -91,6 +91,23 @@ class GFxEditTextCharacter
 public:
     virtual void Slot00();
     virtual void OnTextChanged(const wchar_t* newText, std::size_t newLength);  // 01
+
+    // Replaces the styled text with a new one from the global heap.
+    // guess: the new one is then filled with everything the given styled text holds, from its start to its end. This
+    // repeats the body in GFxEditTextCharacter_d9d270.cpp, which appears to be inlined into Functiond9d5b0.
+    void Functiond9d270(const StyledText& other)
+    {
+        if (styledText) {
+            styledText->Release();
+        }
+        GMemoryHeap* heap = g_globalHeap3275ae0;
+        SharedPartd8dbe0* part = new (heap) SharedPartd8dbe0(heap, true);
+        styledText = new (heap) StyledText(part);
+        other.Functione3dc20(styledText, 0, static_cast<std::size_t>(-1));
+        if (part) {
+            part->Release();
+        }
+    }
 
     void Functiond9d5b0(const wchar_t* newText, std::size_t newLength, const StyledText& other);  // compared: 0xd9d5b0
 

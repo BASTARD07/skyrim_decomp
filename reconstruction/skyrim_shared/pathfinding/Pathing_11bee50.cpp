@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11bee50 Pathing::Function11bee50
-// Adapted bodies: BSScrapArray::~BSScrapArray follows the solved unit bscore/BSTArray.h
+// Adapted bodies: BSScrapArray::~BSScrapArray follows reconstruction/bscore/BSTArray.h, whose near-identical BSTArray destructor is treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT)
 #include "Pathing_11bee50.h"
 
 // Does the same as Function11bef90, but with a scratch array of its own that is dropped at the end.

@@ -1,14 +1,17 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; one body treated as adapted from the sibling momusdigital/f3_decomp, see the header).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; one body treated as adapted from the sibling momusdigital/f3_decomp, see below; other sibling decompilations, only as names and places the origin check reports).
 // Code origin: original reconstruction from the pinned image listing, array storage calls as in solved BSFurnitureMarkerArray29bc20_29bc20, except NiPoint3::operator= (see its sibling citation); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Pathing: STANDIN EXE_RTTI
-// TeleportDoorSearch: STANDIN EXE_RTTI; without its base, partial view of the class in TeleportDoorSearch_4e4820.h
+// TeleportDoorSearch: STANDIN EXE_RTTI; layout as in the solved unit TeleportDoorSearch_4e4820.h
+// AStarSearch, ParentSpaceNode, TeleportLink: EXE_RTTI
+// Part11b6ab0, Part11b6ab0::unk00: STANDIN GUESS(low); as in TeleportDoorSearch_4e4820.h
+// AStarSearch::unk08, TeleportDoorSearch::unk150, TeleportDoorSearch::unk168, TeleportDoorSearch::unk170, TeleportDoorSearch::unk1C0, TeleportDoorSearch::unk1D8: GUESS(low)
 // TeleportDoorSearch::TeleportDoorSearch: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3, x, y, z, BSTArray, BSTArrayBase, BSTArrayHeapAllocator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the arrays are partial views
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, _data, _capacity, _size, a_count, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // Function4d98d0, Function4e48b0, Function4e6c70, Functionce0c10, Reserve, Result4d98d0, Element4d98d0, first, second, allocator, kMemContext4E, kReservedItems, a_from, a_to, a_result, a_arg4, a_arg5, a_arg6, a_arg7, a_functor, a_capacity, a_wanted, a_allocator: GUESS(low)
-// unk00, unk04, unk08, unk0C, unk30, unk3C: GUESS(low)
+// unk00, unk04, unk08, unk0C, unk10, unk30, unk3C: GUESS(low)
 // NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); treated as adapted in the units 11bc210, 11b9af0, 11b9c10, 4d7d70, 4d98d0 and 11be520, which share this body. It reached 11bc210 through the solved unit BSNavmesh_11e22c0.h, which adapted it from there; 11b9af0 and 11b9c10 followed BSPathingLocation_11b66b0.h, 4d7d70 and 4d98d0 followed Pathing_4d79f0.h, which both only note the resemblance; 11be520 followed bshavok/bhkLiquidAction_10bf080.h, which has no note
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator=, treated as adapted; the file itself was not used)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -94,10 +97,12 @@ public:
     }
 };
 
-// One item of the result arrays; only its size is known.
+// One item of the result arrays; only its size is known, so the split into three members is a guess.
 struct Element4d98d0
 {
-    std::uint64_t unk00[3];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
 };
 static_assert(sizeof(Element4d98d0) == 0x18, "Element4d98d0 size");
 
@@ -115,7 +120,33 @@ public:
 static_assert(offsetof(Result4d98d0, second) == 0x18, "Result4d98d0::second offset");
 static_assert(offsetof(Result4d98d0, unk30) == 0x30, "Result4d98d0::unk30 offset");
 
-class TeleportDoorSearch
+struct ParentSpaceNode;
+
+struct TeleportLink;
+
+template <class, class, int>
+class AStarSearch;
+
+// A member destroyed out of line; only its first word is declared.
+class Part11b6ab0
+{
+public:
+    ~Part11b6ab0();  // callee at 0x11b6ab0
+
+    std::uint64_t unk00;  // 00
+};
+
+template <>
+class AStarSearch<ParentSpaceNode, TeleportLink, 1>
+{
+public:
+    virtual ~AStarSearch();  // callee at 0x4e5920
+
+    std::uint8_t unk08[0x148];  // 08
+};
+
+// The constructor and the search call are added to the class TeleportDoorSearch_4e4820.h declares.
+class TeleportDoorSearch : public AStarSearch<ParentSpaceNode, TeleportLink, 1>
 {
 public:
     TeleportDoorSearch();
@@ -124,7 +155,11 @@ public:
     bool Function4e48b0(const NiPoint3& a_from, const NiPoint3& a_to, Result4d98d0& a_result, std::uint32_t a_arg4, float a_arg5,
         void* a_arg6, std::uint32_t a_arg7);
 
-    std::uint8_t unk08[0x1D8];  // 08
+    std::uint8_t unk150[0x18];  // 150
+    Part11b6ab0 unk168;         // 168
+    std::uint8_t unk170[0x50];  // 170
+    BSTArray<void*> unk1C0;     // 1C0
+    std::uint8_t unk1D8[0x8];   // 1D8
 };
 static_assert(sizeof(TeleportDoorSearch) == 0x1E0, "TeleportDoorSearch size");
 

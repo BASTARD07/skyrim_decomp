@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4dac70 Pathing::Function4dac70
-// Adapted bodies: in the header the BSScrapArray destructor has the body of the one in the solved unit bscore/BSTArray.h, and its constructor the body of the array constructor in the solved unit skyrim_shared/actors/Character_3b9a20.h
+// Adapted bodies: in the header the BSScrapArray destructor follows reconstruction/bscore/BSTArray.h, whose near-identical BSTArray destructor is treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT); its constructor has the body of the array constructor in the solved unit skyrim_shared/actors/Character_3b9a20.h
 #include "Pathing_4dac70.h"
 
 namespace

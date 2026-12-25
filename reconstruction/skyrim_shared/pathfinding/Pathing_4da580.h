@@ -9,7 +9,7 @@
 // BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSNavmeshInfo, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer::_ptr, BSPathingCell::unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function4da580, Function4d75a0, Function11bcfb0, a_arg, refCount, BSPathingLocation::unk0C, unk2C: GUESS(low)
+// Function4da580, Function4d75a0, Function11bcfb0, a_heightOut, refCount, BSPathingLocation::unk0C, unk2C: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -89,6 +89,6 @@ public:
         return BSPathingLocation(a_location, pathingCell);
     }
 
-    bool Function11bcfb0(const BSPathingLocation& a_location, void* a_arg);
-    bool Function4da580(const NiPoint3& a_location, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, void* a_arg);  // compared: 0x4da580
+    bool Function11bcfb0(const BSPathingLocation& a_location, float& a_heightOut);
+    bool Function4da580(const NiPoint3& a_location, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float& a_heightOut);  // compared: 0x4da580
 };

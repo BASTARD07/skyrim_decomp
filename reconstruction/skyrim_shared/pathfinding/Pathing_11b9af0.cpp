@@ -21,7 +21,10 @@ bool Pathing::Function11b9af0(const NiPoint3& a_location, float a_radius, Result
     Function11c43f0(&Function11c6fd0, a_location, a_radius, visitor);
     const bool found = visitor.radius * visitor.radius > visitor.bestDistanceSquared;
     if (found) {
-        a_resultOut = visitor.result;
+        a_resultOut.unk00 = visitor.result.unk00;
+        a_resultOut.unk08 = visitor.result.unk08;
+        a_resultOut.unk10 = visitor.result.unk10;
+        a_resultOut.unk18 = visitor.result.unk18;
     }
     return found;
 }

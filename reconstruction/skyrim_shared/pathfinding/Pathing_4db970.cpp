@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x4db970 ActorCollector4db970::Function4db970
-// Adapted bodies: none here; in the header BSTArray::Add comes, by way of the solved unit bscore/BSTArray_3aa130.h, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), and one constructor and two operations of NiPoint3 from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); its other two constructors are as in solved units
+// Adapted bodies: none here; in the header BSTArray::Add comes, by way of the solved unit bscore/BSTArray_3aa130.h, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), changed to take any number of constructor arguments by reference, and one constructor and two operations of NiPoint3 from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); its other two constructors are as in solved units
 // This unit builds with fast floating point.
 #include "Pathing_4db970.h"
 
