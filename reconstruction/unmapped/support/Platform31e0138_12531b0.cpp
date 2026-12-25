@@ -9,7 +9,7 @@
 // Without a user the text is the id that only has zeros.
 Platform31e0138::UserIdResult Platform31e0138::GetUserId(UserIdText12531b0* a_text)
 {
-    FormatText127190(a_text, "%08x-%04hx-%04hx-%04hx-%04hx%08x", 0ull, 0ull, 0ull, 0ull, 0ull, 0ull);
+    FormatText127190(a_text, g_idFormat1acd550, 0ull, 0ull, 0ull, 0ull, 0ull, 0ull);
     UserIdResult result = kOk;
     if (isAvailable) {
         if (isSignedIn) {

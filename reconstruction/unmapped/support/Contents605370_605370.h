@@ -8,7 +8,7 @@
 #include "Content125ac80.h"
 #include "FreeFunction_6003c0.h"
 
-// The same content for three kinds of platform.
+// Three contents, one for each group of platforms.
 class Contents605370
 {
 public:

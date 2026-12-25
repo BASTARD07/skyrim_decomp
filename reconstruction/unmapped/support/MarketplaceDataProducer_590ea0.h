@@ -46,7 +46,7 @@ class MarketplaceDataProducer
 public:
     virtual ~MarketplaceDataProducer();  // 00; compared: 0x590ea0
 
-    // Ends all work of the marketplace, as the merged Obj590ff0::Function590ff0 does.
+    // Makes the same calls as the merged Obj590ff0::Function590ff0 and frees the block.
     void Shutdown()
     {
         Callee596750();

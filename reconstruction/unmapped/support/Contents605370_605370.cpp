@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Contents605370_605370.h"
 
-// Platforms without a content of their own get the third one.
+// Kind 3 is named here although every kind that is not listed gets the same content.
 Content125ac80 Contents605370::GetForPlatform() const
 {
     Content125ac80 result;

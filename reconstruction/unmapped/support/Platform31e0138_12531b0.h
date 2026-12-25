@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Platform31e0138, InlineIdText12531b0, GetText, result, GetUserId, UserIdResult, kOk, kNoServices, kNoUser: GUESS(low)
+// Platform31e0138, InlineIdText12531b0, GetText, Forget, g_idFormat1acd550, result, GetUserId, UserIdResult, kOk, kNoServices, kNoUser: GUESS(low)
 // UserIdText12531b0, UserId12531b0, Function12915e0, Set10d710, FormatText127190, a_format, a_length, a_text, inlineText, isAvailable, isSignedIn, text, length, unk00, unk0B, user: GUESS(low)
 #pragma once
 
@@ -22,8 +22,10 @@ public:
 struct InlineIdText12531b0
 {
     InlineIdText12531b0() : text(nullptr), length(0) {}
-    // Forgets the text, as the merged Owner1259250::Function1259250 does.
-    ~InlineIdText12531b0()
+    ~InlineIdText12531b0() { Forget(); }
+
+    // Lets go of the text, which is in the room of its own. The merged Owner1259250::Function1259250 is this step out of line.
+    void Forget()
     {
         if (text) {
             text = nullptr;
@@ -44,6 +46,8 @@ struct UserId12531b0
 
     std::uint8_t unk00[0x10];  // 00
 };
+
+extern const char g_idFormat1acd550[];  // text at 0x1acd550; it takes six numbers
 
 std::int32_t FormatText127190(UserIdText12531b0* a_text, const char* a_format, ...);  // callee at 0x127190
 

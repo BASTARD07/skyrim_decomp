@@ -36,7 +36,7 @@ struct Capture141b3c0
 
 class BoundCallback141b3c0;
 
-// Makes a callback that takes over the capture, in the storage given when it fits.
+// Makes a callback that takes over the capture; the merged MovedPayloadBinders1418cc0::Bind returns it as a plain pair.
 bnet::UniquePtr<BoundCallback141b3c0> Bind1418cc0(Capture141b3c0&& a_capture, void* a_storage, std::size_t a_capacity);  // callee at 0x1418cc0
 
 class ClonedCallback141b3c0 : public bnet::BaseCallback

@@ -32,7 +32,7 @@ class LightOwner7ee800
 public:
     static constexpr std::uint8_t kIsFading = 1 << 0;
 
-    // Lets the light fade a step further, or updates it when it does not fade.
+    // Lets the light fade a step further. A light that does not fade is handed to its template, if there is one.
     void FadeLight();       // compared: 0x7ee800
     void Function7ee870();  // callee at 0x7ee870
 

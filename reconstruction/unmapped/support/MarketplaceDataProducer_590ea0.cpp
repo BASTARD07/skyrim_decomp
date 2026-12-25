@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "MarketplaceDataProducer_590ea0.h"
 
+// The members go away after the calls.
 MarketplaceDataProducer::~MarketplaceDataProducer()
 {
     Shutdown();
