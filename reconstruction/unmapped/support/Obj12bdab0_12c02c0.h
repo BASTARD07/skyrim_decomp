@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Create12c0f10, gName1ade720, gName1ade730, gName1ade740, gName1b58938, a_unk40, a_unk48, a_name: GUESS(low)
 // IAllocatorFunctor12c02c0, BSTArrayAllocatorFunctor12c02c0, BSTArrayCount12c02c0, AddUninitialized, Allocate, Reallocate, Deallocate: STANDIN GUESS(low); the names follow BSTArrayBase in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
-// allocator, PushRequestId12c02c0, a_array, items, a_requestId, a_allocator, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_functor, a_capacity, index, AddRequest: GUESS(low)
+// allocator, PushRequestId12c02c0, a_array, items, a_requestId, a_allocator, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_functor, a_capacity, index, AddRequest, request, source, i: GUESS(low)
 #pragma once
 
 #include "Obj12bdab0_12bdab0.h"
@@ -23,6 +23,7 @@ public:
     virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const = 0;
     virtual bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize) const = 0;
     virtual void Deallocate() const = 0;
+    // Nothing to release.
     virtual ~IAllocatorFunctor12c02c0() {}
 };
 
@@ -30,6 +31,7 @@ public:
 class BSTArrayAllocatorFunctor12c02c0 : public IAllocatorFunctor12c02c0
 {
 public:
+    // Works for the given storage.
     BSTArrayAllocatorFunctor12c02c0(BSTArrayHeapAllocator* a_allocator) : allocator(a_allocator) {}
 
     bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const override;

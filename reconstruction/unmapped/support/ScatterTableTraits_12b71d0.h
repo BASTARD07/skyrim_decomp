@@ -24,7 +24,7 @@ template <class Traits>
 bool ReinsertScatterEntry(BSTScatterTable<Traits>& arTable, typename Traits::EntryType* apEntries, std::uint32_t auiHash, typename Traits::EntryType* apOld);  // declared only
 
 // Gives the table its first block or a doubled one and puts the old entries into it. The entries lie inside the table, so
-// there is no old block to free.
+// Free of its storage does nothing.
 template <class Traits>
 inline void RehashAndReinsert(BSTScatterTable<Traits>& arTable)
 {

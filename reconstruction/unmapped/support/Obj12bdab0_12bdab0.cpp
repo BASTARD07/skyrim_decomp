@@ -12,7 +12,9 @@
 // Adapted bodies: none.
 #include "Obj12bdab0_12bdab0.h"
 
-// Searches every source and copies what they find; returns the last result a callback got.
+// Empties a_out. When state is set and its unk0A too, starts a search on every source, waits for the answers, which the callback copies,
+// and returns the result that the request recorded. Otherwise returns kNoAnswer.
+// The value the callback stores in result is replaced after the wait.
 BSPlatform::BNetResult Obj12bdab0::Function12bdab0(BSTArray<BSPlatform::BSUserContent>& a_out)
 {
     auto result = kNoAnswer;
@@ -34,7 +36,7 @@ BSPlatform::BNetResult Obj12bdab0::Function12bdab0(BSTArray<BSPlatform::BSUserCo
     return result;
 }
 
-// Searches every source and copies what they find; returns the result the search recorded.
+// The same as Function12bdab0 with the search that Start12c0450 starts; the callback does not store its result.
 BSPlatform::BNetResult Obj12bdab0::Function12bdcf0(BSTArray<BSPlatform::BSUserContent>& a_out)
 {
     auto result = kNoAnswer;
@@ -55,7 +57,7 @@ BSPlatform::BNetResult Obj12bdab0::Function12bdcf0(BSTArray<BSPlatform::BSUserCo
     return result;
 }
 
-// The same as Function12bdab0, started by another helper.
+// The same as Function12bdab0 with the search that Start12c05e0 starts.
 BSPlatform::BNetResult Obj12bdab0::Function12be160(BSTArray<BSPlatform::BSUserContent>& a_out)
 {
     auto result = kNoAnswer;
@@ -77,7 +79,7 @@ BSPlatform::BNetResult Obj12bdab0::Function12be160(BSTArray<BSPlatform::BSUserCo
     return result;
 }
 
-// The same as Function12bdcf0, started by another helper.
+// The same as Function12bdcf0 with the search that Start12c0760 starts.
 BSPlatform::BNetResult Obj12bdab0::Function12be3a0(BSTArray<BSPlatform::BSUserContent>& a_out)
 {
     auto result = kNoAnswer;
