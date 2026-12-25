@@ -40,7 +40,7 @@ namespace RaceSexMenuEvent
     };
 }
 
-// The one source of an event type.
+// The one source of an event type. For the event of a new name the callee is at 0x9676e0; SendEvent of that source is at 0x9742a0.
 template <class Event>
 BSTEventSource<Event>* GetEventSource();
 

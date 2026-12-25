@@ -24,7 +24,6 @@ public:
 class TESCondition
 {
 public:
-
     // Whether the two lists differ.
     bool Compare(const TESCondition* a_list) const;  // callee at 0x4a6ba0
 

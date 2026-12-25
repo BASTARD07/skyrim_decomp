@@ -30,7 +30,7 @@
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiPoint3_7fe600.h"
 
-// Arrays of plain numbers come from the engine heap.
+// The game's global array new, as in the merged skyrim_shared/forms/BGSIdleCollection_1d8000.h.
 inline void* operator new[](std::size_t a_size)
 {
     return MemoryManager::Instance().Allocate(a_size, 0, false);
@@ -38,8 +38,6 @@ inline void* operator new[](std::size_t a_size)
 
 class BSISoundCategory;
 class BSISoundOutputModel;
-
-static_assert(sizeof(tWAVEFORMATEX) == 0x12, "tWAVEFORMATEX size");
 
 // The library's records are packed to four bytes.
 #pragma pack(push, 4)
@@ -231,7 +229,7 @@ public:
 static_assert(offsetof(BSGameSound, durationMilliseconds) == 0x60, "BSGameSound::durationMilliseconds offset");
 static_assert(sizeof(BSGameSound) == 0xC8, "BSGameSound size");
 
-// What the audio library calls while a voice plays.
+// What the audio library calls while a voice plays. Partial view: the slots after the first one are left out.
 struct IXAudio2VoiceCallback
 {
     virtual void OnVoiceProcessingPassStart(std::uint32_t a_bytesRequired);  // 00

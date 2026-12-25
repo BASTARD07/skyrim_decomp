@@ -10,8 +10,6 @@
 #include <cstddef>
 #include <cstdint>
 
-#include <intrin.h>
-
 #include "bscore/AutoMemContext.h"
 #include "skyrim_shared/refs/RefrInteraction_73cb60.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"

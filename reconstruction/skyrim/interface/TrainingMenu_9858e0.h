@@ -11,7 +11,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "skyrim/interface/IMenu_945050.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"

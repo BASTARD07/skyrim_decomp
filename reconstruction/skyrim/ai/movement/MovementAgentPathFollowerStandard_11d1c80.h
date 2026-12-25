@@ -63,7 +63,7 @@ public:
         float speed = 0.0f;
         if (IsUsingDetailedPath()) {
             const BSPathingNode* lastNode = solution->GetLastNode();
-            // NOTE: original tests the node although a detailed path always has one
+            // GetLastNode answers null when it finds no node; then the goal's speed counts, as in the cited f4blk_142500000_a_o2.cpp
             if (!lastNode || (!solution->bIncompletePath && solution->lastLoadedVirtualNodeIndex == static_cast<std::int32_t>(solution->virtualPathingNodes._size - 1) &&
                               !lastNode->IsTeleportDoorNode())) {
                 speed = GetMovementState()->Function11d6ac0(request->goal.normalizeSpeedAtGoal);

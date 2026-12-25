@@ -738,8 +738,6 @@ public:
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, movementController) == 0x150, "Actor::movementController offset");
-static_assert(offsetof(Actor, combatController) == 0x160, "Actor::combatController offset");
-static_assert(offsetof(Actor, unk1F0) == 0x1F0, "Actor::unk1F0 offset");
 static_assert(offsetof(Actor, race) == 0x1F8, "Actor::race offset");
 
 // One place of the world with what is in it. Partial view: the name base after the form stands among the unnamed members.

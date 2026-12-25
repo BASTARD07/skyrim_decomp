@@ -12,6 +12,7 @@ std::uint32_t Character::Function6c7e50(bool a_queueValue, std::int32_t a_part)
     if (IsTaskPoolRequired()) {
         g_taskQueue3242650->Function668c80(this, a_queueValue);
     } else {
+        // NOTE: original asks for the model as a plain reference, past what an actor would answer
         const NiAVObject* node = TESObjectREFR::Get3D2();
         const BSTSmartPointer<BipedAnim>& biped = this == g_actor31df300 ? g_player3230778->GetBiped1(false) : GetBiped2();
         if (node && biped && biped->objects[a_part].partClone) {

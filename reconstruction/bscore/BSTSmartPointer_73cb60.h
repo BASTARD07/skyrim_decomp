@@ -81,7 +81,7 @@ public:
         }
     }
 
-    // Gives the reference back.
+    // Gives the reference back; the held pointer is read once, as in the merged bscore/BSTSmartPointer.h.
     ~BSTSmartPointer()
     {
         T* const held = _ptr;

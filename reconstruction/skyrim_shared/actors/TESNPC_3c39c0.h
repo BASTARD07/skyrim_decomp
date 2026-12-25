@@ -40,6 +40,7 @@ struct MergeHeadPartsFunctor
                     headParts.Add(a_part);
                 }
                 usedFlags |= 1 << static_cast<std::uint32_t>(a_part->type);
+                // NOTE: original, as the cited merge step: the extra parts get a collector of their own, for the same list and flags
                 ForEach(a_part->extraParts, MergeHeadPartsFunctor(headParts, usedFlags));
             }
         }

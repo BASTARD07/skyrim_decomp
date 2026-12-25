@@ -74,6 +74,6 @@ public:
     void CopyMembers(BSPSysArrayEmitter* a_dest, NiCloningProcess& a_cloning);
 
     std::uint32_t              unk78;           // 78
-    NiTArrayfa3e90<NiAVObject> emitterObjects;  // 80
+    NiTArrayfa3e90<NiAVObject> emitterObjects;  // 80; its SetSize is the callee at 0xfe2070
 };
 static_assert(sizeof(BSPSysArrayEmitter) == 0x98, "BSPSysArrayEmitter size");

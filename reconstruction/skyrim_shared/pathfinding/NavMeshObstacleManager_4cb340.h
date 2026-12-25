@@ -1,24 +1,22 @@
 // Source exposure: mixed (community declarations; sibling sources; merged units; the pinned image listing; CrashLogger PDB names; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:682
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:640 (BSTHashMap::GetAtImpl and BSTHashMap::GetAt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14058c080.cpp:108 resembles BSTHashMap::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NavMeshObstacleManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessDeactivatedObstacles, UpdateObstacle, BSNavmeshObstacleData, bhkNPCollisionObject, ObstaclesUpdateA, ObstaclesToAddToUpdateA, ObstaclesToRemoveFromUpdateA, ColObjToObstacleMap, spObstacle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTHashMap, GetAt, GetAtImpl, BSTScatterTableEntry, Key, Value, pNext, uiSize, uiFree, uiLastFree, pTerminator, pTable, RemoveFirstEqualFast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// RemoveFirstEqualFast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SpinLock6437f0: declared and labelled in the included header
-// g_obstacleUpdateLock31ecc90, a_obstacle, entry, hash, Entry, unk20, unk00, unk08: GUESS(low)
-// From the included headers, labelled there: BSTArray (bscore/BSTArray_3c39c0.h); NiRefObject, NiPointer (gamebryo/nimain/NiPointer.h); BSAutoLock (bscore/BSAutoLock_4cb340.h); CRC32Calculator (bscore/CRC32Calculator_4cb340.h)
+// g_obstacleUpdateLock31ecc90, a_obstacle, unk00, unkB8: GUESS(low)
+// HashKey, arCRC, arKey: GUESS(low); one more form of the function of the merged bscore/BSTScatterTable.h
+// From the included headers, labelled there: BSTArray (bscore/BSTArray_3c39c0.h); NiRefObject, NiPointer (gamebryo/nimain/NiPointer.h); BSAutoLock (bscore/BSAutoLock_4cb340.h); BSTHashMap, CRC32Calculator (bscore/BSTHashMap_4cb340.h and the header it includes)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "bscore/BSAutoLock_4cb340.h"
 #include "bscore/BSTArray_3c39c0.h"
-#include "bscore/CRC32Calculator_4cb340.h"
+#include "bscore/BSTHashMap_4cb340.h"
 #include "gamebryo/nimain/NiPointer.h"
 #include "skyrim_shared/world/SpinLock6437f0.h"
 
@@ -32,61 +30,11 @@ class BSNavmeshObstacleData : public NiRefObject
 template <class T, class Allocator, class U>
 bool RemoveFirstEqualFast(BSTArray<T, Allocator>& arArray, const U& arItem);
 
-template <class K, class V>
-struct BSTScatterTableEntry
+// The number of a collision object in the checksum of the map is its address.
+inline void HashKey(std::uint32_t& arCRC, const bhkNPCollisionObject* const& arKey)
 {
-    K                     Key;    // 00
-    V                     Value;  // 08
-    BSTScatterTableEntry* pNext;  // 10; null in a free place
-};
-
-// A chained hash table in one block of entries.
-template <class Key, class Value>
-class BSTHashMap
-{
-public:
-    using Entry = BSTScatterTableEntry<Key, Value>;
-
-    // The entry of a key whose hash is known, or null.
-    const Entry* GetAt(const Entry* apTable, std::uint32_t auiHash, const Key& arKey) const
-    {
-        if (apTable) {
-            const Entry* entry = &apTable[auiHash & (uiSize - 1)];
-            if (entry->pNext) {
-                do {
-                    if (entry->Key == arKey) {
-                        return entry;
-                    }
-                    entry = entry->pNext;
-                } while (entry != pTerminator);
-            }
-        }
-        return nullptr;
-    }
-
-    // Copies the value of a key; false when the key is not there.
-    bool GetAtImpl(const Key& arKey, Value& arValue) const
-    {
-        std::uint32_t hash;
-        CRC32Calculator::SizeOf64(hash, reinterpret_cast<std::uint64_t>(arKey));
-        const Entry* const entry = GetAt(pTable, hash, arKey);
-        if (!entry) {
-            return false;
-        }
-        arValue = entry->Value;
-        return true;
-    }
-
-    std::uint64_t unk00;        // 00
-    std::uint32_t unk08;        // 08
-    std::uint32_t uiSize;       // 0C
-    std::uint32_t uiFree;       // 10
-    std::uint32_t uiLastFree;   // 14
-    Entry*        pTerminator;  // 18
-    std::uint64_t unk20;        // 20
-    Entry*        pTable;       // 28
-};
-static_assert(sizeof(BSTHashMap<void*, void*>) == 0x30, "BSTHashMap size");
+    CRC32Calculator::SizeOf64(arCRC, reinterpret_cast<std::uint64_t>(arKey));
+}
 
 extern SpinLock6437f0 g_obstacleUpdateLock31ecc90;
 
@@ -101,7 +49,8 @@ public:
     BSTArray<NiPointer<BSNavmeshObstacleData>>                               ObstaclesUpdateA;              // 70
     BSTArray<const bhkNPCollisionObject*>                                    ObstaclesToAddToUpdateA;       // 88
     BSTArray<const bhkNPCollisionObject*>                                    ObstaclesToRemoveFromUpdateA;  // A0
-    BSTHashMap<const bhkNPCollisionObject*, NiPointer<BSNavmeshObstacleData>> ColObjToObstacleMap;          // B8
+    std::uint64_t                                                            unkB8;                         // B8
+    BSTHashMap<const bhkNPCollisionObject*, NiPointer<BSNavmeshObstacleData>> ColObjToObstacleMap;          // C0
 };
 static_assert(offsetof(NavMeshObstacleManager, ObstaclesUpdateA) == 0x70, "NavMeshObstacleManager::ObstaclesUpdateA offset");
-static_assert(offsetof(NavMeshObstacleManager, ColObjToObstacleMap) == 0xB8, "NavMeshObstacleManager::ColObjToObstacleMap offset");
+static_assert(offsetof(NavMeshObstacleManager, ColObjToObstacleMap) == 0xC0, "NavMeshObstacleManager::ColObjToObstacleMap offset");

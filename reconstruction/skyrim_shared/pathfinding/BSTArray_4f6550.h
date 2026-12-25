@@ -15,5 +15,6 @@
 // noinline: own body at 0x4f6840; the image calls it out of line from 0x4f6550
 template <>
 std::uint32_t BSTArray<BSPathingGoal>::Add(const BSPathingGoal& a_item);  // callee at 0x4f6840
+// noinline: own body at 0x4f6a20; the image calls it out of line from 0x4f6550
 template <>
 bool BSTArray<BSPathingGoal>::SetSize(std::uint32_t a_newSize);  // callee at 0x4f6a20

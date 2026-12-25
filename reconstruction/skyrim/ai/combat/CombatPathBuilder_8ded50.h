@@ -35,7 +35,7 @@ class CombatPathingRequest : public PathingRequest
 public:
     static constexpr std::uint32_t kFaceGoalBit = 5;
 
-    // The merged CombatPathingRequest_8e4e80.h declares it without an argument, which its body does not use; this caller passes the builder.
+    // The merged CombatPathingRequest_8e4e80.h declares it without an argument, which its body does not use; the image passes the builder here.
     void Function8e4e80(CombatPathBuilder* a_builder);  // callee at 0x8e4e80
 
     // True when the flag of that number is set.

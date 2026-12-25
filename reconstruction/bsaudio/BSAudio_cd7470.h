@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // The game's connection to the audio library, declared once for the units that use it.
-// Adapted bodies: none
+// Adapted bodies: none; the one constructor with a body here, Receiver's, is written for this header
 // BSXAudio2Audio, BSAudio, unk08, audioListener, outputFormat, unk44, unk48, XAudio, masteringVoice, X3DAudioHandle, speakerChannels: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // Init, Shutdown, GetGameSound, ReleaseGameSound, GetSystemName, PostGameSoundUpdates, ApplyReverbType, CreateMonitor, ReleaseMonitor, GetReceiver, a_wnd, a_resourceID, a_gameSound, a_reverbType, a_tickLength, a_monitor: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// BSAudioMonitor, Receiver, Receiver::Receiver, amplitude, a_amplitude, MonitorAPO, numChannels, XAudio2Monitor, monitorAPO, submixVoice, IXAudio2SubmixVoice, CXAPOBase, CXAPOBase::~CXAPOBase, registrationProperties, fnMatrixMixFunction, matrixCoefficients, srcFormatType, isScalarMatrix, isLocked, referenceCount: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// BSAudioMonitor, Receiver, amplitude, MonitorAPO, numChannels, XAudio2Monitor, monitorAPO, submixVoice, IXAudio2SubmixVoice, CXAPOBase, CXAPOBase::~CXAPOBase, registrationProperties, fnMatrixMixFunction, matrixCoefficients, srcFormatType, isScalarMatrix, isLocked, referenceCount: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSAudioListener, BSFixedString, BSIReverbType, BSResource::ID, IXAudio2, IXAudio2MasteringVoice: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // IXAudio2Voice, DestroyVoice, WAVEFORMATEXTENSIBLE, WAVEFORMATEXTENSIBLE::format, tWAVEFORMATEX, wFormatTag, nChannels, nSamplesPerSec, nAvgBytesPerSec, nBlockAlign, wBitsPerSample, cbSize: CRASHLOGGER_PDB(59818@2026.10.24)
 // IXAudio2SourceVoice, IXAudio2VoiceCallback: CRASHLOGGER_PDB(59818@2026.10.24)
+// Receiver::Receiver, a_amplitude: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the names only, the constructor there takes a reference
 // BSXAudio2Audio::Functioncd7630, a_format, a_requests, a_callback, a_music, g_monitorSlots20cc7e0, validBitsPerSample, channelMask, subFormat, unk40, EffectSlot00 to EffectSlot0D, VoiceSlot00 to VoiceSlot11: GUESS(low)
 // BSTSmallArray: from bscore/BSTArray_3c39c0.h, labelled there
 // BSGameSound: EXE_RTTI
@@ -40,8 +41,8 @@ namespace BSAudioMonitor
     class Receiver
     {
     public:
-        // Follows the given amplitude.
-        Receiver(const float& a_amplitude) : amplitude(&a_amplitude) {}
+        // Follows the amplitude at the given place.
+        explicit Receiver(const float* a_amplitude) : amplitude(a_amplitude) {}
 
         const float* amplitude;  // 00
     };

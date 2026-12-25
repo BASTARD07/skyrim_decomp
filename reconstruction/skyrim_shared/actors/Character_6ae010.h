@@ -8,10 +8,8 @@
 // From the included headers, labelled there: TESObjectREFR, Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h); BSPathingLocation, BSPathingSolution, Pathing (skyrim_shared/pathfinding/BSPathingSolution_8ded50.h); Setting (skyrim_shared/forms/Setting_692eb0.h)
 #pragma once
 
-#include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "skyrim_shared/forms/Setting_692eb0.h"
 #include "skyrim_shared/pathfinding/BSPathingSolution_8ded50.h"

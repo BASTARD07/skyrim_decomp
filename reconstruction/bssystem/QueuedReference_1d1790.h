@@ -65,7 +65,6 @@ public:
     virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
     virtual void QueueModels();  // 13; compared: 0x1939e0; asks for the model of the reference and the files of its destruction stages
 
-
     // The priority kept in the task's sort key.
     IO_TASK_PRIORITY QPriority() const { return static_cast<IO_TASK_PRIORITY>(static_cast<std::uint8_t>(iKey >> 16)); }
 

@@ -52,7 +52,7 @@ class BSTempNodeManager : public NiNode
 public:
     void RemoveExpired(float afTime);  // compared: 0xfd90b0
 
-    // Notes the current time and returns how much has passed since the last call; nothing on the first call, when no time is noted yet.
+    // Notes the current time and returns how much has passed since the last call; on the first call, when the noted time is still zero, that zero, as in the cited tes_ob1_variant.cpp.
     float UpdateTime(float afTime)
     {
         const float delta = time != 0.0f ? afTime - time : time;

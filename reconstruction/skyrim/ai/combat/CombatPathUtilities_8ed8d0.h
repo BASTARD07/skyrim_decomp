@@ -16,7 +16,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "skyrim_shared/pathfinding/BSPathingSolution_8ded50.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
@@ -52,7 +51,7 @@ public:
     CombatPathRequestLanding(const TESObjectREFR* apLandingRef, float afHeading, LANDING_TYPE aeLandingType, float afSearchRadius);  // callee at 0x8db080
 
     BSTSmartPointer<PathingRequestFlyLand> pRequest;       // 00
-    std::uint32_t                          hLandingRef;    // 08
+    ObjectRefHandle                        hLandingRef;    // 08
     float                                  fHeading;       // 0C
     LANDING_TYPE                           eLandingType;   // 10
     float                                  fSearchRadius;  // 14
@@ -91,7 +90,7 @@ public:
     void Function8da190();                       // callee at 0x8da190
     void Function8d95e0(std::uint32_t a_speed);  // callee at 0x8d95e0
 
-    std::uint32_t actorhandle;      // 10
+    ActorHandle   actorhandle;      // 10
     STATE         pathState;        // 14
     STATE         last_state;       // 18
     std::uint32_t pathSpeed;        // 1C

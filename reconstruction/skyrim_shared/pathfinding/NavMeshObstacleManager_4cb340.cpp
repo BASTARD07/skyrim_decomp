@@ -1,9 +1,7 @@
 // Source exposure: mixed (community declarations; sibling sources; merged units; the pinned image listing; CrashLogger PDB names; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:682
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:640 (BSTHashMap::GetAtImpl and BSTHashMap::GetAt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14058c080.cpp:108 resembles BSTHashMap::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: NavMeshObstacleManager::ProcessDeactivatedObstacles, BSTHashMap::GetAt and BSTHashMap::GetAtImpl, after f4blk_140750000_9_f4.cpp:682 and :640
+// Adapted bodies: NavMeshObstacleManager::ProcessDeactivatedObstacles, after f4blk_140750000_9_f4.cpp:682; the shared headers name those of their helpers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4cb340 NavMeshObstacleManager::ProcessDeactivatedObstacles
@@ -17,7 +15,7 @@ void NavMeshObstacleManager::ProcessDeactivatedObstacles()
     for (std::uint32_t i = 0; i < count; ++i) {
         const bhkNPCollisionObject* const collisionObject = ObstaclesToRemoveFromUpdateA[i];
         NiPointer<BSNavmeshObstacleData>  spObstacle;
-        if (ColObjToObstacleMap.GetAtImpl(collisionObject, spObstacle)) {
+        if (ColObjToObstacleMap.GetAt(collisionObject, spObstacle)) {
             UpdateObstacle(spObstacle);
             RemoveFirstEqualFast(ObstaclesUpdateA, spObstacle);
         }

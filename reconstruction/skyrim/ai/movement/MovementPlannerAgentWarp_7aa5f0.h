@@ -16,7 +16,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "bscore/BSSpinLock.h"
 #include "bscore/BSTArray_3c39c0.h"

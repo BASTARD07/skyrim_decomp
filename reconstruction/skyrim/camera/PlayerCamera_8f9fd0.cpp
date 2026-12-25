@@ -16,7 +16,7 @@ void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool a
     }
 
     NiAVObject* root = g_player3230778->Get3D1(false);
-    // NOTE: original looks the bone up by a copy of the name
+    // NOTE: original, as the cited sibling: looks the bone up by a copy of the name
     NiAVObject* bone = root ? root->GetObjectByName(BSFixedString(arAnimatedBone)) : nullptr;
     if (bone) {
         if (!abApplyOffsets) {

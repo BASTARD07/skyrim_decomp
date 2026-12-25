@@ -18,7 +18,6 @@
 #include <intrin.h>
 #include <cstddef>
 #include <cstdint>
-#include <new>
 #include <utility>
 
 #include "bscore/BSAutoLock_4cb340.h"

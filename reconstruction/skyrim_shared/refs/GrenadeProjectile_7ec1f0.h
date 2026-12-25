@@ -9,12 +9,11 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "skyrim_shared/refs/BGSProjectile_7ec1f0.h"
 
 // guess: the time after which a grenade of this actor goes off. The body, merged in unmapped/support/FreeFunction_4202f0.h,
-// uses no argument and is declared without one there; this caller passes the actor value owner.
+// uses no argument and is declared without one there; the image passes the actor value owner here.
 float Function4202f0(ActorValueOwner* a_owner);  // callee at 0x4202f0
 
 struct hkpCollidable

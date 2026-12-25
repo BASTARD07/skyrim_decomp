@@ -11,7 +11,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "gamebryo/nimain/NiAVObject_fd90b0.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"

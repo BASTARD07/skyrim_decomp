@@ -14,7 +14,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "bscore/BSFixedString.h"
 #include "skyrim/camera/TESCamera_8f9fd0.h"

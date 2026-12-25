@@ -2,59 +2,19 @@
 // Code origin: drafted from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; the shared headers name those of their helpers
-// The lock and its guard come from the merged bscore/BSSpinLockGuard_199fa0.h, the table and its insert from the merged bscore/BSTScatterTable.h.
+// The lock and its guard come from the merged bscore/BSSpinLockGuard_199fa0.h, the table and its insert from the merged bscore/BSTScatterTable.h, its lookup from bscore/BSTHashMap_4cb340.h.
 // a_animGraphMgr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ResponseDefinitionMissPolicy, PreloadResponsesInitializationPolicy, BSTObjectDictionary, BSTObjectDictionary::definitionLock, BSTObjectDictionary::objectDefinitions, ResponseDictionary, ResponseDictionary::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectDefinitionTraits, KeyType, ValueType, EntryType, HashPolicy, StorageType, ObjectDefinitionTable, ObjectDefinitionTable::GetAt, BSTObjectDictionary::GetObjectDefinition, BSTObjectDictionary::unk10, BSTObjectDictionary::unk18, ResponseDefinitionMissPolicy::Function7c7110, g_responseDictionary3243330, a_key, a_out, unk10, unk18: GUESS(low)
+// BSTObjectDictionary::GetObjectDefinition, BSTObjectDictionary::unk10, BSTObjectDictionary::unk18, ResponseDefinitionMissPolicy::Function7c7110, g_responseDictionary3243330, a_key, a_out, unk10, unk18: GUESS(low)
 // TESObjectREFR, IAnimationGraphManagerHolder, AIProcess, Actor, AnimResponse: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include <intrin.h>
-
 #include "bscore/BSSpinLockGuard_199fa0.h"
-#include "bscore/BSTScatterTable.h"
+#include "bscore/BSTHashMap_4cb340.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
-
-// The types of a dictionary's table: pooled strings to values.
-template <class T>
-struct ObjectDefinitionTraits
-{
-    typedef BSFixedString                                          KeyType;
-    typedef T                                                      ValueType;
-    typedef ScatterTableEntry<KeyType, ValueType>                  EntryType;
-    typedef ScatterTableCRCHash<KeyType>                           HashPolicy;
-    typedef ScatterTableHeapStorage<EntryType>                     StorageType;
-};
-
-// The dictionary's table with its lookup.
-template <class T>
-class ObjectDefinitionTable : public BSTScatterTable<ObjectDefinitionTraits<T>>
-{
-public:
-    typedef typename ObjectDefinitionTraits<T>::EntryType EntryType;
-
-    // Copies out the value stored under the key; tells whether there is one.
-    bool GetAt(const BSFixedString& a_key, T& a_out) const
-    {
-        const std::uint32_t hash = this->HashOf(a_key);
-        if (EntryType* const entries = this->kStorage.pTable) {
-            EntryType* entry = &entries[hash & (this->uiSize - 1)];
-            if (entry->pNext) {
-                do {
-                    if (KeysEqual(entry->GetKey(), a_key)) {
-                        a_out = entry->Value;
-                        return true;
-                    }
-                    entry = entry->pNext;
-                } while (entry != this->pSentinel);
-            }
-        }
-        return false;
-    }
-};
 
 // Makes the value of a key the dictionary does not hold yet.
 template <class T, class Key>
@@ -98,7 +58,7 @@ public:
 
     std::uint64_t            unk10;              // 10
     std::uint64_t            unk18;              // 18
-    ObjectDefinitionTable<T> objectDefinitions;  // 20
+    BSTHashMap<BSFixedString, T> objectDefinitions;  // 20
     BSSpinLock               definitionLock;     // 48
 };
 
