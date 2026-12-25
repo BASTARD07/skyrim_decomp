@@ -81,7 +81,7 @@ namespace Movement
 constexpr float kMinimumSpeed = 5.0f;
 
 // How far, in degrees, the move may point away from the actor's facing (a settings value).
-extern float g_strafeAngle20d4920;
+extern float g_strafeAngle20d4920;  // rva: 0x20d4920
 
 // Partial view: MovementHandlerAgent, which stands between this class and MovementAgent and IMovementHandlerAgent, is left out.
 class MovementHandlerAgentStrafing : public MovementAgent, public IMovementHandlerAgent

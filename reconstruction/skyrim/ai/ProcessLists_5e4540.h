@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing; the sources the included headers name).
 // Code origin: declarations; the lock guard is adapted from the community body, except its move assignment
-// Adapted bodies: the SpinLockGuard6437f0 constructor and destructor follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), with a pointer that is tested first as in bscore/BSSpinLockGuard_199fa0.h; the move assignment follows no source, it is written from the listing of 0x784b70
+// Adapted bodies: the SpinLockGuard6437f0 constructor and destructor follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), with a pointer that is tested first as in bscore/BSSpinLockGuard_199fa0.h; the move assignment has the form of the one of BSReadLockGuard in the merged bscore/BSReadWriteLock.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_f4.cpp:893 (names only; CC0-1.0)
 // ProcessLists, globalTempEffects, globalEffectsLock, magicEffects, magicEffectsLock, TESObjectCELL, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/ProcessLists.h

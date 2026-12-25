@@ -28,7 +28,7 @@ public:
     void Functionec3aa0(void** a_group, bool a_mode);  // callee at 0xec3aa0; guess: waits for the group to end
 };
 
-// The image has the destructor of this sink inline.
+// The sink holds nothing, so its destructor does nothing.
 template <>
 inline BSTEventSink<CellAttachDetachEvent>::~BSTEventSink()
 {

@@ -64,7 +64,7 @@ public:
 static_assert(offsetof(BipedAnim, actorRef) == 0x2770, "BipedAnim::actorRef offset");
 static_assert(sizeof(BipedAnim) == 0x2778, "BipedAnim size");
 
-// The image has the release of a body out of line.
+// noinline: own body at 0x21fcf0 (merged unit Function21fcf0), which 0x21b5a0 calls
 template <>
 void BSTSmartPointerIntrusiveRefCount<BipedAnim>::Release(BipedAnim* apObject);  // callee at 0x21fcf0
 

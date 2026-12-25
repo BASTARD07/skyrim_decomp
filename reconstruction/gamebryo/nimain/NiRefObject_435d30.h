@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiRefObject.h:49 resembles NiRefObject::IncRefCount (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_0_f4.cpp:232 resembles NiRefObject::DecRefCount (found by the origin check; nothing was adapted from it; CC0-1.0)
 // NiRefObject: EXE_RTTI
-// NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the count is volatile there and plain here, because the functions that test it read it once
+// NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the count is volatile there and plain here
 // NiRefObject::unk0C, count: GUESS(low)
 // The class stands here alone, without a smart pointer, so that a unit can use it next to any merged header that brings its own pointer class.
 #pragma once

@@ -102,7 +102,7 @@ public:
             const HandleEntry&  entry = g_handleTable[index];
             a_out = static_cast<T*>(entry.ptr);
             if ((entry.flags & kInUseBit) == 0 || (entry.flags & kAgeMask) != age ||
-                (static_cast<std::uint32_t>(a_out->_refCount) >> kIndexShift) != index) {
+                (a_out->_refCount >> kIndexShift) != index) {
                 a_out = nullptr;
             }
         } else {

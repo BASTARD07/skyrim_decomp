@@ -9,7 +9,7 @@
 // HealthDamageFunctor, pCaster, pTarget, Result, kResult, fValue, pObject, HasAltTrigger: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HasExplosion: GUESS(low); a name for the flag test the sibling writes out
 // MagicItemTraversalFunctor, MagicItemTraversalFunctor::~MagicItemTraversalFunctor, MagicItemTraversalFunctor::operator(), a_effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/M/MagicItemTraversalFunctor.h
-// BGSProjectileData, flags, gravity, speed, range, light, muzzleFlashLight, tracerChance, explosionProximity, BGSProjectileData::explosionTimer, explosionType, activeSoundLoop, muzzleFlashDuration, fadeOutTime, force, countdownSound, deactivateSound, defaultWeaponSource, coneSpread, collisionRadius, kHitScan, kExplosion, kExplosionAltTrigger: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BGSProjectile.h
+// BGSProjectileData, flags, gravity, speed, range, light, muzzleFlashLight, tracerChance, explosionProximity, BGSProjectileData::explosionTimer, explosionType, activeSoundLoop, muzzleFlashDuration, fadeOutTime, force, countdownSound, deactivateSound, defaultWeaponSource, coneSpread, collisionRadius, kExplosion, kExplosionAltTrigger: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BGSProjectile.h
 // BGSExplosionData::damage (BGSExplosion::damage here): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BGSExplosion.h
 // kUnk0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the lowest of the projectile's flags
 // base, radius, damage, delay, explosion, functor, unk030, unk2C, unk4C: GUESS(low)
@@ -69,8 +69,7 @@ struct BGSProjectileData
 {
     enum : std::uint32_t
     {
-        kHitScan,
-        kExplosion,
+        kExplosion = 1,
         kExplosionAltTrigger
     };
 

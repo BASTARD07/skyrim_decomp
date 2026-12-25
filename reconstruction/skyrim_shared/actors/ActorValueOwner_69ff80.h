@@ -2,7 +2,7 @@
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorValueOwner: EXE_RTTI; the slot count is that of its virtual table
-// ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue, ActorValue, ActorValue::kHealth, ActorValue::kMagicka, a_akValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue, ActorValue, ActorValue::kHealth, a_akValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValueOwner::GetAttackStaminaCost: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSAttackData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // a_owner, a_attack, Unk_04 to Unk_08: GUESS(low)
@@ -14,8 +14,7 @@ class BGSAttackData;
 
 enum class ActorValue : std::uint32_t
 {
-    kHealth = 24,
-    kMagicka = 25
+    kHealth = 24
 };
 
 // Something that has health, magicka and the other numbers of an actor.

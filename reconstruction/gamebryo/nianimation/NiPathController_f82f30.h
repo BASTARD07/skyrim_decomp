@@ -5,7 +5,7 @@
 // Adapted bodies: NiFloatData::GetAnim and the NiFloatData constructor (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiFloatData.cpp:5 and :21, MIT); NiPathController::GetPctKeys from the position-key accessor of the cited sibling (CC0-1.0); NiFloatKey::GetKeyAt follows the merged NiAnimationKey_f602e0.h
 // NiPathController, NiTimeController, NiFloatData: EXE_RTTI; NiPathController is a partial view
 // NiPosData, NiObjectNET: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
-// NiFloatData::GetAnim, numKeys, keys, type, keySize, NiFloatKey, KeyType, kNoInterp, kLink, kBez, kTCB, kEuler, kStrip, GetKeyAt, a_index, a_keySize, _time, _value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiFloatData::GetAnim, numKeys, keys, type, keySize, NiFloatKey, KeyType, kNoInterp, GetKeyAt, a_index, a_keySize, _time, _value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiNumKeys, eType, ucSize, pkKeys, pkLastKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // lastPathIdx, lastPctIdx, pathData, percentData: SYMBOLS(fo4-pdb)
@@ -27,12 +27,7 @@ class NiFloatKey
 public:
     enum class KeyType : std::int32_t
     {
-        kNoInterp,
-        kLink,
-        kBez,
-        kTCB,
-        kEuler,
-        kStrip
+        kNoInterp = 0
     };
 
     // The key at an index, in an array whose key size is only known at run time.

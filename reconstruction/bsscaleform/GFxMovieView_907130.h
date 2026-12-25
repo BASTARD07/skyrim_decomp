@@ -8,7 +8,7 @@
 // GRectF, right, bottom, a_right, a_bottom: STANDIN GUESS(low); the names of GRect in CommonLibSSE-NG, which has GRectF as GRect<float>
 // GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxMovieView::InvokeNoReturn: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxMovieView::AddRef, GFxMovieView::Functiond00200, GPtr::object, a_robj, a_source, a_object, a_arg1, a_arg2, unk34, Unk_01 to Unk_44: GUESS(low)
+// GFxMovieView::AddRef, GFxMovieView::Functiond00200, GPtr::object, a_source, a_object, a_arg1, a_arg2, unk34, Unk_01 to Unk_44: GUESS(low)
 // GFxValue: from bsscaleform/GFxValue.h, labelled there
 #pragma once
 
@@ -22,7 +22,6 @@ class GPtr
 {
 public:
     GPtr() : object(nullptr) {}
-    GPtr(T& a_robj) : object(&a_robj) {}
     ~GPtr()
     {
         if (object) {

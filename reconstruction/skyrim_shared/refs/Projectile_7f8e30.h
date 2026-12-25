@@ -11,7 +11,7 @@
 // VATS, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // VATS::SetFirstProjectile, VATS::SetLastProjectile: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TryLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Function17fcd0: GUESS(low); as in the merged TESObjectREFR_17fcd0.h, whose function is inlined here
+// Function17fcd0: GUESS(low); the name in the merged skyrim_shared/actors/Actor_678950.h; the merged unit TESObjectREFR_17fcd0 and CrashLogger have TESObjectREFR::sub_1401337A0
 // TESDataHandler::Function1c2280, g_dataHandler219ded8: GUESS(low); named as in merged units
 // firstProjectile, lastProjectile, g_vats31a5720, a_projectile, a_lock, a_ref, a_object, a_queue3DTasks, tid, acquired, context, phantomContext, target, actor, unk00: GUESS(low)
 // Projectile: from skyrim_shared/refs/Projectile_864600.h; InventoryEntryData: from skyrim_shared/inventory/InventoryEntryData_9457b0.h; ShadowSceneNode, NiLight: from bsshader/ShadowSceneNode_7f8e30.h; CombatManager, CombatThreatMap: from skyrim/ai/combat/CombatThreatMap_7f8e30.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there

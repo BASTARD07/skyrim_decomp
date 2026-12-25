@@ -7,12 +7,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402adf20.cpp:594 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_9_o2.cpp:1146 resembles BSTSmartPointer::operator= (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142730000_c_f4.cpp:55 resembles BSTSmartPointer::Reset (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:115
 // BSIntrusiveRefCounted: EXE_RTTI
-// BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, _refCount, BSTSmartPointer, BSTSmartPointer::operator=, BSTSmartPointer::get, element_type, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, _refCount, BSTSmartPointer, BSTSmartPointer::operator=, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointerIntrusiveRefCount, BSTSmartPointerIntrusiveRefCount::Release, apObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTSmartPointer::Reset, count, ptr, a_ptr, held, object, old: GUESS(low)
+// ptr, a_ptr, object, old: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -21,9 +20,6 @@
 // The holder count that shared engine objects carry as a base class.
 struct BSIntrusiveRefCounted
 {
-    // Starts without a holder.
-    BSIntrusiveRefCounted() : _refCount(0) {}
-
     // Counts one more holder.
     std::uint32_t IncRef() const
     {
@@ -47,7 +43,7 @@ static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size"
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
 {
-    static void Release(T* apObject);  // 0x435d30 for BSFaceGenModelMeshData
+    static void Release(T* apObject);
 };
 
 // Takes one holder off the object and deletes it when that was the last one.
@@ -64,8 +60,6 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    using element_type = T;
-
     // Holds nothing.
     BSTSmartPointer() : ptr(nullptr) {}
     // Takes a reference to the object, if there is one.
@@ -93,20 +87,6 @@ public:
         return *this;
     }
 
-    // Gives the reference back early.
-    void Reset()
-    {
-        T* const held = ptr;
-        if (held) {
-            ptr = nullptr;
-            const std::uint32_t count = held->DecRef();
-            if (count == 0) {
-                delete held;
-            }
-        }
-    }
-
-    T* get() const { return ptr; }
     T* operator->() const { return ptr; }
     explicit operator bool() const { return ptr != nullptr; }
 

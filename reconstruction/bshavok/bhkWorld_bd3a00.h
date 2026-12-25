@@ -12,9 +12,10 @@
 // CFilter, CFilter::filter, ahkpWorld::userData: CRASHLOGGER_PDB(59818@2026.10.24)
 // CFilter::GetLayer, CFilter::GetSystemGroup, CFilter::SetNoCollideWithCharController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // bhkWorld::LockForRead, bhkWorld::UnlockForRead, bhkWorld::LockForWrite, bhkWorld::UnlockForWrite: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkRigidBody.h
-// WorldLock, WorldLockMode, kRead, kWrite, WorldLock::world, mode, owner, a_mode, bhkCinfo, bhkRigidBodyCinfo, HavokBodySettings, bhkRigidBodyCinfo::rigidBody, a_created: GUESS(low); as in the merged bshavok/bhkRigidBody.h
+// WorldLock, WorldLockMode, kRead, kWrite, WorldLock::world, mode, owner, a_mode: GUESS(low); as in the merged bshavok/bhkRigidBody.h
 // bhkSerializable::serializable, hkpWorldObject::collidable, bhkWorld::unk0020: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// bhkWorldObject::GetCollidableRW, bhkWorldObject::UpdateCollisionFilter, bhkWorldObject::SetCollisionFilter, bhkWorldObject::GetHavokBody, bhkWorldObject::GetCollidable, bhkWorldObject::GetCollisionFilter, bhkWorld::Function104df50, bhkWorld::Function104df60: GUESS(low); the names the merged units for these addresses use
+// bhkWorldObject::GetCollidableRW, bhkWorldObject::UpdateCollisionFilter, bhkWorldObject::SetCollisionFilter, bhkWorldObject::GetHavokBody, bhkWorldObject::GetCollidable, bhkWorldObject::GetCollisionFilter, bhkWorld::Function104df50: GUESS(low); the names the merged units for these addresses use
+// bhkWorld::Function104df60: GUESS(low); the name in the merged bsmain/Main.cpp; the merged unit for this address and CrashLogger have bhkWorld::sub_140DA94F0
 // Function1048140, a_key: GUESS(low); as in the merged unit bshavok/FreeFunction_1048140.h
 // bhkWorld::lockCount, havokBody, a_world, a_object, a_filter, a_flag, a_arg1 to a_arg5, unk000 to unk1C, Unk_28 to Unk_3C: GUESS(low)
 // NiObject, NiCollisionObject: from gamebryo/nimain/NiAVObject_8fcd50.h; labelled there
@@ -97,23 +98,6 @@ class hkpRigidBody : public hkpEntity
 {
 };
 
-// What a physics object is made from; each class has its own kind.
-struct bhkCinfo
-{
-};
-
-struct HavokBodySettings
-{
-    std::uint32_t collisionFilterInfo;  // 00
-};
-
-struct bhkRigidBodyCinfo : public bhkCinfo
-{
-    std::uint64_t     unk00[6];   // 00
-    HavokBodySettings rigidBody;  // 30
-};
-static_assert(offsetof(bhkRigidBodyCinfo, rigidBody) == 0x30, "bhkRigidBodyCinfo rigid body offset");
-
 // The engine's wrapper of an object of the physics library.
 class bhkRefObject : public NiObject
 {
@@ -131,7 +115,7 @@ public:
     virtual ahkpWorld* GetWorld1();  // 27
     virtual void Unk_28(); virtual void Unk_29(); virtual void Unk_2A(); virtual void Unk_2B(); virtual void Unk_2C(); virtual void Unk_2D();
     virtual void Unk_2E();
-    virtual bhkCinfo* Unk_2F(bool& a_created) = 0;  // 2F
+    virtual void Unk_2F() = 0;  // 2F
     virtual void Unk_30(); virtual void Unk_31();
 
     bhkSerializable* serializable;  // 18
@@ -185,7 +169,7 @@ class bhkEntity : public bhkWorldObject
 class bhkRigidBody : public bhkEntity
 {
 public:
-    bhkRigidBodyCinfo* Unk_2F(bool& a_created) override;  // 2F
+    void Unk_2F() override;  // 2F
     virtual void Unk_33(); virtual void Unk_34(); virtual void Unk_35(); virtual void Unk_36(); virtual void Unk_37(); virtual void Unk_38();
     virtual void Unk_39(); virtual void Unk_3A(); virtual void Unk_3B(); virtual void Unk_3C();
 };
@@ -232,7 +216,7 @@ enum class WorldLockMode : std::uint32_t
     kWrite = 1
 };
 
-// Holds a world's lock for the length of a scope; a null world is not locked.
+// Holds a world's lock for the length of a scope; a null world is not locked. Its destructor has its own body at 0x1b3060.
 class WorldLock
 {
 public:

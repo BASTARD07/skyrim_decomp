@@ -22,9 +22,8 @@ bool BGSOverridePackCollection::ValidPackListForQuestFilter(TESForm* apForm, TES
                     if (package->ownerQuest) {
                         if (package->IsInitialized() && package->ownerQuest->formID != a_quest->formID) {
                             valid = false;
-                        }
-                        // Before a package is set up, only the saved number of its quest is there to compare.
-                        if (!package->IsInitialized()) {
+                        } else if (!package->IsInitialized()) {
+                            // Before a package is set up, only the saved number of its quest is there to compare.
                             std::uint32_t questID = package->iOwnerQuestID;
                             TESForm::AddCompileIndex(questID, package->GetFile(kLastFile));
                             if (questID != a_quest->formID) {

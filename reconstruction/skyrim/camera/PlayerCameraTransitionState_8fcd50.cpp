@@ -14,8 +14,7 @@ void PlayerCameraTransitionState::Update(BSTSmartPointer<TESCameraState>& a_next
     float             progress = 1.0f;
     if (duration) {
         progress = static_cast<float>(g_counterValue3275610 - startTime) / static_cast<float>(duration);
-        progress = progress > 0.0f ? progress : 0.0f;
-        progress = progress < 1.0f ? progress : 1.0f;
+        progress = NiClamp(progress, 0.0f, 1.0f);
         if (interpolation == InterpolationType::SmoothStep) {
             progress = (3.0f - 2.0f * progress) * (progress * progress);
         }

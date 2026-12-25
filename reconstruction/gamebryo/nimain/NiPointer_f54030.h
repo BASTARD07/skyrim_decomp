@@ -2,10 +2,9 @@
 // Code origin: drafted from the pinned image listing, except both assignments, which follow the merged bsshader/BSLightingShaderMaterialLODLandscape_1527ae0.h
 // Adapted bodies: NiPointer::operator= (both forms) from the merged bsshader/BSLightingShaderMaterialLODLandscape_1527ae0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_a_f4.cpp:377 resembles NiPointer::NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540 resembles NiPointer::~NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
-// The two merged pointer headers copy a pointer in another order of steps: gamebryo/nimain/NiPointer.h passes the plain pointer on, unmapped/support/NiPointer.h reads both pointers before it compares them. The image compares the two members first.
+// The two merged pointer headers copy a pointer in another order of steps: gamebryo/nimain/NiPointer.h passes the plain pointer on, unmapped/support/NiPointer.h reads both pointers before it compares them.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -22,20 +21,8 @@ class NiPointer
 public:
     // Holds nothing at first.
     NiPointer() : _ptr(nullptr) {}
-    // Takes a reference to the object, if there is one.
-    explicit NiPointer(T* a_object) : _ptr(a_object)
-    {
-        if (_ptr) {
-            _ptr->IncRefCount();
-        }
-    }
     // Shares the object another pointer holds.
-    NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr)
-    {
-        if (_ptr) {
-            _ptr->IncRefCount();
-        }
-    }
+    NiPointer(const NiPointer& a_rhs);  // declared only
     // Drops the reference.
     ~NiPointer()
     {

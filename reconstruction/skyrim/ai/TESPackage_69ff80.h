@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing; the sources the included header names).
+// Source exposure: mixed (community declarations; sibling sources; the image's run-time type information; the pinned image listing; the sources the included header names).
 // Code origin: declarations, and one test that follows the cited sibling
 // Adapted bodies: TESPackage::IsInitialized from the cited sibling (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -9,8 +9,6 @@
 // PACKAGE_PROCEDURE_TYPE, kFollow, kAccompany: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESPackage::iOwnerQuestID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESPackage::IsInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in TESForm there
-// TESPackage::GetInitialTargetCount, TESPackage::IsInterruptPackage: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESPackage::UnlocksDoorsAtEnd: GUESS(low); as in the merged unit for this address
 // kInitializedBit, unk07, unk05, unk2C, unk5C, Unk_3B to Unk_3F: GUESS(low)
 // TESForm: from skyrim_shared/forms/TESForm_3f2180.h, labelled there
 #pragma once
@@ -78,9 +76,6 @@ public:
 
     virtual void Unk_3B(); virtual void Unk_3C(); virtual void Unk_3D(); virtual void Unk_3E(); virtual void Unk_3F();
 
-    bool         UnlocksDoorsAtEnd() const;   // callee at 0x4972e0
-    bool         IsInterruptPackage() const;  // callee at 0x49c4d0
-    std::int32_t GetInitialTargetCount();     // callee at 0x49c430
 
     // Whether the references of this form are resolved.
     bool IsInitialized() const { return (formFlags >> kInitializedBit) & 1; }

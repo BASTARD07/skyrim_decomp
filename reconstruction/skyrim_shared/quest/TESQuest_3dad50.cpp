@@ -11,7 +11,7 @@
 void TESQuest::RemoveBranch(std::int32_t a_type, BGSDialogueBranch* a_branch)
 {
     if (a_branch) {
-        BSTArray<TESTopic*>* topics = nullptr;
+        BSTArray<TESTopic*>* topics;
         if (branchedDialogue[a_type].table.RemoveAt(a_branch, topics)) {
             delete topics;
         }

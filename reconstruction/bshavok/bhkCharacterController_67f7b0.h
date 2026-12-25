@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1152 (names only; CC0-1.0)
 // bhkCharacterController: EXE_RTTI; the slot count is that of its virtual table
-// bhkCharacterController::GetCollisionFilterInfo, bhkCharacterController::flags, CHARACTER_FLAGS, CHARACTER_FLAGS::kChaseBip, wantState, waterHeight, hkpCharacterStateType, hkpCharacterStateType::kOnGround, hkpCharacterStateType::kSwimming, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkCharacterController::GetCollisionFilterInfo, bhkCharacterController::flags, wantState, waterHeight, hkpCharacterStateType, hkpCharacterStateType::kOnGround, hkpCharacterStateType::kSwimming, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkQuaternion, vec: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCharacterController::SetWorld, bhkCharacterController::SetSceneObject, bhkCharacterController::SetPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named there at the same steps
 // bhkCharacterController::GetWorldImpl: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkCharacterController.h
@@ -25,11 +25,6 @@ struct hkQuaternion
     hkVector4 vec;  // 00
 };
 static_assert(sizeof(hkQuaternion) == 0x10, "hkQuaternion size");
-
-enum class CHARACTER_FLAGS : std::uint32_t
-{
-    kChaseBip = 1 << 11
-};
 
 enum class hkpCharacterStateType : std::uint32_t
 {

@@ -31,7 +31,7 @@ class BSNavmeshObstacleData : public NiRefObject
 {
 };
 
-// The image has the destructor of this array out of line.
+// noinline: own body at 0x4d2d60 (merged unit Obj4d2d60), which 0x4c8fd0 calls
 template <>
 BSTArray<NiPointer<BSNavmeshObstacleData>>::~BSTArray();  // callee at 0x4d2d60
 
@@ -44,7 +44,8 @@ public:
     BSTArray<NiPointer<BSNavmeshObstacleData>> ObstacleA;  // 18
 };
 
-// The table from a navmesh to the work queued for it has its destructor out of line too.
+// The table from a navmesh to the work queued for it.
+// noinline: own body at 0x4d2f40 (merged), which 0x4c8fd0 calls
 template <>
 BSTScatterTable<std::uint32_t, ObstacleTaskData*>::~BSTScatterTable();  // callee at 0x4d2f40
 

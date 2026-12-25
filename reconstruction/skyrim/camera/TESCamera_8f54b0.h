@@ -1,28 +1,24 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; sibling sources; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Source exposure: mixed (community declarations; sibling-build symbol names; sibling sources; the image's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: declarations; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_0_f5.cpp:128 (names only; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_b_o2.cpp:617 (names only; CC0-1.0)
-// TESCamera, TESCameraState, PlayerCamera, PlayerCameraTransitionState: EXE_RTTI; PlayerCamera is a partial view up to its states, its one-instance base class adds nothing that shows here and is left out
-// TESCamera::SetCameraRoot, a_root, TESCamera::Update, TESCamera::SetState, a_state, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCamera, TESCameraState, PlayerCamera, PlayerCameraTransitionState: EXE_RTTI; PlayerCamera is a partial view without its own members and without its one-instance base class
+// TESCamera::SetCameraRoot, a_root, TESCamera::Update, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCamera::GetNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit PlayerCameraTransitionState_8fccb0.h
 // TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, TESCameraState::SaveGame, TESCameraState::LoadGame, TESCameraState::Revert, TESCameraState::camera, TESCameraState::id, a_nextState, a_rotation, a_translation, a_buf, BGSSaveFormBuffer, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CameraStates, kFirstPerson, kPCTransition, kBleedout, kTotal, PlayerCamera::ForceThirdPerson, cameraTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/PlayerCamera.h
-// PlayerCamera::PopParentCameraState, tempReturnStates, cameraStates: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit PlayerCamera_8fc8a0.h
-// PlayerCamera::StopBleedoutMode, abWasKnockDown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PlayerCamera::ForceThirdPerson: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/PlayerCamera.h
 // PlayerCamera::ShowTarget8f8ed0: GUESS(low); as in the merged unit skyrim/camera/PlayerCamera_8f8ed0.h
 // transitionFrom, transitionTo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/PlayerCameraTransitionState.h
-// PlayerCameraTransitionState::SetTargets, InterpolationType: SYMBOLS(tesv-2013-map); as in the merged unit PlayerCameraTransitionState_8fcb50.h
+// InterpolationType: SYMBOLS(tesv-2013-map); as in the merged unit PlayerCameraTransitionState_8fcb50.h
 // SmoothStep: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // startTime, duration, interpolation, updateFrom, updateTo: GUESS(low); shortened from the names f4_decomp gives the same members in src/f4staging/f4blk_141250000_0_f5.cpp
-// kDefault, a_from, a_to, a_duration, a_type, a_node, unk31, unk32, unk34, unk38, unk0C, unk1C, unk3E: GUESS(low)
-// BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_8f9eb0.h; BSTSmallArrayN: from bscore/BSTSmallArrayN_8f9eb0.h; NiPoint3, NiQuaternion: from gamebryo/nimain/NiPoint3_8fcd50.h; NiNode: from gamebryo/nimain/NiAVObject_8fcd50.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; labelled there
+// a_node, unk31, unk32, unk34, unk0C, unk1C, unk3E: GUESS(low)
+// BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_8f9eb0.h; NiPoint3, NiQuaternion: from gamebryo/nimain/NiPoint3_8fcd50.h; NiNode: from gamebryo/nimain/NiAVObject_8fcd50.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSTSmallArrayN_8f9eb0.h"
 #include "bscore/BSTSmartPointer_8f9eb0.h"
 #include "gamebryo/nimain/NiAVObject_8fcd50.h"
 #include "gamebryo/nimain/NiPoint3_8fcd50.h"
@@ -61,7 +57,6 @@ public:
     virtual void SetCameraRoot(NiPointer<NiNode> a_root);  // 01
     virtual void Update();                                 // 02
 
-    void SetState(TESCameraState* a_state);     // callee at 0x558f90
     bool GetNode(NiPointer<NiNode>& a_node);    // callee at 0x558e10
 
     float                           rotationInput[2];  // 08
@@ -83,7 +78,6 @@ class PlayerCameraTransitionState : public TESCameraState
 public:
     enum class InterpolationType : std::uint32_t
     {
-        kDefault = 0,
         SmoothStep = 1
     };
 
@@ -92,8 +86,6 @@ public:
     void Update(BSTSmartPointer<TESCameraState>& a_nextState) override;  // 03, 0x8fcd50
     void GetRotation(NiQuaternion& a_rotation) override;                 // 04
     void GetTranslation(NiPoint3& a_translation) override;               // 05
-
-    void SetTargets(const BSTSmartPointer<TESCameraState>& a_from, const BSTSmartPointer<TESCameraState>& a_to, std::uint32_t a_duration, InterpolationType a_type);  // callee at 0x8fcb50
 
     std::uint32_t                   startTime;       // 20
     std::uint32_t                   duration;        // 24
@@ -106,31 +98,10 @@ public:
 };
 static_assert(sizeof(PlayerCameraTransitionState) == 0x40, "PlayerCameraTransitionState size");
 
-struct CameraStates
-{
-    enum CameraState : std::uint32_t
-    {
-        kFirstPerson = 0,
-        kPCTransition = 6,
-        kBleedout = 11,
-
-        kTotal = 13
-    };
-};
-
-// Partial view: the base class BSTSingletonSDM is left out.
+// Partial view: its own members and the base class BSTSingletonSDM are left out.
 class PlayerCamera : public TESCamera
 {
 public:
-    void            ShowTarget8f8ed0();                    // callee at 0x8f8ed0
-    void            ForceThirdPerson();                    // callee at 0x8f8f40
-    void            StopBleedoutMode(bool abWasKnockDown);  // 0x8f9eb0
-    TESCameraState* PopParentCameraState();                // 0x8fc8a0
-
-    std::uint32_t                                                        unk38;                                // 38
-    std::uint32_t                                                        cameraTarget;                         // 3C, a handle
-    BSTSmallArrayN<BSTSmartPointer<TESCameraState>, CameraStates::kTotal> tempReturnStates;                     // 40
-    BSTSmartPointer<TESCameraState>                                      cameraStates[CameraStates::kTotal];  // B8
+    void ShowTarget8f8ed0();  // callee at 0x8f8ed0
+    void ForceThirdPerson();  // callee at 0x8f8f40
 };
-static_assert(offsetof(PlayerCamera, tempReturnStates) == 0x40, "PlayerCamera::tempReturnStates offset");
-static_assert(offsetof(PlayerCamera, cameraStates) == 0xB8, "PlayerCamera::cameraStates offset");

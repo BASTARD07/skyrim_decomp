@@ -1,11 +1,13 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; sibling sources; the pinned image listing; the sources the included header names).
 // Code origin: declarations; the string comparison and the two button tests follow merged units
-// Adapted bodies: ButtonEvent::IsPressed, ButtonEvent::IsDown and the string comparison follow the merged units skyrim/controls/TogglePOVHandler_7b3bc0.h and QuickSaveLoadHandler_961dd0.h
+// Adapted bodies: ButtonEvent::IsPressed, ButtonEvent::IsDown and the string comparison follow the merged units skyrim/controls/TogglePOVHandler_7b3bc0.h and QuickSaveLoadHandler_961dd0.h; ButtonEvent::IsReleased from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140befe80.cpp:540 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140befe80.cpp:540
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_a_f2.cpp:297 resembles ButtonEvent::IsDown (opened after the body was drafted; nothing was adapted from it; CC0-1.0)
 // InputEvent, IDEvent, ButtonEvent, CharEvent: EXE_RTTI
 // InputEvent::HasIDCode, InputEvent::QUserEvent, InputEvent::device, InputEvent::eventType, InputEvent::next, INPUT_EVENT_TYPE, kButton, kMouseMove, kChar, IDEvent::userEvent, IDEvent::idCode, ButtonEvent::value, ButtonEvent::heldDownSecs, CharEvent::keycode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ButtonEvent::IsDown, ButtonEvent::IsPressed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the tests follow the listing, which accepts any value other than zero
+// ButtonEvent::IsDown, ButtonEvent::IsPressed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); here any value other than zero counts as pressed
+// ButtonEvent::IsReleased, a_seconds: GUESS(low); the name in the merged skyrim/controls/RunHandler_7b3930.h
 // operator==, a_lhs, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the string comparison NG declares as a friend of BSFixedString
 // unk24, unk1C: GUESS(low)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
@@ -60,6 +62,9 @@ public:
 
     // True on the first report of a press: a value and no hold time yet.
     bool IsDown() const { return IsPressed() && heldDownSecs == 0.0f; }
+
+    // The button is at rest after it was held for at least that long.
+    bool IsReleased(float a_seconds = 0.0f) const { return !IsPressed() && heldDownSecs >= a_seconds; }
 
     float value;         // 28
     float heldDownSecs;  // 2C

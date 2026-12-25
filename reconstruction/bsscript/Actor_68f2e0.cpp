@@ -75,6 +75,7 @@ void Actor::MoveHavok(bool a_forceRec)
 
     bool              moveBodies = false;
     NiAVObject* const sceneObject = controller->GetSceneObject();
+    // NOTE: original: this asks the reference itself, so the choice the player makes between two bodies is passed over.
     NiAVObject* const object3D = TESObjectREFR::Get3D2();
     if (sceneObject != object3D) {
         controller->SetSceneObject(object3D);

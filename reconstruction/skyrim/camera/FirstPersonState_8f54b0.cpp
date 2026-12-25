@@ -17,13 +17,13 @@ void FirstPersonState::ProcessButton(ButtonEvent* a_event, PlayerControlsData* a
             togglePressed = true;
         }
         if (togglePressed) {
-            if (!a_event->IsPressed() && a_event->heldDownSecs >= g_holdDelay20b8658) {
+            if (a_event->IsReleased(g_holdDelay20b8658)) {
                 static_cast<PlayerCamera*>(camera)->ShowTarget8f8ed0();
             } else if (a_event->IsPressed() && a_event->heldDownSecs >= g_switchDelay20ba0f8) {
                 static_cast<PlayerCamera*>(camera)->ForceThirdPerson();
             }
         }
-        if (!a_event->IsPressed() && a_event->heldDownSecs >= 0.0f) {
+        if (a_event->IsReleased()) {
             togglePressed = false;
         }
     }

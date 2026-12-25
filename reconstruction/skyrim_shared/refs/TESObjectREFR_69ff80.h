@@ -1,49 +1,45 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: declarations only, except the one-line helpers; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
-// Adapted bodies: Actor::GetProcessLevel, Actor::HasMountState and ActorState::IsSwimming from the cited sibling files (CC0-1.0); TESObjectREFR::GetObjectReference from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESObjectREFR.h:411 (MIT)
+// Adapted bodies: Actor::HasMountState and ActorState::IsSwimming from the cited sibling files (CC0-1.0); TESObjectREFR::GetObjectReference from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESObjectREFR.h:411 (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_2_f2.cpp:79 (names only; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:511 resembles ActorState::IsSwimming (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_f_f4.cpp:660
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_0_f4.cpp:92
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406dbfd0.cpp:618
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_e_o2.cpp:346 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_7_o2.cpp:150 resembles Actor::GetCharController (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Resembles powerof3/CommonLibSSE@654e55f src/RE/A/Actor.cpp:380 (Actor::GetCharController); found by the origin check after drafting, not opened, nothing was adapted from it
 // The members after the magic target lie 8 bytes behind the community offsets in this build. PlayerCharacter has more base classes behind the last member declared here; they are left out, a partial view.
 // TESObjectREFR, MagicTarget, ActorState, Actor, Character, IPostAnimationChannelUpdateFunctor: EXE_RTTI
 // PlayerCharacter: STANDIN EXE_RTTI; partial view, only its first base class
-// OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, a_spell, a_effect, a_ref, a_point, a_arg1, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Predestroy, TESObjectREFR::GetEditorLocation1, TESObjectREFR::GetCurrentScene, TESObjectREFR::RemoveItem, TESObjectREFR::GetMagicTarget, TESObjectREFR::Set3D, TESObjectREFR::Get3D1, TESObjectREFR::Get3D2, TESObjectREFR::MoveHavok, TESObjectREFR::GetSaveParentCell, TESObjectREFR::IsDead, TESObjectREFR::GetObjectReference, TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, a_spell, a_effect, a_ref, a_point: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Predestroy, TESObjectREFR::GetEditorLocation1, TESObjectREFR::RemoveItem, TESObjectREFR::GetMagicTarget, TESObjectREFR::Set3D, TESObjectREFR::Get3D1, TESObjectREFR::Get3D2, TESObjectREFR::MoveHavok, TESObjectREFR::GetSaveParentCell, TESObjectREFR::IsDead, TESObjectREFR::GetObjectReference, TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_item, a_count, a_reason, a_extraList, a_moveToRef, a_dropLoc, a_rotate, a_queue3DTasks, a_firstPerson, a_forceRec, a_notEssential, a_object, a_mount, ITEM_REMOVE_REASON, kRemove: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged units bsscript/GameFunctions_34d850.h and skyrim_shared/refs/TESObjectREFR.h
 // TESObjectREFR::GetShieldObjectSlot: CRASHLOGGER_PDB(59818@2026.10.24); it lists the function under Actor
 // TESObjectREFR::AsActor, TESObjectREFR::Function2e7570, TESObjectREFR::VisitWorn5d5af0, a_light, lock90: GUESS(low); as in the merged units TESObjectREFR_2e7570.h, TESObjectREFR_5d5af0.h and TESObjectREFR_17fcd0.h
-// BGSLocation, BGSScene, BipedAnim, BSTSmartPointer, InventoryChanges, NiAVObject, NiLight, BSLight, TESObjectCELL, TESObjectWEAP, TESRace, HighProcessData, MiddleHighProcessData, CombatController, bhkCharacterController, RefrInteraction, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, SpellDispelData, ActiveEffect, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
+// BGSLocation, BipedAnim, BSTSmartPointer, InventoryChanges, NiAVObject, NiLight, BSLight, TESObjectCELL, TESObjectWEAP, TESRace, HighProcessData, MiddleHighProcessData, CombatController, bhkCharacterController, RefrInteraction, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, SpellDispelData, ActiveEffect, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h
 // MagicTarget::Function5d2d40: GUESS(low); as in the merged unit skyrim_shared/magic/MagicTarget_5d2d40.h; f4_decomp calls the function of these steps FindEffect
-// ActorState1, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState, actorState1, actorState2, SIT_SLEEP_STATE, kNormal, kIsSitting, kIsSleeping: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState1, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState, actorState1, actorState2, SIT_SLEEP_STATE, kNormal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::DoGetMoveModeBits: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::GetReferencePositionInSpace, a_out, ReferencePositionInSpace: GUESS(low); as in the merged unit skyrim_shared/refs/TESObjectREFR_2f0b70.h
 // ActorState1::movementBits: GUESS(low); movementBits stands for the single bits below the sitting state
 // ActorState::kMoveModeSwimming, a_flags: GUESS(low)
 // ActorState::IsSwimming: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor::InitiateGetUpPackage, Actor::StopCombat, Actor::GetHandle, Actor::IsInRagdollState, Actor::IsOnMount, Actor::GetMount, Actor::IsFlying, Actor::GetSitSleepState, Actor::GetCharController, BOOL_BITS, kEvpBuffered, kResetAI, boolBits, updateTargetTimer, criticalStage, currentProcess, combatController, race, boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::EvaluatePackage: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Actor::IsInRagdollState, Actor::IsOnMount, Actor::GetMount, Actor::IsFlying, Actor::GetSitSleepState, Actor::GetCharController, boolBits, updateTargetTimer, criticalStage, currentProcess, combatController, race, boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::GetWeapon, Actor::GetMountInteraction, Actor::IsOnFlyingMount, Actor::Dismount: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::ActivatedReference, Actor::IsFollowing, Actor::PreloadPermanentMagic, Actor::EndInterruptPackage, Actor::GetProcessLevel, Actor::InitiateClearMountPosition, Actor::HasMountState, MountStateShift, state, reference, object, count, crime, interaction, pTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kIsAMount, kMountPointClear, kGettingOnOffMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); flags of BOOL_FLAGS there, bit numbers here
-// Actor::IsGettingOnOffMount, Actor::Function67f5b0, Actor::Function68cb60, Actor::Function6abe40, Actor::Function6be200, Actor::Function6d87a0, a_mountActor, a_commander, a_command, a_left: GUESS(low); the Function names as in the merged units for these addresses, where there is one
-// PlayerCharacter::Function7517d0, PlayerCharacter::Function748cf0, PlayerCharacter::Function755000, PlayerCharacter::Function941130, a_anim, a_changes: GUESS(low); as in the merged units for these addresses; CrashLogger names 0x748cf0 Is1stPersonBiped
+// Actor::ActivatedReference, Actor::IsFollowing, Actor::PreloadPermanentMagic, Actor::InitiateClearMountPosition, Actor::HasMountState, MountStateShift, state, reference, object, count, crime, interaction, pTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kIsAMount, kMountPointClear: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); flags of BOOL_FLAGS there, bit numbers here
+// Actor::Function6abe40, Actor::Function6be200, Actor::Function6d87a0, a_mountActor, a_commander, a_command, a_left: GUESS(low); the Function names as in the merged units for these addresses, where there is one
+// PlayerCharacter::Function748cf0, PlayerCharacter::Function755000, PlayerCharacter::Function941130, a_anim, a_changes: GUESS(low); as in the merged units for these addresses; CrashLogger names 0x748cf0 Is1stPersonBiped
 // PlayerCharacter::Function75dc90, PlayerCharacter::Function75d8a0: GUESS(low)
 // ActorProcess, ActorProcess::GetPackageThatIsRunning: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim/ai/ActorProcess_6f5120.h; the community headers call the class AIProcess
-// AIProcess::GetCharController, AIProcess::middleHigh, AIProcess::high, AIProcess::currentPackage, AIProcess::unk048, AIProcess::processLevel (all six in ActorProcess here), ActorPackage, ActorPackage::package, PROCESS_TYPE, PROCESS_TYPE::kNone, PROCESS_TYPE::kHigh: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AIProcess::ChangePackage, AIProcess::SetCurrentActionComplete, AIProcess::ClearCurrentDataforProcess, AIProcess::CheckforNewPackage (all four in ActorProcess here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ActorProcess::GetTarget, ActorProcess::GetFollowTarget, ActorProcess::IsInCommandState, ActorProcess::IsFollower, ActorProcess::SetTargetActivated, ActorProcess::SetPackageDoneOnce, ActorProcess::SetNumberItemsActivate, ActorProcess::SetPlantedExplosiveFlag, a_set, ActorProcess::Function6e99e0, ActorProcess::Function6f6240, ActorProcess::Function6f6470, ActorProcess::Function6f64b0, ActorProcess::Function6f2230, ActorProcess::Function7246a0: GUESS(low); as in the merged units for these addresses
-// ActorProcess::Function701e60, ActorProcess::Function726ce0, a_actor, a_flag, a_value, a_package, a_subject, a_sitSleepState, a_furniture, a_lipAnimation, a_commanderHandle, a_commanded: GUESS(low)
+// AIProcess::GetCharController, AIProcess::middleHigh, AIProcess::high, AIProcess::currentPackage, AIProcess::unk048, AIProcess::processLevel (all six in ActorProcess here), ActorPackage, ActorPackage::package: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorProcess::GetTarget, ActorProcess::GetFollowTarget, ActorProcess::SetPlantedExplosiveFlag, a_set: GUESS(low); as in the merged units for these addresses
+// ActorProcess::Function701e60, ActorProcess::Function726ce0, a_actor, a_commanderHandle, a_commanded: GUESS(low)
 // ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandlePtr: GUESS(low); a short name for the shared smart pointer
 // g_actor31df300, g_player3230778: GUESS(low); as in the merged units skyrim/ai/FleePackage_7ba6b0.h and bsscript/Actor_a02de0.h
@@ -67,7 +63,6 @@
 class ActiveEffect;
 class Actor;
 class BGSLocation;
-class BGSScene;
 class BSLight;
 class BipedAnim;
 class CombatController;
@@ -77,7 +72,6 @@ class MagicItem;
 class MiddleHighProcessData;
 class NiAVObject;
 class NiLight;
-class Obj243ed0;
 class RefrInteraction;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -146,7 +140,7 @@ public:
     virtual void Unk_3D(); virtual void Unk_3E(); virtual void Unk_3F(); virtual void Unk_40(); virtual void Unk_41(); virtual void Unk_42();
     virtual void Unk_43(); virtual void Unk_44(); virtual void Unk_45(); virtual void Unk_46(); virtual void Unk_47(); virtual void Unk_48();
     virtual void Unk_49();
-    virtual BGSScene* GetCurrentScene() const;  // 4A
+    virtual void Unk_4A();
     virtual void Unk_4B(); virtual void Unk_4C(); virtual void Unk_4D(); virtual void Unk_4E(); virtual void Unk_4F(); virtual void Unk_50();
     virtual void Unk_51(); virtual void Unk_52(); virtual void Unk_53(); virtual void Unk_54(); virtual void Unk_55();
     virtual ObjectRefHandle RemoveItem(TESBoundObject* a_item, std::int32_t a_count, ITEM_REMOVE_REASON a_reason, ExtraDataList* a_extraList, TESObjectREFR* a_moveToRef, const NiPoint3* a_dropLoc = nullptr, const NiPoint3* a_rotate = nullptr);  // 56
@@ -204,9 +198,7 @@ static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 enum class SIT_SLEEP_STATE : std::int32_t
 {
-    kNormal = 0,
-    kIsSitting = 3,
-    kIsSleeping = 7
+    kNormal = 0
 };
 
 struct ActorState1
@@ -245,12 +237,6 @@ public:
     virtual void Unk_01();                          // 01
 };
 
-enum class PROCESS_TYPE : std::int8_t
-{
-    kNone = -1,
-    kHigh = 0
-};
-
 struct ActorPackage
 {
     std::uint64_t unk00;     // 00
@@ -263,27 +249,12 @@ static_assert(sizeof(ActorPackage) == 0x30, "ActorPackage size");
 class ActorProcess
 {
 public:
-    bool                    IsInCommandState() const;                              // callee at 0x6f5120
-    bool                    IsFollower() const;                                    // callee at 0x6ea1a0
     ObjectRefHandle         GetTarget() const;                                     // callee at 0x6e9700
     ObjectRefHandle         GetFollowTarget() const;                               // callee at 0x6e9720
     TESPackage*             GetPackageThatIsRunning();                             // callee at 0x6e9a80
     bhkCharacterController* GetCharController();                                   // callee at 0x722110
-    void                    ClearCurrentDataforProcess(Actor* a_actor);            // callee at 0x726820
-    bool                    CheckforNewPackage(Actor* a_actor, bool a_flag);       // callee at 0x6e8240
-    void                    ChangePackage(Actor* a_actor, TESPackage* a_package);  // callee at 0x6fd590
-    void                    SetTargetActivated(bool a_value);                      // callee at 0x6ea920
-    void                    SetPackageDoneOnce(bool a_value);                      // callee at 0x6eaad0
-    void                    SetNumberItemsActivate(std::int32_t a_value);          // callee at 0x6e97e0
-    void                    SetCurrentActionComplete(bool a_value);                // callee at 0x6e96b0
     void                    SetPlantedExplosiveFlag(bool a_set);                   // callee at 0x6f6360
-    void                    Function6e99e0(Actor* a_actor);                        // callee at 0x6e99e0; the merged body has no parameter, but the caller passes the actor
-    void                    Function6f2230(void* a_value);                         // callee at 0x6f2230
-    void                    Function6f6240(const Obj243ed0* a_lipAnimation, Actor* a_actor);  // 0x6f6240
-    std::int32_t            Function6f6470() const;                                // callee at 0x6f6470
-    void                    Function6f64b0(std::int32_t a_arg1, void* a_arg2);     // callee at 0x6f64b0
     void                    Function701e60(Actor* a_actor);                        // callee at 0x701e60
-    void                    Function7246a0(Actor* a_subject, SIT_SLEEP_STATE a_sitSleepState, const ObjectRefHandle& a_furniture, std::int32_t a_value);  // callee at 0x7246a0
     void                    Function726ce0(const ActorHandle& a_commanderHandle, Actor* a_commanded, ActiveEffect* a_command);  // callee at 0x726ce0
 
     std::uint64_t          unk000;          // 000
@@ -292,7 +263,7 @@ public:
     ActorPackage           currentPackage;  // 018
     float                  unk048;          // 048
     std::uint8_t           unk04C[0xEB];    // 04C
-    PROCESS_TYPE           processLevel;    // 137
+    std::int8_t            processLevel;    // 137
     std::uint64_t          unk138;          // 138
 };
 static_assert(offsetof(ActorProcess, unk048) == 0x48, "ActorProcess::unk048 offset");
@@ -309,22 +280,11 @@ class Actor :
     public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
-    // Flags of boolBits.
-    struct BOOL_BITS
-    {
-        enum : std::uint32_t
-        {
-            kEvpBuffered = 1 << 16,
-            kResetAI = 1 << 17
-        };
-    };
-
     // Bits of boolFlags by number.
     enum MountStateShift
     {
         kIsAMount = 1,
-        kMountPointClear = 2,
-        kGettingOnOffMount = 3
+        kMountPointClear = 2
     };
 
     void MoveHavok(bool a_forceRec) override;  // 85, 0x68f2e0
@@ -342,11 +302,11 @@ public:
     virtual void Unk_CC(); virtual void Unk_CD(); virtual void Unk_CE(); virtual void Unk_CF(); virtual void Unk_D0(); virtual void Unk_D1();
     virtual void Unk_D2(); virtual void Unk_D3(); virtual void Unk_D4(); virtual void Unk_D5(); virtual void Unk_D6(); virtual void Unk_D7();
     virtual void Unk_D8(); virtual void Unk_D9(); virtual void Unk_DA(); virtual void Unk_DB(); virtual void Unk_DC(); virtual void Unk_DD();
-    virtual void InitiateGetUpPackage();  // DE
+    virtual void Unk_DE();
     virtual void Unk_DF(); virtual void Unk_E0(); virtual void Unk_E1(); virtual void Unk_E2();
     virtual void Unk_E3();
     virtual void Unk_E4();
-    virtual void StopCombat();  // E5
+    virtual void Unk_E5();
     virtual void Unk_E6(); virtual void Unk_E7(); virtual void Unk_E8(); virtual void Unk_E9(); virtual void Unk_EA(); virtual void Unk_EB();
     virtual void Unk_EC(); virtual void Unk_ED(); virtual void Unk_EE(); virtual void Unk_EF(); virtual void Unk_F0(); virtual void Unk_F1();
     virtual void Unk_F2(); virtual void Unk_F3(); virtual void Unk_F4(); virtual void Unk_F5(); virtual void Unk_F6(); virtual void Unk_F7();
@@ -359,7 +319,6 @@ public:
     virtual void Unk_11C(); virtual void Unk_11D(); virtual void Unk_11E(); virtual void Unk_11F(); virtual void Unk_120(); virtual void Unk_121();
     virtual void Unk_122(); virtual void Unk_123(); virtual void Unk_124(); virtual void Unk_125(); virtual void Unk_126(); virtual void Unk_127();
 
-    ActorHandle    GetHandle();                                      // callee at 0x687400
     bool           IsInRagdollState() const;                         // callee at 0x687c20
     bool           GetMount(NiPointer<Actor>& a_mount);              // callee at 0x6d32c0
     TESObjectWEAP* GetWeapon(bool a_left);                           // callee at 0x6ca140
@@ -368,14 +327,10 @@ public:
     bool           IsOnFlyingMount() const;                          // callee at 0x6abb10
     bool           Dismount();                                       // callee at 0x6ac260
     void           InitiateClearMountPosition();                     // callee at 0x6ac730
-    void           EndInterruptPackage(bool a_arg1);                 // callee at 0x687080
-    TESPackage*    Function67f5b0() const;                           // callee at 0x67f5b0
     bool           Function6abe40(Actor* a_mountActor);              // callee at 0x6abe40, guess: goes to the mount and gets on
     bool           Function6be200();                                 // callee at 0x6be200
     void           Function6d87a0(Actor* a_commander, ActiveEffect* a_command);  // callee at 0x6d87a0
 
-    void EvaluatePackage(bool a_immediate, bool a_resetAI);  // 0x67f7b0
-    void Function68cb60(std::int32_t a_arg1, void* a_arg2);  // 0x68cb60, guess: ends the current action of the process
     bool IsFollowing(Actor* pTarget);                        // 0x69ff80
     void ActivatedReference(TESObjectREFR* reference, TESBoundObject* object, int count, bool crime);  // 0x6a77c0
     void PreloadPermanentMagic();                            // 0x6d63e0
@@ -388,11 +343,7 @@ public:
     // True when one bit of boolFlags is set.
     bool HasMountState(MountStateShift state) const { return ((boolFlags >> state) & 1) != 0; }
 
-    // Whether the actor is getting on or off a mount.
-    bool IsGettingOnOffMount() const { return HasMountState(kGettingOnOffMount); }
 
-    // The level the process runs at; an actor without a process has none.
-    PROCESS_TYPE GetProcessLevel() const { return currentProcess ? currentProcess->processLevel : PROCESS_TYPE::kNone; }
 
     // The controller that moves the actor, or nothing without a process.
     bhkCharacterController* GetCharController() const { return currentProcess ? currentProcess->GetCharController() : nullptr; }
@@ -432,7 +383,6 @@ class PlayerCharacter : public Character
 public:
     virtual void Unk_12A(); virtual void Unk_12B(); virtual void Unk_12C(); virtual void Unk_12D(); virtual void Unk_12E();
 
-    bool Function7517d0() const;                                     // callee at 0x7517d0
     bool Function748cf0(const BSTSmartPointer<BipedAnim>& a_anim);   // callee at 0x748cf0
     void Function755000(BSLight* a_light, bool a_firstPerson);       // callee at 0x755000
     void Function75dc90();                                           // callee at 0x75dc90; a free function in the merged unit, which does not use its parameter

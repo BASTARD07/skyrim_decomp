@@ -102,7 +102,7 @@ public:
 };
 static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 
-// The image has the destructor of this list out of line.
+// noinline: own body at 0x6d0360 (merged as the destructor of this list), which 0x7f8e30 calls
 template <>
 BSSimpleList<ImpactData*>::~BSSimpleList();  // callee at 0x6d0360
 

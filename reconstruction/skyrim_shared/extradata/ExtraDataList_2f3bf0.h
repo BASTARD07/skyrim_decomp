@@ -7,11 +7,11 @@
 // BSExtraData, BaseExtraList: EXE_RTTI
 // BSExtraData::GetType, BSExtraData::IsNotEqual, BSExtraData::next, a_rhs, BaseExtraList::data, BaseExtraList::presence, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, ExtraDataType, kStartingPosition, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetExtraDataUnsafe, ExtraDataList::GetLocation, ExtraDataList::RemoveExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList::GetEditorLocation, ExtraDataList::RemoveFollower: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ExtraDataList::GetEditorLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ExtraDataList::RemoveExtra, ExtraDataList::IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ExtraDataList::GetLeveledItem: GUESS(low); the names the merged units for these addresses use
 // BGSLocation, Actor, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
-// a_follower, a_extra, a_destroy, guard: GUESS(low)
+// a_extra, a_destroy, guard: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
 #pragma once
 
@@ -34,7 +34,7 @@ enum class ExtraDataType
 class BSExtraData
 {
 public:
-    virtual ~BSExtraData() {}                                 // 00
+    virtual ~BSExtraData();                                   // 00
     virtual ExtraDataType GetType() const;                    // 01
     virtual bool IsNotEqual(const BSExtraData* a_rhs) const;  // 02
 
@@ -60,7 +60,6 @@ public:
     BSExtraData* GetExtraDataUnsafe(ExtraDataType a_type) const;            // callee at 0x1571c0
     BGSLocation* GetEditorLocation() const;                                 // callee at 0x16a340
     BGSLocation* GetLocation() const;                                       // callee at 0x16a1f0
-    void         RemoveFollower(const BSPointerHandle<Actor>& a_follower);  // callee at 0x162d80
     BSExtraData* GetLeveledItem() const;                                    // callee at 0x164830
     void         RemoveExtraDataUnsafe(BSExtraData* a_extra, bool a_destroy);  // callee at 0x156ea0; unlinks a record, the lock is held
 
