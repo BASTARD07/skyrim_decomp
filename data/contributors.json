@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 821,
-      "matched_bytes": 102861
+      "verified_matches": 823,
+      "matched_bytes": 103207
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -403,8 +403,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6630,
-      "matched_bytes": 838227
+      "verified_matches": 6757,
+      "matched_bytes": 864488
     }
   }
 }
