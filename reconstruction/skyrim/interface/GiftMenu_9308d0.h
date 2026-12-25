@@ -5,6 +5,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140a3d8e0.cpp:6 (BSTArrayIterator::BSTArrayIterator)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140219d00.cpp:315 (BSTArrayIterator::operator*)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140219d00.cpp:318 (BSTArrayIterator::operator++)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140184800.cpp:169 resembles BSTArray::GetData (named by the origin check after the code was written; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_2_o2.cpp:122 resembles BSTArray::begin (named by the origin check after the code was written; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_2_o2.cpp:127 resembles BSTArray::end (named by the origin check after the code was written; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403559b0.cpp:62 resembles BSTArray::Clear (named by the origin check after the code was written; CC0-1.0)
 // GiftMenu, GiftMenu::itemList, GiftMenu::itemCard, GiftMenu::unk58, ItemList, ItemCard, TESForm, TESObjectREFR, Actor, ActorHandle, InventoryChanges: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); declared as in bsscript/GameFunctions_35c9a0.h
 // BSTArrayIterator, BSTArrayIterator::current, BSTArray::GetData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bscore/BSTArray_524890.h
