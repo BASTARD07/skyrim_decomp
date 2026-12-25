@@ -14,7 +14,7 @@
 // The point the shot looks at. Also passes the turn of the shot's camera node to the player's camera.
 NiPoint3 BGSCameraShot::GetTargetPos()
 {
-    NiPoint3 position = g_pointZero331c458;
+    NiPoint3 position = g_zeroPoint331c458;
     if (data.targetPercentBetweenActors > 0.0f) {
         position = g_vats31a5720->GetTargetPercentagePos(data.targetPercentBetweenActors);
     } else if (targetNode) {

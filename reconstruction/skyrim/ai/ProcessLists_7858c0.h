@@ -16,7 +16,7 @@
 // Actor, Actor::EndDialogue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); EndDialogue in slot 0DA as in RE/A/Actor.h
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::GetCurrentTarget, Actor::IsInDialogue: CRASHLOGGER_PDB(59818@2026.10.24); IsInDialogue as in the merged unit skyrim/ai/ActorProcess_6f70a0.h
-// TESForm::unk1B, TESForm::unk1C, TESForm::Slot01 to TESForm::SlotD9: GUESS(low); slots this unit does not call
+// TESForm::unk1B, TESForm::unk1C, TESForm::Slot01 to TESForm::Slot3A, TESObjectREFR::Slot3B to TESObjectREFR::SlotA1, Actor::SlotA2 to Actor::SlotD9: GUESS(low); slots this unit does not call
 // ActorRefPtr, ObjectRefPtr: STANDIN GUESS(low); local names for the shared smart pointer
 // g_player: GUESS(low); the player pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -28,7 +28,7 @@
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
-// The slots of this class and of the classes over it, up to the one that is called.
+// The slots up to the one that is called stand in the class that adds them: 01 to 3A here, 3B to A1 in TESObjectREFR, A2 to D9 in Actor.
 class TESForm
 {
 public:
@@ -91,6 +91,20 @@ public:
     virtual void Slot38();  // 38
     virtual void Slot39();  // 39
     virtual void Slot3A();  // 3A
+
+    std::uint64_t sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D
@@ -194,6 +208,14 @@ public:
     virtual void Slot9F();  // 9F
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
+};
+
+using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
+using ObjectRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
+
+class Actor : public TESObjectREFR
+{
+public:
     virtual void SlotA2();  // A2
     virtual void SlotA3();  // A3
     virtual void SlotA4();  // A4
@@ -250,27 +272,6 @@ public:
     virtual void SlotD7();  // D7
     virtual void SlotD8();  // D8
     virtual void SlotD9();  // D9
-
-    std::uint64_t sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-using ObjectRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
-
-class Actor : public TESObjectREFR
-{
-public:
     virtual void EndDialogue();  // DA
 
     ObjectRefHandle GetCurrentTarget();  // callee at 0x67f470

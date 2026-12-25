@@ -8,7 +8,7 @@
 // BGSCameraShot, BGSCameraShot::data, CAMERA_SHOT_DATA, CAMERA_SHOT_DATA::targetPercentBetweenActors, NiPoint3, x, y, z, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject, NiAVObject::local, NiAVObject::world, VATS, PlayerCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, without the bases
 // BGSCameraShot::targetNode, BGSCameraShot::cameraNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiMatrix3::ToEulerAnglesXYZ, a_x, a_y, a_z: SYMBOLS(tesv-2013-map); declared in gamebryo/nimain/NiMatrix3_eddc30.h
-// BGSCameraShot::hasRotationKeys, g_pointZero331c458: GUESS(low); named as in BGSCameraShot_318f20.h
+// BGSCameraShot::hasRotationKeys, g_zeroPoint331c458: GUESS(low); named as in BGSCameraShot_318f20.h
 // PlayerCamera::Function8f9310: GUESS(low); named as in PlayerCamera_8f8c70.h
 // BGSCameraShot::GetTargetPos, VATSLocation::VATS_GetTargetPercentagePos (VATS::GetTargetPercentagePos here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // g_vats31a5720, g_playerCamera31a5478: GUESS(low); named as in ActorUpdater_7839c0.h and BGSSaveLoadManager_6231f0.h
@@ -39,7 +39,7 @@ public:
     float z;  // 8
 };
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
-extern const NiPoint3 g_pointZero331c458;  // data at 0x331c458
+extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 
 class NiTransform
 {
