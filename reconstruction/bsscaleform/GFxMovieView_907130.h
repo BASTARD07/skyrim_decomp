@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the sources the included header names).
-// Code origin: declarations; GPtr follows the merged headers named under Adapted bodies
-// Adapted bodies: GPtr from the merged bsscaleform/BSScaleformManager_1170350.h and FreeFunction_1178880.h
+// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the pinned image listing; the sources the included header names).
+// Code origin: declarations; GPtr and the constructor of GViewport follow the merged headers named under Adapted bodies, the constructor of GRectF is written from the pinned image listing
+// Adapted bodies: GPtr from the merged bsscaleform/BSScaleformManager_1170350.h and FreeFunction_1178880.h; the GViewport constructor from the merged skyrim/interface/BookMenu_908720.h, with its two lines of defaults in the order of the default constructor in momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420f21b0.cpp:58 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420f21b0.cpp:58
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The game links a changed copy of this library, whose classes stand in no class table of the image; the slots are those of the community headers and agree with the pinned image listing.
 // GFxMovieView, GFxMovieView::ScaleModeType, GFxMovieView::IsAvailable, GFxMovieView::GetVariable, GFxMovieView::SetViewport, GFxMovieView::SetViewScaleMode, GFxMovieView::GetVisibleFrameRect, GFxMovieView::SetSafeRect, GFxMovieView::Advance, GFxMovieView::Display, GFxMovieView::SetBackgroundAlpha, GFxMovieView::SetMouseCursorCount, GFxMovieView::Release, a_pathToVar, a_val, a_viewDesc, a_type, a_rect, a_deltaT, a_frameCatchUpCount, a_alpha, a_count, a_methodName, a_args, a_numArgs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

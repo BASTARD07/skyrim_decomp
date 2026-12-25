@@ -64,8 +64,6 @@ public:
     explicit BSPointerHandle(T* a_object);  // callee at 0x17e640 for TESObjectREFR and 0x17e4b0 for Actor
     // Holds a number that is known already.
     explicit BSPointerHandle(std::uint32_t a_handle) : handle(a_handle) {}
-    // Names the same object as the other handle.
-    BSPointerHandle(const BSPointerHandle& a_rhs) = default;
 
     bool operator==(const BSPointerHandle& a_rhs) const { return handle == a_rhs.handle; }
 

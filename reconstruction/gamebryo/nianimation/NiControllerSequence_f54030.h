@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name).
-// Code origin: adapted from the cited f4_decomp body; the cited fnv_decomp body, read after the match, has the same steps; offsets, sizes and slots come from the pinned image listing
+// Code origin: adapted from the cited f4_decomp body; the cited fnv_decomp body, read for comparison, has the same steps; offsets, sizes and slots come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c11dc0.cpp:276
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollersequence_noehsc_variant.cpp:1338

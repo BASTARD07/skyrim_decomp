@@ -28,11 +28,5 @@ public:
     void Functionec3aa0(void** a_group, bool a_mode);  // callee at 0xec3aa0; guess: waits for the group to end
 };
 
-// The sink holds nothing, so its destructor does nothing.
-template <>
-inline BSTEventSink<CellAttachDetachEvent>::~BSTEventSink()
-{
-}
-
 // guess: ends the watch over one collision object; the answer tells whether to go on
 BSContainer::ForEachResult Function4cf1e0(bhkNiCollisionObject* a_collisionObject);  // callee at 0x4cf1e0

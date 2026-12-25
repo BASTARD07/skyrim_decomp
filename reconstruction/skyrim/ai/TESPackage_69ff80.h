@@ -76,7 +76,6 @@ public:
 
     virtual void Unk_3B(); virtual void Unk_3C(); virtual void Unk_3D(); virtual void Unk_3E(); virtual void Unk_3F();
 
-
     // Whether the references of this form are resolved.
     bool IsInitialized() const { return (formFlags >> kInitializedBit) & 1; }
 

@@ -13,7 +13,7 @@
 // CFilter::GetLayer, CFilter::GetSystemGroup, CFilter::SetNoCollideWithCharController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // bhkWorld::LockForRead, bhkWorld::UnlockForRead, bhkWorld::LockForWrite, bhkWorld::UnlockForWrite: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkRigidBody.h
 // WorldLock, WorldLockMode, kRead, kWrite, WorldLock::world, mode, owner, a_mode: GUESS(low); as in the merged bshavok/bhkRigidBody.h
-// bhkSerializable::serializable, hkpWorldObject::collidable, bhkWorld::unk0020: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkSerializable::serializable, bhkWorld::unk0020: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkWorldObject::GetCollidableRW, bhkWorldObject::UpdateCollisionFilter, bhkWorldObject::SetCollisionFilter, bhkWorldObject::GetHavokBody, bhkWorldObject::GetCollidable, bhkWorldObject::GetCollisionFilter, bhkWorld::Function104df50: GUESS(low); the names the merged units for these addresses use
 // bhkWorld::Function104df60: GUESS(low); the name in the merged bsmain/Main.cpp; the merged unit for this address and CrashLogger have bhkWorld::sub_140DA94F0
 // Function1048140, a_key: GUESS(low); as in the merged unit bshavok/FreeFunction_1048140.h

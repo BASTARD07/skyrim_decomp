@@ -11,10 +11,10 @@
 // Removes the temporary effects and the decals of a cell. Each list is searched under its own lock.
 void ProcessLists::RemoveTempEffectsForCell(const TESObjectCELL* cell)
 {
-    const CellEffectPredicate predicate(cell);
-    SpinLockGuard6437f0           lock(globalEffectsLock);
+    const CellEffectPredicate  predicate(cell);
+    BSAutoLock<SpinLock6437f0> lock(globalEffectsLock);
     Function789ef0(globalTempEffects, predicate);
-    lock = SpinLockGuard6437f0(magicEffectsLock);
+    lock = BSAutoLock<SpinLock6437f0>(magicEffectsLock);
     Function789ef0(magicEffects, predicate);
     g_decalManager21a3df8->RemoveAllDecalsFromCell(cell);
 }

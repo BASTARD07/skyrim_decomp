@@ -13,9 +13,10 @@ bool BGSOverridePackCollection::ValidPackListForQuestFilter(TESForm* apForm, TES
 {
     if (apForm) {
         if (apForm->formType == FormType::FormList) {
-            BGSListForm* list = static_cast<BGSListForm*>(apForm);
-            bool         valid = true;
-            for (BSTArrayIterator<TESForm*> it = begin(list->forms); it != end(list->forms);) {
+            BGSListForm*               list = static_cast<BGSListForm*>(apForm);
+            bool                       valid = true;
+            BSTArrayIterator<TESForm*> it = begin(list->forms);
+            while (it != end(list->forms)) {
                 TESForm* form = *it;
                 if (form && form->formType == FormType::Package) {
                     TESPackage* package = static_cast<TESPackage*>(form);
@@ -34,7 +35,8 @@ bool BGSOverridePackCollection::ValidPackListForQuestFilter(TESForm* apForm, TES
                 } else {
                     valid = false;
                 }
-                // An entry that does not fit ends the walk by moving to the end of the list.
+                // NOTE: original: an entry that does not fit ends the walk by moving to the end, as the merged TESObjectCELL::IsOnLockList2be800 does
+                // with a form list too.
                 if (valid) {
                     ++it;
                 } else {

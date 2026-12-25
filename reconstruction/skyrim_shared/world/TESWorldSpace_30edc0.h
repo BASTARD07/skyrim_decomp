@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_4_f4.cpp:28
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1814
 // context, guard, deleter, kMemoryContext: GUESS(low)
-// TESWorldSpace, HashMapDeleter: from skyrim_shared/world/TESWorldSpace_2f3bf0.h; labelled there
+// TESWorldSpace, CellID: from skyrim_shared/world/TESWorldSpace_2f3bf0.h; HashMapDeleter: from bscore/BSTHashMap_3dad50.h; labelled there
 #pragma once
 
 #include "skyrim_shared/world/TESWorldSpace_2f3bf0.h"

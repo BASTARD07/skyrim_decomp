@@ -1,8 +1,9 @@
 // Source exposure: mixed (sibling sources; sibling symbol map; community declarations; the image's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: written from the pinned image listing; the order of the steps follows the position-key twin in the cited sibling body
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_0_f5.cpp:192
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_0_f5.cpp:227
-// Adapted bodies: NiFloatData::GetAnim and the NiFloatData constructor (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiFloatData.cpp:5 and :21, MIT); NiPathController::GetPctKeys from the position-key accessor of the cited sibling (CC0-1.0); NiFloatKey::GetKeyAt follows the merged NiAnimationKey_f602e0.h
+// Adapted bodies: NiFloatData::GetAnim and the NiFloatData constructor (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiFloatData.cpp:5 and :21, MIT); NiPathController::GetPctKeys from its twin for the position keys, GetPathKeys, in momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_0_f5.cpp:192 (CC0-1.0); NiFloatKey::GetKeyAt follows the merged NiAnimationKey_f602e0.h
 // NiPathController, NiTimeController, NiFloatData: EXE_RTTI; NiPathController is a partial view
 // NiPosData, NiObjectNET: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // NiFloatData::GetAnim, numKeys, keys, type, keySize, NiFloatKey, KeyType, kNoInterp, GetKeyAt, a_index, a_keySize, _time, _value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -49,7 +50,7 @@ public:
     // Starts without keys.
     NiFloatData() : numKeys(0), keys(nullptr), type(NiFloatKey::KeyType::kNoInterp), keySize(0) {}
 
-    // The engine's objects come from its own allocator. NOTE: only the allocation is declared here, as in the solved units.
+    // The engine's objects come from its own allocator. NOTE: only the allocation is declared here, as in the merged units.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     // callee at 0xf60d00, declared only; releases the old keys and takes the given ones

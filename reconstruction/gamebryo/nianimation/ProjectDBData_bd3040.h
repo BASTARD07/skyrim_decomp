@@ -8,22 +8,20 @@
 // m_wordVariableValues: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbVariableValue::i, hkbVariableValue::f, hkbBehaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BShkbUtils, BShkbUtils::GetCurrentVariableSetFromGraph: CRASHLOGGER_PDB(59818@2026.10.24)
-// variableIndices, BShkbHkxDB::ProjectDBData::FindVariableIndex, hkbVariableValue::hkbVariableValue, a_graph, a_value, variableSet, index, found, unk00, entry, operator==, a_out, a_key, a_lhs, a_rhs: GUESS(low)
+// variableIndices, BShkbHkxDB::ProjectDBData::FindVariableIndex, hkbVariableValue::hkbVariableValue, a_graph, a_value, variableSet, index, found, unk00, entry, a_out, a_key: GUESS(low)
 // hkArray: from bshavok/hkArray.h; hkReferencedObject: from bshavok/hkReferencedObject.h; BSTHashMap: from bscore/BSTHashMap_3dad50.h; BShkbAnimationGraph: from gamebryo/nianimation/BShkbAnimationGraph_bd2ff0.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSFixedString_95fb80.h"
 #include "bscore/BSTHashMap_3dad50.h"
 #include "bshavok/hkArray.h"
 #include "bshavok/hkReferencedObject.h"
 #include "gamebryo/nianimation/BShkbAnimationGraph_bd2ff0.h"
 
 class hkbBehaviorGraph;
-
-// A pooled string is known by the address of its text.
-inline bool operator==(const BSFixedString& a_lhs, const BSFixedString& a_rhs) { return a_lhs.value == a_rhs.value; }
 
 // The hash of a pooled string is that of the address of its text.
 inline void HashKeyce25f0(std::uint32_t& a_out, const BSFixedString& a_key) { HashKeyce25f0(a_out, a_key.value); }
@@ -38,7 +36,7 @@ namespace BShkbHkxDB
         // The number of a behavior variable, or -1 when the project has no variable of this name.
         std::int32_t FindVariableIndex(const BSFixedString& a_variableName) const
         {
-            const auto* const entry = variableIndices.table.Find(a_variableName);
+            const auto* const entry = variableIndices.Find(a_variableName);
             if (entry) {
                 return entry->second;
             }

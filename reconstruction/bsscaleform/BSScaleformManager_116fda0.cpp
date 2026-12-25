@@ -19,7 +19,7 @@ bool BSScaleformManager::LoadMovie(IMenu* a_menu, GPtr<GFxMovieView>& a_viewOut,
     GPtr<GFxMovieView>   view;
     FixedString260       path;
     if (GetMovieFilename(a_fileName, path)) {
-        if (LoadMovieDef(path.c_str(), movieDef)) {
+        if (LoadMovieDef(movieDef, path.c_str())) {
             view = movieDef->CreateInstance(MemoryParams(), true);
             if (view) {
                 result = true;

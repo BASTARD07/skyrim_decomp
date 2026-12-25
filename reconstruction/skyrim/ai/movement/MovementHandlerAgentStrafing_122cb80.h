@@ -11,13 +11,14 @@
 // BSAngleWrap, aAngle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IMovementState::CanStrafe (a member of MaxSpeeds here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); guess: the test of the four sideways speeds belongs to it
 // Movement, SPEED_DIRECTIONS, kLeft, kRight, kForward, kBack, kRotations, kTotal, Movement::MaxSpeeds, kWalk, kRun, speeds, rotateWhileMovingRun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/M/Movement.h
-// g_strafeAngle20d4920, kPi, kMinAngle, kTwoPi, kDegToRad, kMinimumSpeed, direction, speed, turn, maxSpeeds, data, heading: GUESS(low)
-// MovementAgent, IMovementHandlerAgent, IMovementHandlerAgent::UpdateSmallDelta, the update data: from skyrim/ai/movement/MovementAgent_122cb80.h; labelled there
+// g_strafeAngle20d4918, kPi, kMinAngle, kTwoPi, kDegToRad, kMinimumSpeed, direction, speed, turn, maxSpeeds, data, heading: GUESS(low)
+// MovementAgent, IMovementHandlerAgent, IMovementHandlerAgent::UpdateSmallDelta, the update data: from skyrim/ai/movement/MovementAgent_122cb80.h; Setting: from bsmain/Setting_116fda0.h; labelled there
 #pragma once
 
 #include <cmath>
 #include <cstdint>
 
+#include "bsmain/Setting_116fda0.h"
 #include "skyrim/ai/movement/MovementAgent_122cb80.h"
 
 constexpr float kPi = 3.1415927f;
@@ -81,7 +82,7 @@ namespace Movement
 constexpr float kMinimumSpeed = 5.0f;
 
 // How far, in degrees, the move may point away from the actor's facing (a settings value).
-extern float g_strafeAngle20d4920;  // rva: 0x20d4920
+extern Setting g_strafeAngle20d4918;  // rva: 0x20d4918
 
 // Partial view: MovementHandlerAgent, which stands between this class and MovementAgent and IMovementHandlerAgent, is left out.
 class MovementHandlerAgentStrafing : public MovementAgent, public IMovementHandlerAgent

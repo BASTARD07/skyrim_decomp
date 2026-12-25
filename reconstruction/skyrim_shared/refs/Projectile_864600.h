@@ -11,7 +11,7 @@
 // CrashLogger types light as a BSLight; the merged body at 0x150cff0, which the destructor hands it to, takes a NiLight.
 // weaponDamage, explosionTimer, unk1A4, BSSoundHandle, soundID, assumeSuccess, state, ActorCause, BGSProjectile, BGSExplosion, EffectSetting, InventoryEntryData, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/Projectile.h, the members sit 8 bytes further on in this build
 // Projectile::RemoveImpacts, Projectile::GetProjectileBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// QueuedFilePtr, file, held, remaining: GUESS(low); as in the merged bssystem/BSAutoQueuedResourceCollection_152470.h
+// remaining: GUESS(low)
 // ActorCause::IncRefCount, ActorCause::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ImpactData, ModelDBHandle, ModelDBHandle::entry, BSSoundHandle::Functioncc9dd0, Projectile::GetDesiredTarget, Projectile::TestFlag, Projectile::HasExplosionTimer, a_bit, QueuedFile::refCount: GUESS(low)
 // kActiveInInventoryBit, kProjectileContext, kPhantomContext, unk0B0 to unk1D8, Unk_A2 to Unk_C1: GUESS(low); kActiveInInventoryBit after the flag ACTIVE_IN_INVENTORY of the cited Fallout 4 file, here as a bit number
@@ -65,22 +65,8 @@ public:
     long refCount;  // 08
 };
 
-// A counted reference to a queued file.
-class QueuedFilePtr
-{
-public:
-    ~QueuedFilePtr()
-    {
-        QueuedFile* const held = file;
-        if (held) {
-            held->DecRefCount();
-        }
-    }
-
-    QueuedFile* file;  // 00
-};
-
-// Keeps a model of the model database in use.
+// Keeps a model of the model database in use. guess: the same kind of handle as ModelHandle in ShaderReferenceEffect_5e0220.h, whose release is a call with
+// the entry; here the destructor is the call.
 class ModelDBHandle
 {
 public:
@@ -162,7 +148,7 @@ public:
     std::uint32_t                    castingSource;        // 168
     std::uint32_t                    unk16C;               // 16C
     EffectSetting*                   avEffect;             // 170
-    QueuedFilePtr                    projectileDBFiles;    // 178
+    NiPointer<QueuedFile>            projectileDBFiles;    // 178
     ModelDBHandle                    muzzleFlashDBHandle;  // 180
     NiPointer<NiRefObject>           unk188;               // 188
     std::uint32_t                    unk190[4];            // 190

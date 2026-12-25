@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1814
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x30edc0 TESWorldSpace::ClearCellMap
-// Adapted bodies: none in this file; the clearing of the table is in skyrim_shared/world/TESWorldSpace_2f3bf0.h
+// Adapted bodies: none in this file; the clearing of the table is in bscore/BSTHashMap_3dad50.h
 #include "TESWorldSpace_30edc0.h"
 
 #include "bscore/AutoMemContext.h"
@@ -24,6 +24,6 @@ void TESWorldSpace::ClearCellMap()
     if (!IsTemporary()) {
         BSWriteLockGuard guard(g_lock31df4d0);
         HashMapDeleter<CellID, TESObjectCELL*> deleter;
-        cellMap.table.KillTable(deleter, true);
+        cellMap.KillTable(deleter, true);
     }
 }

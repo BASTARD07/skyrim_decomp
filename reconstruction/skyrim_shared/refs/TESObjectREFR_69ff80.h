@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: declarations only, except the one-line helpers; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
-// Adapted bodies: Actor::HasMountState and ActorState::IsSwimming from the cited sibling files (CC0-1.0); TESObjectREFR::GetObjectReference from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESObjectREFR.h:411 (MIT)
+// Adapted bodies: Actor::HasMountState from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_0_f4.cpp:92 and ActorState::IsSwimming from src/f4global/f4g_1406dbfd0.cpp:618 there (CC0-1.0); TESObjectREFR::GetObjectReference from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESObjectREFR.h:411 (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_2_f2.cpp:79 (names only; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:511 resembles ActorState::IsSwimming (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -41,7 +41,7 @@
 // ActorProcess::GetTarget, ActorProcess::GetFollowTarget, ActorProcess::SetPlantedExplosiveFlag, a_set: GUESS(low); as in the merged units for these addresses
 // ActorProcess::Function701e60, ActorProcess::Function726ce0, a_actor, a_commanderHandle, a_commanded: GUESS(low)
 // ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectRefHandlePtr: GUESS(low); a short name for the shared smart pointer
+// ObjectRefHandlePtr, ReferencePtr: GUESS(low); short names for the shared smart pointer over the two copies of the lookup
 // g_actor31df300, g_player3230778: GUESS(low); as in the merged units skyrim/ai/FleePackage_7ba6b0.h and bsscript/Actor_a02de0.h
 // unk70 to unk200, unk11, unk12, unk14, unk9C, unk0F4, Unk_01 to Unk_127: GUESS(low)
 // TESForm, TESBoundObject: from skyrim_shared/forms/TESForm_3f2180.h; ExtraDataList: from skyrim_shared/extradata/ExtraDataList_2f3bf0.h; BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandle_5e4540.h; IAnimationGraphManagerHolder, IMovementState, ActorValueOwner, NiPoint3, BSSpinLock and BSTEventSink: from the other included headers; labelled there
@@ -92,6 +92,7 @@ class BSTSmartPointer;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ActorHandle = BSPointerHandle<Actor>;
 using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
+using ReferencePtr = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
 enum class ITEM_REMOVE_REASON
 {
@@ -342,8 +343,6 @@ public:
 
     // True when one bit of boolFlags is set.
     bool HasMountState(MountStateShift state) const { return ((boolFlags >> state) & 1) != 0; }
-
-
 
     // The controller that moves the actor, or nothing without a process.
     bhkCharacterController* GetCharController() const { return currentProcess ? currentProcess->GetCharController() : nullptr; }

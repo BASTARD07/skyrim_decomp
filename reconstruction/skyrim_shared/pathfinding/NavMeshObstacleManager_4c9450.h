@@ -9,7 +9,7 @@
 // NavMeshObstacleManager::ClearAllObstacles, NavMeshObstacleManager::ProcessAllObstacles, NavMeshObstacleManager::UpdateObstacle, ObstacleA, FormIDMap, QueuedRefsToAddA, QueuedRefsToRemoveA, ObstaclesUpdateA, ObstaclesToAddToUpdateA, ObstaclesToRemoveFromUpdateA, ColObjToObstacleMap, QueuedClosedDoorA, QueuedOpenDoorA, QueuedRemovedDoorA, OpenDoorMap, ClosedDoorMap, CurrentNavMeshTaskMap, ProcessedTasks, BackgroundTasks, ObstacleTaskData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); matched to the members here by order
 // TESObjectREFR, bhkNiCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // g_obstacleManager21a05a8, ReferenceMap, ObstacleMap, TaskMap, ObstacleTask, taskGroup, flag09, formID, a_obstacle, unk08, unk0A, unk0C, unk14, unk190, unk198, unk208, unk210, unk228, unk240: GUESS(low)
-// BSTHashMap, BSTScatterTable: from bscore/BSTHashMap_3dad50.h; BSTArray: from bscore/BSTArray.h; BSTEventSink: from declarations/BSTEventSink.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; labelled there
+// BSTHashMap, BSTScatterTable: from bscore/BSTHashMap_3dad50.h; BSTArray: from bscore/BSTArray.h; BSTEventSink: from bscore/BSTEventSink.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -17,7 +17,7 @@
 
 #include "bscore/BSTArray.h"
 #include "bscore/BSTHashMap_3dad50.h"
-#include "declarations/BSTEventSink.h"
+#include "bscore/BSTEventSink.h"
 #include "gamebryo/nimain/NiRefObject_435d30.h"
 #include "gamebryo/nimain/NiPointer_f54030.h"
 
@@ -43,6 +43,16 @@ public:
     std::uint32_t                              unk14;      // 14
     BSTArray<NiPointer<BSNavmeshObstacleData>> ObstacleA;  // 18
 };
+
+// noinline: own body at 0x4d1b00, which 0x4c8fd0 calls
+template <>
+template <>
+void BSTScatterTable<std::uint32_t, NiPointer<BSNavmeshReferenceObstacleArray>>::KillTable(void (&a_functor)(const std::uint32_t&, const NiPointer<BSNavmeshReferenceObstacleArray>&), bool a_freeMemory);  // callee at 0x4d1b00
+
+// noinline: own body at 0x4d1bf0, which 0x4c8fd0 calls
+template <>
+template <>
+void BSTScatterTable<bhkNiCollisionObject*, NiPointer<BSNavmeshObstacleData>>::KillTable(void (&a_functor)(bhkNiCollisionObject* const&, const NiPointer<BSNavmeshObstacleData>&), bool a_freeMemory);  // callee at 0x4d1bf0
 
 // The table from a navmesh to the work queued for it.
 // noinline: own body at 0x4d2f40 (merged), which 0x4c8fd0 calls

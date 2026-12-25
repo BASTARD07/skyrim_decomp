@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1459
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:91296
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:511
 // Adapted bodies: GetCharControllerFilter from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1459 (CC0-1.0)
-// SetPhysicsWorldFunctor, RemoveAttachmentsFromWorldFunctor, GetCharControllerFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_8_f4.cpp:336 (the functor with its flag; names only; CC0-1.0)
+// SetPhysicsWorldFunctor, RemoveAttachmentsFromWorldFunctor, RemoveAttachmentsFromWorldFunctor::bRemoved (removed here), GetCharControllerFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetCCWantState: GUESS(low); the name f4g_140d76e30.cpp gives in a comment to the callee at the same step
 // g_footIkSingleton, BGSFootIkRaycastInterfaceDB: GUESS(low); the names the merged units for these addresses use
 // BGSFootIkRaycastInterfaceDB::Function54a560, GetWorldOf, IsImmobile, kHavokScale, kNegativeHalf, a_refr, a_object, a_world, world, flag, collision, body, havokWorld, controller, ragdoll, sitsOrSleeps, cell, oldWorld, worldChanged, group, waterHeight, halfAngle, sine, cosine, rotation, havokObject, worldObject, filter, setWorldFunctor, moveBodies, sceneObject, object3D, objectWorld, lockCount, releaseAttachments, removeFunctor, mount: GUESS(low)
@@ -52,13 +52,14 @@ struct SetPhysicsWorldFunctor
     explicit SetPhysicsWorldFunctor(bhkWorld* a_world) : world(a_world), flag(false) {}
 
     bhkWorld* world;  // 00
-    bool      flag;   // 08
+    bool      flag;   // 08, there in the cited Fallout 4 functor too; the walk over the graphs gets the functor and may set it
 };
 
 // guess: takes what is attached to the ragdoll of a graph out of the world
 struct RemoveAttachmentsFromWorldFunctor
 {
-    bool flag = false;  // 00
+    // Whether something was taken out; the walk over the graphs gets the functor and may set it.
+    bool removed = false;  // 00
 };
 
 // Whether the actor's race never moves.

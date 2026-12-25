@@ -1,15 +1,14 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: adapted from the cited sibling body; layouts and calls follow the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:42 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_1_f4.cpp:256
 // BipedAnim::RemoveBipedTorch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BipedAnim, BipedAnim::root, BipedAnim::objects, BipedAnim::bufferedObjects, BipedAnim::actorRef, BIPOBJECT, BIPOBJECT::item, BIPOBJECT::addon, BIPOBJECT::part, BIPOBJECT::skinTexture, BIPOBJECT::partClone, BIPOBJECT::weaponManager, BIPOBJECT::unk28 to BIPOBJECT::unk70, TESObjectARMA, BGSTextureSet, WeaponAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BipedAnim::RefreshPart, rebuild, owner, kBipedSlotCount, g_bipedRefreshBlocked31df320: GUESS(low); as in the merged unit skyrim_shared/actors/BipedAnim_217dd0.h
 // g_playerHandle3230774: GUESS(low); as in the merged unit skyrim_shared/saveload/BGSSaveLoadManager_6231f0.h
 // kHandToHandMelee: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BipedObjects.h
-// a_useShieldSlot, a_object, kNoSlot, reference, slot, scene, self, player, ReferencePtr, unk04, unk2774: GUESS(low)
-// TESObjectREFR, PlayerCharacter: from skyrim_shared/refs/TESObjectREFR_69ff80.h; ShadowSceneNode: from bsshader/ShadowSceneNode_7f8e30.h; BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_8f9eb0.h; labelled there
+// a_useShieldSlot, a_object, kNoSlot, reference, slot, scene, self, player, unk04, unk2774: GUESS(low)
+// TESObjectREFR, PlayerCharacter, ReferencePtr: from skyrim_shared/refs/TESObjectREFR_69ff80.h; ShadowSceneNode: from bsshader/ShadowSceneNode_7f8e30.h; BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_8f9eb0.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -22,8 +21,6 @@
 class BGSTextureSet;
 class TESObjectARMA;
 class WeaponAnimationGraphManagerHolder;
-
-using ReferencePtr = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
 struct BIPOBJECT
 {

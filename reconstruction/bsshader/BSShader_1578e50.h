@@ -65,7 +65,7 @@ namespace BSGraphics
     };
 }
 
-// Partial view of a hash set of shaders, found by their numbers.
+// Partial view of a hash set of shaders, found by their numbers. What one entry holds is not known, so the general table of bscore/BSTHashMap_3dad50.h is not used.
 template <class T>
 class ShaderMap
 {

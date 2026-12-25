@@ -6,7 +6,7 @@
 // Adapted bodies: CellEffectPredicate from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_f4.cpp:935 (CC0-1.0)
 // BGSDecalManager, BGSDecalManager::RemoveAllDecalsFromCell, CellEffectPredicate, CellEffectPredicate::cell, targetCell, effects, predicate, lock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); RemoveAllDecalsFromCell taken from the call at the same place in the cited body
 // Function789ef0, a_cell, g_decalManager21a3df8: GUESS(low)
-// ProcessLists, TempEffectArray, SpinLockGuard6437f0: from skyrim/ai/ProcessLists_5e4540.h; labelled there
+// ProcessLists, TempEffectArray, BSAutoLock: from skyrim/ai/ProcessLists_5e4540.h; labelled there
 #pragma once
 
 #include "skyrim/ai/ProcessLists_5e4540.h"

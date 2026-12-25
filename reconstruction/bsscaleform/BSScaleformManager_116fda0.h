@@ -1,8 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources the included headers name).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxMovieDef.cpp:10 (MemoryParams::MemoryParams); found by the origin check, nothing was adapted from it
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxMovieDef.cpp:5 (MemoryParams::MemoryParams, the same three values; MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_1_o2.cpp:72 (the same step as BSScaleformManager::LoadMovieDef, as a method of its own with the same tests of the path; read for comparison; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_1_f2.cpp:92 resembles BSScaleformManager::InitMovieViewport (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSScaleformManager, BSScaleformManager::LoadMovie, BSScaleformManager::loader, BSScaleformManager::ScaleModeType, a_menu, a_viewOut, a_fileName, a_mode, a_backGroundAlpha, IMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxResource, GFxResource::AddRef, GFxMovieDef, GFxMovieDef::CreateInstance, a_memParams, a_initFirstFrame, GFxLoader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots agree with the listing
@@ -156,8 +157,8 @@ public:
         return BSScaleformFileOpener::ExistsIn(a_path.c_str());
     }
 
-    // Loads the definition of a movie from its file.
-    bool LoadMovieDef(const char* a_path, GPtr<GFxMovieDef>& a_def)
+    // Loads the definition of a movie from its file. The cited Fallout 4 loader has a method for this step, with the same tests.
+    bool LoadMovieDef(GPtr<GFxMovieDef>& a_def, const char* a_path)
     {
         bool              loaded = false;
         GPtr<GFxMovieDef> movieDef;

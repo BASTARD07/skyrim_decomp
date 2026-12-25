@@ -11,14 +11,15 @@
 // CombatArea::areaForm, CombatArea::unk28, CombatArea::unk2D, CombatAreaRadius::location, CombatAreaRadius::radius, g_clock324430c: GUESS(low); as in the merged unit CombatAreaReference_80ee00.h
 // ReferencePositionInSpace, ReferencePositionInSpace::position, ReferencePositionInSpace::space: GUESS(low); as in the merged unit skyrim_shared/refs/TESObjectREFR_2f0b70.h
 // AITimer::Start, AITimer::IsElapsed, a_time: GUESS(low); as in the merged header CombatBehaviorSavedData.h
-// g_fallbackDistance20a1f48: GUESS(low); as in the merged unit skyrim/ai/combat/CombatBehaviorContextCloseMovement_882920.h
-// RefPtr17ebe0, refr, current, kUpdateInterval, kFollowInterval, a_buffer, Unk_05 to Unk_0A: GUESS(low)
-// CombatController, CombatInventory: from skyrim/ai/combat/CombatController_6a77c0.h; TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_69ff80.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; labelled there
+// g_fallbackDistance20a1f40: GUESS(low); the word as in the merged unit skyrim/ai/combat/CombatBehaviorContextCloseMovement_882920.h, which declares only the value inside the record
+// refr, current, kUpdateInterval, kFollowInterval, a_buffer, Unk_05 to Unk_0A: GUESS(low)
+// CombatController, CombatInventory: from skyrim/ai/combat/CombatController_6a77c0.h; TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_69ff80.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; Setting: from bsmain/Setting_116fda0.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bsmain/Setting_116fda0.h"
 #include "gamebryo/nimain/NiRefObject_435d30.h"
 #include "skyrim/ai/combat/CombatController_6a77c0.h"
 #include "skyrim_shared/refs/TESObjectREFR_69ff80.h"
@@ -26,8 +27,8 @@
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 
-extern float g_clock324430c;         // rva: 0x324430c
-extern float g_fallbackDistance20a1f48;  // rva: 0x20a1f48
+extern float   g_clock324430c;             // rva: 0x324430c
+extern Setting g_fallbackDistance20a1f40;  // rva: 0x20a1f40
 
 // Seconds between two updates of an area.
 constexpr float kUpdateInterval = 1.0f;
@@ -57,8 +58,6 @@ struct ReferencePositionInSpace
     TESForm* space;     // 10
 };
 static_assert(sizeof(ReferencePositionInSpace) == 0x18, "ReferencePositionInSpace size");
-
-using RefPtr17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
 class CombatObject : public NiRefObject
 {
@@ -105,7 +104,7 @@ public:
     {
         if (UpdateRefTimer.IsElapsed()) {
             if (hRef.handle) {
-                const RefPtr17ebe0 refr(hRef);
+                const ReferencePtr refr(hRef);
                 if (!refr) {
                     bActive = false;
                 } else if (!(hRef == pCombatController->GetAttackerHandle())) {

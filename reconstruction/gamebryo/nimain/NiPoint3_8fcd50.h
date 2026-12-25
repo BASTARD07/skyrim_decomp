@@ -3,6 +3,7 @@
 // Adapted bodies: NiPoint3::operator*= from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:89 (MIT); NiPoint3::Unitize from the Normalize of the cited f4_decomp file; NiQuaternion::ToRotation and NiMatrix3::SetCol from the cited f3_decomp file, through the merged gamebryo/nimain/NiQuaternion_2fbdf0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator=, NiPoint3::operator-, NiPoint3::operator+, NiPoint3::operator*=, NiPoint3::Length (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:53 (the copy constructor and the copy assignment, member by member; both have a body of their own in that game; read for comparison; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator-, NiPoint3::operator+ (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -29,7 +30,7 @@ struct NiPoint3
     // Leaves the three floats unset.
     NiPoint3() {}
     NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-    // Copies the three floats one by one.
+    // Copies the three floats one by one, as the class of the cited Fallout 4 header does.
     NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
 
     // Copies the three floats one by one.

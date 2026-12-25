@@ -16,11 +16,11 @@ float ActorValueOwner::GetAttackStaminaCost(ActorValueOwner* a_owner, BGSAttackD
     const bool bash = (a_attack->data.flags & AttackData::kBashAttack) != 0;
     const bool power = (a_attack->data.flags & AttackData::kPowerAttack) != 0;
     if (bash) {
-        cost = power ? g_powerBashStamina20a7be0 : g_bashStamina20a7bc8;
+        cost = power ? g_powerBashStamina20a7bd8.GetFloat() : g_bashStamina20a7bc0.GetFloat();
     } else if (power) {
         TESObjectWEAP* weapon = actor->GetWeapon(false);
         cost = weapon ? weapon->weight : 1.0f;
-        cost = (cost * g_staminaWeaponMult20a7ef8 + g_staminaWeaponBase20a7ee0) * g_staminaScale20a7f10;
+        cost = (cost * g_staminaWeaponMult20a7ef0.GetFloat() + g_staminaWeaponBase20a7ed8.GetFloat()) * g_staminaScale20a7f08.GetFloat();
         BGSEntryPoint::HandleEntryPoint(kModPowerAttackStamina, actor, weapon ? weapon : g_unarmedWeapon31df2c0, &cost);
     }
 

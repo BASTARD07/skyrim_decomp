@@ -6,7 +6,7 @@
 // Adapted bodies: ProcessLists::SuspendReferenceTempEffects(ObjectRefHandle) and SuspendIfReference from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_o2.cpp:1108 (CC0-1.0)
 // SuspendIfReference, hRef, apEffect: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_ref, effect, functor, lock, handle: GUESS(low); the overload with the reference has no name in the cited file, so it is given the name of the one it calls
-// ProcessLists, SpinLockGuard6437f0: from skyrim/ai/ProcessLists_5e4540.h; BSTempEffect, ReferenceEffect: from skyrim_shared/tempeffects/ReferenceEffect_784ad0.h; TESObjectREFR, ObjectRefHandle: from skyrim_shared/refs/TESObjectREFR_69ff80.h; the walk over the array: from bscore/BSTArrayIterator_1daec0.h; labelled there
+// ProcessLists, BSAutoLock: from skyrim/ai/ProcessLists_5e4540.h; BSTempEffect, ReferenceEffect: from skyrim_shared/tempeffects/ReferenceEffect_784ad0.h; TESObjectREFR, ObjectRefHandle: from skyrim_shared/refs/TESObjectREFR_69ff80.h; the walk over the array: from bscore/BSTArrayIterator_1daec0.h; labelled there
 #pragma once
 
 #include "bscore/BSTArrayIterator_1daec0.h"
@@ -38,8 +38,8 @@ struct SuspendIfReference
 inline void ProcessLists::SuspendReferenceTempEffects(ObjectRefHandle ahReference)
 {
     if (ahReference.handle != g_invalidHandle219e55c) {
-        SpinLockGuard6437f0          lock(magicEffectsLock);
-        const SuspendIfReference functor(ahReference);
+        BSAutoLock<SpinLock6437f0> lock(magicEffectsLock);
+        const SuspendIfReference   functor(ahReference);
         for (BSTempEffect* effect : magicEffects) {
             functor(effect);
         }

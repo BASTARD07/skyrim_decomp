@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing).
 // Code origin: declarations, and one accessor written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Setting: EXE_RTTI
+// Setting: EXE_RTTI; the records the units here read are of a class made from the template SettingT, which has Setting as its base class
 // Setting::Data, Setting::data, Setting::Unk_01, Setting::name, Setting::GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

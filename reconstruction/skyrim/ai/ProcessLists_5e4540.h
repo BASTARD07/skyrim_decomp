@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing; the sources the included headers name).
-// Code origin: declarations; the lock guard is adapted from the community body, except its move assignment
-// Adapted bodies: the SpinLockGuard6437f0 constructor and destructor follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), with a pointer that is tested first as in bscore/BSSpinLockGuard_199fa0.h; the move assignment has the form of the one of BSReadLockGuard in the merged bscore/BSReadWriteLock.h
+// Code origin: declarations; the lock guard is adapted from the cited sibling, its move assignment from a merged guard
+// Adapted bodies: the BSAutoLock constructor and destructor from momusdigital/f4_decomp@ac7151ed include/BSSpinLock.h:88 (CC0-1.0); its move assignment from BSReadLockGuard in the merged bscore/BSReadWriteLock.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_f4.cpp:893 (names only; CC0-1.0)
 // ProcessLists, globalTempEffects, globalEffectsLock, magicEffects, magicEffectsLock, TESObjectCELL, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/ProcessLists.h
@@ -9,8 +9,11 @@
 // ProcessLists::AddEffect, a_effect, a_rhs, a_lock: GUESS(low); as in the merged unit skyrim_shared/tempeffects/BSTempEffectWeaponBlood_4b5aa0.h
 // a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk000, unk128, g_processLists219e570: GUESS(low); the global as in the merged units skyrim/ai/ActorProcess_6f5820.h
-// BSSpinLockGuard (SpinLockGuard6437f0 here), BSSpinLockGuard::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); another name than the merged guard, whose constructor is a call
-// SpinLockGuard6437f0::operator=: GUESS(low); the community class deletes this operator
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/BSSpinLock.h:88
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a60000_6_f2.cpp:552 resembles BSAutoLock::BSAutoLock (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a30000_4_o2.cpp:558 resembles BSAutoLock::~BSAutoLock (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_f4.cpp:935 (hands the guard of ProcessLists::RemoveTempEffectsForCell on in the same place; read for comparison; CC0-1.0)
+// BSAutoLock, BSAutoLock::pLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); without the policy parameter the class has there
 // SpinLock6437f0: from skyrim_shared/world/SpinLock6437f0.h; BSTArray: from bscore/BSTArray.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; BSPointerHandle: from skyrim_shared/refs/BSPointerHandle_5e4540.h; labelled there
 #pragma once
 
@@ -28,35 +31,36 @@ class TESObjectREFR;
 
 typedef BSTArray<NiPointer<BSTempEffect>> TempEffectArray;
 
-// Holds a spin lock for its scope; a missing lock is skipped at the end.
-class SpinLockGuard6437f0
+// Holds a lock for the length of a scope. A guard whose lock was handed on holds none.
+template <class T>
+class BSAutoLock
 {
 public:
     // Takes the lock.
-    explicit SpinLockGuard6437f0(SpinLock6437f0& a_lock) : _lock(&a_lock) { _lock->Lock(); }
+    explicit BSAutoLock(T& a_lock) : pLock(&a_lock) { pLock->Lock(); }
     // Releases the lock.
-    ~SpinLockGuard6437f0()
+    ~BSAutoLock()
     {
-        if (_lock) {
-            _lock->Unlock();
+        if (pLock) {
+            pLock->Unlock();
         }
     }
 
-    // Releases the lock held here and takes over the other guard's lock, unless both hold the same one.
-    SpinLockGuard6437f0& operator=(SpinLockGuard6437f0&& a_rhs)
+    // Takes over the other guard's lock and releases the one held before.
+    BSAutoLock& operator=(BSAutoLock&& a_rhs)
     {
-        if (a_rhs._lock != _lock) {
-            if (_lock) {
-                _lock->Unlock();
+        if (a_rhs.pLock != pLock) {
+            if (pLock) {
+                pLock->Unlock();
             }
-            _lock = a_rhs._lock;
-            a_rhs._lock = nullptr;
+            pLock = a_rhs.pLock;
+            a_rhs.pLock = nullptr;
         }
         return *this;
     }
 
 private:
-    SpinLock6437f0* _lock;  // 00
+    T* pLock;  // 00
 };
 
 // The lists of the actors and the effects the game keeps running.

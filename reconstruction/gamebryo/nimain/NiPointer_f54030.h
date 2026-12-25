@@ -1,17 +1,18 @@
-// Source exposure: mixed (community declarations; sibling sources, found by the origin check only; the pinned image listing).
-// Code origin: drafted from the pinned image listing, except both assignments, which follow the merged bsshader/BSLightingShaderMaterialLODLandscape_1527ae0.h
-// Adapted bodies: NiPointer::operator= (both forms) from the merged bsshader/BSLightingShaderMaterialLODLandscape_1527ae0.h
+// Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
+// Code origin: adapted from the cited sibling header include/NiPointer.h; names of members and accessors from the community headers
+// Adapted bodies: NiPointer::~NiPointer, NiPointer::operator= (both forms), NiPointer::Acquire and NiPointer::Release from the class at momusdigital/f4_decomp@ac7151ed include/NiPointer.h:14 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:14
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:23
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:33
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 resembles NiPointer::~NiPointer (found by the origin check, not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_c_f4.cpp:40 resembles NiPointer::~NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 resembles NiPointer::Acquire (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:502 resembles NiPointer::Release (found by the origin check; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540 resembles NiPointer::~NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
-// The two merged pointer headers copy a pointer in another order of steps: gamebryo/nimain/NiPointer.h passes the plain pointer on, unmapped/support/NiPointer.h reads both pointers before it compares them.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b1f0d0.cpp:45 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_e_f4.cpp:36 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// The merged gamebryo/nimain/NiPointer.h declares NiRefObject as well, so it cannot stand next to the NiRefObject of the headers here.
 // NiPointer, NiPointer::get, NiPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_object, held, previous, incoming: GUESS(low)
+// NiPointer::Acquire, NiPointer::Release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_object, previous: GUESS(low)
 #pragma once
 
 // Holds one reference to an object that counts its holders itself.
@@ -22,28 +23,17 @@ public:
     // Holds nothing at first.
     NiPointer() : _ptr(nullptr) {}
     // Shares the object another pointer holds.
-    NiPointer(const NiPointer& a_rhs);  // declared only
+    NiPointer(const NiPointer& a_rhs);  // declared only; a copy has to be counted
     // Drops the reference.
-    ~NiPointer()
-    {
-        T* const held = _ptr;
-        if (held) {
-            held->DecRefCount();
-        }
-    }
+    ~NiPointer() { Release(_ptr); }
 
     // Takes a reference to another object, then drops the one held before.
     NiPointer& operator=(T* a_object)
     {
         if (_ptr != a_object) {
             T* const previous = _ptr;
-            if (a_object) {
-                a_object->IncRefCount();
-            }
-            _ptr = a_object;
-            if (previous) {
-                previous->DecRefCount();
-            }
+            _ptr = Acquire(a_object);
+            Release(previous);
         }
         return *this;
     }
@@ -53,14 +43,8 @@ public:
     {
         if (_ptr != a_rhs._ptr) {
             T* const previous = _ptr;
-            T* const incoming = a_rhs._ptr;
-            if (incoming) {
-                incoming->IncRefCount();
-            }
-            _ptr = incoming;
-            if (previous) {
-                previous->DecRefCount();
-            }
+            _ptr = Acquire(a_rhs._ptr);
+            Release(previous);
         }
         return *this;
     }
@@ -71,4 +55,22 @@ public:
     explicit operator bool() const { return _ptr != nullptr; }
 
     T* _ptr;  // 00
+
+private:
+    // Counts this pointer in at an object, if there is one.
+    static T* Acquire(T* a_object)
+    {
+        if (a_object) {
+            a_object->IncRefCount();
+        }
+        return a_object;
+    }
+
+    // Counts this pointer out at an object, if there is one.
+    static void Release(T* a_object)
+    {
+        if (a_object) {
+            a_object->DecRefCount();
+        }
+    }
 };

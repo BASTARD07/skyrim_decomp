@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141243ea0.cpp:127
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x8f54b0 FirstPersonState::ProcessButton
-// Adapted bodies: none; the cited FirstPersonState::HandleEvent has the same logic with more steps and was read after the match
+// Adapted bodies: none; the cited FirstPersonState::HandleEvent has the same logic with more steps and was read later for comparison
 #include "FirstPersonState_8f54b0.h"
 
 // Leaves first person when the player zooms out, or when the view button is released after a short hold or stays down for longer.
@@ -17,9 +17,9 @@ void FirstPersonState::ProcessButton(ButtonEvent* a_event, PlayerControlsData* a
             togglePressed = true;
         }
         if (togglePressed) {
-            if (a_event->IsReleased(g_holdDelay20b8658)) {
+            if (a_event->IsReleased(g_holdDelay20b8650.GetFloat())) {
                 static_cast<PlayerCamera*>(camera)->ShowTarget8f8ed0();
-            } else if (a_event->IsPressed() && a_event->heldDownSecs >= g_switchDelay20ba0f8) {
+            } else if (a_event->IsPressed() && a_event->heldDownSecs >= g_switchDelay20ba0f0.GetFloat()) {
                 static_cast<PlayerCamera*>(camera)->ForceThirdPerson();
             }
         }

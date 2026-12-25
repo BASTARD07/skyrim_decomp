@@ -21,11 +21,12 @@ bool CombatFormulas::CheckKnockdown(ActorValueOwner* a_owner, std::int32_t a_dam
     bool        result = false;
     const float health = a_owner->GetActorValue(ActorValue::kHealth);
     if (health > 0.0f && health - a_damage > 0.0f) {
-        if (a_damage / a_owner->GetBaseActorValue(ActorValue::kHealth) * kPercent > fKnockdownBaseHealthThreshold) {
+        const float baseHealth = a_owner->GetBaseActorValue(ActorValue::kHealth);
+        if (a_damage / baseHealth * kPercent > fKnockdownBaseHealthThreshold.GetFloat()) {
             result = true;
-        } else if (a_damage / health * kPercent > fKnockdownCurrentHealthThreshold) {
-            const float rawChance = (a_damage * fKnockdownDamageMult + fKnockdownDamageBase) / (kAgility * fKnockdownAgilMult + fKnockdownAgilBase);
-            const float chance = rawChance < fKnockdownChance ? rawChance : fKnockdownChance;
+        } else if (a_damage / health * kPercent > fKnockdownCurrentHealthThreshold.GetFloat()) {
+            const float rawChance = (a_damage * fKnockdownDamageMult.GetFloat() + fKnockdownDamageBase.GetFloat()) / (kAgility * fKnockdownAgilMult.GetFloat() + fKnockdownAgilBase.GetFloat());
+            const float chance = rawChance < fKnockdownChance.GetFloat() ? rawChance : fKnockdownChance.GetFloat();
 
             Single_1ea850* const generator = StaticSingleton::Op1ea850();
             const std::uint32_t  roll = NextBelowce44e0(generator, 0xFFFFFFFF) % kRollRange;

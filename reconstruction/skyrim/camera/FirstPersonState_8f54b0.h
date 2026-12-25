@@ -7,15 +7,16 @@
 // FirstPersonState::~FirstPersonState, FirstPersonState::Begin, FirstPersonState::End, FirstPersonState::Update, FirstPersonState::GetRotation, FirstPersonState::GetTranslation, FirstPersonState::SaveGame, FirstPersonState::LoadGame, FirstPersonState::Revert, FirstPersonState::CanProcess, a_nextState, a_rotation, a_translation, a_buf, a_movementData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/F/FirstPersonState.h
 // PlayerInputHandler::~PlayerInputHandler, PlayerInputHandler::CanProcess, PlayerInputHandler::ProcessThumbstick, PlayerInputHandler::ProcessMouseMove, PlayerInputHandler::ProcessButton, PlayerInputHandler::inputEventHandlingEnabled, a_event, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/PlayerInputHandler.h
 // UserEvents, UserEvents::togglePOV, UserEvents::zoomOut, PlayerControlsData, ThumbstickEvent, MouseMoveEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); UserEvents is a partial view
-// g_holdDelay20b8658, g_userEvents32048d0: GUESS(low); as the merged units skyrim/controls/TogglePOVHandler_7b3bc0.h and skyrim/controls/QuickSaveLoadHandler_961dd0.h name them
-// FirstPersonState::togglePressed, g_switchDelay20ba0f8: GUESS(low); roles read from the listing
+// g_holdDelay20b8650, g_userEvents32048d0: GUESS(low); the words as in the merged units skyrim/controls/TogglePOVHandler_7b3bc0.h, which declares only the value inside the first record, and skyrim/controls/QuickSaveLoadHandler_961dd0.h
+// FirstPersonState::togglePressed, g_switchDelay20ba0f0: GUESS(low); roles read from the listing
 // PlayerInputHandler::unk09, PlayerInputHandler::unk0A, PlayerInputHandler::unk0C, UserEvents::unk000, UserEvents::unk078, FirstPersonState::unk30, FirstPersonState::unk8D: GUESS(low)
-// TESCameraState, PlayerCamera: from skyrim/camera/TESCamera_8f54b0.h; InputEvent, ButtonEvent: from skyrim/controls/InputEvent_95fb80.h; labelled there
+// TESCameraState, PlayerCamera: from skyrim/camera/TESCamera_8f54b0.h; InputEvent, ButtonEvent: from skyrim/controls/InputEvent_95fb80.h; Setting: from bsmain/Setting_116fda0.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bsmain/Setting_116fda0.h"
 #include "skyrim/camera/TESCamera_8f54b0.h"
 #include "skyrim/controls/InputEvent_95fb80.h"
 
@@ -40,9 +41,9 @@ static_assert(offsetof(UserEvents, zoomOut) == 0x1F0, "UserEvents::zoomOut offse
 extern UserEvents* g_userEvents32048d0;  // rva: 0x32048d0
 
 // How long the view button must have been held when it is released (a settings value).
-extern float g_holdDelay20b8658;  // rva: 0x20b8658
+extern Setting g_holdDelay20b8650;  // rva: 0x20b8650
 // How long the view button must stay down before the camera leaves first person (a settings value).
-extern float g_switchDelay20ba0f8;  // rva: 0x20ba0f8
+extern Setting g_switchDelay20ba0f0;  // rva: 0x20ba0f0
 
 // Slots: the virtual table of this class has seven, and the compared ProcessButton stands in 06 of FirstPersonState's table for this
 // base. The order of 02 to 05 is that of the CrashLogger type; the community header numbers an older version without 02 and 03.

@@ -6,16 +6,17 @@
 // TESObjectWEAP::weight (in its TESWeightForm there), BGSAttackData::event, BGSAttackData::data, AttackData, damageMult, attackChance, attackSpell, AttackData::flags, attackAngle, strikeAngle, staggerOffset, attackType, knockDown, recoveryTime, staminaMult, AttackFlag, AttackFlag::kBashAttack, AttackFlag::kPowerAttack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSEntryPoint, BGSEntryPoint::HandleEntryPoint, a_entryPoint, a_perkOwner: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the entry point call is not variadic here
 // kModPowerAttackStamina: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BGSEntryPoint::ENTRY_POINTS there
-// a_weapon, a_value, g_powerBashStamina20a7be0, g_bashStamina20a7bc8, g_staminaWeaponMult20a7ef8, g_staminaWeaponBase20a7ee0, g_staminaScale20a7f10: GUESS(low)
+// a_weapon, a_value, g_powerBashStamina20a7bd8, g_bashStamina20a7bc0, g_staminaWeaponMult20a7ef0, g_staminaWeaponBase20a7ed8, g_staminaScale20a7f08: GUESS(low)
 // g_unarmedWeapon31df2c0: GUESS(low); as in the merged unit skyrim_shared/refs/TESObjectREFR_866b20.h
 // unk030, unk34: GUESS(low); regions no code here reads
-// ActorValueOwner: from skyrim_shared/actors/ActorValueOwner_69ff80.h; Actor: from skyrim_shared/refs/TESObjectREFR_69ff80.h; TESBoundObject: from skyrim_shared/forms/TESForm_3f2180.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; labelled there
+// ActorValueOwner: from skyrim_shared/actors/ActorValueOwner_69ff80.h; Actor: from skyrim_shared/refs/TESObjectREFR_69ff80.h; TESBoundObject: from skyrim_shared/forms/TESForm_3f2180.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; Setting: from bsmain/Setting_116fda0.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSFixedString.h"
+#include "bsmain/Setting_116fda0.h"
 #include "gamebryo/nimain/NiRefObject_435d30.h"
 #include "skyrim_shared/actors/ActorValueOwner_69ff80.h"
 #include "skyrim_shared/refs/TESObjectREFR_69ff80.h"
@@ -71,9 +72,9 @@ namespace BGSEntryPoint
 
 constexpr std::uint32_t kModPowerAttackStamina = 0x1B;
 
-extern TESObjectWEAP* g_unarmedWeapon31df2c0;      // data at 0x31df2c0
-extern float          g_powerBashStamina20a7be0;   // data at 0x20a7be0
-extern float          g_bashStamina20a7bc8;        // data at 0x20a7bc8
-extern float          g_staminaWeaponMult20a7ef8;  // data at 0x20a7ef8
-extern float          g_staminaWeaponBase20a7ee0;  // data at 0x20a7ee0
-extern float          g_staminaScale20a7f10;       // data at 0x20a7f10
+extern TESObjectWEAP* g_unarmedWeapon31df2c0;      // rva: 0x31df2c0
+extern Setting        g_powerBashStamina20a7bd8;   // rva: 0x20a7bd8
+extern Setting        g_bashStamina20a7bc0;        // rva: 0x20a7bc0
+extern Setting        g_staminaWeaponMult20a7ef0;  // rva: 0x20a7ef0
+extern Setting        g_staminaWeaponBase20a7ed8;  // rva: 0x20a7ed8
+extern Setting        g_staminaScale20a7f08;       // rva: 0x20a7f08

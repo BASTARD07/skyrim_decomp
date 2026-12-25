@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1459
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:91296
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:511
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x68f2e0 Actor::MoveHavok
 // Adapted bodies: Actor::MoveHavok from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1459 (CC0-1.0)
@@ -104,10 +103,10 @@ void Actor::MoveHavok(bool a_forceRec)
 
             // A living ragdoll loses its attachments while no lock is held; a lock that was held before is taken again.
             const bool releaseAttachments = ragdoll && !IsDead(false);
+            if (releaseAttachments && lockCount != 0) {
+                world->Function104df60(false);
+            }
             if (releaseAttachments) {
-                if (lockCount != 0) {
-                    world->Function104df60(false);
-                }
                 RemoveAttachmentsFromWorldFunctor removeFunctor;
                 ForEachAnimationGraph(removeFunctor);
             }

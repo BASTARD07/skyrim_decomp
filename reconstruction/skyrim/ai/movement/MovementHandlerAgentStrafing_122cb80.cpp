@@ -18,7 +18,7 @@ void MovementHandlerAgentStrafing::UpdateSmallDelta(MovementHandlerAgentUpdateDa
         if (data.Translation.fSpeed > kMinimumSpeed) {
             const float heading = data.Translation.Angle.z;
             const float turn = BSAngleWrap(heading - data.Angle.z);
-            if (std::fabs(turn) > g_strafeAngle20d4920 * kDegToRad) {
+            if (std::fabs(turn) > g_strafeAngle20d4918.GetFloat() * kDegToRad) {
                 data.Angle.z = heading + kPi;
             }
         }
