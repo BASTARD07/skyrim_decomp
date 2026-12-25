@@ -5867,6 +5867,9 @@ class Bot:
             lines.append(f'  second-host run (CI hash job, which compares the published target hashes): {evidence.get("host1")}')
         return lines
 
+    # Share include resolution across units only within a read-only pass. Each review chunk gets
+    # its own scope, and the next pass must see any checkout or overlay made between the two.
+    @check_source_digest.source_digest_cache()
     def review_context(self, units, functions, evidence=None, changed=None, old_flags=()):
         """What the Reviewer needs beyond the diff: the inputs the old review brief and packet gave it.
 
@@ -6125,6 +6128,7 @@ class Bot:
                 found[path] = source
         return [(fn, found[fn['report']]) for fn in rows if fn['report'] in found]
 
+    @check_source_digest.source_digest_cache()
     def companions(self, units, files, functions):
         """{unit: [rva]} of accepted functions the PR does not name whose acceptance the PR makes stale.
 
@@ -6198,6 +6202,7 @@ class Bot:
                 out[r] = row
         return out
 
+    @check_source_digest.source_digest_cache()
     def unchanged_accepted(self, base, files, units, credit_beyond=None):
         """RVAs of accepted functions whose own definition is the same at base and in the PR's tree.
 
@@ -6281,6 +6286,7 @@ class Bot:
             self.carry_targets[ref] = found  # a revision never changes; the tree's manifest can
         return found
 
+    @check_source_digest.source_digest_cache()
     def carry_host1(self, base, files, functions, units, host1, host2, state):
         """{str(rva): reason} for functions whose host 1 is carried from the Mac compare of the new text.
 
@@ -8106,6 +8112,7 @@ class Bot:
         shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
         return None if shown.returncode else shown.stdout.decode(errors='replace')
 
+    @check_source_digest.source_digest_cache()
     def precheck(self, tag, files, units, functions, host1, host2, state, unchanged=frozenset()):
         """{rva: [line]} for functions that passed both hosts but that a program can refuse before a review.
 
