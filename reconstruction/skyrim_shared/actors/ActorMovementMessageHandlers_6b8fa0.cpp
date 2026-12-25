@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of unmapped/support/FreeFunction_6c24d0.h, unmapped/support/Function_6b8770.h and skyrim_shared/actors/Actor_6c4e20.h, labelled there; of which no text stands in this file)
+// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of unmapped/support/FreeFunction_6c24d0.h, unmapped/support/Function_6b8770.h and skyrim_shared/actors/Actor_6c4e20.h, labelled there; of which no text stands in this file; Fallout 4 sibling, only the locations that the origin check reports)
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

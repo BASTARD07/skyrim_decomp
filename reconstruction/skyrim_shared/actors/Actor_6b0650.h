@@ -1,6 +1,8 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; declarations of bscore/BSTArray_3aa130.h, bsinput/Owner1544f0.h, gamebryo/nianimation/ActorTurnDeltaChannel_6c0980.h, gamebryo/nianimation/BSTAnimationGraphDataChannel_6c0700.h, gamebryo/nianimation/BSAnimationGraphChannel.h, unmapped/support/FreeFunction_549640.h and Actor_675bf0.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; declarations of bscore/BSTArray_3aa130.h, bsinput/Owner1544f0.h, gamebryo/nianimation/ActorTurnDeltaChannel_6c0980.h, gamebryo/nianimation/BSTAnimationGraphDataChannel_6c0700.h, gamebryo/nianimation/BSAnimationGraphChannel.h, unmapped/support/FreeFunction_549640.h and Actor_675bf0.h, labelled there; Fallout 4 sibling, only the locations that the origin check reports).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_e_f4_mbsscraparray-bstarray.cpp:39 resembles BSScrapArray::reserve (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x6b0650 Actor::CreateAnimationChannels
 // ActorSpeedChannel, ActorTargetSpeedChannel, ActorPitchChannel, ActorRollChannel, ActorPitchDeltaChannel, ActorWeaponSpeedChannel: EXE_RTTI
 // ActorLeftWeaponSpeedChannel, ActorWantBlockChannel, ActorLookAtChannel, ActorTimeDeltaChannel, BSScrapArrayAllocator: EXE_RTTI

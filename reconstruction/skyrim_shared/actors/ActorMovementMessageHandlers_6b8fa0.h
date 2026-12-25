@@ -1,6 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of unmapped/support/FreeFunction_6c24d0.h, unmapped/support/Function_6b8770.h and skyrim_shared/actors/Actor_6c4e20.h, labelled there; of which no text stands in this file)
+// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of unmapped/support/FreeFunction_6c24d0.h, unmapped/support/Function_6b8770.h and skyrim_shared/actors/Actor_6c4e20.h, labelled there; of which no text stands in this file; Fallout 4 sibling, only the locations that the origin check reports)
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_e_f4.cpp:253 resembles BSTFreeList::Lock (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_e_f4.cpp:261 resembles BSTFreeList::Unlock (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_7_o2.cpp:453 resembles BSTSingletonExplicit::BSTSingletonExplicit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x6b8fa0 ActorMovementMessageHandlers::ActorMovementMessageHandlers
 // ActorMovementMessageMap, RawMessageHandlerWrapperType, IMessageHandlerWrapper, MessageHandlerWrapper, BSTFreeList, BSTStaticFreeList, MovementMessageWarpToLocation, MovementMessageActivateDoor, MovementMessageBlocked, MovementMessagePlayIdle, MovementMessageActorCollision, MovementMessageNewPath, MovementMessagePathComplete, MovementMessagePathFailed, MovementMessageFreezeDirection, MovementMessageSetStaticPath, MovementMessageMovementTypeChange, MovementMessageJump, MovementMessageApproachingDoor, MovementMessageWarpToMultiple: EXE_RTTI
 // ActorMovementMessageHandlers, BSTSingletonExplicit, s_singleton, BSTFreeListElem, MessageTable, Register, HashTextce2240: GUESS(low)
