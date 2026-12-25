@@ -11,6 +11,7 @@
 // kClipHigh20c65f0, kClipLow19ba670, kGridShift, kGridLimit, copyWords, a_collidable, a_entry, minimum, maximum, primitiveId, unk06, unk12: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation_ehsc_noehsc_variant.cpp:126 resembles getOwner
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2_2.cpp:1229 resembles getOwner
+// body (projectPrimitive): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -82,6 +83,7 @@ public:
     // The collidable sits inside its owner, which lies this many bytes away.
     const hkpWorldObject* getOwner() const
     {
+        // RULE-EXCEPTION: R4, the distance to the owner is a value stored in the object, so no member access can express it
         return reinterpret_cast<const hkpWorldObject*>(reinterpret_cast<const char*>(this) + ownerOffset);
     }
 

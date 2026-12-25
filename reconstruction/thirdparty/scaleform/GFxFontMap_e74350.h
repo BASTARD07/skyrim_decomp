@@ -8,8 +8,6 @@
 #include <cstdint>
 #include <cstddef>
 
-void operator delete(void*, std::size_t) noexcept;
-
 class GMemoryHeap
 {
 public:

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MovementHandlerAgentTranslationController: CRASHLOGGER_PDB(59818@2026.10.24)
-// MovementHandlerAgentTranslationController::ModifyDesiredVector, MovementHandlerAgentUpdateDataSmallDelta, MovementVector: SYMBOLS(tesv-2013-map); chosen because the arguments fit and the other listed functions of the class do not
+// MovementHandlerAgentTranslationController::ModifyDesiredVector, MovementHandlerAgentUpdateDataSmallDelta, MovementVector: SYMBOLS(tesv-2013-map); low confidence that this function is the one of that name, chosen because the arguments fit and the other listed functions of the class do not
 // TranslationSettings, a_data, a_vector, distance, wantedSpeed, targetSpeed, time, startSpeed: GUESS(low)
 // TranslationSettings::hasTarget, TranslationSettings::distance, TranslationSettings::targetSpeed, TranslationSettings::mayStop, TranslationSettings::acceleration, TranslationSettings::deceleration, MovementHandlerAgentUpdateDataSmallDelta::settings, MovementVector::speed: GUESS(low)
 #pragma once

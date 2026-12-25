@@ -13,7 +13,7 @@
 
 The function asks a physics world object whether it has a property and then fetches it. The first draft gave the property a plain pointer value. The compiler then built each null return separately, while the target keeps one null alive from the start and saves a register around the loops. The inlined callee was the wrong type, not the control flow.
 
-A second trap: the owning class name starts with the physics library's prefix, so the skeleton and the default choice name the physics library's compiler. The function belongs to the game's wrapper code and needs the game's compiler.
+A second trap: the unit's file name starts with the physics library's prefix, so the skeleton and the default choice name the physics library's compiler. The function belongs to WorldObjectHolder, the game's wrapper code, and needs the game's compiler.
 
 ## Spellings tried that did not help
 
@@ -33,4 +33,4 @@ if (worldObject && worldObject->HasProperty(key)) {
 }
 ```
 
-A one member struct with an accessor compiles the same. The unit also names the default recipe explicitly, because leaving the line out selects the physics library's compiler for this class name.
+A one member struct with an accessor compiles the same. The unit also names the default recipe explicitly, because leaving the line out selects the physics library's compiler for this file name.

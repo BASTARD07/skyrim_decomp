@@ -1,9 +1,10 @@
 // Source exposure: mixed (sibling decompilation; CrashLogger PDB layouts; sibling-build symbol names; community declarations through hkMemoryAllocator_aaa830.h; the pinned image listing).
 // Code origin: adapted from the sibling decompilation's function, with the two priority class tables added from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/internal/dynamics/world/simulation/continuous/toiresourcemgr/default/hkpdefaulttoiresourcemgr.cpp:158
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-root-includes.json
 // 0x11075d0 hkpDefaultToiResourceMgr::beginToiAndSetupResources
-// Adapted bodies: hkpDefaultToiResourceMgr::beginToiAndSetupResources from the sibling source named in the header.
+// Adapted bodies: hkpDefaultToiResourceMgr::beginToiAndSetupResources, from momusdigital/fnv_decomp@2b07cb3e (CC0-1.0)
 #include "hkpDefaultToiResourceMgr_11075d0.h"
 
 // Gives the solver a scratchpad and its limits, unless the event is one this manager does not handle.

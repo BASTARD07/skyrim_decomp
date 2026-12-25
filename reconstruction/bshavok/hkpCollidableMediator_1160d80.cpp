@@ -1,9 +1,11 @@
 // Source exposure: mixed (sibling decompilation; CrashLogger PDB layouts; sibling-build symbol names; CommonLibSSE-NG declarations through hkVector4_b06940.h; the pinned image listing).
 // Code origin: adapted from the sibling decompilation's function of the same name, with layouts and the rounding read from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/util/kdtree/mediator/hkpcollidablemediator_gs_ehsc_nogs_noehsc_variant.cpp:209
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/util/kdtree/mediator/hkpcollidablemediator_gs_ehsc_nogs_noehsc_variant.cpp:228
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0x1160d80 hkpCollidableMediator::projectPrimitive
-// Adapted bodies: hkpCollidableMediator::projectPrimitive and convertToUint32WithClip from the sibling source named in the header.
+// Adapted bodies: hkpCollidableMediator::projectPrimitive and convertToUint32WithClip, from momusdigital/fnv_decomp@2b07cb3e (CC0-1.0)
 #include "hkpCollidableMediator_1160d80.h"
 
 namespace
