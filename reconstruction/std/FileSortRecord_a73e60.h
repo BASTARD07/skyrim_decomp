@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations; the sibling body of BSTArray::Add, fo4-private@1b765c70, by way of the merged 0x3aa130; what is labelled there in the included bscore/BSFixedString_eb1040.h and unmapped/support/FreeFunction_a6e040.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; explicit instantiation of the compiler's standard sort for an element and an order written from the listing.
+// Code origin: mixed: the bodies named on the Adapted bodies line are treated as adapted, the release follows the pinned image listing; explicit instantiation of the compiler's standard sort for an element and an order written from the listing.
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a20000_b_f4.cpp:22 resembles BSTArray::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141200690.cpp:34 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -11,7 +11,7 @@
 // BSTArrayAllocatorFunctor: EXE_RTTI STANDIN
 // BSFixedString, entry: from bscore/BSFixedString_eb1040.h, labelled there
 // Accepts_a6e040: from unmapped/support/FreeFunction_a6e040.h, labelled there
-// FileSortRecord, SortHead_a73e60, SortNumber_a73e60, SortText_a73e60, SortByFile_a73e60, CopyItems, GetFile, Set, QString, QSize, swap, SortText_a73e60::data, SortText_a73e60::capacity, length, allocator, number, text, head, name, files, saved, item, last, index, i, unk00, unk68, unk70, unk78, A, T, a_allocator, a_arg, a_capacity, a_copyCount, a_copyFrom, a_count, a_from, a_functor, a_index, a_itemSize, a_left, a_length, a_newCount, a_oldCount, a_other, a_right, a_text, a_to: GUESS(low) STANDIN
+// FileSortRecord, SortHead_a73e60, SortNumber_a73e60, SortText_a73e60, SortByFile_a73e60, CopyItems, GetFile, Set, QString, QSize, swap, SortText_a73e60::data, SortText_a73e60::capacity, length, allocator, number, text, head, name, files, saved, item, last, index, i, unk00, unk04, unk08, unk18, unk68, unk70, unk78, A, T, a_allocator, a_arg, a_capacity, a_copyCount, a_copyFrom, a_count, a_from, a_functor, a_index, a_itemSize, a_left, a_length, a_newCount, a_oldCount, a_other, a_right, a_text, a_to: GUESS(low) STANDIN
 // Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), by way of the merged 0x3aa130.
 #pragma once
 
@@ -159,7 +159,10 @@ struct SortHead_a73e60
     ~SortHead_a73e60();                                          // callee at 0x125ad10
     SortHead_a73e60& operator=(const SortHead_a73e60& a_other);  // callee at 0x58ef50
 
-    std::uint64_t unk00[5];  // 00
+    std::uint32_t   unk00;  // 00
+    std::uint32_t   unk04;  // 04
+    SortText_a73e60 unk08;  // 08
+    SortText_a73e60 unk18;  // 18
 };
 static_assert(sizeof(SortHead_a73e60) == 0x28, "SortHead_a73e60 size");
 
@@ -201,8 +204,8 @@ struct FileSortRecord
 static_assert(offsetof(FileSortRecord, files) == 0x50, "files offset");
 static_assert(sizeof(FileSortRecord) == 0x80, "FileSortRecord size");
 
-// Exchanges two records; the standard library finds it next to the class. NOTE: original declares it as not throwing.
-inline void swap(FileSortRecord& a_left, FileSortRecord& a_right) noexcept
+// Exchanges two records; the standard library finds it next to the class.
+inline void swap(FileSortRecord& a_left, FileSortRecord& a_right)
 {
     FileSortRecord saved = std::move(a_left);
     a_left = std::move(a_right);

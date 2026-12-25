@@ -21,8 +21,7 @@ void Handler_15d27e0(MARKETPLACE_EVENT_TYPE a_type, std::vector<MarketplaceEvent
 // Registers the handlers of nineteen events and keeps their enablers in the list.
 void MarketplaceHandlers_15d3ed0::AddHandlers()
 {
-    // NOTE: original keeps the owner although the list is static: the function stores the pointer it is called with and never reads it.
-    const auto add = [this](EnablerPointer&& a_enabler) { enablers.push_back(std::move(a_enabler)); };
+    const auto add = [this](EnablerPointer&& a_enabler) { Keep(std::move(a_enabler)); };
 
     add(MakeEnabler(kEvent37, Handler_15d27e0, 0));
     add(MakeEnabler(kEvent38, Handler_15d27e0, 0));

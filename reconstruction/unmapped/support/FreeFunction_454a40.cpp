@@ -27,6 +27,7 @@ void RegisterPackageFactories_454a40()
     static AutoRegisterCreator<BGSAIWorldLocationInteriorCell, BGSAIWorldLocationFactory> interiorCellCreator(Obj178af40::g_unk31e7798);
     g_refRadiusCreator_31e7770 = &refRadiusCreator;
     g_pointRadiusCreator_31e7778 = &pointRadiusCreator;
+    // This is the maker of interior cell locations; the merged declaration of the pointer names it by its use in TESObjectCELL_4494c0.cpp, which asks it for a new node.
     g_cellInfoNodeManager31e7780 = reinterpret_cast<CellInfoNodeManager31e7780*>(&interiorCellCreator);
     StaticRegSingleton1::Op4546e0();
     Obj178ba70::g_unk31ec988 = BSFixedString(kText_18c87f0);

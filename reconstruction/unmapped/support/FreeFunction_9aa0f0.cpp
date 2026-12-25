@@ -8,7 +8,7 @@
 #include "FreeFunction_9aa0f0.h"
 
 // Writes the current and the default value of the options 13 to 18 and 23 to 26 into the entries of the list that the
-// movie passed. The entries 6 to 9 are read and left as they are.
+// movie passed.
 void Function9aa0f0(const FxDelegateArgs& a_arguments)
 {
     GFxValue entries = a_arguments.args[0];
@@ -57,6 +57,7 @@ void Function9aa0f0(const FxDelegateArgs& a_arguments)
         entry.SetMember(kText_1978594, value);
         value.SetNumber(Normalize(g_defaultValue_18a6e64, g_setting_20793b8, g_setting_20793d0));
         entry.SetMember(kText_1989928, value);
+        // NOTE: original reads entries 6 to 9 as well and changes nothing in them; each read replaces the one before.
         entries.GetElement(6, &entry);
         entries.GetElement(7, &entry);
         entries.GetElement(8, &entry);

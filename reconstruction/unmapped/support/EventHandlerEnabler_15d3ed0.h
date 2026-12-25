@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // 0x15d3ed0 MarketplaceHandlers_15d3ed0::AddHandlers
 // MarketplaceEvent, MARKETPLACE_EVENT_TYPE, MARKETPLACE_REQUEST_RESULT, MarketplaceEventDetail, make_EventHandlerEnabler: EXE_RTTI
-// EventHandlerEnabler, Callback, a_callback, a_counts, a_enabler, a_order, a_owner, a_type, Handler, Subscribe, MakeEnabler, ReleaseCounts, EnablerPointer, EnablerArray, EnablerArray::push_back, type, callback, MarketplaceHandlers_15d3ed0, MarketplaceHandlers_15d3ed0::AddHandlers, enablers, kEvent2, kEvent3, kEvent5, kEvent11, kEvent24, kEvent26, kEvent35, kEvent36, kEvent37, kEvent38, kEvent39, kEvent40, kEvent41, kEvent42, kEvent43, kEvent44, kEvent45, kEvent46, kEvent47, kEvent48, kEvent49, kEvent50, kEvent51, kEvent52, kEvent54, kEvent55, kEvent58, kEvent60, kEvent63, kEvent64: GUESS(low)
+// EventHandlerEnabler, Callback, a_callback, a_counts, a_enabler, a_order, a_owner, a_type, Handler, Subscribe, Keep, MakeEnabler, ReleaseCounts, EnablerPointer, EnablerArray, EnablerArray::push_back, type, callback, MarketplaceHandlers_15d3ed0, MarketplaceHandlers_15d3ed0::AddHandlers, enablers, kEvent2, kEvent3, kEvent5, kEvent11, kEvent24, kEvent26, kEvent35, kEvent36, kEvent37, kEvent38, kEvent39, kEvent40, kEvent41, kEvent42, kEvent43, kEvent44, kEvent45, kEvent46, kEvent47, kEvent48, kEvent49, kEvent50, kEvent51, kEvent52, kEvent54, kEvent55, kEvent58, kEvent60, kEvent63, kEvent64: GUESS(low)
 // Data, AddUninitialized, a_functor, a_index, Construct, a_item, U, a_arg, Add, index, Clear: GUESS(low)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor, BSTArrayAllocatorFunctor, QBuffer, QAllocSize, operator new: from the included headers, labelled there
 // Adapted bodies: none.
@@ -94,11 +94,12 @@ namespace MarketplaceEvent
     };
 }
 
-// Gives back one share of a shared object. noexcept: the release in the standard header cannot throw either.
+// Gives back one share of a shared object.
+// noexcept: std::shared_ptr's release in <memory> only calls _Destroy and _Delete_this, which are noexcept, so it cannot throw.
+// The target's exception data for 0x15d3ed0 agrees: without it this function gets entries that the target's data does not open.
 void ReleaseCounts(std::_Ref_count_base* a_counts) noexcept;  // callee at 0x10bd30
 
-// NOTE: original calls the release of the counts (0x10bd30) in all nineteen entries, which the standard header defines in its class; the two instances
-// below name that function.
+// noinline: the release of the counts has its own body at 0x10bd30 in the image and this function calls it there; the specialisation stands in for the header's call of it.
 template <>
 inline void std::_Ptr_base<MarketplaceEvent::EventHandlerEnabler>::_Decref()
 {
@@ -107,7 +108,7 @@ inline void std::_Ptr_base<MarketplaceEvent::EventHandlerEnabler>::_Decref()
     }
 }
 
-// The same for the type that std::make_shared builds.
+// noinline: the release of the counts has its own body at 0x10bd30 in the image and this function calls it there; the specialisation stands in for the header's call of it.
 template <>
 inline void std::_Ptr_base<MarketplaceEvent::make_EventHandlerEnabler>::_Decref()
 {
@@ -169,4 +170,8 @@ public:
     void AddHandlers();  // compared: 0x15d3ed0
 
     static MarketplaceEvent::EnablerArray enablers;  // referent at 0x369acf8
+
+private:
+    // Keeps one more enabler, so that its handler stays registered.
+    void Keep(MarketplaceEvent::EnablerPointer&& a_enabler) { enablers.push_back(std::move(a_enabler)); }
 };

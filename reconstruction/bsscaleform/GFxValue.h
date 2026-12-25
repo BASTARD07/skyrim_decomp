@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community headers; Fallout 4 sibling, only the locations that the origin check reports).
-// Code origin: original; the release follows the pinned image listing
+// Code origin: mixed: the bodies named on the Adapted bodies line are treated as adapted, the release follows the pinned image listing
 // Adapted bodies: GFxValue::IsObject, GFxValue::GetElement, GFxValue::GetMember, GFxValue::SetElement, GFxValue::Invoke, treated as adapted: shaped like CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:692, :890, :818, :896 and :830 (MIT); no code was adapted from the fork powerof3/CommonLibSSE, which carries the same bodies. The origin check also reports GFxValue::~GFxValue, IsManaged, IsDisplayObject, IsArray, GetMember and Invoke as similar to the sibling bodies cited below; those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a20000_b_f4.cpp:126 resembles GFxValue::~GFxValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:198 resembles GFxValue::IsManaged (not opened while drafting; nothing was adapted from it; CC0-1.0)

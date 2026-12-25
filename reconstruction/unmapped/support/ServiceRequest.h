@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the included NullCheckedLogForwarders.h took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
-// HeapBlock, begin, end, capacityEnd, Size, Clear, InlineText, Append, Get, last, heap, length, inlineText, FixedText, Set, unk00, text, HeaderName, HeaderValue, RequestBody, unk1020, gText1af2148, MakeAgentText: GUESS(low) STANDIN; gText1af2148 is not yet defined in this repository
+// HeapBlock, begin, end, capacityEnd, Size, Clear, EraseAll, InlineText, Append, Get, first, last, heap, length, inlineText, FixedText, Set, unk00, text, HeaderName, HeaderValue, RequestBody, unk1020, gText1af2148, MakeAgentText: GUESS(low) STANDIN; gText1af2148 is not yet defined in this repository
 // ServiceRequestBase, ServiceRequest, Response, GetUnk23038, SetUnk23038, GetResponseText, SetResponseText, GetResponseUnk78, SetResponseUnk78, GetBody, GetBodyLength, GetBody2, GetBodyLength2, GetUnk3B8, Unk_02, Unk_03, Unk_04, Unk_0D, Unk_0F, AddHeader, AddAgentHeader, unk00008, unk003B8, unk01378, body, response, release, unk23038, unk078: GUESS(low) STANDIN; partial views
 // gGlobalAllocFn, gGlobalFreeFn, RecordUpdates, CountWideCharacters_128ebf0, NullCheckedLogForwarders, Wrap1328a50: GUESS(low) STANDIN; declared in the included headers
 #pragma once
@@ -51,6 +51,14 @@ public:
         end = begin;
     }
 
+    // Removes every character and keeps the block: written like std::vector::clear, which names both ends by reference.
+    void EraseAll()
+    {
+        Char*& first = begin;
+        Char*& last = end;
+        last = first;
+    }
+
     Char* begin;        // 00
     Char* end;          // 08
     Char* capacityEnd;  // 10
@@ -62,13 +70,11 @@ class InlineText
 {
 public:
     // Starts without text.
-    // NOTE: original stores the block's end twice, as null and then as its begin.
     InlineText() :
         length(0)
     {
         inlineText[0] = 0;
-        Char*& last = heap.end;
-        last = heap.begin;
+        heap.EraseAll();
     }
 
     // Starts as a copy of a_text. Only wide texts are made this way here.
