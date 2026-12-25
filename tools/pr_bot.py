@@ -5533,14 +5533,13 @@ class Bot:
     def _prepare_tree(self, base):
         self._ensure_clone()
         self.run(['git', 'fetch', '--quiet', str(self.root), base], cwd=self.tree, check=False)
-        if self.run(['git', 'rev-parse', '-q', '--verify', 'HEAD'], cwd=self.tree, check=False).returncode == 0:
-            # Only a tree that was checked out before has anything to undo; a fresh clone would
-            # materialise the whole repository here for nothing.
-            self.run(['git', 'reset', '--quiet', '--hard'], cwd=self.tree, check=False)
-            # data/target-hashes: an untracked shard left by a failed regenerate commit blocks the detach checkout.
-            # findings: a findings file the bot wrote for a PR and later merged arrives tracked in the next base, and
-            # git refuses to overwrite the stray untracked copy.
-            self.run(['git', 'clean', '-fdq', *self.CLEAN_DIRS], cwd=self.tree, check=False)
+        # The checkout below keeps an edited file that both revisions hold alike, so without a finished reset the
+        # last PR's text would be compared as this one's.
+        self.run(['git', 'reset', '--quiet', '--hard'], cwd=self.tree)
+        # data/target-hashes: an untracked shard left by a failed regenerate commit blocks the detach checkout.
+        # findings: a findings file the bot wrote for a PR and later merged arrives tracked in the next base, and
+        # git refuses to overwrite the stray untracked copy.
+        self.run(['git', 'clean', '-fdq', *self.CLEAN_DIRS], cwd=self.tree, check=False)
         self.run(['git', 'checkout', '--quiet', '--detach', base], cwd=self.tree)
         self._link_local()
 
