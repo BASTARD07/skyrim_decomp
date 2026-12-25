@@ -64,7 +64,7 @@ public:
     {
         ObjectRefHandle handle;
         TESForm*        object;
-        std::uintptr_t  formNumber;  // the number read from the record, until the form behind it is looked up
+        std::uintptr_t  formNumber;  // the number read from the record, stored as it stands
         std::uint32_t   objType;
         std::uint32_t   aliasID;
         std::int32_t    interruptTarg;

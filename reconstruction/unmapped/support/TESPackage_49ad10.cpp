@@ -26,17 +26,20 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* a_actor)
                 if (first) {
                     result = first->data.location;
                 } else if (!cell->IsInteriorCell()) {
+                    // NOTE: original asks for the cell again here, although it already holds it.
                     static_cast<TESObjectCELL*>(location->Function4a35f0())->GetWorldCoordinates(result.x, result.y);
                     result.z = 0.0f;
                 }
             }
         } break;
         case PackageLocation::kNearReference:
+            // NOTE: original asks for the reference for the test and again for its use.
             if (location->Function4a3550()) {
                 result = location->Function4a3550()->data.location;
             }
             break;
         case PackageLocation::kNearLinkedReference:
+            // NOTE: original looks the linked reference up for the test and again for its use.
             if (a_actor && a_actor->GetLinkedRef(nullptr)) {
                 result = a_actor->GetLinkedRef(nullptr)->data.location;
             }

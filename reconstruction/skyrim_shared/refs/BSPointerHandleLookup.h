@@ -59,6 +59,7 @@ public:
     NiPointer() : ptr(nullptr) {}
 
     // Holds an object that the caller has as a plain pointer.
+    // NiPointer::NiPointer, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     explicit NiPointer(T* a_rhs) : ptr(a_rhs)
     {
         if (a_rhs) {

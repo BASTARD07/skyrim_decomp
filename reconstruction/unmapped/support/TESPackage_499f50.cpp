@@ -26,11 +26,13 @@ TESObjectCELL* TESPackage::Function499f50(Actor* a_actor)
             cell = static_cast<TESObjectCELL*>(location->Function4a35f0());
             break;
         case PackageLocation::kNearReference:
+            // NOTE: original asks for the reference for the test and again for its use.
             if (location->Function4a3550()) {
                 cell = location->Function4a3550()->parentCell;
             }
             break;
         case PackageLocation::kNearLinkedReference:
+            // NOTE: original looks the linked reference up for the test and again for its use.
             if (a_actor && a_actor->GetLinkedRef(nullptr)) {
                 cell = a_actor->GetLinkedRef(nullptr)->parentCell;
             }

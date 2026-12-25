@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; the Fallout 3 and New Vegas siblings, named by the origin check only; declarations of skyrim_shared/refs/BSPointerHandleLookup.h, labelled there; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; the Fallout 3 and New Vegas siblings, named by the origin check only; declarations of skyrim_shared/refs/BSPointerHandleLookup.h and bscore/BSString.h, labelled there; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: declarations as labelled below; the handle lookup and its pointers come with skyrim_shared/refs/BSPointerHandleLookup.h, and four small bodies are adapted from the sibling decompilation.
 // Adapted bodies: PackageLocation::GetLocRefHandle, PackageLocation::GetRadius, TESObjectCELL::IsInteriorCell, TESObjectCELL::GetWorldSpace, from the three files named first below of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
@@ -11,7 +11,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:2390 resembles TESForm::GetFormType (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesform.cpp:86 resembles TESForm::GetFormType (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm, TESWorldSpace, TESObjectREFR, Actor, TESObjectCELL, BGSLocation, BGSBaseAlias, TESQuest, IAIWorldLocationHandle, PackageLocation, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with the members that this family of units uses
-// AIWorldLocationContext, BGSKeyword, BSString, IAIWorldLocation, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// AIWorldLocationContext, BGSKeyword, IAIWorldLocation, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// BSString: STANDIN GUESS(low); as in bscore/BSString.h, after the BSStringT of the community header; declared only
 // NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FormType, Activator, Armor, Book, Container, Door, Ingredient, Light, Misc, Apparatus, Tree, Flora, Furniture, Weapon, Ammo, NPC, KeyMaster, AlchemyItem, ConstructibleObject, Cell, ActorCharacter, Package, Shout: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::LookupByID, a_formID, TESForm::GetFormEditorID, TESForm::GetFormType, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
