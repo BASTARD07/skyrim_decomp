@@ -1,6 +1,8 @@
-// Source exposure: mixed (community headers through hkOwnedArraybd85e0.h; CrashLogger PDB names and layouts through hkMemoryAllocator_aaa830.h; names from a sibling symbol file through hkArrayUtil.h; the pinned image listing).
-// Code origin: original declarations from the pinned image listing; names as labelled below.
+// Source exposure: mixed (sibling decompilation code; community headers through hkOwnedArraybd85e0.h; CrashLogger PDB names and layouts through hkMemoryAllocator_aaa830.h; names from a sibling symbol file through hkArrayUtil.h; the pinned image listing).
+// Code origin: original declarations from the pinned image listing; NamedObjectc47b40::~NamedObjectc47b40 adapted from the sibling body cited below; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141800000_e_o2.cpp:612 (a list of named objects lets its elements go) (CC0-1.0)
+// Adapted bodies: NamedObjectc47b40::~NamedObjectc47b40
 // TextPtrc47b40, text, NamedObjectc47b40, object, name, NamedObjectListc47b40, objects: GUESS(low)
 #pragma once
 

@@ -8,24 +8,28 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00aa0000_o2.cpp:10799 (similar body: NiStreamSaveBinary, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // Adapted bodies: NiStream::SaveFixedStringTable, NiStreamSaveBinary
 // NiStreamSaveBinary: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_values, a_count, componentSize, count, longest, i, length, maximum, text, a_stream: GUESS(low)
+// a_values, a_count, a_value, componentSize, longest, i, length, maximum, text, a_stream: GUESS(low)
 #include "NiStream_ee7ab0.h"
 
 // Writes values, or the letters of a text, that all have the same size.
 template <class T>
-inline void NiStreamSaveBinary(NiBinaryStream& a_stream, const T* a_values, std::uint32_t a_count = 1)
+inline void NiStreamSaveBinary(NiBinaryStream& a_stream, const T* a_values, std::uint32_t a_count)
 {
     std::uint32_t componentSize = sizeof(T);
     a_stream.Write(a_values, sizeof(T) * a_count, &componentSize, 1);
 }
 
+// Writes one value.
+template <class T>
+inline void NiStreamSaveBinary(NiBinaryStream& a_stream, const T& a_value)
+{
+    NiStreamSaveBinary(a_stream, &a_value, 1);
+}
+
 // Writes the number of strings, the length of the longest one, and then each string after its length.
 void NiStream::SaveFixedStringTable()
 {
-    {
-        const std::uint32_t count = fixedStrings.GetSize();
-        NiStreamSaveBinary(*oStr, &count);
-    }
+    NiStreamSaveBinary(*oStr, fixedStrings.GetSize());
 
     std::size_t longest = 0;
     for (std::uint16_t i = 0; i < fixedStrings.GetSize(); ++i) {
@@ -35,13 +39,13 @@ void NiStream::SaveFixedStringTable()
         }
     }
     const std::uint32_t maximum = static_cast<std::uint32_t>(longest);
-    NiStreamSaveBinary(*oStr, &maximum);
+    NiStreamSaveBinary(*oStr, maximum);
 
     for (std::uint16_t i = 0; i < fixedStrings.GetSize(); ++i) {
         const BSFixedString& string = fixedStrings.GetAt(i);
         const std::uint32_t  length = string.size();
         const char* const    text = string.data();
-        NiStreamSaveBinary(*oStr, &length);
+        NiStreamSaveBinary(*oStr, length);
         NiStreamSaveBinary(*oStr, text, length);
     }
 }

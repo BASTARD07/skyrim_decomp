@@ -14,9 +14,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 (similar body: BSTSmartPointer::~BSTSmartPointer, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // BSPathingLocation, PathingRequestFlee, NavMeshSearchFlee: EXE_RTTI
 // BSPathingCell, NiPoint3, a_x, a_y, a_z, x, y, z, a_rhs, SqrLength, BSNavmesh, BSTSmartPointer, location, triangle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSNavmeshInfo, navMeshInfo, navMeshInfoArray, pathingCell, flags, clientData, BSPathingStart, tangent, BSPathingGoal: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSNavmeshInfo, navMeshInfo, navMeshInfoArray, pathingCell, flags, clientData, BSPathingStart, tangent, BSPathingGoal, targetPoint, targetAngleTolerance, zDelta, goalRadius, normalizeSpeedAtGoal: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFastNavmeshTriLocation, navMesh, SqrXYLength, AStarNode, AStarSearch, refCount, GetNavMeshAndTriangle, BSPathingAvoidNodeArray, GetCostForPoint, start, minFleeDistance, BSFastNavmeshEdgeHandle, heuristic, nodeData, IsGoalNode, startNode, favorGoingTowardsGoal, goalLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// unk0C, _ptr, held, get, a_navMeshOut, a_triangleOut, unk2C, unk34, unk00, a_point, unk00C, goal, unk088, avoidNodes, unk0A0, cost, NodeType, Slot01, a_node, unk008, unk130, request, unk168: GUESS(low)
+// unk0C, _ptr, held, get, a_navMeshOut, a_triangleOut, unk2C, unk34, a_point, unk00C, goal, unk4C, avoidNodes, unk0A0, cost, NodeType, Slot01, a_node, unk008, unk130, request, unk168: GUESS(low)
 // BSFastNavmeshTriLocation, AStarNode: the members follow the sibling and the pinned image listing; the CrashLogger layout of the first has another form.
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
@@ -111,9 +111,15 @@ struct BSPathingStart
 
 struct BSPathingGoal
 {
-    float             unk00[4];  // 00
-    BSPathingLocation location;  // 10
+    NiPoint3          targetPoint;           // 00
+    float             targetAngleTolerance;  // 0C
+    BSPathingLocation location;              // 10
+    float             zDelta;                // 40
+    float             goalRadius;            // 44
+    float             normalizeSpeedAtGoal;  // 48
+    std::uint32_t     unk4C;                 // 4C
 };
+static_assert(sizeof(BSPathingGoal) == 0x50, "BSPathingGoal size");
 
 // Places a path should keep away from.
 class BSPathingAvoidNodeArray
@@ -132,7 +138,6 @@ public:
     std::uint32_t            unk00C;           // 00C
     BSPathingStart           start;            // 010
     BSPathingGoal            goal;             // 048
-    std::uint64_t            unk088[2];        // 088
     BSPathingAvoidNodeArray* avoidNodes;       // 098
     std::uint64_t            unk0A0[12];       // 0A0
     float                    minFleeDistance;  // 100

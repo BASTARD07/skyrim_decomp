@@ -5,8 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_4_f4.cpp:287 BGSAttackData::operator new (operatornew in the origin check; CC0-1.0)
 // Adapted bodies: BGSAttackData::operator new
 // TESRace, SpellItem, BGSKeyword, AttackData, damageMult, attackChance, attackSpell, attackAngle, strikeAngle, staggerOffset, attackType, knockDown, recoveryTime, staminaMult, BGSAttackData, event, BGSAttackDataMap, attackDataMap, defaultDataRace, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Iterator, entry, found, Begin, it, SetAt, previous, Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// unk10, unk34, a_rhs, a_size, AttackDataTableTraits, AttackDataTable, last, FindUsed, a_first, a_last, End, a_key, a_value, a_other: GUESS(low)
+// Iterator, entry, Begin, SetAt, Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// found, it, previous, unk10, unk34, a_rhs, a_size, AttackDataTableTraits, AttackDataTable, last, FindUsed, a_first, a_last, End, a_key, a_value, a_other: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 

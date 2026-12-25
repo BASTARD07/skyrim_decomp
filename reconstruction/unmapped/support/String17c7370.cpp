@@ -5,7 +5,7 @@
 // 0x17c7370 g_array_3699be8 (teardown)
 // CI hash: 0x17c7370 ??__Fg_array_3699be8@@YAXXZ
 // Adapted bodies: none
-// Names as labelled in the header.
+// g_array_3699be8: GUESS(low); as in Element10a700.cpp. Other names as labelled in the header.
 #include "String17c7370.h"
 
 // The compared function is the exit handler that destroys the array. Element10a700.cpp has the function that sets it up.

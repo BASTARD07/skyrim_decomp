@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers, names from a sibling symbol file through MemoryManager.h; CrashLogger PDB names and layouts, sibling decompilation code through BSTArray_ce0a20.h; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// String17c7370, held, text, Free, a_text, length, maximum, g_array_3699be8: GUESS(low)
+// String17c7370, held, text, Free, a_text, length, maximum: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -31,5 +31,3 @@ private:
     std::uint16_t maximum;  // 0A
 };
 static_assert(sizeof(String17c7370) == 0x10, "String17c7370 size");
-
-extern OwningArray5b6ed0<String17c7370> g_array_3699be8;
