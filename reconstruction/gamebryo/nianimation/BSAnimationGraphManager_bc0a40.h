@@ -19,7 +19,7 @@
 // BSAnimationGraphChannel, BShkbAnimationGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_ptr, a_rhs: GUESS(low); spelled ptr and rhs in the sister source
 // BSTArrayIterator, pCurrent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Functionbc0a40, Functionbcf480, a_flag, guard, graph, last, unk04, unk0C, unk58, unk70: GUESS(low); the parameter follows reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bcf480.h
+// Functionbc0a40, Functionbcf480, a_flag, guard, graph, last, unk04, unk0C, unk58, unk70: GUESS(low)
 #pragma once
 
 #include <cstddef>
