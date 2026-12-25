@@ -172,6 +172,14 @@ MODEL_TIMEOUT = 600
 SESSION_TIMEOUT = 3000  # seconds a desktop session gets to answer one review prompt; waiting for it spends nothing
 FNV_INDEX = '.local/analysis/fnv_index.jsonl'
 CODEX_PAUSE = 1800  # seconds codex is skipped after an account failure
+AGY_PAUSE = 1800  # the same for agy, when its error names no reset
+AGY_PAUSE_CAP = 7200  # asked again by then whatever the reset says: a refused call spends nothing
+AGY_RESET = re.compile(r'\bresets? in ((?:\d+[dhms]\s*)+)', re.I)
+# Whole phrases only: an error may name a file or a tool of the PR (LoginMenu.cpp), which must not pause every review.
+AGY_ACCOUNT_FAILURE = re.compile(r'\bquota (?:\w+ )?(?:reached|exceeded|exhausted)\b|\bresource[_ ]exhausted\b|'
+                                 r'\brate limit(?:ed)?\b|\btoo many requests\b|\bout of credits\b|\busage limit\b|'
+                                 r'\b(?:http|status|code|error)[ :=]*(?:429|401)\b|\bunauthenticated\b|'
+                                 r'\bnot (?:logged|signed) in\b|\b(?:login|sign[ -]?in|token) (?:required|expired)\b', re.I)
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
                              r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
                              r'\bauth\b|authentication|token expired|not authenticated|hit your (?:(?!token|context)[\w.-]+ ){0,4}limit', re.I)
@@ -183,6 +191,16 @@ def review_chunk_size(value):
     from 1 up."""
     text = str(value or '').strip()
     return int(text) if text.isascii() and text.isdigit() and int(text) else None
+
+
+def agy_pause(error):
+    """Seconds to leave agy alone after the account failure `error`: until the reset it names, within bounds."""
+    named = AGY_RESET.search(error)
+    if not named:
+        return AGY_PAUSE
+    units = dict(d=86400, h=3600, m=60, s=1)
+    wait = sum(int(n) * units[unit.lower()] for n, unit in re.findall(r'(\d+)([dhms])', named[1], re.I))
+    return min(max(wait, 0) + 60, AGY_PAUSE_CAP)  # the minute covers clocks that differ
 
 
 def codex_diagnostic(stderr, prompt):
@@ -3703,6 +3721,7 @@ class Bot:
         self.used = threading.local()  # the reviewer of this thread's latest review
         self.woken_until = None  # this attempt was started by a session's answer; codex is not asked before this time
         self.codex_paused_until = [0.0]  # shared by every slot: one dead account is skipped by all of them
+        self.agy_paused_until = [0.0]  # the same for agy
         self.carry_targets = {}  # revision -> RVAs with a published target hash there, for the comment-only carry
         self.demand = [0]  # shared by every slot: PRs the poll has ready to run but no free slot for
         self.record_waits = {}  # (PR, head) -> (time of the next record retry, delay); shared by the slots
@@ -4085,6 +4104,8 @@ class Bot:
         return 'codex' if dry_run and name.strip().lower() == 'claude' else review_backend_name(name)
 
     def run_agy(self, prompt, out, effort=None):
+        if self.clock() < self.agy_paused_until[0]:
+            raise ReviewerPaused('agy reviewer paused after an account or capacity failure', self.agy_paused_until[0])
         model = self.config.get('review_model') or AGY_REVIEW_MODEL
         timeout = int(self.config['model_timeout'])
         argv = [AGY_BIN, '--model', model]
@@ -4109,6 +4130,14 @@ class Bot:
                 why = stderr_tail(raw_why.encode())
             else:
                 why = stderr_tail(result.stderr or result.stdout) or status or str(result.returncode)
+            # Only the program's own error: its output may quote contributor text.
+            own = error or result.stderr.decode(errors='replace')
+            if AGY_ACCOUNT_FAILURE.search(re.sub(r'\S*[\\/]\S*', '', own)):
+                # No fault of this PR or of the bot, so it must neither hold up other PRs nor trip a breaker.
+                pause = agy_pause(own)
+                until = self.agy_paused_until[0] = self.clock() + pause
+                print(f'{stamp()} agy unavailable ({why}); agy skipped for {pause // 60} min', file=sys.stderr, flush=True)
+                raise WORK.review_failed(ReviewerPaused(f'agy failed ({why})', until))
             raise WORK.review_failed(Stop(f'agy failed ({why})' if why else 'agy failed'))
         Path(out).write_text(text)
         return text, model
@@ -4326,7 +4355,7 @@ class Bot:
         """One review via the configured backend (`codex`, `agy`, or `session`); no other program stands in for it.
 
         A review verdict or malformed output is never a failure here; only the invocation is judged. An account or
-        capacity failure of codex (or a missing binary) pauses it for every slot; a timeout is a property of the one
+        capacity failure of codex or agy (or a missing codex binary) pauses it for every slot; a timeout is a property of the one
         request, so only this PR waits."""
         if self.dry_run:
             raise WouldSpend('review')
@@ -7351,11 +7380,15 @@ class Bot:
         def confirm(dest):
             # A compile that only timed out under host load usually passes on a second try; a repeat is a real fault.
             for attempt in range(2):
-                if self.run([sys.executable, 'tools/verifier/wine_confirm.py', dest], cwd=self.tree,
-                            check=False, timeout=self.config['compare_timeout']).returncode in (0, 1):
+                done = self.run([sys.executable, 'tools/verifier/wine_confirm.py', dest], cwd=self.tree,
+                                check=False, timeout=self.config['compare_timeout'])
+                if done.returncode in (0, 1):
                     if checked is not None:
                         checked.add(dest)
                     return
+                print(f'{stamp()} {Path(dest).name}: first-host confirmation failed '
+                      f'(exit {done.returncode}): {stderr_tail(done.stderr or b"") or "no message"}',
+                      file=sys.stderr, flush=True)
             raise Stop('record build did not complete')
 
         def together(group):

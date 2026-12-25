@@ -220,7 +220,9 @@ When Codex reports an account or capacity failure (out of credits, rate limit, e
 its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. One review call may take
 10 minutes; then it is ended and tried again later, with a growing delay. After seven timeouts in a row the bot gives
 the PR back until a new push or a deploy. A timeout makes only
-that PR wait, while other PRs go on. The `agy` backend has no pause.
+that PR wait, while other PRs go on. The `agy` backend pauses the same way after an account or capacity failure, until
+the reset its error names (at most 2 hours, then it is asked again) or for 30 minutes when it names none. PRs that need
+no review go on meanwhile.
 
 ### One PR from a desktop session
 
