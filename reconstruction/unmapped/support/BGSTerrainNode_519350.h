@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // BGSTerrainNode_519350: STANDIN GUESS(low); partial view of BGSTerrainNode (skyrim_shared/world/BGSTerrainNode.h), which lacks the handle types
-// IsLoaded, GetData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// IsLoaded, isLoaded, GetData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // manager, chunk, block, mapChunk, mapBlock, children, nodeState, baseCellX, baseCellY, minimumLevel, GetLevel, IsLandRequested, AreObjectsRequested, GetChild, Attach, Detach, attached, node: GUESS(low)
 // EntryHandle51a180, Database51a180: from unmapped/support/FreeFunction_51a180.h, labelled there
 // Database51a3f0: from unmapped/support/FreeFunction_51a3f0.h, labelled there
@@ -57,11 +57,12 @@ struct TerrainManager_519350
 template <class Database>
 inline bool IsLoaded(const EntryHandle51a180<Database>& a_handle)
 {
+    bool isLoaded = false;
     if (a_handle.entry) {
         const std::uint32_t state = a_handle.entry->state & 0x70000000;
-        return state == 0x30000000 || state == 0x40000000;
+        isLoaded = state == 0x30000000 || state == 0x40000000;
     }
-    return false;
+    return isLoaded;
 }
 
 // Returns the data of the handle's entry as the named type.

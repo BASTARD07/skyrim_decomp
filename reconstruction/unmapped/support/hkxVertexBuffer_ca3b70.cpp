@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/Owneraa5f70.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/FreeFunction_ca3710.h, labelled there; bshavok/Owneraa5f70.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
@@ -12,7 +12,7 @@
 // copied block by block, others one vertex at a time.
 void hkxVertexBuffer_ca3b70::copy(const hkxVertexBuffer_ca3b70& other, bool resize)
 {
-    const bool sameDescription = description.isEqual(other.description);
+    const bool sameDescription = AreSameElementsca3710(description, other.description);
     if (resize) {
         setNumVertices(other.data.numVerts, description);
     }

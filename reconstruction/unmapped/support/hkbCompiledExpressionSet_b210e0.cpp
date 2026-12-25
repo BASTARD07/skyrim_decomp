@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; bshavok/LocalPointerArray_1b2b10.h, labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; bshavok/hkPointerMapStorage_b08ae0.h, labelled there; bshavok/hkpCdBody_b3fce0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkbCompiledExpressionSet_b210e0::getVariables.
 // Recipe: reconstruction/recipes/o2-os.json
