@@ -4,7 +4,7 @@
 // kBool, kInt, kIdentifier, kLocalVar, kMemberVar, kFloat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // Argument_14a2730::ReleaseBitStream, Type, arStream, auiLocalVarBits, auiMemberVarBits, Skip, ReadInline, uiEnd, uiValue, aiBits, iEnd, auiBits: GUESS(low)
 // Argument_14a2730: GUESS(low)
-// kNull, kString, kString_14a2730: GUESS(low); names chosen here
+// kNull, kString, poolString: GUESS(low); names chosen here
 // Function14a3ab0, BitReader14a3ab0, words, offset, reader: from unmapped/support/FreeFunction_14a3ab0.h, labelled there
 // BSFixedString, value: from bscore/BSFixedString.h, labelled there
 // uiLow, uiIndex: GUESS(low)

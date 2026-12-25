@@ -16,8 +16,8 @@ void Argument_14a2730::ReleaseBitStream(BitReader14a3ab0& arStream, std::uint32_
     case kString: {
         // The string is read into a handle of its own, which lives to the end of the case; its destructor releases it. The
         // stream holds the pooled pointer without its two low bits.
-        BSFixedString kString_14a2730;
-        kString_14a2730.value = reinterpret_cast<const char*>(ReadInline<62>(arStream) << 2);
+        BSFixedString poolString;
+        poolString.value = reinterpret_cast<const char*>(ReadInline<62>(arStream) << 2);
         break;
     }
     case kInt: {

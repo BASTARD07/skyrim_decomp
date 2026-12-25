@@ -23,15 +23,16 @@
 // Character::ShouldSaveAnimationData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveFormBuffer::SaveFormID: SYMBOLS(tesv-2013-map)
 // BGSSaveFormBuffer::SaveString, AITimeStamp::SaveGame, AITimer::SaveGame, AITimer::start, AITimer::delay, CachedValues::SaveGame, ActorPackage::SaveGame, DialogueItem::SaveGame, ActorKnowledge::SaveGame, InventoryEntryData::Function228e80, HandleCopy, AnimationRequest, ItemArray, ItemArray::QBuffer, PathingStreamSaveGame, PathingStreamSaveGame::buffer, Data208::Write11fe750, Data208::SaveGame, DetectionEvent::SaveGame, QueuedDialogueType::SaveGame, QueuedDialogueType::type, QueuedDialogueType::priority, QueuedDialogueType::topic, QueuedDialogueType::topicInfo, ReanimateData::SaveGame, ReanimateData::caster, ActionSetCallback, ActionSetCallback::animEvent, ActionSetCallback::actionIndex, EventSetCallback, EventSetCallback::actor: GUESS(low)
-// EventSetCallback::animEvent, AnimationSetEntry, AnimationSetEntry::animations, AnimationSetEntry::requests, AnimationRequestList, AnimationRequestList::Function6bd610, MiddleHighProcessData::animationSets, MiddleHighProcessData::animationSetLock, MiddleHighProcessData::weaponSetCallback, HighProcessData::reanimateData, AIProcess::Function7287b0, NoAttackEvent545380, SaveQueuedItems733ff0, SaveAnimationSet7dab90, EmptyHandle, GetItem, GetHeld, GetText, RefrPointer17ebe0, RefrHandleCopy, ActorHandleCopy, g_invalidHandle219e55c: GUESS(low)
+// EventSetCallback::animEvent, AnimationSetEntry, AnimationSetEntry::animations, AnimationSetEntry::requests, AnimationRequestList, AnimationRequestList::Function6bd610, MiddleHighProcessData::animationSets, MiddleHighProcessData::animationSetLock, MiddleHighProcessData::weaponSetCallback, HighProcessData::reanimateData, AIProcess::Function7287b0, NoAttackEvent545380, SaveQueuedItems733ff0, SaveAnimationSet7dab90, GetItem, GetHeld, GetText, RefrPointer17ebe0, RefrHandleCopy, ActorHandleCopy, g_invalidHandle219e55c: GUESS(low)
 // PathingStreamSaveGame::unk00, BGSAttackData::unk00, ActionSetCallback::unk10, ActionSetCallback::unk30, MiddleHighProcessData::unk0A0, MiddleHighProcessData::unk0F4, MiddleHighProcessData::unk190, MiddleHighProcessData::unk1A8, MiddleHighProcessData::unk204, MiddleHighProcessData::unk21C, MiddleHighProcessData::unk238, MiddleHighProcessData::unk270, MiddleHighProcessData::unk288, MiddleHighProcessData::unk2A8, MiddleHighProcessData::unk2C4, MiddleHighProcessData::unk30A, MiddleHighProcessData::unk311, MiddleHighProcessData::unk313, MiddleHighProcessData::unk315, MiddleHighProcessData::unk31D, MiddleHighProcessData::unk323, MiddleHighProcessData::unk331, MiddleHighProcessData::unk333, HighProcessData::unk004: GUESS(low); placeholder names, the number is the offset
 // HighProcessData::unk0DC, HighProcessData::unk0F0, HighProcessData::unk164, HighProcessData::unk1E4, HighProcessData::unk204, HighProcessData::unk214, HighProcessData::unk238, HighProcessData::unk260, HighProcessData::unk2AC, HighProcessData::unk2C4, HighProcessData::unk2CC, HighProcessData::unk2DA, HighProcessData::unk2FC, HighProcessData::unk330, HighProcessData::unk37C, HighProcessData::unk398, HighProcessData::unk3AC, HighProcessData::unk3B0, HighProcessData::unk3B4, HighProcessData::unk3C4, HighProcessData::unk3D4, HighProcessData::unk3E0, HighProcessData::unk3FA, HighProcessData::unk3FC, HighProcessData::unk438, HighProcessData::unk44A, HighProcessData::unk44C, HighProcessData::unk44E, HighProcessData::unk44F, HighProcessData::unk458: GUESS(low); placeholder names, the number is the offset
 // HighProcessData::unk468, HighProcessData::unk473, AIProcess::unk05C, AIProcess::unk080, AIProcess::unk09C, AIProcess::unk110, AIProcess::unk137, AIProcess::unk13A: GUESS(low); placeholder names, the number is the offset
-// BSSpinLock, BSSpinLockGuard, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, _data, _size, CountedObject, BSTSmartPointer, Reset, ptr, BSPointerHandleLookup, BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, NiPointer, Lookup, get, BSFixedString, value, BGSSaveGameBuffer, BeginBlock, GetActor, PatchVariable, SaveDataEndian, SaveForm, SaveVariable, bufferPosition: from the included headers, labelled there
+// BSSpinLock, BSSpinLockGuard, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, _data, _size, CountedObject, BSTSmartPointer, Reset, ptr, BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, NiPointer, Lookup, get, BSFixedString, value, BGSSaveGameBuffer, BeginBlock, GetActor, PatchVariable, SaveDataEndian, SaveForm, SaveVariable, bufferPosition: from the included headers, labelled there
+// EmptyHandle, ItemArray::operator[]: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetArraySize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size is a parameter of its own here
-// HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80: STANDIN GUESS(low); the class is that of skyrim_shared/saveload/HandleManager18ff80_442be0.h
+// ActorPointer18ff80: STANDIN GUESS(low); the lookup of actors at 0x18ff80, written as the instance of HandleManager17ebe0 for Actor
 // QueuedItem: CRASHLOGGER_PDB(59818@2026.10.24)
-// LipSynchAnim, SaveListNode, T, size, a_buffer, a_failed, a_flags, a_formID, a_handle, a_list, a_out, a_text, a_unusedMetaDataArg, actor, animations, array, attackEvent, avoidCount, avoidPlace, bothHandsValue, buffer, deadCount, entry, equippedCount, greeting, greetingCount, guard, handle, hasCachedValues, hasDetectionEvent, hasGreetings, hasRetiredPart, hasGreetTopic, hasLipSynch, i, index, items, knowledgeCount, locationCount, locationPlace, node, place, pointer, queuedCount, queuedPlace, requests, sizePlace, start, stored, stream, text, unknown, unusedRequests, value_type: GUESS(low); own names of parameters and locals
+// LipSynchAnim, SaveListNode, T, size, a_buffer, a_failed, a_flags, a_formID, a_list, a_text, a_unusedMetaDataArg, actor, animations, array, attackEvent, avoidCount, avoidPlace, bothHandsValue, buffer, deadCount, entry, equippedCount, greeting, greetingCount, guard, handle, hasCachedValues, hasDetectionEvent, hasGreetings, hasRetiredPart, hasGreetTopic, hasLipSynch, i, index, items, knowledgeCount, locationCount, locationPlace, node, place, pointer, queuedCount, queuedPlace, requests, sizePlace, start, stored, stream, text, unknown, unusedRequests: GUESS(low); own names of parameters and locals
 // Adapted bodies: GetArraySize, EmptyHandle and ItemArray::operator[] are treated as adapted; the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0) have bodies of the same shape.
 // TESForm: from declarations/TESForm.h, labelled there
 #pragma once
@@ -97,24 +98,9 @@ using ActorHandle = BSPointerHandle<Actor>;
 // The handle that names nobody; it is defined in the image.
 extern const std::uint32_t g_invalidHandle219e55c;
 
-// Looks up the handles of actors.
-template <class T>
-class HandleManager18ff80
-{
-public:
-    using value_type = T;
-
-    // The body stays visible, as in main's header of this manager: the callers show that the output's address is not kept.
-    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager.
-    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        return BSPointerHandleLookup::Lookup(a_handle, a_out);
-    }
-};
-
 // The counted pointers that the two handles are looked up into.
 using RefrPointer17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
-using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
+using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager17ebe0<Actor>>;
 
 // The save buffer of one form.
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
@@ -246,11 +232,10 @@ inline const char* GetText(const BSFixedString& text)
     return text.value;
 }
 
-// How many elements a save writes for an array: none when there is no array.
+// How many elements a save writes for an array. An array that is not there counts as empty.
 template <class T>
 inline std::uint32_t GetArraySize(const BSTArray<T>* array, const std::uint32_t& size)
 {
-    // NOTE: original tests the address of the array at each of the three calls in SaveGame, where it is a member and never null.
     return array ? size : 0;
 }
 

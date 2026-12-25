@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSString: GUESS(low); the short name of the community BSStringT for ordinary text
 // BSString::_data, BSString::_size, BSString::_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSString::BSString, BSString::~BSString, BSString::Function127190, a_block, a_fmt: GUESS(low)
+// BSString::BSString, BSString::~BSString, a_block: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -33,8 +33,6 @@ public:
             _data = nullptr;
         }
     }
-
-    std::int32_t Function127190(const char* a_fmt, ...);  // compared callee: 0x127190
 
     char* _data;              // 00
     std::uint16_t _size;      // 08

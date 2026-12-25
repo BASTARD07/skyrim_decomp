@@ -13,7 +13,7 @@
 // The bits of the menu's mode that are looked at, and the value that means ready.
 constexpr unsigned kModeMask = 0x8F;
 constexpr unsigned kReadyMode = 8;
-// The requests in the menu's queue; the second one holds the first back.
+// The requests in the menu's queue; a blocked refresh holds the download request back.
 constexpr unsigned kDownloadRequest = 1;
 constexpr unsigned kRefreshBlocked = 16;
 constexpr unsigned kUpdateRequest = 4;

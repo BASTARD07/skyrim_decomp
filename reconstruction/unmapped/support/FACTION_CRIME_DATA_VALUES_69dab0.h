@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation and community headers).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation.
+// Code origin: declarations adapted from the sibling decompilation.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_4_f2.cpp:45
 // FACTION_CRIME_DATA_VALUES, usMurderCrimeGold, usAssaultCrimeGold, usTrespassCrimeGold, usPickpocketCrimeGold, fStealCrimeGoldMult, usEscapeCrimeGold: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // usWerewolfCrimeGold, unk00, unk0A: GUESS(low)
 #pragma once
