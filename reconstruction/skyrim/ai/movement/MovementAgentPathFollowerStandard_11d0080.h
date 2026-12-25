@@ -7,7 +7,7 @@
 // StartMovingTowardsHalfwayPoint, data, currentParameter, solution, activeState, actionParameter, actionNodeIndex, PATH_FOLLOWER_STATE, State::MovingTowardsHalfwayPoint (kMovingTowardsHalfwayPoint here), eState, followPath, halfwayEndCheck, endParameter, PathFollowerStateUpdateData, ICheckEndReachedFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IPathFollowerAction, IPathFollowerAction::Init, nodeParameter, approachParameter, IsValidNodeIndex, GetNode, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementAgentPathFollowerStandard::unk000, unk0A0, unk0CC, unk104, unk11C, unk130, unk150, unk158: GUESS(low)
-// PathFollowerStateFollowPathToParameter, PathFollowerState: EXE_RTTI
+// PathFollowerStateFollowPathToParameter, IPathFollowerState: EXE_RTTI
 // PathFollowerStateFollowPathToParameter::Init: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit skyrim_shared/pathfinding/PathFollowerStateFollowPathToParameter_1245e50.h calls it Function1245e50 and names its values first, second, third
 // first, second, third, endCheck, unk14: GUESS(low)
 // firstParameter, secondParameter, thirdParameter: GUESS(low); the members at 08, 0C, 10 and 18 are those of the merged unit, which calls them x, y, z and storedData
@@ -52,13 +52,13 @@ public:
     virtual ~ICheckEndReachedFunctor();  // 00
 };
 
-class PathFollowerState
+class IPathFollowerState
 {
 public:
-    virtual ~PathFollowerState();  // 00
+    virtual ~IPathFollowerState();  // 00
 };
 
-class PathFollowerStateFollowPathToParameter : public PathFollowerState
+class PathFollowerStateFollowPathToParameter : public IPathFollowerState
 {
 public:
     void Init(const PathFollowerStateUpdateData& data, float first, float second, float third,
@@ -95,7 +95,7 @@ public:
     std::uint8_t                           unk11C[0xC];       // 11C
     BSPathingSolution*                     solution;          // 128
     std::uint8_t                           unk130[0x18];      // 130
-    PathFollowerState*                     activeState;       // 148
+    IPathFollowerState*                    activeState;       // 148
     std::uint32_t                          unk150;            // 150
     float                                  actionParameter;   // 154
     float                                  unk158;            // 158

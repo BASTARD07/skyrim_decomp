@@ -10,7 +10,7 @@
 // TESForm, TESObject, TESBoundObject, TESFullName, BGSKeywordForm, MagicTarget, ActorValueOwner, ActorState, IMovementState, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor: EXE_RTTI
 // InitializeData, ClearData, Load, LoadPartial, LoadEdit, CreateDuplicateForm, AddChange, RemoveChange, FindInFileFast, CheckSaveGame, SaveGame, LoadGame, InitLoadGame, FinishLoadGame, Revert, InitItemImpl, GetDescriptionOwnerFile, GetSavedFormType, GetFormDetailedString, GetKnown, GetRandomAnim, GetPlayable, IsHeadingMarker, GetDangerous, QHasCurrents, GetObstacle, QIsLODLandObject, GetOnLocalMap, GetMustUpdate, SetOnLocalMap, GetIgnoredBySandbox, SetDelete, SetAltered, SaveObjectBound, LoadObjectBound, IsBoundObject, IsObject, IsMagicItem, IsWater, AsReference1, AsReference2, GetRefCount, GetTextForParsedSubTag, Copy, BelongsInGroup, CreateGroupData, GetFormEditorID, SetFormEditorID, IsParentForm, IsParentFormTree, IsFormTypeChild, Activate, SetFormID, GetObjectTypeName, QAvailableInGame, IsBoundAnimObject, GetWaterType, IsAutoCalc, SetAutoCalc, Clone3D, UnClone3D, IsMarker, IsOcclusionMarker, ReplaceModel, IncRef, DecRef, LoadGraphics, SetObjectVoiceType, GetObjectVoiceType, GetFullNameLength, GetFullName, NotifyAnimationGraph, GetAnimationGraphManagerImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual functions, slot order as there
 // a_mod, a_createEditorID, a_arg2, a_changeFlags, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, a_type, a_targetRef, a_activatorRef, a_arg3, a_object, a_targetCount, a_id, a_updateFile, a_autoCalc, a_ref, a_voiceType, a_eventName, a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType, kTemporary, FormID, FormType, FormType::ActorCharacter, TESFileContainer, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType, kTemporary, FormID, TESForm::GetFormID, FormType, FormType::ActorCharacter, TESFileContainer, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNPShortPoint3, BOUND_DATA, boundMin, boundMax, boundData, x, y, z, fullName, keywords, numKeywords, BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_REFR, objectReference, angle, location, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpellDispelData, postUpdateDispelList, MagicTarget::flags, ActorValueOwner::GetActorValue, a_akValue, ActorValue, kSpeedMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -132,6 +132,8 @@ public:
     virtual void SetFormID(FormID a_id, bool a_updateFile);                       // 38
     virtual const char* GetObjectTypeName() const;                                // 39
     virtual bool QAvailableInGame() const;                                        // 3A
+
+    FormID GetFormID() const { return formID; }
 
     // Whether the form is not saved in a plugin.
     bool IsTemporary() const { return (formFlags >> kTemporary) & 1; }

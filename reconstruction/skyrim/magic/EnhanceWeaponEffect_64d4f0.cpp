@@ -18,7 +18,7 @@ bool EnhanceWeaponEffect::CheckCast(MagicCaster* a_caster, MagicItem*, TESBoundO
             const bool           rightBlocked = !rightWeapon || actor->GetEquippedWeaponEnchantment(true);
             const bool           leftBlocked = !leftWeapon || actor->GetEquippedWeaponEnchantment(false);
 
-            if ((!rightWeapon && !leftWeapon) || actor->actorState2.weaponState < WEAPON_STATE::kDrawn) {
+            if ((!rightWeapon && !leftWeapon) || !actor->IsWeaponDrawn()) {
                 *a_reason = GetReasonId(g_noWeaponReason20b5788, &Obj64d610::Function64d610);
             } else if (rightBlocked && leftBlocked) {
                 *a_reason = GetReasonId(g_enchantedReason20b578c, &Obj64d620::Function64d620);

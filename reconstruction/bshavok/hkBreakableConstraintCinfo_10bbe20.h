@@ -47,6 +47,8 @@ public:
     }
     virtual ~hkReferencedObject();  // 00
 
+    void removeReference();  // callee at 0xaa2770
+
     std::uint16_t memSizeAndFlags;  // 08
     std::int16_t  referenceCount;   // 0A
     std::uint32_t unk0C;            // 0C
@@ -79,8 +81,6 @@ public:
 
     static void* operator new(std::size_t a_size) { return AllocateHavokObject(a_size); }
     static void  operator delete(void* a_object, std::size_t a_size) { FreeHavokObject(a_object, a_size); }
-
-    void removeReference();  // callee at 0xaa2770
 
     std::uint64_t userData;  // 10
 };

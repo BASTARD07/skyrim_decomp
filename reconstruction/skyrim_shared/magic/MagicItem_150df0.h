@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The base class lists of this file are those of the executable's run-time type information, except where a comment says partial view.
 // MagicItem, AlchemyItem: EXE_RTTI
-// MagicSystem, CastingType, kConstantEffect, kFireAndForget, Delivery, kSelf, kTouch, SetCastingType, SetDelivery, IsPoison, AlchemyItem::GetFormID, effects, hostileCount, avEffectSetting, preloadCount, preloadedItem, Effect, EffectSetting, QueuedFile, a_type, a_delivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicSystem, CastingType, kConstantEffect, kFireAndForget, Delivery, kSelf, kTouch, SetCastingType, SetDelivery, IsPoison, effects, hostileCount, avEffectSetting, preloadCount, preloadedItem, Effect, EffectSetting, QueuedFile, a_type, a_delivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem::Unload: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged skyrim_shared/actors/Actor_6d6520.h calls it SetSpellFlag
 // a_flag, unk* fields, Unk_*: GUESS(low)
 #pragma once
@@ -69,7 +69,4 @@ static_assert(sizeof(MagicItem) == 0x90, "MagicItem size");
 // Partial view: the base classes after the first are left out.
 class AlchemyItem : public MagicItem
 {
-public:
-    // The form ID of the item.
-    FormID GetFormID() const { return formID; }
 };
