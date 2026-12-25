@@ -10,8 +10,9 @@
 // BSPathingLOSMap, allSeen, seenTriangles, navmeshInfo, gridCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by way of that unit
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:474 (those names, by way of that unit; the file itself was not used)
 // BSPathingLOSGrid::Func2_1410ED660: CRASHLOGGER_PDB(59818@2026.10.24)
+// CRC32Calculator::SizeOf32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSScrapArray.h
 // LOSGridTable, LOSGridTable::GridEntry: STANDIN GUESS(low); a hash table written out for this one use
-// LOSGridTable::Iterator, LOSGridTable::GridEntry::key, LOSGridTable::GridEntry::value, LOSGridTable::GridEntry::next, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries, cur, endPtr, begin, end, Get, GetValue, Find, DestroyEntry, Clear, Insert, LOSGridTable::Read, a_key, a_value, a_cur, a_end, a_replaced: GUESS(low)
+// LOSGridTable::Iterator, LOSGridTable::GridEntry::key, LOSGridTable::GridEntry::value, LOSGridTable::GridEntry::next, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries, cur, endPtr, begin, end, Get, GetValue, Find, DestroyEntry, Clear, Insert, LOSGridTable::Read, LOSGridTable::size, a_key, a_value, a_cur, a_end, a_replaced: GUESS(low)
 // BSPathingLOSGrid::Read, Function12014f0, Function12022c0, Function12002f0, Function1200410, Function1200530, Function1200650, Function1200c70, Function1200e20, Function1200fc0, Function12010e0, Function1202030, Slot01, Slot02: GUESS(low)
 // grids, cells, BSPathingLOSGridMap::location, BSPathingLOSGridMap::radius, lock, refCount, navMeshInfo, unk08, unk38, unk3C, unk74, unk84, a_location, a_radius, a_stream, a_navMeshes, a_losMap, a_arg2, a_size: GUESS(low)
 // result, found, hash, entry, remaining, replaced, count, navMeshID, grid, i, navMeshes: GUESS(low)

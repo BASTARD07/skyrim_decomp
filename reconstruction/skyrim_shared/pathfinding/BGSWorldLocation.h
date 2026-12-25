@@ -20,7 +20,8 @@
 // GetKeyForWorldCoord: SYMBOLS(tesv-2013-map)
 // GetLandHeight: SIBLING(fo4-private@1b765c70, author-permission); by way of the solved unit skyrim_shared/world/TESObjectCELL_2bec10.h
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/World/TESObjectCELL.cpp:2764 (the name TESObjectCELL::GetLandHeight, by way of that unit; the file itself was not used)
-// Function6a68f0, a_height, a_locationOut, a_point, a_x, a_y, a_outCell, a_outWorld, unk08, unk0C, unk10, unk44, unk68, unk70: GUESS(low)
+// Function6a68f0: GUESS(low); its solved unit skyrim_shared/actors/Owner6a68f0.h declares a perk as the parameter and calls that signature a guess. 0x4d71a0 hands it a pathing location to fill, as here
+// a_height, a_locationOut, a_point, a_x, a_y, a_outCell, a_outWorld, unk08, unk0C, unk10, unk44, unk68, unk70: GUESS(low)
 #pragma once
 
 #include "bscore/BSTEventSink.h"
@@ -166,16 +167,14 @@ public:
     virtual ~ActorValueOwner();  // 00
 };
 
-class IMovementInterface
+struct IMovementInterface
 {
-public:
     virtual ~IMovementInterface();  // 00
 };
 
 // How something moves. The slots after 09 are left out.
-class IMovementState : public IMovementInterface
+struct IMovementState : public IMovementInterface
 {
-public:
     ~IMovementState() override;  // 00
     virtual void  Slot01() = 0;  // 01
     virtual void  Slot02() = 0;  // 02

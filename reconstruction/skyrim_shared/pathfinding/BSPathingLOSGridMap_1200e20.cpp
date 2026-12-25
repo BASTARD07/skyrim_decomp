@@ -12,7 +12,7 @@ void BSPathingLOSGridMap::Function1200e20(BSPathingStreamRead* a_stream)
 {
     grids.Read(a_stream);
     a_stream->ReadFloat(unk38);
-    location.Read(a_stream);
+    location.Read(*a_stream);
     a_stream->ReadFloat(radius);
     a_stream->ReadFloat(unk74);
 }

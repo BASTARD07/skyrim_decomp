@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // Work11c7210, Element11be7d0: STANDIN GUESS(low); what the pass is and what the array refers to are not known
-// Work11c7210::Function11c7210, array, solution, nodeCount, lastNode, unk18, arrayPointer, work, a_array: GUESS(low)
+// Work11c7210::Function11c7210, array, solution, nodeCount, lastNode, unk18, a_array: GUESS(low)
 #pragma once
 
 #include "Pathing.h"

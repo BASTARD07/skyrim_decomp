@@ -6,6 +6,7 @@
 // Adapted bodies: the NiPoint3 component constructor, operator+, operator- and SqrLength follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h and src/RE/N/NiPoint3.cpp (MIT); the other two NiPoint3 constructors have the bodies of those in BSPathingLocation_11b66b0.h; NiPoint3::operator= is treated as adapted from momusdigital/f3_decomp (CC0-1.0), by way of the solved unit BSNavmesh_11e22c0.h; the PathingCellInfo constructor is that of PathingCell_4dfe60.h, and BSPathingRequest::operator new has the body of the one there
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator=, treated as adapted; the file itself was not used)
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementPlannerAgentWarp.cpp:110 (the name BSPathingLocation::Write, by way of the solved unit skyrim/ai/movement/MovementPlannerAgentWarp_7a9dd0.h; the file itself was not used)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_b_o2.cpp:73 (the name BSPathingLocation::Read, by way of the solved unit BSPathingLocation_11b81e0.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -21,7 +22,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
 // NiPoint3, x, y, z, operator+, operator-, SqrLength, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// PathingRequest: EXE_RTTI
+// PathingRequest, BSTSingletonExplicit: EXE_RTTI
 // BSPathingStreamRead, BSPathingStreamWrite, BSPathingDoor: STANDIN EXE_RTTI; partial views, the slots after the last one shown are left out
 // GetType, CopyTo, PrintDebugText, BSPathingRequest::Read, BSPathingRequest::Write, FixupNumericID, GetSpace, GetBhkWorld, QValid, QAttached, QLoaded, IsInSameSpace, BSPathingCell::Write, BSPathingCell::Read, a_dest, a_debugText, a_visitor, a_out, a_otherCell, a_stream: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSPathingAvoidNode, BSPathingNumericIDVisitor, BSPathingSpace, IDebugText, IMovementParameters, bhkWorld: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); declared only
@@ -31,6 +32,7 @@
 // BSNavmeshInfo, navMeshID, approxLocation, connectedDoorsArray, adjacentMeshesArray, connectedDoorCount, adjacentMeshCount, preferredPercent, navMesh, bounds, preferredStartIndex, uiFlags, BSCompressedNavmeshBounds: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetNavMesh: SYMBOLS(tesv-2013-map); as in the solved unit unmapped/support/FreeFunction_4dd310.h
 // BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, HasNavMeshData, GetNavMeshAndTriangle: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingLocation::Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the solved unit BSPathingLocation_11b81e0.h
 // BSPathingLocation::Write: SIBLING(fo4-private@1b765c70, author-permission); as in the solved unit skyrim/ai/movement/MovementPlannerAgentWarp_7a9dd0.h
 // BSPathingNode, actionAtNode, MovementMessage, tangent, BSVirtualPathingNode, BSPathingSolution, virtualPathingNodes, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes, incompletePath, requestGoalUnused: CRASHLOGGER_PDB(59818@2026.10.24); the last two without the prefix the type has there
 // BSPathingStart, BSPathingGoal, targetPoint, targetAngleTolerance, zDelta, goalRadius, normalizeSpeedAtGoal, BSPathingActorAttributes, radius, height, lockData, BSPathingLockData, data, BSPathingRestrictions, avoidNodeArray, MovementActorAvoidanceParameters, actors, MovementActorAvoidanceParameters::flags: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -39,9 +41,9 @@
 // BSPathingRequest, BSPathingRequest::BSPathingRequest, start, goal, restrictions, searchParameters, actorAttributes, movementActorAvoidanceParameters, defaultParameters: CRASHLOGGER_PDB(59818@2026.10.24)
 // CheckValid: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSPathingCellManager, GetExteriorCellWidth, GetPathingCell, IsCloseTo, FindPotentialNavmeshesForLocation1, FindPotentialNavmeshesForLocation2, FindConnectedNavmeshesForLocation3, FindConnectedNavmeshesForLocation4, FindConnectedNavmeshesForLocation5, FindConnectedNavmeshesForLocation6, GetWaterHeight: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// a_location, a_radius, a_navMeshesOut, a_navMeshOut, a_hintCell, a_cell, a_worldSpace, a_cellOut, a_pointOut, a_loc1, a_cell1, a_loc2, a_cell2, a_tolerance: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// a_location, a_radius, a_navMeshesOut, a_navMeshOut, a_hintCell, a_cell, a_cellOut, a_loc1, a_cell1, a_loc2, a_cell2, a_tolerance: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ReadFloat, ReadUInt32, WriteFloat, WriteUInt32: GUESS(low); as in the solved units BSPathingAvoidNode_11fe7f0.h and unmapped/support/FreeFunction_11b8320.h, with the results of the classes that implement them
-// BSPathingLocation::Read, SetLocation, GetNode, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_triangleOut, a_cells, a_newLocation, a_index, a_size: GUESS(low)
+// SetLocation, GetNode, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_triangleOut, a_cells, a_newLocation, a_index, a_size: GUESS(low)
 // unk04, unk0C, unk2C, unk34, unk44, unk4C, Slot00, Slot02, Slot03: GUESS(low)
 // BSNavmesh::Function11e2320, BSNavmesh::Function11e71f0, BSPathingLocation::Function11b6e50, BSPathingLocation::Function11b7070, BSPathingLocation::Function11b70b0: GUESS(low)
 #pragma once
@@ -61,6 +63,12 @@ class TESWorldSpace;
 class bhkWorld;
 struct BSCompressedNavmeshBounds;
 struct PathRequestSettings;
+
+// Marks a class that has one object, which it sets up itself. It has no members.
+template <class T>
+class BSTSingletonExplicit
+{
+};
 
 struct NiPoint3
 {
@@ -229,7 +237,7 @@ public:
 
     bool GetNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& a_navMeshOut, std::uint16_t& a_triangleOut) const;
 
-    void Read(BSPathingStreamRead* a_stream);          // callee at 0x11b81e0
+    void Read(BSPathingStreamRead& a_stream);          // callee at 0x11b81e0
     void Write(BSPathingStreamWrite& a_stream) const;  // callee at 0x11b8320
 
     // Tells whether kClientDataFlag4 is set.
@@ -393,7 +401,7 @@ public:
 static_assert(sizeof(PathingRequest) == 0x100, "PathingRequest size");
 
 // Finds the cells and navmeshes near a location.
-class BSPathingCellManager
+class BSPathingCellManager : public BSTSingletonExplicit<BSPathingCellManager>
 {
 public:
     virtual float GetExteriorCellWidth() const = 0;  // 00

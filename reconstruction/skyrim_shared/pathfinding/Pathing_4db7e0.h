@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_8_f4.cpp:220 resembles PathingDoor::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
-// PathingDoor: EXE_RTTI
+// PathingDoor: EXE_RTTI; the solved unit PathingDoorView_4e0e00.h defines the constructor at 0x4e0e00 with its own name for the class
 // doorID, door, thisSideDoorLocation, otherSideDoorLocation: SYMBOLS(fo4-pdb); as in the solved unit PathingDoor_4e2030.h
 // TESHavokUtilities::FindCollidableRef: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_linkedCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a reference there, but the solved unit skyrim_shared/forms/TESHavokUtilities_404740.h tests it for null

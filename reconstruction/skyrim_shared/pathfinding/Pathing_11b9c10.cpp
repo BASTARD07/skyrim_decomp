@@ -21,10 +21,7 @@ bool Pathing::Function11b9c10(const BSTSmartPointer<BSNavmesh>& a_navMesh, const
     Function11c4560(&Function11c6fd0, a_navMesh, a_location, a_radius, visitor);
     const bool found = visitor.radius * visitor.radius > visitor.bestDistanceSquared;
     if (found) {
-        a_resultOut.unk00 = visitor.result.unk00;
-        a_resultOut.unk08 = visitor.result.unk08;
-        a_resultOut.unk10 = visitor.result.unk10;
-        a_resultOut.unk18 = visitor.result.unk18;
+        a_resultOut = visitor.result;
     }
     return found;
 }

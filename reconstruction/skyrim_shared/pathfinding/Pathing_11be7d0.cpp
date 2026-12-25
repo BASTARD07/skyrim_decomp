@@ -11,8 +11,6 @@
 void Pathing::Function11be7d0(BSPathingSolution* a_solution, float a_arg2)
 {
     BSScrapArray<BSTSmartPointer<Element11be7d0>> array;
-    // the work object refers to this pointer, so it has to live as long as that object
-    BSScrapArray<BSTSmartPointer<Element11be7d0>>* const arrayPointer = &array;
-    Work11c7210 work(arrayPointer, a_solution, a_arg2);
-    work.Function11c7210();
+    // the work object refers to the pointer it is given, so both live only for this one expression
+    Work11c7210(&array, a_solution, a_arg2).Function11c7210();
 }

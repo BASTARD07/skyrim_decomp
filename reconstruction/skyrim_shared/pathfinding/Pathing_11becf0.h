@@ -8,7 +8,7 @@
 // SplitterItem11c4860: STANDIN GUESS(low); named after the destructor of the array that holds it
 // PathRequestSettings, exceedsThreshold, option5, option4, ReadSettings: GUESS(low); as in the solved unit PathingRequest_11cbea0.h
 // PathRequestSettings::preferredCostFactor: GUESS(low); named after the request field at B0, from which ReadSettings copies it. That unit calls both of them requestID
-// Slot01, Slot02, request, radius, unk00, unk04, unk08, unk0C, unk10, unk14, unk28, unk48, a_output, a_src, settings, rayCast, array, splitter: GUESS(low)
+// Slot01, Slot02, request, radius, unk00, unk04, unk08, unk0C, unk10, unk14, unk28, unk48, a_src, settings, rayCast, array, splitter: GUESS(low)
 #pragma once
 
 #include "Pathing.h"
@@ -23,17 +23,15 @@ struct PathRequestSettings
 static_assert(sizeof(PathRequestSettings) == 0x8, "PathRequestSettings size");
 
 // guess: tests whether the straight way between two points of a path is free.
-class IPathSmootherRayCast
+struct IPathSmootherRayCast
 {
-public:
     virtual ~IPathSmootherRayCast();  // 00
     virtual void Slot01() = 0;        // 01; its parameters are not known
 };
 
 // guess: the ray cast that keeps to the triangles a request prefers.
-class PathSmootherRayCastUsePreferredTris : public IPathSmootherRayCast
+struct PathSmootherRayCastUsePreferredTris : public IPathSmootherRayCast
 {
-public:
     explicit PathSmootherRayCastUsePreferredTris(const PathRequestSettings& a_src);  // callee at 0x120aa80
     ~PathSmootherRayCastUsePreferredTris() override;                                 // 00; callee at 0x120aaa0
     void Slot01() override;                                                          // 01
@@ -58,9 +56,8 @@ public:
 static_assert(sizeof(Member1241940) == 0x14, "Member1241940 size");
 
 // guess: splits a triangle path where the way of moving changes.
-class ITrianglePathSplitter
+struct ITrianglePathSplitter
 {
-public:
     // Nothing to release. It also has a body of its own, at 0x11c5430.
     virtual ~ITrianglePathSplitter() {}  // 00
     virtual void Slot01() = 0;           // 01; its parameters are not known
@@ -73,9 +70,8 @@ struct SplitterItem11c4860
     std::uint64_t unk00;  // 00
 };
 
-class TrianglePathWaterAndLedgeSplitter : public ITrianglePathSplitter
+struct TrianglePathWaterAndLedgeSplitter : public ITrianglePathSplitter
 {
-public:
     // Remembers the request and its radius; the arrays start out empty.
     explicit TrianglePathWaterAndLedgeSplitter(const BSPathingRequest* a_request) :
         request(a_request), radius(a_request->actorAttributes.radius)

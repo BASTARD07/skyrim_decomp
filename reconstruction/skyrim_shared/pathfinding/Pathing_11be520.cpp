@@ -23,10 +23,7 @@ void Pathing::Function11be520(const BSPathingRequest* a_request, BSPathingSoluti
         const BSPathingNode* const second = a_solution->GetNode(1);
         // NOTE: original: both pointers are tested although the size check has passed
         if (first && second) {
-            const float dx = second->location.location.x - first->location.location.x;
-            const float dy = second->location.location.y - first->location.location.y;
-            const float dz = second->location.location.z - first->location.location.z;
-            if (dx * dx + dy * dy + dz * dz > g_float17ff7dc) {
+            if ((second->location.location - first->location.location).SqrLength() > g_float17ff7dc) {
                 // NOTE: original: the global is used without a null check
                 first->tangent = g_instance31ec8d8->Function11bd0e0(
                     a_request->start.tangent, &first->location, &second->location, a_request->actorAttributes.radius);

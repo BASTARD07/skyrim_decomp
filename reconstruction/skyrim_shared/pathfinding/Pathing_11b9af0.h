@@ -4,9 +4,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // FindClosestOpenEdgeFunctor, FindClosestOpenEdgeFunctor::FindClosestOpenEdgeFunctor: EXE_RTTI; in an unnamed namespace in the image
-// Result1abca28: GUESS(low); named after the address of the class table of the functor that holds it
+// Location1abca28, Hit1abca28, Result1abca28: GUESS(low); named after the address of the class table of the functor that holds them; their nesting is a guess from what the copies leave out
 // TriangleFilter11be740, a_filter: GUESS(low); as in the solved unit Pathing_11be740.h
-// Function11c43f0, Function11c4560, kPathingMemContext, a_visitor, unk00, unk08, unk0C, unk10, unk14, unk18, FindClosestOpenEdgeFunctor::location, FindClosestOpenEdgeFunctor::radius, result, bestDistanceSquared: GUESS(low)
+// Location1abca28::operator=, a_rhs, Function11c43f0, Function11c4560, kPathingMemContext, a_visitor, unk00, unk08, unk10, unk18, FindClosestOpenEdgeFunctor::location, FindClosestOpenEdgeFunctor::radius, result, bestDistanceSquared: GUESS(low)
 #pragma once
 
 #include <cfloat>
@@ -15,15 +15,35 @@
 #include "bscore/AutoMemContext.h"
 #include "unmapped/wrappers/FreeFunction_11c6fd0.h"
 
-// guess: what the walk found; nothing here reads or copies what lies at 0C and 14.
-struct Result1abca28
+// guess: where the walk found something; the gap after unk08 is only padding.
+struct Location1abca28
 {
+    // Copies field by field.
+    Location1abca28& operator=(const Location1abca28& a_rhs)
+    {
+        unk00 = a_rhs.unk00;
+        unk08 = a_rhs.unk08;
+        return *this;
+    }
+
     void*         unk00;  // 00
     std::uint16_t unk08;  // 08
-    std::uint32_t unk0C;  // 0C
-    std::uint32_t unk10;  // 10
-    std::uint32_t unk14;  // 14
-    NiPoint3      unk18;  // 18
+};
+static_assert(sizeof(Location1abca28) == 0x10, "Location1abca28 size");
+
+// guess: that place and one more value found with it.
+struct Hit1abca28
+{
+    Location1abca28 unk00;  // 00
+    std::uint32_t   unk10;  // 10
+};
+static_assert(sizeof(Hit1abca28) == 0x18, "Hit1abca28 size");
+
+// guess: what the walk found.
+struct Result1abca28
+{
+    Hit1abca28 unk00;  // 00
+    NiPoint3   unk18;  // 18
 };
 static_assert(sizeof(Result1abca28) == 0x28, "Result1abca28 size");
 

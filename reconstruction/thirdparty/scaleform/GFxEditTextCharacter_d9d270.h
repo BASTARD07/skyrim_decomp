@@ -127,7 +127,6 @@ namespace Scaleform
             void Functiond9d270(const Render::Text::StyledText& other);
             void Functiond9d5b0(const wchar_t* newText, std::size_t newLength, const Render::Text::StyledText& other);
 
-            std::uint64_t             unk10;       // 10
             WStringBuffer             plainText;   // 18
             Render::Text::StyledText* styledText;  // 38
         };
