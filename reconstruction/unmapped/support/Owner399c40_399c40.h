@@ -19,7 +19,7 @@ public:
 
 struct Entry399c40
 {
-    // Looks up the result at once.
+    // Looks up the result at once, if there is a source.
     Entry399c40(Source399c40* a_source, std::uint32_t a_id) :
         source(a_source),
         result(nullptr),
