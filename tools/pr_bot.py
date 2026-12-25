@@ -31,9 +31,8 @@ the bot hit an internal error and a maintainer agent will look, never a stack tr
 revision starts the count again. Waiting for CI and verifier-host failures have their own backoff and never count.
 `pr_bot.py --dry-run` replays open PRs with all writes refused (no push, comment, merge,
 label, probe or live state write) and exits non-zero on any exception; a stage that would pay for a compile or a
-review ends that PR's run. `tools/pr_bot_deploy.py SHA` samples recent PRs and saved bot-error heads in a temporary checkout and only on
-success checks the SHA out in the service checkout and restarts the service (see the script header for the
-environment). A service wrapper that refreshes its checkout from main on every restart must honour the pin file
+review ends that PR's run. `tools/pr_bot_deploy.py SHA` checks that this version starts and only then
+checks the SHA out in the service checkout and restarts the service. A service wrapper that refreshes its checkout from main on every restart must honour the pin file
 the deploy writes, or it undoes the deploy. tests/test_pr_bot_replay.py replays the poll, review, hash-check and
 landing paths against scripted GitHub, CI, reviewer and compile-host fakes with real git.
 A PR that conflicts with main is not reviewed. If the contributor allows maintainer edits and only unit header
@@ -81,6 +80,7 @@ import bounded_run  # noqa: E402
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import claims as batch_claims  # noqa: E402
+import bot_awake  # noqa: E402
 import bot_sources  # noqa: E402
 import bot_stall  # noqa: E402
 import bot_status  # noqa: E402
@@ -1430,7 +1430,9 @@ GH_FAILURE_PATTERNS = (
 )
 # Per cause: the first wait and its cap, doubling per consecutive failure. A short blip must not cost the quarter
 # hour that a quota or an abuse limit deserves, and a quota that resets in an hour must not be retried every minute.
-GH_BACKOFF_BY_KIND = {'rate-limit': (300, 3600), 'secondary': (120, 900), 'server': (15, 120), 'network': (15, 120),
+# `rate-blip` is a quota refusal that was already over when the same endpoint was asked again.
+GH_BACKOFF_BY_KIND = {'rate-limit': (300, 3600), 'rate-blip': (15, 120), 'secondary': (120, 900),
+                      'server': (15, 120), 'network': (15, 120),
                       'timeout': (30, 300), 'auth': (300, 900), 'client': (30, 120),
                       'other': (GH_BACKOFF_FIRST, GH_BACKOFF_CAP)}
 
@@ -1448,6 +1450,31 @@ def rate_limit_reset(payload, now):
     waits = [row['reset'] - now for row in (payload.get('resources') or {}).values()
              if isinstance(row, dict) and row.get('remaining') == 0 and isinstance(row.get('reset'), (int, float))]
     return max(waits) + 5 if waits else None
+
+
+def quota_probe(argv):
+    """The read-only `gh` call that asks the endpoint a refused call used, answering with its headers.
+
+    GitHub counts one account's calls on more than one counter: the issue endpoints can be used up while
+    `rate_limit` and the pull endpoints still show thousands left. Only the refused endpoint knows its reset.
+    None for a call whose endpoint is not known here: another one's answer would say nothing about it.
+    """
+    names = [str(a) for a in argv or ()]
+    path = next((a for a in names if re.match(r'(repos|users|orgs|search)/', a)), None)
+    if path is None and (names[1:2] == ['run'] or names[1:2] == ['api'] and 'graphql' not in names):
+        return None
+    return ['gh', 'api', '-i', path] if path else ['gh', 'api', '-i', 'graphql', '-f', 'query={viewer{login}}']
+
+
+def quota_probe_wait(headers, now):
+    """Seconds until the reset an `-i` answer names; 0 when it was not refused; None when it says neither."""
+    status = re.match(r'HTTP/\S+ (\d+)', headers)
+    if not status:
+        return None
+    named = dict(re.findall(r'^x-ratelimit-(remaining|reset): *(\d+)', headers.lower(), re.M))
+    if named.get('remaining') == '0' and 'reset' in named:
+        return max(int(named['reset']) - now, 0) + 5
+    return None if status.group(1) in ('403', '429') or status.group(1).startswith('5') else 0
 
 
 class GhMeter:
@@ -1494,7 +1521,8 @@ class GhBackoff:
     """One delay shared by every worker: a GitHub outage is nobody's PR, and retrying at full speed only loops.
 
     The delay follows the cause the failure names: a blip retries in seconds, an abuse limit waits minutes and an
-    exhausted quota waits for its reset.
+    exhausted quota waits for its reset. Calls that were already running when a wait began fail for the same cause,
+    so a failure during a wait can move its end later but does not double it.
     """
 
     def __init__(self, clock=time.time):
@@ -1505,14 +1533,21 @@ class GhBackoff:
         kind = getattr(exc, 'kind', 'other')
         first, cap = GH_BACKOFF_BY_KIND.get(kind, GH_BACKOFF_BY_KIND['other'])
         METER.failed(kind)
+        named = getattr(exc, 'retry_after', None)
         with self.lock:
-            self.failures += 1
-            wait = min(first * 2 ** (self.failures - 1), cap)
-            named = getattr(exc, 'retry_after', None)
-            if named:
-                wait = min(max(wait, named), GH_BACKOFF_BY_KIND['rate-limit'][1])
-            self.until = self.clock() + wait
-            return self.until - self.clock()
+            now = self.clock()
+            waiting = now < self.until
+            if not waiting:
+                self.failures += 1
+            if named is None:
+                wait = first if waiting else min(first * 2 ** (self.failures - 1), cap)
+            else:
+                # A reset that is already past (this clock runs ahead of GitHub's) must not mean no wait at all.
+                least, most = GH_BACKOFF_BY_KIND['rate-blip']
+                least = min(least * 2 ** (max(self.failures, 1) - 1), most)
+                wait = min(max(named, least), GH_BACKOFF_BY_KIND['rate-limit'][1])
+            self.until = max(self.until, now + wait)
+            return self.until - now
 
     def succeeded(self):
         with self.lock:
@@ -3148,7 +3183,11 @@ WORK = bot_status.WorkMeter(STEP_NAMES)
 def work_summary(bot):
     """The status board's lines on the last hour: steps, running PRs, review calls and the machine."""
     running = [dict(entry) for progress in list(bot.progress_by_tag.values()) if (entry := progress.entry)]
-    return WORK.lines(running, TOKENS.calls_since(time.time() - bot_status.WORK_EVERY))
+    lines = WORK.lines(running, TOKENS.calls_since(time.time() - bot_status.WORK_EVERY))
+    failed = WORK.failed_reviews()
+    # First the line that `Board.keep_work` looks at, then the errors, one line each.
+    lines[1:1] = [f'Failed review, {times}x: {bot.publishable_error(why)}' for why, times in failed[:3]]
+    return lines
 
 
 def step_text(entry, now):
@@ -3369,6 +3408,11 @@ class State:
             self._save()
         return value
 
+    def replace(self, data):
+        with self.lock:
+            self.data = dict(data)
+            self._save()
+
     def drop(self, key):
         with self.lock:
             if key in self.data:
@@ -3417,11 +3461,21 @@ def kill_export(pid):
         pass
 
 
+END_NOTE = [lambda why: None]  # what leaves the next process the reason this one ends: `Board.end` once there is a board
+
+
 def stop_on_sigterm(signum=None, frame=None):
     """Service stop or restart: end the exporters first, since they sit in their own session and would outlive
     the bot holding the Ghidra project lock, and leave without recording the killed export as a host failure."""
     kill_live_groups()
-    os._exit(128 + signal.SIGTERM)
+    # On a thread and for two seconds only: this may have interrupted the very code that holds the board's lock.
+    note = threading.Thread(target=END_NOTE[0], args=('it was told to stop (by its operator, the service or a shutdown)',),
+                            daemon=True)
+    try:
+        note.start()
+        note.join(2)
+    finally:  # also when no thread can be started: the bot must end either way
+        os._exit(128 + signal.SIGTERM)
 
 
 def run_git_in_group(argv, cwd, timeout, env=None, **_):
@@ -3546,6 +3600,7 @@ class Bot:
         self.notice_audited = set()  # (PR, head) whose live sticky was compared with its saved state this run
         self.notice_retry = {}  # (PR, head) -> when a sticky that could not be read or put back is tried again
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
+        self.early_only = False  # True on the early-check slot: `_process` ends before the scan, compile and review
         self.config = {**dict(model_timeout=MODEL_TIMEOUT, session_timeout=SESSION_TIMEOUT, review_effort='high',
                             review_chunk=review_chunk_size(os.environ.get('SR_REVIEW_CHUNK')),
                             review_backend=self.configured_backend(dry_run),
@@ -3587,6 +3642,17 @@ class Bot:
         self.progress_cache_lock = threading.Lock()
         self.progress_cache = collections.OrderedDict()
         self.progress_tree_cache = {}
+        # Shared GitHub API read caches across slots (for_slot copies references).
+        self.gh_cache_lock = threading.Lock()
+        self.user_id_cache = {}
+        self.changed_files_cache = collections.OrderedDict()
+        self.self_review_cache = collections.OrderedDict()
+
+    dry_folder = 'dry'  # where a dry run keeps its state; the early check has a folder of its own
+
+    @property
+    def state_dir(self):
+        return self.work / (self.dry_folder if self.dry_run else 'state')
 
     def tree_lock(self):
         with self.tree_locks_guard:
@@ -3892,7 +3958,8 @@ class Bot:
         """The GhFailure for a failed `gh` result, carrying the cause its message names.
 
         An exhausted quota also looks up its reset time (that endpoint is not itself limited), so the backoff
-        waits for the reset instead of guessing.
+        waits for the reset instead of guessing. When no counter there is used up, the refused endpoint is asked
+        for its own: it names its reset, or it answers again and the wait is a short one.
         """
         text = result.stderr.decode(errors='replace').strip()
         kind = classify_gh_failure(text)
@@ -3900,11 +3967,24 @@ class Bot:
         retry = None
         if kind == 'rate-limit':
             try:
+                METER.call(['gh', 'api', 'rate_limit'])
                 probe = subprocess.run(['gh', 'api', 'rate_limit'], cwd=self.root, capture_output=True, timeout=20,
                                        env=env)
                 retry = rate_limit_reset(json.loads(probe.stdout), time.time()) if probe.returncode == 0 else None
             except (OSError, subprocess.SubprocessError, ValueError, AttributeError):
                 retry = None
+            asking = quota_probe(result.args) if retry is None else None
+            if asking:
+                try:
+                    # gh exits nonzero on a refusal and still prints the headers.
+                    METER.call(asking)
+                    probe = subprocess.run(asking, cwd=self.root, capture_output=True, timeout=20,
+                                           env=env)
+                    retry = quota_probe_wait(probe.stdout.decode(errors='replace'), time.time())
+                except (OSError, subprocess.SubprocessError):
+                    retry = None
+                if retry == 0:  # GraphQL can refuse with status 200 and an error, which only the exit code shows
+                    kind, retry = 'rate-blip' if probe.returncode == 0 else kind, None
         return GhFailure(f'{kind}: {line}' if line else f'gh failed ({kind})', kind, retry)
 
     @staticmethod
@@ -3928,9 +4008,10 @@ class Bot:
             result = self.model_call('agy', model, chosen_effort, prompt, out, argv,
                                      input_bytes=agy_prompt_payload(prompt), timeout=timeout)
         except FileNotFoundError:
-            raise Stop('agy failed (agy binary missing)') from None
+            raise WORK.review_failed(Stop('agy failed (agy binary missing)')) from None
         except subprocess.TimeoutExpired:
-            raise ReviewTimeout('agy reviewer timed out') from None  # a wait, as for codex, not a bot error
+            # A wait, as for codex, not a bot error.
+            raise WORK.review_failed(ReviewTimeout('agy reviewer timed out')) from None
         text, error, status = parse_agy_stream(result.stdout)
         if result.returncode or status != 'SUCCESS' or text is None:
             raw_why = error.splitlines()[0] if error else ''
@@ -3938,7 +4019,7 @@ class Bot:
                 why = stderr_tail(raw_why.encode())
             else:
                 why = stderr_tail(result.stderr or result.stdout) or status or str(result.returncode)
-            raise Stop(f'agy failed ({why})' if why else 'agy failed')
+            raise WORK.review_failed(Stop(f'agy failed ({why})' if why else 'agy failed'))
         Path(out).write_text(text)
         return text, model
 
@@ -4136,7 +4217,7 @@ class Bot:
         except subprocess.TimeoutExpired:
             # No pause. Waiting keeps the error breaker out; the head's failure ledger still backs it off.
             print(f'{stamp()} codex timed out; this call only', file=sys.stderr, flush=True)
-            raise ReviewTimeout('codex reviewer timed out') from None
+            raise WORK.review_failed(ReviewTimeout('codex reviewer timed out')) from None
         else:
             if result.returncode == 0:
                 return Path(out).read_text(), 'codex' if model == REVIEW_MODEL else model
@@ -4145,11 +4226,11 @@ class Bot:
             errors = stderr_errors + json_errors
             diagnostic = '\n'.join(filter(None, ('\n'.join(json_errors), stderr_diag)))
             if not ACCOUNT_FAILURE.search(diagnostic):
-                raise Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed')
+                raise WORK.review_failed(Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed'))
             why = errors[-1][:200] if errors else 'account or capacity error'
         until = self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
         print(f'{stamp()} codex unavailable ({why}); codex skipped for {CODEX_PAUSE // 60} min', file=sys.stderr, flush=True)
-        raise ReviewerPaused(f'codex reviewer paused after a provider failure ({why})', until)
+        raise WORK.review_failed(ReviewerPaused(f'codex reviewer paused after a provider failure ({why})', until))
 
     def run_model(self, prompt, out, effort=None):
         """One review via the configured backend (`codex`, `agy`, or `session`); no other program stands in for it.
@@ -4234,10 +4315,21 @@ class Bot:
             if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
                 self.run(['git', 'fetch', '--quiet', 'origin', head])
 
+    def user_id(self, login):
+        """Numeric GitHub user ID for `login`, cached permanently in memory across slots."""
+        key = str(login).casefold()
+        with self.gh_cache_lock:
+            if key in self.user_id_cache:
+                return self.user_id_cache[key]
+        uid = self.gh_json('api', f'users/{login}')['id']
+        with self.gh_cache_lock:
+            self.user_id_cache[key] = uid
+        return uid
+
     def changed_unit_texts(self, pr):
         """{unit: (head texts, merge-base texts)} of the PR's changed units, header and source in that order."""
         number, head = pr['number'], pr['headRefOid']
-        units = self_review.changed_units(self.changed_files(number))
+        units = self_review.changed_units(self.changed_files(number, head))
         if not units:
             return {}
         with self.root_lock:
@@ -4359,9 +4451,24 @@ class Bot:
         return True
 
     def self_review_rows(self, pr):
+        number, updated = pr['number'], pr.get('updatedAt')
+        cache, now = self.self_review_cache, self.clock()
+        if updated:
+            with self.gh_cache_lock:
+                hit = cache.get(number)
+                if hit is not None and hit[0] == updated and now - hit[1] < 300:
+                    cache.move_to_end(number)
+                    return list(hit[2])
         pages = self.gh_json('api', '--paginate', '--slurp',
-                             f'repos/{REPOSITORY}/issues/{pr["number"]}/comments?per_page=100', timeout=30)
-        return [row for page in pages for row in page]
+                             f'repos/{REPOSITORY}/issues/{number}/comments?per_page=100', timeout=30)
+        rows = [row for page in pages for row in page]
+        if updated:
+            with self.gh_cache_lock:
+                cache[number] = (updated, now, list(rows))
+                cache.move_to_end(number)
+                while len(cache) > 512:
+                    cache.popitem(last=False)
+        return rows
 
     def is_mechanical_fix(self, parent, commit):
         """True when `commit` is exactly the header trim or licence line this bot itself makes on `parent`.
@@ -4562,7 +4669,7 @@ class Bot:
                                  f'a small fix may only edit the offered files; also changed: {", ".join(wrong[:5])}')
         edits = {name: ((folder / name).read_bytes().decode('utf-8'), ['fix']) for _, name in rows}
         login = pr['author']['login']
-        uid = self.gh_json('api', f'users/{login}')['id']
+        uid = self.user_id(login)
         written = []
 
         def remember(sha):
@@ -4726,6 +4833,7 @@ class Bot:
         if len(linked_numbers) <= batch_claims.MAX_LINKED_CLAIMS:
             for linked in linked_numbers:
                 try:
+                    # Read fresh: an author who completes the claim after a hold leaves the PR itself unchanged.
                     issue = self.gh_json('api', f'repos/{REPOSITORY}/issues/{linked}')
                     # The timeline carries takeovers: a range someone else took over is no longer the author's.
                     batch_claims.activity(lambda path: self.gh_json('api', path), REPOSITORY, issue)
@@ -4915,7 +5023,7 @@ class Bot:
 
     def hold_for_self_review(self, pr, status, release=False, text=None):
         number, head = pr['number'], pr['headRefOid']
-        state = State(self.work / ('dry' if self.dry_run else 'state'), number, head)
+        state = State(self.state_dir, number, head)
         # A claim-first hold shares the self-review hold's state, sticky and recheck lane; only its text differs.
         summary = dict(pr=number, head=head, blocked='self-review', self_review=status, merge=False, verdicts={})
         if not self.dry_run:
@@ -5294,6 +5402,8 @@ class Bot:
         else:
             return False
         if edited and not self.dry_run and self.github_env is not None:
+            with self.gh_cache_lock:
+                self.self_review_cache.pop(number, None)
             try:
                 write_json_atomic(self.work / 'last-sticky-edit.json', {'pr': number, 'time': stamp()})
             except OSError:
@@ -5322,10 +5432,23 @@ class Bot:
         return sizes
 
     # scope: the API, never the PR's own checks, because a fork can edit its workflows
-    def changed_files(self, number):
+    def changed_files(self, number, head=None):
+        """The PR's changed files as GitHub lists them now; with `head`, reused while that is still the head."""
+        cache = self.changed_files_cache
+        with self.gh_cache_lock:
+            if head and number in cache and cache[number][0] == head:
+                cache.move_to_end(number)
+                return list(cache[number][1])
         pages = json.loads(self.run(['gh', 'api', '--paginate', '--slurp',
-                                     f'repos/{REPOSITORY}/pulls/{number}/files']).stdout)
-        return [item for page in pages for item in page]
+                                     f'repos/{REPOSITORY}/pulls/{number}/files?per_page=100']).stdout)
+        files = [item for page in pages for item in page]
+        if head:
+            with self.gh_cache_lock:
+                cache[number] = (head, list(files))
+                cache.move_to_end(number)
+                while len(cache) > 512:
+                    cache.popitem(last=False)
+        return files
 
     CLEAN_DIRS = ('reconstruction', 'reports', 'data/target-hashes', 'docs/cookbook-notes', 'data/giveups',
                   'findings', giveup.DRAFT_DIR)
@@ -5593,7 +5716,7 @@ class Bot:
             return 'not-open'
         if self.history_problem(base, head):
             return 'history'
-        uid = self.gh_json('api', f'users/{login}')['id']
+        uid = self.user_id(login)
         message = (f'Merge contributor PR #{number} from {login}\n\n'
                    f'Everything in this PR had already landed through earlier PRs. This merge marks the PR '
                    f'merged and credits the author; the tree is unchanged.\n\n'
@@ -6854,7 +6977,7 @@ class Bot:
         A request is not repeated within PROBE_COOLDOWN unless `force`: every tick asks again for a head that
         has no run yet, and each request restarts the workflow.
         """
-        state = State(self.work / ('dry' if self.dry_run else 'state'), number, head)
+        state = State(self.state_dir, number, head)
         if not force and time.time() - (state.get('probe_at') or 0) < PROBE_COOLDOWN:
             return not state.get('probe_blocked')
         if not self.dry_run:
@@ -6905,7 +7028,7 @@ class Bot:
             return
         if self.latest_hash_run(head):
             return
-        if scope_problem(self.changed_files(number)):
+        if scope_problem(self.changed_files(number, head)):
             return
         self.probe_hash_run(number, head)
 
@@ -6924,7 +7047,7 @@ class Bot:
         """
         listed = self.gh_json('pr', 'list', '-R', REPOSITORY, '--state', 'open', '--limit', '200', '--json',
                               'number,title,headRefName,headRefOid,author')
-        directory = self.work / ('dry' if self.dry_run else 'state')
+        directory = self.state_dir
         closed = []
         for probe in listed:
             named = PROBE_TITLE.fullmatch(probe['title'])
@@ -7299,6 +7422,53 @@ class Bot:
         except SelfReviewHold as exc:
             return self.hold_for_self_review(pr, str(exc), release=True, text=getattr(exc, 'text', None))
 
+    def early_probe(self, pr):
+        """Why this head cannot be accepted as it is, from the checks that need no compile and no review; None when
+        they find nothing.
+
+        It writes nothing to GitHub and nothing to the bot's own state, so it needs no claim. It keeps its state in a
+        folder of its own, since a replay shares the usual dry-run folder.
+        """
+        with self.root_lock:  # before the copy below, for which a clone is a refused write
+            self._ensure_clone()
+            self._link_local()
+        probe = copy.copy(self)
+        probe.dry_folder = 'early'
+        probe.dry_run, probe.active_claim, probe.blocked_writes, probe.progress_by_tag = True, None, [], {}
+        state = State(probe.state_dir, pr['number'], pr['headRefOid'])
+        state.path.unlink(missing_ok=True)
+        try:
+            result = probe.process(pr)
+        except Rejected as exc:
+            return str(exc)
+        finally:
+            state.path.unlink(missing_ok=True)
+        blocked = (result.get('summary') or result).get('blocked')
+        return blocked if blocked in EARLY_BLOCKS else None
+
+    def early_answer(self, pr):
+        """Answer a head that `early_probe` found something on, as a normal slot would: repair it, or tell its author.
+
+        Runs under a claim. It does not use the failure ledger of `attempt`: a fault here must not stop other PRs
+        from starting, and a normal slot meets the head again anyway. For the same reason a run that ends without an
+        answer leaves no saved steps behind: a normal slot would take over lists made before it published the rows.
+        """
+        with self.pr_lock(pr['number']) as mine:
+            state = State(self.work / 'state', pr['number'], pr['headRefOid'])
+            if not mine or self.already_rejected(pr) or self.adopt_peer_sticky(pr, state):
+                return None
+            before, answered = dict(state.data), False
+            try:
+                result = self.process(pr)
+                answered = 'pr' in result  # a summary; a run that stopped early returns the saved steps
+                return result if answered else None
+            except Rejected as exc:  # said on the PR and saved by `process`
+                answered = True
+                return dict(pr=pr['number'], head=pr['headRefOid'], blocked=str(exc), merge=False, verdicts={})
+            finally:
+                if not answered:
+                    state.replace(before)
+
     def session_fault_first(self, number):
         """Refuse a session run of another PR while the last one failed on a fault and is still open at that head."""
         path = self.work / 'session-fault.json'
@@ -7387,7 +7557,7 @@ class Bot:
         bot's backoff.
         """
         number, head = pr['number'], pr['headRefOid']
-        directory = self.work / ('dry' if self.dry_run else 'state')
+        directory = self.state_dir
         with self.pr_lock(number) as mine:
             if not mine:
                 return None
@@ -7506,7 +7676,7 @@ class Bot:
 
     def _process(self, pr, base=None):
         number, head = pr['number'], pr['headRefOid']
-        directory = self.work / ('dry' if self.dry_run else 'state')
+        directory = self.state_dir
         state = State(directory, number, head)
         leak_policy = self.leak_policy
         if settled(state, pr, self.code_sha, leak_policy, is_newer=self.code_is_newer):
@@ -7544,10 +7714,13 @@ class Bot:
         if pr.get('mergeable') == 'CONFLICTING' and not state.get('merged'):
             return self.conflicting(pr, state)
         started = time.time()
-        files = state.once('scope', lambda: self.changed_files(number))
+        files = state.once('scope', lambda: self.changed_files(number, head))
         if any((f.get(field) or '').startswith(SCOPE_PREFIX)
                for f in files for field in ('filename', 'previous_filename')):
             self.check_self_review(pr, state, files=files)
+        if self.early_only and (mapping_lane(files) or notes_lane(files) or findings_lane(files) or tooling_lane(files)
+                                or is_maintainer(pr, self.maintainers) and carried_lane(files)):
+            return state.data  # these lanes merge or review; that is a normal slot's work
         if mapping_lane(files):
             return self.process_mapping(pr, state, files, started)
         if notes_lane(files):
@@ -7571,6 +7744,8 @@ class Bot:
         base = base or self.run(['git', 'merge-base', 'origin/main', head]).stdout.decode().strip()
         state.once('base_sha', lambda: base)
         files = state.once('delta', lambda: self.drop_landed(head, files, pinned or 'origin/main'))
+        if not files and self.early_only:
+            return state.data
         if not files:
             decision = dict(blocked=None, merge=False, verdicts={})
             state.set('decision', decision)
@@ -7580,15 +7755,19 @@ class Bot:
         # Today's tools and inventory, with the PR's files on top: a PR cut long ago would otherwise be
         # built and recorded with a base that lacks the record tooling.
         tip = pinned or self.run(['git', 'rev-parse', 'origin/main']).stdout.decode().strip()
-        if not pinned and not self.dry_run:
+        if not pinned and (self.early_only or not self.dry_run):
             state.once('duplicate_rva_preflight', lambda: self.refuse_repeats_from_main(number, head, tip))
         self.prepare_tree(tip or base)
         self.overlay(head, files)
         if deletion_lane(files):
+            if self.early_only:
+                return state.data
             progress.begin('lane', 1)
             return self.process_deletion(pr, state, files, base, started)
         lane = self.comment_lane(pr, base, files)
         if lane:
+            if self.early_only:
+                return state.data
             progress.begin('lane', 1)
             return self.process_comment_only(pr, state, files, base, started, lane)
         self.check_size(pr, files)  # after the lanes that compile and record nothing
@@ -7599,7 +7778,12 @@ class Bot:
             state.set('summary', summary)
             self.mark_done(state)
             return summary
-        self.ensure_rows(number, head, files, state)
+        if self.early_only:
+            # A normal slot publishes missing rows to main first; without them a correct header looks like a typo.
+            if {r for rs in self.unit_claims(files).values() for r in rs} - self.target_rvas():
+                return state.data
+        else:
+            self.ensure_rows(number, head, files, state)
         units = state.once('units', lambda: self.units(files))
         state.once('dropped_claims', lambda: self.dropped_claims(files))
         functions = sorted({r for rs in units.values() for r in rs})
@@ -7627,6 +7811,8 @@ class Bot:
         note_found = note_found + giveup.git_pair_problems(self.root, [f['filename'] for f in files], head, tip or base)
         if note_found:
             raise Rejected('notes', notes_rejection(note_found))
+        if self.early_only:
+            return state.data
         grep = self.leak_scan(state, base, head)
         # Accepted functions of the changed units are confirmed and reviewed with the PR's own. Results cached
         # before the companions were known are for a smaller set, so these stages use their own cache keys.
@@ -8113,7 +8299,7 @@ class Bot:
                     if found:
                         raise Rejected('notes', notes_rejection(found))
                 login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
+                uid = self.user_id(login)
                 plural = 's' if len(files) != 1 else ''
                 only_lessons = all(NOTE_FILE.fullmatch(f['filename']) for f in files)
                 label = 'cookbook note' if only_lessons else 'near-miss file'
@@ -8214,7 +8400,7 @@ class Bot:
             refused = False
             with self.landing(number, head):
                 login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
+                uid = self.user_id(login)
                 plural = 's' if len(files) != 1 else ''
                 subject = f'Add {len(files)} finding{plural} (#{number})'
                 body = ('Findings only: static research prose; no function is claimed, compared or recorded by this '
@@ -8329,7 +8515,7 @@ class Bot:
             refused = False
             with self.landing(number, head):
                 login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
+                uid = self.user_id(login)
                 merged = self.merge_pr(number, head, *deletion_squash_message(number, login, uid, len(names)),
                                   judged=files, check=False)
                 if merged.returncode:
@@ -8497,7 +8683,7 @@ class Bot:
             refused = False
             with self.landing(number, head):
                 login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
+                uid = self.user_id(login)
                 plural = 's' if len(files) != 1 else ''
                 if lane == 'include':
                     subject = f'Respell includes in {len(files)} reconstruction file{plural} (#{number})'
@@ -8553,7 +8739,7 @@ class Bot:
             with self.landing(number, head):
                 if decision['merge'] and not state.get('merged'):
                     login = pr['author']['login']
-                    uid = self.gh_json('api', f'users/{login}')['id']
+                    uid = self.user_id(login)
                     merged = self.merge_pr(number, head, *carried_squash_message(number, login, uid, rvas),
                                       judged=files, check=False)
                     if merged.returncode:
@@ -8633,7 +8819,7 @@ class Bot:
             with self.landing(number, head):
                 if decision['merge'] and not state.get('merged'):
                     login = pr['author']['login']
-                    uid = self.gh_json('api', f'users/{login}')['id']
+                    uid = self.user_id(login)
                     merged = self.merge_pr(number, head, *mapping_squash_message(number, login, uid, count),
                                       judged=files, check=False)
                     if merged.returncode:
@@ -8960,6 +9146,7 @@ class Bot:
         import claims
 
         def run(argv, **kwargs):
+            METER.call(argv)
             try:
                 return bounded_run.run(argv, env=self.github_env, **kwargs)
             except subprocess.TimeoutExpired as exc:
@@ -9194,9 +9381,9 @@ class Bot:
                     again = {int(r) for r in decision.get('companions') or ()}
                     matched = [int(r) for r, v in verdicts.items() if v == 'matched' and int(r) not in again]
                     login = pr['author']['login']
-                    uid = self.gh_json('api', f'users/{login}')['id']
+                    uid = self.user_id(login)
                     fix = self.applied_small_fix(number, head)
-                    fixer = ((fix['by'], self.gh_json('api', f'users/{fix["by"]}')['id'])
+                    fixer = ((fix['by'], self.user_id(fix['by']))
                              if fix and fix['by'].casefold() != login.casefold() else None)
                     subject, body = squash_message(number, login, uid, matched, again, fixer,
                                                    (fix or {}).get('functions', ()))
@@ -9488,7 +9675,7 @@ class Bot:
                 if not self.stage_duplicate_cleanup(scratch, main, head, git):
                     return None
                 login = info['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
+                uid = self.user_id(login)
                 subject = f'{message} and remove duplicate RVAs' if merging else 'Remove duplicate RVAs already on main'
                 message = f'{subject}\n\nCo-authored-by: {login} <{uid}+{login}@users.noreply.github.com>'
             if merging or dedupe:
@@ -9675,7 +9862,7 @@ class Bot:
             return False
         number, head = pr['number'], pr['headRefOid']
         login = pr['author']['login']
-        uid = self.gh_json('api', f'users/{login}')['id']
+        uid = self.user_id(login)
         def message(kept):
             lines = '\n'.join(f'- {name}: {", ".join(ks)}' for name, (_, ks) in sorted(kept.items()))
             return AUTOFIX_MESSAGE.format(lines=lines, login=login, uid=uid)
@@ -10570,7 +10757,7 @@ def mark_owner_reconstruction(bot, prs, known):
             continue
         key = (pr['number'], pr['headRefOid'])
         if key not in known:
-            known[key] = owner_pr_in_scope(bot.changed_files(pr['number']))
+            known[key] = owner_pr_in_scope(bot.changed_files(*key))
         if known[key]:
             pr['reconstruction_head'] = pr['headRefOid']
 
@@ -10649,6 +10836,10 @@ def slot_free(running, workers, load=None, cores=None, cpu_share=None):
 # Failures that no rerun of the bot changes, so a head carrying them may still take the merge lane.
 MERGE_LANE_FINAL = frozenset({'fail:review'})
 
+# What the early check may answer when the head ends blocked; any other outcome is left to a normal slot.
+EARLY_BLOCKS = frozenset({'conflict', 'self-review', 'scope'})
+EARLY_TRIES = 3  # early checks of one head that a GitHub failure may cut short
+
 
 def merge_ready(state, pr, maintainers):
     """True for an owner PR whose head already has a merge decision and nothing left to compute but the merge.
@@ -10706,7 +10897,7 @@ def current(slot, pr):
         # The tick's own listing carries the same fields and is seconds old: a second read would say the same.
         return pr if pollable([pr], slot.maintainers) else None
     live = slot.gh_json('pr', 'view', str(pr['number']), '-R', REPOSITORY, '--json',
-                        'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state')
+                        'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state,updatedAt')
     if live.pop('state', None) != 'OPEN':
         return None
     fresh = {**pr, **live}
@@ -10982,6 +11173,79 @@ def work_one(slots, gh, pr, only_conflicting=False, acquired=None):
         slots.put(slot)
 
 
+def early_due(bot, pr, state, now):
+    """True when the early check may look at a PR that no slot took this tick. It looks once at each head, and once
+    more when main has moved into a conflict with it.
+
+    A head that waits for its self-review has the recheck lane, one with a failure or a merge decision is a normal
+    slot's, and one that another maintainer holds is being answered.
+    """
+    seen = state.get('early') or {}
+    conflict = pr.get('mergeable') == 'CONFLICTING' and seen.get('found') != 'conflict'
+    if (seen.get('done') and not conflict or awaiting_self_review(state) or state.get('failure') or state.get('decision')
+            or bot.already_rejected(pr) or bot.bot_error_blocked(pr)
+            or settled(state, pr, bot.code_sha, bot.leak_policy, is_newer=getattr(bot, 'code_is_newer', None))):
+        return False
+    return not (any(pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
+                    for who in pr.get('assignees') or []) or left_to_others(bot, pr, state, now))
+
+
+def early_check(slots, gh, pr):
+    """Look at a waiting PR before a slot is free for it: conflicts, a missing claim or self-review, and source problems.
+
+    The look needs no claim. Only a finding takes one, for the time of the answer, and at the operator's claim limit
+    the finding is kept and answered on a later tick.
+    """
+    slot = slots.get()
+    number, head = pr['number'], pr['headRefOid']
+    state = State(slot.work / 'state', number, head)
+
+    def seen(**values):
+        # Read again: the check itself may have written this head's state.
+        State(slot.work / 'state', number, head).set('early', {**values, 'at': time.time()})
+    tries = (state.get('early') or {}).get('tries', 0) + 1
+    found = 'conflict' if pr.get('mergeable') == 'CONFLICTING' else (state.get('early') or {}).get('found')
+    try:
+        if slot.adopt_peer_sticky(pr, state):
+            return seen(done=True, found=found)
+        if not found:
+            found = slot.early_probe(pr)
+            if not found:
+                seen(done=True)
+                print(f'{stamp()} pr {number}: early check: nothing found; waiting for a free slot', flush=True)
+                return
+        seen(done=False, found=found)
+        live = current(slot, {**pr, 'listed_at': 0})  # the look took a while, and an answer must fit the head
+        if live is None or live['headRefOid'] != head:
+            return seen(done=True, found=found)
+        acquired = slot.pr_claims.take(number)
+        try:
+            with slot.claim_pr(live, acquired=acquired):
+                result = slot.early_answer(live)
+            seen(done=True, found=found)
+        finally:
+            if not holds_claim(slot, pr):  # it waits for its author or a normal slot now, also after a failure
+                slot.pr_claims.release(number, missing_ok=True)
+        said = outcome(result, pr) if result else {'pr': number}
+        print(f'{stamp()} pr {number}: early check found {found}: {json.dumps(said)}', flush=True)
+    except pr_claims.ClaimLimit:
+        return  # `found` is saved; the answer waits until a claim is free
+    except pr_claims.ClaimError as exc:
+        seen(done=True, found=found)
+        print(f'{stamp()} poll: early check: {exc}', flush=True)
+    except GhFailure as exc:
+        # A call that keeps failing for this head would hold up the whole bot again after every backoff.
+        seen(done=not is_transient_gh_failure(exc) or tries >= EARLY_TRIES, found=found, tries=tries)
+        delay = gh.failed(exc)
+        print(f'{stamp()} pr {number}: early check: gh failed ({exc}); GitHub calls back off for {delay:.0f}s',
+              file=sys.stderr, flush=True)
+    except Exception as exc:  # a normal slot does the same checks and handles the failure
+        seen(done=True, found=found)
+        print(f'{stamp()} pr {number}: early check: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+    finally:
+        slots.put(slot)
+
+
 def offer_summary(output):
     """One log line from target_hash_offers' JSON summary, or '' when it is not readable."""
     try:
@@ -11112,7 +11376,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     `board` (see bot_status.Board) posts this bot's state to the status issue and takes `/update` from it, beside the
     loop. Without a `drain_timeout`, or after an `/update`, a drain lasts at most bot_status.HURRIED_DRAIN but is not
     cut during a landing; `drain_cap` is then the limit for a stuck landing.
-    `at_once` bounds the PRs worked on, on every lane but the read-only self-review recheck and the merge lane.
+    `at_once` bounds the PRs worked on, on every lane but the read-only self-review recheck, the merge lane and the
+    early check, which looks at one waiting PR at a time beside the slots (`early_check`; only with `at_once`).
     WAITING_PRS more may wait for an outside job meanwhile. While one of them has failed on a fault of the bot only
     that one runs (`open_work`). None sets no such bound.
     """
@@ -11230,6 +11495,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     recheck_slots = queue.Queue()
     for index in range(RECHECK_WORKERS):
         recheck_slots.put(bot.for_slot(f'recheck-{index}'))
+    # Always open: PRs that wait for a slot are checked for what their author can fix meanwhile, one at a time.
+    early_slots = queue.Queue()
+    early_slot = bot.for_slot('early')
+    early_slot.early_only = True
+    early_slots.put(early_slot)
     refilled = None
     retried = None
     swept = None
@@ -11249,10 +11519,12 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
         ThreadPoolExecutor(max_workers=RECHECK_WORKERS),
         ThreadPoolExecutor(max_workers=1),
         ThreadPoolExecutor(max_workers=1),
+        ThreadPoolExecutor(max_workers=1),
     )
-    pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool = executors
+    pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool, early_pool = executors
     forced_restart = False
-    dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None))
+    ending = 'its loop finished'  # for the board: why this process ends
+    dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None), slept=WORK.slept)
     sleep = dog.resting('the poll loop', sleep)  # every wait of the loop goes through here
     dog.start()
     try:
@@ -11270,15 +11542,19 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             if restart_on and not draining and marker_text(restart_on) != marker_at_start:
                 draining = True
                 drain_started = tick_now
+                ending = 'to start on a new revision'
                 print(f'{stamp()} poll: a new revision is pinned; taking no new work until {len(inflight)} '
                       'running PR(s) finish, then restarting', flush=True)
             if board is not None and board.restart and not draining:
                 draining = True
                 drain_started = tick_now
+                ending = 'to restart, as an update command asked'
                 print(f'{stamp()} poll: /update asked for a restart; taking no new work until {len(inflight)} '
                       'running PR(s) finish, then restarting', flush=True)
             expired = restart_after and tick_now - started > restart_after
             if (draining or expired) and not inflight and maint is None:
+                if not draining:
+                    ending = 'for its regular restart'
                 return 0  # between cycles only; the supervisor restarts it on freshly fetched tools
             if expired and not restart_on and not draining and not timer_draining:
                 timer_draining = True
@@ -11296,6 +11572,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 print(f'{stamp()} poll: drain cap ({cap}s) reached with {len(waiting)} PR(s) still '
                       f'running ({waiting}){tail}; forcing restart', file=sys.stderr, flush=True)
                 forced_restart = True
+                ending += f', cutting off {len(waiting)} {"PR" if len(waiting) == 1 else "PRs"} after a wait of {round(drained / 60)} min'
                 break
             if (watcher is not None and not draining and (watch_job is None or watch_job.done())
                     and (watched is None or time.time() - watched >= watch_every)):
@@ -11322,7 +11599,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 # disk held every PR that arrived meanwhile for the length of its timeout.
                 # Records are retried while PRs run too: main stays red without them, and with a full queue this
                 # loop is hardly ever idle. The rest can wait for a quiet moment.
-                due, idle = [], not inflight
+                due, idle = [], all(fast_lanes.get(n) is early_pool for n in inflight)
                 if idle and refill_every and (refilled is None or time.time() - refilled >= refill_every):
                     refilled = time.time()  # a failure waits for the next window, not the next tick
                     due.append('refill')
@@ -11446,7 +11723,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         if faults and number not in faults:
                             held_up.append(number)
                             continue
-                        running = {n for n in inflight if fast_lanes.get(n) not in (recheck_pool, merge_pool)}
+                        running = {n for n in inflight if fast_lanes.get(n) not in (recheck_pool, merge_pool, early_pool)}
                         if (number not in waiting_prs | set(faults)
                                 and len(running | waiting_prs) >= at_once + WAITING_PRS
                                 and not merge_ready(state, pr, bot.maintainers)):
@@ -11522,11 +11799,31 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         issue_retry[number] = now + FAULT_ISSUE_RETRY
                         print(f'{stamp()} poll: PR #{number}: no issue filed about the fault: {error_signature(exc)}',
                               file=sys.stderr, flush=True)
+            if (at_once is not None and bot.pr_claims is not None and not bot.dry_run and not gh.remaining()
+                    and early_pool not in fast_lanes.values()):
+                for pr in candidates:
+                    number = pr['number']
+                    try:
+                        state = State(directory, number, pr['headRefOid'])
+                        if (number in inflight or not early_due(bot, pr, state, now)
+                                # A finding already made only waits for a claim.
+                                or (state.get('early') or {}).get('found') and (no_claim_left or at_claim_limit)):
+                            continue
+                        inflight[number] = early_pool.submit(early_check, early_slots, gh, pr)
+                        fast_lanes[number] = early_pool
+                        break
+                    except Exception as exc:
+                        print(f'{stamp()} poll: PR #{number}: early check: {error_signature(exc)}', file=sys.stderr,
+                              flush=True)
             sleep(interval)
         dog.done('the poll loop')
         if not forced_restart:
             for future in list(inflight.values()):
                 future.result()
+    except BaseException as exc:
+        ending = ('its operator pressed Ctrl+C' if isinstance(exc, KeyboardInterrupt) else
+                  f'it crashed: {error_signature(exc)}')
+        raise
     finally:
         dog.done('the poll loop')  # finishing the running work is not a loop that hangs
         for ex in executors:
@@ -11534,13 +11831,14 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
         dog.stop()
         if board is not None:
             board.keep_work()
+            board.end(ending)
     if forced_restart and force_exit is not None:
         force_exit()
     return 0
 
 
 # The GhFailure kinds that pass by themselves. `auth`, `client` and `other` (a bad flag or JSON field) do not.
-TRANSIENT_GH_KINDS = frozenset({'rate-limit', 'secondary', 'server', 'network', 'timeout'})
+TRANSIENT_GH_KINDS = frozenset({'rate-limit', 'rate-blip', 'secondary', 'server', 'network', 'timeout'})
 
 
 def is_transient_gh_failure(exc):
@@ -11638,6 +11936,9 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     a replay in which every PR was skipped, because it ran none of the candidate.
     Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
     When a sampled replay had no PR to run, or only settled and conflicting ones, `self_test` decides instead.
+
+    Up to December 2026 bots ran a sampled replay of each new version before switching to it, so `--sample-limit` and
+    `--seed-state` must keep working while such a bot may still update.
 
     A sampled replay runs the heads with a saved bot error first and ends once the candidate did real work on
     REPLAY_PRS of them. Once half of the deploy's time limit is gone, or only large PRs are left, one such PR is
@@ -11842,9 +12143,9 @@ def main(argv=None):
                    help='--poll with --restart-on: maximum seconds to wait for running work after a new revision is '
                         'pinned before forcing exit (default: one hour, or longer while a PR is landing)')
     p.add_argument('--watch-main', type=int, metavar='SECONDS',
-                   help='--poll with --restart-on: every SECONDS pin a new origin/main after the deploy replay, '
+                   help='--poll with --restart-on: every SECONDS pin a new origin/main that starts, '
                         'so a merged fix reaches the bot without waiting for the supervisor restart (needs '
-                        'SR_BOT_SRC; SR_BOT_PYTHON and SR_BOT_DRY_RUN_LIMIT are optional)')
+                        'SR_BOT_SRC; SR_BOT_PYTHON is optional)')
     p.add_argument('--dry-run', action='store_true',
                    help='no merge, push, comment, label or live state write; alone, run every open PR once and '
                         'exit non-zero on any exception')
@@ -11896,10 +12197,6 @@ def main(argv=None):
         if a.drain_timeout is not None and a.drain_timeout < 0:
             p.error('--drain-timeout must not be negative')
         watcher = None
-        try:
-            replay_timeout = pr_bot_deploy.dry_run_timeout_from_env()
-        except ValueError as exc:
-            p.error(str(exc))
         if a.watch_main and (not a.restart_on or not os.environ.get('SR_BOT_SRC')):
             p.error('--watch-main needs --restart-on and SR_BOT_SRC')
         # The service wrapper that builds this command line lives in the operator's checkout and can be many
@@ -11913,9 +12210,8 @@ def main(argv=None):
                   'revision stays until the operator deploys another', flush=True)
         elif a.restart_on and os.environ.get('SR_BOT_SRC') and not a.dry_run:
             watcher = pr_bot_deploy.MainWatcher(
-                bot.root, Path(os.environ['SR_BOT_SRC']), os.environ.get('SR_BOT_PYTHON') or sys.executable,
-                a.restart_on.resolve(), int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10')), log=print,
-                dry_run_timeout=replay_timeout)
+                Path(os.environ['SR_BOT_SRC']), os.environ.get('SR_BOT_PYTHON') or sys.executable,
+                a.restart_on.resolve(), log=print)
         else:
             print(f'{stamp()} poll: NOT watching origin/main for a new revision (needs --restart-on and '
                   'SR_BOT_SRC); merged bot fixes reach this bot only at its next restart', flush=True)
@@ -11929,11 +12225,14 @@ def main(argv=None):
                 board = bot_status.Board(bot_status.gh_api(post), issue, bot.login, bot.work, running, watcher,
                                          board_mode(a.restart_on, a.restart_after, held, watcher),
                                          name=os.environ.get('SR_BOT_NAME', '').strip() or None,
-                                         summary=lambda: work_summary(bot))
+                                         summary=lambda: work_summary(bot), roots=[bot.root],
+                                         publish=bot.publishable_error)
+                END_NOTE[0] = board.end
             except Exception as exc:  # the board is an extra; the bot must start without it
                 print(f'{stamp()} board: off for this run: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
         if not a.dry_run:
             bot_sources.refresh(bot.root, runner=run_git_in_group)
+            print(f'{stamp()} poll: computer {bot_awake.keep_awake(os.environ)}', flush=True)
         at_once = prs_at_once(os.environ)
         return poll(bot, a.interval, a.restart_after, workers=at_once, at_once=at_once, refill_every=REFILL_EVERY,
                     board=board, restart_on=a.restart_on, watcher=watcher, watch_every=a.watch_main or WATCH_MAIN_EVERY,
