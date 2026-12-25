@@ -14,7 +14,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:40412 (similar body: NiPointer::operator*, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:45 (similar body: NiPointer::operator*, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:23 (similar body: NiPointer::Attach, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
-// NiRefObject, DeleteThis, IncRefCount, _refCount, DecRefCount, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, DeleteThis, IncRefCount, _refCount, DecRefCount, NiPointer, get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // remaining, _ptr, a_object, a_rhs, Attach, old: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
@@ -88,6 +88,7 @@ public:
     bool operator==(const NiPointer& a_rhs) const { return _ptr == a_rhs._ptr; }
     T&   operator*() const { return *_ptr; }
     T*   operator->() const { return _ptr; }
+    T*   get() const { return _ptr; }
 
 private:
     // Counts one more owner of an object and stores the pointer to it.

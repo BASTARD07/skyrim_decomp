@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x824610 CombatInventory::Equip
-// CI hash: 0x824610 ?Equip@CombatInventory@@QEAAXIPEAVCombatInventoryItemSlotted@@@Z
+// CI hash: 0x824610 ?Equip@CombatInventory@@QEAAXIPEAVCombatInventoryItem@@@Z
 // 0x8269a0 CombatInventory::AddItem
-// CI hash: 0x8269a0 ?AddItem@CombatInventory@@QEAA_NPEAVCombatInventoryItemSlotted@@PEAVBGSEquipSlot@@@Z
+// CI hash: 0x8269a0 ?AddItem@CombatInventory@@QEAA_NPEAVCombatInventoryItem@@PEAVBGSEquipSlot@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141040000_1_f4.cpp:171 CombatInventory::AddItem (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141040000_1_f4.cpp:121 FindFirstGreaterEqualSorted (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_e_o2.cpp:377 CombatInventory::Equip (CC0-1.0)
@@ -43,14 +43,14 @@ inline std::uint32_t FindSortedPlace(BSTArray<T, A>& a_array, const T& a_item, i
 }
 
 // The first copy goes to the first parent slot, a clone to each other one; the list of a category stays sorted.
-bool CombatInventory::AddItem(CombatInventoryItemSlotted* a_item, BGSEquipSlot* a_slot)
+bool CombatInventory::AddItem(CombatInventoryItem* a_item, BGSEquipSlot* a_slot)
 {
     bool added = false;
     if (a_item) {
-        NiPointer<CombatInventoryItemSlotted> item(a_item);
+        NiPointer<CombatInventoryItem> item(a_item);
         if (!(a_slot->flags & BGSEquipSlot::kUseAllParents) && a_slot->parentSlots.QSize() > 1) {
             BGSEquipSlot* const first = a_slot->parentSlots[0];
-            added = AddItem(item, first);
+            added = AddItem(item.get(), first);
             for (std::uint32_t i = 1; i < a_slot->parentSlots.QSize(); ++i) {
                 BGSEquipSlot* const parent = a_slot->parentSlots[i];
                 if (AddItem(item->Clone(), parent)) {
@@ -61,7 +61,7 @@ bool CombatInventory::AddItem(CombatInventoryItemSlotted* a_item, BGSEquipSlot* 
             const CombatInventoryItemSlot itemSlot(a_slot, GetHands_825340(this, a_slot));
             if (itemSlot.IsValid()) {
                 item->itemSlot = itemSlot;
-                BSTArray<NiPointer<CombatInventoryItemSlotted>, BSTArrayHeapAllocator>& items = inventoryItems[static_cast<std::int32_t>(item->GetCategory())];
+                BSTArray<NiPointer<CombatInventoryItem>, BSTArrayHeapAllocator>& items = inventoryItems[static_cast<std::int32_t>(item->GetCategory())];
                 const std::uint32_t place = FindSortedPlace(items, item, CompareItems_82a100);
                 if (place != BSTArrayBase::kNoIndex) {
                     items.InsertAt(place, item);
@@ -74,12 +74,12 @@ bool CombatInventory::AddItem(CombatInventoryItemSlotted* a_item, BGSEquipSlot* 
 }
 
 // The index of an item among those in use, or BSTArrayBase::kNoIndex.
-inline std::uint32_t FindEquippedItem(BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>& a_items, const CombatInventoryItemSlotted* a_item)
+inline std::uint32_t FindEquippedItem(BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>& a_items, const CombatInventoryItem* a_item)
 {
     std::uint32_t       found = BSTArrayBase::kNoIndex;
     const std::uint32_t size = a_items.QSize();
     for (std::uint32_t i = 0; i < size && found == BSTArrayBase::kNoIndex; ++i) {
-        if (a_items[i].item == a_item) {
+        if (a_items[i].item.get() == a_item) {
             found = i;
         }
     }
@@ -97,7 +97,7 @@ inline void AddBuiltFrom(BSTArray<T, A>& a_array, From* a_from)
 }
 
 // Puts away what the same hands hold, then takes up the item.
-void CombatInventory::Equip(std::uint32_t a_slot, CombatInventoryItemSlotted* a_item)
+void CombatInventory::Equip(std::uint32_t a_slot, CombatInventoryItem* a_item)
 {
     BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>& items = equippedItems;
     if (FindEquippedItem(items, a_item) != BSTArrayBase::kNoIndex) {
