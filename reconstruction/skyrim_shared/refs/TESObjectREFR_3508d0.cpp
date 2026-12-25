@@ -40,7 +40,7 @@ void TESObjectREFR::SetPositionOnAxis(TESObjectREFR* a_reference, char a_axis, f
             sceneObject->local.translate = position;
             sceneObject->UpdateCollisionObject(true);
             NiUpdateData update = { 0.0f, 0 };
-            sceneObject->Update(update);
+            sceneObject->UpdateObjectUpwards(update);
         }
     }
 }

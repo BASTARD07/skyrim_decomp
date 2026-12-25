@@ -33,7 +33,7 @@ public:
     void Function669410(Character* a_queued, void* a_object, TESWorldSpace* a_argument);  // callee at 0x669410
 };
 
-// The loaded world.
+// The loaded world. Partial view: its bases and members are left out.
 class TES
 {
 public:

@@ -13,7 +13,8 @@
 // NiAVObject::~NiAVObject, NiAVObject::GetRTTI, NiAVObject::LoadBinary, NiAVObject::LinkObject, NiAVObject::RegisterStreamables, NiAVObject::SaveBinary, NiAVObject::IsEqual, NiAVObject::ProcessClone, NiAVObject::UpdateControllers, NiAVObject::PerformOp, NiAVObject::AttachProperty, NiAVObject::SetMaterialNeedsUpdate, NiAVObject::SetDefaultMaterialNeedsUpdateFlag, NiAVObject::GetObjectByName, NiAVObject::SetSelectiveUpdateFlags, NiAVObject::UpdateDownwardPass, NiAVObject::UpdateSelectedDownwardPass, NiAVObject::UpdateRigidDownwardPass, NiAVObject::UpdateWorldBound, NiAVObject::UpdateWorldData, NiAVObject::UpdateTransformAndBounds, NiAVObject::PreAttachUpdate, NiAVObject::PostAttachUpdate, NiAVObject::OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::~NiNode, NiNode::GetRTTI, NiNode::AsNode, NiNode::CreateClone, NiNode::LoadBinary, NiNode::LinkObject, NiNode::RegisterStreamables, NiNode::SaveBinary, NiNode::IsEqual, NiNode::ProcessClone, NiNode::UpdateControllers, NiNode::PerformOp, NiNode::AttachProperty, NiNode::GetObjectByName, NiNode::SetSelectiveUpdateFlags, NiNode::UpdateDownwardPass, NiNode::UpdateSelectedDownwardPass, NiNode::UpdateRigidDownwardPass, NiNode::UpdateWorldBound, NiNode::UpdateTransformAndBounds, NiNode::OnVisible, NiNode::AttachChild, NiNode::InsertChildAt, NiNode::DetachChild1, NiNode::DetachChild2, NiNode::DetachChildAt1, NiNode::DetachChildAt2, NiNode::SetAt1, NiNode::SetAt2, NiNode::UpdateUpwardPass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The virtual functions of NiObject and NiObjectNET that no other line here names, as in declarations/NiObject.h and declarations/NiObjectNET.h, labelled there
-// a_child, a_childOut, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::local, NiAVObject::flags, NiAVObject::Flag, kHidden, NiAVObject::unk10A, NiAVObject::Update, a_data, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiNode::children, NiTArray::~NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_child, a_childOut, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::local, NiAVObject::flags, NiAVObject::Flag, kHidden, NiAVObject::unk10A, a_data, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiNode::children, NiTArray::~NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls it Update
 // NiAVObject::DetachParent, NiTArray::GetSize, NiTArray::GetAt, NiTArray::RemoveAt, uiIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiObject::CreateDeepCopy, NiObject::Clone: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiObject_edca40.h and NiAVObject_edc850.h
 // a_out: GUESS(low)
@@ -238,7 +239,7 @@ public:
     };
 
     void UpdateCollisionObject(bool a_update);  // callee at 0x106b550
-    void Update(NiUpdateData& a_data);          // callee at 0xee0930
+    void UpdateObjectUpwards(NiUpdateData& a_data);  // callee at 0xee0930
 
     // The place among the parent's children, or kNoParentIndex.
     std::uint32_t GetParentIndex() const { return parentIndex; }
