@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except BSTArray::Clear, BSTArray::begin, BSTArray::end and BSTArray::empty, which follow the sources below; names as labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included header).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// entry: GUESS(low)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x623930 BGSSaveLoadManager::Function623930
-// Adapted bodies: BSTArray::Clear follows reconstruction/bscore/BSTArray.h, whose destructor is treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT); BSTArray::begin, BSTArray::end and BSTArray::empty follow that same community header (MIT).
+// Adapted bodies: none in this file; the headers name their own
 #include "BGSSaveLoadManager_623930.h"
 
 // Deletes every save entry in the list, frees the list and resets the list state.
@@ -19,5 +19,5 @@ void BGSSaveLoadManager::Function623930(BSTArray<BGSSaveLoadFileEntry*>* a_list)
     }
     a_list->Clear();
     unk118 = 0;
-    unk11C = 0;
+    saveCount = 0;
 }

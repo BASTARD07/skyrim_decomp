@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_2_f4.cpp:387 resembles EditorKit::SetKeyMap (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GRefCountImpl, GRefCountImpl::Release, GFxMovieRoot, GFxState, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImpl::AddRef, GFxStateBag, GFxStateBag::GetStateAddRef, GFxStateBag::GetStateBagImpl, GFxStateBag::SetState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxEditTextCharacter, GFxEditTextCharacter::CreateEditorKit, OwningRoot, AdoptingPtr, DocView::CreateEditorKit, SetUnk0001, SetUnk0002, SetUnk0004, SetClipboard, SetKeyMap, Object110d90620, HasUnk0008, HasUnk0020, HasUnk0100, TakeState, k*, refCount, document, editorKit, clipboard, keyMap, flags, flags160, states, held, object, stateType, state, kit, enable, unk*, Slot*: GUESS(low)
+// GFxEditTextCharacter, GFxEditTextCharacter::CreateEditorKit, Span, SpanArray, SpanCursor, OwningRoot, AdoptingPtr, DocView::CreateEditorKit, SetUnk0001, SetUnk0002, SetUnk0004, SetClipboard, SetKeyMap, Object110d90620, HasUnk0008, HasUnk0020, HasUnk0100, TakeState, k*, refCount, document, editorKit, clipboard, keyMap, flags, flags160, states, held, object, stateType, state, kit, enable, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -161,6 +161,11 @@ public:
 class GFxEditTextCharacter
 {
 public:
+    // Defined in GFxEditTextCharacter_d98dc0.h; that they belong to this class is a guess.
+    struct Span;
+    struct SpanArray;
+    struct SpanCursor;
+
     static constexpr std::uint16_t kUnk0100 = 0x100;
     // The state types of the clipboard and the text key map.
     static constexpr std::uint32_t kClipboardState = 0x18;

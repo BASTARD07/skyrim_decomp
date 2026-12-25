@@ -1,16 +1,14 @@
-// Source exposure: mixed (community headers; the pinned image listing; solved units for the save file view).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included header).
+// Code origin: original reconstruction from the pinned image listing, except the save file view, which follows BGSSaveGameBuffer_639990.h; names as labelled below and in the included header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSaveGameBuffer, BGSSaveGameBuffer::GetForm, BGSSaveGameBuffer::GetReference, BGSSaveGameBuffer::GetActor, buffer, size, bufferPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSSaveLoadManager, unk120: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, declared there as two bytes, and the listing tests one
 // TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declarations only
 // SaveFile639990, WriteFn, unk00, bytesWritten, unk0C, unk10, writeFn: GUESS(low) STANDIN; the view of BGSSaveGameBuffer_639990.h
-// BGSSaveGameBuffer::Function639a20, a_file, g_saveLoadManager3223e60, unk000: GUESS(low)
+// BGSSaveGameBuffer::Function639a20, a_file: GUESS(low)
 // a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the size parameter of SaveDataEndian there
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#include "BGSSaveLoadManager.h"
 
 class TESForm;
 class TESObjectREFR;
@@ -30,17 +28,6 @@ struct SaveFile639990
 static_assert(offsetof(SaveFile639990, bytesWritten) == 0x08, "SaveFile639990::bytesWritten offset");
 static_assert(offsetof(SaveFile639990, writeFn) == 0x18, "SaveFile639990::writeFn offset");
 
-// Partial view of the singleton the body consults before writing.
-class BGSSaveLoadManager
-{
-public:
-    std::uint8_t unk000[0x120];  // 000
-    std::uint8_t unk120;         // 120; guess: set while saves only count bytes
-};
-static_assert(offsetof(BGSSaveLoadManager, unk120) == 0x120, "BGSSaveLoadManager::unk120 offset");
-
-extern BGSSaveLoadManager* g_saveLoadManager3223e60;  // rva: 0x3223e60
-
 class BGSSaveGameBuffer
 {
 public:
@@ -49,7 +36,7 @@ public:
     virtual TESObjectREFR* GetReference();  // 02
     virtual Actor* GetActor();              // 03
 
-    void Function639a20(SaveFile639990* a_file, std::uint32_t a_size);  // compared: 0x639a20
+    void Function639a20(SaveFile639990* a_file, std::uint32_t a_size);
 
     void* buffer;                  // 08
     std::uint32_t size;            // 10

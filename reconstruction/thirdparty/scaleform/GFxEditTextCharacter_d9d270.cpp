@@ -1,13 +1,13 @@
 // Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing; declarations from CommonLibSSE-NG, names from the CrashLogger PDB and from solved units of this repository, as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0xd9d270 GFxEditTextCharacter::Functiond9d270
+// 0xd9d270 Scaleform::GFx::Clipboard::Functiond9d270
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d9d270.h"
 
 // Replaces the styled text with a new one from the global heap.
 // guess: the new one is then filled with everything the given styled text holds, from its start to its end.
-void GFxEditTextCharacter::Functiond9d270(const StyledText& other)
+void Scaleform::GFx::Clipboard::Functiond9d270(const StyledText& other)
 {
     if (styledText) {
         styledText->Release();

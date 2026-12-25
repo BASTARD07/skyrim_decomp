@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the smart pointer copy, release and counting, which follow CommonLibSSE-NG; names as labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11bc7f0 Pathing::Function11bc7f0
-// Adapted bodies: the BSTSmartPointer copy and release, their counting helper, IncRef and DecRef follow CharmedBaryon/CommonLibSSE-NG BSTSmartPointer.h, BSIntrusiveRefCounted.h and SKSE/Impl/PCH.h (atomic_ref) @b93280e (MIT); the interlocked calls follow the solved unit skyrim_shared/actors/ActorMover_78fca0.h
+// Adapted bodies: none in this file; the headers name their own
 #include "Pathing_11bc7f0.h"
 
 // Keeps the counted object alive while the call that takes it as a plain pointer runs, and returns that call's result.

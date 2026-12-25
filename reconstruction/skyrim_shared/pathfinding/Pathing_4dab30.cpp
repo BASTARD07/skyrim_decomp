@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, scratch array constructor and destructor as in solved units (see below); names as labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4dab30 Pathing::Function4dab30
-// Adapted bodies: in the header the BSScrapArray destructor follows reconstruction/bscore/BSTArray.h, whose near-identical BSTArray destructor is treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT); its constructor has the body of the array constructor in the solved unit skyrim_shared/actors/Character_3b9a20.h
+// Adapted bodies: none in this file; the headers name their own
 #include "Pathing_4dab30.h"
 
 namespace

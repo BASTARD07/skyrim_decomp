@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing; sibling decompilations, only as names and places the origin check reports).
-// Code origin: original reconstruction from the pinned image listing, except the inline iterator and erase bodies, which follow CommonLibSSE-NG; names are labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included header).
+// Code origin: original reconstruction from the pinned image listing, except the inline iterator and erase bodies, which follow CommonLibSSE-NG; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142890000_a_f4.cpp:422 resembles iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x624650 BGSSaveLoadManager::Function624650
 // Adapted bodies: BSTScatterTable::erase, BSTScatterTable::iterator::remove, BSTScatterTable::iterator::operator++, BSTScatterTable::iterator::operator-> (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h, MIT). Change: one walk remembers the previous entry, so the entry is found and removed in a single pass, and the following entry is moved in as raw memory.
 #include "BGSSaveLoadManager_624650.h"

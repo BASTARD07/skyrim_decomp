@@ -1,10 +1,10 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling symbol map, for one name; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the form id accessors, which follow CommonLibSSE-NG; names as labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4db070 Pathing::GetPathingCell
-// Adapted bodies: GetFormID in the header is the accessor of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESForm.h:288 (MIT); the cell branch packs coordinates as the unit skyrim_shared/pathfinding/Pathing_4daf00 does; IsInteriorCell in the header makes the same flag test as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TESObjectCELL.cpp:140
+// Adapted bodies: none from a community or sibling source; the cell branch packs the coordinates as the unit Pathing_4daf00 does; the headers name their own
 #include "Pathing_4db070.h"
 
 namespace
@@ -36,7 +36,7 @@ bool Pathing::GetPathingCell(const NiPoint3& a_location, TESObjectCELL* a_cell, 
     BSTSmartPointer<BSPathingCell>& a_cellOut)
 {
     AutoMemContext context(kPathingMemContext);
-    PathingCellInfo info = {};
+    PathingCellInfo info;
     bool hasInfo;
     const FormID worldSpaceID = a_worldSpace ? a_worldSpace->GetFormID() : 0;
     if (worldSpaceID) {

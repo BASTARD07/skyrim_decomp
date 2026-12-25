@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; one body treated as adapted from the sibling momusdigital/f3_decomp, see the header).
-// Code origin: original reconstruction from the pinned image listing, except NiPoint3::operator= (see its sibling citation); names as labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11be520 Pathing::Function11be520
-// Adapted bodies: NiPoint3::operator= is treated as adapted from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0), as the header says
+// Adapted bodies: none in this file; the headers name their own
 #include "Pathing_11be520.h"
 
 namespace
@@ -18,10 +18,10 @@ namespace
 void Pathing::Function11be520(const BSPathingRequest* a_request, BSPathingSolution* a_solution)
 {
     if (a_request->start.location.clientData == kClientData1 && a_solution->firstLoadedVirtualNodeIndex == 0 &&
-        a_solution->currentPathingNodes._size >= 2) {
+        a_solution->currentPathingNodes.size() >= 2) {
         BSPathingNode* const first = a_solution->GetNode(0);
         const BSPathingNode* const second = a_solution->GetNode(1);
-        // NOTE: original: both nodes are checked for null although the size check has passed
+        // NOTE: original: both pointers that GetNode hands out are tested
         if (first && second) {
             const float dx = second->location.location.x - first->location.location.x;
             const float dy = second->location.location.y - first->location.location.y;
@@ -29,7 +29,7 @@ void Pathing::Function11be520(const BSPathingRequest* a_request, BSPathingSoluti
             if (dx * dx + dy * dy + dz * dz > g_float17ff7dc) {
                 // NOTE: original: the global is used without a null check
                 first->tangent = g_instance31ec8d8->Function11bd0e0(
-                    a_request->start.tangent, &first->location, &second->location, a_request->radius);
+                    a_request->start.tangent, &first->location, &second->location, a_request->actorAttributes.radius);
             }
         }
     }

@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, shape and pointer release as in solved Pathing_4d7280; names as labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: original reconstruction from the pinned image listing, except the bodies that the headers name under Adapted bodies; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4da580 Pathing::Function4da580
-// Adapted bodies: none from a community or sibling source; the shape and the pointer release follow the solved unit Pathing_4d7280; Function4d75a0 in the header repeats the body in the unit Pathing_4d75a0
+// Adapted bodies: none in this file; the headers name their own
 #include "Pathing_4da580.h"
 
 // guess: gets the navmesh height at a point after turning it into a pathing location; false when none is close enough.
