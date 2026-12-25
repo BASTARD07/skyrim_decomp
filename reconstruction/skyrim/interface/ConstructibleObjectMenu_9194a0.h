@@ -5,7 +5,7 @@
 // CraftingSubMenu::view, CraftingSubMenu::furniture, CraftingSubMenu::itemCard, CraftingSubMenu::bottomBar, CraftingSubMenu::craftingMenu, CraftingSubMenu::itemList, CraftingSubMenu::entryList, CraftingSubMenu::itemInfo, CraftingSubMenu::bottomBarInfo: CRASHLOGGER_PDB(59818@2026.10.24)
 // CraftingSubMenu::additionalDescription, CraftingSubMenu::menuName, CraftingSubMenu::buttonText, CraftingSubMenu::unk0F8, GFxMovieView, ItemCard, BottomBar, GameSettingCollection: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::GetFullName: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CategoryMap, CategoryMap::unk00, CategoryMap::table, CategoryMap::Insert: GUESS(low) STANDIN
 // FxDelegateHandler::unk08, TESForm::unk00, TESForm::unk18, CraftingSubMenu::SetTitle, FormatString: GUESS(low)
 // ConstructibleObjectMenu::unk150, ConstructibleObjectMenu::unk158: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

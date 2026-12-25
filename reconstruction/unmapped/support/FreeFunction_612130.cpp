@@ -7,9 +7,9 @@
 // Adapted bodies: none.
 #include "FreeFunction_612130.h"
 
-// Name of a change flag of a reference that is no actor. A door has its teleport flag on top.
-// NOTE: original only calls this for references, projectiles and hazards, never with the door type, so the door
-// texts are not returned from there
+// Name of a change flag of a reference that is no actor.
+// BUG: original looks for a door in the type of the saved form, which is that of the reference and never that of the
+// object it stands for, so the flag of a door that leads elsewhere gets the fallback text instead of its own.
 inline const char* ObjectFlagName(std::int32_t a_flag, std::uint32_t a_type, bool a_short)
 {
     switch (a_flag) {
@@ -83,33 +83,30 @@ const char* FreeFunction_612130(std::int32_t a_flag, std::uint32_t a_type, bool 
         case kSignBit:
             return a_short ? kText_1906db0 : kText_1906dc0;
         }
-        switch (a_type) {
-        case FormTypes::ActorCharacter:
-            switch (a_flag) {
-            case 0x400:
-                return a_short ? kText_1906ef8 : kText_1906f08;
-            case 0x800:
-                return a_short ? kText_1906f20 : kText_1906f38;
-            case 0x1000:
-                return a_short ? kText_1906f58 : kText_1906f70;
-            case 0x20000:
-                return a_short ? kText_19070e0 : kText_19070f8;
-            case 0x40000:
-                return a_short ? kText_19070b0 : kText_19070c0;
-            case 0x80000:
-                return a_short ? kText_1907078 : kText_1907088;
-            case 0x100000:
-                return a_short ? kText_1907048 : kText_1907058;
-            case 0x200000:
-                return a_short ? kText_1907010 : kText_1907028;
-            case 0x400000:
-                return a_short ? kText_1906fd8 : kText_1906ff0;
-            case 0x800000:
-                return a_short ? kText_1906f98 : kText_1906fb0;
-            }
-            break;
-        default:
+        if (a_type != FormTypes::ActorCharacter) {
             return ObjectFlagName(a_flag, a_type, a_short);
+        }
+        switch (a_flag) {
+        case 0x400:
+            return a_short ? kText_1906ef8 : kText_1906f08;
+        case 0x800:
+            return a_short ? kText_1906f20 : kText_1906f38;
+        case 0x1000:
+            return a_short ? kText_1906f58 : kText_1906f70;
+        case 0x20000:
+            return a_short ? kText_19070e0 : kText_19070f8;
+        case 0x40000:
+            return a_short ? kText_19070b0 : kText_19070c0;
+        case 0x80000:
+            return a_short ? kText_1907078 : kText_1907088;
+        case 0x100000:
+            return a_short ? kText_1907048 : kText_1907058;
+        case 0x200000:
+            return a_short ? kText_1907010 : kText_1907028;
+        case 0x400000:
+            return a_short ? kText_1906fd8 : kText_1906ff0;
+        case 0x800000:
+            return a_short ? kText_1906f98 : kText_1906fb0;
         }
         break;
     case FormTypes::Quest:

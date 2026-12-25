@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13e9ed0 (unmapped/support/FreeFunction_13e9ed0.cpp).
+// Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x13ea9e0 Function13ea9e0
 // CI hash: 0x13ea9e0 ?Function13ea9e0@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAURecord13ea9e0@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAURecords13ea9e0@@_N8@Z

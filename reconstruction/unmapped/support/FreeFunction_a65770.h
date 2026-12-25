@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a30a20.h, FreeFunction_a65420.h, FreeFunction_a668d0.h, FreeFunction_a65400.h, FreeFunction_a66830.h: labelled there.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists.
-// BSScript::IVirtualMachine, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
+// Source exposure: mixed (the pinned image listing and its RTTI; through the included headers, labelled there, CommonLibSSE-NG declarations, of which no text stands in this file); NativeFunctionBase_a30a20.h, FreeFunction_a65420.h, FreeFunction_a668d0.h, FreeFunction_a65400.h, FreeFunction_a66830.h: labelled there.
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing, on the declarations of the shared header of the script-command lists.
+// BSScript::IVirtualMachine: from bsscript/SkyrimVM_9d8e40.h; BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
 // SetINIBool, RandomInt, NativeFunction0, NativeFunction2, NativeLatentFunction1, StaticFunctionTag, kNativeRegistrationContext, Functiona65400, Functiona66830: from skyrim/papyrus/FreeFunction_a65420.h, skyrim/papyrus/FreeFunction_a668d0.h, unmapped/support/NativeFunctionBase_a30a20.h, unmapped/wrappers/FreeFunction_a65400.h, unmapped/wrappers/FreeFunction_a66830.h, labelled there
 // RegisterUtilityNatives, a_vm, kGameTimeToStringName_19b2908, kUtilityScriptName_19b2900, kGetCurrentGameTimeName_19b2920, kGetCurrentRealTimeName_19b2938, kIsInMenuModeName_19b2950, kRandomIntName_19b2960, kRandomFloatName_19b2970, kSetINIBoolName_19b2980, kSetINIFloatName_19b2990, kSetINIIntName_19b29a0, kSetINIStringName_19b29b0, kWaitName_1b54550, kWaitGameTimeName_19b29c0, kWaitMenuModeName_19b29d0: GUESS(low); after the script class and function names the registration passes
 // UtilityGameTimeToString_a65210, UtilityGetCurrentGameTime_a66820, UtilityRandomFloat_a66850, UtilitySetINIFloat_a654d0, UtilitySetINIInt_a65580, UtilitySetINIString_a65630, UtilityWait_a656e0, UtilityWaitGameTime_a65710, UtilityWaitMenuMode_a65740: GUESS(low); after the script class and function name each is registered under
@@ -29,7 +29,8 @@ extern const char kWaitName_1b54550[];
 extern const char kWaitGameTimeName_19b29c0[];
 extern const char kWaitMenuModeName_19b29d0[];
 
-// Not reconstructed here: the natives behind the script functions, declared only.
+// Not reconstructed here: the natives behind the script functions, declared only and without their parameters, because
+// only their addresses are passed on.
 void UtilityGameTimeToString_a65210();
 void UtilityGetCurrentGameTime_a66820();
 void UtilityRandomFloat_a66850();

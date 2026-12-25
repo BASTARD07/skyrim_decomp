@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13e9ed0 (unmapped/support/FreeFunction_13e9ed0.cpp).
+// Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function13eb270, Records13eb270, Convert13eb270, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record13eb270: GUESS(low) STANDIN; members and start values from the code that builds a record
 // unk00, unk48, unk90, unk98, Reallocate_1403730, Grow_13f5c70, LengthError_14042a0: GUESS(low)
