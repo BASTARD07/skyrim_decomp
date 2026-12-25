@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, community headers (also for TESQuest) and sibling symbol-file names; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GetText399b70, ParseText, TextContext399b70, Function399d40, a_quest, a_id, a_text, a_context, context, instance, quest, unk10, scope, a_stage, a_entry, unk04: GUESS(low)
@@ -41,7 +41,7 @@ static_assert(sizeof(TextContext399b70) == 0x20, "TextContext399b70 size");
 
 void Function399d40(BSString* a_text, TextContext399b70& a_context);  // callee at 0x399d40
 
-// One running instance of a quest and the journal entry that belongs to it.
+// The number of a quest instance and the stage and entry of its journal text.
 class BGSQuestInstanceText
 {
 public:
