@@ -23,6 +23,9 @@
 // virtual destructor needed here.
 struct PathingCellInfo
 {
+    // Starts with no world space and no cell.
+    PathingCellInfo() : worldSpaceID(0), cellID(0) {}
+
     FormID worldSpaceID;  // 00
     FormID cellID;        // 04
 };

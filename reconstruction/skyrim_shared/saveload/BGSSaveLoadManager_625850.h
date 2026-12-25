@@ -10,14 +10,16 @@
 // BGSSaveLoadFileEntry::populateState, SaveFileReader6149f0, SaveFileReader6149f0::~SaveFileReader6149f0, SaveFileReader6149f0::ReadEntry61ee40: GUESS(low); named as in the solved unit BGSSaveLoadFileEntry_6149f0.h
 // BGSSaveLoadManager::Function6259e0: GUESS(low); named as in the solved unit BGSSaveLoadManager_6259e0.h
 // g_emptyText1b58020: GUESS(low); named as in BSSaveDataSystemUtility_159afa0.h
-// BGSSaveLoadFileEntry::BGSSaveLoadFileEntry, BGSSaveLoadFileEntry::~BGSSaveLoadFileEntry, BGSSaveLoadFileEntry::unk08, a_name, a_arg2, a_flags, a_request, a_entry, a_size, held, Request::operator new, Request::kRequestArg2, BGSSaveLoadManager::unk000, BGSSaveLoadManager::Thread::unk00, BGSSaveLoadFileEntry::GetExperience, BGSSaveLoadFileEntry::GetCharacterLevel, a_current, a_required, ShownProgress20baf10, ShownProgress20baf10::level, ShownProgress20baf10::experience, ShownProgress20baf10::nextExperience, g_shownProgress20baf10, BGSSaveLoadManager::Function625850: GUESS(low)
+// BGSSaveLoadFileEntry::BGSSaveLoadFileEntry, BGSSaveLoadFileEntry::~BGSSaveLoadFileEntry, BGSSaveLoadFileEntry::unk08, a_name, a_arg2, a_flags, a_request, a_entry, a_size, held, Request::operator new, Request::kRequestArg2, BGSSaveLoadManager::unk000, BGSSaveLoadFileEntry::GetExperience, BGSSaveLoadFileEntry::GetCharacterLevel, a_current, a_required, ShownProgress20baf10, ShownProgress20baf10::level, ShownProgress20baf10::experience, ShownProgress20baf10::nextExperience, g_shownProgress20baf10, BGSSaveLoadManager::Function625850: GUESS(low)
 // BGSSaveLoadFileEntry::unk65: CRASHLOGGER_PDB(59818@2026.10.24); raw bytes here
+// isRunnning, isBusy, pad52, pad54, haveTask, asyncSaveLoadOperationQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of BGSSaveLoadManager::Thread, spelled as there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
+#include "../../bscore/BSThread.h"
 #include "../../bscore/MemoryManager.h"
 
 extern const char g_emptyText1b58020[];  // rva: 0x1b58020
@@ -165,14 +167,20 @@ public:
 class BGSSaveLoadManager
 {
 public:
-    // Partial view: the thread's size is kept, its members are not declared.
-    class Thread
+    // The thread that works through the requests handed to it.
+    class Thread : public BSThread
     {
     public:
         void sub_14058C2E0(BSTSmartPointer<Request>* a_request);  // callee at 0x62a160, declared only
 
-        std::uint8_t unk00[0xC0];  // 00
+        bool          isRunnning;                         // 50
+        bool          isBusy;                             // 51
+        std::uint16_t pad52;                              // 52
+        std::uint32_t pad54;                              // 54
+        void*         haveTask;                           // 58; the handle of an event flag
+        std::uint8_t  asyncSaveLoadOperationQueue[0x60];  // 60; a message queue of its own, not used here
     };
+    static_assert(sizeof(Thread) == 0xC0, "BGSSaveLoadManager::Thread size");
 
     void Function625850(std::uint32_t a_flags);  // compared: 0x625850
 
