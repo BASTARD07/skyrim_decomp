@@ -7,7 +7,7 @@
 // CI hash: 0x13a8880 ??1Owner13a8880@@UEAA@XZ
 #include "Owner13a8880.h"
 
-// guess: stops listening and drops the handler.
+// guess: hands the pointer of the first part to the third part and lets that finish; the two members then run their functions.
 Owner13a8880::~Owner13a8880()
 {
     unk20 = First13a8880::unk08;

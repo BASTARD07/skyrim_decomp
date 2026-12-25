@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Job130a960, JobAdder130a960, ChildArray130a960, JobComposite130a960, SequentialComposite130a960, OtherBuffer130a960, Composite13a51d0: GUESS(low) STANDIN
-// Slot01, Slot02, Slot03, Slot04, Slot05, a_error, Slot06, error, started, stopped, Slot00, bnet, UniquePtr, a_child, Room, begin, heap, empty, data, room, end, count, front, vector, impl, StdAllocator, aligned_storage, type, Slot07, children, Buffer, child, object, UpdateChild, unkE0, stopWanted, Stop, exchange: GUESS(low)
+// Slot01, Slot02, Slot03, Slot04, Slot05, a_error, Slot06, error, started, stopped, Slot00, bnet, a_child, Room, begin, heap, empty, data, room, end, count, front, vector, impl, aligned_storage, type, Slot07, children, Buffer, child, object, UpdateChild, unkE0, stopWanted, Stop, exchange: GUESS(low)
 #pragma once
 
 #include "unmapped/support/StdAllocator.h"

@@ -26,7 +26,7 @@ public:
 
 class Streame0c240;
 
-// guess: the number of a resource.
+// guess: the number of a resource. It is handed over by address, so the type is not a plain number: it copies and destroys by its own members.
 struct ResourceIde0c240
 {
     explicit ResourceIde0c240(std::uint32_t a_value) :

@@ -1,8 +1,8 @@
 // Source exposure: mixed (this project's unit for 0x1292960; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// Stream1292a50: GUESS(low) STANDIN
-// Check1, Check2, Parser1292a50, Init, a_stream, Run, a_arg1, a_arg2, a_cb, Function1292a50, a_self, result, parser, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8: GUESS(low)
+// Stream1292a50, Parser1292a50: GUESS(low) STANDIN
+// Check1, Check2, Init, a_stream, Run, a_arg1, a_arg2, a_cb, Function1292a50, a_self, result, parser, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8: GUESS(low)
 #pragma once
 
 #include <cstddef>
