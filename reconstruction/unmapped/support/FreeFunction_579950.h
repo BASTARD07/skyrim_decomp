@@ -9,10 +9,6 @@
 
 namespace StbImageC
 {
-extern const int stbi__zlength_base[31];  // data: 0x20b3f80
-extern const int stbi__zlength_extra[31];  // data: 0x20b4000
-extern const int stbi__zdist_base[32];  // data: 0x20b4080
-extern const int stbi__zdist_extra[32];  // data: 0x20b4100
 int stbi__zexpand(stbi__zbuf *z, char *zout, int n);  // at 0x57b180
 int stbi__parse_huffman_block(stbi__zbuf *a);  // compared: 0x579950
 }  // namespace StbImageC

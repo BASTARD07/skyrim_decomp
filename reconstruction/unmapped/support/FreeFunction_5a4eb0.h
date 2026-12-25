@@ -9,10 +9,6 @@
 
 namespace StbImageA
 {
-extern const int stbi__zlength_base[31];  // data: 0x20b4470
-extern const int stbi__zlength_extra[31];  // data: 0x20b44f0
-extern const int stbi__zdist_base[32];  // data: 0x20b4570
-extern const int stbi__zdist_extra[32];  // data: 0x20b45f0
 int stbi__zexpand(stbi__zbuf *z, char *zout, int n);  // at 0x5a7590
 int stbi__parse_huffman_block(stbi__zbuf *a);  // compared: 0x5a4eb0
 }  // namespace StbImageA
