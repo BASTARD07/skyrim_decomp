@@ -58,6 +58,10 @@ class CheckWorkflowCacheCleanup(unittest.TestCase):
         self.assertIn('prune git-history- 2', self.text)
         self.assertIn('--ref "$GITHUB_REF"', self.text)
 
+    def test_the_history_seed_is_renewed_daily_and_saved_under_the_key_it_is_looked_up_by(self):
+        self.assertIn('id=$(date -u +%F)', self.text)
+        self.assertEqual(self.text.count('key: git-history-${{ steps.day.outputs.id }}'), 2)
+
     def test_the_trend_history_is_restored_everywhere_and_saved_only_by_main(self):
         import sys
         sys.path.insert(0, str(WORKFLOWS.parents[1] / 'tools'))
