@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; CrashLogger PDB names; community declarations).
+// Source exposure: mixed (the pinned image listing; sibling sources; CrashLogger PDB names; community declarations; the image's run-time type information; the sources of the included shared headers).
 // Code origin: reconstruction from the pinned image listing, with its outline taken from the cited sibling body; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cf0000_6_o2.cpp:637

@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the sources of the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the device context view follows the merged bsshader/Renderer_100f4e0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSImagespaceShaderWaterFlow: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSShader, NiBoneMatrixSetterI, BSReloadShaderI, BSImagespaceShader, GetTechniqueName, ReloadShaders, a_techniqueID, a_buffer, a_bufferSize, a_clear, shaderType, fxpFilename, SetupTechnique, RestoreTechnique, SetupMaterial, RestoreMaterial, SetupGeometry, RestoreGeometry, a_technique, a_material, a_currentPass, a_flags, a_renderFlags, BSRenderPass, BSShaderMaterial, NiRefObject, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
+// BSShader, NiBoneMatrixSetterI, BSReloadShaderI, BSImagespaceShader, GetTechniqueName, ReloadShaders, a_techniqueID, a_buffer, a_bufferSize, a_clear, shaderType, fxpFilename, SetupTechnique, RestoreTechnique, SetupMaterial, RestoreMaterial, SetupGeometry, RestoreGeometry, a_technique, a_material, a_currentPass, a_flags, a_renderFlags, BSRenderPass, BSShaderMaterial: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
 // ImageSpaceEffect, effects, effectParams, effectTextures, ImageSpaceEffectParam, ImageSpaceTexture, NiTPrimitiveArray, _data, _capacity, _freeIdx, _size, _growthSize, active, unk09: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
 // BSGraphics::ConstantGroup, buffer, data, BSGraphics::PixelShader, id, shader, constantBuffers, constantTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the data is typed as numbers here, and the table as unsigned because the function reads it so
 // SetFilterMode: GUESS(low) STANDIN; as in the merged bsshader/BSImagespaceShaderLensFlare_152e670.h
@@ -12,10 +12,13 @@
 // FlowPair, first, second: GUESS(low); as in the merged bsshader/BSImagespaceShaderWaterFlow_1586860.h
 // Function1555140, kGeometryGroup, FlowConstant, kFlow0 to kFlow8, WriteConstant, g_flow*, a_constant, a_pair, a_value, a_mode, a_subresource, a_mapped, unk*: GUESS(low)
 // Adapted bodies: none
+// NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "gamebryo/nimain/NiPointer.h"
 
 struct ID3D11Buffer;
 struct ID3D11PixelShader;
@@ -119,15 +122,6 @@ static_assert(sizeof(NiTPrimitiveArray<void*>) == 0x18, "NiTPrimitiveArray size"
 class BSRenderPass;
 class BSShaderMaterial;
 class ImageSpaceEffectParam;
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint64_t unk08;  // 08
-};
 
 // The interface through which bone matrices are handed to a shader.
 class NiBoneMatrixSetterI

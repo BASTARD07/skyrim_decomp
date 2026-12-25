@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; the sources of the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -32,8 +32,9 @@ void Projectile::Function7fe600()
     linearVelocity.z = length.z;
 
     const ObjectRefHandlePtr owner(GetShooter());
-    if (owner && owner.get() == g_actor31df300 && g_vats31a5720->VATSMode != VATS::VATS_MODE::kKillCam) {
-        NiPoint3 playerVelocity;
+    const TESObjectREFR* const shooterReference = owner.get();
+    if (shooterReference && shooterReference == g_actor31df300 && g_vats31a5720->VATSMode != VATS::VATS_MODE::kKillCam) {
+        NiPoint3 playerVelocity(0.0f, 0.0f, 0.0f);
         g_player3230778->GetLinearVelocity(playerVelocity);
         linearVelocity.x += playerVelocity.x;
         linearVelocity.y += playerVelocity.y;

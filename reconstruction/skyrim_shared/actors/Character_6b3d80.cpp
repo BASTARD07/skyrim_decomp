@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -14,10 +14,10 @@ float Character::Function6b3d80(TESObjectREFR* a_reference)
         const ObjectRefHandle    handle = GetTargetHandle();
         const ObjectRefHandlePtr target(handle);
 
-        Actor* targetActor = AsActor(a_reference);
+        Actor* targetActor = a_reference ? a_reference->AsActor() : nullptr;
         // NOTE: original: the cast accepts a missing reference, but from here on the reference is taken to exist.
         a_reference->GetDistance(this, false, false);
-        if (BSPointerHandleManagerInterface<TESObjectREFR>::IsValid(unk1F0)) {
+        if (BSPointerHandleLookup::IsValid(unk1F0)) {
             a_reference->GetNiNode();
             GetNiNode();
         }

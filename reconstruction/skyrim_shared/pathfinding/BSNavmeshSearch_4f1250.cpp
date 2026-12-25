@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; merged units; community declarations; sibling symbol map; the pinned image listing and its run-time type information).
+// Source exposure: mixed (sibling sources; merged units; community declarations; sibling symbol map; the pinned image listing and its run-time type information; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_d_f5.cpp:231
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_d_f5.cpp:88 (the reserving scratch array)

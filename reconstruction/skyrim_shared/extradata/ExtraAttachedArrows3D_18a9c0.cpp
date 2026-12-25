@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; merged units; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; merged units; the pinned image listing; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_1_o2.cpp:1028
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_1_o2.cpp:993 (DataItem::GetArrowIndex)
@@ -16,7 +16,7 @@ void ExtraAttachedArrows3D::DataItem::SaveGame(BGSSaveFormBuffer* a_buffer) cons
     if (source) {
         std::uint16_t index;
         bool          valid = false;
-        if (arrow3D.pointer) {
+        if (arrow3D._ptr) {
             NiAVObject* const root = GetCurrent3D(a_buffer->GetActor());
             valid = GetArrowIndex(root, index);
         }
@@ -27,9 +27,9 @@ void ExtraAttachedArrows3D::DataItem::SaveGame(BGSSaveFormBuffer* a_buffer) cons
         if (valid) {
             const std::uint32_t elapsed = static_cast<std::uint32_t>(GetTickCount() - timeStamp);
             a_buffer->SaveDataEndian(&elapsed, sizeof(elapsed), sizeof(elapsed), 0);
-            a_buffer->SaveDataEndian(&arrow3D.pointer->local.translate, sizeof(NiPoint3), sizeof(float), 0);
-            a_buffer->SaveData(&arrow3D.pointer->local.rotate, sizeof(NiMatrix3), 0);
-            const float scale = arrow3D.pointer->local.scale;
+            a_buffer->SaveDataEndian(&arrow3D._ptr->local.translate, sizeof(NiPoint3), sizeof(float), 0);
+            a_buffer->SaveData(&arrow3D._ptr->local.rotate, sizeof(NiMatrix3), 0);
+            const float scale = arrow3D._ptr->local.scale;
             a_buffer->SaveDataEndian(&scale, sizeof(scale), sizeof(scale), 0);
         }
     }

@@ -1,37 +1,33 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the image's run-time type information; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling bodies; layouts, the states and the calls corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_4_o2.cpp:444
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_4_o2.cpp:625 (an unnamed function there)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_3_o2.cpp:1386 (the same step, unnamed there; read after the draft matched)
 // Adapted bodies: BGSProcessContext::GetDataList from f4blk_1406d0000_4_o2.cpp:444 (CC0-1.0)
-// BGSProcedureBase, BGSProcedureFlee, BGSProcedureFleeExecState, BGSProcedureTravelExecState, IProcedureTreeExecState, IAIWorldLocation, Actor, BGSPackageDataBool: EXE_RTTI
-// ActorProcess, BGSProcessContext: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSProcedureBase, BGSProcedureFlee, BGSProcedureFleeExecState, BGSProcedureTravelExecState, IProcedureTreeExecState, IAIWorldLocation, BGSPackageDataBool: EXE_RTTI
+// BGSProcessContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSPackageDataList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSPackageDataBool::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from its base BGSNamedPackageData
 // BGSProcedureFlee::ProcessHigh, BGSProcedureFlee::UpdateExecState, BGSProcessContext::GetDataList, pData, pActor, pPackage, pDataList, pExecState, pFleeLocation, pTravelExecState, Params, pTypes, ParameterArray, ProcessContextData, IAIWorldLocation::IsAt, IAIWorldLocation::IsValid: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcedureTravelExecState::Init: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcedureTravelExecState::Process: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSProcedureBase::Process, BGSProcedureFlee::Process: CRASHLOGGER_PDB(59818@2026.10.24); the name it gives the functions in slot 0C of other procedures (merged skyrim/ai/BGSProcedureAcquire.h); its name for this address does not fit
-// Actor::currentProcess, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SetMovementSpeed, a_speedIdx, a_flag: GUESS(low); as in the merged unmapped/support/BGSProcedureTravelExecState_489d20.h
 // ExecStateFactory, Create, ExecStateFactories, Get45adc0, Find45d070, a_kind: GUESS(low); as in the merged skyrim/ai/BGSProcedureSitSleepExecState_486bb0.h
 // g_unk31ec978: GUESS(low); as in the merged unmapped/support/Obj178ba50.h
 // Slot01 to Slot11: GUESS(low); named by slot
-// Function469c20, Function7235e0, Function6af250, Function6a5bc0, Function45c380, Function4965e0, GetBool, GetData, a_actor, a_destination, a_context, a_rideHorse, a_index, a_list, a_default, a_arg1, unk00, unk18: GUESS(low)
+// Function469c20, Function45c380, Function4965e0, GetBool, GetData, a_actor, a_destination, a_context, a_rideHorse, a_index, a_list, a_default, unk00, unk18: GUESS(low)
+// From the included headers, labelled there: Actor, AIProcess (skyrim_shared/refs/TESObjectREFR_6b2000.h); BSFixedString (bscore/BSFixedString.h)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class Actor;
+#include "bscore/BSFixedString.h"
+#include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
+
 class BGSProcessContext;
 class IProcedureTreeExecState;
-
-struct BSFixedString
-{
-    const char* _data;  // 00
-};
 
 class IAIWorldLocation
 {
@@ -56,25 +52,6 @@ public:
     virtual void Slot11();                       // 11
     virtual bool IsValid() const;                // 12
 };
-
-class ActorProcess
-{
-public:
-    void Function7235e0(bool a_arg1);                                                   // callee at 0x7235e0
-    void SetMovementSpeed(Actor* a_actor, std::uint32_t a_speedIdx, bool a_flag);  // callee at 0x6f5b00
-};
-
-// Partial view: the process.
-class Actor
-{
-public:
-    std::int32_t Function6af250();                // callee at 0x6af250
-    void         Function6a5bc0(void* a_arg1);  // callee at 0x6a5bc0
-
-    std::uint8_t  unk00[0xF8];     // 00
-    ActorProcess* currentProcess;  // F8
-};
-static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");
 
 class IProcedureTreeExecState
 {

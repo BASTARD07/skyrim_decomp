@@ -1,24 +1,26 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; CrashLogger PDB names; community declarations).
+// Source exposure: mixed (the pinned image listing; sibling sources; CrashLogger PDB names; community declarations; the image's run-time type information; the sources of the included shared headers).
 // Code origin: reconstruction from the pinned image listing, with its outline taken from the cited sibling body; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cf0000_6_o2.cpp:637
-// BSProceduralLightningController, NiInterpController, NiTimeController, BSProceduralLightningTasklet, BSWin32TaskletData, BSTaskletData, BSTasklet, BSTaskletGroup, BSTaskletManager, BSWin32TaskletManager: EXE_RTTI
+// BSProceduralLightningController, NiInterpController, NiTimeController, BSProceduralLightningTasklet, BSWin32TaskletData, BSTaskletData, BSTasklet, BSTaskletManager, BSWin32TaskletManager: EXE_RTTI
 // CreateTaskGroup, OpenTaskGroup, AttachTask, CloseTaskGroup, GetSingleton, BSTaskletGroupData, BSTaskletGroup::data, taskGroupHandle, tasklet, geometry, cachedBounds, needsRegeneration, regenerationSkipped, interpolator0EventCache, interpolator1EventCache, active, linkedObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetTasklet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LightningDataffe000, LightningCounts, object100, interpolators: GUESS(low); as in the matched BSProceduralLightningController.h
 // Functionffdd60, LightningShape, counts, shape, lightning, value0, value1, value2, value3, unk*, Slot01, a_group, a_task, a_data, a_unk3, a_counts, a_shape, a_tasklet, a_size: GUESS(low)
+// NiObject, NiObjectNET: from gamebryo/nimain/NiAVObject_fd90b0.h, labelled there
+// BSTaskletGroup: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
+#include "gamebryo/nimain/NiAVObject_fd90b0.h"
 #include "generated/crashlogger_pdb/types/BSTEventSource_RE__BSProceduralGeomEvent_281d9705.h"
 
 class BSDynamicTriShape;
 class NiInterpolator;
-class NiObjectNET;
 class BSTaskletGroupData;
 
 // The three 16-bit settings of a bolt.
@@ -148,14 +150,12 @@ public:
     static BSWin32TaskletManager* GetSingleton();  // callee at 0xec3870
 };
 
-class NiTimeController
+class NiTimeController : public NiObject
 {
 public:
     virtual ~NiTimeController();  // 00
     virtual void Slot01();        // 01
 
-    std::uint32_t     _refCount;         // 08
-    std::uint32_t     unk0C;             // 0C
     std::uint16_t     flags;             // 10
     float             frequency;         // 14
     float             phase;             // 18

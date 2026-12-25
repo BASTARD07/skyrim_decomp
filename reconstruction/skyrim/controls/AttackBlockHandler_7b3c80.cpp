@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling bodies; offsets, sizes and order come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
@@ -10,14 +10,14 @@
 // Handles the left attack button: draws the weapon, casts the left hand's spell, or starts, continues and ends an attack.
 void AttackBlockHandler::HandleLeftAttackEvent(const ButtonEvent* a_event)
 {
-    if (g_player3230778->actorState2.weaponState < kDrawn && a_event->QJustPressed()) {
+    if (g_player3230778->GetWeaponState() < WEAPON_STATE::kDrawn && a_event->QJustPressed()) {
         g_player3230778->DrawWeaponMagicHands(true);
         return;
     }
 
-    if (g_player3230778->HasCastableSpell(MagicSystem::kLeftHand) && !g_player3230778->WantsBlocking() &&
+    if (g_player3230778->HasCastableSpell(MagicSystem::CastingSource::kLeftHand) && !g_player3230778->WantsBlocking() &&
         (g_player3230778->IsOnFlyingMount() || !g_player3230778->IsOnMount())) {
-        HandleMagicEvent(a_event, MagicSystem::kLeftHand);
+        HandleMagicEvent(a_event, MagicSystem::CastingSource::kLeftHand);
         return;
     }
 

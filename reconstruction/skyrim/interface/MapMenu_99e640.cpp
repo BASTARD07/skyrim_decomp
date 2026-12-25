@@ -1,9 +1,9 @@
-// Source exposure: mixed (sibling sources, named by the origin check only; community headers; CrashLogger PDB names; the pinned image listing; through AutoMemContext.h, sibling sources and FO4 PDB hints).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies in the header; names are labelled in the header
+// Source exposure: mixed (sibling sources, named by the origin check only; community headers; CrashLogger PDB names; the pinned image listing; through AutoMemContext.h, sibling sources and FO4 PDB hints; the sources of the included shared headers).
+// Code origin: drafted from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x99e640 MapMenu::Function99e640
-// Adapted bodies: none in this file; the header names those of its inline helpers
+// Adapted bodies: none
 #include "MapMenu_99e640.h"
 
 // Switches between the world map and the local map: shows or hides the local map, asks for the cursor, stops or

@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; sibling sources; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; sibling sources; the pinned image listing; the image's run-time type information; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names are labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations, through bsaudio/BSAudio_cd7470.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xcd9790 BSXAudio2GameSound::Prepare
 // Adapted bodies: BSXAudio2GameSound::Prepare

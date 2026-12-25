@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; sibling symbol map; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; sibling symbol map; CrashLogger PDB names; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body; offsets, sizes and order come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -11,7 +11,7 @@
 // offsets are wanted, inside the third person view that is already running.
 void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool abApplyOffsets)
 {
-    if (currentState.ptr == cameraStates[kPCTransition].ptr || currentState.ptr == cameraStates[kFree].ptr) {
+    if (currentState._ptr == cameraStates[kPCTransition]._ptr || currentState._ptr == cameraStates[kFree]._ptr) {
         return;
     }
 
@@ -19,8 +19,8 @@ void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool a
     NiAVObject* bone = root ? root->GetObjectByName(BSFixedString(arAnimatedBone)) : nullptr;
     if (bone) {
         if (!abApplyOffsets) {
-            PlayerCameraTransitionState* transition = static_cast<PlayerCameraTransitionState*>(cameraStates[kPCTransition].ptr);
-            ThirdPersonState* animated = static_cast<ThirdPersonState*>(cameraStates[kAnimated].ptr);
+            PlayerCameraTransitionState* transition = static_cast<PlayerCameraTransitionState*>(cameraStates[kPCTransition]._ptr);
+            ThirdPersonState* animated = static_cast<ThirdPersonState*>(cameraStates[kAnimated]._ptr);
             animated->SetAnimatedBone(bone, false);
             BSTSmartPointer<TESCameraState> target(animated);
             transition->SetTargets(currentState, target, g_animatedTransitionTime20ba4c8, PlayerCameraTransitionState::kLinear);
@@ -30,7 +30,7 @@ void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool a
             SetCameraState(kPCTransition);
             allowAutoVanityMode = false;
         } else if (IsInThirdPersonState()) {
-            static_cast<ThirdPersonState*>(currentState.ptr)->SetAnimatedBone(bone, true);
+            static_cast<ThirdPersonState*>(currentState._ptr)->SetAnimatedBone(bone, true);
         }
     }
 }

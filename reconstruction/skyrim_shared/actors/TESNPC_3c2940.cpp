@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; merged units; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; merged units; the pinned image listing; the sources of the included shared headers).
 // Code origin: written from the pinned image listing; GetHeadPart is adapted from the cited sibling body.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_5_o2.cpp:462
 // Adapted bodies: TESNPC::GetHeadPart, after the cited sibling body

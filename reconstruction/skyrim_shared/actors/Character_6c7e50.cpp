@@ -1,9 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names are labelled in the header.
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; look-alike sibling sources named below; the image's run-time type information; the sources of the included shared headers).
+// Code origin: drafted from the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6c7e50 Character::Function6c7e50
-// Adapted bodies: NiRefObject::IncRefCount, DecRefCount and NiPointer::operator= follow the merged gamebryo/nimain/NiPointer.h, and NiAVObject::SetCollisionObject the merged gamebryo/nimain/NiCollisionObject_156aec0.h, both of this project (MIT).
+// Adapted bodies: none in this file; the shared headers name those of their helpers
 #include "Character_6c7e50.h"
 
 // Gives a worn part a collision object that blends with the animation, in place of the plain one it came with, and moves the body over. While the scene is busy the work goes to the task queue.

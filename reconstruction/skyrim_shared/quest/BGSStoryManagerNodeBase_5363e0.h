@@ -1,33 +1,21 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body to the calls and layouts of the pinned image listing; class views from community declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_2_o2.cpp:48
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TestBit, a_flags, a_bit: GUESS(low)
-// BGSStoryManagerNodeBase, BGSStoryManagerNodeBase::Flags, BGSStoryManagerNodeBase::Flags::nodeFlags, BGSStoryManagerNodeBase::Flags::questFags, BGSStoryManagerNodeBase::InitItemImpl, BGSStoryManagerNodeBase::QConditions, BGSStoryManagerNodeBase::parent, BGSStoryManagerNodeBase::previousSibling, BGSStoryManagerNodeBase::maxQuests, BGSStoryManagerNodeBase::flags, BGSStoryManagerNodeBase::conditions, BGSStoryManagerBranchNode, BGSStoryManagerBranchNode::children, BGSStoryManagerTreeForm, BGSStoryManagerTreeForm::QChildCount, BGSStoryManagerTreeForm::GetChild, BGSStoryManagerTreeForm::QConditions, BGSStoryManagerTreeForm::AcceptVisitor, BGSStoryManagerTreeForm::lastVisitorID, BGSStoryManagerTreeVisitor, BGSStoryManagerTreeVisitor::VisitControl, TESCondition, TESCondition::head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, as in the merged BGSStoryManagerNodeBase.h
-// BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to its storage as in the merged BGSStoryManagerBranchNode.h
-// GetFile, AddCompileIndex, TESCondition::InitItem, IsDefaultForm: CRASHLOGGER_PDB(59818@2026.10.24); there members of TESForm and TESCondition
-// LookupFormByID, SetFormInitialized, BGSStoryManagerBranchNode::Function535660, StoredNode, StoredNode::node, StoredNode::formID, a_form, a_index, a_formID, a_file, a_owner, a_child, a_unk4, a_initialized, kFirst, kLast, kInitializedBit, kEventNodeType, BGSStoryManagerTreeForm::unk24: GUESS(low)
-// TESForm: from skyrim_shared/forms/TESForm.h, labelled there
+// BGSStoryManagerNodeBase, BGSStoryManagerNodeBase::Flags, BGSStoryManagerNodeBase::Flags::nodeFlags, BGSStoryManagerNodeBase::Flags::questFags, BGSStoryManagerNodeBase::InitItemImpl, BGSStoryManagerNodeBase::QConditions, BGSStoryManagerNodeBase::parent, BGSStoryManagerNodeBase::previousSibling, BGSStoryManagerNodeBase::maxQuests, BGSStoryManagerNodeBase::flags, BGSStoryManagerNodeBase::conditions, BGSStoryManagerBranchNode, BGSStoryManagerBranchNode::children: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, as in the merged BGSStoryManagerNodeBase.h
+// GetFile, AddCompileIndex, IsDefaultForm: CRASHLOGGER_PDB(59818@2026.10.24); there members of TESForm and TESCondition
+// LookupFormByID, SetFormInitialized, BGSStoryManagerBranchNode::Function535660, StoredNode, StoredNode::node, StoredNode::formID, a_form, a_index, a_formID, a_file, a_child, a_unk4, a_initialized, kFirst, kLast, kInitializedBit, kEventNodeType: GUESS(low)
+// From the included headers, labelled there: TESForm (skyrim_shared/forms/TESForm.h); BSTArray (bscore/BSTArray_3c39c0.h); BGSStoryManagerTreeForm, TESCondition (skyrim_shared/quest/BGSStoryManagerTreeForm_3d0780.h)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "skyrim_shared/forms/TESForm.h"
-
-template <class T>
-class BSTArray
-{
-public:
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
-};
-static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
+#include "bscore/BSTArray_3c39c0.h"
+#include "skyrim_shared/quest/BGSStoryManagerTreeForm_3d0780.h"
 
 // Members of TESForm that the shared header does not declare, written as free functions.
 TESFile* GetFile(const TESForm* a_form, std::int32_t a_index);          // callee at 0x1e5ae0
@@ -41,37 +29,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
-
-class BGSStoryManagerTreeVisitor
-{
-public:
-    enum class VisitControl : std::int32_t
-    {
-    };
-};
-
-class TESCondition
-{
-public:
-    void InitItem(TESForm* a_owner);  // callee at 0x4a6940
-
-    void* head;  // 00
-};
-
-class BGSStoryManagerTreeForm : public TESForm
-{
-public:
-    ~BGSStoryManagerTreeForm() override;  // 00
-
-    virtual std::uint32_t                            QChildCount() const;                                       // 3B
-    virtual BGSStoryManagerTreeForm*                 GetChild(std::uint32_t a_idx) const;                       // 3C
-    virtual TESCondition*                            QConditions() = 0;                                         // 3D
-    virtual BGSStoryManagerTreeVisitor::VisitControl AcceptVisitor(BGSStoryManagerTreeVisitor& a_visitor) = 0;  // 3E
-
-    std::uint32_t lastVisitorID;  // 20
-    std::uint32_t unk24;          // 24
-};
-static_assert(sizeof(BGSStoryManagerTreeForm) == 0x28, "BGSStoryManagerTreeForm size");
 
 // A link to another node: the file gives its form ID, which is replaced by the node when the form is initialised.
 template <class T>

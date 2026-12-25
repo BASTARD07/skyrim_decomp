@@ -1,29 +1,33 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; sibling sources; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; sibling sources; the pinned image listing; the image's run-time type information; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations, through bsaudio/BSAudio_cd7470.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: BSXAudio2GameSound::Prepare (f4blk_141af0000_b_f4.cpp:228)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_b_f4.cpp:228
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af5950.cpp:99
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_c_o2_mbsscraparray-bstarray.cpp:48 resembles BSXAudio2DataSrc::IsStreaming (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The allocation context and the allocator come from the merged bscore/AutoMemContext.h and bscore/MemoryManager.h.
 // BSXAudio2GameSound, BSXAudio2DataSrc: EXE_RTTI
-// BSXAudio2GameSound::src, buffersSubmitted, buffersQueued, packetIndex, volumeCurve, curvePoints, lastUpdateTime, samplesPlayed, playbackPosition, sourceVoice, dspSettings, emitter, cone, dataOffset, streamPackets, BSGameSound, beamEnd, soundType, durationMilliseconds, staticAttenuation, systemAttenuation, volume, listenerDistance, priority, category, outputModel, frequency, freqVariance, BSISoundCategory, BSISoundOutputModel: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSXAudio2DataSrc::flags, BSGameSound::flags, stream, StreamBase, format, sourceBytes, decodedPacketCumulativeBytes, audioBytes, audioData, StreamPacket, StreamPacket::size, StreamPacket::data, tWAVEFORMATEX, wFormatTag, nChannels, nSamplesPerSec, nAvgBytesPerSec, nBlockAlign, wBitsPerSample, cbSize, IXAudio2SourceVoice, IXAudio2VoiceCallback: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSXAudio2GameSound::src, buffersSubmitted, buffersQueued, packetIndex, volumeCurve, curvePoints, lastUpdateTime, samplesPlayed, playbackPosition, sourceVoice, dspSettings, emitter, cone, dataOffset, streamPackets, beamEnd, soundType, durationMilliseconds, staticAttenuation, systemAttenuation, volume, listenerDistance, priority, category, outputModel, frequency, freqVariance, BSISoundCategory, BSISoundOutputModel: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSXAudio2DataSrc::flags, BSGameSound::flags, stream, StreamBase, format, sourceBytes, decodedPacketCumulativeBytes, audioBytes, audioData, StreamPacket, StreamPacket::size, StreamPacket::data, IXAudio2VoiceCallback: CRASHLOGGER_PDB(59818@2026.10.24)
 // X3DAUDIO_DISTANCE_CURVE, pPoints, PointCount, X3DAUDIO_DSP_SETTINGS, pMatrixCoefficients, pDelayTimes, SrcChannelCount, DstChannelCount, LPFDirectCoefficient, LPFReverbCoefficient, ReverbLevel, DopplerFactor, EmitterToListenerAngle, EmitterToListenerDistance, EmitterVelocityComponent, ListenerVelocityComponent, X3DAUDIO_CONE, InnerAngle, OuterAngle, InnerVolume, OuterVolume, InnerLPF, OuterLPF, InnerReverb, OuterReverb: CRASHLOGGER_PDB(59818@2026.10.24)
-// X3DAUDIO_EMITTER, pCone, OrientFront, OrientTop, Position, Velocity, InnerRadius, InnerRadiusAngle, ChannelCount, ChannelRadius, pChannelAzimuths, pVolumeCurve, pLFECurve, pLPFDirectCurve, pLPFReverbCurve, pReverbCurve, CurveDistanceScalar, DopplerScalar, NiPoint3, x, y, z: CRASHLOGGER_PDB(59818@2026.10.24)
+// X3DAUDIO_EMITTER, pCone, OrientFront, OrientTop, Position, Velocity, InnerRadius, InnerRadiusAngle, ChannelCount, ChannelRadius, pChannelAzimuths, pVolumeCurve, pLFECurve, pLPFDirectCurve, pLPFReverbCurve, pReverbCurve, CurveDistanceScalar, DopplerScalar: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSGameSound::Prepare, BSGameSound::requests, BSGameSound::soundMessageList, SoundMessageList, head, tail, BSSoundMessage: CRASHLOGGER_PDB(59818@2026.10.24)
 // MonitorRequests, MonitorRequests::capacity, heap, local, MonitorRequests::size, Slot02 to Slot0A: GUESS(low); the layout as in the merged bsaudio/BSGameSound_cd56b0.h
 // BSXAudio2GameSound::Prepare, BSGameSound::OutputModelChangedImpl, BSXAudio2DataSrc::GetStreamPacket, IsStreaming, OnVoiceProcessingPassStart: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSXAudio2Audio, BSAudio, speakerChannels, outputFormat, WAVEFORMATEXTENSIBLE, StreamPacket::unk00008, XAudio, masteringVoice, X3DAudioHandle, WAVEFORMATEXTENSIBLE::format, audioListener, IXAudio2, IXAudio2MasteringVoice, BSAudioListener: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSXAudio2DataSrc::GetSampleCount, BSXAudio2DataSrc::Functioncdc240, BSXAudio2DataSrc::GetDurationMilliseconds, BSXAudio2Audio::Functioncd7630, BSXAudio2GameSound::Functioncd53d0, kSoundContext, kMusicBit, kPreparedFlags, kStreamPacketCount, g_xAudio2Audio3273b28: GUESS(low)
-// validBitsPerSample, channelMask, subFormat, operator new[], a_size, a_samples, a_opened, a_format, a_requests, a_callback, a_music, a_bytesRequired, ready, unk names, slot names: GUESS(low)
+// StreamPacket::unk00008: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSXAudio2DataSrc::GetSampleCount, BSXAudio2DataSrc::Functioncdc240, BSXAudio2DataSrc::GetDurationMilliseconds, BSXAudio2GameSound::Functioncd53d0, kSoundContext, kMusicBit, kPreparedFlags, kStreamPacketCount, g_xAudio2Audio3273b28: GUESS(low)
+// operator new[], a_size, a_samples, a_opened, a_bytesRequired, ready, unk names, slot names: GUESS(low)
+// From the included headers, labelled there: NiPoint3 (gamebryo/nimain/NiPoint3_7fe600.h); BSXAudio2Audio, tWAVEFORMATEX (bsaudio/BSAudio_cd7470.h)
+// BSGameSound: EXE_RTTI
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bsaudio/BSAudio_cd7470.h"
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
+#include "gamebryo/nimain/NiPoint3_7fe600.h"
 
 // Arrays of plain numbers come from the engine heap.
 inline void* operator new[](std::size_t a_size)
@@ -34,26 +38,6 @@ inline void* operator new[](std::size_t a_size)
 class BSISoundCategory;
 class BSISoundOutputModel;
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-// The format record of a sound file, packed to two bytes.
-#pragma pack(push, 2)
-struct tWAVEFORMATEX
-{
-    std::uint16_t wFormatTag;       // 00
-    std::uint16_t nChannels;        // 02
-    std::uint32_t nSamplesPerSec;   // 04
-    std::uint32_t nAvgBytesPerSec;  // 08
-    std::uint16_t nBlockAlign;      // 0C
-    std::uint16_t wBitsPerSample;   // 0E
-    std::uint16_t cbSize;           // 10
-};
-#pragma pack(pop)
 static_assert(sizeof(tWAVEFORMATEX) == 0x12, "tWAVEFORMATEX size");
 
 // The library's records are packed to four bytes.
@@ -259,8 +243,6 @@ public:
 static_assert(offsetof(BSGameSound, durationMilliseconds) == 0x60, "BSGameSound::durationMilliseconds offset");
 static_assert(sizeof(BSGameSound) == 0xC8, "BSGameSound size");
 
-class IXAudio2SourceVoice;
-
 // What the audio library calls while a voice plays.
 class IXAudio2VoiceCallback
 {
@@ -301,47 +283,6 @@ static_assert(offsetof(BSXAudio2GameSound, src) == 0xD0, "BSXAudio2GameSound::sr
 static_assert(offsetof(BSXAudio2GameSound, sourceVoice) == 0x128, "BSXAudio2GameSound::sourceVoice offset");
 static_assert(offsetof(BSXAudio2GameSound, streamPackets) == 0x210, "BSXAudio2GameSound::streamPackets offset");
 static_assert(sizeof(BSXAudio2GameSound) == 0x220, "BSXAudio2GameSound size");
-
-class BSAudioListener;
-class IXAudio2;
-class IXAudio2MasteringVoice;
-
-struct WAVEFORMATEXTENSIBLE
-{
-    tWAVEFORMATEX format;               // 00
-    std::uint16_t validBitsPerSample;   // 12
-    std::uint32_t channelMask;          // 14
-    std::uint32_t subFormat[4];         // 18
-};
-static_assert(sizeof(WAVEFORMATEXTENSIBLE) == 0x28, "WAVEFORMATEXTENSIBLE size");
-
-class BSAudio
-{
-public:
-    virtual ~BSAudio();  // 00
-
-    std::uint64_t    unk08;          // 08
-    BSAudioListener* audioListener;  // 10
-};
-
-// The game's one connection to the audio library.
-class BSXAudio2Audio : public BSAudio
-{
-public:
-    // Gives out a voice for the format that plays into the monitors; null when there is none.
-    IXAudio2SourceVoice* Functioncd7630(const tWAVEFORMATEX* a_format, const MonitorRequests* a_requests, IXAudio2VoiceCallback* a_callback, bool a_music);  // callee at 0xcd7630
-
-    WAVEFORMATEXTENSIBLE    outputFormat;        // 18
-    std::uint32_t           unk40;               // 40
-    std::uint32_t           unk44;               // 44
-    std::uint64_t           unk48;               // 48
-    IXAudio2*               XAudio;              // 50
-    IXAudio2MasteringVoice* masteringVoice;      // 58
-    std::uint32_t           X3DAudioHandle[5];   // 60
-    std::uint32_t           speakerChannels;     // 74
-};
-static_assert(offsetof(BSXAudio2Audio, speakerChannels) == 0x74, "BSXAudio2Audio::speakerChannels offset");
-static_assert(sizeof(BSXAudio2Audio) == 0x78, "BSXAudio2Audio size");
 
 extern BSXAudio2Audio* g_xAudio2Audio3273b28;  // rva: 0x3273b28
 

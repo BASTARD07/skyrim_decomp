@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -16,9 +16,9 @@ BSEventNotifyControl Actor::ProcessEvent(const BSAnimationGraphEvent* a_event, B
         if (!currentProcess || !currentProcess->Function721710(response) || !response->HandleEvent(a_event->tag, *this, a_event->payload)) {
             if (gObj32309c8->HasName(a_event->tag)) {
                 const BGSFootstepEvent footstep(this, a_event->tag);
-                gObj32309c8->SendEvent(&footstep);
-            } else if (objectReference && objectReference->formType == kFormTypeNPC) {
-                if (BGSSoundDescriptorForm* sound = static_cast<TESNPC*>(objectReference)->Function3c62f0(a_event->tag)) {
+                gObj32309c8->SendEvent(footstep);
+            } else if (data.objectReference && data.objectReference->formType == FormType::NPC) {
+                if (BGSSoundDescriptorForm* sound = static_cast<TESNPC*>(data.objectReference)->Function3c62f0(a_event->tag)) {
                     BSSoundHandle handle;
                     BSAudioManager::Functioncca610()->BuildSoundDataFromDescriptor(handle, sound, kEventSoundFlags);
                     handle.SetObjectToFollow(Get3D2());

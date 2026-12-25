@@ -1,19 +1,22 @@
-// Source exposure: mixed (the public Fallout 4 sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing; the blackboard lookup follows merged units of this project; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141230000_e_f2.cpp:496
 // StackOffsetTable8102f0, StackOffsetEntry8102f0, CombatBehaviorStack: declared in skyrim/ai/combat/CombatBlackboard_8102f0.h
-// CombatAIFormulas, CombatAIFormulas::CalcAcquireObjectRanges, apActor, CombatUtilities, CombatUtilities::IsActorUsingUnarmed, IsRecentlyDisarmed, IsTargetUnreachable, IsUsingRangedWeapon, AITimeStamp::GetAge, GetValue, arKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatAIFormulas, CombatAIFormulas::CalcAcquireObjectRanges, CombatUtilities, CombatUtilities::IsActorUsingUnarmed, IsRecentlyDisarmed, IsTargetUnreachable, IsUsingRangedWeapon, AITimeStamp::GetAge, GetValue, arKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // fCombatRangedDistance, fCombatAcquireObjectRangedDistanceMin, fCombatAcquireObjectRangedDistanceMax, fCombatAcquireObjectCloseDistanceMin, fCombatAcquireObjectCloseDistanceMax, fCombatAcquireObjectUnarmedDistanceMin, fCombatAcquireObjectUnarmedDistanceMax, fCombatAcquireObjectDisarmedDistanceMin, fCombatAcquireObjectDisarmedDistanceMax, fCombatAcquireObjectDisarmedTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); each stands here for the value inside the setting
-// Character, Actor, CombatController, combatController, blackboard, state, inventory, CRC32Calculator, SizeOf64, AITimeStamp, timeStamp: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// CombatController, blackboard, state, inventory, AITimeStamp, timeStamp: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // CombatBlackboardKeyBase, CombatBlackboardKey: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// arfMinimum, arfMaximum, apTarget, Function86b240, Function5642e0, FindValue, AITimeStamp::Never, a_value, a_controller, a_crc, a_data, a_blackboard, g_clock324430c, kInvalidFloat_f63410, g_disarmedTimeKey20b9d48, g_unreachableDistanceKey20b9ff0, unk00, unk000: GUESS(low)
+// arfMinimum, arfMaximum, Function86b240, FindValue, AITimeStamp::Never, a_value, a_controller, a_blackboard, g_clock324430c, kInvalidFloat_f63410, g_disarmedTimeKey20b9d48, g_unreachableDistanceKey20b9ff0, unk00: GUESS(low)
+// From the included headers, labelled there: Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h); CRC32Calculator (bscore/CRC32Calculator_8f3030.h)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/CRC32Calculator_8f3030.h"
 #include "skyrim/ai/combat/CombatBlackboard_8102f0.h"
+#include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
 extern float       g_clock324430c;        // rva: 0x324430c
 extern const float kInvalidFloat_f63410;  // rva: 0x17f4248; the lowest float
@@ -29,13 +32,6 @@ extern float fCombatAcquireObjectUnarmedDistanceMax;   // rva: 0x20a3f88
 extern float fCombatAcquireObjectDisarmedDistanceMin;  // rva: 0x20a3fa0
 extern float fCombatAcquireObjectDisarmedDistanceMax;  // rva: 0x20a3fb8
 extern float fCombatAcquireObjectDisarmedTime;         // rva: 0x20a3fd0
-
-// The engine's checksum functions.
-class CRC32Calculator
-{
-public:
-    static void SizeOf64(std::uint32_t& a_crc, std::uint64_t a_data);  // callee at 0xce25f0
-};
 
 // A point on the game's AI clock.
 struct AITimeStamp
@@ -117,19 +113,6 @@ public:
     CombatBlackboard* blackboard;  // 18
 };
 static_assert(offsetof(CombatController, blackboard) == 0x18, "CombatController::blackboard offset");
-
-// Partial view.
-class Actor
-{
-public:
-    std::uint64_t     unk000[0x2C];      // 000
-    CombatController* combatController;  // 160
-};
-static_assert(offsetof(Actor, combatController) == 0x160, "Actor::combatController offset");
-
-class Character : public Actor
-{
-};
 
 float Function86b240(const Actor* apActor, const Actor* apTarget);  // callee at 0x86b240
 

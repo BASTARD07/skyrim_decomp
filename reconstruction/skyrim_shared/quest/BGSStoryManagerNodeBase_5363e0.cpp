@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body to the calls and layouts of the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_2_o2.cpp:48
@@ -40,8 +40,8 @@ void BGSStoryManagerNodeBase::InitItemImpl()
         if (formType != kEventNodeType) {
             std::int32_t index = BGSStoryManagerBranchNode::kLast;
             if (previousSibling.node) {
-                for (std::uint32_t i = 0; index == BGSStoryManagerBranchNode::kLast && i < parentNode->children.size; ++i) {
-                    if (previousSibling.node == parentNode->children.data[i]) {
+                for (std::uint32_t i = 0; index == BGSStoryManagerBranchNode::kLast && i < parentNode->children._size; ++i) {
+                    if (previousSibling.node == parentNode->children[i]) {
                         index = i + 1;
                     }
                 }

@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations; sibling sources named by the origin check only; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources named by the origin check only; CrashLogger PDB names; the pinned image listing; the sources of the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none; the handle lookup and its pointer are copied from skyrim_shared/refs/BSPointerHandleLookup.h
+// Adapted bodies: none in this file
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x7ec1f0 GrenadeProjectile::Function7ec1f0
 #include "GrenadeProjectile_7ec1f0.h"
@@ -16,9 +16,9 @@ void GrenadeProjectile::Function7ec1f0(ControllerBody1066240* a_body, const NiPo
     if (Get3D(a_body)) {
         const ObjectRefHandlePtr owner(GetShooter());
         if (owner) {
-            Actor* const actor = owner->formType == FormType::ActorCharacter ? static_cast<Actor*>(owner.get()) : nullptr;
+            Actor* const actor = owner->AsActor();
             if (actor && GetExplosionProximity() == 0.0f) {
-                const float delay = Function4202f0(&actor->actorValueOwner);
+                const float delay = Function4202f0(actor);
                 if (GetExplosionTimer() > delay) {
                     explosionTimer = delay;
                 }

@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies in the header; names are labelled in the header.
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources, for resemblance only; the pinned image listing; the sources of the included shared headers).
+// Code origin: drafted from the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6b0180 Actor::PostCreateAnimationGraphManager

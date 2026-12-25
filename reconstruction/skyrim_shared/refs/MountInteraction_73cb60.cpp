@@ -1,8 +1,8 @@
-// Source exposure: mixed (sibling sources; community declarations; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; the pinned image listing; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body to the call order and layouts of the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_3_f4.cpp:634
-// Adapted bodies: MountInteraction::BeginInteractionImpl from the cited sibling; BSTSmartPointer::BSTSmartPointer, BSTSmartPointer::~BSTSmartPointer, SyncQueueObj::IncRef and SyncQueueObj::DecRef of the header follow CommonLibSSE-NG include/RE/B/BSTSmartPointer.h and BSIntrusiveRefCounted.h (MIT)
+// Adapted bodies: MountInteraction::BeginInteractionImpl from the cited sibling
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x73cb60 MountInteraction::BeginInteractionImpl
 #include "MountInteraction_73cb60.h"

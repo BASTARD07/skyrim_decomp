@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; CrashLogger PDB names; community headers; the pinned image listing).
+// Source exposure: mixed (sibling sources; CrashLogger PDB names; community headers; the pinned image listing; the image's run-time type information; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling bodies; layouts, states and the finishing steps corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -16,8 +16,8 @@ constexpr float kRadiansPerDegree = 0.0174532925f;
 inline void CombatPathBuilder::FinishPath()
 {
     // NOTE: original passes the step on without a test, also when the path has no loaded one
-    if (Function1203bc0(spSolution->GetLastLoadedVirtualNode())) {
-        spSolution->GetLastNode()->Function1204030(spSolution->GetLastLoadedVirtualNode()->action);
+    if (Function1203bc0(GetLastLoadedVirtualNode(spSolution))) {
+        spSolution->GetLastNode()->Function1204030(GetLastLoadedVirtualNode(spSolution)->action);
     }
     if (spRequest->GetFlag(CombatPathingRequest::kFaceGoalBit)) {
         spRequest->goal.Function11cb430(spRequest->goal.location.location, g_goalAngle20a0e98 * kRadiansPerDegree, true);
@@ -43,7 +43,7 @@ bool CombatPathBuilder::BuildPath()
             eState = kStart;
         }
     }
-    if (eState == kDone && spSolution->currentPathingNodes.size != 0) {
+    if (eState == kDone && spSolution->currentPathingNodes._size != 0) {
         FinishPath();
     }
     if (eState != kFailed) {

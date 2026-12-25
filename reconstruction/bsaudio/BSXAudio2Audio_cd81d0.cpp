@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies in the header. Names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -12,7 +12,7 @@ BSAudioMonitor::Receiver BSXAudio2Audio::GetReceiver(std::uint32_t a_monitor)
 {
     BSSpinLockGuard guard(g_monitorLock3273af8);
 
-    if (a_monitor < g_monitorSlots20cc7e0.size && g_monitorSlots20cc7e0[a_monitor].monitorAPO && g_monitorSlots20cc7e0[a_monitor].submixVoice) {
+    if (a_monitor < g_monitorSlots20cc7e0._size && g_monitorSlots20cc7e0[a_monitor].monitorAPO && g_monitorSlots20cc7e0[a_monitor].submixVoice) {
         return g_monitorSlots20cc7e0[a_monitor].monitorAPO->amplitude;
     }
     return g_silentReceiver20cc310;

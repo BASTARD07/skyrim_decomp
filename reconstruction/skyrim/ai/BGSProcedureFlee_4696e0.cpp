@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the image's run-time type information; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling bodies; layouts, the states and the calls corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -57,7 +57,7 @@ inline void BGSProcedureFlee::ProcessHigh(BGSProcessContext& a_context) const
 void BGSProcedureFlee::Process(BGSProcessContext& a_context) const
 {
     Actor* actor = a_context.pData->pActor;
-    ActorProcess* process = actor->currentProcess;
+    AIProcess* process = actor->currentProcess;
     if (process) {
         process->Function7235e0(GetBool(a_context, kParameter9, true));
         switch (actor->Function6af250()) {

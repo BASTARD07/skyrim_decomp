@@ -1,9 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names are labelled in the header.
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; look-alike sibling sources named below and through bscore/AutoMemContext.h; the sources of the included shared headers).
+// Code origin: drafted from the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9718d0 RaceSexMenu::ChangeName
-// Adapted bodies: GFxValue::~GFxValue and IsManaged follow the merged bsscaleform/GFxValue.h and the FxResponseArgsList constructor the merged unmapped/support/Owner9725e0.cpp of this project; GArrayDataBase::~GArrayDataBase follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h (MIT).
+// Adapted bodies: none in this file; the shared headers name those of their helpers
 #include "RaceSexMenu_9718d0.h"
 
 // Gives the player's character a new name and tells the movie and everyone who listens for it.

@@ -14,11 +14,11 @@ bool RemoveMessagesOfType(BSTArray<BSTSmartPointer<MovementMessage>, BSScrapArra
     std::uint32_t auiMessageType, BSTArray<OptWarpToMessage, BSScrapArrayAllocator>& arWarpMessages)
 {
     bool removed = false;
-    for (std::uint32_t i = 0; i < aspMessagesA.size; ++i) {
-        MovementMessage* message = aspMessagesA[i].ptr;
+    for (std::uint32_t i = 0; i < aspMessagesA._size; ++i) {
+        MovementMessage* message = aspMessagesA[i].get();
         if (message && message->GetMessageType() == auiMessageType) {
             aspMessagesA.Remove(i, 1);
-            for (std::uint32_t j = 0; j < arWarpMessages.size; ++j) {
+            for (std::uint32_t j = 0; j < arWarpMessages._size; ++j) {
                 if (arWarpMessages[j].uiMessageCount > i) {
                     --arWarpMessages[j].uiMessageCount;
                 }
@@ -29,7 +29,7 @@ bool RemoveMessagesOfType(BSTArray<BSTSmartPointer<MovementMessage>, BSScrapArra
     }
 
     if (auiMessageType == MovementMessageWarpToLocation::GetClassType()) {
-        arWarpMessages.Clear();
+        arWarpMessages.Clear(false);
         return true;
     }
 

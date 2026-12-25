@@ -1,26 +1,20 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; CrashLogger PDB names; community declarations).
+// Source exposure: mixed (the pinned image listing; sibling sources; CrashLogger PDB names; community declarations; the image's run-time type information; the sources of the included shared headers).
 // Code origin: adapted from the cited sibling body; layout, order and calls corrected to the pinned image listing. The array comes from the included shared header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_1_o2.cpp:580
-// BSPSysArrayEmitter, NiPSysVolumeEmitter, NiPSysEmitter, NiPSysModifier, NiObject, NiAVObject: EXE_RTTI
+// BSPSysArrayEmitter, NiPSysVolumeEmitter, NiPSysEmitter, NiPSysModifier: EXE_RTTI
 // CopyMembers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiCloningProcess, name, order, target, active: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // emitterObjects, unk78: GUESS(low); as in the matched BSPSysArrayEmitter_fe1390.h
 // unk1C, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C, unk60, unk64, unk68, unk6C, unk70, a_dest, a_cloning: GUESS(low)
+// NiObject, NiAVObject: from gamebryo/nimain/NiAVObject_fd90b0.h, labelled there
 #pragma once
 
+#include "gamebryo/nimain/NiAVObject_fd90b0.h"
 #include "gamebryo/nimain/NiTArrayfa3e90.h"
 
 class NiCloningProcess;
 class NiParticleSystem;
-
-class NiObject : public NiRefObject
-{
-};
-
-class NiAVObject : public NiObject
-{
-};
 
 class NiPSysModifier : public NiObject
 {
