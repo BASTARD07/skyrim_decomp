@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // TextSource, TextList20dc20, TextTable20dc20, Find, GetEntry, GetText, a_default, a_flag, a_index, a_key, a_source, a_text, g_default2079530, g_flag20795c8, g_texts2079578, key, name, scope, texts, unk00: GUESS(low)
 // BSFixedString, MemoryContextScope: from the included headers, labelled there
-// ClassTypeLeaf17eed0: STANDIN GUESS(low); the merged name for 0x17eed0, which hands out the shared empty string
+// ClassTypeLeaf17eed0, ClassTypeLeaf17eed0::QClassType: STANDIN GUESS(low); the merged name for 0x17eed0, which hands out the shared empty string
 #pragma once
 
 #include <cstddef>

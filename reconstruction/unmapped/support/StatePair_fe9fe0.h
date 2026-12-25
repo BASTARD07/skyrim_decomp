@@ -22,7 +22,7 @@ struct StateOwnerfe9fe0
 class StateSourcefe9fe0
 {
 public:
-    // Gives zero without a state.
+    // Gives zero without an owner or without a state.
     std::uint32_t GetState() const
     {
         if (owner && owner->state) {
