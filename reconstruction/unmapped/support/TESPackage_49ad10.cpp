@@ -18,6 +18,7 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* a_actor)
             result = a_actor->Function303b60();
         }
     } else {
+        // NOTE: original asks for the kind of the place for the test above and again here.
         switch (location->Function4a3480()) {
         case PackageLocation::kInCell: {
             TESObjectCELL* cell = static_cast<TESObjectCELL*>(location->Function4a35f0());

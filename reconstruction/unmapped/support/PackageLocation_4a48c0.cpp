@@ -23,6 +23,7 @@ void PackageLocation::GetDescription(BSString& a_description, TESForm* a_parent)
         a_description.Function127190("'%s' in '%s' radius %d", targetName, cellName, GetRadius());
     } break;
     case kInCell: {
+        // NOTE: original asks for the cell for the test and again for its use.
         const char* cellName = GetCell() ? GetCell()->GetFormEditorID() : "(none)";
         a_description.Function127190("In cell '%s'", cellName);
     } break;

@@ -55,7 +55,8 @@ bool PackageLocation::IsAtLocation(Actor* a_actor, std::uint32_t a_radius)
             if (form->GetFormType() == FormType::Cell && actorCell && actorCell->IsInteriorCell()) {
                 cell = static_cast<TESObjectCELL*>(form);
             } else {
-                // Every other form is taken for a worldspace. A cell can end up here too; the comparison below then fails, as it should.
+                // NOTE: original takes the form for a worldspace here, and the sibling does the same. When the actor has left the interior
+                // it was placed in, the form is still that cell; no worldspace equals a cell, so the actor does not count as near.
                 world = form;
             }
             float radius = static_cast<float>(a_radius);

@@ -21,6 +21,7 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* a_actor)
             }
         }
     } else {
+        // NOTE: original asks for the kind of the place for the test above and again here.
         switch (location->Function4a3480()) {
         case PackageLocation::kInCell:
             // NOTE: original asks for the cell for the test and again for its use.

@@ -21,6 +21,7 @@ TESObjectCELL* TESPackage::Function499f50(Actor* a_actor)
             }
         }
     } else {
+        // NOTE: original asks for the kind of the place for the test above and again here.
         switch (location->Function4a3480()) {
         case PackageLocation::kInCell:
             cell = static_cast<TESObjectCELL*>(location->Function4a35f0());

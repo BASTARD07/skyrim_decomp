@@ -32,6 +32,7 @@ TESObjectREFR* TESPackage::GetLocationReference(Actor* a_actor)
             reference = a_actor;
         }
     } else {
+        // NOTE: original asks for the kind of the place for the test above and again here.
         switch (location->Function4a3480()) {
         case PackageLocation::kNearReference:
             // NOTE: original asks for the reference for the test and again for its use.
