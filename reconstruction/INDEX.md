@@ -18028,6 +18028,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/extradata/ExtraFlags` | `ExtraFlags::Function18b200` (GUESS) | `sse-steam-1-7-104` / `0x18b200` / 24 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x18b200.json` | matched | full | - |
 | `skyrim_shared/extradata/ExtraFlags_18b220` | `ExtraFlags::sub` (GUESS) | `sse-steam-1-7-104` / `0x18b220` / 41 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x18b220.json` | matched | full | open |
 | `skyrim_shared/extradata/ExtraFlags` | `ExtraFlags::GetType` (COMMUNITY) | `sse-steam-1-7-104` / `0x18b250` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x18b250.json` | matched | full | open |
+| `skyrim_shared/extradata/ExtraRefrPath_18b260` | `ExtraRefrPath::Function18b260` (GUESS) | `sse-steam-1-7-104` / `0x18b260` / 589 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x18b260.json` | matched | full | - |
 | `unmapped/support/ExtraRefrPath_18bf80` | `ExtraRefrPath::Function18bf80` (GUESS) | `sse-steam-1-7-104` / `0x18bf80` / 291 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x18bf80.json` | matched | full | - |
 | `skyrim_shared/extradata/ExtraRefrPath` | `ExtraRefrPath::GetType` (COMMUNITY) | `sse-steam-1-7-104` / `0x18c0b0` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x18c0b0.json` | matched | full | open |
 | `skyrim_shared/extradata/ExtraDecalGroup_18c0c0` | `ExtraDecalGroup::Function18c0c0` (GUESS) | `sse-steam-1-7-104` / `0x18c0c0` / 235 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x18c0c0.json` | matched | full | - |
@@ -24147,6 +24148,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/world/TESWorldSpace_310fd0` | `Function310fd0` (GUESS) | `sse-steam-1-7-104` / `0x310fd0` / 17 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x310fd0.json` | matched | full | - |
 | `skyrim_shared/world/TESWorldSpace_310ff0` | `TESWorldSpace::GetLocationFromPosition` (COMMUNITY) | `sse-steam-1-7-104` / `0x310ff0` / 294 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x310ff0.json` | matched | full | - |
 | `skyrim_shared/world/TESWorldSpace_311640` | `TESWorldSpace::Function311640` (GUESS) | `sse-steam-1-7-104` / `0x311640` / 258 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x311640.json` | matched | full | - |
+| `skyrim_shared/world/TESWorldSpace_311c40` | `Function311c40` (GUESS) | `sse-steam-1-7-104` / `0x311c40` / 861 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x311c40.json` | matched | full | - |
 | `skyrim_shared/world/TESWorldSpace_311fb0` | `TESWorldSpace::Function311fb0` (GUESS) | `sse-steam-1-7-104` / `0x311fb0` / 386 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x311fb0.json` | matched | full | - |
 | `skyrim_shared/world/TESWorldSpace_312140` | `TESWorldSpace::Function312140` (GUESS) | `sse-steam-1-7-104` / `0x312140` / 99 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x312140.json` | matched | full | - |
 | `skyrim_shared/world/TESWorldSpace_30db60` | `TESWorldSpace::Function3121b0` (GUESS) | `sse-steam-1-7-104` / `0x3121b0` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x3121b0.json` | matched | label-only | open |
@@ -37493,6 +37495,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/world/Calendar` | `Function6460b0` (GUESS) | `sse-steam-1-7-104` / `0x6460b0` / 59 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x6460b0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_646100` | `Function646100` (GUESS) | `sse-steam-1-7-104` / `0x646100` / 89 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0x646100.json` | matched | full | - |
 | `unmapped/leaves/Calendar_646160` | `Function646160` (GUESS) | `sse-steam-1-7-104` / `0x646160` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x646160.json` | matched | full | - |
+| `skyrim_shared/world/Calendar_646170` | `Function646170` (GUESS) | `sse-steam-1-7-104` / `0x646170` / 759 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x646170.json` | matched | full | - |
 | `unmapped/support/FreeFunction_646470` | `Function646470` (GUESS) | `sse-steam-1-7-104` / `0x646470` / 209 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x646470.json` | matched | full | - |
 | `skyrim_shared/world/Calendar` | `Function646550` (GUESS) | `sse-steam-1-7-104` / `0x646550` / 30 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x646550.json` | matched | full | - |
 | `skyrim_shared/world/Calendar_646580` | `Function646580` (GUESS) | `sse-steam-1-7-104` / `0x646580` / 51 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x646580.json` | matched | full | - |
