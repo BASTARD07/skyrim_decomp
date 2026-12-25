@@ -1,45 +1,76 @@
-// SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Function12f2640, Elem_12f2640, Vec_12f2640, Item_12f2640, Obj_12f2640, Function12f3fa0, Function12f2c10: GUESS(low)
+// SPDX-License-Identifier: CC0-1.0
+// Function12f2640, Record12f2640, Records12f2640, Statistics12f2640, Text12f2640, Items12f2640, id, kind, unk10, unk18, flag, name, unk38, items, unk68, unk70, begin, end, capacity, records, counts, data, length, kKinds, ConstructAt, InsertGrow: GUESS(low); the fields are those that the copy at 0x12f3fa0 moves one by one
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct Elem_12f2640
+struct Item12f2640;
+
+// A counted text.
+struct Text12f2640
 {
-    std::uint8_t data00[0x78];  // 00
+    char*         data;    // 00
+    std::uint32_t length;  // 08
 };
-static_assert(sizeof(Elem_12f2640) == 0x78, "Elem_12f2640 size");
 
-struct Vec_12f2640
+// A vector of items.
+struct Items12f2640
 {
-    Elem_12f2640* begin00;  // 00
-    Elem_12f2640* end08;    // 08
-    Elem_12f2640* cap10;    // 10
+    Item12f2640* begin;     // 00
+    Item12f2640* end;       // 08
+    Item12f2640* capacity;  // 10
 };
-static_assert(offsetof(Vec_12f2640, end08) == 0x08, "Vec_12f2640::end08 offset");
-static_assert(offsetof(Vec_12f2640, cap10) == 0x10, "Vec_12f2640::cap10 offset");
 
-struct Item_12f2640
+struct Record12f2640
 {
-    std::uint8_t unk00[0x08];  // 00
-    std::uint32_t idx08;       // 08
+    std::uint64_t id;        // 00
+    std::uint32_t kind;      // 08
+    std::uint64_t unk10;     // 10
+    std::uint64_t unk18;     // 18
+    bool          flag;      // 20
+    Text12f2640   name;      // 28
+    std::uint64_t unk38[3];  // 38
+    Items12f2640  items;     // 50
+    std::uint64_t unk68;     // 68
+    std::uint64_t unk70;     // 70
 };
-static_assert(offsetof(Item_12f2640, idx08) == 0x08, "Item_12f2640::idx08 offset");
+static_assert(offsetof(Record12f2640, name) == 0x28, "Record12f2640::name offset");
+static_assert(offsetof(Record12f2640, items) == 0x50, "Record12f2640::items offset");
+static_assert(sizeof(Record12f2640) == 0x78, "Record12f2640 size");
 
-struct Obj_12f2640
+// A vector of records.
+struct Records12f2640
 {
-    std::uint8_t unk00[0xF8];   // 00
-    Vec_12f2640 vecF8;          // F8
-    std::uint8_t unk110[0x38];  // 110
-    std::uint32_t counts148[1]; // 148
+    void ConstructAt(Record12f2640* a_place, Record12f2640&& a_record);  // callee at 0x12f3fa0
+    void InsertGrow(Record12f2640* a_place, Record12f2640&& a_record);   // callee at 0x12f2c10
+
+    // Adds a record at the end.
+    void Append(Record12f2640&& a_record)
+    {
+        if (capacity != end) {
+            ConstructAt(end, static_cast<Record12f2640&&>(a_record));
+            ++end;
+        } else {
+            InsertGrow(end, static_cast<Record12f2640&&>(a_record));
+        }
+    }
+
+    Record12f2640* begin;     // 00
+    Record12f2640* end;       // 08
+    Record12f2640* capacity;  // 10
 };
-static_assert(offsetof(Obj_12f2640, vecF8) == 0xF8, "Obj_12f2640::vecF8 offset");
-static_assert(offsetof(Obj_12f2640, counts148) == 0x148, "Obj_12f2640::counts148 offset");
 
-void Function12f3fa0(Vec_12f2640* a_vec, Elem_12f2640* a_pos, const Item_12f2640* a_item);
-void Function12f2c10(Vec_12f2640* a_vec, Elem_12f2640* a_pos, const Item_12f2640* a_item);
+struct Statistics12f2640
+{
+    std::uint8_t   unk000[0xF8];  // 000
+    Records12f2640 records;       // 0F8
+    std::uint8_t   unk110[0x38];  // 110
+    std::uint32_t  firstCount;    // 148; one counter for each kind of record starts here
+};
+static_assert(offsetof(Statistics12f2640, records) == 0xF8, "Statistics12f2640::records offset");
+static_assert(offsetof(Statistics12f2640, firstCount) == 0x148, "Statistics12f2640::firstCount offset");
 
-void Function12f2640(Obj_12f2640* a_obj, const Item_12f2640* a_item);  // compared: 0x12f2640
+void Function12f2640(Statistics12f2640* a_statistics, Record12f2640&& a_record);  // compared: 0x12f2640

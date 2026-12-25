@@ -5,12 +5,10 @@
 // Adapted bodies: none
 #include "FreeFunction_12f46b0.h"
 
-// Destroys str48 and str38 in each Item12f46b0 across the [begin, end) range using Helper10d6a0.
-void Function12f46b0(void* unused, Item12f46b0* begin, Item12f46b0* end)
+// Destroys the items of the range.
+void Function12f46b0(void*, Item12f46b0* a_begin, Item12f46b0* a_end)
 {
-    (void)unused;
-    for (Item12f46b0* it = begin; it != end; ++it) {
-        Helper10d6a0(it->str48);
-        Helper10d6a0(it->str38);
+    for (; a_begin != a_end; ++a_begin) {
+        a_begin->~Item12f46b0();
     }
 }

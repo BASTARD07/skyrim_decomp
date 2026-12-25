@@ -1,24 +1,25 @@
-// SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // 0x15aeb10 Function15aeb10
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "FreeFunction_15aeb10.h"
 
-// Copy a ready block or read more input and check for a complete block.
-std::int64_t Function15aeb10(Stream15aeb10* stream, Block15aeb10* output, void* input, std::uint64_t* used)
+// Copies the header data of the frame, reading the header from the input first if that has not happened yet.
+std::size_t Function15aeb10(Frame15aeb10* a_frame, FrameInfo15aeb10* a_info, const void* a_input, std::size_t* a_inputSize)
 {
-    std::uint64_t offset = 0;
-    if (stream->count > 1) {
-        *used = 0;
-        *output = stream->block;
-        std::uint64_t next = 0;
-        return Read15aeb10(stream, 0, &next, nullptr, &offset, nullptr);
+    std::size_t nothing = 0;
+    if (a_frame->stage > 1) {
+        std::size_t outputSize = 0;
+        *a_inputSize = 0;
+        *a_info = a_frame->info;
+        // Without input and output this only tells how much input is wanted next.
+        return Decompress15aeb10(a_frame, nullptr, &outputSize, nullptr, &nothing, nullptr);
     }
-
-    auto result = Read15aeb10(stream, 0, &offset, input, used, nullptr);
-    if (stream->count <= 1)
-        return -12;
-    *output = stream->block;
+    const std::size_t result = Decompress15aeb10(a_frame, nullptr, &nothing, a_input, a_inputSize, nullptr);
+    if (a_frame->stage <= 1) {
+        return kFrameHeaderIncomplete;
+    }
+    *a_info = a_frame->info;
     return result;
 }

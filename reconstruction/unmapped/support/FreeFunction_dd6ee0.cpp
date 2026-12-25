@@ -1,26 +1,17 @@
-// SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // 0xdd6ee0 Functiondd6ee0
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "FreeFunction_dd6ee0.h"
 
-// Grow the buffer as needed and fill the appended range.
-void Functiondd6ee0(Bufferdd6ee0* buffer, const Itemdd6ee0* item, Sizedd6ee0 count)
+// Adds a_count copies of the value at the end.
+void Functiondd6ee0(FillStyles_dd6ee0* a_styles, const FillStyle_dd6ee0& a_value, UPInt a_count)
 {
-    if (!count) {
+    if (a_count == 0) {
         return;
     }
-    const auto oldSize = buffer->size;
-    const auto size = oldSize + count;
-// NOTE: The wraparound branch still fills from the old end.
-    if (size < oldSize) {
-        if (size < buffer->capacity / 2) {
-            resizedd6ee0(buffer, buffer, size);
-        }
-    } else if (size >= buffer->capacity) {
-        resizedd6ee0(buffer, buffer, size + size / 4);
-    }
-    buffer->size = size;
-    filldd6ee0(buffer->data + oldSize, count, item);
+    const UPInt oldSize = a_styles->size;
+    a_styles->Resize(a_styles, oldSize + a_count);
+    FillRange_d31650(a_styles->data + oldSize, a_count, a_value);
 }
