@@ -6,11 +6,9 @@
 // CI hash: 0xa9cf30 ?gen_codes@@YAXPEAUct_data_s@@HPEAG@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_b_o2.cpp:175
 // Adapted bodies: gen_codes.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp (CC0-1.0; resemblance: the same zlib function in another copy)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ba0000_o2.cpp (CC0-1.0; resemblance: the same zlib function; nothing was adapted from it)
-// Resembles the sibling copies: gen_codes, bi_reverse.
 #include "FreeFunction_a9cf30.h"
 
+// Reverses the low bits of a code.
 static inline unsigned bi_reverse(unsigned code, int len)
 {
     unsigned res = 0;

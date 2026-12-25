@@ -6,6 +6,8 @@
 // CI hash: 0xa97c30 ?deflate_fast@@YA?AW4block_state@@PEAUinternal_state@@H@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_4_o2.cpp:172
 // Adapted bodies: deflate_fast.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp (CC0-1.0; resemblance: deflate_fast, the same zlib function; nothing was adapted from that file)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp (CC0-1.0; resemblance: longest_match, the same zlib function; nothing was adapted from that file)
 #include "FreeFunction_a97c30.h"
 
 #define NIL 0

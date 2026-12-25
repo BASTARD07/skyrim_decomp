@@ -6,6 +6,7 @@
 // CI hash: 0xa9c8c0 ?compress_block@@YAXPEAUinternal_state@@PEAUct_data_s@@1@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_a_o2.cpp:4490
 // Adapted bodies: compress_block.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp (CC0-1.0; resemblance: compress_block, the same zlib function; nothing was adapted from that file)
 #include "FreeFunction_a9c8c0.h"
 
 #define put_short(s, w) { put_byte(s, (uch)((w) & 0xff)); put_byte(s, (uch)((ush)(w) >> 8)); }

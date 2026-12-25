@@ -6,10 +6,12 @@
 // CI hash: 0xa9acb0 crc32_combine_
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_8_o2.cpp:3727
 // Adapted bodies: crc32_combine_.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_8_o2.cpp (CC0-1.0; resemblance: gf2_matrix_times, the same zlib function; nothing was adapted from that file)
 #include "FreeFunction_a9acb0.h"
 
 #define GF2_DIM 32
 
+// Multiplies a GF(2) matrix by a vector.
 static inline unsigned long gf2_matrix_times(unsigned long *mat, unsigned long vec)
 {
     unsigned long sum = 0;

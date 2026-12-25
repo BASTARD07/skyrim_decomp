@@ -6,6 +6,7 @@
 // CI hash: 0xa99e00 ?deflate_huff@@YA?AW4block_state@@PEAUinternal_state@@H@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_6_o2.cpp:318
 // Adapted bodies: deflate_huff.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp (CC0-1.0; resemblance: deflate_huff, the same zlib function; nothing was adapted from that file)
 #include "FreeFunction_a99e00.h"
 
 // flush_pending of deflate.c, inlined here as in the original; the out-of-line copy is at 0xa9a670.

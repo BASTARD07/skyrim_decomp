@@ -6,6 +6,8 @@
 // CI hash: 0xa985b0 ?deflate@@YAHPEAUz_stream@@H@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_4_o2.cpp:1
 // Adapted bodies: deflate.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp (CC0-1.0; resemblance: deflate_huff, the same zlib function; nothing was adapted from that file)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp (CC0-1.0; resemblance: putShortMSB, the same zlib function; nothing was adapted from that file)
 #include "FreeFunction_a985b0.h"
 
 #define NIL 0
@@ -19,6 +21,7 @@
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 #define RANK(f) (((f) << 1) - ((f) > 4 ? 9 : 0))
 
+// Writes a 16 bit value, high byte first.
 static inline void putShortMSB(deflate_state *s, uInt b)
 {
     put_byte(s, (Byte)(b >> 8));

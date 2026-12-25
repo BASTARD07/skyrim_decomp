@@ -6,6 +6,9 @@
 // CI hash: 0xa9c660 ?build_tree@@YAXPEAUinternal_state@@PEAUtree_desc_s@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_a_o2.cpp:2671
 // Adapted bodies: build_tree.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp (CC0-1.0; resemblance: build_tree, the same zlib function; nothing was adapted from that file)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ba0000_o2.cpp (CC0-1.0; resemblance: gen_bitlen, the same zlib function; nothing was adapted from that file)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp (CC0-1.0; resemblance: gen_bitlen, the same zlib function; nothing was adapted from that file)
 #include "FreeFunction_a9c660.h"
 
 #define pqremove(s, tree, top) \

@@ -6,6 +6,7 @@
 // CI hash: 0xa9a6e0 ?longest_match@@YAIPEAUinternal_state@@I@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_6_o2.cpp:8956
 // Adapted bodies: longest_match.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp (CC0-1.0; resemblance: longest_match, the same zlib function; nothing was adapted from that file)
 #include "FreeFunction_a9a6e0.h"
 
 #define NIL 0
