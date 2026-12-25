@@ -48,6 +48,7 @@ public:
     Capture141b3c0 capture;  // 08
 };
 
+// The callback that binding makes; only its base is known.
 class BoundCallback141b3c0 : public ClonedCallback141b3c0
 {
 };

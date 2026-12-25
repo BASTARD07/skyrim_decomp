@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Platform31e0138_12531b0.h"
 
-// Without a user the text is the id that only has zeros.
+// Without the services or without a user the text is the id that only has zeros.
 Platform31e0138::UserIdResult Platform31e0138::GetUserId(UserIdText12531b0* a_text)
 {
     FormatText127190(a_text, g_idFormat1acd550, 0ull, 0ull, 0ull, 0ull, 0ull, 0ull);

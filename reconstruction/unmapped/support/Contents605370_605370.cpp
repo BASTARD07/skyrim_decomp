@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Contents605370_605370.h"
 
-// Kind 3 is named here although every kind that is not listed gets the same content.
+// Any kind that is not listed gets the third content.
 Content125ac80 Contents605370::GetForPlatform() const
 {
     Content125ac80 result;
@@ -17,6 +17,7 @@ Content125ac80 Contents605370::GetForPlatform() const
     case 6:
         result = second;
         break;
+    // RULE-EXCEPTION: R17, the image tests for kind 3 by itself, although the default gives the same content.
     case 3:
         result = third;
         break;

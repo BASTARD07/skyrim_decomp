@@ -15,13 +15,14 @@
 class MarketplaceBuffer590ea0
 {
 public:
+    // Frees the block.
     ~MarketplaceBuffer590ea0()
     {
         if (data) {
             Calleecf3250(data);
         }
     }
-    // Frees the block.
+    // Frees the block and forgets it.
     void Clear()
     {
         if (data) {

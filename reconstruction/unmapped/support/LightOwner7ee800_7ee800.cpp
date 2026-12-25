@@ -6,10 +6,10 @@
 // Adapted bodies: none
 #include "LightOwner7ee800_7ee800.h"
 
-// How much weaker the light gets with every call.
+// How much weaker a fading light gets in one step.
 constexpr float kFadeStep = 0.1f;
 
-// A light that has faded away is left to the other function.
+// A light that would reach zero is left to Function7ee870.
 void LightOwner7ee800::FadeLight()
 {
     if (light) {
