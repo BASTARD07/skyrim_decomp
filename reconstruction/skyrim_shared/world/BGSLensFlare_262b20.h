@@ -80,7 +80,7 @@ public:
     ~AutoScrapBuffer();                                              // callee at 0xcddfd0
 
     // Gives the block.
-    void* QPtr() const noexcept { return ptr_; }
+    void* QPtr() const { return ptr_; }
 
 private:
     void* ptr_;  // 00

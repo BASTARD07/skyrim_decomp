@@ -13,7 +13,7 @@ namespace
 }
 
 // Runs the callee in mode 14 when the player is in a cell and has a 3D object, with a flag of the
-// game object raised meanwhile. Returns whether it ran and records that in a global flag.
+// game object raised meanwhile. Returns whether it ran; a global flag is set when it did.
 bool Main::sub_1405B1650()
 {
     AutoMemContext context(kMemoryContext);

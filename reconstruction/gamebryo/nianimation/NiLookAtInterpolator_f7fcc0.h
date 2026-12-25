@@ -167,6 +167,7 @@ public:
     {
         NiInterpolator::CopyMembers(a_dest, a_cloning);
         a_dest->flags.value = flags.value;
+        // NOTE: original: the flip and the axis are set again after the whole word, as in the cited sibling
         a_dest->SetFlip(GetFlip());
         a_dest->SetAxis(GetAxis());
         a_dest->lookAt = lookAt;

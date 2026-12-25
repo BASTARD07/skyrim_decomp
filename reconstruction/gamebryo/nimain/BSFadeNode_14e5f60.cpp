@@ -1,6 +1,7 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; solved units; the pinned image listing).
 // Code origin: adapted from the sibling body named below, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427d0000_0_f2.cpp:172
 // 0x14e5f60 BSFadeNode::OnVisible

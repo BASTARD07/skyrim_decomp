@@ -195,6 +195,7 @@ public:
             case kFormTypeDoor:
                 result = true;
                 break;
+            // Named in the original, though the answer is the same as for any other type.
             case kFormTypeTalkingActivator:
             case kFormTypeFlora:
             case kFormTypeFurniture:

@@ -26,7 +26,7 @@ public:
     ~AutoScrapBuffer();                                              // callee at 0xcddfd0, declared only
 
     // The block.
-    void* QPtr() const noexcept { return ptr_; }
+    void* QPtr() const { return ptr_; }
 
 private:
     void* ptr_;  // 00
