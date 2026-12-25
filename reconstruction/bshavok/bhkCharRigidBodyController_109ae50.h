@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling symbol map; the pinned image listing; community declarations; CrashLogger PDB names; merged units; sibling sources).
-// Code origin: original reconstruction from the pinned image listing, except the lock guard, which follows merged units. The sibling body cited below was opened after this one was written; it takes the same steps for another physics library, and the name kCenterOffset is from it.
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies. The sibling body cited below was opened after this one was written; it takes the same steps for another physics library, and the name kCenterOffset is from it.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: WorldLock follows the merged bshavok/bhkRigidBody.h, its constructor argument the merged bshavok/BhkCharRigidBodyController_109b570.cpp; the sibling guard cited below (:53) has the same form

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling sources, one body read and found to be a different function).
-// Code origin: original reconstruction from the pinned image listing except HandleManager17ebe0, which follows the merged header skyrim_shared/refs/BSPointerHandleLookup.h.
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: HandleManager17ebe0::GetSmartPointer from skyrim_shared/refs/BSPointerHandleLookup.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_b_f4_mbsscraparray-bstarrayheap-bstarray.cpp:153 (opened; a different function of the same name; nothing was adapted from it; CC0-1.0)

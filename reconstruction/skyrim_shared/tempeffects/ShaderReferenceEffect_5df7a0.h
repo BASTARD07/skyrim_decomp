@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/tempeffects/BSTempEffect.h for BSTempEffect.
 // ShaderReferenceEffect, ReferenceEffect, ReferenceEffect::SetInterfaceEffect, ReferenceEffect::GetStackable, ReferenceEffect::GetStackableMatch, ReferenceEffect::Push, ReferenceEffect::Pop, ReferenceEffect::Init, ReferenceEffect::Suspend, ReferenceEffect::Resume, ReferenceEffect::ClearTarget, ReferenceEffect::UpdateParentCell, ReferenceEffect::UpdatePosition, ReferenceEffect::GetAttachRoot, ReferenceEffect::GetAttached, ReferenceEffect::DetachImpl, a_set, a_effect, a_object: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares slots 31 to 35 on BSTempEffect
-// ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController, ShaderReferenceEffect::wornObject, ShaderReferenceEffect::effectData, ShaderReferenceEffect::effectShaderData, ShaderReferenceEffect::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ShaderReferenceEffect::Resume, ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController, ShaderReferenceEffect::wornObject, ShaderReferenceEffect::effectData, ShaderReferenceEffect::effectShaderData, ShaderReferenceEffect::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceEffectController, TESEffectShader, BSEffectShaderData, TESForm, TESObjectREFR, RecordFlags, kDeleted, kInitiallyDisabled: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_REFR, objectReference, angle, location, BSReadWriteLock, _writerThread, BSReadWriteLock::_lock, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, BSExtraData, ExtraDataList, _extraData, ExtraDataList::_lock, IAnimationGraphManagerHolder, BSAnimationGraphEvent, LOADED_REF_DATA, TESObjectCELL, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members after the extra data list are 8 higher in this build
@@ -11,7 +11,7 @@
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink: declared and labelled in declarations/BSTEventSink.h
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// ShaderReferenceEffect::Function5df7a0, ReferenceEffect::unk42, ReferenceEffect::unk44, ShaderReferenceEffect::unk048, ShaderReferenceEffect::unk118, ShaderReferenceEffect::unk134, ShaderReferenceEffect::kPendingBit, ShaderReferenceEffect::IsPending, ShaderReferenceEffect::ClearPending, Function26c600, a_shader, a_root, a_shaderData, a_arg4, targetHandle, targetRef, TargetPointer: GUESS(low)
+// ReferenceEffect::unk42, ReferenceEffect::unk44, ShaderReferenceEffect::unk048, ShaderReferenceEffect::unk118, ShaderReferenceEffect::unk134, ShaderReferenceEffect::kPendingBit, ShaderReferenceEffect::IsPending, ShaderReferenceEffect::ClearPending, Function26c600, a_shader, a_root, a_shaderData, a_arg4, targetHandle, targetRef, TargetPointer: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -166,7 +166,7 @@ public:
     bool IsPending() const { return (flags >> kPendingBit) & 1; }
     void ClearPending() { flags &= ~(1u << kPendingBit); }
 
-    void Function5df7a0();  // compared: 0x5df7a0
+    void Resume() override;  // 38, compared: 0x5df7a0
 
     std::uint8_t        unk048[0xB8];      // 048
     TESBoundObject*     wornObject;        // 100

@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing except the event constructors and BSTArray, which follow the units and declarations named under "Adapted bodies".; PlayerControls::ForceReleaseHeldStateHandlers resembles the sibling body cited below, which was read only after this one was written and gave names, no code
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; PlayerControls::ForceReleaseHeldStateHandlers resembles the sibling body cited below, which was read only after this one was written and gave names, no code
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the start values of the events from bsinput/ButtonEvent_cfafe0.h; BSTArray::begin and end from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_3_f4.cpp:153

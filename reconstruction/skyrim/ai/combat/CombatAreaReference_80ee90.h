@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing except NiPoint3::operator=, which follows the merged unit CombatAreaReference_80ee00.h; CombatAreaReference::Update resembles the sibling body cited below, which was read only after this one was written and gave names, no code
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; CombatAreaReference::Update resembles the sibling body cited below, which was read only after this one was written and gave names, no code
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiPoint3::operator= from skyrim/ai/combat/CombatAreaReference_80ee00.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_b_f5.cpp:281
@@ -9,9 +9,10 @@
 // CombatController, CombatController::attackerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // AreaLocation, position, space, location, radius, refCount, unk0C, controller, areaForm, unk20, unk28, unk2D, reference, unk54, GetAttackerHandle, g_clock324430c, kUpdateInterval: GUESS(low); the names of the merged units CombatAreaReference_80ee00.h and _80ef80.h, but for controller
 // GetReferencePositionInSpace, a_ref, a_out: GUESS(low); the name of the merged unit skyrim_shared/refs/TESObjectREFR_2f0b70.h
-// a_buffer, unk00, unk08: GUESS(low)
+// a_buffer, unk00, unk08, Slot05 to Slot0A: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// CombatArea::Update: GUESS(low); the name of its override below
 // CombatAreaReference::Update, bActive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
@@ -87,6 +88,9 @@ public:
 class CombatArea : public CombatObject
 {
 public:
+    virtual void Slot05(); virtual void Slot06(); virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A();
+    virtual void Update();  // 0B
+
     CombatController* controller;  // 10
     TESForm*          areaForm;    // 18
     AITimer           unk20;       // 20
@@ -106,8 +110,7 @@ static_assert(offsetof(CombatAreaRadius, radius) == 0x48, "CombatAreaRadius::rad
 class CombatAreaReference : public CombatAreaRadius
 {
 public:
-    // Virtual in the sibling; its slot here is not known.
-    void Update();  // compared: 0x80ee90
+    void Update() override;  // 0B, compared: 0x80ee90
 
     ObjectRefHandle reference;  // 50
     AITimer         unk54;      // 54

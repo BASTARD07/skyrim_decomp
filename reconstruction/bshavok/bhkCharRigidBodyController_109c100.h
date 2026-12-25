@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling symbol map; the pinned image listing; community declarations; CrashLogger PDB names; merged units; sibling sources).
-// Code origin: original reconstruction from the pinned image listing, except the lock guard and operator delete, which follow merged units; the sibling destructor cited below is a different body and nothing was adapted from it.
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; the sibling destructor cited below is a different body and nothing was adapted from it.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: WorldLock follows the merged bshavok/bhkRigidBody.h, its constructor argument the merged bshavok/BhkCharRigidBodyController_109b570.cpp; bhkCharRigidBodyController::operator delete follows the merged bshavok/BhkCharProxyController_1099420.h

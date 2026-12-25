@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; merged units; sibling sources).
-// Code origin: original reconstruction from the pinned image listing; the lock guard in the header follows merged units. The sibling body cited below was opened after this one was written; it takes the same steps for another physics library.
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies in the header. The sibling body cited below was opened after this one was written; it takes the same steps for another physics library.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

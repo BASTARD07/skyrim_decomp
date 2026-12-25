@@ -8,7 +8,8 @@
 // UpdateFadeAmount, FadeUpdateData, GetWorldLocation, GetLODAdjust, Has, Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ComputeFadeAlpha: CRASHLOGGER_PDB(59818@2026.10.24)
 // position, distanceScale, GetFadeKind, kAlwaysShownKind, g_fadeEnabled20d663c, g_fadeDistanceOverride33d3c54, g_fadeFrame20d6690, g_frameSeconds20d68d4: GUESS(low); as in BSFadeNode_14e7120.h and BSFadeNode_14e6440.h
-// g_fadeNodes20d663d, g_fadeSeconds20d666c, g_fadeStepLimit20d668c, kFadeSettledBit, kAlwaysDrawnBit, a_other, a_position, a_distanceScale, a_viewpoint, a_distance, a_maxAlpha, a_bit, unk08, unk20, unkB0, unkF8, unk104, unk110: GUESS(low)
+// g_fadeNodes20d663d, g_fadeSeconds20d666c, g_fadeStepLimit20d668c, kFadeSettledBit, kAlwaysDrawnBit, a_other, a_position, a_distanceScale, a_viewpoint, a_distance, a_maxAlpha, a_bit, Slot25 to Slot33, unk2C, unk30, unk20, unkB0, unkF8, unk104, unk110: GUESS(low)
+// NiAVObject::OnVisible, NiObjectNET, name, controllers, NiObjectNET::extra, extraDataSize, maxSize, NiExtraData, NiTimeController, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer, _ptr, NiTObjectArray, _data, _capacity, _freeIdx, _size, _growthSize, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lodAdjust, unk128, unk12C, unk134, unk140, unk154, a_process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_alphaGroupIndex: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -16,6 +17,17 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "gamebryo/nimain/NiObject.h"
+
+class NiExtraData;
+class NiTimeController;
+
+class BSFixedString
+{
+public:
+    const char* _data;  // 00
+};
 
 class NiPoint3
 {
@@ -43,17 +55,32 @@ static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 
 class NiCullingProcess;
 
-class NiAVObject
+class NiObjectNET : public NiObject
 {
 public:
-    virtual ~NiAVObject();  // 00
+    BSFixedString     name;           // 10
+    NiTimeController* controllers;    // 18
+    NiExtraData**     extra;          // 20
+    std::uint16_t     extraDataSize;  // 28
+    std::uint16_t     maxSize;        // 2A
+    std::uint32_t     unk2C;          // 2C
+};
+static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
+
+class NiAVObject : public NiObjectNET
+{
+public:
+    virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot2A();
+    virtual void Slot2B(); virtual void Slot2C(); virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30();
+    virtual void Slot31(); virtual void Slot32(); virtual void Slot33();
+    virtual void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex);  // 34
 
     // Reads one flag bit.
     bool Has(std::uint32_t a_bit) const { return ((flags >> a_bit) & 1) != 0; }
     // Raises one flag bit.
     void Set(std::uint32_t a_bit) { flags |= 1u << a_bit; }
 
-    std::uint8_t  unk08[0x74];  // 008
+    std::uint8_t  unk30[0x4C];  // 030
     NiTransform   world;        // 07C
     std::uint8_t  unkB0[0x44];  // 0B0
     std::uint32_t flags;        // 0F4
@@ -111,7 +138,7 @@ public:
 class NiNode : public NiAVObject
 {
 public:
-    void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex);  // callee at 0xee2cc0
+    void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex) override;  // 34, callee at 0xee2cc0
 
     NiTObjectArray<NiPointer<NiAVObject>> children;  // 110
 };
@@ -146,7 +173,7 @@ public:
 
     std::uint8_t GetFadeKind() const { return unk153 & 0xF; }
 
-    void  OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex);  // compared: 0x14e5f60
+    void  OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex) override;  // 34, compared: 0x14e5f60
     float ComputeFadeAlpha(const FadeUpdateData& a_viewpoint, float& a_distance);  // callee at 0x14e7120
     void  UpdateFadeAmount(float a_maxAlpha, const FadeUpdateData& a_viewpoint);   // callee at 0x14e6170
 

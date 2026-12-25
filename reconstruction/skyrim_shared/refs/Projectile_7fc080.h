@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the list iterator, which follows the community declarations; names as labelled below
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, NiPointer, BSPointerHandle, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Projectile, Projectile::impacts, TESForm, TESObjectREFR, ImpactData, ImpactData::desiredTargetLoc, ImpactData::negativeVelocity, ImpactData::collidee, NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the community header puts the impact list at 0xA0 for this version

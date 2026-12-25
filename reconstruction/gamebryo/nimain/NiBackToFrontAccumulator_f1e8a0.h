@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBackToFrontAccumulator, NiAccumulator, itemsList, numItems, maxItems, items, depths, currItem, camera: CRASHLOGGER_PDB(59818@2026.10.24)
-// RegisterObjectArray, NiVisibleArray, array, currentSize, allocatedSize, a_visibleArray, NiCamera: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); that this function is the registration override is a guess
-// NiTPointerList, NiTListItem, next, prev, element, head, tail, AntiBloatAllocator, allocator, size, NiRefObject, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddTail, a_size, a_element, item, count, i, unk0C: GUESS(low)
+// StartAccumulating, FinishAccumulating, a_camera, RegisterObjectArray, NiVisibleArray, array, currentSize, allocatedSize, a_visibleArray, NiCamera: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); slot 27 there and in the class table of the image
+// NiTPointerList, NiTListItem, next, prev, element, head, tail, AntiBloatAllocator, allocator, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AddTail, a_size, a_element, item, count, i: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_a_o2.cpp:840
 #pragma once
 
@@ -13,6 +13,7 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
+#include "gamebryo/nimain/NiObject.h"
 
 class BSGeometry;
 class NiCamera;
@@ -73,18 +74,14 @@ public:
 };
 static_assert(sizeof(NiTPointerList<BSGeometry*>) == 0x18, "NiTPointerList size");
 
-class NiRefObject
+// Partial view: the slots after RegisterObjectArray are not declared.
+class NiAccumulator : public NiObject
 {
 public:
-    virtual ~NiRefObject();  // 00
+    virtual void StartAccumulating(NiCamera* a_camera);                // 25
+    virtual void FinishAccumulating();                                 // 26
+    virtual void RegisterObjectArray(NiVisibleArray& a_visibleArray);  // 27
 
-    std::uint32_t _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
-
-class NiAccumulator : public NiRefObject
-{
-public:
     NiCamera* camera;  // 10
 };
 
@@ -92,7 +89,7 @@ class NiBackToFrontAccumulator : public NiAccumulator
 {
 public:
     // Adds every shape of the array to the end of the item list.
-    void RegisterObjectArray(NiVisibleArray& a_visibleArray);  // compared: 0xf1e8a0
+    void RegisterObjectArray(NiVisibleArray& a_visibleArray) override;  // 27, compared: 0xf1e8a0
 
     NiTPointerList<BSGeometry*> itemsList;  // 18
     std::int32_t                numItems;   // 30

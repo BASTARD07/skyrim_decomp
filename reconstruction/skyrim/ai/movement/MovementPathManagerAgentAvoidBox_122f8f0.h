@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; the image's run-time type information; the pinned image listing; community declarations through the lock header).
-// Code origin: original reconstruction from the pinned image listing except BSTSmartPointer, MovementAvoidBoxResultSignal::TakeResult and the lock guard, which follow the solved units named under "Adapted bodies"; ClearPath and TakeResult resemble the sibling bodies cited below, which were read only after these were written and gave names and the slot of ClearPath, no code
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; ClearPath and TakeResult resemble the sibling bodies cited below, which were read only after these were written and gave names and the slot of ClearPath, no code
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTSmartPointer from skyrim/ai/movement/MovementPathManagerAgentAvoidBox_122f5f0.h and unmapped/support/Obj1230670.h; MovementAvoidBoxResultSignal::TakeResult from unmapped/support/Obj1230670.cpp; BSWriteLockGuard, through bscore/BSReadWriteLock.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_b_f4.cpp:333

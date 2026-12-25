@@ -9,8 +9,8 @@
 // CombatController, CombatController::combatGroup, CombatGroup, Setting, Setting::data, Setting::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiRefObject::refCount, NiRefObject::unk0C, target, unk1C, unk20, unk28: GUESS(low); the names of the merged unit CombatTargetSelectorStandard_862200.h
 // controller, GetCombatGroup, AITimer::Start, a_now, a_seconds, Setting::unk00, g_clock324430c, Function81cce0: GUESS(low)
-// a_actor, a_buffer, a_group: GUESS(low)
-// CombatTargetSelectorStandard::SelectTarget, CombatTargetSelectorStandard::FindBestTarget, fCombatTargetSelectorSwitchedUpdateTime, fCombatTargetSelectorUpdateTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_actor, a_buffer, a_group, Slot05: GUESS(low)
+// CombatTargetSelector::SelectTarget, CombatTargetSelectorStandard::SelectTarget, CombatTargetSelectorStandard::FindBestTarget, fCombatTargetSelectorSwitchedUpdateTime, fCombatTargetSelectorUpdateTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -79,6 +79,9 @@ public:
 class CombatTargetSelector : public CombatObject
 {
 public:
+    virtual void        Slot05();            // 05
+    virtual ActorHandle SelectTarget() = 0;  // 06
+
     CombatController* controller;  // 10
     ActorHandle       target;      // 18
     std::uint32_t     unk1C;       // 1C
@@ -88,8 +91,7 @@ public:
 class CombatTargetSelectorStandard : public CombatTargetSelector
 {
 public:
-    // Virtual in the sibling; its slot here is not known.
-    ActorHandle SelectTarget();  // compared: 0x862040
+    ActorHandle SelectTarget() override;  // 06, compared: 0x862040
     ActorHandle FindBestTarget();  // callee: 0x8622e0
 
     AITimer unk28;  // 28
