@@ -27,6 +27,7 @@ struct SortText_a73e60
     SortText_a73e60& operator=(const SortText_a73e60& a_other);  // declared only
 
     // The characters, never null.
+    // literal: OBSERVED; empty string
     const char* QString() const { return data ? data : ""; }
 
     bool Set(const char* a_text, std::uint32_t a_length);  // callee at 0x10d710
