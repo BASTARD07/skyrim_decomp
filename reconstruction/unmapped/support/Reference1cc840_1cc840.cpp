@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "Reference1cc840_1cc840.h"
 
-// With kFlag04 the data handler gets it once more in another way.
+// Adds the reference to the data handler's list, if it is not there yet. With kFlag04 the reference also goes to another
+// function of the data handler.
 void Reference1cc840::Register(std::uint32_t a_arg1)
 {
     MemoryContextScope scope(kContext);

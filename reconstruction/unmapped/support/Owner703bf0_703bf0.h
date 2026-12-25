@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Owner703bf0, Data703bf0, Lists703bf0, Reset, data, lists, lock, objects, unk000, unk00, unk10, unk1C0, unk1F0, unk200, unk204, unk32F: GUESS(low)
+// Owner703bf0, Data703bf0, Lists703bf0, Reset, data, guard, lists, lock, objects, unk000, unk00, unk10, unk1C0, unk1F0, unk200, unk204, unk32F: GUESS(low)
 // ObjectArray734e10: from Pair734e10.h, labelled there
 // BSSpinLock, BSSpinLockGuard: from BSSpinLockGuard_199fa0.h, labelled there
 #pragma once

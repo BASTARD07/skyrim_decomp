@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "FxDelegateArgs_9221c0.h"
 
-// The first argument tells whether the player confirmed the text, which is the second one. Either way text input ends.
+// Nothing happens without arguments. The first one tells whether the player confirmed the text, which is the second one.
+// The menu takes a confirmed text that is present and that the filter accepts. Text input ends in every case.
 void Menu9221c0::OnText(const FxDelegateArgs& a_params)
 {
     if (a_params.argCount != 0) {

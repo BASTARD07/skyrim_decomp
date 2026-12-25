@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Reference1cc840, DataHandler1cc840, ReferenceList1cc840, ReferenceNode1cc840, Register, Contains, Add1d0c40, Function1bdb30, a_arg1, a_arg3, a_arg4, a_reference, first, flags, g_dataHandler219ded8, item, kContext, kFlag04, next, node, references, unk000: GUESS(low)
+// Reference1cc840, DataHandler1cc840, ReferenceList1cc840, ReferenceNode1cc840, Register, Contains, Add1d0c40, Function1bdb30, a_arg1, a_arg3, a_arg4, a_reference, first, flags, g_dataHandler219ded8, item, kContext, kFlag04, next, node, references, scope, unk000: GUESS(low)
 // MemoryContextScope: from MemoryContextScope.h, labelled there
 #pragma once
 
