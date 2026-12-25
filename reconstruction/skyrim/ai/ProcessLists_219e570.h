@@ -398,6 +398,7 @@ public:
     // Ends a round; the next one goes on after the last actor when the time ran out.
     static void Reset()
     {
+        // read first: the image adds the old start before the index, and only this form keeps that order
         const std::uint32_t lastStart = start;
         if (!done) {
             index = 0;

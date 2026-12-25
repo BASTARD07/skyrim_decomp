@@ -7,6 +7,7 @@
 #include "ProcessLists_7b8550.h"
 
 // Takes a crime out of the alarms of all actors and ends the alarms that have none left.
+// NOTE: unlike the other walks over the four lists, the original does not test whether a list is there.
 void ProcessLists::Function7b8550(Crime* const& a_crime)
 {
     for (std::uint32_t level = 0; level < ProcessType::kCount; ++level) {

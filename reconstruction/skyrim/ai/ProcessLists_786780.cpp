@@ -1,3 +1,4 @@
+// Recipe: reconstruction/recipes/o2-fpfast.json
 // Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; New Vegas sibling code; Fallout 3 sibling code; names from the symbol files of sibling builds; merged units).
 // Code origin: original reconstruction from the pinned image listing; the order of the steps follows the Fallout 4 sibling
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -21,8 +22,7 @@ void ProcessLists::AlertActorsToDoorOpen(TESObjectREFR* a_door)
                 const ObjectRefPtr door(doorHandle);
                 if (door.get() == a_door) {
                     const float distance = fDistanceAutomaticallyActivateDoor20aa2d8.GetFloat();
-                    // NOTE: written as a negated test; a distance that is not a number counts as near
-                    if (!(actor->DistanceSquaredTo(location.position) > distance * distance)) {
+                    if (actor->DistanceSquaredTo(location.position) <= distance * distance) {
                         actor->currentProcess->SetDoorActivated(doorHandle, true);
                     }
                 }

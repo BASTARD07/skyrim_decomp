@@ -8,6 +8,7 @@
 #include "ProcessLists_77b2a0.h"
 
 // Passes the target of the running package on to the actors whose level changes soon.
+// NOTE: the original tests the package only for the first kind of target and reads its radius for the other kind without a test.
 void ProcessLists::UpdateFollowerTempList()
 {
     for (std::uint32_t i = 0; i < tempShouldMoves.QSize(); ++i) {

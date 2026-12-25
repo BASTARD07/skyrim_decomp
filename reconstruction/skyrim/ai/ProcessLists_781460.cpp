@@ -7,6 +7,7 @@
 #include "ProcessLists_781460.h"
 
 // Takes an actor out of the notes about actors whose level of behaviour changes soon.
+// NOTE: the original asks the actor for its handle before it tests whether there is one.
 void ProcessLists::Function781460(Actor* a_actor)
 {
     BSSpinLockGuard guard(g_tempChangeLock3245558);

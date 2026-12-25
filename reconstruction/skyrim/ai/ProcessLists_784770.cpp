@@ -18,9 +18,8 @@ void ProcessLists::UpdateReferenceMuzzleFlashes(float a_delta)
             if (!first) {
                 node = node->next;
             }
-            // NOTE: false would do as the first value; the original starts from this test, and so does the later game.
             bool removed = flash != nullptr;
-            if (flash) {
+            if (removed) {
                 removed = !flash->enabled;
                 const ObjectRefHandle handle = flash->shooterHandle;
                 const ObjectRefPtr    shooter(handle);

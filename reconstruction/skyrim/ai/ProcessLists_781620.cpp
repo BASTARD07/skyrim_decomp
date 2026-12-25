@@ -1,3 +1,4 @@
+// Recipe: reconstruction/recipes/o2-fpfast.json
 // Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; New Vegas sibling code; Fallout 3 sibling code; names from the symbol files of sibling builds; merged units).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -28,8 +29,7 @@ void ProcessLists::Function781620(TESObjectREFR* a_door, TESObjectREFR* a_packag
                             const ObjectRefPtr    linked(linkedHandle);
                             if (linked) {
                                 const DoorTeleportData* const teleport = linked->GetTeleportData();
-                                // NOTE: written as a negated test; a distance that is not a number counts as near
-                                if (teleport && !(actor->DistanceSquaredTo(teleport->Function191880()) >= kNearArrivalSquared)) {
+                                if (teleport && actor->DistanceSquaredTo(teleport->Function191880()) < kNearArrivalSquared) {
                                     package->Function496f30(false);
                                 }
                             }
