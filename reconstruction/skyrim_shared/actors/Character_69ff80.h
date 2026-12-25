@@ -8,6 +8,7 @@
 // ActorProcess::GetPackageThatIsRunning: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorProcess, ActorProcess::GetTarget, ActorProcess::GetFollowTarget: GUESS(low); as in the merged units skyrim/ai/ActorProcess_6e9a50.h and ActorProcess_6e9330.h
 // BSHandleRefObject, ObjectRefHandle, ObjectRefHandlePtr: declared in the included header
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, BSExtraData, TESBoundObject, TESObjectCELL, LOADED_REF_DATA, ExtraDataList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_lock, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/actors/ActorValueOwner_41f760.h
 // unk*: GUESS(low)
 #pragma once
 
@@ -53,10 +54,42 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+class BSExtraData;
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    float           angle[3];         // 08
+    float           location[3];      // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+class ExtraDataList
+{
+public:
+    std::uint64_t unk00;     // 00
+    BSExtraData*  data;      // 08
+    std::uint8_t* presence;  // 10
+    std::uint64_t _lock;     // 18
+};
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
+
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    std::uint8_t unk30[0x70];  // 30
+    std::uint64_t    unk30[2];      // 30
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    ExtraDataList    extraList;     // 70
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 

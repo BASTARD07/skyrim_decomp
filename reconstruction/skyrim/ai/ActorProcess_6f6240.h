@@ -14,7 +14,8 @@
 // Actor, Actor::race, TESRace, TESRace::phonemeTargets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, as in RE/A/Actor.h and RE/T/TESRace.h
 // TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, BSHandleRefObject, BSHandleRefObject::_refCount, BSAnimationGraphEvent, BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, bases as in RE/T/TESObjectREFR.h
 // TESForm::unk1B, TESForm::unk1C, BSHandleRefObject::unk0C: GUESS(low)
-// TESObjectREFR::unk040, Actor::unk0A0, TESRace::unk000, TESRace::unk10C, TESRace::HasFaceGenHead, TESRace::GetPhonemeCount: GUESS(low)
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, BSExtraData, TESBoundObject, TESObjectCELL, LOADED_REF_DATA, ExtraDataList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_lock, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/actors/ActorValueOwner_41f760.h
+// ExtraDataList::unk00, TESObjectREFR::unk90, TESObjectREFR::unk9C, Actor::unk0A0, TESRace::unk000, TESRace::unk10C, TESRace::HasFaceGenHead, TESRace::GetPhonemeCount: GUESS(low)
 // RACE_DATA::flags (TESRace::flags here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in the race data (RACE_DATA) of RE/T/TESRace.h
 // IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableFloat, a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a base class of a reference, at 0x38, as in RE/T/TESObjectREFR.h
 // Obj243ed0, Obj243ed0::GetValue: declared in unmapped/support/Obj243ed0.h
@@ -155,11 +156,42 @@ public:
     virtual ~BSTEventSink();  // 00
 };
 
+class BSExtraData;
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    float           angle[3];         // 08
+    float           location[3];      // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+class ExtraDataList
+{
+public:
+    std::uint64_t unk00;     // 00
+    BSExtraData*  data;      // 08
+    std::uint8_t* presence;  // 10
+    std::uint64_t _lock;     // 18
+};
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
+
 // A placed object, a partial view.
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
-    std::uint8_t unk040[0x60];  // 040
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    ExtraDataList    extraList;     // 70
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 

@@ -74,7 +74,8 @@ class TESTopicInfo : public TESForm
 public:
     void InitializeData() override;  // 04; compared: 0x3f2180
 
-    // Gives this info a prompt of its own; without a text it loses the one it had.
+    // Gives this info a prompt of its own; without a text it loses the one it had. The compared function passes an empty text, so the
+    // half that stores a prompt follows the cited sibling body only and is not covered by the compare.
     void SetPrompt(const char* apPrompt)
     {
         if (apPrompt && *apPrompt) {

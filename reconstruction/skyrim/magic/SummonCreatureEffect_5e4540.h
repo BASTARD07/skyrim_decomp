@@ -13,7 +13,8 @@
 // GetActorHandle, a_handle: GUESS(low); does what the pointer constructor of BSPointerHandle does in CommonLibSSE-NG
 // ActorRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
 // AIProcess::Function726ce0, a_commanderHandle, a_commanded, a_actor, g_invalidHandle219e55c, g_processLists219e570, SummonCreatureEffect::unkBA, Slot00 to Slot2E: GUESS(low)
-// unk08, unk1B, unk1C, unk30, unk58, unk90, unkBB: GUESS(low); regions no code here reads
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, BSExtraData, TESBoundObject, TESObjectCELL, LOADED_REF_DATA, ExtraDataList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_lock, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/actors/ActorValueOwner_41f760.h
+// unk00, unk08, unk1B, unk1C, unk30, unk90, unk9C, unkA0, unk58, unk90, unkBB: GUESS(low); regions no code here reads
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -57,10 +58,42 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+class BSExtraData;
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    float           angle[3];         // 08
+    float           location[3];      // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+class ExtraDataList
+{
+public:
+    std::uint64_t unk00;     // 00
+    BSExtraData*  data;      // 08
+    std::uint8_t* presence;  // 10
+    std::uint64_t _lock;     // 18
+};
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
+
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    std::uint8_t unk30[0x70];  // 30
+    std::uint64_t    unk30[2];      // 30
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    ExtraDataList    extraList;     // 70
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 

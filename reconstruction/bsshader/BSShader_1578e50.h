@@ -8,7 +8,8 @@
 // BSReloadShaderI::ReloadShaders, BSShader::ReloadShaders, BSShader::Load, apStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiRefObject, NiRefObject::_refCount, NiBoneMatrixSetterI, BSReloadShaderI, BSShader, shaderType, vertexShaders, pixelShaders, fxpFilename: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIStream, TIStream: EXE_RTTI; the stream state sits behind the virtual table
-// ConstantPool3331f40, g_constantPool3331f40: GUESS(low); the names the solved units give this global
+// BSGraphics::Renderer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// g_renderer3331f40: GUESS(low); type and name as in the merged skyrim/interface/BookMenu_9070e0.h; other merged units give this address other names
 // BSGraphics::VertexShader, BSGraphics::PixelShader, id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // SetAtImpl, NoOpPreviousValueFunctor: SYMBOLS(fo4-pdb); as in the solved bscore/BSTScatterTable.h
 // uiSize, uiFree, uiLastFree, arKey, arValue, arPreviousValue: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; as in the solved bscore/BSTScatterTable.h
@@ -130,15 +131,20 @@ static_assert(offsetof(BSShader, vertexShaders) == 0x28, "BSShader::vertexShader
 static_assert(offsetof(BSShader, pixelShaders) == 0x58, "BSShader::pixelShaders offset");
 static_assert(sizeof(BSShader) == 0x90, "BSShader size");
 
-struct ConstantPool3331f40
+namespace BSGraphics
 {
-    // callee at 0x100fc10, declared only; reads one vertex shader from the stream, or gives nothing
-    BSGraphics::VertexShader* Function100fc10(BSIStream* a_stream, BSShader* a_shader);
-    // callee at 0x100ffe0, declared only; reads one pixel shader from the stream, or gives nothing
-    BSGraphics::PixelShader* Function100ffe0(BSIStream* a_stream, BSShader* a_shader);
-};
+    // Partial view; only what reads shaders is declared.
+    class Renderer
+    {
+    public:
+        // callee at 0x100fc10, declared only; reads one vertex shader from the stream, or gives nothing
+        VertexShader* Function100fc10(BSIStream* a_stream, BSShader* a_shader);
+        // callee at 0x100ffe0, declared only; reads one pixel shader from the stream, or gives nothing
+        PixelShader* Function100ffe0(BSIStream* a_stream, BSShader* a_shader);
+    };
+}
 
-extern ConstantPool3331f40 g_constantPool3331f40;  // rva: 0x3331f40
+extern BSGraphics::Renderer g_renderer3331f40;  // rva: 0x3331f40
 
 inline void BSShader::Load(BSIStream* apStream)
 {
@@ -148,13 +154,13 @@ inline void BSShader::Load(BSIStream* apStream)
         apStream->Read(&vertexShaderCount, sizeof(vertexShaderCount));
         apStream->Read(&pixelShaderCount, sizeof(pixelShaderCount));
         for (std::uint32_t i = 0; i < vertexShaderCount; ++i) {
-            BSGraphics::VertexShader* shader = g_constantPool3331f40.Function100fc10(apStream, this);
+            BSGraphics::VertexShader* shader = g_renderer3331f40.Function100fc10(apStream, this);
             if (shader) {
                 vertexShaders.SetAt(shader);
             }
         }
         for (std::uint32_t i = 0; i < pixelShaderCount; ++i) {
-            BSGraphics::PixelShader* shader = g_constantPool3331f40.Function100ffe0(apStream, this);
+            BSGraphics::PixelShader* shader = g_renderer3331f40.Function100ffe0(apStream, this);
             if (shader) {
                 pixelShaders.SetAt(shader);
             }

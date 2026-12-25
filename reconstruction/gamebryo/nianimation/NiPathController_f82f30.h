@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; solved units; community declarations; sibling symbol map; CrashLogger PDB names; run-time type information).
-// Code origin: written from the pinned image listing; the accessors are adapted from the bodies cited below.
+// Code origin: written from the pinned image listing; the order of the steps follows the position-key twin in the cited sibling body, and the accessors are adapted from the bodies named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiFloatData::GetAnim and the NiFloatData constructor (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiFloatData.cpp:5 and :21, MIT); NiPathController::GetPctKeys from the position-key accessor of the cited sibling (CC0-1.0); NiFloatKey::GetKeyAt follows the solved NiAnimationKey_f602e0.h.
+// Adapted bodies: NiPathController::Functionf82f30 follows NiPathController::ReplacePathData of the cited sibling (CC0-1.0), which does the same for the position keys; NiFloatData::GetAnim and the NiFloatData constructor (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiFloatData.cpp:5 and :21, MIT); NiPathController::GetPctKeys from the position-key accessor of the cited sibling (CC0-1.0); NiFloatKey::GetKeyAt follows the solved NiAnimationKey_f602e0.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_0_f5.cpp:227
 // NiPathController, NiTimeController: EXE_RTTI
 // NiObject: CRASHLOGGER_PDB(59818@2026.10.24)

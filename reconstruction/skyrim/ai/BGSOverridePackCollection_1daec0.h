@@ -11,8 +11,10 @@
 // Adapted bodies: BGSOverridePackCollection::ValidPackListForQuestFilter and TESForm's initialized test follow the first cited sibling body (CC0-1.0); this game leaves the walk by moving to the end of the list. BSTArrayIterator, BSTArray::begin and BSTArray::end follow the second one (CC0-1.0). BSTArray::data, BSTArrayBase::size and BSTArrayBase::empty follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT)
 // BGSOverridePackCollection, BGSListForm, BGSListForm::forms, TESPackage, TESPackage::ownerQuest, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, offsets as in RE/B/BGSListForm.h and RE/T/TESPackage.h
 // BGSOverridePackCollection::ValidPackListForQuestFilter, apForm, TESPackage::iOwnerQuestID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESPackage::packData, TESPackage::data, TESPackage::packLoc, TESPackage::packTarg, TESPackage::idleCollection, TESPackage::packSched, TESPackage::packConditions, TESPackage::combatStyle, PACKAGE_DATA, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, PACKAGE_DATA::interruptOverrideType, PACKAGE_DATA::maxSpeed, PACKAGE_DATA::foBehaviorFlags, PACKAGE_DATA::packageSpecificFlags, PackageSchedule, TESCondition, TESCondition::head, TESConditionItem, TESPackageData, PackageLocation, PackageTarget, BGSIdleCollection, TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/TESPackage.h
+// PACK_SCHED_DATA, PACK_SCHED_DATA::month, PACK_SCHED_DATA::dayOfWeek, PACK_SCHED_DATA::date, PACK_SCHED_DATA::hour, PACK_SCHED_DATA::minute, PACK_SCHED_DATA::duration, PackageSchedule::psData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/TESPackage.h
 // TESPackage::IsInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in TESForm there, with the body shape of the first cited sibling
-// a_quest, kInitializedBit, kPackageFormType, kFormListFormType, kLastFile, TESPackage::unk20: GUESS(low); the two form type values are Package and FormList of RE/F/FormTypes.h
+// a_quest, kInitializedBit, kPackageFormType, kFormListFormType, kLastFile, TESPackage::unk2C, TESPackage::unk5C, PACKAGE_DATA::unk07, PACK_SCHED_DATA::unk05: GUESS(low); the two form type values are Package and FormList of RE/F/FormTypes.h
 // GetFormFile, AddFormCompileIndex, a_form, a_index, a_id, a_file: GUESS(low); as in the merged unit skyrim/camera/BGSCameraPath_316990.h
 // BSTArrayIterator, BSTArrayIterator::pEntry, apEntry, aRhs, iterator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray, BSTArray::data, BSTArray::begin, BSTArray::end, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::size, BSTArrayBase::empty, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -98,6 +100,49 @@ class TESQuest : public TESForm
 {
 };
 
+class BGSIdleCollection;
+class PackageLocation;
+class PackageTarget;
+class TESCombatStyle;
+class TESPackageData;
+struct TESConditionItem;
+
+struct PACKAGE_DATA
+{
+    std::uint32_t packFlags;              // 00
+    std::uint8_t  packType;               // 04
+    std::uint8_t  interruptOverrideType;  // 05
+    std::uint8_t  maxSpeed;               // 06
+    std::uint8_t  unk07;                  // 07
+    std::uint16_t foBehaviorFlags;        // 08
+    std::uint16_t packageSpecificFlags;   // 0A
+};
+static_assert(sizeof(PACKAGE_DATA) == 0xC, "PACKAGE_DATA size");
+
+struct PACK_SCHED_DATA
+{
+    std::int8_t  month;      // 00
+    std::int8_t  dayOfWeek;  // 01
+    std::int8_t  date;       // 02
+    std::int8_t  hour;       // 03
+    std::int8_t  minute;     // 04
+    std::uint8_t unk05[3];   // 05
+    std::int32_t duration;   // 08
+};
+static_assert(sizeof(PACK_SCHED_DATA) == 0xC, "PACK_SCHED_DATA size");
+
+class PackageSchedule
+{
+public:
+    PACK_SCHED_DATA psData;  // 00
+};
+
+class TESCondition
+{
+public:
+    TESConditionItem* head;  // 00
+};
+
 class TESPackage : public TESForm
 {
 public:
@@ -106,7 +151,16 @@ public:
     // Whether the references of this form are resolved.
     bool IsInitialized() const { return (formFlags >> kInitializedBit) & 1; }
 
-    std::uint8_t unk20[0x50];  // 20
+    PACKAGE_DATA       packData;        // 20
+    std::uint32_t      unk2C;           // 2C
+    TESPackageData*    data;            // 30
+    PackageLocation*   packLoc;         // 38
+    PackageTarget*     packTarg;        // 40
+    BGSIdleCollection* idleCollection;  // 48
+    PackageSchedule    packSched;       // 50
+    std::uint32_t      unk5C;           // 5C
+    TESCondition       packConditions;  // 60
+    TESCombatStyle*    combatStyle;     // 68
     // The owner is a form id until the package is initialized.
     union
     {

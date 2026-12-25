@@ -184,6 +184,7 @@ public:
     void StopBleedoutMode(bool abWasKnockDown);  // compared: 0x8f9eb0
 
     // Pops the most recent saved camera state, or gives the first-person state when none is saved.
+    // The body stays visible because the caller's exception data treats the call as one that cannot throw; a plain declaration changes that data.
     // noinline: own body at 0x8fc8a0, compared in skyrim/camera/PlayerCamera_8fc8a0.cpp; the image calls it out of line
     __declspec(noinline) TESCameraState* PopParentCameraState()
     {

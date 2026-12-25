@@ -326,6 +326,7 @@ public:
         std::int32_t       top = 0;
         if (g_flag3336401) {
             height = static_cast<std::int32_t>((g_value20d6870 - g_value20d6874) * static_cast<float>(height));
+            // NOTE: original: the difference is halved as an unsigned number, although the values it is made from are signed.
             top = (fullHeight - height) / 2u;
         }
 
