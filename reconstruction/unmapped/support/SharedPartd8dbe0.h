@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; community headers through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SharedPartd8dbe0: GUESS(low) STANDIN; the name GFxEditTextCharacter_d9d270.h gives this class
+// SharedPartd8dbe0: GUESS(low) STANDIN; the name that GFxEditTextCharacter_d9d270.h and GFxEditTextCharacter_d9d5b0.h give this class; both declare its members as one array of unknown numbers, here they are single fields
 // Sized8dbe0, width, height, a_width, a_height, Styled8dbe0, color, a_heap, a_flag, unk04, unk08, unk0A, unk0C, unk10, unk18, size, unk28, heap, unk38, unk40, unk50, unk60, unk68, style, unk80: GUESS(low); offsets and sizes are from the listing
 #pragma once
 

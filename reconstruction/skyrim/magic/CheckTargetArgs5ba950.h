@@ -5,14 +5,16 @@
 // ActiveEffectFactory::CheckTargetArgs5ba950: STANDIN SIBLING(fo4-private@1b765c70, author-permission); CheckTargetArgs in that unit, which shows its first two members only
 // pTarget, pCaster: SIBLING(fo4-private@1b765c70, author-permission); from the same unit
 // magnitude, baseEffect, magicItem, adjustMagnitude, result, unk14, unk29, kTooWeak5ba950: GUESS(low)
-// EffectSetting5ba950, Actor5ba950, ActorValueOwner5ba950, MagicItem5ba950: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views of EffectSetting, Actor, ActorValueOwner and MagicItem
-// EffectSetting5ba950::flags, EffectSetting5ba950::IsFlagSet, ActorFront5ba950, kPowerAffectsMagnitudeBit5ba950, a_bit, unk00, unk08: GUESS(low)
+// EffectSetting, Actor, ActorValueOwner, MagicItem, BGSEntryPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EffectSetting5ba950, Actor5ba950, ActorValueOwner5ba950, MagicItem5ba950, BGSEntryPoint5ba950: GUESS(low) STANDIN; partial views of those classes with an address added
+// EffectSetting5ba950::flags, EffectSetting5ba950::IsFlagSet, ActorFront5ba950, a_bit, unk00, unk08: GUESS(low)
+// kPowerAffectsMagnitudeBit5ba950: GUESS(low); the place of the flag that CommonLibSSE-NG names kPowerAffectsMagnitude
 // ActorValueOwner5ba950::Function4221a0, a_value: GUESS(low); from skyrim_shared/actors/ActorValueOwner_4221a0.h
 // MagicItem5ba950::CalculateCost, a_actor: CRASHLOGGER_PDB(59818@2026.10.24); from unmapped/support/MagicItem_151780.h
 // MagicTarget5ba950: STANDIN EXE_RTTI; MagicTarget
-// MagicTarget5ba950::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); from skyrim_shared/magic/MagicTarget_5d26e0.h
-// HandleEntryPoint, a_entryPoint, a_perkOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/refs/FreeFunction_180d60.h; the open argument list is a guess
-// kModTargetMagnitude5ba950: GUESS(low)
+// MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); from skyrim_shared/magic/MagicTarget_5d26e0.h
+// BGSEntryPoint::HandleEntryPoint, a_entryPoint, a_perkOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/refs/FreeFunction_180d60.h; the open argument list is a guess
+// BGSEntryPoint::kModSpellMagnitude: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); entry point 29
 #pragma once
 
 #include <cstddef>
@@ -62,13 +64,19 @@ public:
 };
 static_assert(offsetof(EffectSetting5ba950, flags) == 0x68, "flags offset");
 
-// The perk entry point that is applied to the magnitude, and the flag that lets the caster's power scale it.
-constexpr std::uint32_t kModTargetMagnitude5ba950 = 0x1D;
+// The flag that lets the caster's power scale the magnitude.
 constexpr std::uint32_t kPowerAffectsMagnitudeBit5ba950 = 21;
 // The result that is stored when the level is too high.
 constexpr std::int32_t kTooWeak5ba950 = 2;
 
-void HandleEntryPoint(std::uint32_t a_entryPoint, Actor5ba950* a_perkOwner, ...);  // callee at 0x38cff0
+class BGSEntryPoint5ba950
+{
+public:
+    // The perk entry point that is applied to the magnitude.
+    static constexpr std::uint32_t kModSpellMagnitude = 0x1D;
+
+    static void HandleEntryPoint(std::uint32_t a_entryPoint, Actor5ba950* a_perkOwner, ...);  // callee at 0x38cff0
+};
 
 namespace ActiveEffectFactory
 {

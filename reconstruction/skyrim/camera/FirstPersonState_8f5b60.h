@@ -36,6 +36,7 @@ public:
     float GetRotationX() const;  // callee at 0x692ea0
 
     std::uint8_t                   unk00[0x38];                // 000
+    // Only the address is used: the included declaration is empty, the real base is larger and reaches into unk39.
     IAnimationGraphManagerHolder   graphHolder;                // 038
     std::uint8_t                   unk39[0x1F0 - 0x39];        // 039
     BSPointerHandle<TESObjectREFR> handle1F0;                  // 1F0

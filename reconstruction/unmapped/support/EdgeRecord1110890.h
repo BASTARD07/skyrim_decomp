@@ -30,7 +30,7 @@ inline void SetEmpty1110890(hkArray<T>& a_array)
     a_array._capacityAndFlags = static_cast<std::int32_t>(0x80000000u);
 }
 
-// Appends a value and grows the array first when it is full.
+// Appends a number, which is assigned to its place, and grows the array first when it is full.
 template <class T>
 inline void Append1110890(hkArray<T>& a_array, const T& a_value)
 {
@@ -41,7 +41,7 @@ inline void Append1110890(hkArray<T>& a_array, const T& a_value)
     ++a_array._size;
 }
 
-// Appends a copy of an object and grows the array first when it is full.
+// Appends a copy of an object, which is built in its place, and grows the array first when it is full.
 template <class T>
 inline void AppendObject1110890(hkArray<T>& a_array, const T& a_object)
 {
@@ -52,7 +52,7 @@ inline void AppendObject1110890(hkArray<T>& a_array, const T& a_object)
     ++a_array._size;
 }
 
-// Everything that is recorded under one key.
+// Everything that is recorded under one key: items, which are objects, and ids, which are plain numbers.
 struct EdgeRecord1110890
 {
     EdgeRecord1110890(std::int32_t a_key, const EdgeItem1110890& a_item, std::int32_t a_id);  // compared: 0x1110890

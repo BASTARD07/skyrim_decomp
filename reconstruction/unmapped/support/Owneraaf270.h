@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // hkOstream: CRASHLOGGER_PDB(59818@2026.10.24); only named in a comment, the owner of 0xaaf000 there
-// Owneraaf270, Owneraaf270::WriteString, GetTextaaf270, g_text19bf174, kNullTextLengthaaf270, a_string: GUESS(low) STANDIN
+// Owneraaf270, Owneraaf270::WriteString, GetTextaaf270, g_text19bf174, kNullTextLengthaaf270, a_string: GUESS(low) STANDIN; bshavok/Objcc6720_cc6720.h declares 0xaaf270 as hkOstream::Functionaaf270, in a view of the stream without named members
 // Writeraaf0d0::Slot01, Writeraaf0d0::Slot02, Writeraaf0d0::Slot03, Writeraaf0d0::Write, a_text, a_length: GUESS(low) STANDIN; the slot of Write comes from the listing, the destructor in slot 00 from bshavok/hkOstream_aaf3c0.h
 // Owneraaf0d0, writer: from unmapped/support/Owneraaf0d0_aaf0d0.h, labelled there
 // hkStringPtr, getLength, m_stringAndFlag: from gamebryo/nianimation/BSOffsetAnimationGenerator_bb4ae0.h, labelled there

@@ -28,7 +28,7 @@ inline InlineText<char, 0x40>* GetEnd(Texts1281c90& a_texts)
 // Looks for a name in the list; an empty one is never found.
 bool NameList13187f0::Contains(const char* a_name)
 {
-    // The test for an empty text.
+    // The test for an empty text. Obj128eed0.h declares its parameter as a placeholder class, not as a text, hence the cast.
     if (!Obj128eed0::Function128eed0(reinterpret_cast<const Obj128eed0*>(a_name))) {
         InlineText<char, 0x40>*       name = GetBegin(names);
         InlineText<char, 0x40>* const last = GetEnd(names);

@@ -5,6 +5,7 @@
 // Function11b1400: GUESS(low) STANDIN; the name the accepted unit of that address uses, declared here for the node type of this tree
 // SizeTree11b1470, a_tree, a_old, a_new, a_node: GUESS(low) STANDIN
 // The steps of RadixTree::Remove are those of the merged unmapped/support/FreeFunction_11b1340.cpp, which does the same with the links of the address tree.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142122280.cpp:29 resembles the removal (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
 #pragma once
 
 #include "AllocLite_11b16f0.h"

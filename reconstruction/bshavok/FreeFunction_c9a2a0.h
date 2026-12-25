@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // RemoveEntryc9a2a0, Updatec9a740, a_set, a_index: GUESS(low)
 // ValuePairc9a2a0, first, second, GetValuesc9a2a0, a_entryCount, count, last, target, source, i: GUESS(low)
+// The merged hkpGskfAgent_cc3660.h declares the function at 0xc9a2a0 as RemovePoint, a member of a contact manifold; here it takes the set of the merged Globals_c9a310.h
 // S_00dad640_Set, entries, unk0, unk1: from Globals_c9a310.h, labelled there
 
 #pragma once

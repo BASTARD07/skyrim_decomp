@@ -37,6 +37,7 @@ inline std::size_t GetFrameSize(const std::uint8_t* a_data, std::size_t a_size)
         }
         return ntohs(*reinterpret_cast<const std::uint16_t*>(a_data + 2)) + std::size_t{ 4 };
     }
+    // The third form; the test mirrors the two above, as no other length is left.
     if (length == kLength64) {
         if (a_size < 10) {
             return 0;

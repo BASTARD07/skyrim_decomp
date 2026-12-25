@@ -4,7 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x11b1470 Scaleform::RadixTreeMulti<Scaleform::HeapPT::DualTNode, Scaleform::HeapPT::AllocLite::SizeAccessor>::Remove
 // CI hash: 0x11b1470 ?Remove@?$RadixTreeMulti@UDualTNode@HeapPT@Scaleform@@USizeAccessor@AllocLite@23@@Scaleform@@QEAAXPEAUDualTNode@HeapPT@2@@Z
-// Adapted bodies: none.
+// Adapted bodies: RadixTree::Remove in the header has the steps of the merged reconstruction/unmapped/support/FreeFunction_11b1340.cpp.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142122280.cpp:29 resembles the removal (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
 #include "RadixTreeMulti_11b1470.h"
 
 namespace Scaleform

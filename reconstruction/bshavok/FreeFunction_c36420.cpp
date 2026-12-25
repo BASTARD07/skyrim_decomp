@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through the included header; community headers through the included header).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through the included header; community headers through the included header; the public Fallout 4 sibling decompilation, found by a comparison after drafting).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-reconstruction.json
 // 0xc36420 ComputeSphereVolumeMassProperties
 // CI hash: 0xc36420 ?ComputeSphereVolumeMassProperties@@YAHMMAEAUMassPropertiesc36420@@@Z
 // Adapted bodies: none.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141760000_5_o2.cpp:227 resembles ComputeSphereVolumeMassProperties, which has the same name there (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
 #include "FreeFunction_c36420.h"
 
 namespace

@@ -60,7 +60,7 @@ static_assert(sizeof(SyncRecord54d400) == 0x18, "SyncRecord54d400 size");
 struct SyncRecordArray54d400
 {
     // The records, wherever they are kept.
-    SyncRecord54d400* data() { return capacity < 0 ? reinterpret_cast<SyncRecord54d400*>(local) : heap; }
+    SyncRecord54d400* data() { return capacity < 0 ? local : heap; }
     // The first record, or nothing when there is none.
     BSTArrayIterator<SyncRecord54d400> begin()
     {
@@ -82,7 +82,7 @@ struct SyncRecordArray54d400
     union
     {
         SyncRecord54d400* heap;
-        std::uint8_t      local[3 * sizeof(SyncRecord54d400)];
+        SyncRecord54d400  local[3];
     };                   // 08
     std::uint32_t size;  // 50
 };

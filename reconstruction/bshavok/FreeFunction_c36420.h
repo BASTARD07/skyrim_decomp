@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through the included header; community headers through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ComputeSphereVolumeMassProperties, MassPropertiesc36420, volume, mass, centerOfMass, inertiaTensor, a_radius, a_mass, a_result, diagonal: GUESS(low)
+// ComputeSphereVolumeMassProperties, MassPropertiesc36420, volume, mass, centerOfMass, inertiaTensor, a_radius, a_mass, a_result, diagonal: GUESS(low); the public Fallout 4 and New Vegas siblings have the same name for the function
 // kPi, kSuccess, kFailure: GUESS(low)
 // hkMatrix3_b738f0, SetIdentity, columns, SetZerob738f0, hkVector4, quad: from the included headers, labelled there
 

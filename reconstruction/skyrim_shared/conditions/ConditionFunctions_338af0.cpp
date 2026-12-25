@@ -138,8 +138,7 @@ bool ConditionFunctions::IsDualCasting(TESObjectREFR* a_thisObj, void*, void*, d
 {
     a_result = 0.0;
     Actor* const actor = a_thisObj ? a_thisObj->AsActor() : nullptr;
-    const double value = actor && actor->GetIsDualCasting() ? 1.0 : 0.0;
-    a_result = value;
+    a_result = actor && actor->GetIsDualCasting() ? 1.0 : 0.0;
     if (Script_tls_0x600) {
         ConsoleLog::GetSingleton()->Function90f1b0(g_format18388e8, a_result);
     }
@@ -152,8 +151,7 @@ bool ConditionFunctions::GetFavorState(TESObjectREFR* a_thisObj, void*, void*, d
 {
     a_result = 0.0;
     Actor* const actor = a_thisObj ? a_thisObj->AsActor() : nullptr;
-    const double value = actor && actor->Function687f30() ? 1.0 : 0.0;
-    a_result = value;
+    a_result = actor && actor->Function687f30() ? 1.0 : 0.0;
     if (Script_tls_0x600) {
         ConsoleLog::GetSingleton()->Function90f1b0(g_format18395f0, a_result);
     }

@@ -1,15 +1,15 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling game-code names through the included TaskQueueInterface.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// 0x6675a0 TaskQueueInterface::Function6675a0
-// CI hash: 0x6675a0 ?Function6675a0@TaskQueueInterface@@QEAAXIPEAVTESObjectREFR@@ZZ
+// 0x6675a0 TaskQueueInterface_6675a0::Function6675a0
+// CI hash: 0x6675a0 ?Function6675a0@TaskQueueInterface_6675a0@@QEAAXIPEAVTESObjectREFR@@ZZ
 // Adapted bodies: none.
 #include "TaskQueueInterface_6675a0.h"
 
 // Packs a console command for a reference and queues it. The command's parameter list says what the arguments are;
 // every reference that goes into the task gets a count.
-void TaskQueueInterface::Function6675a0(std::uint32_t a_kind, TESObjectREFR* a_ref, ...)
+void TaskQueueInterface_6675a0::Function6675a0(std::uint32_t a_kind, TESObjectREFR* a_ref, ...)
 {
     BSPackedTask task;
     task.data[0].integer = kConsoleCommandTask6675a0;

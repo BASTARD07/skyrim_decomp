@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing and its RTTI).
+// Source exposure: mixed (the pinned image listing and its RTTI; the public Fallout 4 sibling decompilation, found by a comparison after drafting).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // hkbBlendingTransitionEffect: EXE_RTTI; only named in a comment
 // hkbBlendingTransitionEffect_b1c160, SyncInfob1c160: GUESS(low) STANDIN
-// endMode, timeRemaining, timeInTransition, frequency, localTime, unk00, unk5B: GUESS(low); named for how the body uses them
+// endMode, timeRemaining, timeInTransition, frequency, localTime, unk00, unk5B: GUESS(low); named for how the body uses them; the public Fallout 4 sibling has the same names for some of them
 // EndMode, kFullDuration, kEndOfFromGenerator, kCappedAtEndOfFromGenerator: GUESS(low)
 // UpdateTimeRemaining, a_duration, a_syncInfo: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141eccaf0.cpp:331 resembles UpdateTimeRemaining, with the same names for it and three members (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
 #pragma once
 
 #include <cstddef>

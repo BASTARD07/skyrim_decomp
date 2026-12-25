@@ -10,27 +10,27 @@
 // Reduces the technique of a utility shader pass to the flags that select its shader.
 std::uint32_t Function158ea10(std::uint32_t a_technique)
 {
-    const std::uint32_t masked = a_technique & 0x14000;
+    const std::uint32_t masked = a_technique & (kFlag14 | kFlag16);
     std::uint32_t result;
-    if (masked != 0x14000 &&
-        ((a_technique & 0x20004000) == 0x4000 || (a_technique & 0x1E02000) == 0x2000) &&
-        (a_technique & 0x80) == 0 &&
-        masked != 0x10000) {
-        result = 0x2000;
+    if (masked != (kFlag14 | kFlag16) &&
+        ((a_technique & (kFlag14 | kFlag29)) == kFlag14 || (a_technique & (kFlag13 | kFlags21To24)) == kFlag13) &&
+        (a_technique & kFlag7) == 0 &&
+        masked != kFlag16) {
+        result = kFlag13;
     } else {
-        result = a_technique & ~0x47Cu;
-        const bool hasShadowBits = (result & 0x1E00000) != 0;
-        const bool hasBit13 = (result & 0x2000) != 0;
-        if (hasShadowBits && hasBit13) {
-            result = (result & 0x1E00100) | 0x2002;
+        result = a_technique & ~kIgnoredFlags;
+        const bool hasFlags21To24 = (result & kFlags21To24) != 0;
+        const bool hasFlag13 = (result & kFlag13) != 0;
+        if (hasFlags21To24 && hasFlag13) {
+            result = (result & (kFlags21To24 | kFlag8)) | kFlag13 | kFlag1;
             if (g_unk20d6840 == 1) {
-                result |= 0x20000;
+                result |= kFlag17;
             } else if (g_unk20d6840 == 2) {
-                result |= 0x40000;
+                result |= kFlag18;
             } else if (g_unk20d6840 == 3) {
-                result |= 0x80000;
+                result |= kFlag19;
             } else if (g_unk20d6840 == 4) {
-                result |= 0x100000;
+                result |= kFlag20;
             }
         }
     }

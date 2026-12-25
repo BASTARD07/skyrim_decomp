@@ -11,6 +11,5 @@
 // An array of script values.
 using Valuesd30250 = Arrayd301c0<StoredGASValue>;
 
-// Out of line for script values; the unit ValueArrayd36f90_d36f90 has the body.
-template <>
-void Valuesd30250::Resize(const void* a_heapAddr, UPInt a_newSize);  // callee at 0xd36f90
+// noinline: the target calls this instantiation out of line at 0xd36f90 from the constructor at 0xd30250; the merged unit ValueArrayd36f90_d36f90 compares that function on a class of its own.
+extern template void Valuesd30250::Resize(const void* a_heapAddr, UPInt a_newSize);  // callee at 0xd36f90

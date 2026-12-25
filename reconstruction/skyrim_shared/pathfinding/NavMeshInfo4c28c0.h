@@ -5,7 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10
 // Adapted bodies: SmartPointer4c28c0::operator=, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:1 (CC0-1.0); operator new (operatornew in the origin check), whose shape is from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 (CC0-1.0).
 // NavMeshInfo4c28c0: GUESS(low) STANDIN; partial view of NavMeshInfo with the members of its base
-// NavMeshInfo4c28c0::CopyTo: GUESS(low) STANDIN; named as in the first sibling source
+// NavMeshInfo::CopyTo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class and function in the first sibling source, here NavMeshInfo4c28c0::CopyTo
+// BSTSmartPointer::operator=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the assignment in the first sibling source, here SmartPointer4c28c0::operator=
 // navMeshID, approxLocation, connectedDoorsArray, adjacentMeshesArray, connectedDoorCount, adjacentMeshCount, preferredPercent, navMesh, bounds, pathingCell, preferredStartIndex, uiFlags: CRASHLOGGER_PDB(59818@2026.10.24); the member names of BSNavmeshInfo
 // BSNavmesh: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSCompressedNavmeshBounds::BoundingBoxMin, BSCompressedNavmeshBounds::BoundingBoxMax, BSCompressedNavmeshBounds::pTriangles, BSCompressedNavmeshBounds::pVertices, BSCompressedNavmeshBounds::uiNumTriangles, BSCompressedNavmeshBounds::uiNumVertices: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member names of BSCompressedNavmeshBounds in the first sibling source

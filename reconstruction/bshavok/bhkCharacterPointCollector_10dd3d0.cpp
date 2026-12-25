@@ -5,12 +5,12 @@
 // 0x10dd3d0 bhkCharacterPointCollector::bhkCharacterPointCollector
 // CI hash: 0x10dd3d0 ??0bhkCharacterPointCollector@@QEAA@PEAV0@@Z
 // Adapted bodies: none.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e10000_a_o2_mbstarray-hkdisablemathconstructors.cpp:134 resembles the constructor (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
 #include "bhkCharacterPointCollector_10dd3d0.h"
 
 // Starts empty and without a limit.
 bhkCharacterPointCollector::bhkCharacterPointCollector(bhkCharacterPointCollector* a_other) :
     other(a_other)
 {
-    hits.Clear();
-    earlyOutDistance = kNoLimit;
+    StartOver();
 }

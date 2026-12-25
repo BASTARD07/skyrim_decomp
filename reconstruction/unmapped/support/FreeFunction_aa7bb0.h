@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_emptyMin1867480, g_emptyMax1867490: GUESS(low) STANDIN
 // g_xyzMask: GUESS(low); the name it has in bshavok/bhkConvexTranslateShape_10ada00.h
-// ComputeAabbaa7bb0, ComputeAabbaa7c30, a_points, a_count, a_result: GUESS(low); named for what the bodies do
+// ComputeAabbaa7bb0, ComputeAabbaa7c30, a_points, a_count, a_result: GUESS(low); named for what the bodies do. The merged Obj1153c90.h declares 0xaa7bb0 as Calleeaa7bb0 with placeholder parameter types
 // hkVector4, quad: from bshavok/hkVector4_b06940.h, labelled there
 // hkAabb, min, max: from bshavok/hkpWorld_b5a190.h, labelled there
 #pragma once

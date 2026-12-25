@@ -5,6 +5,7 @@
 // 0xc9a2a0 RemoveEntryc9a2a0
 // CI hash: 0xc9a2a0 ?RemoveEntryc9a2a0@@YAXAEAUS_00dad640_Set@@H@Z
 // Adapted bodies: none.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp:128 resembles RemoveEntryc9a2a0 (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
 #include "FreeFunction_c9a2a0.h"
 
 // The last entry takes the freed place. The two-byte values behind the entries, unk0 and unk1 of them, move one entry

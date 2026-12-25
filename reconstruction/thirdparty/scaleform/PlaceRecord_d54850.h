@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlaceRecord, PlaceRecord::FindHandlers, PlaceRecord::Unpack, PlaceRecord::data, PlaceData, PlaceData::flags, PlaceData::handlers, kHasHandlers: GUESS(low) STANDIN; a tag that puts an object on the stage, and its data in their packed form
 // PlaceRecordd54850, PlaceRecordd54910: GUESS(low) STANDIN; the two kinds of the tag that have the same function
-// PlaceValues, PlaceValues::PlaceValues, filters, FilterListd54850, FilterListd54850::FilterListd54850, data, size, capacity, matrix, a_values, colour, ratio, unk54, unk58, unk5C, unk5E, handlers, unk68, PlaceHandlers, kNoCharacter: GUESS(low) STANDIN; what a tag unpacks to
+// PlaceValues, PlaceValues::PlaceValues, filters, FilterListd54850, FilterListd54850::FilterListd54850, FreeStorage, data, size, capacity, matrix, a_values, colour, ratio, unk54, unk58, unk5C, unk5E, handlers, unk68, PlaceHandlers, kNoCharacter: GUESS(low) STANDIN; what a tag unpacks to
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07: GUESS(low); virtual functions that are not used here
 // Cxformd6dcf0: declared and labelled in Cxformd6dcf0.h
 // GMatrix2D: declared and labelled in GMatrix2D.h
@@ -23,6 +23,9 @@ struct PlaceHandlers;
 struct FilterListd54850
 {
     FilterListd54850() : data(nullptr), size(0), capacity(0) {}
+
+    // Gives the block that holds the filters back to the heap.
+    void FreeStorage() { GMemory::pGlobalHeap->Free(data); }
 
     void*         data;      // 00
     std::uint64_t size;      // 08

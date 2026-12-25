@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkArray.h and hkArrayUtil.h, CommonLibSSE-NG declarations; names from the 2013 linker map; community headers through the included header).
+// Source exposure: mixed (the pinned image listing; through hkArray.h and hkArrayUtil.h, CommonLibSSE-NG declarations; names from the 2013 linker map; community headers, CrashLogger names through the included header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // TriangleList11467e0, TriangleList11467e0::CollectSorted, Triangle11467e0, TriangleOrder1150120, SortTriangles1150120, next, index, first, count, unk00, unk08, a_triangles, a_first, a_last, a_order, a_clearIndices: GUESS(low) STANDIN

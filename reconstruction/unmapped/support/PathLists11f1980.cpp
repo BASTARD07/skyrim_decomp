@@ -10,11 +10,7 @@
 // The lists go first, then the storage of the array itself.
 void PathLists11f1980::DeleteLists(bool a_freeStorage)
 {
-    if (QSize() != 0) {
-        for (Iterator list = Begin(), last = End(); list != last; ++list) {
-            delete *list;
-        }
-    }
+    ForEach([](PathList11f1980* a_list) { delete a_list; });
     if (QBuffer()) {
         if (a_freeStorage) {
             Free();

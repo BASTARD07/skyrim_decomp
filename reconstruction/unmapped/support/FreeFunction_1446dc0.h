@@ -15,8 +15,10 @@
 
 extern "C" __declspec(dllimport) std::int32_t __stdcall WinHttpReadData(void* a_request, void* a_buffer, std::uint32_t a_size, std::uint32_t* a_read);
 
-// The buffer for the answer. Its Resize is compared in unmapped/buffers/InlineVector127af60.cpp.
+// The buffer for the answer.
 using Body1446dc0 = InlineVector127af60<unsigned char, 0x1FA0>;
+
+// noinline: the target calls this instantiation out of line at 0x1344500; the merged unit unmapped/buffers/InlineVector127af60.cpp compares it.
 extern template void InlineVector127af60<unsigned char, 0x1FA0>::Resize(std::size_t);  // callee at 0x1344500
 
 // A request whose answer is read into a buffer.

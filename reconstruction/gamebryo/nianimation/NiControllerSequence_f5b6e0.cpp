@@ -5,6 +5,7 @@
 // 0xf5b6e0 NiControllerSequence::Functionf5b6e0
 // CI hash: 0xf5b6e0 ?Functionf5b6e0@NiControllerSequence@@QEAAXW4AnimState@1@@Z
 // Adapted bodies: none.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitset.inl:63 resembles NiTPrimitiveSet::SetCapacity (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
 #include "NiControllerSequence_f5b6e0.h"
 
 // Changes the state. A sequence that leaves the inactive state joins the active sequences of its owner; the animating state clears the start time.

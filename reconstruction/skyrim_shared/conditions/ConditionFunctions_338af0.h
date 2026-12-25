@@ -16,7 +16,7 @@
 // PlayerCharacter::Function7595e0, PlayerCharacter::Function759680: GUESS(low); values of the goods stolen from a faction, unseen and seen, as the merged unit skyrim_shared/actors/PlayerCharacter_759680.h reads the second
 // g_player3230778, g_rankMap209a548: GUESS(low); existing tree spellings for the player pointer and the table from relationship level to rank
 // g_format1837ff8, g_format1838018, g_format1838430, g_format18386c8, g_format1838750, g_format1838728, g_format18388e8, g_format18395f0, g_format18398e8, g_format1839910: GUESS(low); the formats the results are printed with
-// TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, a_thisObj, a_param1, a_param2, a_result, a_target, a_angleOffset, a_state, a_faction, actor, relationship, level, value, kNoValue: GUESS(low)
+// TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, a_thisObj, a_param1, a_param2, a_result, a_target, a_angleOffset, a_state, a_faction, actor, relationship, level, kNoValue: GUESS(low)
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there.
 // Adapted bodies: none known. The origin check reports TESObjectREFR::AsActor as similar to the sibling body below.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).

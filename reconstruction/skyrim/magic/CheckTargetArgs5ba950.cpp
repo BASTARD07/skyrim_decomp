@@ -11,7 +11,7 @@
 bool ActiveEffectFactory::CheckTargetLevelMagnitude(std::int32_t a_level, CheckTargetArgs5ba950& a_args)
 {
     Actor5ba950* target = a_args.pTarget ? a_args.pTarget->GetOwnerActor() : nullptr;
-    HandleEntryPoint(kModTargetMagnitude5ba950, a_args.pCaster, a_args.magicItem, target, &a_args.magnitude);
+    BGSEntryPoint5ba950::HandleEntryPoint(BGSEntryPoint5ba950::kModSpellMagnitude, a_args.pCaster, a_args.magicItem, target, &a_args.magnitude);
     if (a_args.adjustMagnitude) {
         if (a_args.pCaster && a_args.baseEffect) {
             ActorValueOwner5ba950* valueOwner = a_args.pCaster;

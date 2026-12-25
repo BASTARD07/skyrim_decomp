@@ -36,9 +36,8 @@ void CopyElementsd301c0(T* a_dest, UPInt a_count, const T* a_values)
     }
 }
 
-// Out of line for the elements of 0x9C bytes.
-template <>
-void CopyElementsd301c0<Elementd36d40>(Elementd36d40* a_dest, UPInt a_count, const Elementd36d40* a_values);  // callee at 0xd31650
+// noinline: the target calls this instantiation out of line at 0xd31650 from the constructor at 0xd301c0; no merged unit compares it yet.
+extern template void CopyElementsd301c0<Elementd36d40>(Elementd36d40* a_dest, UPInt a_count, const Elementd36d40* a_values);  // callee at 0xd31650
 
 // A growing array.
 template <class T>

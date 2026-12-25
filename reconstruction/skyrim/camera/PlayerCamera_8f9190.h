@@ -46,8 +46,11 @@ public:
 using ReturnStates8f9190 = BSTArray<BSTSmartPointer<TESCameraState>, BSTSmallArrayHeapAllocator<13 * sizeof(void*)>>;
 static_assert(sizeof(ReturnStates8f9190) == 0x78, "ReturnStates8f9190 size");
 
-extern template std::uint32_t ReturnStates8f9190::Add<TESCameraState*>(TESCameraState*);                                                    // callee at 0x8fc200
-extern template std::uint32_t ReturnStates8f9190::Add<const BSTSmartPointer<TESCameraState>&>(const BSTSmartPointer<TESCameraState>&);  // callee at 0x8fc730
+// noinline: the target calls the append of a plain pointer at 0x8fc200 out of line; it is compared in bscore/BSTArray_8fc200.cpp.
+extern template std::uint32_t ReturnStates8f9190::Add<TESCameraState*>(TESCameraState*);
+
+// noinline: the target calls the append of a counted pointer at 0x8fc730 out of line; it is compared in unmapped/support/ReturnStateArray_8fc730.cpp.
+extern template std::uint32_t ReturnStates8f9190::Add<const BSTSmartPointer<TESCameraState>&>(const BSTSmartPointer<TESCameraState>&);
 
 enum CameraStateId8f9190
 {

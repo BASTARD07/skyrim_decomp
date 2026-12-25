@@ -94,7 +94,9 @@ struct WorldLocation8581a0
 };
 static_assert(sizeof(WorldLocation8581a0) == 0x18, "WorldLocation8581a0 size");
 
-// A place in the world and a value about it, which starts at zero.
+// A place in the world and a value about it, which starts at zero. The merged LocationRecord8558a0 of
+// skyrim/ai/combat/LocationRecord8558a0_8558a0.h has the same members and starting values; its header cannot be
+// included here for the same reason.
 struct Element8581a0
 {
     Element8581a0() :

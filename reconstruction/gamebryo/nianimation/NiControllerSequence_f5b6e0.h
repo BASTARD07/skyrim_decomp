@@ -5,10 +5,12 @@
 // owner, activeSequences, state, offset, startTime, AnimState, kInactive, kAnimating: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTPrimitiveSet: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view with the add
 // _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Functionf5b6e0, a_state, Find, SetCapacity, AddUnique, kNotFound, a_value, a_capacity, newData, unk10: GUESS(low)
+// Functionf5b6e0, a_state, Find, SetCapacity, AddUnique, kNotFound, a_value, a_capacity, newData, unk10: GUESS(low); the New Vegas sibling has members named Find and AddUnique in this class too
 // NiObject: declared in declarations/NiObject.h
 // Unlockeac790, Unlockeaca30: declared in the headers of those names
 // Partial declarations for this unit: the accepted views of these classes do not have the add of the set together with the owner and the start time.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitset.inl:63 resembles NiTPrimitiveSet::SetCapacity (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitset.inl:46 resembles the doubling step of NiTPrimitiveSet::AddUnique (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
 #pragma once
 
 #include <cstddef>

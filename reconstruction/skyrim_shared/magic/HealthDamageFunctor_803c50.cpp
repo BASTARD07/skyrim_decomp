@@ -8,7 +8,8 @@
 // Adapted bodies: none.
 #include "HealthDamageFunctor_803c50.h"
 
-// Adds the magnitude if the primary value is health, and the weighted magnitude if the secondary value is health.
+// Adds the magnitude if the primary value is health, and the weighted magnitude if the secondary value is health. The old sum is read
+// before the magnitude is asked for, both times.
 BSContainer::ForEachResult HealthDamageFunctor::operator()(Effect803c50* a_effect)
 {
     if (a_effect->Function1489c0() && a_effect->baseEffect->IsFlagSet(kDetrimentalBit803c50)) {

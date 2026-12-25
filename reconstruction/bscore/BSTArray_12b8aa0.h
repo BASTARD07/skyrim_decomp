@@ -14,6 +14,7 @@
 extern template std::uint32_t BSTArray<Element58f0e0, BSTArrayHeapAllocator>::Add(const Element58f0e0&);
 
 // Tells whether a string has a text, without regard to case; no text (null) only equals a string without a buffer.
+// It serves any text; the comparison of two strings below never passes null.
 inline bool operator==(const BSString& a_string, const char* a_text)
 {
     const char* mine = a_string.c_str();

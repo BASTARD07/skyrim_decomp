@@ -4,7 +4,7 @@
 // NiPoint3: from skyrim_shared/pathfinding/BSPathingNode.h, labelled there
 // BSPathingLOSGridMap_8ce8f0: from unmapped/support/RefPtr8ce8f0.h, labelled there
 // SearchSettings8ce940, SharedPointer8ce940, SharedPart8ce940, T, object, held, shared, refCount, a_other: GUESS(low) STANDIN
-// SearchSettings8ce940::kind, SearchSettings8ce940::gridMap, SearchSettings8ce940::position, SearchSettings8ce940::part, SearchSettings8ce940::unk28, SharedPart8ce940::unk00: GUESS(low) STANDIN
+// SearchSettings8ce940::kind, SearchSettings8ce940::gridMap, SearchSettings8ce940::position, SearchSettings8ce940::part, SearchSettings8ce940::unk28, SharedPart8ce940::unk00, SharedPart8ce940::unk74: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

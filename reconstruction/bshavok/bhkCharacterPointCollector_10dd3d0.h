@@ -6,7 +6,7 @@
 // CollectorStorage10dd3d0, CollectorArray10dd3d0, data, capacity, other, array, a_other: GUESS(low) STANDIN
 // a_point: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpAllCdPointCollector_10dd3d0: EXE_RTTI STANDIN; the image's name is the same without the address
-// PointArray10dd3d0, PointArray10dd3d0::kNotOwned, PointArray10dd3d0::Clear, storage, kNoLimit, hits: GUESS(low) STANDIN
+// PointArray10dd3d0, PointArray10dd3d0::kNotOwned, PointArray10dd3d0::Clear, StartOver, storage, kNoLimit, hits: GUESS(low) STANDIN
 // hkpCdPointCollector_3ff4d0, RootCdPoint_3ff4d0: from CdPointQuery_3ff4d0.h, labelled there
 // hkArray: from hkArray.h, labelled there
 // BSTArrayBase_ce0970: from bscore/BSTArray_ce0cb0.h, labelled there
@@ -53,6 +53,13 @@ public:
     ~hkpAllCdPointCollector_10dd3d0() override;           // 00
     void AddCdPoint(const hkpCdPoint& a_point) override;  // 01
     void Reset() override;                                // 02
+
+    // Forgets the contacts and the limit.
+    void StartOver()
+    {
+        hits.Clear();
+        earlyOutDistance = kNoLimit;
+    }
 
     PointArray10dd3d0 hits;  // 10
 };

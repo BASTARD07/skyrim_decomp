@@ -20,7 +20,7 @@ PlaceHandlers* PlaceRecordd54850::FindHandlers()
             PlaceValues values;
             Unpack(values);
             handlers = values.handlers;
-            GMemory::pGlobalHeap->Free(values.filters.data);
+            values.filters.FreeStorage();
         }
     }
     return handlers;
@@ -36,7 +36,7 @@ PlaceHandlers* PlaceRecordd54910::FindHandlers()
             PlaceValues values;
             Unpack(values);
             handlers = values.handlers;
-            GMemory::pGlobalHeap->Free(values.filters.data);
+            values.filters.FreeStorage();
         }
     }
     return handlers;

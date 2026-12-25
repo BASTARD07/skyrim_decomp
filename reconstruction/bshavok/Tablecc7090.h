@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Tablecc7090, Tablecc7090::Get, Tablecc7090::Entry, object, unk00, entries, count, a_key, index: GUESS(low) STANDIN
 // Tablecc7090::Functioncc7010, taggedKey: GUESS(low) STANDIN; compared as Ownercc7010::Functioncc7010, whose header Ownercc7010_cc7010.h takes the name and keeps the object as numbers
-// ObjectPointercc7090, ObjectPointercc7090::ObjectPointercc7090, ObjectPointercc7090::~ObjectPointercc7090, _ptr, a_other, a_variant, none: GUESS(low); a counted pointer that can be made from a variant. The function at 0xbfaa40 is merged as the copy constructor of hkRefPtr_bfaa40, which does the same with the first word
+// hkRefVariantcc7090: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); hkRefVariant there, a counted pointer of 8 bytes; that the table holds this type is a guess
+// _ptr, a_other, a_variant, none: GUESS(low)
+// The function at 0xbfaa40 is merged as the copy constructor of hkRefPtr_bfaa40, which does the same with the first word
 // hkVariant, m_object, m_class, hkReferencedObject, AddReference, RemoveReference: from the included headers, labelled there
 
 #pragma once
@@ -15,12 +17,12 @@
 #include "hkReferencedObject_aa26b0.h"
 
 // A pointer that holds a reference to its object.
-class ObjectPointercc7090
+class hkRefVariantcc7090
 {
 public:
-    explicit ObjectPointercc7090(const hkVariant& a_variant);  // callee at 0xbfaa40
+    explicit hkRefVariantcc7090(const hkVariant& a_variant);  // callee at 0xbfaa40
 
-    ObjectPointercc7090(const ObjectPointercc7090& a_other)
+    hkRefVariantcc7090(const hkRefVariantcc7090& a_other)
     {
         if (a_other._ptr) {
             a_other._ptr->AddReference();
@@ -28,7 +30,7 @@ public:
         _ptr = a_other._ptr;
     }
 
-    ~ObjectPointercc7090()
+    ~hkRefVariantcc7090()
     {
         if (_ptr) {
             _ptr->RemoveReference();
@@ -44,11 +46,11 @@ class Tablecc7090
 public:
     struct Entry
     {
-        std::uint64_t       taggedKey;  // 00, the name, with a tag in the lowest bit
-        ObjectPointercc7090 object;     // 08
+        std::uint64_t      taggedKey;  // 00, the name, with a tag in the lowest bit
+        hkRefVariantcc7090 object;     // 08
     };
 
-    ObjectPointercc7090 Get(const char* a_key);  // compared: 0xcc7090
+    hkRefVariantcc7090 Get(const char* a_key);  // compared: 0xcc7090
 
     // The index of the first entry with a name, below zero when there is none.
     int Functioncc7010(const char* a_key);  // callee at 0xcc7010

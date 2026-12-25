@@ -4,8 +4,7 @@
 // BSScaleformManager9946a0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view of BSScaleformManager with an address added
 // g_scaleformManager369b060: GUESS(low); name from bsscaleform/FreeFunction_1178880.h
 // g_screenWidth, g_screenHeight: GUESS(low); names from unmapped/support/UI3DSceneManager_98b1d0.h
-// Function11703b0: GUESS(low); name from bsscaleform/BSScaleformManager_11703b0.h
-// Function1170400: GUESS(low); name from bsscaleform/BSScaleformManager_1170400.h
+// Function11703b0, Function1170400: GUESS(low); names from bsscaleform/BSScaleformManager_11703b0.h and BSScaleformManager_1170400.h, which declare both static; the function here passes the global object to them, so they are ordinary members in this view
 // ScreenPoint9946a0, x, y, Function9946a0, kInset9946a0, a_farCorner, a_nearCorner, a_insetFarCorner, a_insetNearCorner, marginX, marginY, width, height, farX, farY: GUESS(low) STANDIN
 #pragma once
 
