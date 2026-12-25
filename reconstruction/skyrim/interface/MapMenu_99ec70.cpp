@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "MapMenu_99ec70.h"
 
-// Restarts the current state of the local map's camera, or sends the world map's camera to the player's marker.
+// guess: restarts the current state of the local map's camera, or sends the world map's camera to the player's marker.
 // Returns whether it did one of the two.
 bool MapMenu::Function99ec70()
 {

@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing; executable RTTI, community headers and sibling game-code names and body, through the included header).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; executable RTTI, community headers and sibling game-code names and body, through the included header).
 // Code origin: the append is adapted from the sibling BSTArray::Add body as bscore/BSTArray_3aa130.h holds it; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142700000_5_f4_mbstarray.cpp:104 (similar body: BSTArray::Add; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x14a15a0 MemoryPageList14a15a0::Append
 // CI hash: 0x14a15a0 ?Append@MemoryPageList14a15a0@@QEAAI$$QEAUMemoryPageData14a15a0@@@Z

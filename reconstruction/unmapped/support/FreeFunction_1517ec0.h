@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations and CrashLogger PDB names through the included header; the pinned image listing; the public Fallout 3 sibling decompilation through the included header).
-// Code origin: original reconstruction from the pinned image listing; the traversal is adapted from BSVisit::TraverseScenegraphGeometries of CommonLibSSE-NG.
+// Source exposure: mixed (community declarations and CrashLogger PDB names through the included header; the pinned image listing; the public Fallout 4 sibling decompilation; the public Fallout 3 sibling decompilation through the included header).
+// Code origin: original reconstruction from the pinned image listing; the traversal is adapted from BSVisit::TraverseScenegraphGeometries of CommonLibSSE-NG and of the public Fallout 4 sibling cited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_6_o2.cpp:722 (adapted: BSVisit::TraverseScenegraphGeometries; CC0-1.0)
 // SetProjectedUV1517ec0, ProjectedUVData1517ec0, ProjectedUVProperty1517ec0, Vector1517ec0, HasProjectedUV1517ec0: GUESS(low) STANDIN
 // projectedUVParams, projectedUVColor, SetupGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // x, y, z, w, params, color, isSnow, kSnow1517ec0, Unk25, Unk26, unk40, a_geometry, a_property, a_object, a_data: GUESS(low) STANDIN

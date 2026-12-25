@@ -1,7 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the public New Vegas sibling decompilation; through AutoMemContext.h, FO4 PDB hints and the public Fallout 3 sibling decompilation; Fallout 4 PDB names through the included header).
+// Source exposure: mixed (the pinned image listing; the public New Vegas sibling decompilation; the public Fallout 3 sibling decompilation; through AutoMemContext.h, FO4 PDB hints; Fallout 4 PDB names through the included header).
 // Code origin: original reconstruction from the pinned image listing; the class, InsertString and its order of steps follow the sibling body cited below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a40000_o2.cpp:5022
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitarray.inl:93 resembles HandleArray_f1ab10::SetAt (found by a reviewer after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:2371 resembles HandleArray_f1ab10::SetAt (found by a reviewer after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiGlobalStringTable_f1ab10: GUESS(low) STANDIN; a partial view of the string table class
 // InsertString, kHandle, stLen: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // RemoveString, StringBlock_f1ab10, HandleArray_f1ab10, CriticalSection_f1ab10, HashString, ReleaseBlock, AddFirstEmpty, SetAt: GUESS(low) STANDIN

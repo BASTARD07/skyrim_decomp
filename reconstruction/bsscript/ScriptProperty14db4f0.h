@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing; community declarations through the included header; 2013 map names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community declarations through the included header; 2013 map names).
+// Code origin: the exchange follows the public Fallout 4 sibling cited below, checked against the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_e_f4.cpp:412 (adapted: the member by member exchange; CC0-1.0)
 // ScriptProperty14db4f0, Swap, a_other, access, typeName, readFunction, writeFunction, variableName, docString, userFlags: GUESS(low) STANDIN
 // BSFixedStringCI_14db4f0: SYMBOLS(tesv-2013-map) STANDIN; the name BSFixedStringCI, as in the merged BSTHashMapBase_14aea00.h
 // BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header

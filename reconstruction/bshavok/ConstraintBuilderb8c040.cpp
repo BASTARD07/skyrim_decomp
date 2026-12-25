@@ -6,7 +6,7 @@
 // CI hash: 0xb8c040 ?AddShortObjectCommand@ConstraintBuilderb8c040@@QEAAHHPEAVhkReferencedObject@@@Z
 // 0xb8c1a0 ConstraintBuilderb8c040::AddLongObjectCommand
 // CI hash: 0xb8c1a0 ?AddLongObjectCommand@ConstraintBuilderb8c040@@QEAAHHPEAVhkReferencedObject@@@Z
-// Adapted bodies: none.
+// Adapted bodies: none here; the header names two members of its vector type.
 #include "ConstraintBuilderb8c040.h"
 
 namespace

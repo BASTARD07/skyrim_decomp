@@ -9,7 +9,7 @@
 // BSTMessageQueue::Push, BSTMessageQueue::TryPush, BSTMessageQueue::Pop, BSTMessageQueue::TryPop: CRASHLOGGER_PDB(59818@2026.10.24); slots 01 to 04 of its table for another message type
 // BSTCommonMessageQueue, BSTFreeList, BSTFreeListElem, BSTCommonLLMessageQueue::freeList, BSTCommonLLMessageQueue::head, BSTCommonLLMessageQueue::tail: CRASHLOGGER_PDB(59818@2026.10.24)
 // DelayFunctor::refCount, BSTSmartPointer::result, DelayFunctorPtr, DelayFunctorQueue: GUESS(low); the names of the merged SkyrimVM_9e7df0.h
-// BSTCommonMessageQueue::DoTryPush, BSTCommonMessageQueue::DoTryPop, BSTCommonMessageQueue::TryLock, BSTCommonMessageQueue::Unlock, a_message, released, popped, locked: GUESS(low)
+// BSTCommonMessageQueue::DoTryPush, BSTCommonMessageQueue::DoTryPop, BSTCommonMessageQueue::TryLock, BSTCommonMessageQueue::Unlock, a_message, released, popped, locked: GUESS(low); TryLock, Unlock and locked are the names of the merged Guarded9f7670
 // BSTCommonMessageQueue::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_c_o2.cpp:311 resembles BSTCommonMessageQueue::Unlock and, at line 319, TryPop (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
