@@ -46,7 +46,7 @@ struct AITimer
     float timer;
 };
 
-// The state bits of an aim controller.
+// The state bits of an aim controller. The CrashLogger layout of CombatAimController has a flag set type here too.
 struct AimFlags_80c230
 {
     // Switches the given bits on or off.
