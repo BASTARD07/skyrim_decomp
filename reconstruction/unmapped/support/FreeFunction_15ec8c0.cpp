@@ -13,23 +13,23 @@ void Function15ec8c0(std::string& a_text, float a_kb, float a_mb, float a_gb, fl
     std::size_t len = 0;
     if (a_tb > 1.0f) {
         FormatFloat15ec8c0(a_text, a_tb, 3);
-        suffix = " TB";
+        suffix = kUnitTB15ec8c0;
         len = 3;
     } else if (a_gb > 1.0f) {
         FormatFloat15ec8c0(a_text, a_gb, 3);
-        suffix = " GB";
+        suffix = kUnitGB15ec8c0;
         len = 3;
     } else if (a_mb > 1.0f) {
         FormatFloat15ec8c0(a_text, a_mb, 3);
-        suffix = " MB";
+        suffix = kUnitMB15ec8c0;
         len = 3;
     } else if (a_kb > 1.0f) {
         FormatFloat15ec8c0(a_text, a_kb, 2);
-        suffix = " KB";
+        suffix = kUnitKB15ec8c0;
         len = 3;
     } else {
         FormatUint15ec8c0(a_text, a_bytes);
-        suffix = " bytes";
+        suffix = kUnitBytes15ec8c0;
         len = 6;
     }
     a_text.append(suffix, len);
