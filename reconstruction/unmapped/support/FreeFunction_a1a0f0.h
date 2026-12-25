@@ -8,7 +8,7 @@
 // Data_1833070: from leaves/VPtrDispatch1.h, labelled there
 // Functiona1b010: from unmapped/wrappers/FreeFunction_a1b010.h, labelled there
 // a_className, a_isStatic, a_name, a_paramCount, a_size, a_stub, a_vm: GUESS(low) STANDIN; placeholder names
-// IVirtualMachine, BSScript::TypeInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in the included headers
+// IVirtualMachine, BSScript::TypeInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in the headers that unmapped/support/FreeFunction_a135b0.h includes
 #pragma once
 
 #include <cstddef>

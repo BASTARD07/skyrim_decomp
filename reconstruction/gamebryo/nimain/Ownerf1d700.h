@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiCloningProcess, CreateClone, Deallocate, a_size, a_alignment, a_alignmentRequired, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Ownerf1d700: GUESS(low)
-// BSTriShape: RTTI
+// BSTriShape: EXE_RTTI
 // MemoryManager::Allocate, MemoryManager::EnsureInit, SegmentData, index, unkTriCount, unkFlags, numTris, flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, CopyMembers, g_memoryManager, g_memoryManagerGuard, kCloneContext: GUESS(low)
 // a_guard, a_memory, a_ptr, a_dest, context, clone, i: GUESS(low)
