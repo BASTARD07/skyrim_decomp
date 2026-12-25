@@ -6,14 +6,15 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:23486 (GetHeadingTarget of an earlier game; read after drafting, nothing was taken from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140dc0000_2_o2.cpp:226
 // Actor::GetHeadingTarget, Actor::GetMaxHeadTrackDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESObjectREFR, Actor, Actor::currentProcess, Actor::race, ObjectRefHandle, TESPackage, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm, TESObjectREFR, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectCELL, Actor, Actor::currentProcess, Actor::race, ObjectRefHandle, TESPackage, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // AIProcess, AIProcess::GetHeadtrackTarget, AIProcess::currentPackage, ActorPackage, ActorPackage::target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESRace, TESRace::data, RACE_DATA, RACE_DATA::raceSize, RACE_SIZE, kExtraLarge: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // AIProcess::GetPackageThatIsRunning: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6f3370.h
 // TESObjectREFR::GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // a_from, a_skipDisabled, a_anyWorldspace, g_player3230778: GUESS(low); the last as in the merged unit skyrim/ai/AIProcess_6eca70.h
 // g_invalidHandle219e55c: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_372630.h
-// Actor::GetPackageTarget, ObjectRefPtr, g_maxHeadTrackDistance209ff20, g_maxHeadTrackDistanceLarge209ff50, unk00, unk000, unk08, unk20, unk30, unk100, unk0E8: GUESS(low)
+// Actor::GetPackageThatIsRunning: GUESS(low); an inline accessor with the null test, named after the function of the process it calls
+// Actor::GetPackageTarget, ObjectRefPtr, g_maxHeadTrackDistance209ff20, g_maxHeadTrackDistanceLarge209ff50, unk00, unk000, unk08, unk20, unk30, unk70, unk0A0, unk100: GUESS(low)
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -24,6 +25,7 @@
 
 class TESPackage;
 class TESObjectREFR;
+class TESObjectCELL;
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
@@ -48,8 +50,13 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     float GetDistanceBetweenSquared(
         const TESObjectREFR* a_from, bool a_skipDisabled, bool a_anyWorldspace) const;  // compared callee: 0x2f41e0
+
+    std::uint8_t   unk30[0x30];  // 30
+    TESObjectCELL* parentCell;   // 60
+    void*          loadedData;   // 68
+    std::uint8_t   unk70[0x30];  // 70
 };
-static_assert(sizeof(TESObjectREFR) == 0x30, "TESObjectREFR partial size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 enum class RACE_SIZE : std::uint32_t
 {
@@ -94,6 +101,9 @@ class Actor : public TESObjectREFR
 public:
     ObjectRefHandle GetHeadingTarget();  // compared: 0x693b20
 
+    // The package the actor's process runs, or null without a process.
+    TESPackage* GetPackageThatIsRunning() const { return currentProcess ? currentProcess->GetPackageThatIsRunning() : nullptr; }
+
     // What the running package is aimed at.
     ObjectRefHandle GetPackageTarget() const
     {
@@ -113,7 +123,7 @@ public:
         return g_maxHeadTrackDistance209ff20;
     }
 
-    std::uint8_t unk30[0xC8];     // 030
+    std::uint8_t unk0A0[0x58];    // 0A0
     AIProcess*   currentProcess;  // 0F8
     std::uint8_t unk100[0xF8];    // 100
     TESRace*     race;            // 1F8

@@ -17,7 +17,7 @@ void Projectile::AimAtPoint(const NiPoint3& arTargetLocation)
     NiPoint3 direction = arTargetLocation - data.location;
     direction.Unitize();
     float fXAngle = data.angle.x;
-    float fGravity = data.objectReference->GetGravity();
+    float fGravity = static_cast<BGSProjectile*>(data.objectReference)->GetGravity();
     if (fGravity == 0.0f) {
         fXAngle = -std::atan(direction.z / (1.0f - direction.z * direction.z));
     }

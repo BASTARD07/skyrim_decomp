@@ -28,7 +28,7 @@ void PlayerCamera::StartFurnitureMode(const TESFurniture* a_furniture)
         const BGSKeyword* const forcesFirstPerson = static_cast<BGSKeyword*>(GetDefaultObject(kKeywordFurnitureForces1stPerson));
         const BGSKeyword* const forcesThirdPerson = static_cast<BGSKeyword*>(GetDefaultObject(kKeywordFurnitureForces3rdPerson));
         if (a_furniture->HasKeyword(forcesFirstPerson)) {
-            if (cameraTarget == gTargetHandle3230774 && currentState != cameraStates[kFirstPerson]) {
+            if (cameraTarget.handle == gTargetHandle3230774 && currentState != cameraStates[kFirstPerson]) {
                 Function8fb750();
                 SetState(cameraStates[kFirstPerson]);
             }

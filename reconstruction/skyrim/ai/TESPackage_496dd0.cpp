@@ -9,7 +9,7 @@
 // Takes the package out of the process lists where that is needed, then deletes what it owns.
 TESPackage::~TESPackage()
 {
-    if (!Function1c2280(TESDataHandler::singleton)) {
+    if (!TESDataHandler::singleton->Function1c2280()) {
         // The package counts as used while the process lists handle it.
         ++refCount;
         if (IsBitSet(g_saveLoadGame3223e18->flags340, BGSSaveLoadGame::kSaveLoadBit1) || packData.packType == PACKAGE_PROCEDURE_TYPE::kAlarm ||
@@ -25,6 +25,6 @@ TESPackage::~TESPackage()
     delete packTarg;
     delete idleCollection;
     delete data;
-    packConditions.Function4a6d90();
+    packConditions.ClearAllConditions();
     TESForm::ClearData();
 }

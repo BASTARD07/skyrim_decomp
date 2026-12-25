@@ -12,8 +12,8 @@
 void Actor::SetupGraphTweener(const NiPoint3& arTargetLocation, const NiPoint3& arTargetOrient)
 {
     const float entryAngle = WrapAngle(WrapAngle(arTargetOrient.z) - WrapAngle(data.angle.z));
-    const BSFixedString& directionName = FixedStrings::GetSingleton()->tweenEntryDirection;
-    SetGraphVariable(directionName, entryAngle / kTwoPi);
+    FixedStrings* const strings = FixedStrings::GetSingleton();
+    SetGraphVariable(strings->tweenEntryDirection, entryAngle / kTwoPi);
 
     NiMatrix3 rotation;
     MovementUtils::ComputeRotationFromEulerAngles(arTargetOrient.z, arTargetOrient.x, arTargetOrient.y, rotation);

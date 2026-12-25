@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141280000_d_f4.cpp:473
@@ -20,7 +20,7 @@
 // type, a_loadedModel, a_itemBase, display, held, old, count: GUESS(low); local values
 // a_form: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags02Bit0to3, flags02Bit4, flags02High: GUESS(low); the PDB's flags02 byte, split into its bits
-// Slot00 to Slot83, unk00, unk1B, unk1C, unk20, NiRefObject::unk0C: GUESS(low); neutral names
+// Slot00 to Slot83, unk00, unk1C, unk20, NiRefObject::unk0C: GUESS(low); neutral names
 #pragma once
 
 #include <cstddef>

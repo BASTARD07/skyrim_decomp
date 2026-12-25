@@ -20,7 +20,7 @@
 // Actor::Function6a51b0: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_37b150.h
 // MovementInterfaceKey, MovementControllerNPC::QueryInterface, a_key: GUESS(low); as in the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11d16a0.h
 // PathInterface3350950, PathInterface3350950::GetLocationAfter, g_movementInterfaceKey3350950, g_minAnticipatedMove20a1690, kActorFormType, a_time, a_location: GUESS(low)
-// NiPoint3::NiPoint3, NiPoint3::operator=, NiPoint3::SqrLength, operator+, operator*, a_x, a_y, a_z, a_rhs, a_lhs, a_scalar: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3::NiPoint3, NiPoint3::operator=, NiPoint3::SqrLength, operator+, operator*, a_x, a_y, a_z, a_rhs, a_scalar: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot00 to Slot85, unk08, unk1B, unk20: GUESS(low)
 #pragma once
 
@@ -162,6 +162,17 @@ public:
     virtual void Slot38();  // 38
     virtual void Slot39();  // 39
     virtual void Slot3A();  // 3A
+
+    std::uint8_t unk08[0x12];  // 08
+    std::uint8_t formType;     // 1A
+    std::uint8_t unk1B[0x05];  // 1B
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
+
+class TESObjectREFR : public TESForm
+{
+public:
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D
@@ -237,17 +248,6 @@ public:
     virtual void Slot83();  // 83
     virtual void Slot84();  // 84
     virtual void Slot85();  // 85
-
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[0x05];  // 1B
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-
-class TESObjectREFR : public TESForm
-{
-public:
     virtual void GetLinearVelocity(NiPoint3& a_velocity) const;  // 86
 
     std::uint8_t unk20[0x20];  // 20

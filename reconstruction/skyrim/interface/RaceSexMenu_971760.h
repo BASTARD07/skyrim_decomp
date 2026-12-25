@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Code origin: original, from the listing and community declarations, except the copying members of NiPoint3, which follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -14,9 +14,8 @@
 #include <cstddef>
 #include <cstdint>
 
-class NiPoint3
+struct NiPoint3
 {
-public:
     // The origin.
     NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
 
@@ -37,9 +36,8 @@ public:
     float z;  // 08
 };
 
-class NiQuaternion
+struct NiQuaternion
 {
-public:
     float w;  // 00
     float x;  // 04
     float y;  // 08

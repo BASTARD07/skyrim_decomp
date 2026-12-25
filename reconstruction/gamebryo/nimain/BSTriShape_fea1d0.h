@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing; community headers; CrashLogger PDB names; sibling sources through the included NiPointer.h).
+// Source exposure: mixed (binary-analysis of the pinned image listing and its run-time type information; community headers; CrashLogger PDB names; sibling sources through the included NiPointer.h).
 // Code origin: original reconstruction from the pinned image listing; layouts from the community headers and the merged units named below.
 // Adapted bodies: none; the smart pointer comes from the included header, which names its sources.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

@@ -25,6 +25,8 @@
 // g_invalidHandle219e55c: GUESS(low); it has the name and type of many merged units, such as bsscript/GameFunctions_356ff0.h
 // InventoryChanges::InitScripts, containerObjects, numContainerObjects, ContainerObject, NiNPShortPoint3, BOUND_DATA, boundMin, boundMax, boundData, deathItem, voiceType, baseTemplateForm, templateForms, BGSVoiceType, TESLevItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // initScriptEvent, a_ref, holder, event, base, index, age, entry, old, unk00, unk08, unk14, unk2C, unk40, unk30, unk38, kDeletedFlag, kNPCFormType, kContainerFormType: GUESS(low)
+// TESObjectCELL, LOADED_REF_DATA, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk70, unk94, unk98: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,6 +35,9 @@
 #include <intrin.h>
 
 #include "../forms/TESForm.h"
+
+class TESObjectCELL;
+struct LOADED_REF_DATA;
 
 // Counts the users of a reference; the higher bits of the count hold its handle.
 class BSHandleRefObject
@@ -72,7 +77,8 @@ public:
     // Points at nothing.
     NiPointer() : ptr(nullptr) {}
 
-    // Shares the other pointer's object and adds a use of its own.
+    // Shares the other pointer's object and adds a use of its own. The code compared here stores the pointer twice, as
+    // for AttachedReference in the merged bscore/CountedReference.h: the constructor sets it and Attach sets it again.
     NiPointer(const NiPointer& a_rhs) : ptr(a_rhs.ptr) { Attach(a_rhs.ptr); }
 
     // Drops the use.
@@ -352,8 +358,17 @@ public:
     InventoryChanges* GetInventoryChanges();  // callee at 0x22b2c0
     void              InitScripts();          // compared: 0x2e7400
 
-    std::uint64_t unk30;  // 30
-    std::uint64_t unk38;  // 38
-    OBJ_REFR      data;   // 40
+    std::uint64_t    unk30;         // 30
+    std::uint64_t    unk38;         // 38
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");

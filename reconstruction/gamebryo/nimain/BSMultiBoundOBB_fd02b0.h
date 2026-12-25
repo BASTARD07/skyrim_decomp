@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing; community headers; sibling sources; through BSMultiBoundAABB_fce760.h, CrashLogger PDB names and sibling symbol-file names).
+// Source exposure: mixed (binary-analysis of the pinned image listing and its run-time type information; community headers; sibling sources; through BSMultiBoundAABB_fce760.h, CrashLogger PDB names and sibling symbol-file names).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below.
 // Adapted bodies: BSMultiBoundOBB::WithinFrustum, with its flatness test in HasNoHeight, from the sibling file below (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_d_o2.cpp:64

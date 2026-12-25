@@ -23,7 +23,7 @@ float TESNPC::Function3aff20(TESNPC* a_npc, TESForm* a_item)
         case FormType::Armor: {
             const TESObjectARMO* const armor = dynamic_cast<TESObjectARMO*>(a_item);
             if (armor) {
-                rating = static_cast<std::uint16_t>(armor->armorRating) * kArmorRatingUnit;
+                rating = armor->armorRating * kArmorRatingUnit;
             }
             break;
         }
@@ -33,7 +33,8 @@ float TESNPC::Function3aff20(TESNPC* a_npc, TESForm* a_item)
         case FormType::Weapon: {
             TESObjectWEAP* const weapon = dynamic_cast<TESObjectWEAP*>(a_item);
             if (weapon) {
-                rating = static_cast<ActorValueOwner*>(a_npc)->Function41e980(weapon, kWholeRating, kWholeRating, false);
+                ActorValueOwner* const owner = a_npc;
+                rating = owner->Function41e980(weapon, kWholeRating, kWholeRating, false);
             }
             break;
         }

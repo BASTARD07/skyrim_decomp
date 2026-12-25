@@ -4,11 +4,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420f0000_0_o2.cpp:1149 resembles GFxValue::IsDisplayObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::CraftingSubMenu::bottomBarInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CraftingSubMenus::CraftingSubMenu::UpdateCraftingInfo, ActorValueList::GetActorValueName: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxValue, GFxValue::GFxValue, GFxValue::~GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::Invoke, GFxValue::ValueType, GFxValue::kNumber, GFxValue::kString, GFxValue::kObject, GFxValue::kArray, GFxValue::kDisplayObject, GFxValue::kTypeMask, GFxValue::GetType, GFxValue::IsObject, GFxValue::IsDisplayObject, GFxValue::Invoke, GFxValue::ValueUnion, GFxValue::ValueUnion::number, GFxValue::ValueUnion::string, GFxValue::ValueUnion::obj, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_pad0C, GFxValue::_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue, GFxValue::GFxValue, GFxValue::~GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::Invoke, GFxValue::ValueType, GFxValue::kNumber, GFxValue::kString, GFxValue::kObject, GFxValue::kArray, GFxValue::kDisplayObject, GFxValue::kTypeMask, GFxValue::GetType, GFxValue::IsObject, GFxValue::IsDisplayObject, GFxValue::Invoke, GFxValue::ValueUnion, GFxValue::ValueUnion::number, GFxValue::ValueUnion::string, GFxValue::ValueUnion::obj, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_data, a_result, a_name, a_args, a_numArgs, a_isDObj, a_rhs, a_akValue, a_actorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValue, ActorValueList, ActorValueOwner, ActorValueOwner::GetActorValue, PlayerSkills, PlayerCharacter, PlayerCharacter::skills, TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR, parentCell, loadedData, TESObjectCELL, MagicTarget, postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerSkills::GetSkillData, a_level, a_xp, a_levelThreshold, a_legendaryLevel: GUESS(low); as the merged unit unmapped/support/PlayerSkills_78dc10.h
-// PlayerCharacter::GetSkills, g_player3230778, g_string19739e0, kPercent, a_skill, level, xp, levelThreshold, args, unk00, unk1B, unk1C, unk20, unk70, unk11, unk12, unk14, unkC0: GUESS(low)
+// PlayerCharacter::GetSkills, g_player3230778, g_string19739e0, kPercent, a_skill, level, xp, levelThreshold, args, GFxValue::unk0C, unk00, unk1B, unk1C, unk20, unk70, unk11, unk12, unk14, unkC0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -63,7 +63,7 @@ public:
 
     ObjectInterface* _objectInterface;  // 00
     std::uint32_t    _type;             // 08
-    std::uint32_t    _pad0C;            // 0C
+    std::uint32_t    unk0C;             // 0C
     ValueUnion       _value;            // 10
 };
 static_assert(sizeof(GFxValue) == 0x18, "script value size");

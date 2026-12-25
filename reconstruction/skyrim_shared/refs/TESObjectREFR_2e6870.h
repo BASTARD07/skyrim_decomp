@@ -22,7 +22,9 @@
 // ExtraDataList::DropTextDisplayFrom, message, quest, ExtraDataList::Function172a00, BGSRefAlias::Function2fb870: GUESS(low); the names of the merged units that compare these callees
 // refCount, HandleEntry, HandleEntry::flags, ptr, handle, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, ObjectRefHandlePtr, a_out, unk04, unk0C: GUESS(low); the names of the merged unit BSPointerHandleLookup.h
 // g_invalidHandle219e55c: GUESS(low); it has the name and type of many merged units, such as bsscript/GameFunctions_356ff0.h
-// TESObjectREFR::Function2e6870, InventoryChanges::Function234120, ClearsNameOnRemove, kClearNameOnRemoveBit, GetOwningQuest, a_alias, a_flag2, a_flag3, index, age, entry, old, unk00, unk30, unk38: GUESS(low)
+// TESObjectREFR::Function2e6870, InventoryChanges::Function234120, ClearsNameOnRemove, kClearNameOnRemoveBit, GetOwningQuest, a_alias, a_flag2, a_flag3, index, age, entry, old, unk30, unk38: GUESS(low)
+// BaseExtraList, BaseExtraList::data, BaseExtraList::presence, _extraData, _lock, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has the later layout, whose list has a virtual destructor
+// unk94, unk98: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -233,6 +235,18 @@ public:
     BGSMessage* Function2fb870() const;  // callee at 0x2fb870
 };
 
+class BSExtraData;
+
+// Partial view: what every list of extra data holds.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData* data;      // 08
+    void*        presence;  // 10
+};
+
 class ExtraDataList
 {
 public:
@@ -240,8 +254,10 @@ public:
     void            DropTextDisplayFrom(BGSMessage* message, TESQuest* quest);  // callee at 0x163110
     void            Function172a00(BGSRefAlias* a_alias);             // callee at 0x172a00
 
-    void* unk00;  // 00
+    BaseExtraList _extraData;  // 00
+    std::uint64_t _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 struct InventoryEntryData
 {
@@ -292,5 +308,11 @@ public:
     TESObjectCELL*   parentCell;  // 60
     LOADED_REF_DATA* loadedData;  // 68
     ExtraDataList    extraList;   // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Partial views: only the members the compared function needs are named.
 // Adapted bodies: GetKeepInstance, SetKeepInstance and Find follow the cited sibling bodies (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_6_f4.cpp:87
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_6_f4.cpp:102
 // TESQuest, TESQuest::currentInstanceID, data, objectives, TESForm, QUEST_DATA, questDelayTime, QUEST_DATA::flags, priority, questType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESForm through declarations/TESForm.h
 // TESQuestStage, TESQuestStage::data, QUEST_STAGE_DATA, QUEST_STAGE_DATA::index, QUEST_STAGE_DATA::flags, kQuestFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList, PlayerCharacter, PlayerCharacter::objectives, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,7 +12,7 @@
 // BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the stored counts behind the accessors of those names
 // item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_player3230778: GUESS(low); as in the merged bsscript/Actor_a02960.h
-// kKeepInstanceBit, kStageDone, kStageKeepInstance, IsEmpty, unk0C, unk14, unk000, unk020, unk054, unk0E0: GUESS(low)
+// kKeepInstanceBit, kStageDone, kStageKeepInstance, IsEmpty, unk0C, unk14, unk000, unk020, unk054, unk058, unk0E0: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ea0000_4_f4_mbsscraparray-bstarrayheap-bstarray.cpp:101 resembles BSTArray::Find (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

@@ -4,7 +4,7 @@
 // Adapted bodies: TESObjectREFR::GetEditorLocation2 from the cited sibling file (CC0-1.0); TESObjectREFR::GetWorldSpace from the merged unit skyrim_shared/refs/TESObjectREFR.cpp and from what the cited f4_decomp body does with a cell.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:37068
 // TESObjectREFR, TESForm, FormType, FormType::Cell, TESObjectCELL, TESWorldSpace, ExtraDataList, ExtraDataType, BSExtraData, ExtraStartingPosition, FILE_POS_ROT, OBJ_REFR, NiPoint3, LOADED_REF_DATA, TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// GetEditorLocation2, GetSaveParentCell, CanBeMoved, GetByType, a_outPos, a_outRot, a_outWorldOrCell, a_fallback, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetEditorLocation2, GetSaveParentCell, CanBeMoved, GetByType, a_outPos, a_outRot, a_outWorldOrCell, a_fallback, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_fallback is a cell there, but the function tests its form type, so it is declared as any form
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, cellFlags, worldSpace, next, pos, rot, startPosition, objectReference, angle, location, data, parentCell, loadedData, extraList, kStartingPosition, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetStartingWorldOrCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the cited New Vegas body calls it by the same name
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_f_f4.cpp:124
@@ -16,7 +16,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:32451 resembles TESObjectREFR::GetWorldSpace (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // IsInterior, TESObjectCELL::GetWorldSpace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged header skyrim_shared/refs/TESObjectREFR.h gives it
-// kInterior, a_other, cell, world, unk00, unk20, unk30, unk38, unk41, unk48, Unk01 to Unk3C, Unk3E to Unk96: GUESS(low)
+// kInterior, a_other, cell, world, unk20, unk30, unk38, unk48, Unk01 to Unk3C, Unk3E to Unk96: GUESS(low)
+// BaseExtraList, BaseExtraList::data, BaseExtraList::presence, _extraData, _lock, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has the later layout, whose list has a virtual destructor
+// unk94, unk98: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -132,11 +134,10 @@ public:
     // The worldspace the cell belongs to, if any.
     TESWorldSpace* GetWorldSpace() const { return IsInterior() ? nullptr : worldSpace; }
 
-    static constexpr std::uint8_t kInterior = 1;
+    static constexpr std::uint16_t kInterior = 1;
 
     std::uint64_t  unk20[4];    // 20
-    std::uint8_t   cellFlags;   // 40
-    std::uint8_t   unk41;       // 41
+    std::uint16_t  cellFlags;   // 40
     std::uint64_t  unk48[28];   // 48
     TESWorldSpace* worldSpace;  // 128
 };
@@ -168,14 +169,26 @@ public:
     FILE_POS_ROT startPosition;  // 10
 };
 
+// Partial view: what every list of extra data holds.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData* data;      // 08
+    void*        presence;  // 10
+};
+
 class ExtraDataList
 {
 public:
     BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
     TESForm*     GetStartingWorldOrCell();               // callee at 0x1708d0
 
-    void* unk00;  // 00
+    BaseExtraList _extraData;  // 00
+    std::uint64_t _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 struct OBJ_REFR
 {
@@ -191,7 +204,7 @@ class TESObjectREFR : public TESForm
 public:
     virtual void Unk3B();  // 3B
     virtual void Unk3C();  // 3C
-    virtual bool GetEditorLocation2(NiPoint3& a_outPos, NiPoint3& a_outRot, TESForm*& a_outWorldOrCell, TESObjectCELL* a_fallback);  // 3D
+    virtual bool GetEditorLocation2(NiPoint3& a_outPos, NiPoint3& a_outRot, TESForm*& a_outWorldOrCell, TESForm* a_fallback);  // 3D
     virtual void Unk3E();  // 3E
     virtual void Unk3F();  // 3F
     virtual void Unk40();  // 40
@@ -306,5 +319,11 @@ public:
     TESObjectCELL*   parentCell;  // 60
     LOADED_REF_DATA* loadedData;  // 68
     ExtraDataList    extraList;   // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");

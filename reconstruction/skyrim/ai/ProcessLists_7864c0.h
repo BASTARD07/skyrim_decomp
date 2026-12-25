@@ -10,12 +10,12 @@
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 resembles BSTArray::operator[] (the accessor shape follows the merged unit named below; MIT)
 // ProcessLists, ProcessLists::highActorHandles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); highActorHandles at 0x30 as in RE/P/ProcessLists.h
 // Actor::RequestDetectionLevel, apTarget, aePriority, Actor::GetIgnoreCrime, apCriminal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a guess that these are the same methods, from the arguments the listing passes
-// Actor::IsDead, a_notEssential, TESForm::formFlags, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESBoundObject, TESObjectCELL, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, Actor::boolBits, Actor::currentProcess, AIProcess, kProcessMe, kInTempChangeList, kStillLoading: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last three are the bit numbers of the flags with these names
+// Actor::IsDead, a_notEssential, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESBoundObject, TESObjectCELL, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, Actor::boolBits, Actor::currentProcess, AIProcess, kProcessMe, kInTempChangeList, kStillLoading: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last three are the bit numbers of the flags with these names
 // TESForm, TESObjectREFR, Actor, ActorHandle, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
 // BSTArray, BSTArray::data, BSTArray::operator[], BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::size, BSTArrayBase::_size, a_pos: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same shape as the merged unit skyrim/ai/ProcessLists_7866d0.h
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, a_handle, a_out: STANDIN GUESS(low); as in the merged unit skyrim_shared/saveload/HandleManager18ff80_442be0.h
 // g_player3230778: GUESS(low); the merged unit skyrim/ai/ProcessLists_786610.h uses the same name
-// ProcessLists::Function7864c0, Actor::Function684100, a_actor, a_crimeType, a_value, IsBitSet, a_bits, a_bit, kDetectionPriorityNormal, kCrimeType6, ProcessLists::unk00, TESForm::unk08, TESForm::unk14, TESForm::Unk*, TESObjectREFR::unk*, Actor::unkA0, BSTArrayHeapAllocator::unk0C, Actor::unkEC, Actor::unkF0: GUESS(low)
+// ProcessLists::Function7864c0, Actor::Function684100, a_actor, a_crimeType, a_value, IsBitSet, a_bits, a_bit, kDetectionPriorityNormal, kCrimeType6, ProcessLists::unk00, TESForm::unk1B, TESForm::unk1C, TESForm::Unk*, TESObjectREFR::unk*, Actor::unkA0, BSTArrayHeapAllocator::unk0C, Actor::unkEC, Actor::unkF0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -39,37 +39,6 @@ class TESForm
 {
 public:
     virtual ~TESForm();  // 00
-
-    std::uint8_t  unk08[0x8];  // 08
-    std::uint32_t formFlags;   // 10
-    std::uint8_t  unk14[0xC];  // 14
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESBoundObject;
-class TESObjectCELL;
-struct LOADED_REF_DATA;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-// What a reference places, and where.
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
-};
-static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
-
-// Partial view: the slots before the one used here, those of its bases included, keep it in its place.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
     virtual void Unk01();  // 01
     virtual void Unk02();  // 02
     virtual void Unk03();  // 03
@@ -128,6 +97,41 @@ public:
     virtual void Unk38();  // 38
     virtual void Unk39();  // 39
     virtual void Unk3A();  // 3A
+
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+// What a reference places, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+// Partial view: the slots before the one used here, those of its bases included, keep it in its place.
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
     virtual void Unk3B();  // 3B
     virtual void Unk3C();  // 3C
     virtual void Unk3D();  // 3D
@@ -229,8 +233,7 @@ public:
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68
-    std::uint64_t    unk70[3];      // 70
-    std::uint64_t    unk88;         // 88
+    std::uint64_t    unk70[4];      // 70
     std::uint16_t    refScale;      // 90
     std::int8_t      modelState;    // 92
     bool             preDestroyed;  // 93

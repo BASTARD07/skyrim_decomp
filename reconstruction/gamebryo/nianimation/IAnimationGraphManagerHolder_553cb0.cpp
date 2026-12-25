@@ -15,13 +15,11 @@ bool IAnimationGraphManagerHolder::SetAnimationGraphTargets(NiAVObject* arNodeTo
     kTargets.PushBack(arNodeToAnimate);
 
     bool bResult = false;
-    {
-        BSTSmartPointer<BSAnimationGraphManager> spManager;
-        if (GetAnimationGraphManagerImpl(spManager)) {
-            bResult = spManager->SetTargets(kTargets);
-            if (bResult) {
-                Unk_0C();
-            }
+    BSTSmartPointer<BSAnimationGraphManager> spManager;
+    if (GetAnimationGraphManagerImpl(spManager)) {
+        bResult = spManager->SetTargets(kTargets);
+        if (bResult) {
+            Unk_0C();
         }
     }
     return bResult;

@@ -1,18 +1,18 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: EnhanceWeaponEffect::Finish and ForEachEquippedWeapon, from the Fallout 4 bodies cited below; GetEquippedWeaponEntry, from the merged unit skyrim_shared/actors/Actor_6ca170.h
+// Adapted bodies: EnhanceWeaponEffect::Finish and RemoveEnchantmentFromWeapons, from the Fallout 4 bodies cited below; GetEquippedWeaponEntry, from the merged unit skyrim_shared/actors/Actor_6ca170.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_3_o2.cpp:1087
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_3_o2.cpp:1111
 // EnhanceWeaponEffect, EnhanceWeaponEffect::Finish, EnhanceWeaponEffect::secondaryActorValue, DualValueModifierEffect, DualValueModifierEffect::secondaryAVWeight, ValueModifierEffect, ValueModifierEffect::Finish, ValueModifierEffect::actorValue, ValueModifierEffect::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActiveEffect, ActiveEffect::Finish, ActiveEffect::GetBaseObject, ActiveEffect::target, EffectSetting, EffectSetting::associatedForm, BSTEventSink, ActorInventoryEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ActiveEffect, ActiveEffect::Finish, ActiveEffect::GetBaseObject, ActiveEffect::target, EffectSetting, EffectSetting::data, EffectSetting::EffectSettingData, EffectSetting::EffectSettingData::associatedForm, BSTEventSink, ActorInventoryEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESForm, TESForm::formType, EnchantmentItem, MagicTarget, Actor, Actor::currentProcess, AIProcess, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h
 // Actor::GetEquippedWeaponEnchantment, AIProcess::GetCurrentlyEquippedWeapon: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActiveEffect::GetBaseObject is declared as in the merged unit skyrim/magic/ActiveEffect_5bb090.h
 // GetEquippedWeaponEntry, a_leftHand: GUESS(low); as the member of the merged unit skyrim_shared/actors/Actor_6ca170.h
 // Actor::GetCurrentProcess: GUESS(low); as in the merged unit skyrim/magic/EnhanceWeaponEffect_64d290.h
-// ForEachEquippedWeapon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a loop over the weapons there, the two hands here
+// RemoveEnchantmentFromWeapons: GUESS(low); the step the cited sibling calls ForEachEquippedWeapon, a loop over the weapons there, the two hands here
 // Actor::Function6d6d40, a_slotIndex, a_selected, AIProcess::Function728540, a_sink, InventoryEntryData::Function22a220, a_enchant, a_removeOnUnequip: GUESS(low); as in the merged units of those addresses
 // a_target, a_actor, kRightHand, kLeftHand, kEnchantmentFormType, Slot00 to Slot14, unk00, unk08, unk1B, unk58, unk9C: GUESS(low)
 #pragma once
@@ -84,10 +84,16 @@ public:
 class EffectSetting
 {
 public:
-    std::uint8_t unk00[0x70];     // 00
-    TESForm*     associatedForm;  // 70
+    struct EffectSettingData
+    {
+        std::uint8_t unk00[0x8];      // 00
+        TESForm*     associatedForm;  // 08
+    };
+
+    std::uint8_t      unk00[0x68];  // 00
+    EffectSettingData data;         // 68
 };
-static_assert(offsetof(EffectSetting, associatedForm) == 0x70, "EffectSetting::associatedForm offset");
+static_assert(offsetof(EffectSetting, data) == 0x68, "EffectSetting::data offset");
 
 class ActiveEffect
 {

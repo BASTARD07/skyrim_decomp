@@ -22,18 +22,16 @@ void Actor::InitiateMovementBlockedPackage()
     TESPackage* const package = currentProcess ? currentProcess->currentPackage.package : nullptr;
     if (!package || package->packData.packType != PACKAGE_PROCEDURE_TYPE::kMovementBlocked) {
         if (GetFlyState() == FLY_STATE::kNone || GetFlyState() == FLY_STATE::kPerching) {
-            if (currentProcess && currentProcess->IsDoingFavor()) {
+            if (IsDoingFavor()) {
                 return;
             }
-            // NOTE: original; the process is not tested here although it is before and after
+            // NOTE: original; the process is used here without a null test
             if (currentProcess->HasRunOncePackage()) {
                 return;
             }
-            if (currentProcess) {
-                TESPackage* const running = currentProcess->GetPackageThatIsRunning();
-                if (running && running->packData.packType == PACKAGE_PROCEDURE_TYPE::kSpectator) {
-                    return;
-                }
+            TESPackage* const running = GetPackageThatIsRunning();
+            if (running && running->packData.packType == PACKAGE_PROCEDURE_TYPE::kSpectator) {
+                return;
             }
             if (IsInActiveCombat()) {
                 return;

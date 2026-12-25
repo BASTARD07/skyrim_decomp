@@ -2,9 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESNPC, TESForm, TESForm::formType, FormType, TESObjectARMO, TESObjectARMO::armorRating, TESObjectWEAP, TESAmmo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectARMO::armorRating is read as 16 bits, where CommonLibSSE-NG declares 32; so in the merged unit skyrim/ai/combat/CombatInventoryItemShield_82df60.h
 // ActorValueOwner: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorValueOwner::Function41e980: GUESS(low); as in the merged unit skyrim_shared/actors/ActorValueOwner_41e980.h; the float result is read from the use here, that unit declares none
-// TESNPC::Function3aff20, a_npc, a_item, a_2, a_3, a_4, a_5, TESNPCPrefix, kLightRating, kWholeRating, kArmorRatingUnit, unk08, unk1B, unk20: GUESS(low)
+// TESNPC::Function3aff20, owner, a_npc, a_item, a_2, a_3, a_4, a_5, TESNPCPrefix, kLightRating, kWholeRating, kArmorRatingUnit, unk08, unk1B, unk20: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -34,7 +35,7 @@ class TESObjectARMO : public TESForm
 {
 public:
     std::uint8_t  unk20[0x1E0];  // 020
-    std::uint32_t armorRating;   // 200, in hundredths
+    std::uint16_t armorRating;   // 200, in hundredths
 };
 static_assert(offsetof(TESObjectARMO, armorRating) == 0x200, "TESObjectARMO::armorRating offset");
 

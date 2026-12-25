@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:925
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:1730
 // 0x5c08e0 ActorMagicCaster::Function5c08e0
-// Adapted bodies: the compared body, the inline AttachLight and CastingFlags::Test, from the three sibling places above in that order; NiRefObject::IncRefCount, NiRefObject::DecRefCount and NiPointer::operator=, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp and include/RE/N/NiSmartPointer.h (MIT)
+// Adapted bodies: the compared body, the inline AttachLight and CastingFlags::Test, from the three sibling places above in that order
 #include "ActorMagicCaster_5c08e0.h"
 
 // Attaches the loaded casting art to the caster once: nodes, light, collision and enchantment visuals.

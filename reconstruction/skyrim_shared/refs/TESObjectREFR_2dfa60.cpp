@@ -4,13 +4,13 @@
 // Adapted bodies: TESObjectREFR::GetEditorLocation2 from the cited sibling file (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:37068
 // pstartingPosition: GUESS(low); the name the note above the sibling body gives
-// result: GUESS(low); other names are labelled in the header
+// result, fallbackCell: GUESS(low); other names are labelled in the header
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2dfa60 TESObjectREFR::GetEditorLocation2
 #include "TESObjectREFR_2dfa60.h"
 
 // Finds the place the reference had in the game files, and the worldspace or cell that place is in.
-bool TESObjectREFR::GetEditorLocation2(NiPoint3& a_outPos, NiPoint3& a_outRot, TESForm*& a_outWorldOrCell, TESObjectCELL* a_fallback)
+bool TESObjectREFR::GetEditorLocation2(NiPoint3& a_outPos, NiPoint3& a_outRot, TESForm*& a_outWorldOrCell, TESForm* a_fallback)
 {
     bool result = false;
     a_outWorldOrCell = extraList.GetStartingWorldOrCell();
@@ -20,8 +20,9 @@ bool TESObjectREFR::GetEditorLocation2(NiPoint3& a_outPos, NiPoint3& a_outRot, T
             if (parentCell) {
                 a_outWorldOrCell = parentCell;
             } else if (a_fallback) {
-                if (a_fallback->formType == FormType::Cell && !a_fallback->IsInterior()) {
-                    a_outWorldOrCell = a_fallback->worldSpace;
+                TESObjectCELL* fallbackCell = static_cast<TESObjectCELL*>(a_fallback);
+                if (a_fallback->formType == FormType::Cell && !fallbackCell->IsInterior()) {
+                    a_outWorldOrCell = fallbackCell->worldSpace;
                 } else {
                     a_outWorldOrCell = a_fallback;
                 }

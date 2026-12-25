@@ -17,7 +17,7 @@ ObjectRefHandle Actor::GetHeadingTarget()
         if (result.handle) {
             return result;
         }
-        if (currentProcess && currentProcess->GetPackageThatIsRunning() && this != g_player3230778) {
+        if (GetPackageThatIsRunning() && this != g_player3230778) {
             const ObjectRefHandle target = GetPackageTarget();
             const ObjectRefPtr    targetRef(target);
             if (targetRef) {

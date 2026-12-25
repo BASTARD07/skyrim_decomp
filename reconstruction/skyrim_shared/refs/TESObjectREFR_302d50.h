@@ -13,7 +13,9 @@
 // BSSimpleList, m_item, m_pkNext, hRef, fDelay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_secondsSinceLastFrame3275608: GUESS(low); the name of the merged unit skyrim/ai/DialoguePackage_7b91d0.h
 // BSSimpleList::IsEmpty: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); declared there without a body
-// ObjectRefHandlePtr, a_timer, unk00, unk38: GUESS(low)
+// ObjectRefHandlePtr, a_timer, unk30, unk38: GUESS(low)
+// BaseExtraList, BaseExtraList::data, BaseExtraList::presence, _extraData, _lock, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has the later layout, whose list has a virtual destructor
+// unk94, unk98: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -49,6 +51,18 @@ struct REF_ACTIVATE_DATA
     float           fDelay;  // 04
 };
 
+class BSExtraData;
+
+// Partial view: what every list of extra data holds.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData* data;      // 08
+    void*        presence;  // 10
+};
+
 class ExtraDataList
 {
 public:
@@ -56,8 +70,10 @@ public:
     float                             GetActivateChildrenTimer();         // callee at 0x169100
     void                              SetActivateChildrenTimer(float a_timer);  // callee at 0x1690d0
 
-    void* unk00;  // 00
+    BaseExtraList _extraData;  // 00
+    std::uint64_t _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 struct NiPoint3
 {
@@ -88,5 +104,11 @@ public:
     TESObjectCELL*   parentCell;  // 60
     LOADED_REF_DATA* loadedData;  // 68
     ExtraDataList    extraList;   // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");

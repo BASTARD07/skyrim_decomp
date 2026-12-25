@@ -3,17 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_2_f4_mbsfixedstring-bsintrusiverefcounted.cpp:248
 // PlayerControls, PlayerControls::data, PlayerControls::attackBlockHandler, PlayerControls::notifyingHandlers, AttackBlockHandler, HeldStateHandler, a_flag, BSInputDeviceManager, BSInputDeviceManager::IsGamepadEnabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HeldStateHandler::SetHeldStateActive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG lists it at slot 06, the call here goes to slot 08; guess: the same function after two added slots
+// HeldStateHandler::SetHeldStateActive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG and the merged unit skyrim/controls/AttackBlockHandler_7b4e20.h list it at slot 06; the class tables of the image hold that function at slot 08, where the call here goes
 // PlayerControls::DoAction, ActionInput, ActionInput::ACTIONPRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); guess: that the callee is this function
 // DEFAULT_OBJECT, DEFAULT_OBJECT::kActionLeftRelease, DEFAULT_OBJECT::kActionRightInterrupt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ATTACK_STATE_ENUM, ATTACK_STATE_ENUM::kBowDraw, ATTACK_STATE_ENUM::kBowAttached, ATTACK_STATE_ENUM::kBowDrawn, ActorState1, ActorState1::meleeAttackState, Actor, Actor::IsBlocking, Actor::actorState1, Actor::GetMagicCaster, a_source, MagicCaster, MagicCaster::InterruptCast, MagicCaster::currentSpell, a_refund, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ATTACK_STATE_ENUM, ATTACK_STATE_ENUM::kBowDraw, ATTACK_STATE_ENUM::kBowAttached, ATTACK_STATE_ENUM::kBowDrawn, FLY_STATE, ActorState1, ActorState1::movingBack, ActorState1::movingForward, ActorState1::movingRight, ActorState1::movingLeft, ActorState1::unk04, ActorState1::walking, ActorState1::running, ActorState1::sprinting, ActorState1::sneaking, ActorState1::swimming, ActorState1::unk11, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState, Actor, Actor::IsBlocking, Actor::actorState1, Actor::GetMagicCaster, a_source, MagicCaster, MagicCaster::InterruptCast, MagicCaster::currentSpell, a_refund, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicSystem, MagicSystem::CastingSource, MagicSystem::CastingSource::kLeftHand, MagicSystem::CastingSource::kRightHand, MagicSystem::CastingSource::kOther: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter, PlayerCamera, PlayerCamera::bowZoomedIn, UI, UI::IsMenuOpen, a_menuName, InterfaceStrings, InterfaceStrings::dialogueMenu, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter, PlayerCamera, PlayerCamera::bowZoomedIn, UI, UI::IsMenuOpen, a_menuName, InterfaceStrings, InterfaceStrings::dialogueMenu, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::GetMagicCasterAt: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerControlsData, moveInputVec, lookInputVec, prevMoveVec, prevLookVec, unk20, autoMove, running, unk26, fovSlideMode, povScriptMode, povBeastMode, unk2A, unk2B, remapMode, unk2D, unk2E, NiPoint2, x, y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerControls::Function7aea30, PlayerControls::Function7afb40, ActionInput::kPriority2, a_action, a_priority, g_player3230778, g_playerControls31a5698, g_playerCamera31a5478, g_ui219e5c0, g_interfaceStrings21a05c8, g_inputDeviceManager3204b30, leftCaster, rightCaster, otherCaster: GUESS(low)
-// Actor::IsDrawingBow, ActorState1::unk00, MagicCaster::HasSpell: GUESS(low)
-// Slot00 to Slot5B, unk00, unk08, unk54, unkCC: GUESS(low); neutral names
+// Actor::IsDrawingBow, MagicCaster::HasSpell: GUESS(low)
+// Slot00 to Slot5B, unk00, unk08, unk54, unk1C0: GUESS(low); neutral names
 #pragma once
 
 #include <cstddef>
@@ -24,7 +24,7 @@ class MagicItem;
 class BSFixedString
 {
 public:
-    const char* data;  // 00
+    const char* _data;  // 00
 };
 
 enum class DEFAULT_OBJECT : std::int32_t
@@ -65,6 +65,8 @@ public:
 };
 static_assert(offsetof(MagicCaster, currentSpell) == 0x28, "current spell offset");
 
+enum class FLY_STATE : std::uint32_t;
+
 enum class ATTACK_STATE_ENUM : std::uint32_t
 {
     kBowDraw = 8,
@@ -74,7 +76,21 @@ enum class ATTACK_STATE_ENUM : std::uint32_t
 
 struct ActorState1
 {
-    std::uint32_t     unk00 : 28;            // 0:00
+    std::uint32_t     movingBack : 1;        // 0:00
+    std::uint32_t     movingForward : 1;     // 0:01
+    std::uint32_t     movingRight : 1;       // 0:02
+    std::uint32_t     movingLeft : 1;        // 0:03
+    std::uint32_t     unk04 : 2;             // 0:04
+    std::uint32_t     walking : 1;           // 0:06
+    std::uint32_t     running : 1;           // 0:07
+    std::uint32_t     sprinting : 1;         // 0:08
+    std::uint32_t     sneaking : 1;          // 0:09
+    std::uint32_t     swimming : 1;          // 0:10
+    std::uint32_t     unk11 : 3;             // 0:11
+    std::uint32_t     sitSleepState : 4;     // 0:14
+    FLY_STATE         flyState : 3;          // 0:18
+    std::uint32_t     lifeState : 4;         // 0:21
+    std::uint32_t     knockState : 3;        // 0:25
     ATTACK_STATE_ENUM meleeAttackState : 4;  // 0:28
 };
 static_assert(sizeof(ActorState1) == 0x4, "actor state size");

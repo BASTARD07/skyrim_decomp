@@ -15,7 +15,8 @@ void ProcessLists::Function7864c0() const
         const ActorPointer18ff80 actor(highActorHandles[i]);
         if (actor && !actor->IsDead(false) && !IsBitSet(actor->boolBits, kInTempChangeList) &&
             !IsBitSet(actor->formFlags, kStillLoading) && IsBitSet(actor->boolBits, kProcessMe) && actor->currentProcess) {
-            const NiPointer<TESObjectREFR> target;  // the crime has no target
+            // The crime has no target: the original hands over the object of a smart pointer that stays empty.
+            NiPointer<TESObjectREFR> target;
             if (actor->RequestDetectionLevel(g_player3230778, kDetectionPriorityNormal) > 0 &&
                 !actor->GetIgnoreCrime(kCrimeType6, g_player3230778, target.get(), 0)) {
                 actor->Function684100(g_player3230778);

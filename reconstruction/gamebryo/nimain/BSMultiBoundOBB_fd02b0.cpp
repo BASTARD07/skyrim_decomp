@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing; community headers; sibling sources; through BSMultiBoundAABB_fce760.h, CrashLogger PDB names and sibling symbol-file names).
+// Source exposure: mixed (binary-analysis of the pinned image listing and its run-time type information; community headers; sibling sources; through BSMultiBoundAABB_fce760.h, CrashLogger PDB names and sibling symbol-file names).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json

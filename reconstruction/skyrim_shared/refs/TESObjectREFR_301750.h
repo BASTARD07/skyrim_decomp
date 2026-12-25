@@ -13,7 +13,10 @@
 // InitFromLeveledItemBase, InitScripts, GetLeveledItemBase, CalculateCurrentFormListForRef, IsDefault, AddToExtraDataList, InitialReserve, leveledItem, calcedObjects, leveledList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kObjectChange, kInitialCapacity: GUESS(low)
 // ContainerItemExtra::conditional: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a union there
-// a_ref, list, object, a_elementSize, a_allocator, a_functor, a_count, a_capacity, functor, a_index, unk0A, unk0C, unk00, unk20, unk30, unk38, Unk3B to Unk83: GUESS(low)
+// a_ref, list, object, a_elementSize, a_allocator, a_functor, a_count, a_capacity, functor, a_index, unk0C, unk00, unk20, unk30, unk38, Unk3B to Unk83: GUESS(low)
+// BaseExtraList, BaseExtraList::data, BaseExtraList::presence, _extraData, _lock, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has the later layout, whose list has a virtual destructor
+// unk94, unk98: GUESS(low)
+// CALCED_OBJECT::count: the name is the community one; its width of 32 bits is that of the addition in TESLeveledList::AddCalcedObject
 #pragma once
 
 #include <cstddef>
@@ -32,11 +35,11 @@ public:
     class IAllocatorFunctor
     {
     public:
-        virtual bool Allocate(std::uint32_t a_num, std::uint32_t a_elementSize) = 0;
+        virtual bool Allocate(std::uint32_t a_num, std::uint32_t a_elementSize) const = 0;
         virtual bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount,
                                 std::uint32_t a_shiftCount, std::uint32_t a_backCopyCount,
-                                std::uint32_t a_elementSize) = 0;
-        virtual void Deallocate() = 0;
+                                std::uint32_t a_elementSize) const = 0;
+        virtual void Deallocate() const = 0;
         // Holds nothing to release.
         virtual ~IAllocatorFunctor() {}
     };
@@ -44,7 +47,7 @@ public:
     BSTArrayBase();   // callee at 0xce0970
     ~BSTArrayBase();  // callee at 0xce0ca0
 
-    bool InitialReserve(IAllocatorFunctor& a_functor, std::uint32_t a_count, std::uint32_t a_elementSize);  // callee at 0xce09f0
+    bool InitialReserve(const IAllocatorFunctor& a_functor, std::uint32_t a_count, std::uint32_t a_elementSize);  // callee at 0xce09f0
 
     std::uint32_t _size;  // 00
 };
@@ -57,10 +60,10 @@ public:
     // Remembers the allocator to call.
     explicit BSTArrayAllocatorFunctor(Allocator* a_allocator) : pAllocator(a_allocator) {}
 
-    bool Allocate(std::uint32_t a_num, std::uint32_t a_elementSize) override;
+    bool Allocate(std::uint32_t a_num, std::uint32_t a_elementSize) const override;
     bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount, std::uint32_t a_shiftCount,
-                    std::uint32_t a_backCopyCount, std::uint32_t a_elementSize) override;
-    void Deallocate() override;
+                    std::uint32_t a_backCopyCount, std::uint32_t a_elementSize) const override;
+    void Deallocate() const override;
     // Holds nothing to release.
     ~BSTArrayAllocatorFunctor() override {}
 
@@ -113,9 +116,8 @@ public:
 class ExtraDataList;
 
 // The ownership and condition of an item inside a container.
-class ContainerItemExtra
+struct ContainerItemExtra
 {
-public:
     bool IsDefault() const;                                                          // callee at 0x155ef0
     void AddToExtraDataList(ExtraDataList* extraList, TESBoundObject* object) const;  // callee at 0x156060
 
@@ -129,8 +131,7 @@ static_assert(sizeof(ContainerItemExtra) == 0x18, "ContainerItemExtra size");
 struct CALCED_OBJECT
 {
     TESBoundObject*    form;           // 00
-    std::uint16_t      count;          // 08
-    std::uint16_t      unk0A;          // 0A
+    std::int32_t       count;          // 08
     std::uint32_t      unk0C;          // 0C
     ContainerItemExtra containerItem;  // 10
 };
@@ -151,13 +152,27 @@ public:
 };
 static_assert(offsetof(TESLevItem, leveledList) == 0x30, "TESLevItem::leveledList offset");
 
+class BSExtraData;
+
+// Partial view: what every list of extra data holds.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData* data;      // 08
+    void*        presence;  // 10
+};
+
 class ExtraDataList
 {
 public:
     TESLevItem* GetLeveledItemBase();  // callee at 0x166f90
 
-    void* unk00;  // 00
+    BaseExtraList _extraData;  // 00
+    std::uint64_t _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 struct NiPoint3
 {
@@ -263,5 +278,11 @@ public:
     TESObjectCELL*   parentCell;  // 60
     LOADED_REF_DATA* loadedData;  // 68
     ExtraDataList    extraList;   // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_b_f4.cpp:167
 // PlayerCamera::StartFurnitureMode, FurnitureCameraState::bPathTo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PlayerCamera, PlayerCamera::cameraTarget, PlayerCamera::cameraStates, PlayerCamera::allowAutoVanityMode, TESCamera, TESCamera::SetState, a_state, TESCamera::currentState, TESCameraState, TESCameraState::id, CameraState, kFirstPerson, kFurniture, kAnimated, kThirdPerson, ThirdPersonState, PlayerInputHandler, PlayerInputHandler::inputEventHandlingEnabled, PlayerControls, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what this function uses is declared
+// Actor, ActorHandle, PlayerCamera, PlayerCamera::cameraTarget, PlayerCamera::cameraStates, PlayerCamera::allowAutoVanityMode, TESCamera, TESCamera::SetState, a_state, TESCamera::currentState, TESCameraState, TESCameraState::id, CameraState, kFirstPerson, kFurniture, kAnimated, kThirdPerson, ThirdPersonState, PlayerInputHandler, PlayerInputHandler::inputEventHandlingEnabled, PlayerControls, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what this function uses is declared
 // PlayerCamera::HasFurnitureCameraStateNowOrQueued, PlayerCamera::SetCameraState: CRASHLOGGER_PDB(59818@2026.10.24)
 // FurnitureCameraState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged unit FurnitureCameraState_8f69b0.h has the members this view leaves unnamed
 // TESFurniture, TESFurniture::entryPointDataArray, TESFurniture::workBenchData, TESObjectACTI, TESObjectACTI::soundLoop, TESObjectACTI::soundActivate, TESObjectACTI::waterForm, TESObjectACTI::flags, WorkBenchData, WorkBenchData::benchType, WorkBenchData::usesSkill, BGSKeywordForm, BGSKeywordForm::HasKeyword, a_keyword, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, BGSKeyword, TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, NiNPShortPoint3, x, y, z, BOUND_DATA, boundMin, boundMax, boundData, TESBoundAnimObject, TESFullName, fullName, TESModelTextureSwap, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, BGSDestructibleObjectForm, BGSDestructibleObjectForm::data, DestructibleObjectData, BGSOpenCloseForm, BGSSoundDescriptorForm, TESWaterForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -17,6 +17,12 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+
+class Actor;
+
+using ActorHandle = BSPointerHandle<Actor>;
 
 class TESForm
 {
@@ -242,7 +248,7 @@ public:
     void            Function8fb750();                            // callee at 0x8fb750
 
     std::uint32_t   unk38;                // 038
-    std::uint32_t   cameraTarget;         // 03C
+    ActorHandle     cameraTarget;         // 03C
     std::uint64_t   unk40[15];            // 040
     TESCameraState* cameraStates[13];     // 0B8
     std::uint64_t   unk120[8];            // 120

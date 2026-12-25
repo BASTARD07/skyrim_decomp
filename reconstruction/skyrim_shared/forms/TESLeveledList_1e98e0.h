@@ -4,15 +4,15 @@
 // Partial views: TESLeveledList and BSScrapArrayAllocator declare only what the compared function needs.
 // Adapted bodies: CALCED_OBJECT::CALCED_OBJECT follows the cited sibling unit (CC0-1.0); QBuffer and QAllocSize follow the merged bscore/BSTArray_3aa130.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140150000_c_f4_mbsscraparray-bstarray.cpp:395
-// TESLeveledList, CALCED_OBJECT, ContainerItemExtra, owner, conditional, healthMult, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESLeveledList::AddCalcedObject, arCont, apObject, aiCount, apExtra, pObject, iCount, ExtraData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESLeveledList, CALCED_OBJECT, ContainerItemExtra, owner, conditional, healthMult, TESBoundObject, form, count, containerItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); count has 16 bits there, the addition compared here has 32
+// TESLeveledList::AddCalcedObject, arCont, apObject, aiCount, apExtra: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ContainerItemExtra::IsDefault, Compare, Copy, apOther: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSScrapArray, BSScrapArrayAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSTArray_3aa130.h
 // QBuffer, QAllocSize, pBuffer, iAllocSize: from the allocator of the merged bscore/BSTArray_3aa130.h, labelled there
 // QSize, pScrapHeap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_index: GUESS(low)
+// a_index, unk0C: GUESS(low)
 // a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low); as in the merged bscore/BSTArray_3aa130.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:306 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -42,11 +42,12 @@ static_assert(sizeof(ContainerItemExtra) == 0x18, "ContainerItemExtra size");
 // One object a leveled list came up with, and how many of it.
 struct CALCED_OBJECT
 {
-    CALCED_OBJECT() : pObject(nullptr), iCount(0) {}
+    CALCED_OBJECT() : form(nullptr), count(0) {}
 
-    TESBoundObject*    pObject;    // 00
-    std::int32_t       iCount;     // 08
-    ContainerItemExtra ExtraData;  // 10
+    TESBoundObject*    form;           // 00
+    std::int32_t       count;          // 08
+    std::uint32_t      unk0C;          // 0C
+    ContainerItemExtra containerItem;  // 10
 };
 static_assert(sizeof(CALCED_OBJECT) == 0x28, "CALCED_OBJECT size");
 

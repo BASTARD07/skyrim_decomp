@@ -9,7 +9,9 @@
 // TESObjectREFR::GetRadius, TESObjectREFR::HasRadiusOverride, ExtraDataList::GetRadius, IsNearZero, value, epsilon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LOADED_REF_DATA::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_radiusMarker31df280, g_defaultRadius20a8588, kRadiusEpsilon, TESForm::unk00, ExtraDataList::unk00, unk20, unk30, unk38: GUESS(low)
+// g_radiusMarker31df280, g_defaultRadius20a8588, kRadiusEpsilon, TESForm::unk00, unk20, unk30, unk38: GUESS(low)
+// BaseExtraList, BaseExtraList::data, BaseExtraList::presence, _extraData, _lock, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has the later layout, whose list has a virtual destructor
+// unk94, unk98: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -101,13 +103,27 @@ struct LOADED_REF_DATA
 };
 static_assert(offsetof(LOADED_REF_DATA, cachedRadius) == 0x24, "LOADED_REF_DATA::cachedRadius offset");
 
+class BSExtraData;
+
+// Partial view: what every list of extra data holds.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData* data;      // 08
+    void*        presence;  // 10
+};
+
 class ExtraDataList
 {
 public:
     float GetRadius() const;  // callee at 0x16c300
 
-    void* unk00;  // 00
+    BaseExtraList _extraData;  // 00
+    std::uint64_t _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 // Partial view of an object reference.
 class TESObjectREFR : public TESForm
@@ -125,7 +141,13 @@ public:
     TESObjectCELL*   parentCell;  // 60
     LOADED_REF_DATA* loadedData;  // 68
     ExtraDataList    extraList;   // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 
 extern TESBoundObject* g_radiusMarker31df280;   // data at 0x31df280

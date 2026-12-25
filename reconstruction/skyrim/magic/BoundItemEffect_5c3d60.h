@@ -11,12 +11,16 @@
 // a_object, a_extraList, a_count, a_fromRefr, a_draw, a_spell, a_caster, a_effect, a_actor, a_slot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BoundItemEffect::Function5c3d60, BoundItemEffect::Function5c3eb0, AIProcess::Function728520, AIProcess::Function726fa0, ActorEquipManager::Function6dc610, TESForm::Function1d7470, BGSDefaultObjectManager::Function38fa50: GUESS(low); neutral names for callees
 // g_actorEquipManager31a42f8, a_sink, a_weapon, a_spells, weapon, process, slot, handle: GUESS(low)
-// Slot00 to SlotA5, unk00, unk08, unk0C, unk14, unk1B, unk20, unk38, unk48, unk58, unk8C, unk90: GUESS(low); neutral names
+// BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// Slot00 to SlotA5, unk00, unk08, unk0C, unk14, unk1B, unk20, unk38, unk48, unk58, unk8C: GUESS(low); neutral names
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+
+class Actor;
 class ActiveEffect;
 class BGSEquipSlot;
 class ExtraDataList;
@@ -25,7 +29,7 @@ class SpellItem;
 class TESObjectREFR;
 struct ActorInventoryEvent;
 
-using ActorHandle = std::uint32_t;  // a pointer handle to an actor
+using ActorHandle = BSPointerHandle<Actor>;
 
 enum class FormType : std::uint8_t
 {
@@ -199,11 +203,6 @@ public:
     virtual void Slot58();  // 58
     virtual void Slot59();  // 59
     virtual void AddObjectToContainer(TESBoundObject* a_object, ExtraDataList* a_extraList, std::int32_t a_count, TESObjectREFR* a_fromRefr);  // 5A
-};
-
-class Actor : public TESObjectREFR
-{
-public:
     virtual void Slot5B();  // 5B
     virtual void Slot5C();  // 5C
     virtual void Slot5D();  // 5D
@@ -275,6 +274,11 @@ public:
     virtual void Slot9F();  // 9F
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
+};
+
+class Actor : public TESObjectREFR
+{
+public:
     virtual void SlotA2();  // A2
     virtual void SlotA3();  // A3
     virtual void SlotA4();  // A4

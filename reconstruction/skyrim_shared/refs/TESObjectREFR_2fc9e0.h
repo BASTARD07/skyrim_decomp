@@ -17,6 +17,8 @@
 // CopyFrom, sourceLength, copied, a_maxLength, a_length: GUESS(low); the names of the merged unit unmapped/support/BSStringT_19ebc0.h
 // Function2fd880, HasSearchableBase, Function2eeb70, searchable, name, result, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
 // ap3D, arProjects, a_object, a_modelName, a_outGraphPath, GetText, a_text, a_other, a_item, a_allocator, a_allocSize, a_itemSize, a_elementSize, functor, slot, base, size, unk00, unk20, unk30, unk38: GUESS(low)
+// TESObjectCELL, LOADED_REF_DATA, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk70, unk94, unk98: GUESS(low)
 #pragma once
 
 #include <algorithm>
@@ -26,6 +28,8 @@
 #include <new>
 
 class NiAVObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
 
 enum class FormType : std::uint8_t
 {
@@ -66,7 +70,7 @@ public:
         }
     }
 
-    bool Set(const char* a_text, std::uint32_t a_maxLength);  // callee at 0x19ebc0
+    bool Set(const char* a_text, std::uint32_t a_maxLength);  // own body at 0x19ebc0, compared in the merged unit unmapped/support/BSStringT_19ebc0.h; called out of line here
 
     // The text, never null.
     const char* GetText() const { return pString ? pString : ""; }
@@ -96,7 +100,7 @@ private:
 // Replaces the text, cutting it to the storage and to a_maxLength when that is not zero.
 // Returns whether any characters were to be copied.
 template <std::uint32_t N>
-bool BSStaticStringT<N>::Set(const char* a_text, std::uint32_t a_maxLength)
+inline bool BSStaticStringT<N>::Set(const char* a_text, std::uint32_t a_maxLength)
 {
     const std::uint32_t sourceLength = a_text ? static_cast<std::uint32_t>(std::strlen(a_text)) : 0;
     std::uint32_t       size = (a_maxLength ? a_maxLength : sourceLength) + 1;
@@ -130,11 +134,11 @@ public:
     class IAllocatorFunctor
     {
     public:
-        virtual bool Allocate(std::uint32_t a_num, std::uint32_t a_elementSize) = 0;
+        virtual bool Allocate(std::uint32_t a_num, std::uint32_t a_elementSize) const = 0;
         virtual bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount,
                                 std::uint32_t a_shiftCount, std::uint32_t a_backCopyCount,
-                                std::uint32_t a_elementSize) = 0;
-        virtual void Deallocate() = 0;
+                                std::uint32_t a_elementSize) const = 0;
+        virtual void Deallocate() const = 0;
         // Holds nothing to release.
         virtual ~IAllocatorFunctor() {}
     };
@@ -152,10 +156,10 @@ public:
     // Remembers the allocator to call.
     explicit BSTArrayAllocatorFunctor(Allocator* a_allocator) : allocator(a_allocator) {}
 
-    bool Allocate(std::uint32_t a_num, std::uint32_t a_elementSize) override;
+    bool Allocate(std::uint32_t a_num, std::uint32_t a_elementSize) const override;
     bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount, std::uint32_t a_shiftCount,
-                    std::uint32_t a_backCopyCount, std::uint32_t a_elementSize) override;
-    void Deallocate() override;
+                    std::uint32_t a_backCopyCount, std::uint32_t a_elementSize) const override;
+    void Deallocate() const override;
     // Holds nothing to release.
     ~BSTArrayAllocatorFunctor() override {}
 
@@ -258,9 +262,18 @@ public:
 
     bool PopulateGraphProjectsToLoad(const NiAVObject* ap3D, BSScrapArray<BSStaticStringT<260>>& arProjects) const;  // compared: 0x2fc9e0
 
-    std::uint64_t unk20[2];  // 20
-    std::uint64_t unk30;     // 30
-    std::uint64_t unk38;     // 38
-    OBJ_REFR      data;      // 40
+    std::uint64_t    unk20[2];      // 20
+    std::uint64_t    unk30;         // 30
+    std::uint64_t    unk38;         // 38
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70
+    std::uint16_t    refScale;      // 90
+    std::int8_t      modelState;    // 92
+    bool             preDestroyed;  // 93
+    std::uint32_t    unk94;         // 94
+    std::uint64_t    unk98;         // 98
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");

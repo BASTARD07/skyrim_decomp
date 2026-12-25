@@ -6,12 +6,14 @@
 // ExtraFollower, ExtraFollower::actorFollowers, ExtraFollower::FollowerInfo, FollowerInfo::actor, FollowerInfo::intendedFollowDistance, BSExtraData, BSExtraData::next, TESForm, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraFollower::RemoveNonFollowers: SYMBOLS(tesv-2013-map)
-// Actor::IsFollowing, pTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/actors/Character_69ff80.h (open pull request 4855, not merged)
+// Actor::IsFollowing, pTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, a_handle, a_out, ActorPointer18ff80: STANDIN GUESS(low); as in the merged skyrim/magic/CommandEffect_5c4d80.h
 // ArraySize180a90, Move, count, a_items, a_to, a_from, a_count, a_itemSize, FollowerArray, Iterator, item, a_item, a_other, items, capacity, unk0C, sizeInfo, IndexOf, FollowerArray::data, FollowerArray::size, Clear, Erase, a_where, index, Begin, End: GUESS(low) STANDIN; mostly as in the merged bscore/ErasableArray190370.h
 // unk1B, unk1C, unk14, kFollowerContext, a_leader, it, last, follower: GUESS(low)
 // Adapted bodies: FollowerArray follows the merged bscore/ErasableArray190370.h (the cited sibling file has begin, end and Erase of the same form); HandleManager18ff80 follows the merged skyrim/magic/CommandEffect_5c4d80.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140604520.cpp:43 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESObjectCELL, LOADED_REF_DATA, parentCell, loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk30, unk70: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -35,9 +37,19 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+// Partial view.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
+public:
+    std::uint8_t     unk30[0x30];  // 30
+    TESObjectCELL*   parentCell;   // 60
+    LOADED_REF_DATA* loadedData;   // 68
+    std::uint8_t     unk70[0x30];  // 70
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Actor : public TESObjectREFR
 {

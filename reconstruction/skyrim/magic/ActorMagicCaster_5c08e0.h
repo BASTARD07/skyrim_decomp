@@ -4,83 +4,30 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_3_o2.cpp:452
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:925
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:1730
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ActorMagicCaster, ActorMagicCaster::castingArtData, ActorMagicCaster::actor, ActorMagicCaster::light, ActorMagicCaster::castingSource, ActorMagicCaster::flags, ActorMagicCaster::GetCasterAsActor, ActorMagicCaster::GetMagicNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefAttachTechniqueInput, RefAttachTechniqueInput::attachedArt, RefAttachTechniqueInput::physicsWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, Actor::selectedSpells, Actor::parentCell, TESObjectCELL, TESObjectCELL::GetbhkWorld, bhkWorld, MagicItem, MagicItem::GetAVEffect, EffectSetting, TESObjectLIGH, NiAVObject, NiNode, NiLight, BSLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectSetting::EffectSettingData, EffectSetting::EffectSettingData::light, EffectSetting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject, NiRefObject::~NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::_refCount, NiPointer, NiPointer::operator=, NiPointer::_ptr, a_ptr, kCastingArtAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
+// kCastingArtAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectSetting::GetLight, CastingFlags, CastingFlags::bits, CastingFlags::Test: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectLIGH::GenDynamic: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named in the comments of the cited light body
 // ActorMagicCaster::AttachLight: SYMBOLS(fo4-pdb); guess: that this step is the function of that name
 // ShadowSceneNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // RefAttachTechniqueInput::AttachNodes, ShadowSceneNode::FindQueuedAddLight, RunCollisionCommandE, Actor::GetCurrentProcessType, g_shadowSceneNode20d68b0: GUESS(low); the names merged units give these callees and this global, as skyrim/magic/ActorMagicCaster_5c0700.h does with Function5c0cd0
-// ActorMagicCaster::Function5c08e0, ActorMagicCaster::Function5c0cd0, CastingFlags::Set, kProcessHigh, a_bit, a_niLight, a_reference, a_node, a_dynamic, a_useRadius, a_affectOwnerOnly, a_object, a_option, a_intoChildren, a_force, source, spell, spellLight, node, created, old, count: GUESS(low)
-// Slot00 to Slot0D, unk00, unk008, unk0C, unk18, unk38, unk60, unk68, unkB0, unkC0, unkD0: GUESS(low); neutral names
+// ActorMagicCaster::Function5c08e0, ActorMagicCaster::Function5c0cd0, CastingFlags::Set, kProcessHigh, a_bit, a_niLight, a_reference, a_node, a_dynamic, a_useRadius, a_affectOwnerOnly, a_object, a_option, a_intoChildren, a_force, source, spell, spellLight, node, created: GUESS(low)
+// Slot00 to Slot0D, unk00, unk008, unk18, unk38, unk68, unkB0, unkC0, unkD0: GUESS(low); neutral names
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+
+#include "../../gamebryo/nimain/NiPointer.h"
 
 class bhkWorld;
 class NiAVObject;
 class NiLight;
 class NiNode;
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    void IncRefCount()
-    {
-        // the reference count is shared between threads
-        _InterlockedIncrement(&_refCount);
-    }
-
-    void DecRefCount()
-    {
-        // the last reference given back deletes the object
-        const long count = _InterlockedDecrement(&_refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    // volatile: the count is changed with interlocked operations, as in the community class
-    volatile long _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
-static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-
-// A smart pointer that holds one reference to its object.
-template <class T>
-class NiPointer
-{
-public:
-    // Swaps the held object for another one.
-    NiPointer& operator=(T* a_ptr)
-    {
-        T* const old = _ptr;
-        if (old != a_ptr) {
-            if (a_ptr) {
-                a_ptr->IncRefCount();
-            }
-            _ptr = a_ptr;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr;  // 00
-};
 
 class BSLight : public NiRefObject
 {

@@ -14,20 +14,19 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Projectile::AimAtPoint, arTargetLocation, GetGravity, pt, fLength, fRecip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Projectile, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, objectReference, angle, location, BGSProjectile, BGSProjectileData, gravity, NiPoint3, x, y, z, a_x, a_y, a_z, Length, Unitize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Projectile, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, objectReference, angle, location, TESBoundObject, BGSProjectile, BGSProjectileData, gravity, NiPoint3, x, y, z, a_x, a_y, a_z, Length, Unitize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::SetRotationX, NiPoint3::GetPolarAngle: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::Function2f0e20: GUESS(low); called like SetRotationX for the Z axis
 // TestBit, a_flags, a_bit: GUESS(low); the name and form of the merged skyrim_shared/refs/Projectile.h
-// flagsAndTypes, kGrenadeBit, a_angle, a_value, unk00: GUESS(low); the flags word and the types word of the record, read as one number
+// flagsAndTypes, kGrenadeBit, a_angle, a_value, unk00, unk08, unk30: GUESS(low); the flags word and the types word of the record, read as one number
 #pragma once
 
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 
-class NiPoint3
+struct NiPoint3
 {
-public:
     // Leaves the coordinates unset.
     NiPoint3() {}
     // Takes the three coordinates.
@@ -77,8 +76,17 @@ struct BGSProjectileData
     float         gravity;        // 04
 };
 
+class TESBoundObject
+{
+public:
+    virtual ~TESBoundObject();  // 00
+
+    std::uint8_t unk08[0x28];  // 08
+};
+static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
+
 // Partial view of BGSProjectile: the data record.
-class BGSProjectile
+class BGSProjectile : public TESBoundObject
 {
 public:
     // The grenade bit of the types word, counted from the start of the record.
@@ -87,15 +95,16 @@ public:
     // The gravity of the projectile; a grenade falls with full gravity.
     float GetGravity() const { return TestBit(data.flagsAndTypes, kGrenadeBit) ? 1.0f : data.gravity; }
 
-    std::uint8_t      unk00[0x80];  // 00
+    std::uint8_t      unk30[0x50];  // 30
     BGSProjectileData data;         // 80
 };
+static_assert(offsetof(BGSProjectile, data) == 0x80, "BGSProjectile::data offset");
 
 struct OBJ_REFR
 {
-    BGSProjectile* objectReference;  // 00
-    NiPoint3       angle;            // 08
-    NiPoint3       location;         // 14
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
 };
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 

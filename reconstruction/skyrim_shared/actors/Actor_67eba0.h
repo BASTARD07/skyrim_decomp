@@ -11,7 +11,7 @@
 // BGSKeywordForm, BGSKeywordForm::InitializeDataComponent, BGSKeywordForm::ClearDataComponent, BGSKeywordForm::CopyComponent, BGSKeywordForm::HasKeyword, BGSKeywordForm::GetDefaultKeyword, BGSKeywordForm::ForEachKeyword, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, BSContainer, BSContainer::ForEachResult, kContinue, kStop, a_rhs, a_keyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::GetKeywordForm: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function320140, a_list, a_form: GUESS(low); as in the merged unit skyrim_shared/conditions/ConditionFunctions_338d20.h, an index that is negative when the form is absent
-// VendorKeywordVisitor::list, kKeyFormType, unk000, unk00, unk08, unk0B, unk0C, unk10, unk1B, unk20: GUESS(low)
+// VendorKeywordVisitor::list, kKeyFormType, unk000, unk08, unk0B, unk0C, unk10, unk1B, unk20: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -12,7 +12,9 @@
 // BSFixedString::QEmptyString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of BSFixedString there (include/BSFixedString.h:41)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // BGSEntryPointFunctionDataBooleanGraphVariable::variable: GUESS(low); as in the merged BGSEntryPointFunctionDataBooleanGraphVariable_38e5b0.h
-// Functionbd3040, a_reference, a_name, a_value, g_entryPointGraphVariableArgCount, kFunctionSetGraphVariable, unk10: GUESS(low)
+// BShkbAnimationGraph::SetGraphVariableBool: CRASHLOGGER_PDB(59818@2026.10.24); it names 0xbd3040 so, and the merged gamebryo/nianimation/BShkbAnimationGraph_bd6c20.cpp has the same body at another address
+// BShkbAnimationGraph, a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// g_entryPointGraphVariableArgCount, kFunctionSetGraphVariable, unk10: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -44,8 +46,13 @@ public:
 };
 static_assert(sizeof(BSFixedStringCI) == 0x8, "BSFixedStringCI size");
 
-// Sets a yes-or-no variable of the animation graphs of a reference.
-bool Functionbd3040(TESObjectREFR* a_reference, const BSFixedString& a_name, bool a_value);  // callee at 0xbd3040
+// The animation graph of an actor or object.
+class BShkbAnimationGraph
+{
+public:
+    // Sets a yes-or-no variable; false when the graph has none of that name.
+    bool SetGraphVariableBool(const BSFixedString& a_variableName, bool a_in);  // callee at 0xbd3040
+};
 
 class BGSEntryPointFunctionData
 {

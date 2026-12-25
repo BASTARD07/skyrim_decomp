@@ -7,17 +7,18 @@
 // Adapted bodies: SetBooleanGraphVariableFunction follows the sibling body cited here (CC0-1.0); the header names its own.
 #include "BGSEntryPointFunction_38dec0.h"
 
-// Turns on the animation variable the entry names, on the reference in the first argument.
+// Turns on the animation variable the entry names, in the animation graph the first argument points to. The cited sibling
+// takes that argument for a reference; the callee reads the members of a graph from it.
 void BGSEntryPointFunction::SetBooleanGraphVariableFunction(TESObjectREFR*, std::uint32_t aeFunctionType, std::uint8_t acArgumentCount, void** apFunctionArgument, BGSEntryPointFunctionData* apData)
 {
     if (aeFunctionType == kFunctionSetGraphVariable && CheckArguments(acArgumentCount, apFunctionArgument)) {
         // NOTE: original: a missing entry passes this test and is read below all the same.
         if (!apData || apData->GetType() == BGSEntryPointFunctionData::FunctionType::kBooleanGraphVariable) {
             const BGSEntryPointFunctionDataBooleanGraphVariable* variable = static_cast<const BGSEntryPointFunctionDataBooleanGraphVariable*>(apData);
-            TESObjectREFR* reference = static_cast<TESObjectREFR*>(apFunctionArgument[0]);
-            if (reference && std::strlen(variable->GetText()) != 0) {
+            BShkbAnimationGraph* graph = static_cast<BShkbAnimationGraph*>(apFunctionArgument[0]);
+            if (graph && std::strlen(variable->GetText()) != 0) {
                 const BSFixedStringCI name(variable->GetText());
-                Functionbd3040(reference, name, true);
+                graph->SetGraphVariableBool(name, true);
             }
         }
     }

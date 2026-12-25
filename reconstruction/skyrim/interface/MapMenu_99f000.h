@@ -1,10 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Code origin: original, from the listing and community declarations, except TESObjectREFR::GetParentCell, which follows CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MapMenu, IMapCameraCallbacks, IMapCameraCallbacks::Unk_00, IMapCameraCallbacks::Unk_01, IMapCameraCallbacks::~IMapCameraCallbacks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); which of the first two slots the compared function fills is a guess
 // MapMenu::localMapMenu, MapMenu::cameraRootRef, LocalMapMenu::unk30, LocalMapMenu::unk34, LocalMapMenu::unk38, LocalMapMenu::unk3C: CRASHLOGGER_PDB(59818@2026.10.24)
 // IMenu, IMenu::uiMovie, IMenu::menuFlags, UI_MENU_FLAGS, UI_MENU_FLAGS::kUsesCursor, GFxMovieView, GFxMovieView::SetMouseCursorCount, a_count, LocalMapMenu, MenuOpenCloseEvent, BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kShow, IUIMessageData, a_menuName, a_type, a_data, InterfaceStrings, InterfaceStrings::cursorMenu, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kShow, IUIMessageData, a_menuName, a_type, a_data, InterfaceStrings, InterfaceStrings::cursorMenu, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, TESObjectREFR::parentCell, TESObjectREFR::GetParentCell, TESObjectCELL, PlayerCharacter, TutorialMenu, TutorialMenu::OpenTutorialMenu, a_tutorial, DEFAULT_OBJECT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::IsInInteriorOrOutsideWorld: GUESS(low); as the merged unit skyrim_shared/refs/TESObjectREFR_2f3da0.cpp
 // MapMenu::Function99e640, a_useWorldMap: GUESS(low); as the merged unit skyrim/interface/MapMenu_99ed20.h
@@ -26,7 +26,7 @@ struct MenuOpenCloseEvent;
 class BSFixedString
 {
 public:
-    const char* data;  // 00
+    const char* _data;  // 00
 };
 
 enum class UI_MESSAGE_TYPE

@@ -6,14 +6,14 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/navmeshsearchhide.cpp:284
 // NavMeshSearchHide, NavMeshSearchHide::IsGoalNode, apNode, rCurrentHideRequest, ThreatLocation, avoidNodes, minDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // XYLength, BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetEdgeCover, aiEdge: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the sibling member is NavMeshTriangle_GetEdgeCover
+// GetEdgeCover: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the sibling member is NavMeshTriangle_GetEdgeCover
 // NavMeshMath_Get2DBaryCentricCoord: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSFastNavmeshTriHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AStarNode, NodeData, pNavMesh, usTriangle, Location, GetCostForPoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in NavMeshSearchFitSphere_4eb2d0.h (open pull request 4855, not merged)
+// AStarSearch::GetNodeConnections, AStarNode, NodeData, pNavMesh, usTriangle, Location, GetCostForPoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PathingRequestHide: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmesh, BSNavmeshTriangle, vertices, triangles, NiPoint3, x, y, z, a_rhs, BSTArray, BSTArray::operator[], BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the array members are the stored values behind the accessors of those names
 // BSNavmeshTriangle::flags, HasCover, kCoverMask, kCoverShift, kCoverBits, kCoverValueMask: GUESS(low)
-// a_point, a_vertex0, a_vertex1, a_vertex2, a_coords, GetVertices, a_index, unkA0, unk00, unk08, unk0C, unk14, unk1B8: GUESS(low)
+// a_edge, a_point, a_vertex0, a_vertex1, a_vertex2, a_coords, GetVertices, a_index, unkA0, unk00, unk08, unk0C, unk14, unk1B8: GUESS(low)
 // NiPoint3::operator- resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 (MIT; not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -60,7 +60,7 @@ struct BSNavmeshTriangle
     bool HasCover() const { return (flags & kCoverMask) > 0; }
 
     // The cover value of one edge.
-    std::uint8_t GetEdgeCover(int aiEdge) const { return static_cast<std::uint8_t>(flags >> (kCoverShift + aiEdge * kCoverBits)) & kCoverValueMask; }
+    std::uint8_t GetEdgeCover(int a_edge) const { return static_cast<std::uint8_t>(flags >> (kCoverShift + a_edge * kCoverBits)) & kCoverValueMask; }
 
     // The indices of the three corners.
     void GetVertices(std::uint16_t& a_vertex0, std::uint16_t& a_vertex1, std::uint16_t& a_vertex2) const

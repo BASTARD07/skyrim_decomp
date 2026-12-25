@@ -138,7 +138,7 @@ extern PlayerCharacter*    g_player3230778;
 extern float               g_secondsSinceLastFrame3275608;
 extern float               g_updateTime219e5f0;
 extern float               g_lastUpdateTime21a3798;
-extern bool                g_skipFlag32303b3;
+extern std::uint8_t        g_skipFlag32303b3;
 
 // Partial view: the members after freezeTime are left out.
 class Main

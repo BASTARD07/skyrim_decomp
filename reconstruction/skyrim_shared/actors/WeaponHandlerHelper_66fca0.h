@@ -5,13 +5,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_d_f4.cpp:231
 // WeaponHandlerHelper, WeaponHandlerHelper::WeaponSheatheHandler: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::ReparentWeapon, a_weaponToReparent, a_draw, a_isLeftHand, ActorState::SetWeaponMagicDrawn, PlayerCamera::IsCameraTarget: SYMBOLS(tesv-2013-map); as in the merged unit skyrim/controls/WeaponRightSwingHandler.h
-// TESForm, TESForm::formType, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, ActorState::actorState1, ActorState::actorState2, Actor, Actor::currentProcess, PlayerCharacter, Actor::IsOnMount, TESObjectREFR::GetHandle, Actor::GetEquippedObject, a_leftHand, ActorHandle, ObjectRefHandle, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm, TESForm::formType, TESObjectREFR, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectCELL, MagicTarget, ActorValueOwner, ActorState, ActorState::actorState1, ActorState::actorState2, Actor, Actor::currentProcess, PlayerCharacter, Actor::IsOnMount, TESObjectREFR::GetHandle, Actor::GetEquippedObject, a_leftHand, ActorHandle, ObjectRefHandle, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // AIProcess, AIProcess::GetEquippedLeftHand, AIProcess::GetEquippedRightHand, PlayerCamera, PlayerCamera::cameraTarget, PlayerCamera::UpdateThirdPerson, a_weaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // SendHUDMessage, SendHUDMessage::PopHUDMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // CreateRefHandle17e4b0, a_outHandle, a_ref, AIProcess::Function728500, g_playerCamera31a5478, g_actor31df300, g_player3230778, a_modeName: GUESS(low); as in the merged units that use those addresses
 // HandChange728500, HandChange728500::kind, HandChange728500::leftHand, a_change, kChangeKind, Actor::GetHandWeapon, a_actor, kWeaponFormType, g_hudMode191c180: GUESS(low)
 // g_invalidHandle219e55c: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_372630.h
-// Slot01 to SlotB3, unk000, unk08, unk1B, unk30, unk0D0: GUESS(low); slots and regions no code here uses
+// Slot01 to SlotB3, unk000, unk08, unk1B, unk30, unk70, unk0D0: GUESS(low); slots and regions no code here uses
 // BSHandleRefObject, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -22,6 +22,7 @@
 
 class Actor;
 class TESObjectREFR;
+class TESObjectCELL;
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
@@ -93,6 +94,38 @@ public:
     virtual void Slot38();  // 38
     virtual void Slot39();  // 39
     virtual void Slot3A();  // 3A
+
+    std::uint8_t unk08[0x12];  // 08
+    std::uint8_t formType;     // 1A
+    std::uint8_t unk1B[0x05];  // 1B
+};
+static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+constexpr std::uint8_t kWeaponFormType = 0x29;
+
+class TESObjectWEAP : public TESForm
+{
+};
+
+// What a hand turns into; the callee's use of it is not known.
+struct HandChange728500
+{
+    std::uint32_t kind;      // 00
+    bool          leftHand;  // 04
+};
+
+class AIProcess
+{
+public:
+    TESForm* GetEquippedLeftHand();                               // compared callee: 0x6eb4a0
+    TESForm* GetEquippedRightHand();                              // compared callee: 0x6eb4b0
+    void     Function728500(const HandChange728500& a_change);  // compared callee: 0x728500
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D
@@ -197,37 +230,6 @@ public:
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
 
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[0x05];  // 1B
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-constexpr std::uint8_t kWeaponFormType = 0x29;
-
-class TESObjectWEAP : public TESForm
-{
-};
-
-// What a hand turns into; the callee's use of it is not known.
-struct HandChange728500
-{
-    std::uint32_t kind;      // 00
-    bool          leftHand;  // 04
-};
-
-class AIProcess
-{
-public:
-    TESForm* GetEquippedLeftHand();                               // compared callee: 0x6eb4a0
-    TESForm* GetEquippedRightHand();                              // compared callee: 0x6eb4b0
-    void     Function728500(const HandChange728500& a_change);  // compared callee: 0x728500
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
     // The reference's handle, or the empty one when no one holds the reference any more.
     ObjectRefHandle GetHandle()
     {
@@ -239,7 +241,10 @@ public:
         return handle;
     }
 
-    std::uint8_t unk30[0x70];  // 30
+    std::uint8_t   unk30[0x30];  // 30
+    TESObjectCELL* parentCell;   // 60
+    void*          loadedData;   // 68
+    std::uint8_t   unk70[0x30];  // 70
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 

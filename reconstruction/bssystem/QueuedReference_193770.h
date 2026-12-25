@@ -12,6 +12,8 @@
 // TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR, Load3D, a_backgroundLoading, ShouldBackgroundClone, Get3D2, NiAVObject, NiRefObject, DeleteThis, DecRefCount, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueuedEntry, QueuedHandle, QueuedHandleArray, entry, inlineCapacity, heapItems, inlineItems, count, kStateLoaded, kStateFailed, kStateMask, ctrl, data, g_tes32303b8, uiMemoryContext: GUESS(low); names of merged units of this project
 // IsReady, kNoModel, refCount, ReferencePtr, Unk_01 to Unk_6F, Unk01 to Unk17, unk00, unk04, unk08, unk10, unk1B, unk1C, unk8C, unk90, unk2C4, unk2D0, unk2D8: GUESS(low)
+// TESObjectCELL, LOADED_REF_DATA, parentCell, loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk30, unk70: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -121,7 +123,10 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// Partial view: the members after the handle reference count are left out.
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+// Partial view.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -181,7 +186,13 @@ public:
     virtual NiAVObject* Get3D2() const;  // 70, own body at 0x2ebce0
 
     bool GetVisibleDistant() const;  // callee at 0x2e49c0
+
+    std::uint8_t     unk30[0x30];  // 30
+    TESObjectCELL*   parentCell;   // 60
+    LOADED_REF_DATA* loadedData;   // 68
+    std::uint8_t     unk70[0x30];  // 70
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ReferencePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;

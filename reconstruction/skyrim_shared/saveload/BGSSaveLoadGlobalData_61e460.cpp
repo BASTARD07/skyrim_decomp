@@ -37,6 +37,6 @@ void BGSSaveLoadGlobalData::LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
             }
         }
     }
-    apLoadGameBuffer->LoadDataEndian(&g_crossfadeTime31a57dc, sizeof(g_crossfadeTime31a57dc), sizeof(g_crossfadeTime31a57dc));
-    apLoadGameBuffer->LoadDataEndian(&g_crossfadeTime31a57d8, sizeof(g_crossfadeTime31a57d8), sizeof(g_crossfadeTime31a57d8));
+    apLoadGameBuffer->LoadDataEndian(&g_crossfadeElapsed, sizeof(g_crossfadeElapsed), sizeof(g_crossfadeElapsed));
+    apLoadGameBuffer->LoadDataEndian(&g_crossfadeDuration, sizeof(g_crossfadeDuration), sizeof(g_crossfadeDuration));
 }

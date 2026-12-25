@@ -6,12 +6,14 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor_magic.cpp:1449 (the shorter InitiateMovementBlockedPackage of an earlier game; read after drafting, nothing was taken from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_b_f4.cpp:300 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor::InitiateMovementBlockedPackage, Actor::StopMoving, afDelta, Actor::GetProcessLevel, TESPackage::CreatePackage, TESPackage::CalculateProcedureType, TESPackage::CopyAllFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, ActorState::actorState1, ActorState::actorState2, ActorState::GetFlyState, FLY_STATE, Actor, Actor::currentProcess, Actor::PutCreatedPackage, a_package, a_tempPackage, a_createdPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, ActorState::actorState1, ActorState::actorState2, ActorState::GetFlyState, FLY_STATE, ATTACK_STATE_ENUM, Actor, Actor::currentProcess, Actor::PutCreatedPackage, a_package, a_tempPackage, a_createdPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ActorState1, ActorState1::movingBack, ActorState1::movingForward, ActorState1::movingRight, ActorState1::movingLeft, ActorState1::unk04, ActorState1::walking, ActorState1::running, ActorState1::sprinting, ActorState1::sneaking, ActorState1::swimming, ActorState1::unk11, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess, AIProcess::currentPackage, AIProcess::processLevel, PROCESS_TYPE, ActorPackage, ActorPackage::package, TESPackage, TESPackage::packData, PACKAGE_DATA, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, PACKAGE_PROCEDURE_TYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // kNone, kPerching, kMiddleHigh, kMustComplete, kMovementBlocked, kSpectator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::IsDoingFavor, AIProcess::HasRunOncePackage, Actor::IsInActiveCombat: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::GetPackageThatIsRunning, a_packageType: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6f3370.h
+// Actor::IsDoingFavor, Actor::GetPackageThatIsRunning: GUESS(low); inline accessors with the null test, named after the functions of the process they call
+// The powerof3 CommonLibSSE source has a similar accessor Actor::IsDoingFavor; it was found after this one was written and was not used
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // kMemContextActor, kFullStop, a_other, a_owner, unk00, unk000, unk05, unk08, unk20, unk028, unk0D0, Slot01 to SlotDE: GUESS(low)
 #pragma once
@@ -85,6 +87,70 @@ public:
     virtual void Slot38();  // 38
     virtual void Slot39();  // 39
     virtual void Slot3A();  // 3A
+
+    std::uint8_t unk08[0x18];  // 08
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+enum PACKAGE_PROCEDURE_TYPE : std::uint32_t
+{
+    kSpectator = 24,
+    kMovementBlocked = 36
+};
+
+struct PACKAGE_DATA
+{
+    static constexpr std::uint32_t kMustComplete = 1 << 2;
+
+    std::uint32_t packFlags;  // 0
+    std::uint8_t  packType;   // 4
+    std::uint8_t  unk05[7];   // 5
+};
+static_assert(sizeof(PACKAGE_DATA) == 0x0C, "PACKAGE_DATA size");
+
+class TESPackage : public TESForm
+{
+public:
+    static TESPackage* CreatePackage(PACKAGE_PROCEDURE_TYPE a_packageType);  // compared callee: 0x496a80
+    void               CalculateProcedureType(Actor* a_owner);        // callee at 0x49c530
+    void               CopyAllFlags(const TESPackage* a_other);       // callee at 0x496fb0
+
+    PACKAGE_DATA packData;  // 20
+};
+static_assert(offsetof(TESPackage, packData) == 0x20, "TESPackage::packData offset");
+
+// What the actor's process runs at the moment.
+class ActorPackage
+{
+public:
+    std::uint8_t unk00[0x08];  // 00
+    TESPackage*  package;      // 08
+};
+
+enum class PROCESS_TYPE
+{
+    kNone = -1,
+    kMiddleHigh = 1
+};
+
+class AIProcess
+{
+public:
+    bool        IsDoingFavor() const;       // compared callee: 0x6f5120
+    bool        HasRunOncePackage() const;  // compared callee: 0x7231e0
+    TESPackage* GetPackageThatIsRunning();  // compared callee: 0x6e9a80
+
+    std::uint8_t unk000[0x18];    // 000
+    ActorPackage currentPackage;  // 018
+    std::uint8_t unk028[0x10F];   // 028
+    std::uint8_t processLevel;    // 137
+};
+static_assert(offsetof(AIProcess, currentPackage) == 0x18, "AIProcess::currentPackage offset");
+static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
+
+class TESObjectREFR : public TESForm
+{
+public:
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D
@@ -189,69 +255,6 @@ public:
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
 
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-enum PACKAGE_PROCEDURE_TYPE : std::uint32_t
-{
-    kSpectator = 24,
-    kMovementBlocked = 36
-};
-
-struct PACKAGE_DATA
-{
-    static constexpr std::uint32_t kMustComplete = 1 << 2;
-
-    std::uint32_t packFlags;  // 0
-    std::uint8_t  packType;   // 4
-    std::uint8_t  unk05[7];   // 5
-};
-static_assert(sizeof(PACKAGE_DATA) == 0x0C, "PACKAGE_DATA size");
-
-class TESPackage : public TESForm
-{
-public:
-    static TESPackage* CreatePackage(PACKAGE_PROCEDURE_TYPE a_packageType);  // compared callee: 0x496a80
-    void               CalculateProcedureType(Actor* a_owner);        // callee at 0x49c530
-    void               CopyAllFlags(const TESPackage* a_other);       // callee at 0x496fb0
-
-    PACKAGE_DATA packData;  // 20
-};
-static_assert(offsetof(TESPackage, packData) == 0x20, "TESPackage::packData offset");
-
-// What the actor's process runs at the moment.
-class ActorPackage
-{
-public:
-    std::uint8_t unk00[0x08];  // 00
-    TESPackage*  package;      // 08
-};
-
-enum class PROCESS_TYPE
-{
-    kNone = -1,
-    kMiddleHigh = 1
-};
-
-class AIProcess
-{
-public:
-    bool        IsDoingFavor() const;       // compared callee: 0x6f5120
-    bool        HasRunOncePackage() const;  // compared callee: 0x7231e0
-    TESPackage* GetPackageThatIsRunning();  // compared callee: 0x6e9a80
-
-    std::uint8_t unk000[0x18];    // 000
-    ActorPackage currentPackage;  // 018
-    std::uint8_t unk028[0x10F];   // 028
-    std::uint8_t processLevel;    // 137
-};
-static_assert(offsetof(AIProcess, currentPackage) == 0x18, "AIProcess::currentPackage offset");
-static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
-
-class TESObjectREFR : public TESForm
-{
-public:
     std::uint8_t unk20[0x80];  // 20
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
@@ -271,6 +274,8 @@ public:
     virtual ~ActorValueOwner();  // 00
 };
 
+enum class ATTACK_STATE_ENUM : std::uint32_t;
+
 enum class FLY_STATE : std::uint32_t
 {
     kNone = 0,
@@ -279,22 +284,22 @@ enum class FLY_STATE : std::uint32_t
 
 struct ActorState1
 {
-    std::uint32_t movingBack : 1;        // 0:00
-    std::uint32_t movingForward : 1;     // 0:01
-    std::uint32_t movingRight : 1;       // 0:02
-    std::uint32_t movingLeft : 1;        // 0:03
-    std::uint32_t unk04 : 2;             // 0:04
-    std::uint32_t walking : 1;           // 0:06
-    std::uint32_t running : 1;           // 0:07
-    std::uint32_t sprinting : 1;         // 0:08
-    std::uint32_t sneaking : 1;          // 0:09
-    std::uint32_t swimming : 1;          // 0:10
-    std::uint32_t unk11 : 3;             // 0:11
-    std::uint32_t sitSleepState : 4;     // 0:14
-    FLY_STATE     flyState : 3;          // 0:18
-    std::uint32_t lifeState : 4;         // 0:21
-    std::uint32_t knockState : 3;        // 0:25
-    std::uint32_t meleeAttackState : 4;  // 0:28
+    std::uint32_t     movingBack : 1;        // 0:00
+    std::uint32_t     movingForward : 1;     // 0:01
+    std::uint32_t     movingRight : 1;       // 0:02
+    std::uint32_t     movingLeft : 1;        // 0:03
+    std::uint32_t     unk04 : 2;             // 0:04
+    std::uint32_t     walking : 1;           // 0:06
+    std::uint32_t     running : 1;           // 0:07
+    std::uint32_t     sprinting : 1;         // 0:08
+    std::uint32_t     sneaking : 1;          // 0:09
+    std::uint32_t     swimming : 1;          // 0:10
+    std::uint32_t     unk11 : 3;             // 0:11
+    std::uint32_t     sitSleepState : 4;     // 0:14
+    FLY_STATE         flyState : 3;          // 0:18
+    std::uint32_t     lifeState : 4;         // 0:21
+    std::uint32_t     knockState : 3;        // 0:25
+    ATTACK_STATE_ENUM meleeAttackState : 4;  // 0:28
 };
 static_assert(sizeof(ActorState1) == 4, "ActorState1 size");
 
@@ -380,6 +385,12 @@ public:
     void InitiateMovementBlockedPackage();  // compared: 0x680db0
     void StopMoving(float afDelta);         // compared callee: 0x6a6050
     bool IsInActiveCombat() const;          // compared callee: 0x6c9870
+
+    // Whether the actor's process carries out a favor; false without a process.
+    bool IsDoingFavor() const { return currentProcess && currentProcess->IsDoingFavor(); }
+
+    // The package the actor's process runs, or null without a process.
+    TESPackage* GetPackageThatIsRunning() const { return currentProcess ? currentProcess->GetPackageThatIsRunning() : nullptr; }
 
     // How closely the actor is simulated.
     PROCESS_TYPE GetProcessLevel() const

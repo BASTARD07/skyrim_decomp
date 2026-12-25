@@ -6,13 +6,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_6_o2.cpp:254 (an unnamed function there)
 // BGSSaveLoadGlobalData, BGSSaveLoadGlobalData::LoadEffects: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESForm, TESImageSpaceModifier: EXE_RTTI
-// BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian, a_data, a_size, TESForm::LookupByID, a_formID, ImageSpaceModifierInstance, ImageSpaceModifierInstanceForm, strength, target, age, flags, unk10, NiAVObject, a_strength, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian, a_data, a_size, TESForm::LookupByID, a_formID, ImageSpaceModifierInstance, ImageSpaceModifierInstanceForm, strength, target, age, flags, unk10, ImageSpaceModifierInstance::DeleteThis, NiAVObject, a_strength, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged unit uses
 // TESImageSpaceModifier::Apply: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_crossfadeInstance, g_nextCrossfadeInstance: GUESS(low); the names the merged skyrim_shared/world/TESImageSpaceModifier_2a4100.h uses
+// g_crossfadeInstance, g_nextCrossfadeInstance, g_crossfadeDuration, g_crossfadeElapsed: GUESS(low); the names the merged skyrim_shared/world/TESImageSpaceModifier_2a4100.h uses; that the first of the two times is the duration is a guess
+// ImageSpaceModifierInstance::m_uiRefCount: GUESS(low); the name the merged skyrim_shared/world/ImageSpaceModifierInstance.h uses
 // apLoadGameBuffer, ReadElementCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // g_updateTime219e5f0: GUESS(low); as in the merged unit gamebryo/nimain/NiAVObject_2d67d0.h
-// g_crossfadeTime31a57d8, g_crossfadeTime31a57dc, kNextCrossfade, kCrossfade, a_swapSize, unk00: GUESS(low)
+// kNextCrossfade, kCrossfade, a_swapSize, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -38,7 +39,7 @@ public:
     static TESForm* LookupByID(std::uint32_t a_formID);  // callee at 0x1e5860
 };
 
-// Partial view of ImageSpaceModifierInstance: the data members; no virtual function is used here.
+// Partial view of ImageSpaceModifierInstance: the data members and the first two virtual functions.
 class ImageSpaceModifierInstance
 {
 public:
@@ -46,12 +47,17 @@ public:
     static constexpr std::uint32_t kNextCrossfade = 2;
     static constexpr std::uint32_t kCrossfade = 4;
 
-    std::uint8_t  unk00[0x10];  // 00
-    std::uint32_t unk10;        // 10
-    float         strength;     // 14
-    NiAVObject*   target;       // 18
-    float         age;          // 20
-    std::uint32_t flags;        // 24
+    virtual ~ImageSpaceModifierInstance();  // 00
+    virtual void DeleteThis();              // 01
+
+    // volatile: other threads change the count with interlocked operations
+    volatile long m_uiRefCount;  // 08
+    std::uint32_t unk0C;         // 0C
+    std::uint32_t unk10;         // 10
+    float         strength;      // 14
+    NiAVObject*   target;        // 18
+    float         age;           // 20
+    std::uint32_t flags;         // 24
 };
 static_assert(offsetof(ImageSpaceModifierInstance, age) == 0x20, "age offset");
 static_assert(sizeof(ImageSpaceModifierInstance) == 0x28, "ImageSpaceModifierInstance size");
@@ -75,5 +81,5 @@ public:
 extern float                       g_updateTime219e5f0;       // data at 0x219e5f0; guess: the current time, which ages are counted from
 extern ImageSpaceModifierInstance* g_nextCrossfadeInstance;  // data at 0x31a57c8
 extern ImageSpaceModifierInstance* g_crossfadeInstance;      // data at 0x31a57d0
-extern float                       g_crossfadeTime31a57d8;   // data at 0x31a57d8; guess: this and the next are the length of the crossfade and the time it has run
-extern float                       g_crossfadeTime31a57dc;   // data at 0x31a57dc
+extern float                       g_crossfadeDuration;      // data at 0x31a57d8
+extern float                       g_crossfadeElapsed;       // data at 0x31a57dc

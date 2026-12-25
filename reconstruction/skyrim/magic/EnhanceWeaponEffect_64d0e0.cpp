@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x64d0e0 EnhanceWeaponEffect::Finish
-// Adapted bodies: EnhanceWeaponEffect::Finish and ForEachEquippedWeapon, from the Fallout 4 bodies cited below; GetEquippedWeaponEntry, from the merged unit skyrim_shared/actors/Actor_6ca170.h
+// Adapted bodies: EnhanceWeaponEffect::Finish and RemoveEnchantmentFromWeapons, from the Fallout 4 bodies cited below; GetEquippedWeaponEntry, from the merged unit skyrim_shared/actors/Actor_6ca170.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_3_o2.cpp:1087
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_3_o2.cpp:1111
 #include "EnhanceWeaponEffect_64d0e0.h"
@@ -20,7 +20,7 @@ namespace
     }
 
     // Takes the enchantment off each weapon in the target's hands that still carries it.
-    inline void ForEachEquippedWeapon(MagicTarget* a_target, EnchantmentItem* a_enchant)
+    inline void RemoveEnchantmentFromWeapons(MagicTarget* a_target, EnchantmentItem* a_enchant)
     {
         if (a_target && a_enchant) {
             Actor* const              actor = a_target->GetOwnerActor();
@@ -48,10 +48,10 @@ void EnhanceWeaponEffect::Finish()
     }
 
     EnchantmentItem* enchantment = nullptr;
-    if (GetBaseObject()->associatedForm && GetBaseObject()->associatedForm->formType == kEnchantmentFormType) {
-        enchantment = static_cast<EnchantmentItem*>(GetBaseObject()->associatedForm);
+    if (GetBaseObject()->data.associatedForm && GetBaseObject()->data.associatedForm->formType == kEnchantmentFormType) {
+        enchantment = static_cast<EnchantmentItem*>(GetBaseObject()->data.associatedForm);
     }
 
-    ForEachEquippedWeapon(target, enchantment);
+    RemoveEnchantmentFromWeapons(target, enchantment);
     ValueModifierEffect::Finish();
 }

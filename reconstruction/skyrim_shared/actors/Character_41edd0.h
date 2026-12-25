@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, Actor, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, ActorValueOwner, TESForm, TESForm::formType, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Character, Actor, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, MagicTarget, ActorValueOwner, TESForm, TESForm::formType, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESActorBase, TESActorBase::GetCombatStyle, TESActorBase::skin, TESActorBase::keywords, TESActorBase::numKeywords, TESObjectARMO, BGSKeyword, TESNPC, TESRaceForm, TESRaceForm::race, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESObjectWEAP, TESObjectWEAP::flags2, TESObjectWEAP::animationType, kNotUsedInNormalCombat, kBoundWeapon, kHandToHandMelee, kBow, kCrossbow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // TESCombatStyle, TESCombatStyle::generalData, CombatStyleGeneralData, CombatStyleGeneralData::offensiveMult, CombatStyleGeneralData::defensiveMult, CombatStyleGeneralData::groupOffensiveMult, CombatStyleGeneralData::meleeScoreMult, CombatStyleGeneralData::magicScoreMult, CombatStyleGeneralData::rangedScoreMult, CombatStyleGeneralData::shoutScoreMult, CombatStyleGeneralData::unarmedScoreMult, CombatStyleGeneralData::staffScoreMult, CombatStyleGeneralData::avoidThreatChance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the form
@@ -121,7 +121,6 @@ public:
     virtual void Slot50();  // 50
     virtual void Slot51();  // 51
     virtual void Slot52();  // 52
-    virtual void Slot53();  // 53
 
     std::uint8_t unk20[0x10];  // 20
 };
@@ -151,6 +150,7 @@ public:
 class TESActorBase : public TESActorBaseComponents, public ActorValueOwner
 {
 public:
+    virtual void            Slot53();          // 53
     virtual TESCombatStyle* GetCombatStyle();  // 54
 
     std::uint8_t   unk0F0[0x18];  // 0F0
@@ -183,12 +183,21 @@ class TESObjectREFR : public TESForm
 public:
     std::uint8_t unk20[0x20];  // 20
     OBJ_REFR     data;         // 40
-    std::uint8_t unk48[0x70];  // 48
+    std::uint8_t unk48[0x58];  // 48
 };
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
-static_assert(sizeof(TESObjectREFR) == 0xB8, "TESObjectREFR size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-class Actor : public TESObjectREFR, public ActorValueOwner
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();  // 00
+
+    std::uint8_t unk08[0x10];  // 08
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner
 {
 };
 
