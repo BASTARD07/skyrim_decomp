@@ -44,7 +44,7 @@ public:
     // The object lives in the game's heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    // Makes the only object of the class.
+    // Makes an object and keeps it in the global pointers.
     static void Create();  // compared: 0x2043d0
 
     BSTArray<void*, BSTArrayHeapAllocator> items;  // 00

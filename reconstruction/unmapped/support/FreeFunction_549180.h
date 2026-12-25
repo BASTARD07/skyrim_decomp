@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// MakeAnimationPath549180, Path549180, Path549180::Append3bacf0, Path549180::Set, a_maxLength, SplitPathec10e0, a_file, a_path, a_folder, a_text, folder, g_animationSuffix549180: GUESS(low) STANDIN
+// MakeAnimationPath549180, SplitAndAddEnding, isMade, Path549180, Path549180::Append3bacf0, Path549180::Set, a_maxLength, SplitPathec10e0, a_file, a_path, a_folder, a_text, folder, g_animationSuffix549180: GUESS(low) STANDIN
 // buffer, unk104, text, length, capacity: GUESS(low) STANDIN
 #pragma once
 
@@ -39,6 +39,18 @@ extern const char g_animationSuffix549180[];  // data at 0x17f40f4, the ending o
 
 // Splits a file name into the path without its extension and the folder; false when it is not possible.
 bool SplitPathec10e0(const char* a_file, Path549180& a_path, Path549180& a_folder);  // callee at 0xec10e0
+
+// Splits a file name and adds the ending of animation files to the path; false when the name cannot be split.
+inline bool SplitAndAddEnding(const char* a_file, Path549180& a_path)
+{
+    bool       isMade = false;
+    Path549180 folder;
+    if (SplitPathec10e0(a_file, a_path, folder)) {
+        a_path.Append3bacf0(g_animationSuffix549180);
+        isMade = true;
+    }
+    return isMade;
+}
 
 // Turns a file name into the path of the animation file of that name.
 bool MakeAnimationPath549180(const char* a_file, Path549180& a_path);

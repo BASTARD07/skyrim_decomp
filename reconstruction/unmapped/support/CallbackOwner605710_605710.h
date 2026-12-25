@@ -16,7 +16,7 @@ class CallbackOwner605710;
 
 extern CallbackOwner605710* g_callbackOwner3220818;  // pointer at 0x3220818
 
-// Guess: a base that keeps a global pointer to the object while it lives.
+// A base that clears a global pointer when it ends. Guess: the pointer names this object.
 struct CallbackOwnerSingleton605710
 {
     ~CallbackOwnerSingleton605710() { g_callbackOwner3220818 = nullptr; }

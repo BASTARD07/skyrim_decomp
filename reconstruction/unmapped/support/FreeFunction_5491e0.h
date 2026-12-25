@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// MakeFormPath5491e0, MakePath, Form5491e0, GetFile1eb3f0, GetName3be2e0, a_file, a_form, a_name, a_path, folder, formType, isMade, kActorBase, name, unk00: GUESS(low)
-// BSFixedString, Path549180, SplitPathec10e0, g_animationSuffix549180: from the included headers, labelled there
+// MakeFormPath5491e0, Form5491e0, GetFile1eb3f0, GetName3be2e0, a_form, a_name, a_path, formType, kActorBase, name, unk00: GUESS(low)
+// BSFixedString, Path549180, SplitAndAddEnding: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

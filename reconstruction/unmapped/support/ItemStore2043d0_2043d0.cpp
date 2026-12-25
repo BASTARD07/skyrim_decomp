@@ -9,7 +9,7 @@
 
 constexpr std::uint32_t kMemoryContext = 0x59;
 
-// The object is kept in two places: here, and by its first base.
+// The object is kept in two places: here, and by its base.
 void ItemStore2043d0::Create()
 {
     AutoMemContext context(kMemoryContext);

@@ -90,7 +90,7 @@ public:
     // For one form.
     FormQuery295fb0(TESForm* a_form, TESObjectREFR* a_reference);       // compared: 0x296060
 
-    // The listing shows that it looks up something for the type and sets unk18 to unk48.
+    // Sets unk18 to unk48 again, from a lookup for the type.
     // noexcept: it only looks up and stores, and the constructors' exception data has no state for this call.
     void Function296110() noexcept;  // callee at 0x296110
 
