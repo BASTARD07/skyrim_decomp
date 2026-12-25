@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "MagicCaster5d58e0_5d58e0.h"
 
+// Looks for the node by a name from the table of fixed strings.
 NiAVObject* MagicCaster5d58e0::GetNamedNode()
 {
     NiAVObject* const root = GetCasterNode();

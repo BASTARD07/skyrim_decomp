@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "Definition_a786a0_a786a0.h"
 
-// The members are compared in their order, by both names and by value.
+// Compares the number of members, then the members in their order by name, type and value, and last the name and the category.
+// Names and types of members are pooled strings, so their addresses are compared.
 bool Definition_a786a0::operator!=(const Definition_a786a0& a_other) const
 {
     if (memberCount != a_other.memberCount) {
