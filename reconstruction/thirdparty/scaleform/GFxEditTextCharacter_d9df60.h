@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing; sibling decompilations, only as names and places the origin check reports).
 // Code origin: original, from the pinned image listing; declarations from CommonLibSSE-NG, names from the CrashLogger PDB and from solved units of this repository, as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_a_o2.cpp:887 resembles DisplayInfo::IsFlagSet (not opened while drafting; nothing was adapted from it; CC0-1.0)

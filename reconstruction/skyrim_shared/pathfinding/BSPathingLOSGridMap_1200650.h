@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing; a name from the sibling fo4-private, through a solved unit).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing; a name from the sibling fo4-private, through a solved unit; sibling symbol map, for one name).
 // Code origin: original reconstruction from the pinned image listing, except the smart pointer, the scratch array and the table iterator, which follow solved units; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add, by way of the solved unit bscore/BSTArray_3aa130.h; the file itself was not used)

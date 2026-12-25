@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing; sibling decompilations, only as names and places the origin check reports).
 // Code origin: original, from the pinned image listing; declarations from CommonLibSSE-NG, names from the CrashLogger PDB and from solved units of this repository, as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:42048 resembles operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)

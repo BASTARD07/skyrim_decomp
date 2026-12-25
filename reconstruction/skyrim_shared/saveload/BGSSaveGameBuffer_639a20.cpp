@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; solved units).
+// Source exposure: mixed (community headers; the pinned image listing; solved units; sibling decompilations, only as names and places the origin check reports).
 // Code origin: original reconstruction from the pinned image listing, except WriteRaw and the branch shape, which follow a solved unit; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x639a20 BGSSaveGameBuffer::Function639a20

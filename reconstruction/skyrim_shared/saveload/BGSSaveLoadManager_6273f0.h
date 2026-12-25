@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing; sibling decompilations, only as names and places the origin check reports).
 // Code origin: original reconstruction from the pinned image listing, except the FixedStringArray and FixedString260 helpers and TESFile::operator new, which follow the sources under Adapted bodies in the .cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b80000_3_o2.cpp:335 resembles FixedStringArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing; sibling decompilations, only as names and places the origin check reports).
 // Code origin: original reconstruction from the pinned image listing, except the array accessors, which follow CommonLibSSE-NG, and sub_140588F20, which follows the solved 0x624d70
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)

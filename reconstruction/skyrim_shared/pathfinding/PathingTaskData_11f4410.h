@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing; sibling decompilations, only as names and places the origin check reports).
 // Code origin: original reconstruction from the pinned image listing, except the bodies listed under "Adapted bodies", which follow solved units.
 // Adapted bodies: BSTSmartPointer::operator=, IncRef and DecRef follow BSPathingLocation_11b66b0.h; ScrapArray11f4410::~ScrapArray11f4410 follows bscore/BSTArray_4d6730.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
