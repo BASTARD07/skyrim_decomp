@@ -53382,6 +53382,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/papyrus/Game_a23ee0` | `papyrus::Game::DisablePlayerControls` (COMMUNITY) | `sse-steam-1-7-104` / `0xa23ee0` / 214 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa23ee0.json` | matched | full | - |
 | `skyrim/papyrus/Game_a23fc0` | `papyrus::Game::EnablePlayerControls` (COMMUNITY) | `sse-steam-1-7-104` / `0xa23fc0` / 165 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa23fc0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_a24070` | `Functiona24070` (GUESS) | `sse-steam-1-7-104` / `0xa24070` / 35 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa24070.json` | matched | full | - |
+| `skyrim/papyrus/Game_a241a0` | `Functiona241a0` (GUESS) | `sse-steam-1-7-104` / `0xa241a0` / 282 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa241a0.json` | matched | full | - |
+| `skyrim/papyrus/Game_a24450` | `Functiona24450` (GUESS) | `sse-steam-1-7-104` / `0xa24450` / 282 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa24450.json` | matched | full | - |
 | `skyrim/papyrus/FreeFunction_a24700` | `Functiona24700` (GUESS) | `sse-steam-1-7-104` / `0xa24700` / 141 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa24700.json` | matched | full | - |
 | `unmapped/support/FreeFunction_a24940` | `Functiona24940` (GUESS) | `sse-steam-1-7-104` / `0xa24940` / 189 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa24940.json` | matched | full | - |
 | `skyrim/papyrus/FreeFunction_a24a10` | `Functiona24a10` (GUESS) | `sse-steam-1-7-104` / `0xa24a10` / 182 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa24a10.json` | matched | full | - |
