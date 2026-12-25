@@ -11,6 +11,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00440000_o2.cpp:43159 resembles TESForm::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_e_o2.cpp:788 resembles TESForm::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_d_f4.cpp:618 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_b_f4.cpp:300 resembles Actor::GetProcessLevel (named by the origin check after the code was written; CC0-1.0)
 // Adapted bodies: BSTArray::operator[] follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT); BSTSmallArray::Clear follows the merged bscore/BSTSmallArray_19aa30.h; IsUniqueActor, IsTemporary and GetProcessLevel follow f4blk_140d60000_f_o2.cpp
 // Actor, TESObjectREFR, TESForm, MagicTarget, TESBoundObject, TESNPC, AIProcess, ProcessLists, PlayerCharacter, TESDataHandler, MagicItem, NiAVObject, MovementControllerNPC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESForm, TESObjectREFR, Actor (their virtual functions): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used, most signatures are left out
