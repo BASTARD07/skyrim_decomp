@@ -10,15 +10,15 @@
 Obj_10f0fe0* Function10f0fe0(Obj_10f0fe0* a_src)
 {
 	Alloc_10f0fe0* alloc = g_tlsGetValue_10f0fe0(g_tlsIndex_10f0fe0)->alloc58;
-	Obj_10f0fe0* raw = static_cast<Obj_10f0fe0*>(alloc->vtable->alloc(alloc, 0x28));
-	raw->memSize08 = 0x28;
+	Obj_10f0fe0* raw = static_cast<Obj_10f0fe0*>(alloc->vtable->alloc(alloc, 40));
+	raw->memSize08 = 40;
 	Obj_10f0fe0* dst = Function10f0e90(raw);
 
 	void* oldSub = dst->sub10;
 	if (oldSub) {
 		Function10f9c70(oldSub);
 		Alloc_10f0fe0* freeAlloc = g_tlsGetValue_10f0fe0(g_tlsIndex_10f0fe0)->alloc58;
-		freeAlloc->vtable->freeBlock(freeAlloc, oldSub, 0x1D0);
+		freeAlloc->vtable->freeBlock(freeAlloc, oldSub, 464);
 	}
 	dst->sub10 = nullptr;
 	dst->sub10 = Function10fbbe0(a_src->sub10);
