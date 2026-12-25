@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names through hkReferencedObject_af3a50.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; a function name from the 2013 symbol map; CrashLogger PDB names, also through hkReferencedObject_af3a50.h).
 // Code origin: original reconstruction from the pinned image listing; declarations after CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpTriggerVolume: EXE_RTTI
