@@ -8,7 +8,7 @@
 // Adapted bodies: PackageLocation::GetDescription, from src/f4staging/f4blk_140720000_7_f4.cpp (0x140727d70) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "PackageLocation_4a48c0.h"
 
-// Writes a short text about this location for the editor and the console.
+// Writes a short text about this location.
 void PackageLocation::GetDescription(BSString& a_description, TESForm* a_parent)
 {
     switch (locType) {
@@ -23,7 +23,6 @@ void PackageLocation::GetDescription(BSString& a_description, TESForm* a_parent)
         a_description.Function127190("'%s' in '%s' radius %d", targetName, cellName, GetRadius());
     } break;
     case kInCell: {
-        // NOTE: original looks the cell up a second time.
         const char* cellName = GetCell() ? GetCell()->GetFormEditorID() : "(none)";
         a_description.Function127190("In cell '%s'", cellName);
     } break;
@@ -53,7 +52,7 @@ void PackageLocation::GetDescription(BSString& a_description, TESForm* a_parent)
     } break;
     case kTarget:
         a_description.Set(g_packageTargetNames[targetIndex], 0);
-        // NOTE: original has no break here, so the text of the next kind replaces this one.
+        // BUG: original has no break here; the next case overwrites the value
     case kTargetLocation: {
         const char* targetName = "<Target>";
         if (a_parent && a_parent->GetFormType() == FormType::Package) {

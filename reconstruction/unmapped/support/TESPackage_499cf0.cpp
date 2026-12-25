@@ -21,23 +21,19 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* a_actor)
             }
         }
     } else {
-        // NOTE: original asks the location for its kind a second time.
         switch (location->Function4a3480()) {
         case PackageLocation::kInCell:
             if (location->Function4a35f0()) {
-                // NOTE: original looks the cell up a second time.
                 world = static_cast<TESObjectCELL*>(location->Function4a35f0())->GetWorldSpace();
             }
             break;
         case PackageLocation::kNearReference:
             if (location->Function4a3550()) {
-                // NOTE: original resolves the named reference a second time.
                 world = location->Function4a3550()->GetWorldSpace();
             }
             break;
         case PackageLocation::kNearLinkedReference:
             if (a_actor && a_actor->GetLinkedRef(nullptr)) {
-                // NOTE: original looks the linked reference up a second time.
                 world = a_actor->GetLinkedRef(nullptr)->GetWorldSpace();
             }
             break;

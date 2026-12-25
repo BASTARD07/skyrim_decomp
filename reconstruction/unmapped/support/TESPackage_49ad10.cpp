@@ -18,7 +18,6 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* a_actor)
             result = a_actor->Function303b60();
         }
     } else {
-        // NOTE: original asks the location for its kind a second time.
         switch (location->Function4a3480()) {
         case PackageLocation::kInCell: {
             TESObjectCELL* cell = static_cast<TESObjectCELL*>(location->Function4a35f0());
@@ -27,7 +26,6 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* a_actor)
                 if (first) {
                     result = first->data.location;
                 } else if (!cell->IsInteriorCell()) {
-                    // NOTE: original looks the cell up a second time.
                     static_cast<TESObjectCELL*>(location->Function4a35f0())->GetWorldCoordinates(result.x, result.y);
                     result.z = 0.0f;
                 }
@@ -35,13 +33,11 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* a_actor)
         } break;
         case PackageLocation::kNearReference:
             if (location->Function4a3550()) {
-                // NOTE: original resolves the named reference a second time.
                 result = location->Function4a3550()->data.location;
             }
             break;
         case PackageLocation::kNearLinkedReference:
             if (a_actor && a_actor->GetLinkedRef(nullptr)) {
-                // NOTE: original looks the linked reference up a second time.
                 result = a_actor->GetLinkedRef(nullptr)->data.location;
             }
             break;

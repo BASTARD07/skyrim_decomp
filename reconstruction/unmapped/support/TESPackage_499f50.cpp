@@ -21,20 +21,17 @@ TESObjectCELL* TESPackage::Function499f50(Actor* a_actor)
             }
         }
     } else {
-        // NOTE: original asks the location for its kind a second time.
         switch (location->Function4a3480()) {
         case PackageLocation::kInCell:
             cell = static_cast<TESObjectCELL*>(location->Function4a35f0());
             break;
         case PackageLocation::kNearReference:
             if (location->Function4a3550()) {
-                // NOTE: original resolves the named reference a second time.
                 cell = location->Function4a3550()->parentCell;
             }
             break;
         case PackageLocation::kNearLinkedReference:
             if (a_actor && a_actor->GetLinkedRef(nullptr)) {
-                // NOTE: original looks the linked reference up a second time.
                 cell = a_actor->GetLinkedRef(nullptr)->parentCell;
             }
             break;

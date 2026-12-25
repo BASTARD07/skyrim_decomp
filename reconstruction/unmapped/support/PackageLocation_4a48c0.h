@@ -3,7 +3,7 @@
 // Code origin: declarations as labelled below; the string class is that of bscore/BSString.h with visible bodies, three of them adapted from the sibling decompilation.
 // Adapted bodies: BSString::Set, BSString::VPrint, BSString::Function127190, from src/f4global/f4g_140729bc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:36
-// BSString, BSString::BSString, BSString::~BSString, _data, _size, _capacity, BSString::c_str: STANDIN GUESS(low); as in bscore/BSString.h, after the BSStringT of the community header
+// BSString, BSString::BSString, BSString::~BSString, _data, _size, _capacity: STANDIN GUESS(low); as in bscore/BSString.h, after the BSStringT of the community header
 // TESCustomPackageData, TESCustomPackageData::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSString::Set, a_str, a_len, BSString::VPrint, a_fmt, a_args, BSString::Function127190: GUESS(low); named as in the merged headers
 // TESCustomPackageData::GetName, a_data: GUESS(low); named as in skyrim/ai/TESCustomPackageData_49f2b0.h
@@ -95,8 +95,6 @@ public:
         return result;
     }
 
-    // Returns the text, or an empty one while the string holds none.
-    const char* c_str() const { return _data ? _data : ""; }
 
     char*         _data;      // 00
     std::uint16_t _size;      // 08
@@ -104,7 +102,7 @@ public:
 };
 static_assert(sizeof(BSString) == 0x10, "BSString size");
 
-// The settings of a package that is built from a template.
+// The settings of a package with its own list of package data.
 class TESCustomPackageData : public TESPackageData
 {
 public:

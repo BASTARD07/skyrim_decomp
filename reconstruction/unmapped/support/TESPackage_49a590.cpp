@@ -11,14 +11,12 @@
 // Points the output at the reference of a quest alias, asking the location for its kind.
 inline void PackageLocation::FindQuestReference(TESQuest* a_quest, NiPointer<TESObjectREFR>& a_out)
 {
-    // NOTE: original asks the location for its kind again although the caller has just switched on it.
     if (Function4a3480() == kAlias_Location) {
         BGSLocation* aliasLocation = a_quest->FindAliasData(aliasID);
         if (aliasLocation) {
             ObjectRefHandle marker = aliasLocation->worldLocMarker;
             BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(marker, a_out);
         }
-    // NOTE: original asks for the kind a fourth time on the way to a reference alias.
     } else if (Function4a3480() == kAlias_Reference) {
         BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(a_quest->CreateRefHandleByAliasID(aliasID), a_out);
     }
@@ -34,17 +32,14 @@ TESObjectREFR* TESPackage::GetLocationReference(Actor* a_actor)
             reference = a_actor;
         }
     } else {
-        // NOTE: original asks the location for its kind a second time.
         switch (location->Function4a3480()) {
         case PackageLocation::kNearReference:
             if (location->Function4a3550()) {
-                // NOTE: original resolves the named reference a second time.
                 reference = location->Function4a3550();
             }
             break;
         case PackageLocation::kNearLinkedReference:
             if (a_actor && a_actor->GetLinkedRef(nullptr)) {
-                // NOTE: original looks the linked reference up a second time.
                 reference = a_actor->GetLinkedRef(nullptr);
             }
             break;

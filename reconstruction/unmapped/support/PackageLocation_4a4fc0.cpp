@@ -51,12 +51,11 @@ bool PackageLocation::IsAtLocation(Actor* a_actor, std::uint32_t a_radius)
         TESForm* form = nullptr;
         if (a_actor->GetEditorLocation2(position, angle, form, nullptr) && form) {
             TESObjectCELL* cell = nullptr;
-            TESWorldSpace* world = nullptr;
+            TESForm*       world = nullptr;
             if (form->GetFormType() == FormType::Cell && actorCell && actorCell->IsInteriorCell()) {
                 cell = static_cast<TESObjectCELL*>(form);
             } else {
-                // NOTE: original takes every other location form as a worldspace here, also a cell when the actor is outdoors.
-                world = static_cast<TESWorldSpace*>(form);
+                world = form;
             }
             float radius = static_cast<float>(a_radius);
             if (radius <= g_fAIDistanceRadiusMinLocation.data.f) {

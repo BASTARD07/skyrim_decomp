@@ -76,7 +76,7 @@ public:
 };
 static_assert(offsetof(TESUseWeaponPackageData, location) == 0x10, "TESUseWeaponPackageData::location offset");
 
-// The settings of a conversation, which has a place for each of the two speakers.
+// The settings of a conversation.
 class TESDialoguePackageData : public TESPackageData
 {
 public:

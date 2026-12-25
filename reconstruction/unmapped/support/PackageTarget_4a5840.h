@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; PackageLocation_4a4c30.h; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: declarations as labelled below; five small bodies are adapted from the sibling decompilation.
-// Adapted bodies: PackageTarget::SetTargType, PackageTarget::SetTargValue, PackageTarget::GetTargReference, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType, from src/f4staging/f4blk_140720000_9_o2.cpp and src/f4global/f4g_140729bc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Code origin: declarations as labelled below; two small bodies are adapted from the sibling decompilation.
+// Adapted bodies: PackageTarget::SetTargType, PackageTarget::SetTargValue, from src/f4staging/f4blk_140720000_9_o2.cpp and src/f4global/f4g_140729bc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_9_o2.cpp:245
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:328
 // PackageTarget::PackageTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -11,7 +11,8 @@
 // PACK_TARG_TYPE, PTT_REFERENCE, PTT_OBJECT, PTT_TYPE, PTT_LINKEDREF, PTT_REF_ALIAS, PTT_INTERRUPT_DATA, PTT_SELF: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PACK_TARG_FILE, PACK_TARG_FILE_ALT, eTargType, iFormID, iValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk0C: GUESS(low); the offset
-// PackageTarget::GetDescription, PackageTarget::LoadGame, PackageTarget::GetTargReference, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType, PackageTarget::SetTargType, PackageTarget::SetTargValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// formNumber: GUESS(low)
+// PackageTarget::GetDescription, PackageTarget::LoadGame, PackageTarget::SetTargType, PackageTarget::SetTargValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_file, a_description, a_parent, a_buffer, a_type, a_value: GUESS(low)
 // TESForm, BSString, ObjectRefHandle, kNullHandle: from unmapped/support/PackageLocation_4a4c30.h, labelled there
 #pragma once
@@ -63,6 +64,7 @@ public:
     {
         ObjectRefHandle handle;
         TESForm*        object;
+        std::uintptr_t  formNumber;  // the number read from the record, until the form behind it is looked up
         std::uint32_t   objType;
         std::uint32_t   aliasID;
         std::int32_t    interruptTarg;
@@ -74,24 +76,10 @@ public:
     void GetDescription(BSString& a_description, TESForm* a_parent);
     void LoadGame(BGSLoadFormBuffer* a_buffer);
 
-    // Returns the handle of the target when it is a reference, or the empty handle.
-    ObjectRefHandle GetTargReference() const
-    {
-        ObjectRefHandle handle;
-        handle.handle = targType == PTT_REFERENCE ? target.handle.handle : kNullHandle.handle;
-        return handle;
-    }
-
-    // Returns the form of the target when it is a form, or none.
-    TESForm* GetTargObject() const { return targType == PTT_OBJECT ? target.object : nullptr; }
-
-    // Returns the kind of object that the target is, or zero when it is none.
-    std::uint32_t GetTargObjectType() const { return targType == PTT_TYPE ? target.objType : 0; }
-
     // Changes the kind; for a new kind other than the linked reference it also clears the target.
     void SetTargType(PACK_TARG_TYPE a_type)
     {
-        // NOTE: original compares the old kind first, also when a constructor calls this before any kind has been set.
+        // BUG: original compares the type before the constructor has set it
         if (targType == a_type) {
             return;
         }
