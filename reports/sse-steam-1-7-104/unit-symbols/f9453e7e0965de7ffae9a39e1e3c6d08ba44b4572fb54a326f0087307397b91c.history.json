@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9453e7e0965de7ffae9a39e1e3c6d08ba44b4572fb54a326f0087307397b91c.json",
+  "versions": [
+    {
+      "sha256": "f9453e7e0965de7ffae9a39e1e3c6d08ba44b4572fb54a326f0087307397b91c",
+      "base": null,
+      "added": [
+        "??1Owner6bae20@@QEAA@XZ",
+        "??1Member6ba500@@QEAA@XZ",
+        "??1Member6ba450@@QEAA@XZ",
+        "??1Base6ba3b0@@QEAA@XZ",
+        "?g_threadValue6bae20@?A0xfff15948@@3PEAXEA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?SetBitRange@Owner11854f0@@SAXPEAI_K1@Z": {
+      "rva": 18371824,
+      "size": 135
+    },
+    "?g_leadMasks11854f0@@3QBIB": {
+      "rva": 28015824,
+      "size": null
+    },
+    "?g_trailMasks11854f0@@3QBIB": {
+      "rva": 28015952,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetBitRange@Owner11854f0@@SAXPEAI_K1@Z",
+        "rva": "0x11854f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_leadMasks11854f0@@3QBIB",
+        "rva": "0x1ab7cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_trailMasks11854f0@@3QBIB",
+        "rva": "0x1ab7d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
