@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1246,
-      "matched_bytes": 343024
+      "verified_matches": 1545,
+      "matched_bytes": 375619
     },
     "brekembe": {
       "handle": "brekembe",
@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 759,
-      "matched_bytes": 91872
+      "verified_matches": 781,
+      "matched_bytes": 96405
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -250,8 +250,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2310,
-      "matched_bytes": 128144
+      "verified_matches": 2330,
+      "matched_bytes": 133395
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -394,8 +394,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5598,
-      "matched_bytes": 784089
+      "verified_matches": 5708,
+      "matched_bytes": 794304
     }
   }
 }
