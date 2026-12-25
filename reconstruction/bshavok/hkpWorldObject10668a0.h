@@ -4,6 +4,7 @@
 // hkpWorldObject10668a0, hkpWorldObject10668a0::GetPropertyLocked, FindProperty, GetEngineWorld, GetPropertyCount, GetProperty, a_index, a_key, a_object: GUESS(low) STANDIN
 // hkpWorldObject, m_world, m_properties: from hkpWorldObject_b5dc00.h, labelled there
 // hkpProperty: from hkpWorldObject_b5d770.h, labelled there
+// The merged callers unmapped/support/Obj1066240.h, unmapped/support/Obj10669d0.h and unmapped/support/FreeFunction_1066950.h declare the function at 0x10668a0 as a free function with placeholder names and types of their own
 // ahkpWorld, WorldLock, WorldLockMode: from bhkRigidBody.h, labelled there
 #pragma once
 

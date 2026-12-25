@@ -12,7 +12,8 @@
 
 #include "hkSingletonInitNode_caf20.h"
 
-// An empty type that tells the map which allocator to use.
+// guess: an empty type that tells the map which allocator to use. The merged unmapped/support/Objab5560.h declares the
+// constructor of the map without a parameter.
 struct AllocatorTagaaa600
 {
 };

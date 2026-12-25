@@ -16,7 +16,8 @@
 #include "hkCustomAttributes_ab1590.h"
 #include "hkReferencedObject_aa26b0.h"
 
-// A pointer that holds a reference to its object.
+// A pointer that holds a reference to its object. The merged hkRefVariant of hkRefVariant_bfab20.h has the pointer without
+// a type and does not count references, so it is not used here.
 class hkRefVariantcc7090
 {
 public:

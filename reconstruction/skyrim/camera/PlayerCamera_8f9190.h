@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community headers; CrashLogger names; through bscore/BSTArray_8fc200.h, sibling game code).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCamera_8f9190, TESCamera_8f9190, CameraStateId8f9190, CameraStateId8f9190::kVATS, CameraStateId8f9190::kTween, CameraStateId8f9190::kTotal: GUESS(low) STANDIN; views of PlayerCamera, TESCamera and CameraState with an address added
+// PlayerCamera_8f9190, TESCamera_8f9190, CameraStateId8f9190: GUESS(low) STANDIN; views of PlayerCamera, TESCamera and CameraState with an address added
+// CameraStates::CameraState::kVATS, CameraStates::CameraState::kTween, CameraStates::CameraState::kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCamera::SetState, TESCamera::currentState, PlayerCamera::cameraTarget, PlayerCamera::cameraStates, PlayerCamera::tempReturnStates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VATSCameraState::SetPosition: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -24,7 +25,8 @@
 class Actor;
 class NiQuaternion;
 
-// The virtual functions of a camera state, which the included TESCameraState leaves out.
+// The virtual functions of a camera state, which the included TESCameraState leaves out. The community header has three
+// more after these.
 class CameraState8f9190 : public TESCameraState
 {
 public:
@@ -94,6 +96,7 @@ public:
     std::uint32_t          unk38;                 // 38
     BSPointerHandle<Actor> cameraTarget;          // 3C
     ReturnStates8f9190     tempReturnStates;      // 40
+    // Plain pointers here; the community header has counted ones.
     CameraState8f9190*     cameraStates[kTotal];  // B8
 };
 static_assert(offsetof(PlayerCamera_8f9190, cameraTarget) == 0x3C, "cameraTarget offset");

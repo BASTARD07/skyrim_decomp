@@ -178,7 +178,7 @@ bool ConditionFunctions::GetStolenItemValueCrime(TESObjectREFR*, void* a_param1,
 {
     a_result = 0.0;
     if (a_param1) {
-        a_result = PlayerCharacter::GetSingleton()->Function759680(static_cast<TESFaction*>(a_param1));
+        a_result = PlayerCharacter::GetSingleton()->GetWitnessedStolenValue759680(static_cast<TESFaction*>(a_param1));
     }
     if (Script_tls_0x600) {
         ConsoleLog::GetSingleton()->Function90f1b0(g_format1839910, a_result);

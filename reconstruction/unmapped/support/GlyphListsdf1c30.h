@@ -14,14 +14,14 @@
 #include <cstddef>
 #include <cstdint>
 
-// An entry that is part of a group.
+// An entry that is part of a group. Only its two links are declared; it has more members after them.
 struct Entrydf1c30
 {
     std::uint8_t unk00[0x10];  // 00
     Entrydf1c30* previous;     // 10
     Entrydf1c30* next;         // 18
 };
-static_assert(sizeof(Entrydf1c30) == 0x20, "Entrydf1c30 size");
+static_assert(offsetof(Entrydf1c30, next) == 0x18, "Entrydf1c30::next offset");
 
 // Walks the entries of a group.
 struct EntryAccessordf1c30

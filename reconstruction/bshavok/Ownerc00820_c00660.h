@@ -11,7 +11,8 @@
 #include "Ownerc00820.h"
 #include "hkbClipGeneratorView_ae79f0.h"
 
-// Writes values one after the other to the end of a growing buffer.
+// Writes values one after the other to the end of a growing buffer. The merged class is the same writer, but it does not
+// declare its members.
 class Writerc00660 : public Ownerc00820
 {
 public:

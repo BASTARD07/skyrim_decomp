@@ -8,6 +8,7 @@
 #include "QsTransformaa8420.h"
 
 // Checks every number of the transform; the fourth lanes of the translation and the scale have no meaning and are skipped.
+// The three vectors follow each other without a gap, so they are read as one row of floats.
 hkBool QsTransformaa8420::IsFinite() const
 {
     const float* values = reinterpret_cast<const float*>(this);

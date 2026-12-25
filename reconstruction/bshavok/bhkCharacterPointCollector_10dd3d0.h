@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; community and sibling declarations through the included headers; the public Fallout 3 sibling decompilation, the public New Vegas sibling decompilation through the included header).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; community and sibling declarations through the included headers; the public Fallout 3 sibling decompilation, the public New Vegas sibling decompilation through the included header; the public Fallout 4 sibling decompilation, found by a comparison after drafting).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCharacterPointCollector: EXE_RTTI; the type descriptor of its virtual table
@@ -19,8 +19,8 @@
 #include "CdPointQuery_3ff4d0.h"
 #include "hkArray.h"
 
-// RULE-EXCEPTION: R1, hkInplaceArray and hkpAllCdPointCollector of the merged CdPointQuery_3ff4d0.h set the size before the
-// capacity and once more in the collector; the compared constructor sets the capacity first and the size once there.
+// RULE-EXCEPTION: R1, hkpAllCdPointCollector of the merged CdPointQuery_3ff4d0.h empties its array again in its own
+// constructor, which this collector leaves to the class made from it; so it and its array are declared again.
 
 // The array of contacts, which starts in its own storage.
 struct PointArray10dd3d0 : hkArray<RootCdPoint_3ff4d0>

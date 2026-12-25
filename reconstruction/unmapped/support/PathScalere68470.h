@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // PathScalere68470, Functione68470, Bounds, Max, Abs: GUESS(low)
+// kSmallestExtent, kLargestCoordinate, kSmallestMargin, kWidthMargin, kExtraMargin: GUESS(low); named for their place in the formula
 // unk00, scale, inverseScale, x1, y1, x2, y2, a_bounds, a_width, a_lhs, a_rhs, a_value: GUESS(low)
 #pragma once
 
@@ -27,6 +28,12 @@ public:
     float        inverseScale;  // 14
 
 private:
+    static constexpr float kSmallestExtent = 0.01f;         // below this the bounds count as a point
+    static constexpr float kLargestCoordinate = 32766.0f;   // one less than the largest signed 16-bit number
+    static constexpr float kSmallestMargin = 2000.0f;       // the space around the bounds is at least this wide
+    static constexpr float kWidthMargin = 50.0f;            // added to twice the width that is given
+    static constexpr float kExtraMargin = 20.0f;            // and this once more
+
     // The larger of two values.
     static float Max(float a_lhs, float a_rhs) { return a_lhs > a_rhs ? a_lhs : a_rhs; }
 

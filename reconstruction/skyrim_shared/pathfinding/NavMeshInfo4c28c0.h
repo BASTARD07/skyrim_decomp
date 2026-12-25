@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:1
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10
-// Adapted bodies: SmartPointer4c28c0::operator=, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:1 (CC0-1.0); operator new (operatornew in the origin check), whose shape is from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 (CC0-1.0).
+// Adapted bodies: SmartPointer4c28c0::operator=, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:1 (CC0-1.0), as are operator new[] and operator delete[]; operator new (operatornew in the origin check), whose shape is from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 (CC0-1.0).
 // NavMeshInfo4c28c0: GUESS(low) STANDIN; partial view of NavMeshInfo with the members of its base
 // NavMeshInfo::CopyTo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class and function in the first sibling source, here NavMeshInfo4c28c0::CopyTo
 // BSTSmartPointer::operator=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the assignment in the first sibling source, here SmartPointer4c28c0::operator=
@@ -11,7 +11,8 @@
 // BSNavmesh: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSCompressedNavmeshBounds::BoundingBoxMin, BSCompressedNavmeshBounds::BoundingBoxMax, BSCompressedNavmeshBounds::pTriangles, BSCompressedNavmeshBounds::pVertices, BSCompressedNavmeshBounds::uiNumTriangles, BSCompressedNavmeshBounds::uiNumVertices: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member names of BSCompressedNavmeshBounds in the first sibling source
 // SmartPointer4c28c0, CompressedBounds4c28c0: GUESS(low) STANDIN; views of BSTSmartPointer and BSCompressedNavmeshBounds
-// operator new, operator new[], operator delete[], CopyInto, a_destination, a_other, a_size, a_block: GUESS(low)
+// operator new, operator new[], operator delete[]: from the two sibling sources, as the line on adapted bodies says
+// CopyInto, a_destination, a_other, a_size, a_block: GUESS(low)
 // NiPoint3: declared in BSPathingNode.h, labelled there
 // BSTSmartPointer, CountedObject: declared in bscore/BSTSmartPointer.h, labelled there; the doors and the cell are seen as any counted object
 #pragma once

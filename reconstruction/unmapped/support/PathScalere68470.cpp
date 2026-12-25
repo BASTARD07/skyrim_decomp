@@ -11,10 +11,10 @@
 void PathScalere68470::Functione68470(const Bounds* a_bounds, float a_width)
 {
     const float extent = Max(Max(Abs(a_bounds->x1), Abs(a_bounds->x2)), Max(Abs(a_bounds->y1), Abs(a_bounds->y2)));
-    if (extent < 0.01f) {
+    if (extent < kSmallestExtent) {
         scale = 1.0f;
     } else {
-        scale = 32766.0f / (Max(2000.0f, a_width * 2.0f + 50.0f + 20.0f) + extent);
+        scale = kLargestCoordinate / (Max(kSmallestMargin, a_width * 2.0f + kWidthMargin + kExtraMargin) + extent);
     }
     inverseScale = 1.0f / scale;
 }

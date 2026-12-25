@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges, InventoryChanges::entryList, InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList, BSExtraData, TESBoundObject, TESBoundObject::formType, FormType, FormType::Armor, FormType::Weapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::~ExtraDataList: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraDataList::~ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::data: GUESS(low); the name merged units use for the first record
 // BSSimpleList238070: STANDIN SYMBOLS(tesv-2013-map); BSSimpleList there
 // BSSimpleList::Remove, BSSimpleList::RemoveHead: SYMBOLS(tesv-2013-map) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as the merged bscore/BSSimpleList_4a31a0.h has them

@@ -4,6 +4,7 @@
 // hkpSimpleShapePhantom_b62740: EXE_RTTI STANDIN; the image calls the class hkpSimpleShapePhantom, which hkpSimpleShapePhantom_b62b90.h declares without a constructor
 // Clone, GetType, CalcAabb, AddOverlappingCollidable, IsOverlappingCollidableAdded, RemoveOverlappingCollidable, EnsureDeterministicOrder, SetPositionAndLinearCast, SetTransformAndLinearCast, GetClosestPoints, GetPenetrations, a_aabb, a_collidable, a_position, a_transform, a_input, a_castCollector, a_startCollector, a_collector: from hkpSimpleShapePhantom_b62b90.h, labelled there
 // hkpSimpleShapePhantom_b62740::hkpSimpleShapePhantom_b62740, operator new, a_shape, a_transform, a_collisionFilterInfo, a_size: GUESS(low); the constructor is declared as in bhkSimpleShapePhantom_1087ba0.h
+// CollisionDetail, collisionDetails, orderDirty: from hkpSimpleShapePhantom_b62b90.h, labelled there
 // copy, overlapCopies, listenerCopies: GUESS(low)
 // hkpShapePhantom, hkMotionState, GetMotionState, GetTransformb62740, overlapListeners, phantomListeners, m_kCollidable, AllocateHavokObject, GetCapacityb62740, FreeStorageb62740, AllocateStorageb62740, CopyElementsb62740: from the included headers, labelled there
 
@@ -15,7 +16,7 @@
 #include "FreeFunction_b4de90.h"
 
 // A shape phantom that keeps a list of the collidables near it.
-class hkpSimpleShapePhantom_b62740 : public hkpSimpleShapePhantom
+class hkpSimpleShapePhantom_b62740 : public hkpShapePhantom
 {
 public:
     hkpSimpleShapePhantom_b62740(const hkpShape* a_shape, const hkTransform& a_transform, std::uint32_t a_collisionFilterInfo);  // callee at 0xb62260
@@ -34,5 +35,8 @@ public:
     void           SetTransformAndLinearCast(const hkTransform& a_transform, const hkpLinearCastInput& a_input, hkpCdPointCollector& a_castCollector, hkpCdPointCollector* a_startCollector) override;  // 10
     void           GetClosestPoints(hkpCdPointCollector& a_collector, const hkpCollisionInput* a_input) override;    // 11
     void           GetPenetrations(hkpCdBodyPairCollector& a_collector, const hkpCollisionInput* a_input) override;  // 12
+
+    hkHeapArray<hkpSimpleShapePhantom::CollisionDetail> collisionDetails;  // 1A0
+    bool                                                orderDirty;        // 1B0
 };
 static_assert(sizeof(hkpSimpleShapePhantom_b62740) == 0x1C0, "hkpSimpleShapePhantom_b62740 size");

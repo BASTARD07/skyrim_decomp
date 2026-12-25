@@ -5,7 +5,8 @@
 // hkMemoryResourceHandle_b33150::ClearLinks, hkMemoryResourceHandle_b33150::unk10, hkMemoryResourceHandle_b33150::unk18, hkMemoryResourceHandle_b33150::links: GUESS(low)
 // Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B: GUESS(low); virtual functions that are not used here
 // LinkOwner_ca2420, LinkOwner_ca2420::ClearLinks, LinkOwner_ca2420::links, LinkOwner_ca2420::unk00, LinkOwner_ca2420::unk08: GUESS(low) STANDIN
-// Link_b33150, first, second, DestroyItems, a_items, a_count: GUESS(low) STANDIN
+// Link_b33150, first, second, a_items, a_count: GUESS(low) STANDIN
+// DestroyItems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has the same helper under this name
 // Partaa77d0: declared in hkbNamedStringEventPayload_ae49b0.h, labelled there; presumably a string.
 // Adapted bodies: none known. The origin check reports DestroyItems as similar to the sibling body below.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141690000_6_o2.cpp:556 resembles DestroyItems (found by a comparison after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0).

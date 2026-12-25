@@ -39,7 +39,8 @@ inline const float& SmallerOf(const float& a_left, const float& a_right)
     return a_left < a_right ? a_left : a_right;
 }
 
-// The larger of two values; the right one when they are equal.
+// The larger of two values; the right one when they are equal. When one of them is not a number this gives the left one,
+// SmallerOf the right one.
 inline const float& LargerOf(const float& a_left, const float& a_right)
 {
     return a_left <= a_right ? a_right : a_left;

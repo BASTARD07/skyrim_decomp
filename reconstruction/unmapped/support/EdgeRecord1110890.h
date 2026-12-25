@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through hkArray.h and hkArrayUtil.h, CommonLibSSE-NG declarations; names from the 2013 linker map; community headers, CrashLogger names through the included header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EdgeRecord1110890, EdgeItem1110890, SetEmpty1110890, Append1110890, AppendObject1110890, key, items, ids, unk00, unk08, unk10, unk28, unk2C, unk30, unk31, unk32, a_key, a_item, a_id, a_array, a_value, a_object: GUESS(low) STANDIN
+// kDontDeallocFlag1110890: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hkArray::kDontDeallocFlag there
 // hkArray, hkArrayUtil, hkContainerHeapAllocator: from their headers in bshavok, labelled there
 #pragma once
 
@@ -21,13 +22,16 @@ struct EdgeItem1110890
 };
 static_assert(sizeof(EdgeItem1110890) == 0x18, "EdgeItem1110890 size");
 
+// Set in the capacity of an array whose block is not its own to free.
+constexpr std::int32_t kDontDeallocFlag1110890 = static_cast<std::int32_t>(0x80000000u);
+
 // Leaves the array without data and without a capacity of its own.
 template <class T>
 inline void SetEmpty1110890(hkArray<T>& a_array)
 {
     a_array._data = nullptr;
     a_array._size = 0;
-    a_array._capacityAndFlags = static_cast<std::int32_t>(0x80000000u);
+    a_array._capacityAndFlags = kDontDeallocFlag1110890;
 }
 
 // Appends a number, which is assigned to its place, and grows the array first when it is full.

@@ -1,10 +1,9 @@
 // Source exposure: mixed (the image's run-time type information; community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // HealthDamageFunctor: EXE_RTTI
-// MagicItemTraversalFunctor803c50: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); MagicItemTraversalFunctor there; the merged view in skyrim_shared/magic/MagicItem_151230.h gives it members that this class does not have
-// BSContainer::ForEachResult, kStop, kContinue: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); numbered as in skyrim_shared/magic/MagicItem_151230.h
+// MagicItemTraversalFunctor803c50: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); MagicItemTraversalFunctor there; the merged view in skyrim_shared/magic/MagicItem_151230.h gives it members that this class does not have
+// BSContainer::ForEachResult, kStop, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Effect803c50, EffectSetting803c50, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Effect and EffectSetting there, partial views; no merged view has all the members read here
 // Effect803c50::GetMagnitude, Effect803c50::baseEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectSetting803c50::flags, EffectSetting803c50::secondAVWeight, EffectSetting803c50::primaryAV, EffectSetting803c50::secondaryAV: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

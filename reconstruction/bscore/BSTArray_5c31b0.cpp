@@ -10,5 +10,6 @@
 #include "BSTArray_5c31b0.h"
 
 // The size change of two small arrays of numbers that keep one element in place.
+// guess: whether the numbers have a sign is not known.
 template bool BSTArray<std::int32_t, BSTSmallArrayHeapAllocator<4>>::SetSize(std::uint32_t);
 template bool BSTArray<std::uint32_t, BSTSmallArrayHeapAllocator<4>>::SetSize(std::uint32_t);

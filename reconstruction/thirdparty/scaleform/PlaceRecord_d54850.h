@@ -24,7 +24,8 @@ struct FilterListd54850
 {
     FilterListd54850() : data(nullptr), size(0), capacity(0) {}
 
-    // Gives the block that holds the filters back to the heap.
+    // Gives the block that holds the filters back to the heap. A call and not a destructor: the user of the list frees it at one
+    // place, and nothing frees it when an exception leaves the unpacking before that.
     void FreeStorage() { GMemory::pGlobalHeap->Free(data); }
 
     void*         data;      // 00

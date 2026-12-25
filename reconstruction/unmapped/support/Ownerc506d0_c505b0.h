@@ -22,7 +22,7 @@ inline void SwapBytesc505b0(std::uint8_t& a_first, std::uint8_t& a_second)
 inline void ReverseBytesc505b0(std::int32_t a_size, std::uint8_t** a_cursor)
 {
     if (a_size == 1) {
-        return;  // a single byte has no order
+        return;  // a single byte has no order, so there is nothing to do
     }
     if (a_size == 2) {
         SwapBytesc505b0((*a_cursor)[0], (*a_cursor)[1]);

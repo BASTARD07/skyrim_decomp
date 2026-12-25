@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGraphics::PixelShader::id, BSGraphics::PixelShader::shader, BSGraphics::PixelShader::constantBuffers, BSGraphics::PixelShader::constantTable, ID3D11Buffer, ID3D11PixelShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PixelShader1011620, ConstantGroup1011620, ConstantGroup1011620::buffer, ConstantGroup1011620::data: GUESS(low) STANDIN; the accepted views of the pixel shader lack the constant buffers; its members are those of BSGraphics::PixelShader above
+// ConstantGroup1011620, ConstantGroup1011620::buffer, ConstantGroup1011620::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSGraphics::ConstantGroup there
+// PixelShader1011620: GUESS(low) STANDIN; the accepted views of the pixel shader lack the constant buffers; its members are those of BSGraphics::PixelShader above
 // Function1011620, ShaderFile1011620, stream, unk00, a_shader, a_file, kBufferGroupCount, FindBuffer1011620, buffers, count, a_group, a_buffer, a_position: GUESS(low) STANDIN
 // g_constantBuffers3331c80, g_constantBuffers3331d20, g_constantBuffers3331dc0: GUESS(low) STANDIN
 // BSIOStreamTraits: from bssystem/BSIOStreamTraits_fe4600.h, labelled there
@@ -27,7 +28,7 @@ extern ID3D11Buffer* g_constantBuffers3331dc0[40];  // external: 0x3331dc0
 struct ConstantGroup1011620
 {
     ID3D11Buffer* buffer;  // 00
-    float*        data;    // 08
+    void*         data;    // 08
 };
 
 struct PixelShader1011620

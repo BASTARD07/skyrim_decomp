@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbBlendingTransitionEffect: EXE_RTTI; only named in a comment
 // hkbBlendingTransitionEffect_b1c160, SyncInfob1c160: GUESS(low) STANDIN
-// endMode, timeRemaining, timeInTransition, frequency, localTime, unk00, unk5B: GUESS(low); named for how the body uses them; the public Fallout 4 sibling has the same names for some of them
-// EndMode, kFullDuration, kEndOfFromGenerator, kCappedAtEndOfFromGenerator: GUESS(low)
-// UpdateTimeRemaining, a_duration, a_syncInfo: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141eccaf0.cpp:331 resembles UpdateTimeRemaining, with the same names for it and three members (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
+// hkbBlendingTransitionEffect::updateTimeRemaining, hkbBlendingTransitionEffect::EndMode, hkbBlendingTransitionEffect::m_endMode, hkbBlendingTransitionEffect::m_timeRemaining, hkbBlendingTransitionEffect::m_timeInTransition, hkbGeneratorSyncInfo::m_localTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); here UpdateTimeRemaining, EndMode, endMode, timeRemaining, timeInTransition and localTime
+// kFullDuration, kEndOfFromGenerator, kCappedAtEndOfFromGenerator: GUESS(low); the sibling has longer names with the same sense for the last two
+// frequency, unk00, unk5B, a_duration, a_syncInfo: GUESS(low); the sibling has the length of the cycle where frequency is
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ec0000_d_f2.cpp:129 resembles UpdateTimeRemaining, with the same names for it and four members (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
 #pragma once
 
 #include <cstddef>

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through the included merged headers; CrashLogger PDB names; community headers through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkMemoryRouter, hkMemoryRouter::heap: CRASHLOGGER_PDB(59818@2026.10.24); partial view as in CinfoTransform.h
+// hkMemoryRouter, hkMemoryRouter::heap: CRASHLOGGER_PDB(59818@2026.10.24); the member is Heap there; partial view as in CinfoTransform.h
 // hkMemoryRouter::unk00, GetThreadHeapc467a0: GUESS(low)
 // hkMemoryAllocator, TlsGetValue, g_hkMemoryRouterTlsSlot: from the included headers, labelled there
 

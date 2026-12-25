@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers; the public New Vegas sibling decompilation through the included header).
+// Source exposure: mixed (the pinned image listing; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers; the public New Vegas sibling decompilation through the included header; the public Fallout 4 sibling decompilation, found by a comparison after drafting).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // operator==, mine, a_string, a_text, a_left, a_right: GUESS(low) STANDIN; the comparison is written from what the compared function shows
@@ -14,7 +14,7 @@
 extern template std::uint32_t BSTArray<Element58f0e0, BSTArrayHeapAllocator>::Add(const Element58f0e0&);
 
 // Tells whether a string has a text, without regard to case; no text (null) only equals a string without a buffer.
-// It serves any text; the comparison of two strings below never passes null.
+// The compared function has the case for null too, though the comparison of two strings below never gets there.
 inline bool operator==(const BSString& a_string, const char* a_text)
 {
     const char* mine = a_string.c_str();

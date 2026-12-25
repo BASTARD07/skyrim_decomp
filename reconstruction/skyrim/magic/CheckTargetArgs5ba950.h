@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and an anonymous sibling's names through merged units; the pinned image listing; CrashLogger names).
+// Source exposure: mixed (community headers and an anonymous sibling's names through merged units; the pinned image listing and its run-time type information; CrashLogger names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffectFactory::CheckTargetLevelMagnitude, a_level, a_args: SIBLING(fo4-private@1b765c70, author-permission); the name the merged unit skyrim/magic/ReanimateEffect_5dada0.h gives the function at 0x5ba950. That unit and other callers declare the level with 16 bits; the function itself uses all 32
@@ -10,7 +10,8 @@
 // EffectSetting5ba950::flags, EffectSetting5ba950::IsFlagSet, ActorFront5ba950, a_bit, unk00, unk08: GUESS(low)
 // kPowerAffectsMagnitudeBit5ba950: GUESS(low); the place of the flag that CommonLibSSE-NG names kPowerAffectsMagnitude
 // ActorValueOwner5ba950::Function4221a0, a_value: GUESS(low); from skyrim_shared/actors/ActorValueOwner_4221a0.h
-// MagicItem5ba950::CalculateCost, a_actor: CRASHLOGGER_PDB(59818@2026.10.24); from unmapped/support/MagicItem_151780.h
+// MagicItem5ba950::CalculateCost: CRASHLOGGER_PDB(59818@2026.10.24); from unmapped/support/MagicItem_151780.h
+// a_actor: GUESS(low)
 // MagicTarget5ba950: STANDIN EXE_RTTI; MagicTarget
 // MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); from skyrim_shared/magic/MagicTarget_5d26e0.h
 // BGSEntryPoint::HandleEntryPoint, a_entryPoint, a_perkOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/refs/FreeFunction_180d60.h; the open argument list is a guess

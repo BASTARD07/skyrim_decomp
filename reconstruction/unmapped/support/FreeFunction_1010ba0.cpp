@@ -7,7 +7,8 @@
 // Adapted bodies: none.
 #include "FreeFunction_1010ba0.h"
 
-// Looks a timer up by its name; the pooled texts of equal names are the same.
+// Looks a timer up by its name; the pooled texts of equal names are the same. The merged entry type declares its value as a plain
+// number, which in these tables is the address of a timer.
 static inline const GpuTimer1010ba0* FindTimer1010ba0(const ScatterTable_10147f0& a_timers, const BSFixedString& a_name)
 {
     std::uint32_t hash;

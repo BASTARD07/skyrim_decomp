@@ -13,7 +13,7 @@
 // Actor::GetIsDualCasting: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESNPC::Function3beda0, TESNPC::Function3bedf0: GUESS(low); the names the merged unit skyrim_shared/actors/TESNPC_276cc0.h uses
 // BGSRelationship, BGSRelationship::Function3a4a80: declared and labelled in skyrim_shared/perks/BGSRelationship_3a4a80.h
-// PlayerCharacter::Function7595e0, PlayerCharacter::Function759680: GUESS(low); values of the goods stolen from a faction, unseen and seen, as the merged unit skyrim_shared/actors/PlayerCharacter_759680.h reads the second
+// PlayerCharacter::Function7595e0, PlayerCharacter::GetWitnessedStolenValue759680: GUESS(low); values of the goods stolen from a faction, unseen and seen; the second has the name of the merged unit skyrim_shared/actors/PlayerCharacter_759680.h, which declares its result signed; the conversion in the function here takes it as unsigned
 // g_player3230778, g_rankMap209a548: GUESS(low); existing tree spellings for the player pointer and the table from relationship level to rank
 // g_format1837ff8, g_format1838018, g_format1838430, g_format18386c8, g_format1838750, g_format1838728, g_format18388e8, g_format18395f0, g_format18398e8, g_format1839910: GUESS(low); the formats the results are printed with
 // TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, a_thisObj, a_param1, a_param2, a_result, a_target, a_angleOffset, a_state, a_faction, actor, relationship, level, kNoValue: GUESS(low)
@@ -105,7 +105,7 @@ public:
     static PlayerCharacter* GetSingleton();
 
     std::uint32_t Function7595e0(const TESFaction* a_faction) const;  // compared callee: 0x7595e0
-    std::uint32_t Function759680(const TESFaction* a_faction) const;  // compared callee: 0x759680
+    std::uint32_t GetWitnessedStolenValue759680(const TESFaction* a_faction) const;  // compared callee: 0x759680
 };
 
 extern PlayerCharacter* g_player3230778;  // data at 0x3230778
