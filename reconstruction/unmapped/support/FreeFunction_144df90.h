@@ -5,7 +5,7 @@
 // Function144df90, Records144df90, Convert144df90, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record144df90: GUESS(low) STANDIN; members and start values from the code that builds a record
 // fields, Reallocate_1455c10, Grow_14508d0, LengthError_1456480: GUESS(low)
-// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HeapBlock, HookedText, Items13e9ed0, JsonReadArray_13f1f30: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
+// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HeapBlock, HookedText, Items13e9ed0, JsonReadArray_13f1f30, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, gLogChannel_20d5040, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // Fields144df90: GUESS(low) STANDIN; members and start values from its constructor, which is not reconstructed here
 // unk0000, unk0020, unk0720, unk0728, unk0798, unk07A0, unk0810, unk0870, unk08C8, unk0A18, unk0B00, unk0B48, unk0BA8, unk0BA9, unk0BB0, unk0BD0, unk0CB8, unk0CF0, unk0DD8, unk0E10, unk5610: GUESS(low)

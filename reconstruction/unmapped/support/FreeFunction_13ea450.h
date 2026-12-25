@@ -5,7 +5,7 @@
 // Function13ea450, Records13ea450, Convert13ea450, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record13ea450: GUESS(low) STANDIN; layout from the code that moves a record, 0x13f8620
 // text, unk60, unk68, Reallocate_1403360, Grow_13f5420, LengthError_1404200: GUESS(low)
-// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, FixedText, HeapBlock, Items13e9ed0, JsonReadArray_13f1f30: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
+// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, FixedText, HeapBlock, Items13e9ed0, JsonReadArray_13f1f30, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, gLogChannel_20d5040, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // Adapted bodies: Function13ea450 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
 #pragma once
@@ -27,7 +27,7 @@ static_assert(sizeof(Record13ea450) == 0x70, "Record13ea450 size");
 
 struct Records13ea450;
 
-// Stops with an error when the asked record count cannot be held.
+// Throws the length error of a vector and so never returns: the asked record count cannot be held.
 [[noreturn]] void LengthError_1404200();
 
 // Moves the records into a block with room for a_count of them.

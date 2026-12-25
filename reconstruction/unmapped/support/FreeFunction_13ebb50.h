@@ -5,7 +5,7 @@
 // Function13ebb50, Records13ebb50, Convert13ebb50, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record13ebb50: GUESS(low) STANDIN; members and start values from the code that builds a record
 // fields, Reallocate_1403a80, Grow_13f6210, LengthError_1404300: GUESS(low)
-// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HeapBlock, HookedText, Items13e9ed0, JsonReadArray_13f1f30: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
+// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HeapBlock, HookedText, Items13e9ed0, JsonReadArray_13f1f30, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, gLogChannel_20d5040, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // Fields13ebb50: GUESS(low) STANDIN; members and start values from its constructor, which is not reconstructed here
 // Block134ddb0, Block134f9d0: GUESS(low) STANDIN; members and start values from the constructors 0x134ddb0 and 0x134f9d0, which are not reconstructed here
@@ -117,7 +117,7 @@ static_assert(sizeof(Record13ebb50) == 0x59A8, "Record13ebb50 size");
 
 struct Records13ebb50;
 
-// Throws the length error of a vector: the asked record count cannot be held.
+// Throws the length error of a vector and so never returns: the asked record count cannot be held.
 [[noreturn]] void LengthError_1404300();
 
 // Moves the records into a block with room for a_count of them.

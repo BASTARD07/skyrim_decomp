@@ -181,7 +181,7 @@ const char* FreeFunction12b4f70(ResultCode_12b6070 a_code)
     static bool filled = false;
     if (!filled) {
         filled = true;
-        for (std::size_t i = 0; i < 0xa4; ++i) {
+        for (std::size_t i = 0; i < 164; ++i) {
             NoOpFunctor_12b6070 functor;
             map.table.SetAtImpl(names[i].first, names[i].second, functor);
         }

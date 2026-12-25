@@ -46,7 +46,7 @@ template <std::size_t Room>
 class HookedText
 {
 public:
-    // Starts without text.
+    // Starts without text. guess: written like the accepted copy constructor below, which clears the heap text as well although it is new.
     HookedText() :
         length(0)
     {

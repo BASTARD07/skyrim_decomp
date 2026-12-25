@@ -10,12 +10,13 @@
 #include "BSUserContent.h"
 #include "TextTarget_125ac30.h"
 
-// One text key for each group of languages. The merged unmapped/support/Obj6050d0.h is a view of the same class.
+// guess: the texts of one add-on: its file name, its title and the keys of three more texts. The merged
+// unmapped/support/Obj6050d0.h is a view of the same class.
 class LocalizedText_1792af0
 {
 public:
     LocalizedText_1792af0() = default;
-    // Of the nine keys only the first of each group of three is read.
+    // guess: the nine keys are one for each of three platforms for each of the three texts; this build reads the first of each three.
     LocalizedText_1792af0(const char* a_file, const char* a_title, const char* a_key0, const char* a_key1, const char* a_key2,
         const char* a_key3, const char* a_key4, const char* a_key5, const char* a_key6, const char* a_key7,
         const char* a_key8);   // compared: 0x604de0

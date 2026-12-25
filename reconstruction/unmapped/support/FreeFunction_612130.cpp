@@ -25,6 +25,8 @@ inline const char* ObjectFlagName(std::int32_t a_flag, std::uint32_t a_objectTyp
     case 0x800000:
         return a_short ? kText_19071b0 : kText_19071c0;
     }
+    // BUG: original asks for a door here, but its only caller hands over the type of the reference itself and never that of its
+    // object, so this name is never given.
     if (a_objectType == FormTypes::Door) {
         switch (a_flag) {
         case 0x20000:
@@ -34,8 +36,8 @@ inline const char* ObjectFlagName(std::int32_t a_flag, std::uint32_t a_objectTyp
     return kText_1907ad8;
 }
 
-// Returns the name of one change flag of a saved form, short or long. Only flag 1 means the same for every form;
-// what the others mean depends on the form type. A flag that is not known gives a fallback text.
+// Returns the name of one change flag of a saved form, short or long. Flag 1 has the same name for every form;
+// the names of the others depend on the form type. A flag that is not known gives a fallback text.
 const char* FreeFunction_612130(std::int32_t a_flag, std::uint32_t a_type, bool a_short)
 {
     if (a_flag == 1) {

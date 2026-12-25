@@ -22,6 +22,7 @@ void MainMenu::Function95b5e0()
     WIN32_FIND_DATAA found;
     void* const search = FindFirstFileA(path, &found);
     arguments.Add(search != reinterpret_cast<void*>(-1));
+    // NOTE: original closes the search also when no saved game was found and the handle is the invalid one.
     FindClose(search);
 
     GFxValue unset;
