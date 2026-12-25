@@ -104,4 +104,3 @@ public:
     hkpCharacterContext context;      // 1E0
 };
 static_assert(offsetof(bhkCharacterController, context) == 0x1E0, "bhkCharacterController::context offset");
-

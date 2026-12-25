@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the image's run-time type information).
+// Source exposure: mixed (community headers; the image's run-time type information; sibling sources and CrashLogger PDB names through the shared headers).
 // Code origin: declarations follow CommonLibSSE-NG; one declaration for the units that share this class.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none

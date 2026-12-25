@@ -100,7 +100,6 @@ class NiTArray
 public:
     virtual ~NiTArray();  // 00
 
-
     T*            _data;        // 08
     std::uint16_t _capacity;    // 10
     std::uint16_t _freeIdx;     // 12
@@ -120,7 +119,6 @@ struct NiUpdateData
     float         time;   // 00
     std::uint32_t flags;  // 04
 };
-
 
 // The base of all objects of the scene library.
 class NiObject : public NiRefObject
@@ -226,7 +224,6 @@ public:
 
     void UpdateCollisionObject(bool a_update);  // callee at 0x106b550
     void UpdateObjectUpwards(NiUpdateData& a_data);  // callee at 0xee0930
-
 
     NiNode*       parent;        // 30
     std::uint32_t parentIndex;   // 38

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; sibling sources).
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::UpdateChildActivates from the cited sibling file (CC0-1.0).
@@ -10,10 +10,8 @@
 // RefrPointer17ebe0: GUESS(low); the name of the merged skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
-#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "TESObjectREFR_180a90.h"
 #include "../../bscore/BSSimpleList_2e6870.h"
 #include "../../bsmain/TaskQueueInterface_65b1f0.h"
@@ -26,4 +24,3 @@ struct REF_ACTIVATE_DATA
     ObjectRefHandle hRef;    // 00
     float           fDelay;  // 04
 };
-

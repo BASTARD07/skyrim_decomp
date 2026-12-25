@@ -2,13 +2,14 @@
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_b_o2.cpp:676
-// CombatAreaRadius, CombatArea, CombatObject: CRASHLOGGER_PDB(59818@2026.10.24); the bases and the number of slots of each class come from the image's run-time type information and class tables
+// CombatAreaRadius, CombatArea: CRASHLOGGER_PDB(59818@2026.10.24); the bases and the number of slots of each class come from the image's run-time type information and class tables
 // CombatArea::CheckStraightLine, CombatArea::CheckLocation, arStart, arEnd, arLocation, afRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the cited body is the one of CombatAreaShape, which holds a shape of any kind
 // CombatMathUtilities, CombatMathUtilities::Shape, CombatMathUtilities::LineSegment, CombatMathUtilities::Sphere, LineSegment::Start, LineSegment::Vector, LineSegment::fSquaredLength, Sphere::Center, Sphere::fRadius, arCenter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged SweptShape_56b580.h has the same members under symbol-file names
 // CalculateIntersection, a_line, a_sphere, a_enter, a_leave: GUESS(low); the sibling reaches such a function through a table entry named pCalculateIntersection
 // g_value32049a0: GUESS(low); the name of the merged unit unmapped/support/ObjectRefHandle_20e10.h; guess: the number of the kind sphere
 // CombatAreaRadius::center, CombatAreaRadius::radius: GUESS(low); the names of the merged unit CombatAreaRadius_80e890.h
-// crossings, LineSegment::LineSegment, LineSegment::Set, a_start, a_vector, a_radius, Shape::kind, a_kind, CombatArea::unk*, CombatArea::Unk*, CombatAreaRadius::unk*: GUESS(low)
+// intersection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a point of two numbers there too, named fintersection
+// LineSegment::LineSegment, LineSegment::Set, a_start, a_vector, a_radius, Shape::kind, a_kind, CombatArea::unk*, CombatArea::Unk*, CombatAreaRadius::unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>

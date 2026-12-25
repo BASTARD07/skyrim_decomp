@@ -10,9 +10,6 @@
 // BGSSaveGameBuffer, TESForm, TESObjectREFR, ObjectRefHandle, RefrPointer17ebe0: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
 #include "skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
 #include "PackageLocation_496dd0.h"
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; sibling sources).
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::GetEditorLocation2 from the cited sibling file (CC0-1.0); TESObjectREFR::GetWorldSpace from the merged unit skyrim_shared/refs/TESObjectREFR.cpp and from what the cited f4_decomp body does with a cell.
@@ -11,9 +11,6 @@
 // TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged header skyrim_shared/refs/TESObjectREFR.h gives it
 // cell, world: GUESS(low)
 #pragma once
-
-#include <cstddef>
-#include <cstdint>
 
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "TESObjectREFR_180a90.h"

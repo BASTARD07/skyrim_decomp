@@ -156,7 +156,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     using Functor = BSTArrayAllocatorFunctor<Allocator>;
 
-    // A place in the array. Its copy constructor and destructor are those of the cited sibling class, whose two iterator classes are one here.
+    // A place in the array. The sibling file f4blk_1400c0000_c_f4.cpp:616 spells out the same copy constructor and empty destructor; its two iterator classes are one here.
     class iterator
     {
     public:
@@ -186,7 +186,7 @@ public:
     // Starts empty, with room for a number of elements.
     explicit BSTArray(std::uint32_t a_capacity) { InitialReserve(Functor(this), a_capacity, sizeof(T)); }
 
-    // Gives the storage back; the elements need no destructor of their own.
+    // Gives the storage back, for elements that have nothing of their own to release.
     ~BSTArray()
     {
         if (this->_data) {

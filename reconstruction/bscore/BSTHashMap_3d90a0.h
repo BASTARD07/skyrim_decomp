@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources; sibling symbol map; the pinned image listing).
 // Code origin: the table comes from the merged bscore/BSTScatterTable.h; the walk, the lookup and the inserts follow the cited sibling bodies; one declaration for the units that share the map.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: const_iterator, begin, end and ForEachImpl, from f4blk_1405e0000_9_o2.cpp:1162; GetValue, from f4blk_1409e0000_b_f4_mbstarray.cpp:221; FindImpl, from f4blk_140d00000_f_o2.cpp:818; SetAt, from f4blk_140730000_7_f4.cpp:366 (all CC0-1.0); FirstUsedEntry, from the merged unit bscore/BSTScatterTable436e90.h
+// Adapted bodies: const_iterator, begin, end and ForEachImpl, from f4blk_1405e0000_9_o2.cpp:1162; GetValue, from f4blk_1409e0000_b_f4_mbstarray.cpp:221; FindImpl, from f4blk_140d00000_f_o2.cpp:818; SetAt, from f4blk_140730000_7_f4.cpp:366 (all CC0-1.0); FirstUsedEntry, from the merged unit bscore/BSTScatterTable436e90.h; the constructor of the table, from that of NiCloningProcess in the merged gamebryo/nimain/NiAVObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_9_o2.cpp:1162
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409e0000_b_f4_mbstarray.cpp:221
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d00000_f_o2.cpp:818
@@ -12,11 +12,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401ef4e0.cpp:1178 resembles const_iterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140150000_3_o2.cpp:40 resembles const_iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSTHashMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTScatterTableBase::GetAt, BSTScatterTableBase::GetValue, BSTScatterTableBase::FindImpl, BSTScatterTableBase::ForEachImpl, BSTScatterTableBase::aFunctor, BSTScatterTableBase::kKey, BSTScatterTableBase::rValue, BSTScatterTableBase::uiHash, BSTScatterTableBase::pEntry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of the base class of the table there
-// BSTScatterTable::SetAt, BSTScatterTable::kValue, BSTScatterTable::kFunctor, const_iterator, pCur, pEnd, apStart, apEnd, arOther, arKey, arValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTScatterTableBase::GetAt, BSTScatterTableBase::GetValue, BSTScatterTableBase::FindImpl, BSTScatterTableBase::ForEachImpl, BSTScatterTableBase::aFunctor, BSTScatterTableBase::kKey, BSTScatterTableBase::rValue, BSTScatterTableBase::uiHash, BSTScatterTableBase::pEntry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named with the class they have there; here they are in PointerMapTable, and GetAt in BSTHashMap
+// BSTScatterTable::SetAt, BSTScatterTable::kValue, BSTScatterTable::kFunctor, const_iterator, pCur, pEnd, apStart, apEnd, arOther, arKey, arValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); SetAt is in PointerMapTable here
 // EntryType: SIBLING(fo4-private@1b765c70, author-permission)
 // Function3dd510, a_key, a_value, a_replaced: GUESS(low); the callee and parameter names of the merged unit gamebryo/nimain/Owner3dd510.h
 // FirstUsedEntry, found, a_start, a_end: GUESS(low); after the merged unit bscore/BSTScatterTable436e90.h
+// kSentinel: GUESS(low); the merged gamebryo/nimain/NiAVObject.h has the two constants of the cloning maps as kCloneMapSentinel and kProcessMapSentinel
 // PointerMapTraits, PointerMapTable, KeyType, ValueType, HashPolicy, StorageType, table, it, last, K, V, unk00: GUESS(low)
 #pragma once
 
@@ -41,6 +42,21 @@ class PointerMapTable : public BSTScatterTable<PointerMapTraits<K, V>>
 {
 public:
     typedef ScatterTableEntry<K, V> EntryType;
+
+    // Starts empty.
+    PointerMapTable()
+    {
+        this->uiSize = 0;
+        this->uiFree = 0;
+        this->uiLastFree = 0;
+        this->pSentinel = reinterpret_cast<EntryType*>(const_cast<std::uint8_t*>(&kSentinel));
+        this->kStorage.pTable = nullptr;
+    }
+    // Gives the entries back.
+    ~PointerMapTable();  // callee at 0x20ade0 for the copies of scene objects, at 0x20aea0 for their flags
+
+    // The end of every chain of entries.
+    static const std::uint8_t kSentinel;  // data at 0x2079518 for the copies of scene objects, at 0x2079514 for their flags
 
     // Walks the used entries of the table.
     struct const_iterator

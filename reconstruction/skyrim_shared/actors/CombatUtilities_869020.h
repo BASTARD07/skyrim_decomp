@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CombatUtilities::CalculateAnticipatedLocation, from f4blk_1410b0000_6_f2.cpp:163 (Fallout 4); CombatUtilities::CalculateItemMaxRange, from f4blk_1410b0000_d_o2.cpp:602 (Fallout 4); the shared headers name theirs
@@ -10,23 +10,21 @@
 // CombatUtilities, CombatUtilities::CalculateAnticipatedLocation, CombatUtilities::CalculateAnticipatedLocationSimple, CombatUtilities::CheckStraightPathNavmesh, apRef, apActor, afTime, arLocation, arStartLocation, arEndLocation, afMinDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementControllerNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
 // MovementInterfaceKey, MovementControllerNPC::QueryInterface, a_key: GUESS(low); as in the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11d16a0.h
-// CombatUtilities::LocationAlongPath, PathInterface3350950, PathInterface3350950::GetLocationAfter, g_movementInterfaceKey3350950, g_minAnticipatedMove20a1690, a_time, a_location: GUESS(low)
+// CombatUtilities::LocationAlongPath, PathInterface3350950, PathInterface3350950::GetLocationAfter, g_movementInterfaceKey3350950, g_minAnticipatedMove20a1688, a_time, a_location: GUESS(low)
 // Slot00 to Slot08: GUESS(low)
 // CalculateDesiredAttackRange, CalculateItemMaxRange, CalculateItemRanges, IsOffensiveItem, GetAttackerTargetExtents, apAttacker, apTarget, apAmmo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged skyrim_shared/refs/TESObjectREFR_86b1b0.h has the callee at 0x86b1b0 as a member of the form, under a guessed name
 // a_item, a_minRange, a_maxRange, minRange, maxRange, velocity, move, controller, path: GUESS(low)
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../bsmain/Setting_86b5d0.h"
 #include "Actor_180a90.h"
 
 // Identifies one of the interfaces a movement controller hands out.
 struct MovementInterfaceKey;
 extern MovementInterfaceKey g_movementInterfaceKey3350950;  // data at 0x3350950
 
-extern float g_minAnticipatedMove20a1690;  // data at 0x20a1690
+extern SettingT<GameSettingCollection> g_minAnticipatedMove20a1688;  // data at 0x20a1688
 
 // guess: the interface that knows the path being followed.
 class PathInterface3350950
@@ -98,7 +96,7 @@ public:
         apRef->GetLinearVelocity(velocity);
         const NiPoint3 move = velocity * afTime;
         arLocation = apRef->data.location + move;
-        if (move.SqrLength() > g_minAnticipatedMove20a1690 * g_minAnticipatedMove20a1690 &&
+        if (move.SqrLength() > g_minAnticipatedMove20a1688.data.f * g_minAnticipatedMove20a1688.data.f &&
             !CheckStraightPathNavmesh(apRef, apRef->data.location, arLocation, 0.0f)) {
             arLocation = apRef->data.location;
         }

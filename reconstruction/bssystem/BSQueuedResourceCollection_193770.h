@@ -17,7 +17,6 @@
 // ModelHandle, ModelHandle::entry, a_handle, a_name, a_rhs, QueuedResourceEntry::handle, QueuedResourceEntry::name, pending, N, PostFlushNotify::unk0C, unk1C, unk34, Unk01 to Unk12: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "../bscore/BSFixedString.h"

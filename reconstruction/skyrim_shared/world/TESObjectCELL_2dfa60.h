@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing and its run-time type information).
+// Source exposure: mixed (community headers; sibling sources; the pinned image listing and its run-time type information; CrashLogger PDB names through the shared headers).
 // Code origin: declarations, with short members that follow the community class or the cited sibling bodies; one declaration for the units that share this class.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectCELL::IsInteriorCell, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TESObjectCELL.cpp:140 (MIT), with the same step in f4blk_1403a0000_0_f5_mnipoint2.cpp:98; IsSkyCell, from f4blk_140d70000_7_f4_mnipoint3.cpp:54 and f4blk_140d80000_1_f4.cpp:920; GetWorldSpace, from f4blk_1403f0000_4_o2.cpp:1231 (all three CC0-1.0)

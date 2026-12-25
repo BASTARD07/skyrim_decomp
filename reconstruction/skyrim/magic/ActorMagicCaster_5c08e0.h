@@ -14,7 +14,7 @@
 // kCastingArtAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CastingFlags, CastingFlags::bits, CastingFlags::Test: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorMagicCaster::AttachLight: SYMBOLS(fo4-pdb); guess: that this step is the function of that name
-// RefAttachTechniqueInput::AttachNodes, RunCollisionCommandE: GUESS(low); the names merged units give these callees and this global, as skyrim/magic/ActorMagicCaster_5c0700.h does with Function5c0cd0
+// RefAttachTechniqueInput::AttachNodes, RunCollisionCommandE: GUESS(low); the names merged units give these callees, as skyrim/magic/ActorMagicCaster_5c0700.h does with Function5c0cd0
 // ActorMagicCaster::Function5c08e0, ActorMagicCaster::Function5c0cd0, CastingFlags::Set, kProcessHigh, a_bit, a_object, a_option, a_intoChildren, a_force, source, spell, spellLight, node, created: GUESS(low)
 // unk1C, unk3C, unkD8: GUESS(low); neutral names
 #pragma once

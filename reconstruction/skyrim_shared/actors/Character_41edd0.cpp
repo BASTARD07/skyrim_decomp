@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources through the shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -47,7 +47,7 @@ float Character::Function41edd0(TESForm* a_fighter, TESObjectWEAP* a_weap, const
         }
     }
     if ((!a_weap || a_weap->IsHandToHand()) && npc->race && npc->race->QCanUseMeleeWeapons()) {
-        score *= g_unarmedScoreMult20a7100;
+        score *= g_unarmedScoreMult20a70f8.data.f;
     }
 
     if (a_combatStyle) {
@@ -61,7 +61,7 @@ float Character::Function41edd0(TESForm* a_fighter, TESObjectWEAP* a_weap, const
     }
 
     if (a_weap && a_weap->HasFlag(TESObjectWEAP::kBoundWeapon)) {
-        score += g_boundWeaponBonus20a7c28;
+        score += g_boundWeaponBonus20a7c20.data.f;
     }
     return score;
 }

@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/misc/saveload/bgssaveloadglobaldata.cpp:189
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_6_o2.cpp:254 (an unnamed function there)
 // BGSSaveLoadGlobalData, BGSSaveLoadGlobalData::LoadEffects: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESForm, TESImageSpaceModifier: EXE_RTTI
+// TESImageSpaceModifier: EXE_RTTI
 // TESForm::LookupByID, ImageSpaceModifierInstance, ImageSpaceModifierInstanceForm, strength, target, age, flags, unk10, NiAVObject, a_strength, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESImageSpaceModifier::Apply: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_crossfadeInstance, g_nextCrossfadeInstance, g_crossfadeDuration, g_crossfadeElapsed: GUESS(low); the names the merged skyrim_shared/world/TESImageSpaceModifier_2a4100.h uses; that the time at 0x31a57d8 is the duration is a guess

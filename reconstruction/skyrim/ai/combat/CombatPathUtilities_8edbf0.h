@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411f0000_8_o2.cpp:368
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatPathUtilities, CreateHoverPath, apActor, arDestinationArray, aParameters, BSPathingGoal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CombatPath, CombatPathT, CombatPathRequestHover, CombatPathDestination, CombatPathDestinationNone, CombatPathRequestAdapter, PathingRequestFlyHover, CombatObject: EXE_RTTI
+// CombatPath, CombatPathT, CombatPathRequestHover, CombatPathDestination, CombatPathDestinationNone, CombatPathRequestAdapter, PathingRequestFlyHover: EXE_RTTI
 // CombatPathingRequestAdapter: STANDIN EXE_RTTI; partial view, bases are left out
 // AITimer, aiTimer, timer, STATE, actorhandle, last_state, PathRetryTimer, speedcontroller: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged CombatPathT_8e8f40.h
 // CombatPathRequest, pathingRequest, unk08: GUESS(low); as in the merged CombatPathT_8e8f40.h
@@ -46,7 +46,8 @@ class CombatPathRequestAdapter : public CombatPathRequest<CombatPathingRequestAd
 {
 };
 
-// Releases the goals and then their storage. The body at 0x4f6700 is compared in the merged unit skyrim_shared/pathfinding/FlyHoverGoals_4f6700.cpp.
+// Releases the goals and then their storage: a goal, unlike most elements, has something of its own to release.
+// noinline: own body at 0x4f6700, compared in the merged unit skyrim_shared/pathfinding/FlyHoverGoals_4f6700.cpp; the image calls it out of line from CreateHoverPath
 template <>
 BSTArray<BSPathingGoal>::~BSTArray();  // callee at 0x4f6700
 

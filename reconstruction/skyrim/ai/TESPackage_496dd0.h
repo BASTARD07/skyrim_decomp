@@ -52,4 +52,3 @@ public:
 static_assert(offsetof(BGSSaveLoadGame, flags340) == 0x340, "BGSSaveLoadGame::flags340 offset");
 
 extern BGSSaveLoadGame* gBGSSaveLoadGame;  // data at 0x3223e18
-

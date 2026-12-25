@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing; community headers; sibling sources; through bscore/AutoMemContext.h, sibling symbol-file names).
+// Source exposure: mixed (binary-analysis of the pinned image listing; community headers; sibling sources; through bscore/AutoMemContext.h, sibling symbol-file names; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

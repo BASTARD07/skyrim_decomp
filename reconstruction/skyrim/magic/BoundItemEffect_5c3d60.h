@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; the pinned image listing; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing; only its outline follows the cited sibling body
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/magic/bounditemeffect.cpp:2512
@@ -12,9 +12,6 @@
 // g_equipMgr31a42f8, a_weapon, a_spells, weapon, process, slot, handle: GUESS(low)
 // BSPointerHandle: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
 #pragma once
-
-#include <cstddef>
-#include <cstdint>
 
 #include "../../bscore/BSTArray_301750.h"
 #include "ActiveEffect_5c3d60.h"

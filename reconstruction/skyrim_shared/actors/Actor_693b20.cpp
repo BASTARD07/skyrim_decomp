@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB facts, no name taken from them; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names through the shared headers; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -18,8 +18,8 @@ ObjectRefHandle Actor::GetHeadingTarget()
             return result;
         }
         if (GetPackageThatIsRunning() && this != g_player3230778) {
-            const ObjectRefHandle target = GetCurrentPackageTarget();
-            const ObjectRefPtr    targetRef(target);
+            const ObjectRefHandle    target = GetCurrentPackageTarget();
+            const ObjectRefHandlePtr targetRef(target);
             if (targetRef) {
                 const float limit = GetMaxHeadTrackDistance();
                 const float distance = targetRef->GetDistanceBetweenSquared(this, false, false);

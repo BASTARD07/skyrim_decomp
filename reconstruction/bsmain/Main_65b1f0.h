@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources through the shared headers).
 // Code origin: original declarations from the pinned image listing; names and layouts as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // quitGame, resetGame, fullReset, gameActive, onIdle, reloadContent, freezeTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

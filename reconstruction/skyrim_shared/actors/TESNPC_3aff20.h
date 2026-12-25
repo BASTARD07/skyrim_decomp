@@ -1,11 +1,11 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources through the shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectARMO::armorRating: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESObjectARMO, TESAmmo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
 // TESObjectARMO::armorRating is read as 16 bits, where CommonLibSSE-NG declares 32; so in the merged unit skyrim/ai/combat/CombatInventoryItemShield_82df60.h
 // TESNPC, its bases and TESObjectWEAP: from the included header, labelled there
-// kLightRating, kWholeRating, kArmorRatingUnit, rating, armor, weapon, owner, unk30: GUESS(low)
+// kLightRating, kWholeRating, kArmorRatingUnit, rating, armor, weapon, unk30: GUESS(low)
 #pragma once
 
 #include <cstddef>

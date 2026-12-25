@@ -4,21 +4,16 @@
 // Adapted bodies: none; the shared headers name theirs
 // TESObjectREFR, BGSBaseAlias, BGSRefAlias, BGSMessage, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // aliasName, owningQuest, aliasID, BGSBaseAlias::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandleManagerInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSRefAlias::Function2fb870: GUESS(low); the names of the merged units that compare these callees
-// ObjectRefHandlePtr: GUESS(low); the name of several merged units
 // TESObjectREFR::Function2e6870, ClearsNameOnRemove, kClearNameOnRemoveBit, GetOwningQuest, a_alias, entry: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "TESObjectREFR_180a90.h"
 #include "../../bscore/BSSimpleList_2e6870.h"
 #include "../inventory/InventoryChanges_2e6870.h"
-
-using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
 class BGSBaseAlias
 {
@@ -46,4 +41,3 @@ public:
     // guess: the message that holds the display name of the alias
     BGSMessage* Function2fb870() const;  // callee at 0x2fb870
 };
-

@@ -24,6 +24,7 @@
 // GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged header skyrim_shared/refs/TESObjectREFR.h gives it
 // SetPositionOnAxis: CRASHLOGGER_PDB(59818@2026.10.24); without the address suffix it has there
 // CreateRefHandle17e640, a_out, a_ref: GUESS(low); the name of the merged bsscript/GameFunctions_35cfa0.h
+// ObjectRefHandlePtr: GUESS(low); the name of several merged units
 // g_invalidHandle219e55c: GUESS(low); it has the name and type of many merged units, such as bsscript/GameFunctions_356ff0.h
 // HasSearchableBase, Function2eeb70, Function2fd880, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
 // Function2e6870, a_alias, a_reference, a_axis, a_coordinate, kHavokReady, kRadiusOverrideBit, handle: GUESS(low)
@@ -62,6 +63,9 @@ namespace MagicSystem
         kOther = 2
     };
 }
+
+// A reference that a handle names, held for as long as the pointer lives.
+using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
 extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c
 

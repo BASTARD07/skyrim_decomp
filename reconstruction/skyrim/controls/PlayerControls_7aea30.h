@@ -13,7 +13,6 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "../camera/PlayerCamera_66fca0.h"
 #include "../magic/MagicCaster_5c08e0.h"
 #include "PlayerControls_8f95b0.h"

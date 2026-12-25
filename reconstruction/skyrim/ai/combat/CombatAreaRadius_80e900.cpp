@@ -12,10 +12,10 @@ bool CombatAreaRadius::CheckStraightLine(const NiPoint3& arStart, NiPoint3& arEn
     const bool inside = CheckLocation(arEnd, 0.0f);
     if (!inside) {
         const NiPoint3 direction = arEnd - arStart;
-        float          crossings[2];  // where the line enters the sphere and where it leaves
+        NiPoint2       intersection;  // x: where the line enters the sphere, y: where it leaves it, as fractions of the line
         if (CombatMathUtilities::CalculateIntersection(CombatMathUtilities::LineSegment(arStart, direction),
-                CombatMathUtilities::Sphere(center, radius), crossings[0], crossings[1])) {
-            arEnd = arStart + direction * crossings[1];
+                CombatMathUtilities::Sphere(center, radius), intersection.x, intersection.y)) {
+            arEnd = arStart + direction * intersection.y;
         } else {
             arEnd = arStart;
         }

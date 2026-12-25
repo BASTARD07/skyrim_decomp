@@ -37,7 +37,8 @@
 // Actor::GetCurrentPackageTarget: CRASHLOGGER_PDB(59818@2026.10.24); body after the merged unit skyrim_shared/actors/Character_67f580.cpp, which writes the handle through a parameter; a similar accessor with the same test is in f4blk_140d80000_1_o2.cpp:178
 // ActorState::Unk14, IMovementState::Unk01 to IMovementState::Unk13, IPostAnimationChannelUpdateFunctor::Unk01, UnkA2 to UnkA5, UnkA7 to UnkB3, UnkB5 to UnkDE, unk00, unk000, MagicTarget::unk11, unk10, unk12, unk14, unk038, unk0E8, unk100, unk170, unk1E8, unk200, unk2B8, unk5A8: GUESS(low)
 // a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of TESObjectREFR::GetMagicCaster there
-// BGSInstancedQuestObjective, TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// BGSInstancedQuestObjective: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
+// TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>

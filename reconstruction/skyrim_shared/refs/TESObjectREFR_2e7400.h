@@ -1,14 +1,13 @@
-// Source exposure: mixed (the pinned image listing; community headers; sibling sources; Fallout 4 PDB names through a merged unit).
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources; Fallout 4 PDB names through a merged unit; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: InitScripts and IsDeleted from f4blk_1403f0000_d_f4.cpp:640 (CC0-1.0); GetContainer from the merged unit skyrim_shared/refs/TESObjectREFR.cpp; the shared headers name theirs
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_d_f4.cpp:640
 // TESObjectREFR, TESContainer, TESObjectCONT, TESInitScriptEvent, ScriptEventSourceHolder, BSTEventSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // objectInitialized, ScriptEventSourceHolder::GetSingleton, SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer, BSPointerHandleManagerInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::InitScripts, SendInitScript, BSPointerHandleSmartPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::InitScripts, SendInitScript: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSSpinLock, _owningThread, _lockCount, BSTEventSink, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectRefHandlePtr: GUESS(low); the name of several merged units
 // initScriptEvent, a_ref, holder, event, base, unk00, kDeletedFlag: GUESS(low)
 #pragma once
 
@@ -19,8 +18,6 @@
 #include "TESObjectREFR_180a90.h"
 #include "../actors/TESActorBase_2e7400.h"
 #include "../inventory/InventoryChanges_2e6870.h"
-
-using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
 // Tells listeners that the scripts of a reference should start.
 struct TESInitScriptEvent

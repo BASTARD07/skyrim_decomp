@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; sibling symbol map; merged units; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; sibling symbol map; merged units; the pinned image listing; CrashLogger PDB names through the shared headers).
 // Code origin: declarations follow the community headers and the merged unit named under Adapted bodies; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_c_f4.cpp:609
@@ -11,7 +11,6 @@
 // value_type: the name BSPointerHandleManagerInterface has in the shared skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
@@ -25,7 +24,7 @@ class HandleManager18ff80
 public:
     using value_type = T;
 
-    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager
+    // noinline: own body at 0x18ff80; the image calls it out of line from every function that looks a handle up through this manager
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);

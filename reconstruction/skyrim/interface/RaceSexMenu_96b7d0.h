@@ -10,7 +10,7 @@
 // CameraPlace, CameraPlace::position, CameraPlace::rotation, CameraMove, CameraMove::Function9737c0, CameraMove::unk00, CameraMove::from, CameraMove::to, CameraMove::duration, CameraMove::startTime, CameraMove::finished, a_place: GUESS(low); that the places are the camera's is a guess; the merged skyrim/camera/RaceSexCamera_9678c0.h gives the same global and Function9737c0 a place with three angles; guess: the longer type fits better, because four numbers are multiplied here
 // CameraTurn, CameraTurn::from, CameraTurn::to, CameraTurn::duration, Global219e5e0::Function4327b0, Function96ada0, RaceSexMenu::Function96b7d0: GUESS(low)
 // Global219e5e0, g_global219e5e0: STANDIN GUESS(low); as in the merged unit gamebryo/nimain/NiAVObject_43d930.h
-// g_cameraMove20bb890, g_cameraMoveTime20bb830, g_cameraPlace3258540, g_cameraPlace3258560, g_cameraTurn3258478, g_string1976e88, args, unk08, unk18, unk030: GUESS(low)
+// g_cameraMove20bb890, g_cameraMoveTime20bb828, g_cameraPlace3258540, g_cameraPlace3258560, g_cameraTurn3258478, g_string1976e88, args, unk08, unk18, unk030: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,6 +19,7 @@
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "../../gamebryo/nimain/NiTransform_3508d0.h"
 #include "../../bsscaleform/GFxValue_922000.h"
+#include "../../bsmain/Setting_86b5d0.h"
 
 class GFxMovieView;
 
@@ -92,12 +93,13 @@ struct Global219e5e0
 };
 
 extern CameraMove     g_cameraMove20bb890;      // data at 0x20bb890
-extern const float    g_cameraMoveTime20bb830;  // data at 0x20bb830
 extern CameraPlace    g_cameraPlace3258540;     // data at 0x3258540
 extern CameraPlace    g_cameraPlace3258560;     // data at 0x3258560
 extern CameraTurn     g_cameraTurn3258478;      // data at 0x3258478
 extern Global219e5e0* g_global219e5e0;          // data at 0x219e5e0
 extern const char     g_string1976e88[];        // rva: 0x1976e88
+
+extern SettingT<INISettingCollection> g_cameraMoveTime20bb828;  // data at 0x20bb828
 
 void Function96ada0();  // callee at 0x96ada0
 

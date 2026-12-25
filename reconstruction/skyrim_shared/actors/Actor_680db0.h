@@ -11,11 +11,8 @@
 // kMemContextActor, kFullStop: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
-#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "Actor_180a90.h"
 #include "../../skyrim/ai/TESPackage_680db0.h"
-

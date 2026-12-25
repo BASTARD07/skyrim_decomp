@@ -10,11 +10,9 @@
 // ActiveEffect::GetBaseObject is declared as in the merged unit skyrim/magic/ActiveEffect_5bb090.h
 // GetEquippedWeaponEntry, a_leftHand: GUESS(low); as the member of the merged unit skyrim_shared/actors/Actor_6ca170.h
 // RemoveEnchantmentFromWeapons: GUESS(low); the step the cited sibling calls ForEachEquippedWeapon, a loop over the weapons there, the two hands here
-// a_enchant: GUESS(low); as in the merged units of those addresses
-// a_target, a_actor, kRightHand, kLeftHand, unk9C: GUESS(low)
+// a_target, a_actor, a_enchant, unk9C: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "ActiveEffect_5c3d60.h"

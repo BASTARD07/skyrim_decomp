@@ -8,9 +8,6 @@
 // Character::Function67bf60: GUESS(low)
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "Actor_180a90.h"
 #include "../world/TESObjectCELL_2dfa60.h"

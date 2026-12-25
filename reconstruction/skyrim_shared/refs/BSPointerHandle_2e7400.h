@@ -96,8 +96,8 @@ public:
         }
     }
 
-    // Shares the other pointer's object and adds a use of its own; the form of AttachedReference in the merged
-    // bscore/CountedReference.h.
+    // Shares the other pointer's object and adds a use of its own.
+    // NOTE: original: the pointer is stored twice, here and in Attach, as in AttachedReference of the merged bscore/CountedReference.h, whose copies are compared.
     NiPointer(const NiPointer& a_rhs) : ptr(a_rhs.ptr) { Attach(a_rhs.ptr); }
 
     // Gives the held reference back.
@@ -203,7 +203,7 @@ class BSPointerHandleManagerInterface
 public:
     using value_type = T;
 
-    // noinline: own body at 0x17ed00 (TESObjectREFR) and 0x2676c0 (Actor); the image calls it out of line from every function that uses this header
+    // noinline: own body at 0x17ed00 (TESObjectREFR) and 0x2676c0 (Actor); the image calls it out of line from every function that looks a handle up through this manager
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);
@@ -216,7 +216,7 @@ class HandleManager17ebe0
 public:
     using value_type = T;
 
-    // noinline: own body at 0x17ebe0; the image calls it out of line from every function that uses this manager
+    // noinline: own body at 0x17ebe0; the image calls it out of line from every function that looks a handle up through this manager
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);

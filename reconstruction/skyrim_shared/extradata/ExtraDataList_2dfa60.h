@@ -16,7 +16,6 @@
 // BGSMessage, BGSRefAlias, TESForm, TESLevItem, TESObjectREFR, TESQuest, REF_ACTIVATE_DATA, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "../refs/BSPointerHandle_2e7400.h"

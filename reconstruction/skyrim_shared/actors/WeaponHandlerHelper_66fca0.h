@@ -11,10 +11,8 @@
 // BSHandleRefObject, BSPointerHandle: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
-#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "../../skyrim/camera/PlayerCamera_66fca0.h"
 #include "../forms/TESBoundObject_2ffd70.h"
 

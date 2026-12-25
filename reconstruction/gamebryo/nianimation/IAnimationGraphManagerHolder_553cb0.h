@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing; community headers; sibling sources; through bscore/AutoMemContext.h, sibling symbol-file names).
+// Source exposure: mixed (binary-analysis of the pinned image listing; community headers; sibling sources; through bscore/AutoMemContext.h, sibling symbol-file names; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies; names as labelled below.
 // Adapted bodies: IAnimationGraphManagerHolder::SetAnimationGraphTargets from the sibling file below (CC0-1.0); the shared headers name theirs
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:260
@@ -10,9 +10,6 @@
 // context: GUESS(low); the array parts as in the merged IAnimationGraphManagerHolder_553620.h
 // BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
-
-#include <cstddef>
-#include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSTArray_301750.h"

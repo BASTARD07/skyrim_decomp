@@ -12,7 +12,6 @@
 // kStageDone, kStageKeepInstance, a_left, a_right: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/forms/BGSInstancedQuestObjective_391b90.h"
@@ -40,4 +39,3 @@ class TESQuestStage
 public:
     QUEST_STAGE_DATA data;  // 0
 };
-

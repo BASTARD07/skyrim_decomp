@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; layouts from the community headers and the merged units named below.
 // Adapted bodies: none; the smart pointer comes from the included BSPointerHandle_2e7400.h, which names its sources.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTriShape: EXE_RTTI
+// BSTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSGeometry, NiObject, NiSkinInstance, NiSkinData, NiSkinPartition, skinData, skinPartition, skinInstance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSTriShape::Functionfea1d0, Functionfea340, Functionfea5d0, a_arg1, a_arg2, a_arg3, kAll, copy, partition, skin, unk110: GUESS(low)
 #pragma once

@@ -64,4 +64,3 @@ static_assert(sizeof(CullDescriptor) == 0x68, "CullDescriptor size");
 
 extern BSGeometryListCullingProcess* g_firstPersonCuller3436040;
 extern NiPointer<NiCamera>           g_camera3436220;
-

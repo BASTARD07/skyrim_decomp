@@ -54,4 +54,3 @@ public:
     FACTION_VENDOR_DATA vendorData;   // A8
 };
 static_assert(offsetof(TESFaction, vendorData) == 0xA8, "TESFaction::vendorData offset");
-

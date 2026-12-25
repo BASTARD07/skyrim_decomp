@@ -11,8 +11,8 @@
 // of a turn, and the place and the way to face.
 void Actor::SetupGraphTweener(const NiPoint3& arTargetLocation, const NiPoint3& arTargetOrient)
 {
-    // NOTE: original fetches the table of names anew for each of the three variables.
     const float entryAngle = WrapAngle(WrapAngle(arTargetOrient.z) - WrapAngle(data.angle.z));
+    // NOTE: original looks the name up before it turns the angle into a part of a turn; it fetches the table of names anew each time
     const BSFixedString& directionName = FixedStrings::GetSingleton()->tweenEntryDirection;
     SetGraphVariable(directionName, entryAngle / kTwoPi);
 
@@ -20,8 +20,6 @@ void Actor::SetupGraphTweener(const NiPoint3& arTargetLocation, const NiPoint3& 
     MovementUtils::ComputeRotationFromEulerAngles(arTargetOrient.z, arTargetOrient.x, arTargetOrient.y, rotation);
     NiQuaternion targetRotation;
     targetRotation.FromRotation(rotation);
-    const BSFixedString& positionName = FixedStrings::GetSingleton()->tweenPosition;
-    SetGraphVariable(positionName, arTargetLocation);
-    const BSFixedString& rotationName = FixedStrings::GetSingleton()->tweenRotation;
-    SetGraphVariable(rotationName, targetRotation);
+    SetGraphVariable(FixedStrings::GetSingleton()->tweenPosition, arTargetLocation);
+    SetGraphVariable(FixedStrings::GetSingleton()->tweenRotation, targetRotation);
 }

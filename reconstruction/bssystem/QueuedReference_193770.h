@@ -1,18 +1,17 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: declarations follow the cited sibling bodies, the community headers and the class tables of the image; offsets and sizes come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none in this header; the shared headers name theirs
+// Adapted bodies: QueuedReference::GetRefHandle, from f4blk_1400e0000_5_f4.cpp:1086 (CC0-1.0); the shared headers name theirs
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:785
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:1321
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_5_f4.cpp:1086
 // QueuedModel, QueuedReference, TESModelDB, TESQueuedHandles, BSModelDB::QueuedHandles: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
-// BackgroundClone, DoRequestHandles, CreateAnimationGraph, PopulateProjectToLoadArray, QueueModels, UseDistant3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetRefHandle, BackgroundClone, DoRequestHandles, CreateAnimationGraph, PopulateProjectToLoadArray, QueueModels, UseDistant3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hRef, spCloned3D, uiModelHandleIndex, aspHolder, arRef, apObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kNoModel, ReferencePtr, Unk14 to Unk19, unk8C, unk90, unk2C4, unk2D0, unk2D8: GUESS(low)
+// kNoModel, Unk14 to Unk19, unk8C, unk90, unk2C4, unk2D0, unk2D8: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../bscore/AutoMemContext.h"
 #include "../gamebryo/nimain/NiAVObject_193770.h"
@@ -22,8 +21,6 @@
 
 // noinline: own body at 0x19b940, compared in the merged unit unmapped/support/Obj19b940.cpp; the image calls it out of line from BackgroundClone
 extern template NiPointer<NiAVObject>& NiPointer<NiAVObject>::operator=(NiAVObject* a_rhs);  // callee at 0x19b940
-
-using ReferencePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
 namespace BSModelDB
 {
@@ -71,6 +68,9 @@ public:
     virtual void Unk19();              // 19
 
 protected:
+    // The handle of the queued reference, handed out as a copy.
+    ObjectRefHandle GetRefHandle() const { return hRef; }
+
     void CreateAnimationGraph(const NiPointer<TESObjectREFR>& aspHolder);                      // callee at 0x194880
     bool PopulateProjectToLoadArray(const TESObjectREFR& arRef, const NiAVObject* apObject);  // callee at 0x1942d0
 

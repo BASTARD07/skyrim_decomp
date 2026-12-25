@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -26,7 +26,7 @@ float CombatUtilities::CalculateDesiredAttackRange(Actor* apAttacker, TESObjectR
             const float leftRange = leftItem && IsOffensiveItem(leftItem) ? CalculateItemMaxRange(apAttacker, leftItem) : FLT_MAX;
             const float rightRange = rightItem && IsOffensiveItem(rightItem) ? CalculateItemMaxRange(apAttacker, rightItem) : FLT_MAX;
             const float itemRange = rightRange < leftRange ? rightRange : leftRange;
-            range = itemRange < g_maxDesiredRange20a15e8 ? itemRange : g_maxDesiredRange20a15e8;
+            range = itemRange < g_maxDesiredRange20a15e0.data.f ? itemRange : g_maxDesiredRange20a15e0.data.f;
         }
         range += GetAttackerTargetExtents(apAttacker, apTarget);
     }

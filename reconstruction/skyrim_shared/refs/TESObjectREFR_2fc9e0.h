@@ -10,10 +10,6 @@
 // a_object, a_modelName, a_outGraphPath, base: GUESS(low)
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
-#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "../../bscore/BSStaticStringT_2fc9e0.h"
 #include "../../bscore/BSTArray_301750.h"
 #include "TESObjectREFR_180a90.h"

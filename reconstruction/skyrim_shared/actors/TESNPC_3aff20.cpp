@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources through the shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -33,8 +33,7 @@ float TESNPC::Function3aff20(TESNPC* a_npc, TESForm* a_item)
         case FORM_WEAP: {
             TESObjectWEAP* const weapon = dynamic_cast<TESObjectWEAP*>(a_item);
             if (weapon) {
-                ActorValueOwner* const owner = a_npc;
-                rating = owner->Function41e980(weapon, kWholeRating, kWholeRating, false);
+                rating = ActorValueOwner::Function41e980(a_npc, weapon, kWholeRating, kWholeRating, false);
             }
             break;
         }

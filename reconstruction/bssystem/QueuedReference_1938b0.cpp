@@ -9,8 +9,7 @@
 // Asks for the models of the queued reference; reads its animation projects at once when the main model is already there.
 void QueuedReference::DoRequestHandles()
 {
-    const ObjectRefHandle handle = hRef;
-    ReferencePtr          ref(handle);
+    ObjectRefHandlePtr ref(GetRefHandle());
     if (ref) {
         AutoMemContext memContext(memoryContext);
         if (ref->GetVisibleDistant() && !ref->Get3D2()) {

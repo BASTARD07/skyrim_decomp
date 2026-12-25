@@ -9,10 +9,6 @@
 
 namespace
 {
-    // guess: the places of the hands in the actor's row of selected spells
-    constexpr std::int32_t kLeftHand = 0;
-    constexpr std::int32_t kRightHand = 1;
-
     // The inventory entry of the weapon in one of the actor's hands, if any.
     inline InventoryEntryData* GetEquippedWeaponEntry(const Actor* a_actor, bool a_leftHand)
     {
@@ -28,11 +24,11 @@ namespace
             InventoryEntryData* const rightWeapon = GetEquippedWeaponEntry(actor, false);
             if (leftWeapon && actor->GetEquippedWeaponEnchantment(true) == a_enchant) {
                 leftWeapon->Function22a220(nullptr, true);
-                actor->Function6d6d40(kLeftHand, nullptr);
+                actor->Function6d6d40(static_cast<std::int32_t>(MagicSystem::CastingSource::kLeftHand), nullptr);
             }
             if (rightWeapon && actor->GetEquippedWeaponEnchantment(false) == a_enchant) {
                 rightWeapon->Function22a220(nullptr, true);
-                actor->Function6d6d40(kRightHand, nullptr);
+                actor->Function6d6d40(static_cast<std::int32_t>(MagicSystem::CastingSource::kRightHand), nullptr);
             }
         }
     }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; sibling symbol data and 2013 map names; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; sibling symbol data and 2013 map names; the pinned image listing; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; the table comes from bscore/BSTHashMap_3d90a0.h, which includes bscore/BSTScatterTable.h from main.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: FadeInSPG, StartFade, the constructor and BSTempEffectSPG::operator new (also written operatornew), from the cited f4_decomp file (CC0-1.0); HashKey follows the merged overloads; the shared headers name theirs
@@ -62,4 +62,3 @@ public:
 };
 static_assert(sizeof(BSTempEffectSPG) == 0x50, "BSTempEffectSPG size");
 static_assert(offsetof(BSTempEffectSPG, bFadeIn) == 0x48, "bFadeIn offset");
-

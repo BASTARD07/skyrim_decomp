@@ -11,7 +11,7 @@
 // FormType::MagicEffect, FormType::Spell, FormType::Book, FormType::Weapon, FormType::Shout: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject::AsFadeNode, NiNode, BSFadeNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UI3DSceneManager, QueueNiRefObjectForDeferredRelease, SpellItem::GetMenuDisplayObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// SpellItem: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, bases are left out
+// SpellItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, bases are left out
 // UI3DSceneManager::DetachChildFrom, a_child, a_slot, g_uiSceneManager3230a00: GUESS(low)
 // type, a_loadedModel, a_itemBase, display: GUESS(low); local values
 // a_form: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -20,7 +20,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../skyrim_shared/refs/TESObjectREFR_180a90.h"
 #include "../../skyrim_shared/forms/TESBoundObject_2ffd70.h"

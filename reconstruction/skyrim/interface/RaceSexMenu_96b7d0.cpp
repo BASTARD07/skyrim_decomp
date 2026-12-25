@@ -19,7 +19,7 @@ void RaceSexMenu::Function96b7d0()
     }
     g_cameraTurn3258478.from = &g_cameraPlace3258540;
     g_cameraTurn3258478.to = &g_cameraPlace3258560;
-    g_cameraTurn3258478.duration = g_cameraMoveTime20bb830;
+    g_cameraTurn3258478.duration = g_cameraMoveTime20bb828.data.f;
     unk1A0 = true;
     Function96ada0();
     g_global219e5e0->Function4327b0();

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; sibling sources).
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names through the shared headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::GetRadius from the cited sibling file (CC0-1.0).
@@ -34,7 +34,7 @@ float TESObjectREFR::GetRadius() const
         if (base == g_static31df280) {
             radius = extraList.GetRadius();
             if (IsNearZero(radius, kRadiusEpsilon)) {
-                radius = static_cast<float>(g_defaultRadius20a8588);
+                radius = static_cast<float>(g_defaultRadius20a8580.data.i);
             }
         }
         break;

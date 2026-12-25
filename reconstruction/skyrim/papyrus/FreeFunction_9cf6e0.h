@@ -8,7 +8,6 @@
 // a_form, a_message, a_vm, a_stackId, a_severity, a_source, g_string17e3be0, kScriptMemoryContext: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/forms/TESForm_180a90.h"
