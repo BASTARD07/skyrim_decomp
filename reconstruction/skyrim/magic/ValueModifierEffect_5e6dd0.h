@@ -8,7 +8,6 @@
 // Effect, EffectSetting, baseEffect, flags, actorValue, magnitude, value: GUESS(low); member offsets read from the listing.
 // ActiveEffect::Constructor: GUESS(low); base constructor called with the same three arguments, prototype from the listing.
 // EffectArchetypes, ArchetypeID, archetype: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/E/EffectArchetypes.h
-// unkC4: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -36,9 +35,8 @@ class EffectSetting
 public:
     std::uint8_t unk00[0x68];  // 00
     std::uint32_t flags;       // 68
-    std::uint64_t unk6C_q[10];
-    EffectArchetypes::ArchetypeID archetype;
-    std::uint32_t unkC4;
+    std::uint32_t unk6C[21];   // 6C
+    EffectArchetypes::ArchetypeID archetype;  // C0
     ActorValue actorValue;     // C4
 };
 

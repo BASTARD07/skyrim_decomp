@@ -12,7 +12,7 @@
 #include "InventoryMenu_942900.h"
 #include "../../skyrim/interface/Console_909ad0.h"
 
-// The creator takes the memory from the interface heap.
+// The creator takes the memory from Scaleform's global heap.
 inline void* InventoryMenu::operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, nullptr); }
 // The memory goes back to the same heap.
 inline void InventoryMenu::operator delete(void* a_menu) { GMemory::pGlobalHeap->Free(a_menu); }

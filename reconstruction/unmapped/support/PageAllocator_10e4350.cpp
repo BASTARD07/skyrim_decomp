@@ -61,6 +61,7 @@ PageDescriptor_10e4350* PageAllocator_10e4350::Function10e4350(void** page, bool
             *page = reinterpret_cast<char*>(&block->pages[0]) + ((descriptor - block->descriptors) << 13);
             block->freeDescriptors = descriptor->next;
         } else {
+            // The offset is computed in int, like the index it is made from.
             *page = reinterpret_cast<char*>(block) + block->usedPages * static_cast<int>(sizeof(Page_10e4350));
             descriptor = &block->descriptors[block->usedPages];
             ++block->usedPages;

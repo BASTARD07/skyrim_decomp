@@ -3,11 +3,11 @@
 // Code origin: adapted from the sibling body named below; offsets and callees from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422f0000_f_o2.cpp:9
 // 0xe08970 ClosestPointOnRectangle
-// ClosestPointOnRectangle: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// RectF_e08970, Corner_e08970, PointOnEdge_e08970, a_fromX, a_fromY, a_toX, a_toY, a_share, a_x, a_y, left, top, right, bottom, rect, point, Region: GUESS(low)
+// ClosestPointOnRectangle, Region, Left, Middle, Right, Top, Center, Bottom: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// topLeft, topRight, bottomLeft, bottomRight, left, top, right, bottom, region, t: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// RectF_e08970, Corner_e08970, PointOnEdge_e08970, a_fromX, a_fromY, a_toX, a_toY, a_share, a_x, a_y, rect, point: GUESS(low)
 // Adapted bodies: ClosestPointOnRectangle, from src/f4staging/f4blk_1422f0000_f_o2.cpp (0x1422ff0a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// region, t: GUESS(low) STANDIN; placeholder names
-// ProjectPoint_e07530, bottomLeft, bottomRight, topLeft, topRight: GUESS(low)
+// ProjectPoint_e07530: GUESS(low)
 // ItemQueries, ItemQueryData, Point2D, x, y: from leaves/ItemQueries.h, labelled there
 #pragma once
 
