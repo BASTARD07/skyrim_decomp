@@ -170,10 +170,14 @@ While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, se
 `origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout
 and can be older than the bot it starts, so it cannot be what enables the watch. If the watch cannot run the
 log says `poll: NOT watching origin/main`, and an unreadable `origin/main` is logged once. A new
-head whose start check passes is pinned; the poll loop sees the pin change within a tick,
-takes no new PR, lets the running PRs finish and exits, and the service restarts it on the new revision.
-A merged bot fix therefore reaches the live bot in about two minutes when it is idle (one poll interval,
-the 30-second restart delay and startup), not at the next hourly restart. A head that does not start is
+head whose start check passes is pinned; the poll loop sees the pin change within a tick. When no PR is running it
+exits, and the service restarts it on the new revision, about two minutes after the merge (one poll interval,
+the 30-second restart delay and startup). A busy bot keeps taking PRs, because a restart leaves its slots empty until the
+last running PR is done: it restarts once it has run for three hours (`UPDATE_EVERY`), onto the newest revision pinned by
+then. It then takes no new PR and lets the running ones finish. When a fix cannot wait, comment `/update` on
+[the status board](#status-board). Do that too after merging a change to both `pr_bot.py` and a script it runs from a PR's
+tree (such as `record.py`): those come from `main`, so until the restart an old bot calls the new script. A pin written by
+hand, on a bot that does not watch `main`, takes effect at once. A head that does not start is
 tried again after 30 minutes, or as soon as `origin/main` moves. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 
@@ -198,7 +202,9 @@ replacing the comment. An older bot revision never overwrites a newer peer's sti
 identical peer sticky in place instead of posting a duplicate and minimizing the previous one.
 
 The bot also logs `gh calls in N min: ...` every ten minutes: GitHub calls by kind, per tick, and failures by
-cause. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
+cause. Reads through `gh api` name the ETag of their previous answer (`tools/gh_reads.py`, shared with `tools/claims.py`
+and `tools/contrib.py`); the ones listed as unchanged do not count toward the 5,000 an hour of the account. The kept
+answers are in `gh-reads/` of the work folder and can be deleted at any time. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. GitHub keeps more than one counter for an account and `gh api rate_limit` does not show
 them all, so when it shows quota left the bot asks the refused endpoint itself: its headers name the reset, and if it
@@ -273,7 +279,12 @@ self-review, files out of scope, functions already on main, the limits per PR, a
 without a finding is left alone and waits for its slot. On a finding the bot takes the claim, repairs the PR or posts its
 usual comment, and gives the claim back. The comment is the ordinary status comment, so the other bots read it too and do
 not repeat the check. It does not look at failed CI jobs, nor at the source of a PR whose target rows the bot still has to
-publish; a normal slot does.
+publish; a normal slot does. A PR first held for its self-review is not looked at again when the review arrives: its
+source problems wait for a normal slot, unless the author pushes. A repair here may compile, beside the normal workers.
+
+An early comment is an ordinary hold or rejection, so the 24 hours to fix it start then, also when no slot would have
+reached the PR for hours. While a fault keeps other PRs from starting, no early check starts either. A GitHub failure in
+an early check backs off the whole bot, as in any slot.
 
 ### Status board
 
