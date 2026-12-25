@@ -1,0 +1,95 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names; solved units of this project; sibling sources; the pinned image listing).
+// Code origin: drafted from the pinned image listing before the cited sibling body was read; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// EnhanceWeaponEffect, Actor::GetEquippedWeaponEnchantment: CRASHLOGGER_PDB(59818@2026.10.24)
+// MagicCaster, MagicCaster::GetCasterAsActor, MagicItem, TESBoundObject, TESObjectWEAP, EnchantmentItem, Actor, ActorState2, ActorState2::weaponState, Actor::actorState2, WEAPON_STATE, kSheathed, kWantToDraw, kDrawing, kDrawn, kWantToSheathe, kSheathing: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// EnhanceWeaponEffect::CheckCast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the CrashLogger PDB calls this function EnhanceWeaponEffect::IsApplied
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_3_o2.cpp:817
+// Obj64d610, Obj64d610::Function64d610, Obj64d620, Obj64d620::Function64d620, GlobalPush_153890: GUESS(low); named as in their merged units
+// Actor::GetWeapon6ca140, GetReasonId, TextGetter, kNoReasonId, g_noWeaponReason20b5788, g_enchantedReason20b578c, a_caster, a_arg2, a_arg3, a_reason, a_rightHand, a_id, a_text, unk000, unk0: GUESS(low)
+// Slot00 to Slot0B of MagicCaster: GUESS(low); virtual slots that are not used here
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+class EnchantmentItem;
+class MagicItem;
+class TESBoundObject;
+class TESObjectWEAP;
+
+enum class WEAPON_STATE : std::uint32_t
+{
+    kSheathed = 0,
+    kWantToDraw = 1,
+    kDrawing = 2,
+    kDrawn = 3,
+    kWantToSheathe = 4,
+    kSheathing = 5
+};
+
+struct ActorState2
+{
+    std::uint32_t unk0 : 5;         // 0:00
+    WEAPON_STATE  weaponState : 3;  // 0:05
+};
+
+// Partial view.
+class Actor
+{
+public:
+    TESObjectWEAP*   GetWeapon6ca140(bool a_rightHand);               // callee at 0x6ca140
+    EnchantmentItem* GetEquippedWeaponEnchantment(bool a_rightHand);  // callee at 0x6ca170
+
+    std::uint8_t unk000[0xCC];  // 000
+    ActorState2  actorState2;   // 0CC
+};
+static_assert(offsetof(Actor, actorState2) == 0xCC, "Actor::actorState2 offset");
+
+// Partial view: the slots up to the one used.
+class MagicCaster
+{
+public:
+    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
+    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
+    virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B();
+    virtual Actor* GetCasterAsActor() const;  // 0C
+};
+
+// Each gives a text of the game settings.
+class Obj64d610
+{
+public:
+    static void* Function64d610();  // callee at 0x64d610
+};
+
+class Obj64d620
+{
+public:
+    static void* Function64d620();  // callee at 0x64d620
+};
+
+using TextGetter = void*();
+
+constexpr std::int32_t kNoReasonId = -1;
+
+// Adds an entry to a list of the game and returns its id.
+std::int32_t GlobalPush_153890(TextGetter* a_text);  // callee at 0x153890
+
+extern std::int32_t g_noWeaponReason20b5788;    // data at 0x20b5788
+extern std::int32_t g_enchantedReason20b578c;  // data at 0x20b578c
+
+// The id of a reason, which is registered with its text on first use.
+inline std::int32_t GetReasonId(std::int32_t& a_id, TextGetter* a_text)
+{
+    if (a_id == kNoReasonId) {
+        a_id = GlobalPush_153890(a_text);
+    }
+    return a_id;
+}
+
+class EnhanceWeaponEffect
+{
+public:
+    static bool CheckCast(MagicCaster* a_caster, MagicItem* a_arg2, TESBoundObject* a_arg3, std::int32_t* a_reason);  // compared: 0x64d4f0
+};
