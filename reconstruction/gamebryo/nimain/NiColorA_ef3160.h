@@ -7,7 +7,7 @@
 // A colour with an alpha channel; the merged NiColorA_ef3110 limits each channel by itself.
 struct NiColorA_ef3160
 {
-    // Keeps the ratio of the three colors and brings the largest down to one.
+    // Brings the largest of the three colors down to one when it is above, and the alpha channel by itself.
     void ScaleToOne();  // compared: 0xef3160
 
     float red;    // 00

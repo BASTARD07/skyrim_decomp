@@ -11,5 +11,5 @@
 class CompositeJob1388510 : public CompositeBase130a390
 {
 public:
-    void Slot00(bnet::UniquePtr<PrimaryBase130a390> a_child) override;  // compared: 0x1388510, for the base at 0x18
+    void Slot00(bnet::UniquePtr<PrimaryBase130a390> a_child) override;  // compared: 0x1388510
 };
