@@ -86,6 +86,7 @@ import bot_stall  # noqa: E402
 import bot_status  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
+import gh_reads  # noqa: E402
 import record_store  # noqa: E402
 import symbol_map  # noqa: E402
 import target_hash_store  # noqa: E402
@@ -1483,6 +1484,7 @@ class GhMeter:
     def __init__(self, clock=time.time):
         self.clock, self.lock = clock, threading.Lock()
         self.since, self.calls, self.failures = clock(), collections.Counter(), collections.Counter()
+        self.free = 0
 
     @staticmethod
     def label(argv):
@@ -1496,6 +1498,10 @@ class GhMeter:
         with self.lock:
             self.calls[self.label(argv)] += 1
 
+    def unchanged(self):
+        with self.lock:
+            self.free += 1
+
     def failed(self, kind):
         with self.lock:
             self.failures[kind] += 1
@@ -1508,8 +1514,10 @@ class GhMeter:
             top = ', '.join(f'{name} {n}' for name, n in self.calls.most_common(5))
             lost = ', '.join(f'{kind} {n}' for kind, n in sorted(self.failures.items())) or 'none'
             line = (f'gh calls in {minutes:.0f} min: {total} ({total / max(ticks, 1):.1f} per tick, '
-                    f'{total / minutes:.1f} per min; {top or "none"}); failures: {lost}')
+                    f'{total / minutes:.1f} per min; {top or "none"}); unchanged, not counted by GitHub: {self.free}; '
+                    f'failures: {lost}')
             self.since, self.calls, self.failures = self.clock(), collections.Counter(), collections.Counter()
+            self.free = 0
             return line
 
 
@@ -3591,6 +3599,7 @@ class Bot:
     def __init__(self, root=ROOT, work=None, dry_run=False, host1='check-run', config=None):
         self.root = Path(root)
         self.work = Path(work or self.root / '.local/pr-bot')
+        self.gh_reads = gh_reads.Store(self.work / 'gh-reads', METER.unchanged)
         self.dry_run = dry_run
         self.host1_mode = host1
         self.login = None
@@ -3908,6 +3917,11 @@ class Bot:
         if os.name == 'nt' and name in ('codex', 'agy'):
             argv = [shutil.which(name) or name, *argv[1:]]
         env = None
+        if name == 'gh' and input is None and gh_reads.path_of(argv):
+            result = gh_reads.read(argv, lambda page: self.run(page, cwd=cwd, timeout=timeout, check=False), self.gh_reads)
+            if check and result.returncode:
+                raise self.gh_failure(result, getattr(self, 'github_env', None))
+            return result
         if name == 'gh':
             METER.call(argv)
             if input is None:
@@ -8763,16 +8777,17 @@ class Bot:
         return summary
 
     def compact_records(self, number):
-        """Fold the loose records a carried PR just landed into their shards, in one follow-up commit on main.
+        """After a carried PR, fold the loose records into shards if record_store.FOLD_AT of them have piled up.
 
-        An owner PR carries one file per record; leaving them loose would regrow reports/ by the file.
+        An owner PR carries one file per record; the fold is one follow-up commit on main.
         Only files under reports/ may change, so a stray edit never rides along.
         """
         for attempt in range(3):
             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
             self.run(['git', 'checkout', '--quiet', '--force', '-B', 'compact', 'origin/main'], cwd=self.tree)
             self.run(['git', 'clean', '-fdq', 'reports'], cwd=self.tree, check=False)
-            self.run([sys.executable, 'tools/record_store.py', 'pack'], cwd=self.tree, timeout=1800)
+            self.run([sys.executable, 'tools/record_store.py', 'pack', '--at-least', str(record_store.FOLD_AT)],
+                     cwd=self.tree, timeout=1800)
             names = self.run(['git', 'status', '--porcelain', '--untracked-files=all'],
                              cwd=self.tree).stdout.decode().splitlines()
             changed = {line[3:] for line in names}
@@ -9155,7 +9170,7 @@ class Bot:
             except subprocess.TimeoutExpired as exc:
                 raise GhFailure('gh timed out', 'timeout') from exc
 
-        return claims.GitHub(self.tree, runner=run)
+        return claims.GitHub(self.tree, runner=run, reads=self.gh_reads)
 
     def close_done_claims(self):
         """Close claim issues that are fully matched on origin/main or have lapsed. Returns (matched, lapsed)."""
@@ -11375,6 +11390,10 @@ def force_restart_exit():
 
 DRAIN_TICK = 10  # seconds between looks at the running PRs during a restart drain
 WATCH_MAIN_EVERY = 60  # seconds between looks at origin/main for a revision to pin
+# A restart leaves slots empty until the last running PR is done, so a busy bot groups the updates of this many seconds
+# after its start into one. An idle bot, one that was sent /update, and one that does not pin origin/main itself (its
+# operator set the pin, perhaps to go back) restarts at once.
+UPDATE_EVERY = 3 * 3600
 
 
 def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=time.sleep, rounds=None,
@@ -11387,7 +11406,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     loop for tests. With `refill_every`, an idle bot checks the offered window at most that often. That check
     and the other housekeeping run beside the loop (`housekeeping`), never in it; `await_housekeeping`
     (default: when `rounds` is set) makes each tick wait for a pass it started, so a test counts exactly.
-    `restart_on` names a deploy marker file: once its text differs from what it held at start the loop stops
+    `restart_on` names a deploy marker file: once its text differs from what it held at start, and no PR is running, the
+    bot has run for UPDATE_EVERY, there is no `watcher` or `board` was sent an /update, the loop stops
     taking new work, lets the running PRs finish up to `drain_timeout` seconds and exits,
     so a busy queue (which is never idle at the `restart_after` check) still moves onto the newly pinned
     revision when the supervisor restarts it. With `restart_on` unset (for example `pr_bot_run.sh`),
@@ -11493,6 +11513,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
           f'{(marker_at_start or "none")[:10]}', flush=True)
     draining = False
     timer_draining = False
+    pin_noted = False  # whether the log says that a new pin waits
     drain_started = None
     watch_job, watched = None, None
     board_job = None
@@ -11561,7 +11582,14 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             if maint is not None and maint.done():
                 maint = None
             tick_now = now_fn()
-            if restart_on and not draining and marker_text(restart_on) != marker_at_start:
+            pinned = restart_on and not draining and marker_text(restart_on) != marker_at_start
+            urgent = watcher is None or board is not None and board.hurry
+            if pinned and inflight and not urgent and tick_now - started < UPDATE_EVERY:
+                if not pin_noted:
+                    pin_noted = True
+                    print(f'{stamp()} poll: a new revision is pinned; restarting onto it when no PR is running; in '
+                          f'{round((UPDATE_EVERY - tick_now + started) / 60)} min no new PR is taken until then', flush=True)
+            elif pinned:
                 draining = True
                 drain_started = tick_now
                 ending = 'to start on a new revision'
@@ -12161,7 +12189,7 @@ def main(argv=None):
     p.add_argument('--interval', type=int, default=60)
     p.add_argument('--restart-after', type=int, help='--poll: exit between cycles after this many seconds')
     p.add_argument('--restart-on', type=Path, help='--poll: marker file a deploy rewrites; when its text changes, '
-                   'take no new work, let the running PRs finish, then exit for the supervisor to restart')
+                   'at once or, with a watch on main and PRs running, within three hours of the start, take no new work, let the running PRs finish, then exit for the supervisor to restart')
     p.add_argument('--drain-timeout', type=int,
                    help='--poll with --restart-on: maximum seconds to wait for running work after a new revision is '
                         'pinned before forcing exit (default: one hour, or longer while a PR is landing)')
