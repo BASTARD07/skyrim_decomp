@@ -14,7 +14,7 @@
 // BGSDecalManager, unk00, decalCountCurrentFrame, skinDecalCountCurrentFrame, decalCount, skinDecalCount, unk14, decals: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSTArrayHeapAllocator, BSTArray, BSTArray::data, BSTArray::size, BSTArray::operator[], _data, _capacity, _size, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSGraphics, Renderer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Renderer::Function1009cf0, Renderer::Function1009d10, g_renderer3331f40: GUESS(low); the functions named as in the merged units bsshader/Renderer_1009cf0.h and bsshader/Renderer_1009d10.h, the global as in bsscaleform/BSScaleformRenderer_117bc50.h
+// Renderer::Function1009cf0, Renderer::Function1009d10, g_renderer3331f40: GUESS(low); the functions named as in the merged units bsshader/Renderer_1009cf0.h and bsshader/Renderer_1009d10.h; one name for the global in this unit and in bsscaleform/BSScaleformRenderer_117bc50.h, which is not merged
 // BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArray::DestroyItems, unk0C, BSTArray::unk14, a_item, DestroyItems::a_count, BSNonReentrantSpinLockGuard, a_lock, lock, g_decalLock21a3df0, kFinalizeState, a_milliseconds: GUESS(low)
 // BGSDecalManager::unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNonReentrantSpinLock, BSNonReentrantSpinLock::Lock, BSNonReentrantSpinLock::Unlock, BSNonReentrantSpinLock::uiLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling waits longer after many tries and frees the word in another way
