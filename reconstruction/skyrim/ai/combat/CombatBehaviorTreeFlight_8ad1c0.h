@@ -1,13 +1,13 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorSavedData.h, CombatBehaviorExpression.h and SettingT.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
-// CombatBehaviorTreeFlight, CombatBehaviorDiveBomb, CombatBehaviorFlyingAttack, CombatBehaviorOrbitDistant, CombatBehaviorTakeoff, ConditionalChildSelector: EXE_RTTI
+// CombatBehaviorTreeFlight, CombatBehaviorDiveBomb, CombatBehaviorOrbitDistant, CombatBehaviorTakeoff: EXE_RTTI
 // CombatBehaviorTreeNodeCondition: EXE_RTTI STANDIN; a view of the node class of the same name, whose merged form derives from a base without a constructor
 // expression, ConditionNode, a_name, a_expression, a_condition, kFlyStateCruise, kFlyStatePerch, kRepeatFlagsUnk2, GetSettingValue, a_setting, g_setting20a2978, g_setting20a2990, Function8ae790, Function8ae7d0, Function8f2310, Function8f2340, Function8f23b0, Function8f2420, Function8f2490, a_actor, a_target, kText_1803ff0, kText_18c8898, kText_18c88bc, kText_19604f8, kText_1960508, kText_1960510, kText_1960520, kText_1960530, kText_1960550, kText_1960560, kText_1960570, kText_1960580, kText_1960590, kText_19605a0, kText_19605b0, kText_19605c0, kText_19605d0, kText_19605e8, kText_1960600, kText_1960610, kText_1960620, kText_1960630, kText_1960640: GUESS(low)
 // CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, ConditionalNode, MemberFunc, Func, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // SettingT, data, f: from bsmain/SettingT.h, labelled there
 // CombatBehaviorTree, CombatBehaviorAttacker, CombatBehaviorTarget, Actor, ActorState, CombatBehaviorExpression, Function673bb0, Function8b0db0, Function8b0dc0, GameSettingCollection: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
-// CombatBehaviorDynamicSelector, CombatBehaviorFallbackSelector, CombatBehaviorGroundAttack, CombatBehaviorHover, CombatBehaviorLand, CombatBehaviorLandNearby, CombatBehaviorOrbit, CombatBehaviorPerchAttack, CombatBehaviorRepeat, CombatBehaviorSequence, NextChildSelector, WeightedRandomChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// CombatBehaviorDynamicSelector, CombatBehaviorFallbackSelector, CombatBehaviorGroundAttack, CombatBehaviorHover, CombatBehaviorLand, CombatBehaviorLandNearby, CombatBehaviorOrbit, CombatBehaviorPerchAttack, CombatBehaviorRepeat, CombatBehaviorSequence, NextChildSelector, WeightedRandomChildSelector, CombatBehaviorFlyingAttack, ConditionalChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
 #include "CombatBehaviorExpression.h"

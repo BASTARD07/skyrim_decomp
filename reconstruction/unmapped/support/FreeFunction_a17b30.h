@@ -6,6 +6,7 @@
 // RegisterLocationNatives, a_vm, kGetKeywordDataName_199b458, kGetRefTypeAliveCountName_1850830, kGetRefTypeDeadCountName_1850818, kHasCommonParentName_199b468, kHasRefTypeName_1850558, kIsChildName_184ef70, kIsClearedName_199b478, kIsLoadedName_199b488, kSetClearedName_199b498, kSetKeywordDataName_199b4a8: GUESS(low); after the script class and function names the registration passes
 // LocationGetRefTypeAliveCount_a17820, LocationGetRefTypeDeadCount_a17880, LocationHasCommonParent_a178e0, LocationIsChild_a17a60, LocationIsLoaded_a18b70: GUESS(low); after the script class and function name each is registered under
 // Data_181cae8: GUESS(low); placeholder name from the included header, here a script class or function name
+// Adapted bodies: none.
 #pragma once
 
 #include "unmapped/support/NativeFunctionBase_a30a20.h"

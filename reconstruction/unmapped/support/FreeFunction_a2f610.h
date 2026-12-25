@@ -6,6 +6,7 @@
 // RegisterFormListNatives, a_vm, kAddFormName_19a2500, kFindName_18c8868, kGetAtName_19a2508, kGetSizeName_19a2510, kHasFormName_19a2518, kRemoveAddedFormName_19a2520, kRevertName_19a2530: GUESS(low); after the script class and function names the registration passes
 // FormListFind_a2f580, FormListRevert_a30100: GUESS(low); after the script class and function name each is registered under
 // Data_1831cd8: GUESS(low); placeholder name from the included header, here a script class or function name
+// Adapted bodies: none.
 #pragma once
 
 #include "unmapped/support/NativeFunctionBase_a30a20.h"

@@ -214,6 +214,7 @@ extern const char kText_18c3590[];
 extern const char kText_18c35a0[];
 
 // guess: sets one entry of the actor value table and gives it back; the flags and texts follow as further arguments.
+// guess: declared variadic because the types of those further arguments are not known.
 ActorValueInfo* Function445550(SlotTable_445370* a_table, std::uint32_t a_id, const char* a_name, std::uint32_t a_type, ...);
 
 void Function443660(SlotTable_445370* a_table);

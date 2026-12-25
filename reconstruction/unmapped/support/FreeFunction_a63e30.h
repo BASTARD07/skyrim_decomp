@@ -5,6 +5,7 @@
 // NativeFunction0, NativeFunction1, NativeFunction2, StaticFunctionTag, TESWeather, kNativeRegistrationContext, Functiona63d70: from unmapped/support/NativeFunctionBase_a30a20.h, unmapped/wrappers/FreeFunction_a63d70.h, labelled there
 // RegisterWeatherNatives, a_vm, kReleaseOverrideName_19b2188, kWeatherScriptName_182af30, kGetCurrentWeatherName_19b2198, kGetOutgoingWeatherName_19b21b0, kGetCurrentWeatherTransitionName_19b21c8, kGetSkyModeName_19b21e8, kFindWeatherName_19b21f8, kForceActiveName_19b2208, kSetActiveName_19b10c0, kGetClassificationName_19b2218: GUESS(low); after the script class and function names the registration passes
 // WeatherReleaseOverride_a651b0, WeatherGetCurrentWeather_a65130, WeatherGetOutgoingWeather_a65170, WeatherGetCurrentWeatherTransition_a65150, WeatherGetSkyMode_a65190, WeatherFindWeather_a65110, WeatherSetActive_a63d90, WeatherGetClassification_a63dd0: GUESS(low); after the script class and function name each is registered under
+// Adapted bodies: none.
 #pragma once
 
 #include "unmapped/support/NativeFunctionBase_a30a20.h"

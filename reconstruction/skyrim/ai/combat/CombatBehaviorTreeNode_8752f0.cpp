@@ -5,6 +5,7 @@
 // Adapted bodies: none
 #include "CombatBehaviorTreeNode_8752f0.h"
 
+// Makes a node with an empty name, no parent and no children.
 CombatBehaviorTreeNode::CombatBehaviorTreeNode() :
     name(), parent(nullptr), children{ nullptr, 0 }
 {

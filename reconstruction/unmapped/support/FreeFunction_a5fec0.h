@@ -6,6 +6,7 @@
 // RegisterQuestNatives, a_vm, kCompleteAllObjectivesName_184f860, kQuestScriptName_18454bc, kCompleteQuestName_184d508, kFailAllObjectivesName_184ce78, kGetAliasName_19b0ff0, kGetCurrentStageIDName_19b1000, kIsActiveName_19b1018, kIsCompletedName_19b1028, kIsObjectiveCompletedName_19b1038, kIsObjectiveDisplayedName_19b1050, kIsObjectiveFailedName_19b1068, kIsRunningName_184e7a8, kIsStageDoneName_19b1080, kIsStartingName_19b1090, kIsStoppingName_19b10a0, kIsStoppedName_19b10b0, kResetName_197fb20, kSetActiveName_19b10c0, kSetCurrentStageIDName_19b10d0, kSetObjectiveCompletedName_184f680, kSetObjectiveDisplayedName_184f6c8, kSetObjectiveFailedName_184f230, kStartName_185b090, kStopName_199c798, kUpdateCurrentInstanceGlobalName_19b10e8: GUESS(low); after the script class and function names the registration passes
 // QuestCompleteAllObjectives_a62520, QuestCompleteQuest_a5f480, QuestFailAllObjectives_a62530, QuestGetCurrentStageID_a62550, QuestIsActive_a62560, QuestIsObjectiveDisplayed_a5f600, QuestIsObjectiveFailed_a5f6a0, QuestIsRunning_a62580, QuestIsStageDone_a5f4e0, QuestIsStarting_a625b0, QuestIsStopping_a625f0, QuestReset_a5f740, QuestSetCurrentStageID_a5fb50, QuestSetObjectiveCompleted_a5f7e0, QuestSetObjectiveDisplayed_a5f8f0, QuestSetObjectiveFailed_a5fa20, QuestStart_a5fd00, QuestStop_a5fe30: GUESS(low); after the script class and function name each is registered under
 // MakeInstance_9c6260, a_storage, g_instanceStorage_325a2b0: GUESS(low)
+// Adapted bodies: none.
 #pragma once
 
 #include <cstdint>

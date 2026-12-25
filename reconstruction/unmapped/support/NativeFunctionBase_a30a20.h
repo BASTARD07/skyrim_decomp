@@ -8,6 +8,8 @@
 // NativeFunctionBase_a30a20, ScriptType_a30a20, ScriptParameter_a30a20, ParameterTable_a30a20: STANDIN GUESS(low); views of BSScript::NF_util::NativeFunctionBase, TypeInfo and the parameter table; the merged header that has all of them cannot be included beside the declared script machine
 // returnType, isLatent, ScriptTypeID, ScriptTypeOf, IsStatic, Get, Entry, name, objectName, stateName, parameters, entries, paramCount, totalEntries, type, value, refCount, unk04, unk08, isStatic, isCallableFromTasklets, userFlags, docString, callback, context, scriptClass, kNativeRegistrationContext: GUESS(low)
 // AutoMemContext, ScriptRegistryContext, GetScriptObjectType2: from bsscript/SkyrimVM_9d8e40.h; IFunction: from bsscript/NativeFunctionBase_14aa340.h, labelled there
+// The numbers given as ScriptTypeID<T>::value: OBSERVED; ScriptTypeOf passes them to GetScriptObjectType2 in the pinned image
+// Adapted bodies: the constructors of the function classes follow those of reconstruction/bsscript/NativeFunctionBase_a0b3b0.h, and ScriptTypeOf<T>::Get for a form type follows the class lookup in reconstruction/bsscript/IVirtualMachine.h.
 // What the lists of native script commands share: the function classes with their constructors and the script types of their arguments.
 #pragma once
 
@@ -82,7 +84,7 @@ namespace BSScript
         std::uint32_t unk04;        // 04
         std::uint8_t  unk08[0x30];  // 08
     };
-    static_assert(sizeof(ObjectTypeInfo) == 0x38, "the size the last holder passes to the delete");
+    static_assert(sizeof(ObjectTypeInfo) == 0x38, "ObjectTypeInfo size");
 
     // A script type that is copied as a whole. The merged TypeInfo does not declare its assignment.
     class ScriptType_a30a20 : public TypeInfo
@@ -90,7 +92,7 @@ namespace BSScript
     public:
         using TypeInfo::TypeInfo;
 
-        // A type is one word, so it is handed over by value, like a number.
+        // Copies the whole word of another type: the class pointer or the raw type.
         ScriptType_a30a20& operator=(ScriptType_a30a20 a_other)
         {
             raw = a_other.raw;
@@ -413,6 +415,7 @@ namespace BSScript
 
         // Names the function and makes room for a_paramCount parameters.
         NativeFunctionBase_a30a20(const char* a_name, const char* a_className, bool a_isStatic, std::uint32_t a_paramCount);  // callee at 0x14aa0f0
+        // This destructor and those of the function classes below are declared only; they are not reconstructed here.
         ~NativeFunctionBase_a30a20() override;
 
         const char*           name;                    // 10

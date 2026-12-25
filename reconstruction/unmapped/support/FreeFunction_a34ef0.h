@@ -6,6 +6,7 @@
 // RegisterFactionNatives, a_vm, kCanPayCrimeGoldName_184ff28, kGetCrimeGoldName_184fba8, kGetCrimeGoldNonViolentName_19a4b28, kGetCrimeGoldViolentName_184f048, kGetInfamyName_1850370, kGetInfamyNonViolentName_1850398, kGetInfamyViolentName_1850380, kGetReactionName_19a4b40, kGetStolenItemValueCrimeName_19a4b50, kGetStolenItemValueNoCrimeName_184ef78, kIsFactionInCrimeGroupName_19a4b68, kIsPlayerExpelledName_19a4b80, kModCrimeGoldName_184fbc8, kModReactionName_19a4b98, kPlayerPayCrimeGoldName_19a4ba8, kSendAssaultAlarmName_184d298, kSendPlayerToJailName_19a4bc0, kSetAllyName_184d590, kSetCrimeGoldName_184fbb8, kSetCrimeGoldViolentName_19a4bd8, kSetEnemyName_184d580, kSetPlayerEnemyName_19a4bf0, kSetPlayerExpelledName_19a4c00, kSetReactionName_19a4c18: GUESS(low); after the script class and function names the registration passes
 // FactionCanPayCrimeGold_a34990, FactionModReaction_a34af0, FactionSendPlayerToJail_a34c40, FactionSetAlly_a34d50, FactionSetEnemy_a34e10, FactionSetReaction_a34e90: GUESS(low); after the script class and function name each is registered under
 // Data_18454f0: GUESS(low); placeholder name from the included header, here a script class or function name
+// Adapted bodies: none.
 #pragma once
 
 #include "unmapped/support/NativeFunctionBase_a30a20.h"

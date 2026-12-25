@@ -6,6 +6,7 @@
 // RegisterSceneNatives, a_vm, kForceStartName_199ccb8, kGetOwningQuestName_199a0a8, kIsActionCompleteName_199ccc8, kIsPlayingName_199cce0, kStartName_185b090, kStopName_199c798: GUESS(low); after the script class and function names the registration passes
 // SceneForceStart_a1d130, SceneStart_a1d1a0: GUESS(low); after the script class and function name each is registered under
 // Data_1858b70: GUESS(low); placeholder name from the included header, here a script class or function name
+// Adapted bodies: none.
 #pragma once
 
 #include "unmapped/support/NativeFunctionBase_a30a20.h"
