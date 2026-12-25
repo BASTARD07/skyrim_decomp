@@ -198,6 +198,7 @@ public:
     static TreeBuilder ValueNode(const char* a_name, const VALUE& a_value, CombatBehaviorTreeNode* a_node)
     {
         CombatBehaviorTreeNode* const valueNode = new CombatBehaviorTreeValueNodeT<T, typename CombatBehaviorOperand<VALUE>::Type>(a_node, a_value);
+        // The name is a pooled string; the merged node class declares it by the one pointer that such a string holds.
         reinterpret_cast<BSFixedString&>(a_node->name) = BSFixedString(a_name);
         char text[0x104];
         Function118990(text, sizeof(text), kValueNodeFormat_1959108, a_name);
@@ -211,6 +212,7 @@ public:
         CombatBehaviorTreeHeapNode* const conditionalNode = new CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<E>>(a_condition, a_failOtherwise);
         char text[0x104];
         Function118990(text, sizeof(text), a_format, a_name);
+        // The name is a pooled string; the merged node class declares it by the one pointer that such a string holds.
         reinterpret_cast<BSFixedString&>(conditionalNode->name) = BSFixedString(text);
         conditionalNode->AddChild(a_node);
         // NOTE: original hands on the inner node here, not the conditional node that was just put above it.
