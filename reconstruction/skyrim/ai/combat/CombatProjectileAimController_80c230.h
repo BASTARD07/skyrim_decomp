@@ -1,10 +1,10 @@
-// Source exposure: mixed (CrashLogger layout name; the pinned image listing).
+// Source exposure: mixed (CrashLogger layout name; the pinned image listing; the FNV and Fallout 3 sibling lines below come from the origin check, their files were not opened).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // CombatProjectileAimController: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function80c230, NiPoint3, AITimer, flags, point, delta, timer, gUnk324430c: GUESS(low); member roles inferred from the listing offsets
 // Adapted bodies: none known. The origin check reports NiPoint3::operator+ as similar to
-// CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28 (MIT); that file was not opened while
+// CommonLibSSE-NG (b93280e, src/RE/N/NiPoint3.cpp:28, MIT); that file was not opened while
 // drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
