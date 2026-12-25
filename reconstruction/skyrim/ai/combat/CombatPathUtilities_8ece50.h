@@ -87,9 +87,9 @@ inline BSTArray<LocationTuple>::~BSTArray()
     Clear();
 }
 
-// The release of the request is only declared here.
+// The release of the request is only declared here, because its class is not known here.
 template <>
-BSTSmartPointer<CombatPathingRequestMultiGoal>::~BSTSmartPointer();
+BSTSmartPointer<CombatPathingRequestMultiGoal>::~BSTSmartPointer();  // callee at 0x8dd770, as the destructor of the request half
 
 // The request half of a combat path: it holds the pathing request.
 template <class T>

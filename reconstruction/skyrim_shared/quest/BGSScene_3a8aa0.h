@@ -25,7 +25,7 @@ struct SceneActionEmotion3a9c70
     BSContainer::ForEachResult operator()(BGSSceneAction* a_action)
     {
         if (a_action) {
-            const ReferencePointer reference(scene->parentQuest->GetAliasedRef(a_action->actorID));
+            const ReferencePointer reference(scene->parentQuest->CreateRefHandleByAliasID(a_action->actorID));
             if (reference.get() == refr) {
                 emotionType = a_action->GetEmotionType();
                 emotionValue = a_action->GetEmotionValue();

@@ -7,7 +7,7 @@
 // BGSProcedureDialogueExecState: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSProcedureActivateExecState::Process (BGSProcedureDialogueExecState::Process here), ProcessHigh, ProcessLow, arContext, BGSProcessContext, BGSProcessParams, rParams, rProcessingActor, GetActor, fEventWaitTimer, hInitiatingActor, hTargetActor, bCompleted: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcessContext::Function4965e0: GUESS(low); as in the merged unit skyrim/ai/BGSProcedureDialogueExecState_462340.h
-// BGSProcedureDialogueExecState::unk00, unk14: GUESS(low)
+// BGSProcedureDialogueExecState::unk00, unk14, initiatingActor, targetActor: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 

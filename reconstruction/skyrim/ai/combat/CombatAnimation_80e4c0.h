@@ -9,8 +9,9 @@
 // g_animDefaultObjects: GUESS(low)
 // BGSAction, BGSAction::index, BGSKeyword, BGSKeyword::formEditorID, ActionInput, ActionOutput, BGSActionData, TESActionData, BGSActionData::Process, source, target, action, unk20, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the action classes as in the merged unit bsscript/ConsoleFunctions_376450.h
 // ActionInput::ActionInput: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit skyrim/ai/AIProcess_6f0a20.h
-// ACTIONPRIORITY, ACTIONPRIORITY::ACTIONPRIORITY_2 (kPriority2 here), aePriority, apSource, apAction, apTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ActionName, text: STANDIN GUESS(low); a name type with its own constructor, like ActionHandle of the merged unmapped/support/CombatAnimation_80e320.h, which declares the destructor at 0x1c69f0 where this one has the implicit destructor; CommonLibSSE-NG declares plain BSFixedString members, and the merged TESTexture_1f2a60.h reads 0x1f3330 as a function that returns a string
+// ACTIONPRIORITY, ACTIONPRIORITY_2, aePriority, apSource, apAction, apTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// TESTexture::Function1f3330: GUESS(low); the merged skyrim_shared/forms/TESTexture_1f3330.h gives this name and the result type BSFixedString; PooledString is the view of that class whose destructor is the one at 0x1c69f0, as the merged bscore/PooledString_9c42c0.h says
 // UtilsClipData: CRASHLOGGER_PDB(59818@2026.10.24); only named here
 // Slot01, Slot02, Slot03, Slot04, unk14, unk24, unk2C, BGSAction::unk2C, unk5C, unk84: GUESS(low)
 // The types of the included headers are declared and labelled there
@@ -21,17 +22,15 @@
 
 #include "../../../bscore/FixedStrings_1544f0.h"
 #include "../../../bscore/BSTArray_ce0980.h"
+#include "../../../bscore/PooledString_9c42c0.h"
 #include "../../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
 
-// A name that starts out with a shared text instead of nothing. Its destructor is the implicit one, which the image
-// has out of line at 0x1c69f0, beside the one of the string at 0xeb1100.
-struct ActionName
+// Partial view: only the call used here.
+class TESTexture : public BaseFormComponent
 {
-    ActionName();  // callee at 0x1f3330
-
-    BSFixedString text;  // 00
+public:
+    static PooledString Function1f3330();  // callee at 0x1f3330
 };
-static_assert(sizeof(ActionName) == 0x8, "ActionName size");
 
 class BGSKeyword : public TESForm
 {
@@ -51,7 +50,7 @@ static_assert(sizeof(BGSAction) == 0x30, "BGSAction size");
 // Only the priority used here.
 enum class ACTIONPRIORITY : std::uint32_t
 {
-    kPriority2 = 2
+    ACTIONPRIORITY_2 = 2
 };
 
 class ActionInput
@@ -74,11 +73,18 @@ static_assert(sizeof(ActionInput) == 0x28, "ActionInput size");
 class ActionOutput
 {
 public:
-    // Starts with the shared text as both names and no idle.
-    ActionOutput() : result(0), sequence(nullptr), animObjIdle(nullptr), sequenceIndex(0) {}
+    // Starts with the shared empty text as both names and no idle.
+    ActionOutput() :
+        animEvent(TESTexture::Function1f3330()),
+        targetAnimEvent(TESTexture::Function1f3330()),
+        result(0),
+        sequence(nullptr),
+        animObjIdle(nullptr),
+        sequenceIndex(0)
+    {}
 
-    ActionName    animEvent;        // 00
-    ActionName    targetAnimEvent;  // 08
+    PooledString  animEvent;        // 00
+    PooledString  targetAnimEvent;  // 08
     std::int32_t  result;           // 10
     std::uint32_t unk14;            // 14
     TESForm*      sequence;         // 18
@@ -137,7 +143,7 @@ public:
 
     // Prepares the action that belongs to an animation for an actor and, if any, its target.
     CombatAnimation(Actor* a_actor, TESObjectREFR* a_target, ANIM a_anim) :
-        actionData(ACTIONPRIORITY::kPriority2, a_actor, nullptr, a_target),
+        actionData(ACTIONPRIORITY::ACTIONPRIORITY_2, a_actor, nullptr, a_target),
         state(STATE::kNoChange)
     {
         actionData.action = static_cast<BGSAction*>(BGSDefaultObjectManager::GetDefaultObject(g_animDefaultObjects[a_anim]));

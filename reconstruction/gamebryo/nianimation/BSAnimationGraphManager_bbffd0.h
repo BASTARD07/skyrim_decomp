@@ -4,13 +4,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_8_f4.cpp:392 (Load)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The base class lists of this file are those of the executable's run-time type information, except where a comment says partial view.
-// BSAnimationGraphManager, BShkbAnimationGraph: EXE_RTTI
+// BSAnimationGraphManager, BShkbAnimationGraph (only named here): EXE_RTTI
 // BSAnimationGraphChannel, PollChannelUpdateImpl, ResetImpl, a_arg1, boundChannels, bumpedChannels, graphs, subManagers, variableCache, updateLock, dependentManagerLock, activeGraph, generateDepth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAnimationGraphManager::BSAnimationGraphManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // ResetChannelArray, Load, arReadFrom, IAnimationStreamRead: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSAnimationGraphVariableCache, animationGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AnimVariableCacheInfo: GUESS(low); as in the merged AnimationStreamLoadGame_553230.h
-// Functionbc0b20, Functionbc22d0, a_channels, a_input, a_flag, a_target, unk* fields: GUESS(low)
+// Functionbc0b20, Functionbc22d0, a_channels, a_input, a_flag, unk* fields: GUESS(low)
 // NiAVObject, BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 #pragma once
 
@@ -22,16 +22,11 @@
 #include "../../bscore/BSTSmartPointer_4adbf0.h"
 #include "../../declarations/BSTEventSink.h"
 
+class BShkbAnimationGraph;
 class IAnimationStreamRead;
 class NiAVObject;
 struct AnimVariableCacheInfo;
 struct BSAnimationGraphEvent;
-
-// Partial view: only the calls the units make, without the bases.
-class BShkbAnimationGraph
-{
-public:
-};
 
 class BSAnimationGraphChannel : public BSIntrusiveRefCounted
 {

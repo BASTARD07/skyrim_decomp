@@ -3,15 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgscamerashot.cpp:330 (BGSCameraShot::GetTargetPos)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_5_f2.cpp:91 (the later form of BGSCameraShot::GetTargetPos)
-// BGSCameraShot, BGSCameraShot::data, CAMERA_SHOT_DATA, CAMERA_SHOT_DATA::targetPercentBetweenActors, PlayerCamera, PlayerCamera::cameraTarget, PlayerCamera::rigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, without the bases
+// BGSCameraShot, BGSCameraShot::data, CAMERA_SHOT_DATA, CAMERA_SHOT_DATA::targetPercentBetweenActors: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, without the bases
 // BGSCameraShot::targetNode, BGSCameraShot::cameraNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSCameraShot::hasRotationKeys: GUESS(low); named and typed as in the merged BGSCameraShot_318f20.h
 // g_zeroPoint331c458: GUESS(low); named as in the merged bsaudio/SoundInfo_e3ae0.h
-// PlayerCamera::UpdateCameraRigidBodyPos: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PlayerCamera::Function8f9310: GUESS(low); named as in PlayerCamera_8f8c70.h
 // BGSCameraShot::GetTargetPos: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// g_playerCamera31a5478: GUESS(low); named as in BGSSaveLoadManager_6231f0.h
-// a_x, a_y, a_z, PlayerCamera::unk000, PlayerCamera::unk040, BGSCameraShot::unk00, BGSCameraShot::unk84, BGSCameraShot::unk98, CAMERA_SHOT_DATA::unk00, CAMERA_SHOT_DATA::unk28: GUESS(low)
+// BGSCameraShot::unk00, BGSCameraShot::unk84, BGSCameraShot::unk98, CAMERA_SHOT_DATA::unk00, CAMERA_SHOT_DATA::unk28: GUESS(low)
 // BGSCameraShot::unkA8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The types of the included headers are declared and labelled there
 #pragma once
@@ -22,28 +19,10 @@
 #include "../../gamebryo/nimain/NiObject_eeae90.h"
 #include "../../gamebryo/nimain/NiPointer_3bfd30.h"
 #include "../../skyrim_shared/refs/BSHandleRefObject_21a4280.h"
+#include "PlayerCamera_8f9310.h"
 #include "VATS_808490.h"
 
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
-
-class Actor;
-
-// Partial view: the base classes are part of unk000.
-class PlayerCamera
-{
-public:
-    void UpdateCameraRigidBodyPos();                       // 0x8fb0c0
-    void Function8f9310(float a_x, float a_y, float a_z);  // callee at 0x8f9310
-
-    std::uint8_t            unk000[0x3C];  // 000
-    BSPointerHandle<Actor>  cameraTarget;  // 03C
-    std::uint8_t            unk040[0xE8];  // 040
-    NiPointer<bhkRigidBody> rigidBody;     // 128
-};
-static_assert(offsetof(PlayerCamera, cameraTarget) == 0x3C, "PlayerCamera::cameraTarget offset");
-static_assert(offsetof(PlayerCamera, rigidBody) == 0x128, "PlayerCamera::rigidBody offset");
-
-extern PlayerCamera* g_playerCamera31a5478;  // data at 0x31a5478
 
 struct CAMERA_SHOT_DATA
 {

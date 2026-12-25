@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "ExtraDataList_16f140.h"
 
-// Returns the Havok world stored in the list's Havok entry, or null when the list has no such entry.
+// Returns the Havok world stored in the list's Havok entry, or null when the list has no such entry. The reference the
+// temporary pointer takes is given back before the return; the entry goes on holding its own.
 bhkWorld* ExtraDataList::GetbhkWorld() const
 {
     const ExtraHavok* havok = static_cast<const ExtraHavok*>(GetByType(ExtraDataType::kHavok));

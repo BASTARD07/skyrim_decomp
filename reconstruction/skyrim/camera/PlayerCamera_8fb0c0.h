@@ -4,12 +4,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_d_o2.cpp:196 (PlayerCamera::UpdateCameraRigidBodyPos)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006a0000_o2.cpp:39862 (CharController::SetPositionNi, a helper of the same shape as SetGamePosition)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_c_o2_mnipoint3copy-nipoint3ops.cpp:58 (NiToHk, the same conversion as a function)
-// PlayerCamera, PlayerCamera::cameraTarget, PlayerCamera::rigidBody, TESObjectREFR, TESObjectREFR::data, Actor, a_handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// PlayerCamera::UpdateCameraRigidBodyPos: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_out, kIndexMask, kAgeMask, kInUseBit, kIndexShift: GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
+// TESObjectREFR, TESObjectREFR::data, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// a_handle, a_out, kIndexMask, kAgeMask, kInUseBit, kIndexShift: GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer: STANDIN GUESS(low); named as in skyrim_shared/saveload/HandleManager18ff80_442be0.h, declared again because that header has its own NiPointer
 // g_zeroVector: GUESS(low); named as in bshavok/CinfoTransform.h
-// PlayerCamera::Function8f9310, a_x, a_y, a_z, PlayerCamera::unk000, PlayerCamera::unk040, TESObjectREFR::unk60, SetGamePosition, a_body, a_position, kCameraMemoryContext, kGameToHavokScale: GUESS(low)
+// TESObjectREFR::unk60, SetGamePosition, a_body, a_position, kCameraMemoryContext, kGameToHavokScale: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -21,6 +20,7 @@
 #include "bshavok/bhkRigidBody.h"
 #include "../../skyrim_shared/forms/TESForm_154440.h"
 #include "../../skyrim_shared/refs/BSHandleRefObject_21a4280.h"
+#include "PlayerCamera_8f9310.h"
 
 // The allocation context of the camera's physics work.
 constexpr std::uint32_t kCameraMemoryContext = 0x33;
@@ -87,18 +87,3 @@ static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState, public BSTEventSink<BSTransformDeltaEvent>, public BSTEventSink<bhkCharacterMoveFinishEvent>, public IPostAnimationChannelUpdateFunctor
 {
 };
-
-// Partial view: the base classes are part of unk000.
-class PlayerCamera
-{
-public:
-    void UpdateCameraRigidBodyPos();                       // 0x8fb0c0
-    void Function8f9310(float a_x, float a_y, float a_z);  // callee at 0x8f9310
-
-    std::uint8_t            unk000[0x3C];  // 000
-    BSPointerHandle<Actor>  cameraTarget;  // 03C
-    std::uint8_t            unk040[0xE8];  // 040
-    NiPointer<bhkRigidBody> rigidBody;     // 128
-};
-static_assert(offsetof(PlayerCamera, cameraTarget) == 0x3C, "PlayerCamera::cameraTarget offset");
-static_assert(offsetof(PlayerCamera, rigidBody) == 0x128, "PlayerCamera::rigidBody offset");

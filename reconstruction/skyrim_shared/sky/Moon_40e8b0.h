@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing; solved units of this project).
-// Code origin: the moon phase arithmetic is adapted from the solved Sky::Function40d370, the arena and text bodies follow the sources named under Adapted bodies, the rest is from the pinned image listing; names are labelled below; drafted before the cited sibling bodies were read.
+// Code origin: the moon phase arithmetic is adapted from the solved Sky::Function40d370, the arena and text bodies of the header follow the sources named there, the rest is from the pinned image listing; names are labelled below; drafted before the cited sibling bodies were read.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTObjectArena::emplace_back and allocate_buffer from powerof3/CommonLibSSE@654e55f include/RE/B/BSTObjectArena.h:256 to 296 (GPL-3.0; without its null test of a new page); PageList::Append from the solved unmapped/support/FreeFunction_419f10.h; BSStringT::c_str from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h (MIT).

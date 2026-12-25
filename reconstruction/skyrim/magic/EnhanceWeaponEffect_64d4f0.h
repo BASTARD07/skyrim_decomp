@@ -1,12 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; solved units of this project; sibling sources; the pinned image listing).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// EnhanceWeaponEffect: CRASHLOGGER_PDB(59818@2026.10.24)
+// EnhanceWeaponEffect, EnhanceWeaponEffect::IsApplied: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicCaster, MagicCaster::GetCasterAsActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// EnhanceWeaponEffect::CheckCast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name stands only in a comment there; the CrashLogger PDB calls this function EnhanceWeaponEffect::IsApplied
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_3_o2.cpp:817
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_3_o2.cpp:817 (the same function; read after drafting)
 // Obj64d610, Obj64d610::Function64d610, Obj64d620, Obj64d620::Function64d620, GlobalPush_153890: GUESS(low); named as in their merged units
-// GetReasonId, TextGetter, kNoReasonId, g_noWeaponReason20b5788, g_enchantedReason20b578c, CheckCast::a_caster, a_arg2, a_arg3, a_reason, a_id, a_text: GUESS(low)
+// GetReasonId, TextGetter, kNoReasonId, g_noWeaponReason20b5788, g_enchantedReason20b578c, IsApplied::a_caster, a_arg2, a_arg3, a_reason, a_id, a_text: GUESS(low)
 // Slot01 to Slot0B of MagicCaster: GUESS(low); virtual slots that are not used here
 // The types of the included headers are declared and labelled there
 #pragma once
@@ -71,5 +70,5 @@ inline std::int32_t GetReasonId(std::int32_t& a_id, TextGetter* a_text)
 class EnhanceWeaponEffect
 {
 public:
-    static bool CheckCast(MagicCaster* a_caster, MagicItem* a_arg2, TESBoundObject* a_arg3, std::int32_t* a_reason);  // compared: 0x64d4f0
+    static bool IsApplied(MagicCaster* a_caster, MagicItem* a_arg2, TESBoundObject* a_arg3, std::int32_t* a_reason);  // compared: 0x64d4f0
 };

@@ -12,8 +12,8 @@
 CombatPath* CombatPathUtilities::CreatePath(Actor* a_actor, const BSScrapArray<LocationTuple>& a_locations, std::uint32_t a_parameters)
 {
     if (a_locations.size() == 1) {
-        const LocationTuple* locations = a_locations.data();
-        return CreatePath(a_actor, locations[0].First, locations[0].Second, a_parameters);
+        const LocationTuple& location = a_locations[0];
+        return CreatePath(a_actor, location.First, location.Second, a_parameters);
     }
     CombatPath* path = new CombatPathT<CombatPathRequestMultiGoal, CombatPathDestinationLocations>(a_actor, CombatPathDestinationLocations(a_locations));
     path->Function8da190();

@@ -12,7 +12,7 @@
 BSContainer::ForEachResult TESQuest::GetAllMatchingInfosFunctor::operator()(TESTopic* a_topic)
 {
     if (a_topic && a_topic->data.subtype == subtype) {
-        found = a_topic->GetAllMatchingInfos(infos, dispositionFailure, ReferencePointer(speaker).get(), ReferencePointer(listener).get(),
+        found = a_topic->GetAllMatchingInfos(infos, dispositionFailure, TopicReferencePointer(speaker).get(), TopicReferencePointer(listener).get(),
                                              isConversation, previousTopic, nullptr);
     }
     return found ? BSContainer::ForEachResult::kStop : BSContainer::ForEachResult::kContinue;

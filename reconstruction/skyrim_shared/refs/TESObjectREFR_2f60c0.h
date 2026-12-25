@@ -3,7 +3,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_9_f2.cpp:192 (the names of the death force and kill queue members)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_9_f4.cpp:179 (the name Actor::GetActorHandle)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e2e200.cpp:641 (the name AIProcess::ClearCurrentDataforProcess)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_b_f5.cpp:381 (the names of the add-on node functions)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_b_f5.cpp:381 (the name of the add-on node function)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_d_o2.cpp:733 (TESQuest::GetAllMatchingInfosFunctor)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The base class lists of this file are those of the executable's run-time type information, except where a comment says partial view.
@@ -15,7 +15,7 @@
 // Adapted bodies: TESNPC::IsUniqueActor and PlayerCharacter::IsPCYoung follow the cited sibling bodies (CC0-1.0); Actor::GetLifeState follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/A/ActorState.h (MIT)
 // TESObjectREFR, Actor, Character, PlayerCharacter, TESBoundAnimObject, TESActorBase, TESNPC, TESRace, TESTopic: EXE_RTTI
 // Predestroy, GetEditorLocation1, GetEditorLocation2, ForceEditorLocation, Update3DPosition, UpdateSoundCallBack, SetDialogueWithPlayer, DamageObject, GetFullLODRef, SetFullLODRef, GetSequencer, QCanUpdateSync, GetAllowPromoteToPersistent, HasKeywordHelper, CheckForCurrentAliasPackage, GetCurrentScene, SetCurrentScene, UpdateInDialogue, GetExclusiveBranch, SetExclusiveBranch, PauseCurrentDialogue, SetActorCause, GetActorCause, GetStartingAngle, GetStartingLocation, SetStartingPosition, UpdateRefLight, RemoveItem, AddWornItem, DoTrap1, DoTrap2, AddObjectToContainer, GetLookingAtLocation, GetMagicCaster, GetMagicTarget, IsChild, GetTemplateActorBase, SetTemplateActorBase, GetFaceNodeSkinned, GetFaceNode, GetFaceGenAnimationData, ClampToGround, DetachHavok, InitHavok, Load3D, Release3DRelatedData, Set3D, ShouldBackgroundClone, Get3D1, Get3D2, Is3rdPersonVisible, PopulateGraphProjectsToLoad, GetBoundMin, GetBoundMax, InitNonNPCAnimation, CheckAndFixSkinAndBoneOrder, ModifyAnimationUpdateData, ShouldSaveAnimationOnUnloading, ShouldSaveAnimationOnSaving, ShouldPerformRevert, UpdateAnimation, GetBiped1, GetBiped2, GetCurrentBiped, SetBiped, RemoveWeapon, MoveHavok, GetLinearVelocity, SetActionComplete, SetMovementComplete, Disable, ResetInventory, GetFireNode, SetFireNode, GetCurrent3D, AsExplosion, AsProjectile, OnAddCellPerformQueueReference, DoMoveToHigh, TryMoveToMiddleLow, TryChangeSkyCellActorsProcessLevel, TryUpdateActorLastSeenTime, GetSaveParentCell, SetParentCell, IsDead, CreateAnimNoteReceiver, GetAnimNoteReceiver, ProcessInWater, ApplyCurrent, GetCurrentAmmo, GetDecalGroup, UnequipItem, PlayPickUpSound, GetHeading, SetAvoidanceDisabled, DrawWeaponMagicHands, DetachCharController, RemoveCharController, SetPosition, KillDying, Resurrect, PutActorOnMountQuick, Update, UpdateNoAI, UpdateCharacterControllerSimulationSettings, PotentiallyFixRagdollState, UpdateNonRenderSafe, OnItemEquipped, SetCrimeGoldValue, ModCrimeGoldValue, RemoveCrimeGoldValue, GetCrimeGoldValue, GoToPrison, ServePrisonTime, PayFine, GetCannibal, SetCannibal, GetVampireFeed, SetVampireFeed, InitiateVampireFeedPackage, InitiateCannibalPackage, GetEyeVector, SetRefraction, GetAcrobatics, Move, OnArmorActorValueChanged, DropObject, PickUpObject, AttachArrow, DetachArrow, AddShout, UnlockWord, UseAmmo, CalculateCachedOwnerIsInCombatantFaction, GetCombatGroup, SetCombatGroup, CheckValidTarget, InitiateTresPassPackage, InitiateDialogue, SetSize, EndDialogue, SetUpTalkingActivatorActor, InitiateSpectator, InitiateFlee, InitiateGetUpPackage, PutCreatedPackage, UpdateAlpha, SetAlpha, GetAlpha, IsInCombat, UpdateCombat, StopCombat, CalcArmorRating, GetArmorBaseFactorSum, CalcUnarmedDamage, GetRunSpeed, GetJogSpeed, GetFastWalkSpeed, GetWalkSpeed, WeaponSwingCallBack, SetActorStartingPosition, MoveToHigh, MovetoLow, MovetoMiddleLow, MoveToMiddleHigh, HasBeenAttacked, SetBeenAttacked, UseSkill, IsAtPoint, IsInFaction, ForEachPerk, AddPerk, RemovePerk, ApplyTemporaryPerk, RemoveTemporaryPerk, HasPerkEntries, ForEachPerkEntry, ApplyPerksFromBase, StartPowerAttackCoolDown, IsPowerAttackCoolingDown, HandleHealthDamage, QSpeakingDone, SetSpeakingDone, CreateMovementController, GetEmotionType, SetEmotionType, GetEmotionValue, SetEmotionValue, KillImpl, DrinkPotion, CheckCast, CheckTempModifiers, GetCurrentShoutLevel, SetLastRiddenMount, QLastRiddenMount, CalculateCachedOwnerIsUndead, CalculateCachedOwnerIsNPC, InitValues, GetResponseString, ModifyMovementData, UpdateCombatControllerSettings, UpdateFadeSettings, ComputeMotionFeedbackSpeedAndDirection, UpdateFeedbackGraphSpeedAndDirection, UpdateActor3DPosition, PrecacheData, WornArmorChanged, ProcessTracking, CreateActorMover, DestroyActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual functions, slot order as there, most signatures are left out
-// a_flag, a_forceGreet, a_topic, a_object, a_queue3DTasks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_flag, a_forceGreet, a_topic, a_object, a_queue3DTasks, a_leftHand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, TESObjectCELL, LOADED_REF_DATA, ObjectRefHandle, ActorHandle, TESObjectREFR::CreateRefHandle, TESObjectREFR::GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
 // Actor::currentProcess, movementController, combatController, addedSpells, magicCasters, selectedSpells, race, boolFlags, BOOL_FLAGS, kScenePackage, Actor::GetLifeState, Actor::IsWeaponDrawn, PlayerCharacter::bulletAutoAim, autoAimActor, PlayerFlags, playerFlags, unk2_6, unk2_7: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of Actor sit 8 and those of the player 0x10 bytes later than in the community base layout; IsWeaponDrawn is one comparison here, NG tests the three drawn states one by one
 // AIProcess, AIProcess::processLevel, PROCESS_TYPE, kNone, kHigh, kMiddleHigh, kMiddleLow, kLow, TESQuest, a_aliasID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -25,16 +25,16 @@
 // AIProcess::~AIProcess, Actor::GetCurrentTarget, Actor::IsInDialogue, Actor::IsOnFlyingMount, Actor::GetEquippedWeaponEnchantment, Actor::GetActorMover, Actor::GetBoundRadius, Actor::GetMovementWeightEffect, TESObjectREFR::GetRotationMatrix, TESNPC::GetNumBaseOverlays, TESNPC::GetFaceTint_1403602B0: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES, a_position: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // TES::CreateTextureImage, TES::GetCell: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::GetDistanceBetweenSquared, TESObjectREFR::GetInventoryChanges, Actor::CanRun, TESNPC::IsFemale, TESRace::GetMovementType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectREFR::GetDistanceBetweenSquared, TESObjectREFR::GetInventoryChanges, Actor::CanRun, Actor::GetEquippedWeapon, TESNPC::IsFemale, TESRace::GetMovementType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetKillQueued, SetKillQueued, CleanUpOtherMobileObjects, UnloadPermanentMagic, CheckSummonedActor, DeleteCastPowers, ClearMagicCasters, GetProcessLevel, GetActorHandle, SetPathfindingGoal, RemoveActorFromPlayercombatList, GetAutoAimActorSimple, ClearAutoAim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); merged units name most of these callees by address
-// RemoveHeadTrackTarget, GetDeathForce, GetDeathForceDirection, ClearCurrentDataforProcess, CheckforNewPackage, ActorPackage, CurrentPackage, pPackage, TESObjectREFR::HasAddonFlags, TESObjectREFR::AddMasterParticleAddonNodes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged gamebryo/nimain/BSFadeNode_2e63b0.h and the CrashLogger PDB call HasAddonFlags BSFadeNode::HasAddonMarkerFlag
-// TESNPC::ClearUniqueActor, ReferenceBaseData::IsUniqueActor (a member of TESNPC here), TESObjectREFR::GetTopicInfoForPlayerGreeting, TESQuest::GetAliasedRef, TESQuest::GetAllMatchingInfosFunctor, TESTopic::GetAllMatchingInfos, TESTopic::GetMatchingInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// The callee GetAliasedRef has another name in the CrashLogger names and in the merged quest/TESQuest_3d8590.h: CreateRefHandleByAliasID
+// RemoveHeadTrackTarget, GetDeathForce, GetDeathForceDirection, ClearCurrentDataforProcess, CheckforNewPackage, ActorPackage, CurrentPackage, pPackage, TESObjectREFR::AddMasterParticleAddonNodes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESNPC::ClearUniqueActor, ReferenceBaseData::IsUniqueActor (a member of TESNPC here), TESObjectREFR::GetTopicInfoForPlayerGreeting, TESQuest::GetAllMatchingInfosFunctor, TESTopic::GetAllMatchingInfos, TESTopic::GetMatchingInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESQuest::CreateRefHandleByAliasID: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged quest/TESQuest_3d8590.h
 // PlayerCharacter_IsPCYoung (PlayerCharacter::IsPCYoung here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged skyrim/ai/AIProcess_6eca70.h uses
-// kMaxPath, HasAddonFlags::a_node, AddMasterParticleAddonNodes::a_node: GUESS(low)
+// kMaxPath, AddMasterParticleAddonNodes::a_node: GUESS(low)
 // g_tes32303b8, g_player3230778, g_invalidHandle219e55c, g_zeroPoint331c458: GUESS(low); the names other merged units give these globals
-// Function687080, Function6e9970, Function721f50, Function6f41d0, GetWeapon6ca140, Function6bdda0, Function692800, Function756bf0, Function756b80, Function749e90, Function749eb0, Function3c2ec0, Function3c14a0, Function3bfd30, Function3c3b70, Function3e7d10, Function3e6390: GUESS(low)
+// Function687080, Function6e9970, Function721f50, Function6f41d0, Function6bdda0, Function692800, Function756bf0, Function756b80, Function749e90, Function749eb0, Function3c2ec0, Function3c14a0, Function3bfd30, Function3c3b70, Function3e7d10, Function3e6390: GUESS(low)
 // HasFaceGenHead, kFaceGenHeadShift, kSelectedSpellCount, handle1F0, parameters not named above, unk* fields: GUESS(low)
 // NiPointer, ActiveEffect, ActorMagicCaster, ActorMover, BGSMovementType, BSFaceGenNiNode, BSPathingRequest, CombatController, EnchantmentItem, InventoryChanges, MagicItem, MovementControllerNPC, NiNode, NiSourceTexture, SpellItem, TESObjectWEAP, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 #pragma once
@@ -187,11 +187,10 @@ public:
     virtual void UnequipItem();                                                   // A1
 
     ObjectRefHandle   CreateRefHandle();                            // callee at 0x2f60c0
-    InventoryChanges* GetInventoryChanges();                        // callee at 0x22b2c0
+    InventoryChanges* GetInventoryChanges() const;                  // callee at 0x22b2c0
     NiMatrix3&        GetRotationMatrix(NiMatrix3& a_rotation) const;  // callee at 0x2eedd0
     float             GetScale() const;                             // callee at 0x2e6f30
     float             GetDistanceBetweenSquared(const TESObjectREFR* a_other, bool a_ignoreDisabled, bool a_ignoreWorldspace) const;  // callee at 0x2f41e0
-    static bool       HasAddonFlags(NiNode* a_node);                // callee at 0x2e63b0
     static void       AddMasterParticleAddonNodes(NiNode* a_node);  // callee at 0x2e5e10
 
     // guess: finds the line this reference opens with, from its own branch, another branch or the story teller.
@@ -410,8 +409,8 @@ public:
     ActiveEffect*    CheckSummonedActor(bool a_flag);                  // callee at 0x6d8d00
     void             DeleteCastPowers();                               // callee at 0x6d9f20
     void             ClearMagicCasters();                              // callee at 0x6d4c80
-    TESObjectWEAP*   GetWeapon6ca140(bool a_rightHand);                // callee at 0x6ca140
-    EnchantmentItem* GetEquippedWeaponEnchantment(bool a_rightHand);   // callee at 0x6ca170
+    TESObjectWEAP*   GetEquippedWeapon(bool a_leftHand);               // callee at 0x6ca140
+    EnchantmentItem* GetEquippedWeaponEnchantment(bool a_leftHand);    // callee at 0x6ca170
     ActorMover*      GetActorMover();                                  // callee at 0x6a5540
     bool             SetPathfindingGoal(const BSTSmartPointer<BSPathingRequest>& a_request);  // 0x6a56b0
     void             Function687080(bool a_arg);                       // callee at 0x687080
@@ -613,7 +612,7 @@ class TESQuest
 public:
     class GetAllMatchingInfosFunctor;
 
-    ObjectRefHandle GetAliasedRef(std::uint32_t a_aliasID) const;  // callee at 0x3d8590
+    ObjectRefHandle CreateRefHandleByAliasID(std::uint32_t a_aliasID);  // callee at 0x3d8590
 };
 
 // Partial view: only the calls the units make.

@@ -117,7 +117,7 @@ public:
 };
 
 // Partial view: the second base class is part of unk010, and the virtual functions after 0D are left out.
-class alignas(16) bhkCharacterController : public NiRefObject
+class bhkCharacterController : public NiRefObject
 {
 public:
     static constexpr std::uint32_t kCanJump = 1 << 10;

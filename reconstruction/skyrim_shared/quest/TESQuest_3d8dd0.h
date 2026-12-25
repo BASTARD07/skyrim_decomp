@@ -7,7 +7,7 @@
 // BSContainer::ForEachResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::GetAllMatchingInfosFunctor, infos, speaker, listener, found: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling takes a_startInfo only in a helper of that function
 // GetAllMatchingInfosFunctor::previousTopic, GetAllMatchingInfosFunctor::isConversation, GetAllMatchingInfosFunctor::dispositionFailure: GUESS(low); named after the parameters they are passed as
-// ReferencePointer: STANDIN GUESS(low); a local name for the shared smart pointer
+// TopicReferencePointer: STANDIN GUESS(low); a local name for the shared smart pointer
 // a_topic, unk10, unk20, unk28: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
@@ -17,7 +17,7 @@
 
 #include "../refs/HandleManager18ff80_18ff80.h"
 
-using ReferencePointer = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
+using TopicReferencePointer = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
 // Asks the topics of one subtype for matching lines, until one of them has some.
 class TESQuest::GetAllMatchingInfosFunctor

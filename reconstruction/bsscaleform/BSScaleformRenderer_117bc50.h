@@ -5,15 +5,16 @@
 // RE::BSScaleformRenderer, BSScaleformRenderer::config: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScaleformRenderer::BSScaleformRenderer: GUESS(low); it fills the one member and returns the object
 // GRenderer, GMemoryHeap, GFxStateBag, GFxState, StateType, kNone, kRenderConfig, SetState, a_stateType, a_state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GRenderer, GMemoryHeap (their named virtual functions): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used, their signatures are not declared
+// GRenderer::GetRenderCaps, GRenderer::CreateTexture, GRenderer::CreateTextureYUV, GRenderer::BeginFrame, GRenderer::EndFrame, GRenderer::CreateRenderTarget, GRenderer::SetDisplayRenderTarget, GRenderer::PushRenderTarget, GRenderer::PopRenderTarget, GRenderer::PushTempRenderTarget, GRenderer::ReleaseTempRenderTargets, GRenderer::BeginDisplay, GRenderer::EndDisplay, GRenderer::SetMatrix, GRenderer::SetUserMatrix, GRenderer::SetCxform, GRenderer::PushBlendMode, GRenderer::PopBlendMode, GRenderer::PushUserData, GRenderer::PopUserData, GRenderer::SetPerspective3D, GRenderer::SetView3D, GRenderer::SetWorld3D, GRenderer::MakeViewAndPersp3D, GRenderer::SetStereoParams, GRenderer::SetStereoDisplay, GRenderer::SetVertexData, GRenderer::SetIndexData, GRenderer::ReleaseCachedData, GRenderer::DrawIndexedTriList, GRenderer::DrawLineStrip, GRenderer::LineStyleDisable, GRenderer::LineStyleColor, GRenderer::FillStyleDisable, GRenderer::FillStyleColor, GRenderer::FillStyleBitmap, GRenderer::FillStyleGouraud, GRenderer::DrawBitmaps, GRenderer::DrawDistanceFieldBitmaps, GRenderer::BeginSubmitMask, GRenderer::EndSubmitMask, GRenderer::DisableMask, GRenderer::CheckFilterSupport, GRenderer::DrawBlurRect, GRenderer::DrawColorMatrixRect, GRenderer::GetRenderStats, GRenderer::GetStats, GRenderer::ReleaseResources, GRenderer::AddEventHandler, GRenderer::RemoveEventHandler, GMemoryHeap::CreateArena, GMemoryHeap::DestroyArena, GMemoryHeap::ArenaIsEmpty, GMemoryHeap::CreateHeap, GMemoryHeap::SetLimitHandler, GMemoryHeap::SetLimit, GMemoryHeap::AddRef, GMemoryHeap::Release, GMemoryHeap::Alloc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used, most signatures are not declared
 // GetStateBagImpl, a_size, a_align: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap::Slot09: GUESS(low); the one-argument Alloc of the community header, renamed so that the two do not overload
-// RE::GFxRenderConfig, RenderFlag, kStrokeNormal, kEdgeAA, renderer, maxCurvePixelError, renderFlags, strokerAAWidth, rendererCapBits, rendererVtxFmts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RE::GFxRenderConfig, RenderFlag, kStrokeNormal, kEdgeAA, renderer, maxCurvePixelError, renderFlags, strokerAAWidth, rendererCapBits, rendererVtxFmts, a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImpl, GRefCountImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImplCore::_refCount (in GRefCountImpl here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Renderer1189a50, Slot33, Slot34, Slot35: STANDIN GUESS(low); a class of its own because the slots come after the last one the community header lists for GRenderer
 // CreateRenderer1189a50: GUESS(low); the function merged as Obj1189a50::Function1189a50, whose result is used here
-// g_renderer3331f40, g_globalHeap3275ae0, a_object, a_device, a_context, a_arg3, a_loader, a_renderer, a_flags: GUESS(low)
+// g_globalHeap3275ae0: GUESS(low); the name most merged units give the heap that GMemoryHeap.h calls g_globalHeap; that header leaves the signature of the slot used here open
+// g_renderer3331f40, a_object, a_device, a_context, a_arg3, a_loader, a_renderer: GUESS(low)
 // parameters, unk0C, unk14, unk34: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once

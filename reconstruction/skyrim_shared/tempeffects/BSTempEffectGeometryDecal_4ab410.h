@@ -12,7 +12,7 @@
 // DecalCleanupOwner::BGSDecalManager_UpdateDecalEmitters (BGSDecalManager::UpdateDecalEmitters here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // UpdateSimpleDecals, FinalizeGeometry: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BGSDecalEmitter::Update: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Function4ab410, kUnusedVertex, parameters, unk* fields not named above: GUESS(low)
+// Function4ab410, kUnusedVertex, unk* fields not named above: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -75,7 +75,7 @@ class BGSDecalEmitter
 {
 public:
     // Lets go of the particle effect; the explicit reset is that of the cited sibling body.
-    ~BGSDecalEmitter() { particleEmitter.reset(); }
+    ~BGSDecalEmitter() { particleEmitter = nullptr; }
 
     void Update();  // callee at 0x200bb0
 
