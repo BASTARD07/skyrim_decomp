@@ -3,6 +3,7 @@
 // Code origin: original, written from the pinned image listing.
 // 0x9cfa60 SkyrimScript::SendStoryEvent_9cfa60
 // CI hash: 0x9cfa60 ?SendStoryEvent_9cfa60@SkyrimScript@@YAX_KPEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@@Z
+// "R1", "R2", "L1", "L2", "K1", "V1", "V2", "F1", "O1": OBSERVED; the member codes the image holds, each a number made of these two characters
 // Adapted bodies: none
 #include "FreeFunction_9cfa60.h"
 
