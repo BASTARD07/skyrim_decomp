@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing); gamebryo/nianimation/NiBlendAccumTransformInterpolator_f6a910.h labelled there; unmapped/support/NiBlendAccumTransformInterpolator_f6ac50.h.
 // Code origin: adapted from this project's reconstruction of 0xf6ac50 (unmapped/support/NiBlendAccumTransformInterpolator_f6ac50.h).
 // NiBlendAccumTransformInterpolator: from gamebryo/nianimation/NiBlendAccumTransformInterpolator_f6a910.h, labelled there
