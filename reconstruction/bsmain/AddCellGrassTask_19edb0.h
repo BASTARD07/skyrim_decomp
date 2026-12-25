@@ -6,7 +6,7 @@
 // TESObjectCELL::QueueAddCellGrassTask, TESObjectCELL::GetDataXandY, TESObjectCELL::GetLand, QueuedFile::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddCellGrassTask, AddCellGrassTask::CreateGrassLoadTaskForCell: SYMBOLS(tesv-2013-map)
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// IOManager: GUESS(low)
+// IOManager, ExtraTask173800, Function17e840: GUESS(low)
 // BSTSmartPointer: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -76,11 +76,15 @@ public:
     T* ptr;
 };
 
+struct ExtraTask173800;  // the record that Function17e840 finds for one of the types (unmapped/support/Owner173800_173800.h)
+
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class ExtraDataList
 {
 public:
     void Function173800(BSTSmartPointer<AddCellGrassTask>& a_out);
+    // Not reconstructed here; guess: finds the record of the type, or returns null.
+    ExtraTask173800* Function17e840(std::uint32_t a_type);  // callee at 0x17e840
 };
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.

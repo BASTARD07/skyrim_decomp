@@ -1,12 +1,13 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Actor::IsTrespassing adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp:935 (MIT). Otherwise none known. The origin check reports BSPointerHandle::BSPointerHandle as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 (MIT); the header's operator== follows, same shape, include/RE/B/BSPointerHandle.h:166 (BSPointerHandle::operator==) (MIT); those files were not opened while drafting; nothing was adapted from them.
+// Adapted bodies: Actor::IsTrespassing adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp:935 (MIT). Otherwise none known. The origin check reports BSPointerHandle::BSPointerHandle as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 (MIT); the header's operator== follows, same shape, include/RE/B/BSPointerHandle.h:166 (BSPointerHandle::operator==) (MIT); those files were not opened while drafting; nothing was adapted from them. The origin check reports ActorState::GetWeaponState as similar to momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_140e70000_4_f4.cpp:259 (CC0-1.0); that file was not opened and nothing was adapted from it.
 // PlayerCharacter, Character, Actor, TESObjectREFR, ActorState, PlayerCamera: EXE_RTTI; the function sits in the vtable for the subobject at 0xC0, where RTTI places ActorState
 // Actor::IsOnMount: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::IsTrespassing: SYMBOLS(tesv-2013-map) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::BOOL_FLAGS, Actor::BOOL_FLAGS::kIsTrespassing: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsTrespassing adapted from NG src/RE/A/Actor.cpp:935 (MIT), the all-bits test on boolFlags
 // ActorState::Unk_15, Actor::GetHandle, ActorHandle, BSPointerHandle, _handle, cameraTarget, isWeapSheathed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WEAPON_STATE, kSheathed, kWantToDraw, kDrawing, kDrawn, kWantToSheathe, kSheathing, ActorState::GetWeaponState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::Slot01 to ActorState::Slot14, stateWord, weaponStateWord, drawn, other: STANDIN GUESS(low)
 // The bool parameter and result of Unk_15 are a guess that follows the merged ActorState_6c2cc0 unit
 // g_playerCamera31a5478, PlayerCharacter::sheathAimValue, PlayerCamera::unk000, PlayerCamera::unk40, PlayerCamera::unk163, TESObjectREFR::unk1B, ::unk1C, ::unk20, ::unk70, Actor::unkD0, ::unkEC, ::unk100, ::unk200, ::unk208, PlayerCharacter::unk2B0: GUESS(low)
@@ -54,6 +55,17 @@ static_assert(offsetof(PlayerCamera, isWeapSheathed) == 0x162, "sheathed flag of
 
 extern PlayerCamera* g_playerCamera31a5478;
 
+// How far a drawn weapon or readied magic has come.
+enum class WEAPON_STATE : std::uint32_t
+{
+    kSheathed = 0,
+    kWantToDraw = 1,
+    kDrawing = 2,
+    kDrawn = 3,
+    kWantToSheathe = 4,
+    kSheathing = 5
+};
+
 class ActorState
 {
 public:
@@ -79,6 +91,9 @@ public:
     virtual void Slot13();         // 13
     virtual void Slot14();         // 14
     virtual bool Unk_15(bool drawn);  // 15
+
+    // Reads bits 5 to 7 of the second state word.
+    WEAPON_STATE GetWeaponState() const { return static_cast<WEAPON_STATE>((weaponStateWord >> 5) & 7); }
 
     // 08
     std::uint32_t stateWord;
