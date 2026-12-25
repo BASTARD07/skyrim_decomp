@@ -2,6 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSWin32TaskletManager, BSTaskletManagerBase, BSTaskletManagerBase::~BSTaskletManagerBase, CloseHandle, DeleteCriticalSection, a_handle, a_criticalSection, BSWin32TaskletManager::unk08, BSWin32TaskletManager::criticalSection80, BSWin32TaskletManager::unk81, BSWin32TaskletManager::handle4A8, BSWin32TaskletManager::unk4B0: GUESS(low)
+// BSWin32TaskletManager::BSWin32TaskletManager, a_taskletCount: GUESS(low)
+// BSWin32TaskletManager::GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSWin32TaskletManager::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -26,7 +28,10 @@ public:
 class BSWin32TaskletManager : public BSTaskletManagerBase
 {
 public:
+    explicit BSWin32TaskletManager(std::uint32_t a_taskletCount);  // external: 0xec4f30
     ~BSWin32TaskletManager() override;  // compared: 0xec59e0
+
+    static BSWin32TaskletManager* GetSingleton();  // compared: 0xec3870
 };
 static_assert(offsetof(BSWin32TaskletManager, criticalSection80) == 0x80, "criticalSection80 offset");
 static_assert(offsetof(BSWin32TaskletManager, handle4A8) == 0x4A8, "handle4A8 offset");

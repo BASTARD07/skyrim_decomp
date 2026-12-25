@@ -14,6 +14,14 @@
 
 class TESGlobal;
 
+namespace MagicSystem
+{
+    enum School
+    {
+        kNone = 0
+    };
+}
+
 template <class T>
 struct SimpleArray
 {
@@ -63,12 +71,16 @@ class TESLeveledList : public BaseFormComponent
 {
 public:
     ~TESLeveledList() override;  // 00
+    virtual std::uint8_t GetChanceNone();  // 04
+    virtual void Unk_05();  // 05
+    virtual void Unk_06();  // 06
     // a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a byte here, the image compares one byte and the shared declarations/TESForm.h declares FormType as an int enum
     virtual bool GetCanContainFormsOfType(std::uint8_t a_type) const = 0;  // 07
 
     void SaveGame(BGSSaveFormBuffer* a_buf);  // address 0x1ea3a0
     void LoadGame(BGSLoadFormBuffer* a_buf);  // address 0x1ea490
     void Revert(BGSLoadFormBuffer* a_buf);  // address 0x1ea6f0
+    bool GetCalcAllBelow();  // address 0x1e88b0
 
     SimpleArray<LEVELED_OBJECT> entries;  // 08
     std::int8_t chanceNone;  // 10
@@ -89,6 +101,7 @@ public:
     void LoadGame(BGSLoadFormBuffer* a_buf) override;  // 0F, compared: RVA 0x272f20
     void Revert(BGSLoadFormBuffer* a_buf) override;  // 12, compared: RVA 0x272f60
     bool GetCanContainFormsOfType(std::uint8_t a_type) const override;  // 07
+    void CalculateCurrentForm(MagicSystem::School aeSchool, unsigned short asLevel, TESForm*& apOutForm, unsigned short& asOutCount, bool abRecurse);
 };
 static_assert(sizeof(TESLevSpell) == 0x58, "TESLevSpell size");
 static_assert(offsetof(TESLevSpell, entries) == 0x38, "TESLevSpell leveled list members");

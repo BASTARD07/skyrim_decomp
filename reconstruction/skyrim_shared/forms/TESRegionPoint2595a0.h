@@ -7,11 +7,11 @@
 // x, y: GUESS(low)
 #pragma once
 
-class TESRegionPoint2595a0
+#include "../../unmapped/support/Obj259560.h"
+
+// Obj259560 is the same point under the name its distance function has: x and y are its members.
+class TESRegionPoint2595a0 : public Obj259560
 {
 public:
     float GetDistanceSquared(const TESRegionPoint2595a0* other) const;
-
-    float x;  // 00
-    float y;  // 04
 };

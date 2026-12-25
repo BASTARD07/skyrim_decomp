@@ -1,24 +1,32 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // FadeSFX: CRASHLOGGER_PDB(59818@2026.10.24); GameFunc::handler::FadeSFX
-// SoundCategory352030, SoundFader352030: STANDIN GUESS(low)
-// LookupForm352030, ParseParameters352030, FadeMs, unk00, soundData: GUESS(low)
+// SoundCategory352030, SoundCategoryInterface352030, SoundFader352030: STANDIN GUESS(low)
+// LookupForm352030, ParseParameters352030, FadeMs, unk00, category, vftable: GUESS(low)
 // Adapted bodies: none
+// cat, containingObj, durationMs, formId, locals, opcodeOffsetPtr, paramInfo, result, scriptData, scriptObj, seconds, thisObj: GUESS(low) STANDIN; placeholder names
+// fader: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+// The second interface of a sound category, the part a fader works on.
+struct SoundCategoryInterface352030
+{
+    void* vftable;
+};
+
 struct SoundCategory352030
 {
     std::uint8_t unk00[0x30];
-    std::uint8_t soundData[0x8];
+    SoundCategoryInterface352030 category;
 };
-static_assert(offsetof(SoundCategory352030, soundData) == 0x30, "soundData sits at 0x30");
+static_assert(offsetof(SoundCategory352030, category) == 0x30, "category sits at 0x30");
 
 struct SoundFader352030
 {
-    explicit SoundFader352030(void* soundData);
+    explicit SoundFader352030(SoundCategoryInterface352030* category);
     void FadeMs(std::int32_t durationMs);
 
     std::uint64_t unk00;

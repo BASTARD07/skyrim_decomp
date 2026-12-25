@@ -1,8 +1,11 @@
-// Source exposure: mixed (CrashLogger PDB names and the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing; names from CrashLogger PDB as labelled.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BeamProjectile, BeamProjectile::RegisterProceduralGeomSinks, NiAVObject, NiNode, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
-// BeamEventSink, BeamEventSource, BeamGeomExtraData, BeamSinkContext, g_proceduralGeomExtraName, AddEventSink, GetExtraData, AsNode, Slot00, Slot01, Slot02, eventSource48, children118, childCount122, beam, unk00, unk118, unk120, unk08: GUESS(low)
+// GetExtraData, AsNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VisitControl, kContinue, kStop, BeamEventSink, BeamEventSource, BeamGeomExtraData, BeamSinkContext, g_proceduralGeomExtraName, AddEventSink, Slot00, Slot01, Slot02, eventSource48, children118, childCount122, beam, unk00, unk120, unk08, data: GUESS(low)
+// a_ctx, a_name, a_object, a_sink, child, count, extra, i, node, result, sink: GUESS(low) STANDIN; placeholder names
+// sink1E0: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -56,6 +59,13 @@ public:
 static_assert(offsetof(NiNode, children118) == 0x118, "NiNode::children118 offset");
 static_assert(offsetof(NiNode, childCount122) == 0x122, "NiNode::childCount122 offset");
 
+// What a visitor of the scene graph answers for one node: go on with the walk, or end it.
+enum class VisitControl : std::uint32_t
+{
+    kContinue,
+    kStop
+};
+
 class BeamProjectile;
 
 struct BeamSinkContext
@@ -69,7 +79,7 @@ extern const BSFixedString g_proceduralGeomExtraName;  // external: 0x332fe48
 class BeamProjectile
 {
 public:
-    static std::uint32_t RegisterProceduralGeomSinks(NiAVObject* a_object, BeamSinkContext* a_ctx);  // compared: 0x7e0970
+    static VisitControl RegisterProceduralGeomSinks(NiAVObject* a_object, BeamSinkContext* a_ctx);  // compared: 0x7e0970
 
     std::uint8_t  unk00[0x1E0];  // 00
     BeamEventSink sink1E0;       // 1E0

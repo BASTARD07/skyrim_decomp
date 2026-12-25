@@ -103,6 +103,25 @@ public:
     virtual void Unk_51();  // 51
     virtual void Unk_52();  // 52
     virtual std::uint32_t GetSpellType() const;  // 53
+    virtual void Unk_54();  // 54
+    virtual void Unk_55();  // 55
+    virtual void Unk_56();  // 56
+    virtual void Unk_57();  // 57
+    virtual void Unk_58();  // 58
+    virtual void Unk_59();  // 59
+    virtual void Unk_5A();  // 5A
+    virtual void Unk_5B();  // 5B
+    virtual void Unk_5C();  // 5C
+    virtual void Unk_5D();  // 5D
+    virtual void Unk_5E();  // 5E
+    virtual void Unk_5F();  // 5F
+    virtual void Unk_60();  // 60
+    virtual void Unk_61();  // 61
+    virtual void Unk_62();  // 62
+    virtual void Unk_63();  // 63
+    virtual void Unk_64();  // 64
+    virtual void Unk_65();  // 65
+    virtual std::int32_t GetAssociatedSkill() const;  // 66
 
     bool IsValid() const;
 };

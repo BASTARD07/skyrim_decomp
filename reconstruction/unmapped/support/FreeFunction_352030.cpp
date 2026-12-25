@@ -1,6 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // 0x352030 FadeSFX
+// CI hash: 0x352030 ?FadeSFX@@YA_NPEBXPEAX1111AEANAEAI@Z
 // Adapted bodies: none
 #include "FreeFunction_352030.h"
 
@@ -24,7 +25,7 @@ bool FadeSFX(
             } else if (!(seconds >= 0.0f)) {
                 seconds = 0.0f;
             }
-            SoundFader352030 fader(cat->soundData);
+            SoundFader352030 fader(&cat->category);
             fader.FadeMs(static_cast<std::int32_t>(seconds * 1000.0f));
         }
     }

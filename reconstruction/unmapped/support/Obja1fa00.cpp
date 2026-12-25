@@ -10,15 +10,16 @@
 // Adapted bodies: none.
 #include "Obja1fa00.h"
 
+// Formats the passed values into a local text buffer and hands it on with the object state (meaning a guess).
 void Obja1fa00::Functiona1fa00(std::uint32_t a_arg1, void* a_arg2, DataCa1fa00* a_arg3, std::uint32_t a_arg4)
 {
-    Locala1fa00 local;
+    char buffer[0x80];
     if (g_unka1fa00_2 != 0)
     {
         if (a_arg4 >= 3)
         {
-            Callee118990(&local, 0x80, &g_unka1fa00_1, a_arg4);
-            Vfunc02(&local, a_arg1, 2);
+            Function118990(buffer, sizeof(buffer), kText_199d9a8, a_arg4);
+            Vfunc02(buffer, a_arg1, 2);
             return;
         }
         Callee1499d90(&g_unka1fa00_0->unk288, a_arg3->unk00, a_arg4);
