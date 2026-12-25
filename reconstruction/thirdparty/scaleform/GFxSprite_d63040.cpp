@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "GFxSprite_d63040.h"
 
+// Returns whether the sprite accepts keyboard focus, checking the prototype's "focusEnabled" property when unset.
 bool GFxSprite::IsFocusEnabled()
 {
     if (focusEnabled == 0) {

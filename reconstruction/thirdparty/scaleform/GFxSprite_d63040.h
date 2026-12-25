@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing, after its twin GFxEditTextCharacter_d94da0; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxSprite, GFxSprite::IsFocusEnabled, GASStringNode, GASStringNode::ReleaseNode, GASValue, GASValue::~GASValue, GASValue::ToBool: CRASHLOGGER_PDB(59818@2026.10.24)
-// GASObjectInterface, GASObjectInterface::GASObjectInterface_0B, GASObjectInterface::__proto__, GASObject, GASRefCountBase, GASStringContext, GASEnvironment, GASStringContext::globalContext, GASGlobalContext, GASStringManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GASString, GASStringManager::Functiond09b20, GASStringNode::AddRef, GASStringNode::Release, Functiond5b700, g_focusEnabledName, focusEnabled, environment, stringContext, stringManager, refCount, node, type, kUndefined, kUnk0A, unk00, unk01, unk08, unk14, unk110, unk278: GUESS(low)
+// GASObjectInterface, GASObjectInterface::GASObjectInterface_0B, GASObject, GASRefCountBase, GASStringContext, GASEnvironment, GASStringContext::globalContext, GASGlobalContext, GASStringManager, GFxSprite::__proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASString, GASStringManager::Functiond09b20, GASStringNode::AddRef, GASStringNode::Release, GASObjectInterface::InterfaceSlot01, GASObjectInterface::InterfaceSlot02, GASObjectInterface::InterfaceSlot03, GASObjectInterface::InterfaceSlot04, GASObjectInterface::InterfaceSlot05, GASObjectInterface::InterfaceSlot06, GASObjectInterface::InterfaceSlot07, GASObjectInterface::InterfaceSlot08, GASObjectInterface::InterfaceSlot09, GASObjectInterface::InterfaceSlot0A, Functiond5b700, g_focusEnabledName, focusEnabled, environment, stringContext, stringManager, refCount, node, type, kUndefined, kUnk0A, unk00, unk01, unk08, unk14, unkB0, unkF8, unk278: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -53,11 +53,6 @@ static_assert(offsetof(GASGlobalContext, stringManager) == 0x4F8, "stringManager
 class GASStringContext
 {
 public:
-    GASString CreateConstString(const char* a_text, std::uint32_t a_length) const
-    {
-        return GASString(globalContext->stringManager->Functiond09b20(a_text, a_length, 0));
-    }
-
     GASGlobalContext* globalContext;  // 00
 };
 
