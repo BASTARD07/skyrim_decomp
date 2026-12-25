@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; CrashLogger PDB names); NativeFunctionBase_a30a20.h, FreeFunction_a300b0.h, FreeFunction_a300c0.h, FreeFunction_a300f0.h, VPtrDispatch1.h, FreeFunction_a2f5d0.h, FreeFunction_a300d0.h: labelled there.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists.
-// BSScript::IVirtualMachine, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
+// Source exposure: mixed (the pinned image listing and its RTTI; the CrashLogger PDB name of one native function; through the included headers, labelled there, CommonLibSSE-NG declarations, of which no text stands in this file); NativeFunctionBase_a30a20.h, FreeFunction_a300b0.h, FreeFunction_a300c0.h, FreeFunction_a300f0.h, VPtrDispatch1.h, FreeFunction_a2f5d0.h, FreeFunction_a300d0.h: labelled there.
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing, on the declarations of the shared header of the script-command lists.
+// BSScript::IVirtualMachine: from bsscript/SkyrimVM_9d8e40.h; BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
 // mem_FormList_GetSize: CRASHLOGGER_PDB(59818@2026.10.24); GameScript::mem_FormList_GetSize
 // Functiona300b0, Functiona300c0, Functiona300f0, Functiona300d0, BGSListForm, NativeFunction0, NativeFunction1, TESForm, kNativeRegistrationContext: from bsscript/FreeFunction_a300b0.h, bsscript/FreeFunction_a300c0.h, bsscript/FreeFunction_a300f0.h, unmapped/support/FreeFunction_a2f5d0.h, unmapped/support/FreeFunction_a300d0.h, unmapped/support/NativeFunctionBase_a30a20.h, labelled there
 // RegisterFormListNatives, a_vm, kAddFormName_19a2500, kFindName_18c8868, kGetAtName_19a2508, kGetSizeName_19a2510, kHasFormName_19a2518, kRemoveAddedFormName_19a2520, kRevertName_19a2530: GUESS(low); after the script class and function names the registration passes
@@ -26,7 +26,8 @@ extern const char kHasFormName_19a2518[];
 extern const char kRemoveAddedFormName_19a2520[];
 extern const char kRevertName_19a2530[];
 
-// Not reconstructed here: the natives behind the script functions, declared only.
+// Not reconstructed here: the natives behind the script functions, declared only and without their parameters, because
+// only their addresses are passed on.
 void FormListRevert_a30100();
 
 // The project has these natives under the placeholder names beside them, as member functions or in headers that cannot be included together with the others here; only their addresses are passed on.

@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a30a20.h, VPtrDispatch1.h, ActiveMagicEffect_9fbb50.h, FreeFunction_9fbbc0.h, FreeFunction_9fded0.h: labelled there.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists.
+// Source exposure: mixed (the pinned image listing and its RTTI; through the included headers, labelled there, CommonLibSSE-NG declarations, of which no text stands in this file); NativeFunctionBase_a30a20.h, VPtrDispatch1.h, ActiveMagicEffect_9fbb50.h, FreeFunction_9fbbc0.h, FreeFunction_9fded0.h: labelled there.
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing, on the declarations of the shared header of the script-command lists.
 // 0x9fc550 RegisterActiveMagicEffectNatives
 // CI hash: 0x9fc550 ?RegisterActiveMagicEffectNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z
 // Adapted bodies: none.

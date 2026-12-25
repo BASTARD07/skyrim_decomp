@@ -91,7 +91,7 @@ public:
     ~CombatBehaviorTreeConditionalNode() override;
 
     EXPRESSION expression;     // 28
-    bool       failOtherwise;
+    bool       failOtherwise;  // right behind the expression, whose size differs
 };
 
 // Compares the result of a call with a value; used by the tree of 0x8c8b10.
@@ -104,6 +104,7 @@ inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpGreaterTh
     return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpGreaterThan>>(comparison);
 }
 
+// The same for equality; used by the tree of 0x8ad1c0.
 template <class A, class B>
 inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpEquals>> operator==(const CombatBehaviorExpression<A>& a_left, const B& a_right)
 {
@@ -113,7 +114,7 @@ inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpEquals>> 
     return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpEquals>>(comparison);
 }
 
-// Turns the result of a call around.
+// Turns the result of a call around; used by the tree of 0x8ad1c0.
 template <class A>
 inline CombatBehaviorExpression<CombatBehaviorUnaryExpression<A, OpNot>> operator!(const CombatBehaviorExpression<A>& a_operand)
 {
@@ -122,7 +123,7 @@ inline CombatBehaviorExpression<CombatBehaviorUnaryExpression<A, OpNot>> operato
     return CombatBehaviorExpression<CombatBehaviorUnaryExpression<A, OpNot>>(negation);
 }
 
-// The merged views of this class have no operators for the children of a node.
+// The base of the combat trees. The views of it in other merged headers have no builder with << and brackets.
 class CombatBehaviorTree_8c4bd0
 {
 public:
@@ -131,6 +132,8 @@ public:
     {
     public:
         TreeBuilder(const char* a_name, CombatBehaviorTreeNode* a_node);  // callee at 0x874040
+
+        TreeBuilder(const TreeBuilder& a_other);                  // declared only: every builder is made where it is used
 
         // Gives back the storage of the list; the nodes themselves belong to the tree.
         ~TreeBuilder()

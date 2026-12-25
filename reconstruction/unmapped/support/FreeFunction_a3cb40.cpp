@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a30a20.h, FreeFunction_a3e030.h, FreeFunction_a3e040.h, FreeFunction_a3e050.h, FreeFunction_a3e090.h, FreeFunction_a3e0a0.h, FreeFunction_a3cab0.h, FreeFunction_a3cad0.h, FreeFunction_a3e070.h, FreeFunction_a3e080.h: labelled there.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists.
+// Source exposure: mixed (the pinned image listing and its RTTI; through the included headers, labelled there, CommonLibSSE-NG declarations, of which no text stands in this file); NativeFunctionBase_a30a20.h, FreeFunction_a3e030.h, FreeFunction_a3e040.h, FreeFunction_a3e050.h, FreeFunction_a3e090.h, FreeFunction_a3e0a0.h, FreeFunction_a3cab0.h, FreeFunction_a3cad0.h, FreeFunction_a3e070.h, FreeFunction_a3e080.h: labelled there.
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing, on the declarations of the shared header of the script-command lists.
 // 0xa3cb40 RegisterActorBaseNatives
 // CI hash: 0xa3cb40 ?RegisterActorBaseNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z
 // Adapted bodies: none.

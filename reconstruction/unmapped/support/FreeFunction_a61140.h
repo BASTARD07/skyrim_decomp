@@ -13,7 +13,7 @@ class TESQuestStageItemDoneEvent;
 class TESQuestStartStopEvent;
 class BGSEventProcessedEvent;
 
-// Receives events of one kind. The function that takes an event follows the destructor and is not declared here.
+// Receives events of one kind. The function that takes an event is not declared, because nothing here calls it.
 template <class Event>
 class BSTEventSink
 {

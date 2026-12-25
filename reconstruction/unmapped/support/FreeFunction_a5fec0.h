@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a30a20.h, FreeFunction_a62540.h, FreeFunction_a62610.h, FreeFunction_a62620.h, FreeFunction_a5f560.h, FreeFunction_a61140.h, FreeFunction_a62570.h, FreeFunction_a625e0.h: labelled there.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists.
-// BSScript::IVirtualMachine, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
+// Source exposure: mixed (the pinned image listing and its RTTI; through the included headers, labelled there, CommonLibSSE-NG declarations, of which no text stands in this file); NativeFunctionBase_a30a20.h, FreeFunction_a62540.h, FreeFunction_a62610.h, FreeFunction_a62620.h, FreeFunction_a5f560.h, FreeFunction_a61140.h, FreeFunction_a62570.h, FreeFunction_a625e0.h: labelled there.
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing, on the declarations of the shared header of the script-command lists.
+// BSScript::IVirtualMachine: from bsscript/SkyrimVM_9d8e40.h; BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
 // Functiona62540, Functiona62610, Functiona62620, IsObjectiveCompleted, Singleton_32590b0, g_instance32590b0, BGSBaseAlias, NativeFunction0, NativeFunction1, NativeFunction2, NativeFunction3, NativeLatentFunction0, NativeLatentFunction1, TESGlobal, TESQuest, kNativeRegistrationContext, Functiona62570, Functiona625e0: from bsscript/FreeFunction_a62540.h, bsscript/FreeFunction_a62610.h, bsscript/FreeFunction_a62620.h, skyrim/papyrus/FreeFunction_a5f560.h, unmapped/support/FreeFunction_a61140.h, unmapped/support/NativeFunctionBase_a30a20.h, unmapped/wrappers/FreeFunction_a62570.h, unmapped/wrappers/FreeFunction_a625e0.h, labelled there
 // RegisterQuestNatives, a_vm, kCompleteAllObjectivesName_184f860, kQuestScriptName_18454bc, kCompleteQuestName_184d508, kFailAllObjectivesName_184ce78, kGetAliasName_19b0ff0, kGetCurrentStageIDName_19b1000, kIsActiveName_19b1018, kIsCompletedName_19b1028, kIsObjectiveCompletedName_19b1038, kIsObjectiveDisplayedName_19b1050, kIsObjectiveFailedName_19b1068, kIsRunningName_184e7a8, kIsStageDoneName_19b1080, kIsStartingName_19b1090, kIsStoppingName_19b10a0, kIsStoppedName_19b10b0, kResetName_197fb20, kSetActiveName_19b10c0, kSetCurrentStageIDName_19b10d0, kSetObjectiveCompletedName_184f680, kSetObjectiveDisplayedName_184f6c8, kSetObjectiveFailedName_184f230, kStartName_185b090, kStopName_199c798, kUpdateCurrentInstanceGlobalName_19b10e8: GUESS(low); after the script class and function names the registration passes
 // QuestCompleteAllObjectives_a62520, QuestCompleteQuest_a5f480, QuestFailAllObjectives_a62530, QuestGetCurrentStageID_a62550, QuestIsActive_a62560, QuestIsObjectiveDisplayed_a5f600, QuestIsObjectiveFailed_a5f6a0, QuestIsRunning_a62580, QuestIsStageDone_a5f4e0, QuestIsStarting_a625b0, QuestIsStopping_a625f0, QuestReset_a5f740, QuestSetCurrentStageID_a5fb50, QuestSetObjectiveCompleted_a5f7e0, QuestSetObjectiveDisplayed_a5f8f0, QuestSetObjectiveFailed_a5fa20, QuestStart_a5fd00, QuestStop_a5fe30: GUESS(low); after the script class and function name each is registered under
@@ -46,7 +46,8 @@ extern const char kStartName_185b090[];
 extern const char kStopName_199c798[];
 extern const char kUpdateCurrentInstanceGlobalName_19b10e8[];
 
-// Not reconstructed here: the natives behind the script functions, declared only.
+// Not reconstructed here: the natives behind the script functions, declared only and without their parameters, because
+// only their addresses are passed on.
 void QuestCompleteAllObjectives_a62520();
 void QuestFailAllObjectives_a62530();
 void QuestGetCurrentStageID_a62550();
