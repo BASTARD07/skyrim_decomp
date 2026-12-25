@@ -6640,9 +6640,14 @@ class Bot:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
         # Units are independent (each task directory has its own lock), and a PR near the function cap has
         # hundreds of them: one after another they outlast the head's chance to stay unchanged.
+        # A replay can pin a tree whose verifier predates the optional recompare path.
+        script = self.tree / 'tools/verifier/attempt'
+        reuse = ['--reuse-local-object'] if script.is_file() and b'--reuse-local-object' in script.read_bytes() else []
+
         def attempt_once(task):
             try:
-                return self.run([sys.executable, 'tools/verifier/attempt', task, '--agent', 'tools/pr_bot.py', '--no-advisory'],
+                return self.run([sys.executable, 'tools/verifier/attempt', task, '--agent', 'tools/pr_bot.py',
+                                 '--no-advisory', *reuse],
                                 cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             except subprocess.TimeoutExpired:
                 raise HostFailure(f'verifier host timed out ({tid_of(task)})')

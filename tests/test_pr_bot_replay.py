@@ -1450,7 +1450,7 @@ class StaleRecordedHintTests(Replay):
 class ParallelCompareTests(Replay):
     """A PR near the function cap has hundreds of units; their attempts must overlap, and one failure ends the compare."""
 
-    def compare(self, count, attempt, workers=4):
+    def compare(self, count, attempt, workers=4, reuse=False):
         rvas = [0x1000 + 0x10 * i for i in range(count)]
         units = {unit_path(r): [r] for r in rvas}
         tag = '7-abcdef13'
@@ -1460,6 +1460,9 @@ class ParallelCompareTests(Replay):
             (self.bot.tree / cpp).parent.mkdir(parents=True, exist_ok=True)
             (self.bot.tree / cpp).write_text(unit(rs[0]))
         self.bot.config['compare_workers'] = workers
+        script = self.bot.tree / 'tools/verifier/attempt'
+        script.parent.mkdir(parents=True, exist_ok=True)
+        script.write_text('--reuse-local-object' if reuse else '--no-advisory')
 
         def run(argv, **kw):
             name = str(argv[1])
@@ -1475,6 +1478,7 @@ class ParallelCompareTests(Replay):
             if name.endswith('compare_batch.py'):
                 return subprocess.CompletedProcess(argv, 0, b'compare_batch: nothing prefetched\n', b'')
             if name.endswith('attempt'):
+                self.assertEqual('--reuse-local-object' in argv, reuse)
                 return attempt(Path(str(argv[2])))
             raise AssertionError(argv)
         with mock.patch.object(self.bot, 'run', run):
@@ -1490,7 +1494,7 @@ class ParallelCompareTests(Replay):
             seen.append(task.name)
             (report / 'report.json').write_text(json.dumps(dict(result='pass' if len(seen) % 2 else 'fail')))
             return subprocess.CompletedProcess([], 0, b'', b'')
-        result, rvas = self.compare(3, attempt, workers=3)
+        result, rvas = self.compare(3, attempt, workers=3, reuse=True)
         self.assertEqual(sorted(result), rvas)
         self.assertEqual(sorted(result.values()), ['fail', 'pass', 'pass'])
 
