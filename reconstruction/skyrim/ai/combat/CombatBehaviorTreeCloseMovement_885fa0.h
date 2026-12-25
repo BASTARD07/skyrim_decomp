@@ -7,7 +7,7 @@
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ValueNode, ConditionalNode, MemberFunc, Func, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // Function4270d0: from unmapped/support/FreeFunction_4270d0.h, labelled there
 // CombatBehaviorTree, CombatBehaviorAttacker, Actor: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
-// CombatBehaviorAdvance, CombatBehaviorBackoff, CombatBehaviorCircle, CombatBehaviorContextCloseMovement, CombatBehaviorFallback, CombatBehaviorFallbackSelector, CombatBehaviorFallbackToRanged, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorReposition, NextChildSelector, RandomValueChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// CombatBehaviorAdvance, CombatBehaviorBackoff, CombatBehaviorCircle, CombatBehaviorContextCloseMovement, CombatBehaviorFallback, CombatBehaviorFallbackSelector, CombatBehaviorFallbackToRanged, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorReposition, NextChildSelector, RandomValueChildSelector, Function882350, Function882580: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
 #include "CombatBehaviorExpression.h"
