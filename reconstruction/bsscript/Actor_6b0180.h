@@ -2,7 +2,8 @@
 // Code origin: drafted from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; the shared headers name those of their helpers
-// The lock and its guard come from the merged bscore/BSSpinLockGuard_199fa0.h, the table and its insert from the merged bscore/BSTScatterTable.h, its lookup from bscore/BSTHashMap_4cb340.h.
+// The lock and its guard come from the merged bscore/BSSpinLockGuard_199fa0.h, the table and its insert from the merged bscore/BSTScatterTable.h.
+// The lookup of the table comes from bscore/BSTHashMap_4cb340.h.
 // a_animGraphMgr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ResponseDefinitionMissPolicy, PreloadResponsesInitializationPolicy, BSTObjectDictionary, BSTObjectDictionary::definitionLock, BSTObjectDictionary::objectDefinitions, ResponseDictionary, ResponseDictionary::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTObjectDictionary::GetObjectDefinition, BSTObjectDictionary::unk10, BSTObjectDictionary::unk18, ResponseDefinitionMissPolicy::Function7c7110, g_responseDictionary3243330, a_key, a_out, unk10, unk18: GUESS(low)
