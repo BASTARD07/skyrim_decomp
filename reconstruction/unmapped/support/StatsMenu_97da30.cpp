@@ -16,7 +16,7 @@ void StatsMenu::Function97da30()
 {
     if (uiMovie) {
         FxResponseArgs<13> arguments;
-        arguments.Add(g_player3230778->GetReferenceName());
+        arguments.Add(GFxValue(g_player3230778->GetReferenceName()));
         // The callee is declared with a word as its first result. guess: the word is a number with a fraction, since it is
         // divided by the other result to give a percentage.
         union
@@ -28,7 +28,7 @@ void StatsMenu::Function97da30()
         Function78dc60(g_player3230778->GetSkills(), &progress.word, &threshold);
         arguments.Add(static_cast<double>(g_player3230778->GetLevel()));
         arguments.Add(progress.value / threshold * 100.0f);
-        arguments.Add(g_player3230778->GetActorBase()->race->fullName.GetFullName());
+        arguments.Add(GFxValue(g_player3230778->GetActorBase()->race->fullName.GetFullName()));
         arguments.Add(std::floor(Greater(g_player3230778->GetActorValue(static_cast<unsigned int>(ActorValue::kMagicka)), 0.0f)));
         arguments.Add(std::floor(g_player3230778->GetUndamagedActorValue(ActorValue::kMagicka)));
         GFxValue color;
