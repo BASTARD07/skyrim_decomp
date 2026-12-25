@@ -4,13 +4,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 (BSIntrusiveRefCounted::DecRef)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // GiftMenu, GiftMenu::OpenMenu_Impl, a_gifter, a_receiver, a_callbackFn, a_filterList, a_showStolenItems, a_useFavorPoints: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// IGiftMenuScriptCallback, IGiftMenuScriptCallback::~IGiftMenuScriptCallback, IGiftMenuScriptCallback::Run, a_totalValueTransferred, IGiftMenuScriptCallback::pad0C: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// IGiftMenuScriptCallback, IGiftMenuScriptCallback::~IGiftMenuScriptCallback, IGiftMenuScriptCallback::Run, a_totalValueTransferred: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount, BSTSmartPointer, T, BSTSmartPointer::operator=, a_rhs, BSTSmartPointer::get, BSTSmartPointer::operator bool, BSTSmartPointer::_ptr: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); a partial view
 // Actor, BGSListForm, ActorHandle, IUIMessageData, UIMessageQueue, UIMessageQueue::AddMessage, a_menuName, a_type, a_data, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kShow, BSFixedString, BSFixedString::_data, InterfaceStrings, InterfaceStrings::giftMenu: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ActorHandle::_handle, Actor::CreateHandle687400: GUESS(low); named as in skyrim/ai/combat/CombatGroup_821330.h
 // g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8: GUESS(low); named as in SendHUDMessage_936340.h
 // g_gifterHandle3256688, g_receiverHandle325668c, g_callbackFn3256690, g_filterList32565b8, g_showStolenItems32565c0: GUESS(low); after the getters in powerof3/CommonLibSSE src/RE/G/GiftMenu.cpp
 // g_flag20bac10, InterfaceStrings::unk000: GUESS(low)
+// IGiftMenuScriptCallback::unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -50,7 +51,7 @@ public:
     virtual ~IGiftMenuScriptCallback();                          // 00
     virtual void Run(std::int32_t a_totalValueTransferred) = 0;  // 01
 
-    std::uint32_t pad0C;  // 0C
+    std::uint32_t unk0C;  // 0C
 };
 static_assert(sizeof(IGiftMenuScriptCallback) == 0x10, "IGiftMenuScriptCallback size");
 

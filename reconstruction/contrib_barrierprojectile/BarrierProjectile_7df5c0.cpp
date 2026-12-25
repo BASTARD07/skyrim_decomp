@@ -7,8 +7,7 @@
 // Adapted bodies: BarrierProjectile::ProcessImpacts follows the cited sibling body (CC0-1.0); the list helpers are named in the header
 #include "BarrierProjectile_7df5c0.h"
 
-// Lets the base class handle the impacts, then deletes them all and clears a projectile flag.
-// guess: the flag marks pending impacts.
+// Lets the base class handle the impacts, then deletes them all and clears the flag for processed impacts.
 bool BarrierProjectile::ProcessImpacts()
 {
     const bool result = Projectile::ProcessImpacts();
@@ -17,6 +16,6 @@ bool BarrierProjectile::ProcessImpacts()
         delete impact;
         impacts.RemoveHead(nullptr, nullptr);
     }
-    flags &= ~kFlag400000;
+    flags &= ~kProcessedImpacts;
     return result;
 }

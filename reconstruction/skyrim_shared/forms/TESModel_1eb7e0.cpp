@@ -10,7 +10,7 @@
 // Asks for every texture of the model; the queue itself is made with the first request.
 void TESModel::QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& arQueuedTask, std::uint32_t auiLoadLevel) const
 {
-    // Nothing to ask for without textures.
+    // NOTE: original; the count is tested once more before the loop, as in the cited sibling body.
     if (numTextures == 0) {
         return;
     }

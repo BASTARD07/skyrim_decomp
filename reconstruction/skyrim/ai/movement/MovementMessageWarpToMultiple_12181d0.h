@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names and layout; sibling sources; sibling symbol names; the pinned image listing).
 // Code origin: MovementMessageWarpToMultiple::Read drafted from the pinned image listing before the cited sibling body (:534) was read; that the array read is a function of the stream follows that body; the inlined array resize follows this project's merged unit bscore/BSTArray_4f3df0.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142530000_6_o2.cpp:618
@@ -9,8 +9,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_a_f4.cpp:40 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 resembles BSTArray::operator[] (the accessor shape follows CommonLibSSE-NG as labelled below; MIT)
 // MovementMessage, MovementMessageWarpToLocation, MovementMessageWarpToMultiple, BSTArray, BSTArrayBase, BSTArrayHeapAllocator: EXE_RTTI
-// MovementReadStream::ReadArray, a_array, MovementMessageWarpToMultiple::Read, MovementMessage::Read, MovementMessage::Write, MovementMessage::Slot01, a_stream, MovementReadStream, MovementReadStream::Slot01, MovementReadStream::Slot02, MovementReadStream::Slot03, MovementReadStream::ReadUInt32, a_value, unk0C, unk10: GUESS(low); the slots follow the calls in the listing
-// refCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// MovementReadStream::ReadArray, a_array, MovementMessageWarpToMultiple::Read, MovementMessage::Read, MovementMessage::Write, MovementMessage::Slot01, a_stream, MovementReadStream, MovementReadStream::Slot01, MovementReadStream::Slot02, MovementReadStream::Slot03, MovementReadStream::ReadUInt32, a_value, unk0C, unk2C, unk4C: GUESS(low); the slots follow the calls in the listing
+// refCount, BSPathingLocation, BSPathingLocation::location, navMeshInfo, navMeshInfoArray, pathingCell, BSPathingCell, triangle, flags, clientData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit MovementMessageWarpToLocation_1217c60.h
+// Location, EulerAngles: SYMBOLS(fo4-pdb); as in the merged unit MovementMessageWarpToLocation_1217d70.h
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // warpTargets: GUESS(low); the name the merged unit MovementMessageWarpToMultiple.h gives it
 // BSTArray::Resize, BSTArrayHeapAllocator::Reserve, BSTArrayHeapAllocator::Grow, BSTArray::Clear, Reserve::a_size, Grow::a_size, Resize::a_size, a_used, a_front, a_shift, a_stride: GUESS(low); as in the merged unit bscore/BSTArray_4f3df0.h; Clear is a step of its own as in the cited sibling
 // BSTArray::ConstructDefaultItems, MovementMessageWarpToLocationArray::start, MovementMessageWarpToLocationArray::count (parameters of the BSTArray function here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -129,11 +131,43 @@ public:
 };
 static_assert(sizeof(MovementMessage) == 0x10, "MovementMessage size");
 
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+// The cell or world space a location lies in; its own members are not declared.
+class BSPathingCell;
+
+// A point on the navigation mesh.
+class BSPathingLocation
+{
+public:
+    ~BSPathingLocation();  // declared only
+
+    NiPoint3       location;          // 00
+    std::uint32_t  unk0C;             // 0C
+    void*          navMeshInfo;       // 10
+    void*          navMeshInfoArray;  // 18
+    BSPathingCell* pathingCell;       // 20
+    std::uint16_t  triangle;          // 28
+    std::uint8_t   flags;             // 2A
+    std::uint8_t   clientData;        // 2B
+    std::uint32_t  unk2C;             // 2C
+};
+static_assert(sizeof(BSPathingLocation) == 0x30, "BSPathingLocation size");
+
+// Tells an actor to appear at a place, facing a given way.
 class MovementMessageWarpToLocation : public MovementMessage
 {
 public:
-    std::uint8_t unk10[0x40];  // 10
+    BSPathingLocation Location;     // 10
+    NiPoint3          EulerAngles;  // 40
+    std::uint32_t     unk4C;        // 4C
 };
+static_assert(offsetof(MovementMessageWarpToLocation, EulerAngles) == 0x40, "EulerAngles offset");
 static_assert(sizeof(MovementMessageWarpToLocation) == 0x50, "MovementMessageWarpToLocation size");
 
 class MovementMessageWarpToMultiple : public MovementMessage

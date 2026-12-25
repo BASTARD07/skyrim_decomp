@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2e6af0 TESObjectREFR::UpdateInDialogue
+// kDialogueContext, kVoiceSoundFlags, kVoiceFileFlags, kVoicePriority, kVoiceHandleFlags, kDefaultVoiceOutput: GUESS(low)
 // Adapted bodies: TESObjectREFR::UpdateInDialogue in part, from the cited file of momusdigital/f4_decomp@ac7151ed (CC0-1.0); the helpers in the header are named there
 #include "TESObjectREFR_2e6af0.h"
 

@@ -11,8 +11,10 @@
 // UpdateEffectTransform, GetRotationMatrix, GetCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // InitializeModel, hTarget, FromRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// gTES, position, FromRotation::a_rotation, GetRotationMatrix::a_rotation, a_rhs, unk08, unk30, unk54, unkA0, unkB0: GUESS(low)
+// gTES, position, FromRotation::a_rotation, GetRotationMatrix::a_rotation, a_rhs, unk30, unk54, unkA0, unkB0: GUESS(low)
 // TES::a_position, unkAC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_position is the parameter of TES::GetCell
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -65,7 +67,13 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    std::uint8_t unk08[0x18];  // 08
+    std::uint64_t sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

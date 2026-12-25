@@ -15,6 +15,8 @@
 // EnchantmentItem::Function640050, a_id, a_size, a_enchantment, enchantment, InitEnchantment::baseEnchantment, InitEnchantment::effect, unk*, Unk_*: GUESS(low)
 // BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the accessors there
 // Adapted bodies: EnchantmentItem::InitEnchantment, from the second sibling body cited above; the merged unit skyrim_shared/magic/EnchantmentItem_63f870.cpp holds the same body out of line
+// EnchantmentItem::Data, EnchantmentItem::data, costOverride, EnchantmentItem::Data::flags, castingType, chargeOverride, delivery, spellType, chargeTime, Data::baseEnchantment, wornRestrictions, BGSListForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiNPShortPoint3, x, y, z, BGSKeyword, keywords, numKeywords, BOUND_DATA, boundMin, boundMax, boundData, hostileCount, avEffectSetting, preloadCount, preloadedItem, QueuedFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointer types are simplified
 #pragma once
 
 #include <cstddef>
@@ -23,6 +25,9 @@
 #include "bscore/MemoryManager.h"
 #include "declarations/TESForm.h"
 
+class BGSKeyword;
+class BGSListForm;
+class QueuedFile;
 class TESDataHandler;
 class EnchantmentItem;
 
@@ -77,7 +82,9 @@ public:
     void ClearDataComponent() override;                     // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
 
-    std::uint64_t unk08[2];  // 08
+    BGSKeyword**  keywords;     // 08
+    std::uint32_t numKeywords;  // 10
+    std::uint32_t unk14;        // 14
 };
 static_assert(sizeof(BGSKeywordForm) == 0x18, "BGSKeywordForm size");
 
@@ -93,6 +100,13 @@ struct Effect
     std::uint64_t  unk18[2];    // 18
 };
 static_assert(sizeof(Effect) == 0x28, "Effect size");
+
+struct NiNPShortPoint3
+{
+    std::int16_t x;  // 0
+    std::int16_t y;  // 2
+    std::int16_t z;  // 4
+};
 
 class TESBoundObject : public TESForm
 {
@@ -122,7 +136,15 @@ public:
     virtual void Unk_51();
     virtual void Unk_52();
 
-    std::uint64_t unk20[2];  // 20
+    // The box around the object.
+    struct BOUND_DATA
+    {
+        NiNPShortPoint3 boundMin;  // 0
+        NiNPShortPoint3 boundMax;  // 6
+    };
+
+    BOUND_DATA    boundData;  // 20
+    std::uint32_t unk2C;      // 2C
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
@@ -134,8 +156,13 @@ public:
     virtual void Unk_55();
     virtual void SetDelivery(MagicSystem::Delivery a_delivery);       // 56
 
-    BSTArray<Effect*> effects;   // 58
-    std::uint64_t     unk70[4];  // 70
+    BSTArray<Effect*> effects;          // 58
+    std::int32_t      hostileCount;     // 70
+    std::uint32_t     unk74;            // 74
+    EffectSetting*    avEffectSetting;  // 78
+    std::uint32_t     preloadCount;     // 80
+    std::uint32_t     unk84;            // 84
+    QueuedFile*       preloadedItem;    // 88
 };
 static_assert(offsetof(MagicItem, effects) == 0x58, "MagicItem::effects offset");
 static_assert(sizeof(MagicItem) == 0x90, "MagicItem size");
@@ -183,6 +210,22 @@ public:
         }
     }
 
-    std::uint64_t unk90[6];  // 90
+    // The enchantment record.
+    struct Data
+    {
+        std::int32_t             costOverride;      // 00
+        std::uint32_t            flags;             // 04
+        MagicSystem::CastingType castingType;       // 08
+        std::int32_t             chargeOverride;    // 0C
+        MagicSystem::Delivery    delivery;          // 10
+        std::int32_t             spellType;         // 14
+        float                    chargeTime;        // 18
+        std::uint32_t            unk1C;             // 1C
+        EnchantmentItem*         baseEnchantment;   // 20
+        BGSListForm*             wornRestrictions;  // 28
+    };
+    static_assert(sizeof(Data) == 0x30, "EnchantmentItem::Data size");
+
+    Data data;  // 90
 };
 static_assert(sizeof(EnchantmentItem) == 0xC0, "EnchantmentItem size");

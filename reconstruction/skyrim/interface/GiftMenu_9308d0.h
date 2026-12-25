@@ -11,7 +11,8 @@
 // GiftArray, GiftArray::begin, GiftArray::end, BSTArrayIterator::operator*, BSTArrayIterator::operator++, BSTArrayIterator::operator!=, a_array, a_index, a_other: GUESS(low)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, a_handle, a_out: STANDIN GUESS(low); after skyrim/ai/DialoguePackage_7b91d0.h and skyrim/magic/CommandEffect_5c4970.h
 // g_gifterHandle3256688: GUESS(low); named as in GiftMenu_930040.h
-// GiftMenu::Function9308d0, ItemList::Function903920, ItemList::Function930c80, a_item, a_changes, a_result, GiftMenu::unk00, TESForm::unk08: GUESS(low)
+// GiftMenu::Function9308d0, ItemList::Function903920, ItemList::Function930c80, a_item, a_changes, a_result, GiftMenu::unk00, TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -28,7 +29,13 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x18];  // 08
+    std::uint64_t sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

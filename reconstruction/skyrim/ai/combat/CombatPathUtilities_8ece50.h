@@ -7,9 +7,11 @@
 // BSTArray, BSScrapArray: from bscore/BSTArray.h; MemoryManager: from bscore/MemoryManager.h; labelled there
 // CombatPathUtilities, CreatePath, BSTTuple, First, Second, BGSWorldLocation, Point, pSpace, apActor (a_actor here), arDestination (a_destination here), afRadius (a_radius here), aParameters (a_parameters here), arLocationArray (a_locations here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPath, CombatPathT, CombatPathRequest, CombatPathRequestMultiGoal, CombatPathDestination, CombatPathDestinationLocations, CombatPathingRequestMultiGoal: EXE_RTTI; as in the solved CombatPathT_8e8f40.h
-// CombatObject, NiPoint3, x, y, z, Actor, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// CombatObject, NiPoint3, x, y, z, Actor, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, _ptr, BSPointerHandle, _handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // CombatPath::CombatPath: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function8da190, Function8d95e0, Request, Destination, pathingRequest, DestinationArray, a_size, a_other, unk08, unk10: GUESS(low)
+// AITimer, aiTimer, timer, STATE, actorhandle, state, last_state, speed, PathRetryTimer, speedcontroller: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows generated/crashlogger_pdb/types/CombatPath.h
+// NiRefObject: from gamebryo/nimain/NiObject.h, labelled there
+// Function8da190, Function8d95e0, Request, Destination, pathingRequest, DestinationArray, a_size, a_other: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,6 +19,7 @@
 
 #include "../../../bscore/BSTArray.h"
 #include "../../../bscore/MemoryManager.h"
+#include "../../../gamebryo/nimain/NiObject.h"
 
 class Actor;
 class TESForm;
@@ -48,16 +51,29 @@ struct BSTTuple
 using LocationTuple = BSTTuple<BGSWorldLocation, float>;
 static_assert(offsetof(LocationTuple, Second) == 0x18, "the radius follows the location");
 
-// The base of the combat objects; its slots past the destructor are not declared here.
-class CombatObject
+// A handle to a reference; zero is no reference.
+template <class T>
+class BSPointerHandle
 {
 public:
-    virtual ~CombatObject();  // 00
+    std::uint32_t _handle;  // 00
+};
 
+struct AITimer
+{
+    float aiTimer;  // 00
+    float timer;    // 04
+};
+static_assert(sizeof(AITimer) == 0x8, "AITimer size");
+
+enum class STATE : std::int32_t;
+
+// The base of the combat objects; its slots past the destructor are not declared here.
+class CombatObject : public NiRefObject
+{
+public:
     // The engine heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
-    std::uint64_t unk08;  // 08
 };
 static_assert(sizeof(CombatObject) == 0x10, "CombatObject size");
 
@@ -70,8 +86,16 @@ public:
     void Function8da190();                            // callee at 0x8da190
     void Function8d95e0(std::uint32_t a_parameters);  // callee at 0x8d95e0
 
-    std::uint8_t unk10[0x28];  // 10
+    BSPointerHandle<Actor> actorhandle;      // 10
+    STATE                  state;            // 14
+    STATE                  last_state;       // 18
+    std::uint32_t          speed;            // 1C
+    AITimer                PathRetryTimer;   // 20
+    AITimer                timer;            // 28
+    void*                  speedcontroller;  // 30
 };
+static_assert(offsetof(CombatPath, actorhandle) == 0x10, "CombatPath::actorhandle offset");
+static_assert(offsetof(CombatPath, speedcontroller) == 0x30, "CombatPath::speedcontroller offset");
 static_assert(sizeof(CombatPath) == 0x38, "CombatPath size");
 
 // How a smart pointer counts its object. It has no data; that the pointer class derives from it is a guess, which

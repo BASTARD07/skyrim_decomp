@@ -20,15 +20,15 @@ namespace
     // True when the handle still names a live table entry of the same age.
     inline bool HasValidHandle(std::uint32_t a_handle)
     {
-        const std::uint32_t       index = a_handle & kIndexMask;
-        const HandleEntry_6bdda0& entry = g_handleTable[index];
-        if ((entry.handleBits & kInUseBit) == 0) {
+        const std::uint32_t index = a_handle & kIndexMask;
+        const HandleEntry&  entry = g_handleTable[index];
+        if ((entry.flags & kInUseBit) == 0) {
             return false;
         }
-        if (((entry.handleBits ^ a_handle) & kAgeMask) != 0) {
+        if (((entry.flags ^ a_handle) & kAgeMask) != 0) {
             return false;
         }
-        return (entry.ptr->handleInfo >> kIndexShift) == index;
+        return (static_cast<std::uint32_t>(entry.ptr->refCount) >> kIndexShift) == index;
     }
 }
 

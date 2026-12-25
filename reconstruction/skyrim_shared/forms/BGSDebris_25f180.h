@@ -6,11 +6,11 @@
 // BGSDebris::TestHavokLayer, BSSimpleList::m_item, BSSimpleList::m_pkNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSDebris, BGSDebris::~BGSDebris, BGSDebris::InitializeData, BGSDebris::ClearData, BGSDebris::Load, BGSDebris::data, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPreloadable, BGSPreloadable::~BGSPreloadable, BGSPreloadable::InitializeDataComponent, BGSPreloadable::ClearDataComponent, BGSPreloadable::CopyComponent, BGSPreloadable::Unk_04, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSDebrisData, BGSDebrisData::percentage, BGSDebrisData::flags, BGSDebrisData::pad02, BGSDebrisData::pad04, BGSDebrisData::fileName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the two arrays after the file name are left out
+// BGSDebrisData, BGSDebrisData::percentage, BGSDebrisData::flags, BGSDebrisData::fileName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the two arrays after the file name are left out
 // BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSResource::ErrorCode, BSModelDB::Demand, a_modelPath, a_modelOut, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSModelDB::DBTraits::ArgsType, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiRefObject::_refCount, NiRefObject::_pad0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, only the counted base is declared
 // NiPointer, NiPointer::get, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function25f2b0, a_root: GUESS(low)
@@ -19,6 +19,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiRefObject::unk0C, BGSDebrisData::unk02, BGSDebrisData::unk04: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -45,7 +46,7 @@ public:
     }
 
     long          _refCount;  // 08
-    std::uint32_t _pad0C;     // 0C
+    std::uint32_t unk0C;      // 0C
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
@@ -115,8 +116,8 @@ struct BGSDebrisData
 {
     std::int8_t   percentage;  // 00
     std::uint8_t  flags;       // 01
-    std::uint16_t pad02;       // 02
-    std::uint32_t pad04;       // 04
+    std::uint16_t unk02;       // 02
+    std::uint32_t unk04;       // 04
     const char*   fileName;    // 08
 };
 static_assert(offsetof(BGSDebrisData, fileName) == 0x08, "BGSDebrisData::fileName offset");

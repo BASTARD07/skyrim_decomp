@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names and layout; sibling sources; sibling symbol names; the pinned image listing).
 // Code origin: MovementMessageWarpToMultiple::Read drafted from the pinned image listing before the cited sibling body (:534) was read; that the array read is a function of the stream follows that body; the inlined array resize follows this project's merged unit bscore/BSTArray_4f3df0.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142530000_6_o2.cpp:618

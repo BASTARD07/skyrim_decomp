@@ -9,6 +9,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:97
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:162 resembles BSSimpleList::RemoveHead (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Partial views of Projectile and FlameProjectile; their runtime members sit 8 bytes later than in the community base layout.
 // ImpactData, Projectile, Projectile::impacts, Projectile::flags, Projectile::Flags, Projectile::Flags::kProcessedImpacts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ImpactData::desiredTargetLoc, ImpactData::negativeVelocity, ImpactData::collidee, ImpactData::colObj, ImpactData::material: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

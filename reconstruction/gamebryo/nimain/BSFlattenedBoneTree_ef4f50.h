@@ -10,6 +10,8 @@
 // NiAVObject, NiTransform, NiMatrix3, NiPoint3, rotate, translate, scale, entry, x, y, z, NiTransform::operator*, NiAVObject::local, NiAVObject::world, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BoneEntry, parentIndex, childCount, nextSiblingIndex, node, nodeName, numBones, numPopulatedBones, boneEntries: CRASHLOGGER_PDB(59818@2026.10.24); node has the type NiAVObject there too
 // unk08, unkB0, unk110, unk6A: GUESS(low)
+// children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an array class there, written out here
+// childrenCapacity, childrenFreeIdx, childrenSize, childrenGrowthSize: GUESS(low); after the members of the community array class
 #pragma once
 
 #include <cstddef>
@@ -64,7 +66,12 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 class NiNode : public NiAVObject
 {
 public:
-    std::uint64_t unk110[3];  // 110
+    std::uint64_t unk110;              // 110, table of the child array
+    NiAVObject**  children;            // 118
+    std::uint16_t childrenCapacity;    // 120
+    std::uint16_t childrenFreeIdx;     // 122
+    std::uint16_t childrenSize;        // 124
+    std::uint16_t childrenGrowthSize;  // 126
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 

@@ -10,9 +10,10 @@
 // Actor::GetProcessLevel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name stands only in a comment there; the merged unit skyrim_shared/actors/Character_6af250.h calls it Function6af250
 // Actor::Function687080, a_arg, BGSProcessContext::Function4965e0: GUESS(low); as in the merged unit skyrim/ai/BGSProcedureDialogueExecState_462340.h
 // TESForm, TESObjectREFR, Actor, Actor::currentProcess, AIProcess, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, currentProcess at 0xF8 for this runtime
-// TESForm::unk08, Actor::unk30, BGSProcedureDialogueExecState::unk00, unk14: GUESS(low)
+// TESForm::unk1B, TESForm::unk1C, Actor::unk30, BGSProcedureDialogueExecState::unk00, unk14: GUESS(low)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80: STANDIN GUESS(low); as in the merged header skyrim_shared/saveload/HandleManager18ff80_442be0.h
 // BSPointerHandleSmartPointer, BSPointerHandleLookup, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -35,7 +36,13 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x18];  // 08
+    std::uint64_t sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

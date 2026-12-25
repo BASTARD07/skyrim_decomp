@@ -12,7 +12,7 @@ bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRea
 {
     bool hasManager;
     {
-        // The scope lets the manager go before the answer is returned.
+        // NOTE: original; the image drops its reference to the manager first and only then reads the flag it returns.
         BSTSmartPointer<BSAnimationGraphManager> manager;
         GetAnimationGraphManagerImpl(manager);
 

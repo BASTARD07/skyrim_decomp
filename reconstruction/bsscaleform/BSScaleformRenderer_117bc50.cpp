@@ -11,7 +11,7 @@
 // configuration to the loader.
 BSScaleformRenderer::BSScaleformRenderer(GFxStateBag* a_loader)
 {
-    GPtr<GRenderer> renderer(CreateRenderer1189a50());
+    GPtr<Renderer1189a50> renderer(CreateRenderer1189a50());
 
     ScaleformRendererParameters parameters;
     GetScaleformRendererParameters(&g_renderer3331f40, &parameters);

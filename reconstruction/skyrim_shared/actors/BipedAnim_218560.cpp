@@ -15,7 +15,7 @@ void BipedAnim::RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(NiAVO
     if (!a_object) {
         return;
     }
-    NiAVObject* const weaponNode = a_object->GetBoneFromName(FixedStrings::GetSingleton()->weapon, true);
+    NiAVObject* const weaponNode = NiAVObject::GetBoneFromName(a_object, FixedStrings::GetSingleton()->weapon, true);
     if (!weaponNode) {
         return;
     }

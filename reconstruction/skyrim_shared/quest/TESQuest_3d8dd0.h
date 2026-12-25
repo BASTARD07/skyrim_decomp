@@ -11,7 +11,9 @@
 // TESQuest::GetAllMatchingInfosFunctor, infos, speaker, listener, found, TESTopic::GetAllMatchingInfos, apAddToArray (a_infos here), abDispositionFailure (a_dispositionFailure here), apSpeaker (a_speaker here), apTarget (a_target here), abIsConversation (a_isConversation here), apPreviousTopic (a_previousTopic here), apStartInfo (a_startInfo here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling takes a_startInfo only in a helper of that function
 // GetAllMatchingInfosFunctor::previousTopic, GetAllMatchingInfosFunctor::isConversation, GetAllMatchingInfosFunctor::dispositionFailure: GUESS(low); named after the parameters they are passed as
 // ReferencePointer: STANDIN GUESS(low); a local name for the shared smart pointer
-// a_topic, unk08, unk10, unk20, unk28: GUESS(low)
+// a_topic, unk10, unk20, unk28: GUESS(low)
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -33,7 +35,13 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x18];  // 08
+    std::uint64_t sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

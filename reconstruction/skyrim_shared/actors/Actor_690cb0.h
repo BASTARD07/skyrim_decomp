@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB layouts; sibling sources; the pinned image listing).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; names from it are labelled.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_6_f4.cpp:138
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/mobileobject.cpp:13076 (an older, longer version; read after drafting, nothing was adapted from it)
@@ -13,8 +13,13 @@
 // Actor::CleanUpOtherMobileObjects, Actor::pCurrentProcess, AIProcess::RemoveHeadTrackTarget, PlayerCharacter::GetAutoAimActorSimple, PlayerCharacter::ClearAutoAim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's RemoveHeadTrackTarget also takes the actor of the process
 // g_processLists219e570, g_player3230778, g_invalidHandle219e55c, g_zeroPoint331c458: GUESS(low); the names other merged units give these globals
 // ActorPointer: STANDIN GUESS(low); a local name for the shared smart pointer
-// BSTArray::buffer, a_reference, a_index, a_right, unk00, unk08, unk30, unkA0, unk100, unk4A0: GUESS(low)
+// BSTArray::buffer, a_reference, a_index, a_right, unk00, unkA0, unk100, unk4A0: GUESS(low)
 // BSTArray::capacity, BSTArray::size (count here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the accessors there
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::unk88, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); offsets as in generated/crashlogger_pdb/types/TESObjectREFR.h
+// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk94, TESObjectREFR::unk98: GUESS(low)
+// BSTArray::unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -51,16 +56,42 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x18];  // 08
+    std::uint64_t sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+// Which object a reference places, and where.
+struct OBJ_REFR
+{
+    void*    objectReference;  // 00
+    NiPoint3 angle;            // 08
+    NiPoint3 location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     ObjectRefHandle GetHandle();  // callee at 0x2f60c0
 
-    std::uint8_t unk30[0x70];  // 30
+    std::uint64_t unk30;            // 30, table of a further base class
+    std::uint64_t unk38;            // 38, table of a further base class
+    OBJ_REFR      data;             // 40
+    void*         parentCell;       // 60
+    void*         loadedData;       // 68
+    std::uint64_t extraList[3];     // 70, kept as plain words
+    std::uint64_t unk88;            // 88
+    std::uint16_t refScale;         // 90
+    std::int8_t   modelState;       // 92
+    bool          preDestroyed;     // 93
+    std::uint32_t unk94;            // 94
+    std::uint64_t unk98;            // 98
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
@@ -112,7 +143,8 @@ public:
     std::uint32_t size() const { return count; }
 
     T*            buffer;    // 00
-    std::uint64_t capacity;  // 08
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
     std::uint32_t count;     // 10
 };
 

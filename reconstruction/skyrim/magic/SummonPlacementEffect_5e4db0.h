@@ -10,6 +10,7 @@
 // FixedStrings::FixedStrings, FixedStrings::~FixedStrings: GUESS(low); as in skyrim/magic/NonActorMagicCaster_5d91e0.h
 // GetSoundEventName1f4ff0, kSoundFlags, singleton, a_handle, a_name, a_object, a_other, a_text, unk00, unk08, unk38, unk000, unk458: GUESS(low)
 // BSSoundHandle::kInvalidID, a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_flags is the last parameter of BSAudioManager::BuildSoundDataFromEditorID, the name there for GetSoundHandleByName
+// BSAnimationGraphManager, SimpleAnimationGraphManagerLoadingTask, animationGraphManager, loadingTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; owning pointers there, plain ones here
 #pragma once
 
 #include <cstddef>
@@ -124,12 +125,16 @@ public:
 };
 static_assert(sizeof(ReferenceEffect) == 0x48, "ReferenceEffect size");
 
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
+
 class SimpleAnimationGraphManagerHolder
 {
 public:
     virtual ~SimpleAnimationGraphManagerHolder();  // 00
 
-    std::uint8_t unk08[0x10];  // 08
+    BSAnimationGraphManager*                animationGraphManager;  // 08
+    SimpleAnimationGraphManagerLoadingTask* loadingTask;            // 10
 };
 static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18, "SimpleAnimationGraphManagerHolder size");
 

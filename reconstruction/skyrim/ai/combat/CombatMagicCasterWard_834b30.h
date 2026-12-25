@@ -13,9 +13,10 @@
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:486 resembles BSTArray::data (the accessor shape follows CommonLibSSE-NG as labelled above; MIT)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 resembles BSTArray::operator[] (the accessor shape follows CommonLibSSE-NG as labelled above; MIT)
 // TESForm, TESObjectREFR, TESObjectREFR::AsProjectile, Projectile, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); AsProjectile in slot 8F as in RE/T/TESObjectREFR.h
-// TESForm::unk08, TESForm::Slot01 to TESForm::Slot8E: GUESS(low); slots this unit does not call
+// TESForm::unk1B, TESForm::unk1C, TESForm::Slot01 to TESForm::Slot8E: GUESS(low); slots this unit does not call
 // ObjectRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -173,7 +174,13 @@ public:
     virtual void Slot8D();  // 8D
     virtual void Slot8E();  // 8E
 
-    std::uint8_t unk08[0x18];  // 08
+    std::uint64_t sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

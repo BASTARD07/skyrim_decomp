@@ -63,6 +63,7 @@ public:
     {
         const hkpCollidable* collidable = GetCollidable();
         CFilter              filter;
+        // NOTE: original; the object is tested again, as in the merged bshavok/bhkRigidBody.h.
         if (referencedObject && collidable) {
             filter.filter = collidable->collisionFilterInfo;
         }

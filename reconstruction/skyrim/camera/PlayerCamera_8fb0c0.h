@@ -12,7 +12,8 @@
 // BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer: STANDIN GUESS(low); named as in skyrim_shared/saveload/HandleManager18ff80_442be0.h, declared again because that header has its own NiPointer
 // g_zeroVector: GUESS(low); named as in bshavok/CinfoTransform.h
-// OBJ_REFR::unk00, TESObjectREFR::unk30, TESForm::unk08, PlayerCamera::unk000, PlayerCamera::unk040, SetGamePosition, a_body, a_position, kCameraMemoryContext, kGameToHavokScale: GUESS(low)
+// OBJ_REFR::unk00, TESObjectREFR::unk30, TESForm::unk1B, TESForm::unk1C, PlayerCamera::unk000, PlayerCamera::unk040, SetGamePosition, a_body, a_position, kCameraMemoryContext, kGameToHavokScale: GUESS(low)
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -131,7 +132,13 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x18];  // 08
+    std::uint64_t sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

@@ -11,7 +11,7 @@
 // RE::GFxRenderConfig, RenderFlag, kStrokeNormal, kEdgeAA, renderer, maxCurvePixelError, renderFlags, strokerAAWidth, rendererCapBits, rendererVtxFmts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImpl, GRefCountImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImplCore::_refCount (in GRefCountImpl here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GRenderer::Slot33, Slot34, Slot35: GUESS(low); after the last function the community header lists, so they belong to a derived renderer
+// Renderer1189a50, Slot33, Slot34, Slot35: STANDIN GUESS(low); a class of its own because the slots come after the last one the community header lists for GRenderer
 // CreateRenderer1189a50: GUESS(low); the function merged as Obj1189a50::Function1189a50, whose result is used here
 // g_renderer3331f40, g_globalHeap3275ae0, GPtr::Adopt, a_object, a_device, a_context, a_arg3, a_loader, a_renderer, a_flags: GUESS(low)
 // parameters, unk0C, unk14, unk34: GUESS(low)
@@ -124,12 +124,18 @@ public:
     virtual void ReleaseResources();            // 30
     virtual void AddEventHandler();             // 31
     virtual void RemoveEventHandler();          // 32
-    virtual void Slot33();                      // 33
-    virtual void Slot34();                      // 34
+};
+
+// guess: the renderer class the game makes, with the slots that follow those of the base.
+class Renderer1189a50 : public GRenderer
+{
+public:
+    virtual void Slot33();  // 33
+    virtual void Slot34();  // 34
     virtual void Slot35(void* a_device, void* a_context, std::uint32_t a_arg3);  // 35
 };
 
-GRenderer* CreateRenderer1189a50();  // callee at 0x1189a50
+Renderer1189a50* CreateRenderer1189a50();  // callee at 0x1189a50
 
 // Partial view: the slots are in the community order, most signatures are left out.
 class GMemoryHeap

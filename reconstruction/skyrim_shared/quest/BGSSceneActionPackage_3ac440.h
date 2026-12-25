@@ -9,10 +9,14 @@
 // BGSSceneActionPackage, BGSSceneAction, BGSScene, AIProcess, ActorPackage, TESPackage, TESQuest, EndAction, iActorID, iStartPhase, iEndPhase, iFlags, bActive, bActionComplete, iUniqueID, iCurrentPackIndex, PackagesA, pParentQuest, CurrentPackage, pPackage, pCurrentProcess, GetAliasedRef, BGSSceneAction::IsPackageActive (its name is used for the function of BGSScene here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ClearCurrentDataforProcess, CheckforNewPackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR, Actor, BOOL_FLAGS, kScenePackage, boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); boolFlags sits 8 bytes later than in the community base layout
-// PackageArray3ac440, GetData, data, capacity, size, AsActor, kActorFormType, Function6e9970, Function721f50: GUESS(low) STANDIN
-// a_scene, a_index, Function6e9970::a_package, IsPackageActive::a_package, Function6e9970::a_actor, ClearCurrentDataforProcess::a_actor, CheckforNewPackage::a_actor, IsPackageActive::a_actor, a_force, unk00, unk20, unk30, unkA0, unk100, unknown15, Unk01..Unk10: GUESS(low)
+// PackageArray3ac440, PackageArray3ac440::GetData, PackageArray3ac440::data, PackageArray3ac440::capacity, PackageArray3ac440::size, AsActor, kActorFormType, Function6e9970, Function721f50: GUESS(low) STANDIN
+// a_scene, a_index, Function6e9970::a_package, IsPackageActive::a_package, Function6e9970::a_actor, ClearCurrentDataforProcess::a_actor, CheckforNewPackage::a_actor, IsPackageActive::a_actor, a_force, unk00, unk20, unkA0, unk100, unknown15, Unk01..Unk10: GUESS(low)
 // a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter of TESQuest::CreateRefHandleByAliasID, the name there for GetAliasedRef
 // Adapted bodies: AsActor follows the merged skyrim_shared/refs/HeldReference.h
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::unk88, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); offsets as in generated/crashlogger_pdb/types/TESObjectREFR.h
+// TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk94, TESObjectREFR::unk98: GUESS(low)
+// PackageArray3ac440::unk0C: GUESS(low)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -27,13 +31,40 @@ class BGSScene;
 
 class TESPackage;
 
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+// Which object a reference places, and where.
+struct OBJ_REFR
+{
+    void*    objectReference;  // 00
+    NiPoint3 angle;            // 08
+    NiPoint3 location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     // Returns the reference as an actor, or null when it is something else.
     Actor* AsActor();
 
-    std::uint8_t unk30[0x70];  // 30
+    std::uint64_t unk30;            // 30, table of a further base class
+    std::uint64_t unk38;            // 38, table of a further base class
+    OBJ_REFR      data;             // 40
+    void*         parentCell;       // 60
+    void*         loadedData;       // 68
+    std::uint64_t extraList[3];     // 70, kept as plain words
+    std::uint64_t unk88;            // 88
+    std::uint16_t refScale;         // 90
+    std::int8_t   modelState;       // 92
+    bool          preDestroyed;     // 93
+    std::uint32_t unk94;            // 94
+    std::uint64_t unk98;            // 98
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
@@ -140,7 +171,8 @@ public:
     TESPackage*  operator[](std::uint32_t a_index) const { return GetData()[a_index]; }
 
     TESPackage**  data;      // 00
-    std::uint64_t capacity;  // 08
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
     std::uint32_t size;      // 10
 };
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB layouts; sibling sources; the pinned image listing).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; names from it are labelled in the header.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_6_f4.cpp:138
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/mobileobject.cpp:13076 (an older, longer version; read after drafting, nothing was adapted from it)

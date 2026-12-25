@@ -12,6 +12,7 @@
 // SceneActionEmotion3a9c70, SceneActionEmotion3a9c70::scene, SceneActionEmotion3a9c70::refr, SceneActionEmotion3a9c70::emotionType, SceneActionEmotion3a9c70::emotionValue, a_action: GUESS(low); the names of the merged unit
 // ReferencePointer: STANDIN GUESS(low); a local name for the shared smart pointer
 // BGSScene::GetActorEmotion, a_functor, a_reference, a_emotionValue, unk20, Unk01..Unk0D: GUESS(low)
+// BSTArray::unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -59,7 +60,8 @@ public:
     }
 
     T*            data;      // 00
-    std::uint64_t capacity;  // 08
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
     std::uint32_t size;      // 10
 };
 

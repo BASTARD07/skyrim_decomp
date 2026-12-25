@@ -11,7 +11,8 @@
 // MovementAgentPathFollowerStandard::unk000, unk0A0, unk0CC, unk104, unk11C, unk130, unk150, unk158: GUESS(low)
 // PathFollowerStateFollowPathToParameter, PathFollowerState: EXE_RTTI
 // PathFollowerStateFollowPathToParameter::Init: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit skyrim_shared/pathfinding/PathFollowerStateFollowPathToParameter_1245e50.h calls it Function1245e50 and names its values first, second, third
-// first, second, third, endCheck, unk08: GUESS(low)
+// first, second, third, endCheck, unk14: GUESS(low)
+// firstParameter, secondParameter, thirdParameter: GUESS(low); the members at 08, 0C, 10 and 18 are those of the merged unit, which calls them x, y, z and storedData
 // BSPathingSolution, currentPathingNodes, BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSPathingNode, actionAtNode, MovementMessage: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header skyrim_shared/pathfinding/BSPathingNode.h, whose MovementMessage stops before the slot called here
 // NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingSolution::unk00, tangent, unk0C, unk2C, unk44, MovementMessage::Slot01, Slot02, Slot03, Slot04: GUESS(low)
@@ -129,10 +130,15 @@ class PathFollowerStateFollowPathToParameter : public PathFollowerState
 {
 public:
     void Init(const PathFollowerStateUpdateData& data, float first, float second, float third,
-              const ICheckEndReachedFunctor& endCheck);  // callee at 0x1245e50
+              const ICheckEndReachedFunctor& endCheck);  // callee at 0x1245e50, which keeps its last four values
 
-    std::uint8_t unk08[0x18];  // 08
+    float                          firstParameter;   // 08
+    float                          secondParameter;  // 0C
+    float                          thirdParameter;   // 10
+    std::uint32_t                  unk14;            // 14
+    const ICheckEndReachedFunctor* endCheck;         // 18
 };
+static_assert(offsetof(PathFollowerStateFollowPathToParameter, endCheck) == 0x18, "PathFollowerStateFollowPathToParameter::endCheck offset");
 static_assert(sizeof(PathFollowerStateFollowPathToParameter) == 0x20, "PathFollowerStateFollowPathToParameter size");
 
 class MovementAgentPathFollowerStandard

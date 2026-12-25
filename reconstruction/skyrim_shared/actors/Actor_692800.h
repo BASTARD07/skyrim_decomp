@@ -5,7 +5,7 @@
 // Adapted bodies: the constructor of Movement::MaxSpeeds from the solved Character_685cd0.h.
 // Actor, race, TESRace, BGSMovementType, TESObjectREFR::GetScale, ActorValueOwner, GetActorValue, ActorValue, kSpeedMult: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the methods of the reference are declared in Actor
 // Movement, SPEED_DIRECTIONS, SPEED_DIRECTION, kLeft, kRight, kForward, kBack, kRotations, Movement::MaxSpeeds, kWalk, kRun, kTotal, speeds, rotateWhileMovingRun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// WEAPON_STATE, kDrawn, ActorState2, weaponState, actorState2, IsWeaponDrawn: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG tests the three drawn states one by one, the image compares once
+// WEAPON_STATE, kDrawn, ActorState2, weaponState, actorState2, IsWeaponDrawn: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsWeaponDrawn is one comparison here, NG tests the three drawn states one by one
 // TESRace::GetMovementType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the solved TESRace.h
 // GetMovementWeightEffect: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function6bdda0, a_weight, a_weaponDrawn: GUESS(low); as in the solved units of 0x674390, 0x6bdda0 and 0x4208a0

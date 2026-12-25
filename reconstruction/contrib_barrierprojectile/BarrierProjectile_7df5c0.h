@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the cited sibling body and the merged list templates, corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Adapted bodies: BSSimpleList::RemoveHead (fnv_decomp, CC0-1.0, with the callback branch as in the merged bscore/BSSimpleList_4a31a0.h); BSSimpleList::~BSSimpleList and RemoveAll (fo4-private, as in the merged bscore/BSSimpleList_17b660.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_3_o2.cpp:317
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:97
@@ -17,7 +18,8 @@
 // RemoveHead, IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// DestroyCallback, GetHead, entry, context, destroy, RemoveAll::next, impact, kFlag400000, unk000, unk0B0, unk1D8: GUESS(low)
+// DestroyCallback, GetHead, entry, context, destroy, RemoveAll::next, impact, unk000, unk0B0, unk1D8: GUESS(low)
+// Projectile::Flags, Projectile::Flags::kProcessedImpacts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -111,7 +113,10 @@ static_assert(sizeof(ImpactData) == 0x50, "the image frees 0x50 bytes for one im
 class Projectile
 {
 public:
-    static constexpr std::uint32_t kFlag400000 = 0x400000;
+    enum Flags : std::uint32_t
+    {
+        kProcessedImpacts = 1u << 22
+    };
 
     bool ProcessImpacts();  // 0x7fa910
 

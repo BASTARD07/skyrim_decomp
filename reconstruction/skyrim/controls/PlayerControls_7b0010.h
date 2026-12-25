@@ -10,27 +10,33 @@
 // RefrDispatcher, RefrDispatcher::Function5503f0, a_handle, g_refrDispatcher31df410, g_playerHandle3230774, ActorState1::unk00, ActorState1::unk25: GUESS(low); named as in BGSSaveLoadManager_6231f0.h
 // PlayerCharacter::Function756bf0, PlayerCharacter::Function756b80, PlayerCharacter::Function677c40: GUESS(low); named as in PlayerCharacter_69f950.cpp and PlayerCharacterTyped.h
 // g_menuManager219e5c0, g_interfaceStrings21a05c8, g_vats31a5720, g_player3230778: GUESS(low); named as in HUDMenu_936410.h, ActorUpdater_7839c0.h and ReadyWeaponHandler_7b38d0.h
-// RefObj_6bdda0, RefObj_6bdda0::unk00, RefObj_6bdda0::handleInfo, HandleEntry_6bdda0, HandleEntry_6bdda0::handleBits, HandleEntry_6bdda0::unk04, HandleEntry_6bdda0::ptr, g_handleTable: GUESS(low); named as in BGSSaveLoadManager_623310.h
+// BSHandleRefObject, BSHandleRefObject::DeleteThis: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject::refCount, BSHandleRefObject::unk0C, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable: GUESS(low); named as in skyrim_shared/refs/BSPointerHandleLookup.h
 // ActorHandle::handle, PlayerCharacter::actorHandle1F0, PlayerControls::unk000, PlayerControlsData::unk00, UI::unk000, InterfaceStrings::unk000, VATS::unk00, PlayerCharacter::unk000, PlayerCharacter::unk0CC: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct RefObj_6bdda0
+class BSHandleRefObject
 {
-    std::uint64_t unk00;       // 00
-    std::uint32_t handleInfo;  // 08
-};
+public:
+    virtual ~BSHandleRefObject();  // 00
+    virtual void DeleteThis();     // 01
 
-struct HandleEntry_6bdda0
-{
-    std::uint32_t  handleBits;  // 00
-    std::uint32_t  unk04;       // 04
-    RefObj_6bdda0* ptr;         // 08
+    long          refCount;  // 08
+    std::uint32_t unk0C;     // 0C
 };
-static_assert(sizeof(HandleEntry_6bdda0) == 0x10, "HandleEntry_6bdda0 size");
-extern HandleEntry_6bdda0 g_handleTable[];  // data at 0x21a4280
+static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
+
+struct HandleEntry
+{
+    std::uint32_t      flags;  // 00
+    std::uint32_t      unk04;  // 04
+    BSHandleRefObject* ptr;    // 08
+};
+static_assert(sizeof(HandleEntry) == 0x10, "HandleEntry size");
+extern HandleEntry g_handleTable[];  // data at 0x21a4280
 
 class ActorHandle
 {

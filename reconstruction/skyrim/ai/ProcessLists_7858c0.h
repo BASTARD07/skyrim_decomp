@@ -16,10 +16,11 @@
 // Actor, Actor::EndDialogue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); EndDialogue in slot 0DA as in RE/A/Actor.h
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::GetCurrentTarget, Actor::IsInDialogue: CRASHLOGGER_PDB(59818@2026.10.24); IsInDialogue as in the merged unit skyrim/ai/ActorProcess_6f70a0.h
-// TESForm::unk08, TESForm::Slot01 to TESForm::SlotD9: GUESS(low); slots this unit does not call
+// TESForm::unk1B, TESForm::unk1C, TESForm::Slot01 to TESForm::SlotD9: GUESS(low); slots this unit does not call
 // ActorRefPtr, ObjectRefPtr: STANDIN GUESS(low); local names for the shared smart pointer
 // g_player: GUESS(low); the player pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -250,7 +251,13 @@ public:
     virtual void SlotD8();  // D8
     virtual void SlotD9();  // D9
 
-    std::uint8_t unk08[0x18];  // 08
+    std::uint64_t sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

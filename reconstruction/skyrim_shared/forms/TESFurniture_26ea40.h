@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources and permitted sibling game code; FO4 PDB hints; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources and permitted sibling game code; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except TESFurniture::GetEntryPointFlags, which follows the merged unit skyrim_shared/forms/TESFurniture_26ef60.cpp of this project
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission

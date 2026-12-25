@@ -17,7 +17,7 @@ std::uint32_t Projectile::GetCollisionGroup() const
         NiAVObject* object = owner->Get3D2();
         Actor*      actor = owner->AsActor();
         if (actor && !actor->IsOnMount()) {
-            // NOTE: original; the reference is cast again.
+            // guess: the reference is cast again here instead of using actor.
             group = static_cast<Actor*>(owner.get())->GetCollisionFilterInfo().GetSystemGroup();
         } else if (object) {
             const bhkNiCollisionObject* collision = NiAVObject::FindCollisionObjectRecursive(object);
