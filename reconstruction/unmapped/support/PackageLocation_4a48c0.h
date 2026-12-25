@@ -9,7 +9,7 @@
 // TESCustomPackageData::GetName, a_data: GUESS(low); named as in skyrim/ai/TESCustomPackageData_49f2b0.h
 // g_packageTargetNames: GUESS(low)
 // PackageLocation::GetDescription: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in PackageLocation_4a4c30.h
-// Self, a_description, a_parent, alias, aliasName, args, buffer, cell, cellName, custom, length, location, name, needed, oldData, quest, received, reference, result, targetName: GUESS(low) STANDIN; placeholder names
+// a_description, a_parent, alias, aliasName, args, buffer, cell, cellName, custom, length, name, needed, oldData, quest, received, result, targetName: GUESS(low) STANDIN; placeholder names
 // Package, TESForm, GetFormType, GetFormEditorID, parentCell, BGSBaseAlias, GetAlias, TESObjectCELL, TESPackage, ObjectRefHandlePtr, FormType, TESQuest, IPackageData, GetByUID, BGSPackageDataList, TESPackageData, GetCustomPackageData, ownerQuest, Instance, Deallocate, Allocate, MemoryManager: from the 4 headers that the exposure line names, labelled there
 #pragma once
 
