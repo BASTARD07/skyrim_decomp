@@ -1,8 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSAutoLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function15a5270, Lock15a5270, Entry15a5270, Entries15a5270, Table15a5270, Default17eed0, data, capacity, size, entries, unk0C, unk00 to unk28: GUESS(low)
+// Function15a5270, BSAutoLock, Lock15a5270, Entry15a5270, Entries15a5270, Table15a5270, Default17eed0, data, capacity, size, entries, unk0C, unk00 to unk28: GUESS(low)
 #pragma once
 
 #include <cstddef>
