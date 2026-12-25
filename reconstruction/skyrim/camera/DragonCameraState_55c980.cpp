@@ -34,10 +34,10 @@ void DragonCameraState::LoadGame(BGSLoadGameBuffer* a_buf)
     a_buf->LoadDataEndian(&savedDirection, 4, 4);
 
     NiPointer<TESObjectREFR> target;
-    NiPointer<TESObjectREFR> spare;
+    NiPointer<TESObjectREFR> fallbackTarget;
     if (BSPointerHandleManagerInterface<TESObjectREFR, BSPointerHandleManager>::GetSmartPointer(targetHandle, target)) {
         if (g_dragonFlag20b3eb8) {
-            g_playerCamera31a5478->SetCameraTarget(nullptr);
+            g_playerCamera31a5478->SetCameraTarget(static_cast<Actor*>(fallbackTarget._ptr));
         } else {
             g_playerCamera31a5478->SetCameraTarget(static_cast<Actor*>(target._ptr));
         }

@@ -40,13 +40,13 @@ void ThirdPersonState::Begin()
     if (!unkA0 && animatedBoneName.HasValue()) {
         if (auto* root = g_player3230778->Unk_6F(false)) {
             auto* object = root->Function150(animatedBoneName);
-            auto* old = reinterpret_cast<NiRefObject*>(unkA0);
-            if (old != reinterpret_cast<NiRefObject*>(object)) {
+            auto* old = unkA0;
+            if (old != object) {
                 if (object) {
                     // Retain the shared object before storing it.
                     _InterlockedIncrement(&object->refCount);
                 }
-                unkA0 = reinterpret_cast<std::uint64_t>(object);
+                unkA0 = object;
                 if (old) {
                     // Release the previous reference atomically.
                     const long remaining = _InterlockedDecrement(&old->refCount);
@@ -107,8 +107,8 @@ void ThirdPersonState::Revert(BGSLoadFormBuffer* a_buf)
     unkDF = false;
     savedZoomOffset = 0.0F;
     toggleAnimCam = false;
-    if (auto* object = reinterpret_cast<NiRefObject*>(unkA0)) {
-        unkA0 = 0;
+    if (auto* object = unkA0) {
+        unkA0 = nullptr;
         // Release the stored reference atomically.
         const long remaining = _InterlockedDecrement(&object->refCount);
         if (remaining == 0) {

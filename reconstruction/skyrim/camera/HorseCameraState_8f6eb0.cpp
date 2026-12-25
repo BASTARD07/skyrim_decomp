@@ -33,8 +33,9 @@ void HorseCameraState::LoadGame(BGSLoadGameBuffer* a_buf)
     a_buf->LoadDataEndian(&unkEC, 4, 4);
 
     NiPointer<TESObjectREFR> target;
-    NiPointer<TESObjectREFR> spare;
+    NiPointer<TESObjectREFR> fallbackTarget;
     if (BSPointerHandleManagerInterface<TESObjectREFR, BSPointerHandleManager>::GetSmartPointer(horseRefHandle, target)) {
-        g_playerCamera31a5478->SetCameraTarget(static_cast<Actor*>(target._ptr));
+        g_playerCamera31a5478->SetCameraTarget(
+            static_cast<Actor*>(target ? target._ptr : fallbackTarget._ptr));
     }
 }

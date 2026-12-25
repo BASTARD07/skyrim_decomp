@@ -386,7 +386,7 @@ public:
     float         unk8C;  // 8C
     NiPoint3      collisionPos;  // 90
     float         collisionPosValid;  // 9C
-    std::uint64_t unkA0;  // A0
+    NiAVObject* unkA0;  // A0
     BSFixedString animatedBoneName;  // A8
     NiQuaternion  animationRotation;  // B0
     float         unkC0;  // C0
