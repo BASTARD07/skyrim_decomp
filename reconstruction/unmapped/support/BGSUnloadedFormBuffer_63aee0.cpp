@@ -2,8 +2,9 @@
 // Code origin: adapted from the cited sibling body by way of that unit; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d0ad50.cpp:177
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d09340.cpp:51
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: the cited sibling function
+// Adapted bodies: BGSUnloadedFormBuffer::Initialize, ScrapBuffer::ScrapBuffer, ScrapBuffer::~ScrapBuffer and SetSizeType, from the cited sources (CC0-1.0)
 // 0x63aee0 BGSUnloadedFormBuffer::Initialize
 // CI hash: 0x63aee0 ?Initialize@BGSUnloadedFormBuffer@@QEAAXPEBULoadBuffer63aee0@@@Z
 #include "BGSUnloadedFormBuffer_63aee0.h"

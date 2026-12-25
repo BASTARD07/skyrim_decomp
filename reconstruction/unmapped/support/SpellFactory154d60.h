@@ -2,10 +2,12 @@
 // Code origin: adapted from the cited sibling body by way of that unit; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_d_f4.cpp:148
+// Adapted bodies: SpellItem::SpellItem, from the cited sibling source (CC0-1.0)
 // SpellItemData, SpellFactory154d60: GUESS(low) STANDIN
 // GetDefaultObject_154440, a_index, costOverride, flags, spellType, chargeTime, castingType, delivery, castDuration, range, castingPerk, a_size, MemoryManager, Instance, Allocate, InitializeData_1500b0, kFormTypeIndex, kSpellFormType, kEitherHandEquipIndex, unk08, equipType, Create: GUESS(low)
 // SpellItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSEquipSlot, BGSPerk, TESForm, BGSEquipType, BGSMenuDisplayObject, TESDescription154d60, BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, GetEquipSlot, SetEquipSlot, a_slot, equipSlot, menuDispObject, fileOffset, descriptionText, MagicItem, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSEquipSlot, BGSPerk, TESForm, BGSEquipType, BGSMenuDisplayObject, BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, GetEquipSlot, SetEquipSlot, a_slot, equipSlot, menuDispObject, fileOffset, descriptionText, MagicItem, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESDescription154d60: GUESS(low) STANDIN; partial view of the type of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
 #pragma once
 
 #include "bscore/MemoryManager.h"

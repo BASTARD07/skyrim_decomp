@@ -5,7 +5,8 @@
 // a_other, Function11e3a50, a_triangle, a_point, a_height, unk00, a_location, a_navMeshInfo, Function11b70b0, Function11b7080, unk0C, unk2C, a_navMesh, edge, point, unk14, start, end, Function86ca50, a_line, a_first, a_second, a_out, Function86ba70, a_start, a_end, line, options, result, FLT_MAX: GUESS(low)
 // BSPathingLocation86ba70, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSNavmeshInfo86ba70: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmesh86ba70, Function11deea0, navMesh: STANDIN GUESS(low)
-// NiPoint386ba70, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint386ba70: GUESS(low) STANDIN; partial view of the type of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
 #pragma once
 
 #include <cfloat>

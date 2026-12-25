@@ -1,18 +1,24 @@
 // Source exposure: mixed (community headers; a sibling decompilation; this project's unit for 0x2c18e0; CrashLogger PDB names; names from the 2013 linker map; the pinned image listing).
-// Code origin: adapted from the cited sibling body by way of that unit; checked against the pinned image listing.
+// Code origin: the table walk and the counted pointer follow that unit; the visitor and the cell function are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: GetOccupied, BeginImpl, EndImpl, ForEach, ForEachImpl, the iterator, the shim, IncRefCount, DecRefCount and the constructor, destructor and accessors of NiPointer, in the form of the merged headers bsscript/SkyrimVM_9e5540.h and skyrim/ai/combat/CombatGroup_81f390.h, after CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), under include/RE/B/BSTHashMap.h and include/RE/N/NiSmartPointer.h; Unlock from the merged header bscore/BSSpinLock.h
 // CellReferenceTable, Manager2c04e0, SpinGuard2c04e0, ReferenceVisitor2c04e0: GUESS(low) STANDIN
 // GetCurrentThreadId, _InterlockedIncrement, _InterlockedDecrement, Static, unk08, unk18, unk1B, NiPoint3, unk00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, unk30, unk60, Entry, key, current, end, a_current, a_end, a_other, a_start, occupied, first, start, entries, last, capacity, Visitor, Shim, a_visit, visit, a_ref, shim, it, result, unk10, a_pauses, _mm_lfence, threadID, owningThread, lockCount, _mm_mfence, _InterlockedCompareExchange, Function2c04e0, unk000, unk0B8, Function4c9730, Function4c9c70, g_manager2c04e0, a_lock, lock, guard, visitor: GUESS(low)
 // GetOccupied, BeginImpl, EndImpl, ForEach, ForEachImpl, ConstIterator: SYMBOLS(tesv-2013-map)
 // next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSContainer, ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSHandleRefObject2c04e0, DeleteThis, IncRefCount, DecRefCount, kRefCountMask, NiPointer2c04e0, get, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DeleteThis, IncRefCount, DecRefCount, kRefCountMask, get, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject2c04e0, NiPointer2c04e0: GUESS(low) STANDIN; partial views of the types of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
 // refCount, unk0C, ptr, Retain, a_object: STANDIN GUESS(low)
-// TESForm2c04e0, TESBoundObject2c04e0, TESObjectREFR2c04e0, OBJ_REFR2c04e0, FormType2c04e0, data, objectReference, angle, location, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList2c04e0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// data, objectReference, angle, location, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm2c04e0, TESBoundObject2c04e0, TESObjectREFR2c04e0, OBJ_REFR2c04e0, FormType2c04e0: GUESS(low) STANDIN; partial views of the types of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
+// ExtraDataList2c04e0: GUESS(low) STANDIN; partial view of the type of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
 // formFlags, formID, formType: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSSpinLock2c04e0, Lock, Unlock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Lock, Unlock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock2c04e0: GUESS(low) STANDIN; partial view of the type of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
 // TESObjectCELL, references, spinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

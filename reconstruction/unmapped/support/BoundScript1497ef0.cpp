@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142700040.cpp:1
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Adapted bodies: the cited sibling function
+// Adapted bodies: BoundScript::Create, BoundScript::operator new and the assignment of the pointer to the script, from the cited sibling source (CC0-1.0)
 // 0x1497ef0 BSScript::BoundScript1497ef0::Create
 // CI hash: 0x1497ef0 ?Create@BoundScript1497ef0@BSScript@@SAXAEAV?$ScriptPointer1497d20@VBoundScript1497ef0@BSScript@@@@AEBVBSFixedString@@W4DiffType@12@AEBV12@@Z
 #include "BoundScript1497ef0.h"

@@ -2,9 +2,11 @@
 // Code origin: adapted from the cited sibling body by way of that unit; checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142700040.cpp:1
+// Adapted bodies: BoundScript::Create, BoundScript::operator new and the assignment of the pointer to the script, from the cited sibling source (CC0-1.0)
 // BSFixedString: GUESS(low) STANDIN
 // BSScript, unk00, a_result, a_type, a_diffType, a_other, a_size, a_settingCount, MemoryManager, Instance, Allocate, a_memory, GetSettings, count, unk04, name, diffType, unk14, a_settings, kScriptContext, ScopedCtx_147420, context, settingCount, unk08, unk10, unk18: GUESS(low)
-// BoundScript1497ef0, Create, PropertySetting, DiffType, DIFF_NONE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Create, PropertySetting, DiffType, DIFF_NONE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BoundScript1497ef0: GUESS(low) STANDIN; partial view of the type of that name without the address in momusdigital/f4_decomp@ac7151ed
 #pragma once
 
 #include "unmapped/support/ScriptPointer1497d20.h"

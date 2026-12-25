@@ -2,10 +2,12 @@
 // Code origin: adapted from the cited sibling body by way of that unit; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_5_o2.cpp:1427
+// Adapted bodies: the function, after BGSProcedureTreeProcedure::Load of momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_5_o2.cpp (CC0-1.0)
 // ScrapArray_48a1f0: GUESS(low) STANDIN
 // GetChunkType_1cdc10, NextChunk_1cdc60, GetChunkData_1cdf30, a_data, unk000, chunkSize, a_count, a_elementSize, InitialReserve, a_functor, a_itemSize, unk04, allocator, Deallocate, unk14, Allocator, a_allocator, functor, begin, Slot00, Slot01, Slot02, a_file, CreateProcedure_48d100, a_name, LoadProcedure_48a1f0, kProcedureNameChunk, text, name, loaded: GUESS(low)
 // Load: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSProcedureBase, TESFile48a1f0, BSFixedString48a1f0, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSProcedureBase, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFile48a1f0, BSFixedString48a1f0: GUESS(low) STANDIN; partial views of the types of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
 // BSTArrayBase48a1f0, IAllocatorFunctor, BSScrapArrayAllocator48a1f0, BSTArrayAllocatorFunctor48a1f0: EXE_RTTI
 // Allocate, Reallocate, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_9_o2.cpp:404 (BSCurrent::ActionArray::ActionArray, CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: the cited sibling function
+// Adapted bodies: the constructor, from the cited sibling body (CC0-1.0)
 // 0xfcc400 ActionArray_fcc400::ActionArray_fcc400
 // CI hash: 0xfcc400 ??0ActionArray_fcc400@@QEAA@PEBT__m128@@I@Z
 #include "ActionArray_fcc400.h"

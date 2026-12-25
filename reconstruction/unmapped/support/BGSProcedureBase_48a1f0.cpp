@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_5_o2.cpp:1427
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: the cited sibling function
+// Adapted bodies: the function, after BGSProcedureTreeProcedure::Load of momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_5_o2.cpp (CC0-1.0)
 // 0x48a1f0 LoadProcedure_48a1f0
 // CI hash: 0x48a1f0 ?LoadProcedure_48a1f0@@YAPEAVBGSProcedureBase@@PEAVTESFile48a1f0@@@Z
 #include "BGSProcedureBase_48a1f0.h"

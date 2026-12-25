@@ -1,12 +1,14 @@
 // Source exposure: mixed (community headers; this project's unit for 0xd55680; the pinned image listing).
 // Code origin: adapted (the entries, the node and the set) from the community headers cited below, in the form that this project's unit for 0xd55680 has; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420797a0.cpp:330 resembles NodeRef::GetHash (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420797a0.cpp:343 resembles NodeHashF::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GHashSetBase_d559e0, GHashsetEntry_d559e0, GHashsetCachedEntry_d559e0, GHashNode_d559e0, glog2f_d559e0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GlobalHashAllocator_d559e0, AutoHashAllocator_d559e0: STANDIN GUESS(low)
 // Add, CheckExpand, Clear, SetRawCapacity, TableType, entryCount, sizeMask, table, SPInt, IsEmpty, GetCachedHash, SetCachedHash, nextInChain, hashValue, value, NodeRef, NodeHashF, GetHash, first, second: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_key, a_next, a_entry, a_src, a_first, a_second, a_data, a_size, a_memAddr, a_hashValue, a_newSize, a_value, a_maskValue, blankIndex, blankEntry, naturalEntry, collidedIndex, bits, newHash, index, a_index, Entry, HashF, Allocator, C, U, T, K: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ValueType, a_ptr, GetEntry, kUnusedEntry, kEndOfChain, kMinSize, kNaturalLog2, lastIndex, Alloc, Free, Ref, StatID, info, i, entry, log: GUESS(low)
-// Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), under include/RE/G/: GHashSetBase.h:191 (destructor), :220 (Clear), :258 and :524 (Add), :375 (CheckExpand), :582 (SetRawCapacity); GHashsetEntry.h:14 to :45; GHashsetCachedEntry.h:15 to :51; GHashNode.h:12 to :85.
+// Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), under include/RE/G/: GHashSetBase.h:191 (destructor), :220 (Clear), :258 and :524 (Add), :375 (CheckExpand), :582 (SetRawCapacity); GHashsetEntry.h:14 to :45; GHashsetCachedEntry.h:15 to :51; GHashNode.h:12 to :85 (NodeRef::GetHash, NodeHashF::operator()).
 #pragma once
 
 #include "thirdparty/scaleform/GArrayDataBase_e5f480.h"
