@@ -24,7 +24,7 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'tools'))
+sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tests')]
 import pr_bot  # noqa: E402
 import prereview  # noqa: E402
 
@@ -689,6 +689,188 @@ class PeerHoldReplay(Replay):
         self.assertFalse(self.w.compiled)
         self.assertFalse(self.w.reviewers.calls)
         self.assertFalse(self.merged(1))
+
+
+class RefillReplay(unittest.TestCase):
+    """Real intake and claim calls, with a clock in place of workers and no outside services."""
+
+    observed = [499, 130, 180, 918, 243, 157, 252, 517, 292, 259]
+
+    def replay(self, durations, *, load=0, pause=0, count=80, rounds=60, workers=3, before=None, during=None, **options):
+        from test_pr_bot_claims import FakeGitHub as ClaimGitHub
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        bot = self.bot = pr_bot.Bot(root=ROOT, work=Path(tmp.name), dry_run=True)
+        self.now, self.listed, self.starts, self.finishes, self.calls = 0, [], {}, {}, []
+        api = self.api = ClaimGitHub()
+        bot.login, bot.maintainers = 'local', {'local', 'peer'}
+        self.rows = {n: dict(number=n, headRefOid=f'{n:040x}', author={'login': 'outside'}, baseRefName='main',
+                             isDraft=False, labels=[], mergeable='MERGEABLE') for n in range(1, count + 1)}
+        for n in self.rows:
+            api.assignees[n], api.timeline[n] = set(), []
+
+        def github(*args):
+            self.calls.append(self.now)
+            if args[0] == 'api' and '/pulls/' in args[1]:
+                n = int(args[1].split('/')[-1])
+                return dict(api.issue(n), head=dict(sha=self.rows[n]['headRefOid']), base=dict(ref='main'),
+                            draft=False, labels=[], mergeable=True)
+            return api(*args)
+
+        def advance(seconds):
+            self.now += seconds
+            for n, end in self.finishes.items():
+                if end <= self.now:
+                    api.assignees[n].clear()
+
+        def sleep(seconds):
+            nonlocal during
+            advance(seconds)
+            if during:
+                during()
+                during = None
+
+        def listing(*args):
+            self.assertEqual(args[:2], ('pr', 'list'))
+            self.listed.append(self.now)
+            advance(23)
+            return [dict(row, assignees=api.issue(n)['assignees']) for n, row in self.rows.items()
+                    if self.finishes.get(n, float('inf')) > self.now]
+
+        def submit(fn, slots, gh, pr, *args):
+            n = pr['number']
+            self.starts[n] = self.now
+            end = self.finishes[n] = self.now + durations[(n - 1) % len(durations)]
+            return mock.Mock(done=lambda: self.now >= end)
+
+        bot.gh_json = listing
+        bot.pr_claims = pr_bot.pr_claims.Claims(github, 'test/repo', bot.login, bot.maintainers,
+                                                cap=5, clock=lambda: api.now)
+        self.gh = pr_bot.GhBackoff(clock=lambda: self.now)
+        self.gh.until = pause
+        if before:
+            before()
+        with mock.patch.object(pr_bot, 'ThreadPoolExecutor') as pool, \
+                mock.patch.object(pr_bot.os, 'getloadavg', return_value=(load, 0, 0), create=True), \
+                mock.patch.object(pr_bot.os, 'cpu_count', return_value=12), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            dispatch = mock.Mock(side_effect=submit)
+            pool.side_effect = lambda **kw: mock.Mock(submit=dispatch)
+            pr_bot.poll(bot, 60, workers=workers, at_once=workers, clock=lambda: self.now, sleep=sleep,
+                        gh=self.gh, rounds=rounds, **options)
+            self.assertEqual(len(self.starts), dispatch.call_count)
+        self.assertTrue(all(t >= pause for t in self.listed))
+        self.assertTrue(all(b - a == 83 for a, b in zip(self.listed, self.listed[1:])))
+        for t in self.starts.values():
+            active = sum(start <= t < self.finishes[n] for n, start in self.starts.items())
+            self.assertLessEqual(active, 2 if load > 24 else workers)
+        return sum(t <= 3600 for t in self.finishes.values()), sum(t < 3600 for t in self.listed)
+
+    def test_completions_and_listings_per_hour(self):
+        # Repeated prepare-to-outcome times include holds and one long compare.
+        for durations, options, expected in (
+                (self.observed, {}, (30, 44, 228)),
+                ([180], {}, (57, 44, 360)),
+                ([1200] + [90] * 12, {}, (60, 44, 432)),
+                ([180], dict(load=30), (38, 44, 220)),
+                ([180], dict(load=30, pause=600), (32, 37, 187)),
+                ([4000], {}, (0, 44, 18)),
+                ([180], dict(count=0), (0, 44, 0))):
+            with self.subTest(durations=durations, options=options):
+                completed, listed = self.replay(durations, **options)
+                self.assertEqual((completed, listed, sum(t < 3600 for t in self.calls)), expected)
+                self.assertEqual(list(self.starts), list(range(1, len(self.starts) + 1)))
+
+    def test_claim_and_head_are_live_even_for_a_short_wait(self):
+        def change():
+            self.rows[2]['headRefOid'] = 'a' * 40
+            self.api.assign(3, 'peer')
+        self.replay([6], workers=1, rounds=1, during=change)
+        self.assertEqual(self.starts, {1: 23, 4: 29})
+        self.assertEqual([n for n, _, _ in self.api.writes], [1, 4])
+
+    def test_a_full_claim_book_and_a_quota_pause_stop_refills(self):
+        def full():
+            for n in range(3, 8):
+                self.api.assign(n, 'local')
+        for block in (full, lambda: self.gh.failed(), lambda: self.state(1).set('failure', dict(signature='fault'))):
+            with self.subTest(block=block):
+                self.replay([6], workers=1, rounds=1, during=block)
+                self.assertEqual(self.starts, {1: 23})
+
+    def state(self, n):
+        return pr_bot.State(self.bot.work / 'dry', n, self.rows[n]['headRefOid'])
+
+    def test_a_wait_left_by_the_worker_counts_against_the_limit(self):
+        def begun():
+            self.state(8).set('failure', dict(waiting=True, next=2 ** 40))
+        self.replay([6], workers=1, rounds=1, before=begun,
+                    during=lambda: self.state(8).set('failure', dict(waiting=True, next=0)))
+        self.assertEqual(self.starts, {1: 23, 8: 29})
+
+        def wait():
+            for n in (1, 7, 8):
+                self.state(n).set('failure', dict(waiting=True, next=2 ** 40))
+        self.replay([6], workers=1, rounds=1, during=wait)
+        self.assertEqual(self.starts, {1: 23})
+
+    def test_a_new_pin_and_a_timer_restart_stop_refills(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pin = Path(tmp) / 'pin'
+            pin.write_text('old')
+            self.replay([6], workers=1, rounds=2, restart_on=pin, during=lambda: pin.write_text('new'))
+            self.assertEqual(self.starts, {1: 23})
+        self.replay([6], workers=1, rounds=2, restart_after=25)
+        self.assertEqual(self.starts, {1: 23})
+        board = mock.Mock(restart=False, hurry=False)
+        board.due.return_value = False
+        self.replay([6], workers=1, rounds=2, board=board, during=lambda: setattr(board, 'restart', True))
+        self.assertEqual(self.starts, {1: 23})
+        board.end.assert_called_once()
+
+    def test_instant_workers_cannot_spin_and_an_interrupt_stops_the_loop(self):
+        self.replay([0], workers=1, rounds=1)
+        self.assertEqual(list(self.starts), [1, 2])
+        self.replay([0], workers=1, rounds=1, during=lambda: self.state(1).set('failure', dict(signature='fault')))
+        self.assertEqual(list(self.starts), [1])
+        with self.assertRaises(KeyboardInterrupt):
+            self.replay([6], workers=1, during=mock.Mock(side_effect=KeyboardInterrupt))
+        self.assertEqual(list(self.starts), [1])
+
+
+class QueuedReviewReplay(Replay):
+    def test_review_withdrawn_during_the_rest_never_reaches_compile(self):
+        self.w.make_pr(1, {unit_path(0x1000): unit(0x1000)})
+        self.w.make_pr(2, {unit_path(0x2000): unit(0x2000)})
+        now, started = 0, []
+        github = self.w.github
+        route = github.route
+
+        def withdraw(args):
+            if now and any('issues/2/comments?' in arg for arg in args):
+                return github.ok([])
+            return route(args)
+
+        def sleep(seconds):
+            nonlocal now
+            now += seconds
+
+        def submit(fn, *args):
+            if fn is pr_bot.work_one:
+                started.append(args[2]['number'])
+                if len(started) == 1:
+                    return mock.Mock(done=lambda: now >= 6)
+                fn(*args)
+            return mock.Mock(done=lambda: True)
+
+        github.route = withdraw
+        with mock.patch.object(pr_bot, 'ThreadPoolExecutor') as pool, \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            pool.side_effect = lambda **kw: mock.Mock(submit=submit)
+            pr_bot.poll(self.bot, 60, workers=1, at_once=1, clock=lambda: now, sleep=sleep, rounds=1)
+        self.assertEqual(started, [1, 2])
+        self.assertTrue(pr_bot.awaiting_self_review(self.w.state(self.bot, 2)))
+        self.assertFalse(self.w.compiled or self.w.reviewers.calls or self.merged(2))
 
 
 class SelfTestCommandTests(unittest.TestCase):

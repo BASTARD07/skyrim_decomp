@@ -10883,6 +10883,9 @@ another maintainer takes it. Its operator finds the full error in the bot's log.
 # A PR handed to a worker straight from this tick's listing is not read again; one that waited longer for a free
 # slot is, so a head that moved meanwhile is not verified and reviewed for nothing.
 LISTING_FRESH = 20
+# Keep a queue for at most one normal rest. Never sleep past a full poll for a refill.
+REFILL_WINDOW = 60
+REFILL_TICK = 2
 # A head held for its self-review is looked at again only when GitHub says the PR changed (a comment, a push, a
 # label), or after this long in case a change does not move the PR's update time (a deleted comment).
 RECHECK_MAX_AGE = 600
@@ -11068,6 +11071,19 @@ def current(slot, pr):
         return None
     fresh = {**pr, **live}
     return fresh if pollable([fresh], slot.maintainers) else None
+
+
+def check_queued(bot, pr, pull):
+    """Leave changed heads and changes of lane for the next ordered listing."""
+    live = dict(pr, headRefOid=pull['head']['sha'], baseRefName=pull['base']['ref'],
+                isDraft=pull['draft'], labels=pull['labels'])
+    # If a maintainer gave it back, the next listing must look for a new peer decision.
+    assigned = {pr_claims.login(who) for who in pr.get('assignees') or []} & bot.maintainers
+    if (live['headRefOid'] != pr['headRefOid'] or not pollable([live], bot.maintainers)
+            or (pull['mergeable'] is False) != (pr.get('mergeable') == 'CONFLICTING')
+            or not assigned.issubset(bot.pr_claims.assignees(pull))):
+        raise pr_claims.ClaimError(f'PR #{pr["number"]} changed while waiting for a slot')
+    pr['listed_at'] = time.time()
 
 
 def awaiting_self_review(state):
@@ -11775,16 +11791,20 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     ending = 'its loop finished'  # for the board: why this process ends
     dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None), slept=WORK.slept)
     sleep = dog.resting('the poll loop', sleep)  # every wait of the loop goes through here
+
+    def reap():
+        for number in [n for n, f in inflight.items() if f.done()]:
+            del inflight[number]
+            fast_lanes.pop(number, None)
+            on_pool.discard(number)
+
     dog.start()
     try:
         turn = 0
         while rounds is None or turn < rounds:
             turn += 1
             dog.beat('the poll loop')
-            for number in [n for n, f in inflight.items() if f.done()]:
-                del inflight[number]
-                fast_lanes.pop(number, None)
-                on_pool.discard(number)
+            reap()
             if maint is not None and maint.done():
                 maint = None
             tick_now = now_fn()
@@ -11883,6 +11903,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                   'assignees,updatedAt,changedFiles')
                 gh.succeeded()
                 listed = time.time()
+                listed_tick = now_fn()
                 for pr in prs:
                     pr['listed_at'] = listed
             except (Stop, subprocess.SubprocessError, ValueError) as exc:
@@ -11918,7 +11939,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             waiting_for_claim = []
             cap = getattr(getattr(bot, 'pr_claims', None), 'cap', None)
             no_claim_left = cap is not None and sum(holds_claim(bot, pr) for pr in prs) >= cap
-            rechecks = sum(executor is recheck_pool for executor in fast_lanes.values())
             try:
                 release_idle_claims(bot, pollable(prs, bot.maintainers), directory, inflight, leak_policy, gh)
             except Exception as exc:
@@ -11929,7 +11949,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     candidates = [pr for pr in candidates if pr['number'] != number]
             except Exception as exc:
                 print(f'{stamp()} poll: closing overdue PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
-            audits = 0
             bot.forget_other_heads(prs)
             faults, waiting_prs, late, held_up = {}, set(), set(), []
             if at_once is not None:
@@ -11954,100 +11973,150 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 candidates.sort(key=lambda pr: (pr['number'] not in faults, pr['number'] not in waiting_prs,
                                                 pr['number'] not in late,
                                                 last_turn.get((pr['number'], pr['headRefOid']), 0)))
-            for pr in candidates:
-                try:
-                    state = State(directory, pr['number'], pr['headRefOid'])
-                    # Not while a worker has the PR, perhaps on an earlier head: it would write over the repair.
-                    if audits < NOTICE_AUDITS_PER_TICK and pr['number'] not in inflight:
-                        try:
-                            audits += bot.notice_repair(pr, state) is not None
-                        except GhFailure as exc:
-                            delay = gh.failed(exc)
-                            print(f'{stamp()} pr {pr["number"]}: sticky audit: gh failed ({exc}); GitHub calls back '
-                                  f'off for {delay:.0f}s', file=sys.stderr, flush=True)
-                            break
-                    ledger = state.get('failure') or {}
-                    # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
-                    is_newer = getattr(bot, 'code_is_newer', None)
-                    if (pr['number'] in inflight or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
-                            or (ledger.get('next', 0) > now and not bot.answered(pr, ledger))
-                            or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
-                        continue
-                    number = pr['number']
-                    if awaiting_self_review(state):
-                        if rechecks < RECHECK_QUEUE and recheck_due(state, pr, now):
-                            inflight[number] = recheck_pool.submit(recheck_self_review, recheck_slots, gh, pr)
-                            fast_lanes[number] = recheck_pool
-                            rechecks += 1
-                        continue
-                    if at_once is not None:
-                        if faults and number not in faults:
-                            held_up.append(number)
+
+            def can_start(refill):
+                if gh.remaining() or board is not None and board.restart:
+                    return False
+                if not refill:
+                    return True
+                # A worker that finished during a claim may have left a new fault.
+                if any(inflight[n].done() for n in on_pool):
+                    return False
+                # A changed pin goes through the normal busy/idle and update-count decision next tick.
+                if restart_on and marker_text(restart_on) != pin_seen:
+                    return False
+                t = now_fn()
+                if restart_after and t - started > restart_after and (not restart_on or not inflight):
+                    return False
+                if pinned and (not inflight or t - started >= UPDATE_EVERY or board is not None and board.hurry):
+                    return False
+                return True
+
+            def admit(rows, refill=False):
+                nonlocal at_claim_limit
+                audits = 0
+                rechecks = sum(executor is recheck_pool for executor in fast_lanes.values())
+                for pr in rows:
+                    try:
+                        state = State(directory, pr['number'], pr['headRefOid'])
+                        # Not while a worker has the PR, perhaps on an earlier head: it would write over the repair.
+                        if not refill and audits < NOTICE_AUDITS_PER_TICK and pr['number'] not in inflight:
+                            try:
+                                audits += bot.notice_repair(pr, state) is not None
+                            except GhFailure as exc:
+                                delay = gh.failed(exc)
+                                print(f'{stamp()} pr {pr["number"]}: sticky audit: gh failed ({exc}); GitHub calls back '
+                                      f'off for {delay:.0f}s', file=sys.stderr, flush=True)
+                                break
+                        ledger = state.get('failure') or {}
+                        # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
+                        is_newer = getattr(bot, 'code_is_newer', None)
+                        number = pr['number']
+                        if (number in inflight or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
+                                or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
                             continue
-                        running = {n for n in inflight if fast_lanes.get(n) not in (recheck_pool, merge_pool, early_pool)}
-                        if (number not in waiting_prs | set(faults)
-                                and len(running | waiting_prs) >= at_once + WAITING_PRS
+                        if ledger.get('next', 0) > now and not bot.answered(pr, ledger):
+                            # A begun retry that comes due during the rest still goes first.
+                            if number in waiting_prs or number in late:
+                                queued.append(pr)
+                            continue
+                        if awaiting_self_review(state):
+                            if not refill and rechecks < RECHECK_QUEUE and recheck_due(state, pr, now):
+                                inflight[number] = recheck_pool.submit(recheck_self_review, recheck_slots, gh, pr)
+                                fast_lanes[number] = recheck_pool
+                                rechecks += 1
+                            continue
+                        if at_once is not None:
+                            if faults and number not in faults:
+                                held_up.append(number)
+                                continue
+                            running = {n for n in inflight if fast_lanes.get(n) not in (recheck_pool, merge_pool, early_pool)}
+                            if (number not in waiting_prs | set(faults)
+                                    and len(running | waiting_prs) >= at_once + WAITING_PRS
+                                    and not merge_ready(state, pr, bot.maintainers)):
+                                queued.append(pr)
+                                continue
+                        if at_claim_limit and not holds_claim(bot, pr):
+                            waiting_for_claim.append(number)
+                            continue
+                        # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
+                        if not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
+                            continue
+                        if (at_once is not None and len(running) >= at_once
                                 and not merge_ready(state, pr, bot.maintainers)):
+                            queued.append(pr)
+                            if not no_claim_left or holds_claim(bot, pr):  # else it could not start in a free place
+                                bot.demand[0] += 1  # a PR that only waits for CI gives its place to this one
                             continue
-                    if at_claim_limit and not holds_claim(bot, pr):
+                        if pr.get('mergeable') == 'CONFLICTING':
+                            executor, lane = conflict_pool, conflict_slots
+                        elif merge_ready(state, pr, bot.maintainers):
+                            executor, lane = merge_pool, merge_slots
+                        elif slot_free(len(on_pool), workers):
+                            executor, lane = pool, slots
+                        else:
+                            queued.append(pr)
+                            if not no_claim_left or holds_claim(bot, pr):
+                                bot.demand[0] += 1
+                            continue
+                        if executor in fast_lanes.values():
+                            continue
+                    except Exception as exc:
+                        print(f'{stamp()} poll: PR #{pr.get("number")}: {error_signature(exc)}', file=sys.stderr,
+                              flush=True)
+                        continue
+                    try:
+                        if not can_start(refill) or (refill and now_fn() >= cutoff):
+                            break
+                        other_assignee = any(
+                            pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
+                            for who in pr.get('assignees') or []
+                        )
+                        if (not bot.dry_run and not holds_claim(bot, pr) and not other_assignee
+                                and bot.adopt_peer_sticky(pr, state)):
+                            continue
+                        if refill and (now_fn() >= cutoff or not can_start(refill)):
+                            break
+                        if bot.pr_claims is None:
+                            acquired = None
+                            if refill:
+                                live = current(bot, dict(pr, listed_at=0))
+                                if live is None or live['headRefOid'] != pr['headRefOid']:
+                                    continue
+                                pr = dict(live, listed_at=time.time())
+                        elif refill:
+                            check = functools.partial(check_queued, bot, pr)
+                            acquired = bot.pr_claims.take(number, check_pull=check)
+                        else:
+                            acquired = bot.pr_claims.take(number)
+                        if not can_start(refill):
+                            break
+                        inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
+                    except pr_claims.ClaimLimit as exc:
+                        at_claim_limit = exc
                         waiting_for_claim.append(number)
                         continue
-                    # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
-                    if not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
+                    except pr_claims.ClaimError as exc:
+                        print(f'{stamp()} poll: {exc}', flush=True)
                         continue
-                    if (at_once is not None and len(running) >= at_once
-                            and not merge_ready(state, pr, bot.maintainers)):
-                        if not no_claim_left or holds_claim(bot, pr):  # else it could not start in a free place
-                            bot.demand[0] += 1  # a PR that only waits for CI gives its place to this one
+                    except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError) as exc:
+                        delay = gh.failed(exc)
+                        print(f'{stamp()} poll: PR #{number} claim lookup failed ({exc}); retry in {delay:.0f}s',
+                              file=sys.stderr, flush=True)
+                        break
+                    except Exception as exc:
+                        print(f'{stamp()} poll: PR #{number} dispatch: {error_signature(exc)}', file=sys.stderr,
+                              flush=True)
                         continue
-                    if pr.get('mergeable') == 'CONFLICTING':
-                        executor, lane = conflict_pool, conflict_slots
-                    elif merge_ready(state, pr, bot.maintainers):
-                        executor, lane = merge_pool, merge_slots
-                    elif slot_free(len(on_pool), workers):
-                        executor, lane = pool, slots
+                    last_turn[number, pr['headRefOid']] = turn
+                    last_heads[number] = pr['headRefOid']
+                    if executor == pool:
+                        on_pool.add(number)
                     else:
-                        if not no_claim_left or holds_claim(bot, pr):
-                            bot.demand[0] += 1
-                        continue
-                    if executor in fast_lanes.values():
-                        continue
-                except Exception as exc:
-                    print(f'{stamp()} poll: PR #{pr.get("number")}: {error_signature(exc)}', file=sys.stderr,
-                          flush=True)
-                    continue
-                try:
-                    other_assignee = any(
-                        pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
-                        for who in pr.get('assignees') or []
-                    )
-                    if (not bot.dry_run and not holds_claim(bot, pr) and not other_assignee
-                            and bot.adopt_peer_sticky(pr, state)):
-                        continue
-                    acquired = bot.pr_claims.take(number) if bot.pr_claims is not None else None
-                    inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
-                except pr_claims.ClaimLimit as exc:
-                    at_claim_limit = exc
-                    waiting_for_claim.append(number)
-                    continue
-                except pr_claims.ClaimError as exc:
-                    print(f'{stamp()} poll: {exc}', flush=True)
-                    continue
-                except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError) as exc:
-                    delay = gh.failed(exc)
-                    print(f'{stamp()} poll: PR #{number} claim lookup failed ({exc}); retry in {delay:.0f}s',
-                          file=sys.stderr, flush=True)
-                    break
-                except Exception as exc:
-                    print(f'{stamp()} poll: PR #{number} dispatch: {error_signature(exc)}', file=sys.stderr,
-                          flush=True)
-                    continue
-                last_turn[number, pr['headRefOid']] = turn
-                last_heads[number] = pr['headRefOid']
-                if executor == pool:
-                    on_pool.add(number)
-                else:
-                    fast_lanes[number] = executor
+                        fast_lanes[number] = executor
+
+            queued = []
+            admit(candidates)
             if at_claim_limit:
                 say_claim_cap(at_claim_limit, waiting_for_claim)
             for pr in candidates:
@@ -12061,7 +12130,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         print(f'{stamp()} poll: PR #{number}: no issue filed about the fault: {error_signature(exc)}',
                               file=sys.stderr, flush=True)
             # Not during a fault either: it may be the bot that is broken, and then its findings are wrong too.
-            if (at_once is not None and bot.pr_claims is not None and not bot.dry_run and not gh.remaining()
+            if (at_once is not None and bot.pr_claims is not None and not bot.dry_run and can_start(refill=False)
                     and not faults and early_pool not in fast_lanes.values()):
                 for pr in candidates:
                     number = pr['number']
@@ -12077,7 +12146,43 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     except Exception as exc:
                         print(f'{stamp()} poll: PR #{number}: early check: {error_signature(exc)}', file=sys.stderr,
                               flush=True)
-            sleep(interval)
+            # Only completions of this turn's original workers can wake us. Even instant failures
+            # cannot run through the backlog. Claim time comes out of the rest, never a new interval.
+            if not queued or not on_pool or faults or at_claim_limit or interval <= REFILL_TICK:
+                sleep(interval)
+                continue
+            watching = on_pool.copy()
+            deadline = now_fn() + interval
+            cutoff = min(deadline, listed_tick + REFILL_WINDOW)
+            for _ in range(REFILL_WINDOW // REFILL_TICK):
+                if not queued or not watching or cutoff - now_fn() <= REFILL_TICK:
+                    break
+                sleep(REFILL_TICK)
+                if not any(inflight[n].done() for n in watching):
+                    continue
+                reap()
+                watching.intersection_update(on_pool)
+                if now_fn() >= cutoff or not can_start(refill=True):
+                    break
+                # A finished slot may have left a fault or a counted wait instead of finishing its PR.
+                now = time.time()
+                if at_once is not None:
+                    try:
+                        faults, waiting_prs, late = open_work(bot, candidates, directory, inflight, leak_policy,
+                                                              now, last_heads)
+                    except Exception as exc:
+                        print(f'{stamp()} poll: begun PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
+                        break
+                    if faults:
+                        break
+                rows, queued = queued, []
+                bot.demand[0] = 0
+                admit(rows, refill=True)
+                if at_claim_limit:
+                    say_claim_cap(at_claim_limit, waiting_for_claim)
+                    break
+            if (rest := deadline - now_fn()) > 0:
+                sleep(rest)
         dog.done('the poll loop')
         if not forced_restart:
             for future in list(inflight.values()):

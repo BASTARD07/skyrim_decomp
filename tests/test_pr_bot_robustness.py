@@ -1826,8 +1826,9 @@ class PoolTests(WorkDir):
         err = io.StringIO()
         t0 = time.monotonic()
         with contextlib.redirect_stderr(err):
+            # The fake exit leaves threads alive. Finish setup before the temporary tree is removed.
             rc = pr_bot.poll(bot, 60, restart_on=marker, drain_timeout=120, workers=1, sleep=sleep,
-                             clock=lambda: now[0], force_exit=lambda: forced.append(1))
+                             clock=lambda: now[0], force_exit=lambda: forced.append(1), await_housekeeping=True)
         elapsed = time.monotonic() - t0
         self.assertEqual(rc, 0)
         self.assertEqual(forced, [1])
