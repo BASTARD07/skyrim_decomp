@@ -19,7 +19,7 @@
 // Actor::EndInterruptPackage, Actor::GetProcessLevel, AIProcess::ChangePackage, ExtraDataList::RemoveFollower, UnLockDoorsatLocation, AIProcess::SetCurrentActionComplete, AIProcess::ClearCurrentDataforProcess, AIProcess::CheckforNewPackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named there at the same steps
 // AIProcess::IsInCommandState, AIProcess::IsFollower, AIProcess::GetTarget, AIProcess::SetTargetActivated, AIProcess::SetPackageDoneOnce, AIProcess::SetNumberItemsActivate, AIProcess::Function6e99e0, AIProcess::Function7246a0, AIProcess::Function6f6470, AIProcess::Function6f64b0, AIProcess::Function6f2230: GUESS(low); the names the merged units for these addresses use, some of them under the class name ActorProcess
 // TESForm::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim_shared/forms/TESForm.h
-// TESPackage::UnlocksDoorsAtEnd, Actor::Function67f5b0, Actor::Function68cb60, PlayerCharacter::Function7517d0, Function1ba6c0, g_actor31df300, g_player3230778, g_dataHandler219ded8, g_calendar21a05d0, g_nullHandle219e55c: GUESS(low); the names the merged units for these addresses use
+// TESPackage::UnlocksDoorsAtEnd, Actor::Function67f5b0, Actor::Function68cb60, PlayerCharacter::Function7517d0, Function1ba6c0, g_actor31df300, g_player3230778, g_dataHandler219ded8, g_calendar21a05d0, g_invalidHandle219e55c: GUESS(low); the names the merged units for these addresses use
 // ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::GetCharController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandlePtr: GUESS(low)
@@ -47,7 +47,7 @@ using ActorHandle = BSPointerHandle<Actor>;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
-extern const ObjectRefHandle g_nullHandle219e55c;  // rva: 0x219e55c
+extern const std::uint32_t g_invalidHandle219e55c;  // rva: 0x219e55c
 
 struct NiPoint3
 {
@@ -216,7 +216,9 @@ public:
     TESObjectCELL* parentCell;   // 60
     std::uint64_t  unk68;        // 68
     ExtraDataList  extraList;    // 70
+    std::uint8_t   unk88[0x18];  // 88
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 
 class Actor : public TESObjectREFR
@@ -276,7 +278,7 @@ public:
         }
     }
 
-    std::uint8_t      unk88[0x40];       // 088
+    std::uint8_t      unkA0[0x28];       // 0A0
     std::uint32_t     actorState1;       // 0C8
     std::uint8_t      unkCC[0x1C];       // 0CC
     std::uint32_t     boolBits;          // 0E8

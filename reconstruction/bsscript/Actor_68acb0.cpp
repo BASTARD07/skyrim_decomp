@@ -23,7 +23,7 @@
 ObjectRefHandle Actor::DropObject(TESBoundObject* a_object, ExtraDataList* a_extraList, std::int32_t a_count, const NiPoint3* a_dropLoc, const NiPoint3* a_rotate)
 {
     TESBoundObject* const boundObject = a_object->IsBoundObject() ? a_object : nullptr;
-    ObjectRefHandlePtr droppedRef{ ObjectRefHandle(g_nullHandle219e55c) };
+    ObjectRefHandlePtr droppedRef{ ObjectRefHandle() };
 
     if (currentProcess) {
         currentProcess->Function721110(boundObject, a_extraList);
@@ -42,7 +42,7 @@ ObjectRefHandle Actor::DropObject(TESBoundObject* a_object, ExtraDataList* a_ext
         }
         if (lootBag) {
             RemoveItem(boundObject, a_count, ITEM_REMOVE_REASON::kStoreInContainer, a_extraList, lootBag);
-            return g_nullHandle219e55c;
+            return ObjectRefHandle();
         }
     }
 

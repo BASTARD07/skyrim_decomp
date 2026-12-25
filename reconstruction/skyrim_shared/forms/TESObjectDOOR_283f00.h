@@ -17,6 +17,8 @@
 // ActorProcess, ActorProcess::GetFadeState: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim/ai/ActorProcess_6f5120
 // g_processLists219e570, g_actor31df300, g_player3230778: GUESS(low); as in the merged units skyrim/ai/ActorProcess_6f5820.h, skyrim/ai/FleePackage_7ba6b0.h and bsscript/Actor_a02de0.h
 // GetCurrentProcess, ProcessLists::Function786780, handle, a_reference, a_size, g_*, unk*: GUESS(low)
+// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// TESObjectREFR::unk20, TESObjectREFR::unk70, Actor::unkA0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -79,6 +81,15 @@ private:
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
+// What a placed object is, and where it stands.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    float           angle[3];         // 08
+    float           location[3];      // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
 class TESObjectREFR : public TESForm
 {
 public:
@@ -139,7 +150,14 @@ public:
 
     DoorTeleportData* GetTeleportData();  // callee at 0x301090
     ObjectRefHandle   CreateRefHandle();  // callee at 0x2f60c0
+
+    std::uint64_t  unk20[4];    // 20
+    OBJ_REFR       data;        // 40
+    TESObjectCELL* parentCell;  // 60
+    void*          loadedData;  // 68
+    std::uint64_t  unk70[6];    // 70
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class ActorProcess
 {
@@ -157,7 +175,7 @@ class Actor : public TESObjectREFR
 public:
     // Gives the process that runs this actor.
     ActorProcess* GetCurrentProcess() const { return currentProcess; }
-    std::uint8_t  unk20[0xD8];     // 20
+    std::uint8_t  unkA0[0x58];     // A0
     ActorProcess* currentProcess;  // F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");

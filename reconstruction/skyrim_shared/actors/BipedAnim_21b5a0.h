@@ -12,7 +12,8 @@
 // BipedAnim::RefreshPart, rebuild, owner, BipedAnim::refCount, kBipedSlotCount, g_bipedRefreshBlocked31df320: GUESS(low); as in the merged unit skyrim_shared/actors/BipedAnim_217dd0.h
 // TESObjectREFR::Function2e7570, PlayerCharacter::Function755000, a_light, Function21fcf0: GUESS(low); as in the merged units TESObjectREFR_2e7570.h, PlayerCharacter_755000.h and unmapped/support/FreeFunction_21fcf0.h
 // g_shadowSceneNode20d68b0, g_player3230778, g_playerHandle3230774: GUESS(low); as in the merged units skyrim/magic/ActorMagicCaster_5c19f0.h, bsscript/Actor_a02de0.h and skyrim_shared/saveload/BGSSaveLoadManager_6231f0.h
-// a_useShieldSlot, a_node, a_flag1, a_flag2, a_anim, a_object, ptr, ReferencePtr, kTorchSlot, kNoSlot, Slot01, Slot02: GUESS(low)
+// kHandToHandMelee: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BipedObjects.h
+// a_useShieldSlot, a_node, a_flag1, a_flag2, a_anim, a_object, ptr, ReferencePtr, kNoSlot, Slot01, Slot02: GUESS(low)
 // BIPOBJECT::unk28, BIPOBJECT::unk30, BIPOBJECT::unk38, BIPOBJECT::unk40, BIPOBJECT::unk48, BIPOBJECT::unk50, BIPOBJECT::unk58, BIPOBJECT::unk68, BIPOBJECT::unk70: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk04, unk1B, unk1C, unk2774: GUESS(low); regions no code here reads
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there

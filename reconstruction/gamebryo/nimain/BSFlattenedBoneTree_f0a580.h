@@ -15,7 +15,7 @@
 // pworldTransform, pfromChild, arOutBoneRef, apObject (all four in FindBoneByTransformVisitor here), BSFlattenedBoneTree::RecoverBoneIndex, apBoneWorldTransform, BSFlattenedBoneRef, BSFlattenedBoneRef::spBaseObj, BSFlattenedBoneRef::iBone: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FindBoneByTransformVisitor, a_base, a_bone: GUESS(low); the sibling visitor has no name of its own
 // NiMatrix3, NiMatrix3::entry, NiPoint3, x, y, z, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject::world: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); world at 0x7C as in RE/N/NiAVObject.h
-// NiAVObject::unk010, NiAVObject::unk0B0: GUESS(low)
+// NiAVObject::unk010, NiAVObject::unk0B0, BSFlattenedBoneTree::unk138: GUESS(low)
 // BoneEntry: CRASHLOGGER_PDB(59818@2026.10.24); only named here
 #pragma once
 
@@ -107,7 +107,9 @@ public:
     std::uint32_t numBones;           // 128
     std::uint32_t numPopulatedBones;  // 12C
     BoneEntry*    boneEntries;        // 130
+    std::uint8_t  unk138[0x30];       // 138; the map from names to bones
 };
+static_assert(sizeof(BSFlattenedBoneTree) == 0x168, "BSFlattenedBoneTree size");
 static_assert(offsetof(BSFlattenedBoneTree, boneEntries) == 0x130, "BSFlattenedBoneTree::boneEntries offset");
 
 // Names a bone: an object of its own, or a tree and the place of the bone in it.

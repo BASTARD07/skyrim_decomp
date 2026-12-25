@@ -18,8 +18,8 @@
 // BSTempEffect::unk14, BSTempEffect::unk25, BSTempEffect::unk26, BSTempEffect::unk2C, BSTempEffect::Slot02 to BSTempEffect::Slot35, ReferenceEffect::Slot36: GUESS(low); slots and fields this unit does not use
 // TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, BSHandleRefObject, BSHandleRefObject::QRefCount, BSHandleRefObject::kRefCountMask, ObjectRefHandle, BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESForm::unk1B, TESForm::unk1C, BSHandleRefObject::refCount, BSPointerHandle::handle, a_object: GUESS(low)
-// BSPointerHandle::operator!=, BSPointerHandle::a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the comparisons take both handles there
-// g_nullHandle219e55c: GUESS(low); the handle value of no object
+// BSPointerHandle::operator==, BSPointerHandle::a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the comparisons take both handles there
+// g_invalidHandle219e55c: GUESS(low); the handle value of no object
 // BSTArrayIterator, BSTArrayIterator::pEntry, apEntry, aRhs, iterator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray, BSTArray::data, BSTArray::begin, BSTArray::end, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::size, BSTArrayBase::empty, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::unk0C, BSTArrayBase::unk04: GUESS(low)
@@ -77,7 +77,6 @@ class BSPointerHandle
 public:
     explicit BSPointerHandle(T* a_object);  // callee at 0x17e640
 
-    bool operator!=(const BSPointerHandle& a_rhs) const { return handle != a_rhs.handle; }
     bool operator==(const BSPointerHandle& a_rhs) const { return handle == a_rhs.handle; }
 
     std::uint32_t handle;  // 00
@@ -85,7 +84,7 @@ public:
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
-extern const ObjectRefHandle g_nullHandle219e55c;  // rva: 0x219e55c
+extern const std::uint32_t g_invalidHandle219e55c;  // rva: 0x219e55c
 
 enum class TEMP_EFFECT_TYPE
 {
@@ -274,7 +273,7 @@ public:
     // Suspends every model and shader effect on the reference with the given handle.
     void SuspendReferenceTempEffects(ObjectRefHandle ahReference)
     {
-        if (ahReference != g_nullHandle219e55c) {
+        if (ahReference.handle != g_invalidHandle219e55c) {
             BSSpinLockGuard          lock(magicEffectsLock);
             const SuspendIfReference functor(ahReference);
             for (BSTempEffect* effect : magicEffects) {
@@ -287,5 +286,6 @@ private:
     std::uint8_t                      unk000[0x108];     // 000
     BSTArray<NiPointer<BSTempEffect>> magicEffects;      // 108
     SpinLock6437f0                    magicEffectsLock;  // 120
+    std::uint8_t                      unk128[0xC8];      // 128
 };
-static_assert(sizeof(ProcessLists) == 0x128, "ProcessLists partial view size");
+static_assert(sizeof(ProcessLists) == 0x1F0, "ProcessLists size");

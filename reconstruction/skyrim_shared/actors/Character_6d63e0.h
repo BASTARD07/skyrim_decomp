@@ -5,20 +5,21 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor_magic.cpp:689
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_2_f4.cpp:182
 // Actor::PreloadPermanentMagic, IsPermanentSpell, SpellData::GetSpell, SpellItem::Preload: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, SpellItem, SpellItem::GetSpellType, SpellType, kDisease, kAbility, kAddiction, SpellData, spells, levSpells, shouts, numSpells, TESActorBase, TESRace, actorEffects, Actor, Character, race: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// objectReference: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there in the reference data of TESObjectREFR
+// TESForm, TESObject, TESBoundObject, MagicItem, MagicItem::GetSpellType, SpellItem, SpellItem::GetSpellType, SpellType, kDisease, kAbility, kAddiction, SpellData, spells, levSpells, shouts, numSpells, TESActorBase, TESRace, actorEffects, Actor, Character, race: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// OBJ_REFR::objectReference (a member of Actor here): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there in the reference data of TESObjectREFR
+// kEveryActorAbility: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BGSDefaultObjectManager.h
 // BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::VisitWorn5d5af0, a_index, a_spell, Slot01 to Slot52, kPermanentMagicObject, unk*: GUESS(low); VisitWorn5d5af0 as in the merged skyrim_shared/refs/TESObjectREFR_5d5af0.h
+// Actor::VisitWorn5d5af0, a_index, a_spell, Slot01 to Slot52, unk*: GUESS(low); VisitWorn5d5af0 as in the merged skyrim_shared/refs/TESObjectREFR_5d5af0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// The virtual functions before GetSpellType belong to several classes and keep placeholder names.
+// The virtual functions this unit does not call keep placeholder names.
 class TESForm
 {
 public:
-    virtual ~TESForm();
+    virtual ~TESForm();  // 00
     virtual void Slot01();  // 01
     virtual void Slot02();  // 02
     virtual void Slot03();  // 03
@@ -77,6 +78,11 @@ public:
     virtual void Slot38();  // 38
     virtual void Slot39();  // 39
     virtual void Slot3A();  // 3A
+};
+
+class TESObject : public TESForm
+{
+public:
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D
@@ -90,6 +96,11 @@ public:
     virtual void Slot45();  // 45
     virtual void Slot46();  // 46
     virtual void Slot47();  // 47
+};
+
+class TESBoundObject : public TESObject
+{
+public:
     virtual void Slot48();  // 48
     virtual void Slot49();  // 49
     virtual void Slot4A();  // 4A
@@ -110,10 +121,16 @@ enum class SpellType : std::uint32_t
     kAddiction = 10
 };
 
-class SpellItem : public TESForm
+class MagicItem : public TESBoundObject
 {
 public:
-    virtual SpellType GetSpellType() const;  // 53
+    virtual SpellType GetSpellType() const = 0;  // 53
+};
+
+class SpellItem : public MagicItem
+{
+public:
+    SpellType GetSpellType() const override;  // 53
 
     // guess: loads what the spell will need before it is used.
     void Preload();  // callee at 0x150b80, declared only

@@ -10,14 +10,14 @@
 // Takes the torch off the body: its light goes out, the slot is refreshed, and the player forgets the light it kept for this body.
 void BipedAnim::RemoveBipedTorch(bool a_useShieldSlot)
 {
-    constexpr std::int32_t kTorchSlot = 32;
+    constexpr std::int32_t kHandToHandMelee = 32;  // guess: the torch counts as the bare hand here
     constexpr std::int32_t kNoSlot = -1;
 
     const ReferencePtr reference(actorRef);
     if (!reference) {
         return;
     }
-    const std::int32_t slot = a_useShieldSlot ? reference->GetShieldObjectSlot() : kTorchSlot;
+    const std::int32_t slot = a_useShieldSlot ? reference->GetShieldObjectSlot() : kHandToHandMelee;
     if (slot == kNoSlot) {
         return;
     }

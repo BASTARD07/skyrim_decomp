@@ -12,7 +12,7 @@
 // SummonCreatureEffect::GetCommandedActor: GUESS(low); a name for reading the handle
 // GetActorHandle, a_handle: GUESS(low); does what the pointer constructor of BSPointerHandle does in CommonLibSSE-NG
 // ActorRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
-// AIProcess::Function726ce0, a_commanderHandle, a_commanded, a_actor, g_invalidHandle219e55c, g_processLists219e570, SummonCreatureEffect::unkBA, Slot00 to Slot2E: GUESS(low)
+// AIProcess::Function726ce0, a_commanderHandle, a_commanded, a_actor, g_invalidHandle219e55c, g_processLists219e570, SummonCreatureEffect::unkBA, Slot01 to Slot2E: GUESS(low)
 // unk08, unk1B, unk1C, unk30, unk58, unk90, unkBB: GUESS(low); regions no code here reads
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
@@ -59,14 +59,17 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
+public:
+    std::uint8_t unk30[0x70];  // 30
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Actor : public TESObjectREFR
 {
 public:
     void Function6d87a0(Actor* a_commander, ActiveEffect* a_command);  // compared callee: 0x6d87a0
 
-    std::uint8_t unk30[0xC8];     // 30
+    std::uint8_t unkA0[0x58];     // A0
     AIProcess*   currentProcess;  // F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
@@ -80,7 +83,7 @@ public:
 class BSTempEffect
 {
 public:
-    virtual void Slot00();  // 00
+    virtual ~BSTempEffect();  // 00
     virtual void Slot01();  // 01
     virtual void Slot02();  // 02
     virtual void Slot03();  // 03
@@ -158,7 +161,7 @@ inline void GetActorHandle(Actor* a_actor, ActorHandle& a_handle)
 class ActiveEffect
 {
 public:
-    virtual void Slot00();  // 00
+    virtual ~ActiveEffect();  // 00
     virtual void Slot01();  // 01
     virtual void Slot02();  // 02
     virtual void Slot03();  // 03

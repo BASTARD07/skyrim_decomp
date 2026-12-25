@@ -30,7 +30,7 @@ bool BGSOverridePackCollection::ValidPackListForQuestFilter(TESForm* apForm, TES
                             valid = false;
                         } else if (!package->IsInitialized()) {
                             std::uint32_t questID = package->iOwnerQuestID;
-                            AddFormCompileIndex(questID, GetFormFile(package, kFirstFile));
+                            AddFormCompileIndex(questID, GetFormFile(package, kLastFile));
                             if (questID != a_quest->formID) {
                                 valid = false;
                             }

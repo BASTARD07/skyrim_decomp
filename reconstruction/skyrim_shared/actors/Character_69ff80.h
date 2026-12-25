@@ -55,14 +55,17 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
+public:
+    std::uint8_t unk30[0x70];  // 30
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Actor : public TESObjectREFR
 {
 public:
     bool IsFollowing(Actor* pTarget);  // compared: 0x69ff80
 
-    std::uint64_t unk30[25];       // 30
+    std::uint64_t unkA0[11];       // A0
     ActorProcess* currentProcess;  // F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");

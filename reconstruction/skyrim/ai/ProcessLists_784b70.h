@@ -86,5 +86,6 @@ private:
     SpinLock6437f0  globalEffectsLock;  // 100
     TempEffectArray magicEffects;       // 108
     SpinLock6437f0  magicEffectsLock;   // 120
+    std::uint8_t    unk128[0xC8];       // 128
 };
-static_assert(sizeof(ProcessLists) == 0x128, "ProcessLists partial view size");
+static_assert(sizeof(ProcessLists) == 0x1F0, "ProcessLists size");

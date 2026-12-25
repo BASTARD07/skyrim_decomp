@@ -8,7 +8,7 @@
 // IMovementState, MovementAgent::refCount, MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header MovementAgent.h
 // IMovementQueryPathFollowing::Unk_01 to IMovementQueryPathFollowing::Unk_14: GUESS(low); placeholders, the first three as in the merged IMovementQueryPathFollowing.h
 // Function11cea10: GUESS(low); declared as in MovementAgentPathFollowerStandard_11cea10.h, slot 0B
-// IterateOverNextNodes, INodeVisitor, INodeVisitor::operator(), arVisitor, pNode, fParameter, fDistance, MovementAgentPathFollowerStandard::fLastParameter (currentParameter here), eState, MovementAgentPathFollowerStandard::spPath (solution here), PATH_FOLLOWER_STATE, ComputeDistanceBetweenParameters, fFromParameter, fToParameter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member spellings are shared with the unit for 0x11d0080; IterateOverNextNodes is slot 13 of the class's virtual table for the base at 28
+// IterateOverNextNodes, INodeVisitor, INodeVisitor::operator(), arVisitor, pNode, fParameter, fDistance, MovementAgentPathFollowerStandard::fLastParameter (currentParameter here), eState, MovementAgentPathFollowerStandard::spPath (path here), PATH_FOLLOWER_STATE, ComputeDistanceBetweenParameters, fFromParameter, fToParameter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); path is the name merged units of this class use; IterateOverNextNodes is slot 13 of the class's virtual table for the base at 28
 // HasValidPath, PATH_FOLLOWER_STATE::PATH_START (kPathStart here), PATH_FOLLOWER_STATE::PLAYING_START_IDLE (kPlayingStartIdle here), PATH_FOLLOWER_STATE::ROTATE_BEFORE_MOVING (kRotateBeforeMoving here), PATH_FOLLOWER_STATE::FOLLOWING_PATH_FIRST_HALF (kFollowingPathFirstHalf here), PATH_FOLLOWER_STATE::UNUSED_WAS_PICK_END_IDLE (kUnusedWasPickEndIdle here), PATH_FOLLOWER_STATE::PLAYING_END_IDLE (kPlayingEndIdle here), PATH_FOLLOWER_STATE::ROTATE_AFTER_MOVING (kRotateAfterMoving here), PATH_FOLLOWER_STATE::WAITING_FOR_FULL_STOP (kWaitingForFullStop here), PATH_FOLLOWER_STATE::FOLLOWING_PATH_SECOND_HALF (kFollowingPathSecondHalf here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the state names in this project's spelling; which states count follows the listing
 // BSPathingSolution, currentPathingNodes, BSPathingNode, BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, actionAtNode, MovementMessage: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header skyrim_shared/pathfinding/BSPathingNode.h
 // NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -194,7 +194,7 @@ public:
                 eState == PATH_FOLLOWER_STATE::kUnusedWasPickEndIdle || eState == PATH_FOLLOWER_STATE::kPlayingEndIdle ||
                 eState == PATH_FOLLOWER_STATE::kRotateAfterMoving || eState == PATH_FOLLOWER_STATE::kWaitingForFullStop ||
                 eState == PATH_FOLLOWER_STATE::kFollowingPathSecondHalf) &&
-               solution && !solution->currentPathingNodes.empty();
+               path && !path->currentPathingNodes.empty();
     }
 
     std::uint8_t        unk48[0xB8];       // 048
@@ -202,8 +202,8 @@ public:
     std::uint8_t        unk104[0x14];      // 104
     PATH_FOLLOWER_STATE eState;            // 118
     std::uint8_t        unk11C[0xC];       // 11C
-    BSPathingSolution*  solution;          // 128
+    BSPathingSolution*  path;              // 128
 };
 static_assert(offsetof(MovementAgentPathFollowerStandard, currentParameter) == 0x100, "currentParameter offset");
 static_assert(offsetof(MovementAgentPathFollowerStandard, eState) == 0x118, "eState offset");
-static_assert(offsetof(MovementAgentPathFollowerStandard, solution) == 0x128, "solution offset");
+static_assert(offsetof(MovementAgentPathFollowerStandard, path) == 0x128, "path offset");

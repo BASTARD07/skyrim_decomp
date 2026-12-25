@@ -21,7 +21,7 @@ bool MovementAgentPathFollowerStandard::Function11cea10(float turn, float turnSp
             float time = 0.0f;
             float distance = 0.0f;
             Function_120ff20(speed, acceleration, time, distance);
-            *result = Function11da150(solution, currentParameter, distance, turn, turnSpeed, acceleration, limit);
+            *result = Function11da150(path, currentParameter, distance, turn, turnSpeed, acceleration, limit);
         } else {
             success = false;
         }

@@ -12,7 +12,10 @@
 // BSFlattenedBoneTree: EXE_RTTI; the owner of such a map, a partial view that nothing here uses
 // BSFlattenedBoneTree::numBones, BSFlattenedBoneTree::numPopulatedBones, BSFlattenedBoneTree::boneEntries, BSFlattenedBoneTree::boneMap, BoneEntry: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTHashMapBase, BSTHashMapBase::CopyTo, arRhs (the parameter of CopyTo): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); written out for the map of a bone tree, from names to places
-// BSTHashMapBase::unk00, BSTHashMapBase::table, BSFlattenedBoneTree::unk000: GUESS(low)
+// BSTHashMapBase::unk00, BSTHashMapBase::table: GUESS(low)
+// NiObject, NiObject::GetRTTI, NiObject::AsNode, NiAVObject, NiNode, NiNode::children, NiTObjectArray, NiTObjectArray::_data, NiTObjectArray::_capacity, NiTObjectArray::_freeIdx, NiRTTI, NiMatrix3, NiMatrix3::entry, NiPoint3, x, y, z, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject::world: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, as in BSFlattenedBoneTree_f0a580.h
+// NiRefObject, NiPointer: declared in gamebryo/nimain/NiPointer.h
+// NiAVObject::unk010, NiAVObject::unk0B0: GUESS(low)
 // BSTScatterTableBase, BSTScatterTableBase::Clear, BSTScatterTableBase::KillTable, BSTScatterTableBase::NoOpFunctor, arKey, arValue, uiSize, uiFree, uiLastFree, pTerminator, pTable, Entry, Entry::key, Entry::value, BSTScatterTableEntry::pNext (Entry::pNext here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); written out for one key and value type
 // BSTScatterTableBase::SetAtImpl, NoOpPreviousValueFunctor, arPreviousValue: SYMBOLS(fo4-pdb) STANDIN; as in the merged unit unmapped/support/ScatterTable_ef51b0.h
 // ScatterIterator::pCurrent, ScatterIterator::pEnd (both in BSTScatterTableIterator here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -22,6 +25,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "gamebryo/nimain/NiPointer.h"
 
 // A pooled string.
 struct BSFixedString
@@ -154,13 +159,71 @@ public:
 };
 static_assert(offsetof(BSTHashMapBase, table) == 0x8, "BSTHashMapBase::table offset");
 
+struct NiMatrix3
+{
+    float entry[3][3];  // 00
+};
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+struct NiTransform
+{
+    NiMatrix3 rotate;     // 00
+    NiPoint3  translate;  // 24
+    float     scale;      // 30
+};
+static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
+
+class NiRTTI;
+class NiNode;
+
+class NiObject : public NiRefObject
+{
+public:
+    virtual const NiRTTI* GetRTTI() const;  // 02
+    virtual NiNode*       AsNode();         // 03
+};
+
+class NiAVObject : public NiObject
+{
+public:
+    std::uint8_t unk010[0x6C];  // 010
+    NiTransform  world;         // 07C
+    std::uint8_t unk0B0[0x60];  // 0B0
+};
+static_assert(offsetof(NiAVObject, world) == 0x7C, "NiAVObject::world offset");
+static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
+
+// The slots of an engine array of objects.
+template <class T>
+class NiTObjectArray
+{
+public:
+    virtual ~NiTObjectArray();  // 00
+
+    T*            _data;      // 08
+    std::uint16_t _capacity;  // 10
+    std::uint16_t _freeIdx;   // 12
+};
+
+class NiNode : public NiAVObject
+{
+public:
+    NiTObjectArray<NiPointer<NiAVObject>> children;  // 110
+};
+static_assert(offsetof(NiNode, children) == 0x110, "NiNode::children offset");
+
 struct BoneEntry;
 
 // A node that keeps the bones below it in one array and finds them by name through the map.
-class BSFlattenedBoneTree
+class BSFlattenedBoneTree : public NiNode
 {
 public:
-    std::uint8_t   unk000[0x128];      // 000
     std::uint32_t  numBones;           // 128
     std::uint32_t  numPopulatedBones;  // 12C
     BoneEntry*     boneEntries;        // 130

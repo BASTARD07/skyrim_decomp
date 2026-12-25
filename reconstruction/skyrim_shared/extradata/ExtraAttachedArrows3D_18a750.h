@@ -33,7 +33,7 @@ public:
     virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24(); virtual void Slot25();
     virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot2A(); virtual void Slot2B();
     virtual void Slot2C(); virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30(); virtual void Slot31();
-    virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36(); virtual void Slot37();
+    virtual void Slot32(); virtual void Slot33(); virtual void Slot34();
 
     std::uint64_t unk10[4];  // 10
     NiNode* parent;          // 30
@@ -43,6 +43,7 @@ static_assert(offsetof(NiAVObject, parent) == 0x30, "NiAVObject::parent offset")
 class NiNode : public NiAVObject
 {
 public:
+    virtual void Slot35(); virtual void Slot36(); virtual void Slot37();
     virtual void DetachChild2(NiAVObject* a_child);  // 38
 };
 

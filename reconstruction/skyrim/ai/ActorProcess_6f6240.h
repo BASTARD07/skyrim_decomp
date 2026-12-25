@@ -14,7 +14,7 @@
 // Actor, Actor::race, TESRace, TESRace::phonemeTargets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, as in RE/A/Actor.h and RE/T/TESRace.h
 // TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, BSHandleRefObject, BSHandleRefObject::_refCount, BSAnimationGraphEvent, BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, bases as in RE/T/TESObjectREFR.h
 // TESForm::unk1B, TESForm::unk1C, BSHandleRefObject::unk0C: GUESS(low)
-// Actor::unk040, TESRace::unk000, TESRace::unk10C, TESRace::HasFaceGenHead, TESRace::GetPhonemeCount: GUESS(low)
+// TESObjectREFR::unk040, Actor::unk0A0, TESRace::unk000, TESRace::unk10C, TESRace::HasFaceGenHead, TESRace::GetPhonemeCount: GUESS(low)
 // RACE_DATA::flags (TESRace::flags here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in the race data (RACE_DATA) of RE/T/TESRace.h
 // IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableFloat, a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a base class of a reference, at 0x38, as in RE/T/TESObjectREFR.h
 // Obj243ed0, Obj243ed0::GetValue: declared in unmapped/support/Obj243ed0.h
@@ -158,13 +158,15 @@ public:
 // A placed object, a partial view.
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
+public:
+    std::uint8_t unk040[0x60];  // 040
 };
-static_assert(sizeof(TESObjectREFR) == 0x40, "TESObjectREFR partial view size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Actor : public TESObjectREFR
 {
 public:
-    std::uint8_t unk040[0x1B8];  // 040
+    std::uint8_t unk0A0[0x158];  // 0A0
     TESRace*     race;           // 1F8
 };
 static_assert(offsetof(Actor, race) == 0x1F8, "Actor::race offset");

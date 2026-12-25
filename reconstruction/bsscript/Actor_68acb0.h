@@ -27,7 +27,7 @@
 // TESObjectCELL::CreateLootBagAtRef: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the function is Actor_DropObject there
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, BSHandleRefObject::IncRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, ObjectRefHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged header skyrim_shared/refs/BSPointerHandleLookup.h, here with a handle that has the constructors CommonLibSSE-NG declares
 // BSHandleRefObject::refCount, BSHandleRefObject::unk0C, NiPointer::ptr, BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, a_out, BSPointerHandleSmartPointer, ObjectRefHandlePtr: STANDIN GUESS(low); the names that merged header uses
-// Function2c51d0, AIProcess::Function721110, InventoryEntryData::Function228e80, Actor::Function6c8690, ActorEquipManager::Function6dc220, g_nullHandle219e55c: GUESS(low); callees and data named by address
+// Function2c51d0, AIProcess::Function721110, InventoryEntryData::Function228e80, Actor::Function6c8690, ActorEquipManager::Function6dc220, g_invalidHandle219e55c: GUESS(low); callees and data named by address
 // unk00, unk08, unk14, unk1B, unk30, unk48, unk68, unk88, boundObject, droppedRef, cell, lootBag, maxValue, ammoCount, entry, Unk_NN slots, a_argN parameters: GUESS(low)
 // Adapted bodies: GetHandle from the first cited sibling file; TESForm::GetFormType and TESObjectREFR::GetObjectReference from CommonLibSSE-NG@b93280e include/RE/T/TESForm.h:289 and TESObjectREFR.h:411 (MIT); the handle lookup block from skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
@@ -119,11 +119,14 @@ private:
     T* ptr;  // 00
 };
 
+extern const std::uint32_t g_invalidHandle219e55c;  // rva: 0x219e55c
+
 template <class T>
 class BSPointerHandle
 {
 public:
-    BSPointerHandle() : handle(0) {}
+    // The handle that names nothing.
+    BSPointerHandle() : handle(g_invalidHandle219e55c) {}
     explicit BSPointerHandle(T* a_object);  // callee at 0x17e640 for TESObjectREFR
     BSPointerHandle(const BSPointerHandle& a_rhs) : handle(a_rhs.handle) {}
 
@@ -198,7 +201,6 @@ class BSTSmartPointer;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
-extern const ObjectRefHandle g_nullHandle219e55c;  // rva: 0x219e55c
 
 class Setting
 {
@@ -380,8 +382,9 @@ public:
     TESObjectCELL* parentCell;   // 60
     std::uint64_t  unk68;        // 68
     ExtraDataList  extraList;    // 70
-    std::uint8_t   unk88[0x70];  // 88
+    std::uint8_t   unk88[0x18];  // 88
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
 
@@ -389,7 +392,7 @@ static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::paren
 inline ObjectRefHandle GetHandle(TESObjectREFR* a_ref)
 {
     if (a_ref && (a_ref->refCount & BSHandleRefObject::kRefCountMask) == 0) {
-        return g_nullHandle219e55c;
+        return ObjectRefHandle();
     }
     return ObjectRefHandle(a_ref);
 }
@@ -418,7 +421,8 @@ public:
     InventoryEntryData* Function68ab80(std::int32_t a_arg1);  // callee at 0x68ab80
     void Function6c8690(const BSTSmartPointer<BipedAnim>& a_arg1, bool a_arg2);  // callee at 0x6c8690
 
-    AIProcess* currentProcess;  // F8
+    std::uint8_t unkA0[0x58];     // A0
+    AIProcess*   currentProcess;  // F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 

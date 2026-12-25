@@ -11,10 +11,9 @@
 // BSSimpleList::RemoveAll: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // TESTopicInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // GetAt: SYMBOLS(tesv-2013-map) STANDIN; as in the merged lookup named above
-// TESTopicInfo::Function3f31b0, TESTopicInfo::Function3f4a40, TESTopicInfo::RemoveFirst, InfoList, InfoListTable, InfoListTable::Entry, InfoListTable::SetAt, previous, InfoListMap, InfoListMap::RemoveAt, InfoListMap::table, g_infoLists209df38: GUESS(low)
-// NoOpPreviousValueFunctor, SetAtImpl: SYMBOLS(fo4-pdb) STANDIN; as in the merged bscore/BSTScatterTable.h
+// TESTopicInfo::Function3f31b0, TESTopicInfo::Function3f4a40, TESTopicInfo::RemoveFirst, InfoList, InfoListTable, InfoListTable::Entry, InfoListMap, InfoListMap::RemoveAt, InfoListMap::table, g_infoLists209df38: GUESS(low)
 // Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// key, value, capacity, freeCount, lastFree, sentinel, entries, a_key, a_value, a_previous, hash, found, entry, list, unk*: GUESS(low)
+// key, value, capacity, freeCount, lastFree, sentinel, entries, a_key, a_value, hash, found, entry, list, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -75,11 +74,6 @@ public:
 class TESTopicInfo;
 using InfoList = BSSimpleList<TESTopicInfo*>;
 
-// Stands for a caller that does not ask for the value an insert replaces.
-struct NoOpPreviousValueFunctor
-{
-};
-
 // The table that keeps a list for a topic info. Entries whose keys share a place are chained.
 class InfoListTable
 {
@@ -91,15 +85,6 @@ public:
         Entry* next;              // 10; null in a free slot
     };
     static_assert(sizeof(Entry) == 0x18, "InfoListTable::Entry size");
-
-    bool SetAtImpl(const TESTopicInfo* const& a_key, InfoList* const& a_value, NoOpPreviousValueFunctor& a_previous);  // compared callee: 0x3f38c0
-
-    // Stores a value under a key.
-    void SetAt(const TESTopicInfo* a_key, InfoList* a_value)
-    {
-        NoOpPreviousValueFunctor previous;
-        SetAtImpl(a_key, a_value, previous);
-    }
 
     // Copies the value stored for a key and says whether there was one. A miss leaves the output as it was.
     bool GetAt(const TESTopicInfo* const& a_key, InfoList*& a_value) const

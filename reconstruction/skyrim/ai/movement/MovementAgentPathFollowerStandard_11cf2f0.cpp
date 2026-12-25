@@ -19,10 +19,10 @@ bool MovementAgentPathFollowerStandard::IterateOverNextNodes(INodeVisitor& arVis
         std::uint32_t index = static_cast<std::uint32_t>(std::ceil(parameter));
         float         distance = 0.0f;
         bool          keepGoing = true;
-        while (keepGoing && index < solution->currentPathingNodes.size()) {
-            const BSPathingNode& node = solution->currentPathingNodes[index];
+        while (keepGoing && index < path->currentPathingNodes.size()) {
+            const BSPathingNode& node = path->currentPathingNodes[index];
             const float          nodeParameter = static_cast<float>(index);
-            distance += solution->ComputeDistanceBetweenParameters(parameter, nodeParameter);
+            distance += path->ComputeDistanceBetweenParameters(parameter, nodeParameter);
             parameter = nodeParameter;
             ++index;
             keepGoing = arVisitor(&node, nodeParameter, distance) != 0;

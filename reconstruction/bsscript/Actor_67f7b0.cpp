@@ -87,7 +87,7 @@ void Actor::EvaluatePackage(bool a_immediate, bool a_resetAI)
                         if (controller) {
                             controller->flags &= ~static_cast<std::uint32_t>(CHARACTER_FLAGS::kChaseBip);
                         }
-                        const ObjectRefHandle furniture(g_nullHandle219e55c);
+                        const ObjectRefHandle furniture{ g_invalidHandle219e55c };
                         currentProcess->Function7246a0(this, SIT_SLEEP_STATE::kNormal, furniture, -1);
                         Function68cb60(-1, nullptr);
                         break;

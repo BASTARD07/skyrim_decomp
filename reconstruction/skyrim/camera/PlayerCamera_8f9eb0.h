@@ -19,7 +19,7 @@
 // empty, back, pop_back, state: STANDIN GUESS(low); as in the merged unit PlayerCamera_8fc8a0.h
 // BSTSmallArray, BSTArray::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one class as in the merged unit PlayerCamera_8fc8a0.h
 // BSTSmartPointer::element_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ptr, a_ptr, a_from, a_to, a_duration, a_type, Find::count, Storage, storage, localValues, unk04, unk74, unk08, unk30, kDefault, kNotFound, g_bleedoutTransitionTime20ba4b0: GUESS(low)
+// ptr, a_ptr, a_from, a_to, a_duration, a_type, Find::count, Storage, storage, localValues, unk04, unk74, unk08, unk30, unk38, kDefault, kNotFound, g_bleedoutTransitionTime20ba4b0: GUESS(low)
 // BSTSmallArrayHeapAllocator::capacity, BSTSmallArrayHeapAllocator::local, BSTSmallArrayHeapAllocator::heap, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the members and accessors there
 #pragma once
 
@@ -174,9 +174,9 @@ public:
 
     std::uint8_t                    unk08[0x20];   // 08
     BSTSmartPointer<TESCameraState> currentState;  // 28
-    std::uint8_t                    unk30[0x10];   // 30
+    std::uint8_t                    unk30[0x8];    // 30
 };
-static_assert(sizeof(TESCamera) == 0x40, "the camera part and the word before the saved states");
+static_assert(sizeof(TESCamera) == 0x38, "TESCamera size");
 
 class PlayerCamera : public TESCamera
 {
@@ -195,6 +195,7 @@ public:
         return cameraStates[CameraStates::kFirstPerson].get();
     }
 
+    std::uint64_t                                                        unk38;                                // 38
     BSTSmallArray<BSTSmartPointer<TESCameraState>, CameraStates::kTotal> tempReturnStates;                     // 40
     BSTSmartPointer<TESCameraState>                                      cameraStates[CameraStates::kTotal];  // B8
 };

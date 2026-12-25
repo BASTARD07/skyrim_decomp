@@ -213,4 +213,4 @@ public:
     BSTSmartPointer<MapLookHandler> lookHandler;  // 48
     BSTSmartPointer<MapZoomHandler> zoomHandler;  // 50
 };
-static_assert(sizeof(MapMenu) == 0x58, "end of the map menu's input handlers");
+static_assert(offsetof(MapMenu, zoomHandler) == 0x50, "MapMenu::zoomHandler offset");

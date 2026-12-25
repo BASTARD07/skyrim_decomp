@@ -19,7 +19,7 @@ inline bool IsPermanentSpell(const SpellItem* a_spell)
 // worn items and one spell of the default objects.
 void Actor::PreloadPermanentMagic()
 {
-    constexpr std::uint32_t kPermanentMagicObject = 0x18;
+    constexpr std::uint32_t kEveryActorAbility = 24;  // the default object that every actor has as an ability
 
     for (std::uint32_t i = 0;; ++i) {
         const SpellData* data = objectReference->actorEffects;
@@ -44,7 +44,7 @@ void Actor::PreloadPermanentMagic()
         }
     }
     VisitWorn5d5af0();
-    if (TESForm* form = BGSDefaultObjectManager::GetDefaultObject(kPermanentMagicObject)) {
+    if (TESForm* form = BGSDefaultObjectManager::GetDefaultObject(kEveryActorAbility)) {
         SpellItem* spell = dynamic_cast<SpellItem*>(form);
         if (spell && IsPermanentSpell(spell)) {
             spell->Preload();

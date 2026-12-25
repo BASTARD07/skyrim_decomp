@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (opened after the draft; the accessor follows CommonLibSSE-NG; CC0-1.0)
 // MovementAgentPathFollowerStandard, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent: EXE_RTTI; partial views, bases at the offsets RTTI gives
 // MovementAgent::refCount, MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header MovementAgent.h
-// turn, turnSpeed, acceleration, limit, result, MovementAgentPathFollowerStandard::fLastParameter (currentParameter here), eState, MovementAgentPathFollowerStandard::spPath (solution here), PATH_FOLLOWER_STATE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member spellings are shared with the unit for 0x11d0080
+// turn, turnSpeed, acceleration, limit, result, MovementAgentPathFollowerStandard::fLastParameter (currentParameter here), eState, MovementAgentPathFollowerStandard::spPath (path here), PATH_FOLLOWER_STATE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); path is the name merged units of this class use
 // IMovementQueryPathFollowing::Unk_01 to IMovementQueryPathFollowing::Unk_14: GUESS(low); placeholders, the first three as in the merged IMovementQueryPathFollowing.h
 // MovementAgentPathFollowerStandard::IterateOverNextNodes (in the interface here), IMovementQueryPathFollowing::INodeVisitor, INodeVisitor::operator(), pNode, fParameter, fDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared as in MovementAgentPathFollowerStandard_11cf2f0.h, slot 13
 // Function11cea10: GUESS(low); the cited sibling has no name for it either; slot 0B of the class's virtual table for the base at 28
@@ -210,7 +210,7 @@ public:
                 eState == PATH_FOLLOWER_STATE::kUnusedWasPickEndIdle || eState == PATH_FOLLOWER_STATE::kPlayingEndIdle ||
                 eState == PATH_FOLLOWER_STATE::kRotateAfterMoving || eState == PATH_FOLLOWER_STATE::kWaitingForFullStop ||
                 eState == PATH_FOLLOWER_STATE::kFollowingPathSecondHalf) &&
-               solution && !solution->currentPathingNodes.empty();
+               path && !path->currentPathingNodes.empty();
     }
 
     std::uint8_t        unk48[0xB8];       // 048
@@ -218,8 +218,8 @@ public:
     std::uint8_t        unk104[0x14];      // 104
     PATH_FOLLOWER_STATE eState;            // 118
     std::uint8_t        unk11C[0xC];       // 11C
-    BSPathingSolution*  solution;          // 128
+    BSPathingSolution*  path;              // 128
 };
 static_assert(offsetof(MovementAgentPathFollowerStandard, currentParameter) == 0x100, "currentParameter offset");
 static_assert(offsetof(MovementAgentPathFollowerStandard, eState) == 0x118, "eState offset");
-static_assert(offsetof(MovementAgentPathFollowerStandard, solution) == 0x128, "solution offset");
+static_assert(offsetof(MovementAgentPathFollowerStandard, path) == 0x128, "path offset");

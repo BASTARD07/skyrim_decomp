@@ -16,7 +16,7 @@
 // NiRefObject, NiPointer, BSFaceGenModelMeshData, BSFaceGenModel, BSFaceGenMorphData, BSFaceGenNiNode, BSTriShape, BSIntrusiveRefCounted: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // DeleteThis, DecRefCount, _refCount, _ptr, DecRef, faceNode, faceShape, triData, morphData, modelMeshData, BSFaceGenModel::unk18: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TriEntry, TriEntry::CompareExchangeState, TriEntry::state, TriEntryQueue::Enqueue, TriEntryQueue::Function42ee60, TriEntryQueue::count: GUESS(low) STANDIN; shaped as in the merged unmapped/support/Handle42a5f0.h
-// g_triEntryDB31e1180, releaseQueue, database, a_entry, a_order, a_desired, a_expected, refCount, count, held, current, expected, done, kLoadedOneRef, kReleasing, unk*: GUESS(low)
+// g_triEntryDB31e1180, releaseQueue, database, a_entry, a_order, a_desired, a_expected, refCount, count, held, current, expected, done, kLoadedOneRef, kReady, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -119,11 +119,12 @@ extern TriEntryDB* g_triEntryDB31e1180;  // rva: 0x31e1180
 class TriHandle
 {
 public:
-    // Gives the reference back. The last one of a loaded entry marks the entry as being released and queues it.
+    // Gives the reference back. The last one of a loaded entry sets the state to ready, without holders, and queues the entry for
+    // release.
     ~TriHandle()
     {
         constexpr long kLoadedOneRef = 0x30000001;
-        constexpr long kReleasing = 0x40000000;
+        constexpr long kReady = 0x40000000;
         TriEntry* const held = pEntry;
         if (!held) {
             return;
@@ -134,7 +135,7 @@ public:
         do {
             const long expected = current;
             if (expected == kLoadedOneRef) {
-                current = held->CompareExchangeState(kReleasing, expected);
+                current = held->CompareExchangeState(kReady, expected);
                 if (current == expected) {
                     database->releaseQueue.Enqueue(held);
                     return;

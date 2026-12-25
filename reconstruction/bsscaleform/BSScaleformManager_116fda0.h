@@ -326,7 +326,7 @@ public:
         std::int32_t       top = 0;
         if (g_flag3336401) {
             height = static_cast<std::int32_t>((g_value20d6870 - g_value20d6874) * static_cast<float>(height));
-            top = static_cast<std::uint32_t>(fullHeight - height) / 2;
+            top = (fullHeight - height) / 2u;
         }
 
         const float  aspect = static_cast<float>(g_screenWidth) / static_cast<float>(g_screenHeight);

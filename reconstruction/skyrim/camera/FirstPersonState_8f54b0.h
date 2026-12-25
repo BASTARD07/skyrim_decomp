@@ -131,6 +131,8 @@ public:
 static_assert(offsetof(TESCameraState, camera) == 0x10, "TESCameraState::camera offset");
 static_assert(sizeof(TESCameraState) == 0x20, "TESCameraState size");
 
+// Slots: the virtual table of this class has seven, and the compared ProcessButton stands in 06 of FirstPersonState's table for this
+// base. The order of 02 to 05 is that of the CrashLogger type; the community header numbers an older version without 02 and 03.
 class PlayerInputHandler
 {
 public:

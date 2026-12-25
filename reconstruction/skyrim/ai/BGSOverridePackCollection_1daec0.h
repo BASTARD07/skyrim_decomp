@@ -12,7 +12,7 @@
 // BGSOverridePackCollection, BGSListForm, BGSListForm::forms, TESPackage, TESPackage::ownerQuest, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, offsets as in RE/B/BGSListForm.h and RE/T/TESPackage.h
 // BGSOverridePackCollection::ValidPackListForQuestFilter, apForm, TESPackage::iOwnerQuestID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESPackage::IsInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in TESForm there, with the body shape of the first cited sibling
-// a_quest, kInitializedBit, kPackageFormType, kFormListFormType, kFirstFile, TESPackage::unk20: GUESS(low); the two form type values are Package and FormList of RE/F/FormTypes.h
+// a_quest, kInitializedBit, kPackageFormType, kFormListFormType, kLastFile, TESPackage::unk20: GUESS(low); the two form type values are Package and FormList of RE/F/FormTypes.h
 // GetFormFile, AddFormCompileIndex, a_form, a_index, a_id, a_file: GUESS(low); as in the merged unit skyrim/camera/BGSCameraPath_316990.h
 // BSTArrayIterator, BSTArrayIterator::pEntry, apEntry, aRhs, iterator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray, BSTArray::data, BSTArray::begin, BSTArray::end, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::size, BSTArrayBase::empty, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -30,7 +30,8 @@ void     AddFormCompileIndex(std::uint32_t& a_id, TESFile* a_file);  // callee a
 
 constexpr FormType     kPackageFormType = static_cast<FormType>(0x4F);
 constexpr FormType     kFormListFormType = static_cast<FormType>(0x5B);
-constexpr std::int32_t kFirstFile = -1;
+// A negative index asks for the last file a form comes from.
+constexpr std::int32_t kLastFile = -1;
 
 class BSTArrayHeapAllocator
 {

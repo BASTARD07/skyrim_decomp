@@ -16,6 +16,7 @@ namespace
     inline const char* GetFileExtension(const char* a_path)
     {
         const char* extension = nullptr;
+        // The character is kept as an int, as the character functions of the C library take it.
         while (const int character = *a_path) {
             ++a_path;
             if (character == '.') {

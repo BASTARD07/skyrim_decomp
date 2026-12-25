@@ -7,7 +7,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: CombatAreaHoldPosition::Update and CombatAreaReference::Update are split as in the first and second cited sibling bodies (CC0-1.0); the first one checks its hold areas instead of the reach, and the second one moves a shape instead of a location. The location copy and the timer helpers have the shape of the merged units CombatAreaReference_80ee00.h and CombatBehaviorSavedData.h
 // CombatAreaHoldPosition, CombatAreaReference, CombatAreaRadius, CombatArea, CombatObject: EXE_RTTI
-// CombatAreaHoldPosition::Update, CombatAreaReference::Update, CombatArea::pCombatController, CombatAreaReference::UpdateTimer (a member of CombatArea here), CombatArea::bActive, CombatAreaReference::hRef, CombatAreaReference::UpdateRefTimer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the two updates are not declared virtual here, because their slots are not known
+// CombatAreaHoldPosition::Update, CombatAreaReference::Update, CombatArea::pCombatController, CombatAreaReference::UpdateTimer (a member of CombatArea here), CombatArea::bActive, CombatAreaReference::hRef, CombatAreaReference::UpdateRefTimer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the updates are slot 0B in the virtual tables of these classes
+// CombatArea::Update: GUESS(low); the slot under the name of its overrides
+// CombatArea::Unk_05 to CombatArea::Unk_0A: GUESS(low)
 // NiRefObject, NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, AITimer, AITimer::aiTimer, AITimer::timer, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatController, CombatController::attackerHandle, CombatController::inventory, CombatController::IsFleeing, CombatInventory, CombatInventory::maximumRange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, as in RE/C/CombatController.h and RE/C/CombatInventory.h
 // CombatController::GetAttackerHandle, CombatController::unk00, CombatController::unk18, CombatInventory::unk000: GUESS(low)
@@ -140,9 +142,18 @@ public:
     virtual void          LoadGame(BGSLoadGameBuffer* a_buffer);  // 04
 };
 
+// The slots are those of the class's virtual table; the ones without a name are placeholders.
 class CombatArea : public CombatObject
 {
 public:
+    virtual void Unk_05() = 0;  // 05
+    virtual void Unk_06() = 0;  // 06
+    virtual void Unk_07() = 0;  // 07
+    virtual void Unk_08() = 0;  // 08
+    virtual void Unk_09() = 0;  // 09
+    virtual void Unk_0A() = 0;  // 0A
+    virtual void Update();      // 0B
+
     CombatController* pCombatController;  // 10
     TESForm*          areaForm;           // 18
     AITimer           UpdateTimer;        // 20
@@ -164,7 +175,7 @@ class CombatAreaReference : public CombatAreaRadius
 public:
     // Moves the area to its reference four times a second. The area is given up when the reference is gone, and stays where it is
     // when the reference is the owner.
-    void Update()
+    void Update() override  // 0B
     {
         if (UpdateRefTimer.IsElapsed()) {
             if (hRef.handle) {
@@ -189,5 +200,5 @@ static_assert(offsetof(CombatAreaReference, UpdateRefTimer) == 0x54, "CombatArea
 class CombatAreaHoldPosition : public CombatAreaReference
 {
 public:
-    void Update();
+    void Update() override;  // 0B, compared: 0x80f730
 };

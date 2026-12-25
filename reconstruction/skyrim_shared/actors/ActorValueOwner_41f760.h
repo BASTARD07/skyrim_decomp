@@ -149,7 +149,8 @@ public:
     std::uint16_t    unk12;                 // 12
     std::uint32_t    unk14;                 // 14
 };
-static_assert(sizeof(TESObjectREFR) + sizeof(MagicTarget) == 0xB8, "offset of the actor value owner in Actor");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner
 {

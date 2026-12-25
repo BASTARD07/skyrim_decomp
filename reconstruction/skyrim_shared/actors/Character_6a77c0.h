@@ -83,8 +83,9 @@ public:
 
     std::uint8_t unk00[0x1A];  // 00
     FormType formType;         // 1A
-    std::uint8_t unk1B[0xAD];  // 1B
+    std::uint8_t unk1B[0x85];  // 1B
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, formType) == 0x1A, "TESObjectREFR::formType offset");
 
 struct ActorState1
@@ -120,6 +121,7 @@ public:
     // Any fly state but zero means in the air.
     bool IsFlying() const { return actorState1.flyState != 0; }
 
+    std::uint8_t unk0A0[0x28];           // 0A0
     ActorState1 actorState1;             // 0C8
     std::uint8_t unk0CC[0x94];           // 0CC
     CombatController* combatController;  // 160

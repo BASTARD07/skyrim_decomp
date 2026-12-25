@@ -7,11 +7,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_5_o2.cpp:72 resembles EntryBase::IsLoaded (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_5_f4.cpp:177 resembles BGSTerrainNode::GetChild (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSQueuedObjectUpgrade, BGSQueuedTerrainUpdate: EXE_RTTI
-// Perform, NewBlocks, pNode, pUnknown10, BGSDistantObjectBlock, Attach, BGSTerrainNode, GetChild, hObjects, pChildren, uiFlags, UnloadData, CONTENT_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Perform, NewBlocks, bBlockExists, pNode, BGSDistantObjectBlock, Attach, BGSTerrainNode, GetChild, hObjects, pChildren, uiFlags, UnloadData, CONTENT_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSResource, EntryBase, STATE_MASK, STATE_LOADED, STATE_READY, IsLoaded, uiCtrl, BtoEntry, pData, pEntry, BtoEntryDB, BtoHandle, Release, MoveTo, QEntry, EntryBucketQueue::Push, kReleaseQueues: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // apEntry, arTarget, auiIndex, pNew, pOld, pDB, pChild: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_queuedTaskManager31eeb80: GUESS(low); the name merged units give this global. It does not fit the type here, which follows the cited sibling, where the object is the database of the entries
-// ReleaseQueue_51b040, count, Function509820, a_order, kLastUse, kObjects, kChildCount, kObjectStateMask, kObjectState40, kObjectState80, ObjectState, SetObjectState, a_state, a_type, current, expected, done, unk00 to unk44: GUESS(low)
+// ReleaseQueue_51b040, count, Function509820, a_order, kLastUse, kObjects, kChildCount, kObjectStateMask, kObjectState40, kObjectState80, ObjectState, SetObjectState, a_state, a_type, current, expected, done, unk00 to unk44, Unk_01 to Unk_05: GUESS(low)
+// BGSQueuedTerrainUpdate::kind, BGSQueuedTerrainUpdate::cancelled: GUESS(low); as in the merged BGSQueuedObjectDowngrade_51b280.h
 #pragma once
 
 #include <cstddef>
@@ -168,22 +169,34 @@ public:
 static_assert(sizeof(BGSTerrainNode) == 0x50, "terrain node size");
 static_assert(offsetof(BGSTerrainNode, uiFlags) == 0x40, "terrain node flags offset");
 
+// The slots are those of the class's virtual table; the ones without a name are placeholders.
 class BGSQueuedTerrainUpdate
 {
 public:
-    virtual void Perform() = 0;
+    virtual ~BGSQueuedTerrainUpdate();  // 00
+    virtual void Unk_01() = 0;          // 01
+    virtual void Perform() = 0;         // 02
+    virtual void Unk_03() = 0;          // 03
+    virtual void Unk_04() = 0;          // 04
+    virtual void Unk_05() = 0;          // 05
 
-    BGSTerrainNode* pNode;       // 08
-    void*           pUnknown10;  // 10
+    BGSTerrainNode* pNode;      // 08
+    std::uint32_t   kind;       // 10
+    bool            cancelled;  // 14
+    std::uint8_t    unk15[3];   // 15
 };
+static_assert(sizeof(BGSQueuedTerrainUpdate) == 0x18, "BGSQueuedTerrainUpdate size");
 
 class BGSQueuedObjectUpgrade : public BGSQueuedTerrainUpdate
 {
 public:
     static constexpr unsigned int kChildCount = 4;
 
-    void Perform() override;  // compared: 0x51b040
+    void Perform() override;  // 02, compared: 0x51b040
 
-    BtoHandle NewBlocks[kChildCount];  // 18
+    BtoHandle    NewBlocks[kChildCount];     // 18
+    bool         bBlockExists[kChildCount];  // 38
+    std::uint8_t unk3C[4];                   // 3C
 };
-static_assert(sizeof(BGSQueuedObjectUpgrade) == 0x38, "partial view up to the new blocks");
+static_assert(offsetof(BGSQueuedObjectUpgrade, NewBlocks) == 0x18, "BGSQueuedObjectUpgrade::NewBlocks offset");
+static_assert(sizeof(BGSQueuedObjectUpgrade) == 0x40, "BGSQueuedObjectUpgrade size");
