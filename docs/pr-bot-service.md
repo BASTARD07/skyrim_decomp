@@ -129,9 +129,14 @@ python3.13 tools/pr_bot_service.py status
 ~~~
 
 The installer loads a LaunchAgent in the current user's login session. Launchd
-keeps it alive and throttles restarts. The job runs as `ProcessType` `Interactive`, so launchd does not hold back its
-CPU and disk use while the machine is busy. Updates do not rewrite the installed job: a service installed without that
-type gets it from `uninstall`, then `install`. [LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
+keeps it alive and throttles restarts. By default the job runs as `ProcessType` `Interactive`, so launchd does not hold
+back its CPU and disk use while the machine is busy.
+
+If compiles slow down other work on a shared Mac, put `macos_interactive = false` at the top of `service.toml`,
+before any table such as `[extra_env]`. This omits `ProcessType` and restores launchd's default throttling for the bot
+and its children. Remove the line to restore interactive priority. To apply either change, let active PRs finish,
+then run `python3.13 tools/pr_bot_service.py uninstall` followed by `python3.13 tools/pr_bot_service.py install`.
+Updates and restarts leave the installed job unchanged. [LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 
 ## Updates, logs and handover
 

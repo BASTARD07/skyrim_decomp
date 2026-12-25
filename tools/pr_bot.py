@@ -1072,6 +1072,7 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 OLD_BASE_MERGES = 3
 CI_RULES = ('tools', '.github/workflows')  # what CI judges a head by, read from the main it branched off
 FIX_HEAD_WAITS = (2, 4, 8)
+CLEAR_WAITS = (0.5, 2)  # seconds; Windows refuses to delete a file that a scanner or a dying compiler still holds
 OLD_CI_TEXT = 'source or recipe differs'  # tools/ci_confirmation.py: CI compiled another text than the record binds
 OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
@@ -6604,9 +6605,19 @@ class Bot:
         for task in tasks:
             # A task directory reused from an earlier compare keeps its attempt count, and the verifier
             # refuses a task whose attempt budget is spent (exit 5) however often it is asked again.
-            shutil.rmtree(task, ignore_errors=True)
-            for retry in (*task.parent.glob(f'{task.name}-vftable-*'), *task.parent.glob(f'{task.name}-static-*')):
-                shutil.rmtree(retry, ignore_errors=True)
+            # Re-export preserves existing bindings for drafters. Bot tasks must start clean even after a kill.
+            for previous in (task, *task.parent.glob(f'{task.name}-vftable-*'), *task.parent.glob(f'{task.name}-static-*')):
+                for wait in (*CLEAR_WAITS, None):
+                    try:
+                        shutil.rmtree(previous)
+                    except FileNotFoundError:
+                        pass
+                    except OSError as exc:
+                        if wait is None:
+                            raise HostFailure(f'cannot clear previous export ({tid_of(task)}, {type(exc).__name__})') from exc
+                        time.sleep(wait)
+                        continue
+                    break
         progress = self.progress_of(tag)
         if progress:
             progress.begin('pack-export', len(tasks))
@@ -6674,6 +6685,8 @@ class Bot:
             hints = {**recorded_symbol_hints(json.loads(made.read_text()) if made.is_file() else {}, rvas), **hints}
             if hints:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
+        # Each worker loads its own image. Release the export's copy and parsed tables before they overlap.
+        del image, facts
         # Units are independent (each task directory has its own lock), and a PR near the function cap has
         # hundreds of them: one after another they outlast the head's chance to stay unchanged.
         # A replay can pin a tree whose verifier predates the optional recompare path.

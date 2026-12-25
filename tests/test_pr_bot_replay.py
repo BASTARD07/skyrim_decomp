@@ -713,8 +713,9 @@ class RefillReplay(unittest.TestCase):
             self.calls.append(self.now)
             if args[0] == 'api' and '/pulls/' in args[1]:
                 n = int(args[1].split('/')[-1])
-                return dict(api.issue(n), head=dict(sha=self.rows[n]['headRefOid']), base=dict(ref='main'),
-                            draft=False, labels=[], mergeable=True)
+                row = self.rows[n]
+                return dict(api.issue(n), head=dict(sha=row['headRefOid']), base=dict(ref=row['baseRefName']),
+                            draft=row['isDraft'], labels=row['labels'], mergeable=row['mergeable'] == 'MERGEABLE')
             return api(*args)
 
         def advance(seconds):
@@ -788,6 +789,24 @@ class RefillReplay(unittest.TestCase):
         self.replay([6], workers=1, rounds=1, during=change)
         self.assertEqual(self.starts, {1: 23, 4: 29})
         self.assertEqual([n for n, _, _ in self.api.writes], [1, 4])
+
+    def test_refill_skips_lane_changes_and_a_returned_assignment_without_reclaiming_it(self):
+        def change():
+            self.rows[2]['isDraft'] = True
+            self.rows[3]['baseRefName'] = 'other'
+            self.rows[4]['mergeable'] = 'CONFLICTING'
+            self.api.assign(5, 'peer', add=False)
+
+        self.replay([6], workers=1, rounds=1, before=lambda: self.api.assign(5, 'peer'), during=change)
+        self.assertEqual(self.starts, {1: 23, 6: 29})
+        self.assertEqual([n for n, _, _ in self.api.writes], [1, 6])
+
+    def test_a_peer_claim_between_the_refill_read_and_assignment_wins(self):
+        self.replay([6], workers=1, rounds=1, during=lambda: setattr(self.api, 'contender', 'peer'))
+        self.assertEqual(self.starts, {1: 23, 3: 29})
+        self.assertEqual(self.api.assignees[2], {'peer'})
+        self.assertEqual([write for write in self.api.writes if write[0] == 2],
+                         [(2, 'POST', 'local'), (2, 'DELETE', 'local')])
 
     def test_a_full_claim_book_and_a_quota_pause_stop_refills(self):
         def full():

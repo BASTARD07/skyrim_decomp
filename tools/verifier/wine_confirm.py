@@ -86,7 +86,7 @@ def run_unit(directories):
         names = {hex(rva) for rva in functions}
         for task, files in jobs:
             others = names - {hex(task['functions'][0]['rva'])}
-            reuse_confirms.adopt(source, task, files, label,
+            reuse_confirms.adopt(source, task, files, label, expected_files=common['files'],
                                  ignore=lambda path, _: others if Path(path) == source else set())
     return 0
 
