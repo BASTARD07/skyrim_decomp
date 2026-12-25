@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x45b5e0 BSTScatterTable<ScatterTableTraits_45b5e0>::Rehash
 // CI hash: 0x45b5e0 ?Rehash@?$BSTScatterTable@UScatterTableTraits_45b5e0@@@@QEAAXXZ
-// Labels: FreeFunction_45b5e0.h.
-#include "FreeFunction_45b5e0.h"
+// Adapted bodies: none.
+#include "ScatterTableTraits_45b5e0.h"
 
 // Gives the table the array inside it as its block, with all entries free. NOTE: on a table already in use it would free
 // every entry before it looks at the old ones, because the block is the same.
