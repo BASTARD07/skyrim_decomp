@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // StringDHcfcc30, StringDatacfcc30: declared and labelled in the included header
 // GMemoryHeap: EXE_RTTI
-// Functione0c4b0, LoadProcess_e0c4b0, Stream_e0c4b0, Receiver_e0c4b0, Definition_e0c4b0, Name_e0c4b0, ReadString, SetName, AddName, target, definition, stream, mode, sprite, movie, otherStream, heap, movieHeap, g_heap3275ae0, position, dataSize, buffer, unk members and Slot members: GUESS(low); the function is in a table of tag loaders
+// Functione0c4b0, LoadProcess_e0c4b0, Stream_e0c4b0, Name_e0c4b0, ReadString, AddName, target, mode, sprite, movie, otherStream, heap, g_heap3275ae0, position, dataSize, buffer, unk members and Slot members, Target_e0c4b0, Movie_e0c4b0, Sprite_e0c4b0, GMemoryHeap::Free, dataBits, frame, ownStream: GUESS(low); the function is in a table of tag loaders
 #pragma once
 
 #include "StringDHcfcc30.h"

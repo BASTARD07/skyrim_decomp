@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function13f9000, Record13f9000, Request13f9000, Address13f9000, AddressFields13f9000, Entry13f9000, fields, record, List13f9000, Text13f9000, request, address, list5F50, listA350, unkAC70, name, host, begin, end, capacity, length, inlineText, count, inlineItems and the unk and text members: GUESS(low)
+// Function13f9000, Record13f9000, Request13f9000, Address13f9000, AddressFields13f9000, Entry13f9000, fields, record, List13f9000, Text13f9000, request, address, list5F50, listA350, unkAC70, name, host, begin, end, capacity, length, inlineText, count, inlineItems and the unk and text members, text058, text0B8, text4D8, text560, text5A0: GUESS(low)
 #pragma once
 
 #include <cstddef>

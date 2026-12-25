@@ -7,9 +7,11 @@
 
 #include <cstdint>
 
-class BGSEquipSlot;
-
-std::uint32_t Function1536e0(const BGSEquipSlot* a_slot);  // callee at 0x1536e0
+class BGSEquipSlot
+{
+public:
+    std::uint32_t Function1536e0() const;  // callee at 0x1536e0
+};
 
 class Owner491230
 {

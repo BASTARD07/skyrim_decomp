@@ -9,5 +9,5 @@
 // Calls the owner with the number of the hand that the equip slot stands for.
 void Function491230(Owner491230* a_owner, const BGSEquipSlot* a_slot)
 {
-    a_owner->Slot5C(Function1536e0(a_slot));
+    a_owner->Slot5C(a_slot->Function1536e0());
 }

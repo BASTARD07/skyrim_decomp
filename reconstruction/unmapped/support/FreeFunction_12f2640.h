@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function12f2640, Record12f2640, Records12f2640, Statistics12f2640, Text12f2640, Items12f2640, id, kind, unk10, unk18, flag, name, unk38, items, unk68, unk70, begin, end, capacity, records, counts, data, length, kKinds, ConstructAt, InsertGrow: GUESS(low); the fields are those that the copy at 0x12f3fa0 moves one by one
+// Function12f2640, Record12f2640, Records12f2640, Statistics12f2640, Text12f2640, Items12f2640, id, kind, unk10, unk18, flag, name, unk38, items, unk68, unk70, begin, end, capacity, records, counts, data, length, ConstructAt, InsertGrow, Append, Item12f2640: GUESS(low); the fields are those that the copy at 0x12f3fa0 moves one by one
 #pragma once
 
 #include <cstddef>
@@ -68,9 +68,9 @@ struct Statistics12f2640
     std::uint8_t   unk000[0xF8];  // 000
     Records12f2640 records;       // 0F8
     std::uint8_t   unk110[0x38];  // 110
-    std::uint32_t  firstCount;    // 148; one counter for each kind of record starts here
+    std::uint32_t  counts[1];     // 148; one for each kind of record; how many kinds there are is not known
 };
 static_assert(offsetof(Statistics12f2640, records) == 0xF8, "Statistics12f2640::records offset");
-static_assert(offsetof(Statistics12f2640, firstCount) == 0x148, "Statistics12f2640::firstCount offset");
+static_assert(offsetof(Statistics12f2640, counts) == 0x148, "Statistics12f2640::counts offset");
 
 void Function12f2640(Statistics12f2640* a_statistics, Record12f2640&& a_record);  // compared: 0x12f2640

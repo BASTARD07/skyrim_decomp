@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Buffer13463c0, Buffer1281e30: declared and labelled in the included headers
-// Function1346a50, Owner1346a50, Lines1346a50, unk00, first, inlineText, second: GUESS(low)
+// Function1346a50, Owner1346a50, Lines1346a50, unk00, first, inlineText, second, lines: GUESS(low)
 #pragma once
 
 #include "Buffer1281e30.h"

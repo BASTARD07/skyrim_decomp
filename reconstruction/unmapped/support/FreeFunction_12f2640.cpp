@@ -9,6 +9,6 @@
 // Counts the record by its kind and keeps it.
 void Function12f2640(Statistics12f2640* a_statistics, Record12f2640&& a_record)
 {
-    ++(&a_statistics->firstCount)[a_record.kind];
+    ++a_statistics->counts[a_record.kind];
     a_statistics->records.Append(static_cast<Record12f2640&&>(a_record));
 }

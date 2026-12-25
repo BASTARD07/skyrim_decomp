@@ -12,7 +12,7 @@ void Function12fe1a0(Service12fe1a0* a_service)
     Function1385cf0(&workers->first);
     Function1385cf0(&workers->second);
     a_service->workers.Release();
-    // Other threads poll this flag.
+    // The flag is set with an atomic exchange, so it is probably read by other threads.
     _InterlockedExchange8(&a_service->stopped, 1);
     if (a_service->listener) {
         a_service->listener->OnStopped();

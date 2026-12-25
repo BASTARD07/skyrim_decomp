@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ThreadHolder1385cf0, Function1385cf0: declared and labelled in the included header
-// Function12fe1a0, Workers12fe1a0, Listener12fe1a0, WorkersPtr12fe1a0, Service12fe1a0, first, second, unk0000, unkB948, workers, destroy, Release, Clear, OnStopped, listener, stopped, unk000, unk158: GUESS(low)
+// ThreadHolder1385cf0: declared and labelled in the included header
+// Function12fe1a0, Workers12fe1a0, Listener12fe1a0, WorkersPtr12fe1a0, Service12fe1a0, first, second, unk0000, unkB948, workers, destroy, Release, Clear, OnStopped, listener, stopped, unk000, unk158, Destroy12fe1a0, last: GUESS(low)
 #pragma once
 
 #include "FreeFunction_1385cf0.h"

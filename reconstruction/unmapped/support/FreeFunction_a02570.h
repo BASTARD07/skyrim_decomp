@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// IVirtualMachine, Actor, TESFaction: EXE_RTTI
+// BSScript, IVirtualMachine, Actor, TESFaction: EXE_RTTI
 // IVirtualMachine::TraceStack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Functiona02570, Actor::Function69d450, IVirtualMachine::Slot01, kNoFaction1995af0: GUESS(low); the function is registered as the script function Actor.SetFactionRank
 #pragma once

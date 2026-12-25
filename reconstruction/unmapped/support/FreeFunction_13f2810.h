@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Obj13fa520, DataA13fa520: declared and labelled in the included header
-// Function13f2810, Pair13f2810, PairData13f2810, first, second, value: GUESS(low)
+// Function13f2810, Pair13f2810, PairData13f2810, first, second, value, Record13f2810, RecordData13f2810, text68: GUESS(low)
 #pragma once
 
 #include "Obj13fa520.h"
@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The merged record keeps 0x48 bytes of text behind its last declared member.
+// The merged record declares nothing behind 0x68; each half of the pair is 0x40 bytes longer.
 struct Record13f2810 : Obj13fa520
 {
     std::uint64_t text68[8];  // 68

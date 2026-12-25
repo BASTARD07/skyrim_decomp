@@ -1,35 +1,42 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Function15aeb10, Frame15aeb10, FrameInfo15aeb10, Decompress15aeb10, kFrameHeaderIncomplete, info, version, stage, blockSizeId, blockMode, checksum, frameType, contentSize, unk18, output, outputSize, input, inputSize: GUESS(low); the function has the shape of the frame query in the LZ4 library
+// Source exposure: mixed (LZ4 r131 library source; the pinned image listing).
+// Code origin: adapted from LZ4 r131, lib/lz4frame.c and lib/lz4frame.h; the address comes from the pinned image listing.
+// SPDX-License-Identifier: BSD-2-Clause (LZ4 and its xxHash, Copyright (c) 2011-2015, Yann Collet; full text: licenses/LZ4.txt)
+// LZ4F_getFrameInfo, LZ4F_decompress, LZ4F_dctx_t, LZ4F_frameInfo_t, LZ4F_decompressOptions_t, LZ4F_errorCode_t, frameInfo, version, dStage, blockSizeID, blockMode, contentChecksumFlag, frameType, contentSize, reserved, dstage_storeHeader, LZ4F_ERROR_frameHeader_incomplete: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct FrameInfo15aeb10
+using LZ4F_errorCode_t = std::size_t;
+
+struct LZ4F_decompressOptions_t;
+
+// The library uses enumerations for the first four members.
+struct LZ4F_frameInfo_t
 {
-    std::uint32_t blockSizeId;  // 00
-    std::uint32_t blockMode;    // 04
-    std::uint32_t checksum;     // 08
-    std::uint32_t frameType;    // 0C
-    std::uint64_t contentSize;  // 10
-    std::uint32_t unk18[2];     // 18
+    std::uint32_t blockSizeID;          // 00
+    std::uint32_t blockMode;            // 04
+    std::uint32_t contentChecksumFlag;  // 08
+    std::uint32_t frameType;            // 0C
+    std::uint64_t contentSize;          // 10; 0 when it is not known
+    std::uint32_t reserved[2];          // 18
 };
-static_assert(sizeof(FrameInfo15aeb10) == 0x20, "FrameInfo15aeb10 size");
+static_assert(sizeof(LZ4F_frameInfo_t) == 0x20, "LZ4F_frameInfo_t size");
 
-// The state of a decompression.
-struct Frame15aeb10
+// The state of a decompression; the members behind the stage are not declared.
+struct LZ4F_dctx_t
 {
-    FrameInfo15aeb10 info;     // 00
-    std::uint32_t    version;  // 20
-    std::uint32_t    stage;    // 24; above 1 the header has been read
+    LZ4F_frameInfo_t frameInfo;  // 00
+    std::uint32_t    version;    // 20
+    std::uint32_t    dStage;     // 24
 };
-static_assert(offsetof(Frame15aeb10, stage) == 0x24, "Frame15aeb10::stage offset");
+static_assert(offsetof(LZ4F_dctx_t, dStage) == 0x24, "LZ4F_dctx_t::dStage offset");
 
-// Error codes are negative numbers in the result.
-constexpr std::size_t kFrameHeaderIncomplete = static_cast<std::size_t>(-12);
+// The last stage at which the header has not been decoded yet.
+constexpr std::uint32_t dstage_storeHeader = 1;
 
-std::size_t Decompress15aeb10(Frame15aeb10* a_frame, void* a_output, std::size_t* a_outputSize, const void* a_input, std::size_t* a_inputSize, const void* a_options);  // callee at 0x15ae000
+constexpr int LZ4F_ERROR_frameHeader_incomplete = 12;
 
-std::size_t Function15aeb10(Frame15aeb10* a_frame, FrameInfo15aeb10* a_info, const void* a_input, std::size_t* a_inputSize);  // compared: 0x15aeb10
+std::size_t LZ4F_decompress(LZ4F_dctx_t* dctxPtr, void* dstBuffer, std::size_t* dstSizePtr, const void* srcBuffer, std::size_t* srcSizePtr, const LZ4F_decompressOptions_t* decompressOptionsPtr);  // callee at 0x15ae000
+
+LZ4F_errorCode_t LZ4F_getFrameInfo(LZ4F_dctx_t* dctxPtr, LZ4F_frameInfo_t* frameInfoPtr, const void* srcBuffer, std::size_t* srcSizePtr);  // compared: 0x15aeb10

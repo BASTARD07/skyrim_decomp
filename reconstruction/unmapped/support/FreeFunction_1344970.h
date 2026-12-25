@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // FixedText1347460, FixedText1347460::Append: declared and labelled in the included header
-// Function1344970, Message1344970, Text1344970, code, context, text: GUESS(low)
+// Function1344970, Message1344970, Text1344970, code, context, text, length: GUESS(low)
 #pragma once
 
 #include "../buffers/FixedText1347460.h"

@@ -8,9 +8,6 @@
 // Makes a new frame on the stack and loads the frame in use from the save game.
 std::uint32_t Function879d40(void*, Stack879d40* a_stack, LoadBuffer879d40* a_buffer)
 {
-    {
-        const Slot879d40 slot = a_stack->Reserve(sizeof(Frame879d40));
-        new (a_stack->data + slot.offset) Frame879d40;
-    }
+    a_stack->Push<Frame879d40>();
     return Load876fc0(a_stack->data + a_stack->frame, a_buffer);
 }

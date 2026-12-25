@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function139f050, Element139f050, Text139f050, Allocator139f050, Guard139f050, text, begin, end, capacity, length, inlineText, first, last, allocator, Construct139f0e0, DestroyRange139ea80, unk00, unk78, unk80: GUESS(low); the fields are those that the move at 0x139f0e0 handles one by one
+// Function139f050, Element139f050, Text139f050, Allocator139f050, Guard139f050, text, begin, end, capacity, length, inlineText, first, last, allocator, Construct139f0e0, DestroyRange139ea80, unk00, unk78, unk80, Add, Release: GUESS(low); the fields are those that the move at 0x139f0e0 handles one by one
 #pragma once
 
 #include <cstddef>

@@ -11,5 +11,5 @@ void Function8ae790(FlightAction_8ae790* a_action, const TESObjectREFR* a_ref)
 {
     FlightTarget_8ae790* target = a_action->target;
     ReferencePositionInSpace position;
-    Function563180(target, TESObjectREFR::GetReferencePositionInSpace(*a_ref, position), 0.0f);
+    target->Function563180(TESObjectREFR::GetReferencePositionInSpace(*a_ref, position), 0.0f);
 }

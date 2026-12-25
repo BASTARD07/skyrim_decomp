@@ -1,25 +1,26 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// 0x15aeb10 Function15aeb10
-// Adapted bodies: none
+// Source exposure: mixed (LZ4 r131 library source; the pinned image listing).
+// Code origin: adapted from LZ4 r131, lib/lz4frame.c and lib/lz4frame.h; the address comes from the pinned image listing.
+// SPDX-License-Identifier: BSD-2-Clause (LZ4 and its xxHash, Copyright (c) 2011-2015, Yann Collet; full text: licenses/LZ4.txt)
+// 0x15aeb10 LZ4F_getFrameInfo
+// CI hash: 0x15aeb10 ?LZ4F_getFrameInfo@@YA_KPEAULZ4F_dctx_t@@PEAULZ4F_frameInfo_t@@PEBXPEA_K@Z
+// Adapted bodies: LZ4F_getFrameInfo follows lz4/lz4@d86dc91677 lib/lz4frame.c:928 to 950 (BSD-2-Clause); the target shares one zero between both branches.
 #include "FreeFunction_15aeb10.h"
 
-// Copies the header data of the frame, reading the header from the input first if that has not happened yet.
-std::size_t Function15aeb10(Frame15aeb10* a_frame, FrameInfo15aeb10* a_info, const void* a_input, std::size_t* a_inputSize)
+// Decodes the header of the frame without starting to decompress. It also works later on, when the header is known.
+LZ4F_errorCode_t LZ4F_getFrameInfo(LZ4F_dctx_t* dctxPtr, LZ4F_frameInfo_t* frameInfoPtr, const void* srcBuffer, std::size_t* srcSizePtr)
 {
-    std::size_t nothing = 0;
-    if (a_frame->stage > 1) {
-        std::size_t outputSize = 0;
-        *a_inputSize = 0;
-        *a_info = a_frame->info;
-        // Without input and output this only tells how much input is wanted next.
-        return Decompress15aeb10(a_frame, nullptr, &outputSize, nullptr, &nothing, nullptr);
+    std::size_t o = 0;
+    if (dctxPtr->dStage > dstage_storeHeader) {
+        std::size_t i = 0;
+        // The header has already been decoded.
+        *srcSizePtr = 0;
+        *frameInfoPtr = dctxPtr->frameInfo;
+        return LZ4F_decompress(dctxPtr, nullptr, &i, nullptr, &o, nullptr);
     }
-    const std::size_t result = Decompress15aeb10(a_frame, nullptr, &nothing, a_input, a_inputSize, nullptr);
-    if (a_frame->stage <= 1) {
-        return kFrameHeaderIncomplete;
+    const std::size_t nextSrcSize = LZ4F_decompress(dctxPtr, nullptr, &o, srcBuffer, srcSizePtr, nullptr);
+    if (dctxPtr->dStage <= dstage_storeHeader) {
+        return static_cast<std::size_t>(-LZ4F_ERROR_frameHeader_incomplete);
     }
-    *a_info = a_frame->info;
-    return result;
+    *frameInfoPtr = dctxPtr->frameInfo;
+    return nextSrcSize;
 }

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BGSStoryEvent: declared and labelled in the included header
-// BSTArrayAllocatorFunctor, BSTArrayHeapAllocator: declared in unmapped/represented/BSTArrayReserve.h
+// IAllocatorFunctor, array_reserve, BSTArrayHeapAllocator: declared in unmapped/represented/BSTArrayReserve.h
 // Function53d230, StoryEventArray53d230, StoryEventCount53d230, AppendIndex, size: GUESS(low)
 #pragma once
 

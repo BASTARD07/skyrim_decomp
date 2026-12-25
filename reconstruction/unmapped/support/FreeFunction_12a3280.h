@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function_10d6a0: declared and labelled in the included header
-// Function12a3280, Entry12a3280, unk00, unk18, first, second, third, begin, end: GUESS(low)
+// Function12a3280, Entry12a3280, unk00, unk18, first, second, third, Text12a3280, length: GUESS(low)
 #pragma once
 
 #include "Function_10d6a0.h"

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function160e910, Part160e910, MarkdownText160e910, Draw, kind, x, y, width, height, unk14, unk18, unk1C, unk20, children, unk30, unk38, unk40, font, textLength, parts: GUESS(low); the function is in the table of the class UI_MarkdownText, and the fields are those that 0x160e5f0 reads
+// Function160e910, Part160e910, MarkdownText160e910, Draw, kind, unk14, unk18, unk1C, unk20, children, unk30, unk38, unk40, font, textLength, parts, Element160e910, Font160e910: GUESS(low); the function is the Draw of the merged UI_MarkdownText, whose list of parts has no element type yet, and the fields are those that 0x160e5f0 reads
 #pragma once
 
 #include <cstddef>
