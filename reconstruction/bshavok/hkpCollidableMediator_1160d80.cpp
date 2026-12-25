@@ -22,7 +22,9 @@ namespace
         }
     }
 
-    // Maps a world-space point to the grid. The box's four bytes after each corner are written too, but not used here.
+    // Maps a world-space point to the grid.
+    // NOTE: original writes all four components, so the box's four bytes behind each corner are overwritten too.
+    // projectPrimitive reads only the corners afterwards.
     inline void convertToUint32WithClip(const hkVector4& a_in, const hkVector4& a_offset, const hkVector4& a_scale, std::uint32_t* a_out)
     {
         hkVector4 x;

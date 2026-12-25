@@ -6,6 +6,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/internal/dynamics/world/simulation/continuous/toiresourcemgr/default/hkpdefaulttoiresourcemgr.cpp:158
 // hkMemoryRouter, hkMemoryRouter::solver, hkResult: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the router's solver allocator is the only part reached here
 // g_hkMemoryRouterTlsSlot, TlsGetValue, unk00, unk08, unk24, priorityClassMap, priorityClassRatios: GUESS(low)
+// body (beginToiAndSetupResources): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -29,7 +30,7 @@ extern std::uint32_t g_hkMemoryRouterTlsSlot;  // 0x325a844
 
 struct hkpToiEvent;
 template <class T>
-class hkArray;
+struct hkArray;
 
 // What the solver may use while it handles one time-of-impact event.
 struct hkpToiResources

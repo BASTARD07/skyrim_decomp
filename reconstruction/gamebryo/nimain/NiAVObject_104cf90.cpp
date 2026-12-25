@@ -15,7 +15,7 @@ namespace
     constexpr std::uint32_t kVectorCommand = 0xB;
 
     // The object's havok bit from its BSX flags, or zero when it has none.
-    std::uint32_t HavokFlagOf(NiAVObject* a_object)
+    inline std::uint32_t HavokFlagOf(NiAVObject* a_object)
     {
         BSXFlags* flags = a_object->GetBSXFlags();
         return flags ? (flags->value & BSXFlags::kHavokFlag) : 0;

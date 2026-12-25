@@ -19,7 +19,7 @@ inline const NiStringExtraData* AsStringExtraData(const NiExtraData* a_data)
 }
 
 // Gather the topmost nodes under a_object, itself included, that carry a string extra data with the
-// bone marker. The caller only passes nodes.
+// bone marker. a_object has to be a node.
 void NiBSBoneLODController::CollectMarkedNodes(NiAVObject* a_object, Array_fed130* a_nodes)
 {
     NiNode* node = static_cast<NiNode*>(a_object);

@@ -5,6 +5,7 @@
 // hkCpuJobThreadPool::appendTimerData, hkTimerData: SYMBOLS(tesv-2013-map)
 // streamBegin, streamEnd, WorkerThreadData, monitorStreamBegin, monitorStreamEnd, workerThreads, numThreads, a_timerData, a_allocator: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp:626
+// body shape (one record appended per worker thread, through a counted loop): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>

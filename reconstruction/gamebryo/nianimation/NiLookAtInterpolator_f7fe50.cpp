@@ -12,6 +12,7 @@ void NiLookAtInterpolator::CopyMembers(NiLookAtInterpolator* a_dest)
     NiInterpolator::CopyMembers(a_dest);
 
     a_dest->m_uFlags = m_uFlags;
+    // NOTE: original sets the flip and axis bits again, although the copied flags already hold them.
     a_dest->SetFlip(GetFlip());
     a_dest->SetAxis(GetAxis());
     a_dest->m_pkLookAt = m_pkLookAt;

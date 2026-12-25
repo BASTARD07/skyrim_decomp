@@ -4,6 +4,7 @@
 // NiPSysData: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiParticleInfo, velocity, age, lifespan, lastUpdate, rotationAngles, numVertices, particleInfo, rotationSpeeds, unk18, unk1A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk58, unk7E, unk1C: GUESS(low); storage kept to place the named members
+// body (NiPSysRotationModifier::Update): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>

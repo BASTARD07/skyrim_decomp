@@ -6,6 +6,7 @@
 // hkpEntity, simulationIsland, motionType, hkpSimulationIsland, hkpDynamicsContactMgr, hkpContactPointProperties: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
 // hkpToiEvent, entities, contactMgr, contactPointProperties, toiEvents, removeToi, removeAtAndCopyLast, kMotionFixed, a_entity, a_island, a_properties, a_index: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp:3064
+// body (removeToiEventsOfEntity and its copy helper): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>
