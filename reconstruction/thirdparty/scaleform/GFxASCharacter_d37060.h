@@ -5,16 +5,16 @@
 // GFxASCharacter, GFxASCharacter::~GFxASCharacter, Unk_01 to Unk_14: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a flat partial view, only the slots of the first table up to the one that is called
 // GFxASCharacter::unk0D8, GFxMovieRoot: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views with the PDB offsets
 // GFxMovieRoot::Flag, kDirty, GFxMovieRoot::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 // GetMovieRoot, HasFlagBit, a_bit, GFxASCharacter::flags: GUESS(low); as in the solved units of 0xd37130 and 0xd36b00
 // Functiond37060, Functiond32580, SetFlagBit, a_set, a_enable, kFlagBit12, kFlagBit20, kFlagBit21, unk0000, unk008: GUESS(low)
 // unk0E0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The types of the included header are declared and labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bsscaleform/GMemoryHeap.h"
+#include "../../bsscaleform/GMemoryHeap_3275ae0.h"
 
 class GFxMovieRoot
 {

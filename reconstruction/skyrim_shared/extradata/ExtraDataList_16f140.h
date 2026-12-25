@@ -7,9 +7,6 @@
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
-
-#include <intrin.h>
 
 #include "BSExtraData_17e840.h"
 #include "../../gamebryo/nimain/NiPointer_3bfd30.h"

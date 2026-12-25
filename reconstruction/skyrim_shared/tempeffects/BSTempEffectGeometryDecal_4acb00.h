@@ -8,7 +8,8 @@
 // IOTask, BSTask, Run, Finish, Cancel, GetDescription, Process, PostProcess, GenerateKey, Requeue, refCount, unk0C, unk10, a_previousState, a_unk, a_dest, a_maxCount, a_newPriority: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // QueuedTempEffect, QueuedTempEffect::QueuedTempEffect: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_effect, a_priority, target: GUESS(low); as in the solved skyrim/magic/QueuedTempEffect_194b90.h
-// Unk09, Unk0A, g_queueSkinnedDecals20b2f00, kDecalContext, a_size, a_rhs, old: GUESS(low)
+// g_bBackgroundInitializeGeometryDecals: OBSERVED; the name string of the setting record at 0x20b2ef8
+// Unk09, Unk0A, kDecalContext, a_size, a_rhs, old: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -17,6 +18,7 @@
 #include <intrin.h>
 
 #include "../../bscore/AutoMemContext.h"
+#include "../../bsmain/Setting_24ebc0.h"
 #include "BSTempEffectGeometryDecal_4ab410.h"
 
 class BSTask
@@ -62,7 +64,8 @@ public:
 };
 static_assert(sizeof(QueuedTempEffect) == 0x20, "QueuedTempEffect size");
 
-extern bool g_queueSkinnedDecals20b2f00;  // rva: 0x20b2f00
+// The setting that has decals built in the background.
+extern Setting g_bBackgroundInitializeGeometryDecals;  // data at 0x20b2ef8
 
 // Takes the new object before it drops the old one.
 template <>

@@ -2,6 +2,7 @@
 // Code origin: HandleManager18ff80::GetSmartPointer follows the merged skyrim_shared/refs/BSPointerHandleLookup.h; the reference types are in TESObjectREFR_2f60c0.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, a_out: STANDIN GUESS(low); as in the merged skyrim/magic/CommandEffect_5c4970.h
+// ActorRefPtr, ObjectRefPtr, ObjectRefPtr17ebe0: STANDIN GUESS(low); ActorRefPtr as in the merged skyrim/ai/ProcessLists_7861a0.h
 // BSPointerHandle, BSPointerHandleLookup, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, NiPointer: from BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -22,4 +23,8 @@ public:
     }
 };
 
+// The smart pointers of the units, by the lookup they go through.
 using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
+using ObjectRefPtr17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
+using ActorRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;
+using ObjectRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;

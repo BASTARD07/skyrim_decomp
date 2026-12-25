@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add, through the merged bsshader/BSImagespaceShader_14f43e0.h)
-// Adapted bodies: BSTArray::operator[], begin and end follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT); BSTSmallArrayHeapAllocator::data follows :190 there; BSTArray::Resize from the merged bscore/BSTArray_4f3df0.cpp, the same logic as f4blk_142530000_6_o2.cpp:618 (CC0-1.0); BSTArray::Clear from the merged bscore/BSTArray.h, BSTArray::DestroyItems from the array destructor in bscore/BSTArray_585690.h; BSTArray::ReserveAdditional from unmapped/represented/BSTArrayReserve.cpp; BSTArray::Add and BSTArrayAllocatorFunctor from the merged bsshader/BSImagespaceShader_14f43e0.h, which credits Add to fo4-private (author-permission); BSTArray::Swap, Find, RemoveAll, RemoveAt, RemoveFast, ForEach, QItemPtr, QBegin, QEnd and BSTArrayIterator from the sibling sources cited for them (CC0-1.0); BSTSmallArray::Clear from the merged bscore/BSTSmallArray_19aa30.h
+// Adapted bodies: BSTArray::operator[], begin and end follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT); BSTSmallArrayHeapAllocator::data follows :190 there; BSTArray::Resize from the merged bscore/BSTArray_4f3df0.cpp, the same logic as f4blk_142530000_6_o2.cpp:618 (CC0-1.0); BSTArray::Clear from the merged bscore/BSTArray.h, BSTArray::DestroyItems from the array destructor in bscore/BSTArray_585690.h; BSTArray::ReserveAdditional from unmapped/represented/BSTArrayReserve.cpp; BSTArray::Add and BSTArrayAllocatorFunctor from the merged bsshader/BSImagespaceShader_14f43e0.h, which credits Add to fo4-private (author-permission); BSTArray::Swap, Find, RemoveAll, RemoveAt, RemoveFast, ForEach, QItemPtr, QBegin, QEnd and BSTArrayIterator from the sibling sources cited for them (CC0-1.0); BSTSmallArray::Clear from the destructor in the merged bscore/BSTSmallArray_19aa30.h, without the element destructors
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142530000_6_o2.cpp:618 (BSTArray::Resize)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_c_f4.cpp:320 (BSTArray::Swap)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140210000_f_o2.cpp:57 (BSTArray::Find)
@@ -160,7 +160,8 @@ public:
     // Points at the given element, or at nothing.
     explicit BSTArrayIterator(T* a_item) : m_pItem(a_item) {}
 
-    // Points where the other one points; written out as in the cited sibling body, like the destructor.
+    // Points where the other one points. The cited f4blk_141410000_e file has this constructor and the empty destructor
+    // too, and says that its game has out-of-line copies of both; the cited f4blk_140180000_4 file has the destructor.
     BSTArrayIterator(const BSTArrayIterator& aOther) : m_pItem(aOther.m_pItem) {}
 
     ~BSTArrayIterator() {}

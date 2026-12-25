@@ -2,7 +2,6 @@
 // Code origin: adapted from f4blk_140750000_9_f4.cpp:344, corrected to the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:344
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_6_f4.cpp:197 resembles BSTHashMap::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4cb000 NavMeshObstacleManager::ProcessRemovedReferences
 // Adapted bodies: NavMeshObstacleManager::ProcessRemovedReferences from f4blk_140750000_9_f4.cpp:344

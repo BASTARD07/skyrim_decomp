@@ -4,7 +4,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_9_f4.cpp:179 (the name Actor::GetActorHandle)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e2e200.cpp:641 (the name AIProcess::ClearCurrentDataforProcess)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_b_f5.cpp:381 (the name of the add-on node function)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_d_o2.cpp:733 (TESQuest::GetAllMatchingInfosFunctor)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The base class lists of this file are those of the executable's run-time type information, except where a comment says partial view.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_6_f4.cpp:137 (PlayerCharacter::ClearAutoAim, PlayerCharacter::GetAutoAimActorSimple; read after drafting)
@@ -18,7 +17,7 @@
 // a_flag, a_forceGreet, a_topic, a_object, a_queue3DTasks, a_leftHand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, TESObjectCELL, LOADED_REF_DATA, ObjectRefHandle, ActorHandle, TESObjectREFR::CreateRefHandle, TESObjectREFR::GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); refScale and the two members after it sit where the merged skyrim_shared/refs/TESObjectREFR.h has refScale
 // Actor::currentProcess, movementController, combatController, addedSpells, magicCasters, selectedSpells, race, boolFlags, BOOL_FLAGS, kScenePackage, Actor::GetLifeState, Actor::IsWeaponDrawn, PlayerCharacter::bulletAutoAim, autoAimActor, PlayerFlags, playerFlags, unk2_6, unk2_7: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of Actor sit 8 and those of the player 0x10 bytes later than in the community base layout; IsWeaponDrawn is one comparison here, NG tests the three drawn states one by one
-// AIProcess, AIProcess::processLevel, PROCESS_TYPE, kNone, kHigh, kMiddleHigh, kMiddleLow, kLow, TESQuest, a_aliasID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// AIProcess, AIProcess::processLevel, PROCESS_TYPE, kNone, kHigh, kMiddleHigh, kMiddleLow, kLow: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ACTOR_BASE_DATA::actorBaseFlags (a member of TESActorBase here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ACTOR_BASE_DATA::Flag::kUnique (a bit number in TESNPC here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // voiceType, TESNPC::race, faceNPC, RACE_DATA::flags (TESRace::flags here), defaultVoiceTypes, a_voiceType, DIALOGUE_DATA, topicFlags, DIALOGUE_DATA::type, subtype, Subtype, kHello, TESTopic::data, TESTopicInfo, BGSDialogueBranch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -28,12 +27,11 @@
 // TESObjectREFR::GetDistanceBetweenSquared, TESObjectREFR::GetInventoryChanges, Actor::CanRun, Actor::GetEquippedWeapon, TESNPC::IsFemale, TESRace::GetMovementType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetKillQueued, SetKillQueued, CleanUpOtherMobileObjects, UnloadPermanentMagic, CheckSummonedActor, DeleteCastPowers, ClearMagicCasters, GetProcessLevel, GetActorHandle, SetPathfindingGoal, RemoveActorFromPlayercombatList, GetAutoAimActorSimple, ClearAutoAim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); merged units name most of these callees by address
 // RemoveHeadTrackTarget, GetDeathForce, GetDeathForceDirection, ClearCurrentDataforProcess, CheckforNewPackage, ActorPackage, CurrentPackage, pPackage, TESObjectREFR::AddMasterParticleAddonNodes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESNPC::ClearUniqueActor, ReferenceBaseData::IsUniqueActor (a member of TESNPC here), TESObjectREFR::GetTopicInfoForPlayerGreeting, TESQuest::GetAllMatchingInfosFunctor, TESTopic::GetAllMatchingInfos, TESTopic::GetMatchingInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESQuest::CreateRefHandleByAliasID: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged quest/TESQuest_3d8590.h
+// TESNPC::ClearUniqueActor, ReferenceBaseData::IsUniqueActor (a member of TESNPC here), TESObjectREFR::GetTopicInfoForPlayerGreeting, TESTopic::GetAllMatchingInfos, TESTopic::GetMatchingInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlayerCharacter_IsPCYoung (PlayerCharacter::IsPCYoung here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged skyrim/ai/AIProcess_6eca70.h uses
 // kMaxPath, AddMasterParticleAddonNodes::a_node: GUESS(low)
-// g_tes32303b8, g_player3230778, g_invalidHandle219e55c, g_zeroPoint331c458: GUESS(low); the names other merged units give these globals
+// g_tes32303b8, g_player3230778, g_invalidHandle219e55c: GUESS(low); the names other merged units give these globals
 // Function687080, Function6e9970, Function721f50, Function6f41d0, Function6bdda0, Function692800, Function756bf0, Function756b80, Function749e90, Function749eb0, Function3c2ec0, Function3c14a0, Function3bfd30, Function3c3b70, Function3e7d10, Function3e6390: GUESS(low)
 // HasFaceGenHead, kFaceGenHeadShift, kSelectedSpellCount, handle1F0, parameters not named above, unk* fields: GUESS(low)
 // NiPointer, ActiveEffect, ActorMagicCaster, ActorMover, BGSMovementType, BSFaceGenNiNode, BSPathingRequest, CombatController, EnchantmentItem, InventoryChanges, MagicItem, MovementControllerNPC, NiNode, NiSourceTexture, SpellItem, TESObjectWEAP, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
@@ -464,7 +462,6 @@ public:
 };
 
 extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c; the handle that names no actor
-extern const NiPoint3      g_zeroPoint331c458;      // data at 0x331c458
 
 // Partial view: the event sources and sinks after the first base class are left out.
 class PlayerCharacter : public Character
@@ -606,21 +603,12 @@ public:
 };
 static_assert(offsetof(TESTopic, data) == 0x30, "TESTopic::data offset");
 
-// Partial view: only the call the units make.
-class TESQuest
-{
-public:
-    class GetAllMatchingInfosFunctor;
-
-    ObjectRefHandle CreateRefHandleByAliasID(std::uint32_t a_aliasID);  // callee at 0x3d8590
-};
-
 // Partial view: only the calls the units make.
 class TES
 {
 public:
     void CreateTextureImage(const char* a_path, NiPointer<NiSourceTexture>& a_outTexture, bool a_arg3, bool a_noCache);  // callee at 0x1a44d0
-    // Takes a copy of the position, as the sibling cited for SetupTerrainEffect declares it; CommonLibSSE-NG declares a reference.
+    // Takes a copy of the position, as the sibling body cited in ../tempeffects/BSTerrainEffect_4b76f0.h declares it; CommonLibSSE-NG declares a reference.
     TESObjectCELL* GetCell(NiPoint3 a_position) const;  // callee at 0x1a3c60
 };
 extern TES* g_tes32303b8;  // data at 0x32303b8

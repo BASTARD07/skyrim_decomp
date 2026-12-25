@@ -8,7 +8,6 @@
 // The types of the included headers are declared and labelled there
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "../refs/HandleManager18ff80_18ff80.h"

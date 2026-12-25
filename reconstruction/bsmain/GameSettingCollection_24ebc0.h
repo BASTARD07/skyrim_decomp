@@ -2,17 +2,14 @@
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/settings/xgamesetting.cpp:13
-// GameSettingCollection, SettingCollectionMap, SettingCollection, Setting: EXE_RTTI
+// GameSettingCollection, SettingCollectionMap, SettingCollection: EXE_RTTI
 // GameSettingCollection::ReadSetting: CRASHLOGGER_PDB(59818@2026.10.24)
 // InsertSetting, RemoveSetting, WriteSetting, ReadSetting, OpenHandle, CloseHandle, Unk_07, Unk_0A, WriteAllSettings, ReadAllSettings, a_setting, a_create, handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Setting::Data, Data::f, Data::i, Data::s, Data::u, Setting::data, Setting::name, Setting::Unk_01: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile, SeekNextSubrecord, GetCurrentSubRecordType, ReadData, isBigEndian, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Setting::DataType, Setting::SetStringValue: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger puts SetStringValue in a template base of Setting
-// Type, kInt, kFloat, kString, a_name: GUESS(low); the numbers and names of the merged unit unmapped/support/Setting_fc25d0.h, which declares the enum unsigned; the listing fits a signed one
 // Unk20d030, Unk20d030::Function20d450: GUESS(low); a pooled string read from a plugin file, named after its constructor as in merged units
 // result, file: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // SettingCollectionMap::settings, BSTCaseInsensitiveStringMap, NiTMapItem, NiTMapBase::_capacity, NiTMapBase::_data, NiTMapBase::_allocator, NiTStringTemplateMap::_copy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the map holds the members of its bases here
-// ReadDataEndian, a_value, read, kChunkDATA, text, a_text, a_file, unk000, unk08, unk0C: GUESS(low)
+// ReadDataEndian, a_value, read, kChunkDATA, text, a_file, unk000, unk08, unk0C: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -21,6 +18,7 @@
 #include <intrin.h>
 
 #include "../bscore/FixedStrings_1544f0.h"
+#include "Setting_24ebc0.h"
 
 // Partial view: only the members the compared function uses.
 class TESFile
@@ -53,35 +51,6 @@ public:
     void        Function20d450(TESFile* a_file);  // 0x20d450
 };
 static_assert(sizeof(Unk20d030) == 0x8, "Unk20d030 size");
-
-class Setting
-{
-public:
-    enum class Type : std::int32_t
-    {
-        kInt = 3,
-        kFloat = 5,
-        kString = 6
-    };
-
-    union Data
-    {
-        float         f;
-        std::int32_t  i;
-        char*         s;
-        std::uint32_t u;
-    };
-
-    virtual ~Setting();     // 00
-    virtual bool Unk_01();  // 01
-
-    static Type DataType(const char* a_name);        // 0xfc25d0
-    Setting&    SetStringValue(const char* a_text);  // 0xfc2390
-
-    Data  data;  // 08
-    char* name;  // 10
-};
-static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 template <class T>
 class SettingCollection

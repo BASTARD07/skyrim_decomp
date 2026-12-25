@@ -7,7 +7,7 @@
 // BipedAnim::RemoveBipedWeapon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c03e0.cpp:701
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:137733 (an older version; read after drafting, nothing was adapted from it)
-// BipedAnim::kNoSlot, RefrPointer, a_slot, a_object, a_flag3, a_flag4, unk08, unk0004, unk2774: GUESS(low)
+// BipedAnim::kNoSlot, a_slot, a_object, a_flag3, a_flag4, unk08, unk0004, unk2774: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
@@ -17,8 +17,6 @@
 #include "../../bscore/FixedStrings_1544f0.h"
 #include "../../gamebryo/nimain/NiObject_eeae90.h"
 #include "../refs/HandleManager18ff80_18ff80.h"
-
-using RefrPointer = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
 // One slot of a biped. Partial view: only the item is named.
 struct BIPOBJECT

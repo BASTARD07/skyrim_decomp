@@ -5,8 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_1_o2.cpp:917 (BGSPackageDataBool::Set)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_1_o2.cpp:986 (which type each name creates)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_3_f4_mbstarray.cpp:24 resembles PackageLocation::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESCustomPackageData, TESPackageData, IPackageData, BGSPackageDataFloat, BGSPackageDataBool, BGSPackageDataLocation, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle, PackageLocation, BSFixedString: EXE_RTTI STANDIN; partial views
-// TESCustomPackageData::data, procedureTree, nameMap, templateParent, version, alwaysRecheckConditions, IProcedureTreeItem, BGSPackageDataNameMap, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); nameMap is a plain pointer here
+// TESCustomPackageData, TESPackageData, IPackageData, BGSPackageDataFloat, BGSPackageDataBool, BGSPackageDataLocation, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle, PackageLocation: EXE_RTTI STANDIN; partial views
+// TESCustomPackageData::data, procedureTree, nameMap, templateParent, version, alwaysRecheckConditions, IProcedureTreeItem, BGSPackageDataNameMap, TESPackage, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); nameMap is a plain pointer here
 // BGSPackageDataList, BGSPackageDataList::data, uids, dataSize, nextUID: CRASHLOGGER_PDB(59818@2026.10.24)
 // InitWaitForDialoguePackageData, CreatePackageData, arTypeName, BGSPackageDataList::Add, apData, auiUID, BGSPackageDataList::DeleteData, BGSPackageDataBool::Set, value, flags, BGSPackageDataFloat::Data, SetLocType, aeType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit skyrim/ai/BGSPackageDataLocation_44dfd0.h calls SetLocType Function4a3490
 // BGSPackageDataLocation::pointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

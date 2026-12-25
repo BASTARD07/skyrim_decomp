@@ -52,7 +52,7 @@ private:
     static constexpr std::uint32_t kRead = 0;
 
     ahkpWorld*    world;  // 00
-    std::uint32_t mode;   // 08
+    std::uint32_t mode;   // 08; how the lock is held: the cited Fallout 4 body keeps the same number and picks the unlock call by it
 };
 
 struct hkpSurfaceInfo

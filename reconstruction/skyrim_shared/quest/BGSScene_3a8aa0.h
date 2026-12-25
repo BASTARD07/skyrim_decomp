@@ -6,16 +6,12 @@
 // BSContainer::ForEachResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_reference, a_emotionValue: GUESS(low)
 // SceneActionEmotion3a9c70, SceneActionEmotion3a9c70::scene, SceneActionEmotion3a9c70::refr, SceneActionEmotion3a9c70::emotionType, SceneActionEmotion3a9c70::emotionValue, a_action: GUESS(low); the names of the merged unit
-// ReferencePointer: STANDIN GUESS(low); a local name for the shared smart pointer
 // The types of the included headers are declared and labelled there
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "BGSScene_3a8bb0.h"
-
-using ReferencePointer = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
 // Records the emotion of the last action whose alias holds the wanted reference. The image also has a copy
 // of its call operator at 0x3a9c70, which the merged unit SceneActionEmotion3a9c70_3a9c70.h covers.
@@ -25,7 +21,7 @@ struct SceneActionEmotion3a9c70
     BSContainer::ForEachResult operator()(BGSSceneAction* a_action)
     {
         if (a_action) {
-            const ReferencePointer reference(scene->parentQuest->CreateRefHandleByAliasID(a_action->actorID));
+            const ObjectRefPtr reference(scene->parentQuest->CreateRefHandleByAliasID(a_action->actorID));
             if (reference.get() == refr) {
                 emotionType = a_action->GetEmotionType();
                 emotionValue = a_action->GetEmotionValue();

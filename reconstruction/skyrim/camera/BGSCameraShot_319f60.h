@@ -6,7 +6,6 @@
 // BGSCameraShot, BGSCameraShot::data, CAMERA_SHOT_DATA, CAMERA_SHOT_DATA::targetPercentBetweenActors: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, without the bases
 // BGSCameraShot::targetNode, BGSCameraShot::cameraNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSCameraShot::hasRotationKeys: GUESS(low); named and typed as in the merged BGSCameraShot_318f20.h
-// g_zeroPoint331c458: GUESS(low); named as in the merged bsaudio/SoundInfo_e3ae0.h
 // BGSCameraShot::GetTargetPos: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BGSCameraShot::unk00, BGSCameraShot::unk84, BGSCameraShot::unk98, CAMERA_SHOT_DATA::unk00, CAMERA_SHOT_DATA::unk28: GUESS(low)
 // BGSCameraShot::unkA8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -17,12 +16,9 @@
 #include <cstdint>
 
 #include "../../gamebryo/nimain/NiObject_eeae90.h"
-#include "../../gamebryo/nimain/NiPointer_3bfd30.h"
-#include "../../skyrim_shared/refs/BSHandleRefObject_21a4280.h"
+#include "../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
 #include "PlayerCamera_8f9310.h"
 #include "VATS_808490.h"
-
-extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 
 struct CAMERA_SHOT_DATA
 {

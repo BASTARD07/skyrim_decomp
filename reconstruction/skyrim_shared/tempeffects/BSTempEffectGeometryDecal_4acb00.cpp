@@ -22,7 +22,7 @@ void BSTempEffectGeometryDecal::Initialize()
     }
     AutoMemContext context(kDecalContext);
     if (!initialized && attachedGeometryParent->_refCount > 1 && attachedGeometry->_refCount > 1) {
-        if (g_queueSkinnedDecals20b2f00 && !queuedDecal) {
+        if (g_bBackgroundInitializeGeometryDecals.data.b && !queuedDecal) {
             queuedDecal = new QueuedTempEffect(this, 0);
             queuedDecal->Unk09();
             return;

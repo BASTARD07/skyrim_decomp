@@ -7,7 +7,7 @@
 // Adapted bodies: TESObjectREFR::GetTopicInfoForPlayerGreeting in the header, from the merged skyrim_shared/actors/Character_2e01b0.cpp
 #include "TESObjectREFR_2e0870.h"
 
-// guess: the value the player keeps while talking is turned around when the talk ends.
+// guess: the time the player's process keeps for a talk is made negative when the talk ends.
 constexpr float kEndedSign = -1.0f;
 
 // Starts or ends a talk between this reference and the player. Returns whether a talk was started.
@@ -22,7 +22,7 @@ bool TESObjectREFR::SetDialogueWithPlayer(bool a_flag, bool a_forceGreet, TESTop
         }
         const bool started = g_menuTopicManager31df408->BeginDialogueWithPlayer(this, false, info, false);
         if (started) {
-            g_player3230778->Function749e90(g_dialogueValue20a0310);
+            g_player3230778->Function749e90(g_fAIInDialogueModewithPlayerTimer.data.f);
         }
         return started;
     }

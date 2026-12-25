@@ -14,10 +14,10 @@ void BGSCreatedObjectManager::IncrementRef(AlchemyItem* a_item)
         return;
     }
     BSSpinLockGuard guard(lock);
-    CreatedItemTable& table = a_item->IsPoison() ? poisons : potions;
-    if (const auto* entry = table.kernel.FindEntry(a_item->GetFormID())) {
+    CreatedItemMap& items = a_item->IsPoison() ? poisons : potions;
+    if (const auto* entry = items.table.FindEntry(a_item->GetFormID())) {
         CreatedMagicItemData data = entry->value;
         ++data.refCount;
-        table.kernel.SetAt(a_item->GetFormID(), data, NoOpPreviousValueFunctor());
+        items.table.SetAt(a_item->GetFormID(), data, NoOpPreviousValueFunctor());
     }
 }

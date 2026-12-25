@@ -4,13 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_e_f5.cpp:123
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/processlists.cpp:4687 (ProcessLists::DistanceListCompareFn of an earlier game, the same comparison)
 // ahCompare1, ahCompare2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ActorRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer, as in the merged unit skyrim/ai/ProcessLists_7861a0.h
 // The types of the included headers are declared and labelled there
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "ProcessLists_219e570.h"
-
-using ActorRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;

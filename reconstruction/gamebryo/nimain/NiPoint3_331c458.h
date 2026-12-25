@@ -8,6 +8,7 @@
 // NiMatrix3::SetEulerAnglesZXY: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_rhs, a_xAngle, a_yAngle, a_zAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_angleX, a_angleY, a_angleZ: GUESS(low)
+// g_zeroPoint331c458: GUESS(low); named as in the merged bsaudio/SoundInfo_e3ae0.h
 #pragma once
 
 struct NiPoint3
@@ -30,6 +31,7 @@ struct NiPoint3
     float z;  // 08
 };
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
+extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 
 class NiMatrix3
 {

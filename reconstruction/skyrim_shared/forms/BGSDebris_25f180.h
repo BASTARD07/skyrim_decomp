@@ -17,8 +17,6 @@
 #include <cstddef>
 #include <cstdint>
 
-#include <intrin.h>
-
 #include "../../bscore/BSSimpleList_7f6c40.h"
 #include "../../gamebryo/nimain/NiObject_eeae90.h"
 #include "../../gamebryo/nimain/NiPointer_3bfd30.h"

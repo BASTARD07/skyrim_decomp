@@ -13,7 +13,7 @@ bool BSTerrainEffect::SetupTerrainEffect(const char* a_modelName, const BSPointe
     if (!initialized) {
         if (InitializeModel(a_modelName)) {
             hTarget = a_handle;
-            BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>> target(hTarget);
+            ObjectRefPtr17ebe0 target(hTarget);
             if (target) {
                 NiMatrix3 rotation;
                 orientation.FromRotation(target->GetRotationMatrix(rotation));

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
-// Code origin: the handle types of the merged skyrim_shared/refs/BSPointerHandleLookup.h, for units that need another NiPointer than the one that header defines, with the base class NiRefObject the type information gives; names as labelled below
+// Code origin: stand-ins for the handle types of the merged skyrim_shared/refs/BSPointerHandleLookup.h, for the units that copy an NiPointer or build one from a plain pointer, which the NiPointer of that header cannot do; with the base class NiRefObject the type information gives; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSHandleRefObject::IncRefCount and BSHandleRefObject::DecRefCount follow skyrim_shared/refs/BSPointerHandleLookup.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 (BSHandleRefObject::IncRefCount)
@@ -13,7 +13,8 @@
 #include <cstdint>
 #include <intrin.h>
 
-// Include this file after the header that defines NiRefObject.
+#include "../../gamebryo/nimain/NiObject_eeae90.h"
+
 class BSHandleRefObject : public NiRefObject
 {
 public:

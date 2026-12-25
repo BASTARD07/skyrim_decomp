@@ -14,6 +14,7 @@
 
 #include "../../bscore/BSTArray_ce0980.h"
 #include "../refs/HandleManager18ff80_18ff80.h"
+#include "TESQuest_3d8dd0.h"
 
 class BGSScene;
 

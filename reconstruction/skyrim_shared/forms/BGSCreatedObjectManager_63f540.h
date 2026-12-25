@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_4_f4.cpp:165
 // CreatedObjectManager_140d14a80::IncrementRef_140d14a80 (BGSCreatedObjectManager::IncrementRef here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSCreatedObjectManager, CreatedMagicItemData, magicItem, refCount, potions, poisons, lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of the manager, with the counter declared without volatile
-// a_item, CreatedItemTable, CreatedItemTable::kernel, unk00, unk0C, unk98: GUESS(low)
+// a_item, CreatedItemMap, unk00, unk98: GUESS(low)
 // BSSpinLockGuard, BSSpinLock: declared and labelled in bscore/BSSpinLockGuard_199fa0.h and bscore/BSSpinLock.h
 // Adapted bodies: BGSCreatedObjectManager::IncrementRef from the cited sibling
 // CreatedMagicItemData::unk0C: GUESS(low)
@@ -30,18 +30,14 @@ public:
     static_assert(sizeof(CreatedMagicItemData) == 0x10, "CreatedMagicItemData size");
 
     // The created items by form ID.
-    struct CreatedItemTable
-    {
-        std::uint64_t                                              unk00;   // 00
-        BSTScatterTableKernel<std::uint32_t, CreatedMagicItemData> kernel;  // 08
-    };
-    static_assert(sizeof(CreatedItemTable) == 0x30, "CreatedItemTable size");
+    using CreatedItemMap = BSTHashMap<std::uint32_t, CreatedMagicItemData>;
+    static_assert(sizeof(CreatedItemMap) == 0x30, "CreatedItemMap size");
 
     void IncrementRef(AlchemyItem* a_item);  // compared: 0x63f540
 
     std::uint64_t    unk00[7];  // 00
-    CreatedItemTable potions;   // 38
-    CreatedItemTable poisons;   // 68
+    CreatedItemMap   potions;   // 38
+    CreatedItemMap   poisons;   // 68
     std::uint64_t    unk98[6];  // 98
     BSSpinLock       lock;      // C8
 };

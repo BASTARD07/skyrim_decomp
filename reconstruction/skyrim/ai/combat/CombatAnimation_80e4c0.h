@@ -9,6 +9,7 @@
 // Adapted bodies: CombatAnimation::CombatAnimation and CombatAnimation::Start follow the cited sibling files (CC0-1.0)
 // g_animDefaultObjects: GUESS(low)
 // BGSAction, BGSAction::index, BGSKeyword, BGSKeyword::formEditorID, ActionInput, ActionOutput, BGSActionData, TESActionData, BGSActionData::Process, source, target, action, unk20, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the action classes as in the merged unit bsscript/ConsoleFunctions_376450.h
+// BGSActionData::~BGSActionData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged skyrim_shared/actors/BGSActionData_2401f0.cpp has the same empty body and credits it to fo4-private
 // ActionInput::ActionInput: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit skyrim/ai/AIProcess_6f0a20.h
 // ACTIONPRIORITY, ACTIONPRIORITY_2, aePriority, apSource, apAction, apTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
@@ -103,7 +104,7 @@ public:
         ActionInput(aePriority, apSource, apAction, apTarget),
         flags(0)
     {}
-    // Releases the two names and the references.
+    // Releases the two names, then the input part; own body at 0x2401f0, in the merged unit BGSActionData_2401f0.cpp.
     ~BGSActionData() override {}  // 00
     virtual void Slot04();        // 04
     virtual bool Process();       // 05
@@ -133,9 +134,8 @@ extern const std::uint32_t g_animDefaultObjects[];  // 0x20b96b8
 class CombatAnimation
 {
 public:
-    enum ANIM : std::int32_t
-    {
-    };
+    // The number of an animation; the two compared functions only pass it on, so no value is named.
+    enum ANIM : std::int32_t;
 
     enum class STATE : std::int32_t
     {

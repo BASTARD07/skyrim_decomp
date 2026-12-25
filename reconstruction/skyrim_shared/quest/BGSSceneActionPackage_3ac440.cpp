@@ -11,7 +11,7 @@ void BGSSceneActionPackage::Unk12(BGSScene* a_scene)
 {
     bActive = false;
 
-    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> reference(a_scene->parentQuest->CreateRefHandleByAliasID(actorID));
+    ObjectRefPtr reference(a_scene->parentQuest->CreateRefHandleByAliasID(actorID));
     TESPackage* package = nullptr;
     if (PackagesA.size() != 0) {
         package = PackagesA[iCurrentPackIndex];

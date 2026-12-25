@@ -9,7 +9,6 @@
 // The types of the included headers are declared and labelled there
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"

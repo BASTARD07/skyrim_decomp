@@ -4,13 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdecalmanager.cpp:1425
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140184800.cpp:224 (the later form of the emitter update)
 // Adapted bodies: BGSDecalManager::UpdateDecalEmitters from the cited siblings
-// BGSDecalManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// The types of the included headers are declared and labelled there
+// BGSDecalManager::UpdateDecalEmitters: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); declared in the included header, which labels everything else
 #pragma once
-
-#include <cstddef>
-#include <cstdint>
-
-#include <intrin.h>
 
 #include "../tempeffects/BSTempEffectGeometryDecal_4ab410.h"

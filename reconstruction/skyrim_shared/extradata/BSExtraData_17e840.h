@@ -11,7 +11,6 @@
 // BSSoundHandle, bhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/BSReadWriteLock.h"

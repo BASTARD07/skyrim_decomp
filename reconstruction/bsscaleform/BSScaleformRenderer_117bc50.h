@@ -1,27 +1,26 @@
-// Source exposure: mixed (community declarations; sibling sources, read only in a later review; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_d_f4.cpp:77 resembles BSScaleformRenderer::BSScaleformRenderer (not opened while drafting; read only in a later review; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_d_f4.cpp:77 resembles BSScaleformRenderer::BSScaleformRenderer (read after drafting; nothing was adapted from it; CC0-1.0)
 // RE::BSScaleformRenderer, BSScaleformRenderer::config: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScaleformRenderer::BSScaleformRenderer: GUESS(low); it fills the one member and returns the object
-// GRenderer, GMemoryHeap, GFxStateBag, GFxState, StateType, kNone, kRenderConfig, SetState, a_stateType, a_state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GRenderer::GetRenderCaps, GRenderer::CreateTexture, GRenderer::CreateTextureYUV, GRenderer::BeginFrame, GRenderer::EndFrame, GRenderer::CreateRenderTarget, GRenderer::SetDisplayRenderTarget, GRenderer::PushRenderTarget, GRenderer::PopRenderTarget, GRenderer::PushTempRenderTarget, GRenderer::ReleaseTempRenderTargets, GRenderer::BeginDisplay, GRenderer::EndDisplay, GRenderer::SetMatrix, GRenderer::SetUserMatrix, GRenderer::SetCxform, GRenderer::PushBlendMode, GRenderer::PopBlendMode, GRenderer::PushUserData, GRenderer::PopUserData, GRenderer::SetPerspective3D, GRenderer::SetView3D, GRenderer::SetWorld3D, GRenderer::MakeViewAndPersp3D, GRenderer::SetStereoParams, GRenderer::SetStereoDisplay, GRenderer::SetVertexData, GRenderer::SetIndexData, GRenderer::ReleaseCachedData, GRenderer::DrawIndexedTriList, GRenderer::DrawLineStrip, GRenderer::LineStyleDisable, GRenderer::LineStyleColor, GRenderer::FillStyleDisable, GRenderer::FillStyleColor, GRenderer::FillStyleBitmap, GRenderer::FillStyleGouraud, GRenderer::DrawBitmaps, GRenderer::DrawDistanceFieldBitmaps, GRenderer::BeginSubmitMask, GRenderer::EndSubmitMask, GRenderer::DisableMask, GRenderer::CheckFilterSupport, GRenderer::DrawBlurRect, GRenderer::DrawColorMatrixRect, GRenderer::GetRenderStats, GRenderer::GetStats, GRenderer::ReleaseResources, GRenderer::AddEventHandler, GRenderer::RemoveEventHandler, GMemoryHeap::CreateArena, GMemoryHeap::DestroyArena, GMemoryHeap::ArenaIsEmpty, GMemoryHeap::CreateHeap, GMemoryHeap::SetLimitHandler, GMemoryHeap::SetLimit, GMemoryHeap::AddRef, GMemoryHeap::Release, GMemoryHeap::Alloc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used, most signatures are not declared
-// GetStateBagImpl, a_size, a_align: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GMemoryHeap::Slot09: GUESS(low); the one-argument Alloc of the community header, renamed so that the two do not overload
+// GRenderer, GFxStateBag, GFxState, StateType, kNone, kRenderConfig, SetState, a_stateType, a_state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GRenderer::GetRenderCaps, GRenderer::CreateTexture, GRenderer::CreateTextureYUV, GRenderer::BeginFrame, GRenderer::EndFrame, GRenderer::CreateRenderTarget, GRenderer::SetDisplayRenderTarget, GRenderer::PushRenderTarget, GRenderer::PopRenderTarget, GRenderer::PushTempRenderTarget, GRenderer::ReleaseTempRenderTargets, GRenderer::BeginDisplay, GRenderer::EndDisplay, GRenderer::SetMatrix, GRenderer::SetUserMatrix, GRenderer::SetCxform, GRenderer::PushBlendMode, GRenderer::PopBlendMode, GRenderer::PushUserData, GRenderer::PopUserData, GRenderer::SetPerspective3D, GRenderer::SetView3D, GRenderer::SetWorld3D, GRenderer::MakeViewAndPersp3D, GRenderer::SetStereoParams, GRenderer::SetStereoDisplay, GRenderer::SetVertexData, GRenderer::SetIndexData, GRenderer::ReleaseCachedData, GRenderer::DrawIndexedTriList, GRenderer::DrawLineStrip, GRenderer::LineStyleDisable, GRenderer::LineStyleColor, GRenderer::FillStyleDisable, GRenderer::FillStyleColor, GRenderer::FillStyleBitmap, GRenderer::FillStyleGouraud, GRenderer::DrawBitmaps, GRenderer::DrawDistanceFieldBitmaps, GRenderer::BeginSubmitMask, GRenderer::EndSubmitMask, GRenderer::DisableMask, GRenderer::CheckFilterSupport, GRenderer::DrawBlurRect, GRenderer::DrawColorMatrixRect, GRenderer::GetRenderStats, GRenderer::GetStats, GRenderer::ReleaseResources, GRenderer::AddEventHandler, GRenderer::RemoveEventHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their order is used, most signatures are not declared
+// GetStateBagImpl, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RE::GFxRenderConfig, RenderFlag, kStrokeNormal, kEdgeAA, renderer, maxCurvePixelError, renderFlags, strokerAAWidth, rendererCapBits, rendererVtxFmts, a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImpl, GRefCountImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImplCore::_refCount (in GRefCountImpl here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Renderer1189a50, Slot33, Slot34, Slot35: STANDIN GUESS(low); a class of its own because the slots come after the last one the community header lists for GRenderer
 // CreateRenderer1189a50: GUESS(low); the function merged as Obj1189a50::Function1189a50, whose result is used here
-// g_globalHeap3275ae0: GUESS(low); the name most merged units give the heap that GMemoryHeap.h calls g_globalHeap; that header leaves the signature of the slot used here open
-// g_renderer3331f40, a_object, a_device, a_context, a_arg3, a_loader, a_renderer: GUESS(low)
+// a_object, a_device, a_context, a_arg3, a_loader, a_renderer: GUESS(low)
 // parameters, unk0C, unk14, unk34: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include "unmapped/support/FreeFunction_1010920.h"
+#include "../bsshader/Renderer_3331f40.h"
+#include "GMemoryHeap_3275ae0.h"
 #include "GPtr_cf3250.h"
 
 // Partial view: the count sits in a base class of its own, which is written out here.
@@ -103,24 +102,6 @@ public:
 
 Renderer1189a50* CreateRenderer1189a50();  // callee at 0x1189a50
 
-// Partial view: the slots are in the community order, most signatures are left out.
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();                     // 00
-    virtual void CreateArena();                 // 01
-    virtual void DestroyArena();                // 02
-    virtual void ArenaIsEmpty();                // 03
-    virtual void CreateHeap();                  // 04
-    virtual void SetLimitHandler();             // 05
-    virtual void SetLimit();                    // 06
-    virtual void AddRef();                      // 07
-    virtual void Release();                     // 08
-    virtual void* Slot09(std::size_t a_size);   // 09
-    virtual void* Alloc(std::size_t a_size, std::size_t a_align);  // 0A
-};
-extern GMemoryHeap* g_globalHeap3275ae0;  // rva: 0x3275ae0
-
 // The template between this class and GRefCountImpl is left out.
 class GFxState : public GRefCountImpl
 {
@@ -167,8 +148,6 @@ public:
     virtual ~GFxStateBag();                                                    // 01
     virtual void SetState(GFxState::StateType a_stateType, GFxState* a_state);  // 02
 };
-
-extern BSGraphics::Renderer g_renderer3331f40;  // rva: 0x3331f40
 
 class BSScaleformRenderer
 {

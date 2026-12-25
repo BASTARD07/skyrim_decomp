@@ -71,7 +71,7 @@ class BSTempEffectParticle : public BSTempEffect
 class BGSDecalEmitter
 {
 public:
-    // Lets go of the particle effect; the explicit reset is that of the cited sibling body.
+    // Lets go of the particle effect; Fallout 4 has the same destructor, with the reset written out.
     ~BGSDecalEmitter() { particleEmitter = nullptr; }
 
     void Update();  // callee at 0x200bb0

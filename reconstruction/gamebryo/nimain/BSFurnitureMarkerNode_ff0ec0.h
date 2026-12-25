@@ -12,7 +12,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <new>
 
 #include "../../bscore/BSTArray_ce0980.h"
 #include "NiObject_eeae90.h"

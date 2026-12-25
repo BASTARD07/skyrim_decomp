@@ -7,7 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412f0000_3_f4.cpp:544 resembles HashKey (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402a0000_f_f4.cpp:181 resembles BSTScatterTableKernel::FindEntry (named by the origin check after the code was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_4_o2.cpp:599 resembles BSTScatterTableKernel::GetAt (named by the origin check after the code was written; CC0-1.0)
-// BSTScatterTableKernel, FindEntry, GetAt, SetAt, NoOpPreviousValueFunctor, freeCount, lastFree, sentinel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_6_f4.cpp:197 resembles BSTHashMap::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSTHashMap, BSTHashMap::GetAt, BSTHashMap::table, BSTHashMap::key (a_key here), BSTHashMap::value (a_value here), BSTScatterTableKernel, FindEntry, GetAt, SetAt, NoOpPreviousValueFunctor, freeCount, lastFree, sentinel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CRC32Calculator, CRC32Calculator::SizeOf32, entry_type::next (Entry::next here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Entry, Entry::key, Entry::value, HashKey, entries, capacity, hash, a_crc, a_data, a_key, a_value, a_previous, unk00, unk18: GUESS(low)
 #pragma once
@@ -84,4 +85,16 @@ public:
     Entry*        sentinel;   // 10
     std::uint64_t unk18;      // 18
     Entry*        entries;    // 20
+};
+
+// A hash table from keys to values.
+template <class Key, class Value>
+class BSTHashMap
+{
+public:
+    // Copies out the value stored under the key; tells whether there is one.
+    bool GetAt(const Key& a_key, Value& a_value) const { return table.GetAt(a_key, a_value); }
+
+    std::uint64_t                     unk00;  // 00
+    BSTScatterTableKernel<Key, Value> table;  // 08
 };

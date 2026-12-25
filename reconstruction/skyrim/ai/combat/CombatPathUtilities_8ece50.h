@@ -87,9 +87,10 @@ inline BSTArray<LocationTuple>::~BSTArray()
     Clear();
 }
 
-// The release of the request is only declared here, because its class is not known here.
+// Gives the reference to the request back. Only declared: the class of the request is not known here.
+// noinline: own body at 0x8dd770; the unwind steps of 0x8ece50 call it out of line
 template <>
-BSTSmartPointer<CombatPathingRequestMultiGoal>::~BSTSmartPointer();  // callee at 0x8dd770, as the destructor of the request half
+BSTSmartPointer<CombatPathingRequestMultiGoal>::~BSTSmartPointer();  // callee at 0x8dd770
 
 // The request half of a combat path: it holds the pathing request.
 template <class T>

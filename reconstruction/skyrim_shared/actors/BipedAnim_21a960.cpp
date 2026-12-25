@@ -27,7 +27,7 @@ void BipedAnim::RemoveBipedWeapon(std::int32_t a_slot)
         Function218000(&objects[a_slot], true, false);
     }
 
-    const RefrPointer owner(actorRef);
+    const ObjectRefPtr17ebe0 owner(actorRef);
     if (owner && owner->AsActor()) {
         NiAVObject* const backpack = NiAVObject::GetBoneFromName(root, FixedStrings::GetSingleton()->backpack, true);
         if (backpack) {

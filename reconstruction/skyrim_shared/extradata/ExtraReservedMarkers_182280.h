@@ -5,7 +5,7 @@
 // ExtraReservedMarkers::SetMarkerReserved, auiMarkerIndex, apActor, abVal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ExtraReservedMarkers, reservedMarkerArray, MarkerUsedData, actorinMarker, markerID, expiration: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); expiration is a float in the image
 // ExtraReservedMarkers::lock, g_currentTime324430c: GUESS(low); names as in the merged unit skyrim_shared/extradata/ExtraReservedMarkers_1821a0.h
-// g_reserveTime20a0898: GUESS(low)
+// g_fReservationExpirationSeconds: OBSERVED; the name string of the setting record at 0x20a0890
 // BSReadWriteLock, BSWriteLockGuard: declared and labelled in bscore/BSReadWriteLock.h
 // Adapted bodies: ExtraReservedMarkers::SetMarkerReserved from the cited sibling
 // The types of the included headers are declared and labelled there
@@ -15,6 +15,7 @@
 #include <cstdint>
 
 #include "bscore/BSReadWriteLock.h"
+#include "../../bsmain/Setting_24ebc0.h"
 #include "../refs/HandleManager18ff80_18ff80.h"
 
 // One reservation of a furniture marker.
@@ -27,10 +28,10 @@ struct MarkerUsedData
 static_assert(sizeof(MarkerUsedData) == 0xC, "MarkerUsedData size");
 
 // The game time reservations are measured in.
-extern float g_currentTime324430c;
+extern float g_currentTime324430c;  // data at 0x324430c
 
 // How long an ordinary reservation lasts.
-extern float g_reserveTime20a0898;
+extern Setting g_fReservationExpirationSeconds;  // data at 0x20a0890
 
 class ExtraReservedMarkers : public BSExtraData
 {

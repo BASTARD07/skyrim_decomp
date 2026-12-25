@@ -23,7 +23,7 @@ namespace
 void ExtraReservedMarkers::SetMarkerReserved(std::uint32_t auiMarkerIndex, Actor* apActor, bool abVal)
 {
     AutoMemContext context(kMemContext61);
-    const float time = abVal ? kPermanentTime : g_reserveTime20a0898;
+    const float time = abVal ? kPermanentTime : g_fReservationExpirationSeconds.data.f;
     for (std::uint32_t i = 0; i < reservedMarkerArray.size(); ++i) {
         MarkerUsedData& entry = reservedMarkerArray[i];
         if (auiMarkerIndex == entry.markerID) {

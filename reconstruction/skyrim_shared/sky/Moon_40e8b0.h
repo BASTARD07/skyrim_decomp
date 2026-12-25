@@ -16,7 +16,7 @@
 #include <cstdint>
 #include <new>
 
-#include "../../bscore/BSFixedString_eb0f90.h"
+#include "../../bscore/FixedStrings_1544f0.h"
 #include "../world/Calendar.h"
 
 // A text with its length; a missing text reads as the empty one.

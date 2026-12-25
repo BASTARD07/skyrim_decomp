@@ -8,7 +8,7 @@
 // BGSStoryTeller::GetRunningQuestTopicInfo, DIALOGUE_TYPE, DIALOGUE_TYPE_MISC, aeType (a_type here), aeSubtype (a_subtype here), apSpeaker (a_speaker here), apTarget (a_target here), apBranch (a_branch here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MenuTopicManager::Function5f0250: GUESS(low); named by address
 // g_storyTeller21a36e8, g_menuTopicManager31df408: GUESS(low); the names other merged units give these globals
-// g_dialogueValue20a0310: GUESS(low); a value filled at run time, probably of a game setting
+// g_fAIInDialogueModewithPlayerTimer: OBSERVED; the name string of the setting record at 0x20a0308
 // kEndedSign, a_startTopic, a_reference, a_unk03, a_info, a_unk5, unk20: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
@@ -16,6 +16,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bsmain/Setting_24ebc0.h"
 #include "HandleManager18ff80_18ff80.h"
 #include "TESObjectREFR_2f60c0.h"
 
@@ -48,9 +49,9 @@ public:
     bool BeginDialogueWithPlayer(TESObjectREFR* a_reference, bool a_unk03, TESTopicInfo* a_info, bool a_unk5);  // callee at 0x5ef4c0
 };
 
-extern BGSStoryTeller*   g_storyTeller21a36e8;
-extern MenuTopicManager* g_menuTopicManager31df408;
-extern float             g_dialogueValue20a0310;
+extern BGSStoryTeller*   g_storyTeller21a36e8;                // data at 0x21a36e8
+extern MenuTopicManager* g_menuTopicManager31df408;           // data at 0x31df408
+extern Setting           g_fAIInDialogueModewithPlayerTimer;  // data at 0x20a0308
 
 inline TESTopicInfo* TESObjectREFR::GetTopicInfoForPlayerGreeting()
 {

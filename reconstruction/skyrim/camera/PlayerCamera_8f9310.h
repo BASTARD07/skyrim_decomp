@@ -12,10 +12,10 @@
 #include <cstddef>
 #include <cstdint>
 
-class Actor;
+#include "../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
+
 class bhkRigidBody;
 
-// Include this file after the headers that define NiPointer and BSPointerHandle.
 // Partial view: the base classes are part of unk000.
 class PlayerCamera
 {

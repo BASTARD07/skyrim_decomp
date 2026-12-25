@@ -9,7 +9,7 @@
 // EnchantmentItem::InitEnchantment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name stands only in a comment there, under BGSCreatedObjectManager
 // BGSCreatedObjectManager::SetEffectItemData, arEffectDataA (a_effectData here), abWeapon (a_weapon here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DEFAULT_OBJECT::kBaseWeaponEnchantment, DEFAULT_OBJECT::kBaseArmorEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers are one higher in this build
-// AddFormToDataHandler, TESDataHandler, g_dataHandler219ded8, a_dataHandler, a_form: GUESS(low); as in merged units
+// AddFormToDataHandler, a_dataHandler, a_form: GUESS(low); as in merged units
 // EnchantmentItem::Function640050, a_size, a_enchantment, enchantment, InitEnchantment::baseEnchantment, InitEnchantment::effect, unk*, Unk_*: GUESS(low)
 // Adapted bodies: EnchantmentItem::InitEnchantment, from f4blk_140d10000_4_o2.cpp:523; the merged unit skyrim_shared/magic/EnchantmentItem_63f870.cpp holds the same body out of line, as Function63f870
 // EnchantmentItem::Data, EnchantmentItem::data, costOverride, EnchantmentItem::Data::flags, castingType, chargeOverride, delivery, spellType, chargeTime, Data::baseEnchantment, wornRestrictions, BGSListForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -20,10 +20,10 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
+#include "../forms/TESDataHandler_219ded8.h"
 #include "MagicItem_150df0.h"
 
 class BGSListForm;
-class TESDataHandler;
 class EnchantmentItem;
 
 // Partial view: the base classes after the name are left out.
@@ -44,9 +44,7 @@ static_assert(sizeof(Effect) == 0x28, "Effect size");
 constexpr std::uint32_t kBaseWeaponEnchantment = 0xC6;
 constexpr std::uint32_t kBaseArmorEnchantment = 0xC7;
 
-bool     AddFormToDataHandler(TESDataHandler* a_dataHandler, TESForm* a_form);  // callee at 0x1b6a70
-
-extern TESDataHandler* g_dataHandler219ded8;
+bool AddFormToDataHandler(TESDataHandler* a_dataHandler, TESForm* a_form);  // callee at 0x1b6a70
 
 // Copies the effects into the enchantment.
 void SetEffectItemData(const BSTArray<Effect>& a_effectData, EnchantmentItem* a_enchantment);  // callee at 0x63f930

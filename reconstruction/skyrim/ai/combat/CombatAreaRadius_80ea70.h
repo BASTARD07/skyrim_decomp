@@ -50,7 +50,8 @@ struct CombatActorLock
 class CombatController
 {
 public:
-    // The cached pointer is used while handleCount is non-zero, the handle otherwise.
+    // The cached pointer is used while handleCount is non-zero, the handle otherwise. The steps are those of the merged
+    // skyrim/ai/combat/CombatActorRef.h, whose other members this unit cannot use.
     CombatActorRef GetAttackerRef() const
     {
         std::uint32_t handle;

@@ -7,9 +7,7 @@
 // The types of the included headers are declared and labelled there
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "bscore/AutoMemContext.h"
 #include "../../gamebryo/nimain/NiObject_eeae90.h"

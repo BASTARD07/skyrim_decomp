@@ -15,7 +15,8 @@
 class BSFixedString
 {
 public:
-    ~BSFixedString();  // callee at 0xeb1100
+    BSFixedString(const char* a_string);  // callee at 0xeb0f90
+    ~BSFixedString();                     // callee at 0xeb1100
 
     const char*   data() const;    // callee at 0x20d100
     std::uint32_t length() const;  // callee at 0xeb1380

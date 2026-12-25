@@ -17,7 +17,7 @@ void GFxASCharacter::Functiond37060(bool a_enable)
     SetFlagBit(kFlagBit12, a_enable);
     SetFlagBit(kFlagBit20, root->HasFlagBit(GFxMovieRoot::kFlagBit21));
     if (root->HasFlagBit(GFxMovieRoot::kFlagBit21) && a_enable) {
-        g_globalHeap->Free(unk0D8);
+        g_globalHeap3275ae0->Free(unk0D8);
         unk0D8 = nullptr;
     }
     root->flags |= GFxMovieRoot::kDirty;

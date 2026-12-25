@@ -6,7 +6,8 @@
 // GiftMenu::OpenMenu_Impl, a_gifter, a_receiver, a_callbackFn, a_filterList, a_showStolenItems, a_useFavorPoints, IGiftMenuScriptCallback: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BGSListForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_gifterHandle3256688: GUESS(low); after the getter in powerof3/CommonLibSSE src/RE/G/GiftMenu.cpp
-// GiftMenu::Function9308d0, ItemList::Function903920, ItemList::Function930c80, ItemFilter930c80, a_object, a_changes, a_filter, GiftMenu::unk00: GUESS(low)
+// GiftMenu::Function9308d0, ItemList::Function903920, ItemList::Function930c80, a_object, a_changes, a_filter, GiftMenu::unk00: GUESS(low)
+// ItemFilter930c80: STANDIN GUESS(low)
 // GiftMenu::changedObjects: GUESS(low); unk58 in the community header, an array of untyped pointers there; ItemList::Function903920 looks for each element as the object of an inventory entry
 // The types of the included headers are declared and labelled there
 #pragma once
@@ -23,7 +24,8 @@ struct ItemCard;
 
 extern ActorHandle g_gifterHandle3256688;  // data at 0x3256688
 
-// guess: chooses what the menu may list. It has no data.
+// guess: chooses what the menu may list. It has no data: the two callers in the image pass an object they never write,
+// and ItemList::Function930c80 does not read it.
 struct ItemFilter930c80
 {
 };

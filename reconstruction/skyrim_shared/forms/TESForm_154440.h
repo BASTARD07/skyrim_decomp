@@ -23,7 +23,6 @@
 // Actor, BGSLoadFormBuffer, BGSSaveFormBuffer, BGSVoiceType, BSAnimationGraphManager, NiAVObject, TESFile, TESObjectREFR, TESWaterForm, FORM, FORM_GROUP, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "../../declarations/BSTEventSink.h"

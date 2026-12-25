@@ -17,10 +17,10 @@ void TESNPC::Function3c3b70(NiPointer<BSFaceGenNiNode>& a_head, void* a_arg3)
         if (faceNPC) {
             npc = faceNPC;
         }
-        const bool loaded = g_enabled20b06b8 && overlays == 0 && npc->Function3c2ec0(a_head, a_arg3);
+        const bool loaded = g_bUseFaceGenPreprocessedHeads.data.b && overlays == 0 && npc->Function3c2ec0(a_head, a_arg3);
         if (!loaded) {
             // NOTE: original; the setting and the overlay count are tested again.
-            if (g_enabled20b06b8 && this != g_player3230778->data.objectReference && overlays == 0) {
+            if (g_bUseFaceGenPreprocessedHeads.data.b && this != g_player3230778->data.objectReference && overlays == 0) {
                 QueueNiRefObjectForDeferredRelease(NiPointer<NiRefObject>(a_head.get()));
                 a_head = nullptr;
                 Function3c14a0();

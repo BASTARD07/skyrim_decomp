@@ -10,7 +10,6 @@
 // MovementMessage::Slot01, Slot04, Write, Read, MovementReadStream, a_stream, unk* fields: GUESS(low); the slots of the message follow the calls in the listings
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/BSTSmartPointer_4adbf0.h"

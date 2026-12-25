@@ -49,7 +49,7 @@ public:
 
     bool Functionbc0b20(void* a_input);                                      // 0xbc0b20
     bool Functionbc22d0(void* a_input, bool a_flag);                         // callee at 0xbc22d0
-    void ResetChannelArray(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>& a_channels);  // inlined in the image
+    void ResetChannelArray(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>& a_channels);  // body in BSAnimationGraphManager_bc0b20.h
 
     std::uint32_t                                          unk0C;                 // 0C
     BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>     boundChannels;         // 10

@@ -2,9 +2,8 @@
 // Code origin: adapted from f4blk_140750000_9_f4.cpp:344, corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:344
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_6_f4.cpp:197 resembles BSTHashMap::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NavMeshObstacleManager: EXE_RTTI
-// NavMeshObstacleManager::ProcessRemovedReferences, NavMeshObstacleManager::ReallyRemoveObstaclesForReference, FormIDMap, QueuedRefsToAddA, QueuedRefsToRemoveA, ObstaclesUpdateA, TESObjectREFR, BSNavmeshObstacleData, BSNavmeshReferenceObstacleArray, ObstacleA, BSTHashMap, BSTHashMap::GetAt, BSTHashMap::table, RemoveFirstEqualFast, aiFormID (a_formID here), array (a_array here), iterator::apItem (a_item here), BSTHashMap::key (a_key here), BSTHashMap::value (a_value here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NavMeshObstacleManager::ProcessRemovedReferences, NavMeshObstacleManager::ReallyRemoveObstaclesForReference, FormIDMap, QueuedRefsToAddA, QueuedRefsToRemoveA, ObstaclesUpdateA, TESObjectREFR, BSNavmeshObstacleData, BSNavmeshReferenceObstacleArray, ObstacleA, RemoveFirstEqualFast, aiFormID (a_formID here), array (a_array here), iterator::apItem (a_item here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // it, formID, obstacles, unk*: GUESS(low)
 // The types of the included headers are declared and labelled there
 #pragma once
@@ -12,25 +11,12 @@
 #include <cstddef>
 #include <cstdint>
 
-#include <intrin.h>
-
 #include "../../bscore/BSTArray_ce0980.h"
 #include "../../bscore/BSTScatterTableKernel_640b30.h"
 #include "../../gamebryo/nimain/NiPointer_3bfd30.h"
 #include "../../gamebryo/nimain/NiObject_eeae90.h"
 
 class TESObjectREFR;
-
-template <class Key, class Value>
-class BSTHashMap
-{
-public:
-    // Copies out the value stored under the key; tells whether there is one.
-    bool GetAt(const Key& a_key, Value& a_value) const { return table.GetAt(a_key, a_value); }
-
-    std::uint64_t                     unk00;  // 00
-    BSTScatterTableKernel<Key, Value> table;  // 08
-};
 
 class BSNavmeshObstacleData : public NiRefObject
 {
