@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the layout of bssystem/QueuedFile.h read for the note in the header).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the layouts of bssystem/IOTask.h and bssystem/QueuedFile.h read for the note in the header).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: QueuedFile_fc7ab0::CheckFinished.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

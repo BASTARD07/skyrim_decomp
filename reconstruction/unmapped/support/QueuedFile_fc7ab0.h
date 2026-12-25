@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the layout of bssystem/QueuedFile.h read for the note below).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the layouts of bssystem/IOTask.h and bssystem/QueuedFile.h read for the note below).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: QueuedFile_fc7ab0::CheckFinished.
 // uistateWitness, spThis, pParent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
