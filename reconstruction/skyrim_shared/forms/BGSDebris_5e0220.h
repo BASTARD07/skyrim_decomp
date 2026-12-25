@@ -6,7 +6,6 @@
 // BGSDebrisData, percentage, BGSDebrisData::flags, fileName, BGSDebris::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDebris::GetData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // unk02, unk04: GUESS(low)
-// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // TESForm, BGSPreloadable: from skyrim_shared/forms/TESForm_3f2180.h; BSSimpleList: from bscore/BSSimpleList_3f31b0.h; labelled there
 #pragma once
 
@@ -16,7 +15,6 @@
 #include "bscore/BSSimpleList_3f31b0.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
 
-class NiAVObject;
 
 // One model of a kind of debris. The members after the file name are left out, a partial view.
 struct BGSDebrisData
