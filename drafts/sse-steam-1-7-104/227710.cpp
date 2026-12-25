@@ -8,7 +8,7 @@
 #include "include/227710/GridCellArray_227710.h"
 
 // Compared function: RVA 0x227710, 53 bytes, GridCellArray::Function227710.
-void GridCellArray::Function227710(void* a_arg1, std::uint32_t a_x, std::uint32_t a_y) const
+void* GridCellArray::Function227710(void* a_arg1, std::uint32_t a_x, std::uint32_t a_y) const
 {
     TESObjectCELL* cell = *GetCellSlot(a_x, a_y);
     if (!cell) {

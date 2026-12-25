@@ -2,7 +2,7 @@
 // Code origin: body reconstructed from the pinned image listing and the cited sibling; names follow the matched neighbor units
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiMemStream::MemWrite: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name from the sibling decompilation's PDB attribution
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/nimemstream.cpp:27
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/nimemstream.cpp:28
 // NiMemStream, NiBinaryStream, buffer, position, length, capacity, externalBuffer: GUESS(low); layout follows the matched neighbor units NiMemStream_156a9e0.h and NiMemStream_156aaa0.h
 // Functioneac790, Functioneaca30: GUESS(low); callees at RVAs 0xeac790, 0xeaca30
 // a_source, a_count: GUESS(low); argument kinds read from the listing

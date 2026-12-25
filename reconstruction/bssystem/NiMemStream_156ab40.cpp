@@ -2,7 +2,7 @@
 // Code origin: body reconstructed from the pinned image listing and the cited sibling; names follow the matched neighbor units
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x156ab40 NiMemStream::MemWrite
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/nimemstream.cpp:27
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/nimemstream.cpp:28
 // Adapted bodies: MemWrite shape and growth rule follow the cited sibling body
 #include "NiMemStream_156ab40.h"
 

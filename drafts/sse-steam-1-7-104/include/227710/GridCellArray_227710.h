@@ -2,8 +2,9 @@
 // Code origin: original; the listing and community declarations only; the GetCellSlot helper
 // spelling follows the matched unit GridCellArray_226c40.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GridCellArray, GridCellArray::~GridCellArray, GridCellArray::KillAll, GridCellArray::SetCenter, GridCellArray::Detach, GridCellArray::ClearItem, GridCellArray::MoveItem, GridCellArray::SwapItem, GridArray::~GridArray, GridArray::DetachAll, GridArray::KillAll, GridArray::SetCenter, GridArray::Shift, GridArray::Detach, GridArray::ClearItem, GridArray::MoveItem, GridArray::SwapItem, GetCellSlot, length, cells, land3DAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GridCellArray, GridCellArray::~GridCellArray, GridCellArray::KillAll, GridCellArray::SetCenter, GridCellArray::Detach, GridCellArray::ClearItem, GridCellArray::MoveItem, GridCellArray::SwapItem, GridArray::~GridArray, GridArray::DetachAll, GridArray::KillAll, GridArray::SetCenter, GridArray::Shift, GridArray::Detach, GridArray::ClearItem, GridArray::MoveItem, GridArray::SwapItem, length, cells, land3DAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GridArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetCellSlot: GUESS(low); the pinned community accessor is named GetCell; the spelling follows the matched unit GridCellArray_226c40.cpp
 // GridCellArray::Function227710: GUESS(low); placeholder name, no community declaration for this RVA
 // Function2bcef0: GUESS(low); placeholder name for the tail-called function, named for its RVA
 // unknown08, unknown14, unknown20, unknown2D: GUESS(low); unread padding regions
