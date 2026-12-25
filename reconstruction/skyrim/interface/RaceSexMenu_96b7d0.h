@@ -8,7 +8,7 @@
 // IMenu::uiMovie: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiQuaternion::Dot: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // CameraPlace, CameraPlace::position, CameraPlace::rotation, CameraMove, CameraMove::Function9737c0, CameraMove::unk00, CameraMove::from, CameraMove::to, CameraMove::duration, CameraMove::startTime, CameraMove::finished, CameraMove::Start, a_place, a_from, a_to, a_duration: GUESS(low); that the places are the camera's is a guess; the merged skyrim/camera/RaceSexCamera_9678c0.h gives the same global and Function9737c0 a place with three angles; guess: the longer type fits better, because four numbers are multiplied here
-// CameraTurn, CameraTurn::from, CameraTurn::to, CameraTurn::duration, Global219e5e0::Function4327b0, Function96ada0, RaceSexMenu::Function96b7d0, RaceSexMenu::Function971760, a_second: GUESS(low)
+// CameraTurn, CameraTurn::from, CameraTurn::to, CameraTurn::duration, Global219e5e0::Function4327b0, Function96ada0, RaceSexMenu::Function96b7d0: GUESS(low)
 // Global219e5e0, g_global219e5e0: STANDIN GUESS(low); as in the merged unit gamebryo/nimain/NiAVObject_43d930.h
 // g_cameraMove20bb890, g_cameraMoveTime20bb830, g_counterValue3275610, g_cameraPlace3258500, g_cameraPlace3258520, g_cameraPlace3258540, g_cameraPlace3258560, g_cameraTurn3258478, g_string1976e88, args, unk08, unk18, unk030: GUESS(low)
 #pragma once
@@ -104,7 +104,7 @@ struct Global219e5e0
     void Function4327b0();  // callee at 0x4327b0
 };
 
-extern CameraMove     g_cameraMove20bb890;      // data at 0x20bb890, defined in RaceSexMenu_971760.cpp
+extern CameraMove     g_cameraMove20bb890;      // data at 0x20bb890
 extern const float    g_cameraMoveTime20bb830;  // data at 0x20bb830
 extern CameraPlace    g_cameraPlace3258500;     // data at 0x3258500
 extern CameraPlace    g_cameraPlace3258520;     // data at 0x3258520
@@ -133,7 +133,6 @@ class RaceSexMenu : public IMenu
 {
 public:
     void Function96b7d0();               // compared: 0x96b7d0
-    void Function971760(bool a_second);  // compared: 0x971760
 
     std::uint8_t unk030[0x170];  // 030
     bool         unk1A0;        // 1A0
