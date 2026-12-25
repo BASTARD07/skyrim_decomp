@@ -8,7 +8,7 @@
 // NiPointer::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // MagicCaster, MagicCaster::PostCreationCallback, MagicTarget: from MagicCaster.h and MagicCaster_5cfc30.h, labelled there
 // ActiveEffect, ActiveEffect::sourceNode, ActiveEffect::magnitude, ActiveEffect::flags, ActiveEffect::Flag, ActiveEffect::kDual, ActiveEffect::SetLocation, a_location, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); minimal views
-// ActiveEffect::Function5bb990, ActiveEffect::slot00 to slot06, ActiveEffect::SetDualCast, unk08, a_dual, a_enabled: GUESS(low)
+// ActiveEffect::Function5bb990, ActiveEffect::slot00 to slot06, ActiveEffect::SetDualCast, unk08, unk40, a_dual, a_enabled: GUESS(low)
 // Owner5cfcc0::flags1D4, Owner5cfcc0::kDualCast, unk000, g_actor31df300: GUESS(low)
 #pragma once
 
@@ -65,7 +65,7 @@ public:
 static_assert(offsetof(ActiveEffect, sourceNode) == 0x38, "ActiveEffect::sourceNode offset");
 static_assert(offsetof(ActiveEffect, flags) == 0x7C, "ActiveEffect::flags offset");
 
-// The object that, when present, decides the dual casting flag from its own flags. The effect then keeps its magnitude and source node.
+// The object that, when present, decides the dual casting flag from its own flags. ModifyActiveEffect then does not set the magnitude or the source node itself.
 struct Owner5cfcc0
 {
     static constexpr std::uint32_t kDualCast = 1 << 28;

@@ -1,8 +1,7 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers; the sibling source, through the included NiPointer.h; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; the smart pointer is that of reconstruction/gamebryo/nimain/NiPointer.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
-// at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
+// Adapted bodies: none written here; the included NiPointer.h names those of the smart pointer.
 //   BSPointerHandleManagerInterface, GetHandle, BSPointerHandle   COMMUNITY (unverified)
 //   BSPointerHandle::get   COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named for the NG member, but the body is NG's private get_smartptr, not the inline get(); defined in skyrim/magic/MagicCaster.cpp
 //   HandleEntry, g_handleTable   GUESS(low); the community spells the entry BSPointerHandleManager::Entry and reaches it through GetHandleEntries

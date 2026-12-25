@@ -9,7 +9,7 @@
 // Recipe reason: the zero test on the magnitude override has no unordered case.
 #include "MagicCaster_5cfcc0.h"
 
-// Applies the stored cast settings to a new effect; does nothing for a null effect.
+// Applies the settings stored here and those of the caster to an effect; does nothing for a null effect.
 void MagicCaster::PostCreationCallback::ModifyActiveEffect(ActiveEffect* a_effect)
 {
     if (a_effect)
