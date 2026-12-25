@@ -10,7 +10,7 @@
 // SetAt, AllEffectsMap, CreateGeometry: SYMBOLS(tesv-2013-map)
 // ProcessLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessLists::Function784ad0, g_processLists219e570: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_379f60.h
-// a_effect, a_block, a_size, PointerMapTraits_4b4f20, KeyType, ValueType, HashPolicy, StorageType, HashKey, arCRC, arKey, kValue, K, V: GUESS(low)
+// a_effect, PointerMapTraits_4b4f20, KeyType, ValueType, HashPolicy, StorageType, HashKey, arCRC, arKey, kValue, K, V: GUESS(low)
 // EntryType: SIBLING(fo4-private@1b765c70, author-permission)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228 (through the included table header)
 #pragma once
@@ -96,7 +96,6 @@ public:
 
     // Allocates from the process allocator.
     static void* operator new(std::size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* a_block, std::size_t a_size);  // sized delete at 0x15a743c
 
     static void FadeInSPG(BGSShaderParticleGeometryData* apData, float afFadeInTime);  // compared: 0x4b4f20
 

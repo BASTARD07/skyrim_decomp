@@ -9,7 +9,7 @@
 // AITimer, aiTimer, timer, STATE, actorhandle, last_state, PathRetryTimer, speedcontroller: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged CombatPathT_8e8f40.h
 // BSTArray, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatPathRequest, pathingRequest, unk08: GUESS(low); as in the merged CombatPathT_8e8f40.h
-// CombatPath::Function8da190, CombatPath::Function8d95e0, a_flags, a_actor, a_request, a_size, a_block, refCount, unk0C, pathState, pathSpeed, pathTimer, _data, _capacity, T, Request, Destination: GUESS(low)
+// CombatPath::Function8da190, CombatPath::Function8d95e0, a_flags, a_actor, a_request, a_size, refCount, unk0C, pathState, pathSpeed, pathTimer, _data, _capacity, T, Request, Destination: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -75,7 +75,6 @@ public:
 
     // Allocates from the process allocator.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-    static void  operator delete(void* a_block, std::size_t a_size);  // sized delete at 0x15a743c
 
     std::uint32_t refCount;  // 08
     std::uint32_t unk0C;     // 0C
