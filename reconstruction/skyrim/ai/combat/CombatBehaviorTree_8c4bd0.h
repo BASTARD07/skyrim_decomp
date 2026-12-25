@@ -1,16 +1,17 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorExpression.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; community declarations).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorExpression.h and CombatBehaviorSavedData.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; community declarations).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeNodeObject, CombatBehaviorTreeNodeObject1, CombatBehaviorTreeCreateContextNode, CombatBehaviorTreeValueNode, CombatBehaviorTreeValueNodeT, CombatBehaviorTreeConditionalNode: EXE_RTTI STANDIN; views of the node classes of CombatBehaviorTreeNodeObject_55f3e0.h, CombatBehaviorTreeNodeObjectBase_879640.h, CombatBehaviorTreeConditionalNode_55f290.h and CombatBehaviorTreeValueNodeT_87d4f0.h, whose common base declares no constructor
 // CombatBehaviorTree_8c4bd0, TreeBuilder, CreateTree, CreateLink, GetNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a view of CombatBehaviorTree
 // CombatBehaviorTreeHeapNode, CombatBehaviorCallExpression, CombatBehaviorOperand, Type, AddChild, ConditionalNode, expression, failOtherwise, a_call, CreateNode, CreateContextNode, ValueNode, Func, MemberFunc, BuildTree, TreeBuilder::operator<<, TreeBuilder::operator[], nodes, node, value, arg0: GUESS(low)
 // Function118990, kConditionalNodeFormat_19582a8, kValueNodeFormat_1959108, a_expression, a_failOtherwise, a_condition, a_left, a_right, a_operand, a_arg1, a_name, a_node, a_next, a_child, a_root, a_size, a_value, a_arg0, a_function, a_buffer, a_format: GUESS(low)
+// BSTArray, Free, data, size: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
 #include "../../../bscore/BSFixedString.h"
-#include "../../../bscore/BSTArray.h"
 #include "../../../bscore/MemoryManager.h"
 #include "CombatBehaviorExpression.h"
+#include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTreeNode_8752f0.h"
 
 extern const char kConditionalNodeFormat_19582a8[];  // 0x19582a8, defined in the image; the format of the name of a conditional node
@@ -148,6 +149,16 @@ public:
     {
     public:
         TreeBuilder(const char* a_name, CombatBehaviorTreeNode* a_node);  // callee at 0x874040
+
+        // Gives back the storage of the list; the nodes themselves belong to the tree.
+        ~TreeBuilder()
+        {
+            if (nodes.data) {
+                nodes.Free();
+                nodes.size = 0;
+            }
+        }
+
         TreeBuilder& operator<<(const TreeBuilder& a_next);               // callee at 0x873e50
         TreeBuilder& operator[](const TreeBuilder& a_child);              // callee at 0x873ee0
         CombatBehaviorTreeNode* GetNode();                                // callee at 0x873f10
