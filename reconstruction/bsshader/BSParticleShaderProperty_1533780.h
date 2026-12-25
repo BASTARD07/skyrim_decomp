@@ -125,8 +125,9 @@ public:
 static_assert(offsetof(NiAVObject, worldBound) == 0xE4, "NiAVObject worldBound offset");
 
 // Partial view of the geometry that draws the particles.
-struct BSParticleShaderGeometry
+class BSParticleShaderGeometry
 {
+public:
     std::uint64_t unk00[34];   // 000
     NiBound       modelBound;  // 110
 };

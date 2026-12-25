@@ -5,14 +5,14 @@
 // Adapted bodies: TestBit from the merged skyrim_shared/refs/TESObjectREFR.h; the flag tests of Actor are single calls of it
 // TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, Character: STANDIN EXE_RTTI; partial views with their full base lists
 // PlayerCharacter: STANDIN EXE_RTTI; partial view, only its first base is declared
-// BaseFormComponent, BSTEventSink: from declarations/BaseFormComponent.h and declarations/BSTEventSink.h; BSHandleRefObject, BSPointerHandle, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; labelled there
+// BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent, BSTEventSink: from declarations/BaseFormComponent.h and declarations/BSTEventSink.h; BSHandleRefObject, BSPointerHandle, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; labelled there
 // TESForm::AsReference1, FormType, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_REFR, objectReference, angle, location, BSReadWriteLock, _writerThread, BSReadWriteLock::_lock, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, ExtraDataList, _extraData, ExtraDataList::_lock, BSAnimationGraphEvent, LOADED_REF_DATA, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, Get3D2, IsDead, GetScale, GetParentCell, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members after the extra data list are 8 higher in this build
 // SpellDispelData, postUpdateDispelList, MagicTarget::flags, actorState1, actorState2, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, boolBits, updateTargetTimer, criticalStage, currentProcess, boolFlags, AIProcess, ActorHandle, DetectionState, a_target, a_priority: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState2, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, ActorState2::unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kProcessMe, kInTempChangeList, kPlayerTeammate, kIsCommandedActor, kDoNotShowOnStealthMeter, IsPlayerTeammate, IsCommandedActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicTarget::GetTargetAsActor: CRASHLOGGER_PDB(59818@2026.10.24)
+// MagicTarget::GetTargetAsActor: CRASHLOGGER_PDB(59818@2026.10.24); the merged skyrim_shared/magic/MagicTarget_5d26e0.h calls it GetOwnerActor
 // Actor::GetHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); matched to its callee by behaviour
 // Actor::Jump, DETECTION_PRIORITY, kDetectionPriorityHighest, Actor::RequestDetectionState, Actor::GetCommandingActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::GetControllingActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); other merged units call this callee GetMount, a name CrashLogger gives to 0x6d32c0

@@ -10,8 +10,8 @@
 // a_losCount, kLowestLevel, unk00, unk0C, refCount, g_actor31df300, g_playerHandle3230774: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_1_f4.cpp:350 resembles BSTArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:486 resembles BSTArray::data (the accessor shape follows CommonLibSSE-NG through skyrim/ai/ProcessLists_7861a0.h; MIT)
-// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 resembles BSTArray::operator[] (the accessor shape follows CommonLibSSE-NG through skyrim/ai/ProcessLists_7861a0.h; MIT)
+// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:486 resembles BSTArray::data (the body is that of the merged skyrim/ai/ProcessLists_7861a0.h, which follows CommonLibSSE-NG; MIT)
+// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 resembles BSTArray::operator[] (the body is that of the merged skyrim/ai/ProcessLists_7861a0.h, which follows CommonLibSSE-NG; MIT)
 // NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, ActorHandle, DETECTION_PRIORITY, TESForm, TESObjectREFR and their bases: declared and labelled in skyrim_shared/actors/Actor_675110.h and the headers it includes
 // NiRefObject: STANDIN EXE_RTTI; partial view

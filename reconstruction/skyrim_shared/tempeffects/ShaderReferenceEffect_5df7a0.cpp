@@ -13,8 +13,7 @@ void ShaderReferenceEffect::Resume()
     if (IsPending()) {
         ClearPending();
         if (effectData && effectShaderData) {
-            const BSPointerHandle<TESObjectREFR> targetHandle = target;
-            TargetPointer targetRef(targetHandle);
+            TargetPointer targetRef(GetTargetHandle());
             if (targetRef && (targetRef->formFlags & (RecordFlags::kDeleted | RecordFlags::kInitiallyDisabled)) == 0) {
                 Function26c600(effectData, GetAttachRoot(), effectShaderData, nullptr);
             }

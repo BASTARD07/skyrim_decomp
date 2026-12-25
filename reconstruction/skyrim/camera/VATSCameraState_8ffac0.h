@@ -11,6 +11,8 @@
 // Begin, End, Update, GetRotation, GetTranslation, SaveGame, LoadGame, Revert, a_nextState, a_rotation, a_translation, a_buf, camera, id, BGSSaveFormBuffer, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer, NiPointer, a_rhs, DeleteThis, local, NiTransform, rotate, translate, scale, NiMatrix3, entry, NiPoint3, NiQuaternion, w, x, y, z, NiUpdateData, time, flags, a_data, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCamera, TESCamera::GetNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged header skyrim/camera/TESCamera.h
+// SetCameraRoot, TESCamera::Update, a_root, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); counted pointers are written as plain ones
+// TESCamera::unk31, ::unk32, ::unk34: GUESS(low)
 // NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_out, object, remaining, PlayerCamera::Function8fa5d0, a_position, a_unk, a_matrix, a_col, a_0, a_1, a_2, refCount, ptr, unk0C, unk1C: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:82357 (NiMatrix3::SetCol, taken by way of the merged unit; CC0-1.0)
@@ -33,6 +35,7 @@ class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class NiExtraData;
 class NiTimeController;
+class TESCameraState;
 template <class T> class BSTSmartPointer;
 
 class NiMatrix3
@@ -189,9 +192,25 @@ public:
 class TESCamera
 {
 public:
-    bool GetNode(NiPointer<NiNode>& a_out);  // callee: 0x558e10
-};
+    virtual ~TESCamera();                                  // 00
+    virtual void SetCameraRoot(NiPointer<NiNode> a_root);  // 01
+    virtual void Update();                                 // 02
 
+    bool GetNode(NiPointer<NiNode>& a_out);  // callee: 0x558e10
+
+    float            rotationInput[2];     // 08
+    float            translationInput[3];  // 10
+    float            zoomInput;            // 1C
+    NiNode*          cameraRoot;           // 20
+    TESCameraState*  currentState;         // 28
+    bool             enabled;              // 30
+    std::uint8_t     unk31;                // 31
+    std::uint16_t    unk32;                // 32
+    std::uint32_t    unk34;                // 34
+};
+static_assert(sizeof(TESCamera) == 0x38, "TESCamera size");
+
+// Partial view: the empty singleton base is left out.
 class PlayerCamera : public TESCamera
 {
 public:

@@ -12,8 +12,7 @@ void DisarmEffect::Update(float)
 {
     Actor* actor = GetMagicTarget()->GetTargetAsActor();
     if (actor && actor->IsStaggered()) {
-        ActorHandle casterHandle = caster;
-        TaskQueueInterface::GetSingleton()->QueueActorDisarm(actor->GetHandle(), casterHandle);
+        TaskQueueInterface::GetSingleton()->QueueActorDisarm(actor->GetHandle(), GetCasterHandle());
         Dispel(false);
     }
 }

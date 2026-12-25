@@ -12,7 +12,8 @@
 // IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTempEffect::Function4a9be0, BSTempEffect::Function4a9c90, a_out, a_id: GUESS(low); from the solved units BSTempEffect_4a9be0 and BSTempEffect_4a9c90
 // BGSDecalManager::RemoveDecal, TaskQueueInterface::QueueRemoveDecal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); that these are the same functions is inferred from the arguments and the queue call
-// BGSDecalNode::Function203480, g_taskQueue3242650, a_effectID, a_permanent, a_decal, effect, found, decal, remaining, refCount, unk0C, unk14, unk25, unk26, unk2C, unk30: GUESS(low)
+// BGSDecalNode::DetachEffect: GUESS(low); the name the merged unmapped/support/BSTempEffectSimpleDecal_4b2870.h gives this callee
+// g_taskQueue3242650, a_effectID, a_permanent, a_decal, effect, found, decal, remaining, refCount, unk0C, unk14, unk25, unk26, unk2C, unk30: GUESS(low)
 // TESObjectCELL: EXE_RTTI
 // TaskQueueInterface: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
@@ -109,7 +110,7 @@ class BGSDecalNode : public NiNode
 {
 public:
     // guess: takes a decal off this node.
-    void Function203480(BSTempEffectSimpleDecal* a_decal);
+    void DetachEffect(BSTempEffectSimpleDecal* a_decal);
 };
 
 // Partial view: only the decal node is named.

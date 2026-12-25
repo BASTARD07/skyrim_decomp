@@ -12,7 +12,7 @@
 // Reads a debris record: its editor ID, bounds, scripts and the pieces with their models; false for another record type.
 bool BGSDebris::Load(TESFile* a_mod)
 {
-    if (a_mod->GetFormType() != kFormTypeDebris) {
+    if (static_cast<FormType>(a_mod->GetFormType()) != kFormTypeDebris) {
         return false;
     }
     ClearData();

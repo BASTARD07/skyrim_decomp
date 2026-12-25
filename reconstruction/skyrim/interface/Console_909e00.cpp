@@ -19,5 +19,5 @@ void Console::ExecuteCommand(const FxDelegateArgs& a_params)
     script->parentQuest = g_quest3255e40;
 
     ScriptTask909e00* const task = new ScriptTask909e00(std::move(script), target, taskArgument);
-    ScriptQueue909e00::Function992740()->Function9927c0(task);
+    EventSource992740::GetSingleton()->Function9927c0(task);
 }

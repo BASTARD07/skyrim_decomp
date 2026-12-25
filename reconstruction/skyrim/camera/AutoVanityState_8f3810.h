@@ -6,10 +6,13 @@
 // AutoVanityState, AutoVanityState::GetTranslation, NiQuaternion::ToRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the overload that takes a matrix
 // Begin, End, Update, GetRotation, a_rotation, SaveGame, LoadGame, Revert, a_nextState, a_rhs, a_translation, a_buf, camera, id, BGSSaveFormBuffer, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer, NiPointer, DeleteThis, local, NiTransform, rotate, translate, scale, NiMatrix3, entry, NiPoint3, NiQuaternion, w, x, y, z, NiUpdateData, time, flags, a_data, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Setting, Setting::data, Setting::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first member stands for the virtual table
+// Setting, Setting::data, Setting::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Setting::Slot01: GUESS(low)
 // TESCamera, TESCamera::GetNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged header skyrim/camera/TESCamera.h
-// NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_out, object, remaining, a_matrix, rotation, kFullTurn, refCount, ptr, unk00, unk0C, unk1C, g_setting20ba018: GUESS(low)
+// SetCameraRoot, TESCamera::Update, a_root, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); counted pointers are written as plain ones
+// TESCamera::unk31, ::unk32, ::unk34: GUESS(low)
+// NiAVObject::UpdateObjectUpwards, autoVanityRot: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_out, object, remaining, a_matrix, kFullTurn, refCount, ptr, unk0C, unk1C, g_setting20ba018: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401d0000_c_f4.cpp:173 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -27,12 +30,16 @@ class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class NiExtraData;
 class NiTimeController;
+class TESCameraState;
 template <class T> class BSTSmartPointer;
 
 // A named number the game can read from its settings.
-struct Setting
+class Setting
 {
-    void*       unk00;  // 00
+public:
+    virtual ~Setting();  // 00
+    virtual void Slot01();  // 01
+
     float       data;   // 08
     const char* name;   // 10
 };
@@ -168,8 +175,23 @@ public:
 class TESCamera
 {
 public:
+    virtual ~TESCamera();                                  // 00
+    virtual void SetCameraRoot(NiPointer<NiNode> a_root);  // 01
+    virtual void Update();                                 // 02
+
     bool GetNode(NiPointer<NiNode>& a_out);  // callee: 0x558e10
+
+    float            rotationInput[2];     // 08
+    float            translationInput[3];  // 10
+    float            zoomInput;            // 1C
+    NiNode*          cameraRoot;           // 20
+    TESCameraState*  currentState;         // 28
+    bool             enabled;              // 30
+    std::uint8_t     unk31;                // 31
+    std::uint16_t    unk32;                // 32
+    std::uint32_t    unk34;                // 34
 };
+static_assert(sizeof(TESCamera) == 0x38, "TESCamera size");
 
 // The counted part of a shared object.
 struct BSIntrusiveRefCounted
@@ -205,6 +227,6 @@ public:
     using TESCameraState::GetTranslation;
     void GetTranslation(NiPoint3& a_translation, const NiMatrix3& a_rotation) const;  // callee: 0x8f3a10
 
-    float rotation;  // 20
+    float autoVanityRot;  // 20
 };
 static_assert(sizeof(AutoVanityState) == 0x28, "AutoVanityState size");

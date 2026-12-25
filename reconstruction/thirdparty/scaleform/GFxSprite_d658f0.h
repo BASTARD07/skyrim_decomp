@@ -14,7 +14,9 @@
 // GFxLogBase::Functiond63420, a_format, GetRotationd038e0, GetXd03900, GetXScaled03910, GetYd03930, GetYScaled03940: GUESS(low)
 // GASObjectInterface::GetObjectType, IsCharacter, IsScriptObject, ToCharacterd14730, ToScriptObjectd14790, kFirstCharacterType, kLastCharacterType, kFirstScriptObjectType, kLastScriptObjectType, type, a_environment, a_name, a_out: GUESS(low)
 // GFxSprite::Functiond651f0, ::Functiond652c0, ::Functiond658f0, ::Functiond5dff0, ::unk110, ::children, ::bit348_0, ::bit348_1, ::bits348_2, a_record, a_character, a_extra, a_arg, DisplayRecordd651f0, Slot01 to Slot1B, ASValueToGFxValue, a_source: GUESS(low)
-// SpriteChildrend658f0, SpriteChildrend658f0::Functiond3aec0, ::Functiond3bd30, ::unk10: GUESS(low); SpriteChildrend658f0::entries, ::size, ::pending: as in the merged unmapped/support/FreeFunction_d3bd30.h, which works on the same list
+// GFxDisplayList: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxDisplayList::MarkCharactersCreatedAfter, ::entries, ::size, ::capacity, a_frame: GUESS(low); as in the merged thirdparty/scaleform/GFxDisplayList_d3aec0.h
+// GFxDisplayList::Functiond3bd30, ::pending: GUESS(low); as in the merged unmapped/support/FreeFunction_d3bd30.h, which works on the same list
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142260000_d_o2.cpp:829 resembles Sprite::Restart (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GFxMovieRoot::unk0000, GFxMovieRoot::unk0060: GUESS(low)
 #pragma once
@@ -124,6 +126,34 @@ class GFxCharacter : public GRefCountWeakSupportImpl, public GFxLogBase
 {
 public:
     ~GFxCharacter() override;  // 00
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot0A();
+    virtual void Slot0B();
+    virtual void Slot0C();
+    virtual void Slot0D();
+    virtual void Slot0E();
+    virtual void Slot0F();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot1A();
+    virtual void Slot1B();
+    virtual GASEnvironment* GetEnvironment();  // 1C
 
     GFxResourceID resourceID;      // 20
     std::uint32_t unk24;           // 24
@@ -205,18 +235,18 @@ static_assert(sizeof(GFxASCharacter) == 0x110, "scripted character size");
 static_assert(offsetof(GFxASCharacter, unkF1) == 0xF1, "unkF1 offset");
 
 // The list of child characters of a sprite: an array and how many of its entries wait for removal.
-class SpriteChildrend658f0
+class GFxDisplayList
 {
 public:
-    void Functiond3aec0(std::uint32_t a_arg);
-    void Functiond3bd30();
+    void MarkCharactersCreatedAfter(std::uint32_t a_frame);  // callee at 0xd3aec0
+    void Functiond3bd30();                                   // callee at 0xd3bd30
 
-    void**        entries;  // 00
-    std::uint64_t size;     // 08
-    std::uint64_t unk10;    // 10
-    std::uint64_t pending;  // 18
+    GFxCharacter** entries;   // 00
+    std::size_t    size;      // 08
+    std::size_t    capacity;  // 10
+    std::uint64_t  pending;   // 18
 };
-static_assert(sizeof(SpriteChildrend658f0) == 0x20, "child list size");
+static_assert(sizeof(GFxDisplayList) == 0x20, "child list size");
 
 // Partial view: the movie up to its flag word.
 class GFxMovieRoot
@@ -237,34 +267,7 @@ static_assert(offsetof(GFxMovieRoot, flags) == 0x25E0, "movie root flags offset"
 class GFxSprite : public GFxASCharacter
 {
 public:
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual GASEnvironment* GetEnvironment();  // 1C
+    GASEnvironment* GetEnvironment() override;  // 1C
 
     void Functiond651f0(const DisplayRecordd651f0& a_record, void* a_extra);  // compared: 0xd651f0
     void Functiond652c0(const DisplayRecordd651f0& a_record, GFxASCharacter* a_character, void* a_extra);
@@ -274,7 +277,7 @@ public:
     std::uint64_t        unk110;         // 110
     GFxMovieRoot*        movieRoot;      // 118
     std::uint64_t        unk120;         // 120
-    SpriteChildrend658f0 children;       // 128
+    GFxDisplayList       children;       // 128
     std::uint32_t        unk148;         // 148
     std::uint32_t        currentFrame;   // 14C
     std::uint64_t        unk150[0x3F];   // 150

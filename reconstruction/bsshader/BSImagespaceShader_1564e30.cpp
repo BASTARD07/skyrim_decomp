@@ -30,7 +30,7 @@ void BSImagespaceShader::Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_pa
         g_renderer3331f40.SetClearColors(color.red, color.green, color.blue, color.alpha);
     }
 
-    g_renderTargetManager3335600.Function1015730(target, kClearMode, unk88);
+    g_renderTargetManager3335600.SetRenderTarget(target, kClearMode, unk88);
     g_renderTargetManager3335600.SetDepthStencilRenderTarget(kNoTarget, kClearMode, 0, false);
     if (!unk88) {
         g_renderer3331f40.UpdateViewPort(0, 0, true);

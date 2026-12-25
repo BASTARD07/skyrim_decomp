@@ -12,6 +12,7 @@
 // NiPSysModifier, name, order, target, active, NiParticleSystem, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiPSysEmitter: EXE_RTTI
 // speed, speedVariance, declination, declinationVariance, planarAngle, planarAngleVariance, initialColor, initialRadius, radiusVariance, lifeSpan, lifeSpanVariance: GUESS(low); as in the merged gamebryo/niparticle/NiPSysEmitter_fa0290.h
+// NiPointer::Release: GUESS(low)
 // linkedObject: GUESS(low); as in the merged gamebryo/niparticle/NiPSysVolumeEmitter.h
 // NiPSysModifier::unk1C, NiPSysModifier::unk29, NiPSysModifier::unk2A, NiPSysModifier::unk2C, NiPSysEmitter::unk30, NiPSysEmitter::unk6C: GUESS(low)
 // emitterObjects, unk78, unk7C, a_size, a_dest, a_index, a_element, a_other, a_object, object, old, count, index, null: GUESS(low)
@@ -112,7 +113,7 @@ public:
     // Writes one entry and keeps the count of entries that are not null.
     void SetAt(std::uint32_t a_index, const T& a_element)
     {
-        static const T null;
+        static const T null;  // one empty entry for every call, as in the merged gamebryo/nimain/NiTArrayfa3e90.h
         if (a_index >= _freeIdx) {
             _freeIdx = static_cast<std::uint16_t>(a_index + 1);
             if (a_element != null) {

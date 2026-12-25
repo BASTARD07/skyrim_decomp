@@ -27,7 +27,7 @@ void NiTransformController::Update(NiUpdateData& a_data)
                 object->SetTranslate(transform.translate);
             }
             if (transform.IsRotateValid()) {
-                transform.rotate.ToRotation(object->local.rotate);
+                object->SetRotate(transform.rotate);
             }
             if (transform.IsScaleValid()) {
                 object->SetScale(std::fabs(transform.scale));

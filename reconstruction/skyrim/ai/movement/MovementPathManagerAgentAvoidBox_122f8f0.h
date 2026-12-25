@@ -1,17 +1,18 @@
 // Source exposure: mixed (sibling sources; the image's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the lock header).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; ClearPath and TakeResult resemble the sibling bodies cited below, which were read only after these were written and gave names and the slot of ClearPath, no code
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; ClearPath and TakeResult resemble the sibling bodies cited below, which were read only after these were written and gave names, no code
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTSmartPointer from skyrim/ai/movement/MovementPathManagerAgentAvoidBox_122f5f0.h and unmapped/support/Obj1230670.h; MovementAvoidBoxResultSignal::TakeResult from unmapped/support/Obj1230670.cpp; BSWriteLockGuard, through bscore/BSReadWriteLock.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_b_f4.cpp:333
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_b_f4.cpp:254
-// MovementPathManagerAgentAvoidBox, MovementPathManagerAgent, MovementAgent, BSIntrusiveRefCounted, IMovementPathManagerAgent, IPipelineStageInterface, BSPathingStreamRead: EXE_RTTI; the bases and their slots as in the merged unit MovementPathManagerAgentAvoidBox_122fac0.h, but for the name of slot 1
+// MovementPathManagerAgentAvoidBox, MovementPathManagerAgent, MovementAgent, BSIntrusiveRefCounted, IMovementPathManagerAgent, IPipelineStageInterface, BSPathingStreamRead: EXE_RTTI; the bases as in the merged unit MovementPathManagerAgentAvoidBox_122fac0.h; ClearPath stands in slot 6 of the interface in the table of the image, where that unit has LoadPathManagerState with a stream, which this function does not read
 // MovementAgent::LoadGame, MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSmartPointer, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer::ptr, BSTSmartPointer::operator=: GUESS(low)
-// AvoidBoxData, AvoidBoxData::IncRef, AvoidBoxData::DecRef, AvoidBoxData::refCount, AvoidBoxData::unk0C, data, avoidState, avoidRadius, LoadPathManagerState, refCount, stream: GUESS(low); the names of the merged units MovementPathManagerAgentAvoidBox_122f5f0.h and _122fac0.h
+// AvoidBoxData, AvoidBoxData::IncRef, AvoidBoxData::DecRef, AvoidBoxData::refCount, AvoidBoxData::unk0C, data, avoidState, avoidRadius, refCount, stream: GUESS(low); the names of the merged units MovementPathManagerAgentAvoidBox_122f5f0.h and _122fac0.h
 // AvoidBoxResult, AvoidBoxResult::value, AvoidBoxResult::object, MovementAvoidBoxResultSignal::result, MovementAvoidBoxResultSignal::state, kStateEmpty, kStateReady, kStateTaken, a_out: GUESS(low); after the merged unit unmapped/support/Obj1230670.h
 // AvoidBoxManager_650910, g_avoidBoxManager_650910: GUESS(low); the names of the merged unit unmapped/support/MovementAvoidBoxEventAdapter_650910.h
 // MovementPathManagerAgentAvoidBox::ClearPath, IMovementPathManagerAgent::ClearPath, MovementAvoidBoxResultSignal, MovementAvoidBoxResultSignal::TakeResult, RemoveOperation, agentId, resultSignal, pathLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit MovementPathManagerAgentAvoidBox_122f5f0.h calls the field at 0x20 sourceVersion
+// _InterlockedExchange, _InterlockedCompareExchange, _InterlockedIncrement, _InterlockedDecrement: OBSERVED; compiler intrinsics
 // a_agentId, unk0C, unk24, unk38, Slot01 to Slot0B, kStateIdle, kStatePending: GUESS(low)
 // BoolSetting, BoolSetting::unk00, BoolSetting::value, BoolSetting::name, g_setting20d49c0: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_9_f4.cpp:466 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -186,13 +187,12 @@ struct IPipelineStageInterface
 
 struct IMovementPathManagerAgent : public IPipelineStageInterface
 {
-    // First after the destructor, as in the sibling; the compared code does not show the slot.
-    virtual void ClearPath();                                        // 01
-    virtual void Slot02();                                           // 02
-    virtual void Slot03();                                           // 03
-    virtual void Slot04();                                           // 04
-    virtual void Slot05();                                           // 05
-    virtual void LoadPathManagerState(BSPathingStreamRead& stream);  // 06
+    virtual void Slot01();     // 01
+    virtual void Slot02();     // 02
+    virtual void Slot03();     // 03
+    virtual void Slot04();     // 04
+    virtual void Slot05();     // 05
+    virtual void ClearPath();  // 06
 };
 
 class MovementPathManagerAgent :
@@ -208,7 +208,7 @@ public:
     static constexpr std::uint32_t kStateIdle = 0;
     static constexpr std::uint32_t kStatePending = 1;
 
-    void ClearPath() override;  // compared: 0x122f8f0
+    void ClearPath() override;  // 06 of the interface; compared: 0x122f8f0
 
     std::int32_t                  agentId;        // 20
     std::uint32_t                 unk24[3];       // 24

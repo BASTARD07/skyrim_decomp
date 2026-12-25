@@ -5,7 +5,7 @@
 // DisarmEffect, StaggerEffect, ActiveEffect, ActiveEffect::caster, ActiveEffect::target, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, DisarmEffect::Update, a_delta, a_force: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TaskQueueInterface::GetSingleton, a_target, a_caster: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); QueueActorDisarm takes non-const handles there
 // ActiveEffect::Dispel, TaskQueueInterface::QueueActorDisarm: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActiveEffect::GetMagicTarget, g_taskQueue3242650, unk08, unk38, unk58: GUESS(low)
+// ActiveEffect::GetMagicTarget, ActiveEffect::GetCasterHandle, g_taskQueue3242650, unk08, unk38, unk58: GUESS(low)
 // Actor, ActorHandle, MagicTarget, TESObjectREFR: declared and labelled in skyrim_shared/actors/Actor_675110.h and the headers it includes
 // TaskQueueInterface: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
@@ -40,6 +40,9 @@ public:
     virtual void           OnRemove();                                              // 02
     virtual TESObjectREFR* GetVisualsTarget();                                      // 03
     virtual void           Update(float a_delta);                                   // 04
+
+    // The actor that cast the effect.
+    ActorHandle GetCasterHandle() const { return caster; }
 
     // The target the effect works on.
     MagicTarget* GetMagicTarget() const { return target; }

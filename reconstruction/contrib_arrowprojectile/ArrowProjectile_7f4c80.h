@@ -11,7 +11,8 @@
 // kLayerMask, a_body, collision, filter, world: GUESS(low)
 // Projectile, MissileProjectile, ArrowProjectile: STANDIN EXE_RTTI; partial views; that MissileProjectile owns the function follows the sibling function and the CrashLogger names of the functions around it
 // TESForm, TESObjectREFR, IAnimationGraphManagerHolder, BSHandleRefObject, NiObjectNET, NiAVObject: STANDIN EXE_RTTI; partial views with their full base lists, the same as in skyrim_shared/actors/Actor_675110.h, which cannot be included beside bshavok/bhkRigidBody.h because each brings its own NiPointer
-// TESObjectCELL, bhkCollisionObject: STANDIN EXE_RTTI; partial views without their bases
+// TESObjectCELL, TESFullName, bhkCollisionObject, bhkNiCollisionObject, NiCollisionObject: STANDIN EXE_RTTI; partial views
+// InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs: declared and labelled in declarations/BaseFormComponent.h
 // TESForm::AsReference1, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_REFR, objectReference, angle, location, BSReadWriteLock, _writerThread, BSReadWriteLock::_lock, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, ExtraDataList, _extraData, ExtraDataList::_lock, BSAnimationGraphEvent, LOADED_REF_DATA, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, IsDead, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members after the extra data list are 8 higher in this build
@@ -33,13 +34,21 @@ class TESObjectREFR;
 struct BSAnimationGraphEvent;
 struct LOADED_REF_DATA;
 
-class bhkCollisionObject
+// Partial views: the members are not declared.
+class NiCollisionObject : public NiObject
+{
+};
+
+class bhkNiCollisionObject : public NiCollisionObject
+{
+};
+
+class bhkCollisionObject : public bhkNiCollisionObject
 {
 public:
     bhkRigidBody* GetRigidBody();  // callee at 0x2fa190
 };
 
-// Partial views: the members are not declared.
 class NiObjectNET : public NiObject
 {
 };
@@ -48,12 +57,6 @@ class NiAVObject : public NiObjectNET
 {
 public:
     bhkCollisionObject* GetCollisionObject() const;  // callee at 0x405a50
-};
-
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetbhkWorld() const;
 };
 
 // The handle count of a reference; partial view.
@@ -89,6 +92,18 @@ public:
     std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+// Partial view: its virtual functions and its member are not declared.
+class TESFullName : public BaseFormComponent
+{
+};
+
+// Partial view: the members are not declared.
+class TESObjectCELL : public TESForm, public TESFullName
+{
+public:
+    bhkWorld* GetbhkWorld() const;
+};
 
 class NiPoint3
 {

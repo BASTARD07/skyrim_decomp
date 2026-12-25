@@ -7,19 +7,26 @@
 // BGSAction, BGSDefaultObjectManager::GetSingleton, GetObject, objects, objectInit, bhkCharacterController, context: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // hkReferencedObject, hkpCharacterContext, hkpCharacterStateManager, memSizeAndFlags, referenceCount, characterType, stateManager, currentState, previousState, filterEnable, maxLinearAcceleration, maxLinearVelocity, gain: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkReferencedObject::unk0C, hkpCharacterContext::unk014, hkpCharacterContext::unk29, hkpCharacterContext::unk2A: GUESS(low)
-// BSFixedString, ActionInput, ActionOutput, BGSActionData, TESActionData, Process, source, target, action, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit named above
+// BSFixedString, ActionInput, ActionOutput, BGSActionData, TESActionData, Process, source, target, action, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit named above; Process returns bool there and its result is used here, while the merged TESActionData_78db20.h declares it void
 // AIProcess::GetCharacterController_14067BDF0: CRASHLOGGER_PDB(59818@2026.10.24); there a member of ActorProcess
 // bhkCharacterController::Jump, bhkCharacterController::GetState, canJump, height, baseHeight, controller: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// hkpCharacterContext::Functionb97880, PlayerControls::Function7ae440, ActionInput::Slot01, ActionInput::Slot02, ActionInput::Slot03, BGSActionData::Slot04, a_index, a_second, a_unk20, a_source, a_action, a_target, a_height, a_object, unk20, unk24, unk14, unk2C, unk5C, kObjectCount, kActionType2, kControlMode, kState5, jumper, actionData: GUESS(low)
-// kActionJump: GUESS(low); after the enumerator kActionJump of CommonLibSSE-NG (MIT)
-// g_actor31df300, g_playerControls31a5698, g_jumpsBlocked20b6898, g_jumpHeight20a8960, g_state5JumpFactor20a8978: GUESS(low)
+// hkpCharacterStateType, kOnGround, kSwimming: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpCharacterContext::GetState: GUESS(low); as in the merged skyrim_shared/actors/Actor_6747f0.h
+// ActionInput::Slot01, ActionInput::Slot02, ActionInput::Slot03, BGSActionData::Slot04, a_source, a_action, a_target, a_height, unk24, unk14, unk2C, unk5C, kObjectCount, jumper, actionData: GUESS(low)
+// DoAction, ACTIONPRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/controls/AttackBlockHandler_7b41f0.h
+// a_priority, ACTIONPRIORITY_2: GUESS(low); spelled as in the same merged header
+// DEFAULT_OBJECT, kActionJump, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActionInput::priority: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_actor31df300, g_playerControls31a5698, g_jumpsBlocked20b6898, g_jumpHeight20a8960, g_swimJumpFactor20a8978: GUESS(low)
 // Actor, TESForm, TESObjectREFR and their bases, NiPointer, TestBit: declared and labelled in skyrim_shared/actors/Actor_675110.h and the headers it includes
 // BSSpinLock, _refCount, _owningThread, _lockCount, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, _data, _capacity, _size, BSTEventSource, sinks, pendingRegisters, pendingUnregisters, BSTEventSource::lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkBaseObject, BGSKeyword: STANDIN EXE_RTTI; partial views
 // NiRefObject::unk0C, BSTArrayHeapAllocator::unk0C, BSTEventSource::unk51, ::unk52, ::unk54, bhkCharacterController::unk068: GUESS(low)
 // PlayerControls: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view without its bases
-// BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, its empty second base is left out
+// BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// BSTSingletonImplicit: EXE_RTTI
 // NiRefObject: STANDIN EXE_RTTI; partial view
+// NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -115,11 +122,18 @@ public:
 };
 static_assert(sizeof(BSTEventSource<bhkCharacterMoveFinishEvent>) == 0x58, "BSTEventSource size");
 
+// How a character moves; the kinds between are not named here.
+enum hkpCharacterStateType : std::uint32_t
+{
+    kOnGround = 0,
+    kSwimming = 5
+};
+
 // The state a character moves in; partial view.
 class hkpCharacterContext : public hkReferencedObject
 {
 public:
-    std::int32_t Functionb97880() const;  // callee at 0xb97880
+    hkpCharacterStateType GetState() const;  // callee at 0xb97880
 
     std::uint32_t                   characterType;          // 10
     std::uint32_t                   unk014;                 // 14
@@ -140,7 +154,7 @@ class bhkCharacterController : public NiRefObject, public BSTEventSource<bhkChar
 {
 public:
     // The state the character moves in.
-    std::int32_t GetState() const { return context.Functionb97880(); }
+    hkpCharacterStateType GetState() const { return context.GetState(); }
 
     void Jump(float a_height);  // callee at 0x10645e0
 
@@ -155,23 +169,28 @@ public:
     bhkCharacterController* GetCharacterController_14067BDF0();  // callee at 0x722110
 };
 
-class PlayerControls
+// Numbers of the default objects that name the actions.
+enum DEFAULT_OBJECT
 {
-public:
-    bool Function7ae440(std::uint32_t a_object, std::uint32_t a_second);  // callee at 0x7ae440
+    kActionJump = 56
+};
+
+// An empty base that marks a class with one instance.
+template <class T>
+struct BSTSingletonImplicit
+{
 };
 
 // The forms the game looks up by a fixed number.
-class BGSDefaultObjectManager : public TESForm
+class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager>
 {
 public:
     static constexpr std::uint32_t kObjectCount = 372;
-    static constexpr std::uint32_t kActionJump = 56;
 
     static BGSDefaultObjectManager* GetSingleton();  // callee at 0x1c8530
 
     // The form with the given number, or null when it was never set.
-    TESForm* GetObject(std::uint32_t a_index) { return objectInit[a_index] ? objects[a_index] : nullptr; }
+    TESForm* GetObject(DEFAULT_OBJECT a_object) { return objectInit[a_object] ? objects[a_object] : nullptr; }
 
     TESForm* objects[kObjectCount];     // 020
     bool     objectInit[kObjectCount];  // BC0
@@ -181,7 +200,12 @@ static_assert(offsetof(BGSDefaultObjectManager, objectInit) == 0xBC0, "objectIni
 class ActionInput
 {
 public:
-    ActionInput(std::uint32_t a_unk20, TESObjectREFR* a_source, BGSAction* a_action, TESObjectREFR* a_target);  // callee at 0x1f3a20
+    enum ACTIONPRIORITY
+    {
+        ACTIONPRIORITY_2 = 2
+    };
+
+    ActionInput(ACTIONPRIORITY a_priority, TESObjectREFR* a_source, BGSAction* a_action, TESObjectREFR* a_target);  // callee at 0x1f3a20
     virtual ~ActionInput();                                                                                    // 00, callee at 0x1f3900
     virtual void Slot01();
     virtual void Slot02();
@@ -190,10 +214,17 @@ public:
     TESObjectREFR* source;  // 08
     TESObjectREFR* target;  // 10
     BGSAction*     action;  // 18
-    std::uint32_t  unk20;   // 20
+    ACTIONPRIORITY priority;  // 20
     std::uint32_t  unk24;   // 24
 };
 static_assert(sizeof(ActionInput) == 0x28, "ActionInput size");
+
+// Partial view: its event sink bases and the empty singleton base are left out.
+class PlayerControls
+{
+public:
+    bool DoAction(DEFAULT_OBJECT a_action, ActionInput::ACTIONPRIORITY a_priority);  // callee at 0x7ae440
+};
 
 struct ActionOutput
 {
@@ -214,8 +245,8 @@ class BGSActionData : public ActionInput, public ActionOutput
 {
 public:
     // Builds the input part and clears the flags.
-    BGSActionData(std::uint32_t a_unk20, TESObjectREFR* a_source, BGSAction* a_action, TESObjectREFR* a_target) :
-        ActionInput(a_unk20, a_source, a_action, a_target),
+    BGSActionData(ACTIONPRIORITY a_priority, TESObjectREFR* a_source, BGSAction* a_action, TESObjectREFR* a_target) :
+        ActionInput(a_priority, a_source, a_action, a_target),
         flags(0)
     {}
     // Nothing of its own to release; the bases clean up.
@@ -232,8 +263,8 @@ class TESActionData : public BGSActionData
 {
 public:
     // Builds the action record through its base.
-    TESActionData(std::uint32_t a_unk20, TESObjectREFR* a_source, BGSAction* a_action, TESObjectREFR* a_target) :
-        BGSActionData(a_unk20, a_source, a_action, a_target)
+    TESActionData(ACTIONPRIORITY a_priority, TESObjectREFR* a_source, BGSAction* a_action, TESObjectREFR* a_target) :
+        BGSActionData(a_priority, a_source, a_action, a_target)
     {}
     bool Process() override;  // 05, callee at 0x78db80
 };
@@ -242,4 +273,4 @@ extern Actor*           g_actor31df300;  // the player
 extern PlayerControls*  g_playerControls31a5698;
 extern bool             g_jumpsBlocked20b6898;   // guess: set while nobody may jump
 extern float            g_jumpHeight20a8960;     // guess: the height of a jump at normal size
-extern float            g_state5JumpFactor20a8978;  // guess: scales a jump made in movement state five
+extern float            g_swimJumpFactor20a8978;  // guess: scales a jump made while swimming

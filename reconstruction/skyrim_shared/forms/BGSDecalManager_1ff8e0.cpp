@@ -22,7 +22,7 @@ bool BGSDecalManager::RemoveDecal(std::uint32_t a_effectID, bool a_permanent)
         if (found && effect.get()) {
             BSTempEffectSimpleDecal* decal = static_cast<BSTempEffectSimpleDecal*>(effect.get());
             if (decal->decalNode.get()) {
-                decal->decalNode.get()->Function203480(decal);
+                decal->decalNode.get()->DetachEffect(decal);
                 return true;
             }
         }

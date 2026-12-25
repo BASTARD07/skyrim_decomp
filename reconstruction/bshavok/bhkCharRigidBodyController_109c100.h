@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141dc0000_2_f5_mbstalignedheaparrayallocator-bstarray-hkmaskalign-hkmasktocmpfdat142e43890.cpp:753 resembles bhkCharacterController::GetWorld (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiRefObject, NiPointer: declared and labelled in gamebryo/nimain/NiPointer.h; MemoryManager: in bscore/MemoryManager.h; TransformData::Vector: in leaves/VectorTransforms.h
 // bhkCharacterController::GetWorldImpl, hkpCharacterRigidBody::listener, charRigidBody: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); partial views
-// ahkpWorld::userData, bhkCharacterRigidBody::~bhkCharacterRigidBody, bhkCharacterPointCollector, rigidBody, unk28, ignoredCollisionStartCollector: CRASHLOGGER_PDB(59818@2026.10.24); there the last three are members of the character body
+// ahkpWorld::userData, bhkCharacterRigidBody::~bhkCharacterRigidBody, bhkCharacterPointCollector, rigidBody, unk28, ignoredCollisionStartCollector: CRASHLOGGER_PDB(59818@2026.10.24); there rigidBody, unk28 and ignoredCollisionStartCollector are members of the character body, which is 0x20 bytes in the merged bshavok/bhkCharacterRigidBody_10df110.h
 // hkpCharacterRigidBody::sub_140ABA2D0: CRASHLOGGER_PDB(59818@2026.10.24); there a member of ahkpCharacterRigidBody
 // hkContactPoint, position, separatingNormal, hkpRootCdPoint, contact, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB, hkpCollidable, hkpCdPoint, hkpCdPointCollector, earlyOutDistance, hkpAllCdPointCollector, hits, AddCdPoint, Reset, bhkCharacterPointCollector::unk220, ::unk228, ::unk230, ::unk238: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkArray, hkArray::_data, hkArray::_size, _capacityAndFlags, hkInplaceArray, storage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -176,7 +176,6 @@ public:
     WorldLockMode mode;   // 08
 };
 
-// The physics library's character body; partial view.
 class hkpEntityListener
 {
 public:
@@ -189,6 +188,7 @@ public:
     virtual ~hkpWorldPostSimulationListener();  // 00
 };
 
+// The physics library's character body; partial view.
 class hkpCharacterRigidBody :
     public hkReferencedObject,             // 00
     public hkpEntityListener,              // 10

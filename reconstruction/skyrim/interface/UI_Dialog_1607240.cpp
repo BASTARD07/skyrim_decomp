@@ -13,7 +13,7 @@ void UI_Dialog::Function1607240(InputState1607240* input)
         if (field80 >= 0 && static_cast<std::size_t>(field80) < elements.size()) {
             UI_element* element = elements[field80];
             if (element) {
-                Function1609bc0(element);
+                static_cast<UI_button2*>(element)->Press();
             }
         }
     } else if (input->TakePress(InputState1607240::kPrevious)) {

@@ -6,7 +6,7 @@
 // ShaderReferenceEffect::Resume, ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController, ShaderReferenceEffect::wornObject, ShaderReferenceEffect::effectData, ShaderReferenceEffect::effectShaderData, ShaderReferenceEffect::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceEffectController, TESEffectShader, BSEffectShaderData, RecordFlags, kDeleted, kInitiallyDisabled: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// ReferenceEffect::unk42, ReferenceEffect::unk44, ShaderReferenceEffect::unk048, ShaderReferenceEffect::unk118, ShaderReferenceEffect::unk134, ShaderReferenceEffect::kPendingBit, ShaderReferenceEffect::IsPending, ShaderReferenceEffect::ClearPending, Function26c600, a_shader, a_root, a_shaderData, a_arg4, targetHandle, targetRef, TargetPointer: GUESS(low)
+// ReferenceEffect::GetTargetHandle, ReferenceEffect::unk42, ReferenceEffect::unk44, ShaderReferenceEffect::unk048, ShaderReferenceEffect::unk118, ShaderReferenceEffect::unk134, ShaderReferenceEffect::kPendingBit, ShaderReferenceEffect::IsPending, ShaderReferenceEffect::ClearPending, Function26c600, a_shader, a_root, a_shaderData, a_arg4, targetRef, TargetPointer: GUESS(low)
 // TESForm, TESObjectREFR and their bases, NiPoint3: declared and labelled in skyrim_shared/actors/Actor_675110.h and the headers it includes
 #pragma once
 
@@ -52,6 +52,9 @@ public:
     virtual NiAVObject* GetAttachRoot();                           // 3C
     virtual bool GetAttached();                                    // 3D
     virtual void DetachImpl();                                     // 3E
+
+    // The reference the effect sits on.
+    BSPointerHandle<TESObjectREFR> GetTargetHandle() const { return target; }
 
     ReferenceEffectController*     controller;     // 30
     BSPointerHandle<TESObjectREFR> target;         // 38

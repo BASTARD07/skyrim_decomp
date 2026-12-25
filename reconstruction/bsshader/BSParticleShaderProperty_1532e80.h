@@ -15,6 +15,7 @@
 
 extern float*        g_particleNumbers3435fd8;  // rva: 0x3435fd8
 
+// Partial view: its base BSShaderProperty is left out.
 class BSParticleShaderProperty
 {
 public:

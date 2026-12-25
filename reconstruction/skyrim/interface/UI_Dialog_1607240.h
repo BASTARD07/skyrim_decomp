@@ -2,19 +2,18 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // UI_Dialog: EXE_RTTI
-// UI_element, UI_element2: in UI_element.h and UI_element2.h, labelled there
+// UI_element, UI_element2, UI_button2, Press: in UI_element.h, UI_element2.h and UI_button2.h, labelled there
 // field58, field80, elements, fieldA0: GUESS(low); named as in the solved unit UI_Dialog_1607f20.h
 // UI_Dialog::Function1607240, UI_Dialog::Function1607460, UI_Dialog::unk60, unk84, index, input: GUESS(low)
-// InputState1607240, Button, Button::unk00, Button::unk04, Button::unk08, Button::unk0C, Button::pressed, buttons, TakePress, ButtonIndex, kPrevious, kNext, kClose, kActivate, kButtonCount, Function1609bc0, element: GUESS(low)
+// InputState1607240, Button, Button::unk00, Button::unk04, Button::unk08, Button::unk0C, Button::pressed, buttons, TakePress, ButtonIndex, kPrevious, kNext, kClose, kActivate, kButtonCount, element: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <vector>
 
+#include "UI_button2.h"
 #include "UI_element2.h"
-
-void Function1609bc0(UI_element* element);  // callee at 0x1609bc0, declared only
 
 // The input a menu page reads, as far as the dialog shows it: elements of 0x14 bytes with a flag at 10, read at the indexes named below. How many there are, and what stands before them, is a guess.
 struct InputState1607240

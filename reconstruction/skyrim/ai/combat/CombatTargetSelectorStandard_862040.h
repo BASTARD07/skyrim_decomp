@@ -8,7 +8,7 @@
 // NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatController, CombatController::combatGroup, CombatGroup, Setting, Setting::data, Setting::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiRefObject::refCount, NiRefObject::unk0C, target, unk1C, unk20, unk28: GUESS(low); the names of the merged unit CombatTargetSelectorStandard_862200.h
-// controller, GetCombatGroup, AITimer::Start, a_now, a_seconds, Setting::unk00, g_clock324430c, Function81cce0: GUESS(low)
+// controller, GetCombatGroup, AITimer::Start, a_now, a_seconds, Setting::Slot01, g_clock324430c, Function81cce0: GUESS(low)
 // a_actor, a_buffer, a_group, Slot05: GUESS(low)
 // CombatTargetSelector::SelectTarget, CombatTargetSelectorStandard::SelectTarget, CombatTargetSelectorStandard::FindBestTarget, fCombatTargetSelectorSwitchedUpdateTime, fCombatTargetSelectorUpdateTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiRefObject: STANDIN EXE_RTTI; partial view
@@ -22,9 +22,12 @@
 extern float g_clock324430c;
 
 // A named number the game can read from its settings.
-struct Setting
+class Setting
 {
-    void*       unk00;  // 00
+public:
+    virtual ~Setting();  // 00
+    virtual void Slot01();  // 01
+
     float       data;   // 08
     const char* name;   // 10
 };

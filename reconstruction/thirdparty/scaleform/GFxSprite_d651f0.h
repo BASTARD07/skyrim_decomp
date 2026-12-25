@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling decompilations, only as names and places the origin check reports; the declarations of GFxSprite_d658f0.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except GPtr, which follow CommonLibSSE-NG (see "Adapted bodies" in the .cpp); names as labelled below
+// Code origin: drafted from the pinned image listing, except GPtr, which follows CommonLibSSE-NG (see "Adapted bodies" in the .cpp); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142200000_8_f4.cpp:1077 resembles DisplayObjContainer::CreateAndReplaceDisplayObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GFxMovieDef, GFxCharacterDef, GFxCharacterDef::CreateCharacter, GPtr, GPtr::GPtr, GPtr::~GPtr, GPtr::get, GPtr::operator->, a_id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GFxMovieDefImpl, GFxCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
-// CharacterSource, CharacterSource::definition, CharacterSource::binding, GFxMovieDef::GetCharacterSourced7f720, DisplayRecordd651f0, DisplayRecordd651f0::characterId, GFxCharacterHandle::name, GASString, GASString::node, GASString::c_str, GASStringNode, GASStringNode::text, a_parent, a_binding, GPtr::pObject, a_object, g_format1a2c3f0: GUESS(low)
+// CharacterSource, CharacterSource::definition, CharacterSource::binding, GFxMovieDef::GetCharacterSourced7f720, DisplayRecordd651f0, DisplayRecordd651f0::characterId, GFxCharacterHandle::name, GASString, GASString::node, GASString::c_str, GASStringNode, GASStringNode::text, a_parent, a_binding, GPtr::Adopt, GPtr::pObject, a_object, old, g_format1a2c3f0: GUESS(low)
 // GFxCharacterDef::Slot00 to GFxCharacterDef::Slot08, unk00: GUESS(low)
 // GFxSprite, GFxASCharacter, their bases and members: declared and labelled in thirdparty/scaleform/GFxSprite_d658f0.h
 #pragma once
@@ -83,13 +83,23 @@ template <class T>
 class GPtr
 {
 public:
-    // Takes over the first reference of a new object; the community constructor adds one instead.
-    explicit GPtr(T* a_object) : pObject(a_object) {}
+    // Starts empty.
+    GPtr() : pObject(nullptr) {}
     // Gives the reference back.
     ~GPtr()
     {
         if (pObject) {
             pObject->Release();
+        }
+    }
+
+    // Takes over the first reference of a new object, without adding one, and gives back the one held.
+    void Adopt(T* a_object)
+    {
+        T* const old = pObject;
+        pObject = a_object;
+        if (old) {
+            old->Release();
         }
     }
 

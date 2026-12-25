@@ -6,7 +6,7 @@
 // Adapted bodies: the block that draws the pass under the lock, from the solved reconstruction/bsshader/BSImagespaceShader_1565090.cpp. The rest corresponds to the sister function cited below and was written from the listing before that was opened. The lock guard comes from the included shared header bscore/BSSpinLockGuard_199fa0.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_8_f4.cpp:321
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_e_o2.cpp:270 (opened for this function; ImageSpaceEffect::Render there is another function, nothing was adapted from it; CC0-1.0)
-// BSImagespaceShader, BSShader, ImageSpaceEffect, ImageSpaceEffect::Render, a_shape, a_param, ImageSpaceEffectParam, BSTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSImagespaceShader, BSShader, ImageSpaceEffect, ImageSpaceEffect::Render, a_shape, a_param, ImageSpaceEffectParam: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger names the compared address ImageSpaceEffect::Render, the slot this class overrides
 // SetupTechnique, RestoreTechnique, SetupMaterial, RestoreMaterial, SetupGeometry, RestoreGeometry, GetTechniqueName, ReloadShaders, BSImagespaceShader::Unk_0A, BSImagespaceShader::Unk_0B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots, the uncalled ones without parameters
 // Setup, ShutDown, BorrowTextures, ReturnTextures, IsActive, UpdateParams, SetRenderStates, RestoreRenderStates: CRASHLOGGER_PDB(59818@2026.10.24); slots, without parameters
 // active, effects, effectParams, effectTextures, effectInputs, unk70, unk88, ImageSpaceTexture, ImageSpaceManager, _data, _capacity, _freeIdx, _size, _growthSize, NiRect, left, right, top, bottom, NiColorA, red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -14,17 +14,24 @@
 // ShaderTableLayout: declared and labelled in bsshader/ShaderTableLayout.h
 // GetWidth, GetHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community getters take the absolute distance, plain differences here
 // BSRenderPass, BSBatchRenderer, SetupAndDrawPass, ClearBSShaders, GetThreadRenderContextLock, Renderer, SetScissorRect, UpdateViewPort, RenderTargetManager, SetDepthStencilRenderTarget: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_prop, a_passEnum: GUESS(low); spelled as in the solved BSImagespaceShader_1565090.h
-// MakeRenderPass, a_numLights, a_lights, ClearRenderPass: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as in the solved BSImagespaceShader_1565090.h
-// a_pass, a_technique, a_alpha, a_flags, a_clearAll: GUESS(low)
+// BSShader::MakeRenderPass: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_property, a_geometry, a_numLights, a_lights: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the parameter types are those of the merged bsshader/BSShader_1555820.h too, which defines MakeRenderPass
+// a_passEnum: GUESS(low); as in that merged header
+// BSLight, BSShaderProperty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject, NiObjectNET, NiAVObject, BSGeometry, BSTriShape: STANDIN EXE_RTTI; partial views with their full base lists
+// ClearRenderPass: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as in the solved BSImagespaceShader_1565090.h
+// a_pass, a_technique, a_alpha, a_flags: GUESS(low)
+// a_clearAll, a_flag: GUESS(low); the merged definitions BSBatchRenderer_15608d0.h and RenderTargetManager_1015670.h read no such argument and leave it out, but callers pass one, as in the merged BSImagespaceShader_1565090.h and BSCubeMapCamera_1559ea0.h
 // SetClearColors, RestoreClearColors: GUESS(low); after the CrashLogger names at 0x100a3f0 and 0x100a460
 // BSSpinLockGuard, BSSpinLock: from bscore/BSSpinLockGuard_199fa0.h, labelled there
 // ImageSpaceShaderParam: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // useClearColor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the community header calls the byte here SLIMode, the listing only shows that it decides about the clear colour
 // clearColor: GUESS(low); the sister class has four floats here, the community header two unnamed words
-// Function15550b0, Function1015730, scissorRect, HasScissor, SetScissorMode, RendererShadowState, dirtyFlags, scissorMode: GUESS(low)
+// SetRenderTarget: GUESS(low); the name of the merged skyrim_shared/forms/TESImagespaceManager_14edbf0.h
+// NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function15550b0, scissorRect, HasScissor, SetScissorMode, RendererShadowState, dirtyFlags, scissorMode: GUESS(low)
 // g_shaderParam3698a80, g_defaultShaderParam3698ab0, g_clearMainTarget3336401, g_renderer3331f40, g_renderTargetManager3335600, g_imageSpaceManager33d40a0, g_shadowState20cfc00: GUESS(low)
-// target, clear, color, scissor, pass, guard, kTechnique, kClearMode, kNoTarget, kScissorDirtyBit, unk08, unk0C, unk00, unk04, unk09, unk24, a_target, a_mode, a_slice, a_flag, a_other: GUESS(low)
+// target, clear, color, scissor, pass, guard, kTechnique, kClearMode, kNoTarget, kScissorDirtyBit, unk08, unk0C, unk00, unk04, unk09, unk24, a_target, a_mode, a_slice, a_other: GUESS(low)
 // NiTArray, NiTPrimitiveArray, NiTMallocInterface: EXE_RTTI
 // BSReloadShaderI, NiRefObject: STANDIN EXE_RTTI; partial views
 #pragma once
@@ -35,6 +42,8 @@
 #include "bscore/BSSpinLockGuard_199fa0.h"
 #include "bsshader/ShaderTableLayout.h"
 
+class BSLight;
+class BSShaderProperty;
 class BSTriShape;
 class ImageSpaceManager;
 
@@ -97,8 +106,9 @@ struct BSRenderPass
     static void ClearRenderPass(BSRenderPass* a_pass);  // callee at 0x1555920
 };
 
-struct BSBatchRenderer
+class BSBatchRenderer
 {
+public:
     static void SetupAndDrawPass(BSRenderPass* a_pass, std::uint32_t a_technique, bool a_alpha, std::uint32_t a_flags);  // callee at 0x1560340
     static void ClearBSShaders(bool a_clearAll);  // callee at 0x15608d0
 };
@@ -119,7 +129,7 @@ namespace BSGraphics
     class RenderTargetManager
     {
     public:
-        void Function1015730(std::int32_t a_target, std::uint32_t a_mode, bool a_other);  // callee at 0x1015730
+        void SetRenderTarget(std::int32_t a_target, std::uint32_t a_mode, bool a_other);  // callee at 0x1015730
         void SetDepthStencilRenderTarget(std::int32_t a_target, std::uint32_t a_mode, std::uint32_t a_slice, bool a_flag);  // callee at 0x1015670
     };
 
@@ -181,6 +191,27 @@ public:
     std::uint32_t unk0C;      // 0C
 };
 
+// Partial views: only the base lists are declared.
+class NiObject : public NiRefObject
+{
+};
+
+class NiObjectNET : public NiObject
+{
+};
+
+class NiAVObject : public NiObjectNET
+{
+};
+
+class BSGeometry : public NiAVObject
+{
+};
+
+class BSTriShape : public BSGeometry
+{
+};
+
 // Partial view: only the destructor is declared.
 class NiBoneMatrixSetterI
 {
@@ -209,7 +240,7 @@ public:
     virtual void GetTechniqueName();  // 08
     virtual void ReloadShaders();     // 09
 
-    BSRenderPass* MakeRenderPass(void* a_prop, BSTriShape* a_shape, std::uint32_t a_passEnum, std::uint8_t a_numLights, void** a_lights);  // callee at 0x1555820
+    BSRenderPass* MakeRenderPass(BSShaderProperty* a_property, BSGeometry* a_geometry, std::uint32_t a_passEnum, std::uint8_t a_numLights, BSLight** a_lights);  // callee at 0x1555820
 
     std::int32_t                       shaderType;     // 20
     std::uint32_t                      unk24;          // 24

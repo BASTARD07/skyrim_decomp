@@ -23,7 +23,7 @@ void UISaveLoadManager::Function9911b0(void*, const FxDelegateArgs& callArgs)
     manager->entryList = callArgs._args[3];
     manager->batchSize = static_cast<std::uint8_t>(batch);
 
-    if (GetSaveDataSystemUtility()->Function159aca0()) {
+    if (BSWin32SaveDataSystemUtility::GetSingleton()->Function159aca0()) {
         Function116ec00(g_uiSaveLoadManager31e0140->menuName, nullptr, UI_MESSAGE_TYPE::kHide);
     }
 }

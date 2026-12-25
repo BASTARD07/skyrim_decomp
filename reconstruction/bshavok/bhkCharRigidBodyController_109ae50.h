@@ -9,7 +9,7 @@
 // NiRefObject: declared and labelled in gamebryo/nimain/NiPointer.h
 // VectorTransforms, TransformData::Basis, TransformData::Frame, TransformData::Vector: declared and labelled in leaves/VectorTransforms.h
 // bhkCharacterController::GetPositionImpl, bhkCharacterController::GetWorldImpl, bhkCharRigidBodyController::charRigidBody, a_pos, a_applyCenterOffset: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); partial views
-// hkpRigidBody::world, hkpRigidBody::motion, hkpMotion::transform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// hkpWorldObject::world, hkpEntity::motion, hkpMotion::transform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ahkpWorld::userData, ahkpWorld::sub_140A7CAF0: CRASHLOGGER_PDB(59818@2026.10.24)
 // LockForRead, UnlockForRead, LockForWrite, UnlockForWrite: SYMBOLS(tesv-2013-map)
 // bhkCharRigidBodyController::GetPositionImpl, kCenterOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the offset from the pinned image listing; the community header calls this member direction
@@ -20,11 +20,11 @@
 // BSTEventSource::unk51, ::unk52, ::unk54, hkReferencedObject::unk0C, hkpCharacterContext::unk014, ::unk29, ::unk2A, bhkCharacterController::unk068, ::unk120, ::unk198, ::unk2BC: GUESS(low)
 // BSTEventSink: declared and labelled in declarations/BSTEventSink.h; hkVector4: in bshavok/hkVector4.h
 // WorldLock, WorldLock::world, WorldLock::mode, WorldLockMode, kRead, kWrite, kReleased, a_mode, owner, bhkCharacterRigidBody::GetRigidBody, bhkCharacterController::GetWorld, hkpRigidBody::GetWorld, hkpCharacterRigidBody::Functionb98910, ahkpWorld::Functionb5b240, hkpMotion::Functionb4f5a0, g_flag20d24e8, g_vector19ba670, a_owner, a_time, a_out, turnedOffset, transform, body, worldLock: GUESS(low)
-// NiObject, bhkRefObject, bhkSerializable, bhkWorld, bhkCharacterRigidBody, bhkCharacterController, bhkCharRigidBodyController, hkpCharacterRigidBody, hkpCharacterRigidBodyListener, hkpEntityListener, hkpWorldPostSimulationListener, hkpWorldObject, hkpEntity, hkpRigidBody, hkpMotion, hkBaseObject, hkReferencedObject, hkpWorld: STANDIN EXE_RTTI; partial views with their full base lists
+// NiObject, bhkRefObject, bhkSerializable, bhkWorld, bhkCharacterRigidBody, bhkCharacterController, bhkCharRigidBodyController, hkpCharacterRigidBody, hkpCharacterRigidBodyListener, hkpEntityListener, hkpWorldPostSimulationListener, hkpWorldObject, hkpEntity, hkpRigidBody, hkpMotion, hkpKeyframedRigidMotion, hkpMaxSizeMotion, hkBaseObject, hkReferencedObject, hkpWorld: STANDIN EXE_RTTI; partial views with their full base lists
 // ahkpWorld: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, its base from the image's run-time type information
 // GetWorld1, GetWorld2, RemoveFromCurrentWorld, bhkRefObject::referencedObject, memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator, BSTArrayBase, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetCharacterBody, BSTArrayHeapAllocator::unk0C, ahkpWorld::unk010, bhkSerializable::unk18, hkpMotion::unk10, hkpRigidBody::unk018, Slot02 to Slot29: GUESS(low)
+// GetCharacterBody, BSTArrayHeapAllocator::unk0C, ahkpWorld::unk010, bhkSerializable::unk18, hkpMotion::unk10, hkpEntity::unk018, Slot02 to Slot29: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -183,6 +183,16 @@ public:
     TransformData::Frame transform;  // 20
 };
 
+// The motion of a body that is moved by hand; partial view.
+class hkpKeyframedRigidMotion : public hkpMotion
+{
+};
+
+// The motion a body stores in place, whatever kind it is; partial view.
+class hkpMaxSizeMotion : public hkpKeyframedRigidMotion
+{
+};
+
 class hkpWorldObject : public hkReferencedObject
 {
 public:
@@ -191,7 +201,11 @@ public:
 
 class hkpEntity : public hkpWorldObject
 {
+public:
+    std::uint8_t     unk018[0x138];  // 018
+    hkpMaxSizeMotion motion;         // 150
 };
+static_assert(offsetof(hkpEntity, motion) == 0x150, "motion offset");
 
 // A body of the physics library; partial view.
 class hkpRigidBody : public hkpEntity
@@ -199,11 +213,7 @@ class hkpRigidBody : public hkpEntity
 public:
     // The world the body is in, or null.
     ahkpWorld* GetWorld() const { return world; }
-
-    std::uint8_t  unk018[0x138];  // 018
-    hkpMotion     motion;         // 150
 };
-static_assert(offsetof(hkpRigidBody, motion) == 0x150, "motion offset");
 
 class hkpEntityListener
 {

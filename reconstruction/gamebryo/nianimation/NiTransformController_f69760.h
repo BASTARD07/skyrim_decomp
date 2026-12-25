@@ -5,12 +5,13 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:21760
 // NiTransformController::Update: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetManagerControlled, DontDoUpdate, IsTranslateValid, IsRotateValid, IsScaleValid, SetTranslate, SetScale, NiQuatTransform::NiQuatTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_2_o2.cpp:520 resembles NiQuaternion::ToRotation (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ToRotation: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiTimeController, NiTransformController, NiInterpolator, NiTransform, NiPoint3, NiMatrix3, NiQuaternion, NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Start, Stop, SetTarget, IsTransformController, IsVertexController, ComputeScaledTime, Update1, Update2, Update3, Update4, Update5, Update6, IsBoolValueSupported, IsFloatValueSupported, IsQuaternionValueSupported, IsPoint3ValueSupported, IsColorAValueSupported, IsTransformValueSupported, Collapse, GetActiveTimeRange, GuaranteeTimeRange, GetSequenceInterpolator, ResolveDependencies, SetUpDependencies, AlwaysUpdate, NiColorA, NiAVObjectPalette: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, _data, NiExtraData, name, controllers, extra, extraDataSize, maxSize, NiInterpolator::lastTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next, time, local, rotate, translate, scale, entry, x, y, z, w, kActive, kManagerControlled, kComputeScaledTime, kForceUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetBit, GetActive, GetComputeScaledTime, GetForceUpdate, SetCol, a_rotation, a_column, g_invalidTime, g_zeroPoint, g_identityQuaternion, g_invalidScale, unk12, unk14, unk34, unk2C, unk30, a_bit, computed: GUESS(low)
+// GetBit, GetActive, GetComputeScaledTime, GetForceUpdate, SetCol, a_rotation, a_column, SetRotate, a_rotate, g_invalidTime, g_zeroPoint, g_identityQuaternion, g_invalidScale, unk12, unk14, unk34, unk2C, unk30, a_bit, computed: GUESS(low)
 // interpolator, a_data: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -82,22 +83,18 @@ public:
     // Writes the rotation matrix of a unit quaternion.
     void ToRotation(NiMatrix3& a_rotation) const
     {
-        const float qw = w;
-        const float qx = x;
-        const float qy = y;
-        const float qz = z;
-        const float tx = 2.0f * qx;
-        const float ty = 2.0f * qy;
-        const float tz = 2.0f * qz;
-        const float twx = tx * qw;
-        const float twy = ty * qw;
-        const float twz = tz * qw;
-        const float txx = tx * qx;
-        const float txy = ty * qx;
-        const float txz = tz * qx;
-        const float tyy = ty * qy;
-        const float tyz = tz * qy;
-        const float tzz = tz * qz;
+        const float tx = 2.0f * x;
+        const float ty = 2.0f * y;
+        const float tz = 2.0f * z;
+        const float twx = tx * w;
+        const float twy = ty * w;
+        const float twz = tz * w;
+        const float txx = tx * x;
+        const float txy = ty * x;
+        const float txz = tz * x;
+        const float tyy = ty * y;
+        const float tyz = tz * y;
+        const float tzz = tz * z;
 
         a_rotation.SetCol(0, 1.0f - (tyy + tzz), txy + twz, txz - twy);
         a_rotation.SetCol(1, txy - twz, 1.0f - (txx + tzz), tyz + twx);
@@ -156,6 +153,7 @@ class NiAVObject : public NiObjectNET
 {
 public:
     void SetTranslate(const NiPoint3& a_translate) { local.translate = a_translate; }
+    void SetRotate(NiQuaternion a_rotate) { a_rotate.ToRotation(local.rotate); }
     void SetScale(float a_scale) { local.scale = a_scale; }
 
     std::uint8_t unk30[0x18];  // 30

@@ -15,7 +15,8 @@
 // NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer, NiAVObject::parent, NiNode::DetachChild2, a_child, a_obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what is used here is declared
 // BSTArray, BSTArray::~BSTArray, BSTArrayHeapAllocator, BSTArrayBase, size, operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout and callees as in bscore/BSTArray.h
 // IsTaskPoolRequired, TaskQueueInterface, TaskQueueInterface::QueueNodeDetach: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTArrayHeapAllocator::Free, BSTArray::GetData, refCount, ptr, DataItem::Reset, kMemoryContext, a_index, g_taskQueue3242650, Slot02 to Slot37, unk*: GUESS(low)
+// BSTArrayHeapAllocator::Free: GUESS(low); as in the merged bscore/BSTArray.h; the merged BGSTypedKeywordValueArray_ce0ed0.h compares the same code as BGSTypedKeywordValueArray<2>::Clear
+// BSTArray::GetData, refCount, ptr, DataItem::Reset, kMemoryContext, context, a_index, g_taskQueue3242650, Slot02 to Slot37, unk*: GUESS(low)
 // ExtraAttachedArrows3D, BSExtraData, NiObject, NiObjectNET, NiAVObject, NiNode: STANDIN EXE_RTTI; partial views with their full base lists
 // _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject: STANDIN EXE_RTTI; partial view
@@ -25,7 +26,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "../../bscore/AutoMemContext.h"
+#include "bscore/AutoMemContext.h"
 
 class BGSProjectile;
 class NiNode;
@@ -144,9 +145,7 @@ public:
     ~BSTArrayBase();  // callee at 0xce0ca0, declared only
 
     std::uint32_t _size;  // 00
-    std::uint32_t unk04;  // 04
 };
-static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase

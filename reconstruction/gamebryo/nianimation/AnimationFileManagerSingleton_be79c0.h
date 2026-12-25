@@ -9,11 +9,12 @@
 // sub_140B09340: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock, Lock, Unlock, _owningThread, _lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCurrentThreadId: OBSERVED; the system import the target calls
+// _mm_lfence, _mm_mfence, _InterlockedCompareExchange, _InterlockedDecrement: OBSERVED; compiler intrinsics
 // pauseCount: GUESS(low)
 // BSAutoLock, held, a_lock, guard: GUESS(low); the guard follows reconstruction/gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h
 // Functionbe8c20, a_request, RequestListbe79c0, requests, a_list, a_pos, i, unk00, unk08, unk0C: GUESS(low)
 // BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AnimationFileManagerSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view without its bases
+// AnimationFileManagerSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, its bases are left out
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -26,7 +27,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class BSSpinLock
 {
 public:
-    // noexcept: taking a spin lock only spins and yields, so it cannot throw; declared the same way in the merged SkyrimVM_9d7450 and SkyrimVM_9d8910 units.
+    // noexcept: the compared exception data opens no unwind state around the acquire, so the call cannot throw; a spin lock acquire only spins and yields; declared the same way in the merged SkyrimVM_9d7450 and SkyrimVM_9d8910 units.
     void Lock(std::uint32_t pauseCount = 0) noexcept;
 
     // Drops one hold when this thread owns the lock.

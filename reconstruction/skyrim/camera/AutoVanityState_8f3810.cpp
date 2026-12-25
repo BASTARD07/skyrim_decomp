@@ -29,10 +29,10 @@ void AutoVanityState::Update(BSTSmartPointer<TESCameraState>&)
         cameraRoot->UpdateObjectUpwards(update);
     }
 
-    rotation -= g_setting20ba018.data;
-    if (rotation > kFullTurn) {
-        rotation = std::fmod(rotation, kFullTurn);
-    } else if (rotation < 0.0f) {
-        rotation = std::fmod(rotation, kFullTurn) + kFullTurn;
+    autoVanityRot -= g_setting20ba018.data;
+    if (autoVanityRot > kFullTurn) {
+        autoVanityRot = std::fmod(autoVanityRot, kFullTurn);
+    } else if (autoVanityRot < 0.0f) {
+        autoVanityRot = std::fmod(autoVanityRot, kFullTurn) + kFullTurn;
     }
 }
