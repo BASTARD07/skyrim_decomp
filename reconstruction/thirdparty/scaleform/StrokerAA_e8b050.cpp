@@ -44,7 +44,7 @@ void StrokerAA::calcWidths(WidthsType& a_widths) const
 
     a_widths.solidFlag = a_widths.solidFlagL || a_widths.solidFlagR || (StyleLeft != StyleRight);
 
-    // the ratio is always taken from the wider side
+    // the narrower total width is always divided by the wider one
     a_widths.rightSideCalc = a_widths.totalWidthR > a_widths.totalWidthL;
     a_widths.widthCoeff = a_widths.rightSideCalc ? a_widths.totalWidthL / a_widths.totalWidthR :
                                                    a_widths.totalWidthR / a_widths.totalWidthL;

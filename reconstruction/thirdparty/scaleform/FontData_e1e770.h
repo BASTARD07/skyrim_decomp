@@ -8,6 +8,8 @@
 // Streame1e770, Streame1e770::pHeap, kInfoShiftJis, kInfoAnsi, kInfoItalic, kInfoBold, kInfoWideCodes: GUESS(low) STANDIN
 // g_text1a3e398, g_text1a3e3b0, g_text1a3e3d0, g_text18c5708, g_text1a3e250, g_text1a3e258, g_text1a3e264, g_text1a3e3e0, g_text1a3e2b0: GUESS(low) STANDIN
 // unk08, unk2A, unk40, unk54: GUESS(low) STANDIN
+// a_stream, a_tagType, a_heap, a_format, a_italic, a_bold, a_codePage, a_wide: GUESS(low) STANDIN; parameter names
+// Adapted bodies: the flag accessors of FontData and the byte reader of Streame1e770 follow the cited source (CC0-1.0).
 // Streame1e770::Align, Streame1e770::EnsureBufferSize1, Streame1e770::ReadU8, Streame1e770::ReadStringWithLength, Streame1e770::IsVerboseParse, Streame1e770::LogParse, Streame1e770::PopulateBuffer1, Streame1e770::UnusedBits, Streame1e770::Pos, Streame1e770::DataSize, Streame1e770::pBuffer: GUESS(low) STANDIN; named as in the sibling
 #pragma once
 

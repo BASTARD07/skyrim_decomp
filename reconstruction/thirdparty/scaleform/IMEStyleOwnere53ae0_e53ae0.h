@@ -6,10 +6,8 @@
 // IMEStyleOwnere53ae0, IMEStyleOwnere53ae0::UniteStyle, IMEStyleOwnere53ae0::style, IMEHighlighte53ae0, Colore53ae0, unk00: GUESS(low) STANDIN
 // IMEHighlighte53ae0::BackgroundColor, IMEHighlighte53ae0::TextColor, IMEHighlighte53ae0::UnderlineColor, IMEHighlighte53ae0::Flags: GUESS(low) STANDIN; named as in the sibling
 // Colore53ae0::Raw: GUESS(low) STANDIN; named as in the sibling
-// Adapted bodies: SetElement follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423f0000_1_o2.cpp:238 (CC0-1.0).
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_e_o2.cpp:677 resembles SetElement (not opened while drafting;
-// nothing was adapted from it; found by a comparison after drafting; comments there attribute that text to an SDK,
-// so it is no source of SetElement).
+// Adapted bodies: HasElement, SetElement, GetElement, Unite and the assignment of the colour follow momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423f0000_1_o2.cpp:238 (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_e_o2.cpp:677 resembles SetElement (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; comments there attribute that text to an SDK).
 #pragma once
 
 #include <cstddef>

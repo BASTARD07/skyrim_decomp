@@ -5,6 +5,7 @@
 // MsgFormat, NextFormatter, Bind, DataSize, MemPool, StackMemPool, Buff, BuffPtr, BuffSize, pHeap, Alloc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MsgFormat::FormatNumber, NumberFormattere57110, NumberFormattere57110::unk00, kBufferSize, block, used: GUESS(low) STANDIN
 // MsgFormat::unk00, MsgFormat::unk0A: GUESS(low) STANDIN
+// Adapted bodies: Alloc and the allocation operators of NumberFormattere57110 follow the cited source (CC0-1.0).
 #pragma once
 
 #include <cstddef>

@@ -66,6 +66,6 @@ struct FileStat
 class SysFile
 {
 public:
-    // Reads the times and the size of a file; false when there is no such file.
+    // Reads the times and the size of a file; false when the status cannot be read.
     static bool GetFileStat(FileStat* a_stat, const Texteaa7d0& a_path);
 };

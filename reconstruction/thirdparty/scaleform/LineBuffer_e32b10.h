@@ -7,12 +7,14 @@
 // GetLeading, GetWidth, GetHeight, GetOffsetX, GetOffsetY, GlyphsCount, TextPos, OffsetX, OffsetY, Width, Height, ParagraphId, TextLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ParagraphModId, BaseLineOffset, Leading, TextPosAndLength, Iterator, pLineBuffer, pHighlight, CurrentPos, YOffset, StaticText, Highlighter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LineYOffsetComparator, Compare, Less, Flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// LineArraye32b10, Pointe32b10, LineArraye32b10::Data, LineArraye32b10::Size, LineArraye32b10::Capacity, LineArraye32b10::GetSize, LineArraye32b10::LowerBound, Pointe32b10::x, Pointe32b10::y: GUESS(low) STANDIN
-// kShortLine, kStaticTextFlag, first, count, half, middle, top, unk18, unk89: GUESS(low) STANDIN
-// Adapted bodies: IsData8 and GetLeading follow momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_a_o2.cpp:9 (CC0-1.0).
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14228b630.cpp:278 resembles IsData8 (not opened while drafting;
-// nothing was adapted from it; found by a comparison after drafting; comments there attribute that text to an SDK,
-// so it is no source of IsData8).
+// LineArraye32b10, Pointe32b10, LineArraye32b10::Data, LineArraye32b10::Size, LineArraye32b10::Capacity, Pointe32b10::x, Pointe32b10::y: GUESS(low) STANDIN
+// LineArraye32b10::GetSize, LineArraye32b10::LowerBound, first, half, middle: GUESS(low) STANDIN; named as in the sibling
+// Scaleform, Render, Text: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_line, a_offsetY, a_index, a_lineBuffer, a_pos, a_yOffset, a_other, a_point: GUESS(low) STANDIN; parameter names
+// kShortLine, kStaticTextFlag, count, top, unk18: GUESS(low) STANDIN
+// Adapted bodies: the accessors of Line and LineArraye32b10, LineYOffsetComparator, LowerBound, the constructors of Iterator and IsStaticText follow momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_a_o2.cpp:9 (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14228b630.cpp:278 resembles IsData8 (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; comments there attribute that text to an SDK).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_a_o2.cpp:496 resembles LowerBound (found by a later review; the drafter was shown only the blocks at lines 9 and 285 of that file; comments at line 496 attribute that block to an SDK, so it is no source).
 // The source cited next has a body of the same shape as GetLeading.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_b_o2.cpp:606
 #pragma once
@@ -198,7 +200,6 @@ public:
     LineArraye32b10 Lines;        // 00
     std::uint8_t    unk18[0x70];  // 18
     std::uint8_t    Flags;        // 88
-    std::uint8_t    unk89[0x7];   // 89
 };
 static_assert(offsetof(LineBuffer, Flags) == 0x88, "LineBuffer::Flags offset");
 }  // namespace Text
