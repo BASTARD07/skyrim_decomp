@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/Obj134f9d0.h, unmapped/support/Obj134ddb0_134ddb0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13e9ed0 (unmapped/support/FreeFunction_13e9ed0.cpp).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -8,10 +8,11 @@
 // JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HeapBlock, HookedText, Items13e9ed0, JsonReadArray_13f1f30, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, gLogChannel_20d5040, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // Fields13ebb50: GUESS(low) STANDIN; members and start values from its constructor, which is not reconstructed here
-// Block134ddb0, Block134f9d0: GUESS(low) STANDIN; members and start values from the constructors 0x134ddb0 and 0x134f9d0, which are not reconstructed here
-// unk0000, unk0048, unk0050, unk0058, unk00B8, unk04D8, unk0560, unk0590, unk0598, unk05A0, unk05A1, unk0310, unk005C, unk0060, unk0080, unk00D0, unk00D8, unk00D9, unk01D8, unk0238, unk0358: GUESS(low)
-// unk0478, unk05F8, unk0658, unk0660, unk06A8, unk0738, unk0739, unk0788, unk0789, unk0790, unk0798, unk07A0, unk07A8, unk07A9, unk07B8, unk07B9, unk07C0, unk07C8, unk07CC, unk07D0, unk07F0: GUESS(low)
-// unk0910, unk0930, unk0BB0, unk0BD0, unk0D50, unk0D70, unk0DB8, unk1360, unk1368, unk1370, unk1410, unk1430, unk5430, unk5748, unk5750, unk5758, unk5760, unk59A0: GUESS(low)
+// Obj134f9d0: from unmapped/support/Obj134f9d0.h, labelled there
+// Obj134ddb0: from unmapped/support/Obj134ddb0_134ddb0.h, labelled there
+// unk0000, unk0048, unk0050, unk0058, unk005C, unk0060, unk0080, unk00D0, unk00D8, unk00D9, unk01D8, unk0238, unk0358: GUESS(low)
+// unk0478, unk04D8, unk05F8, unk0658, unk0660, unk06A8, unk0738, unk0739, unk0788, unk0789, unk0790, unk0798, unk07A0, unk07A8, unk07A9, unk07B8, unk07B9, unk07C0, unk07C8, unk07CC, unk07D0, unk07F0: GUESS(low)
+// unk0910, unk0930, unk0BB0, unk0BD0, unk0D50, unk0D70, unk0DB8, unk1360, unk1368, unk1370, unk1410, unk1430, unk5430, unk5740, unk5748, unk5750, unk5758, unk5760, unk59A0: GUESS(low)
 // Adapted bodies: Function13ebb50 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
 #pragma once
 
@@ -21,31 +22,8 @@
 
 #include "../buffers/HookedText_1268750.h"
 #include "FreeFunction_13e9ed0.h"
-
-// A part of the record; what it holds is not known.
-struct Block134ddb0
-{
-    HookedText<0x28> unk0000;  // 0000
-    std::uint64_t unk0048 = 0;  // 0048
-    std::uint64_t unk0050 = 0;  // 0050
-    HookedText<0x40> unk0058;  // 0058
-    HookedText<0x400> unk00B8;  // 00B8
-    HookedText<0x68> unk04D8;  // 04D8
-    HookedText<0x10> unk0560;  // 0560
-    std::uint64_t unk0590 = 0;  // 0590
-    std::uint64_t unk0598 = 0;  // 0598
-    std::uint8_t unk05A0 = 0;  // 05A0
-    std::uint8_t unk05A1[0x7];  // 05A1
-};
-static_assert(sizeof(Block134ddb0) == 0x5A8, "Block134ddb0 size");
-
-// Another part of the record; what it holds is not known.
-struct Block134f9d0
-{
-    std::uint64_t unk0000[0x62] = {};  // 0000
-    std::uint8_t unk0310[0x8];  // 0310
-};
-static_assert(sizeof(Block134f9d0) == 0x318, "Block134f9d0 size");
+#include "Obj134ddb0_134ddb0.h"
+#include "Obj134f9d0.h"
 
 // The fields of one record; what they hold is not known.
 struct Fields13ebb50
@@ -94,13 +72,14 @@ struct Fields13ebb50
     std::uint8_t unk0BD0[0x180];  // 0BD0
     std::uint64_t unk0D50[0x4] = {};  // 0D50
     std::uint8_t unk0D70[0x48];  // 0D70
-    Block134ddb0 unk0DB8{};  // 0DB8
+    Obj134ddb0 unk0DB8;  // 0DB8
     std::uint64_t unk1360 = 0;  // 1360
     std::uint64_t unk1368 = 0;  // 1368
     HookedText<0x80> unk1370;  // 1370
     std::uint64_t unk1410[0x4] = {};  // 1410
     std::uint8_t unk1430[0x4000];  // 1430
-    Block134f9d0 unk5430;  // 5430
+    Obj134f9d0 unk5430;  // 5430
+    std::uint64_t unk5740;  // 5740
     std::uint64_t unk5748 = 0;  // 5748
     std::uint64_t unk5750 = 0;  // 5750
     std::uint64_t unk5758 = 0;  // 5758

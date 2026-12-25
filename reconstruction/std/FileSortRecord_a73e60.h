@@ -24,12 +24,7 @@ struct SortText_a73e60
     SortText_a73e60(const SortText_a73e60& a_other) : data(nullptr), length(0), capacity(0) { Set(a_other.QString(), 0); }
     ~SortText_a73e60();  // callee at 0x10d6a0
 
-    // Copies the characters; a missing text becomes an empty one.
-    SortText_a73e60& operator=(const SortText_a73e60& a_other)
-    {
-        Set(a_other.QString(), 0);
-        return *this;
-    }
+    SortText_a73e60& operator=(const SortText_a73e60& a_other);  // declared only
 
     // The characters, never null.
     const char* QString() const { return data ? data : ""; }
@@ -62,13 +57,7 @@ struct SortNumber_a73e60
     SortNumber_a73e60(const SortNumber_a73e60& a_other);  // callee at 0xce7ac0
     ~SortNumber_a73e60();                                 // callee at 0xce7b10
 
-    // Copies the number, then the text.
-    SortNumber_a73e60& operator=(const SortNumber_a73e60& a_other)
-    {
-        number = a_other.number;
-        text = a_other.text;
-        return *this;
-    }
+    SortNumber_a73e60& operator=(const SortNumber_a73e60& a_other);  // declared only
 
     std::uint32_t   number;  // 00
     SortText_a73e60 text;    // 08

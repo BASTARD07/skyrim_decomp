@@ -73,7 +73,7 @@ static_assert(sizeof(CategoryMap) == 0x30, "CategoryMap size");
 class FxDelegateHandler
 {
 public:
-    virtual ~FxDelegateHandler() = default;
+    virtual ~FxDelegateHandler();  // declared only
 
     std::uint8_t unk08[0x8];  // 08
 };
@@ -83,7 +83,7 @@ template <>
 class BSTEventSink<TESFurnitureEvent>
 {
 public:
-    virtual ~BSTEventSink() = default;
+    virtual ~BSTEventSink();  // declared only
 };
 
 namespace CraftingSubMenus

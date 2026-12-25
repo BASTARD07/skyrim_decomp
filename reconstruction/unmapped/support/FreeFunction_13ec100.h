@@ -1,16 +1,18 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13ebb50.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; declarations of unmapped/support/FreeFunction_13e9ed0.h, unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13ebb50.h, unmapped/support/Obj134f9d0.h, unmapped/support/Obj134ddb0_134ddb0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13e9ed0 (unmapped/support/FreeFunction_13e9ed0.cpp).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function13ec100, Records13ec100, Convert13ec100, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
+// Obj134f9d0: from unmapped/support/Obj134f9d0.h, labelled there
+// Obj134ddb0: from unmapped/support/Obj134ddb0_134ddb0.h, labelled there
 // Record13ec100: GUESS(low) STANDIN; members and start values from the code that builds a record
 // fields, list, Reallocate_1403c00, Grow_13f6620, LengthError_1404340: GUESS(low)
-// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HeapBlock, HookedText, Block134ddb0, Block134f9d0, Items13e9ed0, JsonReadArray_13f1f30, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, gLogChannel_20d5040, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13ebb50.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
+// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HeapBlock, HookedText, Items13e9ed0, JsonReadArray_13f1f30, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, gLogChannel_20d5040, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13ebb50.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // Fields13ec100: GUESS(low) STANDIN; members and start values from its constructor, which is not reconstructed here
 // unk0000, unk0048, unk0050, unk0058, unk005C, unk0060, unk0080, unk00D0, unk00D8, unk00D9, unk01D8, unk0238, unk0358, unk0478, unk04D8, unk05F8, unk0658, unk0660, unk06A8, unk0738, unk0739: GUESS(low)
 // unk0788, unk0789, unk0790, unk0798, unk07A0, unk07A8, unk07A9, unk07B8, unk07B9, unk07C0, unk07C8, unk07D0, unk07D1, unk07D8, unk07F8, unk0918, unk0938, unk0BB8, unk0BD8, unk0D58, unk0D78: GUESS(low)
-// unk0DC0, unk1368, unk1370, unk1378, unk1418, unk1438, unk5438: GUESS(low)
+// unk0DC0, unk1368, unk1370, unk1378, unk1418, unk1438, unk5438, unk5748: GUESS(low)
 // Adapted bodies: Function13ec100 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
 #pragma once
 
@@ -21,6 +23,8 @@
 #include "../buffers/HookedText_1268750.h"
 #include "FreeFunction_13e9ed0.h"
 #include "FreeFunction_13ebb50.h"
+#include "Obj134ddb0_134ddb0.h"
+#include "Obj134f9d0.h"
 
 // The leading fields of one record; what they hold is not known.
 struct Fields13ec100
@@ -70,13 +74,14 @@ struct Fields13ec100
     std::uint8_t unk0BD8[0x180];  // 0BD8
     std::uint64_t unk0D58[0x4] = {};  // 0D58
     std::uint8_t unk0D78[0x48];  // 0D78
-    Block134ddb0 unk0DC0{};  // 0DC0
+    Obj134ddb0 unk0DC0;  // 0DC0
     std::uint64_t unk1368 = 0;  // 1368
     std::uint64_t unk1370 = 0;  // 1370
     HookedText<0x80> unk1378;  // 1378
     std::uint64_t unk1418[0x4] = {};  // 1418
     std::uint8_t unk1438[0x4000];  // 1438
-    Block134f9d0 unk5438;  // 5438
+    Obj134f9d0 unk5438;  // 5438
+    std::uint64_t unk5748;  // 5748
 };
 
 // The record one array item is converted to.
