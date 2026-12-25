@@ -28,7 +28,7 @@ struct CallbackLock_32590b0
     std::uint32_t count;  // 04
 };
 
-// A hash map of waiting scripts: the engine's scatter table with its entries outside the object.
+// A hash map with its entries outside the object. Guess from its members: a scatter table of the engine, here for waiting scripts.
 struct CallbackMap_32590b0
 {
     std::uint64_t unk00;       // 00
@@ -42,8 +42,8 @@ struct CallbackMap_32590b0
 };
 static_assert(sizeof(CallbackMap_32590b0) == 0x30, "callback map size");
 
-// The one manager of the scripts that wait for a quest. It listens to three kinds of event and keeps a locked map of
-// waiting scripts for each of them.
+// The one object that listens to three kinds of event and keeps a locked map for each of them. Guess from the kinds of event:
+// it serves the scripts that wait for a quest.
 class Singleton_32590b0 :
     public BSTEventSink<TESQuestStageItemDoneEvent>,  // 000
     public BSTEventSink<TESQuestStartStopEvent>,      // 008

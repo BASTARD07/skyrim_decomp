@@ -8,7 +8,7 @@
 
 #include "CombatBehaviorTree_8c4bd0.h"
 
-// Builds the tree: the state of the fight decides whether the actor closes in, finds a better place, or circles and gives ground.
+// Builds the tree. Guess from the names of its nodes: the state of the fight decides whether the actor closes in, finds a better place, or circles and gives ground.
 void CombatBehaviorTreeCloseMovement::BuildTree()
 {
     CreateTree(

@@ -8,7 +8,7 @@
 
 #include "CombatBehaviorTree_8c4bd0.h"
 
-// Builds the tree: the actor takes off, repeats orbits and attacks from the air while it can fly, and lands otherwise.
+// Builds the tree. Guess from the names of its nodes: the actor takes off, repeats orbits and attacks from the air while it can fly, and lands otherwise.
 void CombatBehaviorTreeFlight::BuildTree()
 {
     CreateTree(

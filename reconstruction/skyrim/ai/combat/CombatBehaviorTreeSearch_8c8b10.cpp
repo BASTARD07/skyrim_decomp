@@ -8,7 +8,7 @@
 
 #include "CombatBehaviorTree_8c4bd0.h"
 
-// Builds the tree: after a pause the actor repeats a search, and looks into what it noticed when the places to search run out.
+// Builds the tree. Guess from the names of its nodes: after a pause the actor repeats a search, and looks into what it noticed when the places to search run out.
 void CombatBehaviorTreeSearch::BuildTree()
 {
     CreateTree(
