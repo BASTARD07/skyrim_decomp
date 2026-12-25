@@ -46,7 +46,7 @@ struct InputState1607240
         return pressed;
     }
 
-    // The length is only the highest index seen here plus one; the real array may be longer.
+    // guess: that the entries start at the beginning; the length is only the highest index seen here plus one.
     Button buttons[kButtonCount];  // 000
 };
 

@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142200000_8_f4.cpp:1077 resembles DisplayObjContainer::CreateAndReplaceDisplayObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd651f0 GFxSprite::Functiond651f0
-// Adapted bodies: the header's GPtr members and GFxResourceID copy constructor and GetIDIndex, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h and src/RE/G/GFxResourceID.cpp (MIT)
+// Adapted bodies: the header's GPtr members and GFxResourceID copy constructor and GetIDIndex, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h and src/RE/G/GFxResourceID.cpp (MIT); the GPtr constructor that takes over an existing reference is written for this unit
 // source, character: GUESS(low)
 #include "GFxSprite_d651f0.h"
 

@@ -137,7 +137,7 @@ template <class T>
 class GPtr
 {
 public:
-    // Takes over the first reference of a new object.
+    // Takes over the first reference of a new object; the community constructor adds one instead.
     explicit GPtr(T* a_object) : pObject(a_object) {}
     // Gives the reference back.
     ~GPtr()
