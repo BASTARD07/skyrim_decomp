@@ -67,9 +67,7 @@ Corner_e08970 ClosestPointOnRectangle(const RectF_e08970& rect, const ItemQueryD
     }
     case Right | Bottom:
         return Corner_e08970(right, bottom);
-    // NOTE: original quirk: the game has a default that returns FLT_MAX, FLT_MAX for a region that is none of the
-    // nine above, although the two tests on the point cannot produce one.
-    default:
-        return Corner_e08970(FLT_MAX, FLT_MAX);
     }
+    // No other region exists. The answer is then a point that lies outside of every rectangle.
+    return Corner_e08970(FLT_MAX, FLT_MAX);
 }
