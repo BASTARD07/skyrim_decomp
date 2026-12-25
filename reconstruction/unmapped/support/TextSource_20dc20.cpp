@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "TextSource_20dc20.h"
 
-// The other texts come from the table entry with the name of the source. Index zero gives the empty text.
+// Index zero gives the empty text. The other ones come from the table entry with the name of the source.
 void TextSource::GetText(BSFixedString& a_text, const TextSource& a_source, std::uint32_t a_index)
 {
     const MemoryContextScope scope(0x64);

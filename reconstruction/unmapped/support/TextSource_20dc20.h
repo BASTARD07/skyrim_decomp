@@ -26,11 +26,11 @@ public:
 class TextTable20dc20
 {
 public:
-    TextList20dc20* Find(const BSFixedString& a_key, void* a_default, bool a_flag);  // callee at 0x2102a0
+    TextList20dc20* Find(const BSFixedString& a_key, TextList20dc20* a_default, bool a_flag);  // callee at 0x2102a0
 };
 
 extern TextTable20dc20 g_texts2079578;    // data at 0x2079578
-extern void*           g_default2079530;  // data at 0x2079530
+extern TextList20dc20* g_default2079530;  // data at 0x2079530
 extern bool            g_flag20795c8;     // data at 0x20795c8
 
 class TextSource

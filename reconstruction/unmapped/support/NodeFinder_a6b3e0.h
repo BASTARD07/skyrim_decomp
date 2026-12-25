@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// NodeFinder, Nodea6b3e0, Nodesa6b3e0, Find, FindByName, Finda76d00, GetFirstParent, a_key, a_nodes, a_text, first, node, parents, parentCount, second, unk00, unk38: GUESS(low)
+// NodeFinder, Nodea6b3e0, Nodesa6b3e0, Find, FindByName, Finda76d00, GetFirstParent, a_key, a_nodes, a_text, count, first, items, node, parents, parentCount, second, unk00, unk08, unk38: GUESS(low)
 // BSPlatform::TextPairKey: from BSUserContent_584ba0.h, labelled there
 #pragma once
 
@@ -22,10 +22,14 @@ struct Nodea6b3e0
 };
 static_assert(offsetof(Nodea6b3e0, parentCount) == 0x40, "Nodea6b3e0::parentCount offset");
 
+// A list of nodes, with the members of the merged Entriesa76ee0.
 struct Nodesa6b3e0
 {
-    std::uint64_t unk00[3];  // 00
+    Nodea6b3e0**  items;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint32_t count;  // 10
 };
+static_assert(sizeof(Nodesa6b3e0) == 0x18, "Nodesa6b3e0 size");
 
 Nodea6b3e0* Finda76d00(BSPlatform::TextPairKey a_key, const Nodesa6b3e0& a_nodes);    // callee at 0xa76d00
 Nodea6b3e0* FindByName(const char* a_text, const Nodesa6b3e0& a_nodes);  // callee at 0xa76ee0
@@ -33,7 +37,7 @@ Nodea6b3e0* FindByName(const char* a_text, const Nodesa6b3e0& a_nodes);  // call
 class NodeFinder
 {
 public:
-    // Finds the node for a key, or the first parent of that node.
+    // Finds the node for a key. If it has parents, this gives the first parent instead, or the key's node in the second list.
     Nodea6b3e0* Find(BSPlatform::TextPairKey a_key) const;  // compared: 0xa6b3e0
 
     std::uint64_t unk00[2];  // 00
