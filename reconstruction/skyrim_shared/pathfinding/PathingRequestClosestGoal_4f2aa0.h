@@ -11,7 +11,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "BSPathingLOSGridMap.h"
+#include "BSPathingLOSGridMap_12002f0.h"
 
 // The base request, partial view: the parts have the sizes they have in the BSPathingRequest layout and are not opened here.
 class PathingRequest
