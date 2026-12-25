@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Functionbebd40, ArrayBebd40, EntryBebd40, data00, unknown08, count10: GUESS(low)
+// Functionbebd40, ArrayBebd40, EntryBebd40, unknown00, data00, unknown08, count10: GUESS(low)
 #pragma once
 
 #include <cstddef>
