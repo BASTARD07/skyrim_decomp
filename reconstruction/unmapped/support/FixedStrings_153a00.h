@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CommonLibSSE-NG declarations; the pinned image listing; through bscore/BSFixedString.h).
+// Source exposure: mixed (community declarations; CommonLibSSE-NG declarations; the pinned image listing; the image's run-time type information; through bscore/BSFixedString.h and unmapped/support/FreeFunction_549640.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: the class, its member names and their order come from CharmedBaryon/CommonLibSSE-NG b93280e, include/RE/F/FixedStrings.h; the bodies are written from the pinned image listing.
 // Adapted bodies: none.
@@ -21,33 +21,14 @@
 // kText_1804028, kText_1804040, kText_1804058, kText_1804068, kText_1804078, kText_1804088, kText_18040a0, kText_18040a8, kText_18040b0, kText_18040b8, kText_18040d0, kText_18040e8, kText_1804100, kText_1804110, kText_1804118, kText_1804128, kText_1804140, kText_1804150, kText_1804160, kText_1804170, kText_1804180, kText_1804190, kText_18041a0, kText_18041b8, kText_18041c8, kText_18041e0, kText_18041f4, kText_18041fc, kText_1804204, kText_1804210, kText_1804220, kText_1804230, kText_1804240, kText_1804250, kText_1804260, kText_1804270, kText_180427c, kText_1804288, kText_1804298, kText_18042a8, kText_18042b8, kText_18042d0, kText_18042e8, kText_18042f8, kText_1804308, kText_1804320, kText_1804330, kText_1804348, kText_1804360, kText_1804378, kText_1804388, kText_1804398, kText_18043a8, kText_18043b8, kText_18043c8, kText_18043d8, kText_18043f0, kText_1804408, kText_1804418, kText_1804428: GUESS(low)
 // kText_1804438, kText_180444c, kText_1804458, kText_1804470, kText_1b54478: GUESS(low)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// CheckedFixedString, a_text, g_skinnedNodeName, g_lightOnText, g_nifRoundText, g_lightOffText: GUESS(low)
-// ClassTypeLeaf17eed0, ClassTypeLeaf17eed0::QClassType: GUESS(low) STANDIN; named as in the merged unit bsinput/ButtonEvent_cfb060.h
+// g_skinnedNodeName, g_lightOnText, g_nifRoundText, g_lightOffText: GUESS(low)
+// BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
 #pragma once
 
 #include <cstddef>
 
 #include "../../bscore/BSFixedString.h"
-
-// The class whose type name stands in for a missing text.
-class ClassTypeLeaf17eed0
-{
-public:
-    static const BSFixedString& QClassType();
-};
-
-// A fixed string made from a text that may be null; it then takes the class type name. The table's entries from
-// 2B0 on are of this kind, the ones before it are plain fixed strings.
-struct CheckedFixedString : BSFixedString
-{
-    // Takes a_text, or the class type name when there is none.
-    CheckedFixedString(const char* a_text) : BSFixedString(a_text)
-    {
-        if (!a_text) {
-            BSFixedString::operator=(ClassTypeLeaf17eed0::QClassType());
-        }
-    }
-};
+#include "FreeFunction_549640.h"
 
 // The text of bsFaceGenNiNodeSkinned, kept in a variable of the game rather than written here.
 extern const char kText_17e0084[5];
@@ -335,109 +316,109 @@ public:
     BSFixedString      npcRoot1;                                // 298
     BSFixedString      saddleBone;                              // 2A0
     BSFixedString      perchFireNode;                           // 2A8
-    CheckedFixedString graphDeleting;                           // 2B0
-    CheckedFixedString isBlocking;                              // 2B8
-    CheckedFixedString isShouting;                              // 2C0
-    CheckedFixedString isPlayer;                                // 2C8
-    CheckedFixedString isnpc;                                   // 2D0
-    CheckedFixedString iIsPlayer;                               // 2D8
-    CheckedFixedString fScale;                                  // 2E0
-    CheckedFixedString femaleOffset;                            // 2E8
-    CheckedFixedString isFirstPerson;                           // 2F0
-    CheckedFixedString i1stPerson;                              // 2F8
-    CheckedFixedString fIsFirstPerson;                          // 300
-    CheckedFixedString bHumanoidFootIKEnable;                   // 308
-    CheckedFixedString iSyncIdleLocomotion;                     // 310
-    CheckedFixedString iSyncTurnState;                          // 318
-    CheckedFixedString isAttackReady;                           // 320
-    CheckedFixedString bVoiceReady;                             // 328
-    CheckedFixedString bMLh_Ready;                              // 330
-    CheckedFixedString bMRh_Ready;                              // 338
-    CheckedFixedString bEquipOK;                                // 340
-    CheckedFixedString hitFrame;                                // 348
-    CheckedFixedString isSprinting;                             // 350
-    CheckedFixedString iSyncSprintState;                        // 358
-    CheckedFixedString weapAdj;                                 // 360
-    CheckedFixedString weaponSpeedMult;                         // 368
-    CheckedFixedString leftWeaponSpeedMult;                     // 370
-    CheckedFixedString bowZoom;                                 // 378
-    CheckedFixedString bBowZoomed;                              // 380
-    CheckedFixedString iLeftHandType;                           // 388
-    CheckedFixedString iRightHandType;                          // 390
-    CheckedFixedString iLeftHandEquipped;                       // 398
-    CheckedFixedString iRightHandEquipped;                      // 3A0
-    CheckedFixedString bLeftHand;                               // 3A8
-    CheckedFixedString bRightHand;                              // 3B0
-    CheckedFixedString fIdleTimer;                              // 3B8
-    CheckedFixedString injured;                                 // 3C0
-    CheckedFixedString land;                                    // 3C8
-    CheckedFixedString bCrashLand;                              // 3D0
-    CheckedFixedString landTypeIndex;                           // 3D8
-    CheckedFixedString actorResponse;                           // 3E0
-    CheckedFixedString playerCharacterResponse;                 // 3E8
-    CheckedFixedString tailPitchCurrent;                        // 3F0
-    CheckedFixedString tailPitchMax;                            // 3F8
-    CheckedFixedString tailYawCurrent;                          // 400
-    CheckedFixedString tailYawMax;                              // 408
-    CheckedFixedString lookAtHeadingMaxAngle;                   // 410
-    CheckedFixedString english;                                 // 418
-    CheckedFixedString russian;                                 // 420
-    CheckedFixedString polish;                                  // 428
-    CheckedFixedString mLh_SpellFire_Event;                     // 430
-    CheckedFixedString mRh_SpellFire_Event;                     // 438
-    CheckedFixedString voice_SpellFire_Event;                   // 440
-    CheckedFixedString arrowRelease;                            // 448
-    CheckedFixedString endAnim;                                 // 450
-    CheckedFixedString stopEffect;                              // 458
-    CheckedFixedString tweenEntryDirection;                     // 460
-    CheckedFixedString tweenPosition;                           // 468
-    CheckedFixedString tweenRotation;                           // 470
-    CheckedFixedString hasTweenSpeed;                           // 478
-    CheckedFixedString tweenSpeed;                              // 480
-    CheckedFixedString bTweenUpdate;                            // 488
-    CheckedFixedString targetLocation;                          // 490
-    CheckedFixedString movementDirection;                       // 498
-    CheckedFixedString fCastStrength;                           // 4A0
-    CheckedFixedString staggerMagnitude;                        // 4A8
-    CheckedFixedString staggerDirection;                        // 4B0
-    CheckedFixedString isBusy;                                  // 4B8
-    CheckedFixedString imod;                                    // 4C0
-    CheckedFixedString rimod;                                   // 4C8
-    CheckedFixedString distToGoal;                              // 4D0
-    CheckedFixedString preHitFrame;                             // 4D8
-    CheckedFixedString weaponSwing;                             // 4E0
-    CheckedFixedString weaponLeftSwing;                         // 4E8
-    CheckedFixedString attackWinStart;                          // 4F0
-    CheckedFixedString attackWinEnd;                            // 4F8
-    CheckedFixedString velocityZ;                               // 500
-    CheckedFixedString speed;                                   // 508
-    CheckedFixedString turnDelta;                               // 510
-    CheckedFixedString direction;                               // 518
-    CheckedFixedString speedSampled;                            // 520
-    CheckedFixedString horseSpeedSampled;                       // 528
-    CheckedFixedString lookAtOutOfRange;                        // 530
-    CheckedFixedString aimHeadingMax;                           // 538
-    CheckedFixedString aimPitchMax;                             // 540
-    CheckedFixedString aimHeadingCurrent;                       // 548
-    CheckedFixedString aimPitchCurrent;                         // 550
-    CheckedFixedString iSyncForwardState;                       // 558
-    CheckedFixedString iSyncStrafeState;                        // 560
-    CheckedFixedString bAnimationDriven;                        // 568
-    CheckedFixedString bAllowRotation;                          // 570
-    CheckedFixedString bIsSynced;                               // 578
-    CheckedFixedString bSpeedSynced;                            // 580
-    CheckedFixedString bDisableInterp;                          // 588
-    CheckedFixedString iGetUpType;                              // 590
-    CheckedFixedString objectActivated;                         // 598
-    CheckedFixedString fFlameProjectileLength;                  // 5A0
-    CheckedFixedString pairedKillTarget;                        // 5A8
-    CheckedFixedString bAimActive;                              // 5B0
-    CheckedFixedString turnDynamic;                             // 5B8
-    CheckedFixedString bForceIdleStop;                          // 5C0
-    CheckedFixedString constraintOffset;                        // 5C8
-    CheckedFixedString left;                                    // 5D0
-    CheckedFixedString pickup;                                  // 5D8
-    CheckedFixedString pathTweenerStart;                        // 5E0
-    CheckedFixedString pathTweenerEnd;                          // 5E8
+    BSFixedStringCI graphDeleting;                           // 2B0
+    BSFixedStringCI isBlocking;                              // 2B8
+    BSFixedStringCI isShouting;                              // 2C0
+    BSFixedStringCI isPlayer;                                // 2C8
+    BSFixedStringCI isnpc;                                   // 2D0
+    BSFixedStringCI iIsPlayer;                               // 2D8
+    BSFixedStringCI fScale;                                  // 2E0
+    BSFixedStringCI femaleOffset;                            // 2E8
+    BSFixedStringCI isFirstPerson;                           // 2F0
+    BSFixedStringCI i1stPerson;                              // 2F8
+    BSFixedStringCI fIsFirstPerson;                          // 300
+    BSFixedStringCI bHumanoidFootIKEnable;                   // 308
+    BSFixedStringCI iSyncIdleLocomotion;                     // 310
+    BSFixedStringCI iSyncTurnState;                          // 318
+    BSFixedStringCI isAttackReady;                           // 320
+    BSFixedStringCI bVoiceReady;                             // 328
+    BSFixedStringCI bMLh_Ready;                              // 330
+    BSFixedStringCI bMRh_Ready;                              // 338
+    BSFixedStringCI bEquipOK;                                // 340
+    BSFixedStringCI hitFrame;                                // 348
+    BSFixedStringCI isSprinting;                             // 350
+    BSFixedStringCI iSyncSprintState;                        // 358
+    BSFixedStringCI weapAdj;                                 // 360
+    BSFixedStringCI weaponSpeedMult;                         // 368
+    BSFixedStringCI leftWeaponSpeedMult;                     // 370
+    BSFixedStringCI bowZoom;                                 // 378
+    BSFixedStringCI bBowZoomed;                              // 380
+    BSFixedStringCI iLeftHandType;                           // 388
+    BSFixedStringCI iRightHandType;                          // 390
+    BSFixedStringCI iLeftHandEquipped;                       // 398
+    BSFixedStringCI iRightHandEquipped;                      // 3A0
+    BSFixedStringCI bLeftHand;                               // 3A8
+    BSFixedStringCI bRightHand;                              // 3B0
+    BSFixedStringCI fIdleTimer;                              // 3B8
+    BSFixedStringCI injured;                                 // 3C0
+    BSFixedStringCI land;                                    // 3C8
+    BSFixedStringCI bCrashLand;                              // 3D0
+    BSFixedStringCI landTypeIndex;                           // 3D8
+    BSFixedStringCI actorResponse;                           // 3E0
+    BSFixedStringCI playerCharacterResponse;                 // 3E8
+    BSFixedStringCI tailPitchCurrent;                        // 3F0
+    BSFixedStringCI tailPitchMax;                            // 3F8
+    BSFixedStringCI tailYawCurrent;                          // 400
+    BSFixedStringCI tailYawMax;                              // 408
+    BSFixedStringCI lookAtHeadingMaxAngle;                   // 410
+    BSFixedStringCI english;                                 // 418
+    BSFixedStringCI russian;                                 // 420
+    BSFixedStringCI polish;                                  // 428
+    BSFixedStringCI mLh_SpellFire_Event;                     // 430
+    BSFixedStringCI mRh_SpellFire_Event;                     // 438
+    BSFixedStringCI voice_SpellFire_Event;                   // 440
+    BSFixedStringCI arrowRelease;                            // 448
+    BSFixedStringCI endAnim;                                 // 450
+    BSFixedStringCI stopEffect;                              // 458
+    BSFixedStringCI tweenEntryDirection;                     // 460
+    BSFixedStringCI tweenPosition;                           // 468
+    BSFixedStringCI tweenRotation;                           // 470
+    BSFixedStringCI hasTweenSpeed;                           // 478
+    BSFixedStringCI tweenSpeed;                              // 480
+    BSFixedStringCI bTweenUpdate;                            // 488
+    BSFixedStringCI targetLocation;                          // 490
+    BSFixedStringCI movementDirection;                       // 498
+    BSFixedStringCI fCastStrength;                           // 4A0
+    BSFixedStringCI staggerMagnitude;                        // 4A8
+    BSFixedStringCI staggerDirection;                        // 4B0
+    BSFixedStringCI isBusy;                                  // 4B8
+    BSFixedStringCI imod;                                    // 4C0
+    BSFixedStringCI rimod;                                   // 4C8
+    BSFixedStringCI distToGoal;                              // 4D0
+    BSFixedStringCI preHitFrame;                             // 4D8
+    BSFixedStringCI weaponSwing;                             // 4E0
+    BSFixedStringCI weaponLeftSwing;                         // 4E8
+    BSFixedStringCI attackWinStart;                          // 4F0
+    BSFixedStringCI attackWinEnd;                            // 4F8
+    BSFixedStringCI velocityZ;                               // 500
+    BSFixedStringCI speed;                                   // 508
+    BSFixedStringCI turnDelta;                               // 510
+    BSFixedStringCI direction;                               // 518
+    BSFixedStringCI speedSampled;                            // 520
+    BSFixedStringCI horseSpeedSampled;                       // 528
+    BSFixedStringCI lookAtOutOfRange;                        // 530
+    BSFixedStringCI aimHeadingMax;                           // 538
+    BSFixedStringCI aimPitchMax;                             // 540
+    BSFixedStringCI aimHeadingCurrent;                       // 548
+    BSFixedStringCI aimPitchCurrent;                         // 550
+    BSFixedStringCI iSyncForwardState;                       // 558
+    BSFixedStringCI iSyncStrafeState;                        // 560
+    BSFixedStringCI bAnimationDriven;                        // 568
+    BSFixedStringCI bAllowRotation;                          // 570
+    BSFixedStringCI bIsSynced;                               // 578
+    BSFixedStringCI bSpeedSynced;                            // 580
+    BSFixedStringCI bDisableInterp;                          // 588
+    BSFixedStringCI iGetUpType;                              // 590
+    BSFixedStringCI objectActivated;                         // 598
+    BSFixedStringCI fFlameProjectileLength;                  // 5A0
+    BSFixedStringCI pairedKillTarget;                        // 5A8
+    BSFixedStringCI bAimActive;                              // 5B0
+    BSFixedStringCI turnDynamic;                             // 5B8
+    BSFixedStringCI bForceIdleStop;                          // 5C0
+    BSFixedStringCI constraintOffset;                        // 5C8
+    BSFixedStringCI left;                                    // 5D0
+    BSFixedStringCI pickup;                                  // 5D8
+    BSFixedStringCI pathTweenerStart;                        // 5E0
+    BSFixedStringCI pathTweenerEnd;                          // 5E8
 };
 static_assert(sizeof(FixedStrings) == 0x5F0, "FixedStrings size");
