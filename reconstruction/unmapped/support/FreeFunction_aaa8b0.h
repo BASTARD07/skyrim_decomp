@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: memCpyBackwards_aaa8b0.
 // dst, src, nbytes, dp, sp, d, s, n, idx: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// memCpyBackwards_aaa8b0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// memCpyBackwards_aaa8b0: GUESS(low); a name of our own, with an address added
 // left: GUESS(low)
 #pragma once
 

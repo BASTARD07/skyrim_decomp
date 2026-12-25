@@ -12,7 +12,7 @@
 void* AllocateAlign_edb8e0(std::uint64_t aSize, std::uint64_t aAlignment)
 {
     BufferDesc_edb8e0* desc = g_pointer1_edb8e0;
-    void* allocation = 0;
+    void* allocation = nullptr;
     do {
         // NOTE: original reads the global again for the owner test.
         if (!g_pointer1_edb8e0->lock.IsOwnedByCurrentThread()) {
@@ -24,7 +24,7 @@ void* AllocateAlign_edb8e0(std::uint64_t aSize, std::uint64_t aAlignment)
         if (static_cast<std::uint32_t>(aAlignment) < alignment) {
             alignment = static_cast<std::uint32_t>(aAlignment);
         }
-        if (desc->buffer != allocation) {
+        if (desc->buffer) {
             ReadBufferAllocation_edb8e0* header = reinterpret_cast<ReadBufferAllocation_edb8e0*>(desc->next);
             std::uint8_t* data = reinterpret_cast<std::uint8_t*>(header + 1);
             if (alignment) {

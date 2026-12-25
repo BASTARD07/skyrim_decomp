@@ -21,6 +21,7 @@ void hkxVertexBuffer_ca3b70::copy(const hkxVertexBuffer_ca3b70& other, bool resi
         if (other.data.numVerts < count) {
             count = other.data.numVerts;
         }
+        // guess: a stride of zero means the buffer holds no stream of that kind, so there is nothing to copy.
         if (data.uint8Stride) {
             Owneraa5f70::Functionaa5f70(data.uint8Data.pointer, other.data.uint8Data.pointer, data.uint8Stride * count);
         }

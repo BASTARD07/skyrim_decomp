@@ -12,11 +12,11 @@
 // size divides both nbytes and the two addresses, otherwise char by char.
 void memCpyBackwards_aaa8b0(void* dst, const void* src, int nbytes)
 {
-    const char* sp = (const char*)src;
-    char* dp = (char*)dst;
-    if ((nbytes & ~7) && !(nbytes & 7) && !((std::uint64_t)dp & 7) && !((std::uint64_t)sp & 7)) {
-        std::uint64_t* d = (std::uint64_t*)dp;
-        const std::uint64_t* s = (const std::uint64_t*)sp;
+    const char* sp = static_cast<const char*>(src);
+    char* dp = static_cast<char*>(dst);
+    if ((nbytes & ~7) && !(nbytes & 7) && !(reinterpret_cast<std::uintptr_t>(dp) & 7) && !(reinterpret_cast<std::uintptr_t>(sp) & 7)) {
+        std::uint64_t* d = reinterpret_cast<std::uint64_t*>(dp);
+        const std::uint64_t* s = reinterpret_cast<const std::uint64_t*>(sp);
         std::int64_t n = nbytes;
         int idx = (int)((std::uint64_t)n >> 3) - 1;
         for (std::uint32_t left = nbytes; left >= 8; left -= 8) {
@@ -27,9 +27,9 @@ void memCpyBackwards_aaa8b0(void* dst, const void* src, int nbytes)
         sp += (n & ~7LL);
         nbytes = 0;
     }
-    if ((nbytes & ~3) && !(nbytes & 3) && !((std::uint64_t)dp & 3) && !((std::uint64_t)sp & 3)) {
-        std::uint32_t* d = (std::uint32_t*)dp;
-        const std::uint32_t* s = (const std::uint32_t*)sp;
+    if ((nbytes & ~3) && !(nbytes & 3) && !(reinterpret_cast<std::uintptr_t>(dp) & 3) && !(reinterpret_cast<std::uintptr_t>(sp) & 3)) {
+        std::uint32_t* d = reinterpret_cast<std::uint32_t*>(dp);
+        const std::uint32_t* s = reinterpret_cast<const std::uint32_t*>(sp);
         std::int64_t n = nbytes;
         int idx = (int)((std::uint64_t)n >> 2) - 1;
         for (std::uint32_t left = nbytes; left >= 4; left -= 4) {
@@ -40,9 +40,9 @@ void memCpyBackwards_aaa8b0(void* dst, const void* src, int nbytes)
         sp += (n & ~3LL);
         nbytes = 0;
     }
-    if ((nbytes & ~1) && !(nbytes & 1) && !((std::uint64_t)dp & 1) && !((std::uint64_t)sp & 1)) {
-        std::uint16_t* d = (std::uint16_t*)dp;
-        const std::uint16_t* s = (const std::uint16_t*)sp;
+    if ((nbytes & ~1) && !(nbytes & 1) && !(reinterpret_cast<std::uintptr_t>(dp) & 1) && !(reinterpret_cast<std::uintptr_t>(sp) & 1)) {
+        std::uint16_t* d = reinterpret_cast<std::uint16_t*>(dp);
+        const std::uint16_t* s = reinterpret_cast<const std::uint16_t*>(sp);
         std::int64_t n = nbytes;
         int idx = (int)((std::uint64_t)n >> 1) - 1;
         for (std::uint32_t left = nbytes; left >= 2; left -= 2) {

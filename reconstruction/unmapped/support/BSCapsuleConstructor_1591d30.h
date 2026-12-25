@@ -2,18 +2,18 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BSCapsuleConstructor_1591d30::CreateTriangleData.
 // vertexCount, halfHeight, bottomPole, bottomRing, bottomSide, topSide, topRing, topPole, angleStep, diagonal, angle, i, circle, slices, index, ring, lower, upper, start, last: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// BSCapsuleConstructor_1591d30::CreateTriangleData, QBuffer, SetSize, CreateWireData, arVertexArray, arColorArray, arIndicesArray, x, y, fHeight, uiSlices, uiIndex: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// BSShapeConstructor_1591d30: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// size, heap, data, capacity: GUESS(low); momusdigital/f4_decomp declares no such name in this class
-// BSTArrayBase_1591d30: STANDIN GUESS(low); partial view of BSTArrayBase (bscore/BSTArray.h): as the sibling has it
-// ScrapHeap_1591d30: STANDIN GUESS(low); forward-declared only, for ScrapHeap (leaves/ScopedScrapDtor.h): as the sibling has it
-// BSScrapArrayAllocator_1591d30: STANDIN GUESS(low); partial view of BSScrapArrayAllocator (bscore/BSScrapArrayAllocator.h): as the sibling has it
-// NiPoint3_1591d30: STANDIN GUESS(low); partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h): as the sibling has it
-// NiColorA_1591d30: STANDIN GUESS(low); forward-declared only, for NiColorA (bsmain/TES_1a4170.h): as the sibling has it
-// BSTArray_1591d30: STANDIN GUESS(low); partial view of BSTArray (bscore/BSTArray.h): as the sibling has it
-// BSScrapArray_1591d30: STANDIN GUESS(low); partial view of BSScrapArray (bscore/BSTArray.h): as the sibling has it
-// BSCapsuleConstructor_1591d30: STANDIN GUESS(low); partial view of BSCapsuleConstructor (gamebryo/nimain/BSCapsuleConstructor_1573e90.h): as the sibling has it
-// arBoolArray, auiSize, fRadius, fScalar, fX, fY, fZ, kTwoPi, pt: GUESS(low) STANDIN; placeholder names
+// CreateTriangleData, QBuffer, SetSize, CreateWireData, arVertexArray, arColorArray, arIndicesArray, arBoolArray, auiSize, fRadius, x, y, fHeight, uiSlices, uiIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file the .cpp names
+// BSShapeConstructor_1591d30: GUESS(low); a name of our own, with an address added
+// size, heap, data, capacity, z: GUESS(low)
+// BSTArrayBase_1591d30: STANDIN GUESS(low); partial view of BSTArrayBase (bscore/BSTArray.h)
+// ScrapHeap_1591d30: STANDIN GUESS(low); forward-declared only, for ScrapHeap (leaves/ScopedScrapDtor.h)
+// BSScrapArrayAllocator_1591d30: STANDIN GUESS(low); partial view of BSScrapArrayAllocator (bscore/BSScrapArrayAllocator.h)
+// NiPoint3_1591d30: STANDIN GUESS(low); partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h)
+// NiColorA_1591d30: STANDIN GUESS(low); forward-declared only, for NiColorA (bsmain/TES_1a4170.h)
+// BSTArray_1591d30: STANDIN GUESS(low); partial view of BSTArray (bscore/BSTArray.h)
+// BSScrapArray_1591d30: STANDIN GUESS(low); partial view of BSScrapArray (bscore/BSTArray.h)
+// BSCapsuleConstructor_1591d30: STANDIN GUESS(low); partial view of BSCapsuleConstructor (gamebryo/nimain/BSCapsuleConstructor_1573e90.h)
+// fScalar, fX, fY, fZ, kTwoPi, pt: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cmath>

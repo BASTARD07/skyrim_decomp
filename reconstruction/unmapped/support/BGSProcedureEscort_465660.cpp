@@ -12,7 +12,7 @@
 void BGSProcedureEscort_465660::InitActorAnimPose(BGSProcessContext_465660& arContext) const
 {
     void* packageData = arContext.rParams.PackageData;
-    EscortParamEntry_465660* param = (EscortParamEntry_465660*)Function45c380((void*)&this->Parameters, 6, packageData);
+    EscortParamEntry_465660* param = static_cast<EscortParamEntry_465660*>(Function45c380(&Parameters, 6, packageData));
     if (!param) {
         return;
     }

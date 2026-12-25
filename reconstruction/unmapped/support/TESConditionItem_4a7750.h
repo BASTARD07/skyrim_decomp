@@ -2,11 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: TESConditionItem_4a7750::SetFunction.
 // TESConditionItem_4a7750: STANDIN GUESS(low); partial view of TESConditionItem (skyrim_shared/conditions/TESConditionItem.h): what the code uses
-// index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// SetFunction, SetComparison, UsesGlobal, data, functionData, flags, function, parameters, value, command, mode, number, global: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// ConditionItemData_4a7750: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// FunctionData_4a7750, ScriptFunction_4a7750: GUESS(low); the word is the sibling's, not known as a class of the engine
-// kFunctionBase_4a7750, kLastFunction_4a7750, kFunctionGetDistance_4a7750, kFunctionIsRaining_4a7750, kFunctionGetIsCreature_4a7750, kFunctionGetInCell_4a7750, kFunctionGetIsClass_4a7750, kFunctionGetIsRace_4a7750, kFunctionGetIsSex_4a7750, kFunctionGetInFaction_4a7750, kFunctionGetIsID_4a7750, kFunctionGetAlert_4a7750, kFunctionIsTorchOut_4a7750, kFunctionIsShieldOut_4a7750, kFunctionIsFacingUp_4a7750, kFunctionGetKnockedState_4a7750, kFunctionIsWaiting_4a7750, kFunctionIsIdlePlaying_4a7750, kFunctionGetIsUsedItemType_4a7750, kFunctionGetSceneActive_4a7750, kFunctionIsWeaponOut_4a7750, kFunctionGetInWorldspace_4a7750, kFunctionIsSceneActionComplete_4a7750, kFunctionParameterOne_4a7750, kFunctionParameterFlag_4a7750, kItemTypeDefault_4a7750, unk08, unk29, unk00: GUESS(low)
+// index, SetFunction, SetComparison, UsesGlobal, data, functionData, flags, function, parameters, value, command, mode, number, global: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file the .cpp names
+// ConditionItemData_4a7750, FunctionData_4a7750, ScriptFunction_4a7750: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file the .cpp names; an address is added here
+// kFunctionBase_4a7750, kLastFunction_4a7750, kFunctionGetDistance_4a7750, kFunctionIsRaining_4a7750, kFunctionGetIsCreature_4a7750, kFunctionGetInCell_4a7750, kFunctionGetIsClass_4a7750, kFunctionGetIsRace_4a7750, kFunctionGetIsSex_4a7750, kFunctionGetInFaction_4a7750, kFunctionGetIsID_4a7750, kFunctionGetAlert_4a7750, kFunctionIsTorchOut_4a7750, kFunctionIsShieldOut_4a7750, kFunctionIsFacingUp_4a7750, kFunctionGetKnockedState_4a7750, kFunctionIsWaiting_4a7750, kFunctionIsIdlePlaying_4a7750, kFunctionGetIsUsedItemType_4a7750, kFunctionGetSceneActive_4a7750, kFunctionIsWeaponOut_4a7750, kFunctionGetInWorldspace_4a7750, kFunctionIsSceneActionComplete_4a7750: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file the .cpp names; respelled, with an address added here
+// kFunctionParameterOne_4a7750, kFunctionParameterFlag_4a7750, kItemTypeDefault_4a7750, unk08, unk29, unk00: GUESS(low)
 #pragma once
 
 #include <cstdint>

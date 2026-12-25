@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BGSProcedureEscort_465660::InitActorAnimPose.
 // array, index, paramTypes, actor, packageData, param: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// BGSProcedureEscort_465660::InitActorAnimPose, Parameters, rParams, rProcessingActor, PackageData, arContext: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// BGSProcessParams1406cd5a0_465660, EscortParamEntry_465660: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// InitActorAnimPose, Parameters, rParams, rProcessingActor, PackageData, arContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file the .cpp names
+// BGSProcessParams1406cd5a0_465660, EscortParamEntry_465660: GUESS(low); a name of our own, with an address added
 // BGSProcedureEscort_465660: STANDIN GUESS(low); partial view of BGSProcedureEscort (skyrim/ai/BGSProcedureEscort.h): what the code uses
 // BGSProcessContext_465660: STANDIN GUESS(low); partial view of BGSProcessContext (skyrim/ai/BGSProcedureAcquire.h): what the code uses
 // Function45c380, Function6acc10, Function6abc90, unk08, unk00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
@@ -46,6 +46,6 @@ public:
     void* Parameters;  // 08
 };
 
-void* Function45c380(void* array, std::uint32_t index, void* paramTypes);  // callee at 0x45c380
+void* Function45c380(const void* array, std::uint32_t index, void* paramTypes);  // callee at 0x45c380
 bool Function6acc10(void* actor);  // callee at 0x6acc10
 void Function6abc90(void* actor);  // callee at 0x6abc90

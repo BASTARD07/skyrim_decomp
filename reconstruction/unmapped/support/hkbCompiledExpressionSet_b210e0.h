@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkbCompiledExpressionSet_b210e0::getVariables.
 // m_data, m_type, numTokens, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// hkbCompiledExpressionSet_b210e0::getVariables, Token, insert, m_rpn, m_rpnSize, m_map, variables, key, val: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// hkPointerMap_b210e0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// getVariables, Token, insert, m_rpn, m_rpnSize, m_map, variables, key, val: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file the .cpp names
+// hkPointerMap_b210e0: GUESS(low); a name of our own, with an address added
 // hkbCompiledExpressionSet_b210e0: STANDIN GUESS(low); partial view of hkbCompiledExpressionSet (bshavok/hkbCompiledExpressionSet_adfcd0.h): what the code uses
 // hkPointerMapStorage, Insert: from bshavok/hkPointerMapStorage_b08ae0.h, labelled there
 // g_containerHeapAllocator: from bshavok/hkpCdBody_b3fce0.h, labelled there

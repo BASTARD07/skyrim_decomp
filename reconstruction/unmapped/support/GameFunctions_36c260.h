@@ -7,13 +7,13 @@
 // TESLeveledList, TESLeveledList::Function1e9fc0: from skyrim_shared/forms/TESLeveledList_1e9fc0.h, labelled there
 // FormTypeEntry, gFormTypeTable, name: from skyrim_shared/forms/TESForm_1e5c60.h, labelled there
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
-// TESForm_36c260, TESForm_36c260::GetFormEditorID, formType: STANDIN GUESS(low); partial view of TESForm, with the member names of CommonLibSSE-NG
+// TESForm_36c260: STANDIN GUESS(low); partial view of TESForm
+// TESForm_36c260::GetFormEditorID, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESLeveledList_36c260, Function1ea230: STANDIN GUESS(low); partial view of the leveled list part of a form
 // Script_tls_0x600, g_31dfb70: GUESS(low); the console flag of each thread and the console log, as named in merged units
 // g_format183f130, g_format183f188, g_format183f1b8: GUESS(low); the three console messages
-// Slot00 to Slot31, unk08, a_formType, a_result, a_listForm, a_level, a_count, a_form, listForm, form, level, count, list, typeName: GUESS(low)
-// console: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp
-// CanHoldFormType: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; as in the file named in the .cpp
+// Slot00 to Slot31, unk08, a_formType, a_result, a_listForm, a_level, a_count, a_form: GUESS(low)
+// listForm, form, level, count, list, typeName, console, CanHoldFormType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file the .cpp names
 #pragma once
 
 #include <cstddef>

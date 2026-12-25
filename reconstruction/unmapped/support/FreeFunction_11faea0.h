@@ -3,8 +3,8 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function11faea0.
 // Function11faea0: GUESS(low); the name is our own, the body is adapted from the sibling
 // a, b, c, d, result, sideB, sideA, sideC, sideD, fraction, intersection, delta: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// NavPoint2_11faea0, twiceArea_11faea0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// lengthSquared, x, y, other, copy, factor, scaled: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NavPoint2_11faea0, twiceArea_11faea0: GUESS(low); a name of our own, with an address added
+// lengthSquared, x, y, other, copy, factor, scaled: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file the .cpp names
 #pragma once
 
 // What the code uses of NavPoint2: x and y.
