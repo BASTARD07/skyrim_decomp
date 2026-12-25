@@ -14,7 +14,10 @@
 // a_name, a_flag, a_target, a_value: GUESS(low); as in gamebryo/nianimation/BSTAnimationGraphDataChannel_6c0700.h
 // a_channels, ptr, lastValue, a_object, a_count, a_array, a_allocator, a_allocSize, a_newSize, a_itemSize: GUESS(low)
 // kText_191c3b8, kText_191c3c4, kText_191c3cc, kText_191c3d8, kText_191c3e8, kText_191c3f8, kText_191c408: GUESS(low); named after their addresses
-// BSTArrayAllocatorFunctor, BSTArrayBase, IAllocatorFunctor: from bscore/BSTArray_3aa130.h; Function1544f0, Owner1544f0, QDirection, QLeftWeaponSpeedMult, QSpeed, QTurnDelta, QWeaponSpeedMult: from bsinput/Owner1544f0.h; ActorTurnDeltaChannel: from gamebryo/nianimation/ActorTurnDeltaChannel_6c0980.h; Actor: from skyrim_shared/actors/Actor_675bf0.h, labelled there
+// BSTArrayAllocatorFunctor, BSTArrayBase, IAllocatorFunctor: from bscore/BSTArray_3aa130.h, labelled there
+// Function1544f0, Owner1544f0, QDirection, QLeftWeaponSpeedMult, QSpeed, QTurnDelta, QWeaponSpeedMult: from bsinput/Owner1544f0.h, labelled there
+// ActorTurnDeltaChannel: from gamebryo/nianimation/ActorTurnDeltaChannel_6c0980.h, labelled there
+// Actor: from skyrim_shared/actors/Actor_675bf0.h, labelled there
 // BSAnimationGraphChannel, IncRef: from gamebryo/nianimation/BSAnimationGraphChannel.h, labelled there
 // ActorDirectionChannel, BSTAnimationGraphDataChannel: from gamebryo/nianimation/BSTAnimationGraphDataChannel_6c0700.h, labelled there
 #pragma once
