@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_7_f2.cpp:67 resembles WrapAngle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor::SetupGraphTweener, arTargetLocation, arTargetOrient, MovementUtils, MovementUtils::ComputeRotationFromEulerAngles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IAnimationGraphManagerHolder::SetGraphVariable: CRASHLOGGER_PDB(59818@2026.10.24); the overloads for a point and a turn are named after the sibling body
-// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, BSTEventSink, BSAnimationGraphEvent, Actor, Actor::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder, NiPoint3, NiMatrix3, NiMatrix3::entry, NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, BSTEventSink, BSAnimationGraphEvent, Actor, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder, NiPoint3, NiMatrix3, NiMatrix3::entry, NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // FixedStrings, FixedStrings::tweenEntryDirection, FixedStrings::tweenPosition, FixedStrings::tweenRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // FixedStrings::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit skyrim/ai/AIProcess_7237c0.h
 // NiQuaternion::FromRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); also the name in the merged unit unmapped/support/NiTransformController_f69a40.h
@@ -119,14 +119,20 @@ public:
     virtual ~BSTEventSink();  // 00
 };
 
-class Actor : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+// Partial view: the members after the object data are left out.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+{
+public:
+    OBJ_REFR data;  // 40
+};
+static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
+
+// Partial view: the later bases and the members are left out.
+class Actor : public TESObjectREFR
 {
 public:
     void SetupGraphTweener(const NiPoint3& arTargetLocation, const NiPoint3& arTargetOrient);  // compared: 0x6b6920
-
-    OBJ_REFR data;  // 40
 };
-static_assert(offsetof(Actor, data) == 0x40, "Actor::data offset");
 
 // Brings an angle into one full turn.
 inline float WrapAngle(float a_angle)

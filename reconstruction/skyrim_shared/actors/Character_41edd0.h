@@ -111,8 +111,9 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 
 // A point in whole numbers.
-struct NiNPShortPoint3
+class NiNPShortPoint3
 {
+public:
     std::int16_t x;  // 0
     std::int16_t y;  // 2
     std::int16_t z;  // 4
@@ -157,7 +158,7 @@ public:
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
-class TESRace
+class TESRace : public TESForm
 {
 public:
     bool QCanUseMeleeWeapons();  // compared callee: 0x3e8300
@@ -344,9 +345,9 @@ static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 class TESObjectREFR : public TESForm
 {
 public:
-    std::uint64_t    unk20[2];      // 20
-    std::uint64_t    unk30;         // 30
-    std::uint64_t    unk38;         // 38
+    std::uint64_t    unk20[2];      // 20, the counted base BSHandleRefObject
+    std::uint64_t    unk30;         // 30, an event sink base
+    std::uint64_t    unk38;         // 38, the animation graph holder base
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68

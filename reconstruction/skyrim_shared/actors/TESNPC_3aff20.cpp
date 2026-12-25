@@ -33,6 +33,7 @@ float TESNPC::Function3aff20(TESNPC* a_npc, TESForm* a_item)
         case FormType::Weapon: {
             TESObjectWEAP* const weapon = dynamic_cast<TESObjectWEAP*>(a_item);
             if (weapon) {
+                // the character as the owner of its values; no character gives no owner
                 ActorValueOwner* const owner = a_npc;
                 rating = owner->Function41e980(weapon, kWholeRating, kWholeRating, false);
             }

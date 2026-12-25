@@ -18,7 +18,7 @@ void TESObjectREFR::InitFromLeveledItemBase()
     TESLevItem* leveledItem = extraList.GetLeveledItemBase();
     if (leveledItem) {
         BSScrapArray<CALCED_OBJECT> calcedObjects(kInitialCapacity);
-        leveledItem->leveledList.CalculateCurrentFormListForRef(this, calcedObjects);
+        leveledItem->CalculateCurrentFormListForRef(this, calcedObjects);
         if (calcedObjects.size() && calcedObjects[0].form) {
             SetObjectReference(calcedObjects[0].form);
             AddChange(kObjectChange);

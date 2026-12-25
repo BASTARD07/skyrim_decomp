@@ -10,11 +10,11 @@
 // BSScrapArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSScrapArrayAllocator, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _allocator, _data, _capacity, _size, a_num, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor, pAllocator: SYMBOLS(fo4-pdb); as in the merged unit skyrim/ai/SweptShape_56b580.h
-// InitFromLeveledItemBase, InitScripts, GetLeveledItemBase, CalculateCurrentFormListForRef, IsDefault, AddToExtraDataList, InitialReserve, leveledItem, calcedObjects, leveledList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// InitFromLeveledItemBase, InitScripts, GetLeveledItemBase, CalculateCurrentFormListForRef, IsDefault, AddToExtraDataList, InitialReserve, leveledItem, calcedObjects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kObjectChange, kInitialCapacity: GUESS(low)
 // ContainerItemExtra::conditional: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a union there
-// TESLeveledList::InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, GetChanceNone, GetMultCalc, GetLevDifferenceMax, GetCanContainFormsOfType, a_type, LEVELED_OBJECT, entries, chanceNone, llFlags, numEntries, chanceGlobal, TESGlobal, unk13, unk18, BOUND_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_ref, list, object, a_elementSize, a_allocator, a_functor, a_count, a_capacity, functor, a_index, unk0C, unk00, unk20, unk30, unk38, Unk3B to Unk83: GUESS(low)
+// TESLeveledList::InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, GetChanceNone, GetMultCalc, GetLevDifferenceMax, GetCanContainFormsOfType, a_type, LEVELED_OBJECT, entries, chanceNone, llFlags, numEntries, chanceGlobal, TESGlobal, unk13, unk18, TESBoundObject, boundData, BOUND_DATA, boundMin, boundMax, NiNPShortPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_ref, list, object, a_elementSize, a_allocator, a_functor, a_count, a_capacity, functor, a_index, unk0C, unk2C, unk20, unk30, unk38, Unk3B to Unk83: GUESS(low)
 // BaseExtraList, BaseExtraList::data, BaseExtraList::presence, _extraData, _lock, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has the later layout, whose list has a virtual destructor
 // unk90, unk9C: GUESS(low)
 // CALCED_OBJECT::count: the name is the community one; its width of 32 bits is that of the addition in TESLeveledList::AddCalcedObject
@@ -56,9 +56,8 @@ public:
 
 // Passes an array's storage requests on to its allocator.
 template <class Allocator>
-class BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
+struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
 {
-public:
     // Remembers the allocator to call.
     explicit BSTArrayAllocatorFunctor(Allocator* a_allocator) : pAllocator(a_allocator) {}
 
@@ -168,14 +167,34 @@ public:
 };
 static_assert(sizeof(TESLeveledList) == 0x28, "TESLeveledList size");
 
-// Partial view of a leveled item form.
-class TESLevItem
+class NiNPShortPoint3
 {
 public:
-    std::uint64_t  unk00[6];     // 00
-    TESLeveledList leveledList;  // 30
+    std::int16_t x;  // 00
+    std::int16_t y;  // 02
+    std::int16_t z;  // 04
 };
-static_assert(offsetof(TESLevItem, leveledList) == 0x30, "TESLevItem::leveledList offset");
+
+// The box around an object.
+struct BOUND_DATA
+{
+    NiNPShortPoint3 boundMin;  // 00
+    NiNPShortPoint3 boundMax;  // 06
+};
+
+class TESBoundObject : public TESForm
+{
+public:
+    BOUND_DATA    boundData;  // 20
+    std::uint32_t unk2C;      // 2C
+};
+static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
+
+// A form that stands for one item out of a list. Partial view: it has no members of its own.
+class TESLevItem : public TESBoundObject, public TESLeveledList
+{
+};
+static_assert(sizeof(TESLevItem) == 0x58, "TESLevItem size");
 
 class BSExtraData;
 
@@ -296,9 +315,9 @@ public:
     void InitFromLeveledItemBase();  // compared: 0x301750
     void InitScripts();              // callee at 0x2e7400
 
-    std::uint64_t    unk20[2];    // 20
-    std::uint64_t    unk30;       // 30
-    std::uint64_t    unk38;       // 38
+    std::uint64_t    unk20[2];    // 20, the counted base BSHandleRefObject
+    std::uint64_t    unk30;       // 30, an event sink base
+    std::uint64_t    unk38;       // 38, the animation graph holder base
     OBJ_REFR         data;        // 40
     TESObjectCELL*   parentCell;  // 60
     LOADED_REF_DATA* loadedData;  // 68

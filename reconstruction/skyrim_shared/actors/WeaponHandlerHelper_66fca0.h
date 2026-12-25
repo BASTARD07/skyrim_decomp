@@ -110,7 +110,12 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 constexpr std::uint8_t kWeaponFormType = 0x29;
 
-class TESObjectWEAP : public TESForm
+// Partial view: the members are left out.
+class TESBoundObject : public TESForm
+{
+};
+
+class TESObjectWEAP : public TESBoundObject
 {
 };
 

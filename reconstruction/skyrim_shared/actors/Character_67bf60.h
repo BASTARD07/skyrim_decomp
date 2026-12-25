@@ -104,6 +104,7 @@ bool IsTaskPoolRequired();  // compared callee: 0x6e49e0
 extern TES*                g_tes32303b8;        // data at 0x32303b8
 extern TaskQueueInterface* g_taskQueue3242650;  // data at 0x3242650
 
+// Partial view: what it has from its bases is written out here as one class.
 class Character
 {
 public:

@@ -59,9 +59,8 @@ static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size
 
 // Passes an array's storage requests on to its allocator.
 template <class Allocator>
-class BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
+struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
 {
-public:
     // Remembers the allocator to call.
     explicit BSTArrayAllocatorFunctor(Allocator* a_allocator) : allocator(a_allocator) {}
     bool Allocate(std::uint32_t a_itemCount, std::uint32_t a_itemSize) const override;

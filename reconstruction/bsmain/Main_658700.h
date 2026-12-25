@@ -13,9 +13,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Main, NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, NiPointer, _ptr, a_ptr, a_rhs, NiAVObject, NiCamera, flags, Flag, kHidden, PlayerCharacter, Get3D1, a_firstPerson: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSCullingProcess, BSGeometryListCullingProcess, ClearCollectedGeometry, CullDescriptor, DispatchCullAndAccumulate: CRASHLOGGER_PDB(59818@2026.10.24)
-// accumulator, unk08, camera, unk18, unk20, unk28, geometryListProcess, unk38, sceneRoot, lightData, unk50, renderTargetIndex, ringSelect, unk5D, unk5E, unk5F, unk60, unk61, unk62: CRASHLOGGER_PDB(59818@2026.10.24)
+// accumulator, unk08, camera, unk18, unk20, unk28, geometryListProcess, unk38, sceneRoot, lightData, unk50, renderTargetIndex, ringSelect, unk60, unk61, unk62: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_player3230778: GUESS(low); the name merged units give the player pointer
-// Function658700, a_accumulate, a_arg2, a_arg3, g_firstPersonCuller3436040, g_camera3436220, PlayerCharacter::Unk_01 to PlayerCharacter::Unk_6E, NiRefObject::unk0C, NiAVObject::unk10: GUESS(low)
+// Function658700, a_accumulate, a_arg2, a_arg3, g_firstPersonCuller3436040, g_camera3436220, PlayerCharacter::Unk_01 to PlayerCharacter::Unk_6E, NiRefObject::unk0C, NiAVObject::unk10, unk5D, unk5E, unk5F: GUESS(low)
 #pragma once
 
 #include <cstddef>

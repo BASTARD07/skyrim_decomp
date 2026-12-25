@@ -153,9 +153,9 @@ public:
     virtual void Unk6F();  // 6F
     virtual NiAVObject* Get3D2() const;  // 70
 
-    std::uint64_t    unk20[2];    // 20
-    std::uint64_t    unk30;       // 30
-    std::uint64_t    unk38;       // 38
+    std::uint64_t    unk20[2];    // 20, the counted base BSHandleRefObject
+    std::uint64_t    unk30;       // 30, an event sink base
+    std::uint64_t    unk38;       // 38, the animation graph holder base
     OBJ_REFR         data;        // 40
     TESObjectCELL*   parentCell;  // 60
     LOADED_REF_DATA* loadedData;  // 68

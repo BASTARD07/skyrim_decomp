@@ -40,8 +40,8 @@
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 
-// The handle classes are written out here: with those of BSPointerHandleLookup.h, whose handle has no constructor, the
-// function is not reproduced.
+// The handle classes are written out here because a handle starts out as the empty one, as in CommonLibSSE-NG; the handle of
+// BSPointerHandleLookup.h has no constructor.
 
 // Counts the users of a reference; the higher bits of the count hold its handle.
 class BSHandleRefObject
@@ -224,8 +224,9 @@ public:
     std::uint32_t unk14;      // 14
 };
 
-struct BSSpinLock
+class BSSpinLock
 {
+public:
     std::uint32_t _owningThread;  // 00
     std::uint32_t _lockCount;     // 04
 };
@@ -321,10 +322,12 @@ public:
 };
 static_assert(sizeof(TESActorBaseData) == 0x58, "TESActorBaseData size");
 
+// Partial view: the bases after the container are left out.
 class TESActorBase : public TESBoundObject, public TESActorBaseData, public TESContainer
 {
 };
 
+// Partial view: the second base and the members are left out.
 class TESNPC : public TESActorBase
 {
 };

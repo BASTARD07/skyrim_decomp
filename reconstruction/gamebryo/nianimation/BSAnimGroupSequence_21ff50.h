@@ -31,6 +31,7 @@ public:
     const char* _data;  // 00
 };
 
+// Partial view: the classes between this one and its counted base are left out.
 class NiTextKeyExtraData : public NiRefObject
 {
 };

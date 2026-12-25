@@ -2,7 +2,7 @@
 // Code origin: declarations follow the community headers; the small bodies follow the units named under Adapted bodies; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_2_f4.cpp:184
-// NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, NiPointer, NiPointer::get, _ptr, NiRTTI, GetRTTI, NiObject, BSTArray, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase::_size, BSTempEffect, BSTempEffectSimpleDecal, BGSDecalNode, BGSDecalEmitter, BGSDecalManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, NiPointer, NiPointer::get, _ptr, NiRTTI, GetRTTI, NiObject, NiNode, BSTArray, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase::_size, BSTempEffect, BSTempEffectSimpleDecal, BGSDecalNode, BGSDecalEmitter, BGSDecalManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // lifetime, cell, age, initialized, effectID, permanent, unk32, decals, isSkinned, decalCountCurrentFrame, skinDecalCountCurrentFrame, decalCount, skinDecalCount, unk14, decalEmitters, decalNodes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDecalManager::SaveAllDecals, StartVariableSizedValue, SaveVariableSizedValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSSaveGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -215,15 +215,23 @@ public:
 };
 static_assert(offsetof(BSTempEffectSimpleDecal, permanent) == 0x54, "permanent offset");
 
-// The scene node that holds the decals of one object.
-class BGSDecalNode : public NiObject
+// A node of the scene. Partial view: the two classes between it and NiObject are left out.
+class NiNode : public NiObject
 {
 public:
-    std::uint64_t                     unk010[0x23];  // 010
-    BSTArray<NiPointer<BSTempEffect>> decals;        // 128
-    bool                              isSkinned;     // 140
+    std::uint64_t unk010[0x23];  // 010
+};
+static_assert(sizeof(NiNode) == 0x128, "NiNode size");
+
+// The scene node that holds the decals of one object.
+class BGSDecalNode : public NiNode
+{
+public:
+    BSTArray<NiPointer<BSTempEffect>> decals;     // 128
+    bool                              isSkinned;  // 140
 };
 static_assert(offsetof(BGSDecalNode, isSkinned) == 0x140, "isSkinned offset");
+static_assert(sizeof(BGSDecalNode) == 0x148, "BGSDecalNode size");
 
 class BGSDecalManager
 {

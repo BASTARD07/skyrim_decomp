@@ -6,7 +6,7 @@
 // Actor, ActorHandle, PlayerCamera, PlayerCamera::cameraTarget, PlayerCamera::cameraStates, PlayerCamera::allowAutoVanityMode, TESCamera, TESCamera::SetState, a_state, TESCamera::currentState, TESCameraState, TESCameraState::id, CameraState, kFirstPerson, kFurniture, kAnimated, kThirdPerson, ThirdPersonState, PlayerInputHandler, PlayerInputHandler::inputEventHandlingEnabled, PlayerControls, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what this function uses is declared
 // PlayerCamera::HasFurnitureCameraStateNowOrQueued, PlayerCamera::SetCameraState: CRASHLOGGER_PDB(59818@2026.10.24)
 // FurnitureCameraState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged unit FurnitureCameraState_8f69b0.h has the members this view leaves unnamed
-// TESFurniture, TESFurniture::entryPointDataArray, TESFurniture::workBenchData, TESObjectACTI, TESObjectACTI::soundLoop, TESObjectACTI::soundActivate, TESObjectACTI::waterForm, TESObjectACTI::flags, WorkBenchData, WorkBenchData::benchType, WorkBenchData::usesSkill, BGSKeywordForm, BGSKeywordForm::HasKeyword, a_keyword, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, BGSKeyword, TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, NiNPShortPoint3, x, y, z, BOUND_DATA, boundMin, boundMax, boundData, TESBoundAnimObject, TESFullName, fullName, TESModelTextureSwap, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, BGSDestructibleObjectForm, BGSDestructibleObjectForm::data, DestructibleObjectData, BGSOpenCloseForm, BGSSoundDescriptorForm, TESWaterForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFurniture, TESFurniture::entryPointDataArray, TESFurniture::workBenchData, TESObjectACTI, TESObjectACTI::soundLoop, TESObjectACTI::soundActivate, TESObjectACTI::waterForm, TESObjectACTI::flags, WorkBenchData, WorkBenchData::benchType, WorkBenchData::usesSkill, BGSKeywordForm, BGSKeywordForm::HasKeyword, a_keyword, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, BGSKeyword, TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, NiNPShortPoint3, x, y, z, BOUND_DATA, boundMin, boundMax, boundData, TESBoundObject, TESBoundAnimObject, TESFullName, fullName, TESModelTextureSwap, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, BGSDestructibleObjectForm, BGSDestructibleObjectForm::data, DestructibleObjectData, BGSOpenCloseForm, BGSSoundDescriptorForm, TESWaterForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kKeywordFurnitureForces1stPerson, kKeywordFurnitureForces3rdPerson: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); numbers in its list of default objects
 // GetDefaultObject, a_index: GUESS(low); as in the merged unit skyrim_shared/actors/Actor_6d6520.h
 // gTargetHandle3230774, PlayerCamera::Function8fb750: GUESS(low); as in the merged unit PlayerCamera_8f8d80.h
@@ -18,6 +18,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "declarations/BaseFormComponent.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class Actor;
@@ -66,26 +67,30 @@ struct BOUND_DATA
     NiNPShortPoint3 boundMax;  // 06
 };
 
-class TESBoundAnimObject : public TESForm
+class TESBoundObject : public TESForm
 {
 public:
     BOUND_DATA    boundData;  // 20
     std::uint32_t unk2C;      // 2C
 };
-static_assert(sizeof(TESBoundAnimObject) == 0x30, "TESBoundAnimObject size");
+static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
-class TESFullName
+class TESBoundAnimObject : public TESBoundObject
+{
+};
+
+class TESFullName : public BaseFormComponent
 {
 public:
-    virtual ~TESFullName();  // 00
+    ~TESFullName() override;  // 00
 
     const char* fullName;  // 08
 };
 
-class TESModelTextureSwap
+class TESModelTextureSwap : public BaseFormComponent
 {
 public:
-    virtual ~TESModelTextureSwap();  // 00
+    ~TESModelTextureSwap() override;  // 00
 
     const char*    model;                 // 08
     void*          textures;              // 10
@@ -101,10 +106,10 @@ static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
 struct DestructibleObjectData;
 
-class BGSDestructibleObjectForm
+class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
-    virtual ~BGSDestructibleObjectForm();  // 00
+    ~BGSDestructibleObjectForm() override;  // 00
 
     DestructibleObjectData* data;  // 08
 };
@@ -115,13 +120,10 @@ public:
     virtual ~BGSOpenCloseForm();  // 00
 };
 
-class BGSKeywordForm
+class BGSKeywordForm : public BaseFormComponent
 {
 public:
-    virtual ~BGSKeywordForm();                                      // 00
-    virtual void Unk01();                                           // 01
-    virtual void Unk02();                                           // 02
-    virtual void Unk03();                                           // 03
+    ~BGSKeywordForm() override;                                  // 00
     virtual bool HasKeyword(const BGSKeyword* a_keyword) const;  // 04
 
     BGSKeyword**  keywords;     // 08

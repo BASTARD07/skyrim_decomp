@@ -17,6 +17,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../declarations/BaseFormComponent.h"
+
 class Actor;
 class BGSKeyword;
 class BGSKeywordForm;
@@ -56,15 +58,15 @@ namespace BSContainer
     };
 }
 
-class BGSKeywordForm
+class BGSKeywordForm : public BaseFormComponent
 {
 public:
-    virtual ~BGSKeywordForm();                                // 00
-    virtual void        InitializeDataComponent();            // 01
-    virtual void        ClearDataComponent();                 // 02
-    virtual void        CopyComponent(BGSKeywordForm* a_rhs);  // 03
+    ~BGSKeywordForm() override;                                         // 00
+    void                InitializeDataComponent() override;             // 01
+    void                ClearDataComponent() override;                  // 02
+    void                CopyComponent(BaseFormComponent* a_rhs) override;  // 03
     virtual bool        HasKeyword(const BGSKeyword* a_keyword) const;  // 04
-    virtual BGSKeyword* GetDefaultKeyword() const;            // 05
+    virtual BGSKeyword* GetDefaultKeyword() const;                      // 05
 
     // Shows the functor each keyword until it asks to stop, and then the default keyword.
     template <class Functor>

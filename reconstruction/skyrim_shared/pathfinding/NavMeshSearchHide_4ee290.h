@@ -11,6 +11,7 @@
 // BSFastNavmeshTriHandle, BSFastNavmeshTriLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AStarSearch::GetNodeConnections, AStarNode, NodeData, pNavMesh, usTriangle, Location, GetCostForPoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PathingRequestHide: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSNavmeshSearch: EXE_RTTI; the base as in the merged NavMeshSearchHide_4ede20.h
 // BSNavmesh, BSNavmeshTriangle, vertices, triangles, NiPoint3, x, y, z, a_rhs, BSTArray, BSTArray::operator[], BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the array members are the stored values behind the accessors of those names
 // BSNavmeshTriangle::flags, HasCover, kCoverMask, kCoverShift, kCoverBits, kCoverValueMask: GUESS(low)
 // a_edge, a_point, a_vertex0, a_vertex1, a_vertex2, a_coords, GetVertices, a_index, unkA0, unk00, unk08, unk0C, unk14, unk1B8: GUESS(low)
@@ -146,15 +147,27 @@ static_assert(offsetof(PathingRequestHide, minDistance) == 0x130, "PathingReques
 // Finds the barycentric coordinates of a point in a triangle, seen from above.
 bool NavMeshMath_Get2DBaryCentricCoord(const NiPoint3& a_vertex0, const NiPoint3& a_vertex1, const NiPoint3& a_vertex2, const NiPoint3& a_point, NiPoint3& a_coords);  // callee at 0x11f8c70
 
-class NavMeshSearchHide
+// A search over the triangles of the navmeshes. Partial view: the slots after the goal test are left out.
+class BSNavmeshSearch
 {
 public:
-    virtual ~NavMeshSearchHide();                      // 00
+    virtual ~BSNavmeshSearch();                        // 00
     virtual bool GetNodeConnections();                 // 01
-    virtual bool IsGoalNode(const AStarNode* apNode);  // 02; compared: 0x4ee290
+    virtual bool IsGoalNode(const AStarNode* apNode);  // 02
 
-    std::uint64_t       unk08[53];            // 008
+    std::uint64_t unk08[53];  // 008
+};
+static_assert(sizeof(BSNavmeshSearch) == 0x1B0, "BSNavmeshSearch size");
+
+// Looks for a place to hide from a threat.
+class NavMeshSearchHide : public BSNavmeshSearch
+{
+public:
+    ~NavMeshSearchHide() override;                      // 00
+    bool IsGoalNode(const AStarNode* apNode) override;  // 02; compared: 0x4ee290
+
     PathingRequestHide& rCurrentHideRequest;  // 1B0
     std::uint64_t       unk1B8[8];            // 1B8
     NiPoint3            ThreatLocation;       // 1F8
 };
+static_assert(offsetof(NavMeshSearchHide, ThreatLocation) == 0x1F8, "NavMeshSearchHide::ThreatLocation offset");

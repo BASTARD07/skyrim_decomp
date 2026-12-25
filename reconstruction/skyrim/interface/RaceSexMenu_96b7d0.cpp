@@ -1,11 +1,11 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing).
-// Code origin: original, except the FxResponseArgs members and NiQuaternion::Dot, which follow the bodies named under Adapted bodies
+// Code origin: original, except the FxResponseArgs members, NiQuaternion::Dot and the copying members of NiPoint3, which follow the bodies named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/niblendquaternioninterpolator.cpp:39
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_7_f5_mnipoint3copy-nipoint3ops-nipoint3.cpp:68 resembles NiQuaternion::Dot (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x96b7d0 RaceSexMenu::Function96b7d0
-// Adapted bodies: NiQuaternion::Dot, from the sibling body above; the FxResponseArgs constructor and destructors, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/F/FxResponseArgs.h and FxResponseArgsBase.h (MIT)
+// Adapted bodies: NiQuaternion::Dot, from the sibling body above; the FxResponseArgs constructor and destructors and the copying members of NiPoint3, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/F/FxResponseArgs.h, FxResponseArgsBase.h and src/RE/N/NiPoint3.cpp (MIT)
 #include "RaceSexMenu_96b7d0.h"
 
 // guess: tells the movie that the menu is leaving, sets up the camera's way back and clears what the menu has loaded.

@@ -11,7 +11,7 @@
 // BSQueuedResourceCollection::pendingCount, BSQueuedResourceCollection::needNotifyFlag, BSQueuedResourceCollection::queue, PostFlushNotify, PostFlushNotify::state, PostFlushNotify::next, QueuedResourceEntry, QueuedFile, QueuedFile::refCount, QueuedFile::unk0C, QueuedFile::unk10, QueuedFile::priority, QueuedFile::unk13, QueuedFile::parent, QueuedFile::children, QueuedFile::state: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueuedFile::memoryContext: GUESS(low); as in bssystem/QueuedReference_193770.h, whose functions read it so; the CrashLogger type has a thread marker there
 // BSModelDB, BSModelDB::DBTraits, BSModelDB::DBTraits::ArgsType, BSModelDB::DBTraits::ArgsType::LODmult, BSModelDB::DBTraits::ArgsType::texLoadLevel, BSModelDB::DBTraits::ArgsType::unk8, BSModelDB::DBTraits::ArgsType::unk9, BSModelDB::DBTraits::ArgsType::unkA, BSModelDB::DBTraits::ArgsType::postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::formType, FormType, FormType::Static, TESBoundObject, TESBoundObject::BOUND_DATA, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, TESObjectREFR, TESObjectSTAT, TESModel, BSFixedString, BSFixedString::BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::formType, FormType, FormType::Static, TESBoundObject, TESBoundObject::BOUND_DATA, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, TESObjectREFR, TESObjectSTAT, TESModelTextureSwap, TESModel, BSFixedString, BSFixedString::BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArray::data, BSTArray::capacity, BSTArrayBase, BSTArrayBase::_size, BSTArrayBase::IAllocatorFunctor, BSTArrayBase::IAllocatorFunctor::Allocate, BSTArrayBase::IAllocatorFunctor::Reallocate, BSTArrayBase::IAllocatorFunctor::Deallocate, BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::data, BSTSmallArrayHeapAllocator::capacity, BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_local, BSTSmallArrayHeapAllocator::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, a_rhs, T, heap, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor: EXE_RTTI
@@ -89,8 +89,9 @@ public:
 };
 
 // A point in whole numbers.
-struct NiNPShortPoint3
+class NiNPShortPoint3
 {
+public:
     std::int16_t x;  // 0
     std::int16_t y;  // 2
     std::int16_t z;  // 4
@@ -138,7 +139,12 @@ public:
     void Request(ModelHandle& a_handle, QueuedFile* a_file, const BSModelDB::DBTraits::ArgsType& a_args);  // callee at 0x1d15a0
 };
 
-class TESObjectSTAT : public TESBoundObject, public TESModel
+// Partial view: the members are left out.
+class TESModelTextureSwap : public TESModel
+{
+};
+
+class TESObjectSTAT : public TESBoundObject, public TESModelTextureSwap
 {
 };
 

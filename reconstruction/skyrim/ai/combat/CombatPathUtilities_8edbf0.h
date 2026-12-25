@@ -5,11 +5,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411f0000_8_o2.cpp:368
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatPathUtilities, CreateHoverPath, apActor, arDestinationArray, aParameters, BSPathingGoal, BSScrapArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CombatPath, CombatPathT, CombatPathRequestHover, CombatPathDestinationNone, CombatPathingRequestAdapter, CombatObject: EXE_RTTI
+// CombatPath, CombatPathT, CombatPathRequestHover, CombatPathDestination, CombatPathDestinationNone, CombatPathRequestAdapter, CombatPathingRequestAdapter, PathingRequestFlyHover, CombatObject: EXE_RTTI
 // AITimer, aiTimer, timer, STATE, actorhandle, last_state, PathRetryTimer, speedcontroller: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged CombatPathT_8e8f40.h
 // BSTArray, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatPathRequest, pathingRequest, unk08: GUESS(low); as in the merged CombatPathT_8e8f40.h
-// CombatPath::Function8da190, CombatPath::Function8d95e0, a_flags, a_actor, a_request, a_size, refCount, unk0C, pathState, pathSpeed, pathTimer, _data, _capacity, T, Request, Destination: GUESS(low)
+// CombatPath::Function8da190, CombatPath::Function8d95e0, a_flags, a_actor, a_request, a_size, refCount, unk0C, pathState, pathSpeed, pathTimer, _data, _capacity, T, Adapted, Request, Destination: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -38,7 +38,7 @@ public:
 };
 static_assert(sizeof(BSTArray<BSPathingGoal>) == 0x18, "BSTArray size");
 
-// The shared request a path is searched with; only its count and its destructor are used here.
+// The shared request a path is searched with. Partial view: only its count and its destructor are used here, the classes between are left out.
 class CombatPathingRequestAdapter : public BSIntrusiveRefCounted
 {
 public:
@@ -53,8 +53,16 @@ public:
     BSTSmartPointer<T> pathingRequest;  // 00
 };
 
+// A request that wraps one of the flying requests; only the wrapped type's name is used here.
+template <class Adapted>
+class CombatPathRequestAdapter : public CombatPathRequest<CombatPathingRequestAdapter>
+{
+};
+
+class PathingRequestFlyHover;
+
 // The request of a path that hovers from goal to goal.
-class CombatPathRequestHover : public CombatPathRequest<CombatPathingRequestAdapter>
+class CombatPathRequestHover : public CombatPathRequestAdapter<PathingRequestFlyHover>
 {
 public:
     CombatPathRequestHover(const BSScrapArray<BSPathingGoal>& arDestinationArray);  // callee at 0x8db320
@@ -63,7 +71,12 @@ public:
 };
 static_assert(sizeof(CombatPathRequestHover) == 0x20, "CombatPathRequestHover size");
 
-class CombatPathDestinationNone
+// The destination half of a combat path.
+class CombatPathDestination
+{
+};
+
+class CombatPathDestinationNone : public CombatPathDestination
 {
 };
 

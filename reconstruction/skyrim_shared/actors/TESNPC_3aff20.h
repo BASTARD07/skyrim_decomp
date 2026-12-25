@@ -12,7 +12,7 @@
 
 #include "Character_41edd0.h"
 
-// RULE-EXCEPTION: R5, a form stores this number in one byte, but the function is only reproduced with the full width here.
+// The enumeration is 32 bits wide, as in the merged skyrim_shared/forms/TESFile.h; a form stores the number in one byte.
 enum class FormType : std::uint32_t
 {
     Armor = 0x1A,

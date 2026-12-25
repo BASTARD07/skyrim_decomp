@@ -107,3 +107,4 @@ private:
     char valueName[16];  // 3F
 };
 static_assert(offsetof(AudioPrefSetting, fValueSetting) == 0x18, "fValueSetting offset");
+static_assert(sizeof(AudioPrefSetting) == 0x50, "AudioPrefSetting size");
