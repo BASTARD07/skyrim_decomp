@@ -1,0 +1,17 @@
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing, except the body named below; names are labelled in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nipick.cpp:70
+// 0xf1fe70 NiPick::Results::~Results
+// CI hash: 0xf1fe70 ??1Results@NiPick@@UEAA@XZ
+// Adapted bodies: the destructor has the shape of the cited fnv_decomp body, which was opened after drafting (nothing was changed after it); NiRefObject::DecRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp (MIT)
+#include "Results_f1fe70.h"
+
+// Destroys every record in use and gives its block back; the base then frees the array storage.
+NiPick::Results::~Results()
+{
+    for (std::uint32_t i = 0; i < _freeIdx; ++i) {
+        GetAt(i)->~Record();
+        Function156ad00(GetAt(i));
+    }
+}

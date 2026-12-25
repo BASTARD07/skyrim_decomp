@@ -1,0 +1,33 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names and sizes; sibling sources; the pinned image listing).
+// Code origin: written from the listing; the four small bodies of AnimationFileInfo in the header correspond to the sources named under Adapted bodies; names are labelled in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xbe93f0 AnimationFileManagerSingleton::Functionbe93f0
+// Adapted bodies: AnimationFileInfo::packed, AnimationFileInfo::assign and AnimationFileInfo::operator= correspond to FileID::packed, FileID::assign and ID::operator= of the sister file cited below; AnimationFileInfo::operator== corresponds to ID::operator== of the solved reconstruction/bssystem/EntryDBBase_20bd20.h. The compared body follows neither.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140160240.cpp:31
+#include "AnimationFileManagerSingleton_be93f0.h"
+
+// guess: asks for the file when no animation is current. Otherwise counts one more use when it is the current file.
+std::int32_t AnimationFileManagerSingleton::Functionbe93f0(const AnimationFileInfo& a_fileInfo, std::uint16_t a_counter)
+{
+    // The two resource error codes that are told apart here.
+    constexpr std::int32_t kNone = 0;
+    constexpr std::int32_t kBusy = 6;
+
+    if (!currentAnimation.unk00) {
+        currentAnimation.fileInfo = a_fileInfo;
+        currentAnimation.counter = a_counter;
+        switch (Functionbc5230(a_fileInfo, &currentAnimation.unk00, nullptr, nullptr, &g_unk20c5ce0)) {
+        case kNone:
+            return kLoaded;
+        case kBusy:
+            break;
+        default:
+            return kFailed;
+        }
+    } else if (currentAnimation.fileInfo == a_fileInfo) {
+        ++currentAnimation.counter;
+    } else {
+        return kOtherFile;
+    }
+    return kPending;
+}

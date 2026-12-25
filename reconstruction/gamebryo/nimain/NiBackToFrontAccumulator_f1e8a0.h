@@ -1,0 +1,104 @@
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; solved units; the pinned image listing).
+// Code origin: drafted from the pinned image listing; the sibling body named in this unit has the same steps; names as labelled below
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// NiBackToFrontAccumulator, NiAccumulator, itemsList, numItems, maxItems, items, depths, currItem, camera: CRASHLOGGER_PDB(59818@2026.10.24)
+// RegisterObjectArray, NiVisibleArray, array, currentSize, allocatedSize, a_visibleArray, NiCamera: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); that this function is the registration override is a guess
+// NiTPointerList, NiTListItem, next, prev, element, head, tail, AntiBloatAllocator, allocator, size, NiRefObject, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AddTail, a_size, a_element, item, count, i, unk0C: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_a_o2.cpp:840
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/MemoryManager.h"
+
+class BSGeometry;
+class NiCamera;
+
+// The shapes a culling pass found visible. Partial view.
+class NiVisibleArray
+{
+public:
+    BSGeometry**  array;          // 00
+    std::uint32_t currentSize;    // 08
+    std::uint32_t allocatedSize;  // 0C
+};
+
+template <class T>
+struct NiTListItem
+{
+    // The engine heap; an item is only set up when there is memory for it.
+    static void* operator new(std::size_t a_size) throw()
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
+    // A new item starts out empty.
+    NiTListItem* next = nullptr;     // 00
+    NiTListItem* prev = nullptr;     // 08
+    T            element = nullptr;  // 10
+};
+
+// A linked list of pointers.
+template <class T>
+class NiTPointerList
+{
+public:
+    // Appends one element.
+    void AddTail(T a_element)
+    {
+        // NOTE: original; a failed allocation is written to all the same.
+        NiTListItem<T>* item = new NiTListItem<T>;
+        item->element = a_element;
+        item->next = nullptr;
+        item->prev = tail;
+        if (tail) {
+            tail->next = item;
+        } else {
+            head = item;
+        }
+        tail = item;
+        ++allocator.size;
+    }
+
+    NiTListItem<T>* head;  // 00
+    NiTListItem<T>* tail;  // 08
+    struct AntiBloatAllocator
+    {
+        std::uint32_t size;  // 00
+    };
+    AntiBloatAllocator allocator;  // 10
+};
+static_assert(sizeof(NiTPointerList<BSGeometry*>) == 0x18, "NiTPointerList size");
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();  // 00
+
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+
+class NiAccumulator : public NiRefObject
+{
+public:
+    NiCamera* camera;  // 10
+};
+
+class NiBackToFrontAccumulator : public NiAccumulator
+{
+public:
+    // Adds every shape of the array to the end of the item list.
+    void RegisterObjectArray(NiVisibleArray& a_visibleArray);  // compared: 0xf1e8a0
+
+    NiTPointerList<BSGeometry*> itemsList;  // 18
+    std::int32_t                numItems;   // 30
+    std::int32_t                maxItems;   // 34
+    BSGeometry**                items;      // 38
+    float*                      depths;     // 40
+    std::int32_t                currItem;   // 48
+};
+static_assert(offsetof(NiBackToFrontAccumulator, itemsList) == 0x18, "NiBackToFrontAccumulator::itemsList offset");
+static_assert(sizeof(NiBackToFrontAccumulator) == 0x50, "NiBackToFrontAccumulator size");
