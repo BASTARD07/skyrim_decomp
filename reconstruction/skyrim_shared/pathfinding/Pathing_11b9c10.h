@@ -7,17 +7,19 @@
 // NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Result1abca28, Visitor1abca28: STANDIN GUESS(low); named after the address of the visitor's virtual table
-// Function11b9c10, Function11c4560, Function11c6fd0, kPathingMemContext, a_resultOut, a_callback, a_visitor, a_arg1: GUESS(low)
+// Function11b9c10, Function11c4560, kPathingMemContext, a_resultOut, a_visitor: GUESS(low)
 // unk00, unk08, unk0C, unk10, unk14, unk18, Visitor1abca28::location, Visitor1abca28::radius, result, bestDistanceSquared: GUESS(low)
 // NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); treated as adapted in the units 11bc210, 11b9af0, 11b9c10, 4d7d70, 4d98d0 and 11be520, which share this body. It reached 11bc210 through the solved unit BSNavmesh_11e22c0.h, which adapted it from there; 11b9af0 and 11b9c10 followed BSPathingLocation_11b66b0.h, 4d7d70 and 4d98d0 followed Pathing_4d79f0.h, which both only note the resemblance; 11be520 followed bshavok/bhkLiquidAction_10bf080.h, which has no note
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator=, treated as adapted; the file itself was not used)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TriangleFilter11be740, NavmeshPointer11be740, NavmeshPointer11be740::navmesh, a_navmesh, a_filter: GUESS(low); as in the solved unit Pathing_11be740.h
 #pragma once
 
 #include <cfloat>
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
+#include "unmapped/wrappers/FreeFunction_11c6fd0.h"
 
 struct NiPoint3
 {
@@ -76,11 +78,19 @@ public:
 };
 static_assert(sizeof(Visitor1abca28) == 0x48, "Visitor1abca28 size");
 
-void Function11c6fd0();
-void Function11c4560(void (*a_callback)(), std::uint64_t a_arg1, const NiPoint3& a_location, float a_radius, Visitor1abca28& a_visitor);
+// The test the walks take; it gets two unused pointers, an index and the table to look in.
+using TriangleFilter11be740 = bool (*)(void*, void*, std::int32_t, const Table11c6fd0*);
+
+// guess: a smart pointer to the navmesh to search.
+struct NavmeshPointer11be740
+{
+    void* navmesh;  // 00
+};
+
+bool Function11c4560(TriangleFilter11be740 a_filter, const NavmeshPointer11be740& a_navmesh, const NiPoint3& a_location, float a_radius, Visitor1abca28& a_visitor);
 
 class Pathing
 {
 public:
-    bool Function11b9c10(std::uint64_t a_arg1, const NiPoint3& a_location, float a_radius, Result1abca28& a_resultOut);  // compared: 0x11b9c10
+    bool Function11b9c10(const NavmeshPointer11be740& a_navmesh, const NiPoint3& a_location, float a_radius, Result1abca28& a_resultOut);  // compared: 0x11b9c10
 };

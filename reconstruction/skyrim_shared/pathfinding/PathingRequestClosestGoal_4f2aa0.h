@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; the included header names its own
 // PathingRequestClosestGoal: CRASHLOGGER_PDB(59818@2026.10.24)
-// PathingRequest: EXE_RTTI
-// PathingRequestClosestGoal::Function4f2aa0, PathingRequestClosestGoal::ReadGoals, PathingRequestClosestGoal::closestGoalIndex, PathingRequestClosestGoal::goals, PathingRequest::Function4e3390, PathingRequest::unk00, a_stream, count, i: GUESS(low)
+// PathingRequest: EXE_RTTI; the CrashLogger names list calls 0x4e3390 thunk_BSPathingRequest::Func4_1410B9CA0, so its layout follows BSPathingRequest
+// start, goal, restrictions, searchParameters, actorAttributes, movementActorAvoidanceParameters, defaultParameters: CRASHLOGGER_PDB(59818@2026.10.24); members of BSPathingRequest
+// PathingRequestClosestGoal::Function4f2aa0, PathingRequestClosestGoal::ReadGoals, PathingRequestClosestGoal::closestGoalIndex, PathingRequestClosestGoal::goals, PathingRequest::Function4e3390, PathingRequest::refCount, PathingRequest::unk0C, a_stream, count, i: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -12,13 +13,23 @@
 
 #include "BSPathingLOSGridMap.h"
 
-// The base request; its virtual functions are left out of this view.
+// The base request, partial view: the parts have the sizes they have in the BSPathingRequest layout and are not opened here.
 class PathingRequest
 {
 public:
+    virtual ~PathingRequest();  // 00; the other virtual functions are left out of this view
+
     void Function4e3390(BSPathingStreamRead* a_stream);  // callee at 0x4e3390; guess: reads the base part
 
-    std::uint8_t unk00[0x100];  // 00
+    long          refCount;                                 // 08
+    std::uint32_t unk0C;                                    // 0C
+    std::uint8_t  start[0x38];                              // 10; a BSPathingStart
+    std::uint8_t  goal[0x50];                               // 48; a BSPathingGoal
+    std::uint8_t  restrictions[0x18];                       // 98; a BSPathingRestrictions
+    std::uint8_t  searchParameters[0x10];                   // B0
+    std::uint8_t  actorAttributes[0x18];                    // C0; a BSPathingActorAttributes
+    std::uint8_t  movementActorAvoidanceParameters[0x20];   // D8; a MovementActorAvoidanceParameters
+    void*         defaultParameters;                        // F8; a smart pointer to the movement parameters
 };
 static_assert(sizeof(PathingRequest) == 0x100, "PathingRequest size");
 

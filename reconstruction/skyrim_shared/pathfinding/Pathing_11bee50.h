@@ -72,16 +72,17 @@ static_assert(offsetof(BSPathingRequest, radius) == 0xC0, "BSPathingRequest::rad
 
 class IPathSmootherRayCast;
 
-// guess: part of the splitter with a constructor of its own; its size is the gap it fills and its fields are not known.
+// guess: part of the splitter with a constructor of its own, which sets the first four values in the solved unit
+// unmapped/support/Obj1241940.cpp. The size is the gap it fills; what the values mean is not known.
 class Member1241940
 {
 public:
     Member1241940();  // callee at 0x1241940
 
-    std::uint32_t unk00;  // 00
-    std::uint32_t unk04;  // 04
-    std::uint32_t unk08;  // 08
-    std::uint32_t unk0C;  // 0C
+    float         unk00;  // 00
+    float         unk04;  // 04
+    float         unk08;  // 08
+    float         unk0C;  // 0C
     std::uint32_t unk10;  // 10
 };
 static_assert(sizeof(Member1241940) == 0x14, "Member1241940 size");

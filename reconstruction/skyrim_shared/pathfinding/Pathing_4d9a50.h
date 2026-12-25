@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; one body treated as adapted from the sibling momusdigital/f3_decomp, see below; other sibling decompilations, only as names and places the origin check reports).
-// Code origin: original reconstruction from the pinned image listing, array storage calls as in solved BSFurnitureMarkerArray29bc20_29bc20, Pathing::Function4d98d0 as in the solved unit Pathing_4d98d0, except NiPoint3::operator= (see its sibling citation); names as labelled below
+// Code origin: original reconstruction from the pinned image listing, array storage calls as in solved BSFurnitureMarkerArray29bc20_29bc20, Pathing::Function4d98d0 as in the unit Pathing_4d98d0, except NiPoint3::operator= (see its sibling citation); names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Pathing: STANDIN EXE_RTTI
 // TeleportDoorSearch: STANDIN EXE_RTTI; layout as in the solved unit TeleportDoorSearch_4e4820.h
@@ -172,6 +172,6 @@ class Pathing
 {
 public:
     bool Function4d98d0(const NiPoint3& a_from, const NiPoint3& a_to, Result4d98d0& a_result, std::uint32_t a_arg4, float a_arg5,
-        void* a_arg6, std::uint32_t a_arg7);  // solved on its own in Pathing_4d98d0
+        void* a_arg6, std::uint32_t a_arg7);  // has a unit of its own, Pathing_4d98d0
     float Function4d9a50(const NiPoint3& a_from, const NiPoint3& a_to, float a_arg5, void* a_arg6, std::uint32_t a_arg7);  // compared: 0x4d9a50
 };

@@ -15,13 +15,15 @@
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // Result1abca28: STANDIN GUESS(low); named as in Pathing_11b9c10.h, whose walk uses the same callback; that the items here are of that type is a guess from their size
 // BSPathing::EdgeFoundVisitor, SortIntersectingEdgesFunctor: EXE_RTTI; named as in SortIntersectingEdgesFunctor_11c4c80.h, whose destructor the target runs on this object
-// ReserveMore, Function11b9d40, Function11c4560, Function11c6fd0, Functionce0c10, kPathingMemContext, kReservedItems, kReservedResults, a_callback, a_visitor, a_arg1, a_arg5, a_arg6, a_results, a_functor, a_allocator, a_capacity, a_wanted, allocator: GUESS(low)
+// ReserveMore, Function11b9d40, Function11c4560, Functionce0c10, kPathingMemContext, kReservedItems, kReservedResults, a_visitor, a_arg5, a_arg6, a_results, a_functor, a_allocator, a_capacity, a_wanted, allocator: GUESS(low)
 // unk00, unk08, unk0C, unk10, unk14, unk18, unk3C, unk40, results, location, radiusSquared: GUESS(low)
+// TriangleFilter11be740, NavmeshPointer11be740, NavmeshPointer11be740::navmesh, a_navmesh, a_filter: GUESS(low); as in the solved unit Pathing_11be740.h
 #pragma once
 
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
+#include "unmapped/wrappers/FreeFunction_11c6fd0.h"
 
 class ScrapHeap;
 
@@ -187,11 +189,19 @@ public:
 };
 static_assert(sizeof(SortIntersectingEdgesFunctor) == 0x48, "SortIntersectingEdgesFunctor size");
 
-void Function11c6fd0();
-void Function11c4560(void (*a_callback)(), std::uint64_t a_arg1, const NiPoint3& a_location, float a_radius, BSPathing::EdgeFoundVisitor& a_visitor);
+// The test the walks take; it gets two unused pointers, an index and the table to look in.
+using TriangleFilter11be740 = bool (*)(void*, void*, std::int32_t, const Table11c6fd0*);
+
+// guess: a smart pointer to the navmesh to search.
+struct NavmeshPointer11be740
+{
+    void* navmesh;  // 00
+};
+
+bool Function11c4560(TriangleFilter11be740 a_filter, const NavmeshPointer11be740& a_navmesh, const NiPoint3& a_location, float a_radius, BSPathing::EdgeFoundVisitor& a_visitor);
 
 class Pathing
 {
 public:
-    bool Function11b9d40(std::uint64_t a_arg1, const NiPoint3& a_location, float a_radius, float a_arg5, float a_arg6, BSScrapArray<Result1abca28>& a_results);  // compared: 0x11b9d40
+    bool Function11b9d40(const NavmeshPointer11be740& a_navmesh, const NiPoint3& a_location, float a_radius, float a_arg5, float a_arg6, BSScrapArray<Result1abca28>& a_results);  // compared: 0x11b9d40
 };

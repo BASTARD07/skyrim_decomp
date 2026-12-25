@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing; a name from the sibling fo4-private, through a solved unit; sibling symbol map, for one name; sibling decompilations, only as names and places the origin check reports).
-// Code origin: original reconstruction from the pinned image listing, except the bodies named under Adapted bodies, which follow solved units; names as labelled below
+// Code origin: original reconstruction from the pinned image listing, except the bodies named under Adapted bodies, which follow other units of this project and CommonLibSSE-NG; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add, by way of the solved unit bscore/BSTArray_3aa130.h; the file itself was not used)
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementPlannerAgentWarp.cpp:110 (the name BSPathingLocation::Write, by way of the solved unit skyrim/ai/movement/MovementPlannerAgentWarp_7a9dd0.h; the file itself was not used)
@@ -429,7 +429,7 @@ public:
     }
 
     // guess: destroys the key and the value of a used slot.
-    // noexcept: the exception data of 0x1200e20 has no state entry for this call, so the compiler knew that it cannot throw; the solved body of 0x1202840 is empty.
+    // noexcept: the solved body of 0x1202840 is empty, so it cannot throw, and 0x1200e20 has no state entry for the call; that the source said so here is a guess.
     static void DestroyEntry(const std::uint32_t& a_key, BSPathingLOSGrid* const& a_value) noexcept;  // callee at 0x1202840
 
     // Empties every used slot, then counts all slots as free again.

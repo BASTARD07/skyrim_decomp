@@ -5,9 +5,9 @@
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d9df60.h"
 
-// guess: works out a position in pixels. Each coordinate comes from the display info when it is set there, else from
-// the geometry record. The point is converted by one function of the character's matrix, made relative to the top
-// left corner of the view rectangle and converted by a second function of the matrix.
+// Takes each coordinate from the display info when its flag is set, else from the geometry record, and passes the
+// point to 0xd03ee0 on the matrix. Subtracts the view rectangle's left and top, passes the point to 0xd03e90 on
+// the same matrix, and returns the result divided by the scale.
 PointF GFxEditTextCharacter::Functiond9df60(const DisplayInfo& info)
 {
     // guess: both scales are the 20 twips per pixel that other solved movie units use.
@@ -20,8 +20,12 @@ PointF GFxEditTextCharacter::Functiond9df60(const DisplayInfo& info)
         info.IsFlagSet(DisplayInfo::kY) ? static_cast<float>(info.GetY() * kTwipsPerPixel) : static_cast<float>(geometry->y));
     PointF returned;
     ownMatrix.Functiond03ee0(&returned, position);
-    position = returned;
-    position -= document->GetViewRect()->GetTopLeft();
+    position.x = returned.x;
+    position.y = returned.y;
+    const RectF* const viewRect = document->GetViewRect();
+    const PointF corner(viewRect->left, viewRect->top);
+    position.x -= corner.x;
+    position.y -= corner.y;
     ownMatrix.Functiond03e90(&returned, position);
     position.x = returned.x / kTwipsPerPixelF;
     position.y = returned.y / kTwipsPerPixelF;

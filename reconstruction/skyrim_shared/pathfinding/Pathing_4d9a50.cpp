@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; one body treated as adapted from the sibling momusdigital/f3_decomp, see the header).
-// Code origin: original reconstruction from the pinned image listing, array storage calls as in solved BSFurnitureMarkerArray29bc20_29bc20, Pathing::Function4d98d0 as in the solved unit Pathing_4d98d0, except NiPoint3::operator= (see its sibling citation); names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing, array storage calls as in solved BSFurnitureMarkerArray29bc20_29bc20, Pathing::Function4d98d0 as in the unit Pathing_4d98d0, except NiPoint3::operator= (see its sibling citation); names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4d9a50 Pathing::Function4d9a50
-// Adapted bodies: Pathing::Function4d98d0 is the body of the solved unit skyrim_shared/pathfinding/Pathing_4d98d0.cpp; BSTArray::Reserve in the header follows the solved unit gamebryo/nimain/BSFurnitureMarkerArray29bc20_29bc20.cpp; NiPoint3::operator= is treated as adapted from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0), as the header says
+// Adapted bodies: Pathing::Function4d98d0 is the body of the unit skyrim_shared/pathfinding/Pathing_4d98d0.cpp; BSTArray::Reserve in the header follows the solved unit gamebryo/nimain/BSFurnitureMarkerArray29bc20_29bc20.cpp; NiPoint3::operator= is treated as adapted from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0), as the header says
 #include "Pathing_4d9a50.h"
 
 #include <cfloat>

@@ -14,11 +14,11 @@ namespace
 }
 
 // guess: walks what lies around a point and hands out the best result when it is nearer than the radius.
-bool Pathing::Function11b9c10(std::uint64_t a_arg1, const NiPoint3& a_location, float a_radius, Result1abca28& a_resultOut)
+bool Pathing::Function11b9c10(const NavmeshPointer11be740& a_navmesh, const NiPoint3& a_location, float a_radius, Result1abca28& a_resultOut)
 {
     AutoMemContext context(kPathingMemContext);
     Visitor1abca28 visitor(a_location, a_radius);
-    Function11c4560(&Function11c6fd0, a_arg1, a_location, a_radius, visitor);
+    Function11c4560(&Function11c6fd0, a_navmesh, a_location, a_radius, visitor);
     const bool found = visitor.radius * visitor.radius > visitor.bestDistanceSquared;
     if (found) {
         a_resultOut.unk00 = visitor.result.unk00;
