@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "BGSProcedureSandboxExecState_47f670.h"
 
-// Once the timer has run out, goes on to the reference that the current one is linked to. Returns whether there was one.
+// While the flag is set and the timer has run out, goes on to the reference that the current one is linked to and returns
+// true. Without such a reference it clears the flag. In every other case it returns false.
 bool BGSProcedureSandboxExecState::NextLinkedReference()
 {
     bool found = false;

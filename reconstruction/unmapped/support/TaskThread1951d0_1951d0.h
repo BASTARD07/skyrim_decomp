@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Add, AddTask, Functionfc27b0, Task1951d0, TaskPointer1951d0, QueueAccess1951d0, TaskQueue1951d0, TaskQueues1951d0, IncRef, DecRef, GetQueueIndex, refCount, GetOrCreateThreadValue, Push19d530, Push, lock, guard, queues, task, a_task, Slot01, unk00, unk0C, unk10, a_other, old, QueueNode1951d0, QueueNode1951d0::next, QueueNode1951d0::task, SharedQueue1951d0, Slot02, head, tail, queue, newNode, lastNode, context, tries, last, node, next, a_size: GUESS(low)
+// TaskThread1951d0, Add, AddTask, Functionfc27b0, Task1951d0, TaskPointer1951d0, QueueAccess1951d0, TaskQueue1951d0, TaskQueues1951d0, IncRef, DecRef, GetQueueIndex, refCount, GetOrCreateThreadValue, Push19d530, Push, lock, guard, queues, task, a_task, Slot01, unk00, unk0C, unk10, a_other, old, QueueNode1951d0, QueueNode1951d0::next, QueueNode1951d0::task, SharedQueue1951d0, Slot02, head, tail, queue, newNode, lastNode, context, tries, last, node, next, a_size: GUESS(low)
 // BSSpinLockGuard, BSSpinLock, AutoMemContext, MemoryManager: from the included headers, labelled there
 #pragma once
 
@@ -14,7 +14,7 @@
 #include "../../bscore/MemoryManager.h"
 
 
-// A counted task. The upper half of unk10 names the queue it belongs to.
+// A counted task. Bits 16 to 23 of unk10 are the index of the queue it belongs to.
 class Task1951d0
 {
 public:
@@ -27,7 +27,7 @@ public:
 
     std::uint8_t GetQueueIndex() const { return static_cast<std::uint8_t>(unk10 >> 16); }
 
-    volatile long refCount;  // 08
+    long          refCount;  // 08
     std::uint32_t unk0C;     // 0C
     std::int64_t  unk10;     // 10
 };
@@ -38,6 +38,14 @@ class TaskPointer1951d0
 {
 public:
     TaskPointer1951d0() : task(nullptr) {}
+
+    TaskPointer1951d0(const TaskPointer1951d0& a_other) :
+        task(a_other.task)
+    {
+        if (task) {
+            task->IncRef();
+        }
+    }
 
     TaskPointer1951d0(Task1951d0* a_task) :
         task(a_task)
@@ -100,9 +108,8 @@ public:
 class QueueAccess1951d0
 {
 public:
-    // Links a new last node and puts the task into the one that was last before. The body follows the listing of
-    // 0x19d530 but is not compared. It is visible here because the callers' code shows that the compiler saw it: they
-    // keep the task in a register across the call.
+    // Adds a new last node and puts the task into the node that was last before. Written after the listing of 0x19d530,
+    // but not compared here, like the lookups in skyrim_shared/refs/BSPointerHandleLookup.h.
     // noinline: own body at 0x19d530; the image calls it out of line from both functions that use this header
     __declspec(noinline) void Push19d530(const TaskPointer1951d0& a_task)
     {
@@ -111,7 +118,6 @@ public:
         QueueNode1951d0*     last = nullptr;
         QueueNode1951d0*     node = new QueueNode1951d0;
         *newNode = node;
-        node->task = TaskPointer1951d0();
         // the new node is announced before the tail is read
         _mm_lfence();
         for (;;) {

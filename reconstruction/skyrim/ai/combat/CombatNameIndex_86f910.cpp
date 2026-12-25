@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "CombatNameIndex_86f910.h"
 
+// Writes the name of the entry to the save game.
 void CombatNameIndex_86f910::SaveName(BGSSaveGameBuffer& a_buffer) const
 {
     a_buffer.SaveString(GetName().data, 0);

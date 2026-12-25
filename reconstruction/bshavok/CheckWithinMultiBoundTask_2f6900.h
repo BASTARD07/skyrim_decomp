@@ -4,7 +4,7 @@
 // ReferenceHolder2f6900, ReferenceHolder2f6900::reference, Run2f6900, Function301930, a_object, a_bound, a_flag, a_always, a_reference, unk08, unk18, unk1C, unk20, unk28, unk30, node, reference, owner, flag: GUESS(low)
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, NiObject::Slot01 to NiObject::Slot04: GUESS(low); named after their slot
 // CheckWithinMultiBoundTask: EXE_RTTI
-// TESForm, TESObjectREFR, TESObjectREFR::Get3D2, NiObject, NiObject::AsNode, NiNode, NiAVObject, NiNode::userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
+// TESForm, TESObjectREFR, TESObjectREFR::Get3D2, NiObject, NiObject::AsFadeNode, BSFadeNode, NiAVObject, BSFadeNode::userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
 // BSPointerHandleSmartPointer, HandleManager17ebe0, BSPointerHandle, BSHandleRefObject: from the included header, labelled there
 #pragma once
 
@@ -141,7 +141,7 @@ public:
     virtual NiAVObject* Get3D2() const;  // 70
 };
 
-class NiNode;
+class BSFadeNode;
 
 class NiObject
 {
@@ -151,16 +151,16 @@ public:
     virtual void    Slot02();  // 02
     virtual void    Slot03();  // 03
     virtual void    Slot04();  // 04
-    virtual NiNode* AsNode();  // 05
+    virtual BSFadeNode* AsFadeNode();  // 05
 };
 
-class NiNode : public NiObject
+class BSFadeNode : public NiObject
 {
 public:
     std::uint8_t   unk08[0xF0];  // 08
     TESObjectREFR* userData;     // F8
 };
-static_assert(offsetof(NiNode, userData) == 0xF8, "NiNode::userData offset");
+static_assert(offsetof(BSFadeNode, userData) == 0xF8, "BSFadeNode::userData offset");
 
 bool Function301930(NiObject* a_object, NiObject* a_bound, bool* a_flag, bool a_always);  // callee at 0x301930
 

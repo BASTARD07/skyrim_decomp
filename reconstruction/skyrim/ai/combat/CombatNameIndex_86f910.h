@@ -15,7 +15,7 @@ public:
     BSFixedString(const char* a_string);  // callee at 0xeb0f90
     ~BSFixedString();                     // declared only
 
-    // The text shared by everything that has no name.
+    // An empty text, made on first use.
     static const BSFixedString& GetEmpty()
     {
         static const BSFixedString empty("");
@@ -58,6 +58,7 @@ class CombatNameIndex_86f910
 public:
     void SaveName(BGSSaveGameBuffer& a_buffer) const;  // compared: 0x86f910
 
+    // The name of the entry, or the empty text when there is no entry.
     const BSFixedString& GetName() const
     {
         const NamedEntry86f910* const entry = g_currentCombatThread->owner->entries[index];

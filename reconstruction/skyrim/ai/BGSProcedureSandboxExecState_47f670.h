@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NextLinkedReference, GetReferenceHandle, CreateRefHandle17e640, g_emptyHandle219e55c, g_currentTime324430c, a_reference, a_out, unk00, unk70, unk78, reference, timer, held, linked, found, handle, isFollowing, unk08, unk30: GUESS(low)
 // TESForm, TESObjectREFR, TESObjectREFR::extraList, ExtraDataList, ExtraDataList::GetLinkedRef, a_keyword, BGSKeyword, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
-// BGSProcedureSandboxExecState: EXE_RTTI; the merged unit BGSProcedureSandboxExecState_47e1a0.h names the function that leads to the caller
+// BGSProcedureSandboxExecState: EXE_RTTI
 // BSPointerHandleSmartPointer, HandleManager17ebe0, BSPointerHandle, BSHandleRefObject: from the included header, labelled there
 #pragma once
 
@@ -47,7 +47,7 @@ extern float               g_currentTime324430c;  // data at 0x324430c
 
 void CreateRefHandle17e640(ObjectRefHandle& a_out, TESObjectREFR* a_reference);  // callee at 0x17e640
 
-// A reference that nothing holds any more has the empty handle.
+// Returns the empty handle for a reference that nothing holds any more, and otherwise creates a handle for it.
 inline ObjectRefHandle GetReferenceHandle(TESObjectREFR* a_reference)
 {
     if (a_reference && (a_reference->refCount & BSHandleRefObject::kRefCountMask) == 0) {

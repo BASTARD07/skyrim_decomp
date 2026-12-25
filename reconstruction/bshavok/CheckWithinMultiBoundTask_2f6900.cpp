@@ -6,11 +6,13 @@
 // Adapted bodies: none
 #include "CheckWithinMultiBoundTask_2f6900.h"
 
-// Runs the check when the reference has its 3D and the node belongs to a reference.
+// Stores in unk30 whether the check passes. It runs only for a fade node that belongs to a reference, and only while the
+// reference of the handle has its 3D.
+// NOTE: the original does not test the reference of the handle before it uses it.
 void CheckWithinMultiBoundTask::Run2f6900()
 {
     if (unk20) {
-        NiNode* const                                                         node = unk20->AsNode();
+        BSFadeNode* const                                                         node = unk20->AsFadeNode();
         const BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>> reference(unk18);
         if (node && reference->Get3D2()) {
             const ReferenceHolder2f6900 owner(node->userData);
