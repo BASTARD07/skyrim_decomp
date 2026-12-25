@@ -1,7 +1,7 @@
 // Source exposure: mixed (the listing of the pinned image; what is labelled there in the included unmapped/support/FreeFunction_12b6070.h and, through it, bscore/ModelLoader_196d50.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
-// ResultCode_12b6070, CodeNameMap_12b6070, Get, SetAtImpl, table, NoOpFunctor_12b6070, kSentinel_20d5dc4 and every kText name not listed below: from unmapped/support/FreeFunction_12b6070.h, labelled there; HashKey: from bscore/ModelLoader_196d50.h, labelled there
+// ResultCode_12b6070, CodeNameMap_12b6070, Get, SetAtImpl, table, g_emptyText1b58020, NoOpFunctor_12b6070, kSentinel_20d5dc4 and every kText name not listed below: from unmapped/support/FreeFunction_12b6070.h, labelled there; HashKey: from bscore/ModelLoader_196d50.h, labelled there
 // FreeFunction12b4f70, a_code, functor: GUESS(low)
 // kText_1ad93e8, kText_1ad93f8, kText_1ad9410, kText_1ad9428, kText_1ad9440, kText_1ad9458, kText_1ad9470, kText_1ad9490, kText_1adb348, kText_1adb368, kText_1adcbd0: GUESS(low)
 // Adapted bodies: none.

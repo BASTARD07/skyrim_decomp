@@ -186,5 +186,5 @@ const char* FreeFunction12b4f70(ResultCode_12b6070 a_code)
             map.table.SetAtImpl(names[i].first, names[i].second, functor);
         }
     }
-    return map.Get(a_code, "");
+    return map.Get(a_code, g_emptyText1b58020);
 }

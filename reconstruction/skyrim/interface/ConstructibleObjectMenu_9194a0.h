@@ -119,7 +119,7 @@ namespace CraftingSubMenus
     {
     public:
         ConstructibleObjectMenu(GFxMovieView* a_view, TESFurniture* a_furniture);
-        virtual ~ConstructibleObjectMenu();
+        virtual ~ConstructibleObjectMenu();  // declared only
 
         // Puts everything that has a certain keyword into a category; the keyword is named by its place among the default objects.
         void AddCategory(std::uint32_t a_defaultObject, std::int32_t a_category)

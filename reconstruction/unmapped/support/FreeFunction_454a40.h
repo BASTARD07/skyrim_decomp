@@ -225,7 +225,7 @@ public:
         table.pSentinel = reinterpret_cast<LocationCreatorTable_456560::EntryType*>(Sentinel_20b0f08);
         table.pTable = nullptr;
     }
-    ~BGSAIWorldLocationFactory();
+    ~BGSAIWorldLocationFactory();  // declared only
 
     std::uint64_t unk00;        // 0000
     LocationCreatorTable_456560 table;  // 0008
@@ -257,7 +257,7 @@ public:
         table.pSentinel = reinterpret_cast<TreeItemCreatorTable_4568c0::EntryType*>(Sentinel_20b10ac);
         table.pTable = nullptr;
     }
-    ~BSTCreateFactoryManager();
+    ~BSTCreateFactoryManager();  // declared only
 
     std::uint64_t unk00;        // 0000
     TreeItemCreatorTable_4568c0 table;  // 0008
@@ -289,7 +289,7 @@ public:
         table.pSentinel = reinterpret_cast<ExecStateCreatorTable_456710::EntryType*>(Sentinel_20b10a8);
         table.pTable = nullptr;
     }
-    ~BGSProcedureTreeExecStateFactory();
+    ~BGSProcedureTreeExecStateFactory();  // declared only
 
     std::uint64_t unk00;        // 0000
     ExecStateCreatorTable_456710 table;  // 0008

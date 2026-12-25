@@ -24,7 +24,7 @@
 class TESFullName
 {
 public:
-    virtual ~TESFullName();
+    virtual ~TESFullName();  // declared only
     virtual void Unk_01();
     virtual void Unk_02();
     virtual void Unk_03();
@@ -78,7 +78,7 @@ inline float Greater(float a_first, float a_second) { return a_first > a_second 
 class StatsMenu
 {
 public:
-    virtual ~StatsMenu();
+    virtual ~StatsMenu();  // declared only
 
     void Function97da30();  // compared: 0x97da30
 

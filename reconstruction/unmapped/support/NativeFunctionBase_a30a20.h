@@ -439,7 +439,7 @@ namespace BSScript
             returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction0() override;
+        ~NativeFunction0() override;  // declared only
 
         void* callback;  // 50
     };
@@ -457,7 +457,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction0() override;
+        ~NativeLatentFunction0() override;  // declared only
     };
 
     // A native function with one parameter.
@@ -475,7 +475,7 @@ namespace BSScript
             parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction1() override;
+        ~NativeFunction1() override;  // declared only
 
         void* callback;  // 50
     };
@@ -493,7 +493,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction1() override;
+        ~NativeLatentFunction1() override;  // declared only
     };
 
     // A native function with two parameters.
@@ -512,7 +512,7 @@ namespace BSScript
             parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction2() override;
+        ~NativeFunction2() override;  // declared only
 
         void* callback;  // 50
     };
@@ -530,7 +530,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction2() override;
+        ~NativeLatentFunction2() override;  // declared only
     };
 
     // A native function with three parameters.
@@ -550,7 +550,7 @@ namespace BSScript
             parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction3() override;
+        ~NativeFunction3() override;  // declared only
 
         void* callback;  // 50
     };
@@ -568,7 +568,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction3() override;
+        ~NativeLatentFunction3() override;  // declared only
     };
 
     // A native function with four parameters.
@@ -589,7 +589,7 @@ namespace BSScript
             parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction4() override;
+        ~NativeFunction4() override;  // declared only
 
         void* callback;  // 50
     };
@@ -607,7 +607,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction4() override;
+        ~NativeLatentFunction4() override;  // declared only
     };
 
     // A native function with five parameters.
@@ -629,7 +629,7 @@ namespace BSScript
             parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction5() override;
+        ~NativeFunction5() override;  // declared only
 
         void* callback;  // 50
     };
@@ -647,7 +647,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction5() override;
+        ~NativeLatentFunction5() override;  // declared only
     };
 
     // A native function with six parameters.
@@ -670,7 +670,7 @@ namespace BSScript
             parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction6() override;
+        ~NativeFunction6() override;  // declared only
 
         void* callback;  // 50
     };
@@ -697,7 +697,7 @@ namespace BSScript
             parameters.Entry(7).type = ScriptTypeOf<A7>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction8() override;
+        ~NativeFunction8() override;  // declared only
 
         void* callback;  // 50
     };
@@ -725,7 +725,7 @@ namespace BSScript
             parameters.Entry(8).type = ScriptTypeOf<A8>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction9() override;
+        ~NativeFunction9() override;  // declared only
 
         void* callback;  // 50
     };
@@ -743,7 +743,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction9() override;
+        ~NativeLatentFunction9() override;  // declared only
     };
 
     // A native function with ten parameters.
@@ -770,7 +770,7 @@ namespace BSScript
             parameters.Entry(9).type = ScriptTypeOf<A9>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction10() override;
+        ~NativeFunction10() override;  // declared only
 
         void* callback;  // 50
     };
@@ -788,7 +788,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction10() override;
+        ~NativeLatentFunction10() override;  // declared only
     };
 
     // A native function with eleven parameters.
@@ -816,7 +816,7 @@ namespace BSScript
             parameters.Entry(10).type = ScriptTypeOf<A10>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction11() override;
+        ~NativeFunction11() override;  // declared only
 
         void* callback;  // 50
     };

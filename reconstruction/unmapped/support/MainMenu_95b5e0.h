@@ -37,7 +37,7 @@ extern const char kText_197ba60[];
 class MainMenu
 {
 public:
-    virtual ~MainMenu();
+    virtual ~MainMenu();  // declared only
 
     void Function95b5e0();  // compared: 0x95b5e0
 

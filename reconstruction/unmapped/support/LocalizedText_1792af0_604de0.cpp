@@ -12,7 +12,7 @@ LocalizedText_1792af0::LocalizedText_1792af0(const char* a_file, const char* a_t
     unk78(a_file),
     unk88(a_title)
 {
-    // A key owns two texts. Each block gives those of its key back before the next key is made.
+    // Guess: a key owns two texts, and each block gives those of its key back before the next key is made.
     {
         const TextTarget_125ac30 key(a_key0);
         unk00 = key;

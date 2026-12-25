@@ -15,9 +15,8 @@
 #include <cstdint>
 #include <utility>
 
-// The empty string (declared only); the list gives it as the name of one code.
+// The empty text (declared only): the name of a code that is not in the list.
 extern const char g_emptyText1b58020[];  // external: 0x1b58020
-// The object every hash chain of the map ends in.
 
 // Texts of the image, each named by its address.
 extern const char kText_1aed000[];

@@ -19,7 +19,7 @@ public:
 
     void Function125ad40(const char* a_text);  // callee at 0x125ad40
 
-    std::int32_t     unk00;  // 00; starts as -1
+    std::int32_t     unk00;  // 00
     std::int32_t     unk04;  // 04
     BSStringT_5f8e60 unk08;  // 08
     BSStringT_5f8e60 unk18;  // 18
