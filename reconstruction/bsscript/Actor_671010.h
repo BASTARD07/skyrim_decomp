@@ -23,6 +23,8 @@
 // Actor::GetHandle, BSTArray::data, BSTArray::capacity, BSTArray::size, BSTSmallArrayHeapAllocator::capacity, BSTSmallArrayHeapAllocator::heap, BSIntrusiveRefCounted::DecRef (in MovementControllerNPC here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the array members are named after the accessors there
 // TESForm::IsTemporary: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); declared in include/TESForm.h there
 // g_player3230778, g_dataHandler219ded8, g_processLists219e570, g_invalidHandle219e55c, g_zeroPoint331c458, kActorMemoryContext, kSelectedSpellCount, a_* parameters not named above, unk* fields: GUESS(low)
+// TESBoundObject::boundData, TESBoundObject::BOUND_DATA, boundMin, boundMax, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject::unk2C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -277,11 +279,25 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+struct NiNPShortPoint3
+{
+    std::int16_t x;  // 0
+    std::int16_t y;  // 2
+    std::int16_t z;  // 4
+};
+
 // What a reference is placed from. Partial view: its own virtual functions are left out.
 class TESBoundObject : public TESForm
 {
 public:
-    std::uint64_t unk20[2];  // 20
+    struct BOUND_DATA
+    {
+        NiNPShortPoint3 boundMin;  // 0
+        NiNPShortPoint3 boundMax;  // 6
+    };
+
+    BOUND_DATA    boundData;  // 20
+    std::uint32_t unk2C;      // 2C
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
