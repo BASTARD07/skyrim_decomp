@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -264,6 +265,17 @@ class MainRedTests(unittest.TestCase):
         self.assertEqual(pr_bot.red_run([run('cancelled'), run('failure', 'abc'), run('success')]), 'abc')
         self.assertIsNone(pr_bot.red_run([run('success'), run('failure', 'abc')]))
         self.assertIsNone(pr_bot.red_run([]))
+
+    def test_a_burst_of_overtaken_commits_does_not_hide_a_failure(self):
+        runs = [dict(conclusion='cancelled', head_sha='s')] * 40 + [dict(conclusion='failure', head_sha='abc')]
+        bot = FakeBot(self.work)
+
+        def answer(argv, **_kwargs):
+            size = int(re.search(r'per_page=(\d+)', argv[-1])[1])
+            return subprocess.CompletedProcess(argv, 0, json.dumps(dict(workflow_runs=runs[:size])).encode(), b'')
+
+        with mock.patch.object(bot, 'run', answer):
+            self.assertEqual(pr_bot.Bot.fetch_main_red(bot), 'abc')
 
     def test_lookup_is_cached_for_the_ttl(self):
         now, calls = [1000.0], []

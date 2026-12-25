@@ -1415,6 +1415,8 @@ def is_write(argv):
 
 MAIN_CHECK_WORKFLOW = 'check.yml'  # "Infrastructure checks"
 MAIN_RED_TTL = 120  # seconds one lookup of main's newest finished run is reused
+# Commits that a newer one overtook are listed as finished too (cancelled), so a failure can be well down the list.
+MAIN_CHECK_RUNS = 100
 
 
 class MainWatch:
@@ -5119,7 +5121,7 @@ class Bot:
 
     def fetch_main_red(self):
         out = self.run(['gh', 'api', f'repos/{REPOSITORY}/actions/workflows/{MAIN_CHECK_WORKFLOW}/runs'
-                        '?branch=main&event=push&status=completed&per_page=5']).stdout
+                        f'?branch=main&event=push&status=completed&per_page={MAIN_CHECK_RUNS}']).stdout
         return red_run((json.loads(out) if out.strip() else {}).get('workflow_runs') or [])
 
     def refuse_unreviewed(self, number, head, judged, main=None):
