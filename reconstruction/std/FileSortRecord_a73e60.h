@@ -4,7 +4,7 @@
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_a73e60.h, labelled there
 // BSFixedString, entry: from bscore/BSFixedString_eb1040.h, labelled there
 // Accepts_a6e040: from unmapped/support/FreeFunction_a6e040.h, labelled there
-// FileSortRecord, SortHead_a73e60, SortNumber_a73e60, SortText_a73e60, SortByFile_a73e60, GetFile, Set, QString, swap, SortText_a73e60::data, SortText_a73e60::capacity, length, number, text, head, name, files, saved, unk00, unk04, unk08, unk18, unk68, unk70, unk78, A, a_left, a_length, a_other, a_right, a_text: GUESS(low) STANDIN
+// FileSortRecord, SortHead_a73e60, SortNumber_a73e60, SortText_a73e60, SortByFile_a73e60, GetFile, Set, QString, swap, SortText_a73e60::data, SortText_a73e60::capacity, length, number, text, head, name, files, saved, unk00, unk04, unk08, unk18, unk68, unk70, unk78, a_left, a_length, a_other, a_right, a_text: GUESS(low) STANDIN
 // Adapted bodies: none here; the included bscore/BSTArray_a73e60.h has one and names it.
 #pragma once
 

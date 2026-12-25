@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x12b4f70 FreeFunction12b4f70
 // CI hash: 0x12b4f70 ?FreeFunction12b4f70@@YAPEBDW4ResultCode_12b6070@@@Z
+// filled, i, map, names: GUESS(low)
 // Adapted bodies: none.
 #include "FreeFunction_12b4f70.h"
 
