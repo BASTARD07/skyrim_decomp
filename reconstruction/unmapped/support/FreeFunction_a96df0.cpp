@@ -8,6 +8,7 @@
 // Adapted bodies: inflateCopy.
 #include "FreeFunction_a96df0.h"
 
+// Copies a decompression stream together with its state and window.
 int inflateCopy(z_streamp dest, z_streamp source)
 
 {

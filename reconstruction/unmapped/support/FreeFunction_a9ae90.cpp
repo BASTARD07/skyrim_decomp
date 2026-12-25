@@ -13,6 +13,7 @@
         crc_table[1][(c >> 16) & 0xff] ^ crc_table[0][c >> 24]
 #define DOLIT32 DOLIT4; DOLIT4; DOLIT4; DOLIT4; DOLIT4; DOLIT4; DOLIT4; DOLIT4
 
+// Updates a CRC-32 four bytes at a time on a little-endian machine.
 unsigned long crc32_little(unsigned long crc, const unsigned char *buf, unsigned len)
 
 {

@@ -22,6 +22,7 @@
     } }
 #define send_code(s, c, tree) send_bits(s, tree[c].Code, tree[c].Len)
 
+// Writes the symbols of the block with the given literal and distance trees.
 void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
 {
     unsigned dist;

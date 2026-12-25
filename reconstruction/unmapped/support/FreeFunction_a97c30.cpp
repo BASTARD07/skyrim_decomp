@@ -42,6 +42,7 @@ static inline void flush_pending_inlined(z_streamp strm)
 #define FLUSH_BLOCK(s, last) { FLUSH_BLOCK_ONLY(s, last); \
     if (s->strm->avail_out == 0) return (last) ? finish_started : need_more; }
 
+// Compresses without lazy matching: each match is used as soon as it is found.
 block_state deflate_fast(deflate_state *s, int flush)
 
 {

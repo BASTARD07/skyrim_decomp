@@ -11,6 +11,7 @@
 #define OFF 1
 #define PUP(a) *++(a)
 
+// Decodes literals and matches while enough input and output space remain.
 void inflate_fast(z_streamp strm, unsigned start)
 
 {
@@ -114,7 +115,7 @@ void inflate_fast(z_streamp strm, unsigned start)
                     if (op > whave) {
                         if (state->sane) {
                             strm->msg =
-                                (char *)"invalid distance too far back";
+                                (char *)kTooFarBack;
                             state->mode = BAD;
                             break;
                         }
@@ -191,7 +192,7 @@ void inflate_fast(z_streamp strm, unsigned start)
                 goto dodist;
             }
             else {
-                strm->msg = (char *)"invalid distance code";
+                strm->msg = (char *)kBadDistance;
                 state->mode = BAD;
                 break;
             }
@@ -205,7 +206,7 @@ void inflate_fast(z_streamp strm, unsigned start)
             break;
         }
         else {
-            strm->msg = (char *)"invalid literal/length code";
+            strm->msg = (char *)kBadLiteral;
             state->mode = BAD;
             break;
         }

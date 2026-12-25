@@ -8,6 +8,7 @@
 // Adapted bodies: gen_bitlen.
 #include "FreeFunction_a9cd20.h"
 
+// Computes the code lengths of a tree, limited to the longest allowed length.
 void gen_bitlen(deflate_state *s, tree_desc *desc)
 {
     ct_data *tree        = desc->dyn_tree;

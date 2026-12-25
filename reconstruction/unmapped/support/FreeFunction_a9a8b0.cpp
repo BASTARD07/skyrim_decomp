@@ -11,6 +11,7 @@
 #define BASE 65521
 #define NMAX 5552
 
+// Updates an Adler-32 checksum with a buffer.
 unsigned long adler32(unsigned long adler, const unsigned char* buf, unsigned int len) {
     unsigned long sum2;
     unsigned n;

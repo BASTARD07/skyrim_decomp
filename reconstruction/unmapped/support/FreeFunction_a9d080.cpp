@@ -6,8 +6,11 @@
 // CI hash: 0xa9d080 ?init_block@@YAXPEAUinternal_state@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_b_o2.cpp:1705
 // Adapted bodies: init_block.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp (CC0-1.0; resemblance: the same zlib function in another copy)
+// Resembles the sibling copies: init_block.
 #include "FreeFunction_a9d080.h"
 
+// Clears the symbol counts for a new block.
 void init_block(deflate_state *s)
 
 {

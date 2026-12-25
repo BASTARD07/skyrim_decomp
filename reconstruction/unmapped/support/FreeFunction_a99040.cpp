@@ -8,6 +8,7 @@
 // Adapted bodies: deflateCopy.
 #include "FreeFunction_a99040.h"
 
+// Copies a compression stream together with its whole state.
 int deflateCopy(z_streamp dest, z_streamp source)
 
 {

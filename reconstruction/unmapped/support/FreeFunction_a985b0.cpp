@@ -25,6 +25,7 @@ static inline void putShortMSB(deflate_state *s, uInt b)
     put_byte(s, (Byte)(b & 0xff));
 }
 
+// Compresses as much input as the buffers allow and writes the header and trailer.
 int deflate(z_streamp strm, int flush)
 
 {

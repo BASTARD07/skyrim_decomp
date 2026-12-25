@@ -10,6 +10,7 @@
 
 #define NIL 0
 
+// Finds the longest earlier copy of the text at the current position.
 uInt longest_match(deflate_state *s, IPos cur_match)
 {
     unsigned chain_length = s->max_chain_length;

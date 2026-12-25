@@ -6,6 +6,8 @@
 // CI hash: 0xa9d450 ?send_all_trees@@YAXPEAUinternal_state@@HHH@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_b_o2.cpp:6366
 // Adapted bodies: send_all_trees.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp (CC0-1.0; resemblance: the same zlib function in another copy)
+// Resembles the sibling copies: send_all_trees.
 #include "FreeFunction_a9d450.h"
 
 #define put_short(s, w) { put_byte(s, (uch)((w) & 0xff)); put_byte(s, (uch)((ush)(w) >> 8)); }
@@ -22,6 +24,7 @@
     } }
 #define send_code(s, c, tree) send_bits(s, tree[c].Code, tree[c].Len)
 
+// Writes the header of a dynamic block: the three counts and the trees.
 void send_all_trees(deflate_state *s, int lcodes, int dcodes, int blcodes)
 
 {

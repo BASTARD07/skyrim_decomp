@@ -7,3 +7,6 @@
 
 #include "FreeFunction_a95710.h"
 
+extern const char kTooFarBack[];  // data: 0x19b73d0
+extern const char kBadDistance[];  // data: 0x19b73f0
+extern const char kBadLiteral[];  // data: 0x19b7408

@@ -15,6 +15,7 @@
      match_head = s->prev[(str) & s->w_mask] = s->head[s->ins_h], s->head[s->ins_h] = (Pos)(str))
 #define CLEAR_HASH(s) s->head[s->hash_size-1] = NIL; memset((Bytef *)s->head, 0, (unsigned)(s->hash_size-1)*sizeof(*s->head));
 
+// Fills the window from a dictionary before compression starts.
 int deflateSetDictionary(z_streamp strm, const Bytef *dictionary, uInt dictLength)
 
 {

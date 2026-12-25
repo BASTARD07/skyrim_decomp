@@ -22,6 +22,7 @@ static inline unsigned long gf2_matrix_times(unsigned long *mat, unsigned long v
     return sum;
 }
 
+// Squares a 32 by 32 matrix over GF(2).
 void gf2_matrix_square(unsigned long *square, unsigned long *mat)
 {
     int n;

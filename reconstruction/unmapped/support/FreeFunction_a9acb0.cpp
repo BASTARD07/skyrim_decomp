@@ -22,6 +22,7 @@ static inline unsigned long gf2_matrix_times(unsigned long *mat, unsigned long v
     return sum;
 }
 
+// Combines the CRC-32 values of two adjacent blocks.
 extern "C" unsigned long crc32_combine_(unsigned long crc1, unsigned long crc2, long long len2)
 {
     int n;

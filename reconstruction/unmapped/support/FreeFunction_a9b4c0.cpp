@@ -12,6 +12,7 @@
 #define ENOUGH_LENS 852
 #define ENOUGH_DISTS 592
 
+// Builds the decoding tables for a set of code lengths.
 int inflate_table(codetype type, unsigned short *lens, unsigned codes, code * *table, unsigned *bits, unsigned short *work)
 
 {

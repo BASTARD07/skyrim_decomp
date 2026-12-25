@@ -11,6 +11,7 @@
 #define pqremove(s, tree, top) \
     { top = s->heap[SMALLEST]; s->heap[SMALLEST] = s->heap[s->heap_len--]; pqdownheap(s, tree, SMALLEST); }
 
+// Builds one Huffman tree and sets its code lengths and codes.
 void build_tree(deflate_state *s, tree_desc *desc)
 
 {
