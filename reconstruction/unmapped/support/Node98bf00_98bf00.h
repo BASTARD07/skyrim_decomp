@@ -18,6 +18,9 @@ struct Point98bf00
 // A color without an alpha channel.
 struct Color98bf00
 {
+    // Starts black, like the merged NiColor of BSEffectShaderPropertyColorController_157c540.h.
+    Color98bf00() : red(0.0f), green(0.0f), blue(0.0f) {}
+
     // Copies the three parts one by one.
     Color98bf00(const Color98bf00& a_other) : red(a_other.red), green(a_other.green), blue(a_other.blue) {}
 
