@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ColorFade, Color814ae0, SetColors, SetFlag, a_flag, a_from, a_isSet, a_other, a_to, b, current, flags, from, g, isFading, kIsFading, r, to, unk00, unk84: GUESS(low)

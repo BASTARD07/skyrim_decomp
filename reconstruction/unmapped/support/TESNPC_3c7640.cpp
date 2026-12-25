@@ -9,7 +9,8 @@
 // Adapted bodies: none.
 #include "TESNPC_3c7640.h"
 
-// Changes nothing for an amount that is not positive. Health, magicka and stamina are not limited here.
+// An amount that is not positive changes no value, but a_isAtMaximum is still set to false. Only skills have a maximum here.
+// BUG: original adds in 8 bits for a skill and in 16 bits for the others, so a large sum wraps, for a skill before the maximum is tested.
 std::int32_t TESNPC::AddToBaseValue(std::int32_t a_actorValue, std::int32_t a_amount, bool& a_isAtMaximum)
 {
     a_isAtMaximum = false;

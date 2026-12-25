@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x814ae0 ColorFade::SetColors
@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "ColorFade_814ae0.h"
 
-// Stores both colors and marks a fade when they differ.
+// Stores both colors. Sets the fade mark when they differ and clears it when they are equal.
 void ColorFade::SetColors(const Color814ae0& a_from, const Color814ae0& a_to)
 {
     from = a_from;

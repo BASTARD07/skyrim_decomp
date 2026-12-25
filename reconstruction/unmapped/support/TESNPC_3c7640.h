@@ -96,7 +96,7 @@ struct TESNPC
     void TESNPCSaveBase(BGSSaveFormBuffer*);
     void SaveGame(BGSSaveFormBuffer*);
 
-    // Adds to a skill, health, magicka or stamina. Returns the part that a skill could not take because of its maximum.
+    // Adds to a skill, health, magicka or stamina. Returns by how much the new number of a skill was above the maximum, or zero.
     std::int32_t AddToBaseValue(std::int32_t a_actorValue, std::int32_t a_amount, bool& a_isAtMaximum);  // compared: 0x3c7160
 };
 static_assert(sizeof(TESNPC) == 0x268, "NPC layout size");

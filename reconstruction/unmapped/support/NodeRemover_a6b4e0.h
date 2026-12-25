@@ -39,7 +39,7 @@ struct Nodesa6b4e0
     std::uint32_t count;  // 10
 };
 
-void Functiona76bb0(Nodea6b4e0* a_node, const Nodesa6b4e0& a_nodes, bool a_flag);  // callee at 0xa76bb0
+void Functiona76bb0(Nodea6b4e0* a_node, const Nodesa6b4e0& a_nodes, bool a_flag);  // callee at 0xa76bb0; it takes a node out of the list
 
 class NodeRemover
 {

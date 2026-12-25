@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "NodeRemover_a6b4e0.h"
 
-// Names are compared with upper and lower case.
+// Visits all nodes in order. For each node with this name, it refreshes the content with the key of the node, then passes the node and the
+// list on to the second function.
 void NodeRemover::Remove(const Texta6b4e0& a_name, const Nodesa6b4e0& a_nodes)
 {
     for (std::uint32_t i = 0; i < a_nodes.count; ++i) {
