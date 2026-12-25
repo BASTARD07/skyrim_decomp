@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // ActorBase81b6d0, Actor81b6d0, GroupMember81b6d0, CombatGroup81b6d0: GUESS(low) STANDIN
-// unk08, Function6c9870, BGSWorldLocation, Function2f0b70, a_out, ActorRef81b6d0, handle, unk04, Function81b6d0, a_unk1, a_unk2, a_unk3, unk00, members, unk28, count, limit, memberCount, i, member, place, GetDistanceSquared, unk10, unk18: GUESS(low)
+// unk08, Function6c9870, Function2f0b70, a_out, ActorRef81b6d0, handle, unk04, Function81b6d0, a_unk1, a_unk2, a_unk3, unk00, members, unk28, count, limit, memberCount, i, member, place, unk10, unk18: GUESS(low)
 // BGSWorldLocation, GetDistanceSquared: from skyrim_shared/forms/BGSWorldLocation_2a0ef0.h, labelled there
 #pragma once
 

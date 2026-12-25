@@ -21,6 +21,7 @@ public:
     ~NullMovementState12207f0() override {}
 };
 
+// guess: gives the one state of that kind, made at the first use.
 inline MovementState12207f0* GetNullMovementState12207f0()
 {
     static NullMovementState12207f0 state;

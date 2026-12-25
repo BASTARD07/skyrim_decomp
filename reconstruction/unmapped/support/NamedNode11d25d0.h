@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // BSFixedString11d25d0, NameText11d25d0, NamedNode11d25d0: GUESS(low) STANDIN
-// a_text, a_other, data, GetEmptyString, empty, text, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, name: GUESS(low)
+// a_text, a_other, data, GetEmptyString11d25d0, empty, text, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, name: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -18,7 +18,7 @@ public:
 };
 
 // guess: the empty string that all share.
-inline const BSFixedString11d25d0& GetEmptyString()
+inline const BSFixedString11d25d0& GetEmptyString11d25d0()
 {
     static BSFixedString11d25d0 empty("");
     return empty;
@@ -29,7 +29,7 @@ class NameText11d25d0
 {
 public:
     NameText11d25d0() :
-        text(GetEmptyString())
+        text(GetEmptyString11d25d0())
     {
     }
 

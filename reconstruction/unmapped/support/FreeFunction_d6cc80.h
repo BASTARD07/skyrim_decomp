@@ -10,6 +10,7 @@
 
 struct EntryTarget_d6cc80;
 
+// guess: destroys an entry that nobody holds any more.
 void Helper_d0a7e0(EntryTarget_d6cc80* entry);
 
 struct EntryTarget_d6cc80
@@ -35,13 +36,11 @@ struct Array_d6cc80 {
     std::size_t capacity;
 };
 
-void Helper_d0a7e0(EntryTarget_d6cc80* entry);
-
 void Reserve_d00720(Array_d6cc80* self, const Array_d6cc80* owner, std::size_t newCapacity);
 
 void Functiond6cc80(Array_d6cc80* self, const Handle_d6cc80* value);
 
-// guess: invokes Helper_d0a7e0 on each non-null handle in reverse order across the range.
+// guess: lets go of the handles of a range, the last one first.
 static inline void DestroyRange_d6cc80(Handle_d6cc80* data, std::size_t count)
 {
     Handle_d6cc80* cur = data + count - 1;

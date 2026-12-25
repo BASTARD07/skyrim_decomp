@@ -105,8 +105,7 @@ private:
     }
 };
 
-// guess: the two kinds of buffer that such a composite has in the image. Neither shows in the update.
-
+// guess: the buffer that this composite has; it does not show in the update.
 class OtherBuffer130a960;
 
 // guess: a composite that can be asked to stop.

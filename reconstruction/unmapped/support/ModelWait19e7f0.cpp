@@ -11,40 +11,34 @@
 void ModelWait19e7f0::Function19e7f0()
 {
     const std::uint32_t count = models.size;
-    if (count != 0) {
-        std::size_t i = 0;
-        std::size_t left = count;
-        do {
-            Elem153290* const list = models.capacity < 0 ? models.local : models.heap;
-            ResourceMgr153290* const manager = g_mgr153290;
-            Elem153290* const model = &list[i];
-            if (model->entry) {
-                std::uint32_t state = model->entry->GetState();
-                std::uint32_t tries = 8;
-                bool done = false;
-                while (!done) {
-                    switch (state) {
-                    case 0:
-                    case 0x30000000:
-                    case 0x40000000:
-                    case 0x50000000:
-                        done = true;
-                        break;
-                    default:
-                        if (tries == 0) {
-                            manager->subD0.Func152b50(model->entry);
-                        } else {
-                            manager->Func0ecd910(0);
-                            --tries;
-                        }
-                        state = model->entry->GetState();
-                        break;
+    for (std::uint32_t i = 0; i < count; ++i) {
+        Elem153290* const list = models.capacity < 0 ? models.local : models.heap;
+        ResourceMgr153290* const manager = g_mgr153290;
+        Elem153290* const model = &list[i];
+        if (model->entry) {
+            std::uint32_t state = model->entry->GetState();
+            std::uint32_t tries = 8;
+            bool done = false;
+            while (!done) {
+                switch (state) {
+                case 0:
+                case 0x30000000:
+                case 0x40000000:
+                case 0x50000000:
+                    done = true;
+                    break;
+                default:
+                    if (tries == 0) {
+                        manager->subD0.Func152b50(model->entry);
+                    } else {
+                        manager->Func0ecd910(0);
+                        --tries;
                     }
+                    state = model->entry->GetState();
+                    break;
                 }
             }
-            ++i;
-            --left;
-        } while (left != 0);
+        }
     }
     unk50 = 0;
 }

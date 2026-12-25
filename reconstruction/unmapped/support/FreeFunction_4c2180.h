@@ -55,7 +55,7 @@ struct RefArray_4c2180
 {
     RefPtr_4c2180* Data()
     {
-        return static_cast<RefPtr_4c2180*>(data00);
+        return data00;
     }
 
     RefPtr_4c2180& operator[](std::uint32_t a_index)
@@ -83,9 +83,9 @@ struct RefArray_4c2180
         }
     }
 
-    void*         data00;
-    std::uint8_t  unk08[0x8];
-    std::uint32_t size10;
+    RefPtr_4c2180* data00;  // 00
+    std::uint64_t  unk08;   // 08
+    std::uint32_t  size10;  // 10
 };
 
 struct Manager_4c2180

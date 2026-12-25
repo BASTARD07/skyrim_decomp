@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Item13f7a50, Text13f7a50, Element13fb6b0: GUESS(low) STANDIN
-// a_other, Function126fe60, a_flags, unk000, _Uninitialized_move, HookedVectorAllocator, HookedVector, _Emplace_reallocate, Room, first, last, blockEnd, length, local, count, room, unk720, unk724, unk728, unk730, unk738, unk798, unk7A0: GUESS(low)
+// a_other, Function126fe60, a_item, a_flags, unk000, _Uninitialized_move, HookedVectorAllocator, HookedVector, _Emplace_reallocate, Room, first, last, blockEnd, length, local, count, room, unk720, unk724, unk728, unk730, unk738, unk798, unk7A0: GUESS(low)
 #pragma once
 
 #include "unmapped/support/HookedVectorAllocator_1263b90.h"
@@ -28,15 +28,18 @@ struct Element13fb6b0
     std::uint64_t unk000[112];  // 000
 };
 
+struct Item13f7a50;
+
+// guess: clears the list of an item, frees its blocks, and frees the item too when bit 0 of the flags is set.
+// noexcept: the exception data of 0x126fe60 has a terminate state that covers its calls.
+void Function126fe60(Item13f7a50* a_item, std::uint32_t a_flags) noexcept;  // callee at 0x126fe60
+
 // guess: a list with room for two elements in place, some values and two more vectors.
 struct Item13f7a50
 {
     Item13f7a50(Item13f7a50&& a_other);  // callee at 0x13f2d00
-    ~Item13f7a50() { Function126fe60(0); }
-
-    // guess: destroys the item, and frees it when the flag is set.
-    // noexcept: it stands for the deleting destructor that the compiler makes from the item's destructor, and destructors do not throw
-    void Function126fe60(std::uint32_t a_flags) noexcept;
+    // guess: empties the list and gives the blocks back; with 0 the item's own memory is left alone.
+    ~Item13f7a50() { Function126fe60(this, 0); }
 
     void*             first;     // 000
     void*             last;      // 008
@@ -52,5 +55,6 @@ struct Item13f7a50
     Text13f7a50<0x40> unk7A0;    // 7A0
 };
 
+// noinline: the target calls this copy out of line, at 0x13f8d40.
 template <>
-Item13f7a50* std::_Uninitialized_move<Item13f7a50*, Item13f7a50*, HookedVectorAllocator<Item13f7a50>>(Item13f7a50* const, Item13f7a50* const, Item13f7a50*, HookedVectorAllocator<Item13f7a50>&);  // callee at 0x13f8d40
+Item13f7a50* std::_Uninitialized_move<Item13f7a50*, Item13f7a50*, HookedVectorAllocator<Item13f7a50>>(Item13f7a50* const, Item13f7a50* const, Item13f7a50*, HookedVectorAllocator<Item13f7a50>&);

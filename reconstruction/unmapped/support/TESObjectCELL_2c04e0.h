@@ -71,7 +71,7 @@ template <class T>
 class NiPointer2c04e0
 {
 public:
-    // guess: shares the object of the other pointer.
+    // guess: shares the object of the other pointer. The copy shape is that of the merged bsscript/SkyrimVM_9ddd80.h and bsshader/ShadowSceneNode.h.
     NiPointer2c04e0(const NiPointer2c04e0& a_rhs) : ptr(a_rhs.ptr)
     {
         ptr = Retain(a_rhs.ptr);
@@ -314,12 +314,12 @@ public:
 
 extern Manager2c04e0* g_manager2c04e0;  // data at 0x21a05a8
 
-// guess: holds a spin lock for the length of a scope.
+// guess: holds a spin lock for the length of a scope. The shape, with a test in the destructor only, is that of BSAutoLock in the merged bsshader/ShadowSceneNode_R4.h.
 class SpinGuard2c04e0
 {
 public:
-    explicit SpinGuard2c04e0(BSSpinLock2c04e0& a_lock) :
-        lock(&a_lock)
+    explicit SpinGuard2c04e0(BSSpinLock2c04e0* a_lock) :
+        lock(a_lock)
     {
         lock->Lock();
     }

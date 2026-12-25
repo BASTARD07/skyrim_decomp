@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Item123cd00: GUESS(low) STANDIN
-// unk00, Compare123cd00, a_left, a_right, Function123cd00, middle, unk04, unk08, unk10: GUESS(low)
+// unk00, Compare123cd00, a_left, a_right, Function123cd00, middle, unk04, unk08, unk0C, unk10: GUESS(low)
 #pragma once
 
 #include "unmapped/support/HeapSortArray_ce0f40.h"

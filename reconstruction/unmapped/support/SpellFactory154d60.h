@@ -4,13 +4,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_d_f4.cpp:148
 // Adapted bodies: SpellItem::SpellItem, from the cited sibling source (CC0-1.0)
 // SpellItemData, SpellFactory154d60: GUESS(low) STANDIN
-// GetDefaultObject_154440, a_index, costOverride, flags, spellType, chargeTime, castingType, delivery, castDuration, range, castingPerk, a_size, MemoryManager, Instance, Allocate, InitializeData_1500b0, kFormTypeIndex, kSpellFormType, kEitherHandEquipIndex, unk08, equipType, Create: GUESS(low)
+// Function154440, costOverride, flags, spellType, chargeTime, castingType, delivery, castDuration, range, castingPerk, a_size, MemoryManager, Instance, Allocate, InitializeData_1500b0, kSpellFormType, kEitherHandEquipIndex, equipType, Create: GUESS(low)
 // SpellItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSEquipSlot, BGSPerk, TESForm, BGSEquipType, BGSMenuDisplayObject, BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, GetEquipSlot, SetEquipSlot, a_slot, equipSlot, menuDispObject, fileOffset, descriptionText, MagicItem, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSEquipSlot, BGSPerk, BGSEquipType, BGSMenuDisplayObject, BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, GetEquipSlot, SetEquipSlot, a_slot, equipSlot, menuDispObject, fileOffset, descriptionText, MagicItem, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDescription154d60: GUESS(low) STANDIN; partial view of the type of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
 #pragma once
 
 #include "bscore/MemoryManager.h"
+#include "unmapped/support/FreeFunction_154440.h"
 #include "unmapped/support/MagicItem_14fff0.h"
 
 #include <cstddef>
@@ -19,11 +20,6 @@
 class BGSEquipSlot;
 
 class BGSPerk;
-
-class TESForm;
-
-// guess: returns one of the game's default objects by its index.
-TESForm* GetDefaultObject_154440(std::int32_t a_index);
 
 class BGSEquipType : public BaseFormComponent
 {
@@ -87,16 +83,13 @@ public:
     SpellItemData data;  // C0
 };
 
-// guess: where the form type stands in the part of the form that the shared header leaves unnamed.
-constexpr std::size_t kFormTypeIndex = 0x1A - 0x08;
-
 constexpr std::uint8_t kSpellFormType = 0x16;
 
 constexpr std::int32_t kEitherHandEquipIndex = 0x15;
 // guess: makes a spell with the default record values and the equip slot that either hand can use.
 inline SpellItem::SpellItem()
 {
-    unk08[kFormTypeIndex] = kSpellFormType;
+    formType = kSpellFormType;
     data.costOverride = -1;
     data.flags = 0;
     data.spellType = 0;
@@ -108,7 +101,7 @@ inline SpellItem::SpellItem()
     data.castingPerk = nullptr;
     InitializeData_1500b0();
     BGSEquipType* equipType = this;
-    equipType->SetEquipSlot(reinterpret_cast<BGSEquipSlot*>(GetDefaultObject_154440(kEitherHandEquipIndex)));
+    equipType->SetEquipSlot(reinterpret_cast<BGSEquipSlot*>(Function154440(kEitherHandEquipIndex)));
 }
 // guess: the object that makes spells.
 class SpellFactory154d60

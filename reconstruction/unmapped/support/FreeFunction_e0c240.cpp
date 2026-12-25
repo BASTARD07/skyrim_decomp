@@ -11,7 +11,7 @@
 void Functione0c240(Streame0c240* a_stream)
 {
     const ResourceIde0c240 id(a_stream->ReadU16());
-    LogMessaged2b8b0(a_stream->log, g_text1a3d130, id.value);
+    LogMessaged2b8b0(&a_stream->log, g_text1a3d130, id.value);
     Resourcee0c240* resource = new (a_stream->loadData->allocator) Resourcee0c240(a_stream->unk40);
     resource->Read(a_stream, id);
     a_stream->loadData->AddResource(id, resource);

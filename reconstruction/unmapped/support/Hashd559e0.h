@@ -1,6 +1,6 @@
-// Source exposure: mixed (this project's unit for 0xd55680; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers, by way of GHashSetBase_d559e0.h; this project's unit for 0xd55680; the pinned image listing).
+// Code origin: the compared body is the adapted one of GHashSetBase_d559e0.h; the types of the keys and values are original, from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Resourced559e0, Pointerd559e0, Hashd559e0: GUESS(low) STANDIN
 // Functioncf3250, unk00, unk10, object, Tabled559e0: GUESS(low)
 #pragma once
@@ -39,8 +39,10 @@ struct Hashd559e0
 
 using Tabled559e0 = GHashSetBase_d559e0<Pointerd559e0, Hashd559e0, GlobalHashAllocator_d559e0<2>, GHashsetCachedEntry_d559e0<Pointerd559e0, Hashd559e0>>;
 
+// noinline: the target calls this copy out of line, at 0xd45400.
 template <>
-void Tabled559e0::Clear();  // callee at 0xd45400
+void Tabled559e0::Clear();
+// noinline: the target calls this copy out of line, at 0xd3d630.
 template <>
 template <>
-void Tabled559e0::Add<Pointerd559e0>(void* a_memAddr, const Pointerd559e0& a_key, UPInt a_hashValue);  // callee at 0xd3d630
+void Tabled559e0::Add<Pointerd559e0>(void* a_memAddr, const Pointerd559e0& a_key, UPInt a_hashValue);

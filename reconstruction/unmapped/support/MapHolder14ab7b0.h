@@ -2,13 +2,14 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // ScrapHeapcdf660, ScrapMapEntry, ScrapMapStorage, ScrapMap14ab7b0, MapHolder14ab7b0, MapOwner14ab7b0: GUESS(low) STANDIN
-// Functioncdf660, a_size, a_alignment, Functioncdfc60, a_memory, Functioncdd7e0, MemoryManager, a_manager, a_unk2, GetThreadScrapHeap, Instance, g_sentinel20d65e4, heap, entries, capacity, free, lastFree, sentinel, unk00, storage, memory, map, Function14ab7b0, holder, made, old: GUESS(low)
+// Functioncdf660, a_size, a_alignment, Functioncdfc60, a_memory, Functioncdd7e0, MemoryManager, a_manager, a_unk2, GetThreadScrapHeap, Instance, g_sentinel20d65e4, heap, entries, capacity, free, lastFree, sentinel, unk00, storage, memory, map, Function14ab7b0, holder, unique_ptr, reset, get: GUESS(low)
 #pragma once
 
 #include "bscore/MemoryManager.h"
 
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 
 class ScrapHeapcdf660
 {
@@ -97,6 +98,6 @@ class MapOwner14ab7b0
 public:
     MapHolder14ab7b0* Function14ab7b0();
 
-    std::uint64_t     unk00;   // 00
-    MapHolder14ab7b0* holder;  // 08
+    std::uint64_t                     unk00;   // 00
+    std::unique_ptr<MapHolder14ab7b0> holder;  // 08
 };

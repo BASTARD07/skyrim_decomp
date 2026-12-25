@@ -21,7 +21,9 @@ struct Item127ac10
     std::uint64_t                  unk28;  // 28
 };
 
+// noinline: the target calls this copy out of line, at 0x1279900.
 template <>
-Item127ac10* std::_Uninitialized_move<Item127ac10*, Item127ac10*, HookedVectorAllocator<Item127ac10>>(Item127ac10* const, Item127ac10* const, Item127ac10*, HookedVectorAllocator<Item127ac10>&);  // callee at 0x1279900
+Item127ac10* std::_Uninitialized_move<Item127ac10*, Item127ac10*, HookedVectorAllocator<Item127ac10>>(Item127ac10* const, Item127ac10* const, Item127ac10*, HookedVectorAllocator<Item127ac10>&);
+// noinline: the target calls this copy out of line, at 0x127aaf0.
 template <>
-void HookedVector<Item127ac10>::_Change_array(Item127ac10* const, const std::size_t, const std::size_t);  // callee at 0x127aaf0
+void HookedVector<Item127ac10>::_Change_array(Item127ac10* const, const std::size_t, const std::size_t);

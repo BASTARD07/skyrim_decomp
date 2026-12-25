@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142700040.cpp:1
 // Adapted bodies: BoundScript::Create, BoundScript::operator new and the assignment of the pointer to the script, from the cited sibling source (CC0-1.0)
 // BSFixedString: GUESS(low) STANDIN
-// BSScript, unk00, a_result, a_type, a_diffType, a_other, a_size, a_settingCount, MemoryManager, Instance, Allocate, a_memory, GetSettings, count, unk04, name, diffType, unk14, a_settings, kScriptContext, ScopedCtx_147420, context, settingCount, unk08, unk10, unk18: GUESS(low)
+// BSScript, unk00, a_result, a_type, a_diffType, a_other, a_size, a_settingCount, MemoryManager, Instance, Allocate, a_memory, refCount, count, unk04, name, diffType, unk14, a_settings, kScriptContext, ScopedCtx_147420, context, settingCount, unk08, unk10, unk18: GUESS(low)
 // Create, PropertySetting, DiffType, DIFF_NONE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BoundScript1497ef0: GUESS(low) STANDIN; partial view of the type of that name without the address in momusdigital/f4_decomp@ac7151ed
 #pragma once
@@ -47,8 +47,6 @@ namespace BSScript
             return MemoryManager::Instance().Allocate(a_size + a_settingCount * sizeof(PropertySetting), 0, false);
         }
         static void operator delete(void* a_memory, std::uint32_t a_settingCount);  // callee at 0x1499750
-
-        const PropertySetting* GetSettings() const { return count ? reinterpret_cast<const PropertySetting*>(this + 1) : nullptr; }
 
         // volatile: changed only through the interlocked intrinsics
         volatile long refCount;      // 00

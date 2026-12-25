@@ -12,6 +12,6 @@ NameText34c4c0::NameText34c4c0(const char* a_text) :
     text(a_text)
 {
     if (!a_text) {
-        text = GetEmptyString();
+        text = GetEmptyString34c4c0();
     }
 }

@@ -10,15 +10,8 @@
 // guess: gives the map, and makes it when there is none yet.
 MapHolder14ab7b0* MapOwner14ab7b0::Function14ab7b0()
 {
-    if (holder) {
-        return holder;
+    if (!holder) {
+        holder.reset(new MapHolder14ab7b0);
     }
-    MapHolder14ab7b0* const made = new MapHolder14ab7b0;
-    MapHolder14ab7b0* const old = holder;
-    holder = made;
-    if (old) {
-        delete old;
-        return holder;
-    }
-    return made;
+    return holder.get();
 }

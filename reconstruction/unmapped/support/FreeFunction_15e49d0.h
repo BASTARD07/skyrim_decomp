@@ -11,7 +11,6 @@
 #include <cstdint>
 #include <functional>
 
-// guess: a command with the count of its owners in front of it.
 // guess: what a command does when it runs.
 struct Command12af60
 {
@@ -23,6 +22,7 @@ struct Command12af60
 class CommandBlock12af60
 {
 public:
+    // declared only; what it does with the third value is not known
     CommandBlock12af60(const std::uint32_t& a_kind, const std::function<void()>& a_callback, const std::uint32_t& a_unk3);
 
     virtual ~CommandBlock12af60();

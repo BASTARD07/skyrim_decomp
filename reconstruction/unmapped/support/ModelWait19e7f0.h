@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // ModelList19e7f0, ModelWait19e7f0: GUESS(low) STANDIN
-// capacity, unk04, Elem153290, heap, local, size, Function19e7f0, unk00, unk50, unk54, models, count, i, left, list, ResourceMgr153290, manager, g_mgr153290, model, entry, state, GetState, tries, done, subD0, Func152b50, Func0ecd910: GUESS(low)
+// capacity, unk04, Elem153290, heap, local, size, Function19e7f0, unk00, unk50, unk54, models, count, i, list, ResourceMgr153290, manager, g_mgr153290, model, entry, state, GetState, tries, done, subD0, Func152b50, Func0ecd910: GUESS(low)
 #pragma once
 
 #include "unmapped/support/FreeFunction_153290.h"

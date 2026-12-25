@@ -21,6 +21,6 @@ namespace BSScript
     {
         ScopedCtx_147420 context(kScriptContext);
         const std::uint32_t settingCount = a_other.count;
-        a_result = new (settingCount) BoundScript14981d0(reinterpret_cast<const BSFixedString&>(a_other.name), a_other.diffType, settingCount, settingCount ? reinterpret_cast<const PropertySetting*>(&a_other + 1) : nullptr);
+        a_result = new (settingCount) BoundScript14981d0(a_other.name, a_other.diffType, settingCount, settingCount ? reinterpret_cast<const PropertySetting*>(&a_other + 1) : nullptr);
     }
 }

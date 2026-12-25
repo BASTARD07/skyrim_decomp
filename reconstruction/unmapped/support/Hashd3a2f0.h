@@ -1,6 +1,6 @@
-// Source exposure: mixed (this project's unit for 0xd55680; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers, by way of GHashSetBase_d559e0.h; this project's unit for 0xd55680; the pinned image listing).
+// Code origin: the compared body is the adapted one of GHashSetBase_d559e0.h; the types of the keys and values are original, from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Keyd3a2f0, Valuesd3a2f0, Hashd3a2f0: GUESS(low) STANDIN
 // unk00, unk04, unk08, unk0A, unk0C, a_other, hash, Noded3a2f0, Tabled3a2f0, data, size, capacity: GUESS(low)
 #pragma once
@@ -47,8 +47,10 @@ using Noded3a2f0 = GHashNode_d559e0<Keyd3a2f0, Valuesd3a2f0, Hashd3a2f0>;
 
 using Tabled3a2f0 = GHashSetBase_d559e0<Noded3a2f0, Noded3a2f0::NodeHashF, AutoHashAllocator_d559e0<0x143>, GHashsetCachedEntry_d559e0<Noded3a2f0, Noded3a2f0::NodeHashF>>;
 
+// noinline: the target calls this copy out of line, at 0xd31410.
 template <>
-void Tabled3a2f0::Clear();  // callee at 0xd31410
+void Tabled3a2f0::Clear();
+// noinline: the target calls this copy out of line, at 0xd2fc20.
 template <>
 template <>
-void Tabled3a2f0::Add<Noded3a2f0>(void* a_memAddr, const Noded3a2f0& a_key, UPInt a_hashValue);  // callee at 0xd2fc20
+void Tabled3a2f0::Add<Noded3a2f0>(void* a_memAddr, const Noded3a2f0& a_key, UPInt a_hashValue);

@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // GraphForm38e660, GraphArgument38e660: GUESS(low) STANDIN
-// unk08, unk18, unk1B, unk1C, IAnimationGraphManagerHolder_6b7b30, holder, unk00, unk10, Function38cff0, a_unk1, a_unk2, a_unk3, Function38e660, form, value, GraphManagerPtr_6b7b30, manager, GetAnimationGraphManagerImpl, BSAnimationGraphManager_6b7b30, owner, ptr, AutoMemContext, context, SpinGuard_6b7b30, guard, lock, i, graphs, size, graph, Data: GUESS(low)
+// unk08, unk18, unk1B, unk1C, holder, unk00, unk10, Function38cff0, a_unk1, a_unk2, a_unk3, Function38e660, form, value, manager, GetAnimationGraphManagerImpl, owner, ptr, context, guard, lock, i, graphs, size, graph, Data: GUESS(low)
 // IAnimationGraphManagerHolder_6b7b30, BSAnimationGraphManager_6b7b30, GraphManagerPtr_6b7b30, GraphPtr_6b7b30, GraphArray_6b7b30, SpinGuard_6b7b30, AutoMemContext: from gamebryo/nianimation/IAnimationGraphManagerHolder_6b7b30.h and what it includes, labelled there
 // formType: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once

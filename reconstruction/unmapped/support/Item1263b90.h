@@ -11,7 +11,6 @@
 #include <cstdint>
 #include <vector>
 
-// guess: a text with room for 64 characters.
 // guess: a text with room for Room characters in place; a longer one is kept in a block of its own.
 template <std::size_t Room>
 struct Text1263b90
@@ -34,12 +33,16 @@ public:
     Text1263b90<0x40> text;  // 00
 };
 
+// noinline: the target calls this copy out of line, at 0x1273450.
 template <>
-bool HookedVector<Item1263b90>::_Buy(const std::size_t);  // callee at 0x1273450
+bool HookedVector<Item1263b90>::_Buy(const std::size_t);
+// noinline: the target calls this copy out of line, at 0x1264ee0.
 template <>
-void std::_Destroy_range<HookedVectorAllocator<Item1263b90>>(Item1263b90*, Item1263b90*, HookedVectorAllocator<Item1263b90>&);  // callee at 0x1264ee0
+void std::_Destroy_range<HookedVectorAllocator<Item1263b90>>(Item1263b90*, Item1263b90*, HookedVectorAllocator<Item1263b90>&);
+// noinline: the target calls this copy out of line, at 0x1268810.
 template <>
 template <>
-Item1263b90* HookedVector<Item1263b90>::_Ucopy<const Item1263b90*>(const Item1263b90*, const Item1263b90*, Item1263b90*);  // callee at 0x1268810
+Item1263b90* HookedVector<Item1263b90>::_Ucopy<const Item1263b90*>(const Item1263b90*, const Item1263b90*, Item1263b90*);
+// noinline: the target calls this copy out of line, at 0x12648f0.
 template <>
-Item1263b90* std::_Copy_unchecked<const Item1263b90*, Item1263b90*>(const Item1263b90*, const Item1263b90*, Item1263b90*);  // callee at 0x12648f0
+Item1263b90* std::_Copy_unchecked<const Item1263b90*, Item1263b90*>(const Item1263b90*, const Item1263b90*, Item1263b90*);

@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // BSFixedString34c4c0, NameText34c4c0: GUESS(low) STANDIN
-// a_text, a_other, data, GetEmptyString, empty, text: GUESS(low)
+// a_text, a_other, data, GetEmptyString34c4c0, empty, text: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -19,7 +19,7 @@ public:
 };
 
 // guess: the empty string that all share.
-inline const BSFixedString34c4c0& GetEmptyString()
+inline const BSFixedString34c4c0& GetEmptyString34c4c0()
 {
     static BSFixedString34c4c0 empty("");
     return empty;

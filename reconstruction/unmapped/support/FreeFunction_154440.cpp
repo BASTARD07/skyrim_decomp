@@ -4,15 +4,15 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0x154440 Function154440
-// CI hash: 0x154440 ?Function154440@@YAPEAVFactory154440@@H@Z
+// CI hash: 0x154440 ?Function154440@@YAPEAVTESForm@@H@Z
 #include "FreeFunction_154440.h"
 
-// guess: gives the factory of a number, if there is one.
-Factory154440* Function154440(int a_index)
+// guess: gives one of the default objects by its number, or null when there is none.
+TESForm* Function154440(int a_index)
 {
-    static FactoryTable154440 table;
+    static DefaultObjects154440 table;
     if (table.present[a_index]) {
-        return table.factories[a_index];
+        return table.objects[a_index];
     }
     return nullptr;
 }

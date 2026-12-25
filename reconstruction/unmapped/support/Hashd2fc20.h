@@ -1,6 +1,6 @@
-// Source exposure: mixed (this project's unit for 0xd2ff80; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers, by way of GHashSetBase_d559e0.h; this project's unit for 0xd2ff80; the pinned image listing).
+// Code origin: the compared body is the adapted one of GHashSetBase_d559e0.h; the types of the keys and values are original, from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Keyd2fc20, Valuesd2fc20, Hashd2fc20: GUESS(low) STANDIN
 // unk00, unk04, unk08, unk0A, unk0C, a_other, hash, Noded2fc20, Tabled2fc20, data, size, capacity: GUESS(low)
 #pragma once
@@ -47,5 +47,6 @@ using Noded2fc20 = GHashNode_d559e0<Keyd2fc20, Valuesd2fc20, Hashd2fc20>;
 
 using Tabled2fc20 = GHashSetBase_d559e0<Noded2fc20, Noded2fc20::NodeHashF, AutoHashAllocator_d559e0<0x143>, GHashsetCachedEntry_d559e0<Noded2fc20, Noded2fc20::NodeHashF>>;
 
+// noinline: the target calls this copy out of line, at 0xd3a2f0.
 template <>
-void Tabled2fc20::SetRawCapacity(void* a_memAddr, UPInt a_newSize);  // callee at 0xd3a2f0
+void Tabled2fc20::SetRawCapacity(void* a_memAddr, UPInt a_newSize);

@@ -1,7 +1,7 @@
 // Source exposure: mixed (this project's unit for 0xe0c400; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// Allocatore0c240, Streame0c240, ResourceIde0c240, Resourcee0c240, LoadDatae0c240: GUESS(low) STANDIN
+// Allocatore0c240, Streame0c240, ResourceIde0c240, Resourcee0c240, LoadDatae0c240, Loge0c240: GUESS(low) STANDIN
 // Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Alloc, a_size, a_info, a_value, value, a_unk1, Release, Read, a_stream, a_id, a_allocator, unk00, id, unk1C, AddResource, a_resource, allocator, ReadU16, log, loadData, unk40, g_text1a3d130, LogMessaged2b8b0, a_log, a_format, Functione0c240, resource, a_other, Functiond7da90: GUESS(low)
 #pragma once
 
@@ -76,19 +76,25 @@ public:
     Allocatore0c240* allocator;  // 38
 };
 
+// guess: where the messages of a load go; its members are not worked out.
+struct Loge0c240
+{
+    std::uint64_t unk00[3];  // 00
+};
+
 class Streame0c240
 {
 public:
     std::uint16_t ReadU16();                                        // callee at 0xd4faa0
 
-    std::uint64_t   unk00[4];   // 00
-    std::uint8_t    log[0x18];  // 20
-    LoadDatae0c240* loadData;   // 38
-    void*           unk40;      // 40
+    std::uint64_t   unk00[4];  // 00
+    Loge0c240       log;       // 20
+    LoadDatae0c240* loadData;  // 38
+    void*           unk40;     // 40
 };
 
 // guess: the message's format; its text is not reproduced.
 extern const char g_text1a3d130[];
 
-void LogMessaged2b8b0(void* a_log, const char* a_format, ...);
+void LogMessaged2b8b0(Loge0c240* a_log, const char* a_format, ...);
 void Functione0c240(Streame0c240* a_stream);

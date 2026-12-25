@@ -10,7 +10,6 @@
 // guess: under a write lock on g_rwLock_31ecc68, unregisters each entry in a_array, releases all element references, and frees the array storage.
 void Function4c2180(RefArray_4c2180* a_array)
 {
-    // NOTE: original function does not check a_array for null.
     WriteLockGuard_4c2180 guard(g_rwLock_31ecc68);
 
     for (std::uint32_t i = 0u; i < a_array->size10; ++i) {

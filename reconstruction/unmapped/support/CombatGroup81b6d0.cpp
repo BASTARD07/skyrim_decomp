@@ -17,6 +17,7 @@ Actor81b6d0* CombatGroup81b6d0::Function81b6d0(const BGSWorldLocation& a_unk1, f
         if (member && member.get() != a_unk3 && member->Function6c9870()) {
             BGSWorldLocation place;
             member->Function2f0b70(place);
+            // the test asks whether the member is too far, so a distance that is not a number counts as near
             if (!(a_unk1.GetDistanceSquared(place) >= limit)) {
                 return member.get();
             }

@@ -3,21 +3,20 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142700040.cpp:1
 // Adapted bodies: BoundScript::Create, BoundScript::operator new and the assignment of the pointer to the script, from the cited sibling source (CC0-1.0)
-// BSFixedString: GUESS(low) STANDIN
-// BSScript, unk00, a_result, a_other, a_size, a_settingCount, MemoryManager, Instance, Allocate, a_memory, GetSettings, count, unk04, name, diffType, unk14, a_type, a_diffType, a_settings, kScriptContext, ScopedCtx_147420, context, settingCount, unk08, unk10, unk18: GUESS(low)
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+// BSScript, unk00, a_result, a_other, a_size, a_settingCount, MemoryManager, Instance, Allocate, a_memory, refCount, count, unk04, name, diffType, unk14, a_type, a_diffType, a_settings, kScriptContext, ScopedCtx_147420, context, settingCount, unk08, unk10, unk18: GUESS(low)
 // Create, PropertySetting, DiffType, DIFF_NONE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BoundScript14981d0: GUESS(low) STANDIN; partial view of the type of that name without the address in momusdigital/f4_decomp@ac7151ed
 #pragma once
 
 #include "unmapped/support/ScriptPointer1497d20.h"
 #include "leaves/ScopedCtx_147420.h"
+#include "bscore/BSFixedString.h"
 #include "bscore/MemoryManager.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-class BSFixedString;
 
 namespace BSScript
 {
@@ -33,7 +32,7 @@ namespace BSScript
         // guess: a property's name and its value.
         struct PropertySetting
         {
-            const char*   unk00;  // 00
+            BSFixedString unk00;  // 00
             std::uint64_t unk08;  // 08
             std::uint64_t unk10;  // 10
             std::uint64_t unk18;  // 18
@@ -48,12 +47,10 @@ namespace BSScript
         }
         static void operator delete(void* a_memory, std::uint32_t a_settingCount);  // callee at 0x1499750
 
-        const PropertySetting* GetSettings() const { return count ? reinterpret_cast<const PropertySetting*>(this + 1) : nullptr; }
-
         // volatile: changed only through the interlocked intrinsics
         volatile long refCount;      // 00
         std::uint32_t unk04;         // 04
-        const char*   name;          // 08
+        BSFixedString name;          // 08
         DiffType      diffType : 3;  // 10
         std::uint32_t count : 29;    // 10
         std::uint32_t unk14;         // 14

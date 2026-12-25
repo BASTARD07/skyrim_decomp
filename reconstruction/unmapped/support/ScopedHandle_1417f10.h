@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Owner_1417f10, Context_1417f10, ScopedHandle_1417f10: GUESS(low) STANDIN
-// GetContext_1417f10, a_owner, ReleaseSpecial_1417f10, a_ctx, a_payload, ReleaseTyped_1417f10, a_kind, a_first, a_second, shared_ptr, owner, payload, kind, first, second, Delete_1417f10, a_handle, k, p, b, a, ctx, get: GUESS(low)
+// GetContext_1417f10, a_owner, ReleaseSpecial_1417f10, a_ctx, a_payload, ReleaseTyped_1417f10, a_kind, a_first, a_second, shared_ptr, owner, payload, kind, first, second, Delete_1417f10, a_handle, kNone, kSpecial, Release, ReleaseSpecial, context, get: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -23,8 +23,38 @@ void ReleaseTyped_1417f10(
     std::uint16_t a_second,
     void* a_payload);
 
-struct ScopedHandle_1417f10 {
-    ~ScopedHandle_1417f10();
+// guess: a payload of one of several kinds, which goes back to the context of its owner.
+struct ScopedHandle_1417f10
+{
+    // guess: gives the payload back in the way of its kind, then lets go of the owner.
+    ~ScopedHandle_1417f10()
+    {
+        if (kind != kNone && payload) {
+            if (kind != kSpecial) {
+                Release(owner.get(), kind, first, second, payload);
+            } else {
+                ReleaseSpecial(owner.get(), payload);
+            }
+            payload = nullptr;
+        }
+    }
+
+    // guess: gives a payload of an ordinary kind back.
+    static void Release(Owner_1417f10* a_owner, std::uint16_t a_kind, std::uint16_t a_first, std::uint16_t a_second, void* a_payload)
+    {
+        Context_1417f10* const context = GetContext_1417f10(a_owner);
+        ReleaseTyped_1417f10(context, a_kind, a_first, a_second, a_payload);
+    }
+
+    // guess: gives a payload of the special kind back.
+    static void ReleaseSpecial(Owner_1417f10* a_owner, void* a_payload)
+    {
+        Context_1417f10* const context = GetContext_1417f10(a_owner);
+        ReleaseSpecial_1417f10(context, a_payload);
+    }
+
+    static constexpr std::uint16_t kNone = 0xFFFF;
+    static constexpr std::uint16_t kSpecial = 0xFFFE;
 
     std::shared_ptr<Owner_1417f10> owner;    // 00
     void*                          payload;  // 10

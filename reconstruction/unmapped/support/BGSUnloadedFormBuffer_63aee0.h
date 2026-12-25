@@ -54,12 +54,9 @@ public:
     ScrapHeap63aee0* GetThreadScrapHeap(std::uint32_t a_reserved = 0);
 };
 
-extern MemoryManager63aee0 g_memoryManager63aee0;
+extern MemoryManager63aee0 g_memoryManager63aee0;  // data at 0x369a810
 
-// data at 0x369a810
-extern std::uint32_t g_memoryManagerState63aee0;
-
-// data at 0x369ac98
+extern std::uint32_t g_memoryManagerState63aee0;  // data at 0x369ac98
 
 inline MemoryManager63aee0& MemoryManager63aee0::Instance()
 {

@@ -1,6 +1,6 @@
-// Source exposure: mixed (this project's unit for 0xd55680; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers, by way of GHashSetBase_d559e0.h; this project's unit for 0xd55680; the pinned image listing).
+// Code origin: the compared body is the adapted one of GHashSetBase_d559e0.h; the types of the keys and values are original, from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Objecte00b00, Pointere00b00, Hashe00b00: GUESS(low) STANDIN
 // a_memory, Release, refCount, object, Functiondfdb70, a_object, Tablee00b00: GUESS(low)
 #pragma once
@@ -47,9 +47,11 @@ struct Hashe00b00
 
 using Tablee00b00 = GHashSetBase_d559e0<Pointere00b00, Hashe00b00, AutoHashAllocator_d559e0<0x144>, GHashsetCachedEntry_d559e0<Pointere00b00, Hashe00b00>>;
 
+// noinline: the target calls this copy out of line, at 0xdfd240.
 template <>
 template <>
-void Tablee00b00::Add<Pointere00b00>(void* a_memAddr, const Pointere00b00& a_key, UPInt a_hashValue);  // callee at 0xdfd240
+void Tablee00b00::Add<Pointere00b00>(void* a_memAddr, const Pointere00b00& a_key, UPInt a_hashValue);
 
+// noinline: the target calls this copy out of line, at 0xd3f3c0.
 template <>
-Tablee00b00::~GHashSetBase_d559e0();  // callee at 0xd3f3c0
+Tablee00b00::~GHashSetBase_d559e0();
