@@ -1,0 +1,188 @@
+// Source exposure: mixed (sibling sources; the executable's RTTI; the pinned image listing).
+// Code origin: adapted from the cited sibling bodies and corrected against the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: BGSQueuedObjectUpgrade::Perform, EntryBase::IsLoaded, BGSTerrainNode::GetChild and BtoHandle, from the cited sibling files (CC0-1.0); BtoHandle::Release follows the handle destructor of the merged BGSQueuedObjectDowngrade_51b280.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_8_o2.cpp:926
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_e_o2.cpp:105 (the release of an entry, read for comparison)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_5_o2.cpp:72 resembles EntryBase::IsLoaded (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_5_f4.cpp:177 resembles BGSTerrainNode::GetChild (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BGSQueuedObjectUpgrade, BGSQueuedTerrainUpdate: EXE_RTTI
+// Perform, NewBlocks, pNode, pUnknown10, BGSDistantObjectBlock, Attach, BGSTerrainNode, GetChild, hObjects, pChildren, uiFlags, UnloadData, CONTENT_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSResource, EntryBase, STATE_MASK, STATE_LOADED, STATE_READY, IsLoaded, uiCtrl, BtoEntry, pData, pEntry, BtoEntryDB, BtoHandle, Release, MoveTo, QEntry, EntryBucketQueue::Push, kReleaseQueues: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// apEntry, arTarget, auiIndex, pNew, pOld, pDB, pChild: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ReleaseQueue_51b040, count, Function509820, a_order, g_queuedTaskManager31eeb80, kLastUse, kObjects, kChildCount, kObjectStateMask, kObjectState40, kObjectState80, ObjectState, SetObjectState, a_state, a_type, current, expected, done, unk00 to unk44: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <intrin.h>
+
+// A block of distant objects.
+class BGSDistantObjectBlock
+{
+public:
+    void Attach();  // callee at 0x505710
+};
+
+namespace BSResource
+{
+// A database entry: its load state and its use count share one word.
+struct EntryBase
+{
+    enum : long
+    {
+        STATE_MASK = 0x70000000,
+        STATE_LOADED = 0x30000000,
+        STATE_READY = 0x40000000,
+        kLastUse = STATE_LOADED | 1
+    };
+
+    // Whether the resource is loaded or ready.
+    bool IsLoaded() const
+    {
+        const std::uint32_t uiState = uiCtrl & STATE_MASK;
+        return uiState == STATE_LOADED || uiState == STATE_READY;
+    }
+
+    std::uint8_t unk00[0xC];  // 00
+    // volatile: other threads change the word with interlocked operations
+    volatile long uiCtrl;  // 0C
+};
+}
+
+// The database entry of an object block.
+struct BtoEntry : public BSResource::EntryBase
+{
+    std::uint8_t           unk10[0x18];  // 10
+    BGSDistantObjectBlock* pData;        // 28
+};
+
+// The entries that wait to be released.
+struct ReleaseQueue_51b040
+{
+    void Function509820(BtoEntry* apEntry, std::int32_t a_order);  // callee at 0x509820
+
+    // Queues an entry behind everything already counted.
+    void Push(BtoEntry* apEntry) { Function509820(apEntry, count + 1); }
+
+    std::uint8_t unk00[0x30];  // 00
+    std::int32_t count;        // 30
+};
+
+// The database of the object blocks, as far as this function uses it.
+struct BtoEntryDB
+{
+    std::uint8_t        unk000[0x1F8];   // 000
+    ReleaseQueue_51b040 kReleaseQueues;  // 1F8
+};
+
+extern BtoEntryDB* g_queuedTaskManager31eeb80;  // rva: 0x31eeb80
+
+// A counted reference to the database entry of an object block.
+class BtoHandle
+{
+public:
+    // Gives up one use of an entry; the last one marks it as unused and puts it on the release queue.
+    static void Release(BtoEntry* apEntry)
+    {
+        BtoEntryDB* const pDB = g_queuedTaskManager31eeb80;
+        long current = apEntry->uiCtrl;
+        bool done;
+        do {
+            const long expected = current;
+            if (expected == BSResource::EntryBase::kLastUse) {
+                // Interlocked update: the word is shared between threads.
+                current = _InterlockedCompareExchange(&apEntry->uiCtrl, BSResource::EntryBase::STATE_READY, expected);
+                if (current == expected) {
+                    pDB->kReleaseQueues.Push(apEntry);
+                    return;
+                }
+                done = false;
+            } else {
+                // Interlocked update: the word is shared between threads.
+                current = _InterlockedCompareExchange(&apEntry->uiCtrl, expected - 1, expected);
+                done = current == expected;
+            }
+        } while (!done);
+    }
+
+    // Hands this handle's entry over to arTarget and leaves this one empty.
+    void MoveTo(BtoHandle& arTarget)
+    {
+        BtoEntry* const pNew = pEntry;
+        BtoEntry* const pOld = arTarget.pEntry;
+        if (pNew != pOld) {
+            pEntry = nullptr;
+            arTarget.pEntry = pNew;
+            if (pOld) {
+                Release(pOld);
+            }
+        }
+    }
+
+    bool      IsLoaded() const { return pEntry && pEntry->IsLoaded(); }
+    BtoEntry* QEntry() const { return pEntry; }
+
+private:
+    BtoEntry* pEntry;  // 00
+};
+
+// One node of the distant terrain; four children cover the quarters of its area.
+class BGSTerrainNode
+{
+public:
+    enum CONTENT_TYPE
+    {
+        kObjects = 2
+    };
+
+    // guess: one bit of this group is set at a time and tells what the node's objects are doing.
+    enum ObjectState : std::uint32_t
+    {
+        kObjectState40 = 0x40,
+        kObjectState80 = 0x80,
+        kObjectStateMask = 0x1E0
+    };
+
+    void UnloadData(CONTENT_TYPE a_type);  // callee at 0x5186a0
+
+    // The child of that number, or null when the node has no children.
+    BGSTerrainNode* GetChild(unsigned int auiIndex) { return pChildren ? &pChildren[auiIndex] : nullptr; }
+
+    // Leaves only a_state set in the group of object states.
+    void SetObjectState(ObjectState a_state)
+    {
+        uiFlags &= ~(kObjectStateMask & ~a_state);
+        uiFlags |= a_state;
+    }
+
+    std::uint64_t   unk00[2];   // 00
+    BtoHandle       hObjects;   // 10
+    std::uint64_t   unk18[3];   // 18
+    BGSTerrainNode* pChildren;  // 30
+    std::uint64_t   unk38;      // 38
+    std::uint32_t   uiFlags;    // 40
+    std::uint32_t   unk44[3];   // 44
+};
+static_assert(sizeof(BGSTerrainNode) == 0x50, "terrain node size");
+static_assert(offsetof(BGSTerrainNode, uiFlags) == 0x40, "terrain node flags offset");
+
+class BGSQueuedTerrainUpdate
+{
+public:
+    virtual void Perform() = 0;
+
+    BGSTerrainNode* pNode;       // 08
+    void*           pUnknown10;  // 10
+};
+
+class BGSQueuedObjectUpgrade : public BGSQueuedTerrainUpdate
+{
+public:
+    static constexpr unsigned int kChildCount = 4;
+
+    void Perform() override;  // compared: 0x51b040
+
+    BtoHandle NewBlocks[kChildCount];  // 18
+};
+static_assert(sizeof(BGSQueuedObjectUpgrade) == 0x38, "partial view up to the new blocks");
