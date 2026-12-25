@@ -1,14 +1,13 @@
-// Source exposure: mixed (community headers; a sibling decompilation, for two resemblances only; this project's unit for 0xd55680; the pinned image listing).
+// Source exposure: mixed (community headers; a sibling decompilation, for one resemblance only; this project's unit for 0xd55680; the pinned image listing).
 // Code origin: adapted (the entries, the node and the set) from the community headers cited below, in the form that this project's unit for 0xd55680 has; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420797a0.cpp:330 resembles NodeRef::GetHash (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420797a0.cpp:343 resembles NodeHashF::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// GHashSetBase_d559e0, GHashsetEntry_d559e0, GHashsetCachedEntry_d559e0, GHashNode_d559e0, glog2f_d559e0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420797a0.cpp:343 resembles NodeHashF::operator() (nothing was adapted from it; CC0-1.0)
+// GHashSetBase_d559e0, GHashsetCachedEntry_d559e0, GHashNode_d559e0, glog2f_d559e0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GlobalHashAllocator_d559e0, AutoHashAllocator_d559e0: STANDIN GUESS(low)
-// Add, CheckExpand, Clear, SetRawCapacity, TableType, entryCount, sizeMask, table, SPInt, IsEmpty, GetCachedHash, SetCachedHash, nextInChain, hashValue, value, NodeRef, NodeHashF, GetHash, first, second: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_key, a_next, a_entry, a_src, a_first, a_second, a_data, a_size, a_memAddr, a_hashValue, a_newSize, a_value, a_maskValue, blankIndex, blankEntry, naturalEntry, collidedIndex, bits, newHash, index, a_index, Entry, HashF, Allocator, C, U, T, K: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Add, CheckExpand, Clear, SetRawCapacity, TableType, entryCount, sizeMask, table, SPInt, IsEmpty, GetCachedHash, SetCachedHash, nextInChain, hashValue, value, NodeHashF, GetHash, first, second: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_key, a_next, a_entry, a_src, a_data, a_size, a_memAddr, a_hashValue, a_newSize, a_value, blankIndex, blankEntry, naturalEntry, collidedIndex, bits, newHash, index, a_index, Entry, HashF, Allocator, C, U, T, K: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ValueType, a_ptr, GetEntry, kUnusedEntry, kEndOfChain, kMinSize, kNaturalLog2, lastIndex, Alloc, Free, Ref, StatID, info, i, entry, log: GUESS(low)
-// Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), under include/RE/G/: GHashSetBase.h:191 (destructor), :220 (Clear), :258 and :524 (Add), :375 (CheckExpand), :582 (SetRawCapacity); GHashsetEntry.h:14 to :45; GHashsetCachedEntry.h:15 to :51; GHashNode.h:12 to :85 (NodeRef::GetHash, NodeHashF::operator()).
+// Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), under include/RE/G/: GHashSetBase.h:191 (destructor), :220 (Clear), :258 and :524 (Add), :375 (CheckExpand), :582 (SetRawCapacity); GHashsetCachedEntry.h:15 to :51; GHashNode.h:36 to :85 (the node, NodeHashF::operator()).
 #pragma once
 
 #include "thirdparty/scaleform/GArrayDataBase_e5f480.h"
@@ -59,45 +58,7 @@ constexpr SPInt kUnusedEntry = -2;
 
 constexpr SPInt kEndOfChain = -1;
 
-// guess: one place in a table: the link to the next entry of its chain and the value. The hash is computed when needed.
-template <class T, class HashF>
-class GHashsetEntry_d559e0
-{
-public:
-    // guess: copies the link and the value.
-    GHashsetEntry_d559e0(const GHashsetEntry_d559e0& a_entry) :
-        nextInChain(a_entry.nextInChain),
-        value(a_entry.value)
-    {}
-
-    // guess: builds the value from a key, or from references to a key and its value.
-    template <class Ref>
-    GHashsetEntry_d559e0(const Ref& a_key, SPInt a_next) :
-        nextInChain(a_next),
-        value(a_key)
-    {}
-
-    // guess: tells whether the place holds nothing.
-    bool IsEmpty() const { return nextInChain == kUnusedEntry; }
-
-    // guess: returns the place that the value's hash names.
-    UPInt GetCachedHash(UPInt a_maskValue) const { return HashF()(value) & a_maskValue; }
-
-    // guess: keeps nothing; this entry has no room for a hash.
-    void SetCachedHash(UPInt) {}
-
-    // guess: destroys the value and marks the place unused.
-    void Clear()
-    {
-        value.~T();
-        nextInChain = kUnusedEntry;
-    }
-
-    SPInt nextInChain;  // 00
-    T     value;        // 08
-};
-
-// guess: the same, with the place that the hash names stored next to the link.
+// guess: one place in a table: the link to the next entry of its chain, the place that the hash names, and the value.
 template <class T, class HashF>
 class GHashsetCachedEntry_d559e0
 {
@@ -109,7 +70,7 @@ public:
         value(a_entry.value)
     {}
 
-    // guess: builds the value from a key, or from references to a key and its value. The insert stores the hash afterwards.
+    // guess: builds the value from a key. The insert stores the hash afterwards.
     template <class Ref>
     GHashsetCachedEntry_d559e0(const Ref& a_key, SPInt a_next) :
         nextInChain(a_next),
@@ -141,22 +102,7 @@ public:
 template <class C, class U, class HashF>
 struct GHashNode_d559e0
 {
-    // guess: references to a key and a value that are not in a table yet.
-    struct NodeRef
-    {
-        NodeRef(const C& a_first, const U& a_second) :
-            first(&a_first),
-            second(&a_second)
-        {}
-
-        // guess: hashes the key.
-        UPInt GetHash() const { return HashF()(*first); }
-
-        const C* first;   // 00
-        const U* second;  // 08
-    };
-
-    // guess: hashes a node or a pair of references by its key.
+    // guess: hashes a node by its key.
     struct NodeHashF
     {
         template <class K>
@@ -172,19 +118,6 @@ struct GHashNode_d559e0
         first(a_src.first),
         second(a_src.second)
     {}
-
-    // guess: copies the key and the value that the references name.
-    GHashNode_d559e0(const NodeRef& a_src) :
-        first(*a_src.first),
-        second(*a_src.second)
-    {}
-
-    // guess: replaces both with what the references name.
-    void operator=(const NodeRef& a_src)
-    {
-        first = *a_src.first;
-        second = *a_src.second;
-    }
 
     // guess: hashes the key.
     UPInt GetHash() const { return HashF()(first); }

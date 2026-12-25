@@ -1,8 +1,10 @@
-// Source exposure: mixed (this project's unit for 0xd81970; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers; this project's unit for 0xd81970; the pinned image listing).
+// Code origin: the resize and the destruction of a range are adapted from the cited community bodies; the append is original, from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: ResizeNoConstruct and DestroyRange, from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), under include/RE/G/: GArrayDataBase.h:82 and GConstructorMov.h:54 (DestructArray)
 // EntryTarget_d6cc80, Handle_d6cc80, Array_d6cc80: GUESS(low) STANDIN
-// Helper_d0a7e0, entry, Release, refCount, unk00, ptr, data, size, capacity, Reserve_d00720, self, owner, newCapacity, Functiond6cc80, value, DestroyRange_d6cc80, count, cur, i, ResizeNoConstruct_d6cc80, newSize, oldSize, slot: GUESS(low)
+// Helper_d0a7e0, entry, Release, refCount, unk00, ptr, data, size, capacity, Reserve_d00720, self, owner, newCapacity, Functiond6cc80, value, count, cur, i, newSize, oldSize, slot: GUESS(low)
+// ResizeNoConstruct_d6cc80, DestroyRange_d6cc80: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

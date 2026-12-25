@@ -36,6 +36,7 @@ public:
     std::uint32_t unk1C;     // 1C
 };
 
+// guess: the item at an index.
 template <class Array>
 inline auto ItemAt(Array& a_array, std::uint32_t a_index) -> decltype(*a_array.data)&
 {
@@ -77,6 +78,8 @@ inline std::uint32_t Partition(Array& a_array, Compare a_compare, std::uint32_t 
     std::swap(ItemAt(a_array, a_low), ItemAt(a_array, high));
     return high;
 }
+
+// guess: the same split for large items, which are exchanged as blocks of memory.
 template <class Compare, class Array>
 inline std::uint32_t PartitionBytes(Array& a_array, Compare a_compare, std::uint32_t a_low, std::uint32_t a_high)
 {

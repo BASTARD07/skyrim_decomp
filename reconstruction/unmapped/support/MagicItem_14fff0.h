@@ -14,14 +14,14 @@ public:
     TESBoundObject();
     virtual ~TESBoundObject();
 
-    std::uint64_t unk08;
-    std::uint32_t formFlags;
-    std::uint32_t formID;
-    std::uint16_t unk18;
-    std::uint8_t formType;
-    std::uint8_t unk1B;
-    std::uint32_t unk1C;
-    std::uint64_t unk20[2];
+    std::uint64_t unk08;      // 08
+    std::uint32_t formFlags;  // 10
+    std::uint32_t formID;     // 14
+    std::uint16_t unk18;      // 18
+    std::uint8_t formType;    // 1A
+    std::uint8_t unk1B;       // 1B
+    std::uint32_t unk1C;      // 1C
+    std::uint64_t unk20[2];   // 20
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
