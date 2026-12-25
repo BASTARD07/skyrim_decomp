@@ -6,7 +6,7 @@
 // kRandomNodeFormat_18ed420, RandomNode, a_name, a_chance, a_node, Function8f1e00, Function8f1ec0, Function8f2080, Function8f2090, a_actor, kText_195a8c8, kText_195a8e0, kText_195a8f0, kText_195a908, kText_195a928, kText_195a940, kText_195a948, kText_195a958, kText_195a968, kText_195a980, kText_195a9a8, kText_195a9b8, kText_195a9d8, kText_195a9f8, kText_195aa04, kText_195aa10: GUESS(low)
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ValueNode, ConditionalNode, MemberFunc, Func, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // Function4270d0: from unmapped/support/FreeFunction_4270d0.h, labelled there
-// CombatBehaviorTree, CombatBehaviorAttacker: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
+// CombatBehaviorTree, CombatBehaviorAttacker, Actor: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
 #pragma once
 
 #include "CombatBehaviorExpression.h"
