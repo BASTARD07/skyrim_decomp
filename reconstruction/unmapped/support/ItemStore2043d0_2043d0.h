@@ -28,7 +28,7 @@ class ItemStore2043d0;
 extern ItemStore2043d0* g_itemStore219e5b8;  // pointer at 0x219e5b8
 extern ItemStore2043d0* g_itemStore21a3e48;  // pointer at 0x21a3e48
 
-// Guess: a base that keeps a global pointer to the object while it lives.
+// A base that puts the object into a global pointer.
 struct ItemStoreSingleton2043d0
 {
     ItemStoreSingleton2043d0();

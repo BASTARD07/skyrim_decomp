@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "FreeFunction_5491e0.h"
 
-// An actor base gives a name for its path; the result then tells whether that name has a text. Other forms give a file name.
+// An actor base gives a name for its path; the result then tells whether that name has a text.
+// Other forms give a file name, which is split and gets the ending of animation files; the result is false when it cannot be split.
 bool MakeFormPath5491e0(const Form5491e0* a_form, Path549180& a_path)
 {
     switch (a_form->formType) {

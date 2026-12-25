@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESForm::formType, TESObjectREFR, BSHandleRefObject, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged BGSAIWorldLocationRefRadius_448850.h
-// GetReferenceHandle, refCount, CreateRefHandle17e640, g_emptyHandle219e55c, kCountMask, native, FormQuery295fb0, QueryPart227ed0, QueryResult295fb0, Function296110, a_form, a_native, a_reference, a_type, form, part, reference, result, type, unk00, unk08, unk0C, unk18, unk1B, unk20, unk28, unk30, unk38, unk40, unk48: GUESS(low)
+// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, ExtraDataList, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); object is a TESBoundObject there
+// GetReferenceHandle, refCount, CreateRefHandle17e640, g_emptyHandle219e55c, kCountMask, native, FormQuery295fb0, QueryResult295fb0, Function296110, a_form, a_native, a_reference, a_type, form, entry, item, next, reference, result, type, unk00, unk08, unk0C, unk18, unk1B, unk20, unk28, unk30, unk38, unk40, unk48: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -59,13 +60,28 @@ inline ObjectRefHandle GetReferenceHandle(TESObjectREFR* a_reference)
     return CreateRefHandle17e640(a_reference);
 }
 
-struct QueryPart227ed0
-{
-    QueryPart227ed0();   // callee at 0x227ed0
-    ~QueryPart227ed0();  // callee at 0x297b60
+class ExtraDataList;
 
-    std::uint64_t unk00[3];  // 00
+// A node of the engine's simple list.
+template <class T>
+struct BSSimpleList
+{
+    T             item;  // 00
+    BSSimpleList* next;  // 08
 };
+
+// The changes of one kind of item in an inventory.
+class InventoryEntryData
+{
+public:
+    InventoryEntryData();   // callee at 0x227ed0, sets the three members to zero
+    ~InventoryEntryData();  // callee at 0x297b60
+
+    TESForm*                      object;      // 00
+    BSSimpleList<ExtraDataList*>* extraLists;  // 08
+    std::int32_t                  countDelta;  // 10
+};
+static_assert(sizeof(InventoryEntryData) == 0x18, "InventoryEntryData size");
 
 // Guess: what a query found.
 struct QueryResult295fb0
@@ -73,11 +89,11 @@ struct QueryResult295fb0
     // Starts empty.
     QueryResult295fb0() : unk18(0), unk20(0), unk28(0), unk30(false) {}
 
-    QueryPart227ed0 part;   // 00
-    std::uint64_t   unk18;  // 18
-    std::uint64_t   unk20;  // 20
-    std::uint64_t   unk28;  // 28
-    bool            unk30;  // 30
+    InventoryEntryData entry;  // 00
+    std::uint64_t      unk18;  // 18
+    std::uint64_t      unk20;  // 20
+    std::uint64_t      unk28;  // 28
+    bool               unk30;  // 30
 };
 static_assert(sizeof(QueryResult295fb0) == 0x38, "QueryResult295fb0 size");
 
@@ -90,8 +106,8 @@ public:
     // For one form.
     FormQuery295fb0(TESForm* a_form, TESObjectREFR* a_reference);       // compared: 0x296060
 
-    // Sets unk18 to unk48 again, from a lookup for the type.
-    // noexcept: it only looks up and stores, and the constructors' exception data has no state for this call.
+    // Presumably starts a walk: the callee sets unk18 to unk48.
+    // noexcept: the callee has no exception data, and the constructors have no state for this call.
     void Function296110() noexcept;  // callee at 0x296110
 
     std::uint32_t     type;       // 00
