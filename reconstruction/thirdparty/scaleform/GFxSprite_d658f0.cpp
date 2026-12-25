@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142260000_d_o2.cpp:829 resembles Sprite::Restart (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0xd658f0 GFxSprite::Functiond658f0
 // Adapted bodies: none

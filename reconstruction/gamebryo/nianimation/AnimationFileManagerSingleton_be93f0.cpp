@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and sizes; sibling sources; the pinned image listing).
 // Code origin: written from the listing; the four small bodies of AnimationFileInfo in the header correspond to the sources named under Adapted bodies; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbe93f0 AnimationFileManagerSingleton::Functionbe93f0
 // Adapted bodies: AnimationFileInfo::packed, AnimationFileInfo::assign and AnimationFileInfo::operator= correspond to FileID::packed, FileID::assign and ID::operator= of the sister file cited below; AnimationFileInfo::operator== corresponds to ID::operator== of the solved reconstruction/bssystem/EntryDBBase_20bd20.h. The compared body follows neither.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140160240.cpp:31
