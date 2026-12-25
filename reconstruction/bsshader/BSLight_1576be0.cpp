@@ -23,7 +23,7 @@ inline float GetLargest(const NiColor& a_color)
     return largest > a_color.red ? largest : a_color.red;
 }
 
-// Only a point light gets weaker with the distance.
+// Sets how bright the light is at an object, by its own largest color part. Only a point light gets weaker with the distance.
 void BSLight::UpdateLuminance(const NiAVObject* a_object)
 {
     const float radius = light->radius;

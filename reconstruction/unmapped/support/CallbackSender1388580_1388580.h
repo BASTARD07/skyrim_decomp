@@ -13,7 +13,7 @@ public:
     virtual void Receive(bnet::UniquePtr<bnet::BaseCallback> a_callback) = 0;  // 00
 };
 
-// The count of holders; the last one that leaves ends the receiver.
+// The count of holders. Guess: the last one that leaves ends the receiver.
 struct Counter1388580
 {
     std::uint32_t count;  // 00
