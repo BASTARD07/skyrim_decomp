@@ -4,7 +4,7 @@
 // Actor, MagicTarget, InventoryChanges::IItemChangeVisitor, (anonymous namespace)::DispelWornItemEnchantsVisitor: EXE_RTTI
 // Actor::DispelWornItemEnchantments: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR, TESObjectREFR::GetInventoryChanges, InventoryChanges, InventoryChanges::VisitWornItems, IItemChangeVisitor::Visit, ShouldVisit, Unk_03, InventoryEntryData, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::pad00, Actor::magicTarget, MagicTarget::Unk_01, DispelWornItemEnchantsVisitor::target, VisitResult: GUESS(low)
+// TESObjectREFR::unk08, Actor::magicTarget, MagicTarget::Unk_01, DispelWornItemEnchantsVisitor::target, VisitResult: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -40,13 +40,18 @@ public:
     void VisitWornItems(IItemChangeVisitor& a_visitor);
 };
 
+// A reference is polymorphic: its table pointer comes first. The members between the table
+// pointer and the magic target at A0 are not read here and stay unnamed.
 class TESObjectREFR
 {
 public:
+    virtual ~TESObjectREFR();  // 00
+
     InventoryChanges* GetInventoryChanges();
 
-    std::uint8_t unk00[160];  // 00
+    std::uint8_t unk08[152];  // 08
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR ends where Actor::magicTarget starts");
 
 class Actor : public TESObjectREFR
 {

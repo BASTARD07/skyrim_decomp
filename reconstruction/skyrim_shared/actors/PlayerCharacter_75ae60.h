@@ -8,8 +8,8 @@
 #include <cstddef>
 #include <cstdint>
 
-// The object a handle is built from. The listing reads one dword at +0x28 and hands the same
-// pointer to the handle helper; the low ten bits of that dword decide whether it has a handle.
+// The object a handle is built from. The low ten bits of its flag word decide whether it can
+// have a handle; the rest of its layout is not used here.
 struct BSHandleSource
 {
     std::uint8_t  unk00[0x28]; // 00
