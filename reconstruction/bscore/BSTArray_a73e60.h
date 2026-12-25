@@ -10,7 +10,7 @@
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); no merged array header has the copy constructor
 // BSTArrayAllocatorFunctor: EXE_RTTI STANDIN
 // A, T, a_allocator, a_arg, a_capacity, a_copyCount, a_copyFrom, a_count, a_from, a_functor, a_index, a_itemSize, a_newCount, a_oldCount, a_other, a_to, allocator, CopyItems, QSize, item, last, index: GUESS(low) STANDIN
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), by way of the merged 0x3aa130. The MIT line covers the declarations labelled COMMUNITY, not this body; the merged header bscore/BSTArray_3aa130.h carries the same lines.
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), by way of the merged 0x3aa130. The MIT line covers the community declarations, not this body; the merged header bscore/BSTArray_3aa130.h carries the same lines.
 #pragma once
 
 #include <cstdint>
