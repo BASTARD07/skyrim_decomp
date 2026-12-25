@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; declarations from reconstruction/gamebryo/nimain/NiAVObject.h, labelled there; the pinned image listing; main's scene, BSRangeNode and TESObjectREFR headers).
+// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; declarations from reconstruction/gamebryo/nimain/NiAVObject.h and reconstruction/gamebryo/nimain/NiObject.h, labelled there; the pinned image listing; main's scene, BSRangeNode and TESObjectREFR headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function1d4880.
 // result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
@@ -7,6 +7,7 @@
 // TESObjectREFR, GetScale, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parts of the class that are used here
 // BSRangeNode, Functionfdd820: GUESS(low)
 // NiAVObject, NiNode, NiPoint3, children, childrenSize, translate, world: from gamebryo/nimain/NiAVObject.h, labelled there
+// NiRTTI, GetRTTI, AsNode: from gamebryo/nimain/NiObject.h, labelled there
 #pragma once
 
 #include <cstdint>

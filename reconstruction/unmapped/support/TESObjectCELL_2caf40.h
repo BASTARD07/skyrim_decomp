@@ -61,6 +61,7 @@ public:
         }
     }
 
+    // volatile: a reference count that several threads change, declared volatile as the reference counts in the headers of main are.
     volatile long m_uiRefCount;  // 08
 };
 
