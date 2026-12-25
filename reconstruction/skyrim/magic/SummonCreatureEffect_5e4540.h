@@ -9,6 +9,7 @@
 // Actor::Function6d87a0, a_commander, a_command: GUESS(low); as in the merged unit skyrim/magic/CommandEffect_5c4970.h
 // ProcessLists::AddEffect, a_effect: GUESS(low); as in the merged unit skyrim_shared/tempeffects/BSTempEffectWeaponBlood_4b5aa0.h
 // CreateRefHandle17e4b0, a_outHandle, a_ref: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_372630.h
+// SummonCreatureEffect::GetCommandedActor: GUESS(low); a name for reading the handle
 // GetActorHandle, a_handle: GUESS(low); does what the pointer constructor of BSPointerHandle does in CommonLibSSE-NG
 // ActorRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
 // AIProcess::Function726ce0, a_commanderHandle, a_commanded, a_actor, g_invalidHandle219e55c, g_processLists219e570, SummonCreatureEffect::unkBA, Slot00 to Slot2E: GUESS(low)
@@ -183,6 +184,9 @@ class SummonCreatureEffect : public ActiveEffect
 {
 public:
     void FinishLoadGame(BGSLoadFormBuffer* a_buf) override;  // 0A, compared: 0x5e4540
+
+    // The handle of the actor the effect summoned.
+    ActorHandle GetCommandedActor() const { return commandedActor; }
 
     std::uint8_t           unk90[0x18];            // 90
     ActorHandle            commandedActor;         // A8

@@ -12,8 +12,9 @@
 // BSTScatterTable, BSTScatterTableEntry, CalcHash, RemoveAt, capacity, freeCount, sentinel, entries, key, value, next: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HashKeyce25f0: GUESS(low); named as in the merged unit bsscript/TESQuest_3dacb0.h
 // BSTArray: declared in bscore/BSTArray.h
+// DestructEntry, DestructEntry::a_entry: GUESS(low); as in the merged bscore/BSTHashMap4b6800.h
 // RemoveAt::a_value, a_out, RemoveBranch::a_type, a_branch, lastFree, unk00, unk18, unk000, kBranchedTypes: GUESS(low)
-// Adapted bodies: TESQuest::RemoveBranch (f4blk_1405d0000_f_o2.cpp:957), BSTScatterTable::RemoveAt (the same body and f4blk_140c30000_1_o2.cpp:630), CC0-1.0
+// Adapted bodies: TESQuest::RemoveBranch (f4blk_1405d0000_f_o2.cpp:957), BSTScatterTable::RemoveAt (the same body and f4blk_140c30000_1_o2.cpp:630), CC0-1.0; DestructEntry from the merged bscore/BSTHashMap4b6800.h
 #pragma once
 
 #include <cstddef>
@@ -52,6 +53,13 @@ public:
         return hash;
     }
 
+    // Ends the use of an entry: the place is free and its contents are destroyed.
+    static void DestructEntry(Entry* a_entry)
+    {
+        a_entry->next = nullptr;
+        a_entry->~Entry();
+    }
+
     // Takes the key's entry out, keeps its chain whole and hands its value out. False when the key is not in the table.
     bool RemoveAt(K a_key, V& a_value)
     {
@@ -68,9 +76,9 @@ public:
                             if (previous) {
                                 previous->next = sentinel;
                             }
-                            entry->next = nullptr;
+                            DestructEntry(entry);
                         } else {
-                            entry->next = nullptr;
+                            DestructEntry(entry);
                             memcpy_s(entry, sizeof(Entry), next, sizeof(Entry));
                             next->next = nullptr;
                         }

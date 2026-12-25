@@ -11,9 +11,10 @@
 // BSSimpleList::RemoveAll: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // TESTopicInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // GetAt: SYMBOLS(tesv-2013-map) STANDIN; as in the merged lookup named above
-// TESTopicInfo::Function3f31b0, TESTopicInfo::Function3f4a40, TESTopicInfo::RemoveFirst, InfoList, InfoListMap, InfoListMap::Entry, InfoListMap::RemoveAt, g_infoLists209df38: GUESS(low)
+// TESTopicInfo::Function3f31b0, TESTopicInfo::Function3f4a40, TESTopicInfo::RemoveFirst, InfoList, InfoListTable, InfoListTable::Entry, InfoListTable::SetAt, previous, InfoListMap, InfoListMap::RemoveAt, InfoListMap::table, g_infoLists209df38: GUESS(low)
+// NoOpPreviousValueFunctor, SetAtImpl: SYMBOLS(fo4-pdb) STANDIN; as in the merged bscore/BSTScatterTable.h
 // Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// key, value, capacity, freeCount, lastFree, sentinel, entries, a_key, a_value, hash, found, entry, list, unk*: GUESS(low)
+// key, value, capacity, freeCount, lastFree, sentinel, entries, a_key, a_value, a_previous, hash, found, entry, list, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -74,8 +75,13 @@ public:
 class TESTopicInfo;
 using InfoList = BSSimpleList<TESTopicInfo*>;
 
+// Stands for a caller that does not ask for the value an insert replaces.
+struct NoOpPreviousValueFunctor
+{
+};
+
 // The table that keeps a list for a topic info. Entries whose keys share a place are chained.
-class InfoListMap
+class InfoListTable
 {
 public:
     struct Entry
@@ -84,7 +90,16 @@ public:
         InfoList* value;          // 08
         Entry* next;              // 10; null in a free slot
     };
-    static_assert(sizeof(Entry) == 0x18, "InfoListMap::Entry size");
+    static_assert(sizeof(Entry) == 0x18, "InfoListTable::Entry size");
+
+    bool SetAtImpl(const TESTopicInfo* const& a_key, InfoList* const& a_value, NoOpPreviousValueFunctor& a_previous);  // compared callee: 0x3f38c0
+
+    // Stores a value under a key.
+    void SetAt(const TESTopicInfo* a_key, InfoList* a_value)
+    {
+        NoOpPreviousValueFunctor previous;
+        SetAtImpl(a_key, a_value, previous);
+    }
 
     // Copies the value stored for a key and says whether there was one. A miss leaves the output as it was.
     bool GetAt(const TESTopicInfo* const& a_key, InfoList*& a_value) const
@@ -108,18 +123,26 @@ public:
         return found;
     }
 
+    std::uint32_t unk00;      // 00
+    std::uint32_t capacity;   // 04; a power of two
+    std::uint32_t freeCount;  // 08
+    std::uint32_t lastFree;   // 0C
+    Entry* sentinel;          // 10; ends every chain
+    std::uint64_t unk18;      // 18
+    Entry* entries;           // 20
+};
+static_assert(offsetof(InfoListTable, entries) == 0x20, "InfoListTable::entries offset");
+
+// The map around the table.
+class InfoListMap
+{
+public:
     void RemoveAt(const TESTopicInfo* const& a_key);  // callee at 0x3f5740, declared only
 
-    std::uint64_t unk00;      // 00
-    std::uint32_t unk08;      // 08
-    std::uint32_t capacity;   // 0C; a power of two
-    std::uint32_t freeCount;  // 10
-    std::uint32_t lastFree;   // 14
-    Entry* sentinel;          // 18; ends every chain
-    std::uint64_t unk20;      // 20
-    Entry* entries;           // 28
+    std::uint64_t unk00;  // 00
+    InfoListTable table;  // 08
 };
-static_assert(offsetof(InfoListMap, entries) == 0x28, "InfoListMap::entries offset");
+static_assert(offsetof(InfoListMap, table) == 0x8, "InfoListMap::table offset");
 
 extern InfoListMap g_infoLists209df38;  // rva: 0x209df38
 
@@ -135,7 +158,7 @@ public:
     void RemoveFirst()
     {
         InfoList* list = nullptr;
-        g_infoLists209df38.GetAt(this, list);
+        g_infoLists209df38.table.GetAt(this, list);
         // NOTE: original; the list is not tested here, the caller has seen that it exists.
         list->RemoveHead(nullptr, nullptr);
     }

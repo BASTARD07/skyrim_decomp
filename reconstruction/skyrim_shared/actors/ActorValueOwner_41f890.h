@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_0_o2.cpp:478
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fad9b0.cpp:571
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00640000_od.cpp:3812
-// Adapted bodies: none written from them; CombatFormulas::CheckKnockdown has the same logic as the two cited sibling bodies (CC0-1.0)
+// Adapted bodies: none written from them; CombatFormulas::CheckKnockdown has the same logic as the first and the third cited body, the second one gives its name (CC0-1.0)
 // CombatFormulas, CombatFormulas::CheckKnockdown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_owner, a_damage, kPercent, kAgility, kRollScale, kRollRange: GUESS(low)
 // fKnockdownBaseHealthThreshold, fKnockdownCurrentHealthThreshold, fKnockdownDamageMult, fKnockdownDamageBase, fKnockdownAgilMult, fKnockdownAgilBase, fKnockdownChance: GUESS(low); called after the settings that f4_decomp defines in src/f4staging/f4blk_142a20000_0_f5.cpp, matched by their part in the formula

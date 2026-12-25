@@ -6,8 +6,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (opened after the draft; the accessor follows CommonLibSSE-NG; CC0-1.0)
 // MovementAgentPathFollowerStandard, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent: EXE_RTTI; partial views, bases at the offsets RTTI gives
 // MovementAgent::refCount, MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header MovementAgent.h
-// turn, turnSpeed, acceleration, limit, result, MovementAgentPathFollowerStandard::fLastParameter (currentParameter here), eState, MovementAgentPathFollowerStandard::spPath (solution here), PATH_FOLLOWER_STATE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member spellings are those of the unit for 0x11d0080 in the open pull request 4803, which is not merged yet
-// Function11cea10: GUESS(low); the cited sibling has no name for it either; its slot is not known
+// turn, turnSpeed, acceleration, limit, result, MovementAgentPathFollowerStandard::fLastParameter (currentParameter here), eState, MovementAgentPathFollowerStandard::spPath (solution here), PATH_FOLLOWER_STATE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member spellings are shared with the unit for 0x11d0080
+// IMovementQueryPathFollowing::Unk_01 to IMovementQueryPathFollowing::Unk_14: GUESS(low); placeholders, the first three as in the merged IMovementQueryPathFollowing.h
+// MovementAgentPathFollowerStandard::IterateOverNextNodes (in the interface here), IMovementQueryPathFollowing::INodeVisitor, INodeVisitor::operator(), pNode, fParameter, fDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared as in MovementAgentPathFollowerStandard_11cf2f0.h, slot 13
+// Function11cea10: GUESS(low); the cited sibling has no name for it either; slot 0B of the class's virtual table for the base at 28
 // IMovementState::DoGetMovementSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/I/IMovementState.h, slot 5
 // IMovementState::Unk_01, Unk_02, Unk_03, Unk_04: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function_120ff20, Function11da150: declared in unmapped/support/FreeFunction_120ff20.h and FreeFunction_11da150.h, labelled there
@@ -120,13 +122,41 @@ public:
     virtual ~IMovementPathManagerAgent();  // 00
 };
 
-// Answers questions about the path being followed. Later slots are not declared.
+// Answers questions about the path being followed. The slots are those of the class's virtual table for this base.
 class IMovementQueryPathFollowing
 {
 public:
+    // Is shown the nodes ahead one by one; answers zero to stop.
+    class INodeVisitor
+    {
+    public:
+        virtual ~INodeVisitor();                                                                    // 00
+        virtual int operator()(const BSPathingNode* pNode, float fParameter, float fDistance) = 0;  // 01
+    };
+
     virtual ~IMovementQueryPathFollowing();  // 00
-    // The slot is not known: this position in the class is no evidence for it.
-    virtual bool Function11cea10(float turn, float turnSpeed, float acceleration, float limit, float* result) const = 0;
+    virtual void Unk_01();  // 01
+    virtual bool Unk_02();  // 02
+    virtual bool Unk_03();  // 03
+    virtual void Unk_04();  // 04
+    virtual void Unk_05();  // 05
+    virtual void Unk_06();  // 06
+    virtual void Unk_07();  // 07
+    virtual void Unk_08();  // 08
+    virtual void Unk_09();  // 09
+    virtual void Unk_0A();  // 0A
+    // guess: asks the path for the best value over the stretch the actor would need to come to a stop.
+    virtual bool Function11cea10(float, float, float, float, float*) const;  // 0B; its parameters are named in MovementAgentPathFollowerStandard_11cea10.h
+    virtual void Unk_0C();  // 0C
+    virtual void Unk_0D();  // 0D
+    virtual void Unk_0E();  // 0E
+    virtual void Unk_0F();  // 0F
+    virtual void Unk_10();  // 10
+    virtual void Unk_11();  // 11
+    virtual void Unk_12();  // 12
+    // Shows the visitor every node still ahead.
+    virtual bool IterateOverNextNodes(INodeVisitor&) const;  // 13
+    virtual void Unk_14();  // 14
 };
 
 class IMovementSetPathFollowing

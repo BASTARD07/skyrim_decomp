@@ -27,7 +27,7 @@ bool ExtraAttachedArrows3D::DataItem::ReplaceWith(NiAVObject* apNew3D, BGSProjec
 
     if (apNew3D && apSource) {
         arrow3D = apNew3D;
-        timeStamp = g_getTickCount17c8438();
+        timeStamp = GetTickCount();
         source = apSource;
     } else {
         arrow3D = nullptr;

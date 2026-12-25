@@ -12,9 +12,11 @@
 // HighProcessData, HighProcessData::unk3C0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, as in RE/H/HighProcessData.h; the listing uses unk3C0 as a float
 // ActorProcess::unk00, HighProcessData::unk000: GUESS(low)
 // Actor, Actor::race, TESRace, TESRace::phonemeTargets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, as in RE/A/Actor.h and RE/T/TESRace.h
-// Actor::unk000, Actor::unk040, TESRace::unk000, TESRace::unk10C, TESRace::HasFaceGenHead, TESRace::GetPhonemeCount: GUESS(low)
+// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, BSHandleRefObject, BSHandleRefObject::_refCount, BSAnimationGraphEvent, BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, bases as in RE/T/TESObjectREFR.h
+// TESForm::unk1B, TESForm::unk1C, BSHandleRefObject::unk0C: GUESS(low)
+// Actor::unk040, TESRace::unk000, TESRace::unk10C, TESRace::HasFaceGenHead, TESRace::GetPhonemeCount: GUESS(low)
 // RACE_DATA::flags (TESRace::flags here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in the race data (RACE_DATA) of RE/T/TESRace.h
-// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableFloat, a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x38 of a reference as in RE/T/TESObjectREFR.h
+// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableFloat, a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a base class of a reference, at 0x38, as in RE/T/TESObjectREFR.h
 // Obj243ed0, Obj243ed0::GetValue: declared in unmapped/support/Obj243ed0.h
 // detail::BSFixedString, BSFixedString::BSFixedString, BSFixedString::~BSFixedString, BSFixedString::try_release, BSFixedString::_data, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the release is one call here
 // BSTArray, BSTArray::data, BSTArray::operator[], BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::size, BSTArrayBase::_size, a_pos: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -119,13 +121,51 @@ public:
 static_assert(offsetof(TESRace, flags) == 0x108, "TESRace::flags offset");
 static_assert(offsetof(TESRace, phonemeTargets) == 0x460, "TESRace::phonemeTargets offset");
 
-class Actor
+class TESForm
 {
 public:
-    std::uint8_t                 unk000[0x38];    // 000
-    IAnimationGraphManagerHolder graphHolder;     // 038
-    std::uint8_t                 unk040[0x1B8];   // 040
-    TESRace*                     race;            // 1F8
+    virtual ~TESForm();  // 00
+
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();  // 00
+
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
+
+struct BSAnimationGraphEvent;
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// A placed object, a partial view.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+{
+};
+static_assert(sizeof(TESObjectREFR) == 0x40, "TESObjectREFR partial view size");
+
+class Actor : public TESObjectREFR
+{
+public:
+    std::uint8_t unk040[0x1B8];  // 040
+    TESRace*     race;           // 1F8
 };
 static_assert(offsetof(Actor, race) == 0x1F8, "Actor::race offset");
 

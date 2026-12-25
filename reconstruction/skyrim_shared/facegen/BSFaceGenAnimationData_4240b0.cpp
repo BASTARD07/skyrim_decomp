@@ -30,9 +30,14 @@ inline void LimitAngle(float& a_angle)
 // Reads three face values as angles and gives them as one rotation. Returns whether it turns anything.
 bool BSFaceGenAnimationData::CalculateRotationQuaternion(NiQuaternion& rotation) const
 {
-    float fX = unk100.GetQuantity(16);
-    float fZ = unk100.GetQuantity(15);
-    float fY = unk100.GetQuantity(14);
+    // The places of the three angles in the list of face values.
+    constexpr std::uint32_t kYAngleIndex = 14;
+    constexpr std::uint32_t kZAngleIndex = 15;
+    constexpr std::uint32_t kXAngleIndex = 16;
+
+    float fX = unk100.GetQuantity(kXAngleIndex);
+    float fZ = unk100.GetQuantity(kZAngleIndex);
+    float fY = unk100.GetQuantity(kYAngleIndex);
     LimitAngle(fX);
     LimitAngle(fZ);
     LimitAngle(fY);

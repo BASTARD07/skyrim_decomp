@@ -40,7 +40,7 @@ Projectile::~Projectile()
         }
     }
 
-    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> target{BSPointerHandle<TESObjectREFR>(desiredTarget)};
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> target(GetDesiredTarget());
     if (TestFlag(kActiveInInventoryBit) && target) {
         Actor* const actor = target->AsActor();
         if (actor && actor->currentProcess) {

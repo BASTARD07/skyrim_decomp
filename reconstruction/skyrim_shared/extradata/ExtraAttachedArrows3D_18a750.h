@@ -8,7 +8,8 @@
 // NiAVObject, NiNode, parent, DetachChild2, a_child: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Slot02 to Slot37, unk*: GUESS(low); virtual slots and members this unit does not use
 // NiRefObject, NiPointer, AutoMemContext: declared in the included headers
-// g_taskQueueInterface, g_getTickCount17c8438, kExtraDataContext, scope: GUESS(low)
+// GetTickCount: OBSERVED; the Windows import, declared as in the merged ExtraAttachedArrows3D_18a870.h
+// g_taskQueueInterface, kExtraDataContext, scope: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -56,8 +57,8 @@ extern TaskQueueInterface* g_taskQueueInterface;  // rva: 0x3242650
 // guess: true when scene changes have to be left to the task queue.
 bool IsTaskPoolRequired();  // compared callee: 0x6e49e0
 
-// guess: the system's millisecond clock.
-extern std::uint32_t (*g_getTickCount17c8438)();  // rva: 0x17c8438
+// The Windows clock in milliseconds, an import of the program.
+extern "C" __declspec(dllimport) std::uint32_t GetTickCount();
 
 class ExtraAttachedArrows3D
 {

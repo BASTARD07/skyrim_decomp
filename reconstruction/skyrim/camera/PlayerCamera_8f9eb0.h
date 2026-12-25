@@ -18,6 +18,7 @@
 // PlayerCameraTransitionState::SetTargets, InterpolationType: SYMBOLS(tesv-2013-map); as in the merged unit PlayerCameraTransitionState_8fcb50.h
 // empty, back, pop_back, state: STANDIN GUESS(low); as in the merged unit PlayerCamera_8fc8a0.h
 // BSTSmallArray, BSTArray::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one class as in the merged unit PlayerCamera_8fc8a0.h
+// BSTSmartPointer::element_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ptr, a_ptr, a_from, a_to, a_duration, a_type, Find::count, Storage, storage, localValues, unk04, unk74, unk08, unk30, kDefault, kNotFound, g_bleedoutTransitionTime20ba4b0: GUESS(low)
 // BSTSmallArrayHeapAllocator::capacity, BSTSmallArrayHeapAllocator::local, BSTSmallArrayHeapAllocator::heap, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the members and accessors there
 #pragma once
@@ -57,6 +58,8 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    using element_type = T;
+
     // Takes a reference to the object, if there is one.
     explicit BSTSmartPointer(T* a_ptr) : ptr(a_ptr)
     {
@@ -107,8 +110,8 @@ public:
         --size;
     }
 
-    // The position of the state in the array, or kNotFound.
-    std::uint32_t Find(const TESCameraState* apState)
+    // The position of the element that holds the object, or kNotFound.
+    std::uint32_t Find(const typename T::element_type* apState)
     {
         std::uint32_t       index = kNotFound;
         const std::uint32_t count = size;

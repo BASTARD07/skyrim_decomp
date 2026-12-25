@@ -8,7 +8,7 @@
 // Adapted bodies: GetVector from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142530000_b_f5_mbsintrusiverefcounted-nipoint3a-nipoint3ops.cpp:114 (CC0-1.0), NiPoint3::operator*= from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:89 (MIT); the compared body has no counterpart there
 #include "MovementHandlerAgentLargeDeltaIdle_122d010.h"
 
-// Asks for an idle that fits the wanted movement, unless the idle interface is busy, and remembers when one starts.
+// Asks for an idle that fits the wanted movement and remembers when one starts. guess: not while the interface plays one already.
 void MovementHandlerAgentLargeDeltaIdle::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData)
 {
     if (holder) {

@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
 // Code origin: adapted from the first cited sibling body, corrected to the pinned image listing; names as labelled below
-// Adapted bodies: Actor::MoveHavok, GetCharControllerFilter and the CFilter members from the first cited sibling file; ActorState::IsSwimming from the third; bhkWorldObject::SetCollisionFilter from bshavok/bhkRigidBody.h
+// Adapted bodies: Actor::MoveHavok, GetCharControllerFilter and the CFilter members from the first cited sibling file; ActorState::IsSwimming from the third; bhkWorldObject::GetHavokBody, GetCollidable, GetCollisionFilter and SetCollisionFilter from the merged bshavok/bhkRigidBody.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d76e30.cpp:1459
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:91296
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406dbfd0.cpp:618
@@ -22,7 +22,7 @@
 // BSHandleRefObject, NiPointer: declared in the included merged header skyrim_shared/refs/BSPointerHandleLookup.h
 // a_object, a_mount, a_actor, waterHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the local is named after the member
 // GetCCWantState: GUESS(low); the name the first cited file gives in a comment to the callee at the same step
-// BGSFootIkRaycastInterfaceDB::Function54a560, bhkCharacterController::Function1066290, bhkCharacterController::GetSceneObject, bhkCharacterController::GetFilter, bhkWorldObject::GetCollisionFilter, bhkWorldObject::GetCollidable, bhkSerializable::unk18, bhkWorld::lockCount, Function1048140, AIProcess::Function701e60, GetWorldOf, TESRace::IsImmobile, Actor::IsImmobile, kMoveModeSwimming, kImmobileBit, kSitSleepBits, kHavokScale, kNegativeHalf, a_race, a_ref: GUESS(low)
+// BGSFootIkRaycastInterfaceDB::Function54a560, bhkCharacterController::Function1066290, bhkCharacterController::GetSceneObject, bhkCharacterController::GetFilter, bhkWorldObject::GetHavokBody, bhkWorldObject::GetCollisionFilter, bhkWorldObject::GetCollidable, GetCollidable::body, GetCollisionFilter::collidable, bhkSerializable::unk18, bhkWorld::lockCount, Function1048140, AIProcess::Function701e60, GetWorldOf, TESRace::IsImmobile, Actor::IsImmobile, kMoveModeSwimming, kImmobileBit, kSitSleepBits, kHavokScale, kNegativeHalf, a_race, a_ref: GUESS(low)
 // unk00 to unk200, a_world, a_filter, a_functor, a_position, a_flag, a_angle, world, flag, controller, ragdoll, sitSleepBits, cell, oldWorld, worldChanged, group, halfAngle, sineCosine, sine, cosine, sceneObject, rotation, havokObject, worldObject, filter, setWorldFunctor, moveBodies, object3D, objectWorld, lockCount, relock, removeFunctor, mount, Unk_NN slots, a_argN parameters: GUESS(low)
 #pragma once
 
@@ -149,16 +149,22 @@ public:
     hkpCollidable* GetCollidableRW();        // callee at 0x1047b20
     void           UpdateCollisionFilter();  // callee at 0x1047ba0
 
-    // The Havok object's shape record, or nothing without a Havok object.
-    const hkpCollidable* GetCollidable() const { return referencedObject ? &referencedObject->collidable : nullptr; }
+    // The Havok object this one wraps, or null.
+    hkpWorldObject* GetHavokBody() const { return referencedObject; }
+
+    // The Havok object's collision data, or null without an object.
+    const hkpCollidable* GetCollidable() const
+    {
+        const hkpWorldObject* const body = GetHavokBody();
+        return body ? &body->collidable : nullptr;
+    }
 
     // The collision filter of the Havok object, or an empty one.
     CFilter GetCollisionFilter() const
     {
         const hkpCollidable* const collidable = GetCollidable();
         CFilter                    filter(0);
-        // NOTE: original quirk: the Havok object is tested a second time although the pointer already tells that there is none
-        if (referencedObject && collidable) {
+        if (GetHavokBody() && collidable) {
             filter.filter = collidable->broadPhaseHandle.collisionFilterInfo;
         }
         return filter;
@@ -394,7 +400,8 @@ public:
     virtual void Unk_59(); virtual void Unk_5A(); virtual void Unk_5B(); virtual void Unk_5C(); virtual void Unk_5D(); virtual void Unk_5E();
     virtual void Unk_5F(); virtual void Unk_60(); virtual void Unk_61(); virtual void Unk_62(); virtual void Unk_63(); virtual void Unk_64();
     virtual void Unk_65(); virtual void Unk_66(); virtual void Unk_67(); virtual void Unk_68(); virtual void Unk_69(); virtual void Unk_6A();
-    virtual void Unk_6B(); virtual void Unk_6C(); virtual void Unk_6D(); virtual void Unk_6E(); virtual void Unk_6F(); virtual void Unk_70();
+    virtual void Unk_6B(); virtual void Unk_6C(); virtual void Unk_6D(); virtual void Unk_6E(); virtual void Unk_6F();
+    virtual NiAVObject* Get3D2() const;  // 70, called directly here at 0x2ebce0
     virtual void Unk_71(); virtual void Unk_72(); virtual void Unk_73(); virtual void Unk_74(); virtual void Unk_75(); virtual void Unk_76();
     virtual void Unk_77(); virtual void Unk_78(); virtual void Unk_79(); virtual void Unk_7A(); virtual void Unk_7B(); virtual void Unk_7C();
     virtual void Unk_7D(); virtual void Unk_7E(); virtual void Unk_7F(); virtual void Unk_80(); virtual void Unk_81(); virtual void Unk_82();
@@ -408,7 +415,6 @@ public:
     virtual void Unk_9A(); virtual void Unk_9B(); virtual void Unk_9C(); virtual void Unk_9D(); virtual void Unk_9E(); virtual void Unk_9F();
     virtual void Unk_A0(); virtual void Unk_A1();
 
-    NiAVObject* Get3D2() const;  // callee at 0x2ebce0
 
     OBJ_REFR       data;         // 40
     TESObjectCELL* parentCell;   // 60

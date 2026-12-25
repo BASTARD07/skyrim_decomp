@@ -47,7 +47,7 @@ ObjectRefHandle Actor::DropObject(TESBoundObject* a_object, ExtraDataList* a_ext
     }
 
     // guess: a dead actor's items lose their owner; items dropped in an owned cell go to the player when they are cheap or the actor is dead
-    // NOTE: original: the owner is asked for a second time before the first death check
+    // NOTE: original: the owner is asked for a second time before the first death check, as in the cited fnv_decomp body
     if (!a_extraList || !a_extraList->GetOwner() || (a_extraList->GetOwner() && IsDead(false))) {
         if (a_extraList && IsDead(false)) {
             a_extraList->RemoveOwnership();

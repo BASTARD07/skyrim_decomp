@@ -16,7 +16,7 @@
 // BGSProjectile, BGSProjectileData, flags, types, gravity, speed, range, light, muzzleFlashLight, tracerChance, explosionProximity, BGSProjectileData::explosionTimer, explosionType, activeSoundLoop, muzzleFlashDuration, fadeOutTime, countdownSound, deactivateSound, defaultWeaponSource, coneSpread, collisionRadius, kHitScan, kExplosion, kExplosionAltTrigger: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BGSProjectile.h
 // BGSExplosion, BGSExplosionData::damage (BGSExplosion::damage here): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BGSExplosion.h
 // CombatThreatMap::Function864fc0, a_radius, a_delay, a_projectile, a_damage, unk000, unk1B, unk1C, unk030, unk048, unk168, unk1AC, unk2C, unk48, unk4C: GUESS(low)
-// unk1A4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an integer of the same size there
+// unk1A4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cfloat>
@@ -171,7 +171,7 @@ public:
     MagicItem*      spell;            // 160
     std::uint8_t    unk168[0x38];     // 168
     float           weaponDamage;     // 1A0
-    float           unk1A4;           // 1A4
+    std::uint32_t   unk1A4;           // 1A4
     float           explosionTimer;   // 1A8
     std::uint8_t    unk1AC[0x28];     // 1AC
     std::uint32_t   flags;            // 1D4

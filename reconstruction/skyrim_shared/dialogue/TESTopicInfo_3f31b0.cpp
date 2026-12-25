@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/testopicinfo.cpp:228
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3f31b0 TESTopicInfo::Function3f31b0
-// Adapted bodies: in the header, BSSimpleList::RemoveHead (momusdigital/f4_decomp@ac7151ed, CC0-1.0), BSSimpleList::RemoveAll (momusdigital/f3_decomp@f5bac1b5, CC0-1.0) and InfoListMap::GetAt (the merged BSTHashMap_9cb360::GetAt).
+// Adapted bodies: in the header, BSSimpleList::RemoveHead (momusdigital/f4_decomp@ac7151ed, CC0-1.0), BSSimpleList::RemoveAll (momusdigital/f3_decomp@f5bac1b5, CC0-1.0) and InfoListTable::GetAt (the merged BSTHashMap_9cb360::GetAt).
 #include "TESTopicInfo_3f31b0.h"
 
 // Empties and deletes the list kept for this info and forgets it. The cited f4_decomp function does the same for an array,

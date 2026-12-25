@@ -11,7 +11,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x68f2e0 Actor::MoveHavok
-// Adapted bodies: Actor::MoveHavok, GetCharControllerFilter and the CFilter members from the first cited sibling file; ActorState::IsSwimming from the third; bhkWorldObject::SetCollisionFilter from bshavok/bhkRigidBody.h
+// Adapted bodies: Actor::MoveHavok, GetCharControllerFilter and the CFilter members from the first cited sibling file; ActorState::IsSwimming from the third; bhkWorldObject::GetHavokBody, GetCollidable, GetCollisionFilter and SetCollisionFilter from the merged bshavok/bhkRigidBody.h
 #include "Actor_68f2e0.h"
 
 constexpr std::uint32_t kSitSleepBits = 0xF << 14;
@@ -83,7 +83,7 @@ void Actor::MoveHavok(bool a_forceRec)
 
     bool              moveBodies = false;
     NiAVObject* const sceneObject = controller->GetSceneObject();
-    NiAVObject* const object3D = Get3D2();
+    NiAVObject* const object3D = TESObjectREFR::Get3D2();
     if (sceneObject != object3D) {
         controller->SetSceneObject(object3D);
     }

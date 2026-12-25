@@ -11,6 +11,7 @@
 // MovementAgent, IMovementHandlerAgent: EXE_RTTI STANDIN; partial views
 // MovementAgent::refCount, MovementAgent::movementState, IMovementState: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header MovementAgent.h
 // UpdateSmallDelta, MovementHandlerAgentUpdateDataSmallDelta, rUpdateData, MovementHandlerUpdateDataSmallDelta, Translation, Angle, MovementVector, fSpeed, arUpdateData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); offsets from the listing
+// IMovementHandlerAgent::Unk_01, IMovementHandlerAgent::Unk_03: GUESS(low); placeholders
 // NiPoint3, NiPoint3::operator*=, a_scalar, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetVector, ComputeDirectionFromEulerAngles, MovementUtils, v, direction, aAngles, arOutDirection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSFixedString, gLargeDeltaInterfaceName, LargeDeltaInterface, LargeDeltaInterfaceHolder, QueryInterface, ClearIdle, Slot01, Slot02, Slot03, a_name, holder, state: GUESS(low); as in the merged unit MovementHandlerAgentLargeDeltaIdle_122cef0.h
@@ -39,7 +40,7 @@ public:
     virtual void Slot02();           // 02
     virtual void Slot03();           // 03
     virtual void ClearIdle();        // 04
-    virtual bool Slot05();           // 05
+    virtual bool Slot05();           // 05, guess: whether an idle plays already
 };
 
 class LargeDeltaInterfaceHolder
@@ -126,12 +127,14 @@ public:
 };
 static_assert(sizeof(MovementAgent) == 0x18, "MovementAgent size");
 
-// The part of an agent that takes a share in moving the actor. The slot of UpdateSmallDelta is not known.
+// The part of an agent that takes a share in moving the actor. The slots are those of the class's virtual table.
 class IMovementHandlerAgent
 {
 public:
-    virtual ~IMovementHandlerAgent();  // 00
-    virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData) = 0;
+    virtual ~IMovementHandlerAgent();                                                           // 00
+    virtual void Unk_01() = 0;                                                                  // 01
+    virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData) = 0;  // 02
+    virtual void Unk_03() = 0;                                                                  // 03
 };
 
 // The value of the state while an idle plays.

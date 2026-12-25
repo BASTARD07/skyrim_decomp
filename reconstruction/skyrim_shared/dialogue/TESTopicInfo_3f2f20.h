@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; merged units, one of them with names from the 2013 symbol map (sibling symbol map); the pinned image listing).
-// Code origin: the append is adapted from the cited sibling body; the rest is written from the pinned image listing.
+// Code origin: the append is adapted from the cited sibling body and the table lookup from the merged bsscript/WaitingOnProcessEventScripts_9cb360.h; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:386
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140620000_1_f4_mbstarray.cpp:370
@@ -8,14 +8,17 @@
 // BSSimpleList, BSSimpleList::AddTail, apAllocateFn, apArg, m_item, m_pkNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESTopicInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // NoOpPreviousValueFunctor, SetAtImpl: SYMBOLS(fo4-pdb) STANDIN; as in the merged bscore/BSTScatterTable.h
-// TESTopicInfo::Function3f2f20, TESTopicInfo::Function3f4a40, InfoList, InfoListTable, InfoListTable::Entry, InfoListTable::SetAt, InfoListMap, InfoListMap::table, g_infoLists209df38, previous: GUESS(low)
+// TESTopicInfo::Function3f2f20, TESTopicInfo::Function3f4a40, InfoList, InfoListTable, InfoListTable::Entry, InfoListTable::SetAt, InfoListMap, InfoListMap::RemoveAt, InfoListMap::table, g_infoLists209df38, previous: GUESS(low)
+// GetAt: SYMBOLS(tesv-2013-map) STANDIN; as in the merged bsscript/WaitingOnProcessEventScripts_9cb360.h
+// CRC32Calculator: declared in the included header
 // Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// key, value, capacity, freeCount, lastFree, sentinel, entries, a_key, a_value, a_previous, a_size, a_info, list, tail, unk*: GUESS(low)
+// key, value, capacity, freeCount, lastFree, sentinel, entries, a_key, a_value, a_previous, a_size, a_info, hash, found, entry, list, tail, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSTHashMap4b6800.h"
 #include "bscore/MemoryManager.h"
 
 // A list whose head holds the first item. The other nodes are owned by the node before them.
@@ -81,6 +84,28 @@ public:
         SetAtImpl(a_key, a_value, previous);
     }
 
+    // Copies the value stored for a key and says whether there was one. A miss leaves the output as it was.
+    bool GetAt(const TESTopicInfo* const& a_key, InfoList*& a_value) const
+    {
+        std::uint32_t hash;
+        CRC32Calculator::SizeOf64(hash, reinterpret_cast<std::uint64_t>(a_key));
+        bool found = false;
+        if (entries) {
+            const Entry* entry = &entries[hash & (capacity - 1)];
+            if (entry->next) {
+                do {
+                    if (entry->key == a_key) {
+                        a_value = entry->value;
+                        found = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!found && entry != sentinel);
+            }
+        }
+        return found;
+    }
+
     std::uint32_t unk00;      // 00
     std::uint32_t capacity;   // 04; a power of two
     std::uint32_t freeCount;  // 08
@@ -91,9 +116,12 @@ public:
 };
 static_assert(offsetof(InfoListTable, entries) == 0x20, "InfoListTable::entries offset");
 
-// The map around the table, as in the unit for 0x3f31b0.
-struct InfoListMap
+// The map around the table.
+class InfoListMap
 {
+public:
+    void RemoveAt(const TESTopicInfo* const& a_key);  // callee at 0x3f5740, declared only
+
     std::uint64_t unk00;  // 00
     InfoListTable table;  // 08
 };

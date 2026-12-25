@@ -13,8 +13,7 @@ void SummonCreatureEffect::FinishLoadGame(BGSLoadFormBuffer* a_buf)
     ActiveEffect::FinishLoadGame(a_buf);
 
     Actor* const      summoner = GetTargetActor();
-    const ActorHandle creatureHandle(commandedActor);
-    const ActorRefPtr creature(creatureHandle);
+    const ActorRefPtr creature(GetCommandedActor());
     if (summonPlacementEffect) {
         summonPlacementEffect->FinishLoadGame(a_buf);
         g_processLists219e570->AddEffect(summonPlacementEffect);

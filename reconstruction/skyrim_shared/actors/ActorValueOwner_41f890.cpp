@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fad9b0.cpp:571
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00640000_od.cpp:3812
 // 0x41f890 CombatFormulas::CheckKnockdown
-// Adapted bodies: none written from the siblings; CombatFormulas::CheckKnockdown has the same logic as the two cited bodies (CC0-1.0)
+// Adapted bodies: none written from the siblings; CombatFormulas::CheckKnockdown has the same logic as the first and the third cited body, the second one gives its name (CC0-1.0)
 #include "ActorValueOwner_41f890.h"
 
 // Decides whether damage that its target survives knocks the target down: always above a share of the base health, by

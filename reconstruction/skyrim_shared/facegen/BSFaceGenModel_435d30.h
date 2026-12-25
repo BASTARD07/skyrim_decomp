@@ -39,8 +39,7 @@ public:
         }
     }
 
-    // volatile: changed only through the interlocked intrinsics
-    volatile long _refCount;  // 08
+    long _refCount;  // 08
     std::uint32_t unk0C;      // 0C
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
@@ -86,8 +85,7 @@ public:
 
     void* unk00;          // 00
     std::uint32_t unk08;  // 08
-    // volatile: changed only through the interlocked intrinsics
-    volatile long state;  // 0C
+    long state;  // 0C
 };
 static_assert(offsetof(TriEntry, state) == 0x0C, "TriEntry::state offset");
 
@@ -164,8 +162,7 @@ public:
         return static_cast<std::uint32_t>(count);
     }
 
-    // volatile: changed only through the interlocked intrinsics
-    volatile long refCount;  // 00
+    long refCount;  // 00
 };
 
 // The parts of one loaded face model.

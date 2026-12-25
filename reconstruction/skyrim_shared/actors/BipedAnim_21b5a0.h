@@ -123,10 +123,17 @@ public:
         }
     }
     // Gives the reference back.
-    ~BSTSmartPointer() { Function21fcf0(ptr); }
+    ~BSTSmartPointer();
 
     T* ptr;  // 00
 };
+
+// A body goes through its own release function, which accepts null.
+template <>
+inline BSTSmartPointer<BipedAnim>::~BSTSmartPointer()
+{
+    Function21fcf0(ptr);
+}
 
 class ShadowSceneNode
 {

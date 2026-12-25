@@ -18,6 +18,7 @@ void ProcessLists::InitActorLeveledItems()
     while (i < PROCESS_TYPE_COUNT) {
         SelectActorHandles(i, pArray);
         ++i;
+        // NOTE: original: the pointer is tested although both types of this walk have a list.
         if (pArray) {
             for (std::uint32_t index = 0; index < pArray->size(); ++index) {
                 const ActorRefPtr spactor((*pArray)[index]);

@@ -41,8 +41,7 @@ public:
         return _InterlockedDecrement(&refCount);
     }
 
-    // volatile: changed only through the interlocked intrinsics
-    volatile long refCount;  // 08
+    long refCount;  // 08
 };
 
 // How a smart pointer counts an object that carries its own count.

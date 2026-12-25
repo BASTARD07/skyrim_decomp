@@ -6,31 +6,23 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:24464 resembles BSSimpleList::AddHead (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_o2.cpp:466 resembles BSSimpleList::AddHead (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm, TESFile: from declarations/TESForm.h, labelled there
 // EffectSetting, ~EffectSetting, ClearData, Load, InitItemImpl, Copy, GetObjectTypeName, a_mod, a_srcForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectSettingData, numCounterEffects, data, counterEffects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSSimpleList::item, BSSimpleList::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there on the head node of the list
 // EffectSetting::SetCounterEffects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSSimpleList, RemoveAll, AddHead: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// a_size, a_alignment, a_alignmentRequired: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MemoryManager, MemoryManager::Allocate, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
-// Deleter, following, node, a_deleter, a_context, a_item, a_state, a_effects, g_memoryManager369a810, g_memoryManagerState369ac98, unk*: GUESS(low)
+// BSSimpleList::a_size: GUESS(low)
+// MemoryManager: declared in the included merged header bscore/MemoryManager.h
+// Deleter, following, node, a_deleter, a_context, a_item, a_effects, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/MemoryManager.h"
 #include "declarations/TESForm.h"
-
-class MemoryManager
-{
-public:
-    void  EnsureInit(std::uint32_t* a_state);                                      // callee at 0xcde810
-    void* Allocate(std::size_t a_size, std::uint32_t a_alignment, bool a_alignmentRequired);  // callee at 0xcde250
-};
-
-extern MemoryManager g_memoryManager369a810;       // data at 0x369a810
-extern std::uint32_t g_memoryManagerState369ac98;  // data at 0x369ac98
 
 // A singly linked list whose head node is stored inline; further nodes come from the game heap.
 template <class T>
@@ -42,10 +34,7 @@ public:
     // Takes a node from the game heap.
     static void* operator new(std::size_t a_size)
     {
-        if (g_memoryManagerState369ac98 != 2) {
-            g_memoryManager369a810.EnsureInit(&g_memoryManagerState369ac98);
-        }
-        return g_memoryManager369a810.Allocate(a_size, 0, false);
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
     // A node that holds one item and has no successor.

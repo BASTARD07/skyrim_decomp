@@ -10,7 +10,8 @@
 // Perform, NewBlocks, pNode, pUnknown10, BGSDistantObjectBlock, Attach, BGSTerrainNode, GetChild, hObjects, pChildren, uiFlags, UnloadData, CONTENT_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSResource, EntryBase, STATE_MASK, STATE_LOADED, STATE_READY, IsLoaded, uiCtrl, BtoEntry, pData, pEntry, BtoEntryDB, BtoHandle, Release, MoveTo, QEntry, EntryBucketQueue::Push, kReleaseQueues: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // apEntry, arTarget, auiIndex, pNew, pOld, pDB, pChild: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ReleaseQueue_51b040, count, Function509820, a_order, g_queuedTaskManager31eeb80, kLastUse, kObjects, kChildCount, kObjectStateMask, kObjectState40, kObjectState80, ObjectState, SetObjectState, a_state, a_type, current, expected, done, unk00 to unk44: GUESS(low)
+// g_queuedTaskManager31eeb80: GUESS(low); the name merged units give this global. It does not fit the type here, which follows the cited sibling, where the object is the database of the entries
+// ReleaseQueue_51b040, count, Function509820, a_order, kLastUse, kObjects, kChildCount, kObjectStateMask, kObjectState40, kObjectState80, ObjectState, SetObjectState, a_state, a_type, current, expected, done, unk00 to unk44: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -45,7 +46,7 @@ struct EntryBase
     }
 
     std::uint8_t unk00[0xC];  // 00
-    // volatile: other threads change the word with interlocked operations
+    // volatile: other threads change the word with interlocked operations; declared so in the merged BGSQueuedObjectDowngrade_51b280.h too
     volatile long uiCtrl;  // 0C
 };
 }

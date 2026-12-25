@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:153
 // BSFaceGenAnimationData, BSFaceGenKeyframeMultiple, unk100, values, count, isUpdated, type, unk0C, NiQuaternion, w, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSFaceGenAnimationData::CalculateRotationQuaternion, rotation, BSFaceGenKeyframeMultiple::GetQuantity, NiQuaternion::SetRotationFromEulerXYZ, fX, fZ, fY: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiQuaternion::operator!=, a_index, a_xAngle, a_yAngle, a_zAngle, a_rhs, g_identity20cf010, Clamp, a_value, a_min, a_max, LimitAngle, a_angle, kUnsetAngle, kQuarterTurn, unk000: GUESS(low)
+// NiQuaternion::operator!=, a_index, a_xAngle, a_yAngle, a_zAngle, a_rhs, g_identity20cf010, Clamp, a_value, a_min, a_max, LimitAngle, a_angle, kUnsetAngle, kQuarterTurn, kXAngleIndex, kYAngleIndex, kZAngleIndex, unk000: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -18,6 +18,8 @@
 // SetFirstProjectile, SetLastProjectile, RemoveLight, RemoveThreat, CombatThreatMap, RemoveImpacts, SetPlantedExplosive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSHandleRefObject, OBJ_REFR, BSSpinLock, Unlock, NiTransform, BSSimpleList, BSSoundHandle, InventoryEntryData, object, extraLists, countDelta, Predestroy, RemoveItem, Set3D, ITEM_REMOVE_REASON, kRemove, VATS, ShadowSceneNode, TESDataHandler, CombatManager, AIProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, data, objectReference, angle, location, currentProcess, item, next, rotate, translate, scale, soundID, assumeSuccess, state, DeleteThis, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorCause, BSLight, bhkSimpleShapePhantom: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only their count is used
+// Projectile::GetDesiredTarget: GUESS(low); a name for reading the handle
 // QueuedFilePtr, file, held: GUESS(low); as in the merged bssystem/BSAutoQueuedResourceCollection_152470.h
 // refCount: GUESS(low); the reference count member
 // BSSpinLock::TryLock, BSSpinLock::owningThread, BSSpinLock::lockCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the bodies are those of the merged TESObjectREFR_17fcd0.h
@@ -521,6 +523,9 @@ public:
     ~Projectile() override;  // compared: 0x7f8e30
 
     void RemoveImpacts();  // callee at 0x6d1e90
+
+    // The handle of the reference the projectile is meant for.
+    BSPointerHandle<TESObjectREFR> GetDesiredTarget() const { return desiredTarget; }
 
     // One bit of the flag word.
     bool TestFlag(std::uint32_t a_bit) const { return ((flags >> a_bit) & 1) != 0; }
