@@ -1,8 +1,8 @@
 // Source exposure: mixed (sibling sources; community headers; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: CombatUtilities::CalculateAnticipatedLocation, from the first Fallout 4 file cited below; the operators and SqrLength of NiPoint3, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28 (MIT)
-// Original: the bodies of CalculateAnticipatedPathLocation and CalculateAnticipatedLocationSimple come from the pinned image listing; only their names are those the first cited file calls
+// Adapted bodies: CombatUtilities::CalculateAnticipatedLocation, from f4blk_1410b0000_6_f2.cpp:163 (Fallout 4); the operators and SqrLength of NiPoint3, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28 (MIT)
+// Original: the bodies of CalculateAnticipatedPathLocation and CalculateAnticipatedLocationSimple come from the pinned image listing; only their names are those f4blk_1410b0000_6_f2.cpp calls
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_6_f2.cpp:163
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_4_o2.cpp:155 (the declaration of CheckStraightPathNavmesh and a use of it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
