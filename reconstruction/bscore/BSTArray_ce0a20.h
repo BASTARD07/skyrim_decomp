@@ -265,7 +265,7 @@ public:
     ConstIterator Begin() const { return ConstIterator(this->QSize() == 0 ? nullptr : QItems()); }
     ConstIterator End() const { return ConstIterator(this->QSize() == 0 ? nullptr : QItems() + this->QSize()); }
     Iterator      Begin() { return Iterator(this->QSize() == 0 ? nullptr : QItems()); }
-    Iterator      End() { return Iterator(this->QSize() == 0 ? nullptr : QItems() + this->QSize()); }
+    Iterator      End() { return Iterator(this->QSize() == 0 ? nullptr : &QItems()[this->QSize()]); }
 
     // Appends a copy of a_item; returns its index, or kNoIndex without memory.
     std::uint32_t Add(const T& a_item)

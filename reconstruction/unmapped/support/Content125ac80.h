@@ -36,6 +36,7 @@ public:
     Content125ac80();
     Content125ac80(const Content125ac80& a_other);
     ~Content125ac80();
+    Content125ac80& operator=(const Content125ac80& a_other);  // callee at 0x58ef50, declared only
     void Function125b7a0(int a_kind, std::uint32_t a_flags, const char* a_name);
 
     int unk00;            // 00
