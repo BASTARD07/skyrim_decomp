@@ -4765,6 +4765,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/static/Static88650` | `Static88650::initializer` (GUESS) | `sse-steam-1-7-104` / `0x88650` / 116 | `o2-os` | `reports/sse-steam-1-7-104/0x88650.json` | matched | family | open |
 | `unmapped/static/Static886d0` | `Static886d0::initializer` (GUESS) | `sse-steam-1-7-104` / `0x886d0` / 39 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x886d0.json` | matched | family | open |
 | `skyrim_shared/pathfinding/AutoRegisterCreator_88700` | `Function88700` (GUESS) | `sse-steam-1-7-104` / `0x88700` / 281 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x88700.json` | matched | full | - |
+| `skyrim_shared/pathfinding/AutoRegisterCreator_88820` | `Function88820` (GUESS) | `sse-steam-1-7-104` / `0x88820` / 267 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x88820.json` | matched | full | - |
+| `skyrim_shared/pathfinding/AutoRegisterCreator_88820` | `Function88930` (GUESS) | `sse-steam-1-7-104` / `0x88930` / 267 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x88930.json` | matched | full | - |
 | `skyrim_shared/pathfinding/AutoRegisterSmartPtrDerivedPathingType_88a40` | `Function88a40` (GUESS) | `sse-steam-1-7-104` / `0x88a40` / 281 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x88a40.json` | matched | full | - |
 | `unmapped/static/Static88b60` | `Static88b60::initializer` (GUESS) | `sse-steam-1-7-104` / `0x88b60` / 116 | `o2-os` | `reports/sse-steam-1-7-104/0x88b60.json` | matched | family | open |
 | `skyrim_shared/pathfinding/AutoRegisterSmartPtrDerivedPathingType_88be0` | `Function88be0` (GUESS) | `sse-steam-1-7-104` / `0x88be0` / 281 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x88be0.json` | matched | full | - |
@@ -8554,6 +8556,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/static/Staticde260` | `Staticde260::initializer` (GUESS) | `sse-steam-1-7-104` / `0xde260` / 116 | `o2-os` | `reports/sse-steam-1-7-104/0xde260.json` | matched | family | open |
 | `unmapped/support/FreeFunction_de2e0` | `Functionde2e0` (GUESS) | `sse-steam-1-7-104` / `0xde2e0` / 38 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xde2e0.json` | matched | full | - |
 | `gamebryo/nimain/NiColorA_10d40` | `Functionde310` (GUESS) | `sse-steam-1-7-104` / `0xde310` / 15 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xde310.json` | matched | full | - |
+| `gamebryo/nianimation/AutoRegisterFactory_de320` | `Functionde320` (GUESS) | `sse-steam-1-7-104` / `0xde320` / 213 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xde320.json` | matched | full | - |
 | `unmapped/support/FreeFunction_de490` | `Functionde490` (GUESS) | `sse-steam-1-7-104` / `0xde490` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xde490.json` | matched | full | - |
 | `unmapped/static/Staticde4c0` | `Staticde4c0::initializer` (GUESS) | `sse-steam-1-7-104` / `0xde4c0` / 39 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xde4c0.json` | matched | family | open |
 | `unmapped/static/Staticde4f0` | `Staticde4f0::initializer` (GUESS) | `sse-steam-1-7-104` / `0xde4f0` / 39 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xde4f0.json` | matched | family | open |
@@ -8776,6 +8779,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/OwningSoundMessageList_e3b30` | `Functione3b30` (GUESS) | `sse-steam-1-7-104` / `0xe3b30` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe3b30.json` | matched | full | - |
 | `bscore/BSTArray_e3b40` | `Functione3b40` (GUESS) | `sse-steam-1-7-104` / `0xe3b40` / 106 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe3b40.json` | matched | full | - |
 | `bscore/BSReadWriteLock_ef20` | `Functione3bb0` (GUESS) | `sse-steam-1-7-104` / `0xe3bb0` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe3bb0.json` | matched | full | - |
+| `bsaudio/AutoRegisterCreator_e3c00` | `Functione3c00` (GUESS) | `sse-steam-1-7-104` / `0xe3c00` / 227 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xe3c00.json` | matched | full | - |
 | `bscore/BSTSmallArray_e3cf0` | `Functione3cf0` (GUESS) | `sse-steam-1-7-104` / `0xe3cf0` / 32 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe3cf0.json` | matched | full | - |
 | `bscore/BSTSmallArray_e3d10` | `Functione3d10` (GUESS) | `sse-steam-1-7-104` / `0xe3d10` / 32 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe3d10.json` | matched | full | - |
 | `unmapped/static/Statice3d70` | `Statice3d70::initializer` (GUESS) | `sse-steam-1-7-104` / `0xe3d70` / 106 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe3d70.json` | matched | family | open |
@@ -48393,6 +48397,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/RelayLeaf9002f0` | `RelayLeaf9002f0::Relay` (GUESS) | `sse-steam-1-7-104` / `0x9002f0` / 30 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9002f0.json` | matched | full | - |
 | `unmapped/leaves/RelayLeaf900320` | `RelayLeaf900320::Relay` (GUESS) | `sse-steam-1-7-104` / `0x900320` / 30 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x900320.json` | matched | full | - |
 | `unmapped/support/BarterMenu_900350` | `Function900350` (GUESS) | `sse-steam-1-7-104` / `0x900350` / 360 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x900350.json` | matched | full | - |
+| `skyrim/interface/BarterMenu_9004c0` | `Function9004c0` (GUESS) | `sse-steam-1-7-104` / `0x9004c0` / 177 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x9004c0.json` | matched | full | - |
 | `skyrim/interface/Owner901020` | `Function901020` (GUESS) | `sse-steam-1-7-104` / `0x901020` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x901020.json` | matched | full | - |
 | `unmapped/support/FreeFunction_901360` | `Function901360` (GUESS) | `sse-steam-1-7-104` / `0x901360` / 83 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x901360.json` | matched | full | - |
 | `unmapped/wrappers/FreeFunction_9014b0` | `Function9014b0` (GUESS) | `sse-steam-1-7-104` / `0x9014b0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9014b0.json` | matched | full | - |
@@ -48913,6 +48918,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/interface/FavoritesMenu_92ea80` | `Function92ea80` (GUESS) | `sse-steam-1-7-104` / `0x92ea80` / 111 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x92ea80.json` | matched | full | - |
 | `unmapped/support/Owner92eaf0_92eaf0` | `Function92eaf0` (GUESS) | `sse-steam-1-7-104` / `0x92eaf0` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x92eaf0.json` | matched | full | - |
 | `unmapped/support/GiftMenu_92eb30` | `Function92eb30` (GUESS) | `sse-steam-1-7-104` / `0x92eb30` / 314 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x92eb30.json` | matched | full | - |
+| `skyrim/interface/GiftMenu_92ec70` | `Function92ec70` (GUESS) | `sse-steam-1-7-104` / `0x92ec70` / 162 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x92ec70.json` | matched | full | - |
 | `skyrim/interface/GiftMenu_92f670` | `GiftMenu::Function92f670` (GUESS) | `sse-steam-1-7-104` / `0x92f670` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x92f670.json` | matched | full | - |
 | `skyrim/interface/ItemPreview_92f9b0` | `GiftMenu::Function92f9b0` (GUESS) | `sse-steam-1-7-104` / `0x92f9b0` / 77 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x92f9b0.json` | matched | full | - |
 | `unmapped/wrappers/FreeFunction_92fb00` | `Function92fb00` (GUESS) | `sse-steam-1-7-104` / `0x92fb00` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x92fb00.json` | matched | full | - |
@@ -49099,6 +49105,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/RelayLeaf9428a0` | `RelayLeaf9428a0::Relay` (GUESS) | `sse-steam-1-7-104` / `0x9428a0` / 30 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9428a0.json` | matched | full | - |
 | `unmapped/leaves/RelayLeaf9428d0` | `RelayLeaf9428d0::Relay` (GUESS) | `sse-steam-1-7-104` / `0x9428d0` / 30 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9428d0.json` | matched | full | - |
 | `unmapped/support/InventoryMenu_942900` | `Function942900` (GUESS) | `sse-steam-1-7-104` / `0x942900` / 380 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x942900.json` | matched | full | - |
+| `skyrim/interface/InventoryMenu_942a90` | `InventoryMenu::Function942a90` (GUESS) | `sse-steam-1-7-104` / `0x942a90` / 231 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x942a90.json` | matched | full | - |
 | `skyrim/interface/InventoryMenu_943810` | `InventoryMenu::Function943810` (GUESS) | `sse-steam-1-7-104` / `0x943810` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x943810.json` | matched | full | - |
 | `unmapped/support/FreeFunction_943d00` | `Function943d00` (GUESS) | `sse-steam-1-7-104` / `0x943d00` / 107 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x943d00.json` | matched | full | - |
 | `unmapped/wrappers/FreeFunction_943e70` | `Function943e70` (GUESS) | `sse-steam-1-7-104` / `0x943e70` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x943e70.json` | matched | full | - |
@@ -54254,6 +54261,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objad18c0` | `Functionad18c0` (GUESS) | `sse-steam-1-7-104` / `0xad18c0` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xad18c0.json` | matched | full | - |
 | `unmapped/support/Ownerad18d0_ad18d0` | `Functionad18d0` (GUESS) | `sse-steam-1-7-104` / `0xad18d0` / 65 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xad18d0.json` | matched | full | - |
 | `bshavok/BSIStateManagerModifier_bb2a90` | `Functionad1a70` (GUESS) | `sse-steam-1-7-104` / `0xad1a70` / 110 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xad1a70.json` | matched | full | - |
+| `bshavok/hkbVariableValueSet_ad1ae0` | `Functionad1ae0` (GUESS) | `sse-steam-1-7-104` / `0xad1ae0` / 268 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xad1ae0.json` | matched | full | - |
 | `unmapped/wrappers/RouterCleanupDeallocators1` | `Functionad1bf0` (GUESS) | `sse-steam-1-7-104` / `0xad1bf0` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xad1bf0.json` | matched | full | - |
 | `unmapped/wrappers/RouterCleanupDeallocators1` | `Functionad1c70` (GUESS) | `sse-steam-1-7-104` / `0xad1c70` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xad1c70.json` | matched | full | - |
 | `unmapped/wrappers/RouterCleanupDeallocators1` | `Functionad1cf0` (GUESS) | `sse-steam-1-7-104` / `0xad1cf0` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xad1cf0.json` | matched | full | - |
@@ -54306,6 +54314,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Ownerad9730_ad9730` | `Functionad9730` (GUESS) | `sse-steam-1-7-104` / `0xad9730` / 69 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xad9730.json` | matched | full | - |
 | `unmapped/support/Ownerad9780_ad9780` | `Functionad9780` (GUESS) | `sse-steam-1-7-104` / `0xad9780` / 69 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xad9780.json` | matched | full | - |
 | `unmapped/support/Ownerad97d0_ad97d0` | `Functionad97d0` (GUESS) | `sse-steam-1-7-104` / `0xad97d0` / 76 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xad97d0.json` | matched | full | - |
+| `unmapped/support/Ownerad9830_ad9830` | `Functionad9830` (GUESS) | `sse-steam-1-7-104` / `0xad9830` / 79 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xad9830.json` | matched | full | - |
 | `unmapped/fields/FieldLeafad9890` | `FieldLeafad9890::Read` (GUESS) | `sse-steam-1-7-104` / `0xad9890` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xad9890.json` | matched | full | - |
 | `unmapped/support/hkbWorld_ad98a0` | `Functionad98a0` (GUESS) | `sse-steam-1-7-104` / `0xad98a0` / 203 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xad98a0.json` | matched | full | - |
 | `unmapped/support/Ownerada4a0_ada4a0` | `Functionada4a0` (GUESS) | `sse-steam-1-7-104` / `0xada4a0` / 51 | `msvc-19.00.23918-o2-reconstruction` | `reports/sse-steam-1-7-104/0xada4a0.json` | matched | full | - |
@@ -55822,6 +55831,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/Leafb3f8c0` | `Leafb3f8c0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xb3f8c0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb3f8c0.json` | matched | family | open |
 | `unmapped/support/Objb3fb90` | `Functionb3fb90` (GUESS) | `sse-steam-1-7-104` / `0xb3fb90` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb3fb90.json` | matched | full | - |
 | `bshavok/Ownerb3fba0` | `Functionb3fba0` (GUESS) | `sse-steam-1-7-104` / `0xb3fba0` / 85 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xb3fba0.json` | matched | full | - |
+| `unmapped/support/Ownerad9830_ad9830` | `Functionb3fc00` (GUESS) | `sse-steam-1-7-104` / `0xb3fc00` / 89 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xb3fc00.json` | matched | full | - |
 | `bshavok/hkpListShape_b40100` | `Functionb40100` (GUESS) | `sse-steam-1-7-104` / `0xb40100` / 173 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb40100.json` | matched | full | - |
 | `unmapped/support/Objb401c0` | `Functionb401c0` (GUESS) | `sse-steam-1-7-104` / `0xb401c0` / 19 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb401c0.json` | matched | full | - |
 | `unmapped/support/Listb402b0` | `Functionb402b0` (GUESS) | `sse-steam-1-7-104` / `0xb402b0` / 36 | `msvc-19.00.23918-o2-reconstruction` | `reports/sse-steam-1-7-104/0xb402b0.json` | matched | full | - |
@@ -56726,6 +56736,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/wrappers/RouterCleanupDeallocators5` | `Functionb78310` (GUESS) | `sse-steam-1-7-104` / `0xb78310` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb78310.json` | matched | full | - |
 | `skyrim_shared/quest/Ownerb78390` | `Functionb78390` (GUESS) | `sse-steam-1-7-104` / `0xb78390` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb78390.json` | matched | full | - |
 | `unmapped/support/Objb783a0` | `Functionb783a0` (GUESS) | `sse-steam-1-7-104` / `0xb783a0` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb783a0.json` | matched | full | - |
+| `bshavok/hkpConstraintChainInstance_b78480` | `Functionb78480` (GUESS) | `sse-steam-1-7-104` / `0xb78480` / 170 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb78480.json` | matched | full | - |
 | `unmapped/leaves/Leafb78630` | `Leafb78630::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xb78630` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb78630.json` | matched | family | open |
 | `unmapped/leaves/ReturnLeafb78640` | `ReturnLeafb78640::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xb78640` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb78640.json` | matched | family | open |
 | `unmapped/support/Objb78650` | `Functionb78650` (GUESS) | `sse-steam-1-7-104` / `0xb78650` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb78650.json` | matched | full | - |
@@ -56931,6 +56942,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/hkpCharacterContext_b97aa0` | `Functionb97aa0` (GUESS) | `sse-steam-1-7-104` / `0xb97aa0` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb97aa0.json` | matched | full | - |
 | `bshavok/hkpCharacterContext_b97ab0` | `Functionb97ab0` (GUESS) | `sse-steam-1-7-104` / `0xb97ab0` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb97ab0.json` | matched | full | - |
 | `unmapped/wrappers/RouterCleanupDeallocators5` | `Functionb97ad0` (GUESS) | `sse-steam-1-7-104` / `0xb97ad0` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb97ad0.json` | matched | full | - |
+| `bshavok/hkpHavokSnapshot_b97b50` | `Functionb97b50` (GUESS) | `sse-steam-1-7-104` / `0xb97b50` / 171 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb97b50.json` | matched | full | - |
 | `unmapped/support/Objb97ef0` | `Functionb97ef0` (GUESS) | `sse-steam-1-7-104` / `0xb97ef0` / 48 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb97ef0.json` | matched | full | - |
 | `bshavok/TypedLoader_b982e0` | `Functionb982e0` (GUESS) | `sse-steam-1-7-104` / `0xb982e0` / 81 | `msvc-19.00.23918-o2-fpfast-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb982e0.json` | matched | full | - |
 | `leaves/HavokRouterTableDeallocators2` | `Functionb98340` (GUESS) | `sse-steam-1-7-104` / `0xb98340` / 133 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xb98340.json` | matched | full | - |
@@ -57050,6 +57062,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objb9b9c0` | `Functionb9b9c0` (GUESS) | `sse-steam-1-7-104` / `0xb9b9c0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb9b9c0.json` | matched | full | - |
 | `unmapped/support/Objb9b9d0` | `Functionb9b9d0` (GUESS) | `sse-steam-1-7-104` / `0xb9b9d0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb9b9d0.json` | matched | full | - |
 | `unmapped/support/Objb9b9f0` | `Functionb9b9f0` (GUESS) | `sse-steam-1-7-104` / `0xb9b9f0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb9b9f0.json` | matched | full | - |
+| `bshavok/hkbVariableValueSet_ad1ae0` | `Functionb9bab0` (GUESS) | `sse-steam-1-7-104` / `0xb9bab0` / 254 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xb9bab0.json` | matched | full | - |
+| `bshavok/hkpSerializedDisplayMarkerList_b9bbb0` | `Functionb9bbb0` (GUESS) | `sse-steam-1-7-104` / `0xb9bbb0` / 161 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb9bbb0.json` | matched | full | - |
 | `bshavok/CollisionFilterLayout` | `ConstrainedSystemFilterPrefixLayout secondary destructor adjustor` (GUESS) | `sse-steam-1-7-104` / `0xb9bc54` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb9bc54.json` | matched | full | open |
 | `bshavok/CollisionFilterLayout` | `ConstrainedSystemFilterPrefixLayout secondary destructor adjustor` (GUESS) | `sse-steam-1-7-104` / `0xb9bc60` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb9bc60.json` | matched | full | open |
 | `bshavok/CollisionFilterLayout` | `ConstrainedSystemFilterPrefixLayout secondary destructor adjustor` (GUESS) | `sse-steam-1-7-104` / `0xb9bc6c` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb9bc6c.json` | matched | full | open |
@@ -57169,6 +57183,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/ReferenceListb7ae20` | `Functionba66a0` (GUESS) | `sse-steam-1-7-104` / `0xba66a0` / 90 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xba66a0.json` | matched | full | - |
 | `bshavok/hkpPhysicsSystemWithContacts_ba6700` | `Functionba6700` (GUESS) | `sse-steam-1-7-104` / `0xba6700` / 81 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xba6700.json` | matched | full | - |
 | `bshavok/hkpFirstPersonGun_ba6ad0` | `Functionba6ad0` (GUESS) | `sse-steam-1-7-104` / `0xba6ad0` / 65 | `msvc-19.00.23918-o2-root-includes` | `reports/sse-steam-1-7-104/0xba6ad0.json` | matched | full | - |
+| `bshavok/hkpFirstPersonGun_ba6b20` | `Functionba6b20` (GUESS) | `sse-steam-1-7-104` / `0xba6b20` / 170 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xba6b20.json` | matched | full | - |
 | `bsinput/Ownerba6bd0` | `Functionba6bd0` (GUESS) | `sse-steam-1-7-104` / `0xba6bd0` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xba6bd0.json` | matched | full | - |
 | `bshavok/Ownerba6be0` | `Functionba6be0` (GUESS) | `sse-steam-1-7-104` / `0xba6be0` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xba6be0.json` | matched | full | - |
 | `unmapped/wrappers/RouterCleanupDeallocators5` | `Functionba6ec0` (GUESS) | `sse-steam-1-7-104` / `0xba6ec0` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xba6ec0.json` | matched | full | - |
@@ -58119,6 +58134,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objbfd500` | `Functionbfd500` (GUESS) | `sse-steam-1-7-104` / `0xbfd500` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbfd500.json` | matched | full | - |
 | `unmapped/support/Objbfd540` | `Functionbfd540` (GUESS) | `sse-steam-1-7-104` / `0xbfd540` / 64 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbfd540.json` | matched | full | - |
 | `unmapped/support/Ownerbfd6d0_bfd6d0` | `Functionbfd6d0` (GUESS) | `sse-steam-1-7-104` / `0xbfd6d0` / 76 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xbfd6d0.json` | matched | full | - |
+| `unmapped/support/Ownerad9830_ad9830` | `Functionbfd730` (GUESS) | `sse-steam-1-7-104` / `0xbfd730` / 79 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xbfd730.json` | matched | full | - |
 | `unmapped/support/Objbfd790` | `Functionbfd790` (GUESS) | `sse-steam-1-7-104` / `0xbfd790` / 26 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbfd790.json` | matched | full | - |
 | `unmapped/support/FreeFunction_bfd7b0` | `Functionbfd7b0` (GUESS) | `sse-steam-1-7-104` / `0xbfd7b0` / 23 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbfd7b0.json` | matched | full | - |
 | `unmapped/support/Objbfd7d0` | `Functionbfd7d0` (GUESS) | `sse-steam-1-7-104` / `0xbfd7d0` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbfd7d0.json` | matched | full | - |
@@ -58636,6 +58652,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/hkxSkinBinding_c479e0` | `Functionc479e0` (GUESS) | `sse-steam-1-7-104` / `0xc479e0` / 16 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xc479e0.json` | matched | full | - |
 | `unmapped/support/Objc47a00` | `Functionc47a00` (GUESS) | `sse-steam-1-7-104` / `0xc47a00` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xc47a00.json` | matched | full | - |
 | `bshavok/ArrayOwner_ad6f80` | `Functionc47a10` (GUESS) | `sse-steam-1-7-104` / `0xc47a10` / 294 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xc47a10.json` | matched | full | - |
+| `bshavok/hkbVariableValueSet_ad1ae0` | `Functionc47db0` (GUESS) | `sse-steam-1-7-104` / `0xc47db0` / 288 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xc47db0.json` | matched | full | - |
 | `leaves/HavokRouterTeardownDeallocators` | `Functionc482c0` (GUESS) | `sse-steam-1-7-104` / `0xc482c0` / 146 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xc482c0.json` | matched | full | - |
 | `leaves/HavokRouterArrayDeallocators` | `Functionc48360` (GUESS) | `sse-steam-1-7-104` / `0xc48360` / 193 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xc48360.json` | matched | full | - |
 | `leaves/HavokRouterArrayDeallocators` | `Functionc48430` (GUESS) | `sse-steam-1-7-104` / `0xc48430` / 193 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xc48430.json` | matched | full | - |
@@ -59704,6 +59721,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objc9cbd0` | `Functionc9cbd0` (GUESS) | `sse-steam-1-7-104` / `0xc9cbd0` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xc9cbd0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_ca17c0` | `Functionca17c0` (GUESS) | `sse-steam-1-7-104` / `0xca17c0` / 54 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xca17c0.json` | matched | full | - |
 | `bshavok/hkpArrayAction_ca1920` | `Functionca1920` (GUESS) | `sse-steam-1-7-104` / `0xca1920` / 115 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xca1920.json` | matched | full | - |
+| `bshavok/hkpArrayAction_ca19a0` | `Functionca19a0` (GUESS) | `sse-steam-1-7-104` / `0xca19a0` / 139 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xca19a0.json` | matched | full | - |
 | `unmapped/support/Objca1b00` | `Functionca1b00` (GUESS) | `sse-steam-1-7-104` / `0xca1b00` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xca1b00.json` | matched | full | - |
 | `unmapped/wrappers/RouterCleanupDeallocators6` | `Functionca1c30` (GUESS) | `sse-steam-1-7-104` / `0xca1c30` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xca1c30.json` | matched | full | - |
 | `unmapped/support/Objca1cb0` | `Functionca1cb0` (GUESS) | `sse-steam-1-7-104` / `0xca1cb0` / 44 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xca1cb0.json` | matched | full | - |
@@ -59737,6 +59755,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_ca40e0` | `Functionca40e0` (GUESS) | `sse-steam-1-7-104` / `0xca40e0` / 106 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xca40e0.json` | matched | full | - |
 | `unmapped/wrappers/RouterCleanupDeallocators6` | `Functionca4150` (GUESS) | `sse-steam-1-7-104` / `0xca4150` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xca4150.json` | matched | full | - |
 | `gamebryo/nianimation/Ownerca41d0` | `Functionca41d0` (GUESS) | `sse-steam-1-7-104` / `0xca41d0` / 14 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xca41d0.json` | matched | full | - |
+| `bshavok/hkbVariableValueSet_ad1ae0` | `Functionca41f0` (GUESS) | `sse-steam-1-7-104` / `0xca41f0` / 254 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xca41f0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_ca4300` | `Functionca4300` (GUESS) | `sse-steam-1-7-104` / `0xca4300` / 96 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xca4300.json` | matched | full | - |
 | `unmapped/wrappers/RouterCleanupDeallocators6` | `Functionca4660` (GUESS) | `sse-steam-1-7-104` / `0xca4660` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xca4660.json` | matched | full | - |
 | `unmapped/support/Objca46e0` | `Functionca46e0` (GUESS) | `sse-steam-1-7-104` / `0xca46e0` / 30 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xca46e0.json` | matched | full | - |
@@ -59926,6 +59945,13 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objcc6480` | `Functioncc6480` (GUESS) | `sse-steam-1-7-104` / `0xcc6480` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc6480.json` | matched | full | - |
 | `unmapped/support/Objcc6490` | `Functioncc6490` (GUESS) | `sse-steam-1-7-104` / `0xcc6490` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc6490.json` | matched | full | - |
 | `unmapped/support/FreeFunction_cc65e0` | `Functioncc65e0` (GUESS) | `sse-steam-1-7-104` / `0xcc65e0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc65e0.json` | matched | full | - |
+| `bshavok/Objcc6720_cc6720` | `Functioncc6720` (GUESS) | `sse-steam-1-7-104` / `0xcc6720` / 286 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xcc6720.json` | matched | full | - |
+| `bshavok/Objcc6720_cc6720` | `Functioncc6850` (GUESS) | `sse-steam-1-7-104` / `0xcc6850` / 302 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xcc6850.json` | matched | full | - |
+| `bshavok/Objcc6720_cc6720` | `Functioncc69a0` (GUESS) | `sse-steam-1-7-104` / `0xcc69a0` / 297 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xcc69a0.json` | matched | full | - |
+| `bshavok/Objcc6720_cc6720` | `Functioncc6ad0` (GUESS) | `sse-steam-1-7-104` / `0xcc6ad0` / 250 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xcc6ad0.json` | matched | full | - |
+| `bshavok/Objcc6720_cc6bd0` | `Functioncc6bd0` (GUESS) | `sse-steam-1-7-104` / `0xcc6bd0` / 252 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xcc6bd0.json` | matched | full | - |
+| `bshavok/Objcc6720_cc6bd0` | `Functioncc6ce0` (GUESS) | `sse-steam-1-7-104` / `0xcc6ce0` / 252 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xcc6ce0.json` | matched | full | - |
+| `bshavok/Objcc6720_cc6bd0` | `Functioncc6df0` (GUESS) | `sse-steam-1-7-104` / `0xcc6df0` / 276 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xcc6df0.json` | matched | full | - |
 | `unmapped/support/Objcc6f10` | `Functioncc6f10` (GUESS) | `sse-steam-1-7-104` / `0xcc6f10` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc6f10.json` | matched | full | - |
 | `unmapped/support/Objcc6f30` | `Functioncc6f30` (GUESS) | `sse-steam-1-7-104` / `0xcc6f30` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc6f30.json` | matched | full | - |
 | `unmapped/support/Objcc6f50` | `Functioncc6f50` (GUESS) | `sse-steam-1-7-104` / `0xcc6f50` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc6f50.json` | matched | full | - |
@@ -60780,6 +60806,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `leaves/ReturnFirstWrappers` | `Functioncf32e0` (GUESS) | `sse-steam-1-7-104` / `0xcf32e0` / 23 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcf32e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_cf3300` | `Functioncf3300` (GUESS) | `sse-steam-1-7-104` / `0xcf3300` / 108 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcf3300.json` | matched | full | - |
 | `unmapped/support/Objcf3370` | `Functioncf3370` (GUESS) | `sse-steam-1-7-104` / `0xcf3370` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcf3370.json` | matched | full | - |
+| `thirdparty/scaleform/FunctionHoldercf3380_cf3380` | `Functioncf3380` (GUESS) | `sse-steam-1-7-104` / `0xcf3380` / 134 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xcf3380.json` | matched | full | - |
 | `unmapped/support/Objcf3410` | `Functioncf3410` (GUESS) | `sse-steam-1-7-104` / `0xcf3410` / 57 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcf3410.json` | matched | full | - |
 | `unmapped/support/Objcf3450` | `Functioncf3450` (GUESS) | `sse-steam-1-7-104` / `0xcf3450` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcf3450.json` | matched | full | - |
 | `thirdparty/scaleform/GASUserDefinedFunctionObject_cf345c` | `Functioncf345c` (GUESS) | `sse-steam-1-7-104` / `0xcf345c` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcf345c.json` | matched | full | - |
@@ -61250,6 +61277,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `thirdparty/scaleform/HashTypes_d14ee0` | `Functiond14ee0` (GUESS) | `sse-steam-1-7-104` / `0xd14ee0` / 378 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd14ee0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_d157e0` | `Functiond157e0` (GUESS) | `sse-steam-1-7-104` / `0xd157e0` / 66 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd157e0.json` | matched | full | - |
 | `unmapped/wrappers/FreeFunction_d15830` | `Functiond15830` (GUESS) | `sse-steam-1-7-104` / `0xd15830` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd15830.json` | matched | full | - |
+| `thirdparty/scaleform/FunctionReferenced15850_d15850` | `Functiond15850` (GUESS) | `sse-steam-1-7-104` / `0xd15850` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd15850.json` | matched | full | - |
+| `thirdparty/scaleform/ASGCQueued15900` | `Functiond15900` (GUESS) | `sse-steam-1-7-104` / `0xd15900` / 208 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd15900.json` | matched | full | - |
 | `unmapped/support/FreeFunction_d15c20` | `Functiond15c20` (GUESS) | `sse-steam-1-7-104` / `0xd15c20` / 227 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd15c20.json` | matched | full | - |
 | `thirdparty/scaleform/ASGCScand15d10` | `Functiond15d10` (GUESS) | `sse-steam-1-7-104` / `0xd15d10` / 267 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd15d10.json` | matched | full | - |
 | `unmapped/support/Objd16000` | `Functiond16000` (GUESS) | `sse-steam-1-7-104` / `0xd16000` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd16000.json` | matched | full | - |
@@ -61654,6 +61683,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/wrappers/HeapCleanupDeallocators1` | `Functiond40860` (GUESS) | `sse-steam-1-7-104` / `0xd40860` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd40860.json` | matched | full | - |
 | `unmapped/wrappers/HeapCleanupDeallocators1` | `Functiond408c0` (GUESS) | `sse-steam-1-7-104` / `0xd408c0` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd408c0.json` | matched | full | - |
 | `unmapped/wrappers/HeapCleanupDeallocators1` | `Functiond40920` (GUESS) | `sse-steam-1-7-104` / `0xd40920` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd40920.json` | matched | full | - |
+| `thirdparty/scaleform/ScriptCalld40980_d40980` | `Functiond40980` (GUESS) | `sse-steam-1-7-104` / `0xd40980` / 220 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd40980.json` | matched | full | - |
 | `unmapped/support/Objd40a60` | `Functiond40a60` (GUESS) | `sse-steam-1-7-104` / `0xd40a60` / 159 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd40a60.json` | matched | full | - |
 | `thirdparty/scaleform/Ownerd40ce0_d40ce0` | `Functiond40ce0` (GUESS) | `sse-steam-1-7-104` / `0xd40ce0` / 113 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd40ce0.json` | matched | full | - |
 | `unmapped/wrappers/HeapCleanupDeallocators1` | `GFxMovie::Functiond411c0` (GUESS) | `sse-steam-1-7-104` / `0xd411c0` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd411c0.json` | matched | full | - |
@@ -61993,6 +62023,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `thirdparty/scaleform/GFxSprite_d675d0` | `GFxSprite::Functiond675d0` (GUESS) | `sse-steam-1-7-104` / `0xd675d0` / 117 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd675d0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_d67d70` | `Functiond67d70` (GUESS) | `sse-steam-1-7-104` / `0xd67d70` / 159 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd67d70.json` | matched | full | - |
 | `unmapped/support/Ownerd69880_d69880` | `Functiond69880` (GUESS) | `sse-steam-1-7-104` / `0xd69880` / 98 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd69880.json` | matched | full | - |
+| `thirdparty/scaleform/ASGCReleased698f0` | `Functiond698f0` (GUESS) | `sse-steam-1-7-104` / `0xd698f0` / 311 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd698f0.json` | matched | full | - |
 | `unmapped/support/Ownerd69a30_d69a30` | `Functiond69a30` (GUESS) | `sse-steam-1-7-104` / `0xd69a30` / 98 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd69a30.json` | matched | full | - |
 | `unmapped/support/Ownerd69be0_d69be0` | `Functiond69be0` (GUESS) | `sse-steam-1-7-104` / `0xd69be0` / 98 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd69be0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_d69c70` | `Functiond69c70` (GUESS) | `sse-steam-1-7-104` / `0xd69c70` / 81 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd69c70.json` | matched | full | - |
@@ -62659,6 +62690,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objda8ce0` | `Functionda8ce0` (GUESS) | `sse-steam-1-7-104` / `0xda8ce0` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xda8ce0.json` | matched | full | - |
 | `unmapped/support/Objda9240` | `Functionda9240` (GUESS) | `sse-steam-1-7-104` / `0xda9240` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xda9240.json` | matched | full | - |
 | `thirdparty/scaleform/ASGCReleaseda9ce0` | `Functionda9b00` (GUESS) | `sse-steam-1-7-104` / `0xda9b00` / 191 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xda9b00.json` | matched | full | - |
+| `thirdparty/scaleform/ASGCQueueda9bc0` | `Functionda9bc0` (GUESS) | `sse-steam-1-7-104` / `0xda9bc0` / 281 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xda9bc0.json` | matched | full | - |
 | `thirdparty/scaleform/ASGCReleaseda9ce0` | `Functionda9ce0` (GUESS) | `sse-steam-1-7-104` / `0xda9ce0` / 265 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xda9ce0.json` | matched | full | - |
 | `thirdparty/scaleform/ASGCScanda9f90` | `Functionda9f90` (GUESS) | `sse-steam-1-7-104` / `0xda9f90` / 241 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xda9f90.json` | matched | full | - |
 | `thirdparty/scaleform/ASGCScandaa090` | `Functiondaa090` (GUESS) | `sse-steam-1-7-104` / `0xdaa090` / 368 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdaa090.json` | matched | full | - |
@@ -64302,6 +64334,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_e44680` | `Functione44680` (GUESS) | `sse-steam-1-7-104` / `0xe44680` / 169 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe44680.json` | matched | full | - |
 | `unmapped/support/Arraye44cc0` | `Functione44cc0` (GUESS) | `sse-steam-1-7-104` / `0xe44cc0` / 154 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe44cc0.json` | matched | full | - |
 | `thirdparty/scaleform/Arraye44d60_e44d60` | `Functione44d60` (GUESS) | `sse-steam-1-7-104` / `0xe44d60` / 154 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe44d60.json` | matched | full | - |
+| `thirdparty/scaleform/TextRunArraye44e00_e44e00` | `Functione44e00` (GUESS) | `sse-steam-1-7-104` / `0xe44e00` / 213 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xe44e00.json` | matched | full | - |
 | `unmapped/support/FreeFunction_e44ee0` | `Functione44ee0` (GUESS) | `sse-steam-1-7-104` / `0xe44ee0` / 159 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe44ee0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_e44f80` | `Functione44f80` (GUESS) | `sse-steam-1-7-104` / `0xe44f80` / 155 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe44f80.json` | matched | full | - |
 | `unmapped/support/FreeFunction_e45020` | `Functione45020` (GUESS) | `sse-steam-1-7-104` / `0xe45020` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe45020.json` | matched | full | - |
@@ -71935,6 +71968,12 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/LeafAddress1055c00` | `LeafAddress1055c00::Address` (GUESS) | `sse-steam-1-7-104` / `0x1055c00` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1055c00.json` | matched | family | open |
 | `unmapped/leaves/Leaf1055d80` | `Leaf1055d80::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x1055d80` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1055d80.json` | matched | family | open |
 | `unmapped/support/FreeFunction_1055d90` | `Function1055d90` (GUESS) | `sse-steam-1-7-104` / `0x1055d90` / 106 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1055d90.json` | matched | full | - |
+| `bshavok/FreeFunction_1055e40` | `Function1055e40` (GUESS) | `sse-steam-1-7-104` / `0x1055e40` / 304 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1055e40.json` | matched | full | - |
+| `bshavok/FreeFunction_1055e40` | `Function1055f80` (GUESS) | `sse-steam-1-7-104` / `0x1055f80` / 314 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1055f80.json` | matched | full | - |
+| `bshavok/FreeFunction_1055e40` | `Function10560c0` (GUESS) | `sse-steam-1-7-104` / `0x10560c0` / 316 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10560c0.json` | matched | full | - |
+| `bshavok/FreeFunction_1055e40` | `Function1056210` (GUESS) | `sse-steam-1-7-104` / `0x1056210` / 309 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1056210.json` | matched | full | - |
+| `bshavok/FreeFunction_1055e40` | `Function1056350` (GUESS) | `sse-steam-1-7-104` / `0x1056350` / 309 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1056350.json` | matched | full | - |
+| `bshavok/FreeFunction_1055e40` | `Function1056490` (GUESS) | `sse-steam-1-7-104` / `0x1056490` / 309 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1056490.json` | matched | full | - |
 | `unmapped/support/FreeFunction_10565d0` | `Function10565d0` (GUESS) | `sse-steam-1-7-104` / `0x10565d0` / 130 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10565d0.json` | matched | full | - |
 | `bshavok/bhkRigidBody_10568d0` | `Function10568d0` (GUESS) | `sse-steam-1-7-104` / `0x10568d0` / 385 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x10568d0.json` | matched | full | - |
 | `bshavok/bhkRigidBody_10568d0` | `Function1056a60` (GUESS) | `sse-steam-1-7-104` / `0x1056a60` / 209 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x1056a60.json` | matched | full | - |
@@ -73841,6 +73880,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/extradata/Owner10f3490` | `Function10f3490` (GUESS) | `sse-steam-1-7-104` / `0x10f3490` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f3490.json` | matched | full | - |
 | `bshavok/Owner10f34a0` | `Function10f34a0` (GUESS) | `sse-steam-1-7-104` / `0x10f34a0` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f34a0.json` | matched | full | - |
 | `unmapped/support/Obj10f34d0` | `Function10f34d0` (GUESS) | `sse-steam-1-7-104` / `0x10f34d0` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f34d0.json` | matched | full | - |
+| `bshavok/hkgpConvexHull_10f34f0` | `Function10f34f0` (GUESS) | `sse-steam-1-7-104` / `0x10f34f0` / 208 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x10f34f0.json` | matched | full | - |
 | `unmapped/support/Obj10f36b0` | `Function10f36b0` (GUESS) | `sse-steam-1-7-104` / `0x10f36b0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f36b0.json` | matched | full | - |
 | `unmapped/support/Obj10f36c0` | `Function10f36c0` (GUESS) | `sse-steam-1-7-104` / `0x10f36c0` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f36c0.json` | matched | full | - |
 | `unmapped/support/Obj10f37b0` | `Function10f37b0` (GUESS) | `sse-steam-1-7-104` / `0x10f37b0` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f37b0.json` | matched | full | - |
@@ -73853,6 +73893,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_10f3c40` | `Function10f3c40` (GUESS) | `sse-steam-1-7-104` / `0x10f3c40` / 30 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f3c40.json` | matched | full | - |
 | `skyrim_shared/extradata/Owner10f4120` | `Function10f4120` (GUESS) | `sse-steam-1-7-104` / `0x10f4120` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f4120.json` | matched | full | - |
 | `unmapped/support/Forwarderdf18d0` | `Function10f4130` (GUESS) | `sse-steam-1-7-104` / `0x10f4130` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f4130.json` | matched | full | - |
+| `bshavok/hkgpConvexHull_10f34f0` | `Function10f4190` (GUESS) | `sse-steam-1-7-104` / `0x10f4190` / 218 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x10f4190.json` | matched | full | - |
+| `bshavok/hkgpConvexHull_10f34f0` | `Function10f4270` (GUESS) | `sse-steam-1-7-104` / `0x10f4270` / 218 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x10f4270.json` | matched | full | - |
 | `bshavok/hkgpConvexHull_10f4470` | `Function10f4470` (GUESS) | `sse-steam-1-7-104` / `0x10f4470` / 191 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x10f4470.json` | matched | full | - |
 | `bshavok/hkgpConvexHull_10f4470` | `Function10f4540` (GUESS) | `sse-steam-1-7-104` / `0x10f4540` / 191 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x10f4540.json` | matched | full | - |
 | `unmapped/support/Obj10f4e40` | `Function10f4e40` (GUESS) | `sse-steam-1-7-104` / `0x10f4e40` / 28 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10f4e40.json` | matched | full | - |
@@ -73903,6 +73945,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/Obj11048c0` | `Function11048c0` (GUESS) | `sse-steam-1-7-104` / `0x11048c0` / 13 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x11048c0.json` | matched | full | - |
 | `bshavok/Obj1104980` | `Function1104980` (GUESS) | `sse-steam-1-7-104` / `0x1104980` / 13 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x1104980.json` | matched | full | - |
 | `unmapped/support/Owner1104ec0_1104ec0` | `Function1104ec0` (GUESS) | `sse-steam-1-7-104` / `0x1104ec0` / 76 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0x1104ec0.json` | matched | full | - |
+| `unmapped/support/Ownerad9830_ad9830` | `Function1104f20` (GUESS) | `sse-steam-1-7-104` / `0x1104f20` / 81 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x1104f20.json` | matched | full | - |
 | `unmapped/support/Obj1104f80` | `Function1104f80` (GUESS) | `sse-steam-1-7-104` / `0x1104f80` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1104f80.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1104fb0` | `Function1104fb0` (GUESS) | `sse-steam-1-7-104` / `0x1104fb0` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1104fb0.json` | matched | full | - |
 | `bshavok/hkbBehaviorClient_11050d0` | `Function11050d0` (GUESS) | `sse-steam-1-7-104` / `0x11050d0` / 53 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x11050d0.json` | matched | full | - |
@@ -74002,6 +74045,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bscore/Unlock1123fe0` | `Function1123fe0` (GUESS) | `sse-steam-1-7-104` / `0x1123fe0` / 16 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1123fe0.json` | matched | full | - |
 | `unmapped/support/Owner1124040_1124040` | `Function1124040` (GUESS) | `sse-steam-1-7-104` / `0x1124040` / 120 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0x1124040.json` | matched | full | - |
 | `unmapped/support/Owner11240c0_11240c0` | `Function11240c0` (GUESS) | `sse-steam-1-7-104` / `0x11240c0` / 76 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0x11240c0.json` | matched | full | - |
+| `unmapped/support/Ownerad9830_ad9830` | `Function1124120` (GUESS) | `sse-steam-1-7-104` / `0x1124120` / 82 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x1124120.json` | matched | full | - |
 | `unmapped/support/Obj1124270` | `Function1124270` (GUESS) | `sse-steam-1-7-104` / `0x1124270` / 18 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1124270.json` | matched | full | - |
 | `unmapped/support/Obj11243b0` | `Function11243b0` (GUESS) | `sse-steam-1-7-104` / `0x11243b0` / 41 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11243b0.json` | matched | full | - |
 | `unmapped/support/Obj11243e0` | `Function11243e0` (GUESS) | `sse-steam-1-7-104` / `0x11243e0` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11243e0.json` | matched | full | - |
@@ -77827,6 +77871,10 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_1263200` | `Function1263200` (GUESS) | `sse-steam-1-7-104` / `0x1263200` / 38 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1263200.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1263230` | `Function1263230` (GUESS) | `sse-steam-1-7-104` / `0x1263230` / 71 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1263230.json` | matched | full | - |
 | `unmapped/support/Obj12632d0` | `Function12632d0` (GUESS) | `sse-steam-1-7-104` / `0x12632d0` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12632d0.json` | matched | full | - |
+| `unmapped/support/TextRecord1263460` | `Function1263460` (GUESS) | `sse-steam-1-7-104` / `0x1263460` / 216 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1263460.json` | matched | full | - |
+| `unmapped/support/TextRecord1263460` | `Function1263540` (GUESS) | `sse-steam-1-7-104` / `0x1263540` / 227 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1263540.json` | matched | full | - |
+| `unmapped/support/TextRecord1263460` | `Function12637c0` (GUESS) | `sse-steam-1-7-104` / `0x12637c0` / 231 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12637c0.json` | matched | full | - |
+| `unmapped/support/TextRecord1263460` | `Function12638b0` (GUESS) | `sse-steam-1-7-104` / `0x12638b0` / 189 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12638b0.json` | matched | full | - |
 | `unmapped/support/Obj1263970` | `Function1263970` (GUESS) | `sse-steam-1-7-104` / `0x1263970` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1263970.json` | matched | full | - |
 | `unmapped/support/Obj1263980` | `Function1263980` (GUESS) | `sse-steam-1-7-104` / `0x1263980` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1263980.json` | matched | full | - |
 | `unmapped/support/Obj1263990` | `Function1263990` (GUESS) | `sse-steam-1-7-104` / `0x1263990` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1263990.json` | matched | full | - |
@@ -79646,6 +79694,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/wrappers/SboEmptyBinders1` | `Function12bb160` (GUESS) | `sse-steam-1-7-104` / `0x12bb160` / 190 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12bb160.json` | matched | full | - |
 | `unmapped/wrappers/SboEmptyBinders1` | `Function12bb220` (GUESS) | `sse-steam-1-7-104` / `0x12bb220` / 190 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12bb220.json` | matched | full | - |
 | `unmapped/wrappers/SboEmptyBinders1` | `Function12bb2e0` (GUESS) | `sse-steam-1-7-104` / `0x12bb2e0` / 190 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12bb2e0.json` | matched | full | - |
+| `unmapped/wrappers/MovedPayloadBinders12bb3a0` | `Function12bb3a0` (GUESS) | `sse-steam-1-7-104` / `0x12bb3a0` / 258 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12bb3a0.json` | matched | full | - |
 | `unmapped/wrappers/SboEmptyBinders1` | `Function12bb4b0` (GUESS) | `sse-steam-1-7-104` / `0x12bb4b0` / 190 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12bb4b0.json` | matched | full | - |
 | `unmapped/wrappers/SboEmptyBinders1` | `Function12bb570` (GUESS) | `sse-steam-1-7-104` / `0x12bb570` / 190 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12bb570.json` | matched | full | - |
 | `unmapped/support/CopyableCallback1299450` | `Function12bb630` (GUESS) | `sse-steam-1-7-104` / `0x12bb630` / 335 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x12bb630.json` | matched | full | - |
@@ -81162,7 +81211,11 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj12eeda0` | `Function12eeda0` (GUESS) | `sse-steam-1-7-104` / `0x12eeda0` / 96 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12eeda0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_12efa10` | `Function12efa10` (GUESS) | `sse-steam-1-7-104` / `0x12efa10` / 155 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12efa10.json` | matched | full | - |
 | `unmapped/support/FreeFunction_12efab0` | `Function12efab0` (GUESS) | `sse-steam-1-7-104` / `0x12efab0` / 173 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12efab0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_12efc20` | `Function12efc20` (GUESS) | `sse-steam-1-7-104` / `0x12efc20` / 177 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x12efc20.json` | matched | full | - |
+| `unmapped/support/FreeFunction_12efc20` | `Function12efce0` (GUESS) | `sse-steam-1-7-104` / `0x12efce0` / 202 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x12efce0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_12efdb0` | `Function12efdb0` (GUESS) | `sse-steam-1-7-104` / `0x12efdb0` / 185 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x12efdb0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_12efc20` | `Function12efe70` (GUESS) | `sse-steam-1-7-104` / `0x12efe70` / 207 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x12efe70.json` | matched | full | - |
+| `unmapped/support/FreeFunction_12efc20` | `Function12eff40` (GUESS) | `sse-steam-1-7-104` / `0x12eff40` / 224 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x12eff40.json` | matched | full | - |
 | `unmapped/support/Notifier12f0020` | `Function12f0020` (GUESS) | `sse-steam-1-7-104` / `0x12f0020` / 133 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12f0020.json` | matched | full | - |
 | `unmapped/support/Notifier12f00b0` | `Function12f00b0` (GUESS) | `sse-steam-1-7-104` / `0x12f00b0` / 133 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12f00b0.json` | matched | full | - |
 | `unmapped/support/Obj12f0140` | `Function12f0140` (GUESS) | `sse-steam-1-7-104` / `0x12f0140` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12f0140.json` | matched | full | - |
@@ -81554,6 +81607,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `leaves/ConditionalDeallocators` | `Function13043b0` (GUESS) | `sse-steam-1-7-104` / `0x13043b0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13043b0.json` | matched | full | - |
 | `skyrim/papyrus/ErasedSignature13043e0CallableLayout` | `ErasedSignature13043e0CallableLayout scalar deleting destructor` (GUESS) | `sse-steam-1-7-104` / `0x13043e0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13043e0.json` | matched | full | - |
 | `skyrim/papyrus/ErasedSignature1304410CallableLayout` | `ErasedSignature1304410CallableLayout scalar deleting destructor` (GUESS) | `sse-steam-1-7-104` / `0x1304410` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1304410.json` | matched | full | - |
+| `unmapped/support/Object1304440` | `Function1304440` (GUESS) | `sse-steam-1-7-104` / `0x1304440` / 279 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1304440.json` | matched | full | - |
 | `unmapped/support/Owner1304560_1304560` | `Function1304560` (GUESS) | `sse-steam-1-7-104` / `0x1304560` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1304560.json` | matched | full | - |
 | `unmapped/support/Obj13045a0` | `Function13045a0` (GUESS) | `sse-steam-1-7-104` / `0x13045a0` / 78 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13045a0.json` | matched | full | - |
 | `unmapped/buffers/InlineText13049c0` | `Function13049c0` (GUESS) | `sse-steam-1-7-104` / `0x13049c0` / 525 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13049c0.json` | matched | full | - |
@@ -82280,6 +82334,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj1326930` | `Function1326930` (GUESS) | `sse-steam-1-7-104` / `0x1326930` / 68 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1326930.json` | matched | full | - |
 | `unmapped/support/Obj1327aa0` | `Function1327aa0` (GUESS) | `sse-steam-1-7-104` / `0x1327aa0` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1327aa0.json` | matched | full | - |
 | `unmapped/support/Obj1327ac0` | `Function1327ac0` (GUESS) | `sse-steam-1-7-104` / `0x1327ac0` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1327ac0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_1327ae0` | `Function1327ae0` (GUESS) | `sse-steam-1-7-104` / `0x1327ae0` / 269 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1327ae0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_128aa80` | `Function1327bf0` (GUESS) | `sse-steam-1-7-104` / `0x1327bf0` / 163 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1327bf0.json` | matched | full | - |
 | `unmapped/support/Obj1327ca0` | `Function1327ca0` (GUESS) | `sse-steam-1-7-104` / `0x1327ca0` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1327ca0.json` | matched | full | - |
 | `unmapped/support/Obj1327cb0` | `Function1327cb0` (GUESS) | `sse-steam-1-7-104` / `0x1327cb0` / 18 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1327cb0.json` | matched | full | - |
@@ -83657,6 +83712,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj1373440` | `Function1373440` (GUESS) | `sse-steam-1-7-104` / `0x1373440` / 124 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1373440.json` | matched | full | - |
 | `unmapped/support/Obj13734c0` | `Function13734c0` (GUESS) | `sse-steam-1-7-104` / `0x13734c0` / 124 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13734c0.json` | matched | full | - |
 | `unmapped/support/ServiceRequest_1373a00` | `Function1373540` (GUESS) | `sse-steam-1-7-104` / `0x1373540` / 276 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1373540.json` | matched | full | - |
+| `unmapped/support/FreeFunction_1327ae0` | `Function13738d0` (GUESS) | `sse-steam-1-7-104` / `0x13738d0` / 290 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x13738d0.json` | matched | full | - |
 | `unmapped/support/ServiceRequest_1373a00` | `Function1373a00` (GUESS) | `sse-steam-1-7-104` / `0x1373a00` / 24 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1373a00.json` | matched | full | - |
 | `unmapped/support/ServiceRequest_1373a00` | `Function1373a20` (GUESS) | `sse-steam-1-7-104` / `0x1373a20` / 24 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1373a20.json` | matched | full | - |
 | `unmapped/support/ServiceRequest_1373a00` | `Function1373a40` (GUESS) | `sse-steam-1-7-104` / `0x1373a40` / 8 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1373a40.json` | matched | full | - |
@@ -83669,6 +83725,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/ServiceRequest_1373a00` | `Function1373b20` (GUESS) | `sse-steam-1-7-104` / `0x1373b20` / 12 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1373b20.json` | matched | full | - |
 | `unmapped/support/ServiceRequest_1373a00` | `Function1373e10` (GUESS) | `sse-steam-1-7-104` / `0x1373e10` / 8 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1373e10.json` | matched | full | - |
 | `unmapped/buffers/CheckedCopy1373e20` | `CheckedCopy1373e20::Copy` (GUESS) | `sse-steam-1-7-104` / `0x1373e20` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1373e20.json` | matched | family | open |
+| `bssystem/Request1373ed0` | `Function1373ed0` (GUESS) | `sse-steam-1-7-104` / `0x1373ed0` / 285 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1373ed0.json` | matched | full | - |
 | `unmapped/support/Obj1374140` | `Function1374140` (GUESS) | `sse-steam-1-7-104` / `0x1374140` / 124 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1374140.json` | matched | full | - |
 | `unmapped/support/Request13741c0` | `Function13741c0` (GUESS) | `sse-steam-1-7-104` / `0x13741c0` / 166 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13741c0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1374270` | `Function1374270` (GUESS) | `sse-steam-1-7-104` / `0x1374270` / 110 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1374270.json` | matched | full | - |
@@ -83959,8 +84016,10 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj1385eb0` | `Function1385eb0` (GUESS) | `sse-steam-1-7-104` / `0x1385eb0` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1385eb0.json` | matched | full | - |
 | `unmapped/support/Obj1385ec0` | `Function1385ec0` (GUESS) | `sse-steam-1-7-104` / `0x1385ec0` / 18 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1385ec0.json` | matched | full | - |
 | `unmapped/support/HookedBlocks_1350dd0` | `Function1385ee0` (GUESS) | `sse-steam-1-7-104` / `0x1385ee0` / 26 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1385ee0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_1385f00` | `Function1385f00` (GUESS) | `sse-steam-1-7-104` / `0x1385f00` / 305 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1385f00.json` | matched | full | - |
 | `skyrim_shared/conditions/ConditionalVirtualCall` | `ConditionalCallAt1386040` (GUESS) | `sse-steam-1-7-104` / `0x1386040` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1386040.json` | matched | family | open |
 | `skyrim_shared/conditions/ConditionalVirtualCall` | `ConditionalCallAt1386080` (GUESS) | `sse-steam-1-7-104` / `0x1386080` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1386080.json` | matched | family | open |
+| `unmapped/support/FreeFunction_13860c0` | `Function13860c0` (GUESS) | `sse-steam-1-7-104` / `0x13860c0` / 305 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13860c0.json` | matched | full | - |
 | `unmapped/wrappers/SboPayloadBinders2` | `Function1386340` (GUESS) | `sse-steam-1-7-104` / `0x1386340` / 241 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1386340.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1386440` | `Function1386440` (GUESS) | `sse-steam-1-7-104` / `0x1386440` / 78 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1386440.json` | matched | full | - |
 | `unmapped/support/Obj1386700` | `Function1386700` (GUESS) | `sse-steam-1-7-104` / `0x1386700` / 28 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1386700.json` | matched | full | - |
@@ -84024,12 +84083,14 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Holder13891a0` | `Function13891a0` (GUESS) | `sse-steam-1-7-104` / `0x13891a0` / 59 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13891a0.json` | matched | full | - |
 | `unmapped/support/Obj1389740` | `Function1389740` (GUESS) | `sse-steam-1-7-104` / `0x1389740` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1389740.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1389760` | `Function1389760` (GUESS) | `sse-steam-1-7-104` / `0x1389760` / 161 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1389760.json` | matched | full | - |
+| `unmapped/support/FreeFunction_1327ae0` | `Function1389810` (GUESS) | `sse-steam-1-7-104` / `0x1389810` / 270 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1389810.json` | matched | full | - |
 | `unmapped/support/Obj1389920` | `Function1389920` (GUESS) | `sse-steam-1-7-104` / `0x1389920` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1389920.json` | matched | full | - |
 | `unmapped/support/Obj1389930` | `Function1389930` (GUESS) | `sse-steam-1-7-104` / `0x1389930` / 18 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1389930.json` | matched | full | - |
 | `unmapped/support/HookedBlocks_1350dd0` | `Function1389950` (GUESS) | `sse-steam-1-7-104` / `0x1389950` / 26 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1389950.json` | matched | full | - |
 | `skyrim_shared/conditions/ConditionalVirtualCall` | `ConditionalCallAt1389970` (GUESS) | `sse-steam-1-7-104` / `0x1389970` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1389970.json` | matched | family | open |
 | `skyrim_shared/conditions/ConditionalVirtualCall` | `ConditionalCallAt13899b0` (GUESS) | `sse-steam-1-7-104` / `0x13899b0` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13899b0.json` | matched | family | open |
 | `unmapped/support/Obj13899f0` | `Function13899f0` (GUESS) | `sse-steam-1-7-104` / `0x13899f0` / 78 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13899f0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_1327ae0` | `Function1389a40` (GUESS) | `sse-steam-1-7-104` / `0x1389a40` / 274 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1389a40.json` | matched | full | - |
 | `unmapped/support/Buffer1389b60` | `Function1389b60` (GUESS) | `sse-steam-1-7-104` / `0x1389b60` / 96 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1389b60.json` | matched | full | - |
 | `unmapped/support/Holder1389bc0` | `Function1389bc0` (GUESS) | `sse-steam-1-7-104` / `0x1389bc0` / 59 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1389bc0.json` | matched | full | - |
 | `unmapped/support/Holder1389c00` | `Function1389c00` (GUESS) | `sse-steam-1-7-104` / `0x1389c00` / 59 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1389c00.json` | matched | full | - |
@@ -84203,6 +84264,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_138ecd0` | `Function138ecd0` (GUESS) | `sse-steam-1-7-104` / `0x138ecd0` / 151 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x138ecd0.json` | matched | full | - |
 | `std/StdElement138e210` | `Function138fd00` (GUESS) | `sse-steam-1-7-104` / `0x138fd00` / 112 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x138fd00.json` | matched | full | - |
 | `unmapped/support/Owner138fd70_138fd70` | `Function138fd70` (GUESS) | `sse-steam-1-7-104` / `0x138fd70` / 182 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x138fd70.json` | matched | full | - |
+| `unmapped/support/ReplyParams1390170` | `Function1390170` (GUESS) | `sse-steam-1-7-104` / `0x1390170` / 266 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1390170.json` | matched | full | - |
 | `unmapped/support/InlineText_1390280` | `Function1390280` (GUESS) | `sse-steam-1-7-104` / `0x1390280` / 210 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1390280.json` | matched | full | - |
 | `unmapped/support/Obj13904d0` | `Function13904d0` (GUESS) | `sse-steam-1-7-104` / `0x13904d0` / 181 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13904d0.json` | matched | full | - |
 | `unmapped/support/DerivedException_13906e0` | `Function13906e0` (GUESS) | `sse-steam-1-7-104` / `0x13906e0` / 63 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13906e0.json` | matched | full | - |
@@ -84246,6 +84308,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj13911d0` | `Function13911d0` (GUESS) | `sse-steam-1-7-104` / `0x13911d0` / 70 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13911d0.json` | matched | full | - |
 | `unmapped/support/Obj1391220` | `Function1391220` (GUESS) | `sse-steam-1-7-104` / `0x1391220` / 32 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1391220.json` | matched | full | - |
 | `unmapped/support/Obj1391240` | `Function1391240` (GUESS) | `sse-steam-1-7-104` / `0x1391240` / 32 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1391240.json` | matched | full | - |
+| `unmapped/support/Object1391260` | `Function1391260` (GUESS) | `sse-steam-1-7-104` / `0x1391260` / 130 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1391260.json` | matched | full | - |
 | `unmapped/support/Obj13912f0` | `Function13912f0` (GUESS) | `sse-steam-1-7-104` / `0x13912f0` / 55 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13912f0.json` | matched | full | - |
 | `unmapped/support/Obj1391330` | `Function1391330` (GUESS) | `sse-steam-1-7-104` / `0x1391330` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1391330.json` | matched | full | - |
 | `unmapped/support/Obj1391340` | `Function1391340` (GUESS) | `sse-steam-1-7-104` / `0x1391340` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1391340.json` | matched | full | - |
@@ -84279,6 +84342,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Owner1392960` | `Function1392960` (GUESS) | `sse-steam-1-7-104` / `0x1392960` / 59 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1392960.json` | matched | full | - |
 | `leaves/ConditionalDeallocators` | `Function13929a0` (GUESS) | `sse-steam-1-7-104` / `0x13929a0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13929a0.json` | matched | full | - |
 | `leaves/ConditionalDeallocators` | `Function13929d0` (GUESS) | `sse-steam-1-7-104` / `0x13929d0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13929d0.json` | matched | full | - |
+| `unmapped/support/Object1391260` | `Function1392a00` (GUESS) | `sse-steam-1-7-104` / `0x1392a00` / 165 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1392a00.json` | matched | full | - |
 | `skyrim/papyrus/ErasedSignature1392ac0CallableLayout` | `ErasedSignature1392ac0CallableLayout scalar deleting destructor` (GUESS) | `sse-steam-1-7-104` / `0x1392ac0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1392ac0.json` | matched | full | - |
 | `skyrim/papyrus/ErasedSignature1392af0CallableLayout` | `ErasedSignature1392af0CallableLayout scalar deleting destructor` (GUESS) | `sse-steam-1-7-104` / `0x1392af0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1392af0.json` | matched | full | - |
 | `skyrim/papyrus/ErasedSignature1392b20CallableLayout` | `ErasedSignature1392b20CallableLayout scalar deleting destructor` (GUESS) | `sse-steam-1-7-104` / `0x1392b20` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1392b20.json` | matched | full | - |
@@ -84411,11 +84475,13 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj139e890` | `Function139e890` (GUESS) | `sse-steam-1-7-104` / `0x139e890` / 75 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x139e890.json` | matched | full | - |
 | `unmapped/support/Obj139e8e0` | `Function139e8e0` (GUESS) | `sse-steam-1-7-104` / `0x139e8e0` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x139e8e0.json` | matched | full | - |
 | `unmapped/support/TextRecord_139e8f0` | `Function139e8f0` (GUESS) | `sse-steam-1-7-104` / `0x139e8f0` / 67 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x139e8f0.json` | matched | full | - |
+| `unmapped/support/TextRecord139e940` | `Function139e940` (GUESS) | `sse-steam-1-7-104` / `0x139e940` / 223 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x139e940.json` | matched | full | - |
 | `unmapped/support/Obj139ea20` | `Function139ea20` (GUESS) | `sse-steam-1-7-104` / `0x139ea20` / 37 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x139ea20.json` | matched | full | - |
 | `unmapped/support/Obj139ea50` | `Function139ea50` (GUESS) | `sse-steam-1-7-104` / `0x139ea50` / 44 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x139ea50.json` | matched | full | - |
 | `unmapped/support/FreeFunction_139ea80` | `Function139ea80` (GUESS) | `sse-steam-1-7-104` / `0x139ea80` / 122 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x139ea80.json` | matched | full | - |
 | `std/HookAllocator12655f0` | `Function139ece0` (GUESS) | `sse-steam-1-7-104` / `0x139ece0` / 419 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x139ece0.json` | matched | full | - |
 | `std/HookAllocator_12bba10` | `Function139ee90` (GUESS) | `sse-steam-1-7-104` / `0x139ee90` / 445 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x139ee90.json` | matched | full | - |
+| `unmapped/support/TextRecord139e940_139f0e0` | `Function139f0e0` (GUESS) | `sse-steam-1-7-104` / `0x139f0e0` / 220 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x139f0e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_139f1c0` | `Function139f1c0` (GUESS) | `sse-steam-1-7-104` / `0x139f1c0` / 112 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x139f1c0.json` | matched | full | - |
 | `bssystem/WebRequest_1353b50` | `Function139f230` (GUESS) | `sse-steam-1-7-104` / `0x139f230` / 164 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x139f230.json` | matched | full | - |
 | `unmapped/support/Buffer139f7e0` | `Function139f7e0` (GUESS) | `sse-steam-1-7-104` / `0x139f7e0` / 96 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x139f7e0.json` | matched | full | - |
@@ -84450,6 +84516,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FixedBuffer13a06d0` | `Function13a06d0` (GUESS) | `sse-steam-1-7-104` / `0x13a06d0` / 120 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a06d0.json` | matched | full | - |
 | `unmapped/buffers/CheckedCopy13a07b0` | `CheckedCopy13a07b0::Copy` (GUESS) | `sse-steam-1-7-104` / `0x13a07b0` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a07b0.json` | matched | family | open |
 | `unmapped/support/Obj13a0f30` | `Function13a0f30` (GUESS) | `sse-steam-1-7-104` / `0x13a0f30` / 124 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a0f30.json` | matched | full | - |
+| `unmapped/support/FreeFunction_1327ae0` | `Function13a1220` (GUESS) | `sse-steam-1-7-104` / `0x13a1220` / 290 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x13a1220.json` | matched | full | - |
 | `unmapped/buffers/CheckedCopy13a1350` | `CheckedCopy13a1350::Copy` (GUESS) | `sse-steam-1-7-104` / `0x13a1350` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a1350.json` | matched | family | open |
 | `unmapped/support/Obj13a1400` | `Function13a1400` (GUESS) | `sse-steam-1-7-104` / `0x13a1400` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a1400.json` | matched | full | - |
 | `unmapped/support/Obj13a1410` | `Function13a1410` (GUESS) | `sse-steam-1-7-104` / `0x13a1410` / 18 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a1410.json` | matched | full | - |
@@ -84624,6 +84691,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj13a7c50` | `Function13a7c50` (GUESS) | `sse-steam-1-7-104` / `0x13a7c50` / 44 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a7c50.json` | matched | full | - |
 | `unmapped/support/Obj13a7c80` | `Function13a7c80` (GUESS) | `sse-steam-1-7-104` / `0x13a7c80` / 37 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a7c80.json` | matched | full | - |
 | `unmapped/support/Obj13a7cb0` | `Function13a7cb0` (GUESS) | `sse-steam-1-7-104` / `0x13a7cb0` / 44 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a7cb0.json` | matched | full | - |
+| `unmapped/support/ReplyParams1390170` | `Function13a7e90` (GUESS) | `sse-steam-1-7-104` / `0x13a7e90` / 250 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a7e90.json` | matched | full | - |
 | `unmapped/support/Obj13a8540` | `Function13a8540` (GUESS) | `sse-steam-1-7-104` / `0x13a8540` / 113 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a8540.json` | matched | full | - |
 | `unmapped/support/Obj13a85c0` | `Function13a85c0` (GUESS) | `sse-steam-1-7-104` / `0x13a85c0` / 81 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a85c0.json` | matched | full | - |
 | `unmapped/support/Obj13a8620` | `Function13a8620` (GUESS) | `sse-steam-1-7-104` / `0x13a8620` / 72 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13a8620.json` | matched | full | - |
@@ -84693,6 +84761,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/ProgressJob13a52b0` | `Function13aa580` (GUESS) | `sse-steam-1-7-104` / `0x13aa580` / 67 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x13aa580.json` | matched | full | - |
 | `unmapped/support/ServiceRequest_13aa440` | `Function13aa5d0` (GUESS) | `sse-steam-1-7-104` / `0x13aa5d0` / 8 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x13aa5d0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_13aa5e0` | `Function13aa5e0` (GUESS) | `sse-steam-1-7-104` / `0x13aa5e0` / 129 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13aa5e0.json` | matched | full | - |
+| `unmapped/support/CallableBase_13aa670` | `Function13aa670` (GUESS) | `sse-steam-1-7-104` / `0x13aa670` / 241 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13aa670.json` | matched | full | - |
+| `unmapped/support/CallableBase_13aa670` | `Function13aa8c0` (GUESS) | `sse-steam-1-7-104` / `0x13aa8c0` / 252 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13aa8c0.json` | matched | full | - |
 | `unmapped/support/Callback13aae20` | `Function13aae20` (GUESS) | `sse-steam-1-7-104` / `0x13aae20` / 365 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13aae20.json` | matched | full | - |
 | `unmapped/support/Obj13aaf90` | `Function13aaf90` (GUESS) | `sse-steam-1-7-104` / `0x13aaf90` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13aaf90.json` | matched | full | - |
 | `unmapped/support/Obj13aaff0` | `Function13aaff0` (GUESS) | `sse-steam-1-7-104` / `0x13aaff0` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13aaff0.json` | matched | full | - |
@@ -85130,6 +85200,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/wrappers/GuardedLogEmitters3` | `Function13bb270` (GUESS) | `sse-steam-1-7-104` / `0x13bb270` / 123 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13bb270.json` | matched | full | - |
 | `unmapped/support/FreeFunction_13bb2f0` | `Function13bb2f0` (GUESS) | `sse-steam-1-7-104` / `0x13bb2f0` / 58 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13bb2f0.json` | matched | full | - |
 | `unmapped/buffers/CheckedCopy13bb330` | `CheckedCopy13bb330::Copy` (GUESS) | `sse-steam-1-7-104` / `0x13bb330` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13bb330.json` | matched | family | open |
+| `bssystem/Request1373ed0` | `Function13bb3e0` (GUESS) | `sse-steam-1-7-104` / `0x13bb3e0` / 266 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13bb3e0.json` | matched | full | - |
+| `bssystem/Request1373ed0` | `Function13bb4f0` (GUESS) | `sse-steam-1-7-104` / `0x13bb4f0` / 281 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13bb4f0.json` | matched | full | - |
 | `unmapped/support/Obj13bb610` | `Function13bb610` (GUESS) | `sse-steam-1-7-104` / `0x13bb610` / 124 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13bb610.json` | matched | full | - |
 | `unmapped/support/Obj13bb690` | `Function13bb690` (GUESS) | `sse-steam-1-7-104` / `0x13bb690` / 124 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13bb690.json` | matched | full | - |
 | `unmapped/support/FreeFunction_13bb710` | `Function13bb710` (GUESS) | `sse-steam-1-7-104` / `0x13bb710` / 163 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13bb710.json` | matched | full | - |
@@ -85235,6 +85307,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj13c0230` | `Function13c0230` (GUESS) | `sse-steam-1-7-104` / `0x13c0230` / 44 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c0230.json` | matched | full | - |
 | `unmapped/buffers/UnescapedText13710a0` | `Function13c0260` (GUESS) | `sse-steam-1-7-104` / `0x13c0260` / 368 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x13c0260.json` | matched | full | - |
 | `unmapped/buffers/UnescapedText13710a0` | `Function13c03d0` (GUESS) | `sse-steam-1-7-104` / `0x13c03d0` / 368 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x13c03d0.json` | matched | full | - |
+| `unmapped/support/TextRecord139e940` | `Function13c1f20` (GUESS) | `sse-steam-1-7-104` / `0x13c1f20` / 191 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c1f20.json` | matched | full | - |
 | `unmapped/support/Buffer13c2250` | `Function13c2250` (GUESS) | `sse-steam-1-7-104` / `0x13c2250` / 96 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c2250.json` | matched | full | - |
 | `unmapped/support/Owner13c22b0` | `Function13c22b0` (GUESS) | `sse-steam-1-7-104` / `0x13c22b0` / 87 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c22b0.json` | matched | full | - |
 | `unmapped/support/Holder13c2310` | `Function13c2310` (GUESS) | `sse-steam-1-7-104` / `0x13c2310` / 59 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13c2310.json` | matched | full | - |
@@ -85856,6 +85929,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/wrappers/AllocTailConstruct2Wrappers2` | `Function13e5560` (GUESS) | `sse-steam-1-7-104` / `0x13e5560` / 51 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13e5560.json` | matched | full | - |
 | `unmapped/support/Owner13e5730_13e5730` | `Function13e5730` (GUESS) | `sse-steam-1-7-104` / `0x13e5730` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13e5730.json` | matched | full | - |
 | `unmapped/support/FreeFunction_13e5790` | `Function13e5790` (GUESS) | `sse-steam-1-7-104` / `0x13e5790` / 162 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13e5790.json` | matched | full | - |
+| `unmapped/support/TextRecord139e940` | `Function13e5840` (GUESS) | `sse-steam-1-7-104` / `0x13e5840` / 190 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13e5840.json` | matched | full | - |
 | `unmapped/support/UrlText_13e5980` | `Function13e5980` (GUESS) | `sse-steam-1-7-104` / `0x13e5980` / 78 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x13e5980.json` | matched | full | - |
 | `unmapped/support/Url_13e5b80` | `Function13e5b80` (GUESS) | `sse-steam-1-7-104` / `0x13e5b80` / 97 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13e5b80.json` | matched | full | - |
 | `unmapped/wrappers/NullCheckedLogForwarders` | `Function13e5bf0` (GUESS) | `sse-steam-1-7-104` / `0x13e5bf0` / 173 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13e5bf0.json` | matched | full | - |
@@ -86401,6 +86475,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/ServiceRequest_1414a40` | `Function1414e50` (GUESS) | `sse-steam-1-7-104` / `0x1414e50` / 8 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1414e50.json` | matched | full | - |
 | `unmapped/buffers/CheckedCopy1414e60` | `CheckedCopy1414e60::Copy` (GUESS) | `sse-steam-1-7-104` / `0x1414e60` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1414e60.json` | matched | family | open |
 | `unmapped/support/Obj1414f10` | `Function1414f10` (GUESS) | `sse-steam-1-7-104` / `0x1414f10` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1414f10.json` | matched | full | - |
+| `bssystem/Request1373ed0` | `Function1414f30` (GUESS) | `sse-steam-1-7-104` / `0x1414f30` / 301 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1414f30.json` | matched | full | - |
 | `unmapped/support/ServiceRequest_13aa440` | `Function1415060` (GUESS) | `sse-steam-1-7-104` / `0x1415060` / 276 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1415060.json` | matched | full | - |
 | `unmapped/buffers/CheckedCopy14157e0` | `CheckedCopy14157e0::Copy` (GUESS) | `sse-steam-1-7-104` / `0x14157e0` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14157e0.json` | matched | family | open |
 | `unmapped/support/Obj1415890` | `Function1415890` (GUESS) | `sse-steam-1-7-104` / `0x1415890` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1415890.json` | matched | full | - |
@@ -86486,6 +86561,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/conditions/ConditionalVirtualCall` | `ConditionalCallAt1418ba0` (GUESS) | `sse-steam-1-7-104` / `0x1418ba0` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1418ba0.json` | matched | family | open |
 | `unmapped/wrappers/MovedPayloadBinders1418cc0` | `Function1418cc0` (GUESS) | `sse-steam-1-7-104` / `0x1418cc0` / 309 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1418cc0.json` | matched | full | - |
 | `unmapped/support/Obj1418e00` | `Function1418e00` (GUESS) | `sse-steam-1-7-104` / `0x1418e00` / 78 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1418e00.json` | matched | full | - |
+| `unmapped/support/TextRecord1263460` | `Function1418e50` (GUESS) | `sse-steam-1-7-104` / `0x1418e50` / 168 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1418e50.json` | matched | full | - |
 | `unmapped/support/Obj1418f00` | `Function1418f00` (GUESS) | `sse-steam-1-7-104` / `0x1418f00` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1418f00.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1418f10` | `Function1418f10` (GUESS) | `sse-steam-1-7-104` / `0x1418f10` / 92 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1418f10.json` | matched | full | - |
 | `unmapped/support/Obj141ae80` | `Function141ae80` (GUESS) | `sse-steam-1-7-104` / `0x141ae80` / 58 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141ae80.json` | matched | full | - |
@@ -86513,8 +86589,10 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj141cbd0` | `Function141cbd0` (GUESS) | `sse-steam-1-7-104` / `0x141cbd0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141cbd0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_141cbe0` | `Function141cbe0` (GUESS) | `sse-steam-1-7-104` / `0x141cbe0` / 34 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141cbe0.json` | matched | full | - |
 | `unmapped/support/Obj141cc10` | `Function141cc10` (GUESS) | `sse-steam-1-7-104` / `0x141cc10` / 45 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141cc10.json` | matched | full | - |
+| `unmapped/support/ReplyParams1390170` | `Function141ce60` (GUESS) | `sse-steam-1-7-104` / `0x141ce60` / 274 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141ce60.json` | matched | full | - |
 | `unmapped/support/FixedString_141d140` | `Function141d140` (GUESS) | `sse-steam-1-7-104` / `0x141d140` / 167 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141d140.json` | matched | full | - |
 | `unmapped/support/FreeFunction_141d1f0` | `Function141d1f0` (GUESS) | `sse-steam-1-7-104` / `0x141d1f0` / 96 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141d1f0.json` | matched | full | - |
+| `unmapped/support/TextRecord139e940` | `Function141d250` (GUESS) | `sse-steam-1-7-104` / `0x141d250` / 196 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141d250.json` | matched | full | - |
 | `unmapped/support/Obj141d320` | `Function141d320` (GUESS) | `sse-steam-1-7-104` / `0x141d320` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141d320.json` | matched | full | - |
 | `unmapped/support/Obj141d350` | `Function141d350` (GUESS) | `sse-steam-1-7-104` / `0x141d350` / 58 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141d350.json` | matched | full | - |
 | `unmapped/support/Owner141d390_141d390` | `Function141d390` (GUESS) | `sse-steam-1-7-104` / `0x141d390` / 58 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141d390.json` | matched | full | - |
@@ -86851,6 +86929,9 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj14330e0` | `Function14330e0` (GUESS) | `sse-steam-1-7-104` / `0x14330e0` / 87 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14330e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_14333f0` | `Function14333f0` (GUESS) | `sse-steam-1-7-104` / `0x14333f0` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14333f0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1433430` | `Function1433430` (GUESS) | `sse-steam-1-7-104` / `0x1433430` / 129 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1433430.json` | matched | full | - |
+| `unmapped/support/CallableBase_13aa670` | `Function14334c0` (GUESS) | `sse-steam-1-7-104` / `0x14334c0` / 241 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14334c0.json` | matched | full | - |
+| `unmapped/support/CallableBase_13aa670` | `Function1433750` (GUESS) | `sse-steam-1-7-104` / `0x1433750` / 252 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1433750.json` | matched | full | - |
+| `unmapped/support/CallableBase_13aa670` | `Function1433850` (GUESS) | `sse-steam-1-7-104` / `0x1433850` / 291 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1433850.json` | matched | full | - |
 | `unmapped/support/Obj1433b30` | `Function1433b30` (GUESS) | `sse-steam-1-7-104` / `0x1433b30` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1433b30.json` | matched | full | - |
 | `unmapped/support/Obj1433b90` | `Function1433b90` (GUESS) | `sse-steam-1-7-104` / `0x1433b90` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1433b90.json` | matched | full | - |
 | `unmapped/support/Obj1433bf0` | `Function1433bf0` (GUESS) | `sse-steam-1-7-104` / `0x1433bf0` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1433bf0.json` | matched | full | - |
@@ -87142,6 +87223,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/buffers/CheckedCopy1448d60` | `CheckedCopy1448d60::Copy` (GUESS) | `sse-steam-1-7-104` / `0x1448d60` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1448d60.json` | matched | family | open |
 | `unmapped/support/FreeFunction_1449a70` | `Function1449a70` (GUESS) | `sse-steam-1-7-104` / `0x1449a70` / 649 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1449a70.json` | matched | full | - |
 | `unmapped/support/Obj1449d20` | `Function1449d20` (GUESS) | `sse-steam-1-7-104` / `0x1449d20` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1449d20.json` | matched | full | - |
+| `unmapped/support/TextRecord139e940` | `Function1449d30` (GUESS) | `sse-steam-1-7-104` / `0x1449d30` / 209 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1449d30.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1449e10` | `Function1449e10` (GUESS) | `sse-steam-1-7-104` / `0x1449e10` / 150 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1449e10.json` | matched | full | - |
 | `unmapped/buffers/UnescapedText13710a0` | `Function1449eb0` (GUESS) | `sse-steam-1-7-104` / `0x1449eb0` / 368 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x1449eb0.json` | matched | full | - |
 | `std/VectorElement144a9d0` | `Function144a9d0` (GUESS) | `sse-steam-1-7-104` / `0x144a9d0` / 132 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x144a9d0.json` | matched | full | - |
@@ -87847,6 +87929,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/conditions/ConditionalVirtualCall` | `ConditionalCallAt146fee0` (GUESS) | `sse-steam-1-7-104` / `0x146fee0` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x146fee0.json` | matched | family | open |
 | `unmapped/wrappers/SboPayloadBinders5` | `Function146ff20` (GUESS) | `sse-steam-1-7-104` / `0x146ff20` / 241 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x146ff20.json` | matched | full | - |
 | `unmapped/wrappers/SboPayloadBinders5` | `Function1470020` (GUESS) | `sse-steam-1-7-104` / `0x1470020` / 241 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1470020.json` | matched | full | - |
+| `unmapped/support/ReplyParams1470120` | `Function1470120` (GUESS) | `sse-steam-1-7-104` / `0x1470120` / 224 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1470120.json` | matched | full | - |
 | `unmapped/support/Object13cb690` | `Function1470580` (GUESS) | `sse-steam-1-7-104` / `0x1470580` / 205 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1470580.json` | matched | full | - |
 | `unmapped/leaves/DeletingLeaf1470670` | `DeletingLeaf1470670::~DeletingLeaf1470670` (GUESS) | `sse-steam-1-7-104` / `0x1470670` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1470670.json` | matched | full | - |
 | `unmapped/leaves/DeletingLeaf14706a0` | `DeletingLeaf14706a0::~DeletingLeaf14706a0` (GUESS) | `sse-steam-1-7-104` / `0x14706a0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14706a0.json` | matched | full | - |
@@ -88175,12 +88258,15 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `std/Std_sptr_P12_1481950` | `Function1481950` (GUESS) | `sse-steam-1-7-104` / `0x1481950` / 75 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1481950.json` | matched | full | - |
 | `unmapped/support/Obj14819a0_14819a0` | `Function14819a0` (GUESS) | `sse-steam-1-7-104` / `0x14819a0` / 60 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14819a0.json` | matched | full | - |
 | `unmapped/support/Obj14819e0` | `Function14819e0` (GUESS) | `sse-steam-1-7-104` / `0x14819e0` / 60 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14819e0.json` | matched | full | - |
+| `unmapped/support/Object1481a20` | `Function1481a20` (GUESS) | `sse-steam-1-7-104` / `0x1481a20` / 133 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1481a20.json` | matched | full | - |
+| `unmapped/support/Object1481a20` | `Function1481ab0` (GUESS) | `sse-steam-1-7-104` / `0x1481ab0` / 167 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1481ab0.json` | matched | full | - |
 | `unmapped/support/Obj1481b60` | `Function1481b60` (GUESS) | `sse-steam-1-7-104` / `0x1481b60` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1481b60.json` | matched | full | - |
 | `unmapped/support/Obj1481b70` | `Function1481b70` (GUESS) | `sse-steam-1-7-104` / `0x1481b70` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1481b70.json` | matched | full | - |
 | `unmapped/support/Object1481c90` | `Function1481c90` (GUESS) | `sse-steam-1-7-104` / `0x1481c90` / 225 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1481c90.json` | matched | full | - |
 | `unmapped/support/Obj1481d80` | `Function1481d80` (GUESS) | `sse-steam-1-7-104` / `0x1481d80` / 55 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1481d80.json` | matched | full | - |
 | `unmapped/support/Obj1481f50` | `Function1481f50` (GUESS) | `sse-steam-1-7-104` / `0x1481f50` / 70 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1481f50.json` | matched | full | - |
 | `unmapped/leaves/LeafForward1481fa0` | `LeafForward1481fa0::Forward` (GUESS) | `sse-steam-1-7-104` / `0x1481fa0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1481fa0.json` | matched | family | open |
+| `unmapped/support/Object1481a20` | `Function1481fb0` (GUESS) | `sse-steam-1-7-104` / `0x1481fb0` / 152 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1481fb0.json` | matched | full | - |
 | `unmapped/support/Obj1482050` | `Function1482050` (GUESS) | `sse-steam-1-7-104` / `0x1482050` / 53 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1482050.json` | matched | full | - |
 | `unmapped/support/Obj1482090` | `Function1482090` (GUESS) | `sse-steam-1-7-104` / `0x1482090` / 108 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1482090.json` | matched | full | - |
 | `unmapped/support/Owner1482114_1482114` | `Function1482114` (GUESS) | `sse-steam-1-7-104` / `0x1482114` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1482114.json` | matched | full | - |
@@ -88218,6 +88304,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/papyrus/ErasedSignature1482930CallableLayout` | `ErasedSignature1482930CallableLayout scalar deleting destructor` (GUESS) | `sse-steam-1-7-104` / `0x1482930` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1482930.json` | matched | full | - |
 | `unmapped/support/Object1482aa0` | `Function1482aa0` (GUESS) | `sse-steam-1-7-104` / `0x1482aa0` / 262 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1482aa0.json` | matched | full | - |
 | `unmapped/support/Owner1482bb0_1482bb0` | `Function1482bb0` (GUESS) | `sse-steam-1-7-104` / `0x1482bb0` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1482bb0.json` | matched | full | - |
+| `unmapped/support/Object1481a20` | `Function1482bf0` (GUESS) | `sse-steam-1-7-104` / `0x1482bf0` / 187 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1482bf0.json` | matched | full | - |
 | `unmapped/support/Owner1482cb0_1482cb0` | `Function1482cb0` (GUESS) | `sse-steam-1-7-104` / `0x1482cb0` / 24 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1482cb0.json` | matched | full | - |
 | `unmapped/support/Request1482cd0` | `Function1482cd0` (GUESS) | `sse-steam-1-7-104` / `0x1482cd0` / 44 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1482cd0.json` | matched | full | - |
 | `unmapped/support/Owner1482d00` | `Function1482d00` (GUESS) | `sse-steam-1-7-104` / `0x1482d00` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1482d00.json` | matched | full | - |
@@ -88306,6 +88393,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_1487a90` | `Function1487a90` (GUESS) | `sse-steam-1-7-104` / `0x1487a90` / 148 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1487a90.json` | matched | full | - |
 | `leaves/FieldQueries` | `Function1487b30` (GUESS) | `sse-steam-1-7-104` / `0x1487b30` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1487b30.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1487b40` | `Function1487b40` (GUESS) | `sse-steam-1-7-104` / `0x1487b40` / 76 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1487b40.json` | matched | full | - |
+| `bssystem/Request1373ed0` | `Function1487b90` (GUESS) | `sse-steam-1-7-104` / `0x1487b90` / 285 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1487b90.json` | matched | full | - |
 | `unmapped/support/Obj1487e00` | `Function1487e00` (GUESS) | `sse-steam-1-7-104` / `0x1487e00` / 124 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1487e00.json` | matched | full | - |
 | `unmapped/support/Request1487e80` | `Function1487e80` (GUESS) | `sse-steam-1-7-104` / `0x1487e80` / 166 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1487e80.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1487f30` | `Function1487f30` (GUESS) | `sse-steam-1-7-104` / `0x1487f30` / 110 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1487f30.json` | matched | full | - |
@@ -93467,6 +93555,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/static/Static1743930` | `Static1743930::teardown` (GUESS) | `sse-steam-1-7-104` / `0x1743930` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1743930.json` | matched | family | open |
 | `unmapped/support/Obj1743980` | `Function1743980` (GUESS) | `sse-steam-1-7-104` / `0x1743980` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1743980.json` | matched | full | - |
 | `unmapped/static/Static1743990` | `Static1743990::teardown` (GUESS) | `sse-steam-1-7-104` / `0x1743990` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1743990.json` | matched | family | open |
+| `bscore/BSTArray_17439e0` | `Function17439e0` (GUESS) | `sse-steam-1-7-104` / `0x17439e0` / 133 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x17439e0.json` | matched | full | - |
 | `leaves/StaticObjectWrappers` | `Function1743a70` (GUESS) | `sse-steam-1-7-104` / `0x1743a70` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1743a70.json` | matched | full | - |
 | `unmapped/support/Obj1743a80` | `Function1743a80` (GUESS) | `sse-steam-1-7-104` / `0x1743a80` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1743a80.json` | matched | full | - |
 | `unmapped/static/Static1743a90` | `Static1743a90::teardown` (GUESS) | `sse-steam-1-7-104` / `0x1743a90` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1743a90.json` | matched | family | open |
@@ -99785,6 +99874,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj17a4c70` | `Function17a4c70` (GUESS) | `sse-steam-1-7-104` / `0x17a4c70` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17a4c70.json` | matched | full | - |
 | `unmapped/support/Obj17a4c80` | `Function17a4c80` (GUESS) | `sse-steam-1-7-104` / `0x17a4c80` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17a4c80.json` | matched | full | - |
 | `unmapped/support/Obj17a4c90` | `Function17a4c90` (GUESS) | `sse-steam-1-7-104` / `0x17a4c90` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17a4c90.json` | matched | full | - |
+| `bscore/BSTArray_17439e0` | `Function17a4ca0` (GUESS) | `sse-steam-1-7-104` / `0x17a4ca0` / 139 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x17a4ca0.json` | matched | full | - |
 | `bscore/PairArray_17916d0` | `Function17a4d30` (GUESS) | `sse-steam-1-7-104` / `0x17a4d30` / 133 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17a4d30.json` | matched | full | - |
 | `bscore/PairArray_17916d0` | `Function17a4dc0` (GUESS) | `sse-steam-1-7-104` / `0x17a4dc0` / 133 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17a4dc0.json` | matched | full | - |
 | `unmapped/support/Obj17a4e50` | `Function17a4e50` (GUESS) | `sse-steam-1-7-104` / `0x17a4e50` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17a4e50.json` | matched | full | - |
