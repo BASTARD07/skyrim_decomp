@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations).
+// Source exposure: mixed (sibling decompilations, only as names and places the origin check reports; the pinned image listing; community declarations).
 // Code origin: original reconstruction from the pinned image listing, except the Variable constructor and destructor, which follow the community and merged ones.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Variable::Variable from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/V/Variable.cpp:19 (MIT); TypeInfo::TypeInfo and Variable::~Variable follow the merged skyrim/papyrus/Keyword_a16010.h

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; solved units; the pinned image listing).
+// Source exposure: mixed (community declarations; solved units; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except the bodies named in the .cpp, which follow a community and a solved one
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiMeshParticleSystem, NiParticleSystem, NiParticles, NiPSysModifier, NiRefObject, modifierList, time, updateControllers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views

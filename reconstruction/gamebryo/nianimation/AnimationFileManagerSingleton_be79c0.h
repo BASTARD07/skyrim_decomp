@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and sizes; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and sizes; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
 // Code origin: original, written from the listing, except the lock class, the lock guard and the array accessors, which follow the sources named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the lock guard, from the solved AnimationFileManagerSingleton_be7920.h; the array accessors, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT), shortened. BSSpinLock::Unlock, from the same solved header, where it was written from the listing; it resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp:55 (MIT).

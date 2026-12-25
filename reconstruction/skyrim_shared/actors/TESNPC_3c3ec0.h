@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; solved units of this project; the pinned image listing).
+// Source exposure: mixed (community declarations; solved units of this project; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the table lookup follows the solved unit named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ReferenceTable::Find, after FindOverlays in the solved unit skyrim_shared/actors/TESNPC.cpp.
