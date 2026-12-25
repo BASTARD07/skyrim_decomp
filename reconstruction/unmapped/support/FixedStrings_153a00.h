@@ -20,6 +20,7 @@
 // kText_1803bf0, kText_1803c08, kText_1803c20, kText_1803c48, kText_1803c58, kText_1803c68, kText_1803c78, kText_1803c88, kText_1803ca8, kText_1803cb8, kText_1803cc8, kText_1803ce8, kText_1803d08, kText_1803d28, kText_1803d40, kText_1803d58, kText_1803d68, kText_1803d78, kText_1803d88, kText_1803d98, kText_1803da8, kText_1803db8, kText_1803dc8, kText_1803dd8, kText_1803de8, kText_1803df4, kText_1803e00, kText_1803e0c, kText_1803e18, kText_1803e28, kText_1803e38, kText_1803e48, kText_1803e58, kText_1803e70, kText_1803e88, kText_1803e98, kText_1803ea8, kText_1803eb8, kText_1803ec8, kText_1803ed8, kText_1803ee8, kText_1803ef8, kText_1803f08, kText_1803f20, kText_1803f28, kText_1803f38, kText_1803f50, kText_1803f58, kText_1803f68, kText_1803f78, kText_1803f88, kText_1803fa0, kText_1803fb8, kText_1803fc8, kText_1803fd8, kText_1803fe8, kText_1803ff0, kText_1803ff8, kText_1804008, kText_1804018: GUESS(low)
 // kText_1804028, kText_1804040, kText_1804058, kText_1804068, kText_1804078, kText_1804088, kText_18040a0, kText_18040a8, kText_18040b0, kText_18040b8, kText_18040d0, kText_18040e8, kText_1804100, kText_1804110, kText_1804118, kText_1804128, kText_1804140, kText_1804150, kText_1804160, kText_1804170, kText_1804180, kText_1804190, kText_18041a0, kText_18041b8, kText_18041c8, kText_18041e0, kText_18041f4, kText_18041fc, kText_1804204, kText_1804210, kText_1804220, kText_1804230, kText_1804240, kText_1804250, kText_1804260, kText_1804270, kText_180427c, kText_1804288, kText_1804298, kText_18042a8, kText_18042b8, kText_18042d0, kText_18042e8, kText_18042f8, kText_1804308, kText_1804320, kText_1804330, kText_1804348, kText_1804360, kText_1804378, kText_1804388, kText_1804398, kText_18043a8, kText_18043b8, kText_18043c8, kText_18043d8, kText_18043f0, kText_1804408, kText_1804418, kText_1804428: GUESS(low)
 // kText_1804438, kText_180444c, kText_1804458, kText_1804470, kText_1b54478: GUESS(low)
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 // CheckedFixedString, a_text, g_skinnedNodeName, g_lightOnText, g_nifRoundText, g_lightOffText: GUESS(low)
 // ClassTypeLeaf17eed0, ClassTypeLeaf17eed0::QClassType: GUESS(low) STANDIN; named as in the merged unit bsinput/ButtonEvent_cfb060.h
 #pragma once
@@ -39,6 +40,7 @@ public:
 // 2B0 on are of this kind, the ones before it are plain fixed strings.
 struct CheckedFixedString : BSFixedString
 {
+    // Takes a_text, or the class type name when there is none.
     CheckedFixedString(const char* a_text) : BSFixedString(a_text)
     {
         if (!a_text) {
