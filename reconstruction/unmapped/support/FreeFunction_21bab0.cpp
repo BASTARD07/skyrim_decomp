@@ -3,17 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x21bab0 Function21bab0
-// CI hash: 0x21bab0 ?Function21bab0@@YAXPEAUOwner21bab0@@HPEAX@Z
+// CI hash: 0x21bab0 ?Function21bab0@@YAXPEAUEntry21bab0@@HPEAX@Z
 // Adapted bodies: none
 #include "FreeFunction_21bab0.h"
 
 #include <cstring>
 
 // Locks the global spin lock, builds the model path for the indexed entry, requests the model, and queues it on success.
-void Function21bab0(Owner21bab0* a_owner, std::int32_t a_index, void* a_arg2)
+void Function21bab0(Entry21bab0* a_entries, std::int32_t a_index, void* a_arg2)
 {
     BSSpinLockGuard guard(g_lock21a3f68);
-    Entry21bab0& entry = a_owner->entries[a_index];
+    Entry21bab0& entry = a_entries[a_index];
     ModelSource21bab0* source = entry.source;
     if (source) {
         char path[260];
