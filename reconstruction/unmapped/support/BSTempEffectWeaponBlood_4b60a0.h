@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiObject15153e0, BSTempEffect4a9910, BloodyWeapons20b2f60, BSTempEffectWeaponBlood_4b60a0: GUESS(low) STANDIN
-// Function15153e0, a_alpha, Function4a9910, a_time, unk08, age, unk14, unk18, lifetime, unk24, unk28, Function4b6800, a_weapon, unk00, g_bloodyWeapons20b2f60, g_fadeTime20b2fb0, g_unk20b2fc8, g_unk20b2fe0, Function1558820, a_unk1, a_unk2, Clamp01, a_value, positive, Update, weapon, alpha, done, left, newAlpha: GUESS(low)
+// Function15153e0, a_alpha, Function4a9910, a_time, unk08, age, unk14, unk18, lifetime, unk24, unk28, Function4b6800, a_weapon, unk00, capacity, free, lastFree, sentinel, unk20, entries, g_bloodyWeapons20b2f60, g_fadeTime20b2fb0, g_unk20b2fc8, g_unk20b2fe0, Function1558820, a_unk1, a_unk2, Clamp01, a_value, positive, Update, weapon, alpha, done, left, newAlpha: GUESS(low)
 #pragma once
 
 #include "gamebryo/nimain/NiPointer.h"
@@ -37,7 +37,14 @@ class BloodyWeapons20b2f60
 public:
     void Function4b6800(NiObject15153e0* const& a_weapon);
 
-    std::uint64_t unk00[7];  // 00
+    std::uint64_t unk00;     // 00
+    std::uint32_t unk08;     // 08
+    std::uint32_t capacity;  // 0C
+    std::uint32_t free;      // 10
+    std::uint32_t lastFree;  // 14
+    void* sentinel;          // 18
+    std::uint64_t unk20;     // 20
+    void* entries;           // 28
 };
 
 extern BloodyWeapons20b2f60 g_bloodyWeapons20b2f60;

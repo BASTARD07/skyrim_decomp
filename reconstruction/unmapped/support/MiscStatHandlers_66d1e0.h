@@ -112,8 +112,13 @@ public:
     virtual void Unk_60();  // 60
     virtual bool Unk_61();  // 61
 
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
+    void* sourceFiles;        // 08
+    std::uint32_t formFlags;  // 10
+    std::uint32_t formID;     // 14
+    std::uint16_t gameFlags;  // 18
+    std::uint8_t formType;    // 1A
+    std::uint8_t unk1B;       // 1B
+    std::uint32_t unk1C;      // 1C
 };
 
 struct ItemHarvestedEvent66d1e0

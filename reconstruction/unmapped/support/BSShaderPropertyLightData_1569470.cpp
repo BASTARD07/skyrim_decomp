@@ -13,7 +13,7 @@ void BSShaderPropertyLightData_1569470::PopLightListFence(BSGeometry1569cc0* a_g
     unk20 = fence != kNoFence;
     for (std::uint32_t i = lights.size - 1; lights.size && i >= fence && i != 0xFFFFFFFF; --i) {
         BSLight1569470* const light = lights.data[i];
-        if (!light->unk46) {
+        if (!light->dynamic) {
             light->geometry.Function1569cc0(a_geometry, false);
             lights.Erase(i);
         }

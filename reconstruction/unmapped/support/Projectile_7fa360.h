@@ -2,12 +2,14 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // DetachHavok: CRASHLOGGER_PDB(59818@2026.10.24)
-// bhkWorldObject7fa360, TESObjectREFR2e9340, Projectile_7fa360: GUESS(low) STANDIN
-// Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, RemoveFromCurrentWorld, Function1047f70, a_object, a_unk2, a_unk3, Function2e9340, unk00, phantom, lock, guard: GUESS(low)
+// bhkWorldObject7fa360, Projectile_7fa360: GUESS(low) STANDIN
+// Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, RemoveFromCurrentWorld, Function1047f70, a_unk2, a_unk3, unkB0, unkE4, phantom, unk118, sound, countdownSound, unk148, unk150, unk16C, effect, modelFile, muzzleFlashModel, unk188, unk1AC, decalWidth, projectileFlags, unk1D8, unk1D9, guard: GUESS(low)
+// impacts, velocity, linearVelocity, light, actorCause, shooter, desiredTarget, explosion, spell, castingSource, power, speedMult, range, livingTime, weaponDamage, transparency, explosionTimer, weaponSource, ammoSource, distanceMoved, scale, lock: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "bscore/BSSpinLockGuard_199fa0.h"
 #include "gamebryo/nimain/NiPointer.h"
+#include "unmapped/support/TESObjectREFR2dd7d0.h"
 
 #include <cstdint>
 
@@ -59,19 +61,52 @@ public:
 
 void Function1047f70(bhkWorldObject7fa360* a_object, void* a_unk2, bool a_unk3);
 
-class TESObjectREFR2e9340
+class Projectile_7fa360 : public TESObjectREFR2dd7d0
 {
 public:
-    void Function2e9340();
+    Projectile_7fa360();  // callee at 0x7f8850
+    ~Projectile_7fa360() override;
 
-    std::uint8_t unk00[0xE8];  // 00
-};
-
-class Projectile_7fa360 : public TESObjectREFR2e9340
-{
-public:
     void DetachHavok();
 
+    void* impacts[2];                         // A0
+    float unkB0[13];                          // B0
+    float unkE4;                              // E4
     NiPointer<bhkWorldObject7fa360> phantom;  // E8
     BSSpinLock lock;                          // F0
+    NiPoint3 velocity;                        // F8
+    NiPoint3 linearVelocity;                  // 104
+    void* light;                              // 110
+    void* unk118;                             // 118
+    void* actorCause;                         // 120
+    std::uint32_t shooter;                    // 128
+    std::uint32_t desiredTarget;              // 12C
+    std::uint32_t sound[3];                   // 130
+    std::uint32_t countdownSound[3];          // 13C
+    void* unk148;                             // 148
+    void* unk150;                             // 150
+    void* explosion;                          // 158
+    void* spell;                              // 160
+    std::uint32_t castingSource;              // 168
+    std::uint32_t unk16C;                     // 16C
+    void* effect;                             // 170
+    void* modelFile;                          // 178
+    void* muzzleFlashModel;                   // 180
+    std::uint64_t unk188;                     // 188
+    float power;                              // 190
+    float speedMult;                          // 194
+    float range;                              // 198
+    float livingTime;                         // 19C
+    float weaponDamage;                       // 1A0
+    float transparency;                       // 1A4
+    float explosionTimer;                     // 1A8
+    float unk1AC[3];                          // 1AC
+    void* weaponSource;                       // 1B8
+    void* ammoSource;                         // 1C0
+    float distanceMoved;                      // 1C8
+    float decalWidth;                         // 1CC
+    float scale;                              // 1D0
+    std::uint32_t projectileFlags;            // 1D4
+    bool unk1D8;                              // 1D8
+    bool unk1D9;                              // 1D9
 };

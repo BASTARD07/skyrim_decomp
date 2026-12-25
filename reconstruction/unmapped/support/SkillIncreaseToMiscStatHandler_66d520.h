@@ -1,10 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SkillIncreaseEvent66d520, TrackedStatsEvent66d520, TrackedStatsSource24aa30, ScriptEventSourceHolder66d520, SkillIncreaseToMiscStatHandler_66d520: GUESS(low) STANDIN
 // player, actorValue, a_stat, stat, value, Function24aa30, a_event, Function1da8f0, unk000, trackedStats, g_skillIncreases31a5058, ProcessEvent, holder: GUESS(low)
+// sinks, pendingRegisters, pendingUnregisters, lock, notifying: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
+#include "bscore/BSSpinLock.h"
+#include "bscore/BSTArray.h"
 #include "unmapped/support/MiscStat24a2a0.h"
 
 #include <cstdint>
@@ -32,7 +35,11 @@ class TrackedStatsSource24aa30
 public:
     void Function24aa30(const TrackedStatsEvent66d520& a_event);
 
-    std::uint8_t unk00[0x58];  // 00
+    BSTArray<void*> sinks;               // 00
+    BSTArray<void*> pendingRegisters;    // 18
+    BSTArray<void*> pendingUnregisters;  // 30
+    BSSpinLock lock;                     // 48
+    bool notifying;                      // 50
 };
 
 class ScriptEventSourceHolder66d520

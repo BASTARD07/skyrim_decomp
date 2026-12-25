@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // CriticalSection3336550, CriticalSectionGuard3336550, BSFixedString3336548, hkThreadMemory10e10d0, hkLifoAllocatoraa38f0, HavokThreadMemory3336578, ThreadMemory3336578: GUESS(low) STANDIN
-// unk00, a_section, section, data, g_name3336548, unk008, unk50, a_name, a_size, a_unk2, a_flags, a_memory, Function10a1030, Function10a1140, unk000, unk004, memory, allocator, current, flags, unk23C, name, size, unk24C, unk250, threadID, g_threadMemoryLock3336550, g_threadMemory3336578, g_threadMemoryCount3336678: GUESS(low)
+// debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, unk00, a_section, section, data, g_name3336548, unk008, unk50, a_name, a_size, a_unk2, a_flags, a_memory, Function10a1030, Function10a1140, unk000, unk004, memory, allocator, current, flags, unk23C, name, size, unk24C, unk250, threadID, g_threadMemoryLock3336550, g_threadMemory3336578, g_threadMemoryCount3336678: GUESS(low)
 // EnterCriticalSection, GetCurrentThreadId, LeaveCriticalSection: GUESS(high); the Windows functions that the image imports
 #pragma once
 
@@ -13,7 +13,12 @@
 
 struct CriticalSection3336550
 {
-    std::uint8_t unk00[0x28];  // 00
+    void* debugInfo;          // 00
+    long lockCount;           // 08
+    long recursionCount;      // 0C
+    void* owningThread;       // 10
+    void* lockSemaphore;      // 18
+    std::uint64_t spinCount;  // 20
 };
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection3336550* a_section);
@@ -84,7 +89,7 @@ public:
 
 struct ThreadMemory3336578
 {
-    unsigned long threadID;         // 00
+    unsigned long threadID;            // 00
     HavokThreadMemory3336578* memory;  // 08
 };
 

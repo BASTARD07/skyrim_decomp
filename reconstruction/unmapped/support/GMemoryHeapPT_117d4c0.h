@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // CriticalSection117d4c0, HeapStats117d4c0, HeapLock117d4c0, HeapEngine1193f30, GMemoryHeapPT_117d4c0, HeapNode117d4c0, GMemoryHeap117d4c0, HeapList117d4c0: GUESS(low) STANDIN
-// unk00, a_section, unk08, unk10, unk18, section, Function1193f30, Function1194080, Function1193f40, a_stats, prev, next, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, First, root, IsNull, a_heap, kUserDebug, GetStats, unk20, flags, unk3C, children, lock, unkC0, engine, guard, stats, heap: GUESS(low)
+// debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, unk00, a_section, unk08, unk10, unk18, section, Function1193f30, Function1194080, Function1193f40, a_stats, prev, next, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, First, root, IsNull, a_heap, kUserDebug, GetStats, unk20, flags, unk3C, children, lock, unkC0, engine, guard, stats, heap: GUESS(low)
 // EnterCriticalSection, LeaveCriticalSection: GUESS(high); the Windows functions that the image imports
 #pragma once
 
@@ -11,7 +11,12 @@
 
 struct CriticalSection117d4c0
 {
-    std::uint8_t unk00[0x28];  // 00
+    void* debugInfo;          // 00
+    long lockCount;           // 08
+    long recursionCount;      // 0C
+    void* owningThread;       // 10
+    void* lockSemaphore;      // 18
+    std::uint64_t spinCount;  // 20
 };
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection117d4c0* a_section);

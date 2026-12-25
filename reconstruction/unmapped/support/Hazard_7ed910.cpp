@@ -7,22 +7,21 @@
 // CI hash: 0x7ed910 ??0Hazard@@QEAA@PEAVBGSHazard7ed910@@PEAVTESObjectCELL2d6f80@@AEBUNiPoint3@@PEBI@Z
 #include "Hazard_7ed910.h"
 
-Hazard::Hazard(BGSHazard7ed910* a_object, TESObjectCELL2d6f80* a_cell, const NiPoint3& a_position, const std::uint32_t* a_cause) :
+Hazard::Hazard(BGSHazard7ed910* a_object, TESObjectCELL2d6f80* a_cell, const NiPoint3& a_position, const std::uint32_t* a_ownerHandle) :
     ownerHandle(0),
     age(0.0F),
     lifetime(0.0F),
-    unkB4(0.0F),
-    unkB8(0),
+    targetTimer(0.0F),
+    radius(0.0F),
+    magnitude(0.0F),
     hazard(a_object),
-    unkD0(0xFFFFFFFF),
-    unkD4(false),
-    unkD8(0)
+    flags(0)
 {
     formType = 0x46;
     Function2f0c00(a_object);
     Function2f0ef0(a_position);
-    ownerHandle = a_cause ? *a_cause : g_nullHandle219e55c;
-    Function300c90(a_cause);
+    ownerHandle = a_ownerHandle ? *a_ownerHandle : g_nullHandle219e55c;
+    Function300c90(a_ownerHandle);
     if (a_cell) {
         a_cell->Function2d6f80(this, false);
     }

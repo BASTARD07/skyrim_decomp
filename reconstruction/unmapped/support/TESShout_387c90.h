@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InitItemImpl: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESFile1e5ae0, TESForm387c90, SpellItem387c90, TESWordOfPower387c90, FormOrId387c90, ShoutVariation387c90, MenuDisplayObject1d8ff0, EquipType1d7240, TESShout_387c90: GUESS(low) STANDIN
-// Function1e5ae0, a_index, Function1e6d00, a_id, a_file, IsInitialized, flags, Function1e60b0, a_set, unk08, unk18, unk1B, unk1C, Function1e5860, kType, Resolve, a_owner, id, found, form, unk14, Function1d8ff0, unk00, Function1d7240, unk20, displayObject, equipType, unk50, i: GUESS(low)
+// Function1e5ae0, a_index, Function1e6d00, a_id, a_file, IsInitialized, flags, Function1e60b0, a_set, unk08, unk18, unk1B, unk1C, Function1e5860, kType, Resolve, a_owner, id, found, form, unk14, Function1d8ff0, menuObject, equipSlot, Function1d7240, unk20, displayObject, equipType, unk50, i: GUESS(low)
 // formID, formType: GUESS(low); named after the members of TESForm in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 // word, spell, recoveryTime, variations: GUESS(low); named after the members of TESShout in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 #pragma once
@@ -78,17 +78,19 @@ struct ShoutVariation387c90
 class MenuDisplayObject1d8ff0
 {
 public:
+    virtual ~MenuDisplayObject1d8ff0();  // 00
     void Function1d8ff0(TESForm387c90* a_owner);
 
-    std::uint64_t unk00[2];  // 00
+    TESForm387c90* menuObject;  // 08
 };
 
 class EquipType1d7240
 {
 public:
+    virtual ~EquipType1d7240();  // 00
     void Function1d7240(TESForm387c90* a_owner);
 
-    std::uint64_t unk00[2];  // 00
+    TESForm387c90* equipSlot;  // 08
 };
 
 class TESShout_387c90 : public TESForm387c90
