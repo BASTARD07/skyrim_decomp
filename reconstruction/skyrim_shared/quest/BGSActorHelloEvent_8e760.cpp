@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8e760 RegisterBGSActorHelloEvent (startup)
 // CI hash: 0x8e760 ??__ERegisterBGSActorHelloEvent@@YAXXZ
-// Adapted bodies: none; the registration is in BGSStoryEventAutoRegister.h
+// Adapted bodies: RegisterBGSActorHelloEvent, from the merged unit for 0x8ed50 (skyrim_shared/quest/BGSNewVoicePowerEvent_8ed50.cpp); the registration is in BGSStoryEventAutoRegister.h
 #include "BGSActorHelloEvent_8e760.h"
 
 // The registration of the event.

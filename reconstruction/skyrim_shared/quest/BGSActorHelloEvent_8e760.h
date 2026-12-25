@@ -2,7 +2,7 @@
 // Code origin: adapted from the merged unit for 0x8ed50 (skyrim_shared/quest/BGSNewVoicePowerEvent_8ed50.cpp); the members, the texts and the globals come from this function's listing
 // SPDX-License-Identifier: GPL-3.0-only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none; the registration is in BGSStoryEventAutoRegister.h
+// Adapted bodies: RegisterBGSActorHelloEvent, from the merged unit for 0x8ed50 (skyrim_shared/quest/BGSNewVoicePowerEvent_8ed50.cpp); the registration is in BGSStoryEventAutoRegister.h
 // BGSActorHelloEvent, BGSActorHelloEvent::CreateMembers, BGSActorHelloEvent::MemberArray, BGSActorHelloEvent::QMemberArray, BGSActorHelloEvent::uiIndex, RegisterBGSActorHelloEvent: GUESS(low); own names, formed from the event's text and like those of BGSNewVoicePowerEvent_8ed50.h
 // Data_181cae8, kId_18e5f90, kId_18e5f84, kActor1Name_18e61e0, kActor2Name_18e61e8, kActorHelloEventName_18e6458, kActorHelloEventId_18e6450: GUESS(low)
 // kId_18e5f80: from skyrim_shared/quest/BGSStoryEventAutoRegister.h, labelled there
