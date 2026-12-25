@@ -1,0 +1,109 @@
+// Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESForm, TESForm::formType, TESObjectREFR, BSHandleRefObject, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged BGSAIWorldLocationRefRadius_448850.h
+// GetReferenceHandle, refCount, CreateRefHandle17e640, g_emptyHandle219e55c, kCountMask, native, FormQuery295fb0, QueryPart227ed0, QueryResult295fb0, Function296110, a_form, a_native, a_reference, a_type, form, part, reference, result, type, unk00, unk08, unk0C, unk18, unk1B, unk20, unk28, unk30, unk38, unk40, unk48: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+
+class TESForm
+{
+public:
+    virtual ~TESForm();  // 00
+
+    std::uint8_t unk08[0x12];  // 08
+    std::uint8_t formType;     // 1A
+    std::uint8_t unk1B[5];     // 1B
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();  // 00
+
+    static constexpr std::uint32_t kCountMask = 0x3FF;
+
+    std::uint32_t refCount;  // 08
+    std::uint32_t unk0C;     // 0C
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+struct ObjectRefHandle
+{
+    // Starts as no handle.
+    ObjectRefHandle() : native(0) {}
+
+    // Takes a number that is a handle already.
+    explicit ObjectRefHandle(std::uint32_t a_native) : native(a_native) {}
+
+    std::uint32_t native;  // 00
+};
+
+extern std::uint32_t g_emptyHandle219e55c;  // data at 0x219e55c
+
+ObjectRefHandle CreateRefHandle17e640(TESObjectREFR* a_reference);  // callee at 0x17e640
+
+// A reference that nothing holds any more has the empty handle.
+inline ObjectRefHandle GetReferenceHandle(TESObjectREFR* a_reference)
+{
+    if (a_reference && (a_reference->refCount & BSHandleRefObject::kCountMask) == 0) {
+        return ObjectRefHandle(g_emptyHandle219e55c);
+    }
+    return CreateRefHandle17e640(a_reference);
+}
+
+struct QueryPart227ed0
+{
+    QueryPart227ed0();   // callee at 0x227ed0
+    ~QueryPart227ed0();  // callee at 0x297b60
+
+    std::uint64_t unk00[3];  // 00
+};
+
+// What a query found.
+struct QueryResult295fb0
+{
+    // Starts empty.
+    QueryResult295fb0() : unk18(0), unk20(0), unk28(0), unk30(false) {}
+
+    QueryPart227ed0 part;   // 00
+    std::uint64_t   unk18;  // 18
+    std::uint64_t   unk20;  // 20
+    std::uint64_t   unk28;  // 28
+    bool            unk30;  // 30
+};
+static_assert(sizeof(QueryResult295fb0) == 0x38, "QueryResult295fb0 size");
+
+// Asks for something about a form, or about a type of forms, and a reference.
+class FormQuery295fb0
+{
+public:
+    // Asks for a type of forms.
+    FormQuery295fb0(std::uint32_t a_type, TESObjectREFR* a_reference);  // compared: 0x295fb0
+    // Asks for one form.
+    FormQuery295fb0(TESForm* a_form, TESObjectREFR* a_reference);       // compared: 0x296060
+
+    // Looks up the forms of the wanted type and sets unk18 to unk48 for a walk over them.
+    // noexcept: it only looks up and stores, and the constructors' exception data has no state for this call.
+    void Function296110() noexcept;  // callee at 0x296110
+
+    std::uint32_t     type;       // 00
+    TESForm*          form;       // 08
+    ObjectRefHandle   reference;  // 10
+    std::uint64_t     unk18;      // 18
+    std::uint32_t     unk20;      // 20
+    std::uint64_t     unk28;      // 28
+    std::uint64_t     unk30;      // 30
+    std::uint64_t     unk38;      // 38
+    std::uint64_t     unk40;      // 40
+    std::uint64_t     unk48;      // 48
+    QueryResult295fb0 result;     // 50
+};
+static_assert(offsetof(FormQuery295fb0, result) == 0x50, "FormQuery295fb0::result offset");
