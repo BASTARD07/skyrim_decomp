@@ -152,12 +152,12 @@ public:
     std::uint32_t size() const { return _size; }
     // True when there is no entry.
     bool empty() const { return size() == 0; }
-    // begin and end give plain pointers, as CommonLibSSE-NG does; Functionbc1a80 walks the graphs with them.
+    // begin and end give plain pointers, as in CommonLibSSE-NG.
     // The first entry, or null when there is none.
     T* begin() { return empty() ? nullptr : data(); }
     // One past the last entry, or null when there is none.
     T* end() { return empty() ? nullptr : data() + size(); }
-    // Begin and End give a position object, as the merged bscore/SmallArrayEnd_1803d0.h; Functionbc0480 and Functionbc0a40 walk with them.
+    // Begin and End give a position object, as the getters of the merged bscore/BSTArray_453750.cpp and bscore/SmallArrayEnd_1803d0.h.
     BSTArrayIterator<T> Begin() { return empty() ? nullptr : data(); }
     BSTArrayIterator<T> End() { return empty() ? nullptr : data() + size(); }
 

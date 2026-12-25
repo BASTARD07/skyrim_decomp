@@ -55,7 +55,7 @@ void BSImagespaceShader::Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_pa
         g_shadowState20cfc00.SetScissorMode(0);
     }
     if (clear) {
-        g_renderer3331f40.RestoreClearColors();
+        g_renderer3331f40.SetClearColorFromArray();
     }
     g_shaderParam3698a80 = nullptr;
     BSBatchRenderer::ClearBSShaders(true);

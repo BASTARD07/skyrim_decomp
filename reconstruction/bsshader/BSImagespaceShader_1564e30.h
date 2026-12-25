@@ -22,7 +22,7 @@
 // ClearRenderPass: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as in the solved BSImagespaceShader_1565090.h
 // a_pass, a_technique, a_alpha, a_flags: GUESS(low)
 // a_clearAll, a_flag: GUESS(low); the merged definitions BSBatchRenderer_15608d0.h and RenderTargetManager_1015670.h read no such argument and leave it out, but callers pass one, as in the merged BSImagespaceShader_1565090.h and BSCubeMapCamera_1559ea0.h
-// SetClearColors, RestoreClearColors: GUESS(low); after the CrashLogger names at 0x100a3f0 and 0x100a460
+// SetClearColors, SetClearColorFromArray: GUESS(low); after the CrashLogger names at 0x100a3f0 and 0x100a460, which are free functions of a renderer there
 // BSSpinLockGuard, BSSpinLock: from bscore/BSSpinLockGuard_199fa0.h, labelled there
 // ImageSpaceShaderParam: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // useClearColor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the community header calls the byte here SLIMode, the listing only shows that it decides about the clear colour
@@ -121,7 +121,7 @@ namespace BSGraphics
     {
     public:
         void SetClearColors(float a_red, float a_green, float a_blue, float a_alpha);  // callee at 0x100a3f0
-        void RestoreClearColors();  // callee at 0x100a460
+        void SetClearColorFromArray();  // callee at 0x100a460
         void UpdateViewPort(std::uint32_t a_width, std::uint32_t a_height, bool a_fullResolution);  // callee at 0x1009960
         void SetScissorRect(std::int32_t a_left, std::int32_t a_top, std::int32_t a_width, std::int32_t a_height);  // callee at 0x1010620
     };

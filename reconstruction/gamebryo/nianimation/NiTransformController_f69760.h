@@ -11,7 +11,7 @@
 // Start, Stop, SetTarget, IsTransformController, IsVertexController, ComputeScaledTime, Update1, Update2, Update3, Update4, Update5, Update6, IsBoolValueSupported, IsFloatValueSupported, IsQuaternionValueSupported, IsPoint3ValueSupported, IsColorAValueSupported, IsTransformValueSupported, Collapse, GetActiveTimeRange, GuaranteeTimeRange, GetSequenceInterpolator, ResolveDependencies, SetUpDependencies, AlwaysUpdate, NiColorA, NiAVObjectPalette: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, _data, NiExtraData, name, controllers, extra, extraDataSize, maxSize, NiInterpolator::lastTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next, time, local, rotate, translate, scale, entry, x, y, z, w, kActive, kManagerControlled, kComputeScaledTime, kForceUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetBit, GetActive, GetComputeScaledTime, GetForceUpdate, SetCol, a_rotation, a_column, SetRotate, a_rotate, g_invalidTime, g_zeroPoint, g_identityQuaternion, g_invalidScale, unk12, unk14, unk34, unk2C, unk30, a_bit, computed: GUESS(low)
+// GetBit, GetActive, GetComputeScaledTime, GetForceUpdate, SetCol, a_rotation, a_column, SetRotate, a_rotate, g_invalidTime, g_unsetTranslate20cf250, g_identityRotation331dde8, g_unsetScale1a53380, unk12, unk14, unk34, unk2C, unk30, a_bit, computed: GUESS(low)
 // interpolator, a_data: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -107,17 +107,17 @@ public:
     float z;  // 0C
 };
 
-extern const float        g_invalidTime;         // rva: 0x1a53190
-extern const float        g_invalidScale;        // rva: 0x1a53380
-extern const NiPoint3     g_zeroPoint;           // rva: 0x20cf250
-extern const NiQuaternion g_identityQuaternion;  // rva: 0x331dde8
+extern const float        g_invalidTime;              // rva: 0x1a53190
+extern const float        g_unsetScale1a53380;        // rva: 0x1a53380
+extern const NiPoint3     g_unsetTranslate20cf250;    // rva: 0x20cf250
+extern const NiQuaternion g_identityRotation331dde8;  // rva: 0x331dde8
 
 // A translation, rotation and scale; the lowest float marks a part that is not set.
 class NiQuatTransform
 {
 public:
-    // Nothing moved, nothing turned, no scale.
-    NiQuatTransform() : translate(g_zeroPoint), rotate(g_identityQuaternion), scale(g_invalidScale) {}
+    // The translation and the scale start as not set, the rotation as none.
+    NiQuatTransform() : translate(g_unsetTranslate20cf250), rotate(g_identityRotation331dde8), scale(g_unsetScale1a53380) {}
 
     bool IsTranslateValid() const { return translate.x != -FLT_MAX; }
     bool IsRotateValid() const { return rotate.x != -FLT_MAX; }
