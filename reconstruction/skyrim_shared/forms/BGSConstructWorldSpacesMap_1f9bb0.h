@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140320000_9_o2.cpp:668 (another instance of that function) (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_d_o2.cpp:71 HashMapDeleter (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_a_o2.cpp:528 (similar body: BSTScatterTableBase::KillTable, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410062a0.cpp:161 (similar body: BSTScatterTableBase::KillTable, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: BSTScatterTableBase::KillTable, HashMapDeleter::operator()
 // TESForm, BSTHashMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HashMapDeleter, BSTScatterTableEntry, value, pNext, BSTScatterTableBase, EntryType, KillTable, entry, pTable, left, uiSize, uiFree, uiLastFree, Clear, table, BGSConstructFormsMap, BGSConstructCellsMap, BGSConstructCellSubBlocksMap, functor, BGSConstructCellBlocksMap, pPersistentCell, bExteriors, BGSConstructWorldSpacesMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
