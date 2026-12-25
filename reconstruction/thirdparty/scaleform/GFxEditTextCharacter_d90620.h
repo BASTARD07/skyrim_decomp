@@ -1,6 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing, CrashLogger PDB names, CommonLibSSE-NG declarations and the merged unit GRefCountImpl and those of 0xd91f30, 0xd94d60, 0xd95d30, 0xd9c100 and 0xd9df00
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_2_f4.cpp:386 resembles EditorKit::SetClipboard (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_2_f4.cpp:387 resembles EditorKit::SetKeyMap (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GRefCountImpl, GRefCountImpl::Release, GFxMovieRoot, GFxState, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImpl::AddRef, GFxStateBag, GFxStateBag::GetStateAddRef, GFxStateBag::GetStateBagImpl, GFxStateBag::SetState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxEditTextCharacter, GFxEditTextCharacter::CreateEditorKit, OwningRoot, AdoptingPtr, DocView::CreateEditorKit, SetUnk0001, SetUnk0002, SetUnk0004, SetClipboard, SetKeyMap, Object110d90620, HasUnk0008, HasUnk0020, HasUnk0100, TakeState, k*, refCount, document, editorKit, clipboard, keyMap, flags, flags160, states, held, object, stateType, state, kit, enable, unk*, Slot*: GUESS(low)

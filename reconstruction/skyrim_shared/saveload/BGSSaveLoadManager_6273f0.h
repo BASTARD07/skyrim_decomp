@@ -1,6 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except the FixedStringArray and FixedString260 helpers and TESFile::operator new, which follow the sources under Adapted bodies in the .cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b80000_3_o2.cpp:335 resembles FixedStringArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_5_f4.cpp:208 resembles TESFile::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSSaveLoadManager, BGSSaveLoadManager::unk2D8, BSFixedString, BSFixedString::~BSFixedString, BSFixedString::_data, TESFile, TESFile::file, a_cacheSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FixedStringArray::data, FixedStringArray::size, FixedStringArray::operator[], a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of BSTArray there
 // FixedStringArray::_data, FixedStringArray::_capacity, FixedStringArray::_size: CRASHLOGGER_PDB(59818@2026.10.24); members of BSTArray there

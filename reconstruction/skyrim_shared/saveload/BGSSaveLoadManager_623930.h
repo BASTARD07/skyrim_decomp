@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except BSTArray::Clear, which follows bscore/BSTArray.h, and BSTArray::begin, BSTArray::end and BSTArray::empty, which follow CommonLibSSE-NG
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403559b0.cpp:62 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSSaveLoadManager, BGSSaveLoadManager::unk118, BGSSaveLoadManager::unk119, BGSSaveLoadManager::unk11C, BGSSaveLoadFileEntry, BSTArray, BSTArray::begin, BSTArray::end, BSTArray::empty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadManager::Function623930, a_list, BSTArray::Free, BSTArray::Clear, BSTArray::unk0C, BSTArray::unk14, BGSSaveLoadFileEntry::~BGSSaveLoadFileEntry, BGSSaveLoadFileEntry::operator delete, a_ptr, a_size, unk00, unk000: GUESS(low)
 // BSTArray::_data, BSTArray::_capacity, BSTArray::_size: CRASHLOGGER_PDB(59818@2026.10.24)

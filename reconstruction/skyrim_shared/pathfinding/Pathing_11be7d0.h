@@ -1,6 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except the short array accessors, which follow CommonLibSSE-NG; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_5_f4_mbsscraparray-bstarray.cpp:94 resembles BSScrapArray::~BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_6_o2.cpp:53 resembles BSTArray::back (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Pathing: STANDIN EXE_RTTI
 // BSPathingSolution, BSPathingLocation, BSPathingNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // location, clientData, currentPathingNodes: CRASHLOGGER_PDB(59818@2026.10.24)

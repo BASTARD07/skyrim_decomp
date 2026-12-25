@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:37 resembles BSScrapArray::~BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Pathing: STANDIN EXE_RTTI
 // BSPathingRequest: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // PathingRequest: STANDIN EXE_RTTI; partial view, its base as in the solved unit skyrim/ai/combat/CombatPathingRequest_8e4ff0.h; that the argument is one follows from the owner of ReadSettings in PathingRequest_11cbea0.h

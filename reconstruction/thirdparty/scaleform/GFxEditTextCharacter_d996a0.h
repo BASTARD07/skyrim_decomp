@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owner, unproven: the function uses `this` only for the pointer at 0x70.
 // GMemoryHeap, GMemoryHeap::~GMemoryHeap, GMemoryHeap::AllocAutoHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxEditTextCharacter, GFxEditTextCharacter::Functiond996a0, AllocInfo, kStatId146, Record10, Block54, records, g_globalHeap3275ae0, CopiedWord, raw, statId, owner, size, info, block, other, source, unk*, Slot*: GUESS(low)
+// GFxEditTextCharacter, GFxEditTextCharacter::Functiond996a0, AllocInfo, kStatId146, Record10, Block54, records, g_globalHeap3275ae0, statId, owner, size, info, block, other, source, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -42,28 +42,25 @@ public:
 
 extern GMemoryHeap* g_globalHeap3275ae0;
 
-// One word with its own copy operations; the listing copies each word separately.
-class CopiedWord
-{
-public:
-    // Copies the word.
-    CopiedWord(const CopiedWord& other) : raw(other.raw) {}
-    // Copies the word.
-    CopiedWord& operator=(const CopiedWord& other)
-    {
-        raw = other.raw;
-        return *this;
-    }
-
-    std::uint32_t raw;
-};
-
 // Three words and a byte; their meaning is not known.
 struct Record10
 {
-    CopiedWord unk00;
-    CopiedWord unk04;
-    CopiedWord unk08;
+    // Copies the four fields; the bytes after the last one are left alone.
+    Record10(const Record10& other) : unk00(other.unk00), unk04(other.unk04), unk08(other.unk08), unk0C(other.unk0C) {}
+
+    // Copies the four fields.
+    Record10& operator=(const Record10& other)
+    {
+        unk00 = other.unk00;
+        unk04 = other.unk04;
+        unk08 = other.unk08;
+        unk0C = other.unk0C;
+        return *this;
+    }
+
+    std::uint32_t unk00;
+    std::uint32_t unk04;
+    std::uint32_t unk08;
     // 0C
     std::uint8_t unk0C;
 };

@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the shape follows the solved unit reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d98e30, and the span names follow GFxEditTextCharacter_d99230 there
 // SPDX-License-Identifier: CC0-1.0
 // Owner, guessed: the function uses `this` only as a cursor over a growable array, so the file's class name is not evidence of the owner.
-// GFxEditTextCharacter, SpanCursor, SpanCursor::RemoveCurrent, SpanArray, SpanArray::RemoveAt, SpanArray::Resize, Span, unk00, items, count, capacity, array, index, at, wanted: GUESS(low)
+// GFxEditTextCharacter, SpanCursor, SpanCursor::RemoveCurrent, SpanArray, SpanArray::RemoveAt, SpanArray::Resize, Span, first, second, extra, items, count, capacity, array, index, at, wanted: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,10 +14,12 @@
 class GFxEditTextCharacter
 {
 public:
-    // One entry; the function moves whole entries, so only the size is known.
+    // One entry: two pointers and one more word, as in GFxEditTextCharacter_d99230.
     struct Span
     {
-        std::uint64_t unk00[3];
+        void* first;
+        void* second;
+        std::uint64_t extra;
     };
     static_assert(0x18 == sizeof(Span), "entry stride in the listing");
 
